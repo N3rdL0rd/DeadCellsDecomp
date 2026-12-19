@@ -266,21 +266,21 @@ class DookuArena extends DynamicBiomeDisp {
                 if (df & 24 == 8) {
                     var lmap2: LevelMap;
                     lmap2 = this.lmap;
-                    if (cx < 0 || cx >= lmap2.wid || cy + 1 < 0 || cy + 1 >= lmap2.hei || lmap2.collisions[cx + (cy + 1) * lmap2.wid] & 225 == 1) {
+                    if (lmap2.hasCollEq(cx, cy + 1, 225, 1)) {
                         var tileToAdd: String;
                         tileToAdd = "frieze";
                         var lmap3: LevelMap;
                         lmap3 = this.lmap;
                         var var67: Int;
                         var67 = cx + 1;
-                        if (!(var67 < 0 || var67 >= lmap3.wid || cy + 1 < 0 || cy + 1 >= lmap3.hei || lmap3.collisions[var67 + (cy + 1) * lmap3.wid] & 225 == 1)) {
+                        if (!(lmap3.hasCollEq(var67, cy + 1, 225, 1))) {
                             tileToAdd = "friezecornerRight";
                         } else {
                             var lmap4: LevelMap;
                             lmap4 = this.lmap;
                             var var86: Int;
                             var86 = cx - 1;
-                            if (!(var86 < 0 || var86 >= lmap4.wid || cy + 1 < 0 || cy + 1 >= lmap4.hei || lmap4.collisions[var86 + (cy + 1) * lmap4.wid] & 225 == 1)) {
+                            if (!(lmap4.hasCollEq(var86, cy + 1, 225, 1))) {
                                 tileToAdd = "friezecornerLeft";
                             }
                         }

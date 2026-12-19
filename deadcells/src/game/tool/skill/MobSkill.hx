@@ -243,7 +243,7 @@ class MobSkill extends tool.skill.Skill {
                                 }
                                 if (var114 >= 0 && var114 < var20.wid && var125 >= 0 && var125 < var20.hei) {
                                     if (var20.collisions[var114 + var125 * var20.wid] & 8 != 0) {
-                                        if (var114 < 0 || var114 >= var20.wid || var125 + 1 < 0 || var125 + 1 >= var20.hei || var20.collisions[var114 + (var125 + 1) * var20.wid] & 1 != 0) {
+                                        if (var20.hasColl(var114, var125 + 1)) {
                                             var40 = var114 >= 0 && var114 < var20.wid && var125 - 1 >= 0 && var125 - 1 < var20.hei && var20.collisions[var114 + (var125 - 1) * var20.wid] & 512 != 0;
                                         } else {
                                             var40 = true;
@@ -269,7 +269,7 @@ class MobSkill extends tool.skill.Skill {
                             }
                             if (var114 >= 0 && var114 < var20.wid && var125 >= 0 && var125 < var20.hei) {
                                 if (var20.collisions[var114 + var125 * var20.wid] & 8 != 0) {
-                                    if (var114 < 0 || var114 >= var20.wid || var125 + 1 < 0 || var125 + 1 >= var20.hei || var20.collisions[var114 + (var125 + 1) * var20.wid] & 1 != 0) {
+                                    if (var20.hasColl(var114, var125 + 1)) {
                                         var40 = var114 >= 0 && var114 < var20.wid && var125 - 1 >= 0 && var125 - 1 < var20.hei && var20.collisions[var114 + (var125 - 1) * var20.wid] & 512 != 0;
                                     } else {
                                         var40 = true;
@@ -317,7 +317,7 @@ class MobSkill extends tool.skill.Skill {
                                     }
                                     if (var134 >= 0 && var134 < var38.wid && var145 >= 0 && var145 < var38.hei) {
                                         if (var38.collisions[var134 + var145 * var38.wid] & 8 != 0) {
-                                            if (var134 < 0 || var134 >= var38.wid || var145 + 1 < 0 || var145 + 1 >= var38.hei || var38.collisions[var134 + (var145 + 1) * var38.wid] & 1 != 0) {
+                                            if (var38.hasColl(var134, var145 + 1)) {
                                                 var46 = var134 >= 0 && var134 < var38.wid && var145 - 1 >= 0 && var145 - 1 < var38.hei && var38.collisions[var134 + (var145 - 1) * var38.wid] & 512 != 0;
                                             } else {
                                                 var46 = true;
@@ -343,7 +343,7 @@ class MobSkill extends tool.skill.Skill {
                                 }
                                 if (var134 >= 0 && var134 < var38.wid && var145 >= 0 && var145 < var38.hei) {
                                     if (var38.collisions[var134 + var145 * var38.wid] & 8 != 0) {
-                                        if (var134 < 0 || var134 >= var38.wid || var145 + 1 < 0 || var145 + 1 >= var38.hei || var38.collisions[var134 + (var145 + 1) * var38.wid] & 1 != 0) {
+                                        if (var38.hasColl(var134, var145 + 1)) {
                                             var46 = var134 >= 0 && var134 < var38.wid && var145 - 1 >= 0 && var145 - 1 < var38.hei && var38.collisions[var134 + (var145 - 1) * var38.wid] & 512 != 0;
                                         } else {
                                             var46 = true;
@@ -434,7 +434,7 @@ class MobSkill extends tool.skill.Skill {
                                                 }
                                                 if (var51 >= 0 && var51 < var416.wid && var381 >= 0 && var381 < var416.hei) {
                                                     if (var416.collisions[var51 + var381 * var416.wid] & 8 != 0) {
-                                                        if (var51 < 0 || var51 >= var416.wid || var381 + 1 < 0 || var381 + 1 >= var416.hei || var416.collisions[var51 + (var381 + 1) * var416.wid] & 1 != 0) {
+                                                        if (var416.hasColl(var51, var381 + 1)) {
                                                             var60 = var51 >= 0 && var51 < var416.wid && var381 - 1 >= 0 && var381 - 1 < var416.hei && var416.collisions[var51 + (var381 - 1) * var416.wid] & 512 != 0;
                                                         } else {
                                                             var60 = true;
@@ -463,7 +463,7 @@ class MobSkill extends tool.skill.Skill {
                                         }
                                         if (var51 >= 0 && var51 < var416.wid && var381 >= 0 && var381 < var416.hei) {
                                             if (var416.collisions[var51 + var381 * var416.wid] & 8 != 0) {
-                                                if (var51 < 0 || var51 >= var416.wid || var381 + 1 < 0 || var381 + 1 >= var416.hei || var416.collisions[var51 + (var381 + 1) * var416.wid] & 1 != 0) {
+                                                if (var416.hasColl(var51, var381 + 1)) {
                                                     var60 = var51 >= 0 && var51 < var416.wid && var381 - 1 >= 0 && var381 - 1 < var416.hei && var416.collisions[var51 + (var381 - 1) * var416.wid] & 512 != 0;
                                                 } else {
                                                     var60 = true;
@@ -533,7 +533,7 @@ class MobSkill extends tool.skill.Skill {
                                                 }
                                                 if (var497 >= 0 && var497 < var535.wid && var51 >= 0 && var51 < var535.hei) {
                                                     if (var535.collisions[var497 + var51 * var535.wid] & 8 != 0) {
-                                                        if (var497 < 0 || var497 >= var535.wid || var51 + 1 < 0 || var51 + 1 >= var535.hei || var535.collisions[var497 + (var51 + 1) * var535.wid] & 1 != 0) {
+                                                        if (var535.hasColl(var497, var51 + 1)) {
                                                             var590 = var497 >= 0 && var497 < var535.wid && var51 - 1 >= 0 && var51 - 1 < var535.hei && var535.collisions[var497 + (var51 - 1) * var535.wid] & 512 != 0;
                                                         } else {
                                                             var590 = true;
@@ -562,7 +562,7 @@ class MobSkill extends tool.skill.Skill {
                                         }
                                         if (var497 >= 0 && var497 < var535.wid && var51 >= 0 && var51 < var535.hei) {
                                             if (var535.collisions[var497 + var51 * var535.wid] & 8 != 0) {
-                                                if (var497 < 0 || var497 >= var535.wid || var51 + 1 < 0 || var51 + 1 >= var535.hei || var535.collisions[var497 + (var51 + 1) * var535.wid] & 1 != 0) {
+                                                if (var535.hasColl(var497, var51 + 1)) {
                                                     var590 = var497 >= 0 && var497 < var535.wid && var51 - 1 >= 0 && var51 - 1 < var535.hei && var535.collisions[var497 + (var51 - 1) * var535.wid] & 512 != 0;
                                                 } else {
                                                     var590 = true;

@@ -411,7 +411,7 @@ class TumulusAntichamberZDoor extends en.inter.ZDoor {
                                 }
                                 if (var103 >= 0 && var103 < var17.wid && var114 >= 0 && var114 < var17.hei) {
                                     if (var17.collisions[var103 + var114 * var17.wid] & 8 != 0) {
-                                        if (var103 < 0 || var103 >= var17.wid || var114 + 1 < 0 || var114 + 1 >= var17.hei || var17.collisions[var103 + (var114 + 1) * var17.wid] & 1 != 0) {
+                                        if (var17.hasColl(var103, var114 + 1)) {
                                             var38 = var103 >= 0 && var103 < var17.wid && var114 - 1 >= 0 && var114 - 1 < var17.hei && var17.collisions[var103 + (var114 - 1) * var17.wid] & 512 != 0;
                                         } else {
                                             var38 = true;
@@ -437,7 +437,7 @@ class TumulusAntichamberZDoor extends en.inter.ZDoor {
                             }
                             if (var103 >= 0 && var103 < var17.wid && var114 >= 0 && var114 < var17.hei) {
                                 if (var17.collisions[var103 + var114 * var17.wid] & 8 != 0) {
-                                    if (var103 < 0 || var103 >= var17.wid || var114 + 1 < 0 || var114 + 1 >= var17.hei || var17.collisions[var103 + (var114 + 1) * var17.wid] & 1 != 0) {
+                                    if (var17.hasColl(var103, var114 + 1)) {
                                         var38 = var103 >= 0 && var103 < var17.wid && var114 - 1 >= 0 && var114 - 1 < var17.hei && var17.collisions[var103 + (var114 - 1) * var17.wid] & 512 != 0;
                                     } else {
                                         var38 = true;
@@ -484,7 +484,7 @@ class TumulusAntichamberZDoor extends en.inter.ZDoor {
                                     }
                                     if (var123 >= 0 && var123 < var36.wid && var134 >= 0 && var134 < var36.hei) {
                                         if (var36.collisions[var123 + var134 * var36.wid] & 8 != 0) {
-                                            if (var123 < 0 || var123 >= var36.wid || var134 + 1 < 0 || var134 + 1 >= var36.hei || var36.collisions[var123 + (var134 + 1) * var36.wid] & 1 != 0) {
+                                            if (var36.hasColl(var123, var134 + 1)) {
                                                 var45 = var123 >= 0 && var123 < var36.wid && var134 - 1 >= 0 && var134 - 1 < var36.hei && var36.collisions[var123 + (var134 - 1) * var36.wid] & 512 != 0;
                                             } else {
                                                 var45 = true;
@@ -510,7 +510,7 @@ class TumulusAntichamberZDoor extends en.inter.ZDoor {
                                 }
                                 if (var123 >= 0 && var123 < var36.wid && var134 >= 0 && var134 < var36.hei) {
                                     if (var36.collisions[var123 + var134 * var36.wid] & 8 != 0) {
-                                        if (var123 < 0 || var123 >= var36.wid || var134 + 1 < 0 || var134 + 1 >= var36.hei || var36.collisions[var123 + (var134 + 1) * var36.wid] & 1 != 0) {
+                                        if (var36.hasColl(var123, var134 + 1)) {
                                             var45 = var123 >= 0 && var123 < var36.wid && var134 - 1 >= 0 && var134 - 1 < var36.hei && var36.collisions[var123 + (var134 - 1) * var36.wid] & 512 != 0;
                                         } else {
                                             var45 = true;
@@ -617,7 +617,7 @@ class TumulusAntichamberZDoor extends en.inter.ZDoor {
                                                 }
                                                 if (var50 >= 0 && var50 < var405.wid && var370 >= 0 && var370 < var405.hei) {
                                                     if (var405.collisions[var50 + var370 * var405.wid] & 8 != 0) {
-                                                        if (var50 < 0 || var50 >= var405.wid || var370 + 1 < 0 || var370 + 1 >= var405.hei || var405.collisions[var50 + (var370 + 1) * var405.wid] & 1 != 0) {
+                                                        if (var405.hasColl(var50, var370 + 1)) {
                                                             var59 = var50 >= 0 && var50 < var405.wid && var370 - 1 >= 0 && var370 - 1 < var405.hei && var405.collisions[var50 + (var370 - 1) * var405.wid] & 512 != 0;
                                                         } else {
                                                             var59 = true;
@@ -646,7 +646,7 @@ class TumulusAntichamberZDoor extends en.inter.ZDoor {
                                         }
                                         if (var50 >= 0 && var50 < var405.wid && var370 >= 0 && var370 < var405.hei) {
                                             if (var405.collisions[var50 + var370 * var405.wid] & 8 != 0) {
-                                                if (var50 < 0 || var50 >= var405.wid || var370 + 1 < 0 || var370 + 1 >= var405.hei || var405.collisions[var50 + (var370 + 1) * var405.wid] & 1 != 0) {
+                                                if (var405.hasColl(var50, var370 + 1)) {
                                                     var59 = var50 >= 0 && var50 < var405.wid && var370 - 1 >= 0 && var370 - 1 < var405.hei && var405.collisions[var50 + (var370 - 1) * var405.wid] & 512 != 0;
                                                 } else {
                                                     var59 = true;
@@ -720,7 +720,7 @@ class TumulusAntichamberZDoor extends en.inter.ZDoor {
                                                 }
                                                 if (var486 >= 0 && var486 < var524.wid && var50 >= 0 && var50 < var524.hei) {
                                                     if (var524.collisions[var486 + var50 * var524.wid] & 8 != 0) {
-                                                        if (var486 < 0 || var486 >= var524.wid || var50 + 1 < 0 || var50 + 1 >= var524.hei || var524.collisions[var486 + (var50 + 1) * var524.wid] & 1 != 0) {
+                                                        if (var524.hasColl(var486, var50 + 1)) {
                                                             var579 = var486 >= 0 && var486 < var524.wid && var50 - 1 >= 0 && var50 - 1 < var524.hei && var524.collisions[var486 + (var50 - 1) * var524.wid] & 512 != 0;
                                                         } else {
                                                             var579 = true;
@@ -749,7 +749,7 @@ class TumulusAntichamberZDoor extends en.inter.ZDoor {
                                         }
                                         if (var486 >= 0 && var486 < var524.wid && var50 >= 0 && var50 < var524.hei) {
                                             if (var524.collisions[var486 + var50 * var524.wid] & 8 != 0) {
-                                                if (var486 < 0 || var486 >= var524.wid || var50 + 1 < 0 || var50 + 1 >= var524.hei || var524.collisions[var486 + (var50 + 1) * var524.wid] & 1 != 0) {
+                                                if (var524.hasColl(var486, var50 + 1)) {
                                                     var579 = var486 >= 0 && var486 < var524.wid && var50 - 1 >= 0 && var50 - 1 < var524.hei && var524.collisions[var486 + (var50 - 1) * var524.wid] & 512 != 0;
                                                 } else {
                                                     var579 = true;

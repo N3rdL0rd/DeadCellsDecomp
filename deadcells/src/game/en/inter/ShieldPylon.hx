@@ -162,7 +162,7 @@ class ShieldPylon extends en.Interactive {
                                 }
                                 if (var107 >= 0 && var107 < var17.wid && var118 >= 0 && var118 < var17.hei) {
                                     if (var17.collisions[var107 + var118 * var17.wid] & 8 != 0) {
-                                        if (var107 < 0 || var107 >= var17.wid || var118 + 1 < 0 || var118 + 1 >= var17.hei || var17.collisions[var107 + (var118 + 1) * var17.wid] & 1 != 0) {
+                                        if (var17.hasColl(var107, var118 + 1)) {
                                             var38 = var107 >= 0 && var107 < var17.wid && var118 - 1 >= 0 && var118 - 1 < var17.hei && var17.collisions[var107 + (var118 - 1) * var17.wid] & 512 != 0;
                                         } else {
                                             var38 = true;
@@ -188,7 +188,7 @@ class ShieldPylon extends en.Interactive {
                             }
                             if (var107 >= 0 && var107 < var17.wid && var118 >= 0 && var118 < var17.hei) {
                                 if (var17.collisions[var107 + var118 * var17.wid] & 8 != 0) {
-                                    if (var107 < 0 || var107 >= var17.wid || var118 + 1 < 0 || var118 + 1 >= var17.hei || var17.collisions[var107 + (var118 + 1) * var17.wid] & 1 != 0) {
+                                    if (var17.hasColl(var107, var118 + 1)) {
                                         var38 = var107 >= 0 && var107 < var17.wid && var118 - 1 >= 0 && var118 - 1 < var17.hei && var17.collisions[var107 + (var118 - 1) * var17.wid] & 512 != 0;
                                     } else {
                                         var38 = true;
@@ -235,7 +235,7 @@ class ShieldPylon extends en.Interactive {
                                     }
                                     if (var127 >= 0 && var127 < var36.wid && var138 >= 0 && var138 < var36.hei) {
                                         if (var36.collisions[var127 + var138 * var36.wid] & 8 != 0) {
-                                            if (var127 < 0 || var127 >= var36.wid || var138 + 1 < 0 || var138 + 1 >= var36.hei || var36.collisions[var127 + (var138 + 1) * var36.wid] & 1 != 0) {
+                                            if (var36.hasColl(var127, var138 + 1)) {
                                                 var45 = var127 >= 0 && var127 < var36.wid && var138 - 1 >= 0 && var138 - 1 < var36.hei && var36.collisions[var127 + (var138 - 1) * var36.wid] & 512 != 0;
                                             } else {
                                                 var45 = true;
@@ -261,7 +261,7 @@ class ShieldPylon extends en.Interactive {
                                 }
                                 if (var127 >= 0 && var127 < var36.wid && var138 >= 0 && var138 < var36.hei) {
                                     if (var36.collisions[var127 + var138 * var36.wid] & 8 != 0) {
-                                        if (var127 < 0 || var127 >= var36.wid || var138 + 1 < 0 || var138 + 1 >= var36.hei || var36.collisions[var127 + (var138 + 1) * var36.wid] & 1 != 0) {
+                                        if (var36.hasColl(var127, var138 + 1)) {
                                             var45 = var127 >= 0 && var127 < var36.wid && var138 - 1 >= 0 && var138 - 1 < var36.hei && var36.collisions[var127 + (var138 - 1) * var36.wid] & 512 != 0;
                                         } else {
                                             var45 = true;
@@ -368,7 +368,7 @@ class ShieldPylon extends en.Interactive {
                                                 }
                                                 if (var50 >= 0 && var50 < var409.wid && var374 >= 0 && var374 < var409.hei) {
                                                     if (var409.collisions[var50 + var374 * var409.wid] & 8 != 0) {
-                                                        if (var50 < 0 || var50 >= var409.wid || var374 + 1 < 0 || var374 + 1 >= var409.hei || var409.collisions[var50 + (var374 + 1) * var409.wid] & 1 != 0) {
+                                                        if (var409.hasColl(var50, var374 + 1)) {
                                                             var59 = var50 >= 0 && var50 < var409.wid && var374 - 1 >= 0 && var374 - 1 < var409.hei && var409.collisions[var50 + (var374 - 1) * var409.wid] & 512 != 0;
                                                         } else {
                                                             var59 = true;
@@ -397,7 +397,7 @@ class ShieldPylon extends en.Interactive {
                                         }
                                         if (var50 >= 0 && var50 < var409.wid && var374 >= 0 && var374 < var409.hei) {
                                             if (var409.collisions[var50 + var374 * var409.wid] & 8 != 0) {
-                                                if (var50 < 0 || var50 >= var409.wid || var374 + 1 < 0 || var374 + 1 >= var409.hei || var409.collisions[var50 + (var374 + 1) * var409.wid] & 1 != 0) {
+                                                if (var409.hasColl(var50, var374 + 1)) {
                                                     var59 = var50 >= 0 && var50 < var409.wid && var374 - 1 >= 0 && var374 - 1 < var409.hei && var409.collisions[var50 + (var374 - 1) * var409.wid] & 512 != 0;
                                                 } else {
                                                     var59 = true;
@@ -471,7 +471,7 @@ class ShieldPylon extends en.Interactive {
                                                 }
                                                 if (var490 >= 0 && var490 < var528.wid && var50 >= 0 && var50 < var528.hei) {
                                                     if (var528.collisions[var490 + var50 * var528.wid] & 8 != 0) {
-                                                        if (var490 < 0 || var490 >= var528.wid || var50 + 1 < 0 || var50 + 1 >= var528.hei || var528.collisions[var490 + (var50 + 1) * var528.wid] & 1 != 0) {
+                                                        if (var528.hasColl(var490, var50 + 1)) {
                                                             var583 = var490 >= 0 && var490 < var528.wid && var50 - 1 >= 0 && var50 - 1 < var528.hei && var528.collisions[var490 + (var50 - 1) * var528.wid] & 512 != 0;
                                                         } else {
                                                             var583 = true;
@@ -500,7 +500,7 @@ class ShieldPylon extends en.Interactive {
                                         }
                                         if (var490 >= 0 && var490 < var528.wid && var50 >= 0 && var50 < var528.hei) {
                                             if (var528.collisions[var490 + var50 * var528.wid] & 8 != 0) {
-                                                if (var490 < 0 || var490 >= var528.wid || var50 + 1 < 0 || var50 + 1 >= var528.hei || var528.collisions[var490 + (var50 + 1) * var528.wid] & 1 != 0) {
+                                                if (var528.hasColl(var490, var50 + 1)) {
                                                     var583 = var490 >= 0 && var490 < var528.wid && var50 - 1 >= 0 && var50 - 1 < var528.hei && var528.collisions[var490 + (var50 - 1) * var528.wid] & 512 != 0;
                                                 } else {
                                                     var583 = true;

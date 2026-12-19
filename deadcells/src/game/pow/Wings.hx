@@ -368,7 +368,7 @@ class Wings extends Power {
                                             var300 = var221 + var234 * var298;
                                             var302 = var297[var300];
                                             if (var302 & 8 != 0) {
-                                                if (var221 < 0 || var221 >= var54.wid || var234 + 1 < 0 || var234 + 1 >= var54.hei || var54.collisions[var221 + (var234 + 1) * var54.wid] & 1 != 0) {
+                                                if (var54.hasColl(var221, var234 + 1)) {
                                                     var69 = var221 >= 0 && var221 < var54.wid && var234 - 1 >= 0 && var234 - 1 < var54.hei && var54.collisions[var221 + (var234 - 1) * var54.wid] & 512 != 0;
                                                 } else {
                                                     var69 = true;
@@ -401,7 +401,7 @@ class Wings extends Power {
                                     var300 = var221 + var234 * var298;
                                     var302 = var297[var300];
                                     if (var302 & 8 != 0) {
-                                        if (var221 < 0 || var221 >= var54.wid || var234 + 1 < 0 || var234 + 1 >= var54.hei || var54.collisions[var221 + (var234 + 1) * var54.wid] & 1 != 0) {
+                                        if (var54.hasColl(var221, var234 + 1)) {
                                             var69 = var221 >= 0 && var221 < var54.wid && var234 - 1 >= 0 && var234 - 1 < var54.hei && var54.collisions[var221 + (var234 - 1) * var54.wid] & 512 != 0;
                                         } else {
                                             var69 = true;
@@ -471,7 +471,7 @@ class Wings extends Power {
                                                 var406 = var243 + var256 * var404;
                                                 var408 = var403[var406];
                                                 if (var408 & 8 != 0) {
-                                                    if (var243 < 0 || var243 >= var67.wid || var256 + 1 < 0 || var256 + 1 >= var67.hei || var67.collisions[var243 + (var256 + 1) * var67.wid] & 1 != 0) {
+                                                    if (var67.hasColl(var243, var256 + 1)) {
                                                         var75 = var243 >= 0 && var243 < var67.wid && var256 - 1 >= 0 && var256 - 1 < var67.hei && var67.collisions[var243 + (var256 - 1) * var67.wid] & 512 != 0;
                                                     } else {
                                                         var75 = true;
@@ -504,7 +504,7 @@ class Wings extends Power {
                                         var406 = var243 + var256 * var404;
                                         var408 = var403[var406];
                                         if (var408 & 8 != 0) {
-                                            if (var243 < 0 || var243 >= var67.wid || var256 + 1 < 0 || var256 + 1 >= var67.hei || var67.collisions[var243 + (var256 + 1) * var67.wid] & 1 != 0) {
+                                            if (var67.hasColl(var243, var256 + 1)) {
                                                 var75 = var243 >= 0 && var243 < var67.wid && var256 - 1 >= 0 && var256 - 1 < var67.hei && var67.collisions[var243 + (var256 - 1) * var67.wid] & 512 != 0;
                                             } else {
                                                 var75 = true;
@@ -623,7 +623,7 @@ class Wings extends Power {
                                                         var537 = var80 + var493 * var535;
                                                         var539 = var534[var537];
                                                         if (var539 & 8 != 0) {
-                                                            if (var80 < 0 || var80 >= var528.wid || var493 + 1 < 0 || var493 + 1 >= var528.hei || var528.collisions[var80 + (var493 + 1) * var528.wid] & 1 != 0) {
+                                                            if (var528.hasColl(var80, var493 + 1)) {
                                                                 var89 = var80 >= 0 && var80 < var528.wid && var493 - 1 >= 0 && var493 - 1 < var528.hei && var528.collisions[var80 + (var493 - 1) * var528.wid] & 512 != 0;
                                                             } else {
                                                                 var89 = true;
@@ -656,7 +656,7 @@ class Wings extends Power {
                                                 var537 = var80 + var493 * var535;
                                                 var539 = var534[var537];
                                                 if (var539 & 8 != 0) {
-                                                    if (var80 < 0 || var80 >= var528.wid || var493 + 1 < 0 || var493 + 1 >= var528.hei || var528.collisions[var80 + (var493 + 1) * var528.wid] & 1 != 0) {
+                                                    if (var528.hasColl(var80, var493 + 1)) {
                                                         var89 = var80 >= 0 && var80 < var528.wid && var493 - 1 >= 0 && var493 - 1 < var528.hei && var528.collisions[var80 + (var493 - 1) * var528.wid] & 512 != 0;
                                                     } else {
                                                         var89 = true;
@@ -740,7 +740,7 @@ class Wings extends Power {
                                                         var656 = var609 + var80 * var654;
                                                         var658 = var653[var656];
                                                         if (var658 & 8 != 0) {
-                                                            if (var609 < 0 || var609 >= var647.wid || var80 + 1 < 0 || var80 + 1 >= var647.hei || var647.collisions[var609 + (var80 + 1) * var647.wid] & 1 != 0) {
+                                                            if (var647.hasColl(var609, var80 + 1)) {
                                                                 var702 = var609 >= 0 && var609 < var647.wid && var80 - 1 >= 0 && var80 - 1 < var647.hei && var647.collisions[var609 + (var80 - 1) * var647.wid] & 512 != 0;
                                                             } else {
                                                                 var702 = true;
@@ -773,7 +773,7 @@ class Wings extends Power {
                                                 var656 = var609 + var80 * var654;
                                                 var658 = var653[var656];
                                                 if (var658 & 8 != 0) {
-                                                    if (var609 < 0 || var609 >= var647.wid || var80 + 1 < 0 || var80 + 1 >= var647.hei || var647.collisions[var609 + (var80 + 1) * var647.wid] & 1 != 0) {
+                                                    if (var647.hasColl(var609, var80 + 1)) {
                                                         var702 = var609 >= 0 && var609 < var647.wid && var80 - 1 >= 0 && var80 - 1 < var647.hei && var647.collisions[var609 + (var80 - 1) * var647.wid] & 512 != 0;
                                                     } else {
                                                         var702 = true;
@@ -1277,7 +1277,7 @@ class Wings extends Power {
                                             var258 = var179 + var192 * var256;
                                             var260 = var255[var258];
                                             if (var260 & 8 != 0) {
-                                                if (var179 < 0 || var179 >= var43.wid || var192 + 1 < 0 || var192 + 1 >= var43.hei || var43.collisions[var179 + (var192 + 1) * var43.wid] & 1 != 0) {
+                                                if (var43.hasColl(var179, var192 + 1)) {
                                                     var58 = var179 >= 0 && var179 < var43.wid && var192 - 1 >= 0 && var192 - 1 < var43.hei && var43.collisions[var179 + (var192 - 1) * var43.wid] & 512 != 0;
                                                 } else {
                                                     var58 = true;
@@ -1310,7 +1310,7 @@ class Wings extends Power {
                                     var258 = var179 + var192 * var256;
                                     var260 = var255[var258];
                                     if (var260 & 8 != 0) {
-                                        if (var179 < 0 || var179 >= var43.wid || var192 + 1 < 0 || var192 + 1 >= var43.hei || var43.collisions[var179 + (var192 + 1) * var43.wid] & 1 != 0) {
+                                        if (var43.hasColl(var179, var192 + 1)) {
                                             var58 = var179 >= 0 && var179 < var43.wid && var192 - 1 >= 0 && var192 - 1 < var43.hei && var43.collisions[var179 + (var192 - 1) * var43.wid] & 512 != 0;
                                         } else {
                                             var58 = true;
@@ -1380,7 +1380,7 @@ class Wings extends Power {
                                                 var364 = var201 + var214 * var362;
                                                 var366 = var361[var364];
                                                 if (var366 & 8 != 0) {
-                                                    if (var201 < 0 || var201 >= var56.wid || var214 + 1 < 0 || var214 + 1 >= var56.hei || var56.collisions[var201 + (var214 + 1) * var56.wid] & 1 != 0) {
+                                                    if (var56.hasColl(var201, var214 + 1)) {
                                                         var64 = var201 >= 0 && var201 < var56.wid && var214 - 1 >= 0 && var214 - 1 < var56.hei && var56.collisions[var201 + (var214 - 1) * var56.wid] & 512 != 0;
                                                     } else {
                                                         var64 = true;
@@ -1413,7 +1413,7 @@ class Wings extends Power {
                                         var364 = var201 + var214 * var362;
                                         var366 = var361[var364];
                                         if (var366 & 8 != 0) {
-                                            if (var201 < 0 || var201 >= var56.wid || var214 + 1 < 0 || var214 + 1 >= var56.hei || var56.collisions[var201 + (var214 + 1) * var56.wid] & 1 != 0) {
+                                            if (var56.hasColl(var201, var214 + 1)) {
                                                 var64 = var201 >= 0 && var201 < var56.wid && var214 - 1 >= 0 && var214 - 1 < var56.hei && var56.collisions[var201 + (var214 - 1) * var56.wid] & 512 != 0;
                                             } else {
                                                 var64 = true;
@@ -1532,7 +1532,7 @@ class Wings extends Power {
                                                         var495 = var69 + var451 * var493;
                                                         var497 = var492[var495];
                                                         if (var497 & 8 != 0) {
-                                                            if (var69 < 0 || var69 >= var486.wid || var451 + 1 < 0 || var451 + 1 >= var486.hei || var486.collisions[var69 + (var451 + 1) * var486.wid] & 1 != 0) {
+                                                            if (var486.hasColl(var69, var451 + 1)) {
                                                                 var78 = var69 >= 0 && var69 < var486.wid && var451 - 1 >= 0 && var451 - 1 < var486.hei && var486.collisions[var69 + (var451 - 1) * var486.wid] & 512 != 0;
                                                             } else {
                                                                 var78 = true;
@@ -1565,7 +1565,7 @@ class Wings extends Power {
                                                 var495 = var69 + var451 * var493;
                                                 var497 = var492[var495];
                                                 if (var497 & 8 != 0) {
-                                                    if (var69 < 0 || var69 >= var486.wid || var451 + 1 < 0 || var451 + 1 >= var486.hei || var486.collisions[var69 + (var451 + 1) * var486.wid] & 1 != 0) {
+                                                    if (var486.hasColl(var69, var451 + 1)) {
                                                         var78 = var69 >= 0 && var69 < var486.wid && var451 - 1 >= 0 && var451 - 1 < var486.hei && var486.collisions[var69 + (var451 - 1) * var486.wid] & 512 != 0;
                                                     } else {
                                                         var78 = true;
@@ -1649,7 +1649,7 @@ class Wings extends Power {
                                                         var614 = var567 + var69 * var612;
                                                         var616 = var611[var614];
                                                         if (var616 & 8 != 0) {
-                                                            if (var567 < 0 || var567 >= var605.wid || var69 + 1 < 0 || var69 + 1 >= var605.hei || var605.collisions[var567 + (var69 + 1) * var605.wid] & 1 != 0) {
+                                                            if (var605.hasColl(var567, var69 + 1)) {
                                                                 var660 = var567 >= 0 && var567 < var605.wid && var69 - 1 >= 0 && var69 - 1 < var605.hei && var605.collisions[var567 + (var69 - 1) * var605.wid] & 512 != 0;
                                                             } else {
                                                                 var660 = true;
@@ -1682,7 +1682,7 @@ class Wings extends Power {
                                                 var614 = var567 + var69 * var612;
                                                 var616 = var611[var614];
                                                 if (var616 & 8 != 0) {
-                                                    if (var567 < 0 || var567 >= var605.wid || var69 + 1 < 0 || var69 + 1 >= var605.hei || var605.collisions[var567 + (var69 + 1) * var605.wid] & 1 != 0) {
+                                                    if (var605.hasColl(var567, var69 + 1)) {
                                                         var660 = var567 >= 0 && var567 < var605.wid && var69 - 1 >= 0 && var69 - 1 < var605.hei && var605.collisions[var567 + (var69 - 1) * var605.wid] & 512 != 0;
                                                     } else {
                                                         var660 = true;
@@ -2244,7 +2244,7 @@ class Wings extends Power {
                                 }
                                 if (var151 >= 0 && var151 < var36.wid && var164 >= 0 && var164 < var36.hei) {
                                     if (var36.collisions[var151 + var164 * var36.wid] & 8 != 0) {
-                                        if (var151 < 0 || var151 >= var36.wid || var164 + 1 < 0 || var164 + 1 >= var36.hei || var36.collisions[var151 + (var164 + 1) * var36.wid] & 1 != 0) {
+                                        if (var36.hasColl(var151, var164 + 1)) {
                                             var51 = var151 >= 0 && var151 < var36.wid && var164 - 1 >= 0 && var164 - 1 < var36.hei && var36.collisions[var151 + (var164 - 1) * var36.wid] & 512 != 0;
                                         } else {
                                             var51 = true;
@@ -2270,7 +2270,7 @@ class Wings extends Power {
                             }
                             if (var151 >= 0 && var151 < var36.wid && var164 >= 0 && var164 < var36.hei) {
                                 if (var36.collisions[var151 + var164 * var36.wid] & 8 != 0) {
-                                    if (var151 < 0 || var151 >= var36.wid || var164 + 1 < 0 || var164 + 1 >= var36.hei || var36.collisions[var151 + (var164 + 1) * var36.wid] & 1 != 0) {
+                                    if (var36.hasColl(var151, var164 + 1)) {
                                         var51 = var151 >= 0 && var151 < var36.wid && var164 - 1 >= 0 && var164 - 1 < var36.hei && var36.collisions[var151 + (var164 - 1) * var36.wid] & 512 != 0;
                                     } else {
                                         var51 = true;
@@ -2318,7 +2318,7 @@ class Wings extends Power {
                                     }
                                     if (var173 >= 0 && var173 < var49.wid && var186 >= 0 && var186 < var49.hei) {
                                         if (var49.collisions[var173 + var186 * var49.wid] & 8 != 0) {
-                                            if (var173 < 0 || var173 >= var49.wid || var186 + 1 < 0 || var186 + 1 >= var49.hei || var49.collisions[var173 + (var186 + 1) * var49.wid] & 1 != 0) {
+                                            if (var49.hasColl(var173, var186 + 1)) {
                                                 var57 = var173 >= 0 && var173 < var49.wid && var186 - 1 >= 0 && var186 - 1 < var49.hei && var49.collisions[var173 + (var186 - 1) * var49.wid] & 512 != 0;
                                             } else {
                                                 var57 = true;
@@ -2344,7 +2344,7 @@ class Wings extends Power {
                                 }
                                 if (var173 >= 0 && var173 < var49.wid && var186 >= 0 && var186 < var49.hei) {
                                     if (var49.collisions[var173 + var186 * var49.wid] & 8 != 0) {
-                                        if (var173 < 0 || var173 >= var49.wid || var186 + 1 < 0 || var186 + 1 >= var49.hei || var49.collisions[var173 + (var186 + 1) * var49.wid] & 1 != 0) {
+                                        if (var49.hasColl(var173, var186 + 1)) {
                                             var57 = var173 >= 0 && var173 < var49.wid && var186 - 1 >= 0 && var186 - 1 < var49.hei && var49.collisions[var173 + (var186 - 1) * var49.wid] & 512 != 0;
                                         } else {
                                             var57 = true;
@@ -2435,7 +2435,7 @@ class Wings extends Power {
                                                 }
                                                 if (var62 >= 0 && var62 < var458.wid && var423 >= 0 && var423 < var458.hei) {
                                                     if (var458.collisions[var62 + var423 * var458.wid] & 8 != 0) {
-                                                        if (var62 < 0 || var62 >= var458.wid || var423 + 1 < 0 || var423 + 1 >= var458.hei || var458.collisions[var62 + (var423 + 1) * var458.wid] & 1 != 0) {
+                                                        if (var458.hasColl(var62, var423 + 1)) {
                                                             var71 = var62 >= 0 && var62 < var458.wid && var423 - 1 >= 0 && var423 - 1 < var458.hei && var458.collisions[var62 + (var423 - 1) * var458.wid] & 512 != 0;
                                                         } else {
                                                             var71 = true;
@@ -2464,7 +2464,7 @@ class Wings extends Power {
                                         }
                                         if (var62 >= 0 && var62 < var458.wid && var423 >= 0 && var423 < var458.hei) {
                                             if (var458.collisions[var62 + var423 * var458.wid] & 8 != 0) {
-                                                if (var62 < 0 || var62 >= var458.wid || var423 + 1 < 0 || var423 + 1 >= var458.hei || var458.collisions[var62 + (var423 + 1) * var458.wid] & 1 != 0) {
+                                                if (var458.hasColl(var62, var423 + 1)) {
                                                     var71 = var62 >= 0 && var62 < var458.wid && var423 - 1 >= 0 && var423 - 1 < var458.hei && var458.collisions[var62 + (var423 - 1) * var458.wid] & 512 != 0;
                                                 } else {
                                                     var71 = true;
@@ -2534,7 +2534,7 @@ class Wings extends Power {
                                                 }
                                                 if (var539 >= 0 && var539 < var577.wid && var62 >= 0 && var62 < var577.hei) {
                                                     if (var577.collisions[var539 + var62 * var577.wid] & 8 != 0) {
-                                                        if (var539 < 0 || var539 >= var577.wid || var62 + 1 < 0 || var62 + 1 >= var577.hei || var577.collisions[var539 + (var62 + 1) * var577.wid] & 1 != 0) {
+                                                        if (var577.hasColl(var539, var62 + 1)) {
                                                             var632 = var539 >= 0 && var539 < var577.wid && var62 - 1 >= 0 && var62 - 1 < var577.hei && var577.collisions[var539 + (var62 - 1) * var577.wid] & 512 != 0;
                                                         } else {
                                                             var632 = true;
@@ -2563,7 +2563,7 @@ class Wings extends Power {
                                         }
                                         if (var539 >= 0 && var539 < var577.wid && var62 >= 0 && var62 < var577.hei) {
                                             if (var577.collisions[var539 + var62 * var577.wid] & 8 != 0) {
-                                                if (var539 < 0 || var539 >= var577.wid || var62 + 1 < 0 || var62 + 1 >= var577.hei || var577.collisions[var539 + (var62 + 1) * var577.wid] & 1 != 0) {
+                                                if (var577.hasColl(var539, var62 + 1)) {
                                                     var632 = var539 >= 0 && var539 < var577.wid && var62 - 1 >= 0 && var62 - 1 < var577.hei && var577.collisions[var539 + (var62 - 1) * var577.wid] & 512 != 0;
                                                 } else {
                                                     var632 = true;

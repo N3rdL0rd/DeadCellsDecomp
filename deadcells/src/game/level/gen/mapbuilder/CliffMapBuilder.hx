@@ -408,13 +408,13 @@ class CliffMapBuilder extends MapBuilder {
                     if (!this.inRoomCells[cx1 + cy1 * levelMap.wid]) {
                         if (!(levelMap.hasColl(cx1, cy1))) {
                             var var131: Bool;
-                            if (!(cx1 < 0 || cx1 >= levelMap.wid || cy1 + 1 < 0 || cy1 + 1 >= levelMap.hei || levelMap.collisions[cx1 + (cy1 + 1) * levelMap.wid] & 1 != 0)) {
-                                var131 = cx1 < 0 || cx1 >= levelMap.wid || cy1 + 2 < 0 || cy1 + 2 >= levelMap.hei || levelMap.collisions[cx1 + (cy1 + 2) * levelMap.wid] & 1 != 0 && !this.inRoomCells[cx1 + (cy1 + 1) * levelMap.wid];
+                            if (!(levelMap.hasColl(cx1, cy1 + 1))) {
+                                var131 = levelMap.hasColl(cx1, cy1 + 2) && !this.inRoomCells[cx1 + (cy1 + 1) * levelMap.wid];
                             } else {
                                 var131 = true;
                             }
                             if (!var131) {
-                                var161 = cx1 < 0 || cx1 >= levelMap.wid || cy1 + 3 < 0 || cy1 + 3 >= levelMap.hei || levelMap.collisions[cx1 + (cy1 + 3) * levelMap.wid] & 1 != 0 && !this.inRoomCells[cx1 + (cy1 + 2) * levelMap.wid];
+                                var161 = levelMap.hasColl(cx1, cy1 + 3) && !this.inRoomCells[cx1 + (cy1 + 2) * levelMap.wid];
                             } else {
                                 var161 = true;
                             }

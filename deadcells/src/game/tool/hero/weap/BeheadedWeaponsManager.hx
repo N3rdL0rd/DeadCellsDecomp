@@ -1397,7 +1397,7 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                                                 var918 = var839 + var852 * var916;
                                                 var920 = var915[var918];
                                                 if (var920 & 8 != 0) {
-                                                    if (var839 < 0 || var839 >= var46.wid || var852 + 1 < 0 || var852 + 1 >= var46.hei || var46.collisions[var839 + (var852 + 1) * var46.wid] & 1 != 0) {
+                                                    if (var46.hasColl(var839, var852 + 1)) {
                                                         var59 = var839 >= 0 && var839 < var46.wid && var852 - 1 >= 0 && var852 - 1 < var46.hei && var46.collisions[var839 + (var852 - 1) * var46.wid] & 512 != 0;
                                                     } else {
                                                         var59 = true;
@@ -1430,7 +1430,7 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                                         var918 = var839 + var852 * var916;
                                         var920 = var915[var918];
                                         if (var920 & 8 != 0) {
-                                            if (var839 < 0 || var839 >= var46.wid || var852 + 1 < 0 || var852 + 1 >= var46.hei || var46.collisions[var839 + (var852 + 1) * var46.wid] & 1 != 0) {
+                                            if (var46.hasColl(var839, var852 + 1)) {
                                                 var59 = var839 >= 0 && var839 < var46.wid && var852 - 1 >= 0 && var852 - 1 < var46.hei && var46.collisions[var839 + (var852 - 1) * var46.wid] & 512 != 0;
                                             } else {
                                                 var59 = true;
@@ -1500,7 +1500,7 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                                                     var1026 = var861 + var874 * var1024;
                                                     var1028 = var1023[var1026];
                                                     if (var1028 & 8 != 0) {
-                                                        if (var861 < 0 || var861 >= var57.wid || var874 + 1 < 0 || var874 + 1 >= var57.hei || var57.collisions[var861 + (var874 + 1) * var57.wid] & 1 != 0) {
+                                                        if (var57.hasColl(var861, var874 + 1)) {
                                                             var63 = var861 >= 0 && var861 < var57.wid && var874 - 1 >= 0 && var874 - 1 < var57.hei && var57.collisions[var861 + (var874 - 1) * var57.wid] & 512 != 0;
                                                         } else {
                                                             var63 = true;
@@ -1533,7 +1533,7 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                                             var1026 = var861 + var874 * var1024;
                                             var1028 = var1023[var1026];
                                             if (var1028 & 8 != 0) {
-                                                if (var861 < 0 || var861 >= var57.wid || var874 + 1 < 0 || var874 + 1 >= var57.hei || var57.collisions[var861 + (var874 + 1) * var57.wid] & 1 != 0) {
+                                                if (var57.hasColl(var861, var874 + 1)) {
                                                     var63 = var861 >= 0 && var861 < var57.wid && var874 - 1 >= 0 && var874 - 1 < var57.hei && var57.collisions[var861 + (var874 - 1) * var57.wid] & 512 != 0;
                                                 } else {
                                                     var63 = true;
@@ -1652,7 +1652,7 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                                                             var1157 = var68 + var1113 * var1155;
                                                             var1159 = var1154[var1157];
                                                             if (var1159 & 8 != 0) {
-                                                                if (var68 < 0 || var68 >= var1148.wid || var1113 + 1 < 0 || var1113 + 1 >= var1148.hei || var1148.collisions[var68 + (var1113 + 1) * var1148.wid] & 1 != 0) {
+                                                                if (var1148.hasColl(var68, var1113 + 1)) {
                                                                     var77 = var68 >= 0 && var68 < var1148.wid && var1113 - 1 >= 0 && var1113 - 1 < var1148.hei && var1148.collisions[var68 + (var1113 - 1) * var1148.wid] & 512 != 0;
                                                                 } else {
                                                                     var77 = true;
@@ -1685,7 +1685,7 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                                                     var1157 = var68 + var1113 * var1155;
                                                     var1159 = var1154[var1157];
                                                     if (var1159 & 8 != 0) {
-                                                        if (var68 < 0 || var68 >= var1148.wid || var1113 + 1 < 0 || var1113 + 1 >= var1148.hei || var1148.collisions[var68 + (var1113 + 1) * var1148.wid] & 1 != 0) {
+                                                        if (var1148.hasColl(var68, var1113 + 1)) {
                                                             var77 = var68 >= 0 && var68 < var1148.wid && var1113 - 1 >= 0 && var1113 - 1 < var1148.hei && var1148.collisions[var68 + (var1113 - 1) * var1148.wid] & 512 != 0;
                                                         } else {
                                                             var77 = true;
@@ -1769,7 +1769,7 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                                                             var1276 = var1229 + var68 * var1274;
                                                             var1278 = var1273[var1276];
                                                             if (var1278 & 8 != 0) {
-                                                                if (var1229 < 0 || var1229 >= var1267.wid || var68 + 1 < 0 || var68 + 1 >= var1267.hei || var1267.collisions[var1229 + (var68 + 1) * var1267.wid] & 1 != 0) {
+                                                                if (var1267.hasColl(var1229, var68 + 1)) {
                                                                     var1322 = var1229 >= 0 && var1229 < var1267.wid && var68 - 1 >= 0 && var68 - 1 < var1267.hei && var1267.collisions[var1229 + (var68 - 1) * var1267.wid] & 512 != 0;
                                                                 } else {
                                                                     var1322 = true;
@@ -1802,7 +1802,7 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                                                     var1276 = var1229 + var68 * var1274;
                                                     var1278 = var1273[var1276];
                                                     if (var1278 & 8 != 0) {
-                                                        if (var1229 < 0 || var1229 >= var1267.wid || var68 + 1 < 0 || var68 + 1 >= var1267.hei || var1267.collisions[var1229 + (var68 + 1) * var1267.wid] & 1 != 0) {
+                                                        if (var1267.hasColl(var1229, var68 + 1)) {
                                                             var1322 = var1229 >= 0 && var1229 < var1267.wid && var68 - 1 >= 0 && var68 - 1 < var1267.hei && var1267.collisions[var1229 + (var68 - 1) * var1267.wid] & 512 != 0;
                                                         } else {
                                                             var1322 = true;

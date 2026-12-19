@@ -128,11 +128,11 @@ class ThrowingAxeEntity extends Entity {
         var cy2: Int = this.cy;
         var hardColl: Bool;
         if (cx2 >= 0 && cx2 < var2.wid && cy2 >= 0 && cy2 < var2.hei) {
-            if (cx2 < 0 || cx2 >= var2.wid || cy2 < 0 || cy2 >= var2.hei || var2.collisions[cx2 + cy2 * var2.wid] & 225 == 1) {
+            if (var2.hasCollEq(cx2, cy2, 225, 1)) {
                 var var14: Bool;
                 if (cx2 >= 0 && cx2 < var2.wid && cy2 >= 0 && cy2 < var2.hei) {
                     if (var2.collisions[cx2 + cy2 * var2.wid] & 8 != 0) {
-                        if (cx2 < 0 || cx2 >= var2.wid || cy2 + 1 < 0 || cy2 + 1 >= var2.hei || var2.collisions[cx2 + (cy2 + 1) * var2.wid] & 1 != 0) {
+                        if (var2.hasColl(cx2, cy2 + 1)) {
                             var14 = cx2 >= 0 && cx2 < var2.wid && cy2 - 1 >= 0 && cy2 - 1 < var2.hei && var2.collisions[cx2 + (cy2 - 1) * var2.wid] & 512 != 0;
                         } else {
                             var14 = true;
@@ -179,7 +179,7 @@ class ThrowingAxeEntity extends Entity {
                             }
                             if (var123 >= 0 && var123 < var20.wid && var124 >= 0 && var124 < var20.hei) {
                                 if (var20.collisions[var123 + var124 * var20.wid] & 8 != 0) {
-                                    if (var123 < 0 || var123 >= var20.wid || var124 + 1 < 0 || var124 + 1 >= var20.hei || var20.collisions[var123 + (var124 + 1) * var20.wid] & 1 != 0) {
+                                    if (var20.hasColl(var123, var124 + 1)) {
                                         var23 = var123 >= 0 && var123 < var20.wid && var124 - 1 >= 0 && var124 - 1 < var20.hei && var20.collisions[var123 + (var124 - 1) * var20.wid] & 512 != 0;
                                     } else {
                                         var23 = true;
@@ -201,7 +201,7 @@ class ThrowingAxeEntity extends Entity {
                         }
                         if (var123 >= 0 && var123 < var20.wid && var124 >= 0 && var124 < var20.hei) {
                             if (var20.collisions[var123 + var124 * var20.wid] & 8 != 0) {
-                                if (var123 < 0 || var123 >= var20.wid || var124 + 1 < 0 || var124 + 1 >= var20.hei || var20.collisions[var123 + (var124 + 1) * var20.wid] & 1 != 0) {
+                                if (var20.hasColl(var123, var124 + 1)) {
                                     var23 = var123 >= 0 && var123 < var20.wid && var124 - 1 >= 0 && var124 - 1 < var20.hei && var20.collisions[var123 + (var124 - 1) * var20.wid] & 512 != 0;
                                 } else {
                                     var23 = true;
@@ -255,7 +255,7 @@ class ThrowingAxeEntity extends Entity {
                                 }
                                 if (var125 >= 0 && var125 < var280.wid && var126 >= 0 && var126 < var280.hei) {
                                     if (var280.collisions[var125 + var126 * var280.wid] & 8 != 0) {
-                                        if (var125 < 0 || var125 >= var280.wid || var126 + 1 < 0 || var126 + 1 >= var280.hei || var280.collisions[var125 + (var126 + 1) * var280.wid] & 1 != 0) {
+                                        if (var280.hasColl(var125, var126 + 1)) {
                                             var29 = var125 >= 0 && var125 < var280.wid && var126 - 1 >= 0 && var126 - 1 < var280.hei && var280.collisions[var125 + (var126 - 1) * var280.wid] & 512 != 0;
                                         } else {
                                             var29 = true;
@@ -277,7 +277,7 @@ class ThrowingAxeEntity extends Entity {
                             }
                             if (var125 >= 0 && var125 < var280.wid && var126 >= 0 && var126 < var280.hei) {
                                 if (var280.collisions[var125 + var126 * var280.wid] & 8 != 0) {
-                                    if (var125 < 0 || var125 >= var280.wid || var126 + 1 < 0 || var126 + 1 >= var280.hei || var280.collisions[var125 + (var126 + 1) * var280.wid] & 1 != 0) {
+                                    if (var280.hasColl(var125, var126 + 1)) {
                                         var29 = var125 >= 0 && var125 < var280.wid && var126 - 1 >= 0 && var126 - 1 < var280.hei && var280.collisions[var125 + (var126 - 1) * var280.wid] & 512 != 0;
                                     } else {
                                         var29 = true;
@@ -385,7 +385,7 @@ class ThrowingAxeEntity extends Entity {
                                         }
                                         if (var35 >= 0 && var35 < var419.wid && var381 >= 0 && var381 < var419.hei) {
                                             if (var419.collisions[var35 + var381 * var419.wid] & 8 != 0) {
-                                                if (var35 < 0 || var35 >= var419.wid || var381 + 1 < 0 || var381 + 1 >= var419.hei || var419.collisions[var35 + (var381 + 1) * var419.wid] & 1 != 0) {
+                                                if (var419.hasColl(var35, var381 + 1)) {
                                                     var46 = var35 >= 0 && var35 < var419.wid && var381 - 1 >= 0 && var381 - 1 < var419.hei && var419.collisions[var35 + (var381 - 1) * var419.wid] & 512 != 0;
                                                 } else {
                                                     var46 = true;
@@ -407,7 +407,7 @@ class ThrowingAxeEntity extends Entity {
                                     }
                                     if (var35 >= 0 && var35 < var419.wid && var381 >= 0 && var381 < var419.hei) {
                                         if (var419.collisions[var35 + var381 * var419.wid] & 8 != 0) {
-                                            if (var35 < 0 || var35 >= var419.wid || var381 + 1 < 0 || var381 + 1 >= var419.hei || var419.collisions[var35 + (var381 + 1) * var419.wid] & 1 != 0) {
+                                            if (var419.hasColl(var35, var381 + 1)) {
                                                 var46 = var35 >= 0 && var35 < var419.wid && var381 - 1 >= 0 && var381 - 1 < var419.hei && var419.collisions[var35 + (var381 - 1) * var419.wid] & 512 != 0;
                                             } else {
                                                 var46 = true;
@@ -475,7 +475,7 @@ class ThrowingAxeEntity extends Entity {
                                         }
                                         if (var504 >= 0 && var504 < var547.wid && var35 >= 0 && var35 < var547.hei) {
                                             if (var547.collisions[var504 + var35 * var547.wid] & 8 != 0) {
-                                                if (var504 < 0 || var504 >= var547.wid || var35 + 1 < 0 || var35 + 1 >= var547.hei || var547.collisions[var504 + (var35 + 1) * var547.wid] & 1 != 0) {
+                                                if (var547.hasColl(var504, var35 + 1)) {
                                                     var602 = var504 >= 0 && var504 < var547.wid && var35 - 1 >= 0 && var35 - 1 < var547.hei && var547.collisions[var504 + (var35 - 1) * var547.wid] & 512 != 0;
                                                 } else {
                                                     var602 = true;
@@ -497,7 +497,7 @@ class ThrowingAxeEntity extends Entity {
                                     }
                                     if (var504 >= 0 && var504 < var547.wid && var35 >= 0 && var35 < var547.hei) {
                                         if (var547.collisions[var504 + var35 * var547.wid] & 8 != 0) {
-                                            if (var504 < 0 || var504 >= var547.wid || var35 + 1 < 0 || var35 + 1 >= var547.hei || var547.collisions[var504 + (var35 + 1) * var547.wid] & 1 != 0) {
+                                            if (var547.hasColl(var504, var35 + 1)) {
                                                 var602 = var504 >= 0 && var504 < var547.wid && var35 - 1 >= 0 && var35 - 1 < var547.hei && var547.collisions[var504 + (var35 - 1) * var547.wid] & 512 != 0;
                                             } else {
                                                 var602 = true;
@@ -725,7 +725,7 @@ class ThrowingAxeEntity extends Entity {
                                 }
                                 if (var95 >= 0 && var95 < var16.wid && var106 >= 0 && var106 < var16.hei) {
                                     if (var16.collisions[var95 + var106 * var16.wid] & 8 != 0) {
-                                        if (var95 < 0 || var95 >= var16.wid || var106 + 1 < 0 || var106 + 1 >= var16.hei || var16.collisions[var95 + (var106 + 1) * var16.wid] & 1 != 0) {
+                                        if (var16.hasColl(var95, var106 + 1)) {
                                             var37 = var95 >= 0 && var95 < var16.wid && var106 - 1 >= 0 && var106 - 1 < var16.hei && var16.collisions[var95 + (var106 - 1) * var16.wid] & 512 != 0;
                                         } else {
                                             var37 = true;
@@ -751,7 +751,7 @@ class ThrowingAxeEntity extends Entity {
                             }
                             if (var95 >= 0 && var95 < var16.wid && var106 >= 0 && var106 < var16.hei) {
                                 if (var16.collisions[var95 + var106 * var16.wid] & 8 != 0) {
-                                    if (var95 < 0 || var95 >= var16.wid || var106 + 1 < 0 || var106 + 1 >= var16.hei || var16.collisions[var95 + (var106 + 1) * var16.wid] & 1 != 0) {
+                                    if (var16.hasColl(var95, var106 + 1)) {
                                         var37 = var95 >= 0 && var95 < var16.wid && var106 - 1 >= 0 && var106 - 1 < var16.hei && var16.collisions[var95 + (var106 - 1) * var16.wid] & 512 != 0;
                                     } else {
                                         var37 = true;
@@ -799,7 +799,7 @@ class ThrowingAxeEntity extends Entity {
                                     }
                                     if (var115 >= 0 && var115 < var35.wid && var126 >= 0 && var126 < var35.hei) {
                                         if (var35.collisions[var115 + var126 * var35.wid] & 8 != 0) {
-                                            if (var115 < 0 || var115 >= var35.wid || var126 + 1 < 0 || var126 + 1 >= var35.hei || var35.collisions[var115 + (var126 + 1) * var35.wid] & 1 != 0) {
+                                            if (var35.hasColl(var115, var126 + 1)) {
                                                 var44 = var115 >= 0 && var115 < var35.wid && var126 - 1 >= 0 && var126 - 1 < var35.hei && var35.collisions[var115 + (var126 - 1) * var35.wid] & 512 != 0;
                                             } else {
                                                 var44 = true;
@@ -825,7 +825,7 @@ class ThrowingAxeEntity extends Entity {
                                 }
                                 if (var115 >= 0 && var115 < var35.wid && var126 >= 0 && var126 < var35.hei) {
                                     if (var35.collisions[var115 + var126 * var35.wid] & 8 != 0) {
-                                        if (var115 < 0 || var115 >= var35.wid || var126 + 1 < 0 || var126 + 1 >= var35.hei || var35.collisions[var115 + (var126 + 1) * var35.wid] & 1 != 0) {
+                                        if (var35.hasColl(var115, var126 + 1)) {
                                             var44 = var115 >= 0 && var115 < var35.wid && var126 - 1 >= 0 && var126 - 1 < var35.hei && var35.collisions[var115 + (var126 - 1) * var35.wid] & 512 != 0;
                                         } else {
                                             var44 = true;
@@ -916,7 +916,7 @@ class ThrowingAxeEntity extends Entity {
                                                 }
                                                 if (var49 >= 0 && var49 < var397.wid && var362 >= 0 && var362 < var397.hei) {
                                                     if (var397.collisions[var49 + var362 * var397.wid] & 8 != 0) {
-                                                        if (var49 < 0 || var49 >= var397.wid || var362 + 1 < 0 || var362 + 1 >= var397.hei || var397.collisions[var49 + (var362 + 1) * var397.wid] & 1 != 0) {
+                                                        if (var397.hasColl(var49, var362 + 1)) {
                                                             var58 = var49 >= 0 && var49 < var397.wid && var362 - 1 >= 0 && var362 - 1 < var397.hei && var397.collisions[var49 + (var362 - 1) * var397.wid] & 512 != 0;
                                                         } else {
                                                             var58 = true;
@@ -945,7 +945,7 @@ class ThrowingAxeEntity extends Entity {
                                         }
                                         if (var49 >= 0 && var49 < var397.wid && var362 >= 0 && var362 < var397.hei) {
                                             if (var397.collisions[var49 + var362 * var397.wid] & 8 != 0) {
-                                                if (var49 < 0 || var49 >= var397.wid || var362 + 1 < 0 || var362 + 1 >= var397.hei || var397.collisions[var49 + (var362 + 1) * var397.wid] & 1 != 0) {
+                                                if (var397.hasColl(var49, var362 + 1)) {
                                                     var58 = var49 >= 0 && var49 < var397.wid && var362 - 1 >= 0 && var362 - 1 < var397.hei && var397.collisions[var49 + (var362 - 1) * var397.wid] & 512 != 0;
                                                 } else {
                                                     var58 = true;
@@ -1015,7 +1015,7 @@ class ThrowingAxeEntity extends Entity {
                                                 }
                                                 if (var478 >= 0 && var478 < var516.wid && var49 >= 0 && var49 < var516.hei) {
                                                     if (var516.collisions[var478 + var49 * var516.wid] & 8 != 0) {
-                                                        if (var478 < 0 || var478 >= var516.wid || var49 + 1 < 0 || var49 + 1 >= var516.hei || var516.collisions[var478 + (var49 + 1) * var516.wid] & 1 != 0) {
+                                                        if (var516.hasColl(var478, var49 + 1)) {
                                                             var571 = var478 >= 0 && var478 < var516.wid && var49 - 1 >= 0 && var49 - 1 < var516.hei && var516.collisions[var478 + (var49 - 1) * var516.wid] & 512 != 0;
                                                         } else {
                                                             var571 = true;
@@ -1044,7 +1044,7 @@ class ThrowingAxeEntity extends Entity {
                                         }
                                         if (var478 >= 0 && var478 < var516.wid && var49 >= 0 && var49 < var516.hei) {
                                             if (var516.collisions[var478 + var49 * var516.wid] & 8 != 0) {
-                                                if (var478 < 0 || var478 >= var516.wid || var49 + 1 < 0 || var49 + 1 >= var516.hei || var516.collisions[var478 + (var49 + 1) * var516.wid] & 1 != 0) {
+                                                if (var516.hasColl(var478, var49 + 1)) {
                                                     var571 = var478 >= 0 && var478 < var516.wid && var49 - 1 >= 0 && var49 - 1 < var516.hei && var516.collisions[var478 + (var49 - 1) * var516.wid] & 512 != 0;
                                                 } else {
                                                     var571 = true;

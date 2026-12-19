@@ -1150,7 +1150,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             }
                             if (var103 >= 0 && var103 < var17.wid && var117 >= 0 && var117 < var17.hei) {
                                 if (var17.collisions[var103 + var117 * var17.wid] & 8 != 0) {
-                                    if (var103 < 0 || var103 >= var17.wid || var117 + 1 < 0 || var117 + 1 >= var17.hei || var17.collisions[var103 + (var117 + 1) * var17.wid] & 1 != 0) {
+                                    if (var17.hasColl(var103, var117 + 1)) {
                                         var38 = var103 >= 0 && var103 < var17.wid && var117 - 1 >= 0 && var117 - 1 < var17.hei && var17.collisions[var103 + (var117 - 1) * var17.wid] & 512 != 0;
                                     } else {
                                         var38 = true;
@@ -1176,7 +1176,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         }
                         if (var103 >= 0 && var103 < var17.wid && var117 >= 0 && var117 < var17.hei) {
                             if (var17.collisions[var103 + var117 * var17.wid] & 8 != 0) {
-                                if (var103 < 0 || var103 >= var17.wid || var117 + 1 < 0 || var117 + 1 >= var17.hei || var17.collisions[var103 + (var117 + 1) * var17.wid] & 1 != 0) {
+                                if (var17.hasColl(var103, var117 + 1)) {
                                     var38 = var103 >= 0 && var103 < var17.wid && var117 - 1 >= 0 && var117 - 1 < var17.hei && var17.collisions[var103 + (var117 - 1) * var17.wid] & 512 != 0;
                                 } else {
                                     var38 = true;
@@ -1224,7 +1224,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                 }
                                 if (var126 >= 0 && var126 < var36.wid && var137 >= 0 && var137 < var36.hei) {
                                     if (var36.collisions[var126 + var137 * var36.wid] & 8 != 0) {
-                                        if (var126 < 0 || var126 >= var36.wid || var137 + 1 < 0 || var137 + 1 >= var36.hei || var36.collisions[var126 + (var137 + 1) * var36.wid] & 1 != 0) {
+                                        if (var36.hasColl(var126, var137 + 1)) {
                                             var45 = var126 >= 0 && var126 < var36.wid && var137 - 1 >= 0 && var137 - 1 < var36.hei && var36.collisions[var126 + (var137 - 1) * var36.wid] & 512 != 0;
                                         } else {
                                             var45 = true;
@@ -1250,7 +1250,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             }
                             if (var126 >= 0 && var126 < var36.wid && var137 >= 0 && var137 < var36.hei) {
                                 if (var36.collisions[var126 + var137 * var36.wid] & 8 != 0) {
-                                    if (var126 < 0 || var126 >= var36.wid || var137 + 1 < 0 || var137 + 1 >= var36.hei || var36.collisions[var126 + (var137 + 1) * var36.wid] & 1 != 0) {
+                                    if (var36.hasColl(var126, var137 + 1)) {
                                         var45 = var126 >= 0 && var126 < var36.wid && var137 - 1 >= 0 && var137 - 1 < var36.hei && var36.collisions[var126 + (var137 - 1) * var36.wid] & 512 != 0;
                                     } else {
                                         var45 = true;
@@ -1341,7 +1341,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                             }
                                             if (var50 >= 0 && var50 < var408.wid && var373 >= 0 && var373 < var408.hei) {
                                                 if (var408.collisions[var50 + var373 * var408.wid] & 8 != 0) {
-                                                    if (var50 < 0 || var50 >= var408.wid || var373 + 1 < 0 || var373 + 1 >= var408.hei || var408.collisions[var50 + (var373 + 1) * var408.wid] & 1 != 0) {
+                                                    if (var408.hasColl(var50, var373 + 1)) {
                                                         var59 = var50 >= 0 && var50 < var408.wid && var373 - 1 >= 0 && var373 - 1 < var408.hei && var408.collisions[var50 + (var373 - 1) * var408.wid] & 512 != 0;
                                                     } else {
                                                         var59 = true;
@@ -1370,7 +1370,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                     }
                                     if (var50 >= 0 && var50 < var408.wid && var373 >= 0 && var373 < var408.hei) {
                                         if (var408.collisions[var50 + var373 * var408.wid] & 8 != 0) {
-                                            if (var50 < 0 || var50 >= var408.wid || var373 + 1 < 0 || var373 + 1 >= var408.hei || var408.collisions[var50 + (var373 + 1) * var408.wid] & 1 != 0) {
+                                            if (var408.hasColl(var50, var373 + 1)) {
                                                 var59 = var50 >= 0 && var50 < var408.wid && var373 - 1 >= 0 && var373 - 1 < var408.hei && var408.collisions[var50 + (var373 - 1) * var408.wid] & 512 != 0;
                                             } else {
                                                 var59 = true;
@@ -1440,7 +1440,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                             }
                                             if (var489 >= 0 && var489 < var527.wid && var50 >= 0 && var50 < var527.hei) {
                                                 if (var527.collisions[var489 + var50 * var527.wid] & 8 != 0) {
-                                                    if (var489 < 0 || var489 >= var527.wid || var50 + 1 < 0 || var50 + 1 >= var527.hei || var527.collisions[var489 + (var50 + 1) * var527.wid] & 1 != 0) {
+                                                    if (var527.hasColl(var489, var50 + 1)) {
                                                         var582 = var489 >= 0 && var489 < var527.wid && var50 - 1 >= 0 && var50 - 1 < var527.hei && var527.collisions[var489 + (var50 - 1) * var527.wid] & 512 != 0;
                                                     } else {
                                                         var582 = true;
@@ -1469,7 +1469,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                     }
                                     if (var489 >= 0 && var489 < var527.wid && var50 >= 0 && var50 < var527.hei) {
                                         if (var527.collisions[var489 + var50 * var527.wid] & 8 != 0) {
-                                            if (var489 < 0 || var489 >= var527.wid || var50 + 1 < 0 || var50 + 1 >= var527.hei || var527.collisions[var489 + (var50 + 1) * var527.wid] & 1 != 0) {
+                                            if (var527.hasColl(var489, var50 + 1)) {
                                                 var582 = var489 >= 0 && var489 < var527.wid && var50 - 1 >= 0 && var50 - 1 < var527.hei && var527.collisions[var489 + (var50 - 1) * var527.wid] & 512 != 0;
                                             } else {
                                                 var582 = true;
@@ -2125,7 +2125,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             }
                             if (var103 >= 0 && var103 < var17.wid && var117 >= 0 && var117 < var17.hei) {
                                 if (var17.collisions[var103 + var117 * var17.wid] & 8 != 0) {
-                                    if (var103 < 0 || var103 >= var17.wid || var117 + 1 < 0 || var117 + 1 >= var17.hei || var17.collisions[var103 + (var117 + 1) * var17.wid] & 1 != 0) {
+                                    if (var17.hasColl(var103, var117 + 1)) {
                                         var38 = var103 >= 0 && var103 < var17.wid && var117 - 1 >= 0 && var117 - 1 < var17.hei && var17.collisions[var103 + (var117 - 1) * var17.wid] & 512 != 0;
                                     } else {
                                         var38 = true;
@@ -2151,7 +2151,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         }
                         if (var103 >= 0 && var103 < var17.wid && var117 >= 0 && var117 < var17.hei) {
                             if (var17.collisions[var103 + var117 * var17.wid] & 8 != 0) {
-                                if (var103 < 0 || var103 >= var17.wid || var117 + 1 < 0 || var117 + 1 >= var17.hei || var17.collisions[var103 + (var117 + 1) * var17.wid] & 1 != 0) {
+                                if (var17.hasColl(var103, var117 + 1)) {
                                     var38 = var103 >= 0 && var103 < var17.wid && var117 - 1 >= 0 && var117 - 1 < var17.hei && var17.collisions[var103 + (var117 - 1) * var17.wid] & 512 != 0;
                                 } else {
                                     var38 = true;
@@ -2199,7 +2199,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                 }
                                 if (var126 >= 0 && var126 < var36.wid && var137 >= 0 && var137 < var36.hei) {
                                     if (var36.collisions[var126 + var137 * var36.wid] & 8 != 0) {
-                                        if (var126 < 0 || var126 >= var36.wid || var137 + 1 < 0 || var137 + 1 >= var36.hei || var36.collisions[var126 + (var137 + 1) * var36.wid] & 1 != 0) {
+                                        if (var36.hasColl(var126, var137 + 1)) {
                                             var45 = var126 >= 0 && var126 < var36.wid && var137 - 1 >= 0 && var137 - 1 < var36.hei && var36.collisions[var126 + (var137 - 1) * var36.wid] & 512 != 0;
                                         } else {
                                             var45 = true;
@@ -2225,7 +2225,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             }
                             if (var126 >= 0 && var126 < var36.wid && var137 >= 0 && var137 < var36.hei) {
                                 if (var36.collisions[var126 + var137 * var36.wid] & 8 != 0) {
-                                    if (var126 < 0 || var126 >= var36.wid || var137 + 1 < 0 || var137 + 1 >= var36.hei || var36.collisions[var126 + (var137 + 1) * var36.wid] & 1 != 0) {
+                                    if (var36.hasColl(var126, var137 + 1)) {
                                         var45 = var126 >= 0 && var126 < var36.wid && var137 - 1 >= 0 && var137 - 1 < var36.hei && var36.collisions[var126 + (var137 - 1) * var36.wid] & 512 != 0;
                                     } else {
                                         var45 = true;
@@ -2316,7 +2316,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                             }
                                             if (var50 >= 0 && var50 < var408.wid && var373 >= 0 && var373 < var408.hei) {
                                                 if (var408.collisions[var50 + var373 * var408.wid] & 8 != 0) {
-                                                    if (var50 < 0 || var50 >= var408.wid || var373 + 1 < 0 || var373 + 1 >= var408.hei || var408.collisions[var50 + (var373 + 1) * var408.wid] & 1 != 0) {
+                                                    if (var408.hasColl(var50, var373 + 1)) {
                                                         var59 = var50 >= 0 && var50 < var408.wid && var373 - 1 >= 0 && var373 - 1 < var408.hei && var408.collisions[var50 + (var373 - 1) * var408.wid] & 512 != 0;
                                                     } else {
                                                         var59 = true;
@@ -2345,7 +2345,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                     }
                                     if (var50 >= 0 && var50 < var408.wid && var373 >= 0 && var373 < var408.hei) {
                                         if (var408.collisions[var50 + var373 * var408.wid] & 8 != 0) {
-                                            if (var50 < 0 || var50 >= var408.wid || var373 + 1 < 0 || var373 + 1 >= var408.hei || var408.collisions[var50 + (var373 + 1) * var408.wid] & 1 != 0) {
+                                            if (var408.hasColl(var50, var373 + 1)) {
                                                 var59 = var50 >= 0 && var50 < var408.wid && var373 - 1 >= 0 && var373 - 1 < var408.hei && var408.collisions[var50 + (var373 - 1) * var408.wid] & 512 != 0;
                                             } else {
                                                 var59 = true;
@@ -2415,7 +2415,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                             }
                                             if (var489 >= 0 && var489 < var527.wid && var50 >= 0 && var50 < var527.hei) {
                                                 if (var527.collisions[var489 + var50 * var527.wid] & 8 != 0) {
-                                                    if (var489 < 0 || var489 >= var527.wid || var50 + 1 < 0 || var50 + 1 >= var527.hei || var527.collisions[var489 + (var50 + 1) * var527.wid] & 1 != 0) {
+                                                    if (var527.hasColl(var489, var50 + 1)) {
                                                         var582 = var489 >= 0 && var489 < var527.wid && var50 - 1 >= 0 && var50 - 1 < var527.hei && var527.collisions[var489 + (var50 - 1) * var527.wid] & 512 != 0;
                                                     } else {
                                                         var582 = true;
@@ -2444,7 +2444,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                     }
                                     if (var489 >= 0 && var489 < var527.wid && var50 >= 0 && var50 < var527.hei) {
                                         if (var527.collisions[var489 + var50 * var527.wid] & 8 != 0) {
-                                            if (var489 < 0 || var489 >= var527.wid || var50 + 1 < 0 || var50 + 1 >= var527.hei || var527.collisions[var489 + (var50 + 1) * var527.wid] & 1 != 0) {
+                                            if (var527.hasColl(var489, var50 + 1)) {
                                                 var582 = var489 >= 0 && var489 < var527.wid && var50 - 1 >= 0 && var50 - 1 < var527.hei && var527.collisions[var489 + (var50 - 1) * var527.wid] & 512 != 0;
                                             } else {
                                                 var582 = true;
@@ -3909,7 +3909,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             }
                             if (var108 >= 0 && var108 < var17.wid && var122 >= 0 && var122 < var17.hei) {
                                 if (var17.collisions[var108 + var122 * var17.wid] & 8 != 0) {
-                                    if (var108 < 0 || var108 >= var17.wid || var122 + 1 < 0 || var122 + 1 >= var17.hei || var17.collisions[var108 + (var122 + 1) * var17.wid] & 1 != 0) {
+                                    if (var17.hasColl(var108, var122 + 1)) {
                                         var38 = var108 >= 0 && var108 < var17.wid && var122 - 1 >= 0 && var122 - 1 < var17.hei && var17.collisions[var108 + (var122 - 1) * var17.wid] & 512 != 0;
                                     } else {
                                         var38 = true;
@@ -3935,7 +3935,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         }
                         if (var108 >= 0 && var108 < var17.wid && var122 >= 0 && var122 < var17.hei) {
                             if (var17.collisions[var108 + var122 * var17.wid] & 8 != 0) {
-                                if (var108 < 0 || var108 >= var17.wid || var122 + 1 < 0 || var122 + 1 >= var17.hei || var17.collisions[var108 + (var122 + 1) * var17.wid] & 1 != 0) {
+                                if (var17.hasColl(var108, var122 + 1)) {
                                     var38 = var108 >= 0 && var108 < var17.wid && var122 - 1 >= 0 && var122 - 1 < var17.hei && var17.collisions[var108 + (var122 - 1) * var17.wid] & 512 != 0;
                                 } else {
                                     var38 = true;
@@ -3983,7 +3983,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                 }
                                 if (var131 >= 0 && var131 < var36.wid && var142 >= 0 && var142 < var36.hei) {
                                     if (var36.collisions[var131 + var142 * var36.wid] & 8 != 0) {
-                                        if (var131 < 0 || var131 >= var36.wid || var142 + 1 < 0 || var142 + 1 >= var36.hei || var36.collisions[var131 + (var142 + 1) * var36.wid] & 1 != 0) {
+                                        if (var36.hasColl(var131, var142 + 1)) {
                                             var45 = var131 >= 0 && var131 < var36.wid && var142 - 1 >= 0 && var142 - 1 < var36.hei && var36.collisions[var131 + (var142 - 1) * var36.wid] & 512 != 0;
                                         } else {
                                             var45 = true;
@@ -4009,7 +4009,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             }
                             if (var131 >= 0 && var131 < var36.wid && var142 >= 0 && var142 < var36.hei) {
                                 if (var36.collisions[var131 + var142 * var36.wid] & 8 != 0) {
-                                    if (var131 < 0 || var131 >= var36.wid || var142 + 1 < 0 || var142 + 1 >= var36.hei || var36.collisions[var131 + (var142 + 1) * var36.wid] & 1 != 0) {
+                                    if (var36.hasColl(var131, var142 + 1)) {
                                         var45 = var131 >= 0 && var131 < var36.wid && var142 - 1 >= 0 && var142 - 1 < var36.hei && var36.collisions[var131 + (var142 - 1) * var36.wid] & 512 != 0;
                                     } else {
                                         var45 = true;
@@ -4100,7 +4100,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                             }
                                             if (var50 >= 0 && var50 < var413.wid && var378 >= 0 && var378 < var413.hei) {
                                                 if (var413.collisions[var50 + var378 * var413.wid] & 8 != 0) {
-                                                    if (var50 < 0 || var50 >= var413.wid || var378 + 1 < 0 || var378 + 1 >= var413.hei || var413.collisions[var50 + (var378 + 1) * var413.wid] & 1 != 0) {
+                                                    if (var413.hasColl(var50, var378 + 1)) {
                                                         var59 = var50 >= 0 && var50 < var413.wid && var378 - 1 >= 0 && var378 - 1 < var413.hei && var413.collisions[var50 + (var378 - 1) * var413.wid] & 512 != 0;
                                                     } else {
                                                         var59 = true;
@@ -4129,7 +4129,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                     }
                                     if (var50 >= 0 && var50 < var413.wid && var378 >= 0 && var378 < var413.hei) {
                                         if (var413.collisions[var50 + var378 * var413.wid] & 8 != 0) {
-                                            if (var50 < 0 || var50 >= var413.wid || var378 + 1 < 0 || var378 + 1 >= var413.hei || var413.collisions[var50 + (var378 + 1) * var413.wid] & 1 != 0) {
+                                            if (var413.hasColl(var50, var378 + 1)) {
                                                 var59 = var50 >= 0 && var50 < var413.wid && var378 - 1 >= 0 && var378 - 1 < var413.hei && var413.collisions[var50 + (var378 - 1) * var413.wid] & 512 != 0;
                                             } else {
                                                 var59 = true;
@@ -4199,7 +4199,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                             }
                                             if (var494 >= 0 && var494 < var532.wid && var50 >= 0 && var50 < var532.hei) {
                                                 if (var532.collisions[var494 + var50 * var532.wid] & 8 != 0) {
-                                                    if (var494 < 0 || var494 >= var532.wid || var50 + 1 < 0 || var50 + 1 >= var532.hei || var532.collisions[var494 + (var50 + 1) * var532.wid] & 1 != 0) {
+                                                    if (var532.hasColl(var494, var50 + 1)) {
                                                         var587 = var494 >= 0 && var494 < var532.wid && var50 - 1 >= 0 && var50 - 1 < var532.hei && var532.collisions[var494 + (var50 - 1) * var532.wid] & 512 != 0;
                                                     } else {
                                                         var587 = true;
@@ -4228,7 +4228,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                     }
                                     if (var494 >= 0 && var494 < var532.wid && var50 >= 0 && var50 < var532.hei) {
                                         if (var532.collisions[var494 + var50 * var532.wid] & 8 != 0) {
-                                            if (var494 < 0 || var494 >= var532.wid || var50 + 1 < 0 || var50 + 1 >= var532.hei || var532.collisions[var494 + (var50 + 1) * var532.wid] & 1 != 0) {
+                                            if (var532.hasColl(var494, var50 + 1)) {
                                                 var587 = var494 >= 0 && var494 < var532.wid && var50 - 1 >= 0 && var50 - 1 < var532.hei && var532.collisions[var494 + (var50 - 1) * var532.wid] & 512 != 0;
                                             } else {
                                                 var587 = true;
@@ -12012,7 +12012,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             }
                             if (var112 >= 0 && var112 < var17.wid && var126 >= 0 && var126 < var17.hei) {
                                 if (var17.collisions[var112 + var126 * var17.wid] & 8 != 0) {
-                                    if (var112 < 0 || var112 >= var17.wid || var126 + 1 < 0 || var126 + 1 >= var17.hei || var17.collisions[var112 + (var126 + 1) * var17.wid] & 1 != 0) {
+                                    if (var17.hasColl(var112, var126 + 1)) {
                                         var38 = var112 >= 0 && var112 < var17.wid && var126 - 1 >= 0 && var126 - 1 < var17.hei && var17.collisions[var112 + (var126 - 1) * var17.wid] & 512 != 0;
                                     } else {
                                         var38 = true;
@@ -12038,7 +12038,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         }
                         if (var112 >= 0 && var112 < var17.wid && var126 >= 0 && var126 < var17.hei) {
                             if (var17.collisions[var112 + var126 * var17.wid] & 8 != 0) {
-                                if (var112 < 0 || var112 >= var17.wid || var126 + 1 < 0 || var126 + 1 >= var17.hei || var17.collisions[var112 + (var126 + 1) * var17.wid] & 1 != 0) {
+                                if (var17.hasColl(var112, var126 + 1)) {
                                     var38 = var112 >= 0 && var112 < var17.wid && var126 - 1 >= 0 && var126 - 1 < var17.hei && var17.collisions[var112 + (var126 - 1) * var17.wid] & 512 != 0;
                                 } else {
                                     var38 = true;
@@ -12085,7 +12085,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                 }
                                 if (var135 >= 0 && var135 < var36.wid && var146 >= 0 && var146 < var36.hei) {
                                     if (var36.collisions[var135 + var146 * var36.wid] & 8 != 0) {
-                                        if (var135 < 0 || var135 >= var36.wid || var146 + 1 < 0 || var146 + 1 >= var36.hei || var36.collisions[var135 + (var146 + 1) * var36.wid] & 1 != 0) {
+                                        if (var36.hasColl(var135, var146 + 1)) {
                                             var45 = var135 >= 0 && var135 < var36.wid && var146 - 1 >= 0 && var146 - 1 < var36.hei && var36.collisions[var135 + (var146 - 1) * var36.wid] & 512 != 0;
                                         } else {
                                             var45 = true;
@@ -12111,7 +12111,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             }
                             if (var135 >= 0 && var135 < var36.wid && var146 >= 0 && var146 < var36.hei) {
                                 if (var36.collisions[var135 + var146 * var36.wid] & 8 != 0) {
-                                    if (var135 < 0 || var135 >= var36.wid || var146 + 1 < 0 || var146 + 1 >= var36.hei || var36.collisions[var135 + (var146 + 1) * var36.wid] & 1 != 0) {
+                                    if (var36.hasColl(var135, var146 + 1)) {
                                         var45 = var135 >= 0 && var135 < var36.wid && var146 - 1 >= 0 && var146 - 1 < var36.hei && var36.collisions[var135 + (var146 - 1) * var36.wid] & 512 != 0;
                                     } else {
                                         var45 = true;
@@ -12218,7 +12218,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                             }
                                             if (var50 >= 0 && var50 < var417.wid && var382 >= 0 && var382 < var417.hei) {
                                                 if (var417.collisions[var50 + var382 * var417.wid] & 8 != 0) {
-                                                    if (var50 < 0 || var50 >= var417.wid || var382 + 1 < 0 || var382 + 1 >= var417.hei || var417.collisions[var50 + (var382 + 1) * var417.wid] & 1 != 0) {
+                                                    if (var417.hasColl(var50, var382 + 1)) {
                                                         var59 = var50 >= 0 && var50 < var417.wid && var382 - 1 >= 0 && var382 - 1 < var417.hei && var417.collisions[var50 + (var382 - 1) * var417.wid] & 512 != 0;
                                                     } else {
                                                         var59 = true;
@@ -12247,7 +12247,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                     }
                                     if (var50 >= 0 && var50 < var417.wid && var382 >= 0 && var382 < var417.hei) {
                                         if (var417.collisions[var50 + var382 * var417.wid] & 8 != 0) {
-                                            if (var50 < 0 || var50 >= var417.wid || var382 + 1 < 0 || var382 + 1 >= var417.hei || var417.collisions[var50 + (var382 + 1) * var417.wid] & 1 != 0) {
+                                            if (var417.hasColl(var50, var382 + 1)) {
                                                 var59 = var50 >= 0 && var50 < var417.wid && var382 - 1 >= 0 && var382 - 1 < var417.hei && var417.collisions[var50 + (var382 - 1) * var417.wid] & 512 != 0;
                                             } else {
                                                 var59 = true;
@@ -12321,7 +12321,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                             }
                                             if (var498 >= 0 && var498 < var536.wid && var50 >= 0 && var50 < var536.hei) {
                                                 if (var536.collisions[var498 + var50 * var536.wid] & 8 != 0) {
-                                                    if (var498 < 0 || var498 >= var536.wid || var50 + 1 < 0 || var50 + 1 >= var536.hei || var536.collisions[var498 + (var50 + 1) * var536.wid] & 1 != 0) {
+                                                    if (var536.hasColl(var498, var50 + 1)) {
                                                         var591 = var498 >= 0 && var498 < var536.wid && var50 - 1 >= 0 && var50 - 1 < var536.hei && var536.collisions[var498 + (var50 - 1) * var536.wid] & 512 != 0;
                                                     } else {
                                                         var591 = true;
@@ -12350,7 +12350,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                     }
                                     if (var498 >= 0 && var498 < var536.wid && var50 >= 0 && var50 < var536.hei) {
                                         if (var536.collisions[var498 + var50 * var536.wid] & 8 != 0) {
-                                            if (var498 < 0 || var498 >= var536.wid || var50 + 1 < 0 || var50 + 1 >= var536.hei || var536.collisions[var498 + (var50 + 1) * var536.wid] & 1 != 0) {
+                                            if (var536.hasColl(var498, var50 + 1)) {
                                                 var591 = var498 >= 0 && var498 < var536.wid && var50 - 1 >= 0 && var50 - 1 < var536.hei && var536.collisions[var498 + (var50 - 1) * var536.wid] & 512 != 0;
                                             } else {
                                                 var591 = true;

@@ -504,7 +504,7 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
             var var50: Bool;
             if (heroCx2 >= 0 && heroCx2 < map3.wid && var131 >= 0 && var131 < map3.hei) {
                 if (map3.collisions[heroCx2 + var131 * map3.wid] & 8 != 0) {
-                    if (heroCx2 < 0 || heroCx2 >= map3.wid || var131 + 1 < 0 || var131 + 1 >= map3.hei || map3.collisions[heroCx2 + (var131 + 1) * map3.wid] & 1 != 0) {
+                    if (map3.hasColl(heroCx2, var131 + 1)) {
                         var50 = heroCx2 >= 0 && heroCx2 < map3.wid && var131 - 1 >= 0 && var131 - 1 < map3.hei && map3.collisions[heroCx2 + (var131 - 1) * map3.wid] & 512 != 0;
                     } else {
                         var50 = true;
@@ -1342,7 +1342,7 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                                                 var626 = var545 + var558 * var624;
                                                 var628 = var623[var626];
                                                 if (var628 & 8 != 0) {
-                                                    if (var545 < 0 || var545 >= var54.wid || var558 + 1 < 0 || var558 + 1 >= var54.hei || var54.collisions[var545 + (var558 + 1) * var54.wid] & 1 != 0) {
+                                                    if (var54.hasColl(var545, var558 + 1)) {
                                                         var96 = var545 >= 0 && var545 < var54.wid && var558 - 1 >= 0 && var558 - 1 < var54.hei && var54.collisions[var545 + (var558 - 1) * var54.wid] & 512 != 0;
                                                     } else {
                                                         var96 = true;
@@ -1375,7 +1375,7 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                                         var626 = var545 + var558 * var624;
                                         var628 = var623[var626];
                                         if (var628 & 8 != 0) {
-                                            if (var545 < 0 || var545 >= var54.wid || var558 + 1 < 0 || var558 + 1 >= var54.hei || var54.collisions[var545 + (var558 + 1) * var54.wid] & 1 != 0) {
+                                            if (var54.hasColl(var545, var558 + 1)) {
                                                 var96 = var545 >= 0 && var545 < var54.wid && var558 - 1 >= 0 && var558 - 1 < var54.hei && var54.collisions[var545 + (var558 - 1) * var54.wid] & 512 != 0;
                                             } else {
                                                 var96 = true;
@@ -1437,7 +1437,7 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                                                     var733 = var567 + var580 * var731;
                                                     var735 = var730[var733];
                                                     if (var735 & 8 != 0) {
-                                                        if (var567 < 0 || var567 >= var94.wid || var580 + 1 < 0 || var580 + 1 >= var94.hei || var94.collisions[var567 + (var580 + 1) * var94.wid] & 1 != 0) {
+                                                        if (var94.hasColl(var567, var580 + 1)) {
                                                             var100 = var567 >= 0 && var567 < var94.wid && var580 - 1 >= 0 && var580 - 1 < var94.hei && var94.collisions[var567 + (var580 - 1) * var94.wid] & 512 != 0;
                                                         } else {
                                                             var100 = true;
@@ -1470,7 +1470,7 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                                             var733 = var567 + var580 * var731;
                                             var735 = var730[var733];
                                             if (var735 & 8 != 0) {
-                                                if (var567 < 0 || var567 >= var94.wid || var580 + 1 < 0 || var580 + 1 >= var94.hei || var94.collisions[var567 + (var580 + 1) * var94.wid] & 1 != 0) {
+                                                if (var94.hasColl(var567, var580 + 1)) {
                                                     var100 = var567 >= 0 && var567 < var94.wid && var580 - 1 >= 0 && var580 - 1 < var94.hei && var94.collisions[var567 + (var580 - 1) * var94.wid] & 512 != 0;
                                                 } else {
                                                     var100 = true;
@@ -1567,7 +1567,7 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                                                             var864 = var105 + var820 * var862;
                                                             var866 = var861[var864];
                                                             if (var866 & 8 != 0) {
-                                                                if (var105 < 0 || var105 >= var855.wid || var820 + 1 < 0 || var820 + 1 >= var855.hei || var855.collisions[var105 + (var820 + 1) * var855.wid] & 1 != 0) {
+                                                                if (var855.hasColl(var105, var820 + 1)) {
                                                                     var114 = var105 >= 0 && var105 < var855.wid && var820 - 1 >= 0 && var820 - 1 < var855.hei && var855.collisions[var105 + (var820 - 1) * var855.wid] & 512 != 0;
                                                                 } else {
                                                                     var114 = true;
@@ -1600,7 +1600,7 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                                                     var864 = var105 + var820 * var862;
                                                     var866 = var861[var864];
                                                     if (var866 & 8 != 0) {
-                                                        if (var105 < 0 || var105 >= var855.wid || var820 + 1 < 0 || var820 + 1 >= var855.hei || var855.collisions[var105 + (var820 + 1) * var855.wid] & 1 != 0) {
+                                                        if (var855.hasColl(var105, var820 + 1)) {
                                                             var114 = var105 >= 0 && var105 < var855.wid && var820 - 1 >= 0 && var820 - 1 < var855.hei && var855.collisions[var105 + (var820 - 1) * var855.wid] & 512 != 0;
                                                         } else {
                                                             var114 = true;
@@ -1675,7 +1675,7 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                                                             var983 = var936 + var105 * var981;
                                                             var985 = var980[var983];
                                                             if (var985 & 8 != 0) {
-                                                                if (var936 < 0 || var936 >= var974.wid || var105 + 1 < 0 || var105 + 1 >= var974.hei || var974.collisions[var936 + (var105 + 1) * var974.wid] & 1 != 0) {
+                                                                if (var974.hasColl(var936, var105 + 1)) {
                                                                     var1029 = var936 >= 0 && var936 < var974.wid && var105 - 1 >= 0 && var105 - 1 < var974.hei && var974.collisions[var936 + (var105 - 1) * var974.wid] & 512 != 0;
                                                                 } else {
                                                                     var1029 = true;
@@ -1708,7 +1708,7 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                                                     var983 = var936 + var105 * var981;
                                                     var985 = var980[var983];
                                                     if (var985 & 8 != 0) {
-                                                        if (var936 < 0 || var936 >= var974.wid || var105 + 1 < 0 || var105 + 1 >= var974.hei || var974.collisions[var936 + (var105 + 1) * var974.wid] & 1 != 0) {
+                                                        if (var974.hasColl(var936, var105 + 1)) {
                                                             var1029 = var936 >= 0 && var936 < var974.wid && var105 - 1 >= 0 && var105 - 1 < var974.hei && var974.collisions[var936 + (var105 - 1) * var974.wid] & 512 != 0;
                                                         } else {
                                                             var1029 = true;
@@ -1984,7 +1984,7 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                                             var1299 = var1213 + var1226 * var1297;
                                             var1301 = var1296[var1299];
                                             if (var1301 & 8 != 0) {
-                                                if (var1213 < 0 || var1213 >= var1290.wid || var1226 + 1 < 0 || var1226 + 1 >= var1290.hei || var1290.collisions[var1213 + (var1226 + 1) * var1290.wid] & 1 != 0) {
+                                                if (var1290.hasColl(var1213, var1226 + 1)) {
                                                     var1345 = var1213 >= 0 && var1213 < var1290.wid && var1226 - 1 >= 0 && var1226 - 1 < var1290.hei && var1290.collisions[var1213 + (var1226 - 1) * var1290.wid] & 512 != 0;
                                                 } else {
                                                     var1345 = true;
@@ -2017,7 +2017,7 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                                     var1299 = var1213 + var1226 * var1297;
                                     var1301 = var1296[var1299];
                                     if (var1301 & 8 != 0) {
-                                        if (var1213 < 0 || var1213 >= var1290.wid || var1226 + 1 < 0 || var1226 + 1 >= var1290.hei || var1290.collisions[var1213 + (var1226 + 1) * var1290.wid] & 1 != 0) {
+                                        if (var1290.hasColl(var1213, var1226 + 1)) {
                                             var1345 = var1213 >= 0 && var1213 < var1290.wid && var1226 - 1 >= 0 && var1226 - 1 < var1290.hei && var1290.collisions[var1213 + (var1226 - 1) * var1290.wid] & 512 != 0;
                                         } else {
                                             var1345 = true;
@@ -2079,7 +2079,7 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                                                 var1413 = var1235 + var1248 * var1411;
                                                 var1415 = var1410[var1413];
                                                 if (var1415 & 8 != 0) {
-                                                    if (var1235 < 0 || var1235 >= var1404.wid || var1248 + 1 < 0 || var1248 + 1 >= var1404.hei || var1404.collisions[var1235 + (var1248 + 1) * var1404.wid] & 1 != 0) {
+                                                    if (var1404.hasColl(var1235, var1248 + 1)) {
                                                         var1459 = var1235 >= 0 && var1235 < var1404.wid && var1248 - 1 >= 0 && var1248 - 1 < var1404.hei && var1404.collisions[var1235 + (var1248 - 1) * var1404.wid] & 512 != 0;
                                                     } else {
                                                         var1459 = true;
@@ -2112,7 +2112,7 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                                         var1413 = var1235 + var1248 * var1411;
                                         var1415 = var1410[var1413];
                                         if (var1415 & 8 != 0) {
-                                            if (var1235 < 0 || var1235 >= var1404.wid || var1248 + 1 < 0 || var1248 + 1 >= var1404.hei || var1404.collisions[var1235 + (var1248 + 1) * var1404.wid] & 1 != 0) {
+                                            if (var1404.hasColl(var1235, var1248 + 1)) {
                                                 var1459 = var1235 >= 0 && var1235 < var1404.wid && var1248 - 1 >= 0 && var1248 - 1 < var1404.hei && var1404.collisions[var1235 + (var1248 - 1) * var1404.wid] & 512 != 0;
                                             } else {
                                                 var1459 = true;
@@ -2209,7 +2209,7 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                                                         var1557 = var1504 + var1510 * var1555;
                                                         var1559 = var1554[var1557];
                                                         if (var1559 & 8 != 0) {
-                                                            if (var1504 < 0 || var1504 >= var1548.wid || var1510 + 1 < 0 || var1510 + 1 >= var1548.hei || var1548.collisions[var1504 + (var1510 + 1) * var1548.wid] & 1 != 0) {
+                                                            if (var1548.hasColl(var1504, var1510 + 1)) {
                                                                 var1603 = var1504 >= 0 && var1504 < var1548.wid && var1510 - 1 >= 0 && var1510 - 1 < var1548.hei && var1548.collisions[var1504 + (var1510 - 1) * var1548.wid] & 512 != 0;
                                                             } else {
                                                                 var1603 = true;
@@ -2242,7 +2242,7 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                                                 var1557 = var1504 + var1510 * var1555;
                                                 var1559 = var1554[var1557];
                                                 if (var1559 & 8 != 0) {
-                                                    if (var1504 < 0 || var1504 >= var1548.wid || var1510 + 1 < 0 || var1510 + 1 >= var1548.hei || var1548.collisions[var1504 + (var1510 + 1) * var1548.wid] & 1 != 0) {
+                                                    if (var1548.hasColl(var1504, var1510 + 1)) {
                                                         var1603 = var1504 >= 0 && var1504 < var1548.wid && var1510 - 1 >= 0 && var1510 - 1 < var1548.hei && var1548.collisions[var1504 + (var1510 - 1) * var1548.wid] & 512 != 0;
                                                     } else {
                                                         var1603 = true;
@@ -2317,7 +2317,7 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                                                         var1679 = var1632 + var1504 * var1677;
                                                         var1681 = var1676[var1679];
                                                         if (var1681 & 8 != 0) {
-                                                            if (var1632 < 0 || var1632 >= var1670.wid || var1504 + 1 < 0 || var1504 + 1 >= var1670.hei || var1670.collisions[var1632 + (var1504 + 1) * var1670.wid] & 1 != 0) {
+                                                            if (var1670.hasColl(var1632, var1504 + 1)) {
                                                                 var1725 = var1632 >= 0 && var1632 < var1670.wid && var1504 - 1 >= 0 && var1504 - 1 < var1670.hei && var1670.collisions[var1632 + (var1504 - 1) * var1670.wid] & 512 != 0;
                                                             } else {
                                                                 var1725 = true;
@@ -2350,7 +2350,7 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                                                 var1679 = var1632 + var1504 * var1677;
                                                 var1681 = var1676[var1679];
                                                 if (var1681 & 8 != 0) {
-                                                    if (var1632 < 0 || var1632 >= var1670.wid || var1504 + 1 < 0 || var1504 + 1 >= var1670.hei || var1670.collisions[var1632 + (var1504 + 1) * var1670.wid] & 1 != 0) {
+                                                    if (var1670.hasColl(var1632, var1504 + 1)) {
                                                         var1725 = var1632 >= 0 && var1632 < var1670.wid && var1504 - 1 >= 0 && var1504 - 1 < var1670.hei && var1670.collisions[var1632 + (var1504 - 1) * var1670.wid] & 512 != 0;
                                                     } else {
                                                         var1725 = true;

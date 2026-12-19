@@ -164,7 +164,7 @@ class Pokecharge extends Power {
                                             var262 = var187 + var198 * var260;
                                             var264 = var259[var262];
                                             if (var264 & 8 != 0) {
-                                                if (var187 < 0 || var187 >= var30.wid || var198 + 1 < 0 || var198 + 1 >= var30.hei || var30.collisions[var187 + (var198 + 1) * var30.wid] & 1 != 0) {
+                                                if (var30.hasColl(var187, var198 + 1)) {
                                                     var51 = var187 >= 0 && var187 < var30.wid && var198 - 1 >= 0 && var198 - 1 < var30.hei && var30.collisions[var187 + (var198 - 1) * var30.wid] & 512 != 0;
                                                 } else {
                                                     var51 = true;
@@ -197,7 +197,7 @@ class Pokecharge extends Power {
                                     var262 = var187 + var198 * var260;
                                     var264 = var259[var262];
                                     if (var264 & 8 != 0) {
-                                        if (var187 < 0 || var187 >= var30.wid || var198 + 1 < 0 || var198 + 1 >= var30.hei || var30.collisions[var187 + (var198 + 1) * var30.wid] & 1 != 0) {
+                                        if (var30.hasColl(var187, var198 + 1)) {
                                             var51 = var187 >= 0 && var187 < var30.wid && var198 - 1 >= 0 && var198 - 1 < var30.hei && var30.collisions[var187 + (var198 - 1) * var30.wid] & 512 != 0;
                                         } else {
                                             var51 = true;
@@ -267,7 +267,7 @@ class Pokecharge extends Power {
                                                 var370 = var207 + var218 * var368;
                                                 var372 = var367[var370];
                                                 if (var372 & 8 != 0) {
-                                                    if (var207 < 0 || var207 >= var49.wid || var218 + 1 < 0 || var218 + 1 >= var49.hei || var49.collisions[var207 + (var218 + 1) * var49.wid] & 1 != 0) {
+                                                    if (var49.hasColl(var207, var218 + 1)) {
                                                         var55 = var207 >= 0 && var207 < var49.wid && var218 - 1 >= 0 && var218 - 1 < var49.hei && var49.collisions[var207 + (var218 - 1) * var49.wid] & 512 != 0;
                                                     } else {
                                                         var55 = true;
@@ -300,7 +300,7 @@ class Pokecharge extends Power {
                                         var370 = var207 + var218 * var368;
                                         var372 = var367[var370];
                                         if (var372 & 8 != 0) {
-                                            if (var207 < 0 || var207 >= var49.wid || var218 + 1 < 0 || var218 + 1 >= var49.hei || var49.collisions[var207 + (var218 + 1) * var49.wid] & 1 != 0) {
+                                            if (var49.hasColl(var207, var218 + 1)) {
                                                 var55 = var207 >= 0 && var207 < var49.wid && var218 - 1 >= 0 && var218 - 1 < var49.hei && var49.collisions[var207 + (var218 - 1) * var49.wid] & 512 != 0;
                                             } else {
                                                 var55 = true;
@@ -419,7 +419,7 @@ class Pokecharge extends Power {
                                                         var501 = var60 + var457 * var499;
                                                         var503 = var498[var501];
                                                         if (var503 & 8 != 0) {
-                                                            if (var60 < 0 || var60 >= var492.wid || var457 + 1 < 0 || var457 + 1 >= var492.hei || var492.collisions[var60 + (var457 + 1) * var492.wid] & 1 != 0) {
+                                                            if (var492.hasColl(var60, var457 + 1)) {
                                                                 var69 = var60 >= 0 && var60 < var492.wid && var457 - 1 >= 0 && var457 - 1 < var492.hei && var492.collisions[var60 + (var457 - 1) * var492.wid] & 512 != 0;
                                                             } else {
                                                                 var69 = true;
@@ -452,7 +452,7 @@ class Pokecharge extends Power {
                                                 var501 = var60 + var457 * var499;
                                                 var503 = var498[var501];
                                                 if (var503 & 8 != 0) {
-                                                    if (var60 < 0 || var60 >= var492.wid || var457 + 1 < 0 || var457 + 1 >= var492.hei || var492.collisions[var60 + (var457 + 1) * var492.wid] & 1 != 0) {
+                                                    if (var492.hasColl(var60, var457 + 1)) {
                                                         var69 = var60 >= 0 && var60 < var492.wid && var457 - 1 >= 0 && var457 - 1 < var492.hei && var492.collisions[var60 + (var457 - 1) * var492.wid] & 512 != 0;
                                                     } else {
                                                         var69 = true;
@@ -536,7 +536,7 @@ class Pokecharge extends Power {
                                                         var620 = var573 + var60 * var618;
                                                         var622 = var617[var620];
                                                         if (var622 & 8 != 0) {
-                                                            if (var573 < 0 || var573 >= var611.wid || var60 + 1 < 0 || var60 + 1 >= var611.hei || var611.collisions[var573 + (var60 + 1) * var611.wid] & 1 != 0) {
+                                                            if (var611.hasColl(var573, var60 + 1)) {
                                                                 var666 = var573 >= 0 && var573 < var611.wid && var60 - 1 >= 0 && var60 - 1 < var611.hei && var611.collisions[var573 + (var60 - 1) * var611.wid] & 512 != 0;
                                                             } else {
                                                                 var666 = true;
@@ -569,7 +569,7 @@ class Pokecharge extends Power {
                                                 var620 = var573 + var60 * var618;
                                                 var622 = var617[var620];
                                                 if (var622 & 8 != 0) {
-                                                    if (var573 < 0 || var573 >= var611.wid || var60 + 1 < 0 || var60 + 1 >= var611.hei || var611.collisions[var573 + (var60 + 1) * var611.wid] & 1 != 0) {
+                                                    if (var611.hasColl(var573, var60 + 1)) {
                                                         var666 = var573 >= 0 && var573 < var611.wid && var60 - 1 >= 0 && var60 - 1 < var611.hei && var611.collisions[var573 + (var60 - 1) * var611.wid] & 512 != 0;
                                                     } else {
                                                         var666 = true;

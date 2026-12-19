@@ -617,7 +617,7 @@ class TwitchChest extends en.Interactive {
                                         }
                                         if (var145 >= 0 && var145 < var31.wid && var158 >= 0 && var158 < var31.hei) {
                                             if (var31.collisions[var145 + var158 * var31.wid] & 8 != 0) {
-                                                if (var145 < 0 || var145 >= var31.wid || var158 + 1 < 0 || var158 + 1 >= var31.hei || var31.collisions[var145 + (var158 + 1) * var31.wid] & 1 != 0) {
+                                                if (var31.hasColl(var145, var158 + 1)) {
                                                     var46 = var145 >= 0 && var145 < var31.wid && var158 - 1 >= 0 && var158 - 1 < var31.hei && var31.collisions[var145 + (var158 - 1) * var31.wid] & 512 != 0;
                                                 } else {
                                                     var46 = true;
@@ -646,7 +646,7 @@ class TwitchChest extends en.Interactive {
                                 }
                                 if (var145 >= 0 && var145 < var31.wid && var158 >= 0 && var158 < var31.hei) {
                                     if (var31.collisions[var145 + var158 * var31.wid] & 8 != 0) {
-                                        if (var145 < 0 || var145 >= var31.wid || var158 + 1 < 0 || var158 + 1 >= var31.hei || var31.collisions[var145 + (var158 + 1) * var31.wid] & 1 != 0) {
+                                        if (var31.hasColl(var145, var158 + 1)) {
                                             var46 = var145 >= 0 && var145 < var31.wid && var158 - 1 >= 0 && var158 - 1 < var31.hei && var31.collisions[var145 + (var158 - 1) * var31.wid] & 512 != 0;
                                         } else {
                                             var46 = true;
@@ -706,7 +706,7 @@ class TwitchChest extends en.Interactive {
                                             }
                                             if (var167 >= 0 && var167 < var44.wid && var180 >= 0 && var180 < var44.hei) {
                                                 if (var44.collisions[var167 + var180 * var44.wid] & 8 != 0) {
-                                                    if (var167 < 0 || var167 >= var44.wid || var180 + 1 < 0 || var180 + 1 >= var44.hei || var44.collisions[var167 + (var180 + 1) * var44.wid] & 1 != 0) {
+                                                    if (var44.hasColl(var167, var180 + 1)) {
                                                         var53 = var167 >= 0 && var167 < var44.wid && var180 - 1 >= 0 && var180 - 1 < var44.hei && var44.collisions[var167 + (var180 - 1) * var44.wid] & 512 != 0;
                                                     } else {
                                                         var53 = true;
@@ -735,7 +735,7 @@ class TwitchChest extends en.Interactive {
                                     }
                                     if (var167 >= 0 && var167 < var44.wid && var180 >= 0 && var180 < var44.hei) {
                                         if (var44.collisions[var167 + var180 * var44.wid] & 8 != 0) {
-                                            if (var167 < 0 || var167 >= var44.wid || var180 + 1 < 0 || var180 + 1 >= var44.hei || var44.collisions[var167 + (var180 + 1) * var44.wid] & 1 != 0) {
+                                            if (var44.hasColl(var167, var180 + 1)) {
                                                 var53 = var167 >= 0 && var167 < var44.wid && var180 - 1 >= 0 && var180 - 1 < var44.hei && var44.collisions[var167 + (var180 - 1) * var44.wid] & 512 != 0;
                                             } else {
                                                 var53 = true;
@@ -844,7 +844,7 @@ class TwitchChest extends en.Interactive {
                                                     }
                                                     if (var58 >= 0 && var58 < var451.wid && var416 >= 0 && var416 < var451.hei) {
                                                         if (var451.collisions[var58 + var416 * var451.wid] & 8 != 0) {
-                                                            if (var58 < 0 || var58 >= var451.wid || var416 + 1 < 0 || var416 + 1 >= var451.hei || var451.collisions[var58 + (var416 + 1) * var451.wid] & 1 != 0) {
+                                                            if (var451.hasColl(var58, var416 + 1)) {
                                                                 var67 = var58 >= 0 && var58 < var451.wid && var416 - 1 >= 0 && var416 - 1 < var451.hei && var451.collisions[var58 + (var416 - 1) * var451.wid] & 512 != 0;
                                                             } else {
                                                                 var67 = true;
@@ -873,7 +873,7 @@ class TwitchChest extends en.Interactive {
                                             }
                                             if (var58 >= 0 && var58 < var451.wid && var416 >= 0 && var416 < var451.hei) {
                                                 if (var451.collisions[var58 + var416 * var451.wid] & 8 != 0) {
-                                                    if (var58 < 0 || var58 >= var451.wid || var416 + 1 < 0 || var416 + 1 >= var451.hei || var451.collisions[var58 + (var416 + 1) * var451.wid] & 1 != 0) {
+                                                    if (var451.hasColl(var58, var416 + 1)) {
                                                         var67 = var58 >= 0 && var58 < var451.wid && var416 - 1 >= 0 && var416 - 1 < var451.hei && var451.collisions[var58 + (var416 - 1) * var451.wid] & 512 != 0;
                                                     } else {
                                                         var67 = true;
@@ -947,7 +947,7 @@ class TwitchChest extends en.Interactive {
                                                     }
                                                     if (var532 >= 0 && var532 < var570.wid && var58 >= 0 && var58 < var570.hei) {
                                                         if (var570.collisions[var532 + var58 * var570.wid] & 8 != 0) {
-                                                            if (var532 < 0 || var532 >= var570.wid || var58 + 1 < 0 || var58 + 1 >= var570.hei || var570.collisions[var532 + (var58 + 1) * var570.wid] & 1 != 0) {
+                                                            if (var570.hasColl(var532, var58 + 1)) {
                                                                 var625 = var532 >= 0 && var532 < var570.wid && var58 - 1 >= 0 && var58 - 1 < var570.hei && var570.collisions[var532 + (var58 - 1) * var570.wid] & 512 != 0;
                                                             } else {
                                                                 var625 = true;
@@ -976,7 +976,7 @@ class TwitchChest extends en.Interactive {
                                             }
                                             if (var532 >= 0 && var532 < var570.wid && var58 >= 0 && var58 < var570.hei) {
                                                 if (var570.collisions[var532 + var58 * var570.wid] & 8 != 0) {
-                                                    if (var532 < 0 || var532 >= var570.wid || var58 + 1 < 0 || var58 + 1 >= var570.hei || var570.collisions[var532 + (var58 + 1) * var570.wid] & 1 != 0) {
+                                                    if (var570.hasColl(var532, var58 + 1)) {
                                                         var625 = var532 >= 0 && var532 < var570.wid && var58 - 1 >= 0 && var58 - 1 < var570.hei && var570.collisions[var532 + (var58 - 1) * var570.wid] & 512 != 0;
                                                     } else {
                                                         var625 = true;

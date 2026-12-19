@@ -23,7 +23,7 @@ class ForceField extends en.Interactive {
             cx2 = this.cx;
             var var23: Int;
             var23 = this.cy - this.cHei;
-            if (cx2 < 0 || cx2 >= var11.wid || var23 < 0 || var23 >= var11.hei || var11.collisions[cx2 + var23 * var11.wid] & 225 == 1 || this.cy - this.cHei <= 0) {
+            if (var11.hasCollEq(cx2, var23, 225, 1) || this.cy - this.cHei <= 0) {
                 break;
             }
             this.cHei++;

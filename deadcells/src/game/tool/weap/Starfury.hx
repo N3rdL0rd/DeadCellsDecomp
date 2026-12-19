@@ -412,7 +412,7 @@ class Starfury extends tool.Cooldown.Weapon {
                                     }
                                     if (var160 >= 0 && var160 < var39.wid && var173 >= 0 && var173 < var39.hei) {
                                         if (var39.collisions[var160 + var173 * var39.wid] & 8 != 0) {
-                                            if (var160 < 0 || var160 >= var39.wid || var173 + 1 < 0 || var173 + 1 >= var39.hei || var39.collisions[var160 + (var173 + 1) * var39.wid] & 1 != 0) {
+                                            if (var39.hasColl(var160, var173 + 1)) {
                                                 var55 = var160 >= 0 && var160 < var39.wid && var173 - 1 >= 0 && var173 - 1 < var39.hei && var39.collisions[var160 + (var173 - 1) * var39.wid] & 512 != 0;
                                             } else {
                                                 var55 = true;
@@ -437,7 +437,7 @@ class Starfury extends tool.Cooldown.Weapon {
                             }
                             if (var160 >= 0 && var160 < var39.wid && var173 >= 0 && var173 < var39.hei) {
                                 if (var39.collisions[var160 + var173 * var39.wid] & 8 != 0) {
-                                    if (var160 < 0 || var160 >= var39.wid || var173 + 1 < 0 || var173 + 1 >= var39.hei || var39.collisions[var160 + (var173 + 1) * var39.wid] & 1 != 0) {
+                                    if (var39.hasColl(var160, var173 + 1)) {
                                         var55 = var160 >= 0 && var160 < var39.wid && var173 - 1 >= 0 && var173 - 1 < var39.hei && var39.collisions[var160 + (var173 - 1) * var39.wid] & 512 != 0;
                                     } else {
                                         var55 = true;
@@ -495,7 +495,7 @@ class Starfury extends tool.Cooldown.Weapon {
                                         }
                                         if (var182 >= 0 && var182 < var53.wid && var195 >= 0 && var195 < var53.hei) {
                                             if (var53.collisions[var182 + var195 * var53.wid] & 8 != 0) {
-                                                if (var182 < 0 || var182 >= var53.wid || var195 + 1 < 0 || var195 + 1 >= var53.hei || var53.collisions[var182 + (var195 + 1) * var53.wid] & 1 != 0) {
+                                                if (var53.hasColl(var182, var195 + 1)) {
                                                     var59 = var182 >= 0 && var182 < var53.wid && var195 - 1 >= 0 && var195 - 1 < var53.hei && var53.collisions[var182 + (var195 - 1) * var53.wid] & 512 != 0;
                                                 } else {
                                                     var59 = true;
@@ -520,7 +520,7 @@ class Starfury extends tool.Cooldown.Weapon {
                                 }
                                 if (var182 >= 0 && var182 < var53.wid && var195 >= 0 && var195 < var53.hei) {
                                     if (var53.collisions[var182 + var195 * var53.wid] & 8 != 0) {
-                                        if (var182 < 0 || var182 >= var53.wid || var195 + 1 < 0 || var195 + 1 >= var53.hei || var53.collisions[var182 + (var195 + 1) * var53.wid] & 1 != 0) {
+                                        if (var53.hasColl(var182, var195 + 1)) {
                                             var59 = var182 >= 0 && var182 < var53.wid && var195 - 1 >= 0 && var195 - 1 < var53.hei && var53.collisions[var182 + (var195 - 1) * var53.wid] & 512 != 0;
                                         } else {
                                             var59 = true;
@@ -627,7 +627,7 @@ class Starfury extends tool.Cooldown.Weapon {
                                                 }
                                                 if (var64 >= 0 && var64 < var468.wid && var433 >= 0 && var433 < var468.hei) {
                                                     if (var468.collisions[var64 + var433 * var468.wid] & 8 != 0) {
-                                                        if (var64 < 0 || var64 >= var468.wid || var433 + 1 < 0 || var433 + 1 >= var468.hei || var468.collisions[var64 + (var433 + 1) * var468.wid] & 1 != 0) {
+                                                        if (var468.hasColl(var64, var433 + 1)) {
                                                             var73 = var64 >= 0 && var64 < var468.wid && var433 - 1 >= 0 && var433 - 1 < var468.hei && var468.collisions[var64 + (var433 - 1) * var468.wid] & 512 != 0;
                                                         } else {
                                                             var73 = true;
@@ -652,7 +652,7 @@ class Starfury extends tool.Cooldown.Weapon {
                                         }
                                         if (var64 >= 0 && var64 < var468.wid && var433 >= 0 && var433 < var468.hei) {
                                             if (var468.collisions[var64 + var433 * var468.wid] & 8 != 0) {
-                                                if (var64 < 0 || var64 >= var468.wid || var433 + 1 < 0 || var433 + 1 >= var468.hei || var468.collisions[var64 + (var433 + 1) * var468.wid] & 1 != 0) {
+                                                if (var468.hasColl(var64, var433 + 1)) {
                                                     var73 = var64 >= 0 && var64 < var468.wid && var433 - 1 >= 0 && var433 - 1 < var468.hei && var468.collisions[var64 + (var433 - 1) * var468.wid] & 512 != 0;
                                                 } else {
                                                     var73 = true;
@@ -724,7 +724,7 @@ class Starfury extends tool.Cooldown.Weapon {
                                                 }
                                                 if (var549 >= 0 && var549 < var587.wid && var64 >= 0 && var64 < var587.hei) {
                                                     if (var587.collisions[var549 + var64 * var587.wid] & 8 != 0) {
-                                                        if (var549 < 0 || var549 >= var587.wid || var64 + 1 < 0 || var64 + 1 >= var587.hei || var587.collisions[var549 + (var64 + 1) * var587.wid] & 1 != 0) {
+                                                        if (var587.hasColl(var549, var64 + 1)) {
                                                             var642 = var549 >= 0 && var549 < var587.wid && var64 - 1 >= 0 && var64 - 1 < var587.hei && var587.collisions[var549 + (var64 - 1) * var587.wid] & 512 != 0;
                                                         } else {
                                                             var642 = true;
@@ -749,7 +749,7 @@ class Starfury extends tool.Cooldown.Weapon {
                                         }
                                         if (var549 >= 0 && var549 < var587.wid && var64 >= 0 && var64 < var587.hei) {
                                             if (var587.collisions[var549 + var64 * var587.wid] & 8 != 0) {
-                                                if (var549 < 0 || var549 >= var587.wid || var64 + 1 < 0 || var64 + 1 >= var587.hei || var587.collisions[var549 + (var64 + 1) * var587.wid] & 1 != 0) {
+                                                if (var587.hasColl(var549, var64 + 1)) {
                                                     var642 = var549 >= 0 && var549 < var587.wid && var64 - 1 >= 0 && var64 - 1 < var587.hei && var587.collisions[var549 + (var64 - 1) * var587.wid] & 512 != 0;
                                                 } else {
                                                     var642 = true;

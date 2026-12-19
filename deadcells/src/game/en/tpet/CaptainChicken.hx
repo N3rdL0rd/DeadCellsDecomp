@@ -1140,7 +1140,7 @@ class CaptainChicken extends en.TwitchPet {
                                                     var793 = var712 + var725 * var791;
                                                     var795 = var790[var793];
                                                     if (var795 & 8 != 0) {
-                                                        if (var712 < 0 || var712 >= var784.wid || var725 + 1 < 0 || var725 + 1 >= var784.hei || var784.collisions[var712 + (var725 + 1) * var784.wid] & 1 != 0) {
+                                                        if (var784.hasColl(var712, var725 + 1)) {
                                                             var75 = var712 >= 0 && var712 < var784.wid && var725 - 1 >= 0 && var725 - 1 < var784.hei && var784.collisions[var712 + (var725 - 1) * var784.wid] & 512 != 0;
                                                         } else {
                                                             var75 = true;
@@ -1173,7 +1173,7 @@ class CaptainChicken extends en.TwitchPet {
                                             var793 = var712 + var725 * var791;
                                             var795 = var790[var793];
                                             if (var795 & 8 != 0) {
-                                                if (var712 < 0 || var712 >= var784.wid || var725 + 1 < 0 || var725 + 1 >= var784.hei || var784.collisions[var712 + (var725 + 1) * var784.wid] & 1 != 0) {
+                                                if (var784.hasColl(var712, var725 + 1)) {
                                                     var75 = var712 >= 0 && var712 < var784.wid && var725 - 1 >= 0 && var725 - 1 < var784.hei && var784.collisions[var712 + (var725 - 1) * var784.wid] & 512 != 0;
                                                 } else {
                                                     var75 = true;
@@ -1253,7 +1253,7 @@ class CaptainChicken extends en.TwitchPet {
                                                         var900 = var734 + var747 * var898;
                                                         var902 = var897[var900];
                                                         if (var902 & 8 != 0) {
-                                                            if (var734 < 0 || var734 >= var23.wid || var747 + 1 < 0 || var747 + 1 >= var23.hei || var23.collisions[var734 + (var747 + 1) * var23.wid] & 1 != 0) {
+                                                            if (var23.hasColl(var734, var747 + 1)) {
                                                                 var80 = var734 >= 0 && var734 < var23.wid && var747 - 1 >= 0 && var747 - 1 < var23.hei && var23.collisions[var734 + (var747 - 1) * var23.wid] & 512 != 0;
                                                             } else {
                                                                 var80 = true;
@@ -1286,7 +1286,7 @@ class CaptainChicken extends en.TwitchPet {
                                                 var900 = var734 + var747 * var898;
                                                 var902 = var897[var900];
                                                 if (var902 & 8 != 0) {
-                                                    if (var734 < 0 || var734 >= var23.wid || var747 + 1 < 0 || var747 + 1 >= var23.hei || var23.collisions[var734 + (var747 + 1) * var23.wid] & 1 != 0) {
+                                                    if (var23.hasColl(var734, var747 + 1)) {
                                                         var80 = var734 >= 0 && var734 < var23.wid && var747 - 1 >= 0 && var747 - 1 < var23.hei && var23.collisions[var734 + (var747 - 1) * var23.wid] & 512 != 0;
                                                     } else {
                                                         var80 = true;
@@ -1415,7 +1415,7 @@ class CaptainChicken extends en.TwitchPet {
                                                                 var1031 = var85 + var987 * var1029;
                                                                 var1033 = var1028[var1031];
                                                                 if (var1033 & 8 != 0) {
-                                                                    if (var85 < 0 || var85 >= var1022.wid || var987 + 1 < 0 || var987 + 1 >= var1022.hei || var1022.collisions[var85 + (var987 + 1) * var1022.wid] & 1 != 0) {
+                                                                    if (var1022.hasColl(var85, var987 + 1)) {
                                                                         var94 = var85 >= 0 && var85 < var1022.wid && var987 - 1 >= 0 && var987 - 1 < var1022.hei && var1022.collisions[var85 + (var987 - 1) * var1022.wid] & 512 != 0;
                                                                     } else {
                                                                         var94 = true;
@@ -1448,7 +1448,7 @@ class CaptainChicken extends en.TwitchPet {
                                                         var1031 = var85 + var987 * var1029;
                                                         var1033 = var1028[var1031];
                                                         if (var1033 & 8 != 0) {
-                                                            if (var85 < 0 || var85 >= var1022.wid || var987 + 1 < 0 || var987 + 1 >= var1022.hei || var1022.collisions[var85 + (var987 + 1) * var1022.wid] & 1 != 0) {
+                                                            if (var1022.hasColl(var85, var987 + 1)) {
                                                                 var94 = var85 >= 0 && var85 < var1022.wid && var987 - 1 >= 0 && var987 - 1 < var1022.hei && var1022.collisions[var85 + (var987 - 1) * var1022.wid] & 512 != 0;
                                                             } else {
                                                                 var94 = true;
@@ -1542,7 +1542,7 @@ class CaptainChicken extends en.TwitchPet {
                                                                 var1150 = var1103 + var85 * var1148;
                                                                 var1152 = var1147[var1150];
                                                                 if (var1152 & 8 != 0) {
-                                                                    if (var1103 < 0 || var1103 >= var1141.wid || var85 + 1 < 0 || var85 + 1 >= var1141.hei || var1141.collisions[var1103 + (var85 + 1) * var1141.wid] & 1 != 0) {
+                                                                    if (var1141.hasColl(var1103, var85 + 1)) {
                                                                         var1196 = var1103 >= 0 && var1103 < var1141.wid && var85 - 1 >= 0 && var85 - 1 < var1141.hei && var1141.collisions[var1103 + (var85 - 1) * var1141.wid] & 512 != 0;
                                                                     } else {
                                                                         var1196 = true;
@@ -1575,7 +1575,7 @@ class CaptainChicken extends en.TwitchPet {
                                                         var1150 = var1103 + var85 * var1148;
                                                         var1152 = var1147[var1150];
                                                         if (var1152 & 8 != 0) {
-                                                            if (var1103 < 0 || var1103 >= var1141.wid || var85 + 1 < 0 || var85 + 1 >= var1141.hei || var1141.collisions[var1103 + (var85 + 1) * var1141.wid] & 1 != 0) {
+                                                            if (var1141.hasColl(var1103, var85 + 1)) {
                                                                 var1196 = var1103 >= 0 && var1103 < var1141.wid && var85 - 1 >= 0 && var85 - 1 < var1141.hei && var1141.collisions[var1103 + (var85 - 1) * var1141.wid] & 512 != 0;
                                                             } else {
                                                                 var1196 = true;

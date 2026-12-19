@@ -1109,7 +1109,7 @@ class CastleKnight extends en.Mob {
                                                     var860 = var781 + var794 * var858;
                                                     var862 = var857[var860];
                                                     if (var862 & 8 != 0) {
-                                                        if (var781 < 0 || var781 >= var44.wid || var794 + 1 < 0 || var794 + 1 >= var44.hei || var44.collisions[var781 + (var794 + 1) * var44.wid] & 1 != 0) {
+                                                        if (var44.hasColl(var781, var794 + 1)) {
                                                             var59 = var781 >= 0 && var781 < var44.wid && var794 - 1 >= 0 && var794 - 1 < var44.hei && var44.collisions[var781 + (var794 - 1) * var44.wid] & 512 != 0;
                                                         } else {
                                                             var59 = true;
@@ -1142,7 +1142,7 @@ class CastleKnight extends en.Mob {
                                             var860 = var781 + var794 * var858;
                                             var862 = var857[var860];
                                             if (var862 & 8 != 0) {
-                                                if (var781 < 0 || var781 >= var44.wid || var794 + 1 < 0 || var794 + 1 >= var44.hei || var44.collisions[var781 + (var794 + 1) * var44.wid] & 1 != 0) {
+                                                if (var44.hasColl(var781, var794 + 1)) {
                                                     var59 = var781 >= 0 && var781 < var44.wid && var794 - 1 >= 0 && var794 - 1 < var44.hei && var44.collisions[var781 + (var794 - 1) * var44.wid] & 512 != 0;
                                                 } else {
                                                     var59 = true;
@@ -1212,7 +1212,7 @@ class CastleKnight extends en.Mob {
                                                         var968 = var803 + var816 * var966;
                                                         var970 = var965[var968];
                                                         if (var970 & 8 != 0) {
-                                                            if (var803 < 0 || var803 >= var57.wid || var816 + 1 < 0 || var816 + 1 >= var57.hei || var57.collisions[var803 + (var816 + 1) * var57.wid] & 1 != 0) {
+                                                            if (var57.hasColl(var803, var816 + 1)) {
                                                                 var63 = var803 >= 0 && var803 < var57.wid && var816 - 1 >= 0 && var816 - 1 < var57.hei && var57.collisions[var803 + (var816 - 1) * var57.wid] & 512 != 0;
                                                             } else {
                                                                 var63 = true;
@@ -1245,7 +1245,7 @@ class CastleKnight extends en.Mob {
                                                 var968 = var803 + var816 * var966;
                                                 var970 = var965[var968];
                                                 if (var970 & 8 != 0) {
-                                                    if (var803 < 0 || var803 >= var57.wid || var816 + 1 < 0 || var816 + 1 >= var57.hei || var57.collisions[var803 + (var816 + 1) * var57.wid] & 1 != 0) {
+                                                    if (var57.hasColl(var803, var816 + 1)) {
                                                         var63 = var803 >= 0 && var803 < var57.wid && var816 - 1 >= 0 && var816 - 1 < var57.hei && var57.collisions[var803 + (var816 - 1) * var57.wid] & 512 != 0;
                                                     } else {
                                                         var63 = true;
@@ -1364,7 +1364,7 @@ class CastleKnight extends en.Mob {
                                                                 var1099 = var68 + var1055 * var1097;
                                                                 var1101 = var1096[var1099];
                                                                 if (var1101 & 8 != 0) {
-                                                                    if (var68 < 0 || var68 >= var1090.wid || var1055 + 1 < 0 || var1055 + 1 >= var1090.hei || var1090.collisions[var68 + (var1055 + 1) * var1090.wid] & 1 != 0) {
+                                                                    if (var1090.hasColl(var68, var1055 + 1)) {
                                                                         var77 = var68 >= 0 && var68 < var1090.wid && var1055 - 1 >= 0 && var1055 - 1 < var1090.hei && var1090.collisions[var68 + (var1055 - 1) * var1090.wid] & 512 != 0;
                                                                     } else {
                                                                         var77 = true;
@@ -1397,7 +1397,7 @@ class CastleKnight extends en.Mob {
                                                         var1099 = var68 + var1055 * var1097;
                                                         var1101 = var1096[var1099];
                                                         if (var1101 & 8 != 0) {
-                                                            if (var68 < 0 || var68 >= var1090.wid || var1055 + 1 < 0 || var1055 + 1 >= var1090.hei || var1090.collisions[var68 + (var1055 + 1) * var1090.wid] & 1 != 0) {
+                                                            if (var1090.hasColl(var68, var1055 + 1)) {
                                                                 var77 = var68 >= 0 && var68 < var1090.wid && var1055 - 1 >= 0 && var1055 - 1 < var1090.hei && var1090.collisions[var68 + (var1055 - 1) * var1090.wid] & 512 != 0;
                                                             } else {
                                                                 var77 = true;
@@ -1481,7 +1481,7 @@ class CastleKnight extends en.Mob {
                                                                 var1218 = var1171 + var68 * var1216;
                                                                 var1220 = var1215[var1218];
                                                                 if (var1220 & 8 != 0) {
-                                                                    if (var1171 < 0 || var1171 >= var1209.wid || var68 + 1 < 0 || var68 + 1 >= var1209.hei || var1209.collisions[var1171 + (var68 + 1) * var1209.wid] & 1 != 0) {
+                                                                    if (var1209.hasColl(var1171, var68 + 1)) {
                                                                         var1264 = var1171 >= 0 && var1171 < var1209.wid && var68 - 1 >= 0 && var68 - 1 < var1209.hei && var1209.collisions[var1171 + (var68 - 1) * var1209.wid] & 512 != 0;
                                                                     } else {
                                                                         var1264 = true;
@@ -1514,7 +1514,7 @@ class CastleKnight extends en.Mob {
                                                         var1218 = var1171 + var68 * var1216;
                                                         var1220 = var1215[var1218];
                                                         if (var1220 & 8 != 0) {
-                                                            if (var1171 < 0 || var1171 >= var1209.wid || var68 + 1 < 0 || var68 + 1 >= var1209.hei || var1209.collisions[var1171 + (var68 + 1) * var1209.wid] & 1 != 0) {
+                                                            if (var1209.hasColl(var1171, var68 + 1)) {
                                                                 var1264 = var1171 >= 0 && var1171 < var1209.wid && var68 - 1 >= 0 && var68 - 1 < var1209.hei && var1209.collisions[var1171 + (var68 - 1) * var1209.wid] & 512 != 0;
                                                             } else {
                                                                 var1264 = true;

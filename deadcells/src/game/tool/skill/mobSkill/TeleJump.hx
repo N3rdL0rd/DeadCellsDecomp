@@ -544,7 +544,7 @@ class TeleJump extends tool.skill.OldMobSkill {
                                         }
                                         if (var269 >= 0 && var269 < var50.wid && var282 >= 0 && var282 < var50.hei) {
                                             if (var50.collisions[var269 + var282 * var50.wid] & 8 != 0) {
-                                                if (var269 < 0 || var269 >= var50.wid || var282 + 1 < 0 || var282 + 1 >= var50.hei || var50.collisions[var269 + (var282 + 1) * var50.wid] & 1 != 0) {
+                                                if (var50.hasColl(var269, var282 + 1)) {
                                                     var64 = var269 >= 0 && var269 < var50.wid && var282 - 1 >= 0 && var282 - 1 < var50.hei && var50.collisions[var269 + (var282 - 1) * var50.wid] & 512 != 0;
                                                 } else {
                                                     var64 = true;
@@ -573,7 +573,7 @@ class TeleJump extends tool.skill.OldMobSkill {
                                 }
                                 if (var269 >= 0 && var269 < var50.wid && var282 >= 0 && var282 < var50.hei) {
                                     if (var50.collisions[var269 + var282 * var50.wid] & 8 != 0) {
-                                        if (var269 < 0 || var269 >= var50.wid || var282 + 1 < 0 || var282 + 1 >= var50.hei || var50.collisions[var269 + (var282 + 1) * var50.wid] & 1 != 0) {
+                                        if (var50.hasColl(var269, var282 + 1)) {
                                             var64 = var269 >= 0 && var269 < var50.wid && var282 - 1 >= 0 && var282 - 1 < var50.hei && var50.collisions[var269 + (var282 - 1) * var50.wid] & 512 != 0;
                                         } else {
                                             var64 = true;
@@ -635,7 +635,7 @@ class TeleJump extends tool.skill.OldMobSkill {
                                             }
                                             if (var291 >= 0 && var291 < var62.wid && var304 >= 0 && var304 < var62.hei) {
                                                 if (var62.collisions[var291 + var304 * var62.wid] & 8 != 0) {
-                                                    if (var291 < 0 || var291 >= var62.wid || var304 + 1 < 0 || var304 + 1 >= var62.hei || var62.collisions[var291 + (var304 + 1) * var62.wid] & 1 != 0) {
+                                                    if (var62.hasColl(var291, var304 + 1)) {
                                                         var69 = var291 >= 0 && var291 < var62.wid && var304 - 1 >= 0 && var304 - 1 < var62.hei && var62.collisions[var291 + (var304 - 1) * var62.wid] & 512 != 0;
                                                     } else {
                                                         var69 = true;
@@ -664,7 +664,7 @@ class TeleJump extends tool.skill.OldMobSkill {
                                     }
                                     if (var291 >= 0 && var291 < var62.wid && var304 >= 0 && var304 < var62.hei) {
                                         if (var62.collisions[var291 + var304 * var62.wid] & 8 != 0) {
-                                            if (var291 < 0 || var291 >= var62.wid || var304 + 1 < 0 || var304 + 1 >= var62.hei || var62.collisions[var291 + (var304 + 1) * var62.wid] & 1 != 0) {
+                                            if (var62.hasColl(var291, var304 + 1)) {
                                                 var69 = var291 >= 0 && var291 < var62.wid && var304 - 1 >= 0 && var304 - 1 < var62.hei && var62.collisions[var291 + (var304 - 1) * var62.wid] & 512 != 0;
                                             } else {
                                                 var69 = true;
@@ -775,7 +775,7 @@ class TeleJump extends tool.skill.OldMobSkill {
                                                     }
                                                     if (var74 >= 0 && var74 < var577.wid && var542 >= 0 && var542 < var577.hei) {
                                                         if (var577.collisions[var74 + var542 * var577.wid] & 8 != 0) {
-                                                            if (var74 < 0 || var74 >= var577.wid || var542 + 1 < 0 || var542 + 1 >= var577.hei || var577.collisions[var74 + (var542 + 1) * var577.wid] & 1 != 0) {
+                                                            if (var577.hasColl(var74, var542 + 1)) {
                                                                 var83 = var74 >= 0 && var74 < var577.wid && var542 - 1 >= 0 && var542 - 1 < var577.hei && var577.collisions[var74 + (var542 - 1) * var577.wid] & 512 != 0;
                                                             } else {
                                                                 var83 = true;
@@ -804,7 +804,7 @@ class TeleJump extends tool.skill.OldMobSkill {
                                             }
                                             if (var74 >= 0 && var74 < var577.wid && var542 >= 0 && var542 < var577.hei) {
                                                 if (var577.collisions[var74 + var542 * var577.wid] & 8 != 0) {
-                                                    if (var74 < 0 || var74 >= var577.wid || var542 + 1 < 0 || var542 + 1 >= var577.hei || var577.collisions[var74 + (var542 + 1) * var577.wid] & 1 != 0) {
+                                                    if (var577.hasColl(var74, var542 + 1)) {
                                                         var83 = var74 >= 0 && var74 < var577.wid && var542 - 1 >= 0 && var542 - 1 < var577.hei && var577.collisions[var74 + (var542 - 1) * var577.wid] & 512 != 0;
                                                     } else {
                                                         var83 = true;
@@ -880,7 +880,7 @@ class TeleJump extends tool.skill.OldMobSkill {
                                                     }
                                                     if (var658 >= 0 && var658 < var696.wid && var74 >= 0 && var74 < var696.hei) {
                                                         if (var696.collisions[var658 + var74 * var696.wid] & 8 != 0) {
-                                                            if (var658 < 0 || var658 >= var696.wid || var74 + 1 < 0 || var74 + 1 >= var696.hei || var696.collisions[var658 + (var74 + 1) * var696.wid] & 1 != 0) {
+                                                            if (var696.hasColl(var658, var74 + 1)) {
                                                                 var751 = var658 >= 0 && var658 < var696.wid && var74 - 1 >= 0 && var74 - 1 < var696.hei && var696.collisions[var658 + (var74 - 1) * var696.wid] & 512 != 0;
                                                             } else {
                                                                 var751 = true;
@@ -909,7 +909,7 @@ class TeleJump extends tool.skill.OldMobSkill {
                                             }
                                             if (var658 >= 0 && var658 < var696.wid && var74 >= 0 && var74 < var696.hei) {
                                                 if (var696.collisions[var658 + var74 * var696.wid] & 8 != 0) {
-                                                    if (var658 < 0 || var658 >= var696.wid || var74 + 1 < 0 || var74 + 1 >= var696.hei || var696.collisions[var658 + (var74 + 1) * var696.wid] & 1 != 0) {
+                                                    if (var696.hasColl(var658, var74 + 1)) {
                                                         var751 = var658 >= 0 && var658 < var696.wid && var74 - 1 >= 0 && var74 - 1 < var696.hei && var696.collisions[var658 + (var74 - 1) * var696.wid] & 512 != 0;
                                                     } else {
                                                         var751 = true;

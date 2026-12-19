@@ -1029,7 +1029,7 @@ class JavelinSnake extends en.Mob {
                                                     }
                                                     if (var252 >= 0 && var252 < var31.wid && var260 >= 0 && var260 < var31.hei) {
                                                         if (var31.collisions[var252 + var260 * var31.wid] & 8 != 0) {
-                                                            if (var252 < 0 || var252 >= var31.wid || var260 + 1 < 0 || var260 + 1 >= var31.hei || var31.collisions[var252 + (var260 + 1) * var31.wid] & 1 != 0) {
+                                                            if (var31.hasColl(var252, var260 + 1)) {
                                                                 var46 = var252 >= 0 && var252 < var31.wid && var260 - 1 >= 0 && var260 - 1 < var31.hei && var31.collisions[var252 + (var260 - 1) * var31.wid] & 512 != 0;
                                                             } else {
                                                                 var46 = true;
@@ -1055,7 +1055,7 @@ class JavelinSnake extends en.Mob {
                                                 }
                                                 if (var252 >= 0 && var252 < var31.wid && var260 >= 0 && var260 < var31.hei) {
                                                     if (var31.collisions[var252 + var260 * var31.wid] & 8 != 0) {
-                                                        if (var252 < 0 || var252 >= var31.wid || var260 + 1 < 0 || var260 + 1 >= var31.hei || var31.collisions[var252 + (var260 + 1) * var31.wid] & 1 != 0) {
+                                                        if (var31.hasColl(var252, var260 + 1)) {
                                                             var46 = var252 >= 0 && var252 < var31.wid && var260 - 1 >= 0 && var260 - 1 < var31.hei && var31.collisions[var252 + (var260 - 1) * var31.wid] & 512 != 0;
                                                         } else {
                                                             var46 = true;
@@ -1102,7 +1102,7 @@ class JavelinSnake extends en.Mob {
                                                         }
                                                         if (var265 >= 0 && var265 < var44.wid && var278 >= 0 && var278 < var44.hei) {
                                                             if (var44.collisions[var265 + var278 * var44.wid] & 8 != 0) {
-                                                                if (var265 < 0 || var265 >= var44.wid || var278 + 1 < 0 || var278 + 1 >= var44.hei || var44.collisions[var265 + (var278 + 1) * var44.wid] & 1 != 0) {
+                                                                if (var44.hasColl(var265, var278 + 1)) {
                                                                     var52 = var265 >= 0 && var265 < var44.wid && var278 - 1 >= 0 && var278 - 1 < var44.hei && var44.collisions[var265 + (var278 - 1) * var44.wid] & 512 != 0;
                                                                 } else {
                                                                     var52 = true;
@@ -1128,7 +1128,7 @@ class JavelinSnake extends en.Mob {
                                                     }
                                                     if (var265 >= 0 && var265 < var44.wid && var278 >= 0 && var278 < var44.hei) {
                                                         if (var44.collisions[var265 + var278 * var44.wid] & 8 != 0) {
-                                                            if (var265 < 0 || var265 >= var44.wid || var278 + 1 < 0 || var278 + 1 >= var44.hei || var44.collisions[var265 + (var278 + 1) * var44.wid] & 1 != 0) {
+                                                            if (var44.hasColl(var265, var278 + 1)) {
                                                                 var52 = var265 >= 0 && var265 < var44.wid && var278 - 1 >= 0 && var278 - 1 < var44.hei && var44.collisions[var265 + (var278 - 1) * var44.wid] & 512 != 0;
                                                             } else {
                                                                 var52 = true;
@@ -1243,7 +1243,7 @@ class JavelinSnake extends en.Mob {
                                                                         var558 = var57 + var514 * var556;
                                                                         var560 = var555[var558];
                                                                         if (var560 & 8 != 0) {
-                                                                            if (var57 < 0 || var57 >= var549.wid || var514 + 1 < 0 || var514 + 1 >= var549.hei || var549.collisions[var57 + (var514 + 1) * var549.wid] & 1 != 0) {
+                                                                            if (var549.hasColl(var57, var514 + 1)) {
                                                                                 var66 = var57 >= 0 && var57 < var549.wid && var514 - 1 >= 0 && var514 - 1 < var549.hei && var549.collisions[var57 + (var514 - 1) * var549.wid] & 512 != 0;
                                                                             } else {
                                                                                 var66 = true;
@@ -1276,7 +1276,7 @@ class JavelinSnake extends en.Mob {
                                                                 var558 = var57 + var514 * var556;
                                                                 var560 = var555[var558];
                                                                 if (var560 & 8 != 0) {
-                                                                    if (var57 < 0 || var57 >= var549.wid || var514 + 1 < 0 || var514 + 1 >= var549.hei || var549.collisions[var57 + (var514 + 1) * var549.wid] & 1 != 0) {
+                                                                    if (var549.hasColl(var57, var514 + 1)) {
                                                                         var66 = var57 >= 0 && var57 < var549.wid && var514 - 1 >= 0 && var514 - 1 < var549.hei && var549.collisions[var57 + (var514 - 1) * var549.wid] & 512 != 0;
                                                                     } else {
                                                                         var66 = true;
@@ -1360,7 +1360,7 @@ class JavelinSnake extends en.Mob {
                                                                         var677 = var630 + var57 * var675;
                                                                         var679 = var674[var677];
                                                                         if (var679 & 8 != 0) {
-                                                                            if (var630 < 0 || var630 >= var668.wid || var57 + 1 < 0 || var57 + 1 >= var668.hei || var668.collisions[var630 + (var57 + 1) * var668.wid] & 1 != 0) {
+                                                                            if (var668.hasColl(var630, var57 + 1)) {
                                                                                 var723 = var630 >= 0 && var630 < var668.wid && var57 - 1 >= 0 && var57 - 1 < var668.hei && var668.collisions[var630 + (var57 - 1) * var668.wid] & 512 != 0;
                                                                             } else {
                                                                                 var723 = true;
@@ -1393,7 +1393,7 @@ class JavelinSnake extends en.Mob {
                                                                 var677 = var630 + var57 * var675;
                                                                 var679 = var674[var677];
                                                                 if (var679 & 8 != 0) {
-                                                                    if (var630 < 0 || var630 >= var668.wid || var57 + 1 < 0 || var57 + 1 >= var668.hei || var668.collisions[var630 + (var57 + 1) * var668.wid] & 1 != 0) {
+                                                                    if (var668.hasColl(var630, var57 + 1)) {
                                                                         var723 = var630 >= 0 && var630 < var668.wid && var57 - 1 >= 0 && var57 - 1 < var668.hei && var668.collisions[var630 + (var57 - 1) * var668.wid] & 512 != 0;
                                                                     } else {
                                                                         var723 = true;
@@ -1632,7 +1632,7 @@ class JavelinSnake extends en.Mob {
                                                         }
                                                         if (var899 >= 0 && var899 < var967.wid && var907 >= 0 && var907 < var967.hei) {
                                                             if (var967.collisions[var899 + var907 * var967.wid] & 8 != 0) {
-                                                                if (var899 < 0 || var899 >= var967.wid || var907 + 1 < 0 || var907 + 1 >= var967.hei || var967.collisions[var899 + (var907 + 1) * var967.wid] & 1 != 0) {
+                                                                if (var967.hasColl(var899, var907 + 1)) {
                                                                     var1022 = var899 >= 0 && var899 < var967.wid && var907 - 1 >= 0 && var907 - 1 < var967.hei && var967.collisions[var899 + (var907 - 1) * var967.wid] & 512 != 0;
                                                                 } else {
                                                                     var1022 = true;
@@ -1658,7 +1658,7 @@ class JavelinSnake extends en.Mob {
                                                     }
                                                     if (var899 >= 0 && var899 < var967.wid && var907 >= 0 && var907 < var967.hei) {
                                                         if (var967.collisions[var899 + var907 * var967.wid] & 8 != 0) {
-                                                            if (var899 < 0 || var899 >= var967.wid || var907 + 1 < 0 || var907 + 1 >= var967.hei || var967.collisions[var899 + (var907 + 1) * var967.wid] & 1 != 0) {
+                                                            if (var967.hasColl(var899, var907 + 1)) {
                                                                 var1022 = var899 >= 0 && var899 < var967.wid && var907 - 1 >= 0 && var907 - 1 < var967.hei && var967.collisions[var899 + (var907 - 1) * var967.wid] & 512 != 0;
                                                             } else {
                                                                 var1022 = true;
@@ -1705,7 +1705,7 @@ class JavelinSnake extends en.Mob {
                                                             }
                                                             if (var912 >= 0 && var912 < var1081.wid && var925 >= 0 && var925 < var1081.hei) {
                                                                 if (var1081.collisions[var912 + var925 * var1081.wid] & 8 != 0) {
-                                                                    if (var912 < 0 || var912 >= var1081.wid || var925 + 1 < 0 || var925 + 1 >= var1081.hei || var1081.collisions[var912 + (var925 + 1) * var1081.wid] & 1 != 0) {
+                                                                    if (var1081.hasColl(var912, var925 + 1)) {
                                                                         var1136 = var912 >= 0 && var912 < var1081.wid && var925 - 1 >= 0 && var925 - 1 < var1081.hei && var1081.collisions[var912 + (var925 - 1) * var1081.wid] & 512 != 0;
                                                                     } else {
                                                                         var1136 = true;
@@ -1731,7 +1731,7 @@ class JavelinSnake extends en.Mob {
                                                         }
                                                         if (var912 >= 0 && var912 < var1081.wid && var925 >= 0 && var925 < var1081.hei) {
                                                             if (var1081.collisions[var912 + var925 * var1081.wid] & 8 != 0) {
-                                                                if (var912 < 0 || var912 >= var1081.wid || var925 + 1 < 0 || var925 + 1 >= var1081.hei || var1081.collisions[var912 + (var925 + 1) * var1081.wid] & 1 != 0) {
+                                                                if (var1081.hasColl(var912, var925 + 1)) {
                                                                     var1136 = var912 >= 0 && var912 < var1081.wid && var925 - 1 >= 0 && var925 - 1 < var1081.hei && var1081.collisions[var912 + (var925 - 1) * var1081.wid] & 512 != 0;
                                                                 } else {
                                                                     var1136 = true;
@@ -1846,7 +1846,7 @@ class JavelinSnake extends en.Mob {
                                                                             var1234 = var1181 + var1187 * var1232;
                                                                             var1236 = var1231[var1234];
                                                                             if (var1236 & 8 != 0) {
-                                                                                if (var1181 < 0 || var1181 >= var1225.wid || var1187 + 1 < 0 || var1187 + 1 >= var1225.hei || var1225.collisions[var1181 + (var1187 + 1) * var1225.wid] & 1 != 0) {
+                                                                                if (var1225.hasColl(var1181, var1187 + 1)) {
                                                                                     var1280 = var1181 >= 0 && var1181 < var1225.wid && var1187 - 1 >= 0 && var1187 - 1 < var1225.hei && var1225.collisions[var1181 + (var1187 - 1) * var1225.wid] & 512 != 0;
                                                                                 } else {
                                                                                     var1280 = true;
@@ -1879,7 +1879,7 @@ class JavelinSnake extends en.Mob {
                                                                     var1234 = var1181 + var1187 * var1232;
                                                                     var1236 = var1231[var1234];
                                                                     if (var1236 & 8 != 0) {
-                                                                        if (var1181 < 0 || var1181 >= var1225.wid || var1187 + 1 < 0 || var1187 + 1 >= var1225.hei || var1225.collisions[var1181 + (var1187 + 1) * var1225.wid] & 1 != 0) {
+                                                                        if (var1225.hasColl(var1181, var1187 + 1)) {
                                                                             var1280 = var1181 >= 0 && var1181 < var1225.wid && var1187 - 1 >= 0 && var1187 - 1 < var1225.hei && var1225.collisions[var1181 + (var1187 - 1) * var1225.wid] & 512 != 0;
                                                                         } else {
                                                                             var1280 = true;
@@ -1963,7 +1963,7 @@ class JavelinSnake extends en.Mob {
                                                                             var1357 = var1310 + var1181 * var1355;
                                                                             var1359 = var1354[var1357];
                                                                             if (var1359 & 8 != 0) {
-                                                                                if (var1310 < 0 || var1310 >= var1348.wid || var1181 + 1 < 0 || var1181 + 1 >= var1348.hei || var1348.collisions[var1310 + (var1181 + 1) * var1348.wid] & 1 != 0) {
+                                                                                if (var1348.hasColl(var1310, var1181 + 1)) {
                                                                                     var1403 = var1310 >= 0 && var1310 < var1348.wid && var1181 - 1 >= 0 && var1181 - 1 < var1348.hei && var1348.collisions[var1310 + (var1181 - 1) * var1348.wid] & 512 != 0;
                                                                                 } else {
                                                                                     var1403 = true;
@@ -1996,7 +1996,7 @@ class JavelinSnake extends en.Mob {
                                                                     var1357 = var1310 + var1181 * var1355;
                                                                     var1359 = var1354[var1357];
                                                                     if (var1359 & 8 != 0) {
-                                                                        if (var1310 < 0 || var1310 >= var1348.wid || var1181 + 1 < 0 || var1181 + 1 >= var1348.hei || var1348.collisions[var1310 + (var1181 + 1) * var1348.wid] & 1 != 0) {
+                                                                        if (var1348.hasColl(var1310, var1181 + 1)) {
                                                                             var1403 = var1310 >= 0 && var1310 < var1348.wid && var1181 - 1 >= 0 && var1181 - 1 < var1348.hei && var1348.collisions[var1310 + (var1181 - 1) * var1348.wid] & 512 != 0;
                                                                         } else {
                                                                             var1403 = true;

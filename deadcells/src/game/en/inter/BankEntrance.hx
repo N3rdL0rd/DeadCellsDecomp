@@ -530,7 +530,7 @@ class BankEntrance extends en.Interactive {
                                 }
                                 if (var203 >= 0 && var203 < var38.wid && var216 >= 0 && var216 < var38.hei) {
                                     if (var38.collisions[var203 + var216 * var38.wid] & 8 != 0) {
-                                        if (var203 < 0 || var203 >= var38.wid || var216 + 1 < 0 || var216 + 1 >= var38.hei || var38.collisions[var203 + (var216 + 1) * var38.wid] & 1 != 0) {
+                                        if (var38.hasColl(var203, var216 + 1)) {
                                             var53 = var203 >= 0 && var203 < var38.wid && var216 - 1 >= 0 && var216 - 1 < var38.hei && var38.collisions[var203 + (var216 - 1) * var38.wid] & 512 != 0;
                                         } else {
                                             var53 = true;
@@ -556,7 +556,7 @@ class BankEntrance extends en.Interactive {
                             }
                             if (var203 >= 0 && var203 < var38.wid && var216 >= 0 && var216 < var38.hei) {
                                 if (var38.collisions[var203 + var216 * var38.wid] & 8 != 0) {
-                                    if (var203 < 0 || var203 >= var38.wid || var216 + 1 < 0 || var216 + 1 >= var38.hei || var38.collisions[var203 + (var216 + 1) * var38.wid] & 1 != 0) {
+                                    if (var38.hasColl(var203, var216 + 1)) {
                                         var53 = var203 >= 0 && var203 < var38.wid && var216 - 1 >= 0 && var216 - 1 < var38.hei && var38.collisions[var203 + (var216 - 1) * var38.wid] & 512 != 0;
                                     } else {
                                         var53 = true;
@@ -603,7 +603,7 @@ class BankEntrance extends en.Interactive {
                                     }
                                     if (var225 >= 0 && var225 < var51.wid && var238 >= 0 && var238 < var51.hei) {
                                         if (var51.collisions[var225 + var238 * var51.wid] & 8 != 0) {
-                                            if (var225 < 0 || var225 >= var51.wid || var238 + 1 < 0 || var238 + 1 >= var51.hei || var51.collisions[var225 + (var238 + 1) * var51.wid] & 1 != 0) {
+                                            if (var51.hasColl(var225, var238 + 1)) {
                                                 var57 = var225 >= 0 && var225 < var51.wid && var238 - 1 >= 0 && var238 - 1 < var51.hei && var51.collisions[var225 + (var238 - 1) * var51.wid] & 512 != 0;
                                             } else {
                                                 var57 = true;
@@ -629,7 +629,7 @@ class BankEntrance extends en.Interactive {
                                 }
                                 if (var225 >= 0 && var225 < var51.wid && var238 >= 0 && var238 < var51.hei) {
                                     if (var51.collisions[var225 + var238 * var51.wid] & 8 != 0) {
-                                        if (var225 < 0 || var225 >= var51.wid || var238 + 1 < 0 || var238 + 1 >= var51.hei || var51.collisions[var225 + (var238 + 1) * var51.wid] & 1 != 0) {
+                                        if (var51.hasColl(var225, var238 + 1)) {
                                             var57 = var225 >= 0 && var225 < var51.wid && var238 - 1 >= 0 && var238 - 1 < var51.hei && var51.collisions[var225 + (var238 - 1) * var51.wid] & 512 != 0;
                                         } else {
                                             var57 = true;
@@ -744,7 +744,7 @@ class BankEntrance extends en.Interactive {
                                                     var521 = var62 + var477 * var519;
                                                     var523 = var518[var521];
                                                     if (var523 & 8 != 0) {
-                                                        if (var62 < 0 || var62 >= var512.wid || var477 + 1 < 0 || var477 + 1 >= var512.hei || var512.collisions[var62 + (var477 + 1) * var512.wid] & 1 != 0) {
+                                                        if (var512.hasColl(var62, var477 + 1)) {
                                                             var71 = var62 >= 0 && var62 < var512.wid && var477 - 1 >= 0 && var477 - 1 < var512.hei && var512.collisions[var62 + (var477 - 1) * var512.wid] & 512 != 0;
                                                         } else {
                                                             var71 = true;
@@ -777,7 +777,7 @@ class BankEntrance extends en.Interactive {
                                             var521 = var62 + var477 * var519;
                                             var523 = var518[var521];
                                             if (var523 & 8 != 0) {
-                                                if (var62 < 0 || var62 >= var512.wid || var477 + 1 < 0 || var477 + 1 >= var512.hei || var512.collisions[var62 + (var477 + 1) * var512.wid] & 1 != 0) {
+                                                if (var512.hasColl(var62, var477 + 1)) {
                                                     var71 = var62 >= 0 && var62 < var512.wid && var477 - 1 >= 0 && var477 - 1 < var512.hei && var512.collisions[var62 + (var477 - 1) * var512.wid] & 512 != 0;
                                                 } else {
                                                     var71 = true;
@@ -861,7 +861,7 @@ class BankEntrance extends en.Interactive {
                                                     var640 = var593 + var62 * var638;
                                                     var642 = var637[var640];
                                                     if (var642 & 8 != 0) {
-                                                        if (var593 < 0 || var593 >= var631.wid || var62 + 1 < 0 || var62 + 1 >= var631.hei || var631.collisions[var593 + (var62 + 1) * var631.wid] & 1 != 0) {
+                                                        if (var631.hasColl(var593, var62 + 1)) {
                                                             var686 = var593 >= 0 && var593 < var631.wid && var62 - 1 >= 0 && var62 - 1 < var631.hei && var631.collisions[var593 + (var62 - 1) * var631.wid] & 512 != 0;
                                                         } else {
                                                             var686 = true;
@@ -894,7 +894,7 @@ class BankEntrance extends en.Interactive {
                                             var640 = var593 + var62 * var638;
                                             var642 = var637[var640];
                                             if (var642 & 8 != 0) {
-                                                if (var593 < 0 || var593 >= var631.wid || var62 + 1 < 0 || var62 + 1 >= var631.hei || var631.collisions[var593 + (var62 + 1) * var631.wid] & 1 != 0) {
+                                                if (var631.hasColl(var593, var62 + 1)) {
                                                     var686 = var593 >= 0 && var593 < var631.wid && var62 - 1 >= 0 && var62 - 1 < var631.hei && var631.collisions[var593 + (var62 - 1) * var631.wid] & 512 != 0;
                                                 } else {
                                                     var686 = true;
@@ -1105,7 +1105,7 @@ class BankEntrance extends en.Interactive {
                                 }
                                 if (var878 >= 0 && var878 < var955.wid && var891 >= 0 && var891 < var955.hei) {
                                     if (var955.collisions[var878 + var891 * var955.wid] & 8 != 0) {
-                                        if (var878 < 0 || var878 >= var955.wid || var891 + 1 < 0 || var891 + 1 >= var955.hei || var955.collisions[var878 + (var891 + 1) * var955.wid] & 1 != 0) {
+                                        if (var955.hasColl(var878, var891 + 1)) {
                                             var1010 = var878 >= 0 && var878 < var955.wid && var891 - 1 >= 0 && var891 - 1 < var955.hei && var955.collisions[var878 + (var891 - 1) * var955.wid] & 512 != 0;
                                         } else {
                                             var1010 = true;
@@ -1131,7 +1131,7 @@ class BankEntrance extends en.Interactive {
                             }
                             if (var878 >= 0 && var878 < var955.wid && var891 >= 0 && var891 < var955.hei) {
                                 if (var955.collisions[var878 + var891 * var955.wid] & 8 != 0) {
-                                    if (var878 < 0 || var878 >= var955.wid || var891 + 1 < 0 || var891 + 1 >= var955.hei || var955.collisions[var878 + (var891 + 1) * var955.wid] & 1 != 0) {
+                                    if (var955.hasColl(var878, var891 + 1)) {
                                         var1010 = var878 >= 0 && var878 < var955.wid && var891 - 1 >= 0 && var891 - 1 < var955.hei && var955.collisions[var878 + (var891 - 1) * var955.wid] & 512 != 0;
                                     } else {
                                         var1010 = true;
@@ -1178,7 +1178,7 @@ class BankEntrance extends en.Interactive {
                                     }
                                     if (var900 >= 0 && var900 < var1069.wid && var913 >= 0 && var913 < var1069.hei) {
                                         if (var1069.collisions[var900 + var913 * var1069.wid] & 8 != 0) {
-                                            if (var900 < 0 || var900 >= var1069.wid || var913 + 1 < 0 || var913 + 1 >= var1069.hei || var1069.collisions[var900 + (var913 + 1) * var1069.wid] & 1 != 0) {
+                                            if (var1069.hasColl(var900, var913 + 1)) {
                                                 var1124 = var900 >= 0 && var900 < var1069.wid && var913 - 1 >= 0 && var913 - 1 < var1069.hei && var1069.collisions[var900 + (var913 - 1) * var1069.wid] & 512 != 0;
                                             } else {
                                                 var1124 = true;
@@ -1204,7 +1204,7 @@ class BankEntrance extends en.Interactive {
                                 }
                                 if (var900 >= 0 && var900 < var1069.wid && var913 >= 0 && var913 < var1069.hei) {
                                     if (var1069.collisions[var900 + var913 * var1069.wid] & 8 != 0) {
-                                        if (var900 < 0 || var900 >= var1069.wid || var913 + 1 < 0 || var913 + 1 >= var1069.hei || var1069.collisions[var900 + (var913 + 1) * var1069.wid] & 1 != 0) {
+                                        if (var1069.hasColl(var900, var913 + 1)) {
                                             var1124 = var900 >= 0 && var900 < var1069.wid && var913 - 1 >= 0 && var913 - 1 < var1069.hei && var1069.collisions[var900 + (var913 - 1) * var1069.wid] & 512 != 0;
                                         } else {
                                             var1124 = true;
@@ -1319,7 +1319,7 @@ class BankEntrance extends en.Interactive {
                                                     var1222 = var1169 + var1175 * var1220;
                                                     var1224 = var1219[var1222];
                                                     if (var1224 & 8 != 0) {
-                                                        if (var1169 < 0 || var1169 >= var1213.wid || var1175 + 1 < 0 || var1175 + 1 >= var1213.hei || var1213.collisions[var1169 + (var1175 + 1) * var1213.wid] & 1 != 0) {
+                                                        if (var1213.hasColl(var1169, var1175 + 1)) {
                                                             var1268 = var1169 >= 0 && var1169 < var1213.wid && var1175 - 1 >= 0 && var1175 - 1 < var1213.hei && var1213.collisions[var1169 + (var1175 - 1) * var1213.wid] & 512 != 0;
                                                         } else {
                                                             var1268 = true;
@@ -1352,7 +1352,7 @@ class BankEntrance extends en.Interactive {
                                             var1222 = var1169 + var1175 * var1220;
                                             var1224 = var1219[var1222];
                                             if (var1224 & 8 != 0) {
-                                                if (var1169 < 0 || var1169 >= var1213.wid || var1175 + 1 < 0 || var1175 + 1 >= var1213.hei || var1213.collisions[var1169 + (var1175 + 1) * var1213.wid] & 1 != 0) {
+                                                if (var1213.hasColl(var1169, var1175 + 1)) {
                                                     var1268 = var1169 >= 0 && var1169 < var1213.wid && var1175 - 1 >= 0 && var1175 - 1 < var1213.hei && var1213.collisions[var1169 + (var1175 - 1) * var1213.wid] & 512 != 0;
                                                 } else {
                                                     var1268 = true;
@@ -1436,7 +1436,7 @@ class BankEntrance extends en.Interactive {
                                                     var1344 = var1297 + var1169 * var1342;
                                                     var1346 = var1341[var1344];
                                                     if (var1346 & 8 != 0) {
-                                                        if (var1297 < 0 || var1297 >= var1335.wid || var1169 + 1 < 0 || var1169 + 1 >= var1335.hei || var1335.collisions[var1297 + (var1169 + 1) * var1335.wid] & 1 != 0) {
+                                                        if (var1335.hasColl(var1297, var1169 + 1)) {
                                                             var1390 = var1297 >= 0 && var1297 < var1335.wid && var1169 - 1 >= 0 && var1169 - 1 < var1335.hei && var1335.collisions[var1297 + (var1169 - 1) * var1335.wid] & 512 != 0;
                                                         } else {
                                                             var1390 = true;
@@ -1469,7 +1469,7 @@ class BankEntrance extends en.Interactive {
                                             var1344 = var1297 + var1169 * var1342;
                                             var1346 = var1341[var1344];
                                             if (var1346 & 8 != 0) {
-                                                if (var1297 < 0 || var1297 >= var1335.wid || var1169 + 1 < 0 || var1169 + 1 >= var1335.hei || var1335.collisions[var1297 + (var1169 + 1) * var1335.wid] & 1 != 0) {
+                                                if (var1335.hasColl(var1297, var1169 + 1)) {
                                                     var1390 = var1297 >= 0 && var1297 < var1335.wid && var1169 - 1 >= 0 && var1169 - 1 < var1335.hei && var1335.collisions[var1297 + (var1169 - 1) * var1335.wid] & 512 != 0;
                                                 } else {
                                                     var1390 = true;
@@ -1683,7 +1683,7 @@ class BankEntrance extends en.Interactive {
                                     }
                                     if (var1563 >= 0 && var1563 < var1640.wid && var1576 >= 0 && var1576 < var1640.hei) {
                                         if (var1640.collisions[var1563 + var1576 * var1640.wid] & 8 != 0) {
-                                            if (var1563 < 0 || var1563 >= var1640.wid || var1576 + 1 < 0 || var1576 + 1 >= var1640.hei || var1640.collisions[var1563 + (var1576 + 1) * var1640.wid] & 1 != 0) {
+                                            if (var1640.hasColl(var1563, var1576 + 1)) {
                                                 var1695 = var1563 >= 0 && var1563 < var1640.wid && var1576 - 1 >= 0 && var1576 - 1 < var1640.hei && var1640.collisions[var1563 + (var1576 - 1) * var1640.wid] & 512 != 0;
                                             } else {
                                                 var1695 = true;
@@ -1709,7 +1709,7 @@ class BankEntrance extends en.Interactive {
                                 }
                                 if (var1563 >= 0 && var1563 < var1640.wid && var1576 >= 0 && var1576 < var1640.hei) {
                                     if (var1640.collisions[var1563 + var1576 * var1640.wid] & 8 != 0) {
-                                        if (var1563 < 0 || var1563 >= var1640.wid || var1576 + 1 < 0 || var1576 + 1 >= var1640.hei || var1640.collisions[var1563 + (var1576 + 1) * var1640.wid] & 1 != 0) {
+                                        if (var1640.hasColl(var1563, var1576 + 1)) {
                                             var1695 = var1563 >= 0 && var1563 < var1640.wid && var1576 - 1 >= 0 && var1576 - 1 < var1640.hei && var1640.collisions[var1563 + (var1576 - 1) * var1640.wid] & 512 != 0;
                                         } else {
                                             var1695 = true;
@@ -1756,7 +1756,7 @@ class BankEntrance extends en.Interactive {
                                         }
                                         if (var1585 >= 0 && var1585 < var1754.wid && var1598 >= 0 && var1598 < var1754.hei) {
                                             if (var1754.collisions[var1585 + var1598 * var1754.wid] & 8 != 0) {
-                                                if (var1585 < 0 || var1585 >= var1754.wid || var1598 + 1 < 0 || var1598 + 1 >= var1754.hei || var1754.collisions[var1585 + (var1598 + 1) * var1754.wid] & 1 != 0) {
+                                                if (var1754.hasColl(var1585, var1598 + 1)) {
                                                     var1809 = var1585 >= 0 && var1585 < var1754.wid && var1598 - 1 >= 0 && var1598 - 1 < var1754.hei && var1754.collisions[var1585 + (var1598 - 1) * var1754.wid] & 512 != 0;
                                                 } else {
                                                     var1809 = true;
@@ -1782,7 +1782,7 @@ class BankEntrance extends en.Interactive {
                                     }
                                     if (var1585 >= 0 && var1585 < var1754.wid && var1598 >= 0 && var1598 < var1754.hei) {
                                         if (var1754.collisions[var1585 + var1598 * var1754.wid] & 8 != 0) {
-                                            if (var1585 < 0 || var1585 >= var1754.wid || var1598 + 1 < 0 || var1598 + 1 >= var1754.hei || var1754.collisions[var1585 + (var1598 + 1) * var1754.wid] & 1 != 0) {
+                                            if (var1754.hasColl(var1585, var1598 + 1)) {
                                                 var1809 = var1585 >= 0 && var1585 < var1754.wid && var1598 - 1 >= 0 && var1598 - 1 < var1754.hei && var1754.collisions[var1585 + (var1598 - 1) * var1754.wid] & 512 != 0;
                                             } else {
                                                 var1809 = true;
@@ -1897,7 +1897,7 @@ class BankEntrance extends en.Interactive {
                                                         var1907 = var1854 + var1860 * var1905;
                                                         var1909 = var1904[var1907];
                                                         if (var1909 & 8 != 0) {
-                                                            if (var1854 < 0 || var1854 >= var1898.wid || var1860 + 1 < 0 || var1860 + 1 >= var1898.hei || var1898.collisions[var1854 + (var1860 + 1) * var1898.wid] & 1 != 0) {
+                                                            if (var1898.hasColl(var1854, var1860 + 1)) {
                                                                 var1953 = var1854 >= 0 && var1854 < var1898.wid && var1860 - 1 >= 0 && var1860 - 1 < var1898.hei && var1898.collisions[var1854 + (var1860 - 1) * var1898.wid] & 512 != 0;
                                                             } else {
                                                                 var1953 = true;
@@ -1930,7 +1930,7 @@ class BankEntrance extends en.Interactive {
                                                 var1907 = var1854 + var1860 * var1905;
                                                 var1909 = var1904[var1907];
                                                 if (var1909 & 8 != 0) {
-                                                    if (var1854 < 0 || var1854 >= var1898.wid || var1860 + 1 < 0 || var1860 + 1 >= var1898.hei || var1898.collisions[var1854 + (var1860 + 1) * var1898.wid] & 1 != 0) {
+                                                    if (var1898.hasColl(var1854, var1860 + 1)) {
                                                         var1953 = var1854 >= 0 && var1854 < var1898.wid && var1860 - 1 >= 0 && var1860 - 1 < var1898.hei && var1898.collisions[var1854 + (var1860 - 1) * var1898.wid] & 512 != 0;
                                                     } else {
                                                         var1953 = true;
@@ -2014,7 +2014,7 @@ class BankEntrance extends en.Interactive {
                                                         var2029 = var1982 + var1854 * var2027;
                                                         var2031 = var2026[var2029];
                                                         if (var2031 & 8 != 0) {
-                                                            if (var1982 < 0 || var1982 >= var2020.wid || var1854 + 1 < 0 || var1854 + 1 >= var2020.hei || var2020.collisions[var1982 + (var1854 + 1) * var2020.wid] & 1 != 0) {
+                                                            if (var2020.hasColl(var1982, var1854 + 1)) {
                                                                 var2075 = var1982 >= 0 && var1982 < var2020.wid && var1854 - 1 >= 0 && var1854 - 1 < var2020.hei && var2020.collisions[var1982 + (var1854 - 1) * var2020.wid] & 512 != 0;
                                                             } else {
                                                                 var2075 = true;
@@ -2047,7 +2047,7 @@ class BankEntrance extends en.Interactive {
                                                 var2029 = var1982 + var1854 * var2027;
                                                 var2031 = var2026[var2029];
                                                 if (var2031 & 8 != 0) {
-                                                    if (var1982 < 0 || var1982 >= var2020.wid || var1854 + 1 < 0 || var1854 + 1 >= var2020.hei || var2020.collisions[var1982 + (var1854 + 1) * var2020.wid] & 1 != 0) {
+                                                    if (var2020.hasColl(var1982, var1854 + 1)) {
                                                         var2075 = var1982 >= 0 && var1982 < var2020.wid && var1854 - 1 >= 0 && var1854 - 1 < var2020.hei && var2020.collisions[var1982 + (var1854 - 1) * var2020.wid] & 512 != 0;
                                                     } else {
                                                         var2075 = true;

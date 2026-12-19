@@ -514,7 +514,7 @@ class LegendaryAltar extends en.Interactive {
                             }
                             if (var158 >= 0 && var158 < var227.wid && var169 >= 0 && var169 < var227.hei) {
                                 if (var227.collisions[var158 + var169 * var227.wid] & 8 != 0) {
-                                    if (var158 < 0 || var158 >= var227.wid || var169 + 1 < 0 || var169 + 1 >= var227.hei || var227.collisions[var158 + (var169 + 1) * var227.wid] & 1 != 0) {
+                                    if (var227.hasColl(var158, var169 + 1)) {
                                         var42 = var158 >= 0 && var158 < var227.wid && var169 - 1 >= 0 && var169 - 1 < var227.hei && var227.collisions[var158 + (var169 - 1) * var227.wid] & 512 != 0;
                                     } else {
                                         var42 = true;
@@ -540,7 +540,7 @@ class LegendaryAltar extends en.Interactive {
                         }
                         if (var158 >= 0 && var158 < var227.wid && var169 >= 0 && var169 < var227.hei) {
                             if (var227.collisions[var158 + var169 * var227.wid] & 8 != 0) {
-                                if (var158 < 0 || var158 >= var227.wid || var169 + 1 < 0 || var169 + 1 >= var227.hei || var227.collisions[var158 + (var169 + 1) * var227.wid] & 1 != 0) {
+                                if (var227.hasColl(var158, var169 + 1)) {
                                     var42 = var158 >= 0 && var158 < var227.wid && var169 - 1 >= 0 && var169 - 1 < var227.hei && var227.collisions[var158 + (var169 - 1) * var227.wid] & 512 != 0;
                                 } else {
                                     var42 = true;
@@ -587,7 +587,7 @@ class LegendaryAltar extends en.Interactive {
                                 }
                                 if (var178 >= 0 && var178 < var22.wid && var189 >= 0 && var189 < var22.hei) {
                                     if (var22.collisions[var178 + var189 * var22.wid] & 8 != 0) {
-                                        if (var178 < 0 || var178 >= var22.wid || var189 + 1 < 0 || var189 + 1 >= var22.hei || var22.collisions[var178 + (var189 + 1) * var22.wid] & 1 != 0) {
+                                        if (var22.hasColl(var178, var189 + 1)) {
                                             var49 = var178 >= 0 && var178 < var22.wid && var189 - 1 >= 0 && var189 - 1 < var22.hei && var22.collisions[var178 + (var189 - 1) * var22.wid] & 512 != 0;
                                         } else {
                                             var49 = true;
@@ -613,7 +613,7 @@ class LegendaryAltar extends en.Interactive {
                             }
                             if (var178 >= 0 && var178 < var22.wid && var189 >= 0 && var189 < var22.hei) {
                                 if (var22.collisions[var178 + var189 * var22.wid] & 8 != 0) {
-                                    if (var178 < 0 || var178 >= var22.wid || var189 + 1 < 0 || var189 + 1 >= var22.hei || var22.collisions[var178 + (var189 + 1) * var22.wid] & 1 != 0) {
+                                    if (var22.hasColl(var178, var189 + 1)) {
                                         var49 = var178 >= 0 && var178 < var22.wid && var189 - 1 >= 0 && var189 - 1 < var22.hei && var22.collisions[var178 + (var189 - 1) * var22.wid] & 512 != 0;
                                     } else {
                                         var49 = true;
@@ -720,7 +720,7 @@ class LegendaryAltar extends en.Interactive {
                                             }
                                             if (var54 >= 0 && var54 < var463.wid && var428 >= 0 && var428 < var463.hei) {
                                                 if (var463.collisions[var54 + var428 * var463.wid] & 8 != 0) {
-                                                    if (var54 < 0 || var54 >= var463.wid || var428 + 1 < 0 || var428 + 1 >= var463.hei || var463.collisions[var54 + (var428 + 1) * var463.wid] & 1 != 0) {
+                                                    if (var463.hasColl(var54, var428 + 1)) {
                                                         var63 = var54 >= 0 && var54 < var463.wid && var428 - 1 >= 0 && var428 - 1 < var463.hei && var463.collisions[var54 + (var428 - 1) * var463.wid] & 512 != 0;
                                                     } else {
                                                         var63 = true;
@@ -749,7 +749,7 @@ class LegendaryAltar extends en.Interactive {
                                     }
                                     if (var54 >= 0 && var54 < var463.wid && var428 >= 0 && var428 < var463.hei) {
                                         if (var463.collisions[var54 + var428 * var463.wid] & 8 != 0) {
-                                            if (var54 < 0 || var54 >= var463.wid || var428 + 1 < 0 || var428 + 1 >= var463.hei || var463.collisions[var54 + (var428 + 1) * var463.wid] & 1 != 0) {
+                                            if (var463.hasColl(var54, var428 + 1)) {
                                                 var63 = var54 >= 0 && var54 < var463.wid && var428 - 1 >= 0 && var428 - 1 < var463.hei && var463.collisions[var54 + (var428 - 1) * var463.wid] & 512 != 0;
                                             } else {
                                                 var63 = true;
@@ -823,7 +823,7 @@ class LegendaryAltar extends en.Interactive {
                                             }
                                             if (var544 >= 0 && var544 < var582.wid && var54 >= 0 && var54 < var582.hei) {
                                                 if (var582.collisions[var544 + var54 * var582.wid] & 8 != 0) {
-                                                    if (var544 < 0 || var544 >= var582.wid || var54 + 1 < 0 || var54 + 1 >= var582.hei || var582.collisions[var544 + (var54 + 1) * var582.wid] & 1 != 0) {
+                                                    if (var582.hasColl(var544, var54 + 1)) {
                                                         var637 = var544 >= 0 && var544 < var582.wid && var54 - 1 >= 0 && var54 - 1 < var582.hei && var582.collisions[var544 + (var54 - 1) * var582.wid] & 512 != 0;
                                                     } else {
                                                         var637 = true;
@@ -852,7 +852,7 @@ class LegendaryAltar extends en.Interactive {
                                     }
                                     if (var544 >= 0 && var544 < var582.wid && var54 >= 0 && var54 < var582.hei) {
                                         if (var582.collisions[var544 + var54 * var582.wid] & 8 != 0) {
-                                            if (var544 < 0 || var544 >= var582.wid || var54 + 1 < 0 || var54 + 1 >= var582.hei || var582.collisions[var544 + (var54 + 1) * var582.wid] & 1 != 0) {
+                                            if (var582.hasColl(var544, var54 + 1)) {
                                                 var637 = var544 >= 0 && var544 < var582.wid && var54 - 1 >= 0 && var54 - 1 < var582.hei && var582.collisions[var544 + (var54 - 1) * var582.wid] & 512 != 0;
                                             } else {
                                                 var637 = true;

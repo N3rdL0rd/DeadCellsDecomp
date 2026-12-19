@@ -216,7 +216,7 @@ class ThunderShield extends tool.weap.BaseShield {
                                         var209 = var142 + var153 * var207;
                                         var211 = var206[var209];
                                         if (var211 & 8 != 0) {
-                                            if (var142 < 0 || var142 >= var28.wid || var153 + 1 < 0 || var153 + 1 >= var28.hei || var28.collisions[var142 + (var153 + 1) * var28.wid] & 1 != 0) {
+                                            if (var28.hasColl(var142, var153 + 1)) {
                                                 var47 = var142 >= 0 && var142 < var28.wid && var153 - 1 >= 0 && var153 - 1 < var28.hei && var28.collisions[var142 + (var153 - 1) * var28.wid] & 512 != 0;
                                             } else {
                                                 var47 = true;
@@ -245,7 +245,7 @@ class ThunderShield extends tool.weap.BaseShield {
                                 var209 = var142 + var153 * var207;
                                 var211 = var206[var209];
                                 if (var211 & 8 != 0) {
-                                    if (var142 < 0 || var142 >= var28.wid || var153 + 1 < 0 || var153 + 1 >= var28.hei || var28.collisions[var142 + (var153 + 1) * var28.wid] & 1 != 0) {
+                                    if (var28.hasColl(var142, var153 + 1)) {
                                         var47 = var142 >= 0 && var142 < var28.wid && var153 - 1 >= 0 && var153 - 1 < var28.hei && var28.collisions[var142 + (var153 - 1) * var28.wid] & 512 != 0;
                                     } else {
                                         var47 = true;
@@ -321,7 +321,7 @@ class ThunderShield extends tool.weap.BaseShield {
                                             var314 = var159 + var165 * var312;
                                             var316 = var311[var314];
                                             if (var316 & 8 != 0) {
-                                                if (var159 < 0 || var159 >= var45.wid || var165 + 1 < 0 || var165 + 1 >= var45.hei || var45.collisions[var159 + (var165 + 1) * var45.wid] & 1 != 0) {
+                                                if (var45.hasColl(var159, var165 + 1)) {
                                                     var54 = var159 >= 0 && var159 < var45.wid && var165 - 1 >= 0 && var165 - 1 < var45.hei && var45.collisions[var159 + (var165 - 1) * var45.wid] & 512 != 0;
                                                 } else {
                                                     var54 = true;
@@ -350,7 +350,7 @@ class ThunderShield extends tool.weap.BaseShield {
                                     var314 = var159 + var165 * var312;
                                     var316 = var311[var314];
                                     if (var316 & 8 != 0) {
-                                        if (var159 < 0 || var159 >= var45.wid || var165 + 1 < 0 || var165 + 1 >= var45.hei || var45.collisions[var159 + (var165 + 1) * var45.wid] & 1 != 0) {
+                                        if (var45.hasColl(var159, var165 + 1)) {
                                             var54 = var159 >= 0 && var159 < var45.wid && var165 - 1 >= 0 && var165 - 1 < var45.hei && var45.collisions[var159 + (var165 - 1) * var45.wid] & 512 != 0;
                                         } else {
                                             var54 = true;
@@ -475,7 +475,7 @@ class ThunderShield extends tool.weap.BaseShield {
                                                     var445 = var59 + var401 * var443;
                                                     var447 = var442[var445];
                                                     if (var447 & 8 != 0) {
-                                                        if (var59 < 0 || var59 >= var436.wid || var401 + 1 < 0 || var401 + 1 >= var436.hei || var436.collisions[var59 + (var401 + 1) * var436.wid] & 1 != 0) {
+                                                        if (var436.hasColl(var59, var401 + 1)) {
                                                             var68 = var59 >= 0 && var59 < var436.wid && var401 - 1 >= 0 && var401 - 1 < var436.hei && var436.collisions[var59 + (var401 - 1) * var436.wid] & 512 != 0;
                                                         } else {
                                                             var68 = true;
@@ -504,7 +504,7 @@ class ThunderShield extends tool.weap.BaseShield {
                                             var445 = var59 + var401 * var443;
                                             var447 = var442[var445];
                                             if (var447 & 8 != 0) {
-                                                if (var59 < 0 || var59 >= var436.wid || var401 + 1 < 0 || var401 + 1 >= var436.hei || var436.collisions[var59 + (var401 + 1) * var436.wid] & 1 != 0) {
+                                                if (var436.hasColl(var59, var401 + 1)) {
                                                     var68 = var59 >= 0 && var59 < var436.wid && var401 - 1 >= 0 && var401 - 1 < var436.hei && var436.collisions[var59 + (var401 - 1) * var436.wid] & 512 != 0;
                                                 } else {
                                                     var68 = true;
@@ -594,7 +594,7 @@ class ThunderShield extends tool.weap.BaseShield {
                                                     var564 = var517 + var59 * var562;
                                                     var566 = var561[var564];
                                                     if (var566 & 8 != 0) {
-                                                        if (var517 < 0 || var517 >= var555.wid || var59 + 1 < 0 || var59 + 1 >= var555.hei || var555.collisions[var517 + (var59 + 1) * var555.wid] & 1 != 0) {
+                                                        if (var555.hasColl(var517, var59 + 1)) {
                                                             var610 = var517 >= 0 && var517 < var555.wid && var59 - 1 >= 0 && var59 - 1 < var555.hei && var555.collisions[var517 + (var59 - 1) * var555.wid] & 512 != 0;
                                                         } else {
                                                             var610 = true;
@@ -623,7 +623,7 @@ class ThunderShield extends tool.weap.BaseShield {
                                             var564 = var517 + var59 * var562;
                                             var566 = var561[var564];
                                             if (var566 & 8 != 0) {
-                                                if (var517 < 0 || var517 >= var555.wid || var59 + 1 < 0 || var59 + 1 >= var555.hei || var555.collisions[var517 + (var59 + 1) * var555.wid] & 1 != 0) {
+                                                if (var555.hasColl(var517, var59 + 1)) {
                                                     var610 = var517 >= 0 && var517 < var555.wid && var59 - 1 >= 0 && var59 - 1 < var555.hei && var555.collisions[var517 + (var59 - 1) * var555.wid] & 512 != 0;
                                                 } else {
                                                     var610 = true;
@@ -2026,7 +2026,7 @@ class ThunderShield extends tool.weap.BaseShield {
                                                 var935 = var856 + var869 * var933;
                                                 var937 = var932[var935];
                                                 if (var937 & 8 != 0) {
-                                                    if (var856 < 0 || var856 >= var70.wid || var869 + 1 < 0 || var869 + 1 >= var70.hei || var70.collisions[var856 + (var869 + 1) * var70.wid] & 1 != 0) {
+                                                    if (var70.hasColl(var856, var869 + 1)) {
                                                         var84 = var856 >= 0 && var856 < var70.wid && var869 - 1 >= 0 && var869 - 1 < var70.hei && var70.collisions[var856 + (var869 - 1) * var70.wid] & 512 != 0;
                                                     } else {
                                                         var84 = true;
@@ -2059,7 +2059,7 @@ class ThunderShield extends tool.weap.BaseShield {
                                         var935 = var856 + var869 * var933;
                                         var937 = var932[var935];
                                         if (var937 & 8 != 0) {
-                                            if (var856 < 0 || var856 >= var70.wid || var869 + 1 < 0 || var869 + 1 >= var70.hei || var70.collisions[var856 + (var869 + 1) * var70.wid] & 1 != 0) {
+                                            if (var70.hasColl(var856, var869 + 1)) {
                                                 var84 = var856 >= 0 && var856 < var70.wid && var869 - 1 >= 0 && var869 - 1 < var70.hei && var70.collisions[var856 + (var869 - 1) * var70.wid] & 512 != 0;
                                             } else {
                                                 var84 = true;
@@ -2129,7 +2129,7 @@ class ThunderShield extends tool.weap.BaseShield {
                                                     var1043 = var878 + var891 * var1041;
                                                     var1045 = var1040[var1043];
                                                     if (var1045 & 8 != 0) {
-                                                        if (var878 < 0 || var878 >= var82.wid || var891 + 1 < 0 || var891 + 1 >= var82.hei || var82.collisions[var878 + (var891 + 1) * var82.wid] & 1 != 0) {
+                                                        if (var82.hasColl(var878, var891 + 1)) {
                                                             var88 = var878 >= 0 && var878 < var82.wid && var891 - 1 >= 0 && var891 - 1 < var82.hei && var82.collisions[var878 + (var891 - 1) * var82.wid] & 512 != 0;
                                                         } else {
                                                             var88 = true;
@@ -2162,7 +2162,7 @@ class ThunderShield extends tool.weap.BaseShield {
                                             var1043 = var878 + var891 * var1041;
                                             var1045 = var1040[var1043];
                                             if (var1045 & 8 != 0) {
-                                                if (var878 < 0 || var878 >= var82.wid || var891 + 1 < 0 || var891 + 1 >= var82.hei || var82.collisions[var878 + (var891 + 1) * var82.wid] & 1 != 0) {
+                                                if (var82.hasColl(var878, var891 + 1)) {
                                                     var88 = var878 >= 0 && var878 < var82.wid && var891 - 1 >= 0 && var891 - 1 < var82.hei && var82.collisions[var878 + (var891 - 1) * var82.wid] & 512 != 0;
                                                 } else {
                                                     var88 = true;
@@ -2281,7 +2281,7 @@ class ThunderShield extends tool.weap.BaseShield {
                                                             var1174 = var93 + var1130 * var1172;
                                                             var1176 = var1171[var1174];
                                                             if (var1176 & 8 != 0) {
-                                                                if (var93 < 0 || var93 >= var1165.wid || var1130 + 1 < 0 || var1130 + 1 >= var1165.hei || var1165.collisions[var93 + (var1130 + 1) * var1165.wid] & 1 != 0) {
+                                                                if (var1165.hasColl(var93, var1130 + 1)) {
                                                                     var102 = var93 >= 0 && var93 < var1165.wid && var1130 - 1 >= 0 && var1130 - 1 < var1165.hei && var1165.collisions[var93 + (var1130 - 1) * var1165.wid] & 512 != 0;
                                                                 } else {
                                                                     var102 = true;
@@ -2314,7 +2314,7 @@ class ThunderShield extends tool.weap.BaseShield {
                                                     var1174 = var93 + var1130 * var1172;
                                                     var1176 = var1171[var1174];
                                                     if (var1176 & 8 != 0) {
-                                                        if (var93 < 0 || var93 >= var1165.wid || var1130 + 1 < 0 || var1130 + 1 >= var1165.hei || var1165.collisions[var93 + (var1130 + 1) * var1165.wid] & 1 != 0) {
+                                                        if (var1165.hasColl(var93, var1130 + 1)) {
                                                             var102 = var93 >= 0 && var93 < var1165.wid && var1130 - 1 >= 0 && var1130 - 1 < var1165.hei && var1165.collisions[var93 + (var1130 - 1) * var1165.wid] & 512 != 0;
                                                         } else {
                                                             var102 = true;
@@ -2398,7 +2398,7 @@ class ThunderShield extends tool.weap.BaseShield {
                                                             var1293 = var1246 + var93 * var1291;
                                                             var1295 = var1290[var1293];
                                                             if (var1295 & 8 != 0) {
-                                                                if (var1246 < 0 || var1246 >= var1284.wid || var93 + 1 < 0 || var93 + 1 >= var1284.hei || var1284.collisions[var1246 + (var93 + 1) * var1284.wid] & 1 != 0) {
+                                                                if (var1284.hasColl(var1246, var93 + 1)) {
                                                                     var1339 = var1246 >= 0 && var1246 < var1284.wid && var93 - 1 >= 0 && var93 - 1 < var1284.hei && var1284.collisions[var1246 + (var93 - 1) * var1284.wid] & 512 != 0;
                                                                 } else {
                                                                     var1339 = true;
@@ -2431,7 +2431,7 @@ class ThunderShield extends tool.weap.BaseShield {
                                                     var1293 = var1246 + var93 * var1291;
                                                     var1295 = var1290[var1293];
                                                     if (var1295 & 8 != 0) {
-                                                        if (var1246 < 0 || var1246 >= var1284.wid || var93 + 1 < 0 || var93 + 1 >= var1284.hei || var1284.collisions[var1246 + (var93 + 1) * var1284.wid] & 1 != 0) {
+                                                        if (var1284.hasColl(var1246, var93 + 1)) {
                                                             var1339 = var1246 >= 0 && var1246 < var1284.wid && var93 - 1 >= 0 && var93 - 1 < var1284.hei && var1284.collisions[var1246 + (var93 - 1) * var1284.wid] & 512 != 0;
                                                         } else {
                                                             var1339 = true;

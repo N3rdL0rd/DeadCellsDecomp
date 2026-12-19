@@ -1132,7 +1132,7 @@ class Game extends Process implements hxbit.Serializable {
                                         }
                                         if (var203 >= 0 && var203 < var34.wid && var219 >= 0 && var219 < var34.hei) {
                                             if (var34.collisions[var203 + var219 * var34.wid] & 8 != 0) {
-                                                if (var203 < 0 || var203 >= var34.wid || var219 + 1 < 0 || var219 + 1 >= var34.hei || var34.collisions[var203 + (var219 + 1) * var34.wid] & 1 != 0) {
+                                                if (var34.hasColl(var203, var219 + 1)) {
                                                     cdInst = var203 >= 0 && var203 < var34.wid && var219 - 1 >= 0 && var219 - 1 < var34.hei && var34.collisions[var203 + (var219 - 1) * var34.wid] & 512 != 0;
                                                 } else {
                                                     cdInst = true;
@@ -1161,7 +1161,7 @@ class Game extends Process implements hxbit.Serializable {
                                 }
                                 if (var203 >= 0 && var203 < var34.wid && var219 >= 0 && var219 < var34.hei) {
                                     if (var34.collisions[var203 + var219 * var34.wid] & 8 != 0) {
-                                        if (var203 < 0 || var203 >= var34.wid || var219 + 1 < 0 || var219 + 1 >= var34.hei || var34.collisions[var203 + (var219 + 1) * var34.wid] & 1 != 0) {
+                                        if (var34.hasColl(var203, var219 + 1)) {
                                             cdInst = var203 >= 0 && var203 < var34.wid && var219 - 1 >= 0 && var219 - 1 < var34.hei && var34.collisions[var203 + (var219 - 1) * var34.wid] & 512 != 0;
                                         } else {
                                             cdInst = true;
@@ -1219,7 +1219,7 @@ class Game extends Process implements hxbit.Serializable {
                                             }
                                             if (var228 >= 0 && var228 < var46.wid && var241 >= 0 && var241 < var46.hei) {
                                                 if (var46.collisions[var228 + var241 * var46.wid] & 8 != 0) {
-                                                    if (var228 < 0 || var228 >= var46.wid || var241 + 1 < 0 || var241 + 1 >= var46.hei || var46.collisions[var228 + (var241 + 1) * var46.wid] & 1 != 0) {
+                                                    if (var46.hasColl(var228, var241 + 1)) {
                                                         var55 = var228 >= 0 && var228 < var46.wid && var241 - 1 >= 0 && var241 - 1 < var46.hei && var46.collisions[var228 + (var241 - 1) * var46.wid] & 512 != 0;
                                                     } else {
                                                         var55 = true;
@@ -1248,7 +1248,7 @@ class Game extends Process implements hxbit.Serializable {
                                     }
                                     if (var228 >= 0 && var228 < var46.wid && var241 >= 0 && var241 < var46.hei) {
                                         if (var46.collisions[var228 + var241 * var46.wid] & 8 != 0) {
-                                            if (var228 < 0 || var228 >= var46.wid || var241 + 1 < 0 || var241 + 1 >= var46.hei || var46.collisions[var228 + (var241 + 1) * var46.wid] & 1 != 0) {
+                                            if (var46.hasColl(var228, var241 + 1)) {
                                                 var55 = var228 >= 0 && var228 < var46.wid && var241 - 1 >= 0 && var241 - 1 < var46.hei && var46.collisions[var228 + (var241 - 1) * var46.wid] & 512 != 0;
                                             } else {
                                                 var55 = true;
@@ -1341,7 +1341,7 @@ class Game extends Process implements hxbit.Serializable {
                                                     }
                                                     if (var60 >= 0 && var60 < var512.wid && var477 >= 0 && var477 < var512.hei) {
                                                         if (var512.collisions[var60 + var477 * var512.wid] & 8 != 0) {
-                                                            if (var60 < 0 || var60 >= var512.wid || var477 + 1 < 0 || var477 + 1 >= var512.hei || var512.collisions[var60 + (var477 + 1) * var512.wid] & 1 != 0) {
+                                                            if (var512.hasColl(var60, var477 + 1)) {
                                                                 var69 = var60 >= 0 && var60 < var512.wid && var477 - 1 >= 0 && var477 - 1 < var512.hei && var512.collisions[var60 + (var477 - 1) * var512.wid] & 512 != 0;
                                                             } else {
                                                                 var69 = true;
@@ -1370,7 +1370,7 @@ class Game extends Process implements hxbit.Serializable {
                                             }
                                             if (var60 >= 0 && var60 < var512.wid && var477 >= 0 && var477 < var512.hei) {
                                                 if (var512.collisions[var60 + var477 * var512.wid] & 8 != 0) {
-                                                    if (var60 < 0 || var60 >= var512.wid || var477 + 1 < 0 || var477 + 1 >= var512.hei || var512.collisions[var60 + (var477 + 1) * var512.wid] & 1 != 0) {
+                                                    if (var512.hasColl(var60, var477 + 1)) {
                                                         var69 = var60 >= 0 && var60 < var512.wid && var477 - 1 >= 0 && var477 - 1 < var512.hei && var512.collisions[var60 + (var477 - 1) * var512.wid] & 512 != 0;
                                                     } else {
                                                         var69 = true;
@@ -1441,7 +1441,7 @@ class Game extends Process implements hxbit.Serializable {
                                                     }
                                                     if (var593 >= 0 && var593 < var631.wid && var60 >= 0 && var60 < var631.hei) {
                                                         if (var631.collisions[var593 + var60 * var631.wid] & 8 != 0) {
-                                                            if (var593 < 0 || var593 >= var631.wid || var60 + 1 < 0 || var60 + 1 >= var631.hei || var631.collisions[var593 + (var60 + 1) * var631.wid] & 1 != 0) {
+                                                            if (var631.hasColl(var593, var60 + 1)) {
                                                                 var686 = var593 >= 0 && var593 < var631.wid && var60 - 1 >= 0 && var60 - 1 < var631.hei && var631.collisions[var593 + (var60 - 1) * var631.wid] & 512 != 0;
                                                             } else {
                                                                 var686 = true;
@@ -1470,7 +1470,7 @@ class Game extends Process implements hxbit.Serializable {
                                             }
                                             if (var593 >= 0 && var593 < var631.wid && var60 >= 0 && var60 < var631.hei) {
                                                 if (var631.collisions[var593 + var60 * var631.wid] & 8 != 0) {
-                                                    if (var593 < 0 || var593 >= var631.wid || var60 + 1 < 0 || var60 + 1 >= var631.hei || var631.collisions[var593 + (var60 + 1) * var631.wid] & 1 != 0) {
+                                                    if (var631.hasColl(var593, var60 + 1)) {
                                                         var686 = var593 >= 0 && var593 < var631.wid && var60 - 1 >= 0 && var60 - 1 < var631.hei && var631.collisions[var593 + (var60 - 1) * var631.wid] & 512 != 0;
                                                     } else {
                                                         var686 = true;

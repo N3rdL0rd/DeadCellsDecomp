@@ -438,11 +438,11 @@ class PurpleGarden extends BiomeDisp {
                         var43 = pf.walkY - curHeight;
                         var var112: Bool;
                         if (x >= 0 && x < lmap3.wid && var43 >= 0 && var43 < lmap3.hei) {
-                            if (x < 0 || x >= lmap3.wid || var43 < 0 || var43 >= lmap3.hei || lmap3.collisions[x + var43 * lmap3.wid] & 225 == 1) {
+                            if (lmap3.hasCollEq(x, var43, 225, 1)) {
                                 var var29: Bool;
                                 if (x >= 0 && x < lmap3.wid && var43 >= 0 && var43 < lmap3.hei) {
                                     if (lmap3.collisions[x + var43 * lmap3.wid] & 8 != 0) {
-                                        if (x < 0 || x >= lmap3.wid || var43 + 1 < 0 || var43 + 1 >= lmap3.hei || lmap3.collisions[x + (var43 + 1) * lmap3.wid] & 1 != 0) {
+                                        if (lmap3.hasColl(x, var43 + 1)) {
                                             var29 = x >= 0 && x < lmap3.wid && var43 - 1 >= 0 && var43 - 1 < lmap3.hei && lmap3.collisions[x + (var43 - 1) * lmap3.wid] & 512 != 0;
                                         } else {
                                             var29 = true;
@@ -478,11 +478,11 @@ class PurpleGarden extends BiomeDisp {
                 pfCollY = pf.collY;
                 var var196: Bool;
                 if (x >= 0 && x < lmap4.wid && pfCollY >= 0 && pfCollY < lmap4.hei) {
-                    if (x < 0 || x >= lmap4.wid || pfCollY < 0 || pfCollY >= lmap4.hei || lmap4.collisions[x + pfCollY * lmap4.wid] & 225 == 1) {
+                    if (lmap4.hasCollEq(x, pfCollY, 225, 1)) {
                         var var194: Bool;
                         if (x >= 0 && x < lmap4.wid && pfCollY >= 0 && pfCollY < lmap4.hei) {
                             if (lmap4.collisions[x + pfCollY * lmap4.wid] & 8 != 0) {
-                                if (x < 0 || x >= lmap4.wid || pfCollY + 1 < 0 || pfCollY + 1 >= lmap4.hei || lmap4.collisions[x + (pfCollY + 1) * lmap4.wid] & 1 != 0) {
+                                if (lmap4.hasColl(x, pfCollY + 1)) {
                                     var194 = x >= 0 && x < lmap4.wid && pfCollY - 1 >= 0 && pfCollY - 1 < lmap4.hei && lmap4.collisions[x + (pfCollY - 1) * lmap4.wid] & 512 != 0;
                                 } else {
                                     var194 = true;
@@ -507,11 +507,11 @@ class PurpleGarden extends BiomeDisp {
                     var var201: Int;
                     var201 = pf.walkY - curHeight;
                     if (x >= 0 && x < lmap2.wid && var201 >= 0 && var201 < lmap2.hei) {
-                        if (x < 0 || x >= lmap2.wid || var201 < 0 || var201 >= lmap2.hei || lmap2.collisions[x + var201 * lmap2.wid] & 225 == 1) {
+                        if (lmap2.hasCollEq(x, var201, 225, 1)) {
                             var var275: Bool;
                             if (x >= 0 && x < lmap2.wid && var201 >= 0 && var201 < lmap2.hei) {
                                 if (lmap2.collisions[x + var201 * lmap2.wid] & 8 != 0) {
-                                    if (x < 0 || x >= lmap2.wid || var201 + 1 < 0 || var201 + 1 >= lmap2.hei || lmap2.collisions[x + (var201 + 1) * lmap2.wid] & 1 != 0) {
+                                    if (lmap2.hasColl(x, var201 + 1)) {
                                         var275 = x >= 0 && x < lmap2.wid && var201 - 1 >= 0 && var201 - 1 < lmap2.hei && lmap2.collisions[x + (var201 - 1) * lmap2.wid] & 512 != 0;
                                     } else {
                                         var275 = true;
@@ -814,7 +814,7 @@ class PurpleGarden extends BiomeDisp {
                     if (!var18) {
                         var lmap4: LevelMap;
                         lmap4 = this.lmap;
-                        var22 = cx - 1 < 0 || cx - 1 >= lmap4.wid || cy < 0 || cy >= lmap4.hei || lmap4.collisions[cx - 1 + cy * lmap4.wid] & 1 != 0;
+                        var22 = lmap4.hasColl(cx - 1, cy);
                     } else {
                         var22 = true;
                     }
@@ -822,7 +822,7 @@ class PurpleGarden extends BiomeDisp {
                     if (!var22) {
                         var lmap5: LevelMap;
                         lmap5 = this.lmap;
-                        var24 = cx + 1 < 0 || cx + 1 >= lmap5.wid || cy < 0 || cy >= lmap5.hei || lmap5.collisions[cx + 1 + cy * lmap5.wid] & 1 != 0;
+                        var24 = lmap5.hasColl(cx + 1, cy);
                     } else {
                         var24 = true;
                     }
@@ -832,7 +832,7 @@ class PurpleGarden extends BiomeDisp {
                         lmap6 = this.lmap;
                         var var114: Int;
                         var114 = cx - 1;
-                        var25 = var114 < 0 || var114 >= lmap6.wid || cy + 1 < 0 || cy + 1 >= lmap6.hei || lmap6.collisions[var114 + (cy + 1) * lmap6.wid] & 1 != 0;
+                        var25 = lmap6.hasColl(var114, cy + 1);
                         var25 = !var25;
                     } else {
                         var25 = true;
@@ -892,7 +892,7 @@ class PurpleGarden extends BiomeDisp {
                                 if (((Std.int(var232) & 1073741823) : Int) % 10007 / 10007.0 < 0.5) {
                                     var lmap8: LevelMap;
                                     lmap8 = this.lmap;
-                                    if (!(cx < 0 || cx >= lmap8.wid || cy - 4 < 0 || cy - 4 >= lmap8.hei || lmap8.collisions[cx + (cy - 4) * lmap8.wid] & 1 != 0)) {
+                                    if (!(lmap8.hasColl(cx, cy - 4))) {
                                         super.addCauldronBrasero(px, py, "fireCauldronPurple");
                                     }
                                 } else {

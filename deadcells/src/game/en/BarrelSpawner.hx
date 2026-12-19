@@ -141,7 +141,7 @@ class BarrelSpawner extends Entity {
                                             }
                                             if (var223 >= 0 && var223 < var36.wid && var236 >= 0 && var236 < var36.hei) {
                                                 if (var36.collisions[var223 + var236 * var36.wid] & 8 != 0) {
-                                                    if (var223 < 0 || var223 >= var36.wid || var236 + 1 < 0 || var236 + 1 >= var36.hei || var36.collisions[var223 + (var236 + 1) * var36.wid] & 1 != 0) {
+                                                    if (var36.hasColl(var223, var236 + 1)) {
                                                         var52 = var223 >= 0 && var223 < var36.wid && var236 - 1 >= 0 && var236 - 1 < var36.hei && var36.collisions[var223 + (var236 - 1) * var36.wid] & 512 != 0;
                                                     } else {
                                                         var52 = true;
@@ -167,7 +167,7 @@ class BarrelSpawner extends Entity {
                                         }
                                         if (var223 >= 0 && var223 < var36.wid && var236 >= 0 && var236 < var36.hei) {
                                             if (var36.collisions[var223 + var236 * var36.wid] & 8 != 0) {
-                                                if (var223 < 0 || var223 >= var36.wid || var236 + 1 < 0 || var236 + 1 >= var36.hei || var36.collisions[var223 + (var236 + 1) * var36.wid] & 1 != 0) {
+                                                if (var36.hasColl(var223, var236 + 1)) {
                                                     var52 = var223 >= 0 && var223 < var36.wid && var236 - 1 >= 0 && var236 - 1 < var36.hei && var36.collisions[var223 + (var236 - 1) * var36.wid] & 512 != 0;
                                                 } else {
                                                     var52 = true;
@@ -214,7 +214,7 @@ class BarrelSpawner extends Entity {
                                                 }
                                                 if (var245 >= 0 && var245 < var50.wid && var256 >= 0 && var256 < var50.hei) {
                                                     if (var50.collisions[var245 + var256 * var50.wid] & 8 != 0) {
-                                                        if (var245 < 0 || var245 >= var50.wid || var256 + 1 < 0 || var256 + 1 >= var50.hei || var50.collisions[var245 + (var256 + 1) * var50.wid] & 1 != 0) {
+                                                        if (var50.hasColl(var245, var256 + 1)) {
                                                             var59 = var245 >= 0 && var245 < var50.wid && var256 - 1 >= 0 && var256 - 1 < var50.hei && var50.collisions[var245 + (var256 - 1) * var50.wid] & 512 != 0;
                                                         } else {
                                                             var59 = true;
@@ -240,7 +240,7 @@ class BarrelSpawner extends Entity {
                                             }
                                             if (var245 >= 0 && var245 < var50.wid && var256 >= 0 && var256 < var50.hei) {
                                                 if (var50.collisions[var245 + var256 * var50.wid] & 8 != 0) {
-                                                    if (var245 < 0 || var245 >= var50.wid || var256 + 1 < 0 || var256 + 1 >= var50.hei || var50.collisions[var245 + (var256 + 1) * var50.wid] & 1 != 0) {
+                                                    if (var50.hasColl(var245, var256 + 1)) {
                                                         var59 = var245 >= 0 && var245 < var50.wid && var256 - 1 >= 0 && var256 - 1 < var50.hei && var50.collisions[var245 + (var256 - 1) * var50.wid] & 512 != 0;
                                                     } else {
                                                         var59 = true;
@@ -347,7 +347,7 @@ class BarrelSpawner extends Entity {
                                                             }
                                                             if (var64 >= 0 && var64 < var527.wid && var492 >= 0 && var492 < var527.hei) {
                                                                 if (var527.collisions[var64 + var492 * var527.wid] & 8 != 0) {
-                                                                    if (var64 < 0 || var64 >= var527.wid || var492 + 1 < 0 || var492 + 1 >= var527.hei || var527.collisions[var64 + (var492 + 1) * var527.wid] & 1 != 0) {
+                                                                    if (var527.hasColl(var64, var492 + 1)) {
                                                                         var73 = var64 >= 0 && var64 < var527.wid && var492 - 1 >= 0 && var492 - 1 < var527.hei && var527.collisions[var64 + (var492 - 1) * var527.wid] & 512 != 0;
                                                                     } else {
                                                                         var73 = true;
@@ -376,7 +376,7 @@ class BarrelSpawner extends Entity {
                                                     }
                                                     if (var64 >= 0 && var64 < var527.wid && var492 >= 0 && var492 < var527.hei) {
                                                         if (var527.collisions[var64 + var492 * var527.wid] & 8 != 0) {
-                                                            if (var64 < 0 || var64 >= var527.wid || var492 + 1 < 0 || var492 + 1 >= var527.hei || var527.collisions[var64 + (var492 + 1) * var527.wid] & 1 != 0) {
+                                                            if (var527.hasColl(var64, var492 + 1)) {
                                                                 var73 = var64 >= 0 && var64 < var527.wid && var492 - 1 >= 0 && var492 - 1 < var527.hei && var527.collisions[var64 + (var492 - 1) * var527.wid] & 512 != 0;
                                                             } else {
                                                                 var73 = true;
@@ -450,7 +450,7 @@ class BarrelSpawner extends Entity {
                                                             }
                                                             if (var608 >= 0 && var608 < var646.wid && var64 >= 0 && var64 < var646.hei) {
                                                                 if (var646.collisions[var608 + var64 * var646.wid] & 8 != 0) {
-                                                                    if (var608 < 0 || var608 >= var646.wid || var64 + 1 < 0 || var64 + 1 >= var646.hei || var646.collisions[var608 + (var64 + 1) * var646.wid] & 1 != 0) {
+                                                                    if (var646.hasColl(var608, var64 + 1)) {
                                                                         var701 = var608 >= 0 && var608 < var646.wid && var64 - 1 >= 0 && var64 - 1 < var646.hei && var646.collisions[var608 + (var64 - 1) * var646.wid] & 512 != 0;
                                                                     } else {
                                                                         var701 = true;
@@ -479,7 +479,7 @@ class BarrelSpawner extends Entity {
                                                     }
                                                     if (var608 >= 0 && var608 < var646.wid && var64 >= 0 && var64 < var646.hei) {
                                                         if (var646.collisions[var608 + var64 * var646.wid] & 8 != 0) {
-                                                            if (var608 < 0 || var608 >= var646.wid || var64 + 1 < 0 || var64 + 1 >= var646.hei || var646.collisions[var608 + (var64 + 1) * var646.wid] & 1 != 0) {
+                                                            if (var646.hasColl(var608, var64 + 1)) {
                                                                 var701 = var608 >= 0 && var608 < var646.wid && var64 - 1 >= 0 && var64 - 1 < var646.hei && var646.collisions[var608 + (var64 - 1) * var646.wid] & 512 != 0;
                                                             } else {
                                                                 var701 = true;

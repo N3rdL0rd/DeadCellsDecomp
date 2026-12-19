@@ -80,7 +80,7 @@ class TopClockTower extends BiomeDisp {
                     var lmap3: LevelMap;
                     lmap3 = this.lmap;
                     var var163: Bool;
-                    if (!(startX - 1 < 0 || startX - 1 >= lmap3.wid || ceil < 0 || ceil >= lmap3.hei || lmap3.collisions[startX - 1 + ceil * lmap3.wid] & 1 != 0)) {
+                    if (!(lmap3.hasColl(startX - 1, ceil))) {
                         var lmap2: LevelMap;
                         lmap2 = this.lmap;
                         var var107: Int;
@@ -91,7 +91,7 @@ class TopClockTower extends BiomeDisp {
                         if (var107 >= 0 && var107 < lmap2.wid && ceil - 1 >= 0 && ceil - 1 < lmap2.hei) {
                             if (var107 >= 0 && var107 < lmap2.wid && var109 >= 0 && var109 < lmap2.hei) {
                                 if (lmap2.collisions[var107 + var109 * lmap2.wid] & 8 != 0) {
-                                    if (var107 < 0 || var107 >= lmap2.wid || var109 + 1 < 0 || var109 + 1 >= lmap2.hei || lmap2.collisions[var107 + (var109 + 1) * lmap2.wid] & 1 != 0) {
+                                    if (lmap2.hasColl(var107, var109 + 1)) {
                                         var28 = var107 >= 0 && var107 < lmap2.wid && var109 - 1 >= 0 && var109 - 1 < lmap2.hei && lmap2.collisions[var107 + (var109 - 1) * lmap2.wid] & 512 != 0;
                                     } else {
                                         var28 = true;
@@ -120,7 +120,7 @@ class TopClockTower extends BiomeDisp {
                     var lmap4: LevelMap;
                     lmap4 = this.lmap;
                     var var253: Bool;
-                    if (!(endX + 1 < 0 || endX + 1 >= lmap4.wid || ceil < 0 || ceil >= lmap4.hei || lmap4.collisions[endX + 1 + ceil * lmap4.wid] & 1 != 0)) {
+                    if (!(lmap4.hasColl(endX + 1, ceil))) {
                         var lmap5: LevelMap;
                         lmap5 = this.lmap;
                         var var192: Int;
@@ -131,7 +131,7 @@ class TopClockTower extends BiomeDisp {
                         if (var192 >= 0 && var192 < lmap5.wid && ceil - 1 >= 0 && ceil - 1 < lmap5.hei) {
                             if (var192 >= 0 && var192 < lmap5.wid && var194 >= 0 && var194 < lmap5.hei) {
                                 if (lmap5.collisions[var192 + var194 * lmap5.wid] & 8 != 0) {
-                                    if (var192 < 0 || var192 >= lmap5.wid || var194 + 1 < 0 || var194 + 1 >= lmap5.hei || lmap5.collisions[var192 + (var194 + 1) * lmap5.wid] & 1 != 0) {
+                                    if (lmap5.hasColl(var192, var194 + 1)) {
                                         var251 = var192 >= 0 && var192 < lmap5.wid && var194 - 1 >= 0 && var194 - 1 < lmap5.hei && lmap5.collisions[var192 + (var194 - 1) * lmap5.wid] & 512 != 0;
                                     } else {
                                         var251 = true;

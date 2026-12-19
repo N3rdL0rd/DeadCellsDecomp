@@ -192,7 +192,7 @@ class ShopReroll extends en.Interactive {
                                 }
                                 if (var97 >= 0 && var97 < var15.wid && var108 >= 0 && var108 < var15.hei) {
                                     if (var15.collisions[var97 + var108 * var15.wid] & 8 != 0) {
-                                        if (var97 < 0 || var97 >= var15.wid || var108 + 1 < 0 || var108 + 1 >= var15.hei || var15.collisions[var97 + (var108 + 1) * var15.wid] & 1 != 0) {
+                                        if (var15.hasColl(var97, var108 + 1)) {
                                             var36 = var97 >= 0 && var97 < var15.wid && var108 - 1 >= 0 && var108 - 1 < var15.hei && var15.collisions[var97 + (var108 - 1) * var15.wid] & 512 != 0;
                                         } else {
                                             var36 = true;
@@ -218,7 +218,7 @@ class ShopReroll extends en.Interactive {
                             }
                             if (var97 >= 0 && var97 < var15.wid && var108 >= 0 && var108 < var15.hei) {
                                 if (var15.collisions[var97 + var108 * var15.wid] & 8 != 0) {
-                                    if (var97 < 0 || var97 >= var15.wid || var108 + 1 < 0 || var108 + 1 >= var15.hei || var15.collisions[var97 + (var108 + 1) * var15.wid] & 1 != 0) {
+                                    if (var15.hasColl(var97, var108 + 1)) {
                                         var36 = var97 >= 0 && var97 < var15.wid && var108 - 1 >= 0 && var108 - 1 < var15.hei && var15.collisions[var97 + (var108 - 1) * var15.wid] & 512 != 0;
                                     } else {
                                         var36 = true;
@@ -266,7 +266,7 @@ class ShopReroll extends en.Interactive {
                                     }
                                     if (var117 >= 0 && var117 < var34.wid && var128 >= 0 && var128 < var34.hei) {
                                         if (var34.collisions[var117 + var128 * var34.wid] & 8 != 0) {
-                                            if (var117 < 0 || var117 >= var34.wid || var128 + 1 < 0 || var128 + 1 >= var34.hei || var34.collisions[var117 + (var128 + 1) * var34.wid] & 1 != 0) {
+                                            if (var34.hasColl(var117, var128 + 1)) {
                                                 var43 = var117 >= 0 && var117 < var34.wid && var128 - 1 >= 0 && var128 - 1 < var34.hei && var34.collisions[var117 + (var128 - 1) * var34.wid] & 512 != 0;
                                             } else {
                                                 var43 = true;
@@ -292,7 +292,7 @@ class ShopReroll extends en.Interactive {
                                 }
                                 if (var117 >= 0 && var117 < var34.wid && var128 >= 0 && var128 < var34.hei) {
                                     if (var34.collisions[var117 + var128 * var34.wid] & 8 != 0) {
-                                        if (var117 < 0 || var117 >= var34.wid || var128 + 1 < 0 || var128 + 1 >= var34.hei || var34.collisions[var117 + (var128 + 1) * var34.wid] & 1 != 0) {
+                                        if (var34.hasColl(var117, var128 + 1)) {
                                             var43 = var117 >= 0 && var117 < var34.wid && var128 - 1 >= 0 && var128 - 1 < var34.hei && var34.collisions[var117 + (var128 - 1) * var34.wid] & 512 != 0;
                                         } else {
                                             var43 = true;
@@ -383,7 +383,7 @@ class ShopReroll extends en.Interactive {
                                                 }
                                                 if (var48 >= 0 && var48 < var399.wid && var364 >= 0 && var364 < var399.hei) {
                                                     if (var399.collisions[var48 + var364 * var399.wid] & 8 != 0) {
-                                                        if (var48 < 0 || var48 >= var399.wid || var364 + 1 < 0 || var364 + 1 >= var399.hei || var399.collisions[var48 + (var364 + 1) * var399.wid] & 1 != 0) {
+                                                        if (var399.hasColl(var48, var364 + 1)) {
                                                             var57 = var48 >= 0 && var48 < var399.wid && var364 - 1 >= 0 && var364 - 1 < var399.hei && var399.collisions[var48 + (var364 - 1) * var399.wid] & 512 != 0;
                                                         } else {
                                                             var57 = true;
@@ -412,7 +412,7 @@ class ShopReroll extends en.Interactive {
                                         }
                                         if (var48 >= 0 && var48 < var399.wid && var364 >= 0 && var364 < var399.hei) {
                                             if (var399.collisions[var48 + var364 * var399.wid] & 8 != 0) {
-                                                if (var48 < 0 || var48 >= var399.wid || var364 + 1 < 0 || var364 + 1 >= var399.hei || var399.collisions[var48 + (var364 + 1) * var399.wid] & 1 != 0) {
+                                                if (var399.hasColl(var48, var364 + 1)) {
                                                     var57 = var48 >= 0 && var48 < var399.wid && var364 - 1 >= 0 && var364 - 1 < var399.hei && var399.collisions[var48 + (var364 - 1) * var399.wid] & 512 != 0;
                                                 } else {
                                                     var57 = true;
@@ -482,7 +482,7 @@ class ShopReroll extends en.Interactive {
                                                 }
                                                 if (var480 >= 0 && var480 < var518.wid && var48 >= 0 && var48 < var518.hei) {
                                                     if (var518.collisions[var480 + var48 * var518.wid] & 8 != 0) {
-                                                        if (var480 < 0 || var480 >= var518.wid || var48 + 1 < 0 || var48 + 1 >= var518.hei || var518.collisions[var480 + (var48 + 1) * var518.wid] & 1 != 0) {
+                                                        if (var518.hasColl(var480, var48 + 1)) {
                                                             var573 = var480 >= 0 && var480 < var518.wid && var48 - 1 >= 0 && var48 - 1 < var518.hei && var518.collisions[var480 + (var48 - 1) * var518.wid] & 512 != 0;
                                                         } else {
                                                             var573 = true;
@@ -511,7 +511,7 @@ class ShopReroll extends en.Interactive {
                                         }
                                         if (var480 >= 0 && var480 < var518.wid && var48 >= 0 && var48 < var518.hei) {
                                             if (var518.collisions[var480 + var48 * var518.wid] & 8 != 0) {
-                                                if (var480 < 0 || var480 >= var518.wid || var48 + 1 < 0 || var48 + 1 >= var518.hei || var518.collisions[var480 + (var48 + 1) * var518.wid] & 1 != 0) {
+                                                if (var518.hasColl(var480, var48 + 1)) {
                                                     var573 = var480 >= 0 && var480 < var518.wid && var48 - 1 >= 0 && var48 - 1 < var518.hei && var518.collisions[var480 + (var48 - 1) * var518.wid] & 512 != 0;
                                                 } else {
                                                     var573 = true;

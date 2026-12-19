@@ -140,7 +140,7 @@ class AnathemaProjectile extends Entity {
                     }
                     if (var4 >= 0 && var4 < var15.wid && var5 >= 0 && var5 < var15.hei) {
                         if (var15.collisions[var4 + var5 * var15.wid] & 8 != 0) {
-                            if (var4 < 0 || var4 >= var15.wid || var5 + 1 < 0 || var5 + 1 >= var15.hei || var15.collisions[var4 + (var5 + 1) * var15.wid] & 1 != 0) {
+                            if (var15.hasColl(var4, var5 + 1)) {
                                 var20 = var4 >= 0 && var4 < var15.wid && var5 - 1 >= 0 && var5 - 1 < var15.hei && var15.collisions[var4 + (var5 - 1) * var15.wid] & 512 != 0;
                             } else {
                                 var20 = true;
@@ -162,7 +162,7 @@ class AnathemaProjectile extends Entity {
                 }
                 if (var4 >= 0 && var4 < var15.wid && var5 >= 0 && var5 < var15.hei) {
                     if (var15.collisions[var4 + var5 * var15.wid] & 8 != 0) {
-                        if (var4 < 0 || var4 >= var15.wid || var5 + 1 < 0 || var5 + 1 >= var15.hei || var15.collisions[var4 + (var5 + 1) * var15.wid] & 1 != 0) {
+                        if (var15.hasColl(var4, var5 + 1)) {
                             var20 = var4 >= 0 && var4 < var15.wid && var5 - 1 >= 0 && var5 - 1 < var15.hei && var15.collisions[var4 + (var5 - 1) * var15.wid] & 512 != 0;
                         } else {
                             var20 = true;
@@ -231,7 +231,7 @@ class AnathemaProjectile extends Entity {
                         }
                         if (var6 >= 0 && var6 < var202.wid && var7 >= 0 && var7 < var202.hei) {
                             if (var202.collisions[var6 + var7 * var202.wid] & 8 != 0) {
-                                if (var6 < 0 || var6 >= var202.wid || var7 + 1 < 0 || var7 + 1 >= var202.hei || var202.collisions[var6 + (var7 + 1) * var202.wid] & 1 != 0) {
+                                if (var202.hasColl(var6, var7 + 1)) {
                                     var27 = var6 >= 0 && var6 < var202.wid && var7 - 1 >= 0 && var7 - 1 < var202.hei && var202.collisions[var6 + (var7 - 1) * var202.wid] & 512 != 0;
                                 } else {
                                     var27 = true;
@@ -253,7 +253,7 @@ class AnathemaProjectile extends Entity {
                     }
                     if (var6 >= 0 && var6 < var202.wid && var7 >= 0 && var7 < var202.hei) {
                         if (var202.collisions[var6 + var7 * var202.wid] & 8 != 0) {
-                            if (var6 < 0 || var6 >= var202.wid || var7 + 1 < 0 || var7 + 1 >= var202.hei || var202.collisions[var6 + (var7 + 1) * var202.wid] & 1 != 0) {
+                            if (var202.hasColl(var6, var7 + 1)) {
                                 var27 = var6 >= 0 && var6 < var202.wid && var7 - 1 >= 0 && var7 - 1 < var202.hei && var202.collisions[var6 + (var7 - 1) * var202.wid] & 512 != 0;
                             } else {
                                 var27 = true;
@@ -383,7 +383,7 @@ class AnathemaProjectile extends Entity {
                                         var350 = var33 + var303 * var348;
                                         var352 = var347[var350];
                                         if (var352 & 8 != 0) {
-                                            if (var33 < 0 || var33 >= var341.wid || var303 + 1 < 0 || var303 + 1 >= var341.hei || var341.collisions[var33 + (var303 + 1) * var341.wid] & 1 != 0) {
+                                            if (var341.hasColl(var33, var303 + 1)) {
                                                 var44 = var33 >= 0 && var33 < var341.wid && var303 - 1 >= 0 && var303 - 1 < var341.hei && var341.collisions[var33 + (var303 - 1) * var341.wid] & 512 != 0;
                                             } else {
                                                 var44 = true;
@@ -412,7 +412,7 @@ class AnathemaProjectile extends Entity {
                                 var350 = var33 + var303 * var348;
                                 var352 = var347[var350];
                                 if (var352 & 8 != 0) {
-                                    if (var33 < 0 || var33 >= var341.wid || var303 + 1 < 0 || var303 + 1 >= var341.hei || var341.collisions[var33 + (var303 + 1) * var341.wid] & 1 != 0) {
+                                    if (var341.hasColl(var33, var303 + 1)) {
                                         var44 = var33 >= 0 && var33 < var341.wid && var303 - 1 >= 0 && var303 - 1 < var341.hei && var341.collisions[var33 + (var303 - 1) * var341.wid] & 512 != 0;
                                     } else {
                                         var44 = true;
@@ -518,7 +518,7 @@ class AnathemaProjectile extends Entity {
                                         var478 = var426 + var33 * var476;
                                         var480 = var475[var478];
                                         if (var480 & 8 != 0) {
-                                            if (var426 < 0 || var426 >= var469.wid || var33 + 1 < 0 || var33 + 1 >= var469.hei || var469.collisions[var426 + (var33 + 1) * var469.wid] & 1 != 0) {
+                                            if (var469.hasColl(var426, var33 + 1)) {
                                                 var524 = var426 >= 0 && var426 < var469.wid && var33 - 1 >= 0 && var33 - 1 < var469.hei && var469.collisions[var426 + (var33 - 1) * var469.wid] & 512 != 0;
                                             } else {
                                                 var524 = true;
@@ -547,7 +547,7 @@ class AnathemaProjectile extends Entity {
                                 var478 = var426 + var33 * var476;
                                 var480 = var475[var478];
                                 if (var480 & 8 != 0) {
-                                    if (var426 < 0 || var426 >= var469.wid || var33 + 1 < 0 || var33 + 1 >= var469.hei || var469.collisions[var426 + (var33 + 1) * var469.wid] & 1 != 0) {
+                                    if (var469.hasColl(var426, var33 + 1)) {
                                         var524 = var426 >= 0 && var426 < var469.wid && var33 - 1 >= 0 && var33 - 1 < var469.hei && var469.collisions[var426 + (var33 - 1) * var469.wid] & 512 != 0;
                                     } else {
                                         var524 = true;
@@ -648,7 +648,7 @@ class AnathemaProjectile extends Entity {
                             }
                             if (var560 >= 0 && var560 < var606.wid && var561 >= 0 && var561 < var606.hei) {
                                 if (var606.collisions[var560 + var561 * var606.wid] & 8 != 0) {
-                                    if (var560 < 0 || var560 >= var606.wid || var561 + 1 < 0 || var561 + 1 >= var606.hei || var606.collisions[var560 + (var561 + 1) * var606.wid] & 1 != 0) {
+                                    if (var606.hasColl(var560, var561 + 1)) {
                                         var661 = var560 >= 0 && var560 < var606.wid && var561 - 1 >= 0 && var561 - 1 < var606.hei && var606.collisions[var560 + (var561 - 1) * var606.wid] & 512 != 0;
                                     } else {
                                         var661 = true;
@@ -670,7 +670,7 @@ class AnathemaProjectile extends Entity {
                         }
                         if (var560 >= 0 && var560 < var606.wid && var561 >= 0 && var561 < var606.hei) {
                             if (var606.collisions[var560 + var561 * var606.wid] & 8 != 0) {
-                                if (var560 < 0 || var560 >= var606.wid || var561 + 1 < 0 || var561 + 1 >= var606.hei || var606.collisions[var560 + (var561 + 1) * var606.wid] & 1 != 0) {
+                                if (var606.hasColl(var560, var561 + 1)) {
                                     var661 = var560 >= 0 && var560 < var606.wid && var561 - 1 >= 0 && var561 - 1 < var606.hei && var606.collisions[var560 + (var561 - 1) * var606.wid] & 512 != 0;
                                 } else {
                                     var661 = true;
@@ -739,7 +739,7 @@ class AnathemaProjectile extends Entity {
                                 }
                                 if (var562 >= 0 && var562 < var728.wid && var563 >= 0 && var563 < var728.hei) {
                                     if (var728.collisions[var562 + var563 * var728.wid] & 8 != 0) {
-                                        if (var562 < 0 || var562 >= var728.wid || var563 + 1 < 0 || var563 + 1 >= var728.hei || var728.collisions[var562 + (var563 + 1) * var728.wid] & 1 != 0) {
+                                        if (var728.hasColl(var562, var563 + 1)) {
                                             var783 = var562 >= 0 && var562 < var728.wid && var563 - 1 >= 0 && var563 - 1 < var728.hei && var728.collisions[var562 + (var563 - 1) * var728.wid] & 512 != 0;
                                         } else {
                                             var783 = true;
@@ -761,7 +761,7 @@ class AnathemaProjectile extends Entity {
                             }
                             if (var562 >= 0 && var562 < var728.wid && var563 >= 0 && var563 < var728.hei) {
                                 if (var728.collisions[var562 + var563 * var728.wid] & 8 != 0) {
-                                    if (var562 < 0 || var562 >= var728.wid || var563 + 1 < 0 || var563 + 1 >= var728.hei || var728.collisions[var562 + (var563 + 1) * var728.wid] & 1 != 0) {
+                                    if (var728.hasColl(var562, var563 + 1)) {
                                         var783 = var562 >= 0 && var562 < var728.wid && var563 - 1 >= 0 && var563 - 1 < var728.hei && var728.collisions[var562 + (var563 - 1) * var728.wid] & 512 != 0;
                                     } else {
                                         var783 = true;
@@ -903,7 +903,7 @@ class AnathemaProjectile extends Entity {
                                                 var887 = var834 + var839 * var885;
                                                 var889 = var884[var887];
                                                 if (var889 & 8 != 0) {
-                                                    if (var834 < 0 || var834 >= var878.wid || var839 + 1 < 0 || var839 + 1 >= var878.hei || var878.collisions[var834 + (var839 + 1) * var878.wid] & 1 != 0) {
+                                                    if (var878.hasColl(var834, var839 + 1)) {
                                                         var52 = var834 >= 0 && var834 < var878.wid && var839 - 1 >= 0 && var839 - 1 < var878.hei && var878.collisions[var834 + (var839 - 1) * var878.wid] & 512 != 0;
                                                     } else {
                                                         var52 = true;
@@ -932,7 +932,7 @@ class AnathemaProjectile extends Entity {
                                         var887 = var834 + var839 * var885;
                                         var889 = var884[var887];
                                         if (var889 & 8 != 0) {
-                                            if (var834 < 0 || var834 >= var878.wid || var839 + 1 < 0 || var839 + 1 >= var878.hei || var878.collisions[var834 + (var839 + 1) * var878.wid] & 1 != 0) {
+                                            if (var878.hasColl(var834, var839 + 1)) {
                                                 var52 = var834 >= 0 && var834 < var878.wid && var839 - 1 >= 0 && var839 - 1 < var878.hei && var878.collisions[var834 + (var839 - 1) * var878.wid] & 512 != 0;
                                             } else {
                                                 var52 = true;
@@ -1038,7 +1038,7 @@ class AnathemaProjectile extends Entity {
                                                 var1015 = var963 + var834 * var1013;
                                                 var1017 = var1012[var1015];
                                                 if (var1017 & 8 != 0) {
-                                                    if (var963 < 0 || var963 >= var1006.wid || var834 + 1 < 0 || var834 + 1 >= var1006.hei || var1006.collisions[var963 + (var834 + 1) * var1006.wid] & 1 != 0) {
+                                                    if (var1006.hasColl(var963, var834 + 1)) {
                                                         var1061 = var963 >= 0 && var963 < var1006.wid && var834 - 1 >= 0 && var834 - 1 < var1006.hei && var1006.collisions[var963 + (var834 - 1) * var1006.wid] & 512 != 0;
                                                     } else {
                                                         var1061 = true;
@@ -1067,7 +1067,7 @@ class AnathemaProjectile extends Entity {
                                         var1015 = var963 + var834 * var1013;
                                         var1017 = var1012[var1015];
                                         if (var1017 & 8 != 0) {
-                                            if (var963 < 0 || var963 >= var1006.wid || var834 + 1 < 0 || var834 + 1 >= var1006.hei || var1006.collisions[var963 + (var834 + 1) * var1006.wid] & 1 != 0) {
+                                            if (var1006.hasColl(var963, var834 + 1)) {
                                                 var1061 = var963 >= 0 && var963 < var1006.wid && var834 - 1 >= 0 && var834 - 1 < var1006.hei && var1006.collisions[var963 + (var834 - 1) * var1006.wid] & 512 != 0;
                                             } else {
                                                 var1061 = true;
@@ -1322,7 +1322,7 @@ class AnathemaProjectile extends Entity {
                                 }
                                 if (var95 >= 0 && var95 < var16.wid && var106 >= 0 && var106 < var16.hei) {
                                     if (var16.collisions[var95 + var106 * var16.wid] & 8 != 0) {
-                                        if (var95 < 0 || var95 >= var16.wid || var106 + 1 < 0 || var106 + 1 >= var16.hei || var16.collisions[var95 + (var106 + 1) * var16.wid] & 1 != 0) {
+                                        if (var16.hasColl(var95, var106 + 1)) {
                                             var37 = var95 >= 0 && var95 < var16.wid && var106 - 1 >= 0 && var106 - 1 < var16.hei && var16.collisions[var95 + (var106 - 1) * var16.wid] & 512 != 0;
                                         } else {
                                             var37 = true;
@@ -1348,7 +1348,7 @@ class AnathemaProjectile extends Entity {
                             }
                             if (var95 >= 0 && var95 < var16.wid && var106 >= 0 && var106 < var16.hei) {
                                 if (var16.collisions[var95 + var106 * var16.wid] & 8 != 0) {
-                                    if (var95 < 0 || var95 >= var16.wid || var106 + 1 < 0 || var106 + 1 >= var16.hei || var16.collisions[var95 + (var106 + 1) * var16.wid] & 1 != 0) {
+                                    if (var16.hasColl(var95, var106 + 1)) {
                                         var37 = var95 >= 0 && var95 < var16.wid && var106 - 1 >= 0 && var106 - 1 < var16.hei && var16.collisions[var95 + (var106 - 1) * var16.wid] & 512 != 0;
                                     } else {
                                         var37 = true;
@@ -1396,7 +1396,7 @@ class AnathemaProjectile extends Entity {
                                     }
                                     if (var115 >= 0 && var115 < var35.wid && var126 >= 0 && var126 < var35.hei) {
                                         if (var35.collisions[var115 + var126 * var35.wid] & 8 != 0) {
-                                            if (var115 < 0 || var115 >= var35.wid || var126 + 1 < 0 || var126 + 1 >= var35.hei || var35.collisions[var115 + (var126 + 1) * var35.wid] & 1 != 0) {
+                                            if (var35.hasColl(var115, var126 + 1)) {
                                                 var44 = var115 >= 0 && var115 < var35.wid && var126 - 1 >= 0 && var126 - 1 < var35.hei && var35.collisions[var115 + (var126 - 1) * var35.wid] & 512 != 0;
                                             } else {
                                                 var44 = true;
@@ -1422,7 +1422,7 @@ class AnathemaProjectile extends Entity {
                                 }
                                 if (var115 >= 0 && var115 < var35.wid && var126 >= 0 && var126 < var35.hei) {
                                     if (var35.collisions[var115 + var126 * var35.wid] & 8 != 0) {
-                                        if (var115 < 0 || var115 >= var35.wid || var126 + 1 < 0 || var126 + 1 >= var35.hei || var35.collisions[var115 + (var126 + 1) * var35.wid] & 1 != 0) {
+                                        if (var35.hasColl(var115, var126 + 1)) {
                                             var44 = var115 >= 0 && var115 < var35.wid && var126 - 1 >= 0 && var126 - 1 < var35.hei && var35.collisions[var115 + (var126 - 1) * var35.wid] & 512 != 0;
                                         } else {
                                             var44 = true;
@@ -1513,7 +1513,7 @@ class AnathemaProjectile extends Entity {
                                                 }
                                                 if (var49 >= 0 && var49 < var397.wid && var362 >= 0 && var362 < var397.hei) {
                                                     if (var397.collisions[var49 + var362 * var397.wid] & 8 != 0) {
-                                                        if (var49 < 0 || var49 >= var397.wid || var362 + 1 < 0 || var362 + 1 >= var397.hei || var397.collisions[var49 + (var362 + 1) * var397.wid] & 1 != 0) {
+                                                        if (var397.hasColl(var49, var362 + 1)) {
                                                             var58 = var49 >= 0 && var49 < var397.wid && var362 - 1 >= 0 && var362 - 1 < var397.hei && var397.collisions[var49 + (var362 - 1) * var397.wid] & 512 != 0;
                                                         } else {
                                                             var58 = true;
@@ -1542,7 +1542,7 @@ class AnathemaProjectile extends Entity {
                                         }
                                         if (var49 >= 0 && var49 < var397.wid && var362 >= 0 && var362 < var397.hei) {
                                             if (var397.collisions[var49 + var362 * var397.wid] & 8 != 0) {
-                                                if (var49 < 0 || var49 >= var397.wid || var362 + 1 < 0 || var362 + 1 >= var397.hei || var397.collisions[var49 + (var362 + 1) * var397.wid] & 1 != 0) {
+                                                if (var397.hasColl(var49, var362 + 1)) {
                                                     var58 = var49 >= 0 && var49 < var397.wid && var362 - 1 >= 0 && var362 - 1 < var397.hei && var397.collisions[var49 + (var362 - 1) * var397.wid] & 512 != 0;
                                                 } else {
                                                     var58 = true;
@@ -1612,7 +1612,7 @@ class AnathemaProjectile extends Entity {
                                                 }
                                                 if (var478 >= 0 && var478 < var516.wid && var49 >= 0 && var49 < var516.hei) {
                                                     if (var516.collisions[var478 + var49 * var516.wid] & 8 != 0) {
-                                                        if (var478 < 0 || var478 >= var516.wid || var49 + 1 < 0 || var49 + 1 >= var516.hei || var516.collisions[var478 + (var49 + 1) * var516.wid] & 1 != 0) {
+                                                        if (var516.hasColl(var478, var49 + 1)) {
                                                             var571 = var478 >= 0 && var478 < var516.wid && var49 - 1 >= 0 && var49 - 1 < var516.hei && var516.collisions[var478 + (var49 - 1) * var516.wid] & 512 != 0;
                                                         } else {
                                                             var571 = true;
@@ -1641,7 +1641,7 @@ class AnathemaProjectile extends Entity {
                                         }
                                         if (var478 >= 0 && var478 < var516.wid && var49 >= 0 && var49 < var516.hei) {
                                             if (var516.collisions[var478 + var49 * var516.wid] & 8 != 0) {
-                                                if (var478 < 0 || var478 >= var516.wid || var49 + 1 < 0 || var49 + 1 >= var516.hei || var516.collisions[var478 + (var49 + 1) * var516.wid] & 1 != 0) {
+                                                if (var516.hasColl(var478, var49 + 1)) {
                                                     var571 = var478 >= 0 && var478 < var516.wid && var49 - 1 >= 0 && var49 - 1 < var516.hei && var516.collisions[var478 + (var49 - 1) * var516.wid] & 512 != 0;
                                                 } else {
                                                     var571 = true;

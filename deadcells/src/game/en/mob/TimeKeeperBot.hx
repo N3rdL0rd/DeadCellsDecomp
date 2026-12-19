@@ -993,7 +993,7 @@ class TimeKeeperBot extends en.Mob {
                                 }
                                 if (var108 >= 0 && var108 < var23.wid && var120 >= 0 && var120 < var23.hei) {
                                     if (var23.collisions[var108 + var120 * var23.wid] & 8 != 0) {
-                                        if (var108 < 0 || var108 >= var23.wid || var120 + 1 < 0 || var120 + 1 >= var23.hei || var23.collisions[var108 + (var120 + 1) * var23.wid] & 1 != 0) {
+                                        if (var23.hasColl(var108, var120 + 1)) {
                                             var41 = var108 >= 0 && var108 < var23.wid && var120 - 1 >= 0 && var120 - 1 < var23.hei && var23.collisions[var108 + (var120 - 1) * var23.wid] & 512 != 0;
                                         } else {
                                             var41 = true;
@@ -1019,7 +1019,7 @@ class TimeKeeperBot extends en.Mob {
                             }
                             if (var108 >= 0 && var108 < var23.wid && var120 >= 0 && var120 < var23.hei) {
                                 if (var23.collisions[var108 + var120 * var23.wid] & 8 != 0) {
-                                    if (var108 < 0 || var108 >= var23.wid || var120 + 1 < 0 || var120 + 1 >= var23.hei || var23.collisions[var108 + (var120 + 1) * var23.wid] & 1 != 0) {
+                                    if (var23.hasColl(var108, var120 + 1)) {
                                         var41 = var108 >= 0 && var108 < var23.wid && var120 - 1 >= 0 && var120 - 1 < var23.hei && var23.collisions[var108 + (var120 - 1) * var23.wid] & 512 != 0;
                                     } else {
                                         var41 = true;
@@ -1067,7 +1067,7 @@ class TimeKeeperBot extends en.Mob {
                                     }
                                     if (var129 >= 0 && var129 < var39.wid && var140 >= 0 && var140 < var39.hei) {
                                         if (var39.collisions[var129 + var140 * var39.wid] & 8 != 0) {
-                                            if (var129 < 0 || var129 >= var39.wid || var140 + 1 < 0 || var140 + 1 >= var39.hei || var39.collisions[var129 + (var140 + 1) * var39.wid] & 1 != 0) {
+                                            if (var39.hasColl(var129, var140 + 1)) {
                                                 var48 = var129 >= 0 && var129 < var39.wid && var140 - 1 >= 0 && var140 - 1 < var39.hei && var39.collisions[var129 + (var140 - 1) * var39.wid] & 512 != 0;
                                             } else {
                                                 var48 = true;
@@ -1093,7 +1093,7 @@ class TimeKeeperBot extends en.Mob {
                                 }
                                 if (var129 >= 0 && var129 < var39.wid && var140 >= 0 && var140 < var39.hei) {
                                     if (var39.collisions[var129 + var140 * var39.wid] & 8 != 0) {
-                                        if (var129 < 0 || var129 >= var39.wid || var140 + 1 < 0 || var140 + 1 >= var39.hei || var39.collisions[var129 + (var140 + 1) * var39.wid] & 1 != 0) {
+                                        if (var39.hasColl(var129, var140 + 1)) {
                                             var48 = var129 >= 0 && var129 < var39.wid && var140 - 1 >= 0 && var140 - 1 < var39.hei && var39.collisions[var129 + (var140 - 1) * var39.wid] & 512 != 0;
                                         } else {
                                             var48 = true;
@@ -1184,7 +1184,7 @@ class TimeKeeperBot extends en.Mob {
                                                 }
                                                 if (var53 >= 0 && var53 < var411.wid && var376 >= 0 && var376 < var411.hei) {
                                                     if (var411.collisions[var53 + var376 * var411.wid] & 8 != 0) {
-                                                        if (var53 < 0 || var53 >= var411.wid || var376 + 1 < 0 || var376 + 1 >= var411.hei || var411.collisions[var53 + (var376 + 1) * var411.wid] & 1 != 0) {
+                                                        if (var411.hasColl(var53, var376 + 1)) {
                                                             var62 = var53 >= 0 && var53 < var411.wid && var376 - 1 >= 0 && var376 - 1 < var411.hei && var411.collisions[var53 + (var376 - 1) * var411.wid] & 512 != 0;
                                                         } else {
                                                             var62 = true;
@@ -1213,7 +1213,7 @@ class TimeKeeperBot extends en.Mob {
                                         }
                                         if (var53 >= 0 && var53 < var411.wid && var376 >= 0 && var376 < var411.hei) {
                                             if (var411.collisions[var53 + var376 * var411.wid] & 8 != 0) {
-                                                if (var53 < 0 || var53 >= var411.wid || var376 + 1 < 0 || var376 + 1 >= var411.hei || var411.collisions[var53 + (var376 + 1) * var411.wid] & 1 != 0) {
+                                                if (var411.hasColl(var53, var376 + 1)) {
                                                     var62 = var53 >= 0 && var53 < var411.wid && var376 - 1 >= 0 && var376 - 1 < var411.hei && var411.collisions[var53 + (var376 - 1) * var411.wid] & 512 != 0;
                                                 } else {
                                                     var62 = true;
@@ -1283,7 +1283,7 @@ class TimeKeeperBot extends en.Mob {
                                                 }
                                                 if (var492 >= 0 && var492 < var530.wid && var53 >= 0 && var53 < var530.hei) {
                                                     if (var530.collisions[var492 + var53 * var530.wid] & 8 != 0) {
-                                                        if (var492 < 0 || var492 >= var530.wid || var53 + 1 < 0 || var53 + 1 >= var530.hei || var530.collisions[var492 + (var53 + 1) * var530.wid] & 1 != 0) {
+                                                        if (var530.hasColl(var492, var53 + 1)) {
                                                             var585 = var492 >= 0 && var492 < var530.wid && var53 - 1 >= 0 && var53 - 1 < var530.hei && var530.collisions[var492 + (var53 - 1) * var530.wid] & 512 != 0;
                                                         } else {
                                                             var585 = true;
@@ -1312,7 +1312,7 @@ class TimeKeeperBot extends en.Mob {
                                         }
                                         if (var492 >= 0 && var492 < var530.wid && var53 >= 0 && var53 < var530.hei) {
                                             if (var530.collisions[var492 + var53 * var530.wid] & 8 != 0) {
-                                                if (var492 < 0 || var492 >= var530.wid || var53 + 1 < 0 || var53 + 1 >= var530.hei || var530.collisions[var492 + (var53 + 1) * var530.wid] & 1 != 0) {
+                                                if (var530.hasColl(var492, var53 + 1)) {
                                                     var585 = var492 >= 0 && var492 < var530.wid && var53 - 1 >= 0 && var53 - 1 < var530.hei && var530.collisions[var492 + (var53 - 1) * var530.wid] & 512 != 0;
                                                 } else {
                                                     var585 = true;

@@ -815,7 +815,7 @@ class BaseballBat extends tool.Cooldown.Weapon {
                                             var821 = var742 + var755 * var819;
                                             var823 = var818[var821];
                                             if (var823 & 8 != 0) {
-                                                if (var742 < 0 || var742 >= var35.wid || var755 + 1 < 0 || var755 + 1 >= var35.hei || var35.collisions[var742 + (var755 + 1) * var35.wid] & 1 != 0) {
+                                                if (var35.hasColl(var742, var755 + 1)) {
                                                     var50 = var742 >= 0 && var742 < var35.wid && var755 - 1 >= 0 && var755 - 1 < var35.hei && var35.collisions[var742 + (var755 - 1) * var35.wid] & 512 != 0;
                                                 } else {
                                                     var50 = true;
@@ -848,7 +848,7 @@ class BaseballBat extends tool.Cooldown.Weapon {
                                     var821 = var742 + var755 * var819;
                                     var823 = var818[var821];
                                     if (var823 & 8 != 0) {
-                                        if (var742 < 0 || var742 >= var35.wid || var755 + 1 < 0 || var755 + 1 >= var35.hei || var35.collisions[var742 + (var755 + 1) * var35.wid] & 1 != 0) {
+                                        if (var35.hasColl(var742, var755 + 1)) {
                                             var50 = var742 >= 0 && var742 < var35.wid && var755 - 1 >= 0 && var755 - 1 < var35.hei && var35.collisions[var742 + (var755 - 1) * var35.wid] & 512 != 0;
                                         } else {
                                             var50 = true;
@@ -918,7 +918,7 @@ class BaseballBat extends tool.Cooldown.Weapon {
                                                 var929 = var764 + var777 * var927;
                                                 var931 = var926[var929];
                                                 if (var931 & 8 != 0) {
-                                                    if (var764 < 0 || var764 >= var48.wid || var777 + 1 < 0 || var777 + 1 >= var48.hei || var48.collisions[var764 + (var777 + 1) * var48.wid] & 1 != 0) {
+                                                    if (var48.hasColl(var764, var777 + 1)) {
                                                         var54 = var764 >= 0 && var764 < var48.wid && var777 - 1 >= 0 && var777 - 1 < var48.hei && var48.collisions[var764 + (var777 - 1) * var48.wid] & 512 != 0;
                                                     } else {
                                                         var54 = true;
@@ -951,7 +951,7 @@ class BaseballBat extends tool.Cooldown.Weapon {
                                         var929 = var764 + var777 * var927;
                                         var931 = var926[var929];
                                         if (var931 & 8 != 0) {
-                                            if (var764 < 0 || var764 >= var48.wid || var777 + 1 < 0 || var777 + 1 >= var48.hei || var48.collisions[var764 + (var777 + 1) * var48.wid] & 1 != 0) {
+                                            if (var48.hasColl(var764, var777 + 1)) {
                                                 var54 = var764 >= 0 && var764 < var48.wid && var777 - 1 >= 0 && var777 - 1 < var48.hei && var48.collisions[var764 + (var777 - 1) * var48.wid] & 512 != 0;
                                             } else {
                                                 var54 = true;
@@ -1070,7 +1070,7 @@ class BaseballBat extends tool.Cooldown.Weapon {
                                                         var1060 = var59 + var1016 * var1058;
                                                         var1062 = var1057[var1060];
                                                         if (var1062 & 8 != 0) {
-                                                            if (var59 < 0 || var59 >= var1051.wid || var1016 + 1 < 0 || var1016 + 1 >= var1051.hei || var1051.collisions[var59 + (var1016 + 1) * var1051.wid] & 1 != 0) {
+                                                            if (var1051.hasColl(var59, var1016 + 1)) {
                                                                 var68 = var59 >= 0 && var59 < var1051.wid && var1016 - 1 >= 0 && var1016 - 1 < var1051.hei && var1051.collisions[var59 + (var1016 - 1) * var1051.wid] & 512 != 0;
                                                             } else {
                                                                 var68 = true;
@@ -1103,7 +1103,7 @@ class BaseballBat extends tool.Cooldown.Weapon {
                                                 var1060 = var59 + var1016 * var1058;
                                                 var1062 = var1057[var1060];
                                                 if (var1062 & 8 != 0) {
-                                                    if (var59 < 0 || var59 >= var1051.wid || var1016 + 1 < 0 || var1016 + 1 >= var1051.hei || var1051.collisions[var59 + (var1016 + 1) * var1051.wid] & 1 != 0) {
+                                                    if (var1051.hasColl(var59, var1016 + 1)) {
                                                         var68 = var59 >= 0 && var59 < var1051.wid && var1016 - 1 >= 0 && var1016 - 1 < var1051.hei && var1051.collisions[var59 + (var1016 - 1) * var1051.wid] & 512 != 0;
                                                     } else {
                                                         var68 = true;
@@ -1187,7 +1187,7 @@ class BaseballBat extends tool.Cooldown.Weapon {
                                                         var1179 = var1132 + var59 * var1177;
                                                         var1181 = var1176[var1179];
                                                         if (var1181 & 8 != 0) {
-                                                            if (var1132 < 0 || var1132 >= var1170.wid || var59 + 1 < 0 || var59 + 1 >= var1170.hei || var1170.collisions[var1132 + (var59 + 1) * var1170.wid] & 1 != 0) {
+                                                            if (var1170.hasColl(var1132, var59 + 1)) {
                                                                 var1225 = var1132 >= 0 && var1132 < var1170.wid && var59 - 1 >= 0 && var59 - 1 < var1170.hei && var1170.collisions[var1132 + (var59 - 1) * var1170.wid] & 512 != 0;
                                                             } else {
                                                                 var1225 = true;
@@ -1220,7 +1220,7 @@ class BaseballBat extends tool.Cooldown.Weapon {
                                                 var1179 = var1132 + var59 * var1177;
                                                 var1181 = var1176[var1179];
                                                 if (var1181 & 8 != 0) {
-                                                    if (var1132 < 0 || var1132 >= var1170.wid || var59 + 1 < 0 || var59 + 1 >= var1170.hei || var1170.collisions[var1132 + (var59 + 1) * var1170.wid] & 1 != 0) {
+                                                    if (var1170.hasColl(var1132, var59 + 1)) {
                                                         var1225 = var1132 >= 0 && var1132 < var1170.wid && var59 - 1 >= 0 && var59 - 1 < var1170.hei && var1170.collisions[var1132 + (var59 - 1) * var1170.wid] & 512 != 0;
                                                     } else {
                                                         var1225 = true;

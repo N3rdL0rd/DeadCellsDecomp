@@ -283,11 +283,11 @@ import ui.hud.MiniMap;
                         var var214: Int;
                         var214 = r.y + r.hei;
                         for (cy in r.y...var214) {
-                            var var52: Bool = (!(map.hasColl(cx, cy)) ? cx < 0 || cx >= map.wid || cy - 1 < 0 || cy - 1 >= map.hei || map.collisions[cx + (cy - 1) * map.wid] & 1 != 0 : false);
-                            var var261: Bool = (var52 ? !(cx - 1 < 0 || cx - 1 >= map.wid || cy < 0 || cy >= map.hei || map.collisions[cx - 1 + cy * map.wid] & 1 != 0) : false);
-                            var var280: Bool = (var261 ? !(cx + 1 < 0 || cx + 1 >= map.wid || cy < 0 || cy >= map.hei || map.collisions[cx + 1 + cy * map.wid] & 1 != 0) : false);
-                            var var299: Bool = (var280 ? !(cx - 2 < 0 || cx - 2 >= map.wid || cy < 0 || cy >= map.hei || map.collisions[cx - 2 + cy * map.wid] & 1 != 0) : false);
-                            var var318: Bool = (var299 ? !(cx + 2 < 0 || cx + 2 >= map.wid || cy < 0 || cy >= map.hei || map.collisions[cx + 2 + cy * map.wid] & 1 != 0) : false);
+                            var var52: Bool = (!(map.hasColl(cx, cy)) ? map.hasColl(cx, cy - 1) : false);
+                            var var261: Bool = (var52 ? !(map.hasColl(cx - 1, cy)) : false);
+                            var var280: Bool = (var261 ? !(map.hasColl(cx + 1, cy)) : false);
+                            var var299: Bool = (var280 ? !(map.hasColl(cx - 2, cy)) : false);
+                            var var318: Bool = (var299 ? !(map.hasColl(cx + 2, cy)) : false);
                             if (var318 && map.getGroundY(cx, cy) - cy >= 5 && map.getGroundY(cx - 1, cy) - cy >= 5 && map.getGroundY(cx + 1, cy) - cy >= 5) {
                                 var var366: Bool;
                                 if (cx >= 0 && cx < map.wid && cy >= 0 && cy < map.hei) {
@@ -1014,21 +1014,21 @@ import ui.hud.MiniMap;
         var cy: Int = r.y + m.cy;
         var map2: LevelMap = this.map;
         var ang: Float;
-        if (cx - 1 < 0 || cx - 1 >= map2.wid || cy < 0 || cy >= map2.hei || map2.collisions[cx - 1 + cy * map2.wid] & 1 != 0) {
+        if (map2.hasColl(cx - 1, cy)) {
             ang = 0.0;
         } else {
             var map3: LevelMap = this.map;
-            if (cx + 1 < 0 || cx + 1 >= map3.wid || cy < 0 || cy >= map3.hei || map3.collisions[cx + 1 + cy * map3.wid] & 1 != 0) {
+            if (map3.hasColl(cx + 1, cy)) {
                 ang = 3.141592653589793;
             } else {
                 var map4: LevelMap;
                 map4 = this.map;
-                if (cx < 0 || cx >= map4.wid || cy - 1 < 0 || cy - 1 >= map4.hei || map4.collisions[cx + (cy - 1) * map4.wid] & 1 != 0) {
+                if (map4.hasColl(cx, cy - 1)) {
                     ang = 1.5707963267948966;
                 } else {
                     var map5: LevelMap;
                     map5 = this.map;
-                    ang = (cx < 0 || cx >= map5.wid || cy + 1 < 0 || cy + 1 >= map5.hei || map5.collisions[cx + (cy + 1) * map5.wid] & 1 != 0 ? -1.5707963267948966 : 0.0);
+                    ang = (map5.hasColl(cx, cy + 1) ? -1.5707963267948966 : 0.0);
                 }
             }
         }
@@ -3394,7 +3394,7 @@ import ui.hud.MiniMap;
                             var var37: Bool;
                             if (cx >= 0 && cx < map3.wid && pfCollY >= 0 && pfCollY < map3.hei) {
                                 if (map3.collisions[cx + pfCollY * map3.wid] & 8 != 0) {
-                                    if (cx < 0 || cx >= map3.wid || pfCollY + 1 < 0 || pfCollY + 1 >= map3.hei || map3.collisions[cx + (pfCollY + 1) * map3.wid] & 1 != 0) {
+                                    if (map3.hasColl(cx, pfCollY + 1)) {
                                         var37 = cx >= 0 && cx < map3.wid && pfCollY - 1 >= 0 && pfCollY - 1 < map3.hei && map3.collisions[cx + (pfCollY - 1) * map3.wid] & 512 != 0;
                                     } else {
                                         var37 = true;
@@ -7186,13 +7186,13 @@ import ui.hud.MiniMap;
             } else {
                 var map2: LevelMap;
                 map2 = this.map;
-                if (cx < 0 || cx >= map2.wid || cy - 1 < 0 || cy - 1 >= map2.hei || map2.collisions[cx + (cy - 1) * map2.wid] & 225 == 1) {
+                if (map2.hasCollEq(cx, cy - 1, 225, 1)) {
                     ang = -Math.PI;
                     spikeDirection = 1;
                 } else {
                     var map3: LevelMap;
                     map3 = this.map;
-                    if (cx - 1 < 0 || cx - 1 >= map3.wid || cy < 0 || cy >= map3.hei || map3.collisions[cx - 1 + cy * map3.wid] & 225 == 1) {
+                    if (map3.hasCollEq(cx - 1, cy, 225, 1)) {
                         ang = Math.PI * 0.5;
                         spikeDirection = 6;
                     } else {
@@ -7219,7 +7219,7 @@ import ui.hud.MiniMap;
                     map7 = this.map;
                     var var192: Int;
                     var192 = cx + 1;
-                    var34 = var192 < 0 || var192 >= map7.wid || cy + 1 < 0 || cy + 1 >= map7.hei || map7.collisions[var192 + (cy + 1) * map7.wid] & 225 == 1;
+                    var34 = map7.hasCollEq(var192, cy + 1, 225, 1);
                 } else {
                     var34 = false;
                 }
@@ -7229,7 +7229,7 @@ import ui.hud.MiniMap;
                     var map8: LevelMap;
                     map8 = this.map;
                     var var35: Bool;
-                    if (cx < 0 || cx >= map8.wid || cy - 1 < 0 || cy - 1 >= map8.hei || map8.collisions[cx + (cy - 1) * map8.wid] & 225 == 1) {
+                    if (map8.hasCollEq(cx, cy - 1, 225, 1)) {
                         var map9: LevelMap;
                         map9 = this.map;
                         var var233: Int;
@@ -7269,7 +7269,7 @@ import ui.hud.MiniMap;
                     map11 = this.map;
                     var var279: Int;
                     var279 = cx + 1;
-                    var298 = var279 < 0 || var279 >= map11.wid || cy + 1 < 0 || cy + 1 >= map11.hei || map11.collisions[var279 + (cy + 1) * map11.wid] & 225 == 1;
+                    var298 = map11.hasCollEq(var279, cy + 1, 225, 1);
                 } else {
                     var298 = false;
                 }
@@ -7280,7 +7280,7 @@ import ui.hud.MiniMap;
                     var map12: LevelMap;
                     map12 = this.map;
                     var var342: Bool;
-                    if (cx - 1 < 0 || cx - 1 >= map12.wid || cy < 0 || cy >= map12.hei || map12.collisions[cx - 1 + cy * map12.wid] & 225 == 1) {
+                    if (map12.hasCollEq(cx - 1, cy, 225, 1)) {
                         var map13: LevelMap;
                         map13 = this.map;
                         var var323: Int;

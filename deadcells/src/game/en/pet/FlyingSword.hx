@@ -3547,7 +3547,7 @@ class FlyingSword extends en.Pet {
                                         var347 = var268 + var281 * var345;
                                         var349 = var344[var347];
                                         if (var349 & 8 != 0) {
-                                            if (var268 < 0 || var268 >= var46.wid || var281 + 1 < 0 || var281 + 1 >= var46.hei || var46.collisions[var268 + (var281 + 1) * var46.wid] & 1 != 0) {
+                                            if (var46.hasColl(var268, var281 + 1)) {
                                                 var61 = var268 >= 0 && var268 < var46.wid && var281 - 1 >= 0 && var281 - 1 < var46.hei && var46.collisions[var268 + (var281 - 1) * var46.wid] & 512 != 0;
                                             } else {
                                                 var61 = true;
@@ -3576,7 +3576,7 @@ class FlyingSword extends en.Pet {
                                 var347 = var268 + var281 * var345;
                                 var349 = var344[var347];
                                 if (var349 & 8 != 0) {
-                                    if (var268 < 0 || var268 >= var46.wid || var281 + 1 < 0 || var281 + 1 >= var46.hei || var46.collisions[var268 + (var281 + 1) * var46.wid] & 1 != 0) {
+                                    if (var46.hasColl(var268, var281 + 1)) {
                                         var61 = var268 >= 0 && var268 < var46.wid && var281 - 1 >= 0 && var281 - 1 < var46.hei && var46.collisions[var268 + (var281 - 1) * var46.wid] & 512 != 0;
                                     } else {
                                         var61 = true;
@@ -3634,7 +3634,7 @@ class FlyingSword extends en.Pet {
                                             var455 = var290 + var303 * var453;
                                             var457 = var452[var455];
                                             if (var457 & 8 != 0) {
-                                                if (var290 < 0 || var290 >= var59.wid || var303 + 1 < 0 || var303 + 1 >= var59.hei || var59.collisions[var290 + (var303 + 1) * var59.wid] & 1 != 0) {
+                                                if (var59.hasColl(var290, var303 + 1)) {
                                                     var65 = var290 >= 0 && var290 < var59.wid && var303 - 1 >= 0 && var303 - 1 < var59.hei && var59.collisions[var290 + (var303 - 1) * var59.wid] & 512 != 0;
                                                 } else {
                                                     var65 = true;
@@ -3663,7 +3663,7 @@ class FlyingSword extends en.Pet {
                                     var455 = var290 + var303 * var453;
                                     var457 = var452[var455];
                                     if (var457 & 8 != 0) {
-                                        if (var290 < 0 || var290 >= var59.wid || var303 + 1 < 0 || var303 + 1 >= var59.hei || var59.collisions[var290 + (var303 + 1) * var59.wid] & 1 != 0) {
+                                        if (var59.hasColl(var290, var303 + 1)) {
                                             var65 = var290 >= 0 && var290 < var59.wid && var303 - 1 >= 0 && var303 - 1 < var59.hei && var59.collisions[var290 + (var303 - 1) * var59.wid] & 512 != 0;
                                         } else {
                                             var65 = true;
@@ -3756,7 +3756,7 @@ class FlyingSword extends en.Pet {
                                                     var586 = var70 + var542 * var584;
                                                     var588 = var583[var586];
                                                     if (var588 & 8 != 0) {
-                                                        if (var70 < 0 || var70 >= var577.wid || var542 + 1 < 0 || var542 + 1 >= var577.hei || var577.collisions[var70 + (var542 + 1) * var577.wid] & 1 != 0) {
+                                                        if (var577.hasColl(var70, var542 + 1)) {
                                                             var79 = var70 >= 0 && var70 < var577.wid && var542 - 1 >= 0 && var542 - 1 < var577.hei && var577.collisions[var70 + (var542 - 1) * var577.wid] & 512 != 0;
                                                         } else {
                                                             var79 = true;
@@ -3785,7 +3785,7 @@ class FlyingSword extends en.Pet {
                                             var586 = var70 + var542 * var584;
                                             var588 = var583[var586];
                                             if (var588 & 8 != 0) {
-                                                if (var70 < 0 || var70 >= var577.wid || var542 + 1 < 0 || var542 + 1 >= var577.hei || var577.collisions[var70 + (var542 + 1) * var577.wid] & 1 != 0) {
+                                                if (var577.hasColl(var70, var542 + 1)) {
                                                     var79 = var70 >= 0 && var70 < var577.wid && var542 - 1 >= 0 && var542 - 1 < var577.hei && var577.collisions[var70 + (var542 - 1) * var577.wid] & 512 != 0;
                                                 } else {
                                                     var79 = true;
@@ -3856,7 +3856,7 @@ class FlyingSword extends en.Pet {
                                                     var705 = var658 + var70 * var703;
                                                     var707 = var702[var705];
                                                     if (var707 & 8 != 0) {
-                                                        if (var658 < 0 || var658 >= var696.wid || var70 + 1 < 0 || var70 + 1 >= var696.hei || var696.collisions[var658 + (var70 + 1) * var696.wid] & 1 != 0) {
+                                                        if (var696.hasColl(var658, var70 + 1)) {
                                                             var751 = var658 >= 0 && var658 < var696.wid && var70 - 1 >= 0 && var70 - 1 < var696.hei && var696.collisions[var658 + (var70 - 1) * var696.wid] & 512 != 0;
                                                         } else {
                                                             var751 = true;
@@ -3885,7 +3885,7 @@ class FlyingSword extends en.Pet {
                                             var705 = var658 + var70 * var703;
                                             var707 = var702[var705];
                                             if (var707 & 8 != 0) {
-                                                if (var658 < 0 || var658 >= var696.wid || var70 + 1 < 0 || var70 + 1 >= var696.hei || var696.collisions[var658 + (var70 + 1) * var696.wid] & 1 != 0) {
+                                                if (var696.hasColl(var658, var70 + 1)) {
                                                     var751 = var658 >= 0 && var658 < var696.wid && var70 - 1 >= 0 && var70 - 1 < var696.hei && var696.collisions[var658 + (var70 - 1) * var696.wid] & 512 != 0;
                                                 } else {
                                                     var751 = true;

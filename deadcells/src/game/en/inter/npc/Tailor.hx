@@ -454,7 +454,7 @@ class Tailor extends en.inter.Npc {
                                 }
                                 if (var128 >= 0 && var128 < var26.wid && var136 >= 0 && var136 < var26.hei) {
                                     if (var26.collisions[var128 + var136 * var26.wid] & 8 != 0) {
-                                        if (var128 < 0 || var128 >= var26.wid || var136 + 1 < 0 || var136 + 1 >= var26.hei || var26.collisions[var128 + (var136 + 1) * var26.wid] & 1 != 0) {
+                                        if (var26.hasColl(var128, var136 + 1)) {
                                             var41 = var128 >= 0 && var128 < var26.wid && var136 - 1 >= 0 && var136 - 1 < var26.hei && var26.collisions[var128 + (var136 - 1) * var26.wid] & 512 != 0;
                                         } else {
                                             var41 = true;
@@ -480,7 +480,7 @@ class Tailor extends en.inter.Npc {
                             }
                             if (var128 >= 0 && var128 < var26.wid && var136 >= 0 && var136 < var26.hei) {
                                 if (var26.collisions[var128 + var136 * var26.wid] & 8 != 0) {
-                                    if (var128 < 0 || var128 >= var26.wid || var136 + 1 < 0 || var136 + 1 >= var26.hei || var26.collisions[var128 + (var136 + 1) * var26.wid] & 1 != 0) {
+                                    if (var26.hasColl(var128, var136 + 1)) {
                                         var41 = var128 >= 0 && var128 < var26.wid && var136 - 1 >= 0 && var136 - 1 < var26.hei && var26.collisions[var128 + (var136 - 1) * var26.wid] & 512 != 0;
                                     } else {
                                         var41 = true;
@@ -527,7 +527,7 @@ class Tailor extends en.inter.Npc {
                                     }
                                     if (var145 >= 0 && var145 < var39.wid && var158 >= 0 && var158 < var39.hei) {
                                         if (var39.collisions[var145 + var158 * var39.wid] & 8 != 0) {
-                                            if (var145 < 0 || var145 >= var39.wid || var158 + 1 < 0 || var158 + 1 >= var39.hei || var39.collisions[var145 + (var158 + 1) * var39.wid] & 1 != 0) {
+                                            if (var39.hasColl(var145, var158 + 1)) {
                                                 var48 = var145 >= 0 && var145 < var39.wid && var158 - 1 >= 0 && var158 - 1 < var39.hei && var39.collisions[var145 + (var158 - 1) * var39.wid] & 512 != 0;
                                             } else {
                                                 var48 = true;
@@ -553,7 +553,7 @@ class Tailor extends en.inter.Npc {
                                 }
                                 if (var145 >= 0 && var145 < var39.wid && var158 >= 0 && var158 < var39.hei) {
                                     if (var39.collisions[var145 + var158 * var39.wid] & 8 != 0) {
-                                        if (var145 < 0 || var145 >= var39.wid || var158 + 1 < 0 || var158 + 1 >= var39.hei || var39.collisions[var145 + (var158 + 1) * var39.wid] & 1 != 0) {
+                                        if (var39.hasColl(var145, var158 + 1)) {
                                             var48 = var145 >= 0 && var145 < var39.wid && var158 - 1 >= 0 && var158 - 1 < var39.hei && var39.collisions[var145 + (var158 - 1) * var39.wid] & 512 != 0;
                                         } else {
                                             var48 = true;
@@ -660,7 +660,7 @@ class Tailor extends en.inter.Npc {
                                                 }
                                                 if (var53 >= 0 && var53 < var429.wid && var394 >= 0 && var394 < var429.hei) {
                                                     if (var429.collisions[var53 + var394 * var429.wid] & 8 != 0) {
-                                                        if (var53 < 0 || var53 >= var429.wid || var394 + 1 < 0 || var394 + 1 >= var429.hei || var429.collisions[var53 + (var394 + 1) * var429.wid] & 1 != 0) {
+                                                        if (var429.hasColl(var53, var394 + 1)) {
                                                             var62 = var53 >= 0 && var53 < var429.wid && var394 - 1 >= 0 && var394 - 1 < var429.hei && var429.collisions[var53 + (var394 - 1) * var429.wid] & 512 != 0;
                                                         } else {
                                                             var62 = true;
@@ -689,7 +689,7 @@ class Tailor extends en.inter.Npc {
                                         }
                                         if (var53 >= 0 && var53 < var429.wid && var394 >= 0 && var394 < var429.hei) {
                                             if (var429.collisions[var53 + var394 * var429.wid] & 8 != 0) {
-                                                if (var53 < 0 || var53 >= var429.wid || var394 + 1 < 0 || var394 + 1 >= var429.hei || var429.collisions[var53 + (var394 + 1) * var429.wid] & 1 != 0) {
+                                                if (var429.hasColl(var53, var394 + 1)) {
                                                     var62 = var53 >= 0 && var53 < var429.wid && var394 - 1 >= 0 && var394 - 1 < var429.hei && var429.collisions[var53 + (var394 - 1) * var429.wid] & 512 != 0;
                                                 } else {
                                                     var62 = true;
@@ -763,7 +763,7 @@ class Tailor extends en.inter.Npc {
                                                 }
                                                 if (var510 >= 0 && var510 < var548.wid && var53 >= 0 && var53 < var548.hei) {
                                                     if (var548.collisions[var510 + var53 * var548.wid] & 8 != 0) {
-                                                        if (var510 < 0 || var510 >= var548.wid || var53 + 1 < 0 || var53 + 1 >= var548.hei || var548.collisions[var510 + (var53 + 1) * var548.wid] & 1 != 0) {
+                                                        if (var548.hasColl(var510, var53 + 1)) {
                                                             var603 = var510 >= 0 && var510 < var548.wid && var53 - 1 >= 0 && var53 - 1 < var548.hei && var548.collisions[var510 + (var53 - 1) * var548.wid] & 512 != 0;
                                                         } else {
                                                             var603 = true;
@@ -792,7 +792,7 @@ class Tailor extends en.inter.Npc {
                                         }
                                         if (var510 >= 0 && var510 < var548.wid && var53 >= 0 && var53 < var548.hei) {
                                             if (var548.collisions[var510 + var53 * var548.wid] & 8 != 0) {
-                                                if (var510 < 0 || var510 >= var548.wid || var53 + 1 < 0 || var53 + 1 >= var548.hei || var548.collisions[var510 + (var53 + 1) * var548.wid] & 1 != 0) {
+                                                if (var548.hasColl(var510, var53 + 1)) {
                                                     var603 = var510 >= 0 && var510 < var548.wid && var53 - 1 >= 0 && var53 - 1 < var548.hei && var548.collisions[var510 + (var53 - 1) * var548.wid] & 512 != 0;
                                                 } else {
                                                     var603 = true;

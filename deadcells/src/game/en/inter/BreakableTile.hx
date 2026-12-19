@@ -494,19 +494,19 @@ class BreakableTile extends en.Interactive {
 
     public function spotLogic(lvl: pr.Level, cx: Int, cy: Int): Void {
         var lvlMap: LevelMap = lvl.map;
-        if (!(cx + 1 < 0 || cx + 1 >= lvlMap.wid || cy < 0 || cy >= lvlMap.hei || lvlMap.collisions[cx + 1 + cy * lvlMap.wid] & 1 != 0)) {
+        if (!(lvlMap.hasColl(cx + 1, cy))) {
             lvl.map.addSpot(19, cx + 1, cy);
         }
         var lvlMap6: LevelMap = lvl.map;
-        if (!(cx - 1 < 0 || cx - 1 >= lvlMap6.wid || cy < 0 || cy >= lvlMap6.hei || lvlMap6.collisions[cx - 1 + cy * lvlMap6.wid] & 1 != 0)) {
+        if (!(lvlMap6.hasColl(cx - 1, cy))) {
             lvl.map.addSpot(20, cx - 1, cy);
         }
         var lvlMap7: LevelMap = lvl.map;
         var var111: Bool;
-        if (!(cx - 1 < 0 || cx - 1 >= lvlMap7.wid || cy < 0 || cy >= lvlMap7.hei || lvlMap7.collisions[cx - 1 + cy * lvlMap7.wid] & 1 != 0)) {
+        if (!(lvlMap7.hasColl(cx - 1, cy))) {
             var lvlMap2: LevelMap = lvl.map;
             var var94: Int = cx - 1;
-            var111 = !(var94 < 0 || var94 >= lvlMap2.wid || cy - 1 < 0 || cy - 1 >= lvlMap2.hei || lvlMap2.collisions[var94 + (cy - 1) * lvlMap2.wid] & 1 != 0);
+            var111 = !(lvlMap2.hasColl(var94, cy - 1));
         } else {
             var111 = false;
         }
@@ -522,10 +522,10 @@ class BreakableTile extends en.Interactive {
         }
         var lvlMap9: LevelMap = lvl.map;
         var var175: Bool;
-        if (!(cx + 1 < 0 || cx + 1 >= lvlMap9.wid || cy < 0 || cy >= lvlMap9.hei || lvlMap9.collisions[cx + 1 + cy * lvlMap9.wid] & 1 != 0)) {
+        if (!(lvlMap9.hasColl(cx + 1, cy))) {
             var lvlMap3: LevelMap = lvl.map;
             var var157: Int = cx + 1;
-            var175 = !(var157 < 0 || var157 >= lvlMap3.wid || cy - 1 < 0 || cy - 1 >= lvlMap3.hei || lvlMap3.collisions[var157 + (cy - 1) * lvlMap3.wid] & 1 != 0);
+            var175 = !(lvlMap3.hasColl(var157, cy - 1));
         } else {
             var175 = false;
         }
@@ -541,16 +541,16 @@ class BreakableTile extends en.Interactive {
         }
         var lvlMap11: LevelMap = lvl.map;
         var var238: Bool;
-        if (!(cx - 1 < 0 || cx - 1 >= lvlMap11.wid || cy < 0 || cy >= lvlMap11.hei || lvlMap11.collisions[cx - 1 + cy * lvlMap11.wid] & 1 != 0)) {
+        if (!(lvlMap11.hasColl(cx - 1, cy))) {
             var lvlMap4: LevelMap = lvl.map;
-            var238 = !(cx < 0 || cx >= lvlMap4.wid || cy - 1 < 0 || cy - 1 >= lvlMap4.hei || lvlMap4.collisions[cx + (cy - 1) * lvlMap4.wid] & 1 != 0);
+            var238 = !(lvlMap4.hasColl(cx, cy - 1));
         } else {
             var238 = false;
         }
         var var258: Bool;
         if (var238) {
             var lvlMap12: LevelMap = lvl.map;
-            var258 = !(cx < 0 || cx >= lvlMap12.wid || cy - 2 < 0 || cy - 2 >= lvlMap12.hei || lvlMap12.collisions[cx + (cy - 2) * lvlMap12.wid] & 1 != 0);
+            var258 = !(lvlMap12.hasColl(cx, cy - 2));
         } else {
             var258 = false;
         }
@@ -561,16 +561,16 @@ class BreakableTile extends en.Interactive {
         }
         var lvlMap13: LevelMap = lvl.map;
         var var318: Bool;
-        if (!(cx + 1 < 0 || cx + 1 >= lvlMap13.wid || cy < 0 || cy >= lvlMap13.hei || lvlMap13.collisions[cx + 1 + cy * lvlMap13.wid] & 1 != 0)) {
+        if (!(lvlMap13.hasColl(cx + 1, cy))) {
             var lvlMap5: LevelMap = lvl.map;
-            var318 = !(cx < 0 || cx >= lvlMap5.wid || cy - 1 < 0 || cy - 1 >= lvlMap5.hei || lvlMap5.collisions[cx + (cy - 1) * lvlMap5.wid] & 1 != 0);
+            var318 = !(lvlMap5.hasColl(cx, cy - 1));
         } else {
             var318 = false;
         }
         var var338: Bool;
         if (var318) {
             var lvlMap14: LevelMap = lvl.map;
-            var338 = !(cx < 0 || cx >= lvlMap14.wid || cy - 2 < 0 || cy - 2 >= lvlMap14.hei || lvlMap14.collisions[cx + (cy - 2) * lvlMap14.wid] & 1 != 0);
+            var338 = !(lvlMap14.hasColl(cx, cy - 2));
         } else {
             var338 = false;
         }

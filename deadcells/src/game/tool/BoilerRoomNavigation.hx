@@ -156,7 +156,7 @@ class BoilerRoomNavigation extends Process {
             if (x >= 0 && x < levelMap3.wid && y >= 0 && y < levelMap3.hei) {
                 if (x >= 0 && x < levelMap3.wid && y >= 0 && y < levelMap3.hei) {
                     if (levelMap3.collisions[x + y * levelMap3.wid] & 8 != 0) {
-                        if (x < 0 || x >= levelMap3.wid || y + 1 < 0 || y + 1 >= levelMap3.hei || levelMap3.collisions[x + (y + 1) * levelMap3.wid] & 1 != 0) {
+                        if (levelMap3.hasColl(x, y + 1)) {
                             var14 = x >= 0 && x < levelMap3.wid && y - 1 >= 0 && y - 1 < levelMap3.hei && levelMap3.collisions[x + (y - 1) * levelMap3.wid] & 512 != 0;
                         } else {
                             var14 = true;

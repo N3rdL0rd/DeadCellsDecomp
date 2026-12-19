@@ -600,7 +600,7 @@ class Swamp extends BiomeDisp {
                         if (var137 >= 0 && var137 < lmap3.wid && var140 >= 0 && var140 < lmap3.hei) {
                             if (var137 >= 0 && var137 < lmap3.wid && var140 >= 0 && var140 < lmap3.hei) {
                                 if (lmap3.collisions[var137 + var140 * lmap3.wid] & 8 != 0) {
-                                    if (var137 < 0 || var137 >= lmap3.wid || var140 + 1 < 0 || var140 + 1 >= lmap3.hei || lmap3.collisions[var137 + (var140 + 1) * lmap3.wid] & 1 != 0) {
+                                    if (lmap3.hasColl(var137, var140 + 1)) {
                                         var55 = var137 >= 0 && var137 < lmap3.wid && var140 - 1 >= 0 && var140 - 1 < lmap3.hei && lmap3.collisions[var137 + (var140 - 1) * lmap3.wid] & 512 != 0;
                                     } else {
                                         var55 = true;
@@ -1167,15 +1167,15 @@ class Swamp extends BiomeDisp {
                 reflectFarY3 = levelScroller3.reflectFarY;
                 cy = Std.int(levelScroller3.reflectFarY / 24.0) - 1;
                 lmap2 = this.lmap;
-                if (!(cx < 0 || cx >= lmap2.wid || cy < 0 || cy >= lmap2.hei || lmap2.collisions[cx + cy * lmap2.wid] & 225 == 1)) {
+                if (!(lmap2.hasCollEq(cx, cy, 225, 1))) {
                     lmap3 = this.lmap;
-                    var463 = !(cx - 1 < 0 || cx - 1 >= lmap3.wid || cy < 0 || cy >= lmap3.hei || lmap3.collisions[cx - 1 + cy * lmap3.wid] & 225 == 1);
+                    var463 = !(lmap3.hasCollEq(cx - 1, cy, 225, 1));
                 } else {
                     var463 = false;
                 }
                 if (var463) {
                     lmap4 = this.lmap;
-                    var483 = !(cx + 1 < 0 || cx + 1 >= lmap4.wid || cy < 0 || cy >= lmap4.hei || lmap4.collisions[cx + 1 + cy * lmap4.wid] & 225 == 1);
+                    var483 = !(lmap4.hasCollEq(cx + 1, cy, 225, 1));
                 } else {
                     var483 = false;
                 }

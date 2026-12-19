@@ -30,7 +30,7 @@ class Bat extends en.Mob {
         if (attachCx >= 0 && attachCx < var19.wid && var35 >= 0 && var35 < var19.hei) {
             if (attachCx >= 0 && attachCx < var19.wid && var35 >= 0 && var35 < var19.hei) {
                 if (var19.collisions[attachCx + var35 * var19.wid] & 8 != 0) {
-                    if (attachCx < 0 || attachCx >= var19.wid || var35 + 1 < 0 || var35 + 1 >= var19.hei || var19.collisions[attachCx + (var35 + 1) * var19.wid] & 1 != 0) {
+                    if (var19.hasColl(attachCx, var35 + 1)) {
                         var25 = attachCx >= 0 && attachCx < var19.wid && var35 - 1 >= 0 && var35 - 1 < var19.hei && var19.collisions[attachCx + (var35 - 1) * var19.wid] & 512 != 0;
                     } else {
                         var25 = true;

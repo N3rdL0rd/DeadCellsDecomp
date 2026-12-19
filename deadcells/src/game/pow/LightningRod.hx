@@ -981,7 +981,7 @@ class LightningRod extends Power {
                                                 var627 = var548 + var561 * var625;
                                                 var629 = var624[var627];
                                                 if (var629 & 8 != 0) {
-                                                    if (var548 < 0 || var548 >= var91.wid || var561 + 1 < 0 || var561 + 1 >= var91.hei || var91.collisions[var548 + (var561 + 1) * var91.wid] & 1 != 0) {
+                                                    if (var91.hasColl(var548, var561 + 1)) {
                                                         var103 = var548 >= 0 && var548 < var91.wid && var561 - 1 >= 0 && var561 - 1 < var91.hei && var91.collisions[var548 + (var561 - 1) * var91.wid] & 512 != 0;
                                                     } else {
                                                         var103 = true;
@@ -1014,7 +1014,7 @@ class LightningRod extends Power {
                                         var627 = var548 + var561 * var625;
                                         var629 = var624[var627];
                                         if (var629 & 8 != 0) {
-                                            if (var548 < 0 || var548 >= var91.wid || var561 + 1 < 0 || var561 + 1 >= var91.hei || var91.collisions[var548 + (var561 + 1) * var91.wid] & 1 != 0) {
+                                            if (var91.hasColl(var548, var561 + 1)) {
                                                 var103 = var548 >= 0 && var548 < var91.wid && var561 - 1 >= 0 && var561 - 1 < var91.hei && var91.collisions[var548 + (var561 - 1) * var91.wid] & 512 != 0;
                                             } else {
                                                 var103 = true;
@@ -1084,7 +1084,7 @@ class LightningRod extends Power {
                                                     var734 = var570 + var583 * var732;
                                                     var736 = var731[var734];
                                                     if (var736 & 8 != 0) {
-                                                        if (var570 < 0 || var570 >= var101.wid || var583 + 1 < 0 || var583 + 1 >= var101.hei || var101.collisions[var570 + (var583 + 1) * var101.wid] & 1 != 0) {
+                                                        if (var101.hasColl(var570, var583 + 1)) {
                                                             var107 = var570 >= 0 && var570 < var101.wid && var583 - 1 >= 0 && var583 - 1 < var101.hei && var101.collisions[var570 + (var583 - 1) * var101.wid] & 512 != 0;
                                                         } else {
                                                             var107 = true;
@@ -1117,7 +1117,7 @@ class LightningRod extends Power {
                                             var734 = var570 + var583 * var732;
                                             var736 = var731[var734];
                                             if (var736 & 8 != 0) {
-                                                if (var570 < 0 || var570 >= var101.wid || var583 + 1 < 0 || var583 + 1 >= var101.hei || var101.collisions[var570 + (var583 + 1) * var101.wid] & 1 != 0) {
+                                                if (var101.hasColl(var570, var583 + 1)) {
                                                     var107 = var570 >= 0 && var570 < var101.wid && var583 - 1 >= 0 && var583 - 1 < var101.hei && var101.collisions[var570 + (var583 - 1) * var101.wid] & 512 != 0;
                                                 } else {
                                                     var107 = true;
@@ -1236,7 +1236,7 @@ class LightningRod extends Power {
                                                             var865 = var112 + var821 * var863;
                                                             var867 = var862[var865];
                                                             if (var867 & 8 != 0) {
-                                                                if (var112 < 0 || var112 >= var856.wid || var821 + 1 < 0 || var821 + 1 >= var856.hei || var856.collisions[var112 + (var821 + 1) * var856.wid] & 1 != 0) {
+                                                                if (var856.hasColl(var112, var821 + 1)) {
                                                                     var121 = var112 >= 0 && var112 < var856.wid && var821 - 1 >= 0 && var821 - 1 < var856.hei && var856.collisions[var112 + (var821 - 1) * var856.wid] & 512 != 0;
                                                                 } else {
                                                                     var121 = true;
@@ -1269,7 +1269,7 @@ class LightningRod extends Power {
                                                     var865 = var112 + var821 * var863;
                                                     var867 = var862[var865];
                                                     if (var867 & 8 != 0) {
-                                                        if (var112 < 0 || var112 >= var856.wid || var821 + 1 < 0 || var821 + 1 >= var856.hei || var856.collisions[var112 + (var821 + 1) * var856.wid] & 1 != 0) {
+                                                        if (var856.hasColl(var112, var821 + 1)) {
                                                             var121 = var112 >= 0 && var112 < var856.wid && var821 - 1 >= 0 && var821 - 1 < var856.hei && var856.collisions[var112 + (var821 - 1) * var856.wid] & 512 != 0;
                                                         } else {
                                                             var121 = true;
@@ -1353,7 +1353,7 @@ class LightningRod extends Power {
                                                             var984 = var937 + var112 * var982;
                                                             var986 = var981[var984];
                                                             if (var986 & 8 != 0) {
-                                                                if (var937 < 0 || var937 >= var975.wid || var112 + 1 < 0 || var112 + 1 >= var975.hei || var975.collisions[var937 + (var112 + 1) * var975.wid] & 1 != 0) {
+                                                                if (var975.hasColl(var937, var112 + 1)) {
                                                                     var1030 = var937 >= 0 && var937 < var975.wid && var112 - 1 >= 0 && var112 - 1 < var975.hei && var975.collisions[var937 + (var112 - 1) * var975.wid] & 512 != 0;
                                                                 } else {
                                                                     var1030 = true;
@@ -1386,7 +1386,7 @@ class LightningRod extends Power {
                                                     var984 = var937 + var112 * var982;
                                                     var986 = var981[var984];
                                                     if (var986 & 8 != 0) {
-                                                        if (var937 < 0 || var937 >= var975.wid || var112 + 1 < 0 || var112 + 1 >= var975.hei || var975.collisions[var937 + (var112 + 1) * var975.wid] & 1 != 0) {
+                                                        if (var975.hasColl(var937, var112 + 1)) {
                                                             var1030 = var937 >= 0 && var937 < var975.wid && var112 - 1 >= 0 && var112 - 1 < var975.hei && var975.collisions[var937 + (var112 - 1) * var975.wid] & 512 != 0;
                                                         } else {
                                                             var1030 = true;
@@ -2774,7 +2774,7 @@ class LightningRod extends Power {
                                 }
                                 if (var132 >= 0 && var132 < var28.wid && var145 >= 0 && var145 < var28.hei) {
                                     if (var28.collisions[var132 + var145 * var28.wid] & 8 != 0) {
-                                        if (var132 < 0 || var132 >= var28.wid || var145 + 1 < 0 || var145 + 1 >= var28.hei || var28.collisions[var132 + (var145 + 1) * var28.wid] & 1 != 0) {
+                                        if (var28.hasColl(var132, var145 + 1)) {
                                             var43 = var132 >= 0 && var132 < var28.wid && var145 - 1 >= 0 && var145 - 1 < var28.hei && var28.collisions[var132 + (var145 - 1) * var28.wid] & 512 != 0;
                                         } else {
                                             var43 = true;
@@ -2800,7 +2800,7 @@ class LightningRod extends Power {
                             }
                             if (var132 >= 0 && var132 < var28.wid && var145 >= 0 && var145 < var28.hei) {
                                 if (var28.collisions[var132 + var145 * var28.wid] & 8 != 0) {
-                                    if (var132 < 0 || var132 >= var28.wid || var145 + 1 < 0 || var145 + 1 >= var28.hei || var28.collisions[var132 + (var145 + 1) * var28.wid] & 1 != 0) {
+                                    if (var28.hasColl(var132, var145 + 1)) {
                                         var43 = var132 >= 0 && var132 < var28.wid && var145 - 1 >= 0 && var145 - 1 < var28.hei && var28.collisions[var132 + (var145 - 1) * var28.wid] & 512 != 0;
                                     } else {
                                         var43 = true;
@@ -2847,7 +2847,7 @@ class LightningRod extends Power {
                                     }
                                     if (var154 >= 0 && var154 < var41.wid && var167 >= 0 && var167 < var41.hei) {
                                         if (var41.collisions[var154 + var167 * var41.wid] & 8 != 0) {
-                                            if (var154 < 0 || var154 >= var41.wid || var167 + 1 < 0 || var167 + 1 >= var41.hei || var41.collisions[var154 + (var167 + 1) * var41.wid] & 1 != 0) {
+                                            if (var41.hasColl(var154, var167 + 1)) {
                                                 var50 = var154 >= 0 && var154 < var41.wid && var167 - 1 >= 0 && var167 - 1 < var41.hei && var41.collisions[var154 + (var167 - 1) * var41.wid] & 512 != 0;
                                             } else {
                                                 var50 = true;
@@ -2873,7 +2873,7 @@ class LightningRod extends Power {
                                 }
                                 if (var154 >= 0 && var154 < var41.wid && var167 >= 0 && var167 < var41.hei) {
                                     if (var41.collisions[var154 + var167 * var41.wid] & 8 != 0) {
-                                        if (var154 < 0 || var154 >= var41.wid || var167 + 1 < 0 || var167 + 1 >= var41.hei || var41.collisions[var154 + (var167 + 1) * var41.wid] & 1 != 0) {
+                                        if (var41.hasColl(var154, var167 + 1)) {
                                             var50 = var154 >= 0 && var154 < var41.wid && var167 - 1 >= 0 && var167 - 1 < var41.hei && var41.collisions[var154 + (var167 - 1) * var41.wid] & 512 != 0;
                                         } else {
                                             var50 = true;
@@ -2988,7 +2988,7 @@ class LightningRod extends Power {
                                                     var447 = var55 + var403 * var445;
                                                     var449 = var444[var447];
                                                     if (var449 & 8 != 0) {
-                                                        if (var55 < 0 || var55 >= var438.wid || var403 + 1 < 0 || var403 + 1 >= var438.hei || var438.collisions[var55 + (var403 + 1) * var438.wid] & 1 != 0) {
+                                                        if (var438.hasColl(var55, var403 + 1)) {
                                                             var64 = var55 >= 0 && var55 < var438.wid && var403 - 1 >= 0 && var403 - 1 < var438.hei && var438.collisions[var55 + (var403 - 1) * var438.wid] & 512 != 0;
                                                         } else {
                                                             var64 = true;
@@ -3021,7 +3021,7 @@ class LightningRod extends Power {
                                             var447 = var55 + var403 * var445;
                                             var449 = var444[var447];
                                             if (var449 & 8 != 0) {
-                                                if (var55 < 0 || var55 >= var438.wid || var403 + 1 < 0 || var403 + 1 >= var438.hei || var438.collisions[var55 + (var403 + 1) * var438.wid] & 1 != 0) {
+                                                if (var438.hasColl(var55, var403 + 1)) {
                                                     var64 = var55 >= 0 && var55 < var438.wid && var403 - 1 >= 0 && var403 - 1 < var438.hei && var438.collisions[var55 + (var403 - 1) * var438.wid] & 512 != 0;
                                                 } else {
                                                     var64 = true;
@@ -3105,7 +3105,7 @@ class LightningRod extends Power {
                                                     var566 = var519 + var55 * var564;
                                                     var568 = var563[var566];
                                                     if (var568 & 8 != 0) {
-                                                        if (var519 < 0 || var519 >= var557.wid || var55 + 1 < 0 || var55 + 1 >= var557.hei || var557.collisions[var519 + (var55 + 1) * var557.wid] & 1 != 0) {
+                                                        if (var557.hasColl(var519, var55 + 1)) {
                                                             var612 = var519 >= 0 && var519 < var557.wid && var55 - 1 >= 0 && var55 - 1 < var557.hei && var557.collisions[var519 + (var55 - 1) * var557.wid] & 512 != 0;
                                                         } else {
                                                             var612 = true;
@@ -3138,7 +3138,7 @@ class LightningRod extends Power {
                                             var566 = var519 + var55 * var564;
                                             var568 = var563[var566];
                                             if (var568 & 8 != 0) {
-                                                if (var519 < 0 || var519 >= var557.wid || var55 + 1 < 0 || var55 + 1 >= var557.hei || var557.collisions[var519 + (var55 + 1) * var557.wid] & 1 != 0) {
+                                                if (var557.hasColl(var519, var55 + 1)) {
                                                     var612 = var519 >= 0 && var519 < var557.wid && var55 - 1 >= 0 && var55 - 1 < var557.hei && var557.collisions[var519 + (var55 - 1) * var557.wid] & 512 != 0;
                                                 } else {
                                                     var612 = true;

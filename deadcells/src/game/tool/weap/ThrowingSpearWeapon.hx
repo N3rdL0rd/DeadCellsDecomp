@@ -153,7 +153,7 @@ class ThrowingSpearWeapon extends tool.Cooldown.Weapon {
         var var20: Bool = map2.hasColl(tcx, tcy);
         if (var20) {
             var map3: LevelMap = this.owner._level.map;
-            var20 = tcx < 0 || tcx >= map3.wid || tcy - 1 < 0 || tcy - 1 >= map3.hei || map3.collisions[tcx + (tcy - 1) * map3.wid] & 1 != 0;
+            var20 = map3.hasColl(tcx, tcy - 1);
             if (!var20) {
                 tcy--;
             } else {
@@ -170,7 +170,7 @@ class ThrowingSpearWeapon extends tool.Cooldown.Weapon {
             }
         }
         var map5: LevelMap = this.owner._level.map;
-        var20 = tcx < 0 || tcx >= map5.wid || tcy + 1 < 0 || tcy + 1 >= map5.hei || map5.collisions[tcx + (tcy + 1) * map5.wid] & 1 != 0;
+        var20 = map5.hasColl(tcx, tcy + 1);
         if (!var20) {
             tcy++;
         }
@@ -194,7 +194,7 @@ class ThrowingSpearWeapon extends tool.Cooldown.Weapon {
             return;
         }
         var map6: LevelMap = this.owner._level.map;
-        if (!(tcx < 0 || tcx >= map6.wid || tcy + 1 < 0 || tcy + 1 >= map6.hei || map6.collisions[tcx + (tcy + 1) * map6.wid] & 1 != 0)) {
+        if (!(map6.hasColl(tcx, tcy + 1))) {
             this.owner.bump(this.owner.dir * 0.1, -0.2, null);
         }
         Boot.ME.slowMo(0.3, 0.5, null, null);

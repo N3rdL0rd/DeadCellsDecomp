@@ -371,7 +371,7 @@ class RootTrap extends en.Active {
                                                     var312 = var238 + var251 * var310;
                                                     var314 = var309[var312];
                                                     if (var314 & 8 != 0) {
-                                                        if (var238 < 0 || var238 >= var33.wid || var251 + 1 < 0 || var251 + 1 >= var33.hei || var33.collisions[var238 + (var251 + 1) * var33.wid] & 1 != 0) {
+                                                        if (var33.hasColl(var238, var251 + 1)) {
                                                             var48 = var238 >= 0 && var238 < var33.wid && var251 - 1 >= 0 && var251 - 1 < var33.hei && var33.collisions[var238 + (var251 - 1) * var33.wid] & 512 != 0;
                                                         } else {
                                                             var48 = true;
@@ -404,7 +404,7 @@ class RootTrap extends en.Active {
                                             var312 = var238 + var251 * var310;
                                             var314 = var309[var312];
                                             if (var314 & 8 != 0) {
-                                                if (var238 < 0 || var238 >= var33.wid || var251 + 1 < 0 || var251 + 1 >= var33.hei || var33.collisions[var238 + (var251 + 1) * var33.wid] & 1 != 0) {
+                                                if (var33.hasColl(var238, var251 + 1)) {
                                                     var48 = var238 >= 0 && var238 < var33.wid && var251 - 1 >= 0 && var251 - 1 < var33.hei && var33.collisions[var238 + (var251 - 1) * var33.wid] & 512 != 0;
                                                 } else {
                                                     var48 = true;
@@ -474,7 +474,7 @@ class RootTrap extends en.Active {
                                                         var420 = var260 + var268 * var418;
                                                         var422 = var417[var420];
                                                         if (var422 & 8 != 0) {
-                                                            if (var260 < 0 || var260 >= var46.wid || var268 + 1 < 0 || var268 + 1 >= var46.hei || var46.collisions[var260 + (var268 + 1) * var46.wid] & 1 != 0) {
+                                                            if (var46.hasColl(var260, var268 + 1)) {
                                                                 var52 = var260 >= 0 && var260 < var46.wid && var268 - 1 >= 0 && var268 - 1 < var46.hei && var46.collisions[var260 + (var268 - 1) * var46.wid] & 512 != 0;
                                                             } else {
                                                                 var52 = true;
@@ -507,7 +507,7 @@ class RootTrap extends en.Active {
                                                 var420 = var260 + var268 * var418;
                                                 var422 = var417[var420];
                                                 if (var422 & 8 != 0) {
-                                                    if (var260 < 0 || var260 >= var46.wid || var268 + 1 < 0 || var268 + 1 >= var46.hei || var46.collisions[var260 + (var268 + 1) * var46.wid] & 1 != 0) {
+                                                    if (var46.hasColl(var260, var268 + 1)) {
                                                         var52 = var260 >= 0 && var260 < var46.wid && var268 - 1 >= 0 && var268 - 1 < var46.hei && var46.collisions[var260 + (var268 - 1) * var46.wid] & 512 != 0;
                                                     } else {
                                                         var52 = true;
@@ -629,7 +629,7 @@ class RootTrap extends en.Active {
                                                                 var548 = var57 + var504 * var546;
                                                                 var550 = var545[var548];
                                                                 if (var550 & 8 != 0) {
-                                                                    if (var57 < 0 || var57 >= var539.wid || var504 + 1 < 0 || var504 + 1 >= var539.hei || var539.collisions[var57 + (var504 + 1) * var539.wid] & 1 != 0) {
+                                                                    if (var539.hasColl(var57, var504 + 1)) {
                                                                         var66 = var57 >= 0 && var57 < var539.wid && var504 - 1 >= 0 && var504 - 1 < var539.hei && var539.collisions[var57 + (var504 - 1) * var539.wid] & 512 != 0;
                                                                     } else {
                                                                         var66 = true;
@@ -662,7 +662,7 @@ class RootTrap extends en.Active {
                                                         var548 = var57 + var504 * var546;
                                                         var550 = var545[var548];
                                                         if (var550 & 8 != 0) {
-                                                            if (var57 < 0 || var57 >= var539.wid || var504 + 1 < 0 || var504 + 1 >= var539.hei || var539.collisions[var57 + (var504 + 1) * var539.wid] & 1 != 0) {
+                                                            if (var539.hasColl(var57, var504 + 1)) {
                                                                 var66 = var57 >= 0 && var57 < var539.wid && var504 - 1 >= 0 && var504 - 1 < var539.hei && var539.collisions[var57 + (var504 - 1) * var539.wid] & 512 != 0;
                                                             } else {
                                                                 var66 = true;
@@ -746,7 +746,7 @@ class RootTrap extends en.Active {
                                                                 var667 = var620 + var57 * var665;
                                                                 var669 = var664[var667];
                                                                 if (var669 & 8 != 0) {
-                                                                    if (var620 < 0 || var620 >= var658.wid || var57 + 1 < 0 || var57 + 1 >= var658.hei || var658.collisions[var620 + (var57 + 1) * var658.wid] & 1 != 0) {
+                                                                    if (var658.hasColl(var620, var57 + 1)) {
                                                                         var713 = var620 >= 0 && var620 < var658.wid && var57 - 1 >= 0 && var57 - 1 < var658.hei && var658.collisions[var620 + (var57 - 1) * var658.wid] & 512 != 0;
                                                                     } else {
                                                                         var713 = true;
@@ -779,7 +779,7 @@ class RootTrap extends en.Active {
                                                         var667 = var620 + var57 * var665;
                                                         var669 = var664[var667];
                                                         if (var669 & 8 != 0) {
-                                                            if (var620 < 0 || var620 >= var658.wid || var57 + 1 < 0 || var57 + 1 >= var658.hei || var658.collisions[var620 + (var57 + 1) * var658.wid] & 1 != 0) {
+                                                            if (var658.hasColl(var620, var57 + 1)) {
                                                                 var713 = var620 >= 0 && var620 < var658.wid && var57 - 1 >= 0 && var57 - 1 < var658.hei && var658.collisions[var620 + (var57 - 1) * var658.wid] & 512 != 0;
                                                             } else {
                                                                 var713 = true;

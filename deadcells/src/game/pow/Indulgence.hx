@@ -738,7 +738,7 @@ class Indulgence extends Power {
                                             var202 = var127 + var138 * var200;
                                             var204 = var199[var202];
                                             if (var204 & 8 != 0) {
-                                                if (var127 < 0 || var127 >= var27.wid || var138 + 1 < 0 || var138 + 1 >= var27.hei || var27.collisions[var127 + (var138 + 1) * var27.wid] & 1 != 0) {
+                                                if (var27.hasColl(var127, var138 + 1)) {
                                                     var48 = var127 >= 0 && var127 < var27.wid && var138 - 1 >= 0 && var138 - 1 < var27.hei && var27.collisions[var127 + (var138 - 1) * var27.wid] & 512 != 0;
                                                 } else {
                                                     var48 = true;
@@ -767,7 +767,7 @@ class Indulgence extends Power {
                                     var202 = var127 + var138 * var200;
                                     var204 = var199[var202];
                                     if (var204 & 8 != 0) {
-                                        if (var127 < 0 || var127 >= var27.wid || var138 + 1 < 0 || var138 + 1 >= var27.hei || var27.collisions[var127 + (var138 + 1) * var27.wid] & 1 != 0) {
+                                        if (var27.hasColl(var127, var138 + 1)) {
                                             var48 = var127 >= 0 && var127 < var27.wid && var138 - 1 >= 0 && var138 - 1 < var27.hei && var27.collisions[var127 + (var138 - 1) * var27.wid] & 512 != 0;
                                         } else {
                                             var48 = true;
@@ -833,7 +833,7 @@ class Indulgence extends Power {
                                                 var310 = var147 + var158 * var308;
                                                 var312 = var307[var310];
                                                 if (var312 & 8 != 0) {
-                                                    if (var147 < 0 || var147 >= var46.wid || var158 + 1 < 0 || var158 + 1 >= var46.hei || var46.collisions[var147 + (var158 + 1) * var46.wid] & 1 != 0) {
+                                                    if (var46.hasColl(var147, var158 + 1)) {
                                                         var52 = var147 >= 0 && var147 < var46.wid && var158 - 1 >= 0 && var158 - 1 < var46.hei && var46.collisions[var147 + (var158 - 1) * var46.wid] & 512 != 0;
                                                     } else {
                                                         var52 = true;
@@ -862,7 +862,7 @@ class Indulgence extends Power {
                                         var310 = var147 + var158 * var308;
                                         var312 = var307[var310];
                                         if (var312 & 8 != 0) {
-                                            if (var147 < 0 || var147 >= var46.wid || var158 + 1 < 0 || var158 + 1 >= var46.hei || var46.collisions[var147 + (var158 + 1) * var46.wid] & 1 != 0) {
+                                            if (var46.hasColl(var147, var158 + 1)) {
                                                 var52 = var147 >= 0 && var147 < var46.wid && var158 - 1 >= 0 && var158 - 1 < var46.hei && var46.collisions[var147 + (var158 - 1) * var46.wid] & 512 != 0;
                                             } else {
                                                 var52 = true;
@@ -977,7 +977,7 @@ class Indulgence extends Power {
                                                         var441 = var57 + var397 * var439;
                                                         var443 = var438[var441];
                                                         if (var443 & 8 != 0) {
-                                                            if (var57 < 0 || var57 >= var432.wid || var397 + 1 < 0 || var397 + 1 >= var432.hei || var432.collisions[var57 + (var397 + 1) * var432.wid] & 1 != 0) {
+                                                            if (var432.hasColl(var57, var397 + 1)) {
                                                                 var66 = var57 >= 0 && var57 < var432.wid && var397 - 1 >= 0 && var397 - 1 < var432.hei && var432.collisions[var57 + (var397 - 1) * var432.wid] & 512 != 0;
                                                             } else {
                                                                 var66 = true;
@@ -1006,7 +1006,7 @@ class Indulgence extends Power {
                                                 var441 = var57 + var397 * var439;
                                                 var443 = var438[var441];
                                                 if (var443 & 8 != 0) {
-                                                    if (var57 < 0 || var57 >= var432.wid || var397 + 1 < 0 || var397 + 1 >= var432.hei || var432.collisions[var57 + (var397 + 1) * var432.wid] & 1 != 0) {
+                                                    if (var432.hasColl(var57, var397 + 1)) {
                                                         var66 = var57 >= 0 && var57 < var432.wid && var397 - 1 >= 0 && var397 - 1 < var432.hei && var432.collisions[var57 + (var397 - 1) * var432.wid] & 512 != 0;
                                                     } else {
                                                         var66 = true;
@@ -1086,7 +1086,7 @@ class Indulgence extends Power {
                                                         var560 = var513 + var57 * var558;
                                                         var562 = var557[var560];
                                                         if (var562 & 8 != 0) {
-                                                            if (var513 < 0 || var513 >= var551.wid || var57 + 1 < 0 || var57 + 1 >= var551.hei || var551.collisions[var513 + (var57 + 1) * var551.wid] & 1 != 0) {
+                                                            if (var551.hasColl(var513, var57 + 1)) {
                                                                 var606 = var513 >= 0 && var513 < var551.wid && var57 - 1 >= 0 && var57 - 1 < var551.hei && var551.collisions[var513 + (var57 - 1) * var551.wid] & 512 != 0;
                                                             } else {
                                                                 var606 = true;
@@ -1115,7 +1115,7 @@ class Indulgence extends Power {
                                                 var560 = var513 + var57 * var558;
                                                 var562 = var557[var560];
                                                 if (var562 & 8 != 0) {
-                                                    if (var513 < 0 || var513 >= var551.wid || var57 + 1 < 0 || var57 + 1 >= var551.hei || var551.collisions[var513 + (var57 + 1) * var551.wid] & 1 != 0) {
+                                                    if (var551.hasColl(var513, var57 + 1)) {
                                                         var606 = var513 >= 0 && var513 < var551.wid && var57 - 1 >= 0 && var57 - 1 < var551.hei && var551.collisions[var513 + (var57 - 1) * var551.wid] & 512 != 0;
                                                     } else {
                                                         var606 = true;

@@ -225,7 +225,7 @@ class ChallengeGuy extends en.inter.Npc {
                                 }
                                 if (var127 >= 0 && var127 < var25.wid && var135 >= 0 && var135 < var25.hei) {
                                     if (var25.collisions[var127 + var135 * var25.wid] & 8 != 0) {
-                                        if (var127 < 0 || var127 >= var25.wid || var135 + 1 < 0 || var135 + 1 >= var25.hei || var25.collisions[var127 + (var135 + 1) * var25.wid] & 1 != 0) {
+                                        if (var25.hasColl(var127, var135 + 1)) {
                                             var40 = var127 >= 0 && var127 < var25.wid && var135 - 1 >= 0 && var135 - 1 < var25.hei && var25.collisions[var127 + (var135 - 1) * var25.wid] & 512 != 0;
                                         } else {
                                             var40 = true;
@@ -251,7 +251,7 @@ class ChallengeGuy extends en.inter.Npc {
                             }
                             if (var127 >= 0 && var127 < var25.wid && var135 >= 0 && var135 < var25.hei) {
                                 if (var25.collisions[var127 + var135 * var25.wid] & 8 != 0) {
-                                    if (var127 < 0 || var127 >= var25.wid || var135 + 1 < 0 || var135 + 1 >= var25.hei || var25.collisions[var127 + (var135 + 1) * var25.wid] & 1 != 0) {
+                                    if (var25.hasColl(var127, var135 + 1)) {
                                         var40 = var127 >= 0 && var127 < var25.wid && var135 - 1 >= 0 && var135 - 1 < var25.hei && var25.collisions[var127 + (var135 - 1) * var25.wid] & 512 != 0;
                                     } else {
                                         var40 = true;
@@ -298,7 +298,7 @@ class ChallengeGuy extends en.inter.Npc {
                                     }
                                     if (var144 >= 0 && var144 < var38.wid && var157 >= 0 && var157 < var38.hei) {
                                         if (var38.collisions[var144 + var157 * var38.wid] & 8 != 0) {
-                                            if (var144 < 0 || var144 >= var38.wid || var157 + 1 < 0 || var157 + 1 >= var38.hei || var38.collisions[var144 + (var157 + 1) * var38.wid] & 1 != 0) {
+                                            if (var38.hasColl(var144, var157 + 1)) {
                                                 var47 = var144 >= 0 && var144 < var38.wid && var157 - 1 >= 0 && var157 - 1 < var38.hei && var38.collisions[var144 + (var157 - 1) * var38.wid] & 512 != 0;
                                             } else {
                                                 var47 = true;
@@ -324,7 +324,7 @@ class ChallengeGuy extends en.inter.Npc {
                                 }
                                 if (var144 >= 0 && var144 < var38.wid && var157 >= 0 && var157 < var38.hei) {
                                     if (var38.collisions[var144 + var157 * var38.wid] & 8 != 0) {
-                                        if (var144 < 0 || var144 >= var38.wid || var157 + 1 < 0 || var157 + 1 >= var38.hei || var38.collisions[var144 + (var157 + 1) * var38.wid] & 1 != 0) {
+                                        if (var38.hasColl(var144, var157 + 1)) {
                                             var47 = var144 >= 0 && var144 < var38.wid && var157 - 1 >= 0 && var157 - 1 < var38.hei && var38.collisions[var144 + (var157 - 1) * var38.wid] & 512 != 0;
                                         } else {
                                             var47 = true;
@@ -431,7 +431,7 @@ class ChallengeGuy extends en.inter.Npc {
                                                 }
                                                 if (var52 >= 0 && var52 < var428.wid && var393 >= 0 && var393 < var428.hei) {
                                                     if (var428.collisions[var52 + var393 * var428.wid] & 8 != 0) {
-                                                        if (var52 < 0 || var52 >= var428.wid || var393 + 1 < 0 || var393 + 1 >= var428.hei || var428.collisions[var52 + (var393 + 1) * var428.wid] & 1 != 0) {
+                                                        if (var428.hasColl(var52, var393 + 1)) {
                                                             var61 = var52 >= 0 && var52 < var428.wid && var393 - 1 >= 0 && var393 - 1 < var428.hei && var428.collisions[var52 + (var393 - 1) * var428.wid] & 512 != 0;
                                                         } else {
                                                             var61 = true;
@@ -460,7 +460,7 @@ class ChallengeGuy extends en.inter.Npc {
                                         }
                                         if (var52 >= 0 && var52 < var428.wid && var393 >= 0 && var393 < var428.hei) {
                                             if (var428.collisions[var52 + var393 * var428.wid] & 8 != 0) {
-                                                if (var52 < 0 || var52 >= var428.wid || var393 + 1 < 0 || var393 + 1 >= var428.hei || var428.collisions[var52 + (var393 + 1) * var428.wid] & 1 != 0) {
+                                                if (var428.hasColl(var52, var393 + 1)) {
                                                     var61 = var52 >= 0 && var52 < var428.wid && var393 - 1 >= 0 && var393 - 1 < var428.hei && var428.collisions[var52 + (var393 - 1) * var428.wid] & 512 != 0;
                                                 } else {
                                                     var61 = true;
@@ -534,7 +534,7 @@ class ChallengeGuy extends en.inter.Npc {
                                                 }
                                                 if (var509 >= 0 && var509 < var547.wid && var52 >= 0 && var52 < var547.hei) {
                                                     if (var547.collisions[var509 + var52 * var547.wid] & 8 != 0) {
-                                                        if (var509 < 0 || var509 >= var547.wid || var52 + 1 < 0 || var52 + 1 >= var547.hei || var547.collisions[var509 + (var52 + 1) * var547.wid] & 1 != 0) {
+                                                        if (var547.hasColl(var509, var52 + 1)) {
                                                             var602 = var509 >= 0 && var509 < var547.wid && var52 - 1 >= 0 && var52 - 1 < var547.hei && var547.collisions[var509 + (var52 - 1) * var547.wid] & 512 != 0;
                                                         } else {
                                                             var602 = true;
@@ -563,7 +563,7 @@ class ChallengeGuy extends en.inter.Npc {
                                         }
                                         if (var509 >= 0 && var509 < var547.wid && var52 >= 0 && var52 < var547.hei) {
                                             if (var547.collisions[var509 + var52 * var547.wid] & 8 != 0) {
-                                                if (var509 < 0 || var509 >= var547.wid || var52 + 1 < 0 || var52 + 1 >= var547.hei || var547.collisions[var509 + (var52 + 1) * var547.wid] & 1 != 0) {
+                                                if (var547.hasColl(var509, var52 + 1)) {
                                                     var602 = var509 >= 0 && var509 < var547.wid && var52 - 1 >= 0 && var52 - 1 < var547.hei && var547.collisions[var509 + (var52 - 1) * var547.wid] & 512 != 0;
                                                 } else {
                                                     var602 = true;

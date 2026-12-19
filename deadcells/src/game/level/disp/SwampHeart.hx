@@ -791,10 +791,10 @@ class SwampHeart extends BiomeDisp {
                 var lmap2: LevelMap;
                 lmap2 = this.lmap;
                 var var461: Bool;
-                if (!(cx < 0 || cx >= lmap2.wid || cy < 0 || cy >= lmap2.hei || lmap2.collisions[cx + cy * lmap2.wid] & 225 == 1)) {
+                if (!(lmap2.hasCollEq(cx, cy, 225, 1))) {
                     var lmap3: LevelMap;
                     lmap3 = this.lmap;
-                    var461 = !(cx - 1 < 0 || cx - 1 >= lmap3.wid || cy < 0 || cy >= lmap3.hei || lmap3.collisions[cx - 1 + cy * lmap3.wid] & 225 == 1);
+                    var461 = !(lmap3.hasCollEq(cx - 1, cy, 225, 1));
                 } else {
                     var461 = false;
                 }
@@ -802,7 +802,7 @@ class SwampHeart extends BiomeDisp {
                 if (var461) {
                     var lmap4: LevelMap;
                     lmap4 = this.lmap;
-                    var481 = !(cx + 1 < 0 || cx + 1 >= lmap4.wid || cy < 0 || cy >= lmap4.hei || lmap4.collisions[cx + 1 + cy * lmap4.wid] & 225 == 1);
+                    var481 = !(lmap4.hasCollEq(cx + 1, cy, 225, 1));
                 } else {
                     var481 = false;
                 }

@@ -520,7 +520,7 @@ class Loot extends Entity {
                                             var212 = var133 + var146 * var210;
                                             var214 = var209[var212];
                                             if (var214 & 8 != 0) {
-                                                if (var133 < 0 || var133 >= var29.wid || var146 + 1 < 0 || var146 + 1 >= var29.hei || var29.collisions[var133 + (var146 + 1) * var29.wid] & 1 != 0) {
+                                                if (var29.hasColl(var133, var146 + 1)) {
                                                     var44 = var133 >= 0 && var133 < var29.wid && var146 - 1 >= 0 && var146 - 1 < var29.hei && var29.collisions[var133 + (var146 - 1) * var29.wid] & 512 != 0;
                                                 } else {
                                                     var44 = true;
@@ -553,7 +553,7 @@ class Loot extends Entity {
                                     var212 = var133 + var146 * var210;
                                     var214 = var209[var212];
                                     if (var214 & 8 != 0) {
-                                        if (var133 < 0 || var133 >= var29.wid || var146 + 1 < 0 || var146 + 1 >= var29.hei || var29.collisions[var133 + (var146 + 1) * var29.wid] & 1 != 0) {
+                                        if (var29.hasColl(var133, var146 + 1)) {
                                             var44 = var133 >= 0 && var133 < var29.wid && var146 - 1 >= 0 && var146 - 1 < var29.hei && var29.collisions[var133 + (var146 - 1) * var29.wid] & 512 != 0;
                                         } else {
                                             var44 = true;
@@ -623,7 +623,7 @@ class Loot extends Entity {
                                                 var319 = var155 + var168 * var317;
                                                 var321 = var316[var319];
                                                 if (var321 & 8 != 0) {
-                                                    if (var155 < 0 || var155 >= var42.wid || var168 + 1 < 0 || var168 + 1 >= var42.hei || var42.collisions[var155 + (var168 + 1) * var42.wid] & 1 != 0) {
+                                                    if (var42.hasColl(var155, var168 + 1)) {
                                                         var48 = var155 >= 0 && var155 < var42.wid && var168 - 1 >= 0 && var168 - 1 < var42.hei && var42.collisions[var155 + (var168 - 1) * var42.wid] & 512 != 0;
                                                     } else {
                                                         var48 = true;
@@ -656,7 +656,7 @@ class Loot extends Entity {
                                         var319 = var155 + var168 * var317;
                                         var321 = var316[var319];
                                         if (var321 & 8 != 0) {
-                                            if (var155 < 0 || var155 >= var42.wid || var168 + 1 < 0 || var168 + 1 >= var42.hei || var42.collisions[var155 + (var168 + 1) * var42.wid] & 1 != 0) {
+                                            if (var42.hasColl(var155, var168 + 1)) {
                                                 var48 = var155 >= 0 && var155 < var42.wid && var168 - 1 >= 0 && var168 - 1 < var42.hei && var42.collisions[var155 + (var168 - 1) * var42.wid] & 512 != 0;
                                             } else {
                                                 var48 = true;
@@ -775,7 +775,7 @@ class Loot extends Entity {
                                                         var450 = var53 + var406 * var448;
                                                         var452 = var447[var450];
                                                         if (var452 & 8 != 0) {
-                                                            if (var53 < 0 || var53 >= var441.wid || var406 + 1 < 0 || var406 + 1 >= var441.hei || var441.collisions[var53 + (var406 + 1) * var441.wid] & 1 != 0) {
+                                                            if (var441.hasColl(var53, var406 + 1)) {
                                                                 var62 = var53 >= 0 && var53 < var441.wid && var406 - 1 >= 0 && var406 - 1 < var441.hei && var441.collisions[var53 + (var406 - 1) * var441.wid] & 512 != 0;
                                                             } else {
                                                                 var62 = true;
@@ -808,7 +808,7 @@ class Loot extends Entity {
                                                 var450 = var53 + var406 * var448;
                                                 var452 = var447[var450];
                                                 if (var452 & 8 != 0) {
-                                                    if (var53 < 0 || var53 >= var441.wid || var406 + 1 < 0 || var406 + 1 >= var441.hei || var441.collisions[var53 + (var406 + 1) * var441.wid] & 1 != 0) {
+                                                    if (var441.hasColl(var53, var406 + 1)) {
                                                         var62 = var53 >= 0 && var53 < var441.wid && var406 - 1 >= 0 && var406 - 1 < var441.hei && var441.collisions[var53 + (var406 - 1) * var441.wid] & 512 != 0;
                                                     } else {
                                                         var62 = true;
@@ -892,7 +892,7 @@ class Loot extends Entity {
                                                         var569 = var522 + var53 * var567;
                                                         var571 = var566[var569];
                                                         if (var571 & 8 != 0) {
-                                                            if (var522 < 0 || var522 >= var560.wid || var53 + 1 < 0 || var53 + 1 >= var560.hei || var560.collisions[var522 + (var53 + 1) * var560.wid] & 1 != 0) {
+                                                            if (var560.hasColl(var522, var53 + 1)) {
                                                                 var615 = var522 >= 0 && var522 < var560.wid && var53 - 1 >= 0 && var53 - 1 < var560.hei && var560.collisions[var522 + (var53 - 1) * var560.wid] & 512 != 0;
                                                             } else {
                                                                 var615 = true;
@@ -925,7 +925,7 @@ class Loot extends Entity {
                                                 var569 = var522 + var53 * var567;
                                                 var571 = var566[var569];
                                                 if (var571 & 8 != 0) {
-                                                    if (var522 < 0 || var522 >= var560.wid || var53 + 1 < 0 || var53 + 1 >= var560.hei || var560.collisions[var522 + (var53 + 1) * var560.wid] & 1 != 0) {
+                                                    if (var560.hasColl(var522, var53 + 1)) {
                                                         var615 = var522 >= 0 && var522 < var560.wid && var53 - 1 >= 0 && var53 - 1 < var560.hei && var560.collisions[var522 + (var53 - 1) * var560.wid] & 512 != 0;
                                                     } else {
                                                         var615 = true;
@@ -1237,7 +1237,7 @@ class Loot extends Entity {
                                             var878 = var792 + var805 * var876;
                                             var880 = var875[var878];
                                             if (var880 & 8 != 0) {
-                                                if (var792 < 0 || var792 >= var869.wid || var805 + 1 < 0 || var805 + 1 >= var869.hei || var869.collisions[var792 + (var805 + 1) * var869.wid] & 1 != 0) {
+                                                if (var869.hasColl(var792, var805 + 1)) {
                                                     var924 = var792 >= 0 && var792 < var869.wid && var805 - 1 >= 0 && var805 - 1 < var869.hei && var869.collisions[var792 + (var805 - 1) * var869.wid] & 512 != 0;
                                                 } else {
                                                     var924 = true;
@@ -1270,7 +1270,7 @@ class Loot extends Entity {
                                     var878 = var792 + var805 * var876;
                                     var880 = var875[var878];
                                     if (var880 & 8 != 0) {
-                                        if (var792 < 0 || var792 >= var869.wid || var805 + 1 < 0 || var805 + 1 >= var869.hei || var869.collisions[var792 + (var805 + 1) * var869.wid] & 1 != 0) {
+                                        if (var869.hasColl(var792, var805 + 1)) {
                                             var924 = var792 >= 0 && var792 < var869.wid && var805 - 1 >= 0 && var805 - 1 < var869.hei && var869.collisions[var792 + (var805 - 1) * var869.wid] & 512 != 0;
                                         } else {
                                             var924 = true;
@@ -1340,7 +1340,7 @@ class Loot extends Entity {
                                                 var992 = var814 + var827 * var990;
                                                 var994 = var989[var992];
                                                 if (var994 & 8 != 0) {
-                                                    if (var814 < 0 || var814 >= var983.wid || var827 + 1 < 0 || var827 + 1 >= var983.hei || var983.collisions[var814 + (var827 + 1) * var983.wid] & 1 != 0) {
+                                                    if (var983.hasColl(var814, var827 + 1)) {
                                                         var1038 = var814 >= 0 && var814 < var983.wid && var827 - 1 >= 0 && var827 - 1 < var983.hei && var983.collisions[var814 + (var827 - 1) * var983.wid] & 512 != 0;
                                                     } else {
                                                         var1038 = true;
@@ -1373,7 +1373,7 @@ class Loot extends Entity {
                                         var992 = var814 + var827 * var990;
                                         var994 = var989[var992];
                                         if (var994 & 8 != 0) {
-                                            if (var814 < 0 || var814 >= var983.wid || var827 + 1 < 0 || var827 + 1 >= var983.hei || var983.collisions[var814 + (var827 + 1) * var983.wid] & 1 != 0) {
+                                            if (var983.hasColl(var814, var827 + 1)) {
                                                 var1038 = var814 >= 0 && var814 < var983.wid && var827 - 1 >= 0 && var827 - 1 < var983.hei && var983.collisions[var814 + (var827 - 1) * var983.wid] & 512 != 0;
                                             } else {
                                                 var1038 = true;
@@ -1492,7 +1492,7 @@ class Loot extends Entity {
                                                         var1136 = var1083 + var1089 * var1134;
                                                         var1138 = var1133[var1136];
                                                         if (var1138 & 8 != 0) {
-                                                            if (var1083 < 0 || var1083 >= var1127.wid || var1089 + 1 < 0 || var1089 + 1 >= var1127.hei || var1127.collisions[var1083 + (var1089 + 1) * var1127.wid] & 1 != 0) {
+                                                            if (var1127.hasColl(var1083, var1089 + 1)) {
                                                                 var1182 = var1083 >= 0 && var1083 < var1127.wid && var1089 - 1 >= 0 && var1089 - 1 < var1127.hei && var1127.collisions[var1083 + (var1089 - 1) * var1127.wid] & 512 != 0;
                                                             } else {
                                                                 var1182 = true;
@@ -1525,7 +1525,7 @@ class Loot extends Entity {
                                                 var1136 = var1083 + var1089 * var1134;
                                                 var1138 = var1133[var1136];
                                                 if (var1138 & 8 != 0) {
-                                                    if (var1083 < 0 || var1083 >= var1127.wid || var1089 + 1 < 0 || var1089 + 1 >= var1127.hei || var1127.collisions[var1083 + (var1089 + 1) * var1127.wid] & 1 != 0) {
+                                                    if (var1127.hasColl(var1083, var1089 + 1)) {
                                                         var1182 = var1083 >= 0 && var1083 < var1127.wid && var1089 - 1 >= 0 && var1089 - 1 < var1127.hei && var1127.collisions[var1083 + (var1089 - 1) * var1127.wid] & 512 != 0;
                                                     } else {
                                                         var1182 = true;
@@ -1609,7 +1609,7 @@ class Loot extends Entity {
                                                         var1259 = var1212 + var1083 * var1257;
                                                         var1261 = var1256[var1259];
                                                         if (var1261 & 8 != 0) {
-                                                            if (var1212 < 0 || var1212 >= var1250.wid || var1083 + 1 < 0 || var1083 + 1 >= var1250.hei || var1250.collisions[var1212 + (var1083 + 1) * var1250.wid] & 1 != 0) {
+                                                            if (var1250.hasColl(var1212, var1083 + 1)) {
                                                                 var1305 = var1212 >= 0 && var1212 < var1250.wid && var1083 - 1 >= 0 && var1083 - 1 < var1250.hei && var1250.collisions[var1212 + (var1083 - 1) * var1250.wid] & 512 != 0;
                                                             } else {
                                                                 var1305 = true;
@@ -1642,7 +1642,7 @@ class Loot extends Entity {
                                                 var1259 = var1212 + var1083 * var1257;
                                                 var1261 = var1256[var1259];
                                                 if (var1261 & 8 != 0) {
-                                                    if (var1212 < 0 || var1212 >= var1250.wid || var1083 + 1 < 0 || var1083 + 1 >= var1250.hei || var1250.collisions[var1212 + (var1083 + 1) * var1250.wid] & 1 != 0) {
+                                                    if (var1250.hasColl(var1212, var1083 + 1)) {
                                                         var1305 = var1212 >= 0 && var1212 < var1250.wid && var1083 - 1 >= 0 && var1083 - 1 < var1250.hei && var1250.collisions[var1212 + (var1083 - 1) * var1250.wid] & 512 != 0;
                                                     } else {
                                                         var1305 = true;

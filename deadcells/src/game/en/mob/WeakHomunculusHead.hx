@@ -2221,7 +2221,7 @@ class WeakHomunculusHead extends Entity {
                                                     var402 = var323 + var336 * var400;
                                                     var404 = var399[var402];
                                                     if (var404 & 8 != 0) {
-                                                        if (var323 < 0 || var323 >= var49.wid || var336 + 1 < 0 || var336 + 1 >= var49.hei || var49.collisions[var323 + (var336 + 1) * var49.wid] & 1 != 0) {
+                                                        if (var49.hasColl(var323, var336 + 1)) {
                                                             var64 = var323 >= 0 && var323 < var49.wid && var336 - 1 >= 0 && var336 - 1 < var49.hei && var49.collisions[var323 + (var336 - 1) * var49.wid] & 512 != 0;
                                                         } else {
                                                             var64 = true;
@@ -2254,7 +2254,7 @@ class WeakHomunculusHead extends Entity {
                                             var402 = var323 + var336 * var400;
                                             var404 = var399[var402];
                                             if (var404 & 8 != 0) {
-                                                if (var323 < 0 || var323 >= var49.wid || var336 + 1 < 0 || var336 + 1 >= var49.hei || var49.collisions[var323 + (var336 + 1) * var49.wid] & 1 != 0) {
+                                                if (var49.hasColl(var323, var336 + 1)) {
                                                     var64 = var323 >= 0 && var323 < var49.wid && var336 - 1 >= 0 && var336 - 1 < var49.hei && var49.collisions[var323 + (var336 - 1) * var49.wid] & 512 != 0;
                                                 } else {
                                                     var64 = true;
@@ -2324,7 +2324,7 @@ class WeakHomunculusHead extends Entity {
                                                         var510 = var345 + var358 * var508;
                                                         var512 = var507[var510];
                                                         if (var512 & 8 != 0) {
-                                                            if (var345 < 0 || var345 >= var62.wid || var358 + 1 < 0 || var358 + 1 >= var62.hei || var62.collisions[var345 + (var358 + 1) * var62.wid] & 1 != 0) {
+                                                            if (var62.hasColl(var345, var358 + 1)) {
                                                                 var68 = var345 >= 0 && var345 < var62.wid && var358 - 1 >= 0 && var358 - 1 < var62.hei && var62.collisions[var345 + (var358 - 1) * var62.wid] & 512 != 0;
                                                             } else {
                                                                 var68 = true;
@@ -2357,7 +2357,7 @@ class WeakHomunculusHead extends Entity {
                                                 var510 = var345 + var358 * var508;
                                                 var512 = var507[var510];
                                                 if (var512 & 8 != 0) {
-                                                    if (var345 < 0 || var345 >= var62.wid || var358 + 1 < 0 || var358 + 1 >= var62.hei || var62.collisions[var345 + (var358 + 1) * var62.wid] & 1 != 0) {
+                                                    if (var62.hasColl(var345, var358 + 1)) {
                                                         var68 = var345 >= 0 && var345 < var62.wid && var358 - 1 >= 0 && var358 - 1 < var62.hei && var62.collisions[var345 + (var358 - 1) * var62.wid] & 512 != 0;
                                                     } else {
                                                         var68 = true;
@@ -2476,7 +2476,7 @@ class WeakHomunculusHead extends Entity {
                                                                 var641 = var73 + var597 * var639;
                                                                 var643 = var638[var641];
                                                                 if (var643 & 8 != 0) {
-                                                                    if (var73 < 0 || var73 >= var632.wid || var597 + 1 < 0 || var597 + 1 >= var632.hei || var632.collisions[var73 + (var597 + 1) * var632.wid] & 1 != 0) {
+                                                                    if (var632.hasColl(var73, var597 + 1)) {
                                                                         var82 = var73 >= 0 && var73 < var632.wid && var597 - 1 >= 0 && var597 - 1 < var632.hei && var632.collisions[var73 + (var597 - 1) * var632.wid] & 512 != 0;
                                                                     } else {
                                                                         var82 = true;
@@ -2509,7 +2509,7 @@ class WeakHomunculusHead extends Entity {
                                                         var641 = var73 + var597 * var639;
                                                         var643 = var638[var641];
                                                         if (var643 & 8 != 0) {
-                                                            if (var73 < 0 || var73 >= var632.wid || var597 + 1 < 0 || var597 + 1 >= var632.hei || var632.collisions[var73 + (var597 + 1) * var632.wid] & 1 != 0) {
+                                                            if (var632.hasColl(var73, var597 + 1)) {
                                                                 var82 = var73 >= 0 && var73 < var632.wid && var597 - 1 >= 0 && var597 - 1 < var632.hei && var632.collisions[var73 + (var597 - 1) * var632.wid] & 512 != 0;
                                                             } else {
                                                                 var82 = true;
@@ -2593,7 +2593,7 @@ class WeakHomunculusHead extends Entity {
                                                                 var760 = var713 + var73 * var758;
                                                                 var762 = var757[var760];
                                                                 if (var762 & 8 != 0) {
-                                                                    if (var713 < 0 || var713 >= var751.wid || var73 + 1 < 0 || var73 + 1 >= var751.hei || var751.collisions[var713 + (var73 + 1) * var751.wid] & 1 != 0) {
+                                                                    if (var751.hasColl(var713, var73 + 1)) {
                                                                         var806 = var713 >= 0 && var713 < var751.wid && var73 - 1 >= 0 && var73 - 1 < var751.hei && var751.collisions[var713 + (var73 - 1) * var751.wid] & 512 != 0;
                                                                     } else {
                                                                         var806 = true;
@@ -2626,7 +2626,7 @@ class WeakHomunculusHead extends Entity {
                                                         var760 = var713 + var73 * var758;
                                                         var762 = var757[var760];
                                                         if (var762 & 8 != 0) {
-                                                            if (var713 < 0 || var713 >= var751.wid || var73 + 1 < 0 || var73 + 1 >= var751.hei || var751.collisions[var713 + (var73 + 1) * var751.wid] & 1 != 0) {
+                                                            if (var751.hasColl(var713, var73 + 1)) {
                                                                 var806 = var713 >= 0 && var713 < var751.wid && var73 - 1 >= 0 && var73 - 1 < var751.hei && var751.collisions[var713 + (var73 - 1) * var751.wid] & 512 != 0;
                                                             } else {
                                                                 var806 = true;

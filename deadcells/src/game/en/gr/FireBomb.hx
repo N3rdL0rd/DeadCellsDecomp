@@ -155,7 +155,7 @@ class FireBomb extends en.gr.GrenadeSkill {
         var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind4: tool.InventItemKind;
         var item3: LevelMap = (this._level == null ? null : this._level.map);
-        if (x < 0 || x >= item3.wid || y + 1 < 0 || y + 1 >= item3.hei || item3.collisions[x + (y + 1) * item3.wid] & 1 != 0) {
+        if (item3.hasColl(x, y + 1)) {
             if (this._level == null) {
                 var10 = null;
             } else {

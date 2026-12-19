@@ -735,7 +735,7 @@ class DarknessRemover extends en.Interactive {
                                             }
                                             if (var171 >= 0 && var171 < var32.wid && var184 >= 0 && var184 < var32.hei) {
                                                 if (var32.collisions[var171 + var184 * var32.wid] & 8 != 0) {
-                                                    if (var171 < 0 || var171 >= var32.wid || var184 + 1 < 0 || var184 + 1 >= var32.hei || var32.collisions[var171 + (var184 + 1) * var32.wid] & 1 != 0) {
+                                                    if (var32.hasColl(var171, var184 + 1)) {
                                                         var47 = var171 >= 0 && var171 < var32.wid && var184 - 1 >= 0 && var184 - 1 < var32.hei && var32.collisions[var171 + (var184 - 1) * var32.wid] & 512 != 0;
                                                     } else {
                                                         var47 = true;
@@ -764,7 +764,7 @@ class DarknessRemover extends en.Interactive {
                                     }
                                     if (var171 >= 0 && var171 < var32.wid && var184 >= 0 && var184 < var32.hei) {
                                         if (var32.collisions[var171 + var184 * var32.wid] & 8 != 0) {
-                                            if (var171 < 0 || var171 >= var32.wid || var184 + 1 < 0 || var184 + 1 >= var32.hei || var32.collisions[var171 + (var184 + 1) * var32.wid] & 1 != 0) {
+                                            if (var32.hasColl(var171, var184 + 1)) {
                                                 var47 = var171 >= 0 && var171 < var32.wid && var184 - 1 >= 0 && var184 - 1 < var32.hei && var32.collisions[var171 + (var184 - 1) * var32.wid] & 512 != 0;
                                             } else {
                                                 var47 = true;
@@ -826,7 +826,7 @@ class DarknessRemover extends en.Interactive {
                                                 }
                                                 if (var193 >= 0 && var193 < var45.wid && var206 >= 0 && var206 < var45.hei) {
                                                     if (var45.collisions[var193 + var206 * var45.wid] & 8 != 0) {
-                                                        if (var193 < 0 || var193 >= var45.wid || var206 + 1 < 0 || var206 + 1 >= var45.hei || var45.collisions[var193 + (var206 + 1) * var45.wid] & 1 != 0) {
+                                                        if (var45.hasColl(var193, var206 + 1)) {
                                                             var51 = var193 >= 0 && var193 < var45.wid && var206 - 1 >= 0 && var206 - 1 < var45.hei && var45.collisions[var193 + (var206 - 1) * var45.wid] & 512 != 0;
                                                         } else {
                                                             var51 = true;
@@ -855,7 +855,7 @@ class DarknessRemover extends en.Interactive {
                                         }
                                         if (var193 >= 0 && var193 < var45.wid && var206 >= 0 && var206 < var45.hei) {
                                             if (var45.collisions[var193 + var206 * var45.wid] & 8 != 0) {
-                                                if (var193 < 0 || var193 >= var45.wid || var206 + 1 < 0 || var206 + 1 >= var45.hei || var45.collisions[var193 + (var206 + 1) * var45.wid] & 1 != 0) {
+                                                if (var45.hasColl(var193, var206 + 1)) {
                                                     var51 = var193 >= 0 && var193 < var45.wid && var206 - 1 >= 0 && var206 - 1 < var45.hei && var45.collisions[var193 + (var206 - 1) * var45.wid] & 512 != 0;
                                                 } else {
                                                     var51 = true;
@@ -966,7 +966,7 @@ class DarknessRemover extends en.Interactive {
                                                         }
                                                         if (var56 >= 0 && var56 < var479.wid && var444 >= 0 && var444 < var479.hei) {
                                                             if (var479.collisions[var56 + var444 * var479.wid] & 8 != 0) {
-                                                                if (var56 < 0 || var56 >= var479.wid || var444 + 1 < 0 || var444 + 1 >= var479.hei || var479.collisions[var56 + (var444 + 1) * var479.wid] & 1 != 0) {
+                                                                if (var479.hasColl(var56, var444 + 1)) {
                                                                     var65 = var56 >= 0 && var56 < var479.wid && var444 - 1 >= 0 && var444 - 1 < var479.hei && var479.collisions[var56 + (var444 - 1) * var479.wid] & 512 != 0;
                                                                 } else {
                                                                     var65 = true;
@@ -995,7 +995,7 @@ class DarknessRemover extends en.Interactive {
                                                 }
                                                 if (var56 >= 0 && var56 < var479.wid && var444 >= 0 && var444 < var479.hei) {
                                                     if (var479.collisions[var56 + var444 * var479.wid] & 8 != 0) {
-                                                        if (var56 < 0 || var56 >= var479.wid || var444 + 1 < 0 || var444 + 1 >= var479.hei || var479.collisions[var56 + (var444 + 1) * var479.wid] & 1 != 0) {
+                                                        if (var479.hasColl(var56, var444 + 1)) {
                                                             var65 = var56 >= 0 && var56 < var479.wid && var444 - 1 >= 0 && var444 - 1 < var479.hei && var479.collisions[var56 + (var444 - 1) * var479.wid] & 512 != 0;
                                                         } else {
                                                             var65 = true;
@@ -1071,7 +1071,7 @@ class DarknessRemover extends en.Interactive {
                                                         }
                                                         if (var560 >= 0 && var560 < var598.wid && var56 >= 0 && var56 < var598.hei) {
                                                             if (var598.collisions[var560 + var56 * var598.wid] & 8 != 0) {
-                                                                if (var560 < 0 || var560 >= var598.wid || var56 + 1 < 0 || var56 + 1 >= var598.hei || var598.collisions[var560 + (var56 + 1) * var598.wid] & 1 != 0) {
+                                                                if (var598.hasColl(var560, var56 + 1)) {
                                                                     var653 = var560 >= 0 && var560 < var598.wid && var56 - 1 >= 0 && var56 - 1 < var598.hei && var598.collisions[var560 + (var56 - 1) * var598.wid] & 512 != 0;
                                                                 } else {
                                                                     var653 = true;
@@ -1100,7 +1100,7 @@ class DarknessRemover extends en.Interactive {
                                                 }
                                                 if (var560 >= 0 && var560 < var598.wid && var56 >= 0 && var56 < var598.hei) {
                                                     if (var598.collisions[var560 + var56 * var598.wid] & 8 != 0) {
-                                                        if (var560 < 0 || var560 >= var598.wid || var56 + 1 < 0 || var56 + 1 >= var598.hei || var598.collisions[var560 + (var56 + 1) * var598.wid] & 1 != 0) {
+                                                        if (var598.hasColl(var560, var56 + 1)) {
                                                             var653 = var560 >= 0 && var560 < var598.wid && var56 - 1 >= 0 && var56 - 1 < var598.hei && var598.collisions[var560 + (var56 - 1) * var598.wid] & 512 != 0;
                                                         } else {
                                                             var653 = true;

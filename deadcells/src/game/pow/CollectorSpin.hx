@@ -2319,7 +2319,7 @@ class CollectorSpin extends Power {
                                                 var971 = var892 + var905 * var969;
                                                 var973 = var968[var971];
                                                 if (var973 & 8 != 0) {
-                                                    if (var892 < 0 || var892 >= var59.wid || var905 + 1 < 0 || var905 + 1 >= var59.hei || var59.collisions[var892 + (var905 + 1) * var59.wid] & 1 != 0) {
+                                                    if (var59.hasColl(var892, var905 + 1)) {
                                                         var74 = var892 >= 0 && var892 < var59.wid && var905 - 1 >= 0 && var905 - 1 < var59.hei && var59.collisions[var892 + (var905 - 1) * var59.wid] & 512 != 0;
                                                     } else {
                                                         var74 = true;
@@ -2352,7 +2352,7 @@ class CollectorSpin extends Power {
                                         var971 = var892 + var905 * var969;
                                         var973 = var968[var971];
                                         if (var973 & 8 != 0) {
-                                            if (var892 < 0 || var892 >= var59.wid || var905 + 1 < 0 || var905 + 1 >= var59.hei || var59.collisions[var892 + (var905 + 1) * var59.wid] & 1 != 0) {
+                                            if (var59.hasColl(var892, var905 + 1)) {
                                                 var74 = var892 >= 0 && var892 < var59.wid && var905 - 1 >= 0 && var905 - 1 < var59.hei && var59.collisions[var892 + (var905 - 1) * var59.wid] & 512 != 0;
                                             } else {
                                                 var74 = true;
@@ -2422,7 +2422,7 @@ class CollectorSpin extends Power {
                                                     var1079 = var914 + var927 * var1077;
                                                     var1081 = var1076[var1079];
                                                     if (var1081 & 8 != 0) {
-                                                        if (var914 < 0 || var914 >= var72.wid || var927 + 1 < 0 || var927 + 1 >= var72.hei || var72.collisions[var914 + (var927 + 1) * var72.wid] & 1 != 0) {
+                                                        if (var72.hasColl(var914, var927 + 1)) {
                                                             var78 = var914 >= 0 && var914 < var72.wid && var927 - 1 >= 0 && var927 - 1 < var72.hei && var72.collisions[var914 + (var927 - 1) * var72.wid] & 512 != 0;
                                                         } else {
                                                             var78 = true;
@@ -2455,7 +2455,7 @@ class CollectorSpin extends Power {
                                             var1079 = var914 + var927 * var1077;
                                             var1081 = var1076[var1079];
                                             if (var1081 & 8 != 0) {
-                                                if (var914 < 0 || var914 >= var72.wid || var927 + 1 < 0 || var927 + 1 >= var72.hei || var72.collisions[var914 + (var927 + 1) * var72.wid] & 1 != 0) {
+                                                if (var72.hasColl(var914, var927 + 1)) {
                                                     var78 = var914 >= 0 && var914 < var72.wid && var927 - 1 >= 0 && var927 - 1 < var72.hei && var72.collisions[var914 + (var927 - 1) * var72.wid] & 512 != 0;
                                                 } else {
                                                     var78 = true;
@@ -2574,7 +2574,7 @@ class CollectorSpin extends Power {
                                                             var1210 = var83 + var1166 * var1208;
                                                             var1212 = var1207[var1210];
                                                             if (var1212 & 8 != 0) {
-                                                                if (var83 < 0 || var83 >= var1201.wid || var1166 + 1 < 0 || var1166 + 1 >= var1201.hei || var1201.collisions[var83 + (var1166 + 1) * var1201.wid] & 1 != 0) {
+                                                                if (var1201.hasColl(var83, var1166 + 1)) {
                                                                     var92 = var83 >= 0 && var83 < var1201.wid && var1166 - 1 >= 0 && var1166 - 1 < var1201.hei && var1201.collisions[var83 + (var1166 - 1) * var1201.wid] & 512 != 0;
                                                                 } else {
                                                                     var92 = true;
@@ -2607,7 +2607,7 @@ class CollectorSpin extends Power {
                                                     var1210 = var83 + var1166 * var1208;
                                                     var1212 = var1207[var1210];
                                                     if (var1212 & 8 != 0) {
-                                                        if (var83 < 0 || var83 >= var1201.wid || var1166 + 1 < 0 || var1166 + 1 >= var1201.hei || var1201.collisions[var83 + (var1166 + 1) * var1201.wid] & 1 != 0) {
+                                                        if (var1201.hasColl(var83, var1166 + 1)) {
                                                             var92 = var83 >= 0 && var83 < var1201.wid && var1166 - 1 >= 0 && var1166 - 1 < var1201.hei && var1201.collisions[var83 + (var1166 - 1) * var1201.wid] & 512 != 0;
                                                         } else {
                                                             var92 = true;
@@ -2691,7 +2691,7 @@ class CollectorSpin extends Power {
                                                             var1329 = var1282 + var83 * var1327;
                                                             var1331 = var1326[var1329];
                                                             if (var1331 & 8 != 0) {
-                                                                if (var1282 < 0 || var1282 >= var1320.wid || var83 + 1 < 0 || var83 + 1 >= var1320.hei || var1320.collisions[var1282 + (var83 + 1) * var1320.wid] & 1 != 0) {
+                                                                if (var1320.hasColl(var1282, var83 + 1)) {
                                                                     var1375 = var1282 >= 0 && var1282 < var1320.wid && var83 - 1 >= 0 && var83 - 1 < var1320.hei && var1320.collisions[var1282 + (var83 - 1) * var1320.wid] & 512 != 0;
                                                                 } else {
                                                                     var1375 = true;
@@ -2724,7 +2724,7 @@ class CollectorSpin extends Power {
                                                     var1329 = var1282 + var83 * var1327;
                                                     var1331 = var1326[var1329];
                                                     if (var1331 & 8 != 0) {
-                                                        if (var1282 < 0 || var1282 >= var1320.wid || var83 + 1 < 0 || var83 + 1 >= var1320.hei || var1320.collisions[var1282 + (var83 + 1) * var1320.wid] & 1 != 0) {
+                                                        if (var1320.hasColl(var1282, var83 + 1)) {
                                                             var1375 = var1282 >= 0 && var1282 < var1320.wid && var83 - 1 >= 0 && var83 - 1 < var1320.hei && var1320.collisions[var1282 + (var83 - 1) * var1320.wid] & 512 != 0;
                                                         } else {
                                                             var1375 = true;

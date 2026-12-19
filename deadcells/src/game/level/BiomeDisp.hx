@@ -800,7 +800,7 @@ class BiomeDisp extends LevelDisp {
                 var lmap9: LevelMap;
                 lmap9 = this.lmap;
                 var var137: Bool;
-                if (cx < 0 || cx >= lmap9.wid || cy < 0 || cy >= lmap9.hei || lmap9.collisions[cx + cy * lmap9.wid] & 225 == 1) {
+                if (lmap9.hasCollEq(cx, cy, 225, 1)) {
                     var lmap10: LevelMap;
                     lmap10 = this.lmap;
                     var137 = !(cx >= 0 && cx < lmap10.wid && cy >= 0 && cy < lmap10.hei && lmap10.collisions[cx + cy * lmap10.wid] & 64 != 0);
@@ -811,7 +811,7 @@ class BiomeDisp extends LevelDisp {
                     var lmap11: LevelMap;
                     lmap11 = this.lmap;
                     var lc: Bool;
-                    if (cx - 1 < 0 || cx - 1 >= lmap11.wid || cy < 0 || cy >= lmap11.hei || lmap11.collisions[cx - 1 + cy * lmap11.wid] & 225 == 1) {
+                    if (lmap11.hasCollEq(cx - 1, cy, 225, 1)) {
                         var lmap2: LevelMap;
                         lmap2 = this.lmap;
                         var var158: Int;
@@ -819,7 +819,7 @@ class BiomeDisp extends LevelDisp {
                         var var41: Bool;
                         if (cx - 1 >= 0 && cx - 1 < lmap2.wid && cy >= 0 && cy < lmap2.hei) {
                             if (lmap2.collisions[var158 + cy * lmap2.wid] & 8 != 0) {
-                                if (var158 < 0 || var158 >= lmap2.wid || cy + 1 < 0 || cy + 1 >= lmap2.hei || lmap2.collisions[var158 + (cy + 1) * lmap2.wid] & 1 != 0) {
+                                if (lmap2.hasColl(var158, cy + 1)) {
                                     var41 = var158 >= 0 && var158 < lmap2.wid && cy - 1 >= 0 && cy - 1 < lmap2.hei && lmap2.collisions[var158 + (cy - 1) * lmap2.wid] & 512 != 0;
                                 } else {
                                     var41 = true;
@@ -837,7 +837,7 @@ class BiomeDisp extends LevelDisp {
                     var lmap12: LevelMap;
                     lmap12 = this.lmap;
                     var rc: Bool;
-                    if (cx + 1 < 0 || cx + 1 >= lmap12.wid || cy < 0 || cy >= lmap12.hei || lmap12.collisions[cx + 1 + cy * lmap12.wid] & 225 == 1) {
+                    if (lmap12.hasCollEq(cx + 1, cy, 225, 1)) {
                         var lmap3: LevelMap;
                         lmap3 = this.lmap;
                         var var231: Int;
@@ -845,7 +845,7 @@ class BiomeDisp extends LevelDisp {
                         var var284: Bool;
                         if (cx + 1 >= 0 && cx + 1 < lmap3.wid && cy >= 0 && cy < lmap3.hei) {
                             if (lmap3.collisions[var231 + cy * lmap3.wid] & 8 != 0) {
-                                if (var231 < 0 || var231 >= lmap3.wid || cy + 1 < 0 || cy + 1 >= lmap3.hei || lmap3.collisions[var231 + (cy + 1) * lmap3.wid] & 1 != 0) {
+                                if (lmap3.hasColl(var231, cy + 1)) {
                                     var284 = var231 >= 0 && var231 < lmap3.wid && cy - 1 >= 0 && cy - 1 < lmap3.hei && lmap3.collisions[var231 + (cy - 1) * lmap3.wid] & 512 != 0;
                                 } else {
                                     var284 = true;
@@ -870,7 +870,7 @@ class BiomeDisp extends LevelDisp {
                     var var48: Bool;
                     if (cx >= 0 && cx < lmap4.wid && cy >= 0 && cy < lmap4.hei) {
                         if (lmap4.collisions[cx + cy * lmap4.wid] & 8 != 0) {
-                            if (cx < 0 || cx >= lmap4.wid || cy + 1 < 0 || cy + 1 >= lmap4.hei || lmap4.collisions[cx + (cy + 1) * lmap4.wid] & 1 != 0) {
+                            if (lmap4.hasColl(cx, cy + 1)) {
                                 var48 = cx >= 0 && cx < lmap4.wid && cy - 1 >= 0 && cy - 1 < lmap4.hei && lmap4.collisions[cx + (cy - 1) * lmap4.wid] & 512 != 0;
                             } else {
                                 var48 = true;
@@ -898,12 +898,12 @@ class BiomeDisp extends LevelDisp {
                         if (var49) {
                             var lmap14: LevelMap;
                             lmap14 = this.lmap;
-                            if (!(cx - 1 < 0 || cx - 1 >= lmap14.wid || cy < 0 || cy >= lmap14.hei || lmap14.collisions[cx - 1 + cy * lmap14.wid] & 225 == 1)) {
+                            if (!(lmap14.hasCollEq(cx - 1, cy, 225, 1))) {
                                 tileName = "stonePlatformRight";
                             } else {
                                 var lmap6: LevelMap;
                                 lmap6 = this.lmap;
-                                tileName = (!(cx + 1 < 0 || cx + 1 >= lmap6.wid || cy < 0 || cy >= lmap6.hei || lmap6.collisions[cx + 1 + cy * lmap6.wid] & 225 == 1) ? "stonePlatformLeft" : "stonePlatform");
+                                tileName = (!(lmap6.hasCollEq(cx + 1, cy, 225, 1)) ? "stonePlatformLeft" : "stonePlatform");
                             }
                         }
                         if (tileName == "dirt") {
@@ -914,7 +914,7 @@ class BiomeDisp extends LevelDisp {
                         var lmap15: LevelMap;
                         lmap15 = this.lmap;
                         var var50: Bool;
-                        if (cx < 0 || cx >= lmap15.wid || cy - 1 < 0 || cy - 1 >= lmap15.hei || lmap15.collisions[cx + (cy - 1) * lmap15.wid] & 225 == 1) {
+                        if (lmap15.hasCollEq(cx, cy - 1, 225, 1)) {
                             var lmap16: LevelMap;
                             lmap16 = this.lmap;
                             var50 = cx >= 0 && cx < lmap16.wid && cy - 1 >= 0 && cy - 1 < lmap16.hei && lmap16.collisions[cx + (cy - 1) * lmap16.wid] & 64 != 0;
@@ -945,7 +945,7 @@ class BiomeDisp extends LevelDisp {
                         var lmap18: LevelMap;
                         lmap18 = this.lmap;
                         var var56: Bool;
-                        if (cx < 0 || cx >= lmap18.wid || cy + 1 < 0 || cy + 1 >= lmap18.hei || lmap18.collisions[cx + (cy + 1) * lmap18.wid] & 225 == 1) {
+                        if (lmap18.hasCollEq(cx, cy + 1, 225, 1)) {
                             var lmap7: LevelMap;
                             lmap7 = this.lmap;
                             var56 = cx >= 0 && cx < lmap7.wid && cy + 1 >= 0 && cy + 1 < lmap7.hei && lmap7.collisions[cx + (cy + 1) * lmap7.wid] & 64 != 0;
@@ -1061,7 +1061,7 @@ class BiomeDisp extends LevelDisp {
         if (!isLadder && leftCorner) {
             var lmap2: LevelMap = this.lmap;
             var var8: Int = cx - 1;
-            var11 = var8 < 0 || var8 >= lmap2.wid || cy + 1 < 0 || cy + 1 >= lmap2.hei || lmap2.collisions[var8 + (cy + 1) * lmap2.wid] & 225 == 1;
+            var11 = lmap2.hasCollEq(var8, cy + 1, 225, 1);
         } else {
             var11 = false;
         }
@@ -1073,7 +1073,7 @@ class BiomeDisp extends LevelDisp {
             var var18: Bool;
             if (var59 >= 0 && var59 < lmap4.wid && cy + 1 >= 0 && cy + 1 < lmap4.hei) {
                 if (lmap4.collisions[var59 + var61 * lmap4.wid] & 8 != 0) {
-                    if (var59 < 0 || var59 >= lmap4.wid || var61 + 1 < 0 || var61 + 1 >= lmap4.hei || lmap4.collisions[var59 + (var61 + 1) * lmap4.wid] & 1 != 0) {
+                    if (lmap4.hasColl(var59, var61 + 1)) {
                         var18 = var59 >= 0 && var59 < lmap4.wid && var61 - 1 >= 0 && var61 - 1 < lmap4.hei && lmap4.collisions[var59 + (var61 - 1) * lmap4.wid] & 512 != 0;
                     } else {
                         var18 = true;
@@ -1094,7 +1094,7 @@ class BiomeDisp extends LevelDisp {
             var var117: Int = cx + 1;
             if (cx + 1 >= 0 && cx + 1 < lmap5.wid && cy >= 0 && cy < lmap5.hei) {
                 if (lmap5.collisions[var117 + cy * lmap5.wid] & 8 != 0) {
-                    if (var117 < 0 || var117 >= lmap5.wid || cy + 1 < 0 || cy + 1 >= lmap5.hei || lmap5.collisions[var117 + (cy + 1) * lmap5.wid] & 1 != 0) {
+                    if (lmap5.hasColl(var117, cy + 1)) {
                         var171 = var117 >= 0 && var117 < lmap5.wid && cy - 1 >= 0 && cy - 1 < lmap5.hei && lmap5.collisions[var117 + (cy - 1) * lmap5.wid] & 512 != 0;
                     } else {
                         var171 = true;
@@ -1114,7 +1114,7 @@ class BiomeDisp extends LevelDisp {
             var var174: Int = cx + 2;
             if (cx + 2 >= 0 && cx + 2 < lmap6.wid && cy >= 0 && cy < lmap6.hei) {
                 if (lmap6.collisions[var174 + cy * lmap6.wid] & 8 != 0) {
-                    if (var174 < 0 || var174 >= lmap6.wid || cy + 1 < 0 || cy + 1 >= lmap6.hei || lmap6.collisions[var174 + (cy + 1) * lmap6.wid] & 1 != 0) {
+                    if (lmap6.hasColl(var174, cy + 1)) {
                         var21 = var174 >= 0 && var174 < lmap6.wid && cy - 1 >= 0 && cy - 1 < lmap6.hei && lmap6.collisions[var174 + (cy - 1) * lmap6.wid] & 512 != 0;
                     } else {
                         var21 = true;
@@ -1137,7 +1137,7 @@ class BiomeDisp extends LevelDisp {
             if (var245 & 16384 == 0) {
                 var lmap3: LevelMap;
                 lmap3 = this.lmap;
-                var36 = cx + 2 < 0 || cx + 2 >= lmap3.wid || cy < 0 || cy >= lmap3.hei || lmap3.collisions[cx + 2 + cy * lmap3.wid] & 225 == 1;
+                var36 = lmap3.hasCollEq(cx + 2, cy, 225, 1);
             } else {
                 var36 = false;
             }
@@ -1150,7 +1150,7 @@ class BiomeDisp extends LevelDisp {
                 var var37: Bool;
                 if (cx + 2 >= 0 && cx + 2 < lmap8.wid && cy >= 0 && cy < lmap8.hei) {
                     if (lmap8.collisions[var272 + cy * lmap8.wid] & 8 != 0) {
-                        if (var272 < 0 || var272 >= lmap8.wid || cy + 1 < 0 || cy + 1 >= lmap8.hei || lmap8.collisions[var272 + (cy + 1) * lmap8.wid] & 1 != 0) {
+                        if (lmap8.hasColl(var272, cy + 1)) {
                             var37 = var272 >= 0 && var272 < lmap8.wid && cy - 1 >= 0 && cy - 1 < lmap8.hei && lmap8.collisions[var272 + (cy - 1) * lmap8.wid] & 512 != 0;
                         } else {
                             var37 = true;
@@ -1171,7 +1171,7 @@ class BiomeDisp extends LevelDisp {
                 lmap9 = this.lmap;
                 var var330: Int;
                 var330 = cx + 2;
-                var349 = var330 < 0 || var330 >= lmap9.wid || cy + 1 < 0 || cy + 1 >= lmap9.hei || lmap9.collisions[var330 + (cy + 1) * lmap9.wid] & 225 == 1;
+                var349 = lmap9.hasCollEq(var330, cy + 1, 225, 1);
             } else {
                 var349 = false;
             }
@@ -1186,7 +1186,7 @@ class BiomeDisp extends LevelDisp {
                 var var39: Bool;
                 if (var352 >= 0 && var352 < lmap10.wid && cy + 1 >= 0 && cy + 1 < lmap10.hei) {
                     if (lmap10.collisions[var352 + var354 * lmap10.wid] & 8 != 0) {
-                        if (var352 < 0 || var352 >= lmap10.wid || var354 + 1 < 0 || var354 + 1 >= lmap10.hei || lmap10.collisions[var352 + (var354 + 1) * lmap10.wid] & 1 != 0) {
+                        if (lmap10.hasColl(var352, var354 + 1)) {
                             var39 = var352 >= 0 && var352 < lmap10.wid && var354 - 1 >= 0 && var354 - 1 < lmap10.hei && lmap10.collisions[var352 + (var354 - 1) * lmap10.wid] & 512 != 0;
                         } else {
                             var39 = true;
@@ -1209,7 +1209,7 @@ class BiomeDisp extends LevelDisp {
                 var411 = cx + 1;
                 if (cx + 1 >= 0 && cx + 1 < lmap11.wid && cy >= 0 && cy < lmap11.hei) {
                     if (lmap11.collisions[var411 + cy * lmap11.wid] & 8 != 0) {
-                        if (var411 < 0 || var411 >= lmap11.wid || cy + 1 < 0 || cy + 1 >= lmap11.hei || lmap11.collisions[var411 + (cy + 1) * lmap11.wid] & 1 != 0) {
+                        if (lmap11.hasColl(var411, cy + 1)) {
                             var465 = var411 >= 0 && var411 < lmap11.wid && cy - 1 >= 0 && cy - 1 < lmap11.hei && lmap11.collisions[var411 + (cy - 1) * lmap11.wid] & 512 != 0;
                         } else {
                             var465 = true;
@@ -1231,7 +1231,7 @@ class BiomeDisp extends LevelDisp {
                 var468 = cx - 1;
                 if (cx - 1 >= 0 && cx - 1 < lmap12.wid && cy >= 0 && cy < lmap12.hei) {
                     if (lmap12.collisions[var468 + cy * lmap12.wid] & 8 != 0) {
-                        if (var468 < 0 || var468 >= lmap12.wid || cy + 1 < 0 || cy + 1 >= lmap12.hei || lmap12.collisions[var468 + (cy + 1) * lmap12.wid] & 1 != 0) {
+                        if (lmap12.hasColl(var468, cy + 1)) {
                             var42 = var468 >= 0 && var468 < lmap12.wid && cy - 1 >= 0 && cy - 1 < lmap12.hei && lmap12.collisions[var468 + (cy - 1) * lmap12.wid] & 512 != 0;
                         } else {
                             var42 = true;
@@ -1254,12 +1254,12 @@ class BiomeDisp extends LevelDisp {
             t = "ladderPlatform";
         } else {
             var lmap13: LevelMap = this.lmap;
-            if (!(cx - 1 < 0 || cx - 1 >= lmap13.wid || cy < 0 || cy >= lmap13.hei || lmap13.collisions[cx - 1 + cy * lmap13.wid] & 225 == 1)) {
+            if (!(lmap13.hasCollEq(cx - 1, cy, 225, 1))) {
                 t = t + "_left";
             } else {
                 var lmap14: LevelMap;
                 lmap14 = this.lmap;
-                if (!(cx + 1 < 0 || cx + 1 >= lmap14.wid || cy < 0 || cy >= lmap14.hei || lmap14.collisions[cx + 1 + cy * lmap14.wid] & 225 == 1)) {
+                if (!(lmap14.hasCollEq(cx + 1, cy, 225, 1))) {
                     t = t + "_right";
                 }
             }
@@ -3151,7 +3151,7 @@ class BiomeDisp extends LevelDisp {
             hasLeftWall = true;
             for (ty in visibleYMin...ymax) {
                 lmap2 = this.lmap;
-                if (!(xmin - 1 < 0 || xmin - 1 >= lmap2.wid || ty < 0 || ty >= lmap2.hei || lmap2.collisions[xmin - 1 + ty * lmap2.wid] & 1 != 0)) {
+                if (!(lmap2.hasColl(xmin - 1, ty))) {
                     hasLeftWall = false;
                     break;
                 }

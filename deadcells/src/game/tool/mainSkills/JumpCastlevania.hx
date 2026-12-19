@@ -141,11 +141,11 @@ class JumpCastlevania extends tool.mainSkills.Jump {
                         var cy3: Int;
                         cy3 = hero4.cy;
                         if (var120 >= 0 && var120 < var116.wid && cy3 >= 0 && cy3 < var116.hei) {
-                            if (var120 < 0 || var120 >= var116.wid || cy3 < 0 || cy3 >= var116.hei || var116.collisions[var120 + cy3 * var116.wid] & 225 == 1) {
+                            if (var116.hasCollEq(var120, cy3, 225, 1)) {
                                 var var30: Bool;
                                 if (var120 >= 0 && var120 < var116.wid && cy3 >= 0 && cy3 < var116.hei) {
                                     if (var116.collisions[var120 + cy3 * var116.wid] & 8 != 0) {
-                                        if (var120 < 0 || var120 >= var116.wid || cy3 + 1 < 0 || cy3 + 1 >= var116.hei || var116.collisions[var120 + (cy3 + 1) * var116.wid] & 1 != 0) {
+                                        if (var116.hasColl(var120, cy3 + 1)) {
                                             var30 = var120 >= 0 && var120 < var116.wid && cy3 - 1 >= 0 && cy3 - 1 < var116.hei && var116.collisions[var120 + (cy3 - 1) * var116.wid] & 512 != 0;
                                         } else {
                                             var30 = true;

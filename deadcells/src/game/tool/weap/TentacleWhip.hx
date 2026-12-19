@@ -743,7 +743,7 @@ class TentacleWhip extends tool.Cooldown.Weapon {
                         }
                         if (var767 >= 0 && var767 < var36.wid && var780 >= 0 && var780 < var36.hei) {
                             if (var36.collisions[var767 + var780 * var36.wid] & 8 != 0) {
-                                if (var767 < 0 || var767 >= var36.wid || var780 + 1 < 0 || var780 + 1 >= var36.hei || var36.collisions[var767 + (var780 + 1) * var36.wid] & 1 != 0) {
+                                if (var36.hasColl(var767, var780 + 1)) {
                                     var48 = var767 >= 0 && var767 < var36.wid && var780 - 1 >= 0 && var780 - 1 < var36.hei && var36.collisions[var767 + (var780 - 1) * var36.wid] & 512 != 0;
                                 } else {
                                     var48 = true;
@@ -769,7 +769,7 @@ class TentacleWhip extends tool.Cooldown.Weapon {
                     }
                     if (var767 >= 0 && var767 < var36.wid && var780 >= 0 && var780 < var36.hei) {
                         if (var36.collisions[var767 + var780 * var36.wid] & 8 != 0) {
-                            if (var767 < 0 || var767 >= var36.wid || var780 + 1 < 0 || var780 + 1 >= var36.hei || var36.collisions[var767 + (var780 + 1) * var36.wid] & 1 != 0) {
+                            if (var36.hasColl(var767, var780 + 1)) {
                                 var48 = var767 >= 0 && var767 < var36.wid && var780 - 1 >= 0 && var780 - 1 < var36.hei && var36.collisions[var767 + (var780 - 1) * var36.wid] & 512 != 0;
                             } else {
                                 var48 = true;
@@ -817,7 +817,7 @@ class TentacleWhip extends tool.Cooldown.Weapon {
                             }
                             if (var789 >= 0 && var789 < var46.wid && var802 >= 0 && var802 < var46.hei) {
                                 if (var46.collisions[var789 + var802 * var46.wid] & 8 != 0) {
-                                    if (var789 < 0 || var789 >= var46.wid || var802 + 1 < 0 || var802 + 1 >= var46.hei || var46.collisions[var789 + (var802 + 1) * var46.wid] & 1 != 0) {
+                                    if (var46.hasColl(var789, var802 + 1)) {
                                         var52 = var789 >= 0 && var789 < var46.wid && var802 - 1 >= 0 && var802 - 1 < var46.hei && var46.collisions[var789 + (var802 - 1) * var46.wid] & 512 != 0;
                                     } else {
                                         var52 = true;
@@ -843,7 +843,7 @@ class TentacleWhip extends tool.Cooldown.Weapon {
                         }
                         if (var789 >= 0 && var789 < var46.wid && var802 >= 0 && var802 < var46.hei) {
                             if (var46.collisions[var789 + var802 * var46.wid] & 8 != 0) {
-                                if (var789 < 0 || var789 >= var46.wid || var802 + 1 < 0 || var802 + 1 >= var46.hei || var46.collisions[var789 + (var802 + 1) * var46.wid] & 1 != 0) {
+                                if (var46.hasColl(var789, var802 + 1)) {
                                     var52 = var789 >= 0 && var789 < var46.wid && var802 - 1 >= 0 && var802 - 1 < var46.hei && var46.collisions[var789 + (var802 - 1) * var46.wid] & 512 != 0;
                                 } else {
                                     var52 = true;
@@ -934,7 +934,7 @@ class TentacleWhip extends tool.Cooldown.Weapon {
                                     }
                                     if (var57 >= 0 && var57 < var1076.wid && var1041 >= 0 && var1041 < var1076.hei) {
                                         if (var1076.collisions[var57 + var1041 * var1076.wid] & 8 != 0) {
-                                            if (var57 < 0 || var57 >= var1076.wid || var1041 + 1 < 0 || var1041 + 1 >= var1076.hei || var1076.collisions[var57 + (var1041 + 1) * var1076.wid] & 1 != 0) {
+                                            if (var1076.hasColl(var57, var1041 + 1)) {
                                                 var66 = var57 >= 0 && var57 < var1076.wid && var1041 - 1 >= 0 && var1041 - 1 < var1076.hei && var1076.collisions[var57 + (var1041 - 1) * var1076.wid] & 512 != 0;
                                             } else {
                                                 var66 = true;
@@ -963,7 +963,7 @@ class TentacleWhip extends tool.Cooldown.Weapon {
                             }
                             if (var57 >= 0 && var57 < var1076.wid && var1041 >= 0 && var1041 < var1076.hei) {
                                 if (var1076.collisions[var57 + var1041 * var1076.wid] & 8 != 0) {
-                                    if (var57 < 0 || var57 >= var1076.wid || var1041 + 1 < 0 || var1041 + 1 >= var1076.hei || var1076.collisions[var57 + (var1041 + 1) * var1076.wid] & 1 != 0) {
+                                    if (var1076.hasColl(var57, var1041 + 1)) {
                                         var66 = var57 >= 0 && var57 < var1076.wid && var1041 - 1 >= 0 && var1041 - 1 < var1076.hei && var1076.collisions[var57 + (var1041 - 1) * var1076.wid] & 512 != 0;
                                     } else {
                                         var66 = true;
@@ -1034,7 +1034,7 @@ class TentacleWhip extends tool.Cooldown.Weapon {
                                     }
                                     if (var1157 >= 0 && var1157 < var1195.wid && var57 >= 0 && var57 < var1195.hei) {
                                         if (var1195.collisions[var1157 + var57 * var1195.wid] & 8 != 0) {
-                                            if (var1157 < 0 || var1157 >= var1195.wid || var57 + 1 < 0 || var57 + 1 >= var1195.hei || var1195.collisions[var1157 + (var57 + 1) * var1195.wid] & 1 != 0) {
+                                            if (var1195.hasColl(var1157, var57 + 1)) {
                                                 var1250 = var1157 >= 0 && var1157 < var1195.wid && var57 - 1 >= 0 && var57 - 1 < var1195.hei && var1195.collisions[var1157 + (var57 - 1) * var1195.wid] & 512 != 0;
                                             } else {
                                                 var1250 = true;
@@ -1063,7 +1063,7 @@ class TentacleWhip extends tool.Cooldown.Weapon {
                             }
                             if (var1157 >= 0 && var1157 < var1195.wid && var57 >= 0 && var57 < var1195.hei) {
                                 if (var1195.collisions[var1157 + var57 * var1195.wid] & 8 != 0) {
-                                    if (var1157 < 0 || var1157 >= var1195.wid || var57 + 1 < 0 || var57 + 1 >= var1195.hei || var1195.collisions[var1157 + (var57 + 1) * var1195.wid] & 1 != 0) {
+                                    if (var1195.hasColl(var1157, var57 + 1)) {
                                         var1250 = var1157 >= 0 && var1157 < var1195.wid && var57 - 1 >= 0 && var57 - 1 < var1195.hei && var1195.collisions[var1157 + (var57 - 1) * var1195.wid] & 512 != 0;
                                     } else {
                                         var1250 = true;

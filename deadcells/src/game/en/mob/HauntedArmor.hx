@@ -519,7 +519,7 @@ class HauntedArmor extends en.Mob {
                                 }
                                 if (var129 >= 0 && var129 < var24.wid && var142 >= 0 && var142 < var24.hei) {
                                     if (var24.collisions[var129 + var142 * var24.wid] & 8 != 0) {
-                                        if (var129 < 0 || var129 >= var24.wid || var142 + 1 < 0 || var142 + 1 >= var24.hei || var24.collisions[var129 + (var142 + 1) * var24.wid] & 1 != 0) {
+                                        if (var24.hasColl(var129, var142 + 1)) {
                                             var39 = var129 >= 0 && var129 < var24.wid && var142 - 1 >= 0 && var142 - 1 < var24.hei && var24.collisions[var129 + (var142 - 1) * var24.wid] & 512 != 0;
                                         } else {
                                             var39 = true;
@@ -545,7 +545,7 @@ class HauntedArmor extends en.Mob {
                             }
                             if (var129 >= 0 && var129 < var24.wid && var142 >= 0 && var142 < var24.hei) {
                                 if (var24.collisions[var129 + var142 * var24.wid] & 8 != 0) {
-                                    if (var129 < 0 || var129 >= var24.wid || var142 + 1 < 0 || var142 + 1 >= var24.hei || var24.collisions[var129 + (var142 + 1) * var24.wid] & 1 != 0) {
+                                    if (var24.hasColl(var129, var142 + 1)) {
                                         var39 = var129 >= 0 && var129 < var24.wid && var142 - 1 >= 0 && var142 - 1 < var24.hei && var24.collisions[var129 + (var142 - 1) * var24.wid] & 512 != 0;
                                     } else {
                                         var39 = true;
@@ -593,7 +593,7 @@ class HauntedArmor extends en.Mob {
                                     }
                                     if (var151 >= 0 && var151 < var37.wid && var164 >= 0 && var164 < var37.hei) {
                                         if (var37.collisions[var151 + var164 * var37.wid] & 8 != 0) {
-                                            if (var151 < 0 || var151 >= var37.wid || var164 + 1 < 0 || var164 + 1 >= var37.hei || var37.collisions[var151 + (var164 + 1) * var37.wid] & 1 != 0) {
+                                            if (var37.hasColl(var151, var164 + 1)) {
                                                 var46 = var151 >= 0 && var151 < var37.wid && var164 - 1 >= 0 && var164 - 1 < var37.hei && var37.collisions[var151 + (var164 - 1) * var37.wid] & 512 != 0;
                                             } else {
                                                 var46 = true;
@@ -619,7 +619,7 @@ class HauntedArmor extends en.Mob {
                                 }
                                 if (var151 >= 0 && var151 < var37.wid && var164 >= 0 && var164 < var37.hei) {
                                     if (var37.collisions[var151 + var164 * var37.wid] & 8 != 0) {
-                                        if (var151 < 0 || var151 >= var37.wid || var164 + 1 < 0 || var164 + 1 >= var37.hei || var37.collisions[var151 + (var164 + 1) * var37.wid] & 1 != 0) {
+                                        if (var37.hasColl(var151, var164 + 1)) {
                                             var46 = var151 >= 0 && var151 < var37.wid && var164 - 1 >= 0 && var164 - 1 < var37.hei && var37.collisions[var151 + (var164 - 1) * var37.wid] & 512 != 0;
                                         } else {
                                             var46 = true;
@@ -710,7 +710,7 @@ class HauntedArmor extends en.Mob {
                                                 }
                                                 if (var51 >= 0 && var51 < var435.wid && var400 >= 0 && var400 < var435.hei) {
                                                     if (var435.collisions[var51 + var400 * var435.wid] & 8 != 0) {
-                                                        if (var51 < 0 || var51 >= var435.wid || var400 + 1 < 0 || var400 + 1 >= var435.hei || var435.collisions[var51 + (var400 + 1) * var435.wid] & 1 != 0) {
+                                                        if (var435.hasColl(var51, var400 + 1)) {
                                                             var60 = var51 >= 0 && var51 < var435.wid && var400 - 1 >= 0 && var400 - 1 < var435.hei && var435.collisions[var51 + (var400 - 1) * var435.wid] & 512 != 0;
                                                         } else {
                                                             var60 = true;
@@ -739,7 +739,7 @@ class HauntedArmor extends en.Mob {
                                         }
                                         if (var51 >= 0 && var51 < var435.wid && var400 >= 0 && var400 < var435.hei) {
                                             if (var435.collisions[var51 + var400 * var435.wid] & 8 != 0) {
-                                                if (var51 < 0 || var51 >= var435.wid || var400 + 1 < 0 || var400 + 1 >= var435.hei || var435.collisions[var51 + (var400 + 1) * var435.wid] & 1 != 0) {
+                                                if (var435.hasColl(var51, var400 + 1)) {
                                                     var60 = var51 >= 0 && var51 < var435.wid && var400 - 1 >= 0 && var400 - 1 < var435.hei && var435.collisions[var51 + (var400 - 1) * var435.wid] & 512 != 0;
                                                 } else {
                                                     var60 = true;
@@ -809,7 +809,7 @@ class HauntedArmor extends en.Mob {
                                                 }
                                                 if (var516 >= 0 && var516 < var554.wid && var51 >= 0 && var51 < var554.hei) {
                                                     if (var554.collisions[var516 + var51 * var554.wid] & 8 != 0) {
-                                                        if (var516 < 0 || var516 >= var554.wid || var51 + 1 < 0 || var51 + 1 >= var554.hei || var554.collisions[var516 + (var51 + 1) * var554.wid] & 1 != 0) {
+                                                        if (var554.hasColl(var516, var51 + 1)) {
                                                             var609 = var516 >= 0 && var516 < var554.wid && var51 - 1 >= 0 && var51 - 1 < var554.hei && var554.collisions[var516 + (var51 - 1) * var554.wid] & 512 != 0;
                                                         } else {
                                                             var609 = true;
@@ -838,7 +838,7 @@ class HauntedArmor extends en.Mob {
                                         }
                                         if (var516 >= 0 && var516 < var554.wid && var51 >= 0 && var51 < var554.hei) {
                                             if (var554.collisions[var516 + var51 * var554.wid] & 8 != 0) {
-                                                if (var516 < 0 || var516 >= var554.wid || var51 + 1 < 0 || var51 + 1 >= var554.hei || var554.collisions[var516 + (var51 + 1) * var554.wid] & 1 != 0) {
+                                                if (var554.hasColl(var516, var51 + 1)) {
                                                     var609 = var516 >= 0 && var516 < var554.wid && var51 - 1 >= 0 && var51 - 1 < var554.hei && var554.collisions[var516 + (var51 - 1) * var554.wid] & 512 != 0;
                                                 } else {
                                                     var609 = true;
@@ -1146,7 +1146,7 @@ class HauntedArmor extends en.Mob {
                                     }
                                     if (var107 >= 0 && var107 < var18.wid && var118 >= 0 && var118 < var18.hei) {
                                         if (var18.collisions[var107 + var118 * var18.wid] & 8 != 0) {
-                                            if (var107 < 0 || var107 >= var18.wid || var118 + 1 < 0 || var118 + 1 >= var18.hei || var18.collisions[var107 + (var118 + 1) * var18.wid] & 1 != 0) {
+                                            if (var18.hasColl(var107, var118 + 1)) {
                                                 var39 = var107 >= 0 && var107 < var18.wid && var118 - 1 >= 0 && var118 - 1 < var18.hei && var18.collisions[var107 + (var118 - 1) * var18.wid] & 512 != 0;
                                             } else {
                                                 var39 = true;
@@ -1172,7 +1172,7 @@ class HauntedArmor extends en.Mob {
                                 }
                                 if (var107 >= 0 && var107 < var18.wid && var118 >= 0 && var118 < var18.hei) {
                                     if (var18.collisions[var107 + var118 * var18.wid] & 8 != 0) {
-                                        if (var107 < 0 || var107 >= var18.wid || var118 + 1 < 0 || var118 + 1 >= var18.hei || var18.collisions[var107 + (var118 + 1) * var18.wid] & 1 != 0) {
+                                        if (var18.hasColl(var107, var118 + 1)) {
                                             var39 = var107 >= 0 && var107 < var18.wid && var118 - 1 >= 0 && var118 - 1 < var18.hei && var18.collisions[var107 + (var118 - 1) * var18.wid] & 512 != 0;
                                         } else {
                                             var39 = true;
@@ -1220,7 +1220,7 @@ class HauntedArmor extends en.Mob {
                                         }
                                         if (var127 >= 0 && var127 < var37.wid && var138 >= 0 && var138 < var37.hei) {
                                             if (var37.collisions[var127 + var138 * var37.wid] & 8 != 0) {
-                                                if (var127 < 0 || var127 >= var37.wid || var138 + 1 < 0 || var138 + 1 >= var37.hei || var37.collisions[var127 + (var138 + 1) * var37.wid] & 1 != 0) {
+                                                if (var37.hasColl(var127, var138 + 1)) {
                                                     var44 = var127 >= 0 && var127 < var37.wid && var138 - 1 >= 0 && var138 - 1 < var37.hei && var37.collisions[var127 + (var138 - 1) * var37.wid] & 512 != 0;
                                                 } else {
                                                     var44 = true;
@@ -1246,7 +1246,7 @@ class HauntedArmor extends en.Mob {
                                     }
                                     if (var127 >= 0 && var127 < var37.wid && var138 >= 0 && var138 < var37.hei) {
                                         if (var37.collisions[var127 + var138 * var37.wid] & 8 != 0) {
-                                            if (var127 < 0 || var127 >= var37.wid || var138 + 1 < 0 || var138 + 1 >= var37.hei || var37.collisions[var127 + (var138 + 1) * var37.wid] & 1 != 0) {
+                                            if (var37.hasColl(var127, var138 + 1)) {
                                                 var44 = var127 >= 0 && var127 < var37.wid && var138 - 1 >= 0 && var138 - 1 < var37.hei && var37.collisions[var127 + (var138 - 1) * var37.wid] & 512 != 0;
                                             } else {
                                                 var44 = true;
@@ -1337,7 +1337,7 @@ class HauntedArmor extends en.Mob {
                                                     }
                                                     if (var49 >= 0 && var49 < var410.wid && var375 >= 0 && var375 < var410.hei) {
                                                         if (var410.collisions[var49 + var375 * var410.wid] & 8 != 0) {
-                                                            if (var49 < 0 || var49 >= var410.wid || var375 + 1 < 0 || var375 + 1 >= var410.hei || var410.collisions[var49 + (var375 + 1) * var410.wid] & 1 != 0) {
+                                                            if (var410.hasColl(var49, var375 + 1)) {
                                                                 var58 = var49 >= 0 && var49 < var410.wid && var375 - 1 >= 0 && var375 - 1 < var410.hei && var410.collisions[var49 + (var375 - 1) * var410.wid] & 512 != 0;
                                                             } else {
                                                                 var58 = true;
@@ -1366,7 +1366,7 @@ class HauntedArmor extends en.Mob {
                                             }
                                             if (var49 >= 0 && var49 < var410.wid && var375 >= 0 && var375 < var410.hei) {
                                                 if (var410.collisions[var49 + var375 * var410.wid] & 8 != 0) {
-                                                    if (var49 < 0 || var49 >= var410.wid || var375 + 1 < 0 || var375 + 1 >= var410.hei || var410.collisions[var49 + (var375 + 1) * var410.wid] & 1 != 0) {
+                                                    if (var410.hasColl(var49, var375 + 1)) {
                                                         var58 = var49 >= 0 && var49 < var410.wid && var375 - 1 >= 0 && var375 - 1 < var410.hei && var410.collisions[var49 + (var375 - 1) * var410.wid] & 512 != 0;
                                                     } else {
                                                         var58 = true;
@@ -1436,7 +1436,7 @@ class HauntedArmor extends en.Mob {
                                                     }
                                                     if (var491 >= 0 && var491 < var529.wid && var49 >= 0 && var49 < var529.hei) {
                                                         if (var529.collisions[var491 + var49 * var529.wid] & 8 != 0) {
-                                                            if (var491 < 0 || var491 >= var529.wid || var49 + 1 < 0 || var49 + 1 >= var529.hei || var529.collisions[var491 + (var49 + 1) * var529.wid] & 1 != 0) {
+                                                            if (var529.hasColl(var491, var49 + 1)) {
                                                                 var584 = var491 >= 0 && var491 < var529.wid && var49 - 1 >= 0 && var49 - 1 < var529.hei && var529.collisions[var491 + (var49 - 1) * var529.wid] & 512 != 0;
                                                             } else {
                                                                 var584 = true;
@@ -1465,7 +1465,7 @@ class HauntedArmor extends en.Mob {
                                             }
                                             if (var491 >= 0 && var491 < var529.wid && var49 >= 0 && var49 < var529.hei) {
                                                 if (var529.collisions[var491 + var49 * var529.wid] & 8 != 0) {
-                                                    if (var491 < 0 || var491 >= var529.wid || var49 + 1 < 0 || var49 + 1 >= var529.hei || var529.collisions[var491 + (var49 + 1) * var529.wid] & 1 != 0) {
+                                                    if (var529.hasColl(var491, var49 + 1)) {
                                                         var584 = var491 >= 0 && var491 < var529.wid && var49 - 1 >= 0 && var49 - 1 < var529.hei && var529.collisions[var491 + (var49 - 1) * var529.wid] & 512 != 0;
                                                     } else {
                                                         var584 = true;

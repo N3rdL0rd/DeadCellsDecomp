@@ -1425,7 +1425,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                                         var998 = var993[var996];
                                                     }
                                                     if (var998 & 8 != 0) {
-                                                        if (var916 < 0 || var916 >= var987.wid || var929 + 1 < 0 || var929 + 1 >= var987.hei || var987.collisions[var916 + (var929 + 1) * var987.wid] & 1 != 0) {
+                                                        if (var987.hasColl(var916, var929 + 1)) {
                                                             var112 = var916 >= 0 && var916 < var987.wid && var929 - 1 >= 0 && var929 - 1 < var987.hei && var987.collisions[var916 + (var929 - 1) * var987.wid] & 512 != 0;
                                                         } else {
                                                             var112 = true;
@@ -1462,7 +1462,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                                 var998 = var993[var996];
                                             }
                                             if (var998 & 8 != 0) {
-                                                if (var916 < 0 || var916 >= var987.wid || var929 + 1 < 0 || var929 + 1 >= var987.hei || var987.collisions[var916 + (var929 + 1) * var987.wid] & 1 != 0) {
+                                                if (var987.hasColl(var916, var929 + 1)) {
                                                     var112 = var916 >= 0 && var916 < var987.wid && var929 - 1 >= 0 && var929 - 1 < var987.hei && var987.collisions[var916 + (var929 - 1) * var987.wid] & 512 != 0;
                                                 } else {
                                                     var112 = true;
@@ -1546,7 +1546,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                                             var1105 = var1100[var1103];
                                                         }
                                                         if (var1105 & 8 != 0) {
-                                                            if (var938 < 0 || var938 >= var52.wid || var951 + 1 < 0 || var951 + 1 >= var52.hei || var52.collisions[var938 + (var951 + 1) * var52.wid] & 1 != 0) {
+                                                            if (var52.hasColl(var938, var951 + 1)) {
                                                                 var116 = var938 >= 0 && var938 < var52.wid && var951 - 1 >= 0 && var951 - 1 < var52.hei && var52.collisions[var938 + (var951 - 1) * var52.wid] & 512 != 0;
                                                             } else {
                                                                 var116 = true;
@@ -1583,7 +1583,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                                     var1105 = var1100[var1103];
                                                 }
                                                 if (var1105 & 8 != 0) {
-                                                    if (var938 < 0 || var938 >= var52.wid || var951 + 1 < 0 || var951 + 1 >= var52.hei || var52.collisions[var938 + (var951 + 1) * var52.wid] & 1 != 0) {
+                                                    if (var52.hasColl(var938, var951 + 1)) {
                                                         var116 = var938 >= 0 && var938 < var52.wid && var951 - 1 >= 0 && var951 - 1 < var52.hei && var52.collisions[var938 + (var951 - 1) * var52.wid] & 512 != 0;
                                                     } else {
                                                         var116 = true;
@@ -1712,7 +1712,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                                                 var1234 = var121 + var1190 * var1232;
                                                                 var1236 = var1231[var1234];
                                                                 if (var1236 & 8 != 0) {
-                                                                    if (var121 < 0 || var121 >= var1225.wid || var1190 + 1 < 0 || var1190 + 1 >= var1225.hei || var1225.collisions[var121 + (var1190 + 1) * var1225.wid] & 1 != 0) {
+                                                                    if (var1225.hasColl(var121, var1190 + 1)) {
                                                                         var130 = var121 >= 0 && var121 < var1225.wid && var1190 - 1 >= 0 && var1190 - 1 < var1225.hei && var1225.collisions[var121 + (var1190 - 1) * var1225.wid] & 512 != 0;
                                                                     } else {
                                                                         var130 = true;
@@ -1745,7 +1745,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                                         var1234 = var121 + var1190 * var1232;
                                                         var1236 = var1231[var1234];
                                                         if (var1236 & 8 != 0) {
-                                                            if (var121 < 0 || var121 >= var1225.wid || var1190 + 1 < 0 || var1190 + 1 >= var1225.hei || var1225.collisions[var121 + (var1190 + 1) * var1225.wid] & 1 != 0) {
+                                                            if (var1225.hasColl(var121, var1190 + 1)) {
                                                                 var130 = var121 >= 0 && var121 < var1225.wid && var1190 - 1 >= 0 && var1190 - 1 < var1225.hei && var1225.collisions[var121 + (var1190 - 1) * var1225.wid] & 512 != 0;
                                                             } else {
                                                                 var130 = true;
@@ -1839,7 +1839,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                                                 var1353 = var1306 + var121 * var1351;
                                                                 var1355 = var1350[var1353];
                                                                 if (var1355 & 8 != 0) {
-                                                                    if (var1306 < 0 || var1306 >= var1344.wid || var121 + 1 < 0 || var121 + 1 >= var1344.hei || var1344.collisions[var1306 + (var121 + 1) * var1344.wid] & 1 != 0) {
+                                                                    if (var1344.hasColl(var1306, var121 + 1)) {
                                                                         var1399 = var1306 >= 0 && var1306 < var1344.wid && var121 - 1 >= 0 && var121 - 1 < var1344.hei && var1344.collisions[var1306 + (var121 - 1) * var1344.wid] & 512 != 0;
                                                                     } else {
                                                                         var1399 = true;
@@ -1872,7 +1872,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                                         var1353 = var1306 + var121 * var1351;
                                                         var1355 = var1350[var1353];
                                                         if (var1355 & 8 != 0) {
-                                                            if (var1306 < 0 || var1306 >= var1344.wid || var121 + 1 < 0 || var121 + 1 >= var1344.hei || var1344.collisions[var1306 + (var121 + 1) * var1344.wid] & 1 != 0) {
+                                                            if (var1344.hasColl(var1306, var121 + 1)) {
                                                                 var1399 = var1306 >= 0 && var1306 < var1344.wid && var121 - 1 >= 0 && var121 - 1 < var1344.hei && var1344.collisions[var1306 + (var121 - 1) * var1344.wid] & 512 != 0;
                                                             } else {
                                                                 var1399 = true;
@@ -2262,7 +2262,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                                             var1689 = var1684[var1687];
                                                         }
                                                         if (var1689 & 8 != 0) {
-                                                            if (var1601 < 0 || var1601 >= var1678.wid || var1614 + 1 < 0 || var1614 + 1 >= var1678.hei || var1678.collisions[var1601 + (var1614 + 1) * var1678.wid] & 1 != 0) {
+                                                            if (var1678.hasColl(var1601, var1614 + 1)) {
                                                                 var1733 = var1601 >= 0 && var1601 < var1678.wid && var1614 - 1 >= 0 && var1614 - 1 < var1678.hei && var1678.collisions[var1601 + (var1614 - 1) * var1678.wid] & 512 != 0;
                                                             } else {
                                                                 var1733 = true;
@@ -2299,7 +2299,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                                     var1689 = var1684[var1687];
                                                 }
                                                 if (var1689 & 8 != 0) {
-                                                    if (var1601 < 0 || var1601 >= var1678.wid || var1614 + 1 < 0 || var1614 + 1 >= var1678.hei || var1678.collisions[var1601 + (var1614 + 1) * var1678.wid] & 1 != 0) {
+                                                    if (var1678.hasColl(var1601, var1614 + 1)) {
                                                         var1733 = var1601 >= 0 && var1601 < var1678.wid && var1614 - 1 >= 0 && var1614 - 1 < var1678.hei && var1678.collisions[var1601 + (var1614 - 1) * var1678.wid] & 512 != 0;
                                                     } else {
                                                         var1733 = true;
@@ -2383,7 +2383,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                                                 var1803 = var1798[var1801];
                                                             }
                                                             if (var1803 & 8 != 0) {
-                                                                if (var1623 < 0 || var1623 >= var1792.wid || var1636 + 1 < 0 || var1636 + 1 >= var1792.hei || var1792.collisions[var1623 + (var1636 + 1) * var1792.wid] & 1 != 0) {
+                                                                if (var1792.hasColl(var1623, var1636 + 1)) {
                                                                     var1847 = var1623 >= 0 && var1623 < var1792.wid && var1636 - 1 >= 0 && var1636 - 1 < var1792.hei && var1792.collisions[var1623 + (var1636 - 1) * var1792.wid] & 512 != 0;
                                                                 } else {
                                                                     var1847 = true;
@@ -2420,7 +2420,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                                         var1803 = var1798[var1801];
                                                     }
                                                     if (var1803 & 8 != 0) {
-                                                        if (var1623 < 0 || var1623 >= var1792.wid || var1636 + 1 < 0 || var1636 + 1 >= var1792.hei || var1792.collisions[var1623 + (var1636 + 1) * var1792.wid] & 1 != 0) {
+                                                        if (var1792.hasColl(var1623, var1636 + 1)) {
                                                             var1847 = var1623 >= 0 && var1623 < var1792.wid && var1636 - 1 >= 0 && var1636 - 1 < var1792.hei && var1792.collisions[var1623 + (var1636 - 1) * var1792.wid] & 512 != 0;
                                                         } else {
                                                             var1847 = true;
@@ -2549,7 +2549,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                                                     var1945 = var1892 + var1898 * var1943;
                                                                     var1947 = var1942[var1945];
                                                                     if (var1947 & 8 != 0) {
-                                                                        if (var1892 < 0 || var1892 >= var1936.wid || var1898 + 1 < 0 || var1898 + 1 >= var1936.hei || var1936.collisions[var1892 + (var1898 + 1) * var1936.wid] & 1 != 0) {
+                                                                        if (var1936.hasColl(var1892, var1898 + 1)) {
                                                                             var137 = var1892 >= 0 && var1892 < var1936.wid && var1898 - 1 >= 0 && var1898 - 1 < var1936.hei && var1936.collisions[var1892 + (var1898 - 1) * var1936.wid] & 512 != 0;
                                                                         } else {
                                                                             var137 = true;
@@ -2582,7 +2582,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                                             var1945 = var1892 + var1898 * var1943;
                                                             var1947 = var1942[var1945];
                                                             if (var1947 & 8 != 0) {
-                                                                if (var1892 < 0 || var1892 >= var1936.wid || var1898 + 1 < 0 || var1898 + 1 >= var1936.hei || var1936.collisions[var1892 + (var1898 + 1) * var1936.wid] & 1 != 0) {
+                                                                if (var1936.hasColl(var1892, var1898 + 1)) {
                                                                     var137 = var1892 >= 0 && var1892 < var1936.wid && var1898 - 1 >= 0 && var1898 - 1 < var1936.hei && var1936.collisions[var1892 + (var1898 - 1) * var1936.wid] & 512 != 0;
                                                                 } else {
                                                                     var137 = true;
@@ -2676,7 +2676,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                                                     var2066 = var2019 + var1892 * var2064;
                                                                     var2068 = var2063[var2066];
                                                                     if (var2068 & 8 != 0) {
-                                                                        if (var2019 < 0 || var2019 >= var2057.wid || var1892 + 1 < 0 || var1892 + 1 >= var2057.hei || var2057.collisions[var2019 + (var1892 + 1) * var2057.wid] & 1 != 0) {
+                                                                        if (var2057.hasColl(var2019, var1892 + 1)) {
                                                                             var2112 = var2019 >= 0 && var2019 < var2057.wid && var1892 - 1 >= 0 && var1892 - 1 < var2057.hei && var2057.collisions[var2019 + (var1892 - 1) * var2057.wid] & 512 != 0;
                                                                         } else {
                                                                             var2112 = true;
@@ -2709,7 +2709,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                                             var2066 = var2019 + var1892 * var2064;
                                                             var2068 = var2063[var2066];
                                                             if (var2068 & 8 != 0) {
-                                                                if (var2019 < 0 || var2019 >= var2057.wid || var1892 + 1 < 0 || var1892 + 1 >= var2057.hei || var2057.collisions[var2019 + (var1892 + 1) * var2057.wid] & 1 != 0) {
+                                                                if (var2057.hasColl(var2019, var1892 + 1)) {
                                                                     var2112 = var2019 >= 0 && var2019 < var2057.wid && var1892 - 1 >= 0 && var1892 - 1 < var2057.hei && var2057.collisions[var2019 + (var1892 - 1) * var2057.wid] & 512 != 0;
                                                                 } else {
                                                                     var2112 = true;
@@ -3081,7 +3081,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                                                 var2392 = var2387[var2390];
                                                             }
                                                             if (var2392 & 8 != 0) {
-                                                                if (var2304 < 0 || var2304 >= var2381.wid || var2317 + 1 < 0 || var2317 + 1 >= var2381.hei || var2381.collisions[var2304 + (var2317 + 1) * var2381.wid] & 1 != 0) {
+                                                                if (var2381.hasColl(var2304, var2317 + 1)) {
                                                                     var2436 = var2304 >= 0 && var2304 < var2381.wid && var2317 - 1 >= 0 && var2317 - 1 < var2381.hei && var2381.collisions[var2304 + (var2317 - 1) * var2381.wid] & 512 != 0;
                                                                 } else {
                                                                     var2436 = true;
@@ -3118,7 +3118,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                                         var2392 = var2387[var2390];
                                                     }
                                                     if (var2392 & 8 != 0) {
-                                                        if (var2304 < 0 || var2304 >= var2381.wid || var2317 + 1 < 0 || var2317 + 1 >= var2381.hei || var2381.collisions[var2304 + (var2317 + 1) * var2381.wid] & 1 != 0) {
+                                                        if (var2381.hasColl(var2304, var2317 + 1)) {
                                                             var2436 = var2304 >= 0 && var2304 < var2381.wid && var2317 - 1 >= 0 && var2317 - 1 < var2381.hei && var2381.collisions[var2304 + (var2317 - 1) * var2381.wid] & 512 != 0;
                                                         } else {
                                                             var2436 = true;
@@ -3202,7 +3202,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                                                     var2506 = var2501[var2504];
                                                                 }
                                                                 if (var2506 & 8 != 0) {
-                                                                    if (var2326 < 0 || var2326 >= var2495.wid || var2339 + 1 < 0 || var2339 + 1 >= var2495.hei || var2495.collisions[var2326 + (var2339 + 1) * var2495.wid] & 1 != 0) {
+                                                                    if (var2495.hasColl(var2326, var2339 + 1)) {
                                                                         var2550 = var2326 >= 0 && var2326 < var2495.wid && var2339 - 1 >= 0 && var2339 - 1 < var2495.hei && var2495.collisions[var2326 + (var2339 - 1) * var2495.wid] & 512 != 0;
                                                                     } else {
                                                                         var2550 = true;
@@ -3239,7 +3239,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                                             var2506 = var2501[var2504];
                                                         }
                                                         if (var2506 & 8 != 0) {
-                                                            if (var2326 < 0 || var2326 >= var2495.wid || var2339 + 1 < 0 || var2339 + 1 >= var2495.hei || var2495.collisions[var2326 + (var2339 + 1) * var2495.wid] & 1 != 0) {
+                                                            if (var2495.hasColl(var2326, var2339 + 1)) {
                                                                 var2550 = var2326 >= 0 && var2326 < var2495.wid && var2339 - 1 >= 0 && var2339 - 1 < var2495.hei && var2495.collisions[var2326 + (var2339 - 1) * var2495.wid] & 512 != 0;
                                                             } else {
                                                                 var2550 = true;
@@ -3368,7 +3368,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                                                         var2648 = var2595 + var2601 * var2646;
                                                                         var2650 = var2645[var2648];
                                                                         if (var2650 & 8 != 0) {
-                                                                            if (var2595 < 0 || var2595 >= var2639.wid || var2601 + 1 < 0 || var2601 + 1 >= var2639.hei || var2639.collisions[var2595 + (var2601 + 1) * var2639.wid] & 1 != 0) {
+                                                                            if (var2639.hasColl(var2595, var2601 + 1)) {
                                                                                 var141 = var2595 >= 0 && var2595 < var2639.wid && var2601 - 1 >= 0 && var2601 - 1 < var2639.hei && var2639.collisions[var2595 + (var2601 - 1) * var2639.wid] & 512 != 0;
                                                                             } else {
                                                                                 var141 = true;
@@ -3401,7 +3401,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                                                 var2648 = var2595 + var2601 * var2646;
                                                                 var2650 = var2645[var2648];
                                                                 if (var2650 & 8 != 0) {
-                                                                    if (var2595 < 0 || var2595 >= var2639.wid || var2601 + 1 < 0 || var2601 + 1 >= var2639.hei || var2639.collisions[var2595 + (var2601 + 1) * var2639.wid] & 1 != 0) {
+                                                                    if (var2639.hasColl(var2595, var2601 + 1)) {
                                                                         var141 = var2595 >= 0 && var2595 < var2639.wid && var2601 - 1 >= 0 && var2601 - 1 < var2639.hei && var2639.collisions[var2595 + (var2601 - 1) * var2639.wid] & 512 != 0;
                                                                     } else {
                                                                         var141 = true;
@@ -3495,7 +3495,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                                                         var2769 = var2722 + var2595 * var2767;
                                                                         var2771 = var2766[var2769];
                                                                         if (var2771 & 8 != 0) {
-                                                                            if (var2722 < 0 || var2722 >= var2760.wid || var2595 + 1 < 0 || var2595 + 1 >= var2760.hei || var2760.collisions[var2722 + (var2595 + 1) * var2760.wid] & 1 != 0) {
+                                                                            if (var2760.hasColl(var2722, var2595 + 1)) {
                                                                                 var2815 = var2722 >= 0 && var2722 < var2760.wid && var2595 - 1 >= 0 && var2595 - 1 < var2760.hei && var2760.collisions[var2722 + (var2595 - 1) * var2760.wid] & 512 != 0;
                                                                             } else {
                                                                                 var2815 = true;
@@ -3528,7 +3528,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                                                 var2769 = var2722 + var2595 * var2767;
                                                                 var2771 = var2766[var2769];
                                                                 if (var2771 & 8 != 0) {
-                                                                    if (var2722 < 0 || var2722 >= var2760.wid || var2595 + 1 < 0 || var2595 + 1 >= var2760.hei || var2760.collisions[var2722 + (var2595 + 1) * var2760.wid] & 1 != 0) {
+                                                                    if (var2760.hasColl(var2722, var2595 + 1)) {
                                                                         var2815 = var2722 >= 0 && var2722 < var2760.wid && var2595 - 1 >= 0 && var2595 - 1 < var2760.hei && var2760.collisions[var2722 + (var2595 - 1) * var2760.wid] & 512 != 0;
                                                                     } else {
                                                                         var2815 = true;
@@ -3900,7 +3900,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                                                     var3094 = var3089[var3092];
                                                                 }
                                                                 if (var3094 & 8 != 0) {
-                                                                    if (var3006 < 0 || var3006 >= var3083.wid || var3019 + 1 < 0 || var3019 + 1 >= var3083.hei || var3083.collisions[var3006 + (var3019 + 1) * var3083.wid] & 1 != 0) {
+                                                                    if (var3083.hasColl(var3006, var3019 + 1)) {
                                                                         var3138 = var3006 >= 0 && var3006 < var3083.wid && var3019 - 1 >= 0 && var3019 - 1 < var3083.hei && var3083.collisions[var3006 + (var3019 - 1) * var3083.wid] & 512 != 0;
                                                                     } else {
                                                                         var3138 = true;
@@ -3937,7 +3937,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                                             var3094 = var3089[var3092];
                                                         }
                                                         if (var3094 & 8 != 0) {
-                                                            if (var3006 < 0 || var3006 >= var3083.wid || var3019 + 1 < 0 || var3019 + 1 >= var3083.hei || var3083.collisions[var3006 + (var3019 + 1) * var3083.wid] & 1 != 0) {
+                                                            if (var3083.hasColl(var3006, var3019 + 1)) {
                                                                 var3138 = var3006 >= 0 && var3006 < var3083.wid && var3019 - 1 >= 0 && var3019 - 1 < var3083.hei && var3083.collisions[var3006 + (var3019 - 1) * var3083.wid] & 512 != 0;
                                                             } else {
                                                                 var3138 = true;
@@ -4021,7 +4021,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                                                         var3208 = var3203[var3206];
                                                                     }
                                                                     if (var3208 & 8 != 0) {
-                                                                        if (var3028 < 0 || var3028 >= var3197.wid || var3041 + 1 < 0 || var3041 + 1 >= var3197.hei || var3197.collisions[var3028 + (var3041 + 1) * var3197.wid] & 1 != 0) {
+                                                                        if (var3197.hasColl(var3028, var3041 + 1)) {
                                                                             var3252 = var3028 >= 0 && var3028 < var3197.wid && var3041 - 1 >= 0 && var3041 - 1 < var3197.hei && var3197.collisions[var3028 + (var3041 - 1) * var3197.wid] & 512 != 0;
                                                                         } else {
                                                                             var3252 = true;
@@ -4058,7 +4058,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                                                 var3208 = var3203[var3206];
                                                             }
                                                             if (var3208 & 8 != 0) {
-                                                                if (var3028 < 0 || var3028 >= var3197.wid || var3041 + 1 < 0 || var3041 + 1 >= var3197.hei || var3197.collisions[var3028 + (var3041 + 1) * var3197.wid] & 1 != 0) {
+                                                                if (var3197.hasColl(var3028, var3041 + 1)) {
                                                                     var3252 = var3028 >= 0 && var3028 < var3197.wid && var3041 - 1 >= 0 && var3041 - 1 < var3197.hei && var3197.collisions[var3028 + (var3041 - 1) * var3197.wid] & 512 != 0;
                                                                 } else {
                                                                     var3252 = true;
@@ -4187,7 +4187,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                                                             var3350 = var3297 + var3303 * var3348;
                                                                             var3352 = var3347[var3350];
                                                                             if (var3352 & 8 != 0) {
-                                                                                if (var3297 < 0 || var3297 >= var3341.wid || var3303 + 1 < 0 || var3303 + 1 >= var3341.hei || var3341.collisions[var3297 + (var3303 + 1) * var3341.wid] & 1 != 0) {
+                                                                                if (var3341.hasColl(var3297, var3303 + 1)) {
                                                                                     var144 = var3297 >= 0 && var3297 < var3341.wid && var3303 - 1 >= 0 && var3303 - 1 < var3341.hei && var3341.collisions[var3297 + (var3303 - 1) * var3341.wid] & 512 != 0;
                                                                                 } else {
                                                                                     var144 = true;
@@ -4220,7 +4220,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                                                     var3350 = var3297 + var3303 * var3348;
                                                                     var3352 = var3347[var3350];
                                                                     if (var3352 & 8 != 0) {
-                                                                        if (var3297 < 0 || var3297 >= var3341.wid || var3303 + 1 < 0 || var3303 + 1 >= var3341.hei || var3341.collisions[var3297 + (var3303 + 1) * var3341.wid] & 1 != 0) {
+                                                                        if (var3341.hasColl(var3297, var3303 + 1)) {
                                                                             var144 = var3297 >= 0 && var3297 < var3341.wid && var3303 - 1 >= 0 && var3303 - 1 < var3341.hei && var3341.collisions[var3297 + (var3303 - 1) * var3341.wid] & 512 != 0;
                                                                         } else {
                                                                             var144 = true;
@@ -4314,7 +4314,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                                                             var3471 = var3424 + var3297 * var3469;
                                                                             var3473 = var3468[var3471];
                                                                             if (var3473 & 8 != 0) {
-                                                                                if (var3424 < 0 || var3424 >= var3462.wid || var3297 + 1 < 0 || var3297 + 1 >= var3462.hei || var3462.collisions[var3424 + (var3297 + 1) * var3462.wid] & 1 != 0) {
+                                                                                if (var3462.hasColl(var3424, var3297 + 1)) {
                                                                                     var3517 = var3424 >= 0 && var3424 < var3462.wid && var3297 - 1 >= 0 && var3297 - 1 < var3462.hei && var3462.collisions[var3424 + (var3297 - 1) * var3462.wid] & 512 != 0;
                                                                                 } else {
                                                                                     var3517 = true;
@@ -4347,7 +4347,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                                                     var3471 = var3424 + var3297 * var3469;
                                                                     var3473 = var3468[var3471];
                                                                     if (var3473 & 8 != 0) {
-                                                                        if (var3424 < 0 || var3424 >= var3462.wid || var3297 + 1 < 0 || var3297 + 1 >= var3462.hei || var3462.collisions[var3424 + (var3297 + 1) * var3462.wid] & 1 != 0) {
+                                                                        if (var3462.hasColl(var3424, var3297 + 1)) {
                                                                             var3517 = var3424 >= 0 && var3424 < var3462.wid && var3297 - 1 >= 0 && var3297 - 1 < var3462.hei && var3462.collisions[var3424 + (var3297 - 1) * var3462.wid] & 512 != 0;
                                                                         } else {
                                                                             var3517 = true;
@@ -4853,7 +4853,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                                                                         var3892 = var3887[var3890];
                                                                                     }
                                                                                     if (var3892 & 8 != 0) {
-                                                                                        if (var3804 < 0 || var3804 >= var3881.wid || var3817 + 1 < 0 || var3817 + 1 >= var3881.hei || var3881.collisions[var3804 + (var3817 + 1) * var3881.wid] & 1 != 0) {
+                                                                                        if (var3881.hasColl(var3804, var3817 + 1)) {
                                                                                             var3936 = var3804 >= 0 && var3804 < var3881.wid && var3817 - 1 >= 0 && var3817 - 1 < var3881.hei && var3881.collisions[var3804 + (var3817 - 1) * var3881.wid] & 512 != 0;
                                                                                         } else {
                                                                                             var3936 = true;
@@ -4890,7 +4890,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                                                                 var3892 = var3887[var3890];
                                                                             }
                                                                             if (var3892 & 8 != 0) {
-                                                                                if (var3804 < 0 || var3804 >= var3881.wid || var3817 + 1 < 0 || var3817 + 1 >= var3881.hei || var3881.collisions[var3804 + (var3817 + 1) * var3881.wid] & 1 != 0) {
+                                                                                if (var3881.hasColl(var3804, var3817 + 1)) {
                                                                                     var3936 = var3804 >= 0 && var3804 < var3881.wid && var3817 - 1 >= 0 && var3817 - 1 < var3881.hei && var3881.collisions[var3804 + (var3817 - 1) * var3881.wid] & 512 != 0;
                                                                                 } else {
                                                                                     var3936 = true;
@@ -4974,7 +4974,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                                                                             var4006 = var4001[var4004];
                                                                                         }
                                                                                         if (var4006 & 8 != 0) {
-                                                                                            if (var3826 < 0 || var3826 >= var3995.wid || var3839 + 1 < 0 || var3839 + 1 >= var3995.hei || var3995.collisions[var3826 + (var3839 + 1) * var3995.wid] & 1 != 0) {
+                                                                                            if (var3995.hasColl(var3826, var3839 + 1)) {
                                                                                                 var4050 = var3826 >= 0 && var3826 < var3995.wid && var3839 - 1 >= 0 && var3839 - 1 < var3995.hei && var3995.collisions[var3826 + (var3839 - 1) * var3995.wid] & 512 != 0;
                                                                                             } else {
                                                                                                 var4050 = true;
@@ -5011,7 +5011,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                                                                     var4006 = var4001[var4004];
                                                                                 }
                                                                                 if (var4006 & 8 != 0) {
-                                                                                    if (var3826 < 0 || var3826 >= var3995.wid || var3839 + 1 < 0 || var3839 + 1 >= var3995.hei || var3995.collisions[var3826 + (var3839 + 1) * var3995.wid] & 1 != 0) {
+                                                                                    if (var3995.hasColl(var3826, var3839 + 1)) {
                                                                                         var4050 = var3826 >= 0 && var3826 < var3995.wid && var3839 - 1 >= 0 && var3839 - 1 < var3995.hei && var3995.collisions[var3826 + (var3839 - 1) * var3995.wid] & 512 != 0;
                                                                                     } else {
                                                                                         var4050 = true;
@@ -5140,7 +5140,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                                                                                 var4146 = var4093 + var4099 * var4144;
                                                                                                 var4148 = var4143[var4146];
                                                                                                 if (var4148 & 8 != 0) {
-                                                                                                    if (var4093 < 0 || var4093 >= var4137.wid || var4099 + 1 < 0 || var4099 + 1 >= var4137.hei || var4137.collisions[var4093 + (var4099 + 1) * var4137.wid] & 1 != 0) {
+                                                                                                    if (var4137.hasColl(var4093, var4099 + 1)) {
                                                                                                         var152 = var4093 >= 0 && var4093 < var4137.wid && var4099 - 1 >= 0 && var4099 - 1 < var4137.hei && var4137.collisions[var4093 + (var4099 - 1) * var4137.wid] & 512 != 0;
                                                                                                     } else {
                                                                                                         var152 = true;
@@ -5173,7 +5173,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                                                                         var4146 = var4093 + var4099 * var4144;
                                                                                         var4148 = var4143[var4146];
                                                                                         if (var4148 & 8 != 0) {
-                                                                                            if (var4093 < 0 || var4093 >= var4137.wid || var4099 + 1 < 0 || var4099 + 1 >= var4137.hei || var4137.collisions[var4093 + (var4099 + 1) * var4137.wid] & 1 != 0) {
+                                                                                            if (var4137.hasColl(var4093, var4099 + 1)) {
                                                                                                 var152 = var4093 >= 0 && var4093 < var4137.wid && var4099 - 1 >= 0 && var4099 - 1 < var4137.hei && var4137.collisions[var4093 + (var4099 - 1) * var4137.wid] & 512 != 0;
                                                                                             } else {
                                                                                                 var152 = true;
@@ -5267,7 +5267,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                                                                                 var4267 = var4220 + var4093 * var4265;
                                                                                                 var4269 = var4264[var4267];
                                                                                                 if (var4269 & 8 != 0) {
-                                                                                                    if (var4220 < 0 || var4220 >= var4258.wid || var4093 + 1 < 0 || var4093 + 1 >= var4258.hei || var4258.collisions[var4220 + (var4093 + 1) * var4258.wid] & 1 != 0) {
+                                                                                                    if (var4258.hasColl(var4220, var4093 + 1)) {
                                                                                                         var4313 = var4220 >= 0 && var4220 < var4258.wid && var4093 - 1 >= 0 && var4093 - 1 < var4258.hei && var4258.collisions[var4220 + (var4093 - 1) * var4258.wid] & 512 != 0;
                                                                                                     } else {
                                                                                                         var4313 = true;
@@ -5300,7 +5300,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                                                                         var4267 = var4220 + var4093 * var4265;
                                                                                         var4269 = var4264[var4267];
                                                                                         if (var4269 & 8 != 0) {
-                                                                                            if (var4220 < 0 || var4220 >= var4258.wid || var4093 + 1 < 0 || var4093 + 1 >= var4258.hei || var4258.collisions[var4220 + (var4093 + 1) * var4258.wid] & 1 != 0) {
+                                                                                            if (var4258.hasColl(var4220, var4093 + 1)) {
                                                                                                 var4313 = var4220 >= 0 && var4220 < var4258.wid && var4093 - 1 >= 0 && var4093 - 1 < var4258.hei && var4258.collisions[var4220 + (var4093 - 1) * var4258.wid] & 512 != 0;
                                                                                             } else {
                                                                                                 var4313 = true;

@@ -2174,11 +2174,11 @@ class S_Cat extends en.pet.PetMob {
                 var cy3: Int;
                 cy3 = parent4.cy;
                 if (var80 >= 0 && var80 < var76.wid && cy3 >= 0 && cy3 < var76.hei) {
-                    if (var80 < 0 || var80 >= var76.wid || cy3 < 0 || cy3 >= var76.hei || var76.collisions[var80 + cy3 * var76.wid] & 225 == 1) {
+                    if (var76.hasCollEq(var80, cy3, 225, 1)) {
                         var var24: Bool;
                         if (var80 >= 0 && var80 < var76.wid && cy3 >= 0 && cy3 < var76.hei) {
                             if (var76.collisions[var80 + cy3 * var76.wid] & 8 != 0) {
-                                if (var80 < 0 || var80 >= var76.wid || cy3 + 1 < 0 || cy3 + 1 >= var76.hei || var76.collisions[var80 + (cy3 + 1) * var76.wid] & 1 != 0) {
+                                if (var76.hasColl(var80, cy3 + 1)) {
                                     var24 = var80 >= 0 && var80 < var76.wid && cy3 - 1 >= 0 && cy3 - 1 < var76.hei && var76.collisions[var80 + (cy3 - 1) * var76.wid] & 512 != 0;
                                 } else {
                                     var24 = true;

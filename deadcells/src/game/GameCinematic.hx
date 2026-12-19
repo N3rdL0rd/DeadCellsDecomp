@@ -311,7 +311,7 @@ class GameCinematic extends Process {
                     var36 = true;
                 }
                 if (!var36) {
-                    var135 = !(var25 < 0 || var25 >= lMap.wid || cy + 1 < 0 || cy + 1 >= lMap.hei || lMap.collisions[var25 + (cy + 1) * lMap.wid] & 1 != 0);
+                    var135 = !(lMap.hasColl(var25, cy + 1));
                 } else {
                     var135 = true;
                 }

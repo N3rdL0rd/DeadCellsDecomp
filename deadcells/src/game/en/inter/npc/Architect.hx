@@ -161,7 +161,7 @@ class Architect extends en.inter.Npc {
                                 }
                                 if (var161 >= 0 && var161 < var28.wid && var169 >= 0 && var169 < var28.hei) {
                                     if (var28.collisions[var161 + var169 * var28.wid] & 8 != 0) {
-                                        if (var161 < 0 || var161 >= var28.wid || var169 + 1 < 0 || var169 + 1 >= var28.hei || var28.collisions[var161 + (var169 + 1) * var28.wid] & 1 != 0) {
+                                        if (var28.hasColl(var161, var169 + 1)) {
                                             var43 = var161 >= 0 && var161 < var28.wid && var169 - 1 >= 0 && var169 - 1 < var28.hei && var28.collisions[var161 + (var169 - 1) * var28.wid] & 512 != 0;
                                         } else {
                                             var43 = true;
@@ -187,7 +187,7 @@ class Architect extends en.inter.Npc {
                             }
                             if (var161 >= 0 && var161 < var28.wid && var169 >= 0 && var169 < var28.hei) {
                                 if (var28.collisions[var161 + var169 * var28.wid] & 8 != 0) {
-                                    if (var161 < 0 || var161 >= var28.wid || var169 + 1 < 0 || var169 + 1 >= var28.hei || var28.collisions[var161 + (var169 + 1) * var28.wid] & 1 != 0) {
+                                    if (var28.hasColl(var161, var169 + 1)) {
                                         var43 = var161 >= 0 && var161 < var28.wid && var169 - 1 >= 0 && var169 - 1 < var28.hei && var28.collisions[var161 + (var169 - 1) * var28.wid] & 512 != 0;
                                     } else {
                                         var43 = true;
@@ -244,7 +244,7 @@ class Architect extends en.inter.Npc {
                                     }
                                     if (var178 >= 0 && var178 < var41.wid && var191 >= 0 && var191 < var41.hei) {
                                         if (var41.collisions[var178 + var191 * var41.wid] & 8 != 0) {
-                                            if (var178 < 0 || var178 >= var41.wid || var191 + 1 < 0 || var191 + 1 >= var41.hei || var41.collisions[var178 + (var191 + 1) * var41.wid] & 1 != 0) {
+                                            if (var41.hasColl(var178, var191 + 1)) {
                                                 var50 = var178 >= 0 && var178 < var41.wid && var191 - 1 >= 0 && var191 - 1 < var41.hei && var41.collisions[var178 + (var191 - 1) * var41.wid] & 512 != 0;
                                             } else {
                                                 var50 = true;
@@ -270,7 +270,7 @@ class Architect extends en.inter.Npc {
                                 }
                                 if (var178 >= 0 && var178 < var41.wid && var191 >= 0 && var191 < var41.hei) {
                                     if (var41.collisions[var178 + var191 * var41.wid] & 8 != 0) {
-                                        if (var178 < 0 || var178 >= var41.wid || var191 + 1 < 0 || var191 + 1 >= var41.hei || var41.collisions[var178 + (var191 + 1) * var41.wid] & 1 != 0) {
+                                        if (var41.hasColl(var178, var191 + 1)) {
                                             var50 = var178 >= 0 && var178 < var41.wid && var191 - 1 >= 0 && var191 - 1 < var41.hei && var41.collisions[var178 + (var191 - 1) * var41.wid] & 512 != 0;
                                         } else {
                                             var50 = true;
@@ -387,7 +387,7 @@ class Architect extends en.inter.Npc {
                                                 }
                                                 if (var55 >= 0 && var55 < var462.wid && var427 >= 0 && var427 < var462.hei) {
                                                     if (var462.collisions[var55 + var427 * var462.wid] & 8 != 0) {
-                                                        if (var55 < 0 || var55 >= var462.wid || var427 + 1 < 0 || var427 + 1 >= var462.hei || var462.collisions[var55 + (var427 + 1) * var462.wid] & 1 != 0) {
+                                                        if (var462.hasColl(var55, var427 + 1)) {
                                                             var64 = var55 >= 0 && var55 < var462.wid && var427 - 1 >= 0 && var427 - 1 < var462.hei && var462.collisions[var55 + (var427 - 1) * var462.wid] & 512 != 0;
                                                         } else {
                                                             var64 = true;
@@ -416,7 +416,7 @@ class Architect extends en.inter.Npc {
                                         }
                                         if (var55 >= 0 && var55 < var462.wid && var427 >= 0 && var427 < var462.hei) {
                                             if (var462.collisions[var55 + var427 * var462.wid] & 8 != 0) {
-                                                if (var55 < 0 || var55 >= var462.wid || var427 + 1 < 0 || var427 + 1 >= var462.hei || var462.collisions[var55 + (var427 + 1) * var462.wid] & 1 != 0) {
+                                                if (var462.hasColl(var55, var427 + 1)) {
                                                     var64 = var55 >= 0 && var55 < var462.wid && var427 - 1 >= 0 && var427 - 1 < var462.hei && var462.collisions[var55 + (var427 - 1) * var462.wid] & 512 != 0;
                                                 } else {
                                                     var64 = true;
@@ -500,7 +500,7 @@ class Architect extends en.inter.Npc {
                                                 }
                                                 if (var543 >= 0 && var543 < var581.wid && var55 >= 0 && var55 < var581.hei) {
                                                     if (var581.collisions[var543 + var55 * var581.wid] & 8 != 0) {
-                                                        if (var543 < 0 || var543 >= var581.wid || var55 + 1 < 0 || var55 + 1 >= var581.hei || var581.collisions[var543 + (var55 + 1) * var581.wid] & 1 != 0) {
+                                                        if (var581.hasColl(var543, var55 + 1)) {
                                                             var636 = var543 >= 0 && var543 < var581.wid && var55 - 1 >= 0 && var55 - 1 < var581.hei && var581.collisions[var543 + (var55 - 1) * var581.wid] & 512 != 0;
                                                         } else {
                                                             var636 = true;
@@ -529,7 +529,7 @@ class Architect extends en.inter.Npc {
                                         }
                                         if (var543 >= 0 && var543 < var581.wid && var55 >= 0 && var55 < var581.hei) {
                                             if (var581.collisions[var543 + var55 * var581.wid] & 8 != 0) {
-                                                if (var543 < 0 || var543 >= var581.wid || var55 + 1 < 0 || var55 + 1 >= var581.hei || var581.collisions[var543 + (var55 + 1) * var581.wid] & 1 != 0) {
+                                                if (var581.hasColl(var543, var55 + 1)) {
                                                     var636 = var543 >= 0 && var543 < var581.wid && var55 - 1 >= 0 && var55 - 1 < var581.hei && var581.collisions[var543 + (var55 - 1) * var581.wid] & 512 != 0;
                                                 } else {
                                                     var636 = true;

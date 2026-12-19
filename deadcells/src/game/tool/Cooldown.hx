@@ -7993,7 +7993,7 @@ class Weapon {
                                 }
                                 if (var765 >= 0 && var765 < var37.wid && var778 >= 0 && var778 < var37.hei) {
                                     if (var37.collisions[var765 + var778 * var37.wid] & 8 != 0) {
-                                        if (var765 < 0 || var765 >= var37.wid || var778 + 1 < 0 || var778 + 1 >= var37.hei || var37.collisions[var765 + (var778 + 1) * var37.wid] & 1 != 0) {
+                                        if (var37.hasColl(var765, var778 + 1)) {
                                             var50 = var765 >= 0 && var765 < var37.wid && var778 - 1 >= 0 && var778 - 1 < var37.hei && var37.collisions[var765 + (var778 - 1) * var37.wid] & 512 != 0;
                                         } else {
                                             var50 = true;
@@ -8019,7 +8019,7 @@ class Weapon {
                             }
                             if (var765 >= 0 && var765 < var37.wid && var778 >= 0 && var778 < var37.hei) {
                                 if (var37.collisions[var765 + var778 * var37.wid] & 8 != 0) {
-                                    if (var765 < 0 || var765 >= var37.wid || var778 + 1 < 0 || var778 + 1 >= var37.hei || var37.collisions[var765 + (var778 + 1) * var37.wid] & 1 != 0) {
+                                    if (var37.hasColl(var765, var778 + 1)) {
                                         var50 = var765 >= 0 && var765 < var37.wid && var778 - 1 >= 0 && var778 - 1 < var37.hei && var37.collisions[var765 + (var778 - 1) * var37.wid] & 512 != 0;
                                     } else {
                                         var50 = true;
@@ -8066,7 +8066,7 @@ class Weapon {
                                     }
                                     if (var787 >= 0 && var787 < var48.wid && var800 >= 0 && var800 < var48.hei) {
                                         if (var48.collisions[var787 + var800 * var48.wid] & 8 != 0) {
-                                            if (var787 < 0 || var787 >= var48.wid || var800 + 1 < 0 || var800 + 1 >= var48.hei || var48.collisions[var787 + (var800 + 1) * var48.wid] & 1 != 0) {
+                                            if (var48.hasColl(var787, var800 + 1)) {
                                                 var54 = var787 >= 0 && var787 < var48.wid && var800 - 1 >= 0 && var800 - 1 < var48.hei && var48.collisions[var787 + (var800 - 1) * var48.wid] & 512 != 0;
                                             } else {
                                                 var54 = true;
@@ -8092,7 +8092,7 @@ class Weapon {
                                 }
                                 if (var787 >= 0 && var787 < var48.wid && var800 >= 0 && var800 < var48.hei) {
                                     if (var48.collisions[var787 + var800 * var48.wid] & 8 != 0) {
-                                        if (var787 < 0 || var787 >= var48.wid || var800 + 1 < 0 || var800 + 1 >= var48.hei || var48.collisions[var787 + (var800 + 1) * var48.wid] & 1 != 0) {
+                                        if (var48.hasColl(var787, var800 + 1)) {
                                             var54 = var787 >= 0 && var787 < var48.wid && var800 - 1 >= 0 && var800 - 1 < var48.hei && var48.collisions[var787 + (var800 - 1) * var48.wid] & 512 != 0;
                                         } else {
                                             var54 = true;
@@ -8207,7 +8207,7 @@ class Weapon {
                                                     var1083 = var59 + var1039 * var1081;
                                                     var1085 = var1080[var1083];
                                                     if (var1085 & 8 != 0) {
-                                                        if (var59 < 0 || var59 >= var1074.wid || var1039 + 1 < 0 || var1039 + 1 >= var1074.hei || var1074.collisions[var59 + (var1039 + 1) * var1074.wid] & 1 != 0) {
+                                                        if (var1074.hasColl(var59, var1039 + 1)) {
                                                             var68 = var59 >= 0 && var59 < var1074.wid && var1039 - 1 >= 0 && var1039 - 1 < var1074.hei && var1074.collisions[var59 + (var1039 - 1) * var1074.wid] & 512 != 0;
                                                         } else {
                                                             var68 = true;
@@ -8240,7 +8240,7 @@ class Weapon {
                                             var1083 = var59 + var1039 * var1081;
                                             var1085 = var1080[var1083];
                                             if (var1085 & 8 != 0) {
-                                                if (var59 < 0 || var59 >= var1074.wid || var1039 + 1 < 0 || var1039 + 1 >= var1074.hei || var1074.collisions[var59 + (var1039 + 1) * var1074.wid] & 1 != 0) {
+                                                if (var1074.hasColl(var59, var1039 + 1)) {
                                                     var68 = var59 >= 0 && var59 < var1074.wid && var1039 - 1 >= 0 && var1039 - 1 < var1074.hei && var1074.collisions[var59 + (var1039 - 1) * var1074.wid] & 512 != 0;
                                                 } else {
                                                     var68 = true;
@@ -8324,7 +8324,7 @@ class Weapon {
                                                     var1202 = var1155 + var59 * var1200;
                                                     var1204 = var1199[var1202];
                                                     if (var1204 & 8 != 0) {
-                                                        if (var1155 < 0 || var1155 >= var1193.wid || var59 + 1 < 0 || var59 + 1 >= var1193.hei || var1193.collisions[var1155 + (var59 + 1) * var1193.wid] & 1 != 0) {
+                                                        if (var1193.hasColl(var1155, var59 + 1)) {
                                                             var1248 = var1155 >= 0 && var1155 < var1193.wid && var59 - 1 >= 0 && var59 - 1 < var1193.hei && var1193.collisions[var1155 + (var59 - 1) * var1193.wid] & 512 != 0;
                                                         } else {
                                                             var1248 = true;
@@ -8357,7 +8357,7 @@ class Weapon {
                                             var1202 = var1155 + var59 * var1200;
                                             var1204 = var1199[var1202];
                                             if (var1204 & 8 != 0) {
-                                                if (var1155 < 0 || var1155 >= var1193.wid || var59 + 1 < 0 || var59 + 1 >= var1193.hei || var1193.collisions[var1155 + (var59 + 1) * var1193.wid] & 1 != 0) {
+                                                if (var1193.hasColl(var1155, var59 + 1)) {
                                                     var1248 = var1155 >= 0 && var1155 < var1193.wid && var59 - 1 >= 0 && var59 - 1 < var1193.hei && var1193.collisions[var1155 + (var59 - 1) * var1193.wid] & 512 != 0;
                                                 } else {
                                                     var1248 = true;
@@ -9622,7 +9622,7 @@ class Weapon {
                                 }
                                 if (var256 >= 0 && var256 < var63.wid && var269 >= 0 && var269 < var63.hei) {
                                     if (var63.collisions[var256 + var269 * var63.wid] & 8 != 0) {
-                                        if (var256 < 0 || var256 >= var63.wid || var269 + 1 < 0 || var269 + 1 >= var63.hei || var63.collisions[var256 + (var269 + 1) * var63.wid] & 1 != 0) {
+                                        if (var63.hasColl(var256, var269 + 1)) {
                                             var78 = var256 >= 0 && var256 < var63.wid && var269 - 1 >= 0 && var269 - 1 < var63.hei && var63.collisions[var256 + (var269 - 1) * var63.wid] & 512 != 0;
                                         } else {
                                             var78 = true;
@@ -9648,7 +9648,7 @@ class Weapon {
                             }
                             if (var256 >= 0 && var256 < var63.wid && var269 >= 0 && var269 < var63.hei) {
                                 if (var63.collisions[var256 + var269 * var63.wid] & 8 != 0) {
-                                    if (var256 < 0 || var256 >= var63.wid || var269 + 1 < 0 || var269 + 1 >= var63.hei || var63.collisions[var256 + (var269 + 1) * var63.wid] & 1 != 0) {
+                                    if (var63.hasColl(var256, var269 + 1)) {
                                         var78 = var256 >= 0 && var256 < var63.wid && var269 - 1 >= 0 && var269 - 1 < var63.hei && var63.collisions[var256 + (var269 - 1) * var63.wid] & 512 != 0;
                                     } else {
                                         var78 = true;
@@ -9695,7 +9695,7 @@ class Weapon {
                                     }
                                     if (var278 >= 0 && var278 < var76.wid && var289 >= 0 && var289 < var76.hei) {
                                         if (var76.collisions[var278 + var289 * var76.wid] & 8 != 0) {
-                                            if (var278 < 0 || var278 >= var76.wid || var289 + 1 < 0 || var289 + 1 >= var76.hei || var76.collisions[var278 + (var289 + 1) * var76.wid] & 1 != 0) {
+                                            if (var76.hasColl(var278, var289 + 1)) {
                                                 var82 = var278 >= 0 && var278 < var76.wid && var289 - 1 >= 0 && var289 - 1 < var76.hei && var76.collisions[var278 + (var289 - 1) * var76.wid] & 512 != 0;
                                             } else {
                                                 var82 = true;
@@ -9721,7 +9721,7 @@ class Weapon {
                                 }
                                 if (var278 >= 0 && var278 < var76.wid && var289 >= 0 && var289 < var76.hei) {
                                     if (var76.collisions[var278 + var289 * var76.wid] & 8 != 0) {
-                                        if (var278 < 0 || var278 >= var76.wid || var289 + 1 < 0 || var289 + 1 >= var76.hei || var76.collisions[var278 + (var289 + 1) * var76.wid] & 1 != 0) {
+                                        if (var76.hasColl(var278, var289 + 1)) {
                                             var82 = var278 >= 0 && var278 < var76.wid && var289 - 1 >= 0 && var289 - 1 < var76.hei && var76.collisions[var278 + (var289 - 1) * var76.wid] & 512 != 0;
                                         } else {
                                             var82 = true;
@@ -9836,7 +9836,7 @@ class Weapon {
                                                     var572 = var87 + var528 * var570;
                                                     var574 = var569[var572];
                                                     if (var574 & 8 != 0) {
-                                                        if (var87 < 0 || var87 >= var563.wid || var528 + 1 < 0 || var528 + 1 >= var563.hei || var563.collisions[var87 + (var528 + 1) * var563.wid] & 1 != 0) {
+                                                        if (var563.hasColl(var87, var528 + 1)) {
                                                             var96 = var87 >= 0 && var87 < var563.wid && var528 - 1 >= 0 && var528 - 1 < var563.hei && var563.collisions[var87 + (var528 - 1) * var563.wid] & 512 != 0;
                                                         } else {
                                                             var96 = true;
@@ -9869,7 +9869,7 @@ class Weapon {
                                             var572 = var87 + var528 * var570;
                                             var574 = var569[var572];
                                             if (var574 & 8 != 0) {
-                                                if (var87 < 0 || var87 >= var563.wid || var528 + 1 < 0 || var528 + 1 >= var563.hei || var563.collisions[var87 + (var528 + 1) * var563.wid] & 1 != 0) {
+                                                if (var563.hasColl(var87, var528 + 1)) {
                                                     var96 = var87 >= 0 && var87 < var563.wid && var528 - 1 >= 0 && var528 - 1 < var563.hei && var563.collisions[var87 + (var528 - 1) * var563.wid] & 512 != 0;
                                                 } else {
                                                     var96 = true;
@@ -9953,7 +9953,7 @@ class Weapon {
                                                     var691 = var644 + var87 * var689;
                                                     var693 = var688[var691];
                                                     if (var693 & 8 != 0) {
-                                                        if (var644 < 0 || var644 >= var682.wid || var87 + 1 < 0 || var87 + 1 >= var682.hei || var682.collisions[var644 + (var87 + 1) * var682.wid] & 1 != 0) {
+                                                        if (var682.hasColl(var644, var87 + 1)) {
                                                             var737 = var644 >= 0 && var644 < var682.wid && var87 - 1 >= 0 && var87 - 1 < var682.hei && var682.collisions[var644 + (var87 - 1) * var682.wid] & 512 != 0;
                                                         } else {
                                                             var737 = true;
@@ -9986,7 +9986,7 @@ class Weapon {
                                             var691 = var644 + var87 * var689;
                                             var693 = var688[var691];
                                             if (var693 & 8 != 0) {
-                                                if (var644 < 0 || var644 >= var682.wid || var87 + 1 < 0 || var87 + 1 >= var682.hei || var682.collisions[var644 + (var87 + 1) * var682.wid] & 1 != 0) {
+                                                if (var682.hasColl(var644, var87 + 1)) {
                                                     var737 = var644 >= 0 && var644 < var682.wid && var87 - 1 >= 0 && var87 - 1 < var682.hei && var682.collisions[var644 + (var87 - 1) * var682.wid] & 512 != 0;
                                                 } else {
                                                     var737 = true;
@@ -10256,7 +10256,7 @@ class Weapon {
                                 }
                                 if (var1028 >= 0 && var1028 < var1105.wid && var1041 >= 0 && var1041 < var1105.hei) {
                                     if (var1105.collisions[var1028 + var1041 * var1105.wid] & 8 != 0) {
-                                        if (var1028 < 0 || var1028 >= var1105.wid || var1041 + 1 < 0 || var1041 + 1 >= var1105.hei || var1105.collisions[var1028 + (var1041 + 1) * var1105.wid] & 1 != 0) {
+                                        if (var1105.hasColl(var1028, var1041 + 1)) {
                                             var1160 = var1028 >= 0 && var1028 < var1105.wid && var1041 - 1 >= 0 && var1041 - 1 < var1105.hei && var1105.collisions[var1028 + (var1041 - 1) * var1105.wid] & 512 != 0;
                                         } else {
                                             var1160 = true;
@@ -10282,7 +10282,7 @@ class Weapon {
                             }
                             if (var1028 >= 0 && var1028 < var1105.wid && var1041 >= 0 && var1041 < var1105.hei) {
                                 if (var1105.collisions[var1028 + var1041 * var1105.wid] & 8 != 0) {
-                                    if (var1028 < 0 || var1028 >= var1105.wid || var1041 + 1 < 0 || var1041 + 1 >= var1105.hei || var1105.collisions[var1028 + (var1041 + 1) * var1105.wid] & 1 != 0) {
+                                    if (var1105.hasColl(var1028, var1041 + 1)) {
                                         var1160 = var1028 >= 0 && var1028 < var1105.wid && var1041 - 1 >= 0 && var1041 - 1 < var1105.hei && var1105.collisions[var1028 + (var1041 - 1) * var1105.wid] & 512 != 0;
                                     } else {
                                         var1160 = true;
@@ -10329,7 +10329,7 @@ class Weapon {
                                     }
                                     if (var1050 >= 0 && var1050 < var1219.wid && var1063 >= 0 && var1063 < var1219.hei) {
                                         if (var1219.collisions[var1050 + var1063 * var1219.wid] & 8 != 0) {
-                                            if (var1050 < 0 || var1050 >= var1219.wid || var1063 + 1 < 0 || var1063 + 1 >= var1219.hei || var1219.collisions[var1050 + (var1063 + 1) * var1219.wid] & 1 != 0) {
+                                            if (var1219.hasColl(var1050, var1063 + 1)) {
                                                 var1274 = var1050 >= 0 && var1050 < var1219.wid && var1063 - 1 >= 0 && var1063 - 1 < var1219.hei && var1219.collisions[var1050 + (var1063 - 1) * var1219.wid] & 512 != 0;
                                             } else {
                                                 var1274 = true;
@@ -10355,7 +10355,7 @@ class Weapon {
                                 }
                                 if (var1050 >= 0 && var1050 < var1219.wid && var1063 >= 0 && var1063 < var1219.hei) {
                                     if (var1219.collisions[var1050 + var1063 * var1219.wid] & 8 != 0) {
-                                        if (var1050 < 0 || var1050 >= var1219.wid || var1063 + 1 < 0 || var1063 + 1 >= var1219.hei || var1219.collisions[var1050 + (var1063 + 1) * var1219.wid] & 1 != 0) {
+                                        if (var1219.hasColl(var1050, var1063 + 1)) {
                                             var1274 = var1050 >= 0 && var1050 < var1219.wid && var1063 - 1 >= 0 && var1063 - 1 < var1219.hei && var1219.collisions[var1050 + (var1063 - 1) * var1219.wid] & 512 != 0;
                                         } else {
                                             var1274 = true;
@@ -10470,7 +10470,7 @@ class Weapon {
                                                     var1372 = var1319 + var1325 * var1370;
                                                     var1374 = var1369[var1372];
                                                     if (var1374 & 8 != 0) {
-                                                        if (var1319 < 0 || var1319 >= var1363.wid || var1325 + 1 < 0 || var1325 + 1 >= var1363.hei || var1363.collisions[var1319 + (var1325 + 1) * var1363.wid] & 1 != 0) {
+                                                        if (var1363.hasColl(var1319, var1325 + 1)) {
                                                             var1418 = var1319 >= 0 && var1319 < var1363.wid && var1325 - 1 >= 0 && var1325 - 1 < var1363.hei && var1363.collisions[var1319 + (var1325 - 1) * var1363.wid] & 512 != 0;
                                                         } else {
                                                             var1418 = true;
@@ -10503,7 +10503,7 @@ class Weapon {
                                             var1372 = var1319 + var1325 * var1370;
                                             var1374 = var1369[var1372];
                                             if (var1374 & 8 != 0) {
-                                                if (var1319 < 0 || var1319 >= var1363.wid || var1325 + 1 < 0 || var1325 + 1 >= var1363.hei || var1363.collisions[var1319 + (var1325 + 1) * var1363.wid] & 1 != 0) {
+                                                if (var1363.hasColl(var1319, var1325 + 1)) {
                                                     var1418 = var1319 >= 0 && var1319 < var1363.wid && var1325 - 1 >= 0 && var1325 - 1 < var1363.hei && var1363.collisions[var1319 + (var1325 - 1) * var1363.wid] & 512 != 0;
                                                 } else {
                                                     var1418 = true;
@@ -10587,7 +10587,7 @@ class Weapon {
                                                     var1494 = var1447 + var1319 * var1492;
                                                     var1496 = var1491[var1494];
                                                     if (var1496 & 8 != 0) {
-                                                        if (var1447 < 0 || var1447 >= var1485.wid || var1319 + 1 < 0 || var1319 + 1 >= var1485.hei || var1485.collisions[var1447 + (var1319 + 1) * var1485.wid] & 1 != 0) {
+                                                        if (var1485.hasColl(var1447, var1319 + 1)) {
                                                             var1540 = var1447 >= 0 && var1447 < var1485.wid && var1319 - 1 >= 0 && var1319 - 1 < var1485.hei && var1485.collisions[var1447 + (var1319 - 1) * var1485.wid] & 512 != 0;
                                                         } else {
                                                             var1540 = true;
@@ -10620,7 +10620,7 @@ class Weapon {
                                             var1494 = var1447 + var1319 * var1492;
                                             var1496 = var1491[var1494];
                                             if (var1496 & 8 != 0) {
-                                                if (var1447 < 0 || var1447 >= var1485.wid || var1319 + 1 < 0 || var1319 + 1 >= var1485.hei || var1485.collisions[var1447 + (var1319 + 1) * var1485.wid] & 1 != 0) {
+                                                if (var1485.hasColl(var1447, var1319 + 1)) {
                                                     var1540 = var1447 >= 0 && var1447 < var1485.wid && var1319 - 1 >= 0 && var1319 - 1 < var1485.hei && var1485.collisions[var1447 + (var1319 - 1) * var1485.wid] & 512 != 0;
                                                 } else {
                                                     var1540 = true;
@@ -10886,7 +10886,7 @@ class Weapon {
                                 }
                                 if (var1831 >= 0 && var1831 < var1908.wid && var1844 >= 0 && var1844 < var1908.hei) {
                                     if (var1908.collisions[var1831 + var1844 * var1908.wid] & 8 != 0) {
-                                        if (var1831 < 0 || var1831 >= var1908.wid || var1844 + 1 < 0 || var1844 + 1 >= var1908.hei || var1908.collisions[var1831 + (var1844 + 1) * var1908.wid] & 1 != 0) {
+                                        if (var1908.hasColl(var1831, var1844 + 1)) {
                                             var1963 = var1831 >= 0 && var1831 < var1908.wid && var1844 - 1 >= 0 && var1844 - 1 < var1908.hei && var1908.collisions[var1831 + (var1844 - 1) * var1908.wid] & 512 != 0;
                                         } else {
                                             var1963 = true;
@@ -10912,7 +10912,7 @@ class Weapon {
                             }
                             if (var1831 >= 0 && var1831 < var1908.wid && var1844 >= 0 && var1844 < var1908.hei) {
                                 if (var1908.collisions[var1831 + var1844 * var1908.wid] & 8 != 0) {
-                                    if (var1831 < 0 || var1831 >= var1908.wid || var1844 + 1 < 0 || var1844 + 1 >= var1908.hei || var1908.collisions[var1831 + (var1844 + 1) * var1908.wid] & 1 != 0) {
+                                    if (var1908.hasColl(var1831, var1844 + 1)) {
                                         var1963 = var1831 >= 0 && var1831 < var1908.wid && var1844 - 1 >= 0 && var1844 - 1 < var1908.hei && var1908.collisions[var1831 + (var1844 - 1) * var1908.wid] & 512 != 0;
                                     } else {
                                         var1963 = true;
@@ -10959,7 +10959,7 @@ class Weapon {
                                     }
                                     if (var1853 >= 0 && var1853 < var2022.wid && var1866 >= 0 && var1866 < var2022.hei) {
                                         if (var2022.collisions[var1853 + var1866 * var2022.wid] & 8 != 0) {
-                                            if (var1853 < 0 || var1853 >= var2022.wid || var1866 + 1 < 0 || var1866 + 1 >= var2022.hei || var2022.collisions[var1853 + (var1866 + 1) * var2022.wid] & 1 != 0) {
+                                            if (var2022.hasColl(var1853, var1866 + 1)) {
                                                 var2077 = var1853 >= 0 && var1853 < var2022.wid && var1866 - 1 >= 0 && var1866 - 1 < var2022.hei && var2022.collisions[var1853 + (var1866 - 1) * var2022.wid] & 512 != 0;
                                             } else {
                                                 var2077 = true;
@@ -10985,7 +10985,7 @@ class Weapon {
                                 }
                                 if (var1853 >= 0 && var1853 < var2022.wid && var1866 >= 0 && var1866 < var2022.hei) {
                                     if (var2022.collisions[var1853 + var1866 * var2022.wid] & 8 != 0) {
-                                        if (var1853 < 0 || var1853 >= var2022.wid || var1866 + 1 < 0 || var1866 + 1 >= var2022.hei || var2022.collisions[var1853 + (var1866 + 1) * var2022.wid] & 1 != 0) {
+                                        if (var2022.hasColl(var1853, var1866 + 1)) {
                                             var2077 = var1853 >= 0 && var1853 < var2022.wid && var1866 - 1 >= 0 && var1866 - 1 < var2022.hei && var2022.collisions[var1853 + (var1866 - 1) * var2022.wid] & 512 != 0;
                                         } else {
                                             var2077 = true;
@@ -11100,7 +11100,7 @@ class Weapon {
                                                     var2175 = var2122 + var2128 * var2173;
                                                     var2177 = var2172[var2175];
                                                     if (var2177 & 8 != 0) {
-                                                        if (var2122 < 0 || var2122 >= var2166.wid || var2128 + 1 < 0 || var2128 + 1 >= var2166.hei || var2166.collisions[var2122 + (var2128 + 1) * var2166.wid] & 1 != 0) {
+                                                        if (var2166.hasColl(var2122, var2128 + 1)) {
                                                             var2221 = var2122 >= 0 && var2122 < var2166.wid && var2128 - 1 >= 0 && var2128 - 1 < var2166.hei && var2166.collisions[var2122 + (var2128 - 1) * var2166.wid] & 512 != 0;
                                                         } else {
                                                             var2221 = true;
@@ -11133,7 +11133,7 @@ class Weapon {
                                             var2175 = var2122 + var2128 * var2173;
                                             var2177 = var2172[var2175];
                                             if (var2177 & 8 != 0) {
-                                                if (var2122 < 0 || var2122 >= var2166.wid || var2128 + 1 < 0 || var2128 + 1 >= var2166.hei || var2166.collisions[var2122 + (var2128 + 1) * var2166.wid] & 1 != 0) {
+                                                if (var2166.hasColl(var2122, var2128 + 1)) {
                                                     var2221 = var2122 >= 0 && var2122 < var2166.wid && var2128 - 1 >= 0 && var2128 - 1 < var2166.hei && var2166.collisions[var2122 + (var2128 - 1) * var2166.wid] & 512 != 0;
                                                 } else {
                                                     var2221 = true;
@@ -11217,7 +11217,7 @@ class Weapon {
                                                     var2297 = var2250 + var2122 * var2295;
                                                     var2299 = var2294[var2297];
                                                     if (var2299 & 8 != 0) {
-                                                        if (var2250 < 0 || var2250 >= var2288.wid || var2122 + 1 < 0 || var2122 + 1 >= var2288.hei || var2288.collisions[var2250 + (var2122 + 1) * var2288.wid] & 1 != 0) {
+                                                        if (var2288.hasColl(var2250, var2122 + 1)) {
                                                             var2343 = var2250 >= 0 && var2250 < var2288.wid && var2122 - 1 >= 0 && var2122 - 1 < var2288.hei && var2288.collisions[var2250 + (var2122 - 1) * var2288.wid] & 512 != 0;
                                                         } else {
                                                             var2343 = true;
@@ -11250,7 +11250,7 @@ class Weapon {
                                             var2297 = var2250 + var2122 * var2295;
                                             var2299 = var2294[var2297];
                                             if (var2299 & 8 != 0) {
-                                                if (var2250 < 0 || var2250 >= var2288.wid || var2122 + 1 < 0 || var2122 + 1 >= var2288.hei || var2288.collisions[var2250 + (var2122 + 1) * var2288.wid] & 1 != 0) {
+                                                if (var2288.hasColl(var2250, var2122 + 1)) {
                                                     var2343 = var2250 >= 0 && var2250 < var2288.wid && var2122 - 1 >= 0 && var2122 - 1 < var2288.hei && var2288.collisions[var2250 + (var2122 - 1) * var2288.wid] & 512 != 0;
                                                 } else {
                                                     var2343 = true;

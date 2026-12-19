@@ -8667,12 +8667,12 @@ class LootGen {
 
     public function addItemInHiddenBlockAt(map: LevelMap, i: tool.InventItem, cx: Int, cy: Int): Void {
         var r: Room = map.getRoomAt(cx, cy);
-        var dir: Int = (cx + 1 < 0 || cx + 1 >= map.wid || cy < 0 || cy >= map.hei || map.collisions[cx + 1 + cy * map.wid] & 1 != 0 ? -1 : 1);
+        var dir: Int = (map.hasColl(cx + 1, cy) ? -1 : 1);
         var var35: Int = cx - 1;
         var var17: Bool;
-        if (!(var35 < 0 || var35 >= map.wid || cy + 1 < 0 || cy + 1 >= map.hei || map.collisions[var35 + (cy + 1) * map.wid] & 1 != 0)) {
+        if (!(map.hasColl(var35, cy + 1))) {
             var var53: Int = cx - 1;
-            var17 = var53 < 0 || var53 >= map.wid || cy + 2 < 0 || cy + 2 >= map.hei || map.collisions[var53 + (cy + 2) * map.wid] & 1 != 0;
+            var17 = map.hasColl(var53, cy + 2);
         } else {
             var17 = true;
         }

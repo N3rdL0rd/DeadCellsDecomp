@@ -16301,7 +16301,7 @@ class Fx extends Process {
                         levelMap3 = this.level.map;
                         var var255: Int;
                         var255 = Std.int(p.y / 24.0);
-                        if (n < 0 || n >= levelMap3.wid || var255 < 0 || var255 >= levelMap3.hei || levelMap3.collisions[n + var255 * levelMap3.wid] & 225 == 1) {
+                        if (levelMap3.hasCollEq(n, var255, 225, 1)) {
                             break;
                         }
                         n++;
@@ -16316,7 +16316,7 @@ class Fx extends Process {
                         var279 = n - 1;
                         var var283: Int;
                         var283 = Std.int(p.y / 24.0);
-                        if (var279 < 0 || var279 >= levelMap5.wid || var283 < 0 || var283 >= levelMap5.hei || levelMap5.collisions[var279 + var283 * levelMap5.wid] & 225 == 1) {
+                        if (levelMap5.hasCollEq(var279, var283, 225, 1)) {
                             break;
                         }
                         n--;
@@ -17554,7 +17554,7 @@ class Fx extends Process {
             var cx: Int = Std.int(x / 24.0);
             var cy: Int = Std.int(y / 24.0);
             var levelMap2: LevelMap = this.level.map;
-            if (!(cx < 0 || cx >= levelMap2.wid || cy - 1 < 0 || cy - 1 >= levelMap2.hei || levelMap2.collisions[cx + (cy - 1) * levelMap2.wid] & 1 != 0)) {
+            if (!(levelMap2.hasColl(cx, cy - 1))) {
                 var91 = y / 24.0;
                 if (var91 >= 0.0) {
                     var93 = Std.int(var91);
@@ -17564,7 +17564,7 @@ class Fx extends Process {
                 }
                 y = var93 * 24;
                 levelMap3 = this.level.map;
-                if (!(cx - 1 < 0 || cx - 1 >= levelMap3.wid || cy < 0 || cy >= levelMap3.hei || levelMap3.collisions[cx - 1 + cy * levelMap3.wid] & 1 != 0)) {
+                if (!(levelMap3.hasColl(cx - 1, cy))) {
                     var120 = x / 12.0;
                     if (var120 > 0.0) {
                         var123 = Std.int(var120 + 0.5);
@@ -17580,7 +17580,7 @@ class Fx extends Process {
                     x = var126 * 12;
                 }
                 levelMap4 = this.level.map;
-                if (!(cx + 1 < 0 || cx + 1 >= levelMap4.wid || cy < 0 || cy >= levelMap4.hei || levelMap4.collisions[cx + 1 + cy * levelMap4.wid] & 1 != 0)) {
+                if (!(levelMap4.hasColl(cx + 1, cy))) {
                     var159 = x / 12.0;
                     if (var159 >= 0.0) {
                         var162 = Std.int(var159);
@@ -28418,7 +28418,7 @@ class Fx extends Process {
         var levelMap: LevelMap = this.level.map;
         var var35: Int = Std.int((p.x + p.dx * this.tmod) / 24.0);
         var var43: Int = Std.int((p.y + p.dy * this.tmod + p.data1) / 24.0);
-        if (var35 < 0 || var35 >= levelMap.wid || var43 < 0 || var43 >= levelMap.hei || levelMap.collisions[var35 + var43 * levelMap.wid] & 1 != 0 && p.dy > 0.0) {
+        if (levelMap.hasColl(var35, var43) && p.dy > 0.0) {
             p.dx *= Math.pow(0.8, this.tmod);
             p.dr *= Math.pow(0.7, this.tmod);
             var pData0: Float = p.data0;
@@ -40516,7 +40516,7 @@ class Fx extends Process {
                 if (cx >= 0 && cx < levelMap2.wid && cy - 1 >= 0 && cy - 1 < levelMap2.hei) {
                     if (cx >= 0 && cx < levelMap2.wid && var516 >= 0 && var516 < levelMap2.hei) {
                         if (levelMap2.collisions[cx + var516 * levelMap2.wid] & 8 != 0) {
-                            if (cx < 0 || cx >= levelMap2.wid || var516 + 1 < 0 || var516 + 1 >= levelMap2.hei || levelMap2.collisions[cx + (var516 + 1) * levelMap2.wid] & 1 != 0) {
+                            if (levelMap2.hasColl(cx, var516 + 1)) {
                                 var36 = cx >= 0 && cx < levelMap2.wid && var516 - 1 >= 0 && var516 - 1 < levelMap2.hei && levelMap2.collisions[cx + (var516 - 1) * levelMap2.wid] & 512 != 0;
                             } else {
                                 var36 = true;
@@ -40854,7 +40854,7 @@ class Fx extends Process {
             var cx: Int = Std.int(x / 24.0);
             var cy: Int = Std.int(y / 24.0);
             var levelMap4: LevelMap = this.level.map;
-            var16 = cx < 0 || cx >= levelMap4.wid || cy - 1 < 0 || cy - 1 >= levelMap4.hei || levelMap4.collisions[cx + (cy - 1) * levelMap4.wid] & 1 != 0;
+            var16 = levelMap4.hasColl(cx, cy - 1);
             if (!var16) {
                 var106 = y / 24.0;
                 if (var106 >= 0.0) {
@@ -40865,7 +40865,7 @@ class Fx extends Process {
                 }
                 y = var109 * 24;
                 levelMap2 = this.level.map;
-                if (!(cx - 1 < 0 || cx - 1 >= levelMap2.wid || cy < 0 || cy >= levelMap2.hei || levelMap2.collisions[cx - 1 + cy * levelMap2.wid] & 1 != 0)) {
+                if (!(levelMap2.hasColl(cx - 1, cy))) {
                     var135 = x / 12.0;
                     if (var135 > 0.0) {
                         var139 = Std.int(var135 + 0.5);
@@ -40881,7 +40881,7 @@ class Fx extends Process {
                     x = var142 * 12;
                 }
                 levelMap3 = this.level.map;
-                if (!(cx + 1 < 0 || cx + 1 >= levelMap3.wid || cy < 0 || cy >= levelMap3.hei || levelMap3.collisions[cx + 1 + cy * levelMap3.wid] & 1 != 0)) {
+                if (!(levelMap3.hasColl(cx + 1, cy))) {
                     var174 = x / 12.0;
                     if (var174 >= 0.0) {
                         var177 = Std.int(var174);
@@ -41141,10 +41141,10 @@ class Fx extends Process {
                 var cy: Int = level2.map.getCeilY(fpCx, fpCy, null, null);
                 var map6: LevelMap = level2.map;
                 var var498: Int = fpCx - 1;
-                var minOffX: Float = (var498 < 0 || var498 >= map6.wid || cy - 1 < 0 || cy - 1 >= map6.hei || map6.collisions[var498 + (cy - 1) * map6.wid] & 1 != 0 ? 0.0 : 0.4);
+                var minOffX: Float = (map6.hasColl(var498, cy - 1) ? 0.0 : 0.4);
                 var map3: LevelMap = level2.map;
                 var var516: Int = fpCx + 1;
-                var maxOffX: Float = (var516 < 0 || var516 >= map3.wid || cy - 1 < 0 || cy - 1 >= map3.hei || map3.collisions[var516 + (cy - 1) * map3.wid] & 1 != 0 ? 1.0 : 0.6);
+                var maxOffX: Float = (map3.hasColl(var516, cy - 1) ? 1.0 : 0.6);
                 var offsetX: Float = rnd(minOffX, maxOffX);
                 var map4: LevelMap = level2.map;
                 var var536: Int = cy - 1;
@@ -41152,7 +41152,7 @@ class Fx extends Process {
                 if (fpCx >= 0 && fpCx < map4.wid && cy - 1 >= 0 && cy - 1 < map4.hei) {
                     if (fpCx >= 0 && fpCx < map4.wid && var536 >= 0 && var536 < map4.hei) {
                         if (map4.collisions[fpCx + var536 * map4.wid] & 8 != 0) {
-                            if (fpCx < 0 || fpCx >= map4.wid || var536 + 1 < 0 || var536 + 1 >= map4.hei || map4.collisions[fpCx + (var536 + 1) * map4.wid] & 1 != 0) {
+                            if (map4.hasColl(fpCx, var536 + 1)) {
                                 var129 = fpCx >= 0 && fpCx < map4.wid && var536 - 1 >= 0 && var536 - 1 < map4.hei && map4.collisions[fpCx + (var536 - 1) * map4.wid] & 512 != 0;
                             } else {
                                 var129 = true;
@@ -41175,7 +41175,7 @@ class Fx extends Process {
                 if (fpCx >= 0 && fpCx < map5.wid && cy - 1 >= 0 && cy - 1 < map5.hei) {
                     if (fpCx >= 0 && fpCx < map5.wid && var598 >= 0 && var598 < map5.hei) {
                         if (map5.collisions[fpCx + var598 * map5.wid] & 8 != 0) {
-                            if (fpCx < 0 || fpCx >= map5.wid || var598 + 1 < 0 || var598 + 1 >= map5.hei || map5.collisions[fpCx + (var598 + 1) * map5.wid] & 1 != 0) {
+                            if (map5.hasColl(fpCx, var598 + 1)) {
                                 var131 = fpCx >= 0 && fpCx < map5.wid && var598 - 1 >= 0 && var598 - 1 < map5.hei && map5.collisions[fpCx + (var598 - 1) * map5.wid] & 512 != 0;
                             } else {
                                 var131 = true;
@@ -41310,7 +41310,7 @@ class Fx extends Process {
                 var var95: Bool;
                 if (fpCx >= 0 && fpCx < map6.wid && cy - 1 >= 0 && cy - 1 < map6.hei) {
                     if (map6.collisions[fpCx + var188 * map6.wid] & 8 != 0) {
-                        if (fpCx < 0 || fpCx >= map6.wid || var188 + 1 < 0 || var188 + 1 >= map6.hei || map6.collisions[fpCx + (var188 + 1) * map6.wid] & 1 != 0) {
+                        if (map6.hasColl(fpCx, var188 + 1)) {
                             var95 = fpCx >= 0 && fpCx < map6.wid && var188 - 1 >= 0 && var188 - 1 < map6.hei && map6.collisions[fpCx + (var188 - 1) * map6.wid] & 512 != 0;
                         } else {
                             var95 = true;
@@ -41326,10 +41326,10 @@ class Fx extends Process {
                 }
                 var map3: LevelMap = level2.map;
                 var var239: Int = fpCx - 1;
-                var minOffX: Float = (var239 < 0 || var239 >= map3.wid || cy - 1 < 0 || cy - 1 >= map3.hei || map3.collisions[var239 + (cy - 1) * map3.wid] & 1 != 0 ? 0.0 : 0.4);
+                var minOffX: Float = (map3.hasColl(var239, cy - 1) ? 0.0 : 0.4);
                 var map4: LevelMap = level2.map;
                 var var260: Int = fpCx + 1;
-                var maxOffX: Float = (var260 < 0 || var260 >= map4.wid || cy - 1 < 0 || cy - 1 >= map4.hei || map4.collisions[var260 + (cy - 1) * map4.wid] & 1 != 0 ? 1.0 : 0.6);
+                var maxOffX: Float = (map4.hasColl(var260, cy - 1) ? 1.0 : 0.6);
                 var offsetX: Float = rnd(minOffX, maxOffX);
                 var map5: LevelMap = level2.map;
                 var var280: Int = cy - 1;
@@ -41337,7 +41337,7 @@ class Fx extends Process {
                 if (fpCx >= 0 && fpCx < map5.wid && cy - 1 >= 0 && cy - 1 < map5.hei) {
                     if (fpCx >= 0 && fpCx < map5.wid && var280 >= 0 && var280 < map5.hei) {
                         if (map5.collisions[fpCx + var280 * map5.wid] & 8 != 0) {
-                            if (fpCx < 0 || fpCx >= map5.wid || var280 + 1 < 0 || var280 + 1 >= map5.hei || map5.collisions[fpCx + (var280 + 1) * map5.wid] & 1 != 0) {
+                            if (map5.hasColl(fpCx, var280 + 1)) {
                                 var103 = fpCx >= 0 && fpCx < map5.wid && var280 - 1 >= 0 && var280 - 1 < map5.hei && map5.collisions[fpCx + (var280 - 1) * map5.wid] & 512 != 0;
                             } else {
                                 var103 = true;
@@ -41470,7 +41470,7 @@ class Fx extends Process {
                 if (cx >= 0 && cx < levelMap2.wid && cy - 1 >= 0 && cy - 1 < levelMap2.hei) {
                     if (cx >= 0 && cx < levelMap2.wid && var230 >= 0 && var230 < levelMap2.hei) {
                         if (levelMap2.collisions[cx + var230 * levelMap2.wid] & 8 != 0) {
-                            if (cx < 0 || cx >= levelMap2.wid || var230 + 1 < 0 || var230 + 1 >= levelMap2.hei || levelMap2.collisions[cx + (var230 + 1) * levelMap2.wid] & 1 != 0) {
+                            if (levelMap2.hasColl(cx, var230 + 1)) {
                                 var284 = cx >= 0 && cx < levelMap2.wid && var230 - 1 >= 0 && var230 - 1 < levelMap2.hei && levelMap2.collisions[cx + (var230 - 1) * levelMap2.wid] & 512 != 0;
                             } else {
                                 var284 = true;
@@ -45251,7 +45251,7 @@ class Fx extends Process {
         var levelMap: LevelMap = this.level.map;
         var var10: Int = Std.int((dp.x + dp.dx * this.tmod) / 24.0);
         var var53: Int = Std.int((dp.y + dp.dy * this.tmod + (cast -1)) / 24.0);
-        if (!(var10 < 0 || var10 >= levelMap.wid || var53 < 0 || var53 >= levelMap.hei || levelMap.collisions[var10 + var53 * levelMap.wid] & 1 != 0)) {
+        if (!(levelMap.hasColl(var10, var53))) {
             if (dp.data0 > 0.0) {
                 var dpScaleY: Float;
                 dpScaleY = dp.scaleY;
@@ -46317,7 +46317,7 @@ class Fx extends Process {
                 var var86: LevelMap;
                 var var88: Int;
                 var var89: Int;
-                if (eCx < 0 || eCx >= var63.wid || var9 < 0 || var9 >= var63.hei || var63.collisions[eCx + var9 * var63.wid] & 1 != 0) {
+                if (var63.hasColl(eCx, var9)) {
                     var eYr: Float;
                     eYr = e.yr;
                     var var13: LevelMap = (e._level == null ? null : e._level.map);
@@ -46465,7 +46465,7 @@ class Fx extends Process {
                 var var327: LevelMap;
                 var var329: Int;
                 var var330: Int;
-                if (eCx2 < 0 || eCx2 >= var290.wid || var9 < 0 || var9 >= var290.hei || var290.collisions[eCx2 + var9 * var290.wid] & 1 != 0) {
+                if (var290.hasColl(eCx2, var9)) {
                     var eYr2: Float;
                     eYr2 = e.yr;
                     var var313: LevelMap = (e._level == null ? null : e._level.map);

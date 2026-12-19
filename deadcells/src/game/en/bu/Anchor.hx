@@ -258,7 +258,7 @@ class Anchor extends en.Bullet {
                     var var18: Bool;
                     if (cx3 >= 0 && cx3 < var11.wid && var53 >= 0 && var53 < var11.hei) {
                         if (var11.collisions[cx3 + var53 * var11.wid] & 8 != 0) {
-                            if (cx3 < 0 || cx3 >= var11.wid || var53 + 1 < 0 || var53 + 1 >= var11.hei || var11.collisions[cx3 + (var53 + 1) * var11.wid] & 1 != 0) {
+                            if (var11.hasColl(cx3, var53 + 1)) {
                                 var18 = cx3 >= 0 && cx3 < var11.wid && var53 - 1 >= 0 && var53 - 1 < var11.hei && var11.collisions[cx3 + (var53 - 1) * var11.wid] & 512 != 0;
                             } else {
                                 var18 = true;
@@ -292,7 +292,7 @@ class Anchor extends en.Bullet {
                     var var190: Bool;
                     if (var135 >= 0 && var135 < var131.wid && cy3 >= 0 && cy3 < var131.hei) {
                         if (var131.collisions[var135 + cy3 * var131.wid] & 8 != 0) {
-                            if (var135 < 0 || var135 >= var131.wid || cy3 + 1 < 0 || cy3 + 1 >= var131.hei || var131.collisions[var135 + (cy3 + 1) * var131.wid] & 1 != 0) {
+                            if (var131.hasColl(var135, cy3 + 1)) {
                                 var190 = var135 >= 0 && var135 < var131.wid && cy3 - 1 >= 0 && cy3 - 1 < var131.hei && var131.collisions[var135 + (cy3 - 1) * var131.wid] & 512 != 0;
                             } else {
                                 var190 = true;

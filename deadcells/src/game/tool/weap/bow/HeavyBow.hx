@@ -188,7 +188,7 @@ class HeavyBow extends tool.weap.BaseBow {
         var map2: LevelMap = this.owner._level.map;
         if (map2.hasColl(cx, cy)) {
             var map3: LevelMap = this.owner._level.map;
-            var91 = !(cx < 0 || cx >= map3.wid || cy - 1 < 0 || cy - 1 >= map3.hei || map3.collisions[cx + (cy - 1) * map3.wid] & 1 != 0);
+            var91 = !(map3.hasColl(cx, cy - 1));
         } else {
             var91 = false;
         }
@@ -197,7 +197,7 @@ class HeavyBow extends tool.weap.BaseBow {
             cy = Std.int(targetY / 24.0);
         }
         var map4: LevelMap = this.owner._level.map;
-        if (!(cx < 0 || cx >= map4.wid || cy - 1 < 0 || cy - 1 >= map4.hei || map4.collisions[cx + (cy - 1) * map4.wid] & 1 != 0)) {
+        if (!(map4.hasColl(cx, cy - 1))) {
             setPosFluid(attachedEntity[0], targetX, targetY);
         }
         attachedEntity[0].setAffectS(9, 0.016666666666666666);

@@ -856,7 +856,7 @@ class TreasureChest extends en.Interactive {
                                 }
                                 if (var163 >= 0 && var163 < var29.wid && var176 >= 0 && var176 < var29.hei) {
                                     if (var29.collisions[var163 + var176 * var29.wid] & 8 != 0) {
-                                        if (var163 < 0 || var163 >= var29.wid || var176 + 1 < 0 || var176 + 1 >= var29.hei || var29.collisions[var163 + (var176 + 1) * var29.wid] & 1 != 0) {
+                                        if (var29.hasColl(var163, var176 + 1)) {
                                             var44 = var163 >= 0 && var163 < var29.wid && var176 - 1 >= 0 && var176 - 1 < var29.hei && var29.collisions[var163 + (var176 - 1) * var29.wid] & 512 != 0;
                                         } else {
                                             var44 = true;
@@ -882,7 +882,7 @@ class TreasureChest extends en.Interactive {
                             }
                             if (var163 >= 0 && var163 < var29.wid && var176 >= 0 && var176 < var29.hei) {
                                 if (var29.collisions[var163 + var176 * var29.wid] & 8 != 0) {
-                                    if (var163 < 0 || var163 >= var29.wid || var176 + 1 < 0 || var176 + 1 >= var29.hei || var29.collisions[var163 + (var176 + 1) * var29.wid] & 1 != 0) {
+                                    if (var29.hasColl(var163, var176 + 1)) {
                                         var44 = var163 >= 0 && var163 < var29.wid && var176 - 1 >= 0 && var176 - 1 < var29.hei && var29.collisions[var163 + (var176 - 1) * var29.wid] & 512 != 0;
                                     } else {
                                         var44 = true;
@@ -929,7 +929,7 @@ class TreasureChest extends en.Interactive {
                                     }
                                     if (var185 >= 0 && var185 < var42.wid && var198 >= 0 && var198 < var42.hei) {
                                         if (var42.collisions[var185 + var198 * var42.wid] & 8 != 0) {
-                                            if (var185 < 0 || var185 >= var42.wid || var198 + 1 < 0 || var198 + 1 >= var42.hei || var42.collisions[var185 + (var198 + 1) * var42.wid] & 1 != 0) {
+                                            if (var42.hasColl(var185, var198 + 1)) {
                                                 var51 = var185 >= 0 && var185 < var42.wid && var198 - 1 >= 0 && var198 - 1 < var42.hei && var42.collisions[var185 + (var198 - 1) * var42.wid] & 512 != 0;
                                             } else {
                                                 var51 = true;
@@ -955,7 +955,7 @@ class TreasureChest extends en.Interactive {
                                 }
                                 if (var185 >= 0 && var185 < var42.wid && var198 >= 0 && var198 < var42.hei) {
                                     if (var42.collisions[var185 + var198 * var42.wid] & 8 != 0) {
-                                        if (var185 < 0 || var185 >= var42.wid || var198 + 1 < 0 || var198 + 1 >= var42.hei || var42.collisions[var185 + (var198 + 1) * var42.wid] & 1 != 0) {
+                                        if (var42.hasColl(var185, var198 + 1)) {
                                             var51 = var185 >= 0 && var185 < var42.wid && var198 - 1 >= 0 && var198 - 1 < var42.hei && var42.collisions[var185 + (var198 - 1) * var42.wid] & 512 != 0;
                                         } else {
                                             var51 = true;
@@ -1070,7 +1070,7 @@ class TreasureChest extends en.Interactive {
                                                     var478 = var56 + var434 * var476;
                                                     var480 = var475[var478];
                                                     if (var480 & 8 != 0) {
-                                                        if (var56 < 0 || var56 >= var469.wid || var434 + 1 < 0 || var434 + 1 >= var469.hei || var469.collisions[var56 + (var434 + 1) * var469.wid] & 1 != 0) {
+                                                        if (var469.hasColl(var56, var434 + 1)) {
                                                             var65 = var56 >= 0 && var56 < var469.wid && var434 - 1 >= 0 && var434 - 1 < var469.hei && var469.collisions[var56 + (var434 - 1) * var469.wid] & 512 != 0;
                                                         } else {
                                                             var65 = true;
@@ -1103,7 +1103,7 @@ class TreasureChest extends en.Interactive {
                                             var478 = var56 + var434 * var476;
                                             var480 = var475[var478];
                                             if (var480 & 8 != 0) {
-                                                if (var56 < 0 || var56 >= var469.wid || var434 + 1 < 0 || var434 + 1 >= var469.hei || var469.collisions[var56 + (var434 + 1) * var469.wid] & 1 != 0) {
+                                                if (var469.hasColl(var56, var434 + 1)) {
                                                     var65 = var56 >= 0 && var56 < var469.wid && var434 - 1 >= 0 && var434 - 1 < var469.hei && var469.collisions[var56 + (var434 - 1) * var469.wid] & 512 != 0;
                                                 } else {
                                                     var65 = true;
@@ -1187,7 +1187,7 @@ class TreasureChest extends en.Interactive {
                                                     var597 = var550 + var56 * var595;
                                                     var599 = var594[var597];
                                                     if (var599 & 8 != 0) {
-                                                        if (var550 < 0 || var550 >= var588.wid || var56 + 1 < 0 || var56 + 1 >= var588.hei || var588.collisions[var550 + (var56 + 1) * var588.wid] & 1 != 0) {
+                                                        if (var588.hasColl(var550, var56 + 1)) {
                                                             var643 = var550 >= 0 && var550 < var588.wid && var56 - 1 >= 0 && var56 - 1 < var588.hei && var588.collisions[var550 + (var56 - 1) * var588.wid] & 512 != 0;
                                                         } else {
                                                             var643 = true;
@@ -1220,7 +1220,7 @@ class TreasureChest extends en.Interactive {
                                             var597 = var550 + var56 * var595;
                                             var599 = var594[var597];
                                             if (var599 & 8 != 0) {
-                                                if (var550 < 0 || var550 >= var588.wid || var56 + 1 < 0 || var56 + 1 >= var588.hei || var588.collisions[var550 + (var56 + 1) * var588.wid] & 1 != 0) {
+                                                if (var588.hasColl(var550, var56 + 1)) {
                                                     var643 = var550 >= 0 && var550 < var588.wid && var56 - 1 >= 0 && var56 - 1 < var588.hei && var588.collisions[var550 + (var56 - 1) * var588.wid] & 512 != 0;
                                                 } else {
                                                     var643 = true;
@@ -1431,7 +1431,7 @@ class TreasureChest extends en.Interactive {
                                 }
                                 if (var833 >= 0 && var833 < var910.wid && var846 >= 0 && var846 < var910.hei) {
                                     if (var910.collisions[var833 + var846 * var910.wid] & 8 != 0) {
-                                        if (var833 < 0 || var833 >= var910.wid || var846 + 1 < 0 || var846 + 1 >= var910.hei || var910.collisions[var833 + (var846 + 1) * var910.wid] & 1 != 0) {
+                                        if (var910.hasColl(var833, var846 + 1)) {
                                             var965 = var833 >= 0 && var833 < var910.wid && var846 - 1 >= 0 && var846 - 1 < var910.hei && var910.collisions[var833 + (var846 - 1) * var910.wid] & 512 != 0;
                                         } else {
                                             var965 = true;
@@ -1457,7 +1457,7 @@ class TreasureChest extends en.Interactive {
                             }
                             if (var833 >= 0 && var833 < var910.wid && var846 >= 0 && var846 < var910.hei) {
                                 if (var910.collisions[var833 + var846 * var910.wid] & 8 != 0) {
-                                    if (var833 < 0 || var833 >= var910.wid || var846 + 1 < 0 || var846 + 1 >= var910.hei || var910.collisions[var833 + (var846 + 1) * var910.wid] & 1 != 0) {
+                                    if (var910.hasColl(var833, var846 + 1)) {
                                         var965 = var833 >= 0 && var833 < var910.wid && var846 - 1 >= 0 && var846 - 1 < var910.hei && var910.collisions[var833 + (var846 - 1) * var910.wid] & 512 != 0;
                                     } else {
                                         var965 = true;
@@ -1504,7 +1504,7 @@ class TreasureChest extends en.Interactive {
                                     }
                                     if (var855 >= 0 && var855 < var1024.wid && var868 >= 0 && var868 < var1024.hei) {
                                         if (var1024.collisions[var855 + var868 * var1024.wid] & 8 != 0) {
-                                            if (var855 < 0 || var855 >= var1024.wid || var868 + 1 < 0 || var868 + 1 >= var1024.hei || var1024.collisions[var855 + (var868 + 1) * var1024.wid] & 1 != 0) {
+                                            if (var1024.hasColl(var855, var868 + 1)) {
                                                 var1079 = var855 >= 0 && var855 < var1024.wid && var868 - 1 >= 0 && var868 - 1 < var1024.hei && var1024.collisions[var855 + (var868 - 1) * var1024.wid] & 512 != 0;
                                             } else {
                                                 var1079 = true;
@@ -1530,7 +1530,7 @@ class TreasureChest extends en.Interactive {
                                 }
                                 if (var855 >= 0 && var855 < var1024.wid && var868 >= 0 && var868 < var1024.hei) {
                                     if (var1024.collisions[var855 + var868 * var1024.wid] & 8 != 0) {
-                                        if (var855 < 0 || var855 >= var1024.wid || var868 + 1 < 0 || var868 + 1 >= var1024.hei || var1024.collisions[var855 + (var868 + 1) * var1024.wid] & 1 != 0) {
+                                        if (var1024.hasColl(var855, var868 + 1)) {
                                             var1079 = var855 >= 0 && var855 < var1024.wid && var868 - 1 >= 0 && var868 - 1 < var1024.hei && var1024.collisions[var855 + (var868 - 1) * var1024.wid] & 512 != 0;
                                         } else {
                                             var1079 = true;
@@ -1645,7 +1645,7 @@ class TreasureChest extends en.Interactive {
                                                     var1177 = var1124 + var1130 * var1175;
                                                     var1179 = var1174[var1177];
                                                     if (var1179 & 8 != 0) {
-                                                        if (var1124 < 0 || var1124 >= var1168.wid || var1130 + 1 < 0 || var1130 + 1 >= var1168.hei || var1168.collisions[var1124 + (var1130 + 1) * var1168.wid] & 1 != 0) {
+                                                        if (var1168.hasColl(var1124, var1130 + 1)) {
                                                             var1223 = var1124 >= 0 && var1124 < var1168.wid && var1130 - 1 >= 0 && var1130 - 1 < var1168.hei && var1168.collisions[var1124 + (var1130 - 1) * var1168.wid] & 512 != 0;
                                                         } else {
                                                             var1223 = true;
@@ -1678,7 +1678,7 @@ class TreasureChest extends en.Interactive {
                                             var1177 = var1124 + var1130 * var1175;
                                             var1179 = var1174[var1177];
                                             if (var1179 & 8 != 0) {
-                                                if (var1124 < 0 || var1124 >= var1168.wid || var1130 + 1 < 0 || var1130 + 1 >= var1168.hei || var1168.collisions[var1124 + (var1130 + 1) * var1168.wid] & 1 != 0) {
+                                                if (var1168.hasColl(var1124, var1130 + 1)) {
                                                     var1223 = var1124 >= 0 && var1124 < var1168.wid && var1130 - 1 >= 0 && var1130 - 1 < var1168.hei && var1168.collisions[var1124 + (var1130 - 1) * var1168.wid] & 512 != 0;
                                                 } else {
                                                     var1223 = true;
@@ -1762,7 +1762,7 @@ class TreasureChest extends en.Interactive {
                                                     var1299 = var1252 + var1124 * var1297;
                                                     var1301 = var1296[var1299];
                                                     if (var1301 & 8 != 0) {
-                                                        if (var1252 < 0 || var1252 >= var1290.wid || var1124 + 1 < 0 || var1124 + 1 >= var1290.hei || var1290.collisions[var1252 + (var1124 + 1) * var1290.wid] & 1 != 0) {
+                                                        if (var1290.hasColl(var1252, var1124 + 1)) {
                                                             var1345 = var1252 >= 0 && var1252 < var1290.wid && var1124 - 1 >= 0 && var1124 - 1 < var1290.hei && var1290.collisions[var1252 + (var1124 - 1) * var1290.wid] & 512 != 0;
                                                         } else {
                                                             var1345 = true;
@@ -1795,7 +1795,7 @@ class TreasureChest extends en.Interactive {
                                             var1299 = var1252 + var1124 * var1297;
                                             var1301 = var1296[var1299];
                                             if (var1301 & 8 != 0) {
-                                                if (var1252 < 0 || var1252 >= var1290.wid || var1124 + 1 < 0 || var1124 + 1 >= var1290.hei || var1290.collisions[var1252 + (var1124 + 1) * var1290.wid] & 1 != 0) {
+                                                if (var1290.hasColl(var1252, var1124 + 1)) {
                                                     var1345 = var1252 >= 0 && var1252 < var1290.wid && var1124 - 1 >= 0 && var1124 - 1 < var1290.hei && var1290.collisions[var1252 + (var1124 - 1) * var1290.wid] & 512 != 0;
                                                 } else {
                                                     var1345 = true;
@@ -2009,7 +2009,7 @@ class TreasureChest extends en.Interactive {
                                     }
                                     if (var1518 >= 0 && var1518 < var1595.wid && var1531 >= 0 && var1531 < var1595.hei) {
                                         if (var1595.collisions[var1518 + var1531 * var1595.wid] & 8 != 0) {
-                                            if (var1518 < 0 || var1518 >= var1595.wid || var1531 + 1 < 0 || var1531 + 1 >= var1595.hei || var1595.collisions[var1518 + (var1531 + 1) * var1595.wid] & 1 != 0) {
+                                            if (var1595.hasColl(var1518, var1531 + 1)) {
                                                 var1650 = var1518 >= 0 && var1518 < var1595.wid && var1531 - 1 >= 0 && var1531 - 1 < var1595.hei && var1595.collisions[var1518 + (var1531 - 1) * var1595.wid] & 512 != 0;
                                             } else {
                                                 var1650 = true;
@@ -2035,7 +2035,7 @@ class TreasureChest extends en.Interactive {
                                 }
                                 if (var1518 >= 0 && var1518 < var1595.wid && var1531 >= 0 && var1531 < var1595.hei) {
                                     if (var1595.collisions[var1518 + var1531 * var1595.wid] & 8 != 0) {
-                                        if (var1518 < 0 || var1518 >= var1595.wid || var1531 + 1 < 0 || var1531 + 1 >= var1595.hei || var1595.collisions[var1518 + (var1531 + 1) * var1595.wid] & 1 != 0) {
+                                        if (var1595.hasColl(var1518, var1531 + 1)) {
                                             var1650 = var1518 >= 0 && var1518 < var1595.wid && var1531 - 1 >= 0 && var1531 - 1 < var1595.hei && var1595.collisions[var1518 + (var1531 - 1) * var1595.wid] & 512 != 0;
                                         } else {
                                             var1650 = true;
@@ -2082,7 +2082,7 @@ class TreasureChest extends en.Interactive {
                                         }
                                         if (var1540 >= 0 && var1540 < var1709.wid && var1553 >= 0 && var1553 < var1709.hei) {
                                             if (var1709.collisions[var1540 + var1553 * var1709.wid] & 8 != 0) {
-                                                if (var1540 < 0 || var1540 >= var1709.wid || var1553 + 1 < 0 || var1553 + 1 >= var1709.hei || var1709.collisions[var1540 + (var1553 + 1) * var1709.wid] & 1 != 0) {
+                                                if (var1709.hasColl(var1540, var1553 + 1)) {
                                                     var1764 = var1540 >= 0 && var1540 < var1709.wid && var1553 - 1 >= 0 && var1553 - 1 < var1709.hei && var1709.collisions[var1540 + (var1553 - 1) * var1709.wid] & 512 != 0;
                                                 } else {
                                                     var1764 = true;
@@ -2108,7 +2108,7 @@ class TreasureChest extends en.Interactive {
                                     }
                                     if (var1540 >= 0 && var1540 < var1709.wid && var1553 >= 0 && var1553 < var1709.hei) {
                                         if (var1709.collisions[var1540 + var1553 * var1709.wid] & 8 != 0) {
-                                            if (var1540 < 0 || var1540 >= var1709.wid || var1553 + 1 < 0 || var1553 + 1 >= var1709.hei || var1709.collisions[var1540 + (var1553 + 1) * var1709.wid] & 1 != 0) {
+                                            if (var1709.hasColl(var1540, var1553 + 1)) {
                                                 var1764 = var1540 >= 0 && var1540 < var1709.wid && var1553 - 1 >= 0 && var1553 - 1 < var1709.hei && var1709.collisions[var1540 + (var1553 - 1) * var1709.wid] & 512 != 0;
                                             } else {
                                                 var1764 = true;
@@ -2223,7 +2223,7 @@ class TreasureChest extends en.Interactive {
                                                         var1862 = var1809 + var1815 * var1860;
                                                         var1864 = var1859[var1862];
                                                         if (var1864 & 8 != 0) {
-                                                            if (var1809 < 0 || var1809 >= var1853.wid || var1815 + 1 < 0 || var1815 + 1 >= var1853.hei || var1853.collisions[var1809 + (var1815 + 1) * var1853.wid] & 1 != 0) {
+                                                            if (var1853.hasColl(var1809, var1815 + 1)) {
                                                                 var1908 = var1809 >= 0 && var1809 < var1853.wid && var1815 - 1 >= 0 && var1815 - 1 < var1853.hei && var1853.collisions[var1809 + (var1815 - 1) * var1853.wid] & 512 != 0;
                                                             } else {
                                                                 var1908 = true;
@@ -2256,7 +2256,7 @@ class TreasureChest extends en.Interactive {
                                                 var1862 = var1809 + var1815 * var1860;
                                                 var1864 = var1859[var1862];
                                                 if (var1864 & 8 != 0) {
-                                                    if (var1809 < 0 || var1809 >= var1853.wid || var1815 + 1 < 0 || var1815 + 1 >= var1853.hei || var1853.collisions[var1809 + (var1815 + 1) * var1853.wid] & 1 != 0) {
+                                                    if (var1853.hasColl(var1809, var1815 + 1)) {
                                                         var1908 = var1809 >= 0 && var1809 < var1853.wid && var1815 - 1 >= 0 && var1815 - 1 < var1853.hei && var1853.collisions[var1809 + (var1815 - 1) * var1853.wid] & 512 != 0;
                                                     } else {
                                                         var1908 = true;
@@ -2340,7 +2340,7 @@ class TreasureChest extends en.Interactive {
                                                         var1984 = var1937 + var1809 * var1982;
                                                         var1986 = var1981[var1984];
                                                         if (var1986 & 8 != 0) {
-                                                            if (var1937 < 0 || var1937 >= var1975.wid || var1809 + 1 < 0 || var1809 + 1 >= var1975.hei || var1975.collisions[var1937 + (var1809 + 1) * var1975.wid] & 1 != 0) {
+                                                            if (var1975.hasColl(var1937, var1809 + 1)) {
                                                                 var2030 = var1937 >= 0 && var1937 < var1975.wid && var1809 - 1 >= 0 && var1809 - 1 < var1975.hei && var1975.collisions[var1937 + (var1809 - 1) * var1975.wid] & 512 != 0;
                                                             } else {
                                                                 var2030 = true;
@@ -2373,7 +2373,7 @@ class TreasureChest extends en.Interactive {
                                                 var1984 = var1937 + var1809 * var1982;
                                                 var1986 = var1981[var1984];
                                                 if (var1986 & 8 != 0) {
-                                                    if (var1937 < 0 || var1937 >= var1975.wid || var1809 + 1 < 0 || var1809 + 1 >= var1975.hei || var1975.collisions[var1937 + (var1809 + 1) * var1975.wid] & 1 != 0) {
+                                                    if (var1975.hasColl(var1937, var1809 + 1)) {
                                                         var2030 = var1937 >= 0 && var1937 < var1975.wid && var1809 - 1 >= 0 && var1809 - 1 < var1975.hei && var1975.collisions[var1937 + (var1809 - 1) * var1975.wid] & 512 != 0;
                                                     } else {
                                                         var2030 = true;

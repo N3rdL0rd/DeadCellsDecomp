@@ -248,7 +248,7 @@ class Ice extends en.gr.GrenadeSkill {
         var kind2: tool.InventItemKind;
         var var23: String = "";
         var var4: LevelMap = (this._level == null ? null : this._level.map);
-        if (x < 0 || x >= var4.wid || y + 1 < 0 || y + 1 >= var4.hei || var4.collisions[x + (y + 1) * var4.wid] & 1 != 0) {
+        if (var4.hasColl(x, y + 1)) {
             if (this._level == null) {
                 dataItem2 = null;
             } else {

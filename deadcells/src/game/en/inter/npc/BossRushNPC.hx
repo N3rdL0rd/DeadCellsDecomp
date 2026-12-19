@@ -701,7 +701,7 @@ class BossRushNPC extends en.inter.Npc {
                                 }
                                 if (var158 >= 0 && var158 < var28.wid && var166 >= 0 && var166 < var28.hei) {
                                     if (var28.collisions[var158 + var166 * var28.wid] & 8 != 0) {
-                                        if (var158 < 0 || var158 >= var28.wid || var166 + 1 < 0 || var166 + 1 >= var28.hei || var28.collisions[var158 + (var166 + 1) * var28.wid] & 1 != 0) {
+                                        if (var28.hasColl(var158, var166 + 1)) {
                                             var43 = var158 >= 0 && var158 < var28.wid && var166 - 1 >= 0 && var166 - 1 < var28.hei && var28.collisions[var158 + (var166 - 1) * var28.wid] & 512 != 0;
                                         } else {
                                             var43 = true;
@@ -727,7 +727,7 @@ class BossRushNPC extends en.inter.Npc {
                             }
                             if (var158 >= 0 && var158 < var28.wid && var166 >= 0 && var166 < var28.hei) {
                                 if (var28.collisions[var158 + var166 * var28.wid] & 8 != 0) {
-                                    if (var158 < 0 || var158 >= var28.wid || var166 + 1 < 0 || var166 + 1 >= var28.hei || var28.collisions[var158 + (var166 + 1) * var28.wid] & 1 != 0) {
+                                    if (var28.hasColl(var158, var166 + 1)) {
                                         var43 = var158 >= 0 && var158 < var28.wid && var166 - 1 >= 0 && var166 - 1 < var28.hei && var28.collisions[var158 + (var166 - 1) * var28.wid] & 512 != 0;
                                     } else {
                                         var43 = true;
@@ -774,7 +774,7 @@ class BossRushNPC extends en.inter.Npc {
                                     }
                                     if (var175 >= 0 && var175 < var41.wid && var188 >= 0 && var188 < var41.hei) {
                                         if (var41.collisions[var175 + var188 * var41.wid] & 8 != 0) {
-                                            if (var175 < 0 || var175 >= var41.wid || var188 + 1 < 0 || var188 + 1 >= var41.hei || var41.collisions[var175 + (var188 + 1) * var41.wid] & 1 != 0) {
+                                            if (var41.hasColl(var175, var188 + 1)) {
                                                 var50 = var175 >= 0 && var175 < var41.wid && var188 - 1 >= 0 && var188 - 1 < var41.hei && var41.collisions[var175 + (var188 - 1) * var41.wid] & 512 != 0;
                                             } else {
                                                 var50 = true;
@@ -800,7 +800,7 @@ class BossRushNPC extends en.inter.Npc {
                                 }
                                 if (var175 >= 0 && var175 < var41.wid && var188 >= 0 && var188 < var41.hei) {
                                     if (var41.collisions[var175 + var188 * var41.wid] & 8 != 0) {
-                                        if (var175 < 0 || var175 >= var41.wid || var188 + 1 < 0 || var188 + 1 >= var41.hei || var41.collisions[var175 + (var188 + 1) * var41.wid] & 1 != 0) {
+                                        if (var41.hasColl(var175, var188 + 1)) {
                                             var50 = var175 >= 0 && var175 < var41.wid && var188 - 1 >= 0 && var188 - 1 < var41.hei && var41.collisions[var175 + (var188 - 1) * var41.wid] & 512 != 0;
                                         } else {
                                             var50 = true;
@@ -907,7 +907,7 @@ class BossRushNPC extends en.inter.Npc {
                                                 }
                                                 if (var55 >= 0 && var55 < var459.wid && var424 >= 0 && var424 < var459.hei) {
                                                     if (var459.collisions[var55 + var424 * var459.wid] & 8 != 0) {
-                                                        if (var55 < 0 || var55 >= var459.wid || var424 + 1 < 0 || var424 + 1 >= var459.hei || var459.collisions[var55 + (var424 + 1) * var459.wid] & 1 != 0) {
+                                                        if (var459.hasColl(var55, var424 + 1)) {
                                                             var64 = var55 >= 0 && var55 < var459.wid && var424 - 1 >= 0 && var424 - 1 < var459.hei && var459.collisions[var55 + (var424 - 1) * var459.wid] & 512 != 0;
                                                         } else {
                                                             var64 = true;
@@ -936,7 +936,7 @@ class BossRushNPC extends en.inter.Npc {
                                         }
                                         if (var55 >= 0 && var55 < var459.wid && var424 >= 0 && var424 < var459.hei) {
                                             if (var459.collisions[var55 + var424 * var459.wid] & 8 != 0) {
-                                                if (var55 < 0 || var55 >= var459.wid || var424 + 1 < 0 || var424 + 1 >= var459.hei || var459.collisions[var55 + (var424 + 1) * var459.wid] & 1 != 0) {
+                                                if (var459.hasColl(var55, var424 + 1)) {
                                                     var64 = var55 >= 0 && var55 < var459.wid && var424 - 1 >= 0 && var424 - 1 < var459.hei && var459.collisions[var55 + (var424 - 1) * var459.wid] & 512 != 0;
                                                 } else {
                                                     var64 = true;
@@ -1010,7 +1010,7 @@ class BossRushNPC extends en.inter.Npc {
                                                 }
                                                 if (var540 >= 0 && var540 < var578.wid && var55 >= 0 && var55 < var578.hei) {
                                                     if (var578.collisions[var540 + var55 * var578.wid] & 8 != 0) {
-                                                        if (var540 < 0 || var540 >= var578.wid || var55 + 1 < 0 || var55 + 1 >= var578.hei || var578.collisions[var540 + (var55 + 1) * var578.wid] & 1 != 0) {
+                                                        if (var578.hasColl(var540, var55 + 1)) {
                                                             var633 = var540 >= 0 && var540 < var578.wid && var55 - 1 >= 0 && var55 - 1 < var578.hei && var578.collisions[var540 + (var55 - 1) * var578.wid] & 512 != 0;
                                                         } else {
                                                             var633 = true;
@@ -1039,7 +1039,7 @@ class BossRushNPC extends en.inter.Npc {
                                         }
                                         if (var540 >= 0 && var540 < var578.wid && var55 >= 0 && var55 < var578.hei) {
                                             if (var578.collisions[var540 + var55 * var578.wid] & 8 != 0) {
-                                                if (var540 < 0 || var540 >= var578.wid || var55 + 1 < 0 || var55 + 1 >= var578.hei || var578.collisions[var540 + (var55 + 1) * var578.wid] & 1 != 0) {
+                                                if (var578.hasColl(var540, var55 + 1)) {
                                                     var633 = var540 >= 0 && var540 < var578.wid && var55 - 1 >= 0 && var55 - 1 < var578.hei && var578.collisions[var540 + (var55 - 1) * var578.wid] & 512 != 0;
                                                 } else {
                                                     var633 = true;

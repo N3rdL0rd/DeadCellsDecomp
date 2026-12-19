@@ -199,7 +199,7 @@ class FireBall extends tool.Cooldown.Weapon {
                         }
                         if (var9 >= 0 && var9 < var19.wid && var10 >= 0 && var10 < var19.hei) {
                             if (var19.collisions[var9 + var10 * var19.wid] & 8 != 0) {
-                                if (var9 < 0 || var9 >= var19.wid || var10 + 1 < 0 || var10 + 1 >= var19.hei || var19.collisions[var9 + (var10 + 1) * var19.wid] & 1 != 0) {
+                                if (var19.hasColl(var9, var10 + 1)) {
                                     var24 = var9 >= 0 && var9 < var19.wid && var10 - 1 >= 0 && var10 - 1 < var19.hei && var19.collisions[var9 + (var10 - 1) * var19.wid] & 512 != 0;
                                 } else {
                                     var24 = true;
@@ -225,7 +225,7 @@ class FireBall extends tool.Cooldown.Weapon {
                     }
                     if (var9 >= 0 && var9 < var19.wid && var10 >= 0 && var10 < var19.hei) {
                         if (var19.collisions[var9 + var10 * var19.wid] & 8 != 0) {
-                            if (var9 < 0 || var9 >= var19.wid || var10 + 1 < 0 || var10 + 1 >= var19.hei || var19.collisions[var9 + (var10 + 1) * var19.wid] & 1 != 0) {
+                            if (var19.hasColl(var9, var10 + 1)) {
                                 var24 = var9 >= 0 && var9 < var19.wid && var10 - 1 >= 0 && var10 - 1 < var19.hei && var19.collisions[var9 + (var10 - 1) * var19.wid] & 512 != 0;
                             } else {
                                 var24 = true;
@@ -283,7 +283,7 @@ class FireBall extends tool.Cooldown.Weapon {
                             }
                             if (cx >= 0 && cx < var203.wid && cy >= 0 && cy < var203.hei) {
                                 if (var203.collisions[cx + cy * var203.wid] & 8 != 0) {
-                                    if (cx < 0 || cx >= var203.wid || cy + 1 < 0 || cy + 1 >= var203.hei || var203.collisions[cx + (cy + 1) * var203.wid] & 1 != 0) {
+                                    if (var203.hasColl(cx, cy + 1)) {
                                         var30 = cx >= 0 && cx < var203.wid && cy - 1 >= 0 && cy - 1 < var203.hei && var203.collisions[cx + (cy - 1) * var203.wid] & 512 != 0;
                                     } else {
                                         var30 = true;
@@ -309,7 +309,7 @@ class FireBall extends tool.Cooldown.Weapon {
                         }
                         if (cx >= 0 && cx < var203.wid && cy >= 0 && cy < var203.hei) {
                             if (var203.collisions[cx + cy * var203.wid] & 8 != 0) {
-                                if (cx < 0 || cx >= var203.wid || cy + 1 < 0 || cy + 1 >= var203.hei || var203.collisions[cx + (cy + 1) * var203.wid] & 1 != 0) {
+                                if (var203.hasColl(cx, cy + 1)) {
                                     var30 = cx >= 0 && cx < var203.wid && cy - 1 >= 0 && cy - 1 < var203.hei && var203.collisions[cx + (cy - 1) * var203.wid] & 512 != 0;
                                 } else {
                                     var30 = true;
@@ -407,7 +407,7 @@ class FireBall extends tool.Cooldown.Weapon {
                                     }
                                     if (var36 >= 0 && var36 < var341.wid && var303 >= 0 && var303 < var341.hei) {
                                         if (var341.collisions[var36 + var303 * var341.wid] & 8 != 0) {
-                                            if (var36 < 0 || var36 >= var341.wid || var303 + 1 < 0 || var303 + 1 >= var341.hei || var341.collisions[var36 + (var303 + 1) * var341.wid] & 1 != 0) {
+                                            if (var341.hasColl(var36, var303 + 1)) {
                                                 var47 = var36 >= 0 && var36 < var341.wid && var303 - 1 >= 0 && var303 - 1 < var341.hei && var341.collisions[var36 + (var303 - 1) * var341.wid] & 512 != 0;
                                             } else {
                                                 var47 = true;
@@ -433,7 +433,7 @@ class FireBall extends tool.Cooldown.Weapon {
                                 }
                                 if (var36 >= 0 && var36 < var341.wid && var303 >= 0 && var303 < var341.hei) {
                                     if (var341.collisions[var36 + var303 * var341.wid] & 8 != 0) {
-                                        if (var36 < 0 || var36 >= var341.wid || var303 + 1 < 0 || var303 + 1 >= var341.hei || var341.collisions[var36 + (var303 + 1) * var341.wid] & 1 != 0) {
+                                        if (var341.hasColl(var36, var303 + 1)) {
                                             var47 = var36 >= 0 && var36 < var341.wid && var303 - 1 >= 0 && var303 - 1 < var341.hei && var341.collisions[var36 + (var303 - 1) * var341.wid] & 512 != 0;
                                         } else {
                                             var47 = true;
@@ -505,7 +505,7 @@ class FireBall extends tool.Cooldown.Weapon {
                                     }
                                     if (var426 >= 0 && var426 < var469.wid && var36 >= 0 && var36 < var469.hei) {
                                         if (var469.collisions[var426 + var36 * var469.wid] & 8 != 0) {
-                                            if (var426 < 0 || var426 >= var469.wid || var36 + 1 < 0 || var36 + 1 >= var469.hei || var469.collisions[var426 + (var36 + 1) * var469.wid] & 1 != 0) {
+                                            if (var469.hasColl(var426, var36 + 1)) {
                                                 var524 = var426 >= 0 && var426 < var469.wid && var36 - 1 >= 0 && var36 - 1 < var469.hei && var469.collisions[var426 + (var36 - 1) * var469.wid] & 512 != 0;
                                             } else {
                                                 var524 = true;
@@ -531,7 +531,7 @@ class FireBall extends tool.Cooldown.Weapon {
                                 }
                                 if (var426 >= 0 && var426 < var469.wid && var36 >= 0 && var36 < var469.hei) {
                                     if (var469.collisions[var426 + var36 * var469.wid] & 8 != 0) {
-                                        if (var426 < 0 || var426 >= var469.wid || var36 + 1 < 0 || var36 + 1 >= var469.hei || var469.collisions[var426 + (var36 + 1) * var469.wid] & 1 != 0) {
+                                        if (var469.hasColl(var426, var36 + 1)) {
                                             var524 = var426 >= 0 && var426 < var469.wid && var36 - 1 >= 0 && var36 - 1 < var469.hei && var469.collisions[var426 + (var36 - 1) * var469.wid] & 512 != 0;
                                         } else {
                                             var524 = true;

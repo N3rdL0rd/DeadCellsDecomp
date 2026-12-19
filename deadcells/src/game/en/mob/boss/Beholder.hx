@@ -3741,14 +3741,14 @@ private class Anchor {
                     var63 = Std.int(this.spr.x / 24.0) - 1;
                     var var68: Int;
                     var68 = Std.int(this.spr.y / 24.0) + 2;
-                    if (var63 < 0 || var63 >= map2.wid || var68 < 0 || var68 >= map2.hei || map2.collisions[var63 + var68 * map2.wid] & 225 == 1) {
+                    if (map2.hasCollEq(var63, var68, 225, 1)) {
                         var map3: LevelMap;
                         map3 = this.b._level.map;
                         var var86: Int;
                         var86 = Std.int(this.spr.x / 24.0);
                         var var92: Int;
                         var92 = Std.int(this.spr.y / 24.0) + 2;
-                        var21 = var86 < 0 || var86 >= map3.wid || var92 < 0 || var92 >= map3.hei || map3.collisions[var86 + var92 * map3.wid] & 225 == 1;
+                        var21 = map3.hasCollEq(var86, var92, 225, 1);
                     } else {
                         var21 = true;
                     }
@@ -3765,14 +3765,14 @@ private class Anchor {
                     var119 = Std.int(this.spr.x / 24.0) - 1;
                     var var126: Int;
                     var126 = Std.int(this.spr.y / 24.0) - 2;
-                    if (var119 < 0 || var119 >= map4.wid || var126 < 0 || var126 >= map4.hei || map4.collisions[var119 + var126 * map4.wid] & 225 == 1) {
+                    if (map4.hasCollEq(var119, var126, 225, 1)) {
                         var map5: LevelMap;
                         map5 = this.b._level.map;
                         var var151: Int;
                         var151 = Std.int(this.spr.x / 24.0);
                         var var158: Int;
                         var158 = Std.int(this.spr.y / 24.0) - 2;
-                        var24 = var151 < 0 || var151 >= map5.wid || var158 < 0 || var158 >= map5.hei || map5.collisions[var151 + var158 * map5.wid] & 225 == 1;
+                        var24 = map5.hasCollEq(var151, var158, 225, 1);
                     } else {
                         var24 = true;
                     }
@@ -3791,14 +3791,14 @@ private class Anchor {
                     var197 = Std.int(this.spr.x / 24.0);
                     var var204: Int;
                     var204 = Std.int(this.spr.y / 24.0) + 2;
-                    if (var197 < 0 || var197 >= map6.wid || var204 < 0 || var204 >= map6.hei || map6.collisions[var197 + var204 * map6.wid] & 225 == 1) {
+                    if (map6.hasCollEq(var197, var204, 225, 1)) {
                         var map7: LevelMap;
                         map7 = this.b._level.map;
                         var var231: Int;
                         var231 = Std.int(this.spr.x / 24.0) - 1;
                         var var238: Int;
                         var238 = Std.int(this.spr.y / 24.0) + 2;
-                        var255 = var231 < 0 || var231 >= map7.wid || var238 < 0 || var238 >= map7.hei || map7.collisions[var231 + var238 * map7.wid] & 225 == 1;
+                        var255 = map7.hasCollEq(var231, var238, 225, 1);
                     } else {
                         var255 = true;
                     }
@@ -3815,14 +3815,14 @@ private class Anchor {
                     var266 = Std.int(this.spr.x / 24.0);
                     var var273: Int;
                     var273 = Std.int(this.spr.y / 24.0) - 2;
-                    if (var266 < 0 || var266 >= map8.wid || var273 < 0 || var273 >= map8.hei || map8.collisions[var266 + var273 * map8.wid] & 225 == 1) {
+                    if (map8.hasCollEq(var266, var273, 225, 1)) {
                         var map9: LevelMap;
                         map9 = this.b._level.map;
                         var var300: Int;
                         var300 = Std.int(this.spr.x / 24.0) - 1;
                         var var307: Int;
                         var307 = Std.int(this.spr.y / 24.0) - 2;
-                        var324 = var300 < 0 || var300 >= map9.wid || var307 < 0 || var307 >= map9.hei || map9.collisions[var300 + var307 * map9.wid] & 225 == 1;
+                        var324 = map9.hasCollEq(var300, var307, 225, 1);
                     } else {
                         var324 = true;
                     }

@@ -361,7 +361,7 @@ class Heart extends en.Loot {
                                             }
                                             if (var188 >= 0 && var188 < var45.wid && var199 >= 0 && var199 < var45.hei) {
                                                 if (var45.collisions[var188 + var199 * var45.wid] & 8 != 0) {
-                                                    if (var188 < 0 || var188 >= var45.wid || var199 + 1 < 0 || var199 + 1 >= var45.hei || var45.collisions[var188 + (var199 + 1) * var45.wid] & 1 != 0) {
+                                                    if (var45.hasColl(var188, var199 + 1)) {
                                                         var51 = var188 >= 0 && var188 < var45.wid && var199 - 1 >= 0 && var199 - 1 < var45.hei && var45.collisions[var188 + (var199 - 1) * var45.wid] & 512 != 0;
                                                     } else {
                                                         var51 = true;
@@ -390,7 +390,7 @@ class Heart extends en.Loot {
                                     }
                                     if (var188 >= 0 && var188 < var45.wid && var199 >= 0 && var199 < var45.hei) {
                                         if (var45.collisions[var188 + var199 * var45.wid] & 8 != 0) {
-                                            if (var188 < 0 || var188 >= var45.wid || var199 + 1 < 0 || var199 + 1 >= var45.hei || var45.collisions[var188 + (var199 + 1) * var45.wid] & 1 != 0) {
+                                            if (var45.hasColl(var188, var199 + 1)) {
                                                 var51 = var188 >= 0 && var188 < var45.wid && var199 - 1 >= 0 && var199 - 1 < var45.hei && var45.collisions[var188 + (var199 - 1) * var45.wid] & 512 != 0;
                                             } else {
                                                 var51 = true;
@@ -499,7 +499,7 @@ class Heart extends en.Loot {
                                                     }
                                                     if (var56 >= 0 && var56 < var472.wid && var437 >= 0 && var437 < var472.hei) {
                                                         if (var472.collisions[var56 + var437 * var472.wid] & 8 != 0) {
-                                                            if (var56 < 0 || var56 >= var472.wid || var437 + 1 < 0 || var437 + 1 >= var472.hei || var472.collisions[var56 + (var437 + 1) * var472.wid] & 1 != 0) {
+                                                            if (var472.hasColl(var56, var437 + 1)) {
                                                                 var65 = var56 >= 0 && var56 < var472.wid && var437 - 1 >= 0 && var437 - 1 < var472.hei && var472.collisions[var56 + (var437 - 1) * var472.wid] & 512 != 0;
                                                             } else {
                                                                 var65 = true;
@@ -528,7 +528,7 @@ class Heart extends en.Loot {
                                             }
                                             if (var56 >= 0 && var56 < var472.wid && var437 >= 0 && var437 < var472.hei) {
                                                 if (var472.collisions[var56 + var437 * var472.wid] & 8 != 0) {
-                                                    if (var56 < 0 || var56 >= var472.wid || var437 + 1 < 0 || var437 + 1 >= var472.hei || var472.collisions[var56 + (var437 + 1) * var472.wid] & 1 != 0) {
+                                                    if (var472.hasColl(var56, var437 + 1)) {
                                                         var65 = var56 >= 0 && var56 < var472.wid && var437 - 1 >= 0 && var437 - 1 < var472.hei && var472.collisions[var56 + (var437 - 1) * var472.wid] & 512 != 0;
                                                     } else {
                                                         var65 = true;
@@ -602,7 +602,7 @@ class Heart extends en.Loot {
                                                     }
                                                     if (var553 >= 0 && var553 < var591.wid && var56 >= 0 && var56 < var591.hei) {
                                                         if (var591.collisions[var553 + var56 * var591.wid] & 8 != 0) {
-                                                            if (var553 < 0 || var553 >= var591.wid || var56 + 1 < 0 || var56 + 1 >= var591.hei || var591.collisions[var553 + (var56 + 1) * var591.wid] & 1 != 0) {
+                                                            if (var591.hasColl(var553, var56 + 1)) {
                                                                 var646 = var553 >= 0 && var553 < var591.wid && var56 - 1 >= 0 && var56 - 1 < var591.hei && var591.collisions[var553 + (var56 - 1) * var591.wid] & 512 != 0;
                                                             } else {
                                                                 var646 = true;
@@ -631,7 +631,7 @@ class Heart extends en.Loot {
                                             }
                                             if (var553 >= 0 && var553 < var591.wid && var56 >= 0 && var56 < var591.hei) {
                                                 if (var591.collisions[var553 + var56 * var591.wid] & 8 != 0) {
-                                                    if (var553 < 0 || var553 >= var591.wid || var56 + 1 < 0 || var56 + 1 >= var591.hei || var591.collisions[var553 + (var56 + 1) * var591.wid] & 1 != 0) {
+                                                    if (var591.hasColl(var553, var56 + 1)) {
                                                         var646 = var553 >= 0 && var553 < var591.wid && var56 - 1 >= 0 && var56 - 1 < var591.hei && var591.collisions[var553 + (var56 - 1) * var591.wid] & 512 != 0;
                                                     } else {
                                                         var646 = true;

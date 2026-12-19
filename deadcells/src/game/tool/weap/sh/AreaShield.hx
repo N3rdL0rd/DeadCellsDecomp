@@ -202,7 +202,7 @@ class AreaShield extends tool.weap.BaseShield {
                                         }
                                         if (var176 >= 0 && var176 < var41.wid && var189 >= 0 && var189 < var41.hei) {
                                             if (var41.collisions[var176 + var189 * var41.wid] & 8 != 0) {
-                                                if (var176 < 0 || var176 >= var41.wid || var189 + 1 < 0 || var189 + 1 >= var41.hei || var41.collisions[var176 + (var189 + 1) * var41.wid] & 1 != 0) {
+                                                if (var41.hasColl(var176, var189 + 1)) {
                                                     var56 = var176 >= 0 && var176 < var41.wid && var189 - 1 >= 0 && var189 - 1 < var41.hei && var41.collisions[var176 + (var189 - 1) * var41.wid] & 512 != 0;
                                                 } else {
                                                     var56 = true;
@@ -231,7 +231,7 @@ class AreaShield extends tool.weap.BaseShield {
                                 }
                                 if (var176 >= 0 && var176 < var41.wid && var189 >= 0 && var189 < var41.hei) {
                                     if (var41.collisions[var176 + var189 * var41.wid] & 8 != 0) {
-                                        if (var176 < 0 || var176 >= var41.wid || var189 + 1 < 0 || var189 + 1 >= var41.hei || var41.collisions[var176 + (var189 + 1) * var41.wid] & 1 != 0) {
+                                        if (var41.hasColl(var176, var189 + 1)) {
                                             var56 = var176 >= 0 && var176 < var41.wid && var189 - 1 >= 0 && var189 - 1 < var41.hei && var41.collisions[var176 + (var189 - 1) * var41.wid] & 512 != 0;
                                         } else {
                                             var56 = true;
@@ -293,7 +293,7 @@ class AreaShield extends tool.weap.BaseShield {
                                             }
                                             if (var198 >= 0 && var198 < var54.wid && var211 >= 0 && var211 < var54.hei) {
                                                 if (var54.collisions[var198 + var211 * var54.wid] & 8 != 0) {
-                                                    if (var198 < 0 || var198 >= var54.wid || var211 + 1 < 0 || var211 + 1 >= var54.hei || var54.collisions[var198 + (var211 + 1) * var54.wid] & 1 != 0) {
+                                                    if (var54.hasColl(var198, var211 + 1)) {
                                                         var63 = var198 >= 0 && var198 < var54.wid && var211 - 1 >= 0 && var211 - 1 < var54.hei && var54.collisions[var198 + (var211 - 1) * var54.wid] & 512 != 0;
                                                     } else {
                                                         var63 = true;
@@ -322,7 +322,7 @@ class AreaShield extends tool.weap.BaseShield {
                                     }
                                     if (var198 >= 0 && var198 < var54.wid && var211 >= 0 && var211 < var54.hei) {
                                         if (var54.collisions[var198 + var211 * var54.wid] & 8 != 0) {
-                                            if (var198 < 0 || var198 >= var54.wid || var211 + 1 < 0 || var211 + 1 >= var54.hei || var54.collisions[var198 + (var211 + 1) * var54.wid] & 1 != 0) {
+                                            if (var54.hasColl(var198, var211 + 1)) {
                                                 var63 = var198 >= 0 && var198 < var54.wid && var211 - 1 >= 0 && var211 - 1 < var54.hei && var54.collisions[var198 + (var211 - 1) * var54.wid] & 512 != 0;
                                             } else {
                                                 var63 = true;
@@ -433,7 +433,7 @@ class AreaShield extends tool.weap.BaseShield {
                                                     }
                                                     if (var68 >= 0 && var68 < var482.wid && var447 >= 0 && var447 < var482.hei) {
                                                         if (var482.collisions[var68 + var447 * var482.wid] & 8 != 0) {
-                                                            if (var68 < 0 || var68 >= var482.wid || var447 + 1 < 0 || var447 + 1 >= var482.hei || var482.collisions[var68 + (var447 + 1) * var482.wid] & 1 != 0) {
+                                                            if (var482.hasColl(var68, var447 + 1)) {
                                                                 var77 = var68 >= 0 && var68 < var482.wid && var447 - 1 >= 0 && var447 - 1 < var482.hei && var482.collisions[var68 + (var447 - 1) * var482.wid] & 512 != 0;
                                                             } else {
                                                                 var77 = true;
@@ -462,7 +462,7 @@ class AreaShield extends tool.weap.BaseShield {
                                             }
                                             if (var68 >= 0 && var68 < var482.wid && var447 >= 0 && var447 < var482.hei) {
                                                 if (var482.collisions[var68 + var447 * var482.wid] & 8 != 0) {
-                                                    if (var68 < 0 || var68 >= var482.wid || var447 + 1 < 0 || var447 + 1 >= var482.hei || var482.collisions[var68 + (var447 + 1) * var482.wid] & 1 != 0) {
+                                                    if (var482.hasColl(var68, var447 + 1)) {
                                                         var77 = var68 >= 0 && var68 < var482.wid && var447 - 1 >= 0 && var447 - 1 < var482.hei && var482.collisions[var68 + (var447 - 1) * var482.wid] & 512 != 0;
                                                     } else {
                                                         var77 = true;
@@ -538,7 +538,7 @@ class AreaShield extends tool.weap.BaseShield {
                                                     }
                                                     if (var563 >= 0 && var563 < var601.wid && var68 >= 0 && var68 < var601.hei) {
                                                         if (var601.collisions[var563 + var68 * var601.wid] & 8 != 0) {
-                                                            if (var563 < 0 || var563 >= var601.wid || var68 + 1 < 0 || var68 + 1 >= var601.hei || var601.collisions[var563 + (var68 + 1) * var601.wid] & 1 != 0) {
+                                                            if (var601.hasColl(var563, var68 + 1)) {
                                                                 var656 = var563 >= 0 && var563 < var601.wid && var68 - 1 >= 0 && var68 - 1 < var601.hei && var601.collisions[var563 + (var68 - 1) * var601.wid] & 512 != 0;
                                                             } else {
                                                                 var656 = true;
@@ -567,7 +567,7 @@ class AreaShield extends tool.weap.BaseShield {
                                             }
                                             if (var563 >= 0 && var563 < var601.wid && var68 >= 0 && var68 < var601.hei) {
                                                 if (var601.collisions[var563 + var68 * var601.wid] & 8 != 0) {
-                                                    if (var563 < 0 || var563 >= var601.wid || var68 + 1 < 0 || var68 + 1 >= var601.hei || var601.collisions[var563 + (var68 + 1) * var601.wid] & 1 != 0) {
+                                                    if (var601.hasColl(var563, var68 + 1)) {
                                                         var656 = var563 >= 0 && var563 < var601.wid && var68 - 1 >= 0 && var68 - 1 < var601.hei && var601.collisions[var563 + (var68 - 1) * var601.wid] & 512 != 0;
                                                     } else {
                                                         var656 = true;

@@ -1027,7 +1027,7 @@ class Shipwreck extends DynamicBiomeDisp {
                     ty = cy + hei * dy;
                     var lmap12: LevelMap;
                     lmap12 = this.lmap;
-                    if (!(cx < 0 || cx >= lmap12.wid || ty < 0 || ty >= lmap12.hei || lmap12.collisions[cx + ty * lmap12.wid] & 225 == 1)) {
+                    if (!(lmap12.hasCollEq(cx, ty, 225, 1))) {
                         var lmap13: LevelMap;
                         lmap13 = this.lmap;
                         valid = cx - dx < 0 || cx - dx >= lmap13.wid || ty < 0 || ty >= lmap13.hei || lmap13.collisions[cx - dx + ty * lmap13.wid] & 225 == 1;
@@ -2347,7 +2347,7 @@ class Shipwreck extends DynamicBiomeDisp {
                     var28 = lmap4.collisions[var28];
                     var28 = var28 & 8;
                     if (var28 != 0) {
-                        if (cx < 0 || cx >= lmap4.wid || cy + 1 < 0 || cy + 1 >= lmap4.hei || lmap4.collisions[cx + (cy + 1) * lmap4.wid] & 1 != 0) {
+                        if (lmap4.hasColl(cx, cy + 1)) {
                             var var127: Int;
                             var127 = cy - 1;
                             if (cx >= 0 && cx < lmap4.wid && var127 >= 0 && var127 < lmap4.hei) {

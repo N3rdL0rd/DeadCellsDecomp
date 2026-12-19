@@ -133,9 +133,9 @@ class CeilTurret extends en.active.Turret {
             if (!dh.all[var233].out) {
                 var var241: LevelMap = (this._level == null ? null : this._level.map);
                 var var283: Bool;
-                if (!(cx - 1 < 0 || cx - 1 >= var241.wid || cy < 0 || cy >= var241.hei || var241.collisions[cx - 1 + cy * var241.wid] & 1 != 0)) {
+                if (!(var241.hasColl(cx - 1, cy))) {
                     var var263: LevelMap = (this._level == null ? null : this._level.map);
-                    var283 = cx + 1 < 0 || cx + 1 >= var263.wid || cy < 0 || cy >= var263.hei || var263.collisions[cx + 1 + cy * var263.wid] & 1 != 0;
+                    var283 = var263.hasColl(cx + 1, cy);
                 } else {
                     var283 = true;
                 }

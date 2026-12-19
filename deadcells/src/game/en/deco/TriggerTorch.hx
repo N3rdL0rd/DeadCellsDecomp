@@ -251,7 +251,7 @@ class TriggerTorch extends en.Deco {
                                 }
                                 if (var134 >= 0 && var134 < var26.wid && var147 >= 0 && var147 < var26.hei) {
                                     if (var26.collisions[var134 + var147 * var26.wid] & 8 != 0) {
-                                        if (var134 < 0 || var134 >= var26.wid || var147 + 1 < 0 || var147 + 1 >= var26.hei || var26.collisions[var134 + (var147 + 1) * var26.wid] & 1 != 0) {
+                                        if (var26.hasColl(var134, var147 + 1)) {
                                             var41 = var134 >= 0 && var134 < var26.wid && var147 - 1 >= 0 && var147 - 1 < var26.hei && var26.collisions[var134 + (var147 - 1) * var26.wid] & 512 != 0;
                                         } else {
                                             var41 = true;
@@ -277,7 +277,7 @@ class TriggerTorch extends en.Deco {
                             }
                             if (var134 >= 0 && var134 < var26.wid && var147 >= 0 && var147 < var26.hei) {
                                 if (var26.collisions[var134 + var147 * var26.wid] & 8 != 0) {
-                                    if (var134 < 0 || var134 >= var26.wid || var147 + 1 < 0 || var147 + 1 >= var26.hei || var26.collisions[var134 + (var147 + 1) * var26.wid] & 1 != 0) {
+                                    if (var26.hasColl(var134, var147 + 1)) {
                                         var41 = var134 >= 0 && var134 < var26.wid && var147 - 1 >= 0 && var147 - 1 < var26.hei && var26.collisions[var134 + (var147 - 1) * var26.wid] & 512 != 0;
                                     } else {
                                         var41 = true;
@@ -324,7 +324,7 @@ class TriggerTorch extends en.Deco {
                                     }
                                     if (var156 >= 0 && var156 < var39.wid && var169 >= 0 && var169 < var39.hei) {
                                         if (var39.collisions[var156 + var169 * var39.wid] & 8 != 0) {
-                                            if (var156 < 0 || var156 >= var39.wid || var169 + 1 < 0 || var169 + 1 >= var39.hei || var39.collisions[var156 + (var169 + 1) * var39.wid] & 1 != 0) {
+                                            if (var39.hasColl(var156, var169 + 1)) {
                                                 var48 = var156 >= 0 && var156 < var39.wid && var169 - 1 >= 0 && var169 - 1 < var39.hei && var39.collisions[var156 + (var169 - 1) * var39.wid] & 512 != 0;
                                             } else {
                                                 var48 = true;
@@ -350,7 +350,7 @@ class TriggerTorch extends en.Deco {
                                 }
                                 if (var156 >= 0 && var156 < var39.wid && var169 >= 0 && var169 < var39.hei) {
                                     if (var39.collisions[var156 + var169 * var39.wid] & 8 != 0) {
-                                        if (var156 < 0 || var156 >= var39.wid || var169 + 1 < 0 || var169 + 1 >= var39.hei || var39.collisions[var156 + (var169 + 1) * var39.wid] & 1 != 0) {
+                                        if (var39.hasColl(var156, var169 + 1)) {
                                             var48 = var156 >= 0 && var156 < var39.wid && var169 - 1 >= 0 && var169 - 1 < var39.hei && var39.collisions[var156 + (var169 - 1) * var39.wid] & 512 != 0;
                                         } else {
                                             var48 = true;
@@ -457,7 +457,7 @@ class TriggerTorch extends en.Deco {
                                                 }
                                                 if (var53 >= 0 && var53 < var440.wid && var405 >= 0 && var405 < var440.hei) {
                                                     if (var440.collisions[var53 + var405 * var440.wid] & 8 != 0) {
-                                                        if (var53 < 0 || var53 >= var440.wid || var405 + 1 < 0 || var405 + 1 >= var440.hei || var440.collisions[var53 + (var405 + 1) * var440.wid] & 1 != 0) {
+                                                        if (var440.hasColl(var53, var405 + 1)) {
                                                             var62 = var53 >= 0 && var53 < var440.wid && var405 - 1 >= 0 && var405 - 1 < var440.hei && var440.collisions[var53 + (var405 - 1) * var440.wid] & 512 != 0;
                                                         } else {
                                                             var62 = true;
@@ -486,7 +486,7 @@ class TriggerTorch extends en.Deco {
                                         }
                                         if (var53 >= 0 && var53 < var440.wid && var405 >= 0 && var405 < var440.hei) {
                                             if (var440.collisions[var53 + var405 * var440.wid] & 8 != 0) {
-                                                if (var53 < 0 || var53 >= var440.wid || var405 + 1 < 0 || var405 + 1 >= var440.hei || var440.collisions[var53 + (var405 + 1) * var440.wid] & 1 != 0) {
+                                                if (var440.hasColl(var53, var405 + 1)) {
                                                     var62 = var53 >= 0 && var53 < var440.wid && var405 - 1 >= 0 && var405 - 1 < var440.hei && var440.collisions[var53 + (var405 - 1) * var440.wid] & 512 != 0;
                                                 } else {
                                                     var62 = true;
@@ -560,7 +560,7 @@ class TriggerTorch extends en.Deco {
                                                 }
                                                 if (var521 >= 0 && var521 < var559.wid && var53 >= 0 && var53 < var559.hei) {
                                                     if (var559.collisions[var521 + var53 * var559.wid] & 8 != 0) {
-                                                        if (var521 < 0 || var521 >= var559.wid || var53 + 1 < 0 || var53 + 1 >= var559.hei || var559.collisions[var521 + (var53 + 1) * var559.wid] & 1 != 0) {
+                                                        if (var559.hasColl(var521, var53 + 1)) {
                                                             var614 = var521 >= 0 && var521 < var559.wid && var53 - 1 >= 0 && var53 - 1 < var559.hei && var559.collisions[var521 + (var53 - 1) * var559.wid] & 512 != 0;
                                                         } else {
                                                             var614 = true;
@@ -589,7 +589,7 @@ class TriggerTorch extends en.Deco {
                                         }
                                         if (var521 >= 0 && var521 < var559.wid && var53 >= 0 && var53 < var559.hei) {
                                             if (var559.collisions[var521 + var53 * var559.wid] & 8 != 0) {
-                                                if (var521 < 0 || var521 >= var559.wid || var53 + 1 < 0 || var53 + 1 >= var559.hei || var559.collisions[var521 + (var53 + 1) * var559.wid] & 1 != 0) {
+                                                if (var559.hasColl(var521, var53 + 1)) {
                                                     var614 = var521 >= 0 && var521 < var559.wid && var53 - 1 >= 0 && var53 - 1 < var559.hei && var559.collisions[var521 + (var53 - 1) * var559.wid] & 512 != 0;
                                                 } else {
                                                     var614 = true;

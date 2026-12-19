@@ -575,7 +575,7 @@ class PressurePlate extends en.Interactive {
                                                 var250 = var184 + var191 * var248;
                                                 var252 = var247[var250];
                                                 if (var252 & 8 != 0) {
-                                                    if (var184 < 0 || var184 >= var241.wid || var191 + 1 < 0 || var191 + 1 >= var241.hei || var241.collisions[var184 + (var191 + 1) * var241.wid] & 1 != 0) {
+                                                    if (var241.hasColl(var184, var191 + 1)) {
                                                         var51 = var184 >= 0 && var184 < var241.wid && var191 - 1 >= 0 && var191 - 1 < var241.hei && var241.collisions[var184 + (var191 - 1) * var241.wid] & 512 != 0;
                                                     } else {
                                                         var51 = true;
@@ -608,7 +608,7 @@ class PressurePlate extends en.Interactive {
                                         var250 = var184 + var191 * var248;
                                         var252 = var247[var250];
                                         if (var252 & 8 != 0) {
-                                            if (var184 < 0 || var184 >= var241.wid || var191 + 1 < 0 || var191 + 1 >= var241.hei || var241.collisions[var184 + (var191 + 1) * var241.wid] & 1 != 0) {
+                                            if (var241.hasColl(var184, var191 + 1)) {
                                                 var51 = var184 >= 0 && var184 < var241.wid && var191 - 1 >= 0 && var191 - 1 < var241.hei && var241.collisions[var184 + (var191 - 1) * var241.wid] & 512 != 0;
                                             } else {
                                                 var51 = true;
@@ -678,7 +678,7 @@ class PressurePlate extends en.Interactive {
                                                     var357 = var197 + var203 * var355;
                                                     var359 = var354[var357];
                                                     if (var359 & 8 != 0) {
-                                                        if (var197 < 0 || var197 >= var30.wid || var203 + 1 < 0 || var203 + 1 >= var30.hei || var30.collisions[var197 + (var203 + 1) * var30.wid] & 1 != 0) {
+                                                        if (var30.hasColl(var197, var203 + 1)) {
                                                             var55 = var197 >= 0 && var197 < var30.wid && var203 - 1 >= 0 && var203 - 1 < var30.hei && var30.collisions[var197 + (var203 - 1) * var30.wid] & 512 != 0;
                                                         } else {
                                                             var55 = true;
@@ -711,7 +711,7 @@ class PressurePlate extends en.Interactive {
                                             var357 = var197 + var203 * var355;
                                             var359 = var354[var357];
                                             if (var359 & 8 != 0) {
-                                                if (var197 < 0 || var197 >= var30.wid || var203 + 1 < 0 || var203 + 1 >= var30.hei || var30.collisions[var197 + (var203 + 1) * var30.wid] & 1 != 0) {
+                                                if (var30.hasColl(var197, var203 + 1)) {
                                                     var55 = var197 >= 0 && var197 < var30.wid && var203 - 1 >= 0 && var203 - 1 < var30.hei && var30.collisions[var197 + (var203 - 1) * var30.wid] & 512 != 0;
                                                 } else {
                                                     var55 = true;
@@ -830,7 +830,7 @@ class PressurePlate extends en.Interactive {
                                                             var488 = var60 + var444 * var486;
                                                             var490 = var485[var488];
                                                             if (var490 & 8 != 0) {
-                                                                if (var60 < 0 || var60 >= var479.wid || var444 + 1 < 0 || var444 + 1 >= var479.hei || var479.collisions[var60 + (var444 + 1) * var479.wid] & 1 != 0) {
+                                                                if (var479.hasColl(var60, var444 + 1)) {
                                                                     var69 = var60 >= 0 && var60 < var479.wid && var444 - 1 >= 0 && var444 - 1 < var479.hei && var479.collisions[var60 + (var444 - 1) * var479.wid] & 512 != 0;
                                                                 } else {
                                                                     var69 = true;
@@ -863,7 +863,7 @@ class PressurePlate extends en.Interactive {
                                                     var488 = var60 + var444 * var486;
                                                     var490 = var485[var488];
                                                     if (var490 & 8 != 0) {
-                                                        if (var60 < 0 || var60 >= var479.wid || var444 + 1 < 0 || var444 + 1 >= var479.hei || var479.collisions[var60 + (var444 + 1) * var479.wid] & 1 != 0) {
+                                                        if (var479.hasColl(var60, var444 + 1)) {
                                                             var69 = var60 >= 0 && var60 < var479.wid && var444 - 1 >= 0 && var444 - 1 < var479.hei && var479.collisions[var60 + (var444 - 1) * var479.wid] & 512 != 0;
                                                         } else {
                                                             var69 = true;
@@ -947,7 +947,7 @@ class PressurePlate extends en.Interactive {
                                                             var607 = var560 + var60 * var605;
                                                             var609 = var604[var607];
                                                             if (var609 & 8 != 0) {
-                                                                if (var560 < 0 || var560 >= var598.wid || var60 + 1 < 0 || var60 + 1 >= var598.hei || var598.collisions[var560 + (var60 + 1) * var598.wid] & 1 != 0) {
+                                                                if (var598.hasColl(var560, var60 + 1)) {
                                                                     var653 = var560 >= 0 && var560 < var598.wid && var60 - 1 >= 0 && var60 - 1 < var598.hei && var598.collisions[var560 + (var60 - 1) * var598.wid] & 512 != 0;
                                                                 } else {
                                                                     var653 = true;
@@ -980,7 +980,7 @@ class PressurePlate extends en.Interactive {
                                                     var607 = var560 + var60 * var605;
                                                     var609 = var604[var607];
                                                     if (var609 & 8 != 0) {
-                                                        if (var560 < 0 || var560 >= var598.wid || var60 + 1 < 0 || var60 + 1 >= var598.hei || var598.collisions[var560 + (var60 + 1) * var598.wid] & 1 != 0) {
+                                                        if (var598.hasColl(var560, var60 + 1)) {
                                                             var653 = var560 >= 0 && var560 < var598.wid && var60 - 1 >= 0 && var60 - 1 < var598.hei && var598.collisions[var560 + (var60 - 1) * var598.wid] & 512 != 0;
                                                         } else {
                                                             var653 = true;
@@ -1334,7 +1334,7 @@ class PressurePlate extends en.Interactive {
                                                 var945 = var866 + var874 * var943;
                                                 var947 = var942[var945];
                                                 if (var947 & 8 != 0) {
-                                                    if (var866 < 0 || var866 >= var936.wid || var874 + 1 < 0 || var874 + 1 >= var936.hei || var936.collisions[var866 + (var874 + 1) * var936.wid] & 1 != 0) {
+                                                    if (var936.hasColl(var866, var874 + 1)) {
                                                         var991 = var866 >= 0 && var866 < var936.wid && var874 - 1 >= 0 && var874 - 1 < var936.hei && var936.collisions[var866 + (var874 - 1) * var936.wid] & 512 != 0;
                                                     } else {
                                                         var991 = true;
@@ -1367,7 +1367,7 @@ class PressurePlate extends en.Interactive {
                                         var945 = var866 + var874 * var943;
                                         var947 = var942[var945];
                                         if (var947 & 8 != 0) {
-                                            if (var866 < 0 || var866 >= var936.wid || var874 + 1 < 0 || var874 + 1 >= var936.hei || var936.collisions[var866 + (var874 + 1) * var936.wid] & 1 != 0) {
+                                            if (var936.hasColl(var866, var874 + 1)) {
                                                 var991 = var866 >= 0 && var866 < var936.wid && var874 - 1 >= 0 && var874 - 1 < var936.hei && var936.collisions[var866 + (var874 - 1) * var936.wid] & 512 != 0;
                                             } else {
                                                 var991 = true;
@@ -1437,7 +1437,7 @@ class PressurePlate extends en.Interactive {
                                                     var1059 = var883 + var894 * var1057;
                                                     var1061 = var1056[var1059];
                                                     if (var1061 & 8 != 0) {
-                                                        if (var883 < 0 || var883 >= var1050.wid || var894 + 1 < 0 || var894 + 1 >= var1050.hei || var1050.collisions[var883 + (var894 + 1) * var1050.wid] & 1 != 0) {
+                                                        if (var1050.hasColl(var883, var894 + 1)) {
                                                             var1105 = var883 >= 0 && var883 < var1050.wid && var894 - 1 >= 0 && var894 - 1 < var1050.hei && var1050.collisions[var883 + (var894 - 1) * var1050.wid] & 512 != 0;
                                                         } else {
                                                             var1105 = true;
@@ -1470,7 +1470,7 @@ class PressurePlate extends en.Interactive {
                                             var1059 = var883 + var894 * var1057;
                                             var1061 = var1056[var1059];
                                             if (var1061 & 8 != 0) {
-                                                if (var883 < 0 || var883 >= var1050.wid || var894 + 1 < 0 || var894 + 1 >= var1050.hei || var1050.collisions[var883 + (var894 + 1) * var1050.wid] & 1 != 0) {
+                                                if (var1050.hasColl(var883, var894 + 1)) {
                                                     var1105 = var883 >= 0 && var883 < var1050.wid && var894 - 1 >= 0 && var894 - 1 < var1050.hei && var1050.collisions[var883 + (var894 - 1) * var1050.wid] & 512 != 0;
                                                 } else {
                                                     var1105 = true;
@@ -1589,7 +1589,7 @@ class PressurePlate extends en.Interactive {
                                                             var1203 = var1150 + var1156 * var1201;
                                                             var1205 = var1200[var1203];
                                                             if (var1205 & 8 != 0) {
-                                                                if (var1150 < 0 || var1150 >= var1194.wid || var1156 + 1 < 0 || var1156 + 1 >= var1194.hei || var1194.collisions[var1150 + (var1156 + 1) * var1194.wid] & 1 != 0) {
+                                                                if (var1194.hasColl(var1150, var1156 + 1)) {
                                                                     var1249 = var1150 >= 0 && var1150 < var1194.wid && var1156 - 1 >= 0 && var1156 - 1 < var1194.hei && var1194.collisions[var1150 + (var1156 - 1) * var1194.wid] & 512 != 0;
                                                                 } else {
                                                                     var1249 = true;
@@ -1622,7 +1622,7 @@ class PressurePlate extends en.Interactive {
                                                     var1203 = var1150 + var1156 * var1201;
                                                     var1205 = var1200[var1203];
                                                     if (var1205 & 8 != 0) {
-                                                        if (var1150 < 0 || var1150 >= var1194.wid || var1156 + 1 < 0 || var1156 + 1 >= var1194.hei || var1194.collisions[var1150 + (var1156 + 1) * var1194.wid] & 1 != 0) {
+                                                        if (var1194.hasColl(var1150, var1156 + 1)) {
                                                             var1249 = var1150 >= 0 && var1150 < var1194.wid && var1156 - 1 >= 0 && var1156 - 1 < var1194.hei && var1194.collisions[var1150 + (var1156 - 1) * var1194.wid] & 512 != 0;
                                                         } else {
                                                             var1249 = true;
@@ -1706,7 +1706,7 @@ class PressurePlate extends en.Interactive {
                                                             var1326 = var1279 + var1150 * var1324;
                                                             var1328 = var1323[var1326];
                                                             if (var1328 & 8 != 0) {
-                                                                if (var1279 < 0 || var1279 >= var1317.wid || var1150 + 1 < 0 || var1150 + 1 >= var1317.hei || var1317.collisions[var1279 + (var1150 + 1) * var1317.wid] & 1 != 0) {
+                                                                if (var1317.hasColl(var1279, var1150 + 1)) {
                                                                     var1372 = var1279 >= 0 && var1279 < var1317.wid && var1150 - 1 >= 0 && var1150 - 1 < var1317.hei && var1317.collisions[var1279 + (var1150 - 1) * var1317.wid] & 512 != 0;
                                                                 } else {
                                                                     var1372 = true;
@@ -1739,7 +1739,7 @@ class PressurePlate extends en.Interactive {
                                                     var1326 = var1279 + var1150 * var1324;
                                                     var1328 = var1323[var1326];
                                                     if (var1328 & 8 != 0) {
-                                                        if (var1279 < 0 || var1279 >= var1317.wid || var1150 + 1 < 0 || var1150 + 1 >= var1317.hei || var1317.collisions[var1279 + (var1150 + 1) * var1317.wid] & 1 != 0) {
+                                                        if (var1317.hasColl(var1279, var1150 + 1)) {
                                                             var1372 = var1279 >= 0 && var1279 < var1317.wid && var1150 - 1 >= 0 && var1150 - 1 < var1317.hei && var1317.collisions[var1279 + (var1150 - 1) * var1317.wid] & 512 != 0;
                                                         } else {
                                                             var1372 = true;
@@ -2092,7 +2092,7 @@ class PressurePlate extends en.Interactive {
                                                 var1681 = var1597 + var1610 * var1679;
                                                 var1683 = var1678[var1681];
                                                 if (var1683 & 8 != 0) {
-                                                    if (var1597 < 0 || var1597 >= var1672.wid || var1610 + 1 < 0 || var1610 + 1 >= var1672.hei || var1672.collisions[var1597 + (var1610 + 1) * var1672.wid] & 1 != 0) {
+                                                    if (var1672.hasColl(var1597, var1610 + 1)) {
                                                         var1727 = var1597 >= 0 && var1597 < var1672.wid && var1610 - 1 >= 0 && var1610 - 1 < var1672.hei && var1672.collisions[var1597 + (var1610 - 1) * var1672.wid] & 512 != 0;
                                                     } else {
                                                         var1727 = true;
@@ -2125,7 +2125,7 @@ class PressurePlate extends en.Interactive {
                                         var1681 = var1597 + var1610 * var1679;
                                         var1683 = var1678[var1681];
                                         if (var1683 & 8 != 0) {
-                                            if (var1597 < 0 || var1597 >= var1672.wid || var1610 + 1 < 0 || var1610 + 1 >= var1672.hei || var1672.collisions[var1597 + (var1610 + 1) * var1672.wid] & 1 != 0) {
+                                            if (var1672.hasColl(var1597, var1610 + 1)) {
                                                 var1727 = var1597 >= 0 && var1597 < var1672.wid && var1610 - 1 >= 0 && var1610 - 1 < var1672.hei && var1672.collisions[var1597 + (var1610 - 1) * var1672.wid] & 512 != 0;
                                             } else {
                                                 var1727 = true;
@@ -2195,7 +2195,7 @@ class PressurePlate extends en.Interactive {
                                                     var1795 = var1619 + var1630 * var1793;
                                                     var1797 = var1792[var1795];
                                                     if (var1797 & 8 != 0) {
-                                                        if (var1619 < 0 || var1619 >= var1786.wid || var1630 + 1 < 0 || var1630 + 1 >= var1786.hei || var1786.collisions[var1619 + (var1630 + 1) * var1786.wid] & 1 != 0) {
+                                                        if (var1786.hasColl(var1619, var1630 + 1)) {
                                                             var1841 = var1619 >= 0 && var1619 < var1786.wid && var1630 - 1 >= 0 && var1630 - 1 < var1786.hei && var1786.collisions[var1619 + (var1630 - 1) * var1786.wid] & 512 != 0;
                                                         } else {
                                                             var1841 = true;
@@ -2228,7 +2228,7 @@ class PressurePlate extends en.Interactive {
                                             var1795 = var1619 + var1630 * var1793;
                                             var1797 = var1792[var1795];
                                             if (var1797 & 8 != 0) {
-                                                if (var1619 < 0 || var1619 >= var1786.wid || var1630 + 1 < 0 || var1630 + 1 >= var1786.hei || var1786.collisions[var1619 + (var1630 + 1) * var1786.wid] & 1 != 0) {
+                                                if (var1786.hasColl(var1619, var1630 + 1)) {
                                                     var1841 = var1619 >= 0 && var1619 < var1786.wid && var1630 - 1 >= 0 && var1630 - 1 < var1786.hei && var1786.collisions[var1619 + (var1630 - 1) * var1786.wid] & 512 != 0;
                                                 } else {
                                                     var1841 = true;
@@ -2347,7 +2347,7 @@ class PressurePlate extends en.Interactive {
                                                             var1939 = var1886 + var1892 * var1937;
                                                             var1941 = var1936[var1939];
                                                             if (var1941 & 8 != 0) {
-                                                                if (var1886 < 0 || var1886 >= var1930.wid || var1892 + 1 < 0 || var1892 + 1 >= var1930.hei || var1930.collisions[var1886 + (var1892 + 1) * var1930.wid] & 1 != 0) {
+                                                                if (var1930.hasColl(var1886, var1892 + 1)) {
                                                                     var1985 = var1886 >= 0 && var1886 < var1930.wid && var1892 - 1 >= 0 && var1892 - 1 < var1930.hei && var1930.collisions[var1886 + (var1892 - 1) * var1930.wid] & 512 != 0;
                                                                 } else {
                                                                     var1985 = true;
@@ -2380,7 +2380,7 @@ class PressurePlate extends en.Interactive {
                                                     var1939 = var1886 + var1892 * var1937;
                                                     var1941 = var1936[var1939];
                                                     if (var1941 & 8 != 0) {
-                                                        if (var1886 < 0 || var1886 >= var1930.wid || var1892 + 1 < 0 || var1892 + 1 >= var1930.hei || var1930.collisions[var1886 + (var1892 + 1) * var1930.wid] & 1 != 0) {
+                                                        if (var1930.hasColl(var1886, var1892 + 1)) {
                                                             var1985 = var1886 >= 0 && var1886 < var1930.wid && var1892 - 1 >= 0 && var1892 - 1 < var1930.hei && var1930.collisions[var1886 + (var1892 - 1) * var1930.wid] & 512 != 0;
                                                         } else {
                                                             var1985 = true;
@@ -2464,7 +2464,7 @@ class PressurePlate extends en.Interactive {
                                                             var2062 = var2015 + var1886 * var2060;
                                                             var2064 = var2059[var2062];
                                                             if (var2064 & 8 != 0) {
-                                                                if (var2015 < 0 || var2015 >= var2053.wid || var1886 + 1 < 0 || var1886 + 1 >= var2053.hei || var2053.collisions[var2015 + (var1886 + 1) * var2053.wid] & 1 != 0) {
+                                                                if (var2053.hasColl(var2015, var1886 + 1)) {
                                                                     var2108 = var2015 >= 0 && var2015 < var2053.wid && var1886 - 1 >= 0 && var1886 - 1 < var2053.hei && var2053.collisions[var2015 + (var1886 - 1) * var2053.wid] & 512 != 0;
                                                                 } else {
                                                                     var2108 = true;
@@ -2497,7 +2497,7 @@ class PressurePlate extends en.Interactive {
                                                     var2062 = var2015 + var1886 * var2060;
                                                     var2064 = var2059[var2062];
                                                     if (var2064 & 8 != 0) {
-                                                        if (var2015 < 0 || var2015 >= var2053.wid || var1886 + 1 < 0 || var1886 + 1 >= var2053.hei || var2053.collisions[var2015 + (var1886 + 1) * var2053.wid] & 1 != 0) {
+                                                        if (var2053.hasColl(var2015, var1886 + 1)) {
                                                             var2108 = var2015 >= 0 && var2015 < var2053.wid && var1886 - 1 >= 0 && var1886 - 1 < var2053.hei && var2053.collisions[var2015 + (var1886 - 1) * var2053.wid] & 512 != 0;
                                                         } else {
                                                             var2108 = true;

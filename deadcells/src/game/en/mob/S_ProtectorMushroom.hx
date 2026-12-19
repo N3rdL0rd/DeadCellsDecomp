@@ -1235,7 +1235,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                                             var275 = var193 + var209 * var273;
                                             var277 = var272[var275];
                                             if (var277 & 8 != 0) {
-                                                if (var193 < 0 || var193 >= var30.wid || var209 + 1 < 0 || var209 + 1 >= var30.hei || var30.collisions[var193 + (var209 + 1) * var30.wid] & 1 != 0) {
+                                                if (var30.hasColl(var193, var209 + 1)) {
                                                     var45 = var193 >= 0 && var193 < var30.wid && var209 - 1 >= 0 && var209 - 1 < var30.hei && var30.collisions[var193 + (var209 - 1) * var30.wid] & 512 != 0;
                                                 } else {
                                                     var45 = true;
@@ -1264,7 +1264,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                                     var275 = var193 + var209 * var273;
                                     var277 = var272[var275];
                                     if (var277 & 8 != 0) {
-                                        if (var193 < 0 || var193 >= var30.wid || var209 + 1 < 0 || var209 + 1 >= var30.hei || var30.collisions[var193 + (var209 + 1) * var30.wid] & 1 != 0) {
+                                        if (var30.hasColl(var193, var209 + 1)) {
                                             var45 = var193 >= 0 && var193 < var30.wid && var209 - 1 >= 0 && var209 - 1 < var30.hei && var30.collisions[var193 + (var209 - 1) * var30.wid] & 512 != 0;
                                         } else {
                                             var45 = true;
@@ -1322,7 +1322,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                                                 var380 = var218 + var231 * var378;
                                                 var382 = var377[var380];
                                                 if (var382 & 8 != 0) {
-                                                    if (var218 < 0 || var218 >= var43.wid || var231 + 1 < 0 || var231 + 1 >= var43.hei || var43.collisions[var218 + (var231 + 1) * var43.wid] & 1 != 0) {
+                                                    if (var43.hasColl(var218, var231 + 1)) {
                                                         var52 = var218 >= 0 && var218 < var43.wid && var231 - 1 >= 0 && var231 - 1 < var43.hei && var43.collisions[var218 + (var231 - 1) * var43.wid] & 512 != 0;
                                                     } else {
                                                         var52 = true;
@@ -1351,7 +1351,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                                         var380 = var218 + var231 * var378;
                                         var382 = var377[var380];
                                         if (var382 & 8 != 0) {
-                                            if (var218 < 0 || var218 >= var43.wid || var231 + 1 < 0 || var231 + 1 >= var43.hei || var43.collisions[var218 + (var231 + 1) * var43.wid] & 1 != 0) {
+                                            if (var43.hasColl(var218, var231 + 1)) {
                                                 var52 = var218 >= 0 && var218 < var43.wid && var231 - 1 >= 0 && var231 - 1 < var43.hei && var43.collisions[var218 + (var231 - 1) * var43.wid] & 512 != 0;
                                             } else {
                                                 var52 = true;
@@ -1444,7 +1444,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                                                         var511 = var57 + var467 * var509;
                                                         var513 = var508[var511];
                                                         if (var513 & 8 != 0) {
-                                                            if (var57 < 0 || var57 >= var502.wid || var467 + 1 < 0 || var467 + 1 >= var502.hei || var502.collisions[var57 + (var467 + 1) * var502.wid] & 1 != 0) {
+                                                            if (var502.hasColl(var57, var467 + 1)) {
                                                                 var66 = var57 >= 0 && var57 < var502.wid && var467 - 1 >= 0 && var467 - 1 < var502.hei && var502.collisions[var57 + (var467 - 1) * var502.wid] & 512 != 0;
                                                             } else {
                                                                 var66 = true;
@@ -1473,7 +1473,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                                                 var511 = var57 + var467 * var509;
                                                 var513 = var508[var511];
                                                 if (var513 & 8 != 0) {
-                                                    if (var57 < 0 || var57 >= var502.wid || var467 + 1 < 0 || var467 + 1 >= var502.hei || var502.collisions[var57 + (var467 + 1) * var502.wid] & 1 != 0) {
+                                                    if (var502.hasColl(var57, var467 + 1)) {
                                                         var66 = var57 >= 0 && var57 < var502.wid && var467 - 1 >= 0 && var467 - 1 < var502.hei && var502.collisions[var57 + (var467 - 1) * var502.wid] & 512 != 0;
                                                     } else {
                                                         var66 = true;
@@ -1544,7 +1544,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                                                         var630 = var583 + var57 * var628;
                                                         var632 = var627[var630];
                                                         if (var632 & 8 != 0) {
-                                                            if (var583 < 0 || var583 >= var621.wid || var57 + 1 < 0 || var57 + 1 >= var621.hei || var621.collisions[var583 + (var57 + 1) * var621.wid] & 1 != 0) {
+                                                            if (var621.hasColl(var583, var57 + 1)) {
                                                                 var676 = var583 >= 0 && var583 < var621.wid && var57 - 1 >= 0 && var57 - 1 < var621.hei && var621.collisions[var583 + (var57 - 1) * var621.wid] & 512 != 0;
                                                             } else {
                                                                 var676 = true;
@@ -1573,7 +1573,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                                                 var630 = var583 + var57 * var628;
                                                 var632 = var627[var630];
                                                 if (var632 & 8 != 0) {
-                                                    if (var583 < 0 || var583 >= var621.wid || var57 + 1 < 0 || var57 + 1 >= var621.hei || var621.collisions[var583 + (var57 + 1) * var621.wid] & 1 != 0) {
+                                                    if (var621.hasColl(var583, var57 + 1)) {
                                                         var676 = var583 >= 0 && var583 < var621.wid && var57 - 1 >= 0 && var57 - 1 < var621.hei && var621.collisions[var583 + (var57 - 1) * var621.wid] & 512 != 0;
                                                     } else {
                                                         var676 = true;

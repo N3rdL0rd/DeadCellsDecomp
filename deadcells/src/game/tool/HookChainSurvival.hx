@@ -717,11 +717,11 @@ class HookChainSurvival extends Process {
                     var var177: Int;
                     var177 = Std.int(this.wy / 24.0);
                     if (var173 >= 0 && var173 < map2.wid && var177 >= 0 && var177 < map2.hei) {
-                        if (var173 < 0 || var173 >= map2.wid || var177 < 0 || var177 >= map2.hei || map2.collisions[var173 + var177 * map2.wid] & 225 == 1) {
+                        if (map2.hasCollEq(var173, var177, 225, 1)) {
                             var var36: Bool;
                             if (var173 >= 0 && var173 < map2.wid && var177 >= 0 && var177 < map2.hei) {
                                 if (map2.collisions[var173 + var177 * map2.wid] & 8 != 0) {
-                                    if (var173 < 0 || var173 >= map2.wid || var177 + 1 < 0 || var177 + 1 >= map2.hei || map2.collisions[var173 + (var177 + 1) * map2.wid] & 1 != 0) {
+                                    if (map2.hasColl(var173, var177 + 1)) {
                                         var36 = var173 >= 0 && var173 < map2.wid && var177 - 1 >= 0 && var177 - 1 < map2.hei && map2.collisions[var173 + (var177 - 1) * map2.wid] & 512 != 0;
                                     } else {
                                         var36 = true;
@@ -751,11 +751,11 @@ class HookChainSurvival extends Process {
                     var260 = Std.int(this.wy / 24.0);
                     var var336: Bool;
                     if (var256 >= 0 && var256 < map3.wid && var260 >= 0 && var260 < map3.hei) {
-                        if (var256 < 0 || var256 >= map3.wid || var260 < 0 || var260 >= map3.hei || map3.collisions[var256 + var260 * map3.wid] & 225 == 1) {
+                        if (map3.hasCollEq(var256, var260, 225, 1)) {
                             var var335: Bool;
                             if (var256 >= 0 && var256 < map3.wid && var260 >= 0 && var260 < map3.hei) {
                                 if (map3.collisions[var256 + var260 * map3.wid] & 8 != 0) {
-                                    if (var256 < 0 || var256 >= map3.wid || var260 + 1 < 0 || var260 + 1 >= map3.hei || map3.collisions[var256 + (var260 + 1) * map3.wid] & 1 != 0) {
+                                    if (map3.hasColl(var256, var260 + 1)) {
                                         var335 = var256 >= 0 && var256 < map3.wid && var260 - 1 >= 0 && var260 - 1 < map3.hei && map3.collisions[var256 + (var260 - 1) * map3.wid] & 512 != 0;
                                     } else {
                                         var335 = true;

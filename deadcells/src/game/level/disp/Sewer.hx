@@ -1073,7 +1073,7 @@ class Sewer extends BiomeDisp {
                 var lmap27: LevelMap;
                 lmap27 = this.lmap;
                 var var59: Bool;
-                if (cx < 0 || cx >= lmap27.wid || var564 < 0 || var564 >= lmap27.hei || lmap27.collisions[cx + var564 * lmap27.wid] & 225 == 1) {
+                if (lmap27.hasCollEq(cx, var564, 225, 1)) {
                     var lmap4: LevelMap;
                     lmap4 = this.lmap;
                     var var590: Int = (cx >= 0 && cx < lmap4.wid && var564 >= 0 && var564 < lmap4.hei ? lmap4.decoGrid[cx + var564 * lmap4.wid] : 0);
@@ -1860,7 +1860,7 @@ class Sewer extends BiomeDisp {
                 var lmap21: LevelMap;
                 lmap21 = this.lmap;
                 var var610: Bool;
-                if (!(cx < 0 || cx >= lmap21.wid || var576 < 0 || var576 >= lmap21.hei || lmap21.collisions[cx + var576 * lmap21.wid] & 225 == 1)) {
+                if (!(lmap21.hasCollEq(cx, var576, 225, 1))) {
                     var lmap22: LevelMap;
                     lmap22 = this.lmap;
                     var var603: Int = (cx >= 0 && cx < lmap22.wid && var576 >= 0 && var576 < lmap22.hei ? lmap22.decoGrid[cx + var576 * lmap22.wid] : 0);

@@ -1102,7 +1102,7 @@ class UpgradeShrine extends en.Interactive {
                             }
                             if (var222 >= 0 && var222 < var291.wid && var233 >= 0 && var233 < var291.hei) {
                                 if (var291.collisions[var222 + var233 * var291.wid] & 8 != 0) {
-                                    if (var222 < 0 || var222 >= var291.wid || var233 + 1 < 0 || var233 + 1 >= var291.hei || var291.collisions[var222 + (var233 + 1) * var291.wid] & 1 != 0) {
+                                    if (var291.hasColl(var222, var233 + 1)) {
                                         var45 = var222 >= 0 && var222 < var291.wid && var233 - 1 >= 0 && var233 - 1 < var291.hei && var291.collisions[var222 + (var233 - 1) * var291.wid] & 512 != 0;
                                     } else {
                                         var45 = true;
@@ -1128,7 +1128,7 @@ class UpgradeShrine extends en.Interactive {
                         }
                         if (var222 >= 0 && var222 < var291.wid && var233 >= 0 && var233 < var291.hei) {
                             if (var291.collisions[var222 + var233 * var291.wid] & 8 != 0) {
-                                if (var222 < 0 || var222 >= var291.wid || var233 + 1 < 0 || var233 + 1 >= var291.hei || var291.collisions[var222 + (var233 + 1) * var291.wid] & 1 != 0) {
+                                if (var291.hasColl(var222, var233 + 1)) {
                                     var45 = var222 >= 0 && var222 < var291.wid && var233 - 1 >= 0 && var233 - 1 < var291.hei && var291.collisions[var222 + (var233 - 1) * var291.wid] & 512 != 0;
                                 } else {
                                     var45 = true;
@@ -1176,7 +1176,7 @@ class UpgradeShrine extends en.Interactive {
                                 }
                                 if (var242 >= 0 && var242 < var22.wid && var253 >= 0 && var253 < var22.hei) {
                                     if (var22.collisions[var242 + var253 * var22.wid] & 8 != 0) {
-                                        if (var242 < 0 || var242 >= var22.wid || var253 + 1 < 0 || var253 + 1 >= var22.hei || var22.collisions[var242 + (var253 + 1) * var22.wid] & 1 != 0) {
+                                        if (var22.hasColl(var242, var253 + 1)) {
                                             var52 = var242 >= 0 && var242 < var22.wid && var253 - 1 >= 0 && var253 - 1 < var22.hei && var22.collisions[var242 + (var253 - 1) * var22.wid] & 512 != 0;
                                         } else {
                                             var52 = true;
@@ -1202,7 +1202,7 @@ class UpgradeShrine extends en.Interactive {
                             }
                             if (var242 >= 0 && var242 < var22.wid && var253 >= 0 && var253 < var22.hei) {
                                 if (var22.collisions[var242 + var253 * var22.wid] & 8 != 0) {
-                                    if (var242 < 0 || var242 >= var22.wid || var253 + 1 < 0 || var253 + 1 >= var22.hei || var22.collisions[var242 + (var253 + 1) * var22.wid] & 1 != 0) {
+                                    if (var22.hasColl(var242, var253 + 1)) {
                                         var52 = var242 >= 0 && var242 < var22.wid && var253 - 1 >= 0 && var253 - 1 < var22.hei && var22.collisions[var242 + (var253 - 1) * var22.wid] & 512 != 0;
                                     } else {
                                         var52 = true;
@@ -1293,7 +1293,7 @@ class UpgradeShrine extends en.Interactive {
                                             }
                                             if (var57 >= 0 && var57 < var527.wid && var492 >= 0 && var492 < var527.hei) {
                                                 if (var527.collisions[var57 + var492 * var527.wid] & 8 != 0) {
-                                                    if (var57 < 0 || var57 >= var527.wid || var492 + 1 < 0 || var492 + 1 >= var527.hei || var527.collisions[var57 + (var492 + 1) * var527.wid] & 1 != 0) {
+                                                    if (var527.hasColl(var57, var492 + 1)) {
                                                         var66 = var57 >= 0 && var57 < var527.wid && var492 - 1 >= 0 && var492 - 1 < var527.hei && var527.collisions[var57 + (var492 - 1) * var527.wid] & 512 != 0;
                                                     } else {
                                                         var66 = true;
@@ -1322,7 +1322,7 @@ class UpgradeShrine extends en.Interactive {
                                     }
                                     if (var57 >= 0 && var57 < var527.wid && var492 >= 0 && var492 < var527.hei) {
                                         if (var527.collisions[var57 + var492 * var527.wid] & 8 != 0) {
-                                            if (var57 < 0 || var57 >= var527.wid || var492 + 1 < 0 || var492 + 1 >= var527.hei || var527.collisions[var57 + (var492 + 1) * var527.wid] & 1 != 0) {
+                                            if (var527.hasColl(var57, var492 + 1)) {
                                                 var66 = var57 >= 0 && var57 < var527.wid && var492 - 1 >= 0 && var492 - 1 < var527.hei && var527.collisions[var57 + (var492 - 1) * var527.wid] & 512 != 0;
                                             } else {
                                                 var66 = true;
@@ -1392,7 +1392,7 @@ class UpgradeShrine extends en.Interactive {
                                             }
                                             if (var608 >= 0 && var608 < var646.wid && var57 >= 0 && var57 < var646.hei) {
                                                 if (var646.collisions[var608 + var57 * var646.wid] & 8 != 0) {
-                                                    if (var608 < 0 || var608 >= var646.wid || var57 + 1 < 0 || var57 + 1 >= var646.hei || var646.collisions[var608 + (var57 + 1) * var646.wid] & 1 != 0) {
+                                                    if (var646.hasColl(var608, var57 + 1)) {
                                                         var701 = var608 >= 0 && var608 < var646.wid && var57 - 1 >= 0 && var57 - 1 < var646.hei && var646.collisions[var608 + (var57 - 1) * var646.wid] & 512 != 0;
                                                     } else {
                                                         var701 = true;
@@ -1421,7 +1421,7 @@ class UpgradeShrine extends en.Interactive {
                                     }
                                     if (var608 >= 0 && var608 < var646.wid && var57 >= 0 && var57 < var646.hei) {
                                         if (var646.collisions[var608 + var57 * var646.wid] & 8 != 0) {
-                                            if (var608 < 0 || var608 >= var646.wid || var57 + 1 < 0 || var57 + 1 >= var646.hei || var646.collisions[var608 + (var57 + 1) * var646.wid] & 1 != 0) {
+                                            if (var646.hasColl(var608, var57 + 1)) {
                                                 var701 = var608 >= 0 && var608 < var646.wid && var57 - 1 >= 0 && var57 - 1 < var646.hei && var646.collisions[var608 + (var57 - 1) * var646.wid] & 512 != 0;
                                             } else {
                                                 var701 = true;

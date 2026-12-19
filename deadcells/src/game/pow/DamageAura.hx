@@ -544,7 +544,7 @@ class DamageAura extends Power {
                                             var266 = var187 + var200 * var264;
                                             var268 = var263[var266];
                                             if (var268 & 8 != 0) {
-                                                if (var187 < 0 || var187 >= var32.wid || var200 + 1 < 0 || var200 + 1 >= var32.hei || var32.collisions[var187 + (var200 + 1) * var32.wid] & 1 != 0) {
+                                                if (var32.hasColl(var187, var200 + 1)) {
                                                     var47 = var187 >= 0 && var187 < var32.wid && var200 - 1 >= 0 && var200 - 1 < var32.hei && var32.collisions[var187 + (var200 - 1) * var32.wid] & 512 != 0;
                                                 } else {
                                                     var47 = true;
@@ -577,7 +577,7 @@ class DamageAura extends Power {
                                     var266 = var187 + var200 * var264;
                                     var268 = var263[var266];
                                     if (var268 & 8 != 0) {
-                                        if (var187 < 0 || var187 >= var32.wid || var200 + 1 < 0 || var200 + 1 >= var32.hei || var32.collisions[var187 + (var200 + 1) * var32.wid] & 1 != 0) {
+                                        if (var32.hasColl(var187, var200 + 1)) {
                                             var47 = var187 >= 0 && var187 < var32.wid && var200 - 1 >= 0 && var200 - 1 < var32.hei && var32.collisions[var187 + (var200 - 1) * var32.wid] & 512 != 0;
                                         } else {
                                             var47 = true;
@@ -647,7 +647,7 @@ class DamageAura extends Power {
                                                 var371 = var209 + var222 * var369;
                                                 var373 = var368[var371];
                                                 if (var373 & 8 != 0) {
-                                                    if (var209 < 0 || var209 >= var45.wid || var222 + 1 < 0 || var222 + 1 >= var45.hei || var45.collisions[var209 + (var222 + 1) * var45.wid] & 1 != 0) {
+                                                    if (var45.hasColl(var209, var222 + 1)) {
                                                         var54 = var209 >= 0 && var209 < var45.wid && var222 - 1 >= 0 && var222 - 1 < var45.hei && var45.collisions[var209 + (var222 - 1) * var45.wid] & 512 != 0;
                                                     } else {
                                                         var54 = true;
@@ -680,7 +680,7 @@ class DamageAura extends Power {
                                         var371 = var209 + var222 * var369;
                                         var373 = var368[var371];
                                         if (var373 & 8 != 0) {
-                                            if (var209 < 0 || var209 >= var45.wid || var222 + 1 < 0 || var222 + 1 >= var45.hei || var45.collisions[var209 + (var222 + 1) * var45.wid] & 1 != 0) {
+                                            if (var45.hasColl(var209, var222 + 1)) {
                                                 var54 = var209 >= 0 && var209 < var45.wid && var222 - 1 >= 0 && var222 - 1 < var45.hei && var45.collisions[var209 + (var222 - 1) * var45.wid] & 512 != 0;
                                             } else {
                                                 var54 = true;
@@ -799,7 +799,7 @@ class DamageAura extends Power {
                                                         var502 = var59 + var458 * var500;
                                                         var504 = var499[var502];
                                                         if (var504 & 8 != 0) {
-                                                            if (var59 < 0 || var59 >= var493.wid || var458 + 1 < 0 || var458 + 1 >= var493.hei || var493.collisions[var59 + (var458 + 1) * var493.wid] & 1 != 0) {
+                                                            if (var493.hasColl(var59, var458 + 1)) {
                                                                 var68 = var59 >= 0 && var59 < var493.wid && var458 - 1 >= 0 && var458 - 1 < var493.hei && var493.collisions[var59 + (var458 - 1) * var493.wid] & 512 != 0;
                                                             } else {
                                                                 var68 = true;
@@ -832,7 +832,7 @@ class DamageAura extends Power {
                                                 var502 = var59 + var458 * var500;
                                                 var504 = var499[var502];
                                                 if (var504 & 8 != 0) {
-                                                    if (var59 < 0 || var59 >= var493.wid || var458 + 1 < 0 || var458 + 1 >= var493.hei || var493.collisions[var59 + (var458 + 1) * var493.wid] & 1 != 0) {
+                                                    if (var493.hasColl(var59, var458 + 1)) {
                                                         var68 = var59 >= 0 && var59 < var493.wid && var458 - 1 >= 0 && var458 - 1 < var493.hei && var493.collisions[var59 + (var458 - 1) * var493.wid] & 512 != 0;
                                                     } else {
                                                         var68 = true;
@@ -916,7 +916,7 @@ class DamageAura extends Power {
                                                         var621 = var574 + var59 * var619;
                                                         var623 = var618[var621];
                                                         if (var623 & 8 != 0) {
-                                                            if (var574 < 0 || var574 >= var612.wid || var59 + 1 < 0 || var59 + 1 >= var612.hei || var612.collisions[var574 + (var59 + 1) * var612.wid] & 1 != 0) {
+                                                            if (var612.hasColl(var574, var59 + 1)) {
                                                                 var667 = var574 >= 0 && var574 < var612.wid && var59 - 1 >= 0 && var59 - 1 < var612.hei && var612.collisions[var574 + (var59 - 1) * var612.wid] & 512 != 0;
                                                             } else {
                                                                 var667 = true;
@@ -949,7 +949,7 @@ class DamageAura extends Power {
                                                 var621 = var574 + var59 * var619;
                                                 var623 = var618[var621];
                                                 if (var623 & 8 != 0) {
-                                                    if (var574 < 0 || var574 >= var612.wid || var59 + 1 < 0 || var59 + 1 >= var612.hei || var612.collisions[var574 + (var59 + 1) * var612.wid] & 1 != 0) {
+                                                    if (var612.hasColl(var574, var59 + 1)) {
                                                         var667 = var574 >= 0 && var574 < var612.wid && var59 - 1 >= 0 && var59 - 1 < var612.hei && var612.collisions[var574 + (var59 - 1) * var612.wid] & 512 != 0;
                                                     } else {
                                                         var667 = true;

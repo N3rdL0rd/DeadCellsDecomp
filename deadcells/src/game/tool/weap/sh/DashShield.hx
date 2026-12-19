@@ -1014,7 +1014,7 @@ class DashShield extends tool.weap.BaseShield {
                                                 var973 = var894 + var907 * var971;
                                                 var975 = var970[var973];
                                                 if (var975 & 8 != 0) {
-                                                    if (var894 < 0 || var894 >= var51.wid || var907 + 1 < 0 || var907 + 1 >= var51.hei || var51.collisions[var894 + (var907 + 1) * var51.wid] & 1 != 0) {
+                                                    if (var51.hasColl(var894, var907 + 1)) {
                                                         var65 = var894 >= 0 && var894 < var51.wid && var907 - 1 >= 0 && var907 - 1 < var51.hei && var51.collisions[var894 + (var907 - 1) * var51.wid] & 512 != 0;
                                                     } else {
                                                         var65 = true;
@@ -1047,7 +1047,7 @@ class DashShield extends tool.weap.BaseShield {
                                         var973 = var894 + var907 * var971;
                                         var975 = var970[var973];
                                         if (var975 & 8 != 0) {
-                                            if (var894 < 0 || var894 >= var51.wid || var907 + 1 < 0 || var907 + 1 >= var51.hei || var51.collisions[var894 + (var907 + 1) * var51.wid] & 1 != 0) {
+                                            if (var51.hasColl(var894, var907 + 1)) {
                                                 var65 = var894 >= 0 && var894 < var51.wid && var907 - 1 >= 0 && var907 - 1 < var51.hei && var51.collisions[var894 + (var907 - 1) * var51.wid] & 512 != 0;
                                             } else {
                                                 var65 = true;
@@ -1117,7 +1117,7 @@ class DashShield extends tool.weap.BaseShield {
                                                     var1081 = var916 + var929 * var1079;
                                                     var1083 = var1078[var1081];
                                                     if (var1083 & 8 != 0) {
-                                                        if (var916 < 0 || var916 >= var63.wid || var929 + 1 < 0 || var929 + 1 >= var63.hei || var63.collisions[var916 + (var929 + 1) * var63.wid] & 1 != 0) {
+                                                        if (var63.hasColl(var916, var929 + 1)) {
                                                             var69 = var916 >= 0 && var916 < var63.wid && var929 - 1 >= 0 && var929 - 1 < var63.hei && var63.collisions[var916 + (var929 - 1) * var63.wid] & 512 != 0;
                                                         } else {
                                                             var69 = true;
@@ -1150,7 +1150,7 @@ class DashShield extends tool.weap.BaseShield {
                                             var1081 = var916 + var929 * var1079;
                                             var1083 = var1078[var1081];
                                             if (var1083 & 8 != 0) {
-                                                if (var916 < 0 || var916 >= var63.wid || var929 + 1 < 0 || var929 + 1 >= var63.hei || var63.collisions[var916 + (var929 + 1) * var63.wid] & 1 != 0) {
+                                                if (var63.hasColl(var916, var929 + 1)) {
                                                     var69 = var916 >= 0 && var916 < var63.wid && var929 - 1 >= 0 && var929 - 1 < var63.hei && var63.collisions[var916 + (var929 - 1) * var63.wid] & 512 != 0;
                                                 } else {
                                                     var69 = true;
@@ -1269,7 +1269,7 @@ class DashShield extends tool.weap.BaseShield {
                                                             var1212 = var74 + var1168 * var1210;
                                                             var1214 = var1209[var1212];
                                                             if (var1214 & 8 != 0) {
-                                                                if (var74 < 0 || var74 >= var1203.wid || var1168 + 1 < 0 || var1168 + 1 >= var1203.hei || var1203.collisions[var74 + (var1168 + 1) * var1203.wid] & 1 != 0) {
+                                                                if (var1203.hasColl(var74, var1168 + 1)) {
                                                                     var83 = var74 >= 0 && var74 < var1203.wid && var1168 - 1 >= 0 && var1168 - 1 < var1203.hei && var1203.collisions[var74 + (var1168 - 1) * var1203.wid] & 512 != 0;
                                                                 } else {
                                                                     var83 = true;
@@ -1302,7 +1302,7 @@ class DashShield extends tool.weap.BaseShield {
                                                     var1212 = var74 + var1168 * var1210;
                                                     var1214 = var1209[var1212];
                                                     if (var1214 & 8 != 0) {
-                                                        if (var74 < 0 || var74 >= var1203.wid || var1168 + 1 < 0 || var1168 + 1 >= var1203.hei || var1203.collisions[var74 + (var1168 + 1) * var1203.wid] & 1 != 0) {
+                                                        if (var1203.hasColl(var74, var1168 + 1)) {
                                                             var83 = var74 >= 0 && var74 < var1203.wid && var1168 - 1 >= 0 && var1168 - 1 < var1203.hei && var1203.collisions[var74 + (var1168 - 1) * var1203.wid] & 512 != 0;
                                                         } else {
                                                             var83 = true;
@@ -1386,7 +1386,7 @@ class DashShield extends tool.weap.BaseShield {
                                                             var1331 = var1284 + var74 * var1329;
                                                             var1333 = var1328[var1331];
                                                             if (var1333 & 8 != 0) {
-                                                                if (var1284 < 0 || var1284 >= var1322.wid || var74 + 1 < 0 || var74 + 1 >= var1322.hei || var1322.collisions[var1284 + (var74 + 1) * var1322.wid] & 1 != 0) {
+                                                                if (var1322.hasColl(var1284, var74 + 1)) {
                                                                     var1377 = var1284 >= 0 && var1284 < var1322.wid && var74 - 1 >= 0 && var74 - 1 < var1322.hei && var1322.collisions[var1284 + (var74 - 1) * var1322.wid] & 512 != 0;
                                                                 } else {
                                                                     var1377 = true;
@@ -1419,7 +1419,7 @@ class DashShield extends tool.weap.BaseShield {
                                                     var1331 = var1284 + var74 * var1329;
                                                     var1333 = var1328[var1331];
                                                     if (var1333 & 8 != 0) {
-                                                        if (var1284 < 0 || var1284 >= var1322.wid || var74 + 1 < 0 || var74 + 1 >= var1322.hei || var1322.collisions[var1284 + (var74 + 1) * var1322.wid] & 1 != 0) {
+                                                        if (var1322.hasColl(var1284, var74 + 1)) {
                                                             var1377 = var1284 >= 0 && var1284 < var1322.wid && var74 - 1 >= 0 && var74 - 1 < var1322.hei && var1322.collisions[var1284 + (var74 - 1) * var1322.wid] & 512 != 0;
                                                         } else {
                                                             var1377 = true;

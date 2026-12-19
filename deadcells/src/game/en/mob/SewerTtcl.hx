@@ -26,7 +26,7 @@ class SewerTtcl extends en.Mob {
         if (cx >= 0 && cx < level_Map2.wid && cy + 1 >= 0 && cy + 1 < level_Map2.hei) {
             if (cx >= 0 && cx < level_Map2.wid && var35 >= 0 && var35 < level_Map2.hei) {
                 if (level_Map2.collisions[cx + var35 * level_Map2.wid] & 8 != 0) {
-                    if (cx < 0 || cx >= level_Map2.wid || var35 + 1 < 0 || var35 + 1 >= level_Map2.hei || level_Map2.collisions[cx + (var35 + 1) * level_Map2.wid] & 1 != 0) {
+                    if (level_Map2.hasColl(cx, var35 + 1)) {
                         if (cx >= 0 && cx < level_Map2.wid && var35 - 1 >= 0 && var35 - 1 < level_Map2.hei) {
                             var20 = level_Map2.collisions[cx + (var35 - 1) * level_Map2.wid] & 512 != 0;
                         } else {
@@ -59,7 +59,7 @@ class SewerTtcl extends en.Mob {
                 if (var92 >= 0 && var92 < level_Map3.wid && cy + 1 >= 0 && cy + 1 < level_Map3.hei) {
                     if (var92 >= 0 && var92 < level_Map3.wid && var23 >= 0 && var23 < level_Map3.hei) {
                         if (level_Map3.collisions[var92 + var23 * level_Map3.wid] & 8 != 0) {
-                            if (var92 < 0 || var92 >= level_Map3.wid || var23 + 1 < 0 || var23 + 1 >= level_Map3.hei || level_Map3.collisions[var92 + (var23 + 1) * level_Map3.wid] & 1 != 0) {
+                            if (level_Map3.hasColl(var92, var23 + 1)) {
                                 var28 = var92 >= 0 && var92 < level_Map3.wid && var23 - 1 >= 0 && var23 - 1 < level_Map3.hei && level_Map3.collisions[var92 + (var23 - 1) * level_Map3.wid] & 512 != 0;
                             } else {
                                 var28 = true;
@@ -492,7 +492,7 @@ class SewerTtcl extends en.Mob {
         if (var78 >= 0 && var78 < map2.wid && var81 >= 0 && var81 < map2.hei) {
             if (var78 >= 0 && var78 < map2.wid && var81 >= 0 && var81 < map2.hei) {
                 if (map2.collisions[var78 + var81 * map2.wid] & 8 != 0) {
-                    if (var78 < 0 || var78 >= map2.wid || var81 + 1 < 0 || var81 + 1 >= map2.hei || map2.collisions[var78 + (var81 + 1) * map2.wid] & 1 != 0) {
+                    if (map2.hasColl(var78, var81 + 1)) {
                         var24 = var78 >= 0 && var78 < map2.wid && var81 - 1 >= 0 && var81 - 1 < map2.hei && map2.collisions[var78 + (var81 - 1) * map2.wid] & 512 != 0;
                     } else {
                         var24 = true;
@@ -883,14 +883,14 @@ class SewerTtcl extends en.Mob {
                 var7 = this._level.map;
             }
             var var59: Bool;
-            if (var25 < 0 || var25 >= var7.wid || cy2 + 1 < 0 || cy2 + 1 >= var7.hei || var7.collisions[var25 + (cy2 + 1) * var7.wid] & 1 != 0) {
+            if (var7.hasColl(var25, cy2 + 1)) {
                 var var12: LevelMap;
                 if (this._level == null) {
                     var12 = null;
                 } else {
                     var12 = this._level.map;
                 }
-                var59 = !(var25 < 0 || var25 >= var12.wid || cy2 < 0 || cy2 >= var12.hei || var12.collisions[var25 + cy2 * var12.wid] & 1 != 0);
+                var59 = !(var12.hasColl(var25, cy2));
             } else {
                 var59 = false;
             }
@@ -907,7 +907,7 @@ class SewerTtcl extends en.Mob {
                 if (var25 >= 0 && var25 < var61.wid && cy2 + 1 >= 0 && cy2 + 1 < var61.hei) {
                     if (var25 >= 0 && var25 < var61.wid && var64 >= 0 && var64 < var61.hei) {
                         if (var61.collisions[var25 + var64 * var61.wid] & 8 != 0) {
-                            if (var25 < 0 || var25 >= var61.wid || var64 + 1 < 0 || var64 + 1 >= var61.hei || var61.collisions[var25 + (var64 + 1) * var61.wid] & 1 != 0) {
+                            if (var61.hasColl(var25, var64 + 1)) {
                                 var19 = var25 >= 0 && var25 < var61.wid && var64 - 1 >= 0 && var64 - 1 < var61.hei && var61.collisions[var25 + (var64 - 1) * var61.wid] & 512 != 0;
                             } else {
                                 var19 = true;
@@ -941,14 +941,14 @@ class SewerTtcl extends en.Mob {
                 var128 = this._level.map;
             }
             var var169: Bool;
-            if (var125 < 0 || var125 >= var128.wid || cy3 + 1 < 0 || cy3 + 1 >= var128.hei || var128.collisions[var125 + (cy3 + 1) * var128.wid] & 1 != 0) {
+            if (var128.hasColl(var125, cy3 + 1)) {
                 var var150: LevelMap;
                 if (this._level == null) {
                     var150 = null;
                 } else {
                     var150 = this._level.map;
                 }
-                var169 = !(var125 < 0 || var125 >= var150.wid || cy3 < 0 || cy3 >= var150.hei || var150.collisions[var125 + cy3 * var150.wid] & 1 != 0);
+                var169 = !(var150.hasColl(var125, cy3));
             } else {
                 var169 = false;
             }
@@ -965,7 +965,7 @@ class SewerTtcl extends en.Mob {
                 if (var125 >= 0 && var125 < var171.wid && cy3 + 1 >= 0 && cy3 + 1 < var171.hei) {
                     if (var125 >= 0 && var125 < var171.wid && var174 >= 0 && var174 < var171.hei) {
                         if (var171.collisions[var125 + var174 * var171.wid] & 8 != 0) {
-                            if (var125 < 0 || var125 >= var171.wid || var174 + 1 < 0 || var174 + 1 >= var171.hei || var171.collisions[var125 + (var174 + 1) * var171.wid] & 1 != 0) {
+                            if (var171.hasColl(var125, var174 + 1)) {
                                 var231 = var125 >= 0 && var125 < var171.wid && var174 - 1 >= 0 && var174 - 1 < var171.hei && var171.collisions[var125 + (var174 - 1) * var171.wid] & 512 != 0;
                             } else {
                                 var231 = true;

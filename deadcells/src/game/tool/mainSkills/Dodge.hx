@@ -564,7 +564,7 @@ class Dodge extends tool.Cooldown.HeroMainSkill {
                                         }
                                         if (var193 >= 0 && var193 < var37.wid && var209 >= 0 && var209 < var37.hei) {
                                             if (var37.collisions[var193 + var209 * var37.wid] & 8 != 0) {
-                                                if (var193 < 0 || var193 >= var37.wid || var209 + 1 < 0 || var209 + 1 >= var37.hei || var37.collisions[var193 + (var209 + 1) * var37.wid] & 1 != 0) {
+                                                if (var37.hasColl(var193, var209 + 1)) {
                                                     var52 = var193 >= 0 && var193 < var37.wid && var209 - 1 >= 0 && var209 - 1 < var37.hei && var37.collisions[var193 + (var209 - 1) * var37.wid] & 512 != 0;
                                                 } else {
                                                     var52 = true;
@@ -593,7 +593,7 @@ class Dodge extends tool.Cooldown.HeroMainSkill {
                                 }
                                 if (var193 >= 0 && var193 < var37.wid && var209 >= 0 && var209 < var37.hei) {
                                     if (var37.collisions[var193 + var209 * var37.wid] & 8 != 0) {
-                                        if (var193 < 0 || var193 >= var37.wid || var209 + 1 < 0 || var209 + 1 >= var37.hei || var37.collisions[var193 + (var209 + 1) * var37.wid] & 1 != 0) {
+                                        if (var37.hasColl(var193, var209 + 1)) {
                                             var52 = var193 >= 0 && var193 < var37.wid && var209 - 1 >= 0 && var209 - 1 < var37.hei && var37.collisions[var193 + (var209 - 1) * var37.wid] & 512 != 0;
                                         } else {
                                             var52 = true;
@@ -650,7 +650,7 @@ class Dodge extends tool.Cooldown.HeroMainSkill {
                                             }
                                             if (var218 >= 0 && var218 < var50.wid && var231 >= 0 && var231 < var50.hei) {
                                                 if (var50.collisions[var218 + var231 * var50.wid] & 8 != 0) {
-                                                    if (var218 < 0 || var218 >= var50.wid || var231 + 1 < 0 || var231 + 1 >= var50.hei || var50.collisions[var218 + (var231 + 1) * var50.wid] & 1 != 0) {
+                                                    if (var50.hasColl(var218, var231 + 1)) {
                                                         var58 = var218 >= 0 && var218 < var50.wid && var231 - 1 >= 0 && var231 - 1 < var50.hei && var50.collisions[var218 + (var231 - 1) * var50.wid] & 512 != 0;
                                                     } else {
                                                         var58 = true;
@@ -679,7 +679,7 @@ class Dodge extends tool.Cooldown.HeroMainSkill {
                                     }
                                     if (var218 >= 0 && var218 < var50.wid && var231 >= 0 && var231 < var50.hei) {
                                         if (var50.collisions[var218 + var231 * var50.wid] & 8 != 0) {
-                                            if (var218 < 0 || var218 >= var50.wid || var231 + 1 < 0 || var231 + 1 >= var50.hei || var50.collisions[var218 + (var231 + 1) * var50.wid] & 1 != 0) {
+                                            if (var50.hasColl(var218, var231 + 1)) {
                                                 var58 = var218 >= 0 && var218 < var50.wid && var231 - 1 >= 0 && var231 - 1 < var50.hei && var50.collisions[var218 + (var231 - 1) * var50.wid] & 512 != 0;
                                             } else {
                                                 var58 = true;
@@ -771,7 +771,7 @@ class Dodge extends tool.Cooldown.HeroMainSkill {
                                                     }
                                                     if (var63 >= 0 && var63 < var502.wid && var467 >= 0 && var467 < var502.hei) {
                                                         if (var502.collisions[var63 + var467 * var502.wid] & 8 != 0) {
-                                                            if (var63 < 0 || var63 >= var502.wid || var467 + 1 < 0 || var467 + 1 >= var502.hei || var502.collisions[var63 + (var467 + 1) * var502.wid] & 1 != 0) {
+                                                            if (var502.hasColl(var63, var467 + 1)) {
                                                                 var72 = var63 >= 0 && var63 < var502.wid && var467 - 1 >= 0 && var467 - 1 < var502.hei && var502.collisions[var63 + (var467 - 1) * var502.wid] & 512 != 0;
                                                             } else {
                                                                 var72 = true;
@@ -800,7 +800,7 @@ class Dodge extends tool.Cooldown.HeroMainSkill {
                                             }
                                             if (var63 >= 0 && var63 < var502.wid && var467 >= 0 && var467 < var502.hei) {
                                                 if (var502.collisions[var63 + var467 * var502.wid] & 8 != 0) {
-                                                    if (var63 < 0 || var63 >= var502.wid || var467 + 1 < 0 || var467 + 1 >= var502.hei || var502.collisions[var63 + (var467 + 1) * var502.wid] & 1 != 0) {
+                                                    if (var502.hasColl(var63, var467 + 1)) {
                                                         var72 = var63 >= 0 && var63 < var502.wid && var467 - 1 >= 0 && var467 - 1 < var502.hei && var502.collisions[var63 + (var467 - 1) * var502.wid] & 512 != 0;
                                                     } else {
                                                         var72 = true;
@@ -870,7 +870,7 @@ class Dodge extends tool.Cooldown.HeroMainSkill {
                                                     }
                                                     if (var583 >= 0 && var583 < var621.wid && var63 >= 0 && var63 < var621.hei) {
                                                         if (var621.collisions[var583 + var63 * var621.wid] & 8 != 0) {
-                                                            if (var583 < 0 || var583 >= var621.wid || var63 + 1 < 0 || var63 + 1 >= var621.hei || var621.collisions[var583 + (var63 + 1) * var621.wid] & 1 != 0) {
+                                                            if (var621.hasColl(var583, var63 + 1)) {
                                                                 var676 = var583 >= 0 && var583 < var621.wid && var63 - 1 >= 0 && var63 - 1 < var621.hei && var621.collisions[var583 + (var63 - 1) * var621.wid] & 512 != 0;
                                                             } else {
                                                                 var676 = true;
@@ -899,7 +899,7 @@ class Dodge extends tool.Cooldown.HeroMainSkill {
                                             }
                                             if (var583 >= 0 && var583 < var621.wid && var63 >= 0 && var63 < var621.hei) {
                                                 if (var621.collisions[var583 + var63 * var621.wid] & 8 != 0) {
-                                                    if (var583 < 0 || var583 >= var621.wid || var63 + 1 < 0 || var63 + 1 >= var621.hei || var621.collisions[var583 + (var63 + 1) * var621.wid] & 1 != 0) {
+                                                    if (var621.hasColl(var583, var63 + 1)) {
                                                         var676 = var583 >= 0 && var583 < var621.wid && var63 - 1 >= 0 && var63 - 1 < var621.hei && var621.collisions[var583 + (var63 - 1) * var621.wid] & 512 != 0;
                                                     } else {
                                                         var676 = true;

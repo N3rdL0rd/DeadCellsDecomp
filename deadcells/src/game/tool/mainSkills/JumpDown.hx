@@ -100,7 +100,7 @@ class JumpDown extends tool.Cooldown.HeroMainSkill {
                 var141 = this.hero.cy + 1;
                 if (heroCx2 >= 0 && heroCx2 < map3.wid && var141 >= 0 && var141 < map3.hei) {
                     if (map3.collisions[heroCx2 + var141 * map3.wid] & 8 != 0) {
-                        if (heroCx2 < 0 || heroCx2 >= map3.wid || var141 + 1 < 0 || var141 + 1 >= map3.hei || map3.collisions[heroCx2 + (var141 + 1) * map3.wid] & 1 != 0) {
+                        if (map3.hasColl(heroCx2, var141 + 1)) {
                             var33 = heroCx2 >= 0 && heroCx2 < map3.wid && var141 - 1 >= 0 && var141 - 1 < map3.hei && map3.collisions[heroCx2 + (var141 - 1) * map3.wid] & 512 != 0;
                         } else {
                             var33 = true;
@@ -197,7 +197,7 @@ class JumpDown extends tool.Cooldown.HeroMainSkill {
                             var312 = this.hero.cy + 1;
                             if (heroCx4 >= 0 && heroCx4 < map5.wid && var312 >= 0 && var312 < map5.hei) {
                                 if (map5.collisions[heroCx4 + var312 * map5.wid] & 8 != 0) {
-                                    if (heroCx4 < 0 || heroCx4 >= map5.wid || var312 + 1 < 0 || var312 + 1 >= map5.hei || map5.collisions[heroCx4 + (var312 + 1) * map5.wid] & 1 != 0) {
+                                    if (map5.hasColl(heroCx4, var312 + 1)) {
                                         var48 = heroCx4 >= 0 && heroCx4 < map5.wid && var312 - 1 >= 0 && var312 - 1 < map5.hei && map5.collisions[heroCx4 + (var312 - 1) * map5.wid] & 512 != 0;
                                     } else {
                                         var48 = true;
@@ -671,7 +671,7 @@ class JumpDown extends tool.Cooldown.HeroMainSkill {
             }
             var var134: Bool;
             if (var109 & 8 != 0) {
-                var134 = heroCx < 0 || heroCx >= map2.wid || var99 + 1 < 0 || var99 + 1 >= map2.hei || map2.collisions[heroCx + (var99 + 1) * map2.wid] & 1 != 0;
+                var134 = map2.hasColl(heroCx, var99 + 1);
             } else {
                 return false;
             }

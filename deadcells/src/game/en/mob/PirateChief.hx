@@ -570,7 +570,7 @@ class PirateChief extends en.Mob {
                                 }
                                 if (var98 >= 0 && var98 < var19.wid && var109 >= 0 && var109 < var19.hei) {
                                     if (var19.collisions[var98 + var109 * var19.wid] & 8 != 0) {
-                                        if (var98 < 0 || var98 >= var19.wid || var109 + 1 < 0 || var109 + 1 >= var19.hei || var19.collisions[var98 + (var109 + 1) * var19.wid] & 1 != 0) {
+                                        if (var19.hasColl(var98, var109 + 1)) {
                                             var40 = var98 >= 0 && var98 < var19.wid && var109 - 1 >= 0 && var109 - 1 < var19.hei && var19.collisions[var98 + (var109 - 1) * var19.wid] & 512 != 0;
                                         } else {
                                             var40 = true;
@@ -596,7 +596,7 @@ class PirateChief extends en.Mob {
                             }
                             if (var98 >= 0 && var98 < var19.wid && var109 >= 0 && var109 < var19.hei) {
                                 if (var19.collisions[var98 + var109 * var19.wid] & 8 != 0) {
-                                    if (var98 < 0 || var98 >= var19.wid || var109 + 1 < 0 || var109 + 1 >= var19.hei || var19.collisions[var98 + (var109 + 1) * var19.wid] & 1 != 0) {
+                                    if (var19.hasColl(var98, var109 + 1)) {
                                         var40 = var98 >= 0 && var98 < var19.wid && var109 - 1 >= 0 && var109 - 1 < var19.hei && var19.collisions[var98 + (var109 - 1) * var19.wid] & 512 != 0;
                                     } else {
                                         var40 = true;
@@ -644,7 +644,7 @@ class PirateChief extends en.Mob {
                                     }
                                     if (var118 >= 0 && var118 < var38.wid && var129 >= 0 && var129 < var38.hei) {
                                         if (var38.collisions[var118 + var129 * var38.wid] & 8 != 0) {
-                                            if (var118 < 0 || var118 >= var38.wid || var129 + 1 < 0 || var129 + 1 >= var38.hei || var38.collisions[var118 + (var129 + 1) * var38.wid] & 1 != 0) {
+                                            if (var38.hasColl(var118, var129 + 1)) {
                                                 var47 = var118 >= 0 && var118 < var38.wid && var129 - 1 >= 0 && var129 - 1 < var38.hei && var38.collisions[var118 + (var129 - 1) * var38.wid] & 512 != 0;
                                             } else {
                                                 var47 = true;
@@ -670,7 +670,7 @@ class PirateChief extends en.Mob {
                                 }
                                 if (var118 >= 0 && var118 < var38.wid && var129 >= 0 && var129 < var38.hei) {
                                     if (var38.collisions[var118 + var129 * var38.wid] & 8 != 0) {
-                                        if (var118 < 0 || var118 >= var38.wid || var129 + 1 < 0 || var129 + 1 >= var38.hei || var38.collisions[var118 + (var129 + 1) * var38.wid] & 1 != 0) {
+                                        if (var38.hasColl(var118, var129 + 1)) {
                                             var47 = var118 >= 0 && var118 < var38.wid && var129 - 1 >= 0 && var129 - 1 < var38.hei && var38.collisions[var118 + (var129 - 1) * var38.wid] & 512 != 0;
                                         } else {
                                             var47 = true;
@@ -761,7 +761,7 @@ class PirateChief extends en.Mob {
                                                 }
                                                 if (var52 >= 0 && var52 < var400.wid && var365 >= 0 && var365 < var400.hei) {
                                                     if (var400.collisions[var52 + var365 * var400.wid] & 8 != 0) {
-                                                        if (var52 < 0 || var52 >= var400.wid || var365 + 1 < 0 || var365 + 1 >= var400.hei || var400.collisions[var52 + (var365 + 1) * var400.wid] & 1 != 0) {
+                                                        if (var400.hasColl(var52, var365 + 1)) {
                                                             var61 = var52 >= 0 && var52 < var400.wid && var365 - 1 >= 0 && var365 - 1 < var400.hei && var400.collisions[var52 + (var365 - 1) * var400.wid] & 512 != 0;
                                                         } else {
                                                             var61 = true;
@@ -790,7 +790,7 @@ class PirateChief extends en.Mob {
                                         }
                                         if (var52 >= 0 && var52 < var400.wid && var365 >= 0 && var365 < var400.hei) {
                                             if (var400.collisions[var52 + var365 * var400.wid] & 8 != 0) {
-                                                if (var52 < 0 || var52 >= var400.wid || var365 + 1 < 0 || var365 + 1 >= var400.hei || var400.collisions[var52 + (var365 + 1) * var400.wid] & 1 != 0) {
+                                                if (var400.hasColl(var52, var365 + 1)) {
                                                     var61 = var52 >= 0 && var52 < var400.wid && var365 - 1 >= 0 && var365 - 1 < var400.hei && var400.collisions[var52 + (var365 - 1) * var400.wid] & 512 != 0;
                                                 } else {
                                                     var61 = true;
@@ -860,7 +860,7 @@ class PirateChief extends en.Mob {
                                                 }
                                                 if (var481 >= 0 && var481 < var519.wid && var52 >= 0 && var52 < var519.hei) {
                                                     if (var519.collisions[var481 + var52 * var519.wid] & 8 != 0) {
-                                                        if (var481 < 0 || var481 >= var519.wid || var52 + 1 < 0 || var52 + 1 >= var519.hei || var519.collisions[var481 + (var52 + 1) * var519.wid] & 1 != 0) {
+                                                        if (var519.hasColl(var481, var52 + 1)) {
                                                             var574 = var481 >= 0 && var481 < var519.wid && var52 - 1 >= 0 && var52 - 1 < var519.hei && var519.collisions[var481 + (var52 - 1) * var519.wid] & 512 != 0;
                                                         } else {
                                                             var574 = true;
@@ -889,7 +889,7 @@ class PirateChief extends en.Mob {
                                         }
                                         if (var481 >= 0 && var481 < var519.wid && var52 >= 0 && var52 < var519.hei) {
                                             if (var519.collisions[var481 + var52 * var519.wid] & 8 != 0) {
-                                                if (var481 < 0 || var481 >= var519.wid || var52 + 1 < 0 || var52 + 1 >= var519.hei || var519.collisions[var481 + (var52 + 1) * var519.wid] & 1 != 0) {
+                                                if (var519.hasColl(var481, var52 + 1)) {
                                                     var574 = var481 >= 0 && var481 < var519.wid && var52 - 1 >= 0 && var52 - 1 < var519.hei && var519.collisions[var481 + (var52 - 1) * var519.wid] & 512 != 0;
                                                 } else {
                                                     var574 = true;
@@ -1174,7 +1174,7 @@ class PirateChief extends en.Mob {
                                 }
                                 if (var124 >= 0 && var124 < var23.wid && var137 >= 0 && var137 < var23.hei) {
                                     if (var23.collisions[var124 + var137 * var23.wid] & 8 != 0) {
-                                        if (var124 < 0 || var124 >= var23.wid || var137 + 1 < 0 || var137 + 1 >= var23.hei || var23.collisions[var124 + (var137 + 1) * var23.wid] & 1 != 0) {
+                                        if (var23.hasColl(var124, var137 + 1)) {
                                             var38 = var124 >= 0 && var124 < var23.wid && var137 - 1 >= 0 && var137 - 1 < var23.hei && var23.collisions[var124 + (var137 - 1) * var23.wid] & 512 != 0;
                                         } else {
                                             var38 = true;
@@ -1200,7 +1200,7 @@ class PirateChief extends en.Mob {
                             }
                             if (var124 >= 0 && var124 < var23.wid && var137 >= 0 && var137 < var23.hei) {
                                 if (var23.collisions[var124 + var137 * var23.wid] & 8 != 0) {
-                                    if (var124 < 0 || var124 >= var23.wid || var137 + 1 < 0 || var137 + 1 >= var23.hei || var23.collisions[var124 + (var137 + 1) * var23.wid] & 1 != 0) {
+                                    if (var23.hasColl(var124, var137 + 1)) {
                                         var38 = var124 >= 0 && var124 < var23.wid && var137 - 1 >= 0 && var137 - 1 < var23.hei && var23.collisions[var124 + (var137 - 1) * var23.wid] & 512 != 0;
                                     } else {
                                         var38 = true;
@@ -1248,7 +1248,7 @@ class PirateChief extends en.Mob {
                                     }
                                     if (var146 >= 0 && var146 < var36.wid && var159 >= 0 && var159 < var36.hei) {
                                         if (var36.collisions[var146 + var159 * var36.wid] & 8 != 0) {
-                                            if (var146 < 0 || var146 >= var36.wid || var159 + 1 < 0 || var159 + 1 >= var36.hei || var36.collisions[var146 + (var159 + 1) * var36.wid] & 1 != 0) {
+                                            if (var36.hasColl(var146, var159 + 1)) {
                                                 var45 = var146 >= 0 && var146 < var36.wid && var159 - 1 >= 0 && var159 - 1 < var36.hei && var36.collisions[var146 + (var159 - 1) * var36.wid] & 512 != 0;
                                             } else {
                                                 var45 = true;
@@ -1274,7 +1274,7 @@ class PirateChief extends en.Mob {
                                 }
                                 if (var146 >= 0 && var146 < var36.wid && var159 >= 0 && var159 < var36.hei) {
                                     if (var36.collisions[var146 + var159 * var36.wid] & 8 != 0) {
-                                        if (var146 < 0 || var146 >= var36.wid || var159 + 1 < 0 || var159 + 1 >= var36.hei || var36.collisions[var146 + (var159 + 1) * var36.wid] & 1 != 0) {
+                                        if (var36.hasColl(var146, var159 + 1)) {
                                             var45 = var146 >= 0 && var146 < var36.wid && var159 - 1 >= 0 && var159 - 1 < var36.hei && var36.collisions[var146 + (var159 - 1) * var36.wid] & 512 != 0;
                                         } else {
                                             var45 = true;
@@ -1365,7 +1365,7 @@ class PirateChief extends en.Mob {
                                                 }
                                                 if (var50 >= 0 && var50 < var430.wid && var395 >= 0 && var395 < var430.hei) {
                                                     if (var430.collisions[var50 + var395 * var430.wid] & 8 != 0) {
-                                                        if (var50 < 0 || var50 >= var430.wid || var395 + 1 < 0 || var395 + 1 >= var430.hei || var430.collisions[var50 + (var395 + 1) * var430.wid] & 1 != 0) {
+                                                        if (var430.hasColl(var50, var395 + 1)) {
                                                             var59 = var50 >= 0 && var50 < var430.wid && var395 - 1 >= 0 && var395 - 1 < var430.hei && var430.collisions[var50 + (var395 - 1) * var430.wid] & 512 != 0;
                                                         } else {
                                                             var59 = true;
@@ -1394,7 +1394,7 @@ class PirateChief extends en.Mob {
                                         }
                                         if (var50 >= 0 && var50 < var430.wid && var395 >= 0 && var395 < var430.hei) {
                                             if (var430.collisions[var50 + var395 * var430.wid] & 8 != 0) {
-                                                if (var50 < 0 || var50 >= var430.wid || var395 + 1 < 0 || var395 + 1 >= var430.hei || var430.collisions[var50 + (var395 + 1) * var430.wid] & 1 != 0) {
+                                                if (var430.hasColl(var50, var395 + 1)) {
                                                     var59 = var50 >= 0 && var50 < var430.wid && var395 - 1 >= 0 && var395 - 1 < var430.hei && var430.collisions[var50 + (var395 - 1) * var430.wid] & 512 != 0;
                                                 } else {
                                                     var59 = true;
@@ -1464,7 +1464,7 @@ class PirateChief extends en.Mob {
                                                 }
                                                 if (var511 >= 0 && var511 < var549.wid && var50 >= 0 && var50 < var549.hei) {
                                                     if (var549.collisions[var511 + var50 * var549.wid] & 8 != 0) {
-                                                        if (var511 < 0 || var511 >= var549.wid || var50 + 1 < 0 || var50 + 1 >= var549.hei || var549.collisions[var511 + (var50 + 1) * var549.wid] & 1 != 0) {
+                                                        if (var549.hasColl(var511, var50 + 1)) {
                                                             var604 = var511 >= 0 && var511 < var549.wid && var50 - 1 >= 0 && var50 - 1 < var549.hei && var549.collisions[var511 + (var50 - 1) * var549.wid] & 512 != 0;
                                                         } else {
                                                             var604 = true;
@@ -1493,7 +1493,7 @@ class PirateChief extends en.Mob {
                                         }
                                         if (var511 >= 0 && var511 < var549.wid && var50 >= 0 && var50 < var549.hei) {
                                             if (var549.collisions[var511 + var50 * var549.wid] & 8 != 0) {
-                                                if (var511 < 0 || var511 >= var549.wid || var50 + 1 < 0 || var50 + 1 >= var549.hei || var549.collisions[var511 + (var50 + 1) * var549.wid] & 1 != 0) {
+                                                if (var549.hasColl(var511, var50 + 1)) {
                                                     var604 = var511 >= 0 && var511 < var549.wid && var50 - 1 >= 0 && var50 - 1 < var549.hei && var549.collisions[var511 + (var50 - 1) * var549.wid] & 512 != 0;
                                                 } else {
                                                     var604 = true;
@@ -1773,7 +1773,7 @@ class PirateChief extends en.Mob {
                                         }
                                         if (var190 >= 0 && var190 < var35.wid && var203 >= 0 && var203 < var35.hei) {
                                             if (var35.collisions[var190 + var203 * var35.wid] & 8 != 0) {
-                                                if (var190 < 0 || var190 >= var35.wid || var203 + 1 < 0 || var203 + 1 >= var35.hei || var35.collisions[var190 + (var203 + 1) * var35.wid] & 1 != 0) {
+                                                if (var35.hasColl(var190, var203 + 1)) {
                                                     var49 = var190 >= 0 && var190 < var35.wid && var203 - 1 >= 0 && var203 - 1 < var35.hei && var35.collisions[var190 + (var203 - 1) * var35.wid] & 512 != 0;
                                                 } else {
                                                     var49 = true;
@@ -1802,7 +1802,7 @@ class PirateChief extends en.Mob {
                                 }
                                 if (var190 >= 0 && var190 < var35.wid && var203 >= 0 && var203 < var35.hei) {
                                     if (var35.collisions[var190 + var203 * var35.wid] & 8 != 0) {
-                                        if (var190 < 0 || var190 >= var35.wid || var203 + 1 < 0 || var203 + 1 >= var35.hei || var35.collisions[var190 + (var203 + 1) * var35.wid] & 1 != 0) {
+                                        if (var35.hasColl(var190, var203 + 1)) {
                                             var49 = var190 >= 0 && var190 < var35.wid && var203 - 1 >= 0 && var203 - 1 < var35.hei && var35.collisions[var190 + (var203 - 1) * var35.wid] & 512 != 0;
                                         } else {
                                             var49 = true;
@@ -1864,7 +1864,7 @@ class PirateChief extends en.Mob {
                                             }
                                             if (var212 >= 0 && var212 < var47.wid && var225 >= 0 && var225 < var47.hei) {
                                                 if (var47.collisions[var212 + var225 * var47.wid] & 8 != 0) {
-                                                    if (var212 < 0 || var212 >= var47.wid || var225 + 1 < 0 || var225 + 1 >= var47.hei || var47.collisions[var212 + (var225 + 1) * var47.wid] & 1 != 0) {
+                                                    if (var47.hasColl(var212, var225 + 1)) {
                                                         var56 = var212 >= 0 && var212 < var47.wid && var225 - 1 >= 0 && var225 - 1 < var47.hei && var47.collisions[var212 + (var225 - 1) * var47.wid] & 512 != 0;
                                                     } else {
                                                         var56 = true;
@@ -1893,7 +1893,7 @@ class PirateChief extends en.Mob {
                                     }
                                     if (var212 >= 0 && var212 < var47.wid && var225 >= 0 && var225 < var47.hei) {
                                         if (var47.collisions[var212 + var225 * var47.wid] & 8 != 0) {
-                                            if (var212 < 0 || var212 >= var47.wid || var225 + 1 < 0 || var225 + 1 >= var47.hei || var47.collisions[var212 + (var225 + 1) * var47.wid] & 1 != 0) {
+                                            if (var47.hasColl(var212, var225 + 1)) {
                                                 var56 = var212 >= 0 && var212 < var47.wid && var225 - 1 >= 0 && var225 - 1 < var47.hei && var47.collisions[var212 + (var225 - 1) * var47.wid] & 512 != 0;
                                             } else {
                                                 var56 = true;
@@ -2004,7 +2004,7 @@ class PirateChief extends en.Mob {
                                                     }
                                                     if (var61 >= 0 && var61 < var496.wid && var461 >= 0 && var461 < var496.hei) {
                                                         if (var496.collisions[var61 + var461 * var496.wid] & 8 != 0) {
-                                                            if (var61 < 0 || var61 >= var496.wid || var461 + 1 < 0 || var461 + 1 >= var496.hei || var496.collisions[var61 + (var461 + 1) * var496.wid] & 1 != 0) {
+                                                            if (var496.hasColl(var61, var461 + 1)) {
                                                                 var70 = var61 >= 0 && var61 < var496.wid && var461 - 1 >= 0 && var461 - 1 < var496.hei && var496.collisions[var61 + (var461 - 1) * var496.wid] & 512 != 0;
                                                             } else {
                                                                 var70 = true;
@@ -2033,7 +2033,7 @@ class PirateChief extends en.Mob {
                                             }
                                             if (var61 >= 0 && var61 < var496.wid && var461 >= 0 && var461 < var496.hei) {
                                                 if (var496.collisions[var61 + var461 * var496.wid] & 8 != 0) {
-                                                    if (var61 < 0 || var61 >= var496.wid || var461 + 1 < 0 || var461 + 1 >= var496.hei || var496.collisions[var61 + (var461 + 1) * var496.wid] & 1 != 0) {
+                                                    if (var496.hasColl(var61, var461 + 1)) {
                                                         var70 = var61 >= 0 && var61 < var496.wid && var461 - 1 >= 0 && var461 - 1 < var496.hei && var496.collisions[var61 + (var461 - 1) * var496.wid] & 512 != 0;
                                                     } else {
                                                         var70 = true;
@@ -2109,7 +2109,7 @@ class PirateChief extends en.Mob {
                                                     }
                                                     if (var577 >= 0 && var577 < var615.wid && var61 >= 0 && var61 < var615.hei) {
                                                         if (var615.collisions[var577 + var61 * var615.wid] & 8 != 0) {
-                                                            if (var577 < 0 || var577 >= var615.wid || var61 + 1 < 0 || var61 + 1 >= var615.hei || var615.collisions[var577 + (var61 + 1) * var615.wid] & 1 != 0) {
+                                                            if (var615.hasColl(var577, var61 + 1)) {
                                                                 var670 = var577 >= 0 && var577 < var615.wid && var61 - 1 >= 0 && var61 - 1 < var615.hei && var615.collisions[var577 + (var61 - 1) * var615.wid] & 512 != 0;
                                                             } else {
                                                                 var670 = true;
@@ -2138,7 +2138,7 @@ class PirateChief extends en.Mob {
                                             }
                                             if (var577 >= 0 && var577 < var615.wid && var61 >= 0 && var61 < var615.hei) {
                                                 if (var615.collisions[var577 + var61 * var615.wid] & 8 != 0) {
-                                                    if (var577 < 0 || var577 >= var615.wid || var61 + 1 < 0 || var61 + 1 >= var615.hei || var615.collisions[var577 + (var61 + 1) * var615.wid] & 1 != 0) {
+                                                    if (var615.hasColl(var577, var61 + 1)) {
                                                         var670 = var577 >= 0 && var577 < var615.wid && var61 - 1 >= 0 && var61 - 1 < var615.hei && var615.collisions[var577 + (var61 - 1) * var615.wid] & 512 != 0;
                                                     } else {
                                                         var670 = true;
@@ -3286,7 +3286,7 @@ class PirateChief extends en.Mob {
                                             var903 = var824 + var837 * var901;
                                             var905 = var900[var903];
                                             if (var905 & 8 != 0) {
-                                                if (var824 < 0 || var824 >= var51.wid || var837 + 1 < 0 || var837 + 1 >= var51.hei || var51.collisions[var824 + (var837 + 1) * var51.wid] & 1 != 0) {
+                                                if (var51.hasColl(var824, var837 + 1)) {
                                                     var65 = var824 >= 0 && var824 < var51.wid && var837 - 1 >= 0 && var837 - 1 < var51.hei && var51.collisions[var824 + (var837 - 1) * var51.wid] & 512 != 0;
                                                 } else {
                                                     var65 = true;
@@ -3319,7 +3319,7 @@ class PirateChief extends en.Mob {
                                     var903 = var824 + var837 * var901;
                                     var905 = var900[var903];
                                     if (var905 & 8 != 0) {
-                                        if (var824 < 0 || var824 >= var51.wid || var837 + 1 < 0 || var837 + 1 >= var51.hei || var51.collisions[var824 + (var837 + 1) * var51.wid] & 1 != 0) {
+                                        if (var51.hasColl(var824, var837 + 1)) {
                                             var65 = var824 >= 0 && var824 < var51.wid && var837 - 1 >= 0 && var837 - 1 < var51.hei && var51.collisions[var824 + (var837 - 1) * var51.wid] & 512 != 0;
                                         } else {
                                             var65 = true;
@@ -3389,7 +3389,7 @@ class PirateChief extends en.Mob {
                                                 var1011 = var846 + var859 * var1009;
                                                 var1013 = var1008[var1011];
                                                 if (var1013 & 8 != 0) {
-                                                    if (var846 < 0 || var846 >= var63.wid || var859 + 1 < 0 || var859 + 1 >= var63.hei || var63.collisions[var846 + (var859 + 1) * var63.wid] & 1 != 0) {
+                                                    if (var63.hasColl(var846, var859 + 1)) {
                                                         var69 = var846 >= 0 && var846 < var63.wid && var859 - 1 >= 0 && var859 - 1 < var63.hei && var63.collisions[var846 + (var859 - 1) * var63.wid] & 512 != 0;
                                                     } else {
                                                         var69 = true;
@@ -3422,7 +3422,7 @@ class PirateChief extends en.Mob {
                                         var1011 = var846 + var859 * var1009;
                                         var1013 = var1008[var1011];
                                         if (var1013 & 8 != 0) {
-                                            if (var846 < 0 || var846 >= var63.wid || var859 + 1 < 0 || var859 + 1 >= var63.hei || var63.collisions[var846 + (var859 + 1) * var63.wid] & 1 != 0) {
+                                            if (var63.hasColl(var846, var859 + 1)) {
                                                 var69 = var846 >= 0 && var846 < var63.wid && var859 - 1 >= 0 && var859 - 1 < var63.hei && var63.collisions[var846 + (var859 - 1) * var63.wid] & 512 != 0;
                                             } else {
                                                 var69 = true;
@@ -3541,7 +3541,7 @@ class PirateChief extends en.Mob {
                                                         var1142 = var74 + var1098 * var1140;
                                                         var1144 = var1139[var1142];
                                                         if (var1144 & 8 != 0) {
-                                                            if (var74 < 0 || var74 >= var1133.wid || var1098 + 1 < 0 || var1098 + 1 >= var1133.hei || var1133.collisions[var74 + (var1098 + 1) * var1133.wid] & 1 != 0) {
+                                                            if (var1133.hasColl(var74, var1098 + 1)) {
                                                                 var83 = var74 >= 0 && var74 < var1133.wid && var1098 - 1 >= 0 && var1098 - 1 < var1133.hei && var1133.collisions[var74 + (var1098 - 1) * var1133.wid] & 512 != 0;
                                                             } else {
                                                                 var83 = true;
@@ -3574,7 +3574,7 @@ class PirateChief extends en.Mob {
                                                 var1142 = var74 + var1098 * var1140;
                                                 var1144 = var1139[var1142];
                                                 if (var1144 & 8 != 0) {
-                                                    if (var74 < 0 || var74 >= var1133.wid || var1098 + 1 < 0 || var1098 + 1 >= var1133.hei || var1133.collisions[var74 + (var1098 + 1) * var1133.wid] & 1 != 0) {
+                                                    if (var1133.hasColl(var74, var1098 + 1)) {
                                                         var83 = var74 >= 0 && var74 < var1133.wid && var1098 - 1 >= 0 && var1098 - 1 < var1133.hei && var1133.collisions[var74 + (var1098 - 1) * var1133.wid] & 512 != 0;
                                                     } else {
                                                         var83 = true;
@@ -3658,7 +3658,7 @@ class PirateChief extends en.Mob {
                                                         var1261 = var1214 + var74 * var1259;
                                                         var1263 = var1258[var1261];
                                                         if (var1263 & 8 != 0) {
-                                                            if (var1214 < 0 || var1214 >= var1252.wid || var74 + 1 < 0 || var74 + 1 >= var1252.hei || var1252.collisions[var1214 + (var74 + 1) * var1252.wid] & 1 != 0) {
+                                                            if (var1252.hasColl(var1214, var74 + 1)) {
                                                                 var1307 = var1214 >= 0 && var1214 < var1252.wid && var74 - 1 >= 0 && var74 - 1 < var1252.hei && var1252.collisions[var1214 + (var74 - 1) * var1252.wid] & 512 != 0;
                                                             } else {
                                                                 var1307 = true;
@@ -3691,7 +3691,7 @@ class PirateChief extends en.Mob {
                                                 var1261 = var1214 + var74 * var1259;
                                                 var1263 = var1258[var1261];
                                                 if (var1263 & 8 != 0) {
-                                                    if (var1214 < 0 || var1214 >= var1252.wid || var74 + 1 < 0 || var74 + 1 >= var1252.hei || var1252.collisions[var1214 + (var74 + 1) * var1252.wid] & 1 != 0) {
+                                                    if (var1252.hasColl(var1214, var74 + 1)) {
                                                         var1307 = var1214 >= 0 && var1214 < var1252.wid && var74 - 1 >= 0 && var74 - 1 < var1252.hei && var1252.collisions[var1214 + (var74 - 1) * var1252.wid] & 512 != 0;
                                                     } else {
                                                         var1307 = true;

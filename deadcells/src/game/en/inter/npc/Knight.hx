@@ -709,7 +709,7 @@ class Knight extends en.inter.Npc {
                                 }
                                 if (var132 >= 0 && var132 < var27.wid && var140 >= 0 && var140 < var27.hei) {
                                     if (var27.collisions[var132 + var140 * var27.wid] & 8 != 0) {
-                                        if (var132 < 0 || var132 >= var27.wid || var140 + 1 < 0 || var140 + 1 >= var27.hei || var27.collisions[var132 + (var140 + 1) * var27.wid] & 1 != 0) {
+                                        if (var27.hasColl(var132, var140 + 1)) {
                                             var42 = var132 >= 0 && var132 < var27.wid && var140 - 1 >= 0 && var140 - 1 < var27.hei && var27.collisions[var132 + (var140 - 1) * var27.wid] & 512 != 0;
                                         } else {
                                             var42 = true;
@@ -735,7 +735,7 @@ class Knight extends en.inter.Npc {
                             }
                             if (var132 >= 0 && var132 < var27.wid && var140 >= 0 && var140 < var27.hei) {
                                 if (var27.collisions[var132 + var140 * var27.wid] & 8 != 0) {
-                                    if (var132 < 0 || var132 >= var27.wid || var140 + 1 < 0 || var140 + 1 >= var27.hei || var27.collisions[var132 + (var140 + 1) * var27.wid] & 1 != 0) {
+                                    if (var27.hasColl(var132, var140 + 1)) {
                                         var42 = var132 >= 0 && var132 < var27.wid && var140 - 1 >= 0 && var140 - 1 < var27.hei && var27.collisions[var132 + (var140 - 1) * var27.wid] & 512 != 0;
                                     } else {
                                         var42 = true;
@@ -783,7 +783,7 @@ class Knight extends en.inter.Npc {
                                     }
                                     if (var149 >= 0 && var149 < var40.wid && var162 >= 0 && var162 < var40.hei) {
                                         if (var40.collisions[var149 + var162 * var40.wid] & 8 != 0) {
-                                            if (var149 < 0 || var149 >= var40.wid || var162 + 1 < 0 || var162 + 1 >= var40.hei || var40.collisions[var149 + (var162 + 1) * var40.wid] & 1 != 0) {
+                                            if (var40.hasColl(var149, var162 + 1)) {
                                                 var49 = var149 >= 0 && var149 < var40.wid && var162 - 1 >= 0 && var162 - 1 < var40.hei && var40.collisions[var149 + (var162 - 1) * var40.wid] & 512 != 0;
                                             } else {
                                                 var49 = true;
@@ -809,7 +809,7 @@ class Knight extends en.inter.Npc {
                                 }
                                 if (var149 >= 0 && var149 < var40.wid && var162 >= 0 && var162 < var40.hei) {
                                     if (var40.collisions[var149 + var162 * var40.wid] & 8 != 0) {
-                                        if (var149 < 0 || var149 >= var40.wid || var162 + 1 < 0 || var162 + 1 >= var40.hei || var40.collisions[var149 + (var162 + 1) * var40.wid] & 1 != 0) {
+                                        if (var40.hasColl(var149, var162 + 1)) {
                                             var49 = var149 >= 0 && var149 < var40.wid && var162 - 1 >= 0 && var162 - 1 < var40.hei && var40.collisions[var149 + (var162 - 1) * var40.wid] & 512 != 0;
                                         } else {
                                             var49 = true;
@@ -900,7 +900,7 @@ class Knight extends en.inter.Npc {
                                                 }
                                                 if (var54 >= 0 && var54 < var433.wid && var398 >= 0 && var398 < var433.hei) {
                                                     if (var433.collisions[var54 + var398 * var433.wid] & 8 != 0) {
-                                                        if (var54 < 0 || var54 >= var433.wid || var398 + 1 < 0 || var398 + 1 >= var433.hei || var433.collisions[var54 + (var398 + 1) * var433.wid] & 1 != 0) {
+                                                        if (var433.hasColl(var54, var398 + 1)) {
                                                             var63 = var54 >= 0 && var54 < var433.wid && var398 - 1 >= 0 && var398 - 1 < var433.hei && var433.collisions[var54 + (var398 - 1) * var433.wid] & 512 != 0;
                                                         } else {
                                                             var63 = true;
@@ -929,7 +929,7 @@ class Knight extends en.inter.Npc {
                                         }
                                         if (var54 >= 0 && var54 < var433.wid && var398 >= 0 && var398 < var433.hei) {
                                             if (var433.collisions[var54 + var398 * var433.wid] & 8 != 0) {
-                                                if (var54 < 0 || var54 >= var433.wid || var398 + 1 < 0 || var398 + 1 >= var433.hei || var433.collisions[var54 + (var398 + 1) * var433.wid] & 1 != 0) {
+                                                if (var433.hasColl(var54, var398 + 1)) {
                                                     var63 = var54 >= 0 && var54 < var433.wid && var398 - 1 >= 0 && var398 - 1 < var433.hei && var433.collisions[var54 + (var398 - 1) * var433.wid] & 512 != 0;
                                                 } else {
                                                     var63 = true;
@@ -999,7 +999,7 @@ class Knight extends en.inter.Npc {
                                                 }
                                                 if (var514 >= 0 && var514 < var552.wid && var54 >= 0 && var54 < var552.hei) {
                                                     if (var552.collisions[var514 + var54 * var552.wid] & 8 != 0) {
-                                                        if (var514 < 0 || var514 >= var552.wid || var54 + 1 < 0 || var54 + 1 >= var552.hei || var552.collisions[var514 + (var54 + 1) * var552.wid] & 1 != 0) {
+                                                        if (var552.hasColl(var514, var54 + 1)) {
                                                             var607 = var514 >= 0 && var514 < var552.wid && var54 - 1 >= 0 && var54 - 1 < var552.hei && var552.collisions[var514 + (var54 - 1) * var552.wid] & 512 != 0;
                                                         } else {
                                                             var607 = true;
@@ -1028,7 +1028,7 @@ class Knight extends en.inter.Npc {
                                         }
                                         if (var514 >= 0 && var514 < var552.wid && var54 >= 0 && var54 < var552.hei) {
                                             if (var552.collisions[var514 + var54 * var552.wid] & 8 != 0) {
-                                                if (var514 < 0 || var514 >= var552.wid || var54 + 1 < 0 || var54 + 1 >= var552.hei || var552.collisions[var514 + (var54 + 1) * var552.wid] & 1 != 0) {
+                                                if (var552.hasColl(var514, var54 + 1)) {
                                                     var607 = var514 >= 0 && var514 < var552.wid && var54 - 1 >= 0 && var54 - 1 < var552.hei && var552.collisions[var514 + (var54 - 1) * var552.wid] & 512 != 0;
                                                 } else {
                                                     var607 = true;

@@ -84,7 +84,7 @@ class DeathArena extends BiomeDisp {
                 }
                 var lmap11: LevelMap;
                 lmap11 = this.lmap;
-                if (!(cx < 0 || cx >= lmap11.wid || cy < 0 || cy >= lmap11.hei || lmap11.collisions[cx + cy * lmap11.wid] & 225 == 1)) {
+                if (!(lmap11.hasCollEq(cx, cy, 225, 1))) {
                     continue;
                 }
                 var lmap12: LevelMap;
@@ -97,7 +97,7 @@ class DeathArena extends BiomeDisp {
                 var lmap2: LevelMap;
                 lmap2 = this.lmap;
                 var lc: Bool;
-                if (cx - 1 < 0 || cx - 1 >= lmap2.wid || cy < 0 || cy >= lmap2.hei || lmap2.collisions[cx - 1 + cy * lmap2.wid] & 225 == 1) {
+                if (lmap2.hasCollEq(cx - 1, cy, 225, 1)) {
                     var lmap3: LevelMap;
                     lmap3 = this.lmap;
                     var var154: Int;
@@ -105,7 +105,7 @@ class DeathArena extends BiomeDisp {
                     var var39: Bool;
                     if (cx - 1 >= 0 && cx - 1 < lmap3.wid && cy >= 0 && cy < lmap3.hei) {
                         if (lmap3.collisions[var154 + cy * lmap3.wid] & 8 != 0) {
-                            if (var154 < 0 || var154 >= lmap3.wid || cy + 1 < 0 || cy + 1 >= lmap3.hei || lmap3.collisions[var154 + (cy + 1) * lmap3.wid] & 1 != 0) {
+                            if (lmap3.hasColl(var154, cy + 1)) {
                                 var39 = var154 >= 0 && var154 < lmap3.wid && cy - 1 >= 0 && cy - 1 < lmap3.hei && lmap3.collisions[var154 + (cy - 1) * lmap3.wid] & 512 != 0;
                             } else {
                                 var39 = true;
@@ -123,7 +123,7 @@ class DeathArena extends BiomeDisp {
                 var lmap13: LevelMap;
                 lmap13 = this.lmap;
                 var rc: Bool;
-                if (cx + 1 < 0 || cx + 1 >= lmap13.wid || cy < 0 || cy >= lmap13.hei || lmap13.collisions[cx + 1 + cy * lmap13.wid] & 225 == 1) {
+                if (lmap13.hasCollEq(cx + 1, cy, 225, 1)) {
                     var lmap4: LevelMap;
                     lmap4 = this.lmap;
                     var var227: Int;
@@ -131,7 +131,7 @@ class DeathArena extends BiomeDisp {
                     var var280: Bool;
                     if (cx + 1 >= 0 && cx + 1 < lmap4.wid && cy >= 0 && cy < lmap4.hei) {
                         if (lmap4.collisions[var227 + cy * lmap4.wid] & 8 != 0) {
-                            if (var227 < 0 || var227 >= lmap4.wid || cy + 1 < 0 || cy + 1 >= lmap4.hei || lmap4.collisions[var227 + (cy + 1) * lmap4.wid] & 1 != 0) {
+                            if (lmap4.hasColl(var227, cy + 1)) {
                                 var280 = var227 >= 0 && var227 < lmap4.wid && cy - 1 >= 0 && cy - 1 < lmap4.hei && lmap4.collisions[var227 + (cy - 1) * lmap4.wid] & 512 != 0;
                             } else {
                                 var280 = true;
@@ -156,7 +156,7 @@ class DeathArena extends BiomeDisp {
                 var var46: Bool;
                 if (cx >= 0 && cx < lmap5.wid && cy >= 0 && cy < lmap5.hei) {
                     if (lmap5.collisions[cx + cy * lmap5.wid] & 8 != 0) {
-                        if (cx < 0 || cx >= lmap5.wid || cy + 1 < 0 || cy + 1 >= lmap5.hei || lmap5.collisions[cx + (cy + 1) * lmap5.wid] & 1 != 0) {
+                        if (lmap5.hasColl(cx, cy + 1)) {
                             var46 = cx >= 0 && cx < lmap5.wid && cy - 1 >= 0 && cy - 1 < lmap5.hei && lmap5.collisions[cx + (cy - 1) * lmap5.wid] & 512 != 0;
                         } else {
                             var46 = true;
@@ -189,12 +189,12 @@ class DeathArena extends BiomeDisp {
                         if (var47) {
                             var lmap15: LevelMap;
                             lmap15 = this.lmap;
-                            if (!(cx - 1 < 0 || cx - 1 >= lmap15.wid || cy < 0 || cy >= lmap15.hei || lmap15.collisions[cx - 1 + cy * lmap15.wid] & 225 == 1)) {
+                            if (!(lmap15.hasCollEq(cx - 1, cy, 225, 1))) {
                                 t = "stonePlatformRight";
                             } else {
                                 var lmap8: LevelMap;
                                 lmap8 = this.lmap;
-                                if (!(cx + 1 < 0 || cx + 1 >= lmap8.wid || cy < 0 || cy >= lmap8.hei || lmap8.collisions[cx + 1 + cy * lmap8.wid] & 225 == 1)) {
+                                if (!(lmap8.hasCollEq(cx + 1, cy, 225, 1))) {
                                     t = "stonePlatformLeft";
                                 } else {
                                     t = "stonePlatform";
@@ -205,7 +205,7 @@ class DeathArena extends BiomeDisp {
                         var lmap16: LevelMap;
                         lmap16 = this.lmap;
                         var var48: Bool;
-                        if (cx < 0 || cx >= lmap16.wid || cy - 1 < 0 || cy - 1 >= lmap16.hei || lmap16.collisions[cx + (cy - 1) * lmap16.wid] & 225 == 1) {
+                        if (lmap16.hasCollEq(cx, cy - 1, 225, 1)) {
                             var lmap17: LevelMap;
                             lmap17 = this.lmap;
                             var48 = cx >= 0 && cx < lmap17.wid && cy - 1 >= 0 && cy - 1 < lmap17.hei && lmap17.collisions[cx + (cy - 1) * lmap17.wid] & 64 != 0;
@@ -226,7 +226,7 @@ class DeathArena extends BiomeDisp {
                         var lmap18: LevelMap;
                         lmap18 = this.lmap;
                         var var54: Bool;
-                        if (cx < 0 || cx >= lmap18.wid || cy + 1 < 0 || cy + 1 >= lmap18.hei || lmap18.collisions[cx + (cy + 1) * lmap18.wid] & 225 == 1) {
+                        if (lmap18.hasCollEq(cx, cy + 1, 225, 1)) {
                             var lmap9: LevelMap;
                             lmap9 = this.lmap;
                             var54 = cx >= 0 && cx < lmap9.wid && cy + 1 >= 0 && cy + 1 < lmap9.hei && lmap9.collisions[cx + (cy + 1) * lmap9.wid] & 64 != 0;

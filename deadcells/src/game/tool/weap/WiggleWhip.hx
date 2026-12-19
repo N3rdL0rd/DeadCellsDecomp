@@ -715,7 +715,7 @@ class WiggleWhip extends tool.Cooldown.Weapon {
                             }
                             if (var97 >= 0 && var97 < var19.wid && var108 >= 0 && var108 < var19.hei) {
                                 if (var19.collisions[var97 + var108 * var19.wid] & 8 != 0) {
-                                    if (var97 < 0 || var97 >= var19.wid || var108 + 1 < 0 || var108 + 1 >= var19.hei || var19.collisions[var97 + (var108 + 1) * var19.wid] & 1 != 0) {
+                                    if (var19.hasColl(var97, var108 + 1)) {
                                         var40 = var97 >= 0 && var97 < var19.wid && var108 - 1 >= 0 && var108 - 1 < var19.hei && var19.collisions[var97 + (var108 - 1) * var19.wid] & 512 != 0;
                                     } else {
                                         var40 = true;
@@ -741,7 +741,7 @@ class WiggleWhip extends tool.Cooldown.Weapon {
                         }
                         if (var97 >= 0 && var97 < var19.wid && var108 >= 0 && var108 < var19.hei) {
                             if (var19.collisions[var97 + var108 * var19.wid] & 8 != 0) {
-                                if (var97 < 0 || var97 >= var19.wid || var108 + 1 < 0 || var108 + 1 >= var19.hei || var19.collisions[var97 + (var108 + 1) * var19.wid] & 1 != 0) {
+                                if (var19.hasColl(var97, var108 + 1)) {
                                     var40 = var97 >= 0 && var97 < var19.wid && var108 - 1 >= 0 && var108 - 1 < var19.hei && var19.collisions[var97 + (var108 - 1) * var19.wid] & 512 != 0;
                                 } else {
                                     var40 = true;
@@ -788,7 +788,7 @@ class WiggleWhip extends tool.Cooldown.Weapon {
                                 }
                                 if (var117 >= 0 && var117 < var38.wid && var128 >= 0 && var128 < var38.hei) {
                                     if (var38.collisions[var117 + var128 * var38.wid] & 8 != 0) {
-                                        if (var117 < 0 || var117 >= var38.wid || var128 + 1 < 0 || var128 + 1 >= var38.hei || var38.collisions[var117 + (var128 + 1) * var38.wid] & 1 != 0) {
+                                        if (var38.hasColl(var117, var128 + 1)) {
                                             var47 = var117 >= 0 && var117 < var38.wid && var128 - 1 >= 0 && var128 - 1 < var38.hei && var38.collisions[var117 + (var128 - 1) * var38.wid] & 512 != 0;
                                         } else {
                                             var47 = true;
@@ -814,7 +814,7 @@ class WiggleWhip extends tool.Cooldown.Weapon {
                             }
                             if (var117 >= 0 && var117 < var38.wid && var128 >= 0 && var128 < var38.hei) {
                                 if (var38.collisions[var117 + var128 * var38.wid] & 8 != 0) {
-                                    if (var117 < 0 || var117 >= var38.wid || var128 + 1 < 0 || var128 + 1 >= var38.hei || var38.collisions[var117 + (var128 + 1) * var38.wid] & 1 != 0) {
+                                    if (var38.hasColl(var117, var128 + 1)) {
                                         var47 = var117 >= 0 && var117 < var38.wid && var128 - 1 >= 0 && var128 - 1 < var38.hei && var38.collisions[var117 + (var128 - 1) * var38.wid] & 512 != 0;
                                     } else {
                                         var47 = true;
@@ -921,7 +921,7 @@ class WiggleWhip extends tool.Cooldown.Weapon {
                                             }
                                             if (var52 >= 0 && var52 < var399.wid && var364 >= 0 && var364 < var399.hei) {
                                                 if (var399.collisions[var52 + var364 * var399.wid] & 8 != 0) {
-                                                    if (var52 < 0 || var52 >= var399.wid || var364 + 1 < 0 || var364 + 1 >= var399.hei || var399.collisions[var52 + (var364 + 1) * var399.wid] & 1 != 0) {
+                                                    if (var399.hasColl(var52, var364 + 1)) {
                                                         var61 = var52 >= 0 && var52 < var399.wid && var364 - 1 >= 0 && var364 - 1 < var399.hei && var399.collisions[var52 + (var364 - 1) * var399.wid] & 512 != 0;
                                                     } else {
                                                         var61 = true;
@@ -950,7 +950,7 @@ class WiggleWhip extends tool.Cooldown.Weapon {
                                     }
                                     if (var52 >= 0 && var52 < var399.wid && var364 >= 0 && var364 < var399.hei) {
                                         if (var399.collisions[var52 + var364 * var399.wid] & 8 != 0) {
-                                            if (var52 < 0 || var52 >= var399.wid || var364 + 1 < 0 || var364 + 1 >= var399.hei || var399.collisions[var52 + (var364 + 1) * var399.wid] & 1 != 0) {
+                                            if (var399.hasColl(var52, var364 + 1)) {
                                                 var61 = var52 >= 0 && var52 < var399.wid && var364 - 1 >= 0 && var364 - 1 < var399.hei && var399.collisions[var52 + (var364 - 1) * var399.wid] & 512 != 0;
                                             } else {
                                                 var61 = true;
@@ -1024,7 +1024,7 @@ class WiggleWhip extends tool.Cooldown.Weapon {
                                             }
                                             if (var480 >= 0 && var480 < var518.wid && var52 >= 0 && var52 < var518.hei) {
                                                 if (var518.collisions[var480 + var52 * var518.wid] & 8 != 0) {
-                                                    if (var480 < 0 || var480 >= var518.wid || var52 + 1 < 0 || var52 + 1 >= var518.hei || var518.collisions[var480 + (var52 + 1) * var518.wid] & 1 != 0) {
+                                                    if (var518.hasColl(var480, var52 + 1)) {
                                                         var573 = var480 >= 0 && var480 < var518.wid && var52 - 1 >= 0 && var52 - 1 < var518.hei && var518.collisions[var480 + (var52 - 1) * var518.wid] & 512 != 0;
                                                     } else {
                                                         var573 = true;
@@ -1053,7 +1053,7 @@ class WiggleWhip extends tool.Cooldown.Weapon {
                                     }
                                     if (var480 >= 0 && var480 < var518.wid && var52 >= 0 && var52 < var518.hei) {
                                         if (var518.collisions[var480 + var52 * var518.wid] & 8 != 0) {
-                                            if (var480 < 0 || var480 >= var518.wid || var52 + 1 < 0 || var52 + 1 >= var518.hei || var518.collisions[var480 + (var52 + 1) * var518.wid] & 1 != 0) {
+                                            if (var518.hasColl(var480, var52 + 1)) {
                                                 var573 = var480 >= 0 && var480 < var518.wid && var52 - 1 >= 0 && var52 - 1 < var518.hei && var518.collisions[var480 + (var52 - 1) * var518.wid] & 512 != 0;
                                             } else {
                                                 var573 = true;

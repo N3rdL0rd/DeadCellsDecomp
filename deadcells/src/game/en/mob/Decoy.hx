@@ -354,7 +354,7 @@ class Decoy extends en.Mob {
                                         }
                                         if (var302 >= 0 && var302 < var61.wid && var315 >= 0 && var315 < var61.hei) {
                                             if (var61.collisions[var302 + var315 * var61.wid] & 8 != 0) {
-                                                if (var302 < 0 || var302 >= var61.wid || var315 + 1 < 0 || var315 + 1 >= var61.hei || var61.collisions[var302 + (var315 + 1) * var61.wid] & 1 != 0) {
+                                                if (var61.hasColl(var302, var315 + 1)) {
                                                     var77 = var302 >= 0 && var302 < var61.wid && var315 - 1 >= 0 && var315 - 1 < var61.hei && var61.collisions[var302 + (var315 - 1) * var61.wid] & 512 != 0;
                                                 } else {
                                                     var77 = true;
@@ -383,7 +383,7 @@ class Decoy extends en.Mob {
                                 }
                                 if (var302 >= 0 && var302 < var61.wid && var315 >= 0 && var315 < var61.hei) {
                                     if (var61.collisions[var302 + var315 * var61.wid] & 8 != 0) {
-                                        if (var302 < 0 || var302 >= var61.wid || var315 + 1 < 0 || var315 + 1 >= var61.hei || var61.collisions[var302 + (var315 + 1) * var61.wid] & 1 != 0) {
+                                        if (var61.hasColl(var302, var315 + 1)) {
                                             var77 = var302 >= 0 && var302 < var61.wid && var315 - 1 >= 0 && var315 - 1 < var61.hei && var61.collisions[var302 + (var315 - 1) * var61.wid] & 512 != 0;
                                         } else {
                                             var77 = true;
@@ -441,7 +441,7 @@ class Decoy extends en.Mob {
                                             }
                                             if (var324 >= 0 && var324 < var75.wid && var336 >= 0 && var336 < var75.hei) {
                                                 if (var75.collisions[var324 + var336 * var75.wid] & 8 != 0) {
-                                                    if (var324 < 0 || var324 >= var75.wid || var336 + 1 < 0 || var336 + 1 >= var75.hei || var75.collisions[var324 + (var336 + 1) * var75.wid] & 1 != 0) {
+                                                    if (var75.hasColl(var324, var336 + 1)) {
                                                         var81 = var324 >= 0 && var324 < var75.wid && var336 - 1 >= 0 && var336 - 1 < var75.hei && var75.collisions[var324 + (var336 - 1) * var75.wid] & 512 != 0;
                                                     } else {
                                                         var81 = true;
@@ -470,7 +470,7 @@ class Decoy extends en.Mob {
                                     }
                                     if (var324 >= 0 && var324 < var75.wid && var336 >= 0 && var336 < var75.hei) {
                                         if (var75.collisions[var324 + var336 * var75.wid] & 8 != 0) {
-                                            if (var324 < 0 || var324 >= var75.wid || var336 + 1 < 0 || var336 + 1 >= var75.hei || var75.collisions[var324 + (var336 + 1) * var75.wid] & 1 != 0) {
+                                            if (var75.hasColl(var324, var336 + 1)) {
                                                 var81 = var324 >= 0 && var324 < var75.wid && var336 - 1 >= 0 && var336 - 1 < var75.hei && var75.collisions[var324 + (var336 - 1) * var75.wid] & 512 != 0;
                                             } else {
                                                 var81 = true;
@@ -563,7 +563,7 @@ class Decoy extends en.Mob {
                                                     }
                                                     if (var86 >= 0 && var86 < var610.wid && var575 >= 0 && var575 < var610.hei) {
                                                         if (var610.collisions[var86 + var575 * var610.wid] & 8 != 0) {
-                                                            if (var86 < 0 || var86 >= var610.wid || var575 + 1 < 0 || var575 + 1 >= var610.hei || var610.collisions[var86 + (var575 + 1) * var610.wid] & 1 != 0) {
+                                                            if (var610.hasColl(var86, var575 + 1)) {
                                                                 var95 = var86 >= 0 && var86 < var610.wid && var575 - 1 >= 0 && var575 - 1 < var610.hei && var610.collisions[var86 + (var575 - 1) * var610.wid] & 512 != 0;
                                                             } else {
                                                                 var95 = true;
@@ -592,7 +592,7 @@ class Decoy extends en.Mob {
                                             }
                                             if (var86 >= 0 && var86 < var610.wid && var575 >= 0 && var575 < var610.hei) {
                                                 if (var610.collisions[var86 + var575 * var610.wid] & 8 != 0) {
-                                                    if (var86 < 0 || var86 >= var610.wid || var575 + 1 < 0 || var575 + 1 >= var610.hei || var610.collisions[var86 + (var575 + 1) * var610.wid] & 1 != 0) {
+                                                    if (var610.hasColl(var86, var575 + 1)) {
                                                         var95 = var86 >= 0 && var86 < var610.wid && var575 - 1 >= 0 && var575 - 1 < var610.hei && var610.collisions[var86 + (var575 - 1) * var610.wid] & 512 != 0;
                                                     } else {
                                                         var95 = true;
@@ -663,7 +663,7 @@ class Decoy extends en.Mob {
                                                     }
                                                     if (var691 >= 0 && var691 < var729.wid && var86 >= 0 && var86 < var729.hei) {
                                                         if (var729.collisions[var691 + var86 * var729.wid] & 8 != 0) {
-                                                            if (var691 < 0 || var691 >= var729.wid || var86 + 1 < 0 || var86 + 1 >= var729.hei || var729.collisions[var691 + (var86 + 1) * var729.wid] & 1 != 0) {
+                                                            if (var729.hasColl(var691, var86 + 1)) {
                                                                 var784 = var691 >= 0 && var691 < var729.wid && var86 - 1 >= 0 && var86 - 1 < var729.hei && var729.collisions[var691 + (var86 - 1) * var729.wid] & 512 != 0;
                                                             } else {
                                                                 var784 = true;
@@ -692,7 +692,7 @@ class Decoy extends en.Mob {
                                             }
                                             if (var691 >= 0 && var691 < var729.wid && var86 >= 0 && var86 < var729.hei) {
                                                 if (var729.collisions[var691 + var86 * var729.wid] & 8 != 0) {
-                                                    if (var691 < 0 || var691 >= var729.wid || var86 + 1 < 0 || var86 + 1 >= var729.hei || var729.collisions[var691 + (var86 + 1) * var729.wid] & 1 != 0) {
+                                                    if (var729.hasColl(var691, var86 + 1)) {
                                                         var784 = var691 >= 0 && var691 < var729.wid && var86 - 1 >= 0 && var86 - 1 < var729.hei && var729.collisions[var691 + (var86 - 1) * var729.wid] & 512 != 0;
                                                     } else {
                                                         var784 = true;
@@ -1481,7 +1481,7 @@ class Decoy extends en.Mob {
                                             var449 = var370 + var383 * var447;
                                             var451 = var446[var449];
                                             if (var451 & 8 != 0) {
-                                                if (var370 < 0 || var370 >= var60.wid || var383 + 1 < 0 || var383 + 1 >= var60.hei || var60.collisions[var370 + (var383 + 1) * var60.wid] & 1 != 0) {
+                                                if (var60.hasColl(var370, var383 + 1)) {
                                                     var74 = var370 >= 0 && var370 < var60.wid && var383 - 1 >= 0 && var383 - 1 < var60.hei && var60.collisions[var370 + (var383 - 1) * var60.wid] & 512 != 0;
                                                 } else {
                                                     var74 = true;
@@ -1514,7 +1514,7 @@ class Decoy extends en.Mob {
                                     var449 = var370 + var383 * var447;
                                     var451 = var446[var449];
                                     if (var451 & 8 != 0) {
-                                        if (var370 < 0 || var370 >= var60.wid || var383 + 1 < 0 || var383 + 1 >= var60.hei || var60.collisions[var370 + (var383 + 1) * var60.wid] & 1 != 0) {
+                                        if (var60.hasColl(var370, var383 + 1)) {
                                             var74 = var370 >= 0 && var370 < var60.wid && var383 - 1 >= 0 && var383 - 1 < var60.hei && var60.collisions[var370 + (var383 - 1) * var60.wid] & 512 != 0;
                                         } else {
                                             var74 = true;
@@ -1576,7 +1576,7 @@ class Decoy extends en.Mob {
                                                 var555 = var392 + var405 * var553;
                                                 var557 = var552[var555];
                                                 if (var557 & 8 != 0) {
-                                                    if (var392 < 0 || var392 >= var72.wid || var405 + 1 < 0 || var405 + 1 >= var72.hei || var72.collisions[var392 + (var405 + 1) * var72.wid] & 1 != 0) {
+                                                    if (var72.hasColl(var392, var405 + 1)) {
                                                         var80 = var392 >= 0 && var392 < var72.wid && var405 - 1 >= 0 && var405 - 1 < var72.hei && var72.collisions[var392 + (var405 - 1) * var72.wid] & 512 != 0;
                                                     } else {
                                                         var80 = true;
@@ -1609,7 +1609,7 @@ class Decoy extends en.Mob {
                                         var555 = var392 + var405 * var553;
                                         var557 = var552[var555];
                                         if (var557 & 8 != 0) {
-                                            if (var392 < 0 || var392 >= var72.wid || var405 + 1 < 0 || var405 + 1 >= var72.hei || var72.collisions[var392 + (var405 + 1) * var72.wid] & 1 != 0) {
+                                            if (var72.hasColl(var392, var405 + 1)) {
                                                 var80 = var392 >= 0 && var392 < var72.wid && var405 - 1 >= 0 && var405 - 1 < var72.hei && var72.collisions[var392 + (var405 - 1) * var72.wid] & 512 != 0;
                                             } else {
                                                 var80 = true;
@@ -1706,7 +1706,7 @@ class Decoy extends en.Mob {
                                                         var686 = var85 + var642 * var684;
                                                         var688 = var683[var686];
                                                         if (var688 & 8 != 0) {
-                                                            if (var85 < 0 || var85 >= var677.wid || var642 + 1 < 0 || var642 + 1 >= var677.hei || var677.collisions[var85 + (var642 + 1) * var677.wid] & 1 != 0) {
+                                                            if (var677.hasColl(var85, var642 + 1)) {
                                                                 var94 = var85 >= 0 && var85 < var677.wid && var642 - 1 >= 0 && var642 - 1 < var677.hei && var677.collisions[var85 + (var642 - 1) * var677.wid] & 512 != 0;
                                                             } else {
                                                                 var94 = true;
@@ -1739,7 +1739,7 @@ class Decoy extends en.Mob {
                                                 var686 = var85 + var642 * var684;
                                                 var688 = var683[var686];
                                                 if (var688 & 8 != 0) {
-                                                    if (var85 < 0 || var85 >= var677.wid || var642 + 1 < 0 || var642 + 1 >= var677.hei || var677.collisions[var85 + (var642 + 1) * var677.wid] & 1 != 0) {
+                                                    if (var677.hasColl(var85, var642 + 1)) {
                                                         var94 = var85 >= 0 && var85 < var677.wid && var642 - 1 >= 0 && var642 - 1 < var677.hei && var677.collisions[var85 + (var642 - 1) * var677.wid] & 512 != 0;
                                                     } else {
                                                         var94 = true;
@@ -1814,7 +1814,7 @@ class Decoy extends en.Mob {
                                                         var805 = var758 + var85 * var803;
                                                         var807 = var802[var805];
                                                         if (var807 & 8 != 0) {
-                                                            if (var758 < 0 || var758 >= var796.wid || var85 + 1 < 0 || var85 + 1 >= var796.hei || var796.collisions[var758 + (var85 + 1) * var796.wid] & 1 != 0) {
+                                                            if (var796.hasColl(var758, var85 + 1)) {
                                                                 var851 = var758 >= 0 && var758 < var796.wid && var85 - 1 >= 0 && var85 - 1 < var796.hei && var796.collisions[var758 + (var85 - 1) * var796.wid] & 512 != 0;
                                                             } else {
                                                                 var851 = true;
@@ -1847,7 +1847,7 @@ class Decoy extends en.Mob {
                                                 var805 = var758 + var85 * var803;
                                                 var807 = var802[var805];
                                                 if (var807 & 8 != 0) {
-                                                    if (var758 < 0 || var758 >= var796.wid || var85 + 1 < 0 || var85 + 1 >= var796.hei || var796.collisions[var758 + (var85 + 1) * var796.wid] & 1 != 0) {
+                                                    if (var796.hasColl(var758, var85 + 1)) {
                                                         var851 = var758 >= 0 && var758 < var796.wid && var85 - 1 >= 0 && var85 - 1 < var796.hei && var796.collisions[var758 + (var85 - 1) * var796.wid] & 512 != 0;
                                                     } else {
                                                         var851 = true;

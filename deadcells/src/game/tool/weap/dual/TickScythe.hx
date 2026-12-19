@@ -842,7 +842,7 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                         }
                         if (var764 >= 0 && var764 < var37.wid && var777 >= 0 && var777 < var37.hei) {
                             if (var37.collisions[var764 + var777 * var37.wid] & 8 != 0) {
-                                if (var764 < 0 || var764 >= var37.wid || var777 + 1 < 0 || var777 + 1 >= var37.hei || var37.collisions[var764 + (var777 + 1) * var37.wid] & 1 != 0) {
+                                if (var37.hasColl(var764, var777 + 1)) {
                                     var49 = var764 >= 0 && var764 < var37.wid && var777 - 1 >= 0 && var777 - 1 < var37.hei && var37.collisions[var764 + (var777 - 1) * var37.wid] & 512 != 0;
                                 } else {
                                     var49 = true;
@@ -868,7 +868,7 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                     }
                     if (var764 >= 0 && var764 < var37.wid && var777 >= 0 && var777 < var37.hei) {
                         if (var37.collisions[var764 + var777 * var37.wid] & 8 != 0) {
-                            if (var764 < 0 || var764 >= var37.wid || var777 + 1 < 0 || var777 + 1 >= var37.hei || var37.collisions[var764 + (var777 + 1) * var37.wid] & 1 != 0) {
+                            if (var37.hasColl(var764, var777 + 1)) {
                                 var49 = var764 >= 0 && var764 < var37.wid && var777 - 1 >= 0 && var777 - 1 < var37.hei && var37.collisions[var764 + (var777 - 1) * var37.wid] & 512 != 0;
                             } else {
                                 var49 = true;
@@ -915,7 +915,7 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                             }
                             if (var786 >= 0 && var786 < var47.wid && var799 >= 0 && var799 < var47.hei) {
                                 if (var47.collisions[var786 + var799 * var47.wid] & 8 != 0) {
-                                    if (var786 < 0 || var786 >= var47.wid || var799 + 1 < 0 || var799 + 1 >= var47.hei || var47.collisions[var786 + (var799 + 1) * var47.wid] & 1 != 0) {
+                                    if (var47.hasColl(var786, var799 + 1)) {
                                         var53 = var786 >= 0 && var786 < var47.wid && var799 - 1 >= 0 && var799 - 1 < var47.hei && var47.collisions[var786 + (var799 - 1) * var47.wid] & 512 != 0;
                                     } else {
                                         var53 = true;
@@ -941,7 +941,7 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                         }
                         if (var786 >= 0 && var786 < var47.wid && var799 >= 0 && var799 < var47.hei) {
                             if (var47.collisions[var786 + var799 * var47.wid] & 8 != 0) {
-                                if (var786 < 0 || var786 >= var47.wid || var799 + 1 < 0 || var799 + 1 >= var47.hei || var47.collisions[var786 + (var799 + 1) * var47.wid] & 1 != 0) {
+                                if (var47.hasColl(var786, var799 + 1)) {
                                     var53 = var786 >= 0 && var786 < var47.wid && var799 - 1 >= 0 && var799 - 1 < var47.hei && var47.collisions[var786 + (var799 - 1) * var47.wid] & 512 != 0;
                                 } else {
                                     var53 = true;
@@ -1044,7 +1044,7 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                                         var1082 = var58 + var1038 * var1080;
                                         var1084 = var1079[var1082];
                                         if (var1084 & 8 != 0) {
-                                            if (var58 < 0 || var58 >= var1073.wid || var1038 + 1 < 0 || var1038 + 1 >= var1073.hei || var1073.collisions[var58 + (var1038 + 1) * var1073.wid] & 1 != 0) {
+                                            if (var1073.hasColl(var58, var1038 + 1)) {
                                                 var67 = var58 >= 0 && var58 < var1073.wid && var1038 - 1 >= 0 && var1038 - 1 < var1073.hei && var1073.collisions[var58 + (var1038 - 1) * var1073.wid] & 512 != 0;
                                             } else {
                                                 var67 = true;
@@ -1077,7 +1077,7 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                                 var1082 = var58 + var1038 * var1080;
                                 var1084 = var1079[var1082];
                                 if (var1084 & 8 != 0) {
-                                    if (var58 < 0 || var58 >= var1073.wid || var1038 + 1 < 0 || var1038 + 1 >= var1073.hei || var1073.collisions[var58 + (var1038 + 1) * var1073.wid] & 1 != 0) {
+                                    if (var1073.hasColl(var58, var1038 + 1)) {
                                         var67 = var58 >= 0 && var58 < var1073.wid && var1038 - 1 >= 0 && var1038 - 1 < var1073.hei && var1073.collisions[var58 + (var1038 - 1) * var1073.wid] & 512 != 0;
                                     } else {
                                         var67 = true;
@@ -1161,7 +1161,7 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                                         var1201 = var1154 + var58 * var1199;
                                         var1203 = var1198[var1201];
                                         if (var1203 & 8 != 0) {
-                                            if (var1154 < 0 || var1154 >= var1192.wid || var58 + 1 < 0 || var58 + 1 >= var1192.hei || var1192.collisions[var1154 + (var58 + 1) * var1192.wid] & 1 != 0) {
+                                            if (var1192.hasColl(var1154, var58 + 1)) {
                                                 var1247 = var1154 >= 0 && var1154 < var1192.wid && var58 - 1 >= 0 && var58 - 1 < var1192.hei && var1192.collisions[var1154 + (var58 - 1) * var1192.wid] & 512 != 0;
                                             } else {
                                                 var1247 = true;
@@ -1194,7 +1194,7 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                                 var1201 = var1154 + var58 * var1199;
                                 var1203 = var1198[var1201];
                                 if (var1203 & 8 != 0) {
-                                    if (var1154 < 0 || var1154 >= var1192.wid || var58 + 1 < 0 || var58 + 1 >= var1192.hei || var1192.collisions[var1154 + (var58 + 1) * var1192.wid] & 1 != 0) {
+                                    if (var1192.hasColl(var1154, var58 + 1)) {
                                         var1247 = var1154 >= 0 && var1154 < var1192.wid && var58 - 1 >= 0 && var58 - 1 < var1192.hei && var1192.collisions[var1154 + (var58 - 1) * var1192.wid] & 512 != 0;
                                     } else {
                                         var1247 = true;
@@ -1607,7 +1607,7 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                                         }
                                         if (var279 >= 0 && var279 < var49.wid && var292 >= 0 && var292 < var49.hei) {
                                             if (var49.collisions[var279 + var292 * var49.wid] & 8 != 0) {
-                                                if (var279 < 0 || var279 >= var49.wid || var292 + 1 < 0 || var292 + 1 >= var49.hei || var49.collisions[var279 + (var292 + 1) * var49.wid] & 1 != 0) {
+                                                if (var49.hasColl(var279, var292 + 1)) {
                                                     var64 = var279 >= 0 && var279 < var49.wid && var292 - 1 >= 0 && var292 - 1 < var49.hei && var49.collisions[var279 + (var292 - 1) * var49.wid] & 512 != 0;
                                                 } else {
                                                     var64 = true;
@@ -1636,7 +1636,7 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                                 }
                                 if (var279 >= 0 && var279 < var49.wid && var292 >= 0 && var292 < var49.hei) {
                                     if (var49.collisions[var279 + var292 * var49.wid] & 8 != 0) {
-                                        if (var279 < 0 || var279 >= var49.wid || var292 + 1 < 0 || var292 + 1 >= var49.hei || var49.collisions[var279 + (var292 + 1) * var49.wid] & 1 != 0) {
+                                        if (var49.hasColl(var279, var292 + 1)) {
                                             var64 = var279 >= 0 && var279 < var49.wid && var292 - 1 >= 0 && var292 - 1 < var49.hei && var49.collisions[var279 + (var292 - 1) * var49.wid] & 512 != 0;
                                         } else {
                                             var64 = true;
@@ -1698,7 +1698,7 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                                             }
                                             if (var301 >= 0 && var301 < var62.wid && var314 >= 0 && var314 < var62.hei) {
                                                 if (var62.collisions[var301 + var314 * var62.wid] & 8 != 0) {
-                                                    if (var301 < 0 || var301 >= var62.wid || var314 + 1 < 0 || var314 + 1 >= var62.hei || var62.collisions[var301 + (var314 + 1) * var62.wid] & 1 != 0) {
+                                                    if (var62.hasColl(var301, var314 + 1)) {
                                                         var68 = var301 >= 0 && var301 < var62.wid && var314 - 1 >= 0 && var314 - 1 < var62.hei && var62.collisions[var301 + (var314 - 1) * var62.wid] & 512 != 0;
                                                     } else {
                                                         var68 = true;
@@ -1727,7 +1727,7 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                                     }
                                     if (var301 >= 0 && var301 < var62.wid && var314 >= 0 && var314 < var62.hei) {
                                         if (var62.collisions[var301 + var314 * var62.wid] & 8 != 0) {
-                                            if (var301 < 0 || var301 >= var62.wid || var314 + 1 < 0 || var314 + 1 >= var62.hei || var62.collisions[var301 + (var314 + 1) * var62.wid] & 1 != 0) {
+                                            if (var62.hasColl(var301, var314 + 1)) {
                                                 var68 = var301 >= 0 && var301 < var62.wid && var314 - 1 >= 0 && var314 - 1 < var62.hei && var62.collisions[var301 + (var314 - 1) * var62.wid] & 512 != 0;
                                             } else {
                                                 var68 = true;
@@ -1838,7 +1838,7 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                                                     }
                                                     if (var73 >= 0 && var73 < var587.wid && var552 >= 0 && var552 < var587.hei) {
                                                         if (var587.collisions[var73 + var552 * var587.wid] & 8 != 0) {
-                                                            if (var73 < 0 || var73 >= var587.wid || var552 + 1 < 0 || var552 + 1 >= var587.hei || var587.collisions[var73 + (var552 + 1) * var587.wid] & 1 != 0) {
+                                                            if (var587.hasColl(var73, var552 + 1)) {
                                                                 var82 = var73 >= 0 && var73 < var587.wid && var552 - 1 >= 0 && var552 - 1 < var587.hei && var587.collisions[var73 + (var552 - 1) * var587.wid] & 512 != 0;
                                                             } else {
                                                                 var82 = true;
@@ -1867,7 +1867,7 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                                             }
                                             if (var73 >= 0 && var73 < var587.wid && var552 >= 0 && var552 < var587.hei) {
                                                 if (var587.collisions[var73 + var552 * var587.wid] & 8 != 0) {
-                                                    if (var73 < 0 || var73 >= var587.wid || var552 + 1 < 0 || var552 + 1 >= var587.hei || var587.collisions[var73 + (var552 + 1) * var587.wid] & 1 != 0) {
+                                                    if (var587.hasColl(var73, var552 + 1)) {
                                                         var82 = var73 >= 0 && var73 < var587.wid && var552 - 1 >= 0 && var552 - 1 < var587.hei && var587.collisions[var73 + (var552 - 1) * var587.wid] & 512 != 0;
                                                     } else {
                                                         var82 = true;
@@ -1943,7 +1943,7 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                                                     }
                                                     if (var668 >= 0 && var668 < var706.wid && var73 >= 0 && var73 < var706.hei) {
                                                         if (var706.collisions[var668 + var73 * var706.wid] & 8 != 0) {
-                                                            if (var668 < 0 || var668 >= var706.wid || var73 + 1 < 0 || var73 + 1 >= var706.hei || var706.collisions[var668 + (var73 + 1) * var706.wid] & 1 != 0) {
+                                                            if (var706.hasColl(var668, var73 + 1)) {
                                                                 var761 = var668 >= 0 && var668 < var706.wid && var73 - 1 >= 0 && var73 - 1 < var706.hei && var706.collisions[var668 + (var73 - 1) * var706.wid] & 512 != 0;
                                                             } else {
                                                                 var761 = true;
@@ -1972,7 +1972,7 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                                             }
                                             if (var668 >= 0 && var668 < var706.wid && var73 >= 0 && var73 < var706.hei) {
                                                 if (var706.collisions[var668 + var73 * var706.wid] & 8 != 0) {
-                                                    if (var668 < 0 || var668 >= var706.wid || var73 + 1 < 0 || var73 + 1 >= var706.hei || var706.collisions[var668 + (var73 + 1) * var706.wid] & 1 != 0) {
+                                                    if (var706.hasColl(var668, var73 + 1)) {
                                                         var761 = var668 >= 0 && var668 < var706.wid && var73 - 1 >= 0 && var73 - 1 < var706.hei && var706.collisions[var668 + (var73 - 1) * var706.wid] & 512 != 0;
                                                     } else {
                                                         var761 = true;

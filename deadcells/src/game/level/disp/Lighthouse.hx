@@ -2065,7 +2065,7 @@ class Lighthouse extends DynamicBiomeDisp {
                 if (var15) {
                     var lmap4: LevelMap;
                     lmap4 = this.lmap;
-                    if (cx < 0 || cx >= lmap4.wid || cy + 1 < 0 || cy + 1 >= lmap4.hei || lmap4.collisions[cx + (cy + 1) * lmap4.wid] & 1 != 0) {
+                    if (lmap4.hasColl(cx, cy + 1)) {
                         super.addTile(this.groupGameplayProps, "chainDown", cx, cy, 0.5, cast 0, 0.5, null, null, null, null, null, null, null);
                     } else {
                         super.addTile(this.groupGameplayProps, "chainHanging", cx, cy, 0.5, cast 0, 0.5, null, null, null, null, null, null, null);

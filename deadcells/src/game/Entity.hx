@@ -1368,7 +1368,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                         }
                         if (var7 >= 0 && var7 < var17.wid && var8 >= 0 && var8 < var17.hei) {
                             if (var17.collisions[var7 + var8 * var17.wid] & 8 != 0) {
-                                if (var7 < 0 || var7 >= var17.wid || var8 + 1 < 0 || var8 + 1 >= var17.hei || var17.collisions[var7 + (var8 + 1) * var17.wid] & 1 != 0) {
+                                if (var17.hasColl(var7, var8 + 1)) {
                                     var22 = var7 >= 0 && var7 < var17.wid && var8 - 1 >= 0 && var8 - 1 < var17.hei && var17.collisions[var7 + (var8 - 1) * var17.wid] & 512 != 0;
                                 } else {
                                     var22 = true;
@@ -1394,7 +1394,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                     }
                     if (var7 >= 0 && var7 < var17.wid && var8 >= 0 && var8 < var17.hei) {
                         if (var17.collisions[var7 + var8 * var17.wid] & 8 != 0) {
-                            if (var7 < 0 || var7 >= var17.wid || var8 + 1 < 0 || var8 + 1 >= var17.hei || var17.collisions[var7 + (var8 + 1) * var17.wid] & 1 != 0) {
+                            if (var17.hasColl(var7, var8 + 1)) {
                                 var22 = var7 >= 0 && var7 < var17.wid && var8 - 1 >= 0 && var8 - 1 < var17.hei && var17.collisions[var7 + (var8 - 1) * var17.wid] & 512 != 0;
                             } else {
                                 var22 = true;
@@ -1452,7 +1452,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                             }
                             if (tx >= 0 && tx < var193.wid && ty >= 0 && ty < var193.hei) {
                                 if (var193.collisions[tx + ty * var193.wid] & 8 != 0) {
-                                    if (tx < 0 || tx >= var193.wid || ty + 1 < 0 || ty + 1 >= var193.hei || var193.collisions[tx + (ty + 1) * var193.wid] & 1 != 0) {
+                                    if (var193.hasColl(tx, ty + 1)) {
                                         var28 = tx >= 0 && tx < var193.wid && ty - 1 >= 0 && ty - 1 < var193.hei && var193.collisions[tx + (ty - 1) * var193.wid] & 512 != 0;
                                     } else {
                                         var28 = true;
@@ -1478,7 +1478,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                         }
                         if (tx >= 0 && tx < var193.wid && ty >= 0 && ty < var193.hei) {
                             if (var193.collisions[tx + ty * var193.wid] & 8 != 0) {
-                                if (tx < 0 || tx >= var193.wid || ty + 1 < 0 || ty + 1 >= var193.hei || var193.collisions[tx + (ty + 1) * var193.wid] & 1 != 0) {
+                                if (var193.hasColl(tx, ty + 1)) {
                                     var28 = tx >= 0 && tx < var193.wid && ty - 1 >= 0 && ty - 1 < var193.hei && var193.collisions[tx + (ty - 1) * var193.wid] & 512 != 0;
                                 } else {
                                     var28 = true;
@@ -1571,7 +1571,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                                 }
                                 if (var33 >= 0 && var33 < var331.wid && var293 >= 0 && var293 < var331.hei) {
                                     if (var331.collisions[var33 + var293 * var331.wid] & 8 != 0) {
-                                        if (var33 < 0 || var33 >= var331.wid || var293 + 1 < 0 || var293 + 1 >= var331.hei || var331.collisions[var33 + (var293 + 1) * var331.wid] & 1 != 0) {
+                                        if (var331.hasColl(var33, var293 + 1)) {
                                             var44 = var33 >= 0 && var33 < var331.wid && var293 - 1 >= 0 && var293 - 1 < var331.hei && var331.collisions[var33 + (var293 - 1) * var331.wid] & 512 != 0;
                                         } else {
                                             var44 = true;
@@ -1597,7 +1597,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                             }
                             if (var33 >= 0 && var33 < var331.wid && var293 >= 0 && var293 < var331.hei) {
                                 if (var331.collisions[var33 + var293 * var331.wid] & 8 != 0) {
-                                    if (var33 < 0 || var33 >= var331.wid || var293 + 1 < 0 || var293 + 1 >= var331.hei || var331.collisions[var33 + (var293 + 1) * var331.wid] & 1 != 0) {
+                                    if (var331.hasColl(var33, var293 + 1)) {
                                         var44 = var33 >= 0 && var33 < var331.wid && var293 - 1 >= 0 && var293 - 1 < var331.hei && var331.collisions[var33 + (var293 - 1) * var331.wid] & 512 != 0;
                                     } else {
                                         var44 = true;
@@ -1668,7 +1668,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                                 }
                                 if (var416 >= 0 && var416 < var459.wid && var33 >= 0 && var33 < var459.hei) {
                                     if (var459.collisions[var416 + var33 * var459.wid] & 8 != 0) {
-                                        if (var416 < 0 || var416 >= var459.wid || var33 + 1 < 0 || var33 + 1 >= var459.hei || var459.collisions[var416 + (var33 + 1) * var459.wid] & 1 != 0) {
+                                        if (var459.hasColl(var416, var33 + 1)) {
                                             var514 = var416 >= 0 && var416 < var459.wid && var33 - 1 >= 0 && var33 - 1 < var459.hei && var459.collisions[var416 + (var33 - 1) * var459.wid] & 512 != 0;
                                         } else {
                                             var514 = true;
@@ -1694,7 +1694,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                             }
                             if (var416 >= 0 && var416 < var459.wid && var33 >= 0 && var33 < var459.hei) {
                                 if (var459.collisions[var416 + var33 * var459.wid] & 8 != 0) {
-                                    if (var416 < 0 || var416 >= var459.wid || var33 + 1 < 0 || var33 + 1 >= var459.hei || var459.collisions[var416 + (var33 + 1) * var459.wid] & 1 != 0) {
+                                    if (var459.hasColl(var416, var33 + 1)) {
                                         var514 = var416 >= 0 && var416 < var459.wid && var33 - 1 >= 0 && var33 - 1 < var459.hei && var459.collisions[var416 + (var33 - 1) * var459.wid] & 512 != 0;
                                     } else {
                                         var514 = true;
@@ -1784,7 +1784,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         }
         var var42: Bool;
         if (var19 & 8 != 0) {
-            var42 = x < 0 || x >= var6.wid || y + 1 < 0 || y + 1 >= var6.hei || var6.collisions[x + (y + 1) * var6.wid] & 1 != 0;
+            var42 = var6.hasColl(x, y + 1);
         } else {
             return false;
         }
@@ -4326,7 +4326,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         var var119: Float;
         var var121: Float;
         var var4: LevelMap = (this._level == null ? null : this._level.map);
-        if (this_ < 0 || this_ >= var4.wid || x + 1 < 0 || x + 1 >= var4.hei || var4.collisions[this_ + (x + 1) * var4.wid] & 1 != 0) {
+        if (var4.hasColl(this_, x + 1)) {
             if (this._level == null) {
                 var11 = null;
             } else {
@@ -5611,7 +5611,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                                             }
                                             if (var176 >= 0 && var176 < var31.wid && var189 >= 0 && var189 < var31.hei) {
                                                 if (var31.collisions[var176 + var189 * var31.wid] & 8 != 0) {
-                                                    if (var176 < 0 || var176 >= var31.wid || var189 + 1 < 0 || var189 + 1 >= var31.hei || var31.collisions[var176 + (var189 + 1) * var31.wid] & 1 != 0) {
+                                                    if (var31.hasColl(var176, var189 + 1)) {
                                                         var46 = var176 >= 0 && var176 < var31.wid && var189 - 1 >= 0 && var189 - 1 < var31.hei && var31.collisions[var176 + (var189 - 1) * var31.wid] & 512 != 0;
                                                     } else {
                                                         var46 = true;
@@ -5637,7 +5637,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                                         }
                                         if (var176 >= 0 && var176 < var31.wid && var189 >= 0 && var189 < var31.hei) {
                                             if (var31.collisions[var176 + var189 * var31.wid] & 8 != 0) {
-                                                if (var176 < 0 || var176 >= var31.wid || var189 + 1 < 0 || var189 + 1 >= var31.hei || var31.collisions[var176 + (var189 + 1) * var31.wid] & 1 != 0) {
+                                                if (var31.hasColl(var176, var189 + 1)) {
                                                     var46 = var176 >= 0 && var176 < var31.wid && var189 - 1 >= 0 && var189 - 1 < var31.hei && var31.collisions[var176 + (var189 - 1) * var31.wid] & 512 != 0;
                                                 } else {
                                                     var46 = true;
@@ -5685,7 +5685,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                                                 }
                                                 if (var198 >= 0 && var198 < var44.wid && var211 >= 0 && var211 < var44.hei) {
                                                     if (var44.collisions[var198 + var211 * var44.wid] & 8 != 0) {
-                                                        if (var198 < 0 || var198 >= var44.wid || var211 + 1 < 0 || var211 + 1 >= var44.hei || var44.collisions[var198 + (var211 + 1) * var44.wid] & 1 != 0) {
+                                                        if (var44.hasColl(var198, var211 + 1)) {
                                                             var50 = var198 >= 0 && var198 < var44.wid && var211 - 1 >= 0 && var211 - 1 < var44.hei && var44.collisions[var198 + (var211 - 1) * var44.wid] & 512 != 0;
                                                         } else {
                                                             var50 = true;
@@ -5711,7 +5711,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                                             }
                                             if (var198 >= 0 && var198 < var44.wid && var211 >= 0 && var211 < var44.hei) {
                                                 if (var44.collisions[var198 + var211 * var44.wid] & 8 != 0) {
-                                                    if (var198 < 0 || var198 >= var44.wid || var211 + 1 < 0 || var211 + 1 >= var44.hei || var44.collisions[var198 + (var211 + 1) * var44.wid] & 1 != 0) {
+                                                    if (var44.hasColl(var198, var211 + 1)) {
                                                         var50 = var198 >= 0 && var198 < var44.wid && var211 - 1 >= 0 && var211 - 1 < var44.hei && var44.collisions[var198 + (var211 - 1) * var44.wid] & 512 != 0;
                                                     } else {
                                                         var50 = true;
@@ -5803,7 +5803,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                                                                 var494 = var55 + var450 * var492;
                                                                 var496 = var491[var494];
                                                                 if (var496 & 8 != 0) {
-                                                                    if (var55 < 0 || var55 >= var485.wid || var450 + 1 < 0 || var450 + 1 >= var485.hei || var485.collisions[var55 + (var450 + 1) * var485.wid] & 1 != 0) {
+                                                                    if (var485.hasColl(var55, var450 + 1)) {
                                                                         var64 = var55 >= 0 && var55 < var485.wid && var450 - 1 >= 0 && var450 - 1 < var485.hei && var485.collisions[var55 + (var450 - 1) * var485.wid] & 512 != 0;
                                                                     } else {
                                                                         var64 = true;
@@ -5836,7 +5836,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                                                         var494 = var55 + var450 * var492;
                                                         var496 = var491[var494];
                                                         if (var496 & 8 != 0) {
-                                                            if (var55 < 0 || var55 >= var485.wid || var450 + 1 < 0 || var450 + 1 >= var485.hei || var485.collisions[var55 + (var450 + 1) * var485.wid] & 1 != 0) {
+                                                            if (var485.hasColl(var55, var450 + 1)) {
                                                                 var64 = var55 >= 0 && var55 < var485.wid && var450 - 1 >= 0 && var450 - 1 < var485.hei && var485.collisions[var55 + (var450 - 1) * var485.wid] & 512 != 0;
                                                             } else {
                                                                 var64 = true;
@@ -5908,7 +5908,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                                                                 var613 = var566 + var55 * var611;
                                                                 var615 = var610[var613];
                                                                 if (var615 & 8 != 0) {
-                                                                    if (var566 < 0 || var566 >= var604.wid || var55 + 1 < 0 || var55 + 1 >= var604.hei || var604.collisions[var566 + (var55 + 1) * var604.wid] & 1 != 0) {
+                                                                    if (var604.hasColl(var566, var55 + 1)) {
                                                                         var659 = var566 >= 0 && var566 < var604.wid && var55 - 1 >= 0 && var55 - 1 < var604.hei && var604.collisions[var566 + (var55 - 1) * var604.wid] & 512 != 0;
                                                                     } else {
                                                                         var659 = true;
@@ -5941,7 +5941,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                                                         var613 = var566 + var55 * var611;
                                                         var615 = var610[var613];
                                                         if (var615 & 8 != 0) {
-                                                            if (var566 < 0 || var566 >= var604.wid || var55 + 1 < 0 || var55 + 1 >= var604.hei || var604.collisions[var566 + (var55 + 1) * var604.wid] & 1 != 0) {
+                                                            if (var604.hasColl(var566, var55 + 1)) {
                                                                 var659 = var566 >= 0 && var566 < var604.wid && var55 - 1 >= 0 && var55 - 1 < var604.hei && var604.collisions[var566 + (var55 - 1) * var604.wid] & 512 != 0;
                                                             } else {
                                                                 var659 = true;
@@ -6129,7 +6129,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                                         }
                                         if (var176 >= 0 && var176 < var31.wid && var189 >= 0 && var189 < var31.hei) {
                                             if (var31.collisions[var176 + var189 * var31.wid] & 8 != 0) {
-                                                if (var176 < 0 || var176 >= var31.wid || var189 + 1 < 0 || var189 + 1 >= var31.hei || var31.collisions[var176 + (var189 + 1) * var31.wid] & 1 != 0) {
+                                                if (var31.hasColl(var176, var189 + 1)) {
                                                     var46 = var176 >= 0 && var176 < var31.wid && var189 - 1 >= 0 && var189 - 1 < var31.hei && var31.collisions[var176 + (var189 - 1) * var31.wid] & 512 != 0;
                                                 } else {
                                                     var46 = true;
@@ -6155,7 +6155,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                                     }
                                     if (var176 >= 0 && var176 < var31.wid && var189 >= 0 && var189 < var31.hei) {
                                         if (var31.collisions[var176 + var189 * var31.wid] & 8 != 0) {
-                                            if (var176 < 0 || var176 >= var31.wid || var189 + 1 < 0 || var189 + 1 >= var31.hei || var31.collisions[var176 + (var189 + 1) * var31.wid] & 1 != 0) {
+                                            if (var31.hasColl(var176, var189 + 1)) {
                                                 var46 = var176 >= 0 && var176 < var31.wid && var189 - 1 >= 0 && var189 - 1 < var31.hei && var31.collisions[var176 + (var189 - 1) * var31.wid] & 512 != 0;
                                             } else {
                                                 var46 = true;
@@ -6203,7 +6203,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                                             }
                                             if (var198 >= 0 && var198 < var44.wid && var211 >= 0 && var211 < var44.hei) {
                                                 if (var44.collisions[var198 + var211 * var44.wid] & 8 != 0) {
-                                                    if (var198 < 0 || var198 >= var44.wid || var211 + 1 < 0 || var211 + 1 >= var44.hei || var44.collisions[var198 + (var211 + 1) * var44.wid] & 1 != 0) {
+                                                    if (var44.hasColl(var198, var211 + 1)) {
                                                         var50 = var198 >= 0 && var198 < var44.wid && var211 - 1 >= 0 && var211 - 1 < var44.hei && var44.collisions[var198 + (var211 - 1) * var44.wid] & 512 != 0;
                                                     } else {
                                                         var50 = true;
@@ -6229,7 +6229,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                                         }
                                         if (var198 >= 0 && var198 < var44.wid && var211 >= 0 && var211 < var44.hei) {
                                             if (var44.collisions[var198 + var211 * var44.wid] & 8 != 0) {
-                                                if (var198 < 0 || var198 >= var44.wid || var211 + 1 < 0 || var211 + 1 >= var44.hei || var44.collisions[var198 + (var211 + 1) * var44.wid] & 1 != 0) {
+                                                if (var44.hasColl(var198, var211 + 1)) {
                                                     var50 = var198 >= 0 && var198 < var44.wid && var211 - 1 >= 0 && var211 - 1 < var44.hei && var44.collisions[var198 + (var211 - 1) * var44.wid] & 512 != 0;
                                                 } else {
                                                     var50 = true;
@@ -6321,7 +6321,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                                                             var494 = var55 + var450 * var492;
                                                             var496 = var491[var494];
                                                             if (var496 & 8 != 0) {
-                                                                if (var55 < 0 || var55 >= var485.wid || var450 + 1 < 0 || var450 + 1 >= var485.hei || var485.collisions[var55 + (var450 + 1) * var485.wid] & 1 != 0) {
+                                                                if (var485.hasColl(var55, var450 + 1)) {
                                                                     var64 = var55 >= 0 && var55 < var485.wid && var450 - 1 >= 0 && var450 - 1 < var485.hei && var485.collisions[var55 + (var450 - 1) * var485.wid] & 512 != 0;
                                                                 } else {
                                                                     var64 = true;
@@ -6354,7 +6354,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                                                     var494 = var55 + var450 * var492;
                                                     var496 = var491[var494];
                                                     if (var496 & 8 != 0) {
-                                                        if (var55 < 0 || var55 >= var485.wid || var450 + 1 < 0 || var450 + 1 >= var485.hei || var485.collisions[var55 + (var450 + 1) * var485.wid] & 1 != 0) {
+                                                        if (var485.hasColl(var55, var450 + 1)) {
                                                             var64 = var55 >= 0 && var55 < var485.wid && var450 - 1 >= 0 && var450 - 1 < var485.hei && var485.collisions[var55 + (var450 - 1) * var485.wid] & 512 != 0;
                                                         } else {
                                                             var64 = true;
@@ -6426,7 +6426,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                                                             var613 = var566 + var55 * var611;
                                                             var615 = var610[var613];
                                                             if (var615 & 8 != 0) {
-                                                                if (var566 < 0 || var566 >= var604.wid || var55 + 1 < 0 || var55 + 1 >= var604.hei || var604.collisions[var566 + (var55 + 1) * var604.wid] & 1 != 0) {
+                                                                if (var604.hasColl(var566, var55 + 1)) {
                                                                     var659 = var566 >= 0 && var566 < var604.wid && var55 - 1 >= 0 && var55 - 1 < var604.hei && var604.collisions[var566 + (var55 - 1) * var604.wid] & 512 != 0;
                                                                 } else {
                                                                     var659 = true;
@@ -6459,7 +6459,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                                                     var613 = var566 + var55 * var611;
                                                     var615 = var610[var613];
                                                     if (var615 & 8 != 0) {
-                                                        if (var566 < 0 || var566 >= var604.wid || var55 + 1 < 0 || var55 + 1 >= var604.hei || var604.collisions[var566 + (var55 + 1) * var604.wid] & 1 != 0) {
+                                                        if (var604.hasColl(var566, var55 + 1)) {
                                                             var659 = var566 >= 0 && var566 < var604.wid && var55 - 1 >= 0 && var55 - 1 < var604.hei && var604.collisions[var566 + (var55 - 1) * var604.wid] & 512 != 0;
                                                         } else {
                                                             var659 = true;
@@ -6699,11 +6699,11 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 var cy3: Int;
                 cy3 = this.cy;
                 if (var81 >= 0 && var81 < var77.wid && cy3 >= 0 && cy3 < var77.hei) {
-                    if (var81 < 0 || var81 >= var77.wid || cy3 < 0 || cy3 >= var77.hei || var77.collisions[var81 + cy3 * var77.wid] & 225 == 1) {
+                    if (var77.hasCollEq(var81, cy3, 225, 1)) {
                         var var19: Bool;
                         if (var81 >= 0 && var81 < var77.wid && cy3 >= 0 && cy3 < var77.hei) {
                             if (var77.collisions[var81 + cy3 * var77.wid] & 8 != 0) {
-                                if (var81 < 0 || var81 >= var77.wid || cy3 + 1 < 0 || cy3 + 1 >= var77.hei || var77.collisions[var81 + (cy3 + 1) * var77.wid] & 1 != 0) {
+                                if (var77.hasColl(var81, cy3 + 1)) {
                                     var19 = var81 >= 0 && var81 < var77.wid && cy3 - 1 >= 0 && cy3 - 1 < var77.hei && var77.collisions[var81 + (cy3 - 1) * var77.wid] & 512 != 0;
                                 } else {
                                     var19 = true;
@@ -6847,14 +6847,14 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                             var826 = var824 + var825;
                             var827 = this.cy;
                             if (var826 >= 0 && var826 < var822.wid && var827 >= 0 && var827 < var822.hei) {
-                                if (var826 < 0 || var826 >= var822.wid || var827 < 0 || var827 >= var822.hei || var822.collisions[var826 + var827 * var822.wid] & 225 == 1) {
+                                if (var822.hasCollEq(var826, var827, 225, 1)) {
                                     if (var826 >= 0 && var826 < var822.wid && var827 >= 0 && var827 < var822.hei) {
                                         var853 = var822.collisions;
                                         var854 = var822.wid;
                                         var856 = var826 + var827 * var854;
                                         var858 = var853[var856];
                                         if (var858 & 8 != 0) {
-                                            if (var826 < 0 || var826 >= var822.wid || var827 + 1 < 0 || var827 + 1 >= var822.hei || var822.collisions[var826 + (var827 + 1) * var822.wid] & 1 != 0) {
+                                            if (var822.hasColl(var826, var827 + 1)) {
                                                 var902 = var826 >= 0 && var826 < var822.wid && var827 - 1 >= 0 && var827 - 1 < var822.hei && var822.collisions[var826 + (var827 - 1) * var822.wid] & 512 != 0;
                                             } else {
                                                 var902 = true;
@@ -6974,14 +6974,14 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                             var826 = var824 + var825;
                             var827 = this.cy;
                             if (var826 >= 0 && var826 < var822.wid && var827 >= 0 && var827 < var822.hei) {
-                                if (var826 < 0 || var826 >= var822.wid || var827 < 0 || var827 >= var822.hei || var822.collisions[var826 + var827 * var822.wid] & 225 == 1) {
+                                if (var822.hasCollEq(var826, var827, 225, 1)) {
                                     if (var826 >= 0 && var826 < var822.wid && var827 >= 0 && var827 < var822.hei) {
                                         var853 = var822.collisions;
                                         var854 = var822.wid;
                                         var856 = var826 + var827 * var854;
                                         var858 = var853[var856];
                                         if (var858 & 8 != 0) {
-                                            if (var826 < 0 || var826 >= var822.wid || var827 + 1 < 0 || var827 + 1 >= var822.hei || var822.collisions[var826 + (var827 + 1) * var822.wid] & 1 != 0) {
+                                            if (var822.hasColl(var826, var827 + 1)) {
                                                 var902 = var826 >= 0 && var826 < var822.wid && var827 - 1 >= 0 && var827 - 1 < var822.hei && var822.collisions[var826 + (var827 - 1) * var822.wid] & 512 != 0;
                                             } else {
                                                 var902 = true;
@@ -7603,14 +7603,14 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                     var826 = var824 + var825;
                     var827 = this.cy;
                     if (var826 >= 0 && var826 < var822.wid && var827 >= 0 && var827 < var822.hei) {
-                        if (var826 < 0 || var826 >= var822.wid || var827 < 0 || var827 >= var822.hei || var822.collisions[var826 + var827 * var822.wid] & 225 == 1) {
+                        if (var822.hasCollEq(var826, var827, 225, 1)) {
                             if (var826 >= 0 && var826 < var822.wid && var827 >= 0 && var827 < var822.hei) {
                                 var853 = var822.collisions;
                                 var854 = var822.wid;
                                 var856 = var826 + var827 * var854;
                                 var858 = var853[var856];
                                 if (var858 & 8 != 0) {
-                                    if (var826 < 0 || var826 >= var822.wid || var827 + 1 < 0 || var827 + 1 >= var822.hei || var822.collisions[var826 + (var827 + 1) * var822.wid] & 1 != 0) {
+                                    if (var822.hasColl(var826, var827 + 1)) {
                                         var902 = var826 >= 0 && var826 < var822.wid && var827 - 1 >= 0 && var827 - 1 < var822.hei && var822.collisions[var826 + (var827 - 1) * var822.wid] & 512 != 0;
                                     } else {
                                         var902 = true;
@@ -7931,7 +7931,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             var var1315: Bool;
             if (cx17 >= 0 && cx17 < var1256.wid && var1261 >= 0 && var1261 < var1256.hei) {
                 if (var1256.collisions[cx17 + var1261 * var1256.wid] & 8 != 0) {
-                    if (cx17 < 0 || cx17 >= var1256.wid || var1261 + 1 < 0 || var1261 + 1 >= var1256.hei || var1256.collisions[cx17 + (var1261 + 1) * var1256.wid] & 1 != 0) {
+                    if (var1256.hasColl(cx17, var1261 + 1)) {
                         var1315 = cx17 >= 0 && cx17 < var1256.wid && var1261 - 1 >= 0 && var1261 - 1 < var1256.hei && var1256.collisions[cx17 + (var1261 - 1) * var1256.wid] & 512 != 0;
                     } else {
                         var1315 = true;
@@ -8640,7 +8640,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 var var1933: Bool;
                 if (cx31 >= 0 && cx31 < var1874.wid && var1879 >= 0 && var1879 < var1874.hei) {
                     if (var1874.collisions[cx31 + var1879 * var1874.wid] & 8 != 0) {
-                        if (cx31 < 0 || cx31 >= var1874.wid || var1879 + 1 < 0 || var1879 + 1 >= var1874.hei || var1874.collisions[cx31 + (var1879 + 1) * var1874.wid] & 1 != 0) {
+                        if (var1874.hasColl(cx31, var1879 + 1)) {
                             var1933 = cx31 >= 0 && cx31 < var1874.wid && var1879 - 1 >= 0 && var1879 - 1 < var1874.hei && var1874.collisions[cx31 + (var1879 - 1) * var1874.wid] & 512 != 0;
                         } else {
                             var1933 = true;

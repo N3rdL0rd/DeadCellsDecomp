@@ -58,7 +58,7 @@ class PrisonRoof extends BiomeDisp {
                     if (!var23) {
                         var lmap2: LevelMap;
                         lmap2 = this.lmap;
-                        var27 = cx < 0 || cx >= lmap2.wid || cy + 1 < 0 || cy + 1 >= lmap2.hei || lmap2.collisions[cx + (cy + 1) * lmap2.wid] & 1 != 0;
+                        var27 = lmap2.hasColl(cx, cy + 1);
                     } else {
                         var27 = false;
                     }
@@ -89,7 +89,7 @@ class PrisonRoof extends BiomeDisp {
                     if (!(lmap4.hasColl(cx, cy))) {
                         var lmap5: LevelMap;
                         lmap5 = this.lmap;
-                        var145 = cx < 0 || cx >= lmap5.wid || cy + 1 < 0 || cy + 1 >= lmap5.hei || lmap5.collisions[cx + (cy + 1) * lmap5.wid] & 1 != 0;
+                        var145 = lmap5.hasColl(cx, cy + 1);
                     } else {
                         var145 = false;
                     }
@@ -284,7 +284,7 @@ class PrisonRoof extends BiomeDisp {
                         lmap2 = this.lmap;
                         var var497: Int;
                         var497 = z.ymin - 1;
-                        if ((x < 0 || x >= lmap2.wid || var497 < 0 || var497 >= lmap2.hei || lmap2.collisions[x + var497 * lmap2.wid] & 225 == 1) != hasCeiling) {
+                        if ((lmap2.hasCollEq(x, var497, 225, 1)) != hasCeiling) {
                             validForAlcove = false;
                             break;
                         }

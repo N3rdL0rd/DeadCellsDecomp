@@ -543,7 +543,7 @@ class Worm extends en.Mob {
                                             }
                                             if (var216 >= 0 && var216 < var284.wid && var224 >= 0 && var224 < var284.hei) {
                                                 if (var284.collisions[var216 + var224 * var284.wid] & 8 != 0) {
-                                                    if (var216 < 0 || var216 >= var284.wid || var224 + 1 < 0 || var224 + 1 >= var284.hei || var284.collisions[var216 + (var224 + 1) * var284.wid] & 1 != 0) {
+                                                    if (var284.hasColl(var216, var224 + 1)) {
                                                         var52 = var216 >= 0 && var216 < var284.wid && var224 - 1 >= 0 && var224 - 1 < var284.hei && var284.collisions[var216 + (var224 - 1) * var284.wid] & 512 != 0;
                                                     } else {
                                                         var52 = true;
@@ -569,7 +569,7 @@ class Worm extends en.Mob {
                                         }
                                         if (var216 >= 0 && var216 < var284.wid && var224 >= 0 && var224 < var284.hei) {
                                             if (var284.collisions[var216 + var224 * var284.wid] & 8 != 0) {
-                                                if (var216 < 0 || var216 >= var284.wid || var224 + 1 < 0 || var224 + 1 >= var284.hei || var284.collisions[var216 + (var224 + 1) * var284.wid] & 1 != 0) {
+                                                if (var284.hasColl(var216, var224 + 1)) {
                                                     var52 = var216 >= 0 && var216 < var284.wid && var224 - 1 >= 0 && var224 - 1 < var284.hei && var284.collisions[var216 + (var224 - 1) * var284.wid] & 512 != 0;
                                                 } else {
                                                     var52 = true;
@@ -616,7 +616,7 @@ class Worm extends en.Mob {
                                                 }
                                                 if (var233 >= 0 && var233 < var30.wid && var246 >= 0 && var246 < var30.hei) {
                                                     if (var30.collisions[var233 + var246 * var30.wid] & 8 != 0) {
-                                                        if (var233 < 0 || var233 >= var30.wid || var246 + 1 < 0 || var246 + 1 >= var30.hei || var30.collisions[var233 + (var246 + 1) * var30.wid] & 1 != 0) {
+                                                        if (var30.hasColl(var233, var246 + 1)) {
                                                             var58 = var233 >= 0 && var233 < var30.wid && var246 - 1 >= 0 && var246 - 1 < var30.hei && var30.collisions[var233 + (var246 - 1) * var30.wid] & 512 != 0;
                                                         } else {
                                                             var58 = true;
@@ -642,7 +642,7 @@ class Worm extends en.Mob {
                                             }
                                             if (var233 >= 0 && var233 < var30.wid && var246 >= 0 && var246 < var30.hei) {
                                                 if (var30.collisions[var233 + var246 * var30.wid] & 8 != 0) {
-                                                    if (var233 < 0 || var233 >= var30.wid || var246 + 1 < 0 || var246 + 1 >= var30.hei || var30.collisions[var233 + (var246 + 1) * var30.wid] & 1 != 0) {
+                                                    if (var30.hasColl(var233, var246 + 1)) {
                                                         var58 = var233 >= 0 && var233 < var30.wid && var246 - 1 >= 0 && var246 - 1 < var30.hei && var30.collisions[var233 + (var246 - 1) * var30.wid] & 512 != 0;
                                                     } else {
                                                         var58 = true;
@@ -757,7 +757,7 @@ class Worm extends en.Mob {
                                                                 var529 = var63 + var485 * var527;
                                                                 var531 = var526[var529];
                                                                 if (var531 & 8 != 0) {
-                                                                    if (var63 < 0 || var63 >= var520.wid || var485 + 1 < 0 || var485 + 1 >= var520.hei || var520.collisions[var63 + (var485 + 1) * var520.wid] & 1 != 0) {
+                                                                    if (var520.hasColl(var63, var485 + 1)) {
                                                                         var72 = var63 >= 0 && var63 < var520.wid && var485 - 1 >= 0 && var485 - 1 < var520.hei && var520.collisions[var63 + (var485 - 1) * var520.wid] & 512 != 0;
                                                                     } else {
                                                                         var72 = true;
@@ -790,7 +790,7 @@ class Worm extends en.Mob {
                                                         var529 = var63 + var485 * var527;
                                                         var531 = var526[var529];
                                                         if (var531 & 8 != 0) {
-                                                            if (var63 < 0 || var63 >= var520.wid || var485 + 1 < 0 || var485 + 1 >= var520.hei || var520.collisions[var63 + (var485 + 1) * var520.wid] & 1 != 0) {
+                                                            if (var520.hasColl(var63, var485 + 1)) {
                                                                 var72 = var63 >= 0 && var63 < var520.wid && var485 - 1 >= 0 && var485 - 1 < var520.hei && var520.collisions[var63 + (var485 - 1) * var520.wid] & 512 != 0;
                                                             } else {
                                                                 var72 = true;
@@ -874,7 +874,7 @@ class Worm extends en.Mob {
                                                                 var648 = var601 + var63 * var646;
                                                                 var650 = var645[var648];
                                                                 if (var650 & 8 != 0) {
-                                                                    if (var601 < 0 || var601 >= var639.wid || var63 + 1 < 0 || var63 + 1 >= var639.hei || var639.collisions[var601 + (var63 + 1) * var639.wid] & 1 != 0) {
+                                                                    if (var639.hasColl(var601, var63 + 1)) {
                                                                         var694 = var601 >= 0 && var601 < var639.wid && var63 - 1 >= 0 && var63 - 1 < var639.hei && var639.collisions[var601 + (var63 - 1) * var639.wid] & 512 != 0;
                                                                     } else {
                                                                         var694 = true;
@@ -907,7 +907,7 @@ class Worm extends en.Mob {
                                                         var648 = var601 + var63 * var646;
                                                         var650 = var645[var648];
                                                         if (var650 & 8 != 0) {
-                                                            if (var601 < 0 || var601 >= var639.wid || var63 + 1 < 0 || var63 + 1 >= var639.hei || var639.collisions[var601 + (var63 + 1) * var639.wid] & 1 != 0) {
+                                                            if (var639.hasColl(var601, var63 + 1)) {
                                                                 var694 = var601 >= 0 && var601 < var639.wid && var63 - 1 >= 0 && var63 - 1 < var639.hei && var639.collisions[var601 + (var63 - 1) * var639.wid] & 512 != 0;
                                                             } else {
                                                                 var694 = true;
@@ -1203,7 +1203,7 @@ class Worm extends en.Mob {
                                             }
                                             if (var946 >= 0 && var946 < var1023.wid && var959 >= 0 && var959 < var1023.hei) {
                                                 if (var1023.collisions[var946 + var959 * var1023.wid] & 8 != 0) {
-                                                    if (var946 < 0 || var946 >= var1023.wid || var959 + 1 < 0 || var959 + 1 >= var1023.hei || var1023.collisions[var946 + (var959 + 1) * var1023.wid] & 1 != 0) {
+                                                    if (var1023.hasColl(var946, var959 + 1)) {
                                                         var1078 = var946 >= 0 && var946 < var1023.wid && var959 - 1 >= 0 && var959 - 1 < var1023.hei && var1023.collisions[var946 + (var959 - 1) * var1023.wid] & 512 != 0;
                                                     } else {
                                                         var1078 = true;
@@ -1229,7 +1229,7 @@ class Worm extends en.Mob {
                                         }
                                         if (var946 >= 0 && var946 < var1023.wid && var959 >= 0 && var959 < var1023.hei) {
                                             if (var1023.collisions[var946 + var959 * var1023.wid] & 8 != 0) {
-                                                if (var946 < 0 || var946 >= var1023.wid || var959 + 1 < 0 || var959 + 1 >= var1023.hei || var1023.collisions[var946 + (var959 + 1) * var1023.wid] & 1 != 0) {
+                                                if (var1023.hasColl(var946, var959 + 1)) {
                                                     var1078 = var946 >= 0 && var946 < var1023.wid && var959 - 1 >= 0 && var959 - 1 < var1023.hei && var1023.collisions[var946 + (var959 - 1) * var1023.wid] & 512 != 0;
                                                 } else {
                                                     var1078 = true;
@@ -1276,7 +1276,7 @@ class Worm extends en.Mob {
                                                 }
                                                 if (var968 >= 0 && var968 < var1137.wid && var981 >= 0 && var981 < var1137.hei) {
                                                     if (var1137.collisions[var968 + var981 * var1137.wid] & 8 != 0) {
-                                                        if (var968 < 0 || var968 >= var1137.wid || var981 + 1 < 0 || var981 + 1 >= var1137.hei || var1137.collisions[var968 + (var981 + 1) * var1137.wid] & 1 != 0) {
+                                                        if (var1137.hasColl(var968, var981 + 1)) {
                                                             var1192 = var968 >= 0 && var968 < var1137.wid && var981 - 1 >= 0 && var981 - 1 < var1137.hei && var1137.collisions[var968 + (var981 - 1) * var1137.wid] & 512 != 0;
                                                         } else {
                                                             var1192 = true;
@@ -1302,7 +1302,7 @@ class Worm extends en.Mob {
                                             }
                                             if (var968 >= 0 && var968 < var1137.wid && var981 >= 0 && var981 < var1137.hei) {
                                                 if (var1137.collisions[var968 + var981 * var1137.wid] & 8 != 0) {
-                                                    if (var968 < 0 || var968 >= var1137.wid || var981 + 1 < 0 || var981 + 1 >= var1137.hei || var1137.collisions[var968 + (var981 + 1) * var1137.wid] & 1 != 0) {
+                                                    if (var1137.hasColl(var968, var981 + 1)) {
                                                         var1192 = var968 >= 0 && var968 < var1137.wid && var981 - 1 >= 0 && var981 - 1 < var1137.hei && var1137.collisions[var968 + (var981 - 1) * var1137.wid] & 512 != 0;
                                                     } else {
                                                         var1192 = true;
@@ -1417,7 +1417,7 @@ class Worm extends en.Mob {
                                                                 var1290 = var1237 + var1243 * var1288;
                                                                 var1292 = var1287[var1290];
                                                                 if (var1292 & 8 != 0) {
-                                                                    if (var1237 < 0 || var1237 >= var1281.wid || var1243 + 1 < 0 || var1243 + 1 >= var1281.hei || var1281.collisions[var1237 + (var1243 + 1) * var1281.wid] & 1 != 0) {
+                                                                    if (var1281.hasColl(var1237, var1243 + 1)) {
                                                                         var1336 = var1237 >= 0 && var1237 < var1281.wid && var1243 - 1 >= 0 && var1243 - 1 < var1281.hei && var1281.collisions[var1237 + (var1243 - 1) * var1281.wid] & 512 != 0;
                                                                     } else {
                                                                         var1336 = true;
@@ -1450,7 +1450,7 @@ class Worm extends en.Mob {
                                                         var1290 = var1237 + var1243 * var1288;
                                                         var1292 = var1287[var1290];
                                                         if (var1292 & 8 != 0) {
-                                                            if (var1237 < 0 || var1237 >= var1281.wid || var1243 + 1 < 0 || var1243 + 1 >= var1281.hei || var1281.collisions[var1237 + (var1243 + 1) * var1281.wid] & 1 != 0) {
+                                                            if (var1281.hasColl(var1237, var1243 + 1)) {
                                                                 var1336 = var1237 >= 0 && var1237 < var1281.wid && var1243 - 1 >= 0 && var1243 - 1 < var1281.hei && var1281.collisions[var1237 + (var1243 - 1) * var1281.wid] & 512 != 0;
                                                             } else {
                                                                 var1336 = true;
@@ -1534,7 +1534,7 @@ class Worm extends en.Mob {
                                                                 var1413 = var1366 + var1237 * var1411;
                                                                 var1415 = var1410[var1413];
                                                                 if (var1415 & 8 != 0) {
-                                                                    if (var1366 < 0 || var1366 >= var1404.wid || var1237 + 1 < 0 || var1237 + 1 >= var1404.hei || var1404.collisions[var1366 + (var1237 + 1) * var1404.wid] & 1 != 0) {
+                                                                    if (var1404.hasColl(var1366, var1237 + 1)) {
                                                                         var1459 = var1366 >= 0 && var1366 < var1404.wid && var1237 - 1 >= 0 && var1237 - 1 < var1404.hei && var1404.collisions[var1366 + (var1237 - 1) * var1404.wid] & 512 != 0;
                                                                     } else {
                                                                         var1459 = true;
@@ -1567,7 +1567,7 @@ class Worm extends en.Mob {
                                                         var1413 = var1366 + var1237 * var1411;
                                                         var1415 = var1410[var1413];
                                                         if (var1415 & 8 != 0) {
-                                                            if (var1366 < 0 || var1366 >= var1404.wid || var1237 + 1 < 0 || var1237 + 1 >= var1404.hei || var1404.collisions[var1366 + (var1237 + 1) * var1404.wid] & 1 != 0) {
+                                                            if (var1404.hasColl(var1366, var1237 + 1)) {
                                                                 var1459 = var1366 >= 0 && var1366 < var1404.wid && var1237 - 1 >= 0 && var1237 - 1 < var1404.hei && var1404.collisions[var1366 + (var1237 - 1) * var1404.wid] & 512 != 0;
                                                             } else {
                                                                 var1459 = true;

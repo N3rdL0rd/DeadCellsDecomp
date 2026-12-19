@@ -447,7 +447,7 @@ class EliteShrine extends en.Interactive {
                                             }
                                             if (var130 >= 0 && var130 < var30.wid && var143 >= 0 && var143 < var30.hei) {
                                                 if (var30.collisions[var130 + var143 * var30.wid] & 8 != 0) {
-                                                    if (var130 < 0 || var130 >= var30.wid || var143 + 1 < 0 || var143 + 1 >= var30.hei || var30.collisions[var130 + (var143 + 1) * var30.wid] & 1 != 0) {
+                                                    if (var30.hasColl(var130, var143 + 1)) {
                                                         var45 = var130 >= 0 && var130 < var30.wid && var143 - 1 >= 0 && var143 - 1 < var30.hei && var30.collisions[var130 + (var143 - 1) * var30.wid] & 512 != 0;
                                                     } else {
                                                         var45 = true;
@@ -476,7 +476,7 @@ class EliteShrine extends en.Interactive {
                                     }
                                     if (var130 >= 0 && var130 < var30.wid && var143 >= 0 && var143 < var30.hei) {
                                         if (var30.collisions[var130 + var143 * var30.wid] & 8 != 0) {
-                                            if (var130 < 0 || var130 >= var30.wid || var143 + 1 < 0 || var143 + 1 >= var30.hei || var30.collisions[var130 + (var143 + 1) * var30.wid] & 1 != 0) {
+                                            if (var30.hasColl(var130, var143 + 1)) {
                                                 var45 = var130 >= 0 && var130 < var30.wid && var143 - 1 >= 0 && var143 - 1 < var30.hei && var30.collisions[var130 + (var143 - 1) * var30.wid] & 512 != 0;
                                             } else {
                                                 var45 = true;
@@ -536,7 +536,7 @@ class EliteShrine extends en.Interactive {
                                                 }
                                                 if (var152 >= 0 && var152 < var43.wid && var165 >= 0 && var165 < var43.hei) {
                                                     if (var43.collisions[var152 + var165 * var43.wid] & 8 != 0) {
-                                                        if (var152 < 0 || var152 >= var43.wid || var165 + 1 < 0 || var165 + 1 >= var43.hei || var43.collisions[var152 + (var165 + 1) * var43.wid] & 1 != 0) {
+                                                        if (var43.hasColl(var152, var165 + 1)) {
                                                             var49 = var152 >= 0 && var152 < var43.wid && var165 - 1 >= 0 && var165 - 1 < var43.hei && var43.collisions[var152 + (var165 - 1) * var43.wid] & 512 != 0;
                                                         } else {
                                                             var49 = true;
@@ -565,7 +565,7 @@ class EliteShrine extends en.Interactive {
                                         }
                                         if (var152 >= 0 && var152 < var43.wid && var165 >= 0 && var165 < var43.hei) {
                                             if (var43.collisions[var152 + var165 * var43.wid] & 8 != 0) {
-                                                if (var152 < 0 || var152 >= var43.wid || var165 + 1 < 0 || var165 + 1 >= var43.hei || var43.collisions[var152 + (var165 + 1) * var43.wid] & 1 != 0) {
+                                                if (var43.hasColl(var152, var165 + 1)) {
                                                     var49 = var152 >= 0 && var152 < var43.wid && var165 - 1 >= 0 && var165 - 1 < var43.hei && var43.collisions[var152 + (var165 - 1) * var43.wid] & 512 != 0;
                                                 } else {
                                                     var49 = true;
@@ -674,7 +674,7 @@ class EliteShrine extends en.Interactive {
                                                         }
                                                         if (var54 >= 0 && var54 < var438.wid && var403 >= 0 && var403 < var438.hei) {
                                                             if (var438.collisions[var54 + var403 * var438.wid] & 8 != 0) {
-                                                                if (var54 < 0 || var54 >= var438.wid || var403 + 1 < 0 || var403 + 1 >= var438.hei || var438.collisions[var54 + (var403 + 1) * var438.wid] & 1 != 0) {
+                                                                if (var438.hasColl(var54, var403 + 1)) {
                                                                     var63 = var54 >= 0 && var54 < var438.wid && var403 - 1 >= 0 && var403 - 1 < var438.hei && var438.collisions[var54 + (var403 - 1) * var438.wid] & 512 != 0;
                                                                 } else {
                                                                     var63 = true;
@@ -703,7 +703,7 @@ class EliteShrine extends en.Interactive {
                                                 }
                                                 if (var54 >= 0 && var54 < var438.wid && var403 >= 0 && var403 < var438.hei) {
                                                     if (var438.collisions[var54 + var403 * var438.wid] & 8 != 0) {
-                                                        if (var54 < 0 || var54 >= var438.wid || var403 + 1 < 0 || var403 + 1 >= var438.hei || var438.collisions[var54 + (var403 + 1) * var438.wid] & 1 != 0) {
+                                                        if (var438.hasColl(var54, var403 + 1)) {
                                                             var63 = var54 >= 0 && var54 < var438.wid && var403 - 1 >= 0 && var403 - 1 < var438.hei && var438.collisions[var54 + (var403 - 1) * var438.wid] & 512 != 0;
                                                         } else {
                                                             var63 = true;
@@ -777,7 +777,7 @@ class EliteShrine extends en.Interactive {
                                                         }
                                                         if (var519 >= 0 && var519 < var557.wid && var54 >= 0 && var54 < var557.hei) {
                                                             if (var557.collisions[var519 + var54 * var557.wid] & 8 != 0) {
-                                                                if (var519 < 0 || var519 >= var557.wid || var54 + 1 < 0 || var54 + 1 >= var557.hei || var557.collisions[var519 + (var54 + 1) * var557.wid] & 1 != 0) {
+                                                                if (var557.hasColl(var519, var54 + 1)) {
                                                                     var612 = var519 >= 0 && var519 < var557.wid && var54 - 1 >= 0 && var54 - 1 < var557.hei && var557.collisions[var519 + (var54 - 1) * var557.wid] & 512 != 0;
                                                                 } else {
                                                                     var612 = true;
@@ -806,7 +806,7 @@ class EliteShrine extends en.Interactive {
                                                 }
                                                 if (var519 >= 0 && var519 < var557.wid && var54 >= 0 && var54 < var557.hei) {
                                                     if (var557.collisions[var519 + var54 * var557.wid] & 8 != 0) {
-                                                        if (var519 < 0 || var519 >= var557.wid || var54 + 1 < 0 || var54 + 1 >= var557.hei || var557.collisions[var519 + (var54 + 1) * var557.wid] & 1 != 0) {
+                                                        if (var557.hasColl(var519, var54 + 1)) {
                                                             var612 = var519 >= 0 && var519 < var557.wid && var54 - 1 >= 0 && var54 - 1 < var557.hei && var557.collisions[var519 + (var54 - 1) * var557.wid] & 512 != 0;
                                                         } else {
                                                             var612 = true;
@@ -1061,7 +1061,7 @@ class EliteShrine extends en.Interactive {
                                         }
                                         if (var106 >= 0 && var106 < var24.wid && var117 >= 0 && var117 < var24.hei) {
                                             if (var24.collisions[var106 + var117 * var24.wid] & 8 != 0) {
-                                                if (var106 < 0 || var106 >= var24.wid || var117 + 1 < 0 || var117 + 1 >= var24.hei || var24.collisions[var106 + (var117 + 1) * var24.wid] & 1 != 0) {
+                                                if (var24.hasColl(var106, var117 + 1)) {
                                                     var45 = var106 >= 0 && var106 < var24.wid && var117 - 1 >= 0 && var117 - 1 < var24.hei && var24.collisions[var106 + (var117 - 1) * var24.wid] & 512 != 0;
                                                 } else {
                                                     var45 = true;
@@ -1090,7 +1090,7 @@ class EliteShrine extends en.Interactive {
                                 }
                                 if (var106 >= 0 && var106 < var24.wid && var117 >= 0 && var117 < var24.hei) {
                                     if (var24.collisions[var106 + var117 * var24.wid] & 8 != 0) {
-                                        if (var106 < 0 || var106 >= var24.wid || var117 + 1 < 0 || var117 + 1 >= var24.hei || var24.collisions[var106 + (var117 + 1) * var24.wid] & 1 != 0) {
+                                        if (var24.hasColl(var106, var117 + 1)) {
                                             var45 = var106 >= 0 && var106 < var24.wid && var117 - 1 >= 0 && var117 - 1 < var24.hei && var24.collisions[var106 + (var117 - 1) * var24.wid] & 512 != 0;
                                         } else {
                                             var45 = true;
@@ -1150,7 +1150,7 @@ class EliteShrine extends en.Interactive {
                                             }
                                             if (var126 >= 0 && var126 < var43.wid && var137 >= 0 && var137 < var43.hei) {
                                                 if (var43.collisions[var126 + var137 * var43.wid] & 8 != 0) {
-                                                    if (var126 < 0 || var126 >= var43.wid || var137 + 1 < 0 || var137 + 1 >= var43.hei || var43.collisions[var126 + (var137 + 1) * var43.wid] & 1 != 0) {
+                                                    if (var43.hasColl(var126, var137 + 1)) {
                                                         var49 = var126 >= 0 && var126 < var43.wid && var137 - 1 >= 0 && var137 - 1 < var43.hei && var43.collisions[var126 + (var137 - 1) * var43.wid] & 512 != 0;
                                                     } else {
                                                         var49 = true;
@@ -1179,7 +1179,7 @@ class EliteShrine extends en.Interactive {
                                     }
                                     if (var126 >= 0 && var126 < var43.wid && var137 >= 0 && var137 < var43.hei) {
                                         if (var43.collisions[var126 + var137 * var43.wid] & 8 != 0) {
-                                            if (var126 < 0 || var126 >= var43.wid || var137 + 1 < 0 || var137 + 1 >= var43.hei || var43.collisions[var126 + (var137 + 1) * var43.wid] & 1 != 0) {
+                                            if (var43.hasColl(var126, var137 + 1)) {
                                                 var49 = var126 >= 0 && var126 < var43.wid && var137 - 1 >= 0 && var137 - 1 < var43.hei && var43.collisions[var126 + (var137 - 1) * var43.wid] & 512 != 0;
                                             } else {
                                                 var49 = true;
@@ -1288,7 +1288,7 @@ class EliteShrine extends en.Interactive {
                                                     }
                                                     if (var54 >= 0 && var54 < var410.wid && var375 >= 0 && var375 < var410.hei) {
                                                         if (var410.collisions[var54 + var375 * var410.wid] & 8 != 0) {
-                                                            if (var54 < 0 || var54 >= var410.wid || var375 + 1 < 0 || var375 + 1 >= var410.hei || var410.collisions[var54 + (var375 + 1) * var410.wid] & 1 != 0) {
+                                                            if (var410.hasColl(var54, var375 + 1)) {
                                                                 var63 = var54 >= 0 && var54 < var410.wid && var375 - 1 >= 0 && var375 - 1 < var410.hei && var410.collisions[var54 + (var375 - 1) * var410.wid] & 512 != 0;
                                                             } else {
                                                                 var63 = true;
@@ -1317,7 +1317,7 @@ class EliteShrine extends en.Interactive {
                                             }
                                             if (var54 >= 0 && var54 < var410.wid && var375 >= 0 && var375 < var410.hei) {
                                                 if (var410.collisions[var54 + var375 * var410.wid] & 8 != 0) {
-                                                    if (var54 < 0 || var54 >= var410.wid || var375 + 1 < 0 || var375 + 1 >= var410.hei || var410.collisions[var54 + (var375 + 1) * var410.wid] & 1 != 0) {
+                                                    if (var410.hasColl(var54, var375 + 1)) {
                                                         var63 = var54 >= 0 && var54 < var410.wid && var375 - 1 >= 0 && var375 - 1 < var410.hei && var410.collisions[var54 + (var375 - 1) * var410.wid] & 512 != 0;
                                                     } else {
                                                         var63 = true;
@@ -1391,7 +1391,7 @@ class EliteShrine extends en.Interactive {
                                                     }
                                                     if (var491 >= 0 && var491 < var529.wid && var54 >= 0 && var54 < var529.hei) {
                                                         if (var529.collisions[var491 + var54 * var529.wid] & 8 != 0) {
-                                                            if (var491 < 0 || var491 >= var529.wid || var54 + 1 < 0 || var54 + 1 >= var529.hei || var529.collisions[var491 + (var54 + 1) * var529.wid] & 1 != 0) {
+                                                            if (var529.hasColl(var491, var54 + 1)) {
                                                                 var584 = var491 >= 0 && var491 < var529.wid && var54 - 1 >= 0 && var54 - 1 < var529.hei && var529.collisions[var491 + (var54 - 1) * var529.wid] & 512 != 0;
                                                             } else {
                                                                 var584 = true;
@@ -1420,7 +1420,7 @@ class EliteShrine extends en.Interactive {
                                             }
                                             if (var491 >= 0 && var491 < var529.wid && var54 >= 0 && var54 < var529.hei) {
                                                 if (var529.collisions[var491 + var54 * var529.wid] & 8 != 0) {
-                                                    if (var491 < 0 || var491 >= var529.wid || var54 + 1 < 0 || var54 + 1 >= var529.hei || var529.collisions[var491 + (var54 + 1) * var529.wid] & 1 != 0) {
+                                                    if (var529.hasColl(var491, var54 + 1)) {
                                                         var584 = var491 >= 0 && var491 < var529.wid && var54 - 1 >= 0 && var54 - 1 < var529.hei && var529.collisions[var491 + (var54 - 1) * var529.wid] & 512 != 0;
                                                     } else {
                                                         var584 = true;

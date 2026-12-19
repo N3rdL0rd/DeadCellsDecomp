@@ -227,7 +227,7 @@ class TeslaCoil extends en.active.Turret {
                                         }
                                         if (var141 >= 0 && var141 < var22.wid && var152 >= 0 && var152 < var22.hei) {
                                             if (var22.collisions[var141 + var152 * var22.wid] & 8 != 0) {
-                                                if (var141 < 0 || var141 >= var22.wid || var152 + 1 < 0 || var152 + 1 >= var22.hei || var22.collisions[var141 + (var152 + 1) * var22.wid] & 1 != 0) {
+                                                if (var22.hasColl(var141, var152 + 1)) {
                                                     var43 = var141 >= 0 && var141 < var22.wid && var152 - 1 >= 0 && var152 - 1 < var22.hei && var22.collisions[var141 + (var152 - 1) * var22.wid] & 512 != 0;
                                                 } else {
                                                     var43 = true;
@@ -256,7 +256,7 @@ class TeslaCoil extends en.active.Turret {
                                 }
                                 if (var141 >= 0 && var141 < var22.wid && var152 >= 0 && var152 < var22.hei) {
                                     if (var22.collisions[var141 + var152 * var22.wid] & 8 != 0) {
-                                        if (var141 < 0 || var141 >= var22.wid || var152 + 1 < 0 || var152 + 1 >= var22.hei || var22.collisions[var141 + (var152 + 1) * var22.wid] & 1 != 0) {
+                                        if (var22.hasColl(var141, var152 + 1)) {
                                             var43 = var141 >= 0 && var141 < var22.wid && var152 - 1 >= 0 && var152 - 1 < var22.hei && var22.collisions[var141 + (var152 - 1) * var22.wid] & 512 != 0;
                                         } else {
                                             var43 = true;
@@ -316,7 +316,7 @@ class TeslaCoil extends en.active.Turret {
                                             }
                                             if (var161 >= 0 && var161 < var41.wid && var172 >= 0 && var172 < var41.hei) {
                                                 if (var41.collisions[var161 + var172 * var41.wid] & 8 != 0) {
-                                                    if (var161 < 0 || var161 >= var41.wid || var172 + 1 < 0 || var172 + 1 >= var41.hei || var41.collisions[var161 + (var172 + 1) * var41.wid] & 1 != 0) {
+                                                    if (var41.hasColl(var161, var172 + 1)) {
                                                         var47 = var161 >= 0 && var161 < var41.wid && var172 - 1 >= 0 && var172 - 1 < var41.hei && var41.collisions[var161 + (var172 - 1) * var41.wid] & 512 != 0;
                                                     } else {
                                                         var47 = true;
@@ -345,7 +345,7 @@ class TeslaCoil extends en.active.Turret {
                                     }
                                     if (var161 >= 0 && var161 < var41.wid && var172 >= 0 && var172 < var41.hei) {
                                         if (var41.collisions[var161 + var172 * var41.wid] & 8 != 0) {
-                                            if (var161 < 0 || var161 >= var41.wid || var172 + 1 < 0 || var172 + 1 >= var41.hei || var41.collisions[var161 + (var172 + 1) * var41.wid] & 1 != 0) {
+                                            if (var41.hasColl(var161, var172 + 1)) {
                                                 var47 = var161 >= 0 && var161 < var41.wid && var172 - 1 >= 0 && var172 - 1 < var41.hei && var41.collisions[var161 + (var172 - 1) * var41.wid] & 512 != 0;
                                             } else {
                                                 var47 = true;
@@ -454,7 +454,7 @@ class TeslaCoil extends en.active.Turret {
                                                     }
                                                     if (var52 >= 0 && var52 < var446.wid && var411 >= 0 && var411 < var446.hei) {
                                                         if (var446.collisions[var52 + var411 * var446.wid] & 8 != 0) {
-                                                            if (var52 < 0 || var52 >= var446.wid || var411 + 1 < 0 || var411 + 1 >= var446.hei || var446.collisions[var52 + (var411 + 1) * var446.wid] & 1 != 0) {
+                                                            if (var446.hasColl(var52, var411 + 1)) {
                                                                 var61 = var52 >= 0 && var52 < var446.wid && var411 - 1 >= 0 && var411 - 1 < var446.hei && var446.collisions[var52 + (var411 - 1) * var446.wid] & 512 != 0;
                                                             } else {
                                                                 var61 = true;
@@ -483,7 +483,7 @@ class TeslaCoil extends en.active.Turret {
                                             }
                                             if (var52 >= 0 && var52 < var446.wid && var411 >= 0 && var411 < var446.hei) {
                                                 if (var446.collisions[var52 + var411 * var446.wid] & 8 != 0) {
-                                                    if (var52 < 0 || var52 >= var446.wid || var411 + 1 < 0 || var411 + 1 >= var446.hei || var446.collisions[var52 + (var411 + 1) * var446.wid] & 1 != 0) {
+                                                    if (var446.hasColl(var52, var411 + 1)) {
                                                         var61 = var52 >= 0 && var52 < var446.wid && var411 - 1 >= 0 && var411 - 1 < var446.hei && var446.collisions[var52 + (var411 - 1) * var446.wid] & 512 != 0;
                                                     } else {
                                                         var61 = true;
@@ -557,7 +557,7 @@ class TeslaCoil extends en.active.Turret {
                                                     }
                                                     if (var527 >= 0 && var527 < var565.wid && var52 >= 0 && var52 < var565.hei) {
                                                         if (var565.collisions[var527 + var52 * var565.wid] & 8 != 0) {
-                                                            if (var527 < 0 || var527 >= var565.wid || var52 + 1 < 0 || var52 + 1 >= var565.hei || var565.collisions[var527 + (var52 + 1) * var565.wid] & 1 != 0) {
+                                                            if (var565.hasColl(var527, var52 + 1)) {
                                                                 var620 = var527 >= 0 && var527 < var565.wid && var52 - 1 >= 0 && var52 - 1 < var565.hei && var565.collisions[var527 + (var52 - 1) * var565.wid] & 512 != 0;
                                                             } else {
                                                                 var620 = true;
@@ -586,7 +586,7 @@ class TeslaCoil extends en.active.Turret {
                                             }
                                             if (var527 >= 0 && var527 < var565.wid && var52 >= 0 && var52 < var565.hei) {
                                                 if (var565.collisions[var527 + var52 * var565.wid] & 8 != 0) {
-                                                    if (var527 < 0 || var527 >= var565.wid || var52 + 1 < 0 || var52 + 1 >= var565.hei || var565.collisions[var527 + (var52 + 1) * var565.wid] & 1 != 0) {
+                                                    if (var565.hasColl(var527, var52 + 1)) {
                                                         var620 = var527 >= 0 && var527 < var565.wid && var52 - 1 >= 0 && var52 - 1 < var565.hei && var565.collisions[var527 + (var52 - 1) * var565.wid] & 512 != 0;
                                                     } else {
                                                         var620 = true;

@@ -837,7 +837,7 @@ class GiantWhistle extends Power {
                 var var55: Bool;
                 if (eCx2 >= 0 && eCx2 < map2.wid && var291 >= 0 && var291 < map2.hei) {
                     if (map2.collisions[eCx2 + var291 * map2.wid] & 8 != 0) {
-                        if (eCx2 < 0 || eCx2 >= map2.wid || var291 + 1 < 0 || var291 + 1 >= map2.hei || map2.collisions[eCx2 + (var291 + 1) * map2.wid] & 1 != 0) {
+                        if (map2.hasColl(eCx2, var291 + 1)) {
                             var55 = eCx2 >= 0 && eCx2 < map2.wid && var291 - 1 >= 0 && var291 - 1 < map2.hei && map2.collisions[eCx2 + (var291 - 1) * map2.wid] & 512 != 0;
                         } else {
                             var55 = true;

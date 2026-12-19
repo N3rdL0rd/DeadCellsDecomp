@@ -261,7 +261,7 @@ class LevelAreaAffect implements hxbit.Serializable {
             var var72: Bool;
             if (var23) {
                 var level_Map: LevelMap = level_.map;
-                var72 = !(left - 1 < 0 || left - 1 >= level_Map.wid || cy < 0 || cy >= level_Map.hei || level_Map.collisions[left - 1 + cy * level_Map.wid] & 1 != 0);
+                var72 = !(level_Map.hasColl(left - 1, cy));
             } else {
                 var72 = false;
             }
@@ -285,7 +285,7 @@ class LevelAreaAffect implements hxbit.Serializable {
             var var115: Bool;
             if (var83) {
                 var level_Map4: LevelMap = level_.map;
-                var115 = !(right + 1 < 0 || right + 1 >= level_Map4.wid || cy < 0 || cy >= level_Map4.hei || level_Map4.collisions[right + 1 + cy * level_Map4.wid] & 1 != 0);
+                var115 = !(level_Map4.hasColl(right + 1, cy));
             } else {
                 var115 = false;
             }

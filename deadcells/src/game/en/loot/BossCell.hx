@@ -116,7 +116,7 @@ class BossCell extends en.Loot {
                         }
                         if (var93 >= 0 && var93 < var15.wid && var104 >= 0 && var104 < var15.hei) {
                             if (var15.collisions[var93 + var104 * var15.wid] & 8 != 0) {
-                                if (var93 < 0 || var93 >= var15.wid || var104 + 1 < 0 || var104 + 1 >= var15.hei || var15.collisions[var93 + (var104 + 1) * var15.wid] & 1 != 0) {
+                                if (var15.hasColl(var93, var104 + 1)) {
                                     var36 = var93 >= 0 && var93 < var15.wid && var104 - 1 >= 0 && var104 - 1 < var15.hei && var15.collisions[var93 + (var104 - 1) * var15.wid] & 512 != 0;
                                 } else {
                                     var36 = true;
@@ -142,7 +142,7 @@ class BossCell extends en.Loot {
                     }
                     if (var93 >= 0 && var93 < var15.wid && var104 >= 0 && var104 < var15.hei) {
                         if (var15.collisions[var93 + var104 * var15.wid] & 8 != 0) {
-                            if (var93 < 0 || var93 >= var15.wid || var104 + 1 < 0 || var104 + 1 >= var15.hei || var15.collisions[var93 + (var104 + 1) * var15.wid] & 1 != 0) {
+                            if (var15.hasColl(var93, var104 + 1)) {
                                 var36 = var93 >= 0 && var93 < var15.wid && var104 - 1 >= 0 && var104 - 1 < var15.hei && var15.collisions[var93 + (var104 - 1) * var15.wid] & 512 != 0;
                             } else {
                                 var36 = true;
@@ -189,7 +189,7 @@ class BossCell extends en.Loot {
                             }
                             if (var113 >= 0 && var113 < var34.wid && var124 >= 0 && var124 < var34.hei) {
                                 if (var34.collisions[var113 + var124 * var34.wid] & 8 != 0) {
-                                    if (var113 < 0 || var113 >= var34.wid || var124 + 1 < 0 || var124 + 1 >= var34.hei || var34.collisions[var113 + (var124 + 1) * var34.wid] & 1 != 0) {
+                                    if (var34.hasColl(var113, var124 + 1)) {
                                         var42 = var113 >= 0 && var113 < var34.wid && var124 - 1 >= 0 && var124 - 1 < var34.hei && var34.collisions[var113 + (var124 - 1) * var34.wid] & 512 != 0;
                                     } else {
                                         var42 = true;
@@ -215,7 +215,7 @@ class BossCell extends en.Loot {
                         }
                         if (var113 >= 0 && var113 < var34.wid && var124 >= 0 && var124 < var34.hei) {
                             if (var34.collisions[var113 + var124 * var34.wid] & 8 != 0) {
-                                if (var113 < 0 || var113 >= var34.wid || var124 + 1 < 0 || var124 + 1 >= var34.hei || var34.collisions[var113 + (var124 + 1) * var34.wid] & 1 != 0) {
+                                if (var34.hasColl(var113, var124 + 1)) {
                                     var42 = var113 >= 0 && var113 < var34.wid && var124 - 1 >= 0 && var124 - 1 < var34.hei && var34.collisions[var113 + (var124 - 1) * var34.wid] & 512 != 0;
                                 } else {
                                     var42 = true;
@@ -310,7 +310,7 @@ class BossCell extends en.Loot {
                                     }
                                     if (var47 >= 0 && var47 < var395.wid && var360 >= 0 && var360 < var395.hei) {
                                         if (var395.collisions[var47 + var360 * var395.wid] & 8 != 0) {
-                                            if (var47 < 0 || var47 >= var395.wid || var360 + 1 < 0 || var360 + 1 >= var395.hei || var395.collisions[var47 + (var360 + 1) * var395.wid] & 1 != 0) {
+                                            if (var395.hasColl(var47, var360 + 1)) {
                                                 var56 = var47 >= 0 && var47 < var395.wid && var360 - 1 >= 0 && var360 - 1 < var395.hei && var395.collisions[var47 + (var360 - 1) * var395.wid] & 512 != 0;
                                             } else {
                                                 var56 = true;
@@ -339,7 +339,7 @@ class BossCell extends en.Loot {
                             }
                             if (var47 >= 0 && var47 < var395.wid && var360 >= 0 && var360 < var395.hei) {
                                 if (var395.collisions[var47 + var360 * var395.wid] & 8 != 0) {
-                                    if (var47 < 0 || var47 >= var395.wid || var360 + 1 < 0 || var360 + 1 >= var395.hei || var395.collisions[var47 + (var360 + 1) * var395.wid] & 1 != 0) {
+                                    if (var395.hasColl(var47, var360 + 1)) {
                                         var56 = var47 >= 0 && var47 < var395.wid && var360 - 1 >= 0 && var360 - 1 < var395.hei && var395.collisions[var47 + (var360 - 1) * var395.wid] & 512 != 0;
                                     } else {
                                         var56 = true;
@@ -413,7 +413,7 @@ class BossCell extends en.Loot {
                                     }
                                     if (var476 >= 0 && var476 < var514.wid && var47 >= 0 && var47 < var514.hei) {
                                         if (var514.collisions[var476 + var47 * var514.wid] & 8 != 0) {
-                                            if (var476 < 0 || var476 >= var514.wid || var47 + 1 < 0 || var47 + 1 >= var514.hei || var514.collisions[var476 + (var47 + 1) * var514.wid] & 1 != 0) {
+                                            if (var514.hasColl(var476, var47 + 1)) {
                                                 var569 = var476 >= 0 && var476 < var514.wid && var47 - 1 >= 0 && var47 - 1 < var514.hei && var514.collisions[var476 + (var47 - 1) * var514.wid] & 512 != 0;
                                             } else {
                                                 var569 = true;
@@ -442,7 +442,7 @@ class BossCell extends en.Loot {
                             }
                             if (var476 >= 0 && var476 < var514.wid && var47 >= 0 && var47 < var514.hei) {
                                 if (var514.collisions[var476 + var47 * var514.wid] & 8 != 0) {
-                                    if (var476 < 0 || var476 >= var514.wid || var47 + 1 < 0 || var47 + 1 >= var514.hei || var514.collisions[var476 + (var47 + 1) * var514.wid] & 1 != 0) {
+                                    if (var514.hasColl(var476, var47 + 1)) {
                                         var569 = var476 >= 0 && var476 < var514.wid && var47 - 1 >= 0 && var47 - 1 < var514.hei && var514.collisions[var476 + (var47 - 1) * var514.wid] & 512 != 0;
                                     } else {
                                         var569 = true;

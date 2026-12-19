@@ -496,7 +496,7 @@ class QueenRapier extends tool.Cooldown.Weapon {
                         var30 = this.owner._level.map;
                         if (var148 >= 0 && var148 < var30.wid && var23 >= 0 && var23 < var30.hei) {
                             if (var30.collisions[var148 + var23 * var30.wid] & 8 != 0) {
-                                if (var148 < 0 || var148 >= var30.wid || var23 + 1 < 0 || var23 + 1 >= var30.hei || var30.collisions[var148 + (var23 + 1) * var30.wid] & 1 != 0) {
+                                if (var30.hasColl(var148, var23 + 1)) {
                                     var36 = var148 >= 0 && var148 < var30.wid && var23 - 1 >= 0 && var23 - 1 < var30.hei && var30.collisions[var148 + (var23 - 1) * var30.wid] & 512 != 0;
                                 } else {
                                     var36 = true;
@@ -514,7 +514,7 @@ class QueenRapier extends tool.Cooldown.Weapon {
                     var30 = this.owner._level.map;
                     if (var148 >= 0 && var148 < var30.wid && var23 >= 0 && var23 < var30.hei) {
                         if (var30.collisions[var148 + var23 * var30.wid] & 8 != 0) {
-                            if (var148 < 0 || var148 >= var30.wid || var23 + 1 < 0 || var23 + 1 >= var30.hei || var30.collisions[var148 + (var23 + 1) * var30.wid] & 1 != 0) {
+                            if (var30.hasColl(var148, var23 + 1)) {
                                 var36 = var148 >= 0 && var148 < var30.wid && var23 - 1 >= 0 && var23 - 1 < var30.hei && var30.collisions[var148 + (var23 - 1) * var30.wid] & 512 != 0;
                             } else {
                                 var36 = true;
@@ -533,7 +533,7 @@ class QueenRapier extends tool.Cooldown.Weapon {
                             var34 = this.owner._level.map;
                             if (var159 >= 0 && var159 < var34.wid && var171 >= 0 && var171 < var34.hei) {
                                 if (var34.collisions[var159 + var171 * var34.wid] & 8 != 0) {
-                                    if (var159 < 0 || var159 >= var34.wid || var171 + 1 < 0 || var171 + 1 >= var34.hei || var34.collisions[var159 + (var171 + 1) * var34.wid] & 1 != 0) {
+                                    if (var34.hasColl(var159, var171 + 1)) {
                                         var38 = var159 >= 0 && var159 < var34.wid && var171 - 1 >= 0 && var171 - 1 < var34.hei && var34.collisions[var159 + (var171 - 1) * var34.wid] & 512 != 0;
                                     } else {
                                         var38 = true;
@@ -551,7 +551,7 @@ class QueenRapier extends tool.Cooldown.Weapon {
                         var34 = this.owner._level.map;
                         if (var159 >= 0 && var159 < var34.wid && var171 >= 0 && var171 < var34.hei) {
                             if (var34.collisions[var159 + var171 * var34.wid] & 8 != 0) {
-                                if (var159 < 0 || var159 >= var34.wid || var171 + 1 < 0 || var171 + 1 >= var34.hei || var34.collisions[var159 + (var171 + 1) * var34.wid] & 1 != 0) {
+                                if (var34.hasColl(var159, var171 + 1)) {
                                     var38 = var159 >= 0 && var159 < var34.wid && var171 - 1 >= 0 && var171 - 1 < var34.hei && var34.collisions[var159 + (var171 - 1) * var34.wid] & 512 != 0;
                                 } else {
                                     var38 = true;
@@ -609,7 +609,7 @@ class QueenRapier extends tool.Cooldown.Weapon {
                                     var407 = this.owner._level.map;
                                     if (var43 >= 0 && var43 < var407.wid && var370 >= 0 && var370 < var407.hei) {
                                         if (var407.collisions[var43 + var370 * var407.wid] & 8 != 0) {
-                                            if (var43 < 0 || var43 >= var407.wid || var370 + 1 < 0 || var370 + 1 >= var407.hei || var407.collisions[var43 + (var370 + 1) * var407.wid] & 1 != 0) {
+                                            if (var407.hasColl(var43, var370 + 1)) {
                                                 dataItem = var43 >= 0 && var43 < var407.wid && var370 - 1 >= 0 && var370 - 1 < var407.hei && var407.collisions[var43 + (var370 - 1) * var407.wid] & 512 != 0;
                                             } else {
                                                 dataItem = true;
@@ -627,7 +627,7 @@ class QueenRapier extends tool.Cooldown.Weapon {
                                 var407 = this.owner._level.map;
                                 if (var43 >= 0 && var43 < var407.wid && var370 >= 0 && var370 < var407.hei) {
                                     if (var407.collisions[var43 + var370 * var407.wid] & 8 != 0) {
-                                        if (var43 < 0 || var43 >= var407.wid || var370 + 1 < 0 || var370 + 1 >= var407.hei || var407.collisions[var43 + (var370 + 1) * var407.wid] & 1 != 0) {
+                                        if (var407.hasColl(var43, var370 + 1)) {
                                             dataItem = var43 >= 0 && var43 < var407.wid && var370 - 1 >= 0 && var370 - 1 < var407.hei && var407.collisions[var43 + (var370 - 1) * var407.wid] & 512 != 0;
                                         } else {
                                             dataItem = true;
@@ -661,7 +661,7 @@ class QueenRapier extends tool.Cooldown.Weapon {
                                     var508 = this.owner._level.map;
                                     if (var467 >= 0 && var467 < var508.wid && var43 >= 0 && var43 < var508.hei) {
                                         if (var508.collisions[var467 + var43 * var508.wid] & 8 != 0) {
-                                            if (var467 < 0 || var467 >= var508.wid || var43 + 1 < 0 || var43 + 1 >= var508.hei || var508.collisions[var467 + (var43 + 1) * var508.wid] & 1 != 0) {
+                                            if (var508.hasColl(var467, var43 + 1)) {
                                                 var562 = var467 >= 0 && var467 < var508.wid && var43 - 1 >= 0 && var43 - 1 < var508.hei && var508.collisions[var467 + (var43 - 1) * var508.wid] & 512 != 0;
                                             } else {
                                                 var562 = true;
@@ -679,7 +679,7 @@ class QueenRapier extends tool.Cooldown.Weapon {
                                 var508 = this.owner._level.map;
                                 if (var467 >= 0 && var467 < var508.wid && var43 >= 0 && var43 < var508.hei) {
                                     if (var508.collisions[var467 + var43 * var508.wid] & 8 != 0) {
-                                        if (var467 < 0 || var467 >= var508.wid || var43 + 1 < 0 || var43 + 1 >= var508.hei || var508.collisions[var467 + (var43 + 1) * var508.wid] & 1 != 0) {
+                                        if (var508.hasColl(var467, var43 + 1)) {
                                             var562 = var467 >= 0 && var467 < var508.wid && var43 - 1 >= 0 && var43 - 1 < var508.hei && var508.collisions[var467 + (var43 - 1) * var508.wid] & 512 != 0;
                                         } else {
                                             var562 = true;

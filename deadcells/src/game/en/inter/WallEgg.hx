@@ -207,7 +207,7 @@ class WallEgg extends en.Interactive {
                     var var479: Bool;
                     if (var424 >= 0 && var424 < var420.wid && y8 >= 0 && y8 < var420.hei) {
                         if (var420.collisions[var424 + y8 * var420.wid] & 8 != 0) {
-                            if (var424 < 0 || var424 >= var420.wid || y8 + 1 < 0 || y8 + 1 >= var420.hei || var420.collisions[var424 + (y8 + 1) * var420.wid] & 1 != 0) {
+                            if (var420.hasColl(var424, y8 + 1)) {
                                 var479 = var424 >= 0 && var424 < var420.wid && y8 - 1 >= 0 && y8 - 1 < var420.hei && var420.collisions[var424 + (y8 - 1) * var420.wid] & 512 != 0;
                             } else {
                                 var479 = true;
@@ -247,7 +247,7 @@ class WallEgg extends en.Interactive {
                     var var590: Bool;
                     if (var535 >= 0 && var535 < var531.wid && y10 >= 0 && y10 < var531.hei) {
                         if (var531.collisions[var535 + y10 * var531.wid] & 8 != 0) {
-                            if (var535 < 0 || var535 >= var531.wid || y10 + 1 < 0 || y10 + 1 >= var531.hei || var531.collisions[var535 + (y10 + 1) * var531.wid] & 1 != 0) {
+                            if (var531.hasColl(var535, y10 + 1)) {
                                 var590 = var535 >= 0 && var535 < var531.wid && y10 - 1 >= 0 && y10 - 1 < var531.hei && var531.collisions[var535 + (y10 - 1) * var531.wid] & 512 != 0;
                             } else {
                                 var590 = true;
@@ -287,7 +287,7 @@ class WallEgg extends en.Interactive {
                     var var701: Bool;
                     if (x8 >= 0 && x8 < var642.wid && var647 >= 0 && var647 < var642.hei) {
                         if (var642.collisions[x8 + var647 * var642.wid] & 8 != 0) {
-                            if (x8 < 0 || x8 >= var642.wid || var647 + 1 < 0 || var647 + 1 >= var642.hei || var642.collisions[x8 + (var647 + 1) * var642.wid] & 1 != 0) {
+                            if (var642.hasColl(x8, var647 + 1)) {
                                 var701 = x8 >= 0 && x8 < var642.wid && var647 - 1 >= 0 && var647 - 1 < var642.hei && var642.collisions[x8 + (var647 - 1) * var642.wid] & 512 != 0;
                             } else {
                                 var701 = true;
@@ -1390,7 +1390,7 @@ class WallEgg extends en.Interactive {
                                             var250 = var176 + var184 * var248;
                                             var252 = var247[var250];
                                             if (var252 & 8 != 0) {
-                                                if (var176 < 0 || var176 >= var33.wid || var184 + 1 < 0 || var184 + 1 >= var33.hei || var33.collisions[var176 + (var184 + 1) * var33.wid] & 1 != 0) {
+                                                if (var33.hasColl(var176, var184 + 1)) {
                                                     var48 = var176 >= 0 && var176 < var33.wid && var184 - 1 >= 0 && var184 - 1 < var33.hei && var33.collisions[var176 + (var184 - 1) * var33.wid] & 512 != 0;
                                                 } else {
                                                     var48 = true;
@@ -1423,7 +1423,7 @@ class WallEgg extends en.Interactive {
                                     var250 = var176 + var184 * var248;
                                     var252 = var247[var250];
                                     if (var252 & 8 != 0) {
-                                        if (var176 < 0 || var176 >= var33.wid || var184 + 1 < 0 || var184 + 1 >= var33.hei || var33.collisions[var176 + (var184 + 1) * var33.wid] & 1 != 0) {
+                                        if (var33.hasColl(var176, var184 + 1)) {
                                             var48 = var176 >= 0 && var176 < var33.wid && var184 - 1 >= 0 && var184 - 1 < var33.hei && var33.collisions[var176 + (var184 - 1) * var33.wid] & 512 != 0;
                                         } else {
                                             var48 = true;
@@ -1493,7 +1493,7 @@ class WallEgg extends en.Interactive {
                                                 var357 = var193 + var206 * var355;
                                                 var359 = var354[var357];
                                                 if (var359 & 8 != 0) {
-                                                    if (var193 < 0 || var193 >= var46.wid || var206 + 1 < 0 || var206 + 1 >= var46.hei || var46.collisions[var193 + (var206 + 1) * var46.wid] & 1 != 0) {
+                                                    if (var46.hasColl(var193, var206 + 1)) {
                                                         var52 = var193 >= 0 && var193 < var46.wid && var206 - 1 >= 0 && var206 - 1 < var46.hei && var46.collisions[var193 + (var206 - 1) * var46.wid] & 512 != 0;
                                                     } else {
                                                         var52 = true;
@@ -1526,7 +1526,7 @@ class WallEgg extends en.Interactive {
                                         var357 = var193 + var206 * var355;
                                         var359 = var354[var357];
                                         if (var359 & 8 != 0) {
-                                            if (var193 < 0 || var193 >= var46.wid || var206 + 1 < 0 || var206 + 1 >= var46.hei || var46.collisions[var193 + (var206 + 1) * var46.wid] & 1 != 0) {
+                                            if (var46.hasColl(var193, var206 + 1)) {
                                                 var52 = var193 >= 0 && var193 < var46.wid && var206 - 1 >= 0 && var206 - 1 < var46.hei && var46.collisions[var193 + (var206 - 1) * var46.wid] & 512 != 0;
                                             } else {
                                                 var52 = true;
@@ -1645,7 +1645,7 @@ class WallEgg extends en.Interactive {
                                                         var488 = var57 + var444 * var486;
                                                         var490 = var485[var488];
                                                         if (var490 & 8 != 0) {
-                                                            if (var57 < 0 || var57 >= var479.wid || var444 + 1 < 0 || var444 + 1 >= var479.hei || var479.collisions[var57 + (var444 + 1) * var479.wid] & 1 != 0) {
+                                                            if (var479.hasColl(var57, var444 + 1)) {
                                                                 var66 = var57 >= 0 && var57 < var479.wid && var444 - 1 >= 0 && var444 - 1 < var479.hei && var479.collisions[var57 + (var444 - 1) * var479.wid] & 512 != 0;
                                                             } else {
                                                                 var66 = true;
@@ -1678,7 +1678,7 @@ class WallEgg extends en.Interactive {
                                                 var488 = var57 + var444 * var486;
                                                 var490 = var485[var488];
                                                 if (var490 & 8 != 0) {
-                                                    if (var57 < 0 || var57 >= var479.wid || var444 + 1 < 0 || var444 + 1 >= var479.hei || var479.collisions[var57 + (var444 + 1) * var479.wid] & 1 != 0) {
+                                                    if (var479.hasColl(var57, var444 + 1)) {
                                                         var66 = var57 >= 0 && var57 < var479.wid && var444 - 1 >= 0 && var444 - 1 < var479.hei && var479.collisions[var57 + (var444 - 1) * var479.wid] & 512 != 0;
                                                     } else {
                                                         var66 = true;
@@ -1762,7 +1762,7 @@ class WallEgg extends en.Interactive {
                                                         var607 = var560 + var57 * var605;
                                                         var609 = var604[var607];
                                                         if (var609 & 8 != 0) {
-                                                            if (var560 < 0 || var560 >= var598.wid || var57 + 1 < 0 || var57 + 1 >= var598.hei || var598.collisions[var560 + (var57 + 1) * var598.wid] & 1 != 0) {
+                                                            if (var598.hasColl(var560, var57 + 1)) {
                                                                 var653 = var560 >= 0 && var560 < var598.wid && var57 - 1 >= 0 && var57 - 1 < var598.hei && var598.collisions[var560 + (var57 - 1) * var598.wid] & 512 != 0;
                                                             } else {
                                                                 var653 = true;
@@ -1795,7 +1795,7 @@ class WallEgg extends en.Interactive {
                                                 var607 = var560 + var57 * var605;
                                                 var609 = var604[var607];
                                                 if (var609 & 8 != 0) {
-                                                    if (var560 < 0 || var560 >= var598.wid || var57 + 1 < 0 || var57 + 1 >= var598.hei || var598.collisions[var560 + (var57 + 1) * var598.wid] & 1 != 0) {
+                                                    if (var598.hasColl(var560, var57 + 1)) {
                                                         var653 = var560 >= 0 && var560 < var598.wid && var57 - 1 >= 0 && var57 - 1 < var598.hei && var598.collisions[var560 + (var57 - 1) * var598.wid] & 512 != 0;
                                                     } else {
                                                         var653 = true;
@@ -2188,7 +2188,7 @@ class WallEgg extends en.Interactive {
                                             }
                                             if (var142 >= 0 && var142 < var32.wid && var155 >= 0 && var155 < var32.hei) {
                                                 if (var32.collisions[var142 + var155 * var32.wid] & 8 != 0) {
-                                                    if (var142 < 0 || var142 >= var32.wid || var155 + 1 < 0 || var155 + 1 >= var32.hei || var32.collisions[var142 + (var155 + 1) * var32.wid] & 1 != 0) {
+                                                    if (var32.hasColl(var142, var155 + 1)) {
                                                         var47 = var142 >= 0 && var142 < var32.wid && var155 - 1 >= 0 && var155 - 1 < var32.hei && var32.collisions[var142 + (var155 - 1) * var32.wid] & 512 != 0;
                                                     } else {
                                                         var47 = true;
@@ -2217,7 +2217,7 @@ class WallEgg extends en.Interactive {
                                     }
                                     if (var142 >= 0 && var142 < var32.wid && var155 >= 0 && var155 < var32.hei) {
                                         if (var32.collisions[var142 + var155 * var32.wid] & 8 != 0) {
-                                            if (var142 < 0 || var142 >= var32.wid || var155 + 1 < 0 || var155 + 1 >= var32.hei || var32.collisions[var142 + (var155 + 1) * var32.wid] & 1 != 0) {
+                                            if (var32.hasColl(var142, var155 + 1)) {
                                                 var47 = var142 >= 0 && var142 < var32.wid && var155 - 1 >= 0 && var155 - 1 < var32.hei && var32.collisions[var142 + (var155 - 1) * var32.wid] & 512 != 0;
                                             } else {
                                                 var47 = true;
@@ -2277,7 +2277,7 @@ class WallEgg extends en.Interactive {
                                                 }
                                                 if (var164 >= 0 && var164 < var45.wid && var177 >= 0 && var177 < var45.hei) {
                                                     if (var45.collisions[var164 + var177 * var45.wid] & 8 != 0) {
-                                                        if (var164 < 0 || var164 >= var45.wid || var177 + 1 < 0 || var177 + 1 >= var45.hei || var45.collisions[var164 + (var177 + 1) * var45.wid] & 1 != 0) {
+                                                        if (var45.hasColl(var164, var177 + 1)) {
                                                             var51 = var164 >= 0 && var164 < var45.wid && var177 - 1 >= 0 && var177 - 1 < var45.hei && var45.collisions[var164 + (var177 - 1) * var45.wid] & 512 != 0;
                                                         } else {
                                                             var51 = true;
@@ -2306,7 +2306,7 @@ class WallEgg extends en.Interactive {
                                         }
                                         if (var164 >= 0 && var164 < var45.wid && var177 >= 0 && var177 < var45.hei) {
                                             if (var45.collisions[var164 + var177 * var45.wid] & 8 != 0) {
-                                                if (var164 < 0 || var164 >= var45.wid || var177 + 1 < 0 || var177 + 1 >= var45.hei || var45.collisions[var164 + (var177 + 1) * var45.wid] & 1 != 0) {
+                                                if (var45.hasColl(var164, var177 + 1)) {
                                                     var51 = var164 >= 0 && var164 < var45.wid && var177 - 1 >= 0 && var177 - 1 < var45.hei && var45.collisions[var164 + (var177 - 1) * var45.wid] & 512 != 0;
                                                 } else {
                                                     var51 = true;
@@ -2415,7 +2415,7 @@ class WallEgg extends en.Interactive {
                                                         }
                                                         if (var56 >= 0 && var56 < var450.wid && var415 >= 0 && var415 < var450.hei) {
                                                             if (var450.collisions[var56 + var415 * var450.wid] & 8 != 0) {
-                                                                if (var56 < 0 || var56 >= var450.wid || var415 + 1 < 0 || var415 + 1 >= var450.hei || var450.collisions[var56 + (var415 + 1) * var450.wid] & 1 != 0) {
+                                                                if (var450.hasColl(var56, var415 + 1)) {
                                                                     var65 = var56 >= 0 && var56 < var450.wid && var415 - 1 >= 0 && var415 - 1 < var450.hei && var450.collisions[var56 + (var415 - 1) * var450.wid] & 512 != 0;
                                                                 } else {
                                                                     var65 = true;
@@ -2444,7 +2444,7 @@ class WallEgg extends en.Interactive {
                                                 }
                                                 if (var56 >= 0 && var56 < var450.wid && var415 >= 0 && var415 < var450.hei) {
                                                     if (var450.collisions[var56 + var415 * var450.wid] & 8 != 0) {
-                                                        if (var56 < 0 || var56 >= var450.wid || var415 + 1 < 0 || var415 + 1 >= var450.hei || var450.collisions[var56 + (var415 + 1) * var450.wid] & 1 != 0) {
+                                                        if (var450.hasColl(var56, var415 + 1)) {
                                                             var65 = var56 >= 0 && var56 < var450.wid && var415 - 1 >= 0 && var415 - 1 < var450.hei && var450.collisions[var56 + (var415 - 1) * var450.wid] & 512 != 0;
                                                         } else {
                                                             var65 = true;
@@ -2518,7 +2518,7 @@ class WallEgg extends en.Interactive {
                                                         }
                                                         if (var531 >= 0 && var531 < var569.wid && var56 >= 0 && var56 < var569.hei) {
                                                             if (var569.collisions[var531 + var56 * var569.wid] & 8 != 0) {
-                                                                if (var531 < 0 || var531 >= var569.wid || var56 + 1 < 0 || var56 + 1 >= var569.hei || var569.collisions[var531 + (var56 + 1) * var569.wid] & 1 != 0) {
+                                                                if (var569.hasColl(var531, var56 + 1)) {
                                                                     var624 = var531 >= 0 && var531 < var569.wid && var56 - 1 >= 0 && var56 - 1 < var569.hei && var569.collisions[var531 + (var56 - 1) * var569.wid] & 512 != 0;
                                                                 } else {
                                                                     var624 = true;
@@ -2547,7 +2547,7 @@ class WallEgg extends en.Interactive {
                                                 }
                                                 if (var531 >= 0 && var531 < var569.wid && var56 >= 0 && var56 < var569.hei) {
                                                     if (var569.collisions[var531 + var56 * var569.wid] & 8 != 0) {
-                                                        if (var531 < 0 || var531 >= var569.wid || var56 + 1 < 0 || var56 + 1 >= var569.hei || var569.collisions[var531 + (var56 + 1) * var569.wid] & 1 != 0) {
+                                                        if (var569.hasColl(var531, var56 + 1)) {
                                                             var624 = var531 >= 0 && var531 < var569.wid && var56 - 1 >= 0 && var56 - 1 < var569.hei && var569.collisions[var531 + (var56 - 1) * var569.wid] & 512 != 0;
                                                         } else {
                                                             var624 = true;

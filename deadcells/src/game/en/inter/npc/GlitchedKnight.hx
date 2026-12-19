@@ -263,7 +263,7 @@ class GlitchedKnight extends en.inter.Npc {
                                 }
                                 if (var133 >= 0 && var133 < var26.wid && var141 >= 0 && var141 < var26.hei) {
                                     if (var26.collisions[var133 + var141 * var26.wid] & 8 != 0) {
-                                        if (var133 < 0 || var133 >= var26.wid || var141 + 1 < 0 || var141 + 1 >= var26.hei || var26.collisions[var133 + (var141 + 1) * var26.wid] & 1 != 0) {
+                                        if (var26.hasColl(var133, var141 + 1)) {
                                             var41 = var133 >= 0 && var133 < var26.wid && var141 - 1 >= 0 && var141 - 1 < var26.hei && var26.collisions[var133 + (var141 - 1) * var26.wid] & 512 != 0;
                                         } else {
                                             var41 = true;
@@ -289,7 +289,7 @@ class GlitchedKnight extends en.inter.Npc {
                             }
                             if (var133 >= 0 && var133 < var26.wid && var141 >= 0 && var141 < var26.hei) {
                                 if (var26.collisions[var133 + var141 * var26.wid] & 8 != 0) {
-                                    if (var133 < 0 || var133 >= var26.wid || var141 + 1 < 0 || var141 + 1 >= var26.hei || var26.collisions[var133 + (var141 + 1) * var26.wid] & 1 != 0) {
+                                    if (var26.hasColl(var133, var141 + 1)) {
                                         var41 = var133 >= 0 && var133 < var26.wid && var141 - 1 >= 0 && var141 - 1 < var26.hei && var26.collisions[var133 + (var141 - 1) * var26.wid] & 512 != 0;
                                     } else {
                                         var41 = true;
@@ -336,7 +336,7 @@ class GlitchedKnight extends en.inter.Npc {
                                     }
                                     if (var150 >= 0 && var150 < var39.wid && var163 >= 0 && var163 < var39.hei) {
                                         if (var39.collisions[var150 + var163 * var39.wid] & 8 != 0) {
-                                            if (var150 < 0 || var150 >= var39.wid || var163 + 1 < 0 || var163 + 1 >= var39.hei || var39.collisions[var150 + (var163 + 1) * var39.wid] & 1 != 0) {
+                                            if (var39.hasColl(var150, var163 + 1)) {
                                                 var48 = var150 >= 0 && var150 < var39.wid && var163 - 1 >= 0 && var163 - 1 < var39.hei && var39.collisions[var150 + (var163 - 1) * var39.wid] & 512 != 0;
                                             } else {
                                                 var48 = true;
@@ -362,7 +362,7 @@ class GlitchedKnight extends en.inter.Npc {
                                 }
                                 if (var150 >= 0 && var150 < var39.wid && var163 >= 0 && var163 < var39.hei) {
                                     if (var39.collisions[var150 + var163 * var39.wid] & 8 != 0) {
-                                        if (var150 < 0 || var150 >= var39.wid || var163 + 1 < 0 || var163 + 1 >= var39.hei || var39.collisions[var150 + (var163 + 1) * var39.wid] & 1 != 0) {
+                                        if (var39.hasColl(var150, var163 + 1)) {
                                             var48 = var150 >= 0 && var150 < var39.wid && var163 - 1 >= 0 && var163 - 1 < var39.hei && var39.collisions[var150 + (var163 - 1) * var39.wid] & 512 != 0;
                                         } else {
                                             var48 = true;
@@ -469,7 +469,7 @@ class GlitchedKnight extends en.inter.Npc {
                                                 }
                                                 if (var53 >= 0 && var53 < var434.wid && var399 >= 0 && var399 < var434.hei) {
                                                     if (var434.collisions[var53 + var399 * var434.wid] & 8 != 0) {
-                                                        if (var53 < 0 || var53 >= var434.wid || var399 + 1 < 0 || var399 + 1 >= var434.hei || var434.collisions[var53 + (var399 + 1) * var434.wid] & 1 != 0) {
+                                                        if (var434.hasColl(var53, var399 + 1)) {
                                                             var62 = var53 >= 0 && var53 < var434.wid && var399 - 1 >= 0 && var399 - 1 < var434.hei && var434.collisions[var53 + (var399 - 1) * var434.wid] & 512 != 0;
                                                         } else {
                                                             var62 = true;
@@ -498,7 +498,7 @@ class GlitchedKnight extends en.inter.Npc {
                                         }
                                         if (var53 >= 0 && var53 < var434.wid && var399 >= 0 && var399 < var434.hei) {
                                             if (var434.collisions[var53 + var399 * var434.wid] & 8 != 0) {
-                                                if (var53 < 0 || var53 >= var434.wid || var399 + 1 < 0 || var399 + 1 >= var434.hei || var434.collisions[var53 + (var399 + 1) * var434.wid] & 1 != 0) {
+                                                if (var434.hasColl(var53, var399 + 1)) {
                                                     var62 = var53 >= 0 && var53 < var434.wid && var399 - 1 >= 0 && var399 - 1 < var434.hei && var434.collisions[var53 + (var399 - 1) * var434.wid] & 512 != 0;
                                                 } else {
                                                     var62 = true;
@@ -572,7 +572,7 @@ class GlitchedKnight extends en.inter.Npc {
                                                 }
                                                 if (var515 >= 0 && var515 < var553.wid && var53 >= 0 && var53 < var553.hei) {
                                                     if (var553.collisions[var515 + var53 * var553.wid] & 8 != 0) {
-                                                        if (var515 < 0 || var515 >= var553.wid || var53 + 1 < 0 || var53 + 1 >= var553.hei || var553.collisions[var515 + (var53 + 1) * var553.wid] & 1 != 0) {
+                                                        if (var553.hasColl(var515, var53 + 1)) {
                                                             var608 = var515 >= 0 && var515 < var553.wid && var53 - 1 >= 0 && var53 - 1 < var553.hei && var553.collisions[var515 + (var53 - 1) * var553.wid] & 512 != 0;
                                                         } else {
                                                             var608 = true;
@@ -601,7 +601,7 @@ class GlitchedKnight extends en.inter.Npc {
                                         }
                                         if (var515 >= 0 && var515 < var553.wid && var53 >= 0 && var53 < var553.hei) {
                                             if (var553.collisions[var515 + var53 * var553.wid] & 8 != 0) {
-                                                if (var515 < 0 || var515 >= var553.wid || var53 + 1 < 0 || var53 + 1 >= var553.hei || var553.collisions[var515 + (var53 + 1) * var553.wid] & 1 != 0) {
+                                                if (var553.hasColl(var515, var53 + 1)) {
                                                     var608 = var515 >= 0 && var515 < var553.wid && var53 - 1 >= 0 && var53 - 1 < var553.hei && var553.collisions[var515 + (var53 - 1) * var553.wid] & 512 != 0;
                                                 } else {
                                                     var608 = true;

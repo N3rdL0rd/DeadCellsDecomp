@@ -169,7 +169,7 @@ class AlchemicGun extends tool.weap.BaseBow {
                         }
                         if (var8 >= 0 && var8 < var19.wid && var10 >= 0 && var10 < var19.hei) {
                             if (var19.collisions[var8 + var10 * var19.wid] & 8 != 0) {
-                                if (var8 < 0 || var8 >= var19.wid || var10 + 1 < 0 || var10 + 1 >= var19.hei || var19.collisions[var8 + (var10 + 1) * var19.wid] & 1 != 0) {
+                                if (var19.hasColl(var8, var10 + 1)) {
                                     var24 = var8 >= 0 && var8 < var19.wid && var10 - 1 >= 0 && var10 - 1 < var19.hei && var19.collisions[var8 + (var10 - 1) * var19.wid] & 512 != 0;
                                 } else {
                                     var24 = true;
@@ -195,7 +195,7 @@ class AlchemicGun extends tool.weap.BaseBow {
                     }
                     if (var8 >= 0 && var8 < var19.wid && var10 >= 0 && var10 < var19.hei) {
                         if (var19.collisions[var8 + var10 * var19.wid] & 8 != 0) {
-                            if (var8 < 0 || var8 >= var19.wid || var10 + 1 < 0 || var10 + 1 >= var19.hei || var19.collisions[var8 + (var10 + 1) * var19.wid] & 1 != 0) {
+                            if (var19.hasColl(var8, var10 + 1)) {
                                 var24 = var8 >= 0 && var8 < var19.wid && var10 - 1 >= 0 && var10 - 1 < var19.hei && var19.collisions[var8 + (var10 - 1) * var19.wid] & 512 != 0;
                             } else {
                                 var24 = true;
@@ -257,7 +257,7 @@ class AlchemicGun extends tool.weap.BaseBow {
                             }
                             if (this_ >= 0 && this_ < var219.wid && x >= 0 && x < var219.hei) {
                                 if (var219.collisions[this_ + x * var219.wid] & 8 != 0) {
-                                    if (this_ < 0 || this_ >= var219.wid || x + 1 < 0 || x + 1 >= var219.hei || var219.collisions[this_ + (x + 1) * var219.wid] & 1 != 0) {
+                                    if (var219.hasColl(this_, x + 1)) {
                                         var30 = this_ >= 0 && this_ < var219.wid && x - 1 >= 0 && x - 1 < var219.hei && var219.collisions[this_ + (x - 1) * var219.wid] & 512 != 0;
                                     } else {
                                         var30 = true;
@@ -283,7 +283,7 @@ class AlchemicGun extends tool.weap.BaseBow {
                         }
                         if (this_ >= 0 && this_ < var219.wid && x >= 0 && x < var219.hei) {
                             if (var219.collisions[this_ + x * var219.wid] & 8 != 0) {
-                                if (this_ < 0 || this_ >= var219.wid || x + 1 < 0 || x + 1 >= var219.hei || var219.collisions[this_ + (x + 1) * var219.wid] & 1 != 0) {
+                                if (var219.hasColl(this_, x + 1)) {
                                     var30 = this_ >= 0 && this_ < var219.wid && x - 1 >= 0 && x - 1 < var219.hei && var219.collisions[this_ + (x - 1) * var219.wid] & 512 != 0;
                                 } else {
                                     var30 = true;
@@ -389,7 +389,7 @@ class AlchemicGun extends tool.weap.BaseBow {
                                         }
                                         if (var36 >= 0 && var36 < var357.wid && var319 >= 0 && var319 < var357.hei) {
                                             if (var357.collisions[var36 + var319 * var357.wid] & 8 != 0) {
-                                                if (var36 < 0 || var36 >= var357.wid || var319 + 1 < 0 || var319 + 1 >= var357.hei || var357.collisions[var36 + (var319 + 1) * var357.wid] & 1 != 0) {
+                                                if (var357.hasColl(var36, var319 + 1)) {
                                                     var47 = var36 >= 0 && var36 < var357.wid && var319 - 1 >= 0 && var319 - 1 < var357.hei && var357.collisions[var36 + (var319 - 1) * var357.wid] & 512 != 0;
                                                 } else {
                                                     var47 = true;
@@ -418,7 +418,7 @@ class AlchemicGun extends tool.weap.BaseBow {
                                 }
                                 if (var36 >= 0 && var36 < var357.wid && var319 >= 0 && var319 < var357.hei) {
                                     if (var357.collisions[var36 + var319 * var357.wid] & 8 != 0) {
-                                        if (var36 < 0 || var36 >= var357.wid || var319 + 1 < 0 || var319 + 1 >= var357.hei || var357.collisions[var36 + (var319 + 1) * var357.wid] & 1 != 0) {
+                                        if (var357.hasColl(var36, var319 + 1)) {
                                             var47 = var36 >= 0 && var36 < var357.wid && var319 - 1 >= 0 && var319 - 1 < var357.hei && var357.collisions[var36 + (var319 - 1) * var357.wid] & 512 != 0;
                                         } else {
                                             var47 = true;
@@ -502,7 +502,7 @@ class AlchemicGun extends tool.weap.BaseBow {
                                         }
                                         if (var442 >= 0 && var442 < var485.wid && var36 >= 0 && var36 < var485.hei) {
                                             if (var485.collisions[var442 + var36 * var485.wid] & 8 != 0) {
-                                                if (var442 < 0 || var442 >= var485.wid || var36 + 1 < 0 || var36 + 1 >= var485.hei || var485.collisions[var442 + (var36 + 1) * var485.wid] & 1 != 0) {
+                                                if (var485.hasColl(var442, var36 + 1)) {
                                                     var540 = var442 >= 0 && var442 < var485.wid && var36 - 1 >= 0 && var36 - 1 < var485.hei && var485.collisions[var442 + (var36 - 1) * var485.wid] & 512 != 0;
                                                 } else {
                                                     var540 = true;
@@ -531,7 +531,7 @@ class AlchemicGun extends tool.weap.BaseBow {
                                 }
                                 if (var442 >= 0 && var442 < var485.wid && var36 >= 0 && var36 < var485.hei) {
                                     if (var485.collisions[var442 + var36 * var485.wid] & 8 != 0) {
-                                        if (var442 < 0 || var442 >= var485.wid || var36 + 1 < 0 || var36 + 1 >= var485.hei || var485.collisions[var442 + (var36 + 1) * var485.wid] & 1 != 0) {
+                                        if (var485.hasColl(var442, var36 + 1)) {
                                             var540 = var442 >= 0 && var442 < var485.wid && var36 - 1 >= 0 && var36 - 1 < var485.hei && var485.collisions[var442 + (var36 - 1) * var485.wid] & 512 != 0;
                                         } else {
                                             var540 = true;

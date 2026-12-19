@@ -738,7 +738,7 @@ class RichterDodge extends tool.mainSkills.Dodge {
             var map5: LevelMap = this.hero._level.map;
             var var163: Int = this.hero.cx + this.hero.dir;
             var heroCy3: Int = this.hero.cy;
-            var182 = var163 < 0 || var163 >= map5.wid || heroCy3 < 0 || heroCy3 >= map5.hei || map5.collisions[var163 + heroCy3 * map5.wid] & 225 == 1;
+            var182 = map5.hasCollEq(var163, heroCy3, 225, 1);
         } else {
             this.applyEndDodgeMovement();
             this.hero.hasGravity = true;

@@ -191,7 +191,7 @@ class FireTurret extends en.active.Turret {
                                         }
                                         if (var140 >= 0 && var140 < var22.wid && var151 >= 0 && var151 < var22.hei) {
                                             if (var22.collisions[var140 + var151 * var22.wid] & 8 != 0) {
-                                                if (var140 < 0 || var140 >= var22.wid || var151 + 1 < 0 || var151 + 1 >= var22.hei || var22.collisions[var140 + (var151 + 1) * var22.wid] & 1 != 0) {
+                                                if (var22.hasColl(var140, var151 + 1)) {
                                                     var43 = var140 >= 0 && var140 < var22.wid && var151 - 1 >= 0 && var151 - 1 < var22.hei && var22.collisions[var140 + (var151 - 1) * var22.wid] & 512 != 0;
                                                 } else {
                                                     var43 = true;
@@ -220,7 +220,7 @@ class FireTurret extends en.active.Turret {
                                 }
                                 if (var140 >= 0 && var140 < var22.wid && var151 >= 0 && var151 < var22.hei) {
                                     if (var22.collisions[var140 + var151 * var22.wid] & 8 != 0) {
-                                        if (var140 < 0 || var140 >= var22.wid || var151 + 1 < 0 || var151 + 1 >= var22.hei || var22.collisions[var140 + (var151 + 1) * var22.wid] & 1 != 0) {
+                                        if (var22.hasColl(var140, var151 + 1)) {
                                             var43 = var140 >= 0 && var140 < var22.wid && var151 - 1 >= 0 && var151 - 1 < var22.hei && var22.collisions[var140 + (var151 - 1) * var22.wid] & 512 != 0;
                                         } else {
                                             var43 = true;
@@ -280,7 +280,7 @@ class FireTurret extends en.active.Turret {
                                             }
                                             if (var160 >= 0 && var160 < var41.wid && var171 >= 0 && var171 < var41.hei) {
                                                 if (var41.collisions[var160 + var171 * var41.wid] & 8 != 0) {
-                                                    if (var160 < 0 || var160 >= var41.wid || var171 + 1 < 0 || var171 + 1 >= var41.hei || var41.collisions[var160 + (var171 + 1) * var41.wid] & 1 != 0) {
+                                                    if (var41.hasColl(var160, var171 + 1)) {
                                                         var47 = var160 >= 0 && var160 < var41.wid && var171 - 1 >= 0 && var171 - 1 < var41.hei && var41.collisions[var160 + (var171 - 1) * var41.wid] & 512 != 0;
                                                     } else {
                                                         var47 = true;
@@ -309,7 +309,7 @@ class FireTurret extends en.active.Turret {
                                     }
                                     if (var160 >= 0 && var160 < var41.wid && var171 >= 0 && var171 < var41.hei) {
                                         if (var41.collisions[var160 + var171 * var41.wid] & 8 != 0) {
-                                            if (var160 < 0 || var160 >= var41.wid || var171 + 1 < 0 || var171 + 1 >= var41.hei || var41.collisions[var160 + (var171 + 1) * var41.wid] & 1 != 0) {
+                                            if (var41.hasColl(var160, var171 + 1)) {
                                                 var47 = var160 >= 0 && var160 < var41.wid && var171 - 1 >= 0 && var171 - 1 < var41.hei && var41.collisions[var160 + (var171 - 1) * var41.wid] & 512 != 0;
                                             } else {
                                                 var47 = true;
@@ -418,7 +418,7 @@ class FireTurret extends en.active.Turret {
                                                     }
                                                     if (var52 >= 0 && var52 < var445.wid && var410 >= 0 && var410 < var445.hei) {
                                                         if (var445.collisions[var52 + var410 * var445.wid] & 8 != 0) {
-                                                            if (var52 < 0 || var52 >= var445.wid || var410 + 1 < 0 || var410 + 1 >= var445.hei || var445.collisions[var52 + (var410 + 1) * var445.wid] & 1 != 0) {
+                                                            if (var445.hasColl(var52, var410 + 1)) {
                                                                 var61 = var52 >= 0 && var52 < var445.wid && var410 - 1 >= 0 && var410 - 1 < var445.hei && var445.collisions[var52 + (var410 - 1) * var445.wid] & 512 != 0;
                                                             } else {
                                                                 var61 = true;
@@ -447,7 +447,7 @@ class FireTurret extends en.active.Turret {
                                             }
                                             if (var52 >= 0 && var52 < var445.wid && var410 >= 0 && var410 < var445.hei) {
                                                 if (var445.collisions[var52 + var410 * var445.wid] & 8 != 0) {
-                                                    if (var52 < 0 || var52 >= var445.wid || var410 + 1 < 0 || var410 + 1 >= var445.hei || var445.collisions[var52 + (var410 + 1) * var445.wid] & 1 != 0) {
+                                                    if (var445.hasColl(var52, var410 + 1)) {
                                                         var61 = var52 >= 0 && var52 < var445.wid && var410 - 1 >= 0 && var410 - 1 < var445.hei && var445.collisions[var52 + (var410 - 1) * var445.wid] & 512 != 0;
                                                     } else {
                                                         var61 = true;
@@ -521,7 +521,7 @@ class FireTurret extends en.active.Turret {
                                                     }
                                                     if (var526 >= 0 && var526 < var564.wid && var52 >= 0 && var52 < var564.hei) {
                                                         if (var564.collisions[var526 + var52 * var564.wid] & 8 != 0) {
-                                                            if (var526 < 0 || var526 >= var564.wid || var52 + 1 < 0 || var52 + 1 >= var564.hei || var564.collisions[var526 + (var52 + 1) * var564.wid] & 1 != 0) {
+                                                            if (var564.hasColl(var526, var52 + 1)) {
                                                                 var619 = var526 >= 0 && var526 < var564.wid && var52 - 1 >= 0 && var52 - 1 < var564.hei && var564.collisions[var526 + (var52 - 1) * var564.wid] & 512 != 0;
                                                             } else {
                                                                 var619 = true;
@@ -550,7 +550,7 @@ class FireTurret extends en.active.Turret {
                                             }
                                             if (var526 >= 0 && var526 < var564.wid && var52 >= 0 && var52 < var564.hei) {
                                                 if (var564.collisions[var526 + var52 * var564.wid] & 8 != 0) {
-                                                    if (var526 < 0 || var526 >= var564.wid || var52 + 1 < 0 || var52 + 1 >= var564.hei || var564.collisions[var526 + (var52 + 1) * var564.wid] & 1 != 0) {
+                                                    if (var564.hasColl(var526, var52 + 1)) {
                                                         var619 = var526 >= 0 && var526 < var564.wid && var52 - 1 >= 0 && var52 - 1 < var564.hei && var564.collisions[var526 + (var52 - 1) * var564.wid] & 512 != 0;
                                                     } else {
                                                         var619 = true;

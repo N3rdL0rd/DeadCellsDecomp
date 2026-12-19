@@ -890,7 +890,7 @@ class Pulley extends en.LevelTrap {
                                 }
                                 if (var731 >= 0 && var731 < var33.wid && var744 >= 0 && var744 < var33.hei) {
                                     if (var33.collisions[var731 + var744 * var33.wid] & 8 != 0) {
-                                        if (var731 < 0 || var731 >= var33.wid || var744 + 1 < 0 || var744 + 1 >= var33.hei || var33.collisions[var731 + (var744 + 1) * var33.wid] & 1 != 0) {
+                                        if (var33.hasColl(var731, var744 + 1)) {
                                             var48 = var731 >= 0 && var731 < var33.wid && var744 - 1 >= 0 && var744 - 1 < var33.hei && var33.collisions[var731 + (var744 - 1) * var33.wid] & 512 != 0;
                                         } else {
                                             var48 = true;
@@ -916,7 +916,7 @@ class Pulley extends en.LevelTrap {
                             }
                             if (var731 >= 0 && var731 < var33.wid && var744 >= 0 && var744 < var33.hei) {
                                 if (var33.collisions[var731 + var744 * var33.wid] & 8 != 0) {
-                                    if (var731 < 0 || var731 >= var33.wid || var744 + 1 < 0 || var744 + 1 >= var33.hei || var33.collisions[var731 + (var744 + 1) * var33.wid] & 1 != 0) {
+                                    if (var33.hasColl(var731, var744 + 1)) {
                                         var48 = var731 >= 0 && var731 < var33.wid && var744 - 1 >= 0 && var744 - 1 < var33.hei && var33.collisions[var731 + (var744 - 1) * var33.wid] & 512 != 0;
                                     } else {
                                         var48 = true;
@@ -963,7 +963,7 @@ class Pulley extends en.LevelTrap {
                                     }
                                     if (var753 >= 0 && var753 < var46.wid && var766 >= 0 && var766 < var46.hei) {
                                         if (var46.collisions[var753 + var766 * var46.wid] & 8 != 0) {
-                                            if (var753 < 0 || var753 >= var46.wid || var766 + 1 < 0 || var766 + 1 >= var46.hei || var46.collisions[var753 + (var766 + 1) * var46.wid] & 1 != 0) {
+                                            if (var46.hasColl(var753, var766 + 1)) {
                                                 var52 = var753 >= 0 && var753 < var46.wid && var766 - 1 >= 0 && var766 - 1 < var46.hei && var46.collisions[var753 + (var766 - 1) * var46.wid] & 512 != 0;
                                             } else {
                                                 var52 = true;
@@ -989,7 +989,7 @@ class Pulley extends en.LevelTrap {
                                 }
                                 if (var753 >= 0 && var753 < var46.wid && var766 >= 0 && var766 < var46.hei) {
                                     if (var46.collisions[var753 + var766 * var46.wid] & 8 != 0) {
-                                        if (var753 < 0 || var753 >= var46.wid || var766 + 1 < 0 || var766 + 1 >= var46.hei || var46.collisions[var753 + (var766 + 1) * var46.wid] & 1 != 0) {
+                                        if (var46.hasColl(var753, var766 + 1)) {
                                             var52 = var753 >= 0 && var753 < var46.wid && var766 - 1 >= 0 && var766 - 1 < var46.hei && var46.collisions[var753 + (var766 - 1) * var46.wid] & 512 != 0;
                                         } else {
                                             var52 = true;
@@ -1096,7 +1096,7 @@ class Pulley extends en.LevelTrap {
                                                 }
                                                 if (var57 >= 0 && var57 < var1040.wid && var1005 >= 0 && var1005 < var1040.hei) {
                                                     if (var1040.collisions[var57 + var1005 * var1040.wid] & 8 != 0) {
-                                                        if (var57 < 0 || var57 >= var1040.wid || var1005 + 1 < 0 || var1005 + 1 >= var1040.hei || var1040.collisions[var57 + (var1005 + 1) * var1040.wid] & 1 != 0) {
+                                                        if (var1040.hasColl(var57, var1005 + 1)) {
                                                             var66 = var57 >= 0 && var57 < var1040.wid && var1005 - 1 >= 0 && var1005 - 1 < var1040.hei && var1040.collisions[var57 + (var1005 - 1) * var1040.wid] & 512 != 0;
                                                         } else {
                                                             var66 = true;
@@ -1125,7 +1125,7 @@ class Pulley extends en.LevelTrap {
                                         }
                                         if (var57 >= 0 && var57 < var1040.wid && var1005 >= 0 && var1005 < var1040.hei) {
                                             if (var1040.collisions[var57 + var1005 * var1040.wid] & 8 != 0) {
-                                                if (var57 < 0 || var57 >= var1040.wid || var1005 + 1 < 0 || var1005 + 1 >= var1040.hei || var1040.collisions[var57 + (var1005 + 1) * var1040.wid] & 1 != 0) {
+                                                if (var1040.hasColl(var57, var1005 + 1)) {
                                                     var66 = var57 >= 0 && var57 < var1040.wid && var1005 - 1 >= 0 && var1005 - 1 < var1040.hei && var1040.collisions[var57 + (var1005 - 1) * var1040.wid] & 512 != 0;
                                                 } else {
                                                     var66 = true;
@@ -1201,7 +1201,7 @@ class Pulley extends en.LevelTrap {
                                                 }
                                                 if (var1121 >= 0 && var1121 < var1159.wid && var57 >= 0 && var57 < var1159.hei) {
                                                     if (var1159.collisions[var1121 + var57 * var1159.wid] & 8 != 0) {
-                                                        if (var1121 < 0 || var1121 >= var1159.wid || var57 + 1 < 0 || var57 + 1 >= var1159.hei || var1159.collisions[var1121 + (var57 + 1) * var1159.wid] & 1 != 0) {
+                                                        if (var1159.hasColl(var1121, var57 + 1)) {
                                                             var1214 = var1121 >= 0 && var1121 < var1159.wid && var57 - 1 >= 0 && var57 - 1 < var1159.hei && var1159.collisions[var1121 + (var57 - 1) * var1159.wid] & 512 != 0;
                                                         } else {
                                                             var1214 = true;
@@ -1230,7 +1230,7 @@ class Pulley extends en.LevelTrap {
                                         }
                                         if (var1121 >= 0 && var1121 < var1159.wid && var57 >= 0 && var57 < var1159.hei) {
                                             if (var1159.collisions[var1121 + var57 * var1159.wid] & 8 != 0) {
-                                                if (var1121 < 0 || var1121 >= var1159.wid || var57 + 1 < 0 || var57 + 1 >= var1159.hei || var1159.collisions[var1121 + (var57 + 1) * var1159.wid] & 1 != 0) {
+                                                if (var1159.hasColl(var1121, var57 + 1)) {
                                                     var1214 = var1121 >= 0 && var1121 < var1159.wid && var57 - 1 >= 0 && var57 - 1 < var1159.hei && var1159.collisions[var1121 + (var57 - 1) * var1159.wid] & 512 != 0;
                                                 } else {
                                                     var1214 = true;

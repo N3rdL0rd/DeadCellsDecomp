@@ -1206,7 +1206,7 @@ class MapPainter {
         var var441: Bool;
         if (x >= 0 && x < levelMap7.wid && y >= 0 && y < levelMap7.hei) {
             if (levelMap7.collisions[x + y * levelMap7.wid] & 8 != 0) {
-                if (x < 0 || x >= levelMap7.wid || y + 1 < 0 || y + 1 >= levelMap7.hei || levelMap7.collisions[x + (y + 1) * levelMap7.wid] & 1 != 0) {
+                if (levelMap7.hasColl(x, y + 1)) {
                     var441 = x >= 0 && x < levelMap7.wid && y - 1 >= 0 && y - 1 < levelMap7.hei && levelMap7.collisions[x + (y - 1) * levelMap7.wid] & 512 != 0;
                 } else {
                     var441 = true;

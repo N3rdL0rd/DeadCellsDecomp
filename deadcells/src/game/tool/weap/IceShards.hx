@@ -516,7 +516,7 @@ class IceShards extends tool.Cooldown.Weapon {
                                                 var324 = var247 + var258 * var322;
                                                 var326 = var321[var324];
                                                 if (var326 & 8 != 0) {
-                                                    if (var247 < 0 || var247 >= var55.wid || var258 + 1 < 0 || var258 + 1 >= var55.hei || var55.collisions[var247 + (var258 + 1) * var55.wid] & 1 != 0) {
+                                                    if (var55.hasColl(var247, var258 + 1)) {
                                                         var67 = var247 >= 0 && var247 < var55.wid && var258 - 1 >= 0 && var258 - 1 < var55.hei && var55.collisions[var247 + (var258 - 1) * var55.wid] & 512 != 0;
                                                     } else {
                                                         var67 = true;
@@ -549,7 +549,7 @@ class IceShards extends tool.Cooldown.Weapon {
                                         var324 = var247 + var258 * var322;
                                         var326 = var321[var324];
                                         if (var326 & 8 != 0) {
-                                            if (var247 < 0 || var247 >= var55.wid || var258 + 1 < 0 || var258 + 1 >= var55.hei || var55.collisions[var247 + (var258 + 1) * var55.wid] & 1 != 0) {
+                                            if (var55.hasColl(var247, var258 + 1)) {
                                                 var67 = var247 >= 0 && var247 < var55.wid && var258 - 1 >= 0 && var258 - 1 < var55.hei && var55.collisions[var247 + (var258 - 1) * var55.wid] & 512 != 0;
                                             } else {
                                                 var67 = true;
@@ -611,7 +611,7 @@ class IceShards extends tool.Cooldown.Weapon {
                                                     var430 = var267 + var280 * var428;
                                                     var432 = var427[var430];
                                                     if (var432 & 8 != 0) {
-                                                        if (var267 < 0 || var267 >= var65.wid || var280 + 1 < 0 || var280 + 1 >= var65.hei || var65.collisions[var267 + (var280 + 1) * var65.wid] & 1 != 0) {
+                                                        if (var65.hasColl(var267, var280 + 1)) {
                                                             var73 = var267 >= 0 && var267 < var65.wid && var280 - 1 >= 0 && var280 - 1 < var65.hei && var65.collisions[var267 + (var280 - 1) * var65.wid] & 512 != 0;
                                                         } else {
                                                             var73 = true;
@@ -644,7 +644,7 @@ class IceShards extends tool.Cooldown.Weapon {
                                             var430 = var267 + var280 * var428;
                                             var432 = var427[var430];
                                             if (var432 & 8 != 0) {
-                                                if (var267 < 0 || var267 >= var65.wid || var280 + 1 < 0 || var280 + 1 >= var65.hei || var65.collisions[var267 + (var280 + 1) * var65.wid] & 1 != 0) {
+                                                if (var65.hasColl(var267, var280 + 1)) {
                                                     var73 = var267 >= 0 && var267 < var65.wid && var280 - 1 >= 0 && var280 - 1 < var65.hei && var65.collisions[var267 + (var280 - 1) * var65.wid] & 512 != 0;
                                                 } else {
                                                     var73 = true;
@@ -741,7 +741,7 @@ class IceShards extends tool.Cooldown.Weapon {
                                                             var561 = var78 + var517 * var559;
                                                             var563 = var558[var561];
                                                             if (var563 & 8 != 0) {
-                                                                if (var78 < 0 || var78 >= var552.wid || var517 + 1 < 0 || var517 + 1 >= var552.hei || var552.collisions[var78 + (var517 + 1) * var552.wid] & 1 != 0) {
+                                                                if (var552.hasColl(var78, var517 + 1)) {
                                                                     var87 = var78 >= 0 && var78 < var552.wid && var517 - 1 >= 0 && var517 - 1 < var552.hei && var552.collisions[var78 + (var517 - 1) * var552.wid] & 512 != 0;
                                                                 } else {
                                                                     var87 = true;
@@ -774,7 +774,7 @@ class IceShards extends tool.Cooldown.Weapon {
                                                     var561 = var78 + var517 * var559;
                                                     var563 = var558[var561];
                                                     if (var563 & 8 != 0) {
-                                                        if (var78 < 0 || var78 >= var552.wid || var517 + 1 < 0 || var517 + 1 >= var552.hei || var552.collisions[var78 + (var517 + 1) * var552.wid] & 1 != 0) {
+                                                        if (var552.hasColl(var78, var517 + 1)) {
                                                             var87 = var78 >= 0 && var78 < var552.wid && var517 - 1 >= 0 && var517 - 1 < var552.hei && var552.collisions[var78 + (var517 - 1) * var552.wid] & 512 != 0;
                                                         } else {
                                                             var87 = true;
@@ -849,7 +849,7 @@ class IceShards extends tool.Cooldown.Weapon {
                                                             var680 = var633 + var78 * var678;
                                                             var682 = var677[var680];
                                                             if (var682 & 8 != 0) {
-                                                                if (var633 < 0 || var633 >= var671.wid || var78 + 1 < 0 || var78 + 1 >= var671.hei || var671.collisions[var633 + (var78 + 1) * var671.wid] & 1 != 0) {
+                                                                if (var671.hasColl(var633, var78 + 1)) {
                                                                     var726 = var633 >= 0 && var633 < var671.wid && var78 - 1 >= 0 && var78 - 1 < var671.hei && var671.collisions[var633 + (var78 - 1) * var671.wid] & 512 != 0;
                                                                 } else {
                                                                     var726 = true;
@@ -882,7 +882,7 @@ class IceShards extends tool.Cooldown.Weapon {
                                                     var680 = var633 + var78 * var678;
                                                     var682 = var677[var680];
                                                     if (var682 & 8 != 0) {
-                                                        if (var633 < 0 || var633 >= var671.wid || var78 + 1 < 0 || var78 + 1 >= var671.hei || var671.collisions[var633 + (var78 + 1) * var671.wid] & 1 != 0) {
+                                                        if (var671.hasColl(var633, var78 + 1)) {
                                                             var726 = var633 >= 0 && var633 < var671.wid && var78 - 1 >= 0 && var78 - 1 < var671.hei && var671.collisions[var633 + (var78 - 1) * var671.wid] & 512 != 0;
                                                         } else {
                                                             var726 = true;

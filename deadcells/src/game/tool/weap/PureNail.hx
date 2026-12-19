@@ -1009,7 +1009,7 @@ class PureNail extends tool.Cooldown.Weapon {
                                                 var860 = var781 + var794 * var858;
                                                 var862 = var857[var860];
                                                 if (var862 & 8 != 0) {
-                                                    if (var781 < 0 || var781 >= var44.wid || var794 + 1 < 0 || var794 + 1 >= var44.hei || var44.collisions[var781 + (var794 + 1) * var44.wid] & 1 != 0) {
+                                                    if (var44.hasColl(var781, var794 + 1)) {
                                                         var57 = var781 >= 0 && var781 < var44.wid && var794 - 1 >= 0 && var794 - 1 < var44.hei && var44.collisions[var781 + (var794 - 1) * var44.wid] & 512 != 0;
                                                     } else {
                                                         var57 = true;
@@ -1042,7 +1042,7 @@ class PureNail extends tool.Cooldown.Weapon {
                                         var860 = var781 + var794 * var858;
                                         var862 = var857[var860];
                                         if (var862 & 8 != 0) {
-                                            if (var781 < 0 || var781 >= var44.wid || var794 + 1 < 0 || var794 + 1 >= var44.hei || var44.collisions[var781 + (var794 + 1) * var44.wid] & 1 != 0) {
+                                            if (var44.hasColl(var781, var794 + 1)) {
                                                 var57 = var781 >= 0 && var781 < var44.wid && var794 - 1 >= 0 && var794 - 1 < var44.hei && var44.collisions[var781 + (var794 - 1) * var44.wid] & 512 != 0;
                                             } else {
                                                 var57 = true;
@@ -1112,7 +1112,7 @@ class PureNail extends tool.Cooldown.Weapon {
                                                     var968 = var803 + var816 * var966;
                                                     var970 = var965[var968];
                                                     if (var970 & 8 != 0) {
-                                                        if (var803 < 0 || var803 >= var55.wid || var816 + 1 < 0 || var816 + 1 >= var55.hei || var55.collisions[var803 + (var816 + 1) * var55.wid] & 1 != 0) {
+                                                        if (var55.hasColl(var803, var816 + 1)) {
                                                             var61 = var803 >= 0 && var803 < var55.wid && var816 - 1 >= 0 && var816 - 1 < var55.hei && var55.collisions[var803 + (var816 - 1) * var55.wid] & 512 != 0;
                                                         } else {
                                                             var61 = true;
@@ -1145,7 +1145,7 @@ class PureNail extends tool.Cooldown.Weapon {
                                             var968 = var803 + var816 * var966;
                                             var970 = var965[var968];
                                             if (var970 & 8 != 0) {
-                                                if (var803 < 0 || var803 >= var55.wid || var816 + 1 < 0 || var816 + 1 >= var55.hei || var55.collisions[var803 + (var816 + 1) * var55.wid] & 1 != 0) {
+                                                if (var55.hasColl(var803, var816 + 1)) {
                                                     var61 = var803 >= 0 && var803 < var55.wid && var816 - 1 >= 0 && var816 - 1 < var55.hei && var55.collisions[var803 + (var816 - 1) * var55.wid] & 512 != 0;
                                                 } else {
                                                     var61 = true;
@@ -1264,7 +1264,7 @@ class PureNail extends tool.Cooldown.Weapon {
                                                             var1099 = var66 + var1055 * var1097;
                                                             var1101 = var1096[var1099];
                                                             if (var1101 & 8 != 0) {
-                                                                if (var66 < 0 || var66 >= var1090.wid || var1055 + 1 < 0 || var1055 + 1 >= var1090.hei || var1090.collisions[var66 + (var1055 + 1) * var1090.wid] & 1 != 0) {
+                                                                if (var1090.hasColl(var66, var1055 + 1)) {
                                                                     var75 = var66 >= 0 && var66 < var1090.wid && var1055 - 1 >= 0 && var1055 - 1 < var1090.hei && var1090.collisions[var66 + (var1055 - 1) * var1090.wid] & 512 != 0;
                                                                 } else {
                                                                     var75 = true;
@@ -1297,7 +1297,7 @@ class PureNail extends tool.Cooldown.Weapon {
                                                     var1099 = var66 + var1055 * var1097;
                                                     var1101 = var1096[var1099];
                                                     if (var1101 & 8 != 0) {
-                                                        if (var66 < 0 || var66 >= var1090.wid || var1055 + 1 < 0 || var1055 + 1 >= var1090.hei || var1090.collisions[var66 + (var1055 + 1) * var1090.wid] & 1 != 0) {
+                                                        if (var1090.hasColl(var66, var1055 + 1)) {
                                                             var75 = var66 >= 0 && var66 < var1090.wid && var1055 - 1 >= 0 && var1055 - 1 < var1090.hei && var1090.collisions[var66 + (var1055 - 1) * var1090.wid] & 512 != 0;
                                                         } else {
                                                             var75 = true;
@@ -1381,7 +1381,7 @@ class PureNail extends tool.Cooldown.Weapon {
                                                             var1218 = var1171 + var66 * var1216;
                                                             var1220 = var1215[var1218];
                                                             if (var1220 & 8 != 0) {
-                                                                if (var1171 < 0 || var1171 >= var1209.wid || var66 + 1 < 0 || var66 + 1 >= var1209.hei || var1209.collisions[var1171 + (var66 + 1) * var1209.wid] & 1 != 0) {
+                                                                if (var1209.hasColl(var1171, var66 + 1)) {
                                                                     var1264 = var1171 >= 0 && var1171 < var1209.wid && var66 - 1 >= 0 && var66 - 1 < var1209.hei && var1209.collisions[var1171 + (var66 - 1) * var1209.wid] & 512 != 0;
                                                                 } else {
                                                                     var1264 = true;
@@ -1414,7 +1414,7 @@ class PureNail extends tool.Cooldown.Weapon {
                                                     var1218 = var1171 + var66 * var1216;
                                                     var1220 = var1215[var1218];
                                                     if (var1220 & 8 != 0) {
-                                                        if (var1171 < 0 || var1171 >= var1209.wid || var66 + 1 < 0 || var66 + 1 >= var1209.hei || var1209.collisions[var1171 + (var66 + 1) * var1209.wid] & 1 != 0) {
+                                                        if (var1209.hasColl(var1171, var66 + 1)) {
                                                             var1264 = var1171 >= 0 && var1171 < var1209.wid && var66 - 1 >= 0 && var66 - 1 < var1209.hei && var1209.collisions[var1171 + (var66 - 1) * var1209.wid] & 512 != 0;
                                                         } else {
                                                             var1264 = true;
@@ -1682,10 +1682,10 @@ class PureNail extends tool.Cooldown.Weapon {
                     var24 = owner2._level.map;
                 }
                 if (cx >= 0 && cx < var24.wid && cy >= 0 && cy < var24.hei) {
-                    if (cx < 0 || cx >= var24.wid || cy < 0 || cy >= var24.hei || var24.collisions[cx + cy * var24.wid] & 225 == 1) {
+                    if (var24.hasCollEq(cx, cy, 225, 1)) {
                         if (cx >= 0 && cx < var24.wid && cy >= 0 && cy < var24.hei) {
                             if (var24.collisions[cx + cy * var24.wid] & 8 != 0) {
-                                if (cx < 0 || cx >= var24.wid || cy + 1 < 0 || cy + 1 >= var24.hei || var24.collisions[cx + (cy + 1) * var24.wid] & 1 != 0) {
+                                if (var24.hasColl(cx, cy + 1)) {
                                     var32 = cx >= 0 && cx < var24.wid && cy - 1 >= 0 && cy - 1 < var24.hei && var24.collisions[cx + (cy - 1) * var24.wid] & 512 != 0;
                                 } else {
                                     var32 = true;
@@ -2018,7 +2018,7 @@ class PureNail extends tool.Cooldown.Weapon {
                         }
                         if (var769 >= 0 && var769 < var41.wid && var782 >= 0 && var782 < var41.hei) {
                             if (var41.collisions[var769 + var782 * var41.wid] & 8 != 0) {
-                                if (var769 < 0 || var769 >= var41.wid || var782 + 1 < 0 || var782 + 1 >= var41.hei || var41.collisions[var769 + (var782 + 1) * var41.wid] & 1 != 0) {
+                                if (var41.hasColl(var769, var782 + 1)) {
                                     var53 = var769 >= 0 && var769 < var41.wid && var782 - 1 >= 0 && var782 - 1 < var41.hei && var41.collisions[var769 + (var782 - 1) * var41.wid] & 512 != 0;
                                 } else {
                                     var53 = true;
@@ -2044,7 +2044,7 @@ class PureNail extends tool.Cooldown.Weapon {
                     }
                     if (var769 >= 0 && var769 < var41.wid && var782 >= 0 && var782 < var41.hei) {
                         if (var41.collisions[var769 + var782 * var41.wid] & 8 != 0) {
-                            if (var769 < 0 || var769 >= var41.wid || var782 + 1 < 0 || var782 + 1 >= var41.hei || var41.collisions[var769 + (var782 + 1) * var41.wid] & 1 != 0) {
+                            if (var41.hasColl(var769, var782 + 1)) {
                                 var53 = var769 >= 0 && var769 < var41.wid && var782 - 1 >= 0 && var782 - 1 < var41.hei && var41.collisions[var769 + (var782 - 1) * var41.wid] & 512 != 0;
                             } else {
                                 var53 = true;
@@ -2091,7 +2091,7 @@ class PureNail extends tool.Cooldown.Weapon {
                             }
                             if (var791 >= 0 && var791 < var51.wid && var804 >= 0 && var804 < var51.hei) {
                                 if (var51.collisions[var791 + var804 * var51.wid] & 8 != 0) {
-                                    if (var791 < 0 || var791 >= var51.wid || var804 + 1 < 0 || var804 + 1 >= var51.hei || var51.collisions[var791 + (var804 + 1) * var51.wid] & 1 != 0) {
+                                    if (var51.hasColl(var791, var804 + 1)) {
                                         var57 = var791 >= 0 && var791 < var51.wid && var804 - 1 >= 0 && var804 - 1 < var51.hei && var51.collisions[var791 + (var804 - 1) * var51.wid] & 512 != 0;
                                     } else {
                                         var57 = true;
@@ -2117,7 +2117,7 @@ class PureNail extends tool.Cooldown.Weapon {
                         }
                         if (var791 >= 0 && var791 < var51.wid && var804 >= 0 && var804 < var51.hei) {
                             if (var51.collisions[var791 + var804 * var51.wid] & 8 != 0) {
-                                if (var791 < 0 || var791 >= var51.wid || var804 + 1 < 0 || var804 + 1 >= var51.hei || var51.collisions[var791 + (var804 + 1) * var51.wid] & 1 != 0) {
+                                if (var51.hasColl(var791, var804 + 1)) {
                                     var57 = var791 >= 0 && var791 < var51.wid && var804 - 1 >= 0 && var804 - 1 < var51.hei && var51.collisions[var791 + (var804 - 1) * var51.wid] & 512 != 0;
                                 } else {
                                     var57 = true;
@@ -2220,7 +2220,7 @@ class PureNail extends tool.Cooldown.Weapon {
                                         var1087 = var62 + var1043 * var1085;
                                         var1089 = var1084[var1087];
                                         if (var1089 & 8 != 0) {
-                                            if (var62 < 0 || var62 >= var1078.wid || var1043 + 1 < 0 || var1043 + 1 >= var1078.hei || var1078.collisions[var62 + (var1043 + 1) * var1078.wid] & 1 != 0) {
+                                            if (var1078.hasColl(var62, var1043 + 1)) {
                                                 var71 = var62 >= 0 && var62 < var1078.wid && var1043 - 1 >= 0 && var1043 - 1 < var1078.hei && var1078.collisions[var62 + (var1043 - 1) * var1078.wid] & 512 != 0;
                                             } else {
                                                 var71 = true;
@@ -2253,7 +2253,7 @@ class PureNail extends tool.Cooldown.Weapon {
                                 var1087 = var62 + var1043 * var1085;
                                 var1089 = var1084[var1087];
                                 if (var1089 & 8 != 0) {
-                                    if (var62 < 0 || var62 >= var1078.wid || var1043 + 1 < 0 || var1043 + 1 >= var1078.hei || var1078.collisions[var62 + (var1043 + 1) * var1078.wid] & 1 != 0) {
+                                    if (var1078.hasColl(var62, var1043 + 1)) {
                                         var71 = var62 >= 0 && var62 < var1078.wid && var1043 - 1 >= 0 && var1043 - 1 < var1078.hei && var1078.collisions[var62 + (var1043 - 1) * var1078.wid] & 512 != 0;
                                     } else {
                                         var71 = true;
@@ -2337,7 +2337,7 @@ class PureNail extends tool.Cooldown.Weapon {
                                         var1206 = var1159 + var62 * var1204;
                                         var1208 = var1203[var1206];
                                         if (var1208 & 8 != 0) {
-                                            if (var1159 < 0 || var1159 >= var1197.wid || var62 + 1 < 0 || var62 + 1 >= var1197.hei || var1197.collisions[var1159 + (var62 + 1) * var1197.wid] & 1 != 0) {
+                                            if (var1197.hasColl(var1159, var62 + 1)) {
                                                 var1252 = var1159 >= 0 && var1159 < var1197.wid && var62 - 1 >= 0 && var62 - 1 < var1197.hei && var1197.collisions[var1159 + (var62 - 1) * var1197.wid] & 512 != 0;
                                             } else {
                                                 var1252 = true;
@@ -2370,7 +2370,7 @@ class PureNail extends tool.Cooldown.Weapon {
                                 var1206 = var1159 + var62 * var1204;
                                 var1208 = var1203[var1206];
                                 if (var1208 & 8 != 0) {
-                                    if (var1159 < 0 || var1159 >= var1197.wid || var62 + 1 < 0 || var62 + 1 >= var1197.hei || var1197.collisions[var1159 + (var62 + 1) * var1197.wid] & 1 != 0) {
+                                    if (var1197.hasColl(var1159, var62 + 1)) {
                                         var1252 = var1159 >= 0 && var1159 < var1197.wid && var62 - 1 >= 0 && var62 - 1 < var1197.hei && var1197.collisions[var1159 + (var62 - 1) * var1197.wid] & 512 != 0;
                                     } else {
                                         var1252 = true;

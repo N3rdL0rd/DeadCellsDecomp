@@ -232,7 +232,7 @@ class ExplosiveCrossBow extends tool.weap.BaseBow {
                                         }
                                         if (var241 >= 0 && var241 < var47.wid && var254 >= 0 && var254 < var47.hei) {
                                             if (var47.collisions[var241 + var254 * var47.wid] & 8 != 0) {
-                                                if (var241 < 0 || var241 >= var47.wid || var254 + 1 < 0 || var254 + 1 >= var47.hei || var47.collisions[var241 + (var254 + 1) * var47.wid] & 1 != 0) {
+                                                if (var47.hasColl(var241, var254 + 1)) {
                                                     var61 = var241 >= 0 && var241 < var47.wid && var254 - 1 >= 0 && var254 - 1 < var47.hei && var47.collisions[var241 + (var254 - 1) * var47.wid] & 512 != 0;
                                                 } else {
                                                     var61 = true;
@@ -261,7 +261,7 @@ class ExplosiveCrossBow extends tool.weap.BaseBow {
                                 }
                                 if (var241 >= 0 && var241 < var47.wid && var254 >= 0 && var254 < var47.hei) {
                                     if (var47.collisions[var241 + var254 * var47.wid] & 8 != 0) {
-                                        if (var241 < 0 || var241 >= var47.wid || var254 + 1 < 0 || var254 + 1 >= var47.hei || var47.collisions[var241 + (var254 + 1) * var47.wid] & 1 != 0) {
+                                        if (var47.hasColl(var241, var254 + 1)) {
                                             var61 = var241 >= 0 && var241 < var47.wid && var254 - 1 >= 0 && var254 - 1 < var47.hei && var47.collisions[var241 + (var254 - 1) * var47.wid] & 512 != 0;
                                         } else {
                                             var61 = true;
@@ -323,7 +323,7 @@ class ExplosiveCrossBow extends tool.weap.BaseBow {
                                             }
                                             if (var263 >= 0 && var263 < var59.wid && var276 >= 0 && var276 < var59.hei) {
                                                 if (var59.collisions[var263 + var276 * var59.wid] & 8 != 0) {
-                                                    if (var263 < 0 || var263 >= var59.wid || var276 + 1 < 0 || var276 + 1 >= var59.hei || var59.collisions[var263 + (var276 + 1) * var59.wid] & 1 != 0) {
+                                                    if (var59.hasColl(var263, var276 + 1)) {
                                                         var67 = var263 >= 0 && var263 < var59.wid && var276 - 1 >= 0 && var276 - 1 < var59.hei && var59.collisions[var263 + (var276 - 1) * var59.wid] & 512 != 0;
                                                     } else {
                                                         var67 = true;
@@ -352,7 +352,7 @@ class ExplosiveCrossBow extends tool.weap.BaseBow {
                                     }
                                     if (var263 >= 0 && var263 < var59.wid && var276 >= 0 && var276 < var59.hei) {
                                         if (var59.collisions[var263 + var276 * var59.wid] & 8 != 0) {
-                                            if (var263 < 0 || var263 >= var59.wid || var276 + 1 < 0 || var276 + 1 >= var59.hei || var59.collisions[var263 + (var276 + 1) * var59.wid] & 1 != 0) {
+                                            if (var59.hasColl(var263, var276 + 1)) {
                                                 var67 = var263 >= 0 && var263 < var59.wid && var276 - 1 >= 0 && var276 - 1 < var59.hei && var59.collisions[var263 + (var276 - 1) * var59.wid] & 512 != 0;
                                             } else {
                                                 var67 = true;
@@ -463,7 +463,7 @@ class ExplosiveCrossBow extends tool.weap.BaseBow {
                                                     }
                                                     if (var72 >= 0 && var72 < var547.wid && var512 >= 0 && var512 < var547.hei) {
                                                         if (var547.collisions[var72 + var512 * var547.wid] & 8 != 0) {
-                                                            if (var72 < 0 || var72 >= var547.wid || var512 + 1 < 0 || var512 + 1 >= var547.hei || var547.collisions[var72 + (var512 + 1) * var547.wid] & 1 != 0) {
+                                                            if (var547.hasColl(var72, var512 + 1)) {
                                                                 var81 = var72 >= 0 && var72 < var547.wid && var512 - 1 >= 0 && var512 - 1 < var547.hei && var547.collisions[var72 + (var512 - 1) * var547.wid] & 512 != 0;
                                                             } else {
                                                                 var81 = true;
@@ -492,7 +492,7 @@ class ExplosiveCrossBow extends tool.weap.BaseBow {
                                             }
                                             if (var72 >= 0 && var72 < var547.wid && var512 >= 0 && var512 < var547.hei) {
                                                 if (var547.collisions[var72 + var512 * var547.wid] & 8 != 0) {
-                                                    if (var72 < 0 || var72 >= var547.wid || var512 + 1 < 0 || var512 + 1 >= var547.hei || var547.collisions[var72 + (var512 + 1) * var547.wid] & 1 != 0) {
+                                                    if (var547.hasColl(var72, var512 + 1)) {
                                                         var81 = var72 >= 0 && var72 < var547.wid && var512 - 1 >= 0 && var512 - 1 < var547.hei && var547.collisions[var72 + (var512 - 1) * var547.wid] & 512 != 0;
                                                     } else {
                                                         var81 = true;
@@ -568,7 +568,7 @@ class ExplosiveCrossBow extends tool.weap.BaseBow {
                                                     }
                                                     if (var628 >= 0 && var628 < var666.wid && var72 >= 0 && var72 < var666.hei) {
                                                         if (var666.collisions[var628 + var72 * var666.wid] & 8 != 0) {
-                                                            if (var628 < 0 || var628 >= var666.wid || var72 + 1 < 0 || var72 + 1 >= var666.hei || var666.collisions[var628 + (var72 + 1) * var666.wid] & 1 != 0) {
+                                                            if (var666.hasColl(var628, var72 + 1)) {
                                                                 var721 = var628 >= 0 && var628 < var666.wid && var72 - 1 >= 0 && var72 - 1 < var666.hei && var666.collisions[var628 + (var72 - 1) * var666.wid] & 512 != 0;
                                                             } else {
                                                                 var721 = true;
@@ -597,7 +597,7 @@ class ExplosiveCrossBow extends tool.weap.BaseBow {
                                             }
                                             if (var628 >= 0 && var628 < var666.wid && var72 >= 0 && var72 < var666.hei) {
                                                 if (var666.collisions[var628 + var72 * var666.wid] & 8 != 0) {
-                                                    if (var628 < 0 || var628 >= var666.wid || var72 + 1 < 0 || var72 + 1 >= var666.hei || var666.collisions[var628 + (var72 + 1) * var666.wid] & 1 != 0) {
+                                                    if (var666.hasColl(var628, var72 + 1)) {
                                                         var721 = var628 >= 0 && var628 < var666.wid && var72 - 1 >= 0 && var72 - 1 < var666.hei && var666.collisions[var628 + (var72 - 1) * var666.wid] & 512 != 0;
                                                     } else {
                                                         var721 = true;

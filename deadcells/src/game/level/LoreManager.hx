@@ -1068,10 +1068,10 @@ class LoreManager implements hxbit.Serializable {
         var lMap3: LevelMap = this.get_lMap();
         var var86: Int = e.cx - 1;
         var var24: Bool;
-        if (!(var86 < 0 || var86 >= lMap3.wid || gy < 0 || gy >= lMap3.hei || lMap3.collisions[var86 + gy * lMap3.wid] & 1 != 0)) {
+        if (!(lMap3.hasColl(var86, gy))) {
             var lMap: LevelMap = this.get_lMap();
             var var103: Int = e.cx - 1;
-            var24 = var103 < 0 || var103 >= lMap.wid || gy + 1 < 0 || gy + 1 >= lMap.hei || lMap.collisions[var103 + (gy + 1) * lMap.wid] & 1 != 0;
+            var24 = lMap.hasColl(var103, gy + 1);
         } else {
             var24 = false;
         }
@@ -1085,7 +1085,7 @@ class LoreManager implements hxbit.Serializable {
         if (!var145) {
             var lMap2: LevelMap = this.get_lMap();
             var var149: Int = e.cx + 1;
-            var28 = var149 < 0 || var149 >= lMap2.wid || gy + 1 < 0 || gy + 1 >= lMap2.hei || lMap2.collisions[var149 + (gy + 1) * lMap2.wid] & 1 != 0;
+            var28 = lMap2.hasColl(var149, gy + 1);
         } else {
             var28 = false;
         }

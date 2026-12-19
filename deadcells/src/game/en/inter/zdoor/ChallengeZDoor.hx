@@ -527,7 +527,7 @@ class ChallengeZDoor extends en.inter.ZDoor {
                                 }
                                 if (var138 >= 0 && var138 < var30.wid && var151 >= 0 && var151 < var30.hei) {
                                     if (var30.collisions[var138 + var151 * var30.wid] & 8 != 0) {
-                                        if (var138 < 0 || var138 >= var30.wid || var151 + 1 < 0 || var151 + 1 >= var30.hei || var30.collisions[var138 + (var151 + 1) * var30.wid] & 1 != 0) {
+                                        if (var30.hasColl(var138, var151 + 1)) {
                                             var46 = var138 >= 0 && var138 < var30.wid && var151 - 1 >= 0 && var151 - 1 < var30.hei && var30.collisions[var138 + (var151 - 1) * var30.wid] & 512 != 0;
                                         } else {
                                             var46 = true;
@@ -553,7 +553,7 @@ class ChallengeZDoor extends en.inter.ZDoor {
                             }
                             if (var138 >= 0 && var138 < var30.wid && var151 >= 0 && var151 < var30.hei) {
                                 if (var30.collisions[var138 + var151 * var30.wid] & 8 != 0) {
-                                    if (var138 < 0 || var138 >= var30.wid || var151 + 1 < 0 || var151 + 1 >= var30.hei || var30.collisions[var138 + (var151 + 1) * var30.wid] & 1 != 0) {
+                                    if (var30.hasColl(var138, var151 + 1)) {
                                         var46 = var138 >= 0 && var138 < var30.wid && var151 - 1 >= 0 && var151 - 1 < var30.hei && var30.collisions[var138 + (var151 - 1) * var30.wid] & 512 != 0;
                                     } else {
                                         var46 = true;
@@ -600,7 +600,7 @@ class ChallengeZDoor extends en.inter.ZDoor {
                                     }
                                     if (var160 >= 0 && var160 < var44.wid && var172 >= 0 && var172 < var44.hei) {
                                         if (var44.collisions[var160 + var172 * var44.wid] & 8 != 0) {
-                                            if (var160 < 0 || var160 >= var44.wid || var172 + 1 < 0 || var172 + 1 >= var44.hei || var44.collisions[var160 + (var172 + 1) * var44.wid] & 1 != 0) {
+                                            if (var44.hasColl(var160, var172 + 1)) {
                                                 var51 = var160 >= 0 && var160 < var44.wid && var172 - 1 >= 0 && var172 - 1 < var44.hei && var44.collisions[var160 + (var172 - 1) * var44.wid] & 512 != 0;
                                             } else {
                                                 var51 = true;
@@ -626,7 +626,7 @@ class ChallengeZDoor extends en.inter.ZDoor {
                                 }
                                 if (var160 >= 0 && var160 < var44.wid && var172 >= 0 && var172 < var44.hei) {
                                     if (var44.collisions[var160 + var172 * var44.wid] & 8 != 0) {
-                                        if (var160 < 0 || var160 >= var44.wid || var172 + 1 < 0 || var172 + 1 >= var44.hei || var44.collisions[var160 + (var172 + 1) * var44.wid] & 1 != 0) {
+                                        if (var44.hasColl(var160, var172 + 1)) {
                                             var51 = var160 >= 0 && var160 < var44.wid && var172 - 1 >= 0 && var172 - 1 < var44.hei && var44.collisions[var160 + (var172 - 1) * var44.wid] & 512 != 0;
                                         } else {
                                             var51 = true;
@@ -733,7 +733,7 @@ class ChallengeZDoor extends en.inter.ZDoor {
                                                 }
                                                 if (var56 >= 0 && var56 < var445.wid && var410 >= 0 && var410 < var445.hei) {
                                                     if (var445.collisions[var56 + var410 * var445.wid] & 8 != 0) {
-                                                        if (var56 < 0 || var56 >= var445.wid || var410 + 1 < 0 || var410 + 1 >= var445.hei || var445.collisions[var56 + (var410 + 1) * var445.wid] & 1 != 0) {
+                                                        if (var445.hasColl(var56, var410 + 1)) {
                                                             var65 = var56 >= 0 && var56 < var445.wid && var410 - 1 >= 0 && var410 - 1 < var445.hei && var445.collisions[var56 + (var410 - 1) * var445.wid] & 512 != 0;
                                                         } else {
                                                             var65 = true;
@@ -762,7 +762,7 @@ class ChallengeZDoor extends en.inter.ZDoor {
                                         }
                                         if (var56 >= 0 && var56 < var445.wid && var410 >= 0 && var410 < var445.hei) {
                                             if (var445.collisions[var56 + var410 * var445.wid] & 8 != 0) {
-                                                if (var56 < 0 || var56 >= var445.wid || var410 + 1 < 0 || var410 + 1 >= var445.hei || var445.collisions[var56 + (var410 + 1) * var445.wid] & 1 != 0) {
+                                                if (var445.hasColl(var56, var410 + 1)) {
                                                     var65 = var56 >= 0 && var56 < var445.wid && var410 - 1 >= 0 && var410 - 1 < var445.hei && var445.collisions[var56 + (var410 - 1) * var445.wid] & 512 != 0;
                                                 } else {
                                                     var65 = true;
@@ -836,7 +836,7 @@ class ChallengeZDoor extends en.inter.ZDoor {
                                                 }
                                                 if (var526 >= 0 && var526 < var564.wid && var56 >= 0 && var56 < var564.hei) {
                                                     if (var564.collisions[var526 + var56 * var564.wid] & 8 != 0) {
-                                                        if (var526 < 0 || var526 >= var564.wid || var56 + 1 < 0 || var56 + 1 >= var564.hei || var564.collisions[var526 + (var56 + 1) * var564.wid] & 1 != 0) {
+                                                        if (var564.hasColl(var526, var56 + 1)) {
                                                             var619 = var526 >= 0 && var526 < var564.wid && var56 - 1 >= 0 && var56 - 1 < var564.hei && var564.collisions[var526 + (var56 - 1) * var564.wid] & 512 != 0;
                                                         } else {
                                                             var619 = true;
@@ -865,7 +865,7 @@ class ChallengeZDoor extends en.inter.ZDoor {
                                         }
                                         if (var526 >= 0 && var526 < var564.wid && var56 >= 0 && var56 < var564.hei) {
                                             if (var564.collisions[var526 + var56 * var564.wid] & 8 != 0) {
-                                                if (var526 < 0 || var526 >= var564.wid || var56 + 1 < 0 || var56 + 1 >= var564.hei || var564.collisions[var526 + (var56 + 1) * var564.wid] & 1 != 0) {
+                                                if (var564.hasColl(var526, var56 + 1)) {
                                                     var619 = var526 >= 0 && var526 < var564.wid && var56 - 1 >= 0 && var56 - 1 < var564.hei && var564.collisions[var526 + (var56 - 1) * var564.wid] & 512 != 0;
                                                 } else {
                                                     var619 = true;

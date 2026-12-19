@@ -322,7 +322,7 @@ class QuickFists extends tool.Cooldown.Weapon {
                         }
                         if (var130 >= 0 && var130 < var28.wid && var143 >= 0 && var143 < var28.hei) {
                             if (var28.collisions[var130 + var143 * var28.wid] & 8 != 0) {
-                                if (var130 < 0 || var130 >= var28.wid || var143 + 1 < 0 || var143 + 1 >= var28.hei || var28.collisions[var130 + (var143 + 1) * var28.wid] & 1 != 0) {
+                                if (var28.hasColl(var130, var143 + 1)) {
                                     var43 = var130 >= 0 && var130 < var28.wid && var143 - 1 >= 0 && var143 - 1 < var28.hei && var28.collisions[var130 + (var143 - 1) * var28.wid] & 512 != 0;
                                 } else {
                                     var43 = true;
@@ -344,7 +344,7 @@ class QuickFists extends tool.Cooldown.Weapon {
                     }
                     if (var130 >= 0 && var130 < var28.wid && var143 >= 0 && var143 < var28.hei) {
                         if (var28.collisions[var130 + var143 * var28.wid] & 8 != 0) {
-                            if (var130 < 0 || var130 >= var28.wid || var143 + 1 < 0 || var143 + 1 >= var28.hei || var28.collisions[var130 + (var143 + 1) * var28.wid] & 1 != 0) {
+                            if (var28.hasColl(var130, var143 + 1)) {
                                 var43 = var130 >= 0 && var130 < var28.wid && var143 - 1 >= 0 && var143 - 1 < var28.hei && var28.collisions[var130 + (var143 - 1) * var28.wid] & 512 != 0;
                             } else {
                                 var43 = true;
@@ -388,7 +388,7 @@ class QuickFists extends tool.Cooldown.Weapon {
                             }
                             if (var152 >= 0 && var152 < var41.wid && var165 >= 0 && var165 < var41.hei) {
                                 if (var41.collisions[var152 + var165 * var41.wid] & 8 != 0) {
-                                    if (var152 < 0 || var152 >= var41.wid || var165 + 1 < 0 || var165 + 1 >= var41.hei || var41.collisions[var152 + (var165 + 1) * var41.wid] & 1 != 0) {
+                                    if (var41.hasColl(var152, var165 + 1)) {
                                         var50 = var152 >= 0 && var152 < var41.wid && var165 - 1 >= 0 && var165 - 1 < var41.hei && var41.collisions[var152 + (var165 - 1) * var41.wid] & 512 != 0;
                                     } else {
                                         var50 = true;
@@ -410,7 +410,7 @@ class QuickFists extends tool.Cooldown.Weapon {
                         }
                         if (var152 >= 0 && var152 < var41.wid && var165 >= 0 && var165 < var41.hei) {
                             if (var41.collisions[var152 + var165 * var41.wid] & 8 != 0) {
-                                if (var152 < 0 || var152 >= var41.wid || var165 + 1 < 0 || var165 + 1 >= var41.hei || var41.collisions[var152 + (var165 + 1) * var41.wid] & 1 != 0) {
+                                if (var41.hasColl(var152, var165 + 1)) {
                                     var50 = var152 >= 0 && var152 < var41.wid && var165 - 1 >= 0 && var165 - 1 < var41.hei && var41.collisions[var152 + (var165 - 1) * var41.wid] & 512 != 0;
                                 } else {
                                     var50 = true;
@@ -497,7 +497,7 @@ class QuickFists extends tool.Cooldown.Weapon {
                                         }
                                         if (var55 >= 0 && var55 < var436.wid && var401 >= 0 && var401 < var436.hei) {
                                             if (var436.collisions[var55 + var401 * var436.wid] & 8 != 0) {
-                                                if (var55 < 0 || var55 >= var436.wid || var401 + 1 < 0 || var401 + 1 >= var436.hei || var436.collisions[var55 + (var401 + 1) * var436.wid] & 1 != 0) {
+                                                if (var436.hasColl(var55, var401 + 1)) {
                                                     var64 = var55 >= 0 && var55 < var436.wid && var401 - 1 >= 0 && var401 - 1 < var436.hei && var436.collisions[var55 + (var401 - 1) * var436.wid] & 512 != 0;
                                                 } else {
                                                     var64 = true;
@@ -522,7 +522,7 @@ class QuickFists extends tool.Cooldown.Weapon {
                                 }
                                 if (var55 >= 0 && var55 < var436.wid && var401 >= 0 && var401 < var436.hei) {
                                     if (var436.collisions[var55 + var401 * var436.wid] & 8 != 0) {
-                                        if (var55 < 0 || var55 >= var436.wid || var401 + 1 < 0 || var401 + 1 >= var436.hei || var436.collisions[var55 + (var401 + 1) * var436.wid] & 1 != 0) {
+                                        if (var436.hasColl(var55, var401 + 1)) {
                                             var64 = var55 >= 0 && var55 < var436.wid && var401 - 1 >= 0 && var401 - 1 < var436.hei && var436.collisions[var55 + (var401 - 1) * var436.wid] & 512 != 0;
                                         } else {
                                             var64 = true;
@@ -588,7 +588,7 @@ class QuickFists extends tool.Cooldown.Weapon {
                                         }
                                         if (var517 >= 0 && var517 < var555.wid && var55 >= 0 && var55 < var555.hei) {
                                             if (var555.collisions[var517 + var55 * var555.wid] & 8 != 0) {
-                                                if (var517 < 0 || var517 >= var555.wid || var55 + 1 < 0 || var55 + 1 >= var555.hei || var555.collisions[var517 + (var55 + 1) * var555.wid] & 1 != 0) {
+                                                if (var555.hasColl(var517, var55 + 1)) {
                                                     var610 = var517 >= 0 && var517 < var555.wid && var55 - 1 >= 0 && var55 - 1 < var555.hei && var555.collisions[var517 + (var55 - 1) * var555.wid] & 512 != 0;
                                                 } else {
                                                     var610 = true;
@@ -613,7 +613,7 @@ class QuickFists extends tool.Cooldown.Weapon {
                                 }
                                 if (var517 >= 0 && var517 < var555.wid && var55 >= 0 && var55 < var555.hei) {
                                     if (var555.collisions[var517 + var55 * var555.wid] & 8 != 0) {
-                                        if (var517 < 0 || var517 >= var555.wid || var55 + 1 < 0 || var55 + 1 >= var555.hei || var555.collisions[var517 + (var55 + 1) * var555.wid] & 1 != 0) {
+                                        if (var555.hasColl(var517, var55 + 1)) {
                                             var610 = var517 >= 0 && var517 < var555.wid && var55 - 1 >= 0 && var55 - 1 < var555.hei && var555.collisions[var517 + (var55 - 1) * var555.wid] & 512 != 0;
                                         } else {
                                             var610 = true;

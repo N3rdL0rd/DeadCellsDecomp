@@ -59,11 +59,11 @@ class CarnivorousPlant extends en.LevelTrap {
         var var25: Int = this.cy + 1;
         var var93: Bool;
         if (cx2 >= 0 && cx2 < var7.wid && var25 >= 0 && var25 < var7.hei) {
-            if (cx2 < 0 || cx2 >= var7.wid || var25 < 0 || var25 >= var7.hei || var7.collisions[cx2 + var25 * var7.wid] & 225 == 1) {
+            if (var7.hasCollEq(cx2, var25, 225, 1)) {
                 var var17: Bool;
                 if (cx2 >= 0 && cx2 < var7.wid && var25 >= 0 && var25 < var7.hei) {
                     if (var7.collisions[cx2 + var25 * var7.wid] & 8 != 0) {
-                        if (cx2 < 0 || cx2 >= var7.wid || var25 + 1 < 0 || var25 + 1 >= var7.hei || var7.collisions[cx2 + (var25 + 1) * var7.wid] & 1 != 0) {
+                        if (var7.hasColl(cx2, var25 + 1)) {
                             var17 = cx2 >= 0 && cx2 < var7.wid && var25 - 1 >= 0 && var25 - 1 < var7.hei && var7.collisions[cx2 + (var25 - 1) * var7.wid] & 512 != 0;
                         } else {
                             var17 = true;

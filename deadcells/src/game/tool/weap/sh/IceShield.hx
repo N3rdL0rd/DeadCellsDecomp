@@ -97,7 +97,7 @@ class IceShield extends tool.weap.BaseShield {
         Bresenham.iterateDisc(this.owner.cx, this.owner.cy, Std.int(cast(range, Float)), function(x: Int, y: Int) {
         var var53: Bool;
         var map2: LevelMap = this.owner._level.map;
-        if (x < 0 || x >= map2.wid || y + 1 < 0 || y + 1 >= map2.hei || map2.collisions[x + (y + 1) * map2.wid] & 1 != 0) {
+        if (map2.hasColl(x, y + 1)) {
             var map3: LevelMap = this.owner._level.map;
             var53 = !(map3.hasColl(x, y));
         } else {

@@ -454,7 +454,7 @@ class NunchuckPan extends tool.Cooldown.Weapon {
                                     }
                                     if (var802 >= 0 && var802 < var54.wid && var815 >= 0 && var815 < var54.hei) {
                                         if (var54.collisions[var802 + var815 * var54.wid] & 8 != 0) {
-                                            if (var802 < 0 || var802 >= var54.wid || var815 + 1 < 0 || var815 + 1 >= var54.hei || var54.collisions[var802 + (var815 + 1) * var54.wid] & 1 != 0) {
+                                            if (var54.hasColl(var802, var815 + 1)) {
                                                 var66 = var802 >= 0 && var802 < var54.wid && var815 - 1 >= 0 && var815 - 1 < var54.hei && var54.collisions[var802 + (var815 - 1) * var54.wid] & 512 != 0;
                                             } else {
                                                 var66 = true;
@@ -480,7 +480,7 @@ class NunchuckPan extends tool.Cooldown.Weapon {
                                 }
                                 if (var802 >= 0 && var802 < var54.wid && var815 >= 0 && var815 < var54.hei) {
                                     if (var54.collisions[var802 + var815 * var54.wid] & 8 != 0) {
-                                        if (var802 < 0 || var802 >= var54.wid || var815 + 1 < 0 || var815 + 1 >= var54.hei || var54.collisions[var802 + (var815 + 1) * var54.wid] & 1 != 0) {
+                                        if (var54.hasColl(var802, var815 + 1)) {
                                             var66 = var802 >= 0 && var802 < var54.wid && var815 - 1 >= 0 && var815 - 1 < var54.hei && var54.collisions[var802 + (var815 - 1) * var54.wid] & 512 != 0;
                                         } else {
                                             var66 = true;
@@ -527,7 +527,7 @@ class NunchuckPan extends tool.Cooldown.Weapon {
                                         }
                                         if (var824 >= 0 && var824 < var64.wid && var837 >= 0 && var837 < var64.hei) {
                                             if (var64.collisions[var824 + var837 * var64.wid] & 8 != 0) {
-                                                if (var824 < 0 || var824 >= var64.wid || var837 + 1 < 0 || var837 + 1 >= var64.hei || var64.collisions[var824 + (var837 + 1) * var64.wid] & 1 != 0) {
+                                                if (var64.hasColl(var824, var837 + 1)) {
                                                     var70 = var824 >= 0 && var824 < var64.wid && var837 - 1 >= 0 && var837 - 1 < var64.hei && var64.collisions[var824 + (var837 - 1) * var64.wid] & 512 != 0;
                                                 } else {
                                                     var70 = true;
@@ -553,7 +553,7 @@ class NunchuckPan extends tool.Cooldown.Weapon {
                                     }
                                     if (var824 >= 0 && var824 < var64.wid && var837 >= 0 && var837 < var64.hei) {
                                         if (var64.collisions[var824 + var837 * var64.wid] & 8 != 0) {
-                                            if (var824 < 0 || var824 >= var64.wid || var837 + 1 < 0 || var837 + 1 >= var64.hei || var64.collisions[var824 + (var837 + 1) * var64.wid] & 1 != 0) {
+                                            if (var64.hasColl(var824, var837 + 1)) {
                                                 var70 = var824 >= 0 && var824 < var64.wid && var837 - 1 >= 0 && var837 - 1 < var64.hei && var64.collisions[var824 + (var837 - 1) * var64.wid] & 512 != 0;
                                             } else {
                                                 var70 = true;
@@ -668,7 +668,7 @@ class NunchuckPan extends tool.Cooldown.Weapon {
                                                         var1120 = var75 + var1076 * var1118;
                                                         var1122 = var1117[var1120];
                                                         if (var1122 & 8 != 0) {
-                                                            if (var75 < 0 || var75 >= var1111.wid || var1076 + 1 < 0 || var1076 + 1 >= var1111.hei || var1111.collisions[var75 + (var1076 + 1) * var1111.wid] & 1 != 0) {
+                                                            if (var1111.hasColl(var75, var1076 + 1)) {
                                                                 var84 = var75 >= 0 && var75 < var1111.wid && var1076 - 1 >= 0 && var1076 - 1 < var1111.hei && var1111.collisions[var75 + (var1076 - 1) * var1111.wid] & 512 != 0;
                                                             } else {
                                                                 var84 = true;
@@ -701,7 +701,7 @@ class NunchuckPan extends tool.Cooldown.Weapon {
                                                 var1120 = var75 + var1076 * var1118;
                                                 var1122 = var1117[var1120];
                                                 if (var1122 & 8 != 0) {
-                                                    if (var75 < 0 || var75 >= var1111.wid || var1076 + 1 < 0 || var1076 + 1 >= var1111.hei || var1111.collisions[var75 + (var1076 + 1) * var1111.wid] & 1 != 0) {
+                                                    if (var1111.hasColl(var75, var1076 + 1)) {
                                                         var84 = var75 >= 0 && var75 < var1111.wid && var1076 - 1 >= 0 && var1076 - 1 < var1111.hei && var1111.collisions[var75 + (var1076 - 1) * var1111.wid] & 512 != 0;
                                                     } else {
                                                         var84 = true;
@@ -785,7 +785,7 @@ class NunchuckPan extends tool.Cooldown.Weapon {
                                                         var1239 = var1192 + var75 * var1237;
                                                         var1241 = var1236[var1239];
                                                         if (var1241 & 8 != 0) {
-                                                            if (var1192 < 0 || var1192 >= var1230.wid || var75 + 1 < 0 || var75 + 1 >= var1230.hei || var1230.collisions[var1192 + (var75 + 1) * var1230.wid] & 1 != 0) {
+                                                            if (var1230.hasColl(var1192, var75 + 1)) {
                                                                 var1285 = var1192 >= 0 && var1192 < var1230.wid && var75 - 1 >= 0 && var75 - 1 < var1230.hei && var1230.collisions[var1192 + (var75 - 1) * var1230.wid] & 512 != 0;
                                                             } else {
                                                                 var1285 = true;
@@ -818,7 +818,7 @@ class NunchuckPan extends tool.Cooldown.Weapon {
                                                 var1239 = var1192 + var75 * var1237;
                                                 var1241 = var1236[var1239];
                                                 if (var1241 & 8 != 0) {
-                                                    if (var1192 < 0 || var1192 >= var1230.wid || var75 + 1 < 0 || var75 + 1 >= var1230.hei || var1230.collisions[var1192 + (var75 + 1) * var1230.wid] & 1 != 0) {
+                                                    if (var1230.hasColl(var1192, var75 + 1)) {
                                                         var1285 = var1192 >= 0 && var1192 < var1230.wid && var75 - 1 >= 0 && var75 - 1 < var1230.hei && var1230.collisions[var1192 + (var75 - 1) * var1230.wid] & 512 != 0;
                                                     } else {
                                                         var1285 = true;

@@ -307,7 +307,7 @@ class BibleBullet extends en.Bullet {
                         }
                         if (var104 >= 0 && var104 < var18.wid && var115 >= 0 && var115 < var18.hei) {
                             if (var18.collisions[var104 + var115 * var18.wid] & 8 != 0) {
-                                if (var104 < 0 || var104 >= var18.wid || var115 + 1 < 0 || var115 + 1 >= var18.hei || var18.collisions[var104 + (var115 + 1) * var18.wid] & 1 != 0) {
+                                if (var18.hasColl(var104, var115 + 1)) {
                                     var39 = var104 >= 0 && var104 < var18.wid && var115 - 1 >= 0 && var115 - 1 < var18.hei && var18.collisions[var104 + (var115 - 1) * var18.wid] & 512 != 0;
                                 } else {
                                     var39 = true;
@@ -333,7 +333,7 @@ class BibleBullet extends en.Bullet {
                     }
                     if (var104 >= 0 && var104 < var18.wid && var115 >= 0 && var115 < var18.hei) {
                         if (var18.collisions[var104 + var115 * var18.wid] & 8 != 0) {
-                            if (var104 < 0 || var104 >= var18.wid || var115 + 1 < 0 || var115 + 1 >= var18.hei || var18.collisions[var104 + (var115 + 1) * var18.wid] & 1 != 0) {
+                            if (var18.hasColl(var104, var115 + 1)) {
                                 var39 = var104 >= 0 && var104 < var18.wid && var115 - 1 >= 0 && var115 - 1 < var18.hei && var18.collisions[var104 + (var115 - 1) * var18.wid] & 512 != 0;
                             } else {
                                 var39 = true;
@@ -380,7 +380,7 @@ class BibleBullet extends en.Bullet {
                             }
                             if (var124 >= 0 && var124 < var37.wid && var135 >= 0 && var135 < var37.hei) {
                                 if (var37.collisions[var124 + var135 * var37.wid] & 8 != 0) {
-                                    if (var124 < 0 || var124 >= var37.wid || var135 + 1 < 0 || var135 + 1 >= var37.hei || var37.collisions[var124 + (var135 + 1) * var37.wid] & 1 != 0) {
+                                    if (var37.hasColl(var124, var135 + 1)) {
                                         var45 = var124 >= 0 && var124 < var37.wid && var135 - 1 >= 0 && var135 - 1 < var37.hei && var37.collisions[var124 + (var135 - 1) * var37.wid] & 512 != 0;
                                     } else {
                                         var45 = true;
@@ -406,7 +406,7 @@ class BibleBullet extends en.Bullet {
                         }
                         if (var124 >= 0 && var124 < var37.wid && var135 >= 0 && var135 < var37.hei) {
                             if (var37.collisions[var124 + var135 * var37.wid] & 8 != 0) {
-                                if (var124 < 0 || var124 >= var37.wid || var135 + 1 < 0 || var135 + 1 >= var37.hei || var37.collisions[var124 + (var135 + 1) * var37.wid] & 1 != 0) {
+                                if (var37.hasColl(var124, var135 + 1)) {
                                     var45 = var124 >= 0 && var124 < var37.wid && var135 - 1 >= 0 && var135 - 1 < var37.hei && var37.collisions[var124 + (var135 - 1) * var37.wid] & 512 != 0;
                                 } else {
                                     var45 = true;
@@ -501,7 +501,7 @@ class BibleBullet extends en.Bullet {
                                     }
                                     if (var50 >= 0 && var50 < var406.wid && var371 >= 0 && var371 < var406.hei) {
                                         if (var406.collisions[var50 + var371 * var406.wid] & 8 != 0) {
-                                            if (var50 < 0 || var50 >= var406.wid || var371 + 1 < 0 || var371 + 1 >= var406.hei || var406.collisions[var50 + (var371 + 1) * var406.wid] & 1 != 0) {
+                                            if (var406.hasColl(var50, var371 + 1)) {
                                                 var59 = var50 >= 0 && var50 < var406.wid && var371 - 1 >= 0 && var371 - 1 < var406.hei && var406.collisions[var50 + (var371 - 1) * var406.wid] & 512 != 0;
                                             } else {
                                                 var59 = true;
@@ -530,7 +530,7 @@ class BibleBullet extends en.Bullet {
                             }
                             if (var50 >= 0 && var50 < var406.wid && var371 >= 0 && var371 < var406.hei) {
                                 if (var406.collisions[var50 + var371 * var406.wid] & 8 != 0) {
-                                    if (var50 < 0 || var50 >= var406.wid || var371 + 1 < 0 || var371 + 1 >= var406.hei || var406.collisions[var50 + (var371 + 1) * var406.wid] & 1 != 0) {
+                                    if (var406.hasColl(var50, var371 + 1)) {
                                         var59 = var50 >= 0 && var50 < var406.wid && var371 - 1 >= 0 && var371 - 1 < var406.hei && var406.collisions[var50 + (var371 - 1) * var406.wid] & 512 != 0;
                                     } else {
                                         var59 = true;
@@ -604,7 +604,7 @@ class BibleBullet extends en.Bullet {
                                     }
                                     if (var487 >= 0 && var487 < var525.wid && var50 >= 0 && var50 < var525.hei) {
                                         if (var525.collisions[var487 + var50 * var525.wid] & 8 != 0) {
-                                            if (var487 < 0 || var487 >= var525.wid || var50 + 1 < 0 || var50 + 1 >= var525.hei || var525.collisions[var487 + (var50 + 1) * var525.wid] & 1 != 0) {
+                                            if (var525.hasColl(var487, var50 + 1)) {
                                                 var580 = var487 >= 0 && var487 < var525.wid && var50 - 1 >= 0 && var50 - 1 < var525.hei && var525.collisions[var487 + (var50 - 1) * var525.wid] & 512 != 0;
                                             } else {
                                                 var580 = true;
@@ -633,7 +633,7 @@ class BibleBullet extends en.Bullet {
                             }
                             if (var487 >= 0 && var487 < var525.wid && var50 >= 0 && var50 < var525.hei) {
                                 if (var525.collisions[var487 + var50 * var525.wid] & 8 != 0) {
-                                    if (var487 < 0 || var487 >= var525.wid || var50 + 1 < 0 || var50 + 1 >= var525.hei || var525.collisions[var487 + (var50 + 1) * var525.wid] & 1 != 0) {
+                                    if (var525.hasColl(var487, var50 + 1)) {
                                         var580 = var487 >= 0 && var487 < var525.wid && var50 - 1 >= 0 && var50 - 1 < var525.hei && var525.collisions[var487 + (var50 - 1) * var525.wid] & 512 != 0;
                                     } else {
                                         var580 = true;

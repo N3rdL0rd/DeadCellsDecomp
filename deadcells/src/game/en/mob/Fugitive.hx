@@ -145,7 +145,7 @@ class Fugitive extends en.Mob {
                 if (aCx >= 0 && aCx < var145.wid && var151 >= 0 && var151 < var145.hei) {
                     if (aCx >= 0 && aCx < var145.wid && var151 >= 0 && var151 < var145.hei) {
                         if (var145.collisions[aCx + var151 * var145.wid] & 8 != 0) {
-                            if (aCx < 0 || aCx >= var145.wid || var151 + 1 < 0 || var151 + 1 >= var145.hei || var145.collisions[aCx + (var151 + 1) * var145.wid] & 1 != 0) {
+                            if (var145.hasColl(aCx, var151 + 1)) {
                                 var203 = aCx >= 0 && aCx < var145.wid && var151 - 1 >= 0 && var151 - 1 < var145.hei && var145.collisions[aCx + (var151 - 1) * var145.wid] & 512 != 0;
                             } else {
                                 var203 = true;
@@ -173,7 +173,7 @@ class Fugitive extends en.Mob {
                     if (bCx >= 0 && bCx < var37.wid && var211 >= 0 && var211 < var37.hei) {
                         if (bCx >= 0 && bCx < var37.wid && var211 >= 0 && var211 < var37.hei) {
                             if (var37.collisions[bCx + var211 * var37.wid] & 8 != 0) {
-                                if (bCx < 0 || bCx >= var37.wid || var211 + 1 < 0 || var211 + 1 >= var37.hei || var37.collisions[bCx + (var211 + 1) * var37.wid] & 1 != 0) {
+                                if (var37.hasColl(bCx, var211 + 1)) {
                                     var267 = bCx >= 0 && bCx < var37.wid && var211 - 1 >= 0 && var211 - 1 < var37.hei && var37.collisions[bCx + (var211 - 1) * var37.wid] & 512 != 0;
                                 } else {
                                     var267 = true;
@@ -232,11 +232,11 @@ class Fugitive extends en.Mob {
                 var339 = item5.a.cy - 1;
                 var var416: Bool;
                 if (var335 >= 0 && var335 < var330.wid && var339 >= 0 && var339 < var330.hei) {
-                    if (var335 < 0 || var335 >= var330.wid || var339 < 0 || var339 >= var330.hei || var330.collisions[var335 + var339 * var330.wid] & 225 == 1) {
+                    if (var330.hasCollEq(var335, var339, 225, 1)) {
                         var var414: Bool;
                         if (var335 >= 0 && var335 < var330.wid && var339 >= 0 && var339 < var330.hei) {
                             if (var330.collisions[var335 + var339 * var330.wid] & 8 != 0) {
-                                if (var335 < 0 || var335 >= var330.wid || var339 + 1 < 0 || var339 + 1 >= var330.hei || var330.collisions[var335 + (var339 + 1) * var330.wid] & 1 != 0) {
+                                if (var330.hasColl(var335, var339 + 1)) {
                                     var414 = var335 >= 0 && var335 < var330.wid && var339 - 1 >= 0 && var339 - 1 < var330.hei && var330.collisions[var335 + (var339 - 1) * var330.wid] & 512 != 0;
                                 } else {
                                     var414 = true;
@@ -268,11 +268,11 @@ class Fugitive extends en.Mob {
                     var429 = item5.a.cy - 1;
                     var var505: Bool;
                     if (var425 >= 0 && var425 < var420.wid && var429 >= 0 && var429 < var420.hei) {
-                        if (var425 < 0 || var425 >= var420.wid || var429 < 0 || var429 >= var420.hei || var420.collisions[var425 + var429 * var420.wid] & 225 == 1) {
+                        if (var420.hasCollEq(var425, var429, 225, 1)) {
                             var var504: Bool;
                             if (var425 >= 0 && var425 < var420.wid && var429 >= 0 && var429 < var420.hei) {
                                 if (var420.collisions[var425 + var429 * var420.wid] & 8 != 0) {
-                                    if (var425 < 0 || var425 >= var420.wid || var429 + 1 < 0 || var429 + 1 >= var420.hei || var420.collisions[var425 + (var429 + 1) * var420.wid] & 1 != 0) {
+                                    if (var420.hasColl(var425, var429 + 1)) {
                                         var504 = var425 >= 0 && var425 < var420.wid && var429 - 1 >= 0 && var429 - 1 < var420.hei && var420.collisions[var425 + (var429 - 1) * var420.wid] & 512 != 0;
                                     } else {
                                         var504 = true;
@@ -308,11 +308,11 @@ class Fugitive extends en.Mob {
                     var521 = item5.b.cy - 1;
                     var var597: Bool;
                     if (var517 >= 0 && var517 < var512.wid && var521 >= 0 && var521 < var512.hei) {
-                        if (var517 < 0 || var517 >= var512.wid || var521 < 0 || var521 >= var512.hei || var512.collisions[var517 + var521 * var512.wid] & 225 == 1) {
+                        if (var512.hasCollEq(var517, var521, 225, 1)) {
                             var var596: Bool;
                             if (var517 >= 0 && var517 < var512.wid && var521 >= 0 && var521 < var512.hei) {
                                 if (var512.collisions[var517 + var521 * var512.wid] & 8 != 0) {
-                                    if (var517 < 0 || var517 >= var512.wid || var521 + 1 < 0 || var521 + 1 >= var512.hei || var512.collisions[var517 + (var521 + 1) * var512.wid] & 1 != 0) {
+                                    if (var512.hasColl(var517, var521 + 1)) {
                                         var596 = var517 >= 0 && var517 < var512.wid && var521 - 1 >= 0 && var521 - 1 < var512.hei && var512.collisions[var517 + (var521 - 1) * var512.wid] & 512 != 0;
                                     } else {
                                         var596 = true;
@@ -347,11 +347,11 @@ class Fugitive extends en.Mob {
                     var613 = item5.b.cy - 1;
                     var var689: Bool;
                     if (var609 >= 0 && var609 < var604.wid && var613 >= 0 && var613 < var604.hei) {
-                        if (var609 < 0 || var609 >= var604.wid || var613 < 0 || var613 >= var604.hei || var604.collisions[var609 + var613 * var604.wid] & 225 == 1) {
+                        if (var604.hasCollEq(var609, var613, 225, 1)) {
                             var var688: Bool;
                             if (var609 >= 0 && var609 < var604.wid && var613 >= 0 && var613 < var604.hei) {
                                 if (var604.collisions[var609 + var613 * var604.wid] & 8 != 0) {
-                                    if (var609 < 0 || var609 >= var604.wid || var613 + 1 < 0 || var613 + 1 >= var604.hei || var604.collisions[var609 + (var613 + 1) * var604.wid] & 1 != 0) {
+                                    if (var604.hasColl(var609, var613 + 1)) {
                                         var688 = var609 >= 0 && var609 < var604.wid && var613 - 1 >= 0 && var613 - 1 < var604.hei && var604.collisions[var609 + (var613 - 1) * var604.wid] & 512 != 0;
                                     } else {
                                         var688 = true;

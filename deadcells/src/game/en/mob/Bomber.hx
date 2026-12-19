@@ -395,7 +395,7 @@ class Bomber extends en.Mob {
                                 }
                                 if (var95 >= 0 && var95 < var15.wid && var106 >= 0 && var106 < var15.hei) {
                                     if (var15.collisions[var95 + var106 * var15.wid] & 8 != 0) {
-                                        if (var95 < 0 || var95 >= var15.wid || var106 + 1 < 0 || var106 + 1 >= var15.hei || var15.collisions[var95 + (var106 + 1) * var15.wid] & 1 != 0) {
+                                        if (var15.hasColl(var95, var106 + 1)) {
                                             var36 = var95 >= 0 && var95 < var15.wid && var106 - 1 >= 0 && var106 - 1 < var15.hei && var15.collisions[var95 + (var106 - 1) * var15.wid] & 512 != 0;
                                         } else {
                                             var36 = true;
@@ -421,7 +421,7 @@ class Bomber extends en.Mob {
                             }
                             if (var95 >= 0 && var95 < var15.wid && var106 >= 0 && var106 < var15.hei) {
                                 if (var15.collisions[var95 + var106 * var15.wid] & 8 != 0) {
-                                    if (var95 < 0 || var95 >= var15.wid || var106 + 1 < 0 || var106 + 1 >= var15.hei || var15.collisions[var95 + (var106 + 1) * var15.wid] & 1 != 0) {
+                                    if (var15.hasColl(var95, var106 + 1)) {
                                         var36 = var95 >= 0 && var95 < var15.wid && var106 - 1 >= 0 && var106 - 1 < var15.hei && var15.collisions[var95 + (var106 - 1) * var15.wid] & 512 != 0;
                                     } else {
                                         var36 = true;
@@ -469,7 +469,7 @@ class Bomber extends en.Mob {
                                     }
                                     if (var115 >= 0 && var115 < var34.wid && var126 >= 0 && var126 < var34.hei) {
                                         if (var34.collisions[var115 + var126 * var34.wid] & 8 != 0) {
-                                            if (var115 < 0 || var115 >= var34.wid || var126 + 1 < 0 || var126 + 1 >= var34.hei || var34.collisions[var115 + (var126 + 1) * var34.wid] & 1 != 0) {
+                                            if (var34.hasColl(var115, var126 + 1)) {
                                                 var43 = var115 >= 0 && var115 < var34.wid && var126 - 1 >= 0 && var126 - 1 < var34.hei && var34.collisions[var115 + (var126 - 1) * var34.wid] & 512 != 0;
                                             } else {
                                                 var43 = true;
@@ -495,7 +495,7 @@ class Bomber extends en.Mob {
                                 }
                                 if (var115 >= 0 && var115 < var34.wid && var126 >= 0 && var126 < var34.hei) {
                                     if (var34.collisions[var115 + var126 * var34.wid] & 8 != 0) {
-                                        if (var115 < 0 || var115 >= var34.wid || var126 + 1 < 0 || var126 + 1 >= var34.hei || var34.collisions[var115 + (var126 + 1) * var34.wid] & 1 != 0) {
+                                        if (var34.hasColl(var115, var126 + 1)) {
                                             var43 = var115 >= 0 && var115 < var34.wid && var126 - 1 >= 0 && var126 - 1 < var34.hei && var34.collisions[var115 + (var126 - 1) * var34.wid] & 512 != 0;
                                         } else {
                                             var43 = true;
@@ -586,7 +586,7 @@ class Bomber extends en.Mob {
                                                 }
                                                 if (var48 >= 0 && var48 < var397.wid && var362 >= 0 && var362 < var397.hei) {
                                                     if (var397.collisions[var48 + var362 * var397.wid] & 8 != 0) {
-                                                        if (var48 < 0 || var48 >= var397.wid || var362 + 1 < 0 || var362 + 1 >= var397.hei || var397.collisions[var48 + (var362 + 1) * var397.wid] & 1 != 0) {
+                                                        if (var397.hasColl(var48, var362 + 1)) {
                                                             var57 = var48 >= 0 && var48 < var397.wid && var362 - 1 >= 0 && var362 - 1 < var397.hei && var397.collisions[var48 + (var362 - 1) * var397.wid] & 512 != 0;
                                                         } else {
                                                             var57 = true;
@@ -615,7 +615,7 @@ class Bomber extends en.Mob {
                                         }
                                         if (var48 >= 0 && var48 < var397.wid && var362 >= 0 && var362 < var397.hei) {
                                             if (var397.collisions[var48 + var362 * var397.wid] & 8 != 0) {
-                                                if (var48 < 0 || var48 >= var397.wid || var362 + 1 < 0 || var362 + 1 >= var397.hei || var397.collisions[var48 + (var362 + 1) * var397.wid] & 1 != 0) {
+                                                if (var397.hasColl(var48, var362 + 1)) {
                                                     var57 = var48 >= 0 && var48 < var397.wid && var362 - 1 >= 0 && var362 - 1 < var397.hei && var397.collisions[var48 + (var362 - 1) * var397.wid] & 512 != 0;
                                                 } else {
                                                     var57 = true;
@@ -685,7 +685,7 @@ class Bomber extends en.Mob {
                                                 }
                                                 if (var478 >= 0 && var478 < var516.wid && var48 >= 0 && var48 < var516.hei) {
                                                     if (var516.collisions[var478 + var48 * var516.wid] & 8 != 0) {
-                                                        if (var478 < 0 || var478 >= var516.wid || var48 + 1 < 0 || var48 + 1 >= var516.hei || var516.collisions[var478 + (var48 + 1) * var516.wid] & 1 != 0) {
+                                                        if (var516.hasColl(var478, var48 + 1)) {
                                                             var571 = var478 >= 0 && var478 < var516.wid && var48 - 1 >= 0 && var48 - 1 < var516.hei && var516.collisions[var478 + (var48 - 1) * var516.wid] & 512 != 0;
                                                         } else {
                                                             var571 = true;
@@ -714,7 +714,7 @@ class Bomber extends en.Mob {
                                         }
                                         if (var478 >= 0 && var478 < var516.wid && var48 >= 0 && var48 < var516.hei) {
                                             if (var516.collisions[var478 + var48 * var516.wid] & 8 != 0) {
-                                                if (var478 < 0 || var478 >= var516.wid || var48 + 1 < 0 || var48 + 1 >= var516.hei || var516.collisions[var478 + (var48 + 1) * var516.wid] & 1 != 0) {
+                                                if (var516.hasColl(var478, var48 + 1)) {
                                                     var571 = var478 >= 0 && var478 < var516.wid && var48 - 1 >= 0 && var48 - 1 < var516.hei && var516.collisions[var478 + (var48 - 1) * var516.wid] & 512 != 0;
                                                 } else {
                                                     var571 = true;
@@ -1029,7 +1029,7 @@ class Bomber extends en.Mob {
                                 }
                                 if (var118 >= 0 && var118 < var19.wid && var133 >= 0 && var133 < var19.hei) {
                                     if (var19.collisions[var118 + var133 * var19.wid] & 8 != 0) {
-                                        if (var118 < 0 || var118 >= var19.wid || var133 + 1 < 0 || var133 + 1 >= var19.hei || var19.collisions[var118 + (var133 + 1) * var19.wid] & 1 != 0) {
+                                        if (var19.hasColl(var118, var133 + 1)) {
                                             var37 = var118 >= 0 && var118 < var19.wid && var133 - 1 >= 0 && var133 - 1 < var19.hei && var19.collisions[var118 + (var133 - 1) * var19.wid] & 512 != 0;
                                         } else {
                                             var37 = true;
@@ -1055,7 +1055,7 @@ class Bomber extends en.Mob {
                             }
                             if (var118 >= 0 && var118 < var19.wid && var133 >= 0 && var133 < var19.hei) {
                                 if (var19.collisions[var118 + var133 * var19.wid] & 8 != 0) {
-                                    if (var118 < 0 || var118 >= var19.wid || var133 + 1 < 0 || var133 + 1 >= var19.hei || var19.collisions[var118 + (var133 + 1) * var19.wid] & 1 != 0) {
+                                    if (var19.hasColl(var118, var133 + 1)) {
                                         var37 = var118 >= 0 && var118 < var19.wid && var133 - 1 >= 0 && var133 - 1 < var19.hei && var19.collisions[var118 + (var133 - 1) * var19.wid] & 512 != 0;
                                     } else {
                                         var37 = true;
@@ -1103,7 +1103,7 @@ class Bomber extends en.Mob {
                                     }
                                     if (var142 >= 0 && var142 < var35.wid && var153 >= 0 && var153 < var35.hei) {
                                         if (var35.collisions[var142 + var153 * var35.wid] & 8 != 0) {
-                                            if (var142 < 0 || var142 >= var35.wid || var153 + 1 < 0 || var153 + 1 >= var35.hei || var35.collisions[var142 + (var153 + 1) * var35.wid] & 1 != 0) {
+                                            if (var35.hasColl(var142, var153 + 1)) {
                                                 var44 = var142 >= 0 && var142 < var35.wid && var153 - 1 >= 0 && var153 - 1 < var35.hei && var35.collisions[var142 + (var153 - 1) * var35.wid] & 512 != 0;
                                             } else {
                                                 var44 = true;
@@ -1129,7 +1129,7 @@ class Bomber extends en.Mob {
                                 }
                                 if (var142 >= 0 && var142 < var35.wid && var153 >= 0 && var153 < var35.hei) {
                                     if (var35.collisions[var142 + var153 * var35.wid] & 8 != 0) {
-                                        if (var142 < 0 || var142 >= var35.wid || var153 + 1 < 0 || var153 + 1 >= var35.hei || var35.collisions[var142 + (var153 + 1) * var35.wid] & 1 != 0) {
+                                        if (var35.hasColl(var142, var153 + 1)) {
                                             var44 = var142 >= 0 && var142 < var35.wid && var153 - 1 >= 0 && var153 - 1 < var35.hei && var35.collisions[var142 + (var153 - 1) * var35.wid] & 512 != 0;
                                         } else {
                                             var44 = true;
@@ -1220,7 +1220,7 @@ class Bomber extends en.Mob {
                                                 }
                                                 if (var49 >= 0 && var49 < var424.wid && var389 >= 0 && var389 < var424.hei) {
                                                     if (var424.collisions[var49 + var389 * var424.wid] & 8 != 0) {
-                                                        if (var49 < 0 || var49 >= var424.wid || var389 + 1 < 0 || var389 + 1 >= var424.hei || var424.collisions[var49 + (var389 + 1) * var424.wid] & 1 != 0) {
+                                                        if (var424.hasColl(var49, var389 + 1)) {
                                                             var58 = var49 >= 0 && var49 < var424.wid && var389 - 1 >= 0 && var389 - 1 < var424.hei && var424.collisions[var49 + (var389 - 1) * var424.wid] & 512 != 0;
                                                         } else {
                                                             var58 = true;
@@ -1249,7 +1249,7 @@ class Bomber extends en.Mob {
                                         }
                                         if (var49 >= 0 && var49 < var424.wid && var389 >= 0 && var389 < var424.hei) {
                                             if (var424.collisions[var49 + var389 * var424.wid] & 8 != 0) {
-                                                if (var49 < 0 || var49 >= var424.wid || var389 + 1 < 0 || var389 + 1 >= var424.hei || var424.collisions[var49 + (var389 + 1) * var424.wid] & 1 != 0) {
+                                                if (var424.hasColl(var49, var389 + 1)) {
                                                     var58 = var49 >= 0 && var49 < var424.wid && var389 - 1 >= 0 && var389 - 1 < var424.hei && var424.collisions[var49 + (var389 - 1) * var424.wid] & 512 != 0;
                                                 } else {
                                                     var58 = true;
@@ -1319,7 +1319,7 @@ class Bomber extends en.Mob {
                                                 }
                                                 if (var505 >= 0 && var505 < var543.wid && var49 >= 0 && var49 < var543.hei) {
                                                     if (var543.collisions[var505 + var49 * var543.wid] & 8 != 0) {
-                                                        if (var505 < 0 || var505 >= var543.wid || var49 + 1 < 0 || var49 + 1 >= var543.hei || var543.collisions[var505 + (var49 + 1) * var543.wid] & 1 != 0) {
+                                                        if (var543.hasColl(var505, var49 + 1)) {
                                                             var598 = var505 >= 0 && var505 < var543.wid && var49 - 1 >= 0 && var49 - 1 < var543.hei && var543.collisions[var505 + (var49 - 1) * var543.wid] & 512 != 0;
                                                         } else {
                                                             var598 = true;
@@ -1348,7 +1348,7 @@ class Bomber extends en.Mob {
                                         }
                                         if (var505 >= 0 && var505 < var543.wid && var49 >= 0 && var49 < var543.hei) {
                                             if (var543.collisions[var505 + var49 * var543.wid] & 8 != 0) {
-                                                if (var505 < 0 || var505 >= var543.wid || var49 + 1 < 0 || var49 + 1 >= var543.hei || var543.collisions[var505 + (var49 + 1) * var543.wid] & 1 != 0) {
+                                                if (var543.hasColl(var505, var49 + 1)) {
                                                     var598 = var505 >= 0 && var505 < var543.wid && var49 - 1 >= 0 && var49 - 1 < var543.hei && var543.collisions[var505 + (var49 - 1) * var543.wid] & 512 != 0;
                                                 } else {
                                                     var598 = true;
@@ -1829,7 +1829,7 @@ class Bomber extends en.Mob {
                 var cy2: Int;
                 cy2 = this.cy;
                 var var43: Bool;
-                if (!(var109 < 0 || var109 >= var35.wid || cy2 < 0 || cy2 >= var35.hei || var35.collisions[var109 + cy2 * var35.wid] & 1 != 0)) {
+                if (!(var35.hasColl(var109, cy2))) {
                     var var39: LevelMap;
                     if (this._level == null) {
                         var39 = null;
@@ -1840,7 +1840,7 @@ class Bomber extends en.Mob {
                     var125 = this.cx + ox;
                     var var128: Int;
                     var128 = this.cy + 1;
-                    var43 = var125 < 0 || var125 >= var39.wid || var128 < 0 || var128 >= var39.hei || var39.collisions[var125 + var128 * var39.wid] & 1 != 0;
+                    var43 = var39.hasColl(var125, var128);
                 } else {
                     var43 = false;
                 }

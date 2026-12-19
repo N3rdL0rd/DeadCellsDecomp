@@ -323,7 +323,7 @@ class SharkAmmo extends en.loot.Ammo {
                                 }
                                 if (var99 >= 0 && var99 < var17.wid && var110 >= 0 && var110 < var17.hei) {
                                     if (var17.collisions[var99 + var110 * var17.wid] & 8 != 0) {
-                                        if (var99 < 0 || var99 >= var17.wid || var110 + 1 < 0 || var110 + 1 >= var17.hei || var17.collisions[var99 + (var110 + 1) * var17.wid] & 1 != 0) {
+                                        if (var17.hasColl(var99, var110 + 1)) {
                                             var38 = var99 >= 0 && var99 < var17.wid && var110 - 1 >= 0 && var110 - 1 < var17.hei && var17.collisions[var99 + (var110 - 1) * var17.wid] & 512 != 0;
                                         } else {
                                             var38 = true;
@@ -349,7 +349,7 @@ class SharkAmmo extends en.loot.Ammo {
                             }
                             if (var99 >= 0 && var99 < var17.wid && var110 >= 0 && var110 < var17.hei) {
                                 if (var17.collisions[var99 + var110 * var17.wid] & 8 != 0) {
-                                    if (var99 < 0 || var99 >= var17.wid || var110 + 1 < 0 || var110 + 1 >= var17.hei || var17.collisions[var99 + (var110 + 1) * var17.wid] & 1 != 0) {
+                                    if (var17.hasColl(var99, var110 + 1)) {
                                         var38 = var99 >= 0 && var99 < var17.wid && var110 - 1 >= 0 && var110 - 1 < var17.hei && var17.collisions[var99 + (var110 - 1) * var17.wid] & 512 != 0;
                                     } else {
                                         var38 = true;
@@ -406,7 +406,7 @@ class SharkAmmo extends en.loot.Ammo {
                                     }
                                     if (var119 >= 0 && var119 < var36.wid && var130 >= 0 && var130 < var36.hei) {
                                         if (var36.collisions[var119 + var130 * var36.wid] & 8 != 0) {
-                                            if (var119 < 0 || var119 >= var36.wid || var130 + 1 < 0 || var130 + 1 >= var36.hei || var36.collisions[var119 + (var130 + 1) * var36.wid] & 1 != 0) {
+                                            if (var36.hasColl(var119, var130 + 1)) {
                                                 var45 = var119 >= 0 && var119 < var36.wid && var130 - 1 >= 0 && var130 - 1 < var36.hei && var36.collisions[var119 + (var130 - 1) * var36.wid] & 512 != 0;
                                             } else {
                                                 var45 = true;
@@ -432,7 +432,7 @@ class SharkAmmo extends en.loot.Ammo {
                                 }
                                 if (var119 >= 0 && var119 < var36.wid && var130 >= 0 && var130 < var36.hei) {
                                     if (var36.collisions[var119 + var130 * var36.wid] & 8 != 0) {
-                                        if (var119 < 0 || var119 >= var36.wid || var130 + 1 < 0 || var130 + 1 >= var36.hei || var36.collisions[var119 + (var130 + 1) * var36.wid] & 1 != 0) {
+                                        if (var36.hasColl(var119, var130 + 1)) {
                                             var45 = var119 >= 0 && var119 < var36.wid && var130 - 1 >= 0 && var130 - 1 < var36.hei && var36.collisions[var119 + (var130 - 1) * var36.wid] & 512 != 0;
                                         } else {
                                             var45 = true;
@@ -549,7 +549,7 @@ class SharkAmmo extends en.loot.Ammo {
                                                 }
                                                 if (var50 >= 0 && var50 < var401.wid && var366 >= 0 && var366 < var401.hei) {
                                                     if (var401.collisions[var50 + var366 * var401.wid] & 8 != 0) {
-                                                        if (var50 < 0 || var50 >= var401.wid || var366 + 1 < 0 || var366 + 1 >= var401.hei || var401.collisions[var50 + (var366 + 1) * var401.wid] & 1 != 0) {
+                                                        if (var401.hasColl(var50, var366 + 1)) {
                                                             var59 = var50 >= 0 && var50 < var401.wid && var366 - 1 >= 0 && var366 - 1 < var401.hei && var401.collisions[var50 + (var366 - 1) * var401.wid] & 512 != 0;
                                                         } else {
                                                             var59 = true;
@@ -578,7 +578,7 @@ class SharkAmmo extends en.loot.Ammo {
                                         }
                                         if (var50 >= 0 && var50 < var401.wid && var366 >= 0 && var366 < var401.hei) {
                                             if (var401.collisions[var50 + var366 * var401.wid] & 8 != 0) {
-                                                if (var50 < 0 || var50 >= var401.wid || var366 + 1 < 0 || var366 + 1 >= var401.hei || var401.collisions[var50 + (var366 + 1) * var401.wid] & 1 != 0) {
+                                                if (var401.hasColl(var50, var366 + 1)) {
                                                     var59 = var50 >= 0 && var50 < var401.wid && var366 - 1 >= 0 && var366 - 1 < var401.hei && var401.collisions[var50 + (var366 - 1) * var401.wid] & 512 != 0;
                                                 } else {
                                                     var59 = true;
@@ -662,7 +662,7 @@ class SharkAmmo extends en.loot.Ammo {
                                                 }
                                                 if (var482 >= 0 && var482 < var520.wid && var50 >= 0 && var50 < var520.hei) {
                                                     if (var520.collisions[var482 + var50 * var520.wid] & 8 != 0) {
-                                                        if (var482 < 0 || var482 >= var520.wid || var50 + 1 < 0 || var50 + 1 >= var520.hei || var520.collisions[var482 + (var50 + 1) * var520.wid] & 1 != 0) {
+                                                        if (var520.hasColl(var482, var50 + 1)) {
                                                             var575 = var482 >= 0 && var482 < var520.wid && var50 - 1 >= 0 && var50 - 1 < var520.hei && var520.collisions[var482 + (var50 - 1) * var520.wid] & 512 != 0;
                                                         } else {
                                                             var575 = true;
@@ -691,7 +691,7 @@ class SharkAmmo extends en.loot.Ammo {
                                         }
                                         if (var482 >= 0 && var482 < var520.wid && var50 >= 0 && var50 < var520.hei) {
                                             if (var520.collisions[var482 + var50 * var520.wid] & 8 != 0) {
-                                                if (var482 < 0 || var482 >= var520.wid || var50 + 1 < 0 || var50 + 1 >= var520.hei || var520.collisions[var482 + (var50 + 1) * var520.wid] & 1 != 0) {
+                                                if (var520.hasColl(var482, var50 + 1)) {
                                                     var575 = var482 >= 0 && var482 < var520.wid && var50 - 1 >= 0 && var50 - 1 < var520.hei && var520.collisions[var482 + (var50 - 1) * var520.wid] & 512 != 0;
                                                 } else {
                                                     var575 = true;

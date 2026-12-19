@@ -418,7 +418,7 @@ class BodyPart extends Entity {
                                             }
                                             if (var210 >= 0 && var210 < var50.wid && var223 >= 0 && var223 < var50.hei) {
                                                 if (var50.collisions[var210 + var223 * var50.wid] & 8 != 0) {
-                                                    if (var210 < 0 || var210 >= var50.wid || var223 + 1 < 0 || var223 + 1 >= var50.hei || var50.collisions[var210 + (var223 + 1) * var50.wid] & 1 != 0) {
+                                                    if (var50.hasColl(var210, var223 + 1)) {
                                                         var65 = var210 >= 0 && var210 < var50.wid && var223 - 1 >= 0 && var223 - 1 < var50.hei && var50.collisions[var210 + (var223 - 1) * var50.wid] & 512 != 0;
                                                     } else {
                                                         var65 = true;
@@ -447,7 +447,7 @@ class BodyPart extends Entity {
                                     }
                                     if (var210 >= 0 && var210 < var50.wid && var223 >= 0 && var223 < var50.hei) {
                                         if (var50.collisions[var210 + var223 * var50.wid] & 8 != 0) {
-                                            if (var210 < 0 || var210 >= var50.wid || var223 + 1 < 0 || var223 + 1 >= var50.hei || var50.collisions[var210 + (var223 + 1) * var50.wid] & 1 != 0) {
+                                            if (var50.hasColl(var210, var223 + 1)) {
                                                 var65 = var210 >= 0 && var210 < var50.wid && var223 - 1 >= 0 && var223 - 1 < var50.hei && var50.collisions[var210 + (var223 - 1) * var50.wid] & 512 != 0;
                                             } else {
                                                 var65 = true;
@@ -509,7 +509,7 @@ class BodyPart extends Entity {
                                                 }
                                                 if (var232 >= 0 && var232 < var63.wid && var245 >= 0 && var245 < var63.hei) {
                                                     if (var63.collisions[var232 + var245 * var63.wid] & 8 != 0) {
-                                                        if (var232 < 0 || var232 >= var63.wid || var245 + 1 < 0 || var245 + 1 >= var63.hei || var63.collisions[var232 + (var245 + 1) * var63.wid] & 1 != 0) {
+                                                        if (var63.hasColl(var232, var245 + 1)) {
                                                             var69 = var232 >= 0 && var232 < var63.wid && var245 - 1 >= 0 && var245 - 1 < var63.hei && var63.collisions[var232 + (var245 - 1) * var63.wid] & 512 != 0;
                                                         } else {
                                                             var69 = true;
@@ -538,7 +538,7 @@ class BodyPart extends Entity {
                                         }
                                         if (var232 >= 0 && var232 < var63.wid && var245 >= 0 && var245 < var63.hei) {
                                             if (var63.collisions[var232 + var245 * var63.wid] & 8 != 0) {
-                                                if (var232 < 0 || var232 >= var63.wid || var245 + 1 < 0 || var245 + 1 >= var63.hei || var63.collisions[var232 + (var245 + 1) * var63.wid] & 1 != 0) {
+                                                if (var63.hasColl(var232, var245 + 1)) {
                                                     var69 = var232 >= 0 && var232 < var63.wid && var245 - 1 >= 0 && var245 - 1 < var63.hei && var63.collisions[var232 + (var245 - 1) * var63.wid] & 512 != 0;
                                                 } else {
                                                     var69 = true;
@@ -649,7 +649,7 @@ class BodyPart extends Entity {
                                                         }
                                                         if (var74 >= 0 && var74 < var518.wid && var483 >= 0 && var483 < var518.hei) {
                                                             if (var518.collisions[var74 + var483 * var518.wid] & 8 != 0) {
-                                                                if (var74 < 0 || var74 >= var518.wid || var483 + 1 < 0 || var483 + 1 >= var518.hei || var518.collisions[var74 + (var483 + 1) * var518.wid] & 1 != 0) {
+                                                                if (var518.hasColl(var74, var483 + 1)) {
                                                                     var83 = var74 >= 0 && var74 < var518.wid && var483 - 1 >= 0 && var483 - 1 < var518.hei && var518.collisions[var74 + (var483 - 1) * var518.wid] & 512 != 0;
                                                                 } else {
                                                                     var83 = true;
@@ -678,7 +678,7 @@ class BodyPart extends Entity {
                                                 }
                                                 if (var74 >= 0 && var74 < var518.wid && var483 >= 0 && var483 < var518.hei) {
                                                     if (var518.collisions[var74 + var483 * var518.wid] & 8 != 0) {
-                                                        if (var74 < 0 || var74 >= var518.wid || var483 + 1 < 0 || var483 + 1 >= var518.hei || var518.collisions[var74 + (var483 + 1) * var518.wid] & 1 != 0) {
+                                                        if (var518.hasColl(var74, var483 + 1)) {
                                                             var83 = var74 >= 0 && var74 < var518.wid && var483 - 1 >= 0 && var483 - 1 < var518.hei && var518.collisions[var74 + (var483 - 1) * var518.wid] & 512 != 0;
                                                         } else {
                                                             var83 = true;
@@ -754,7 +754,7 @@ class BodyPart extends Entity {
                                                         }
                                                         if (var599 >= 0 && var599 < var637.wid && var74 >= 0 && var74 < var637.hei) {
                                                             if (var637.collisions[var599 + var74 * var637.wid] & 8 != 0) {
-                                                                if (var599 < 0 || var599 >= var637.wid || var74 + 1 < 0 || var74 + 1 >= var637.hei || var637.collisions[var599 + (var74 + 1) * var637.wid] & 1 != 0) {
+                                                                if (var637.hasColl(var599, var74 + 1)) {
                                                                     var692 = var599 >= 0 && var599 < var637.wid && var74 - 1 >= 0 && var74 - 1 < var637.hei && var637.collisions[var599 + (var74 - 1) * var637.wid] & 512 != 0;
                                                                 } else {
                                                                     var692 = true;
@@ -783,7 +783,7 @@ class BodyPart extends Entity {
                                                 }
                                                 if (var599 >= 0 && var599 < var637.wid && var74 >= 0 && var74 < var637.hei) {
                                                     if (var637.collisions[var599 + var74 * var637.wid] & 8 != 0) {
-                                                        if (var599 < 0 || var599 >= var637.wid || var74 + 1 < 0 || var74 + 1 >= var637.hei || var637.collisions[var599 + (var74 + 1) * var637.wid] & 1 != 0) {
+                                                        if (var637.hasColl(var599, var74 + 1)) {
                                                             var692 = var599 >= 0 && var599 < var637.wid && var74 - 1 >= 0 && var74 - 1 < var637.hei && var637.collisions[var599 + (var74 - 1) * var637.wid] & 512 != 0;
                                                         } else {
                                                             var692 = true;

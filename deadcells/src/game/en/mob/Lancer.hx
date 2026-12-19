@@ -936,7 +936,7 @@ class Lancer extends en.Mob {
                 }
             }
             var817 = Std.int(var782 / 24.0);
-            if (var779 < 0 || var779 >= var45.wid || var817 < 0 || var817 >= var45.hei || var45.collisions[var779 + var817 * var45.wid] & 225 == 1) {
+            if (var45.hasCollEq(var779, var817, 225, 1)) {
                 if (var43 == null) {
                     var54 = { s: var775, e: 0 };
                     var43 = var54;
@@ -4099,7 +4099,7 @@ class Lancer extends en.Mob {
             }
             var var821: Int;
             var821 = Std.int(var786 / 24.0);
-            if (var783 < 0 || var783 >= var45.wid || var821 < 0 || var821 >= var45.hei || var45.collisions[var783 + var821 * var45.wid] & 225 == 1) {
+            if (var45.hasCollEq(var783, var821, 225, 1)) {
                 if (var43 == null) {
                     var var54: { var e: Int; var s: Int; };
                     var54 = { s: var779, e: 0 };

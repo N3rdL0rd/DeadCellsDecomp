@@ -400,7 +400,7 @@ class Katana extends tool.Cooldown.Weapon {
                                         }
                                         if (var170 >= 0 && var170 < var40.wid && var181 >= 0 && var181 < var40.hei) {
                                             if (var40.collisions[var170 + var181 * var40.wid] & 8 != 0) {
-                                                if (var170 < 0 || var170 >= var40.wid || var181 + 1 < 0 || var181 + 1 >= var40.hei || var40.collisions[var170 + (var181 + 1) * var40.wid] & 1 != 0) {
+                                                if (var40.hasColl(var170, var181 + 1)) {
                                                     var60 = var170 >= 0 && var170 < var40.wid && var181 - 1 >= 0 && var181 - 1 < var40.hei && var40.collisions[var170 + (var181 - 1) * var40.wid] & 512 != 0;
                                                 } else {
                                                     var60 = true;
@@ -429,7 +429,7 @@ class Katana extends tool.Cooldown.Weapon {
                                 }
                                 if (var170 >= 0 && var170 < var40.wid && var181 >= 0 && var181 < var40.hei) {
                                     if (var40.collisions[var170 + var181 * var40.wid] & 8 != 0) {
-                                        if (var170 < 0 || var170 >= var40.wid || var181 + 1 < 0 || var181 + 1 >= var40.hei || var40.collisions[var170 + (var181 + 1) * var40.wid] & 1 != 0) {
+                                        if (var40.hasColl(var170, var181 + 1)) {
                                             var60 = var170 >= 0 && var170 < var40.wid && var181 - 1 >= 0 && var181 - 1 < var40.hei && var40.collisions[var170 + (var181 - 1) * var40.wid] & 512 != 0;
                                         } else {
                                             var60 = true;
@@ -491,7 +491,7 @@ class Katana extends tool.Cooldown.Weapon {
                                             }
                                             if (var190 >= 0 && var190 < var58.wid && var201 >= 0 && var201 < var58.hei) {
                                                 if (var58.collisions[var190 + var201 * var58.wid] & 8 != 0) {
-                                                    if (var190 < 0 || var190 >= var58.wid || var201 + 1 < 0 || var201 + 1 >= var58.hei || var58.collisions[var190 + (var201 + 1) * var58.wid] & 1 != 0) {
+                                                    if (var58.hasColl(var190, var201 + 1)) {
                                                         var67 = var190 >= 0 && var190 < var58.wid && var201 - 1 >= 0 && var201 - 1 < var58.hei && var58.collisions[var190 + (var201 - 1) * var58.wid] & 512 != 0;
                                                     } else {
                                                         var67 = true;
@@ -520,7 +520,7 @@ class Katana extends tool.Cooldown.Weapon {
                                     }
                                     if (var190 >= 0 && var190 < var58.wid && var201 >= 0 && var201 < var58.hei) {
                                         if (var58.collisions[var190 + var201 * var58.wid] & 8 != 0) {
-                                            if (var190 < 0 || var190 >= var58.wid || var201 + 1 < 0 || var201 + 1 >= var58.hei || var58.collisions[var190 + (var201 + 1) * var58.wid] & 1 != 0) {
+                                            if (var58.hasColl(var190, var201 + 1)) {
                                                 var67 = var190 >= 0 && var190 < var58.wid && var201 - 1 >= 0 && var201 - 1 < var58.hei && var58.collisions[var190 + (var201 - 1) * var58.wid] & 512 != 0;
                                             } else {
                                                 var67 = true;
@@ -631,7 +631,7 @@ class Katana extends tool.Cooldown.Weapon {
                                                     }
                                                     if (var72 >= 0 && var72 < var472.wid && var437 >= 0 && var437 < var472.hei) {
                                                         if (var472.collisions[var72 + var437 * var472.wid] & 8 != 0) {
-                                                            if (var72 < 0 || var72 >= var472.wid || var437 + 1 < 0 || var437 + 1 >= var472.hei || var472.collisions[var72 + (var437 + 1) * var472.wid] & 1 != 0) {
+                                                            if (var472.hasColl(var72, var437 + 1)) {
                                                                 var81 = var72 >= 0 && var72 < var472.wid && var437 - 1 >= 0 && var437 - 1 < var472.hei && var472.collisions[var72 + (var437 - 1) * var472.wid] & 512 != 0;
                                                             } else {
                                                                 var81 = true;
@@ -660,7 +660,7 @@ class Katana extends tool.Cooldown.Weapon {
                                             }
                                             if (var72 >= 0 && var72 < var472.wid && var437 >= 0 && var437 < var472.hei) {
                                                 if (var472.collisions[var72 + var437 * var472.wid] & 8 != 0) {
-                                                    if (var72 < 0 || var72 >= var472.wid || var437 + 1 < 0 || var437 + 1 >= var472.hei || var472.collisions[var72 + (var437 + 1) * var472.wid] & 1 != 0) {
+                                                    if (var472.hasColl(var72, var437 + 1)) {
                                                         var81 = var72 >= 0 && var72 < var472.wid && var437 - 1 >= 0 && var437 - 1 < var472.hei && var472.collisions[var72 + (var437 - 1) * var472.wid] & 512 != 0;
                                                     } else {
                                                         var81 = true;
@@ -736,7 +736,7 @@ class Katana extends tool.Cooldown.Weapon {
                                                     }
                                                     if (var553 >= 0 && var553 < var591.wid && var72 >= 0 && var72 < var591.hei) {
                                                         if (var591.collisions[var553 + var72 * var591.wid] & 8 != 0) {
-                                                            if (var553 < 0 || var553 >= var591.wid || var72 + 1 < 0 || var72 + 1 >= var591.hei || var591.collisions[var553 + (var72 + 1) * var591.wid] & 1 != 0) {
+                                                            if (var591.hasColl(var553, var72 + 1)) {
                                                                 var646 = var553 >= 0 && var553 < var591.wid && var72 - 1 >= 0 && var72 - 1 < var591.hei && var591.collisions[var553 + (var72 - 1) * var591.wid] & 512 != 0;
                                                             } else {
                                                                 var646 = true;
@@ -765,7 +765,7 @@ class Katana extends tool.Cooldown.Weapon {
                                             }
                                             if (var553 >= 0 && var553 < var591.wid && var72 >= 0 && var72 < var591.hei) {
                                                 if (var591.collisions[var553 + var72 * var591.wid] & 8 != 0) {
-                                                    if (var553 < 0 || var553 >= var591.wid || var72 + 1 < 0 || var72 + 1 >= var591.hei || var591.collisions[var553 + (var72 + 1) * var591.wid] & 1 != 0) {
+                                                    if (var591.hasColl(var553, var72 + 1)) {
                                                         var646 = var553 >= 0 && var553 < var591.wid && var72 - 1 >= 0 && var72 - 1 < var591.hei && var591.collisions[var553 + (var72 - 1) * var591.wid] & 512 != 0;
                                                     } else {
                                                         var646 = true;

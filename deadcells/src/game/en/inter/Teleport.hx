@@ -577,7 +577,7 @@ class Teleport extends en.Interactive {
                                                 }
                                                 if (var160 >= 0 && var160 < var35.wid && var173 >= 0 && var173 < var35.hei) {
                                                     if (var35.collisions[var160 + var173 * var35.wid] & 8 != 0) {
-                                                        if (var160 < 0 || var160 >= var35.wid || var173 + 1 < 0 || var173 + 1 >= var35.hei || var35.collisions[var160 + (var173 + 1) * var35.wid] & 1 != 0) {
+                                                        if (var35.hasColl(var160, var173 + 1)) {
                                                             var48 = var160 >= 0 && var160 < var35.wid && var173 - 1 >= 0 && var173 - 1 < var35.hei && var35.collisions[var160 + (var173 - 1) * var35.wid] & 512 != 0;
                                                         } else {
                                                             var48 = true;
@@ -606,7 +606,7 @@ class Teleport extends en.Interactive {
                                         }
                                         if (var160 >= 0 && var160 < var35.wid && var173 >= 0 && var173 < var35.hei) {
                                             if (var35.collisions[var160 + var173 * var35.wid] & 8 != 0) {
-                                                if (var160 < 0 || var160 >= var35.wid || var173 + 1 < 0 || var173 + 1 >= var35.hei || var35.collisions[var160 + (var173 + 1) * var35.wid] & 1 != 0) {
+                                                if (var35.hasColl(var160, var173 + 1)) {
                                                     var48 = var160 >= 0 && var160 < var35.wid && var173 - 1 >= 0 && var173 - 1 < var35.hei && var35.collisions[var160 + (var173 - 1) * var35.wid] & 512 != 0;
                                                 } else {
                                                     var48 = true;
@@ -668,7 +668,7 @@ class Teleport extends en.Interactive {
                                                     }
                                                     if (var182 >= 0 && var182 < var46.wid && var195 >= 0 && var195 < var46.hei) {
                                                         if (var46.collisions[var182 + var195 * var46.wid] & 8 != 0) {
-                                                            if (var182 < 0 || var182 >= var46.wid || var195 + 1 < 0 || var195 + 1 >= var46.hei || var46.collisions[var182 + (var195 + 1) * var46.wid] & 1 != 0) {
+                                                            if (var46.hasColl(var182, var195 + 1)) {
                                                                 var52 = var182 >= 0 && var182 < var46.wid && var195 - 1 >= 0 && var195 - 1 < var46.hei && var46.collisions[var182 + (var195 - 1) * var46.wid] & 512 != 0;
                                                             } else {
                                                                 var52 = true;
@@ -697,7 +697,7 @@ class Teleport extends en.Interactive {
                                             }
                                             if (var182 >= 0 && var182 < var46.wid && var195 >= 0 && var195 < var46.hei) {
                                                 if (var46.collisions[var182 + var195 * var46.wid] & 8 != 0) {
-                                                    if (var182 < 0 || var182 >= var46.wid || var195 + 1 < 0 || var195 + 1 >= var46.hei || var46.collisions[var182 + (var195 + 1) * var46.wid] & 1 != 0) {
+                                                    if (var46.hasColl(var182, var195 + 1)) {
                                                         var52 = var182 >= 0 && var182 < var46.wid && var195 - 1 >= 0 && var195 - 1 < var46.hei && var46.collisions[var182 + (var195 - 1) * var46.wid] & 512 != 0;
                                                     } else {
                                                         var52 = true;
@@ -808,7 +808,7 @@ class Teleport extends en.Interactive {
                                                             }
                                                             if (var57 >= 0 && var57 < var468.wid && var433 >= 0 && var433 < var468.hei) {
                                                                 if (var468.collisions[var57 + var433 * var468.wid] & 8 != 0) {
-                                                                    if (var57 < 0 || var57 >= var468.wid || var433 + 1 < 0 || var433 + 1 >= var468.hei || var468.collisions[var57 + (var433 + 1) * var468.wid] & 1 != 0) {
+                                                                    if (var468.hasColl(var57, var433 + 1)) {
                                                                         var66 = var57 >= 0 && var57 < var468.wid && var433 - 1 >= 0 && var433 - 1 < var468.hei && var468.collisions[var57 + (var433 - 1) * var468.wid] & 512 != 0;
                                                                     } else {
                                                                         var66 = true;
@@ -837,7 +837,7 @@ class Teleport extends en.Interactive {
                                                     }
                                                     if (var57 >= 0 && var57 < var468.wid && var433 >= 0 && var433 < var468.hei) {
                                                         if (var468.collisions[var57 + var433 * var468.wid] & 8 != 0) {
-                                                            if (var57 < 0 || var57 >= var468.wid || var433 + 1 < 0 || var433 + 1 >= var468.hei || var468.collisions[var57 + (var433 + 1) * var468.wid] & 1 != 0) {
+                                                            if (var468.hasColl(var57, var433 + 1)) {
                                                                 var66 = var57 >= 0 && var57 < var468.wid && var433 - 1 >= 0 && var433 - 1 < var468.hei && var468.collisions[var57 + (var433 - 1) * var468.wid] & 512 != 0;
                                                             } else {
                                                                 var66 = true;
@@ -913,7 +913,7 @@ class Teleport extends en.Interactive {
                                                             }
                                                             if (var549 >= 0 && var549 < var587.wid && var57 >= 0 && var57 < var587.hei) {
                                                                 if (var587.collisions[var549 + var57 * var587.wid] & 8 != 0) {
-                                                                    if (var549 < 0 || var549 >= var587.wid || var57 + 1 < 0 || var57 + 1 >= var587.hei || var587.collisions[var549 + (var57 + 1) * var587.wid] & 1 != 0) {
+                                                                    if (var587.hasColl(var549, var57 + 1)) {
                                                                         var642 = var549 >= 0 && var549 < var587.wid && var57 - 1 >= 0 && var57 - 1 < var587.hei && var587.collisions[var549 + (var57 - 1) * var587.wid] & 512 != 0;
                                                                     } else {
                                                                         var642 = true;
@@ -942,7 +942,7 @@ class Teleport extends en.Interactive {
                                                     }
                                                     if (var549 >= 0 && var549 < var587.wid && var57 >= 0 && var57 < var587.hei) {
                                                         if (var587.collisions[var549 + var57 * var587.wid] & 8 != 0) {
-                                                            if (var549 < 0 || var549 >= var587.wid || var57 + 1 < 0 || var57 + 1 >= var587.hei || var587.collisions[var549 + (var57 + 1) * var587.wid] & 1 != 0) {
+                                                            if (var587.hasColl(var549, var57 + 1)) {
                                                                 var642 = var549 >= 0 && var549 < var587.wid && var57 - 1 >= 0 && var57 - 1 < var587.hei && var587.collisions[var549 + (var57 - 1) * var587.wid] & 512 != 0;
                                                             } else {
                                                                 var642 = true;

@@ -585,7 +585,7 @@ class AdeleScythe extends tool.Cooldown.Weapon {
                                     }
                                     if (var804 >= 0 && var804 < var49.wid && var817 >= 0 && var817 < var49.hei) {
                                         if (var49.collisions[var804 + var817 * var49.wid] & 8 != 0) {
-                                            if (var804 < 0 || var804 >= var49.wid || var817 + 1 < 0 || var817 + 1 >= var49.hei || var49.collisions[var804 + (var817 + 1) * var49.wid] & 1 != 0) {
+                                            if (var49.hasColl(var804, var817 + 1)) {
                                                 var62 = var804 >= 0 && var804 < var49.wid && var817 - 1 >= 0 && var817 - 1 < var49.hei && var49.collisions[var804 + (var817 - 1) * var49.wid] & 512 != 0;
                                             } else {
                                                 var62 = true;
@@ -611,7 +611,7 @@ class AdeleScythe extends tool.Cooldown.Weapon {
                                 }
                                 if (var804 >= 0 && var804 < var49.wid && var817 >= 0 && var817 < var49.hei) {
                                     if (var49.collisions[var804 + var817 * var49.wid] & 8 != 0) {
-                                        if (var804 < 0 || var804 >= var49.wid || var817 + 1 < 0 || var817 + 1 >= var49.hei || var49.collisions[var804 + (var817 + 1) * var49.wid] & 1 != 0) {
+                                        if (var49.hasColl(var804, var817 + 1)) {
                                             var62 = var804 >= 0 && var804 < var49.wid && var817 - 1 >= 0 && var817 - 1 < var49.hei && var49.collisions[var804 + (var817 - 1) * var49.wid] & 512 != 0;
                                         } else {
                                             var62 = true;
@@ -658,7 +658,7 @@ class AdeleScythe extends tool.Cooldown.Weapon {
                                         }
                                         if (var826 >= 0 && var826 < var60.wid && var839 >= 0 && var839 < var60.hei) {
                                             if (var60.collisions[var826 + var839 * var60.wid] & 8 != 0) {
-                                                if (var826 < 0 || var826 >= var60.wid || var839 + 1 < 0 || var839 + 1 >= var60.hei || var60.collisions[var826 + (var839 + 1) * var60.wid] & 1 != 0) {
+                                                if (var60.hasColl(var826, var839 + 1)) {
                                                     var66 = var826 >= 0 && var826 < var60.wid && var839 - 1 >= 0 && var839 - 1 < var60.hei && var60.collisions[var826 + (var839 - 1) * var60.wid] & 512 != 0;
                                                 } else {
                                                     var66 = true;
@@ -684,7 +684,7 @@ class AdeleScythe extends tool.Cooldown.Weapon {
                                     }
                                     if (var826 >= 0 && var826 < var60.wid && var839 >= 0 && var839 < var60.hei) {
                                         if (var60.collisions[var826 + var839 * var60.wid] & 8 != 0) {
-                                            if (var826 < 0 || var826 >= var60.wid || var839 + 1 < 0 || var839 + 1 >= var60.hei || var60.collisions[var826 + (var839 + 1) * var60.wid] & 1 != 0) {
+                                            if (var60.hasColl(var826, var839 + 1)) {
                                                 var66 = var826 >= 0 && var826 < var60.wid && var839 - 1 >= 0 && var839 - 1 < var60.hei && var60.collisions[var826 + (var839 - 1) * var60.wid] & 512 != 0;
                                             } else {
                                                 var66 = true;
@@ -799,7 +799,7 @@ class AdeleScythe extends tool.Cooldown.Weapon {
                                                         var1122 = var71 + var1078 * var1120;
                                                         var1124 = var1119[var1122];
                                                         if (var1124 & 8 != 0) {
-                                                            if (var71 < 0 || var71 >= var1113.wid || var1078 + 1 < 0 || var1078 + 1 >= var1113.hei || var1113.collisions[var71 + (var1078 + 1) * var1113.wid] & 1 != 0) {
+                                                            if (var1113.hasColl(var71, var1078 + 1)) {
                                                                 var80 = var71 >= 0 && var71 < var1113.wid && var1078 - 1 >= 0 && var1078 - 1 < var1113.hei && var1113.collisions[var71 + (var1078 - 1) * var1113.wid] & 512 != 0;
                                                             } else {
                                                                 var80 = true;
@@ -832,7 +832,7 @@ class AdeleScythe extends tool.Cooldown.Weapon {
                                                 var1122 = var71 + var1078 * var1120;
                                                 var1124 = var1119[var1122];
                                                 if (var1124 & 8 != 0) {
-                                                    if (var71 < 0 || var71 >= var1113.wid || var1078 + 1 < 0 || var1078 + 1 >= var1113.hei || var1113.collisions[var71 + (var1078 + 1) * var1113.wid] & 1 != 0) {
+                                                    if (var1113.hasColl(var71, var1078 + 1)) {
                                                         var80 = var71 >= 0 && var71 < var1113.wid && var1078 - 1 >= 0 && var1078 - 1 < var1113.hei && var1113.collisions[var71 + (var1078 - 1) * var1113.wid] & 512 != 0;
                                                     } else {
                                                         var80 = true;
@@ -916,7 +916,7 @@ class AdeleScythe extends tool.Cooldown.Weapon {
                                                         var1241 = var1194 + var71 * var1239;
                                                         var1243 = var1238[var1241];
                                                         if (var1243 & 8 != 0) {
-                                                            if (var1194 < 0 || var1194 >= var1232.wid || var71 + 1 < 0 || var71 + 1 >= var1232.hei || var1232.collisions[var1194 + (var71 + 1) * var1232.wid] & 1 != 0) {
+                                                            if (var1232.hasColl(var1194, var71 + 1)) {
                                                                 var1287 = var1194 >= 0 && var1194 < var1232.wid && var71 - 1 >= 0 && var71 - 1 < var1232.hei && var1232.collisions[var1194 + (var71 - 1) * var1232.wid] & 512 != 0;
                                                             } else {
                                                                 var1287 = true;
@@ -949,7 +949,7 @@ class AdeleScythe extends tool.Cooldown.Weapon {
                                                 var1241 = var1194 + var71 * var1239;
                                                 var1243 = var1238[var1241];
                                                 if (var1243 & 8 != 0) {
-                                                    if (var1194 < 0 || var1194 >= var1232.wid || var71 + 1 < 0 || var71 + 1 >= var1232.hei || var1232.collisions[var1194 + (var71 + 1) * var1232.wid] & 1 != 0) {
+                                                    if (var1232.hasColl(var1194, var71 + 1)) {
                                                         var1287 = var1194 >= 0 && var1194 < var1232.wid && var71 - 1 >= 0 && var71 - 1 < var1232.hei && var1232.collisions[var1194 + (var71 - 1) * var1232.wid] & 512 != 0;
                                                     } else {
                                                         var1287 = true;

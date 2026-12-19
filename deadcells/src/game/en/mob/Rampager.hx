@@ -834,7 +834,7 @@ class Rampager extends en.Mob {
                                 }
                                 if (var128 >= 0 && var128 < var24.wid && var140 >= 0 && var140 < var24.hei) {
                                     if (var24.collisions[var128 + var140 * var24.wid] & 8 != 0) {
-                                        if (var128 < 0 || var128 >= var24.wid || var140 + 1 < 0 || var140 + 1 >= var24.hei || var24.collisions[var128 + (var140 + 1) * var24.wid] & 1 != 0) {
+                                        if (var24.hasColl(var128, var140 + 1)) {
                                             var42 = var128 >= 0 && var128 < var24.wid && var140 - 1 >= 0 && var140 - 1 < var24.hei && var24.collisions[var128 + (var140 - 1) * var24.wid] & 512 != 0;
                                         } else {
                                             var42 = true;
@@ -860,7 +860,7 @@ class Rampager extends en.Mob {
                             }
                             if (var128 >= 0 && var128 < var24.wid && var140 >= 0 && var140 < var24.hei) {
                                 if (var24.collisions[var128 + var140 * var24.wid] & 8 != 0) {
-                                    if (var128 < 0 || var128 >= var24.wid || var140 + 1 < 0 || var140 + 1 >= var24.hei || var24.collisions[var128 + (var140 + 1) * var24.wid] & 1 != 0) {
+                                    if (var24.hasColl(var128, var140 + 1)) {
                                         var42 = var128 >= 0 && var128 < var24.wid && var140 - 1 >= 0 && var140 - 1 < var24.hei && var24.collisions[var128 + (var140 - 1) * var24.wid] & 512 != 0;
                                     } else {
                                         var42 = true;
@@ -907,7 +907,7 @@ class Rampager extends en.Mob {
                                     }
                                     if (var149 >= 0 && var149 < var40.wid && var160 >= 0 && var160 < var40.hei) {
                                         if (var40.collisions[var149 + var160 * var40.wid] & 8 != 0) {
-                                            if (var149 < 0 || var149 >= var40.wid || var160 + 1 < 0 || var160 + 1 >= var40.hei || var40.collisions[var149 + (var160 + 1) * var40.wid] & 1 != 0) {
+                                            if (var40.hasColl(var149, var160 + 1)) {
                                                 var46 = var149 >= 0 && var149 < var40.wid && var160 - 1 >= 0 && var160 - 1 < var40.hei && var40.collisions[var149 + (var160 - 1) * var40.wid] & 512 != 0;
                                             } else {
                                                 var46 = true;
@@ -933,7 +933,7 @@ class Rampager extends en.Mob {
                                 }
                                 if (var149 >= 0 && var149 < var40.wid && var160 >= 0 && var160 < var40.hei) {
                                     if (var40.collisions[var149 + var160 * var40.wid] & 8 != 0) {
-                                        if (var149 < 0 || var149 >= var40.wid || var160 + 1 < 0 || var160 + 1 >= var40.hei || var40.collisions[var149 + (var160 + 1) * var40.wid] & 1 != 0) {
+                                        if (var40.hasColl(var149, var160 + 1)) {
                                             var46 = var149 >= 0 && var149 < var40.wid && var160 - 1 >= 0 && var160 - 1 < var40.hei && var40.collisions[var149 + (var160 - 1) * var40.wid] & 512 != 0;
                                         } else {
                                             var46 = true;
@@ -1040,7 +1040,7 @@ class Rampager extends en.Mob {
                                                 }
                                                 if (var51 >= 0 && var51 < var434.wid && var399 >= 0 && var399 < var434.hei) {
                                                     if (var434.collisions[var51 + var399 * var434.wid] & 8 != 0) {
-                                                        if (var51 < 0 || var51 >= var434.wid || var399 + 1 < 0 || var399 + 1 >= var434.hei || var434.collisions[var51 + (var399 + 1) * var434.wid] & 1 != 0) {
+                                                        if (var434.hasColl(var51, var399 + 1)) {
                                                             var60 = var51 >= 0 && var51 < var434.wid && var399 - 1 >= 0 && var399 - 1 < var434.hei && var434.collisions[var51 + (var399 - 1) * var434.wid] & 512 != 0;
                                                         } else {
                                                             var60 = true;
@@ -1069,7 +1069,7 @@ class Rampager extends en.Mob {
                                         }
                                         if (var51 >= 0 && var51 < var434.wid && var399 >= 0 && var399 < var434.hei) {
                                             if (var434.collisions[var51 + var399 * var434.wid] & 8 != 0) {
-                                                if (var51 < 0 || var51 >= var434.wid || var399 + 1 < 0 || var399 + 1 >= var434.hei || var434.collisions[var51 + (var399 + 1) * var434.wid] & 1 != 0) {
+                                                if (var434.hasColl(var51, var399 + 1)) {
                                                     var60 = var51 >= 0 && var51 < var434.wid && var399 - 1 >= 0 && var399 - 1 < var434.hei && var434.collisions[var51 + (var399 - 1) * var434.wid] & 512 != 0;
                                                 } else {
                                                     var60 = true;
@@ -1143,7 +1143,7 @@ class Rampager extends en.Mob {
                                                 }
                                                 if (var515 >= 0 && var515 < var553.wid && var51 >= 0 && var51 < var553.hei) {
                                                     if (var553.collisions[var515 + var51 * var553.wid] & 8 != 0) {
-                                                        if (var515 < 0 || var515 >= var553.wid || var51 + 1 < 0 || var51 + 1 >= var553.hei || var553.collisions[var515 + (var51 + 1) * var553.wid] & 1 != 0) {
+                                                        if (var553.hasColl(var515, var51 + 1)) {
                                                             var608 = var515 >= 0 && var515 < var553.wid && var51 - 1 >= 0 && var51 - 1 < var553.hei && var553.collisions[var515 + (var51 - 1) * var553.wid] & 512 != 0;
                                                         } else {
                                                             var608 = true;
@@ -1172,7 +1172,7 @@ class Rampager extends en.Mob {
                                         }
                                         if (var515 >= 0 && var515 < var553.wid && var51 >= 0 && var51 < var553.hei) {
                                             if (var553.collisions[var515 + var51 * var553.wid] & 8 != 0) {
-                                                if (var515 < 0 || var515 >= var553.wid || var51 + 1 < 0 || var51 + 1 >= var553.hei || var553.collisions[var515 + (var51 + 1) * var553.wid] & 1 != 0) {
+                                                if (var553.hasColl(var515, var51 + 1)) {
                                                     var608 = var515 >= 0 && var515 < var553.wid && var51 - 1 >= 0 && var51 - 1 < var553.hei && var553.collisions[var515 + (var51 - 1) * var553.wid] & 512 != 0;
                                                 } else {
                                                     var608 = true;

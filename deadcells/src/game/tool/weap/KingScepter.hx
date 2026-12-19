@@ -314,7 +314,7 @@ class KingScepter extends tool.Cooldown.Weapon {
                                 }
                                 if (var151 >= 0 && var151 < var26.wid && var164 >= 0 && var164 < var26.hei) {
                                     if (var26.collisions[var151 + var164 * var26.wid] & 8 != 0) {
-                                        if (var151 < 0 || var151 >= var26.wid || var164 + 1 < 0 || var164 + 1 >= var26.hei || var26.collisions[var151 + (var164 + 1) * var26.wid] & 1 != 0) {
+                                        if (var26.hasColl(var151, var164 + 1)) {
                                             var41 = var151 >= 0 && var151 < var26.wid && var164 - 1 >= 0 && var164 - 1 < var26.hei && var26.collisions[var151 + (var164 - 1) * var26.wid] & 512 != 0;
                                         } else {
                                             var41 = true;
@@ -340,7 +340,7 @@ class KingScepter extends tool.Cooldown.Weapon {
                             }
                             if (var151 >= 0 && var151 < var26.wid && var164 >= 0 && var164 < var26.hei) {
                                 if (var26.collisions[var151 + var164 * var26.wid] & 8 != 0) {
-                                    if (var151 < 0 || var151 >= var26.wid || var164 + 1 < 0 || var164 + 1 >= var26.hei || var26.collisions[var151 + (var164 + 1) * var26.wid] & 1 != 0) {
+                                    if (var26.hasColl(var151, var164 + 1)) {
                                         var41 = var151 >= 0 && var151 < var26.wid && var164 - 1 >= 0 && var164 - 1 < var26.hei && var26.collisions[var151 + (var164 - 1) * var26.wid] & 512 != 0;
                                     } else {
                                         var41 = true;
@@ -388,7 +388,7 @@ class KingScepter extends tool.Cooldown.Weapon {
                                     }
                                     if (var173 >= 0 && var173 < var39.wid && var186 >= 0 && var186 < var39.hei) {
                                         if (var39.collisions[var173 + var186 * var39.wid] & 8 != 0) {
-                                            if (var173 < 0 || var173 >= var39.wid || var186 + 1 < 0 || var186 + 1 >= var39.hei || var39.collisions[var173 + (var186 + 1) * var39.wid] & 1 != 0) {
+                                            if (var39.hasColl(var173, var186 + 1)) {
                                                 var48 = var173 >= 0 && var173 < var39.wid && var186 - 1 >= 0 && var186 - 1 < var39.hei && var39.collisions[var173 + (var186 - 1) * var39.wid] & 512 != 0;
                                             } else {
                                                 var48 = true;
@@ -414,7 +414,7 @@ class KingScepter extends tool.Cooldown.Weapon {
                                 }
                                 if (var173 >= 0 && var173 < var39.wid && var186 >= 0 && var186 < var39.hei) {
                                     if (var39.collisions[var173 + var186 * var39.wid] & 8 != 0) {
-                                        if (var173 < 0 || var173 >= var39.wid || var186 + 1 < 0 || var186 + 1 >= var39.hei || var39.collisions[var173 + (var186 + 1) * var39.wid] & 1 != 0) {
+                                        if (var39.hasColl(var173, var186 + 1)) {
                                             var48 = var173 >= 0 && var173 < var39.wid && var186 - 1 >= 0 && var186 - 1 < var39.hei && var39.collisions[var173 + (var186 - 1) * var39.wid] & 512 != 0;
                                         } else {
                                             var48 = true;
@@ -505,7 +505,7 @@ class KingScepter extends tool.Cooldown.Weapon {
                                                 }
                                                 if (var53 >= 0 && var53 < var457.wid && var422 >= 0 && var422 < var457.hei) {
                                                     if (var457.collisions[var53 + var422 * var457.wid] & 8 != 0) {
-                                                        if (var53 < 0 || var53 >= var457.wid || var422 + 1 < 0 || var422 + 1 >= var457.hei || var457.collisions[var53 + (var422 + 1) * var457.wid] & 1 != 0) {
+                                                        if (var457.hasColl(var53, var422 + 1)) {
                                                             var62 = var53 >= 0 && var53 < var457.wid && var422 - 1 >= 0 && var422 - 1 < var457.hei && var457.collisions[var53 + (var422 - 1) * var457.wid] & 512 != 0;
                                                         } else {
                                                             var62 = true;
@@ -534,7 +534,7 @@ class KingScepter extends tool.Cooldown.Weapon {
                                         }
                                         if (var53 >= 0 && var53 < var457.wid && var422 >= 0 && var422 < var457.hei) {
                                             if (var457.collisions[var53 + var422 * var457.wid] & 8 != 0) {
-                                                if (var53 < 0 || var53 >= var457.wid || var422 + 1 < 0 || var422 + 1 >= var457.hei || var457.collisions[var53 + (var422 + 1) * var457.wid] & 1 != 0) {
+                                                if (var457.hasColl(var53, var422 + 1)) {
                                                     var62 = var53 >= 0 && var53 < var457.wid && var422 - 1 >= 0 && var422 - 1 < var457.hei && var457.collisions[var53 + (var422 - 1) * var457.wid] & 512 != 0;
                                                 } else {
                                                     var62 = true;
@@ -604,7 +604,7 @@ class KingScepter extends tool.Cooldown.Weapon {
                                                 }
                                                 if (var538 >= 0 && var538 < var576.wid && var53 >= 0 && var53 < var576.hei) {
                                                     if (var576.collisions[var538 + var53 * var576.wid] & 8 != 0) {
-                                                        if (var538 < 0 || var538 >= var576.wid || var53 + 1 < 0 || var53 + 1 >= var576.hei || var576.collisions[var538 + (var53 + 1) * var576.wid] & 1 != 0) {
+                                                        if (var576.hasColl(var538, var53 + 1)) {
                                                             var631 = var538 >= 0 && var538 < var576.wid && var53 - 1 >= 0 && var53 - 1 < var576.hei && var576.collisions[var538 + (var53 - 1) * var576.wid] & 512 != 0;
                                                         } else {
                                                             var631 = true;
@@ -633,7 +633,7 @@ class KingScepter extends tool.Cooldown.Weapon {
                                         }
                                         if (var538 >= 0 && var538 < var576.wid && var53 >= 0 && var53 < var576.hei) {
                                             if (var576.collisions[var538 + var53 * var576.wid] & 8 != 0) {
-                                                if (var538 < 0 || var538 >= var576.wid || var53 + 1 < 0 || var53 + 1 >= var576.hei || var576.collisions[var538 + (var53 + 1) * var576.wid] & 1 != 0) {
+                                                if (var576.hasColl(var538, var53 + 1)) {
                                                     var631 = var538 >= 0 && var538 < var576.wid && var53 - 1 >= 0 && var53 - 1 < var576.hei && var576.collisions[var538 + (var53 - 1) * var576.wid] & 512 != 0;
                                                 } else {
                                                     var631 = true;

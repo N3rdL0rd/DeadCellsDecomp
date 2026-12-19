@@ -278,7 +278,7 @@ class BackBlink extends Power {
                                                 var322 = var252 + var260 * var320;
                                                 var324 = var319[var322];
                                                 if (var324 & 8 != 0) {
-                                                    if (var252 < 0 || var252 >= var56.wid || var260 + 1 < 0 || var260 + 1 >= var56.hei || var56.collisions[var252 + (var260 + 1) * var56.wid] & 1 != 0) {
+                                                    if (var56.hasColl(var252, var260 + 1)) {
                                                         var69 = var252 >= 0 && var252 < var56.wid && var260 - 1 >= 0 && var260 - 1 < var56.hei && var56.collisions[var252 + (var260 - 1) * var56.wid] & 512 != 0;
                                                     } else {
                                                         var69 = true;
@@ -311,7 +311,7 @@ class BackBlink extends Power {
                                         var322 = var252 + var260 * var320;
                                         var324 = var319[var322];
                                         if (var324 & 8 != 0) {
-                                            if (var252 < 0 || var252 >= var56.wid || var260 + 1 < 0 || var260 + 1 >= var56.hei || var56.collisions[var252 + (var260 + 1) * var56.wid] & 1 != 0) {
+                                            if (var56.hasColl(var252, var260 + 1)) {
                                                 var69 = var252 >= 0 && var252 < var56.wid && var260 - 1 >= 0 && var260 - 1 < var56.hei && var56.collisions[var252 + (var260 - 1) * var56.wid] & 512 != 0;
                                             } else {
                                                 var69 = true;
@@ -381,7 +381,7 @@ class BackBlink extends Power {
                                                     var430 = var265 + var278 * var428;
                                                     var432 = var427[var430];
                                                     if (var432 & 8 != 0) {
-                                                        if (var265 < 0 || var265 >= var67.wid || var278 + 1 < 0 || var278 + 1 >= var67.hei || var67.collisions[var265 + (var278 + 1) * var67.wid] & 1 != 0) {
+                                                        if (var67.hasColl(var265, var278 + 1)) {
                                                             var73 = var265 >= 0 && var265 < var67.wid && var278 - 1 >= 0 && var278 - 1 < var67.hei && var67.collisions[var265 + (var278 - 1) * var67.wid] & 512 != 0;
                                                         } else {
                                                             var73 = true;
@@ -414,7 +414,7 @@ class BackBlink extends Power {
                                             var430 = var265 + var278 * var428;
                                             var432 = var427[var430];
                                             if (var432 & 8 != 0) {
-                                                if (var265 < 0 || var265 >= var67.wid || var278 + 1 < 0 || var278 + 1 >= var67.hei || var67.collisions[var265 + (var278 + 1) * var67.wid] & 1 != 0) {
+                                                if (var67.hasColl(var265, var278 + 1)) {
                                                     var73 = var265 >= 0 && var265 < var67.wid && var278 - 1 >= 0 && var278 - 1 < var67.hei && var67.collisions[var265 + (var278 - 1) * var67.wid] & 512 != 0;
                                                 } else {
                                                     var73 = true;
@@ -533,7 +533,7 @@ class BackBlink extends Power {
                                                             var561 = var78 + var517 * var559;
                                                             var563 = var558[var561];
                                                             if (var563 & 8 != 0) {
-                                                                if (var78 < 0 || var78 >= var552.wid || var517 + 1 < 0 || var517 + 1 >= var552.hei || var552.collisions[var78 + (var517 + 1) * var552.wid] & 1 != 0) {
+                                                                if (var552.hasColl(var78, var517 + 1)) {
                                                                     var87 = var78 >= 0 && var78 < var552.wid && var517 - 1 >= 0 && var517 - 1 < var552.hei && var552.collisions[var78 + (var517 - 1) * var552.wid] & 512 != 0;
                                                                 } else {
                                                                     var87 = true;
@@ -566,7 +566,7 @@ class BackBlink extends Power {
                                                     var561 = var78 + var517 * var559;
                                                     var563 = var558[var561];
                                                     if (var563 & 8 != 0) {
-                                                        if (var78 < 0 || var78 >= var552.wid || var517 + 1 < 0 || var517 + 1 >= var552.hei || var552.collisions[var78 + (var517 + 1) * var552.wid] & 1 != 0) {
+                                                        if (var552.hasColl(var78, var517 + 1)) {
                                                             var87 = var78 >= 0 && var78 < var552.wid && var517 - 1 >= 0 && var517 - 1 < var552.hei && var552.collisions[var78 + (var517 - 1) * var552.wid] & 512 != 0;
                                                         } else {
                                                             var87 = true;
@@ -650,7 +650,7 @@ class BackBlink extends Power {
                                                             var680 = var633 + var78 * var678;
                                                             var682 = var677[var680];
                                                             if (var682 & 8 != 0) {
-                                                                if (var633 < 0 || var633 >= var671.wid || var78 + 1 < 0 || var78 + 1 >= var671.hei || var671.collisions[var633 + (var78 + 1) * var671.wid] & 1 != 0) {
+                                                                if (var671.hasColl(var633, var78 + 1)) {
                                                                     var726 = var633 >= 0 && var633 < var671.wid && var78 - 1 >= 0 && var78 - 1 < var671.hei && var671.collisions[var633 + (var78 - 1) * var671.wid] & 512 != 0;
                                                                 } else {
                                                                     var726 = true;
@@ -683,7 +683,7 @@ class BackBlink extends Power {
                                                     var680 = var633 + var78 * var678;
                                                     var682 = var677[var680];
                                                     if (var682 & 8 != 0) {
-                                                        if (var633 < 0 || var633 >= var671.wid || var78 + 1 < 0 || var78 + 1 >= var671.hei || var671.collisions[var633 + (var78 + 1) * var671.wid] & 1 != 0) {
+                                                        if (var671.hasColl(var633, var78 + 1)) {
                                                             var726 = var633 >= 0 && var633 < var671.wid && var78 - 1 >= 0 && var78 - 1 < var671.hei && var671.collisions[var633 + (var78 - 1) * var671.wid] & 512 != 0;
                                                         } else {
                                                             var726 = true;

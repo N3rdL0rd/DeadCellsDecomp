@@ -1512,7 +1512,7 @@ class Cliff extends DynamicBiomeDisp {
         if (!isLadder && leftCorner) {
             var lmap2: LevelMap = this.lmap;
             var var8: Int = cx - 1;
-            var11 = var8 < 0 || var8 >= lmap2.wid || cy + 1 < 0 || cy + 1 >= lmap2.hei || lmap2.collisions[var8 + (cy + 1) * lmap2.wid] & 225 == 1;
+            var11 = lmap2.hasCollEq(var8, cy + 1, 225, 1);
         } else {
             var11 = false;
         }
@@ -1524,7 +1524,7 @@ class Cliff extends DynamicBiomeDisp {
             var var18: Bool;
             if (var67 >= 0 && var67 < lmap5.wid && cy + 1 >= 0 && cy + 1 < lmap5.hei) {
                 if (lmap5.collisions[var67 + var69 * lmap5.wid] & 8 != 0) {
-                    if (var67 < 0 || var67 >= lmap5.wid || var69 + 1 < 0 || var69 + 1 >= lmap5.hei || lmap5.collisions[var67 + (var69 + 1) * lmap5.wid] & 1 != 0) {
+                    if (lmap5.hasColl(var67, var69 + 1)) {
                         var18 = var67 >= 0 && var67 < lmap5.wid && var69 - 1 >= 0 && var69 - 1 < lmap5.hei && lmap5.collisions[var67 + (var69 - 1) * lmap5.wid] & 512 != 0;
                     } else {
                         var18 = true;
@@ -1545,7 +1545,7 @@ class Cliff extends DynamicBiomeDisp {
             var var125: Int = cx + 1;
             if (cx + 1 >= 0 && cx + 1 < lmap6.wid && cy >= 0 && cy < lmap6.hei) {
                 if (lmap6.collisions[var125 + cy * lmap6.wid] & 8 != 0) {
-                    if (var125 < 0 || var125 >= lmap6.wid || cy + 1 < 0 || cy + 1 >= lmap6.hei || lmap6.collisions[var125 + (cy + 1) * lmap6.wid] & 1 != 0) {
+                    if (lmap6.hasColl(var125, cy + 1)) {
                         var179 = var125 >= 0 && var125 < lmap6.wid && cy - 1 >= 0 && cy - 1 < lmap6.hei && lmap6.collisions[var125 + (cy - 1) * lmap6.wid] & 512 != 0;
                     } else {
                         var179 = true;
@@ -1565,7 +1565,7 @@ class Cliff extends DynamicBiomeDisp {
             var var182: Int = cx + 2;
             if (cx + 2 >= 0 && cx + 2 < lmap7.wid && cy >= 0 && cy < lmap7.hei) {
                 if (lmap7.collisions[var182 + cy * lmap7.wid] & 8 != 0) {
-                    if (var182 < 0 || var182 >= lmap7.wid || cy + 1 < 0 || cy + 1 >= lmap7.hei || lmap7.collisions[var182 + (cy + 1) * lmap7.wid] & 1 != 0) {
+                    if (lmap7.hasColl(var182, cy + 1)) {
                         var21 = var182 >= 0 && var182 < lmap7.wid && cy - 1 >= 0 && cy - 1 < lmap7.hei && lmap7.collisions[var182 + (cy - 1) * lmap7.wid] & 512 != 0;
                     } else {
                         var21 = true;
@@ -1588,7 +1588,7 @@ class Cliff extends DynamicBiomeDisp {
             if (var250 & 16384 == 0) {
                 var lmap3: LevelMap;
                 lmap3 = this.lmap;
-                var35 = cx + 2 < 0 || cx + 2 >= lmap3.wid || cy < 0 || cy >= lmap3.hei || lmap3.collisions[cx + 2 + cy * lmap3.wid] & 225 == 1;
+                var35 = lmap3.hasCollEq(cx + 2, cy, 225, 1);
             } else {
                 var35 = false;
             }
@@ -1601,7 +1601,7 @@ class Cliff extends DynamicBiomeDisp {
                 var var37: Bool;
                 if (cx + 2 >= 0 && cx + 2 < lmap9.wid && cy >= 0 && cy < lmap9.hei) {
                     if (lmap9.collisions[var277 + cy * lmap9.wid] & 8 != 0) {
-                        if (var277 < 0 || var277 >= lmap9.wid || cy + 1 < 0 || cy + 1 >= lmap9.hei || lmap9.collisions[var277 + (cy + 1) * lmap9.wid] & 1 != 0) {
+                        if (lmap9.hasColl(var277, cy + 1)) {
                             var37 = var277 >= 0 && var277 < lmap9.wid && cy - 1 >= 0 && cy - 1 < lmap9.hei && lmap9.collisions[var277 + (cy - 1) * lmap9.wid] & 512 != 0;
                         } else {
                             var37 = true;
@@ -1622,7 +1622,7 @@ class Cliff extends DynamicBiomeDisp {
                 lmap10 = this.lmap;
                 var var335: Int;
                 var335 = cx + 2;
-                var354 = var335 < 0 || var335 >= lmap10.wid || cy + 1 < 0 || cy + 1 >= lmap10.hei || lmap10.collisions[var335 + (cy + 1) * lmap10.wid] & 225 == 1;
+                var354 = lmap10.hasCollEq(var335, cy + 1, 225, 1);
             } else {
                 var354 = false;
             }
@@ -1637,7 +1637,7 @@ class Cliff extends DynamicBiomeDisp {
                 var var39: Bool;
                 if (var357 >= 0 && var357 < lmap11.wid && cy + 1 >= 0 && cy + 1 < lmap11.hei) {
                     if (lmap11.collisions[var357 + var359 * lmap11.wid] & 8 != 0) {
-                        if (var357 < 0 || var357 >= lmap11.wid || var359 + 1 < 0 || var359 + 1 >= lmap11.hei || lmap11.collisions[var357 + (var359 + 1) * lmap11.wid] & 1 != 0) {
+                        if (lmap11.hasColl(var357, var359 + 1)) {
                             var39 = var357 >= 0 && var357 < lmap11.wid && var359 - 1 >= 0 && var359 - 1 < lmap11.hei && lmap11.collisions[var357 + (var359 - 1) * lmap11.wid] & 512 != 0;
                         } else {
                             var39 = true;
@@ -1660,7 +1660,7 @@ class Cliff extends DynamicBiomeDisp {
                 var416 = cx + 1;
                 if (cx + 1 >= 0 && cx + 1 < lmap12.wid && cy >= 0 && cy < lmap12.hei) {
                     if (lmap12.collisions[var416 + cy * lmap12.wid] & 8 != 0) {
-                        if (var416 < 0 || var416 >= lmap12.wid || cy + 1 < 0 || cy + 1 >= lmap12.hei || lmap12.collisions[var416 + (cy + 1) * lmap12.wid] & 1 != 0) {
+                        if (lmap12.hasColl(var416, cy + 1)) {
                             var470 = var416 >= 0 && var416 < lmap12.wid && cy - 1 >= 0 && cy - 1 < lmap12.hei && lmap12.collisions[var416 + (cy - 1) * lmap12.wid] & 512 != 0;
                         } else {
                             var470 = true;
@@ -1682,7 +1682,7 @@ class Cliff extends DynamicBiomeDisp {
                 var473 = cx - 1;
                 if (cx - 1 >= 0 && cx - 1 < lmap13.wid && cy >= 0 && cy < lmap13.hei) {
                     if (lmap13.collisions[var473 + cy * lmap13.wid] & 8 != 0) {
-                        if (var473 < 0 || var473 >= lmap13.wid || cy + 1 < 0 || cy + 1 >= lmap13.hei || lmap13.collisions[var473 + (cy + 1) * lmap13.wid] & 1 != 0) {
+                        if (lmap13.hasColl(var473, cy + 1)) {
                             var42 = var473 >= 0 && var473 < lmap13.wid && cy - 1 >= 0 && cy - 1 < lmap13.hei && lmap13.collisions[var473 + (cy - 1) * lmap13.wid] & 512 != 0;
                         } else {
                             var42 = true;
@@ -1703,9 +1703,9 @@ class Cliff extends DynamicBiomeDisp {
         var t: String = "woodenPlatform";
         var lmap14: LevelMap = this.lmap;
         var var580: Bool;
-        if (cx - 1 < 0 || cx - 1 >= lmap14.wid || cy < 0 || cy >= lmap14.hei || lmap14.collisions[cx - 1 + cy * lmap14.wid] & 225 == 1) {
+        if (lmap14.hasCollEq(cx - 1, cy, 225, 1)) {
             var lmap15: LevelMap = this.lmap;
-            var580 = !(cx + 1 < 0 || cx + 1 >= lmap15.wid || cy < 0 || cy >= lmap15.hei || lmap15.collisions[cx + 1 + cy * lmap15.wid] & 225 == 1);
+            var580 = !(lmap15.hasCollEq(cx + 1, cy, 225, 1));
         } else {
             var580 = true;
         }
@@ -1724,12 +1724,12 @@ class Cliff extends DynamicBiomeDisp {
             t = "ladderPlatform";
         } else {
             var lmap17: LevelMap = this.lmap;
-            if (!(cx - 1 < 0 || cx - 1 >= lmap17.wid || cy < 0 || cy >= lmap17.hei || lmap17.collisions[cx - 1 + cy * lmap17.wid] & 225 == 1)) {
+            if (!(lmap17.hasCollEq(cx - 1, cy, 225, 1))) {
                 t = t + "_left";
             } else {
                 var lmap4: LevelMap;
                 lmap4 = this.lmap;
-                if (!(cx + 1 < 0 || cx + 1 >= lmap4.wid || cy < 0 || cy >= lmap4.hei || lmap4.collisions[cx + 1 + cy * lmap4.wid] & 225 == 1)) {
+                if (!(lmap4.hasCollEq(cx + 1, cy, 225, 1))) {
                     t = t + "_right";
                 }
             }

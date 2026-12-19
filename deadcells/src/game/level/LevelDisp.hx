@@ -1203,7 +1203,7 @@ class LevelDisp extends Process {
                             if (var357) {
                                 var lmap6: LevelMap;
                                 lmap6 = this.lmap;
-                                var35 = cx < 0 || cx >= lmap6.wid || cy + 1 < 0 || cy + 1 >= lmap6.hei || lmap6.collisions[cx + (cy + 1) * lmap6.wid] & 225 == 1;
+                                var35 = lmap6.hasCollEq(cx, cy + 1, 225, 1);
                             } else {
                                 var35 = false;
                             }
@@ -1257,7 +1257,7 @@ class LevelDisp extends Process {
                     var lmap17: LevelMap;
                     lmap17 = this.lmap;
                     var var441: Bool;
-                    if (!(tx < 0 || tx >= lmap17.wid || cy < 0 || cy >= lmap17.hei || lmap17.collisions[tx + cy * lmap17.wid] & 225 == 1)) {
+                    if (!(lmap17.hasCollEq(tx, cy, 225, 1))) {
                         var lmap18: LevelMap;
                         lmap18 = this.lmap;
                         var441 = tx < 0 || tx >= lmap18.wid || cy - dy < 0 || cy - dy >= lmap18.hei || lmap18.collisions[tx + (cy - dy) * lmap18.wid] & 225 == 1;
@@ -1273,7 +1273,7 @@ class LevelDisp extends Process {
                         var var495: Bool;
                         if (tx >= 0 && tx < lmap19.wid && cy - dy >= 0 && cy - dy < lmap19.hei) {
                             if (lmap19.collisions[tx + var443 * lmap19.wid] & 8 != 0) {
-                                if (tx < 0 || tx >= lmap19.wid || var443 + 1 < 0 || var443 + 1 >= lmap19.hei || lmap19.collisions[tx + (var443 + 1) * lmap19.wid] & 1 != 0) {
+                                if (lmap19.hasColl(tx, var443 + 1)) {
                                     var495 = tx >= 0 && tx < lmap19.wid && var443 - 1 >= 0 && var443 - 1 < lmap19.hei && lmap19.collisions[tx + (var443 - 1) * lmap19.wid] & 512 != 0;
                                 } else {
                                     var495 = true;
@@ -1316,7 +1316,7 @@ class LevelDisp extends Process {
                     ty = cy + hei * dy;
                     var lmap22: LevelMap;
                     lmap22 = this.lmap;
-                    if (!(cx < 0 || cx >= lmap22.wid || ty < 0 || ty >= lmap22.hei || lmap22.collisions[cx + ty * lmap22.wid] & 225 == 1)) {
+                    if (!(lmap22.hasCollEq(cx, ty, 225, 1))) {
                         var lmap23: LevelMap;
                         lmap23 = this.lmap;
                         valid = cx - dx < 0 || cx - dx >= lmap23.wid || ty < 0 || ty >= lmap23.hei || lmap23.collisions[cx - dx + ty * lmap23.wid] & 225 == 1;
@@ -2854,7 +2854,7 @@ class LevelDisp extends Process {
                     var28 = lmap3.collisions[var28];
                     var28 = var28 & 8;
                     if (var28 != 0) {
-                        if (cx < 0 || cx >= lmap3.wid || cy + 1 < 0 || cy + 1 >= lmap3.hei || lmap3.collisions[cx + (cy + 1) * lmap3.wid] & 1 != 0) {
+                        if (lmap3.hasColl(cx, cy + 1)) {
                             var var126: Int;
                             var126 = cy - 1;
                             if (cx >= 0 && cx < lmap3.wid && var126 >= 0 && var126 < lmap3.hei) {

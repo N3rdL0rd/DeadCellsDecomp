@@ -318,11 +318,11 @@ class PolloPower extends Entity {
         var var51: Int = g.cy - (Std.int(cast(this.baseInf.props.offsetY, Float)) : Int);
         var var119: Bool;
         if (var45 >= 0 && var45 < var5.wid && var51 >= 0 && var51 < var5.hei) {
-            if (var45 < 0 || var45 >= var5.wid || var51 < 0 || var51 >= var5.hei || var5.collisions[var45 + var51 * var5.wid] & 225 == 1) {
+            if (var5.hasCollEq(var45, var51, 225, 1)) {
                 var var22: Bool;
                 if (var45 >= 0 && var45 < var5.wid && var51 >= 0 && var51 < var5.hei) {
                     if (var5.collisions[var45 + var51 * var5.wid] & 8 != 0) {
-                        if (var45 < 0 || var45 >= var5.wid || var51 + 1 < 0 || var51 + 1 >= var5.hei || var5.collisions[var45 + (var51 + 1) * var5.wid] & 1 != 0) {
+                        if (var5.hasColl(var45, var51 + 1)) {
                             var22 = var45 >= 0 && var45 < var5.wid && var51 - 1 >= 0 && var51 - 1 < var5.hei && var5.collisions[var45 + (var51 - 1) * var5.wid] & 512 != 0;
                         } else {
                             var22 = true;
@@ -577,7 +577,7 @@ class PolloPower extends Entity {
             if (cx2 >= 0 && cx2 < var16.wid && cy2 >= 0 && cy2 < var16.hei) {
                 if (cx2 >= 0 && cx2 < var16.wid && cy2 >= 0 && cy2 < var16.hei) {
                     if (var16.collisions[cx2 + cy2 * var16.wid] & 8 != 0) {
-                        if (cx2 < 0 || cx2 >= var16.wid || cy2 + 1 < 0 || cy2 + 1 >= var16.hei || var16.collisions[cx2 + (cy2 + 1) * var16.wid] & 1 != 0) {
+                        if (var16.hasColl(cx2, cy2 + 1)) {
                             var25 = cx2 >= 0 && cx2 < var16.wid && cy2 - 1 >= 0 && cy2 - 1 < var16.hei && var16.collisions[cx2 + (cy2 - 1) * var16.wid] & 512 != 0;
                         } else {
                             var25 = true;
@@ -805,7 +805,7 @@ class PolloPower extends Entity {
             var var476: Int = this.cy + 1;
             if (cx4 >= 0 && cx4 < var471.wid && var476 >= 0 && var476 < var471.hei) {
                 if (var471.collisions[cx4 + var476 * var471.wid] & 8 != 0) {
-                    if (cx4 < 0 || cx4 >= var471.wid || var476 + 1 < 0 || var476 + 1 >= var471.hei || var471.collisions[cx4 + (var476 + 1) * var471.wid] & 1 != 0) {
+                    if (var471.hasColl(cx4, var476 + 1)) {
                         var530 = cx4 >= 0 && cx4 < var471.wid && var476 - 1 >= 0 && var476 - 1 < var471.hei && var471.collisions[cx4 + (var476 - 1) * var471.wid] & 512 != 0;
                     } else {
                         var530 = true;

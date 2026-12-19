@@ -693,7 +693,7 @@ class Stomper extends en.Mob {
                                     }
                                     if (var172 >= 0 && var172 < var228.wid && var178 >= 0 && var178 < var228.hei) {
                                         if (var228.collisions[var172 + var178 * var228.wid] & 8 != 0) {
-                                            if (var172 < 0 || var172 >= var228.wid || var178 + 1 < 0 || var178 + 1 >= var228.hei || var228.collisions[var172 + (var178 + 1) * var228.wid] & 1 != 0) {
+                                            if (var228.hasColl(var172, var178 + 1)) {
                                                 var48 = var172 >= 0 && var172 < var228.wid && var178 - 1 >= 0 && var178 - 1 < var228.hei && var228.collisions[var172 + (var178 - 1) * var228.wid] & 512 != 0;
                                             } else {
                                                 var48 = true;
@@ -719,7 +719,7 @@ class Stomper extends en.Mob {
                                 }
                                 if (var172 >= 0 && var172 < var228.wid && var178 >= 0 && var178 < var228.hei) {
                                     if (var228.collisions[var172 + var178 * var228.wid] & 8 != 0) {
-                                        if (var172 < 0 || var172 >= var228.wid || var178 + 1 < 0 || var178 + 1 >= var228.hei || var228.collisions[var172 + (var178 + 1) * var228.wid] & 1 != 0) {
+                                        if (var228.hasColl(var172, var178 + 1)) {
                                             var48 = var172 >= 0 && var172 < var228.wid && var178 - 1 >= 0 && var178 - 1 < var228.hei && var228.collisions[var172 + (var178 - 1) * var228.wid] & 512 != 0;
                                         } else {
                                             var48 = true;
@@ -776,7 +776,7 @@ class Stomper extends en.Mob {
                                         }
                                         if (var184 >= 0 && var184 < var25.wid && var190 >= 0 && var190 < var25.hei) {
                                             if (var25.collisions[var184 + var190 * var25.wid] & 8 != 0) {
-                                                if (var184 < 0 || var184 >= var25.wid || var190 + 1 < 0 || var190 + 1 >= var25.hei || var25.collisions[var184 + (var190 + 1) * var25.wid] & 1 != 0) {
+                                                if (var25.hasColl(var184, var190 + 1)) {
                                                     var54 = var184 >= 0 && var184 < var25.wid && var190 - 1 >= 0 && var190 - 1 < var25.hei && var25.collisions[var184 + (var190 - 1) * var25.wid] & 512 != 0;
                                                 } else {
                                                     var54 = true;
@@ -802,7 +802,7 @@ class Stomper extends en.Mob {
                                     }
                                     if (var184 >= 0 && var184 < var25.wid && var190 >= 0 && var190 < var25.hei) {
                                         if (var25.collisions[var184 + var190 * var25.wid] & 8 != 0) {
-                                            if (var184 < 0 || var184 >= var25.wid || var190 + 1 < 0 || var190 + 1 >= var25.hei || var25.collisions[var184 + (var190 + 1) * var25.wid] & 1 != 0) {
+                                            if (var25.hasColl(var184, var190 + 1)) {
                                                 var54 = var184 >= 0 && var184 < var25.wid && var190 - 1 >= 0 && var190 - 1 < var25.hei && var25.collisions[var184 + (var190 - 1) * var25.wid] & 512 != 0;
                                             } else {
                                                 var54 = true;
@@ -919,7 +919,7 @@ class Stomper extends en.Mob {
                                                     }
                                                     if (var59 >= 0 && var59 < var464.wid && var429 >= 0 && var429 < var464.hei) {
                                                         if (var464.collisions[var59 + var429 * var464.wid] & 8 != 0) {
-                                                            if (var59 < 0 || var59 >= var464.wid || var429 + 1 < 0 || var429 + 1 >= var464.hei || var464.collisions[var59 + (var429 + 1) * var464.wid] & 1 != 0) {
+                                                            if (var464.hasColl(var59, var429 + 1)) {
                                                                 var68 = var59 >= 0 && var59 < var464.wid && var429 - 1 >= 0 && var429 - 1 < var464.hei && var464.collisions[var59 + (var429 - 1) * var464.wid] & 512 != 0;
                                                             } else {
                                                                 var68 = true;
@@ -948,7 +948,7 @@ class Stomper extends en.Mob {
                                             }
                                             if (var59 >= 0 && var59 < var464.wid && var429 >= 0 && var429 < var464.hei) {
                                                 if (var464.collisions[var59 + var429 * var464.wid] & 8 != 0) {
-                                                    if (var59 < 0 || var59 >= var464.wid || var429 + 1 < 0 || var429 + 1 >= var464.hei || var464.collisions[var59 + (var429 + 1) * var464.wid] & 1 != 0) {
+                                                    if (var464.hasColl(var59, var429 + 1)) {
                                                         var68 = var59 >= 0 && var59 < var464.wid && var429 - 1 >= 0 && var429 - 1 < var464.hei && var464.collisions[var59 + (var429 - 1) * var464.wid] & 512 != 0;
                                                     } else {
                                                         var68 = true;
@@ -1034,7 +1034,7 @@ class Stomper extends en.Mob {
                                                     }
                                                     if (var545 >= 0 && var545 < var583.wid && var59 >= 0 && var59 < var583.hei) {
                                                         if (var583.collisions[var545 + var59 * var583.wid] & 8 != 0) {
-                                                            if (var545 < 0 || var545 >= var583.wid || var59 + 1 < 0 || var59 + 1 >= var583.hei || var583.collisions[var545 + (var59 + 1) * var583.wid] & 1 != 0) {
+                                                            if (var583.hasColl(var545, var59 + 1)) {
                                                                 var638 = var545 >= 0 && var545 < var583.wid && var59 - 1 >= 0 && var59 - 1 < var583.hei && var583.collisions[var545 + (var59 - 1) * var583.wid] & 512 != 0;
                                                             } else {
                                                                 var638 = true;
@@ -1063,7 +1063,7 @@ class Stomper extends en.Mob {
                                             }
                                             if (var545 >= 0 && var545 < var583.wid && var59 >= 0 && var59 < var583.hei) {
                                                 if (var583.collisions[var545 + var59 * var583.wid] & 8 != 0) {
-                                                    if (var545 < 0 || var545 >= var583.wid || var59 + 1 < 0 || var59 + 1 >= var583.hei || var583.collisions[var545 + (var59 + 1) * var583.wid] & 1 != 0) {
+                                                    if (var583.hasColl(var545, var59 + 1)) {
                                                         var638 = var545 >= 0 && var545 < var583.wid && var59 - 1 >= 0 && var59 - 1 < var583.hei && var583.collisions[var545 + (var59 - 1) * var583.wid] & 512 != 0;
                                                     } else {
                                                         var638 = true;

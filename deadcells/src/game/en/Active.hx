@@ -922,7 +922,7 @@ class Active extends Entity {
                                         }
                                         if (var208 >= 0 && var208 < var35.wid && var224 >= 0 && var224 < var35.hei) {
                                             if (var35.collisions[var208 + var224 * var35.wid] & 8 != 0) {
-                                                if (var208 < 0 || var208 >= var35.wid || var224 + 1 < 0 || var224 + 1 >= var35.hei || var35.collisions[var208 + (var224 + 1) * var35.wid] & 1 != 0) {
+                                                if (var35.hasColl(var208, var224 + 1)) {
                                                     var50 = var208 >= 0 && var208 < var35.wid && var224 - 1 >= 0 && var224 - 1 < var35.hei && var35.collisions[var208 + (var224 - 1) * var35.wid] & 512 != 0;
                                                 } else {
                                                     var50 = true;
@@ -951,7 +951,7 @@ class Active extends Entity {
                                 }
                                 if (var208 >= 0 && var208 < var35.wid && var224 >= 0 && var224 < var35.hei) {
                                     if (var35.collisions[var208 + var224 * var35.wid] & 8 != 0) {
-                                        if (var208 < 0 || var208 >= var35.wid || var224 + 1 < 0 || var224 + 1 >= var35.hei || var35.collisions[var208 + (var224 + 1) * var35.wid] & 1 != 0) {
+                                        if (var35.hasColl(var208, var224 + 1)) {
                                             var50 = var208 >= 0 && var208 < var35.wid && var224 - 1 >= 0 && var224 - 1 < var35.hei && var35.collisions[var208 + (var224 - 1) * var35.wid] & 512 != 0;
                                         } else {
                                             var50 = true;
@@ -1009,7 +1009,7 @@ class Active extends Entity {
                                             }
                                             if (var233 >= 0 && var233 < cdInst.wid && var246 >= 0 && var246 < cdInst.hei) {
                                                 if (cdInst.collisions[var233 + var246 * cdInst.wid] & 8 != 0) {
-                                                    if (var233 < 0 || var233 >= cdInst.wid || var246 + 1 < 0 || var246 + 1 >= cdInst.hei || cdInst.collisions[var233 + (var246 + 1) * cdInst.wid] & 1 != 0) {
+                                                    if (cdInst.hasColl(var233, var246 + 1)) {
                                                         var57 = var233 >= 0 && var233 < cdInst.wid && var246 - 1 >= 0 && var246 - 1 < cdInst.hei && cdInst.collisions[var233 + (var246 - 1) * cdInst.wid] & 512 != 0;
                                                     } else {
                                                         var57 = true;
@@ -1038,7 +1038,7 @@ class Active extends Entity {
                                     }
                                     if (var233 >= 0 && var233 < cdInst.wid && var246 >= 0 && var246 < cdInst.hei) {
                                         if (cdInst.collisions[var233 + var246 * cdInst.wid] & 8 != 0) {
-                                            if (var233 < 0 || var233 >= cdInst.wid || var246 + 1 < 0 || var246 + 1 >= cdInst.hei || cdInst.collisions[var233 + (var246 + 1) * cdInst.wid] & 1 != 0) {
+                                            if (cdInst.hasColl(var233, var246 + 1)) {
                                                 var57 = var233 >= 0 && var233 < cdInst.wid && var246 - 1 >= 0 && var246 - 1 < cdInst.hei && cdInst.collisions[var233 + (var246 - 1) * cdInst.wid] & 512 != 0;
                                             } else {
                                                 var57 = true;
@@ -1131,7 +1131,7 @@ class Active extends Entity {
                                                     }
                                                     if (var62 >= 0 && var62 < cy12.wid && var482 >= 0 && var482 < cy12.hei) {
                                                         if (cy12.collisions[var62 + var482 * cy12.wid] & 8 != 0) {
-                                                            if (var62 < 0 || var62 >= cy12.wid || var482 + 1 < 0 || var482 + 1 >= cy12.hei || cy12.collisions[var62 + (var482 + 1) * cy12.wid] & 1 != 0) {
+                                                            if (cy12.hasColl(var62, var482 + 1)) {
                                                                 hei6 = var62 >= 0 && var62 < cy12.wid && var482 - 1 >= 0 && var482 - 1 < cy12.hei && cy12.collisions[var62 + (var482 - 1) * cy12.wid] & 512 != 0;
                                                             } else {
                                                                 hei6 = true;
@@ -1160,7 +1160,7 @@ class Active extends Entity {
                                             }
                                             if (var62 >= 0 && var62 < cy12.wid && var482 >= 0 && var482 < cy12.hei) {
                                                 if (cy12.collisions[var62 + var482 * cy12.wid] & 8 != 0) {
-                                                    if (var62 < 0 || var62 >= cy12.wid || var482 + 1 < 0 || var482 + 1 >= cy12.hei || cy12.collisions[var62 + (var482 + 1) * cy12.wid] & 1 != 0) {
+                                                    if (cy12.hasColl(var62, var482 + 1)) {
                                                         hei6 = var62 >= 0 && var62 < cy12.wid && var482 - 1 >= 0 && var482 - 1 < cy12.hei && cy12.collisions[var62 + (var482 - 1) * cy12.wid] & 512 != 0;
                                                     } else {
                                                         hei6 = true;
@@ -1231,7 +1231,7 @@ class Active extends Entity {
                                                     }
                                                     if (var598 >= 0 && var598 < var636.wid && var62 >= 0 && var62 < var636.hei) {
                                                         if (var636.collisions[var598 + var62 * var636.wid] & 8 != 0) {
-                                                            if (var598 < 0 || var598 >= var636.wid || var62 + 1 < 0 || var62 + 1 >= var636.hei || var636.collisions[var598 + (var62 + 1) * var636.wid] & 1 != 0) {
+                                                            if (var636.hasColl(var598, var62 + 1)) {
                                                                 var691 = var598 >= 0 && var598 < var636.wid && var62 - 1 >= 0 && var62 - 1 < var636.hei && var636.collisions[var598 + (var62 - 1) * var636.wid] & 512 != 0;
                                                             } else {
                                                                 var691 = true;
@@ -1260,7 +1260,7 @@ class Active extends Entity {
                                             }
                                             if (var598 >= 0 && var598 < var636.wid && var62 >= 0 && var62 < var636.hei) {
                                                 if (var636.collisions[var598 + var62 * var636.wid] & 8 != 0) {
-                                                    if (var598 < 0 || var598 >= var636.wid || var62 + 1 < 0 || var62 + 1 >= var636.hei || var636.collisions[var598 + (var62 + 1) * var636.wid] & 1 != 0) {
+                                                    if (var636.hasColl(var598, var62 + 1)) {
                                                         var691 = var598 >= 0 && var598 < var636.wid && var62 - 1 >= 0 && var62 - 1 < var636.hei && var636.collisions[var598 + (var62 - 1) * var636.wid] & 512 != 0;
                                                     } else {
                                                         var691 = true;
@@ -1775,7 +1775,7 @@ class Active extends Entity {
                                                 var596 = var516 + var529 * var594;
                                                 var598 = var593[var596];
                                                 if (var598 & 8 != 0) {
-                                                    if (var516 < 0 || var516 >= var77.wid || var529 + 1 < 0 || var529 + 1 >= var77.hei || var77.collisions[var516 + (var529 + 1) * var77.wid] & 1 != 0) {
+                                                    if (var77.hasColl(var516, var529 + 1)) {
                                                         var88 = var516 >= 0 && var516 < var77.wid && var529 - 1 >= 0 && var529 - 1 < var77.hei && var77.collisions[var516 + (var529 - 1) * var77.wid] & 512 != 0;
                                                     } else {
                                                         var88 = true;
@@ -1808,7 +1808,7 @@ class Active extends Entity {
                                         var596 = var516 + var529 * var594;
                                         var598 = var593[var596];
                                         if (var598 & 8 != 0) {
-                                            if (var516 < 0 || var516 >= var77.wid || var529 + 1 < 0 || var529 + 1 >= var77.hei || var77.collisions[var516 + (var529 + 1) * var77.wid] & 1 != 0) {
+                                            if (var77.hasColl(var516, var529 + 1)) {
                                                 var88 = var516 >= 0 && var516 < var77.wid && var529 - 1 >= 0 && var529 - 1 < var77.hei && var77.collisions[var516 + (var529 - 1) * var77.wid] & 512 != 0;
                                             } else {
                                                 var88 = true;
@@ -1876,7 +1876,7 @@ class Active extends Entity {
                                                     var704 = var538 + var551 * var702;
                                                     var706 = var701[var704];
                                                     if (var706 & 8 != 0) {
-                                                        if (var538 < 0 || var538 >= var86.wid || var551 + 1 < 0 || var551 + 1 >= var86.hei || var86.collisions[var538 + (var551 + 1) * var86.wid] & 1 != 0) {
+                                                        if (var86.hasColl(var538, var551 + 1)) {
                                                             var92 = var538 >= 0 && var538 < var86.wid && var551 - 1 >= 0 && var551 - 1 < var86.hei && var86.collisions[var538 + (var551 - 1) * var86.wid] & 512 != 0;
                                                         } else {
                                                             var92 = true;
@@ -1909,7 +1909,7 @@ class Active extends Entity {
                                             var704 = var538 + var551 * var702;
                                             var706 = var701[var704];
                                             if (var706 & 8 != 0) {
-                                                if (var538 < 0 || var538 >= var86.wid || var551 + 1 < 0 || var551 + 1 >= var86.hei || var86.collisions[var538 + (var551 + 1) * var86.wid] & 1 != 0) {
+                                                if (var86.hasColl(var538, var551 + 1)) {
                                                     var92 = var538 >= 0 && var538 < var86.wid && var551 - 1 >= 0 && var551 - 1 < var86.hei && var86.collisions[var538 + (var551 - 1) * var86.wid] & 512 != 0;
                                                 } else {
                                                     var92 = true;
@@ -2029,7 +2029,7 @@ class Active extends Entity {
                                                             var835 = var97 + var791 * var833;
                                                             var837 = var832[var835];
                                                             if (var837 & 8 != 0) {
-                                                                if (var97 < 0 || var97 >= var826.wid || var791 + 1 < 0 || var791 + 1 >= var826.hei || var826.collisions[var97 + (var791 + 1) * var826.wid] & 1 != 0) {
+                                                                if (var826.hasColl(var97, var791 + 1)) {
                                                                     var106 = var97 >= 0 && var97 < var826.wid && var791 - 1 >= 0 && var791 - 1 < var826.hei && var826.collisions[var97 + (var791 - 1) * var826.wid] & 512 != 0;
                                                                 } else {
                                                                     var106 = true;
@@ -2062,7 +2062,7 @@ class Active extends Entity {
                                                     var835 = var97 + var791 * var833;
                                                     var837 = var832[var835];
                                                     if (var837 & 8 != 0) {
-                                                        if (var97 < 0 || var97 >= var826.wid || var791 + 1 < 0 || var791 + 1 >= var826.hei || var826.collisions[var97 + (var791 + 1) * var826.wid] & 1 != 0) {
+                                                        if (var826.hasColl(var97, var791 + 1)) {
                                                             var106 = var97 >= 0 && var97 < var826.wid && var791 - 1 >= 0 && var791 - 1 < var826.hei && var826.collisions[var97 + (var791 - 1) * var826.wid] & 512 != 0;
                                                         } else {
                                                             var106 = true;
@@ -2148,7 +2148,7 @@ class Active extends Entity {
                                                             var954 = var907 + var97 * var952;
                                                             var956 = var951[var954];
                                                             if (var956 & 8 != 0) {
-                                                                if (var907 < 0 || var907 >= var945.wid || var97 + 1 < 0 || var97 + 1 >= var945.hei || var945.collisions[var907 + (var97 + 1) * var945.wid] & 1 != 0) {
+                                                                if (var945.hasColl(var907, var97 + 1)) {
                                                                     var1000 = var907 >= 0 && var907 < var945.wid && var97 - 1 >= 0 && var97 - 1 < var945.hei && var945.collisions[var907 + (var97 - 1) * var945.wid] & 512 != 0;
                                                                 } else {
                                                                     var1000 = true;
@@ -2181,7 +2181,7 @@ class Active extends Entity {
                                                     var954 = var907 + var97 * var952;
                                                     var956 = var951[var954];
                                                     if (var956 & 8 != 0) {
-                                                        if (var907 < 0 || var907 >= var945.wid || var97 + 1 < 0 || var97 + 1 >= var945.hei || var945.collisions[var907 + (var97 + 1) * var945.wid] & 1 != 0) {
+                                                        if (var945.hasColl(var907, var97 + 1)) {
                                                             var1000 = var907 >= 0 && var907 < var945.wid && var97 - 1 >= 0 && var97 - 1 < var945.hei && var945.collisions[var907 + (var97 - 1) * var945.wid] & 512 != 0;
                                                         } else {
                                                             var1000 = true;

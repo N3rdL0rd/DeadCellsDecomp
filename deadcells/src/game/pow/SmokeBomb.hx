@@ -1038,7 +1038,7 @@ class SmokeBomb extends Power {
                                                 var981 = var902 + var915 * var979;
                                                 var983 = var978[var981];
                                                 if (var983 & 8 != 0) {
-                                                    if (var902 < 0 || var902 >= var68.wid || var915 + 1 < 0 || var915 + 1 >= var68.hei || var68.collisions[var902 + (var915 + 1) * var68.wid] & 1 != 0) {
+                                                    if (var68.hasColl(var902, var915 + 1)) {
                                                         var81 = var902 >= 0 && var902 < var68.wid && var915 - 1 >= 0 && var915 - 1 < var68.hei && var68.collisions[var902 + (var915 - 1) * var68.wid] & 512 != 0;
                                                     } else {
                                                         var81 = true;
@@ -1071,7 +1071,7 @@ class SmokeBomb extends Power {
                                         var981 = var902 + var915 * var979;
                                         var983 = var978[var981];
                                         if (var983 & 8 != 0) {
-                                            if (var902 < 0 || var902 >= var68.wid || var915 + 1 < 0 || var915 + 1 >= var68.hei || var68.collisions[var902 + (var915 + 1) * var68.wid] & 1 != 0) {
+                                            if (var68.hasColl(var902, var915 + 1)) {
                                                 var81 = var902 >= 0 && var902 < var68.wid && var915 - 1 >= 0 && var915 - 1 < var68.hei && var68.collisions[var902 + (var915 - 1) * var68.wid] & 512 != 0;
                                             } else {
                                                 var81 = true;
@@ -1141,7 +1141,7 @@ class SmokeBomb extends Power {
                                                     var1089 = var924 + var937 * var1087;
                                                     var1091 = var1086[var1089];
                                                     if (var1091 & 8 != 0) {
-                                                        if (var924 < 0 || var924 >= var79.wid || var937 + 1 < 0 || var937 + 1 >= var79.hei || var79.collisions[var924 + (var937 + 1) * var79.wid] & 1 != 0) {
+                                                        if (var79.hasColl(var924, var937 + 1)) {
                                                             var85 = var924 >= 0 && var924 < var79.wid && var937 - 1 >= 0 && var937 - 1 < var79.hei && var79.collisions[var924 + (var937 - 1) * var79.wid] & 512 != 0;
                                                         } else {
                                                             var85 = true;
@@ -1174,7 +1174,7 @@ class SmokeBomb extends Power {
                                             var1089 = var924 + var937 * var1087;
                                             var1091 = var1086[var1089];
                                             if (var1091 & 8 != 0) {
-                                                if (var924 < 0 || var924 >= var79.wid || var937 + 1 < 0 || var937 + 1 >= var79.hei || var79.collisions[var924 + (var937 + 1) * var79.wid] & 1 != 0) {
+                                                if (var79.hasColl(var924, var937 + 1)) {
                                                     var85 = var924 >= 0 && var924 < var79.wid && var937 - 1 >= 0 && var937 - 1 < var79.hei && var79.collisions[var924 + (var937 - 1) * var79.wid] & 512 != 0;
                                                 } else {
                                                     var85 = true;
@@ -1293,7 +1293,7 @@ class SmokeBomb extends Power {
                                                             var1220 = var90 + var1176 * var1218;
                                                             var1222 = var1217[var1220];
                                                             if (var1222 & 8 != 0) {
-                                                                if (var90 < 0 || var90 >= var1211.wid || var1176 + 1 < 0 || var1176 + 1 >= var1211.hei || var1211.collisions[var90 + (var1176 + 1) * var1211.wid] & 1 != 0) {
+                                                                if (var1211.hasColl(var90, var1176 + 1)) {
                                                                     var99 = var90 >= 0 && var90 < var1211.wid && var1176 - 1 >= 0 && var1176 - 1 < var1211.hei && var1211.collisions[var90 + (var1176 - 1) * var1211.wid] & 512 != 0;
                                                                 } else {
                                                                     var99 = true;
@@ -1326,7 +1326,7 @@ class SmokeBomb extends Power {
                                                     var1220 = var90 + var1176 * var1218;
                                                     var1222 = var1217[var1220];
                                                     if (var1222 & 8 != 0) {
-                                                        if (var90 < 0 || var90 >= var1211.wid || var1176 + 1 < 0 || var1176 + 1 >= var1211.hei || var1211.collisions[var90 + (var1176 + 1) * var1211.wid] & 1 != 0) {
+                                                        if (var1211.hasColl(var90, var1176 + 1)) {
                                                             var99 = var90 >= 0 && var90 < var1211.wid && var1176 - 1 >= 0 && var1176 - 1 < var1211.hei && var1211.collisions[var90 + (var1176 - 1) * var1211.wid] & 512 != 0;
                                                         } else {
                                                             var99 = true;
@@ -1410,7 +1410,7 @@ class SmokeBomb extends Power {
                                                             var1339 = var1292 + var90 * var1337;
                                                             var1341 = var1336[var1339];
                                                             if (var1341 & 8 != 0) {
-                                                                if (var1292 < 0 || var1292 >= var1330.wid || var90 + 1 < 0 || var90 + 1 >= var1330.hei || var1330.collisions[var1292 + (var90 + 1) * var1330.wid] & 1 != 0) {
+                                                                if (var1330.hasColl(var1292, var90 + 1)) {
                                                                     var1385 = var1292 >= 0 && var1292 < var1330.wid && var90 - 1 >= 0 && var90 - 1 < var1330.hei && var1330.collisions[var1292 + (var90 - 1) * var1330.wid] & 512 != 0;
                                                                 } else {
                                                                     var1385 = true;
@@ -1443,7 +1443,7 @@ class SmokeBomb extends Power {
                                                     var1339 = var1292 + var90 * var1337;
                                                     var1341 = var1336[var1339];
                                                     if (var1341 & 8 != 0) {
-                                                        if (var1292 < 0 || var1292 >= var1330.wid || var90 + 1 < 0 || var90 + 1 >= var1330.hei || var1330.collisions[var1292 + (var90 + 1) * var1330.wid] & 1 != 0) {
+                                                        if (var1330.hasColl(var1292, var90 + 1)) {
                                                             var1385 = var1292 >= 0 && var1292 < var1330.wid && var90 - 1 >= 0 && var90 - 1 < var1330.hei && var1330.collisions[var1292 + (var90 - 1) * var1330.wid] & 512 != 0;
                                                         } else {
                                                             var1385 = true;

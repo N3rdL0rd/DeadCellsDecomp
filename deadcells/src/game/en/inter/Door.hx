@@ -1449,7 +1449,7 @@ class Door extends en.Interactive {
                                         }
                                         if (var189 >= 0 && var189 < var36.wid && var205 >= 0 && var205 < var36.hei) {
                                             if (var36.collisions[var189 + var205 * var36.wid] & 8 != 0) {
-                                                if (var189 < 0 || var189 >= var36.wid || var205 + 1 < 0 || var205 + 1 >= var36.hei || var36.collisions[var189 + (var205 + 1) * var36.wid] & 1 != 0) {
+                                                if (var36.hasColl(var189, var205 + 1)) {
                                                     cdInst = var189 >= 0 && var189 < var36.wid && var205 - 1 >= 0 && var205 - 1 < var36.hei && var36.collisions[var189 + (var205 - 1) * var36.wid] & 512 != 0;
                                                 } else {
                                                     cdInst = true;
@@ -1478,7 +1478,7 @@ class Door extends en.Interactive {
                                 }
                                 if (var189 >= 0 && var189 < var36.wid && var205 >= 0 && var205 < var36.hei) {
                                     if (var36.collisions[var189 + var205 * var36.wid] & 8 != 0) {
-                                        if (var189 < 0 || var189 >= var36.wid || var205 + 1 < 0 || var205 + 1 >= var36.hei || var36.collisions[var189 + (var205 + 1) * var36.wid] & 1 != 0) {
+                                        if (var36.hasColl(var189, var205 + 1)) {
                                             cdInst = var189 >= 0 && var189 < var36.wid && var205 - 1 >= 0 && var205 - 1 < var36.hei && var36.collisions[var189 + (var205 - 1) * var36.wid] & 512 != 0;
                                         } else {
                                             cdInst = true;
@@ -1536,7 +1536,7 @@ class Door extends en.Interactive {
                                             }
                                             if (cdInst2 >= 0 && cdInst2 < var48.wid && var227 >= 0 && var227 < var48.hei) {
                                                 if (var48.collisions[cdInst2 + var227 * var48.wid] & 8 != 0) {
-                                                    if (cdInst2 < 0 || cdInst2 >= var48.wid || var227 + 1 < 0 || var227 + 1 >= var48.hei || var48.collisions[cdInst2 + (var227 + 1) * var48.wid] & 1 != 0) {
+                                                    if (var48.hasColl(cdInst2, var227 + 1)) {
                                                         var54 = cdInst2 >= 0 && cdInst2 < var48.wid && var227 - 1 >= 0 && var227 - 1 < var48.hei && var48.collisions[cdInst2 + (var227 - 1) * var48.wid] & 512 != 0;
                                                     } else {
                                                         var54 = true;
@@ -1565,7 +1565,7 @@ class Door extends en.Interactive {
                                     }
                                     if (cdInst2 >= 0 && cdInst2 < var48.wid && var227 >= 0 && var227 < var48.hei) {
                                         if (var48.collisions[cdInst2 + var227 * var48.wid] & 8 != 0) {
-                                            if (cdInst2 < 0 || cdInst2 >= var48.wid || var227 + 1 < 0 || var227 + 1 >= var48.hei || var48.collisions[cdInst2 + (var227 + 1) * var48.wid] & 1 != 0) {
+                                            if (var48.hasColl(cdInst2, var227 + 1)) {
                                                 var54 = cdInst2 >= 0 && cdInst2 < var48.wid && var227 - 1 >= 0 && var227 - 1 < var48.hei && var48.collisions[cdInst2 + (var227 - 1) * var48.wid] & 512 != 0;
                                             } else {
                                                 var54 = true;
@@ -1658,7 +1658,7 @@ class Door extends en.Interactive {
                                                     }
                                                     if (var59 >= 0 && var59 < var501.wid && var466 >= 0 && var466 < var501.hei) {
                                                         if (var501.collisions[var59 + var466 * var501.wid] & 8 != 0) {
-                                                            if (var59 < 0 || var59 >= var501.wid || var466 + 1 < 0 || var466 + 1 >= var501.hei || var501.collisions[var59 + (var466 + 1) * var501.wid] & 1 != 0) {
+                                                            if (var501.hasColl(var59, var466 + 1)) {
                                                                 var68 = var59 >= 0 && var59 < var501.wid && var466 - 1 >= 0 && var466 - 1 < var501.hei && var501.collisions[var59 + (var466 - 1) * var501.wid] & 512 != 0;
                                                             } else {
                                                                 var68 = true;
@@ -1687,7 +1687,7 @@ class Door extends en.Interactive {
                                             }
                                             if (var59 >= 0 && var59 < var501.wid && var466 >= 0 && var466 < var501.hei) {
                                                 if (var501.collisions[var59 + var466 * var501.wid] & 8 != 0) {
-                                                    if (var59 < 0 || var59 >= var501.wid || var466 + 1 < 0 || var466 + 1 >= var501.hei || var501.collisions[var59 + (var466 + 1) * var501.wid] & 1 != 0) {
+                                                    if (var501.hasColl(var59, var466 + 1)) {
                                                         var68 = var59 >= 0 && var59 < var501.wid && var466 - 1 >= 0 && var466 - 1 < var501.hei && var501.collisions[var59 + (var466 - 1) * var501.wid] & 512 != 0;
                                                     } else {
                                                         var68 = true;
@@ -1758,7 +1758,7 @@ class Door extends en.Interactive {
                                                     }
                                                     if (var582 >= 0 && var582 < var620.wid && var59 >= 0 && var59 < var620.hei) {
                                                         if (var620.collisions[var582 + var59 * var620.wid] & 8 != 0) {
-                                                            if (var582 < 0 || var582 >= var620.wid || var59 + 1 < 0 || var59 + 1 >= var620.hei || var620.collisions[var582 + (var59 + 1) * var620.wid] & 1 != 0) {
+                                                            if (var620.hasColl(var582, var59 + 1)) {
                                                                 var675 = var582 >= 0 && var582 < var620.wid && var59 - 1 >= 0 && var59 - 1 < var620.hei && var620.collisions[var582 + (var59 - 1) * var620.wid] & 512 != 0;
                                                             } else {
                                                                 var675 = true;
@@ -1787,7 +1787,7 @@ class Door extends en.Interactive {
                                             }
                                             if (var582 >= 0 && var582 < var620.wid && var59 >= 0 && var59 < var620.hei) {
                                                 if (var620.collisions[var582 + var59 * var620.wid] & 8 != 0) {
-                                                    if (var582 < 0 || var582 >= var620.wid || var59 + 1 < 0 || var59 + 1 >= var620.hei || var620.collisions[var582 + (var59 + 1) * var620.wid] & 1 != 0) {
+                                                    if (var620.hasColl(var582, var59 + 1)) {
                                                         var675 = var582 >= 0 && var582 < var620.wid && var59 - 1 >= 0 && var59 - 1 < var620.hei && var620.collisions[var582 + (var59 - 1) * var620.wid] & 512 != 0;
                                                     } else {
                                                         var675 = true;

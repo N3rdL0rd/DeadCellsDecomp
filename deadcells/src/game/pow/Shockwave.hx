@@ -345,7 +345,7 @@ class Shockwave extends Power {
         Bresenham.iterateDisc(ownerCx, ownerCy, Std.int(cast(var38.props.distance, Float)), function(x: Int, y: Int) {
         var var49: Bool;
         var map2: LevelMap = this.owner._level.map;
-        if (x < 0 || x >= map2.wid || y + 1 < 0 || y + 1 >= map2.hei || map2.collisions[x + (y + 1) * map2.wid] & 1 != 0) {
+        if (map2.hasColl(x, y + 1)) {
             var map3: LevelMap = this.owner._level.map;
             var49 = !(map3.hasColl(x, y));
         } else {
@@ -601,7 +601,7 @@ class Shockwave extends Power {
                                                 var440 = var370 + var378 * var438;
                                                 var442 = var437[var440];
                                                 if (var442 & 8 != 0) {
-                                                    if (var370 < 0 || var370 >= var69.wid || var378 + 1 < 0 || var378 + 1 >= var69.hei || var69.collisions[var370 + (var378 + 1) * var69.wid] & 1 != 0) {
+                                                    if (var69.hasColl(var370, var378 + 1)) {
                                                         var82 = var370 >= 0 && var370 < var69.wid && var378 - 1 >= 0 && var378 - 1 < var69.hei && var69.collisions[var370 + (var378 - 1) * var69.wid] & 512 != 0;
                                                     } else {
                                                         var82 = true;
@@ -634,7 +634,7 @@ class Shockwave extends Power {
                                         var440 = var370 + var378 * var438;
                                         var442 = var437[var440];
                                         if (var442 & 8 != 0) {
-                                            if (var370 < 0 || var370 >= var69.wid || var378 + 1 < 0 || var378 + 1 >= var69.hei || var69.collisions[var370 + (var378 + 1) * var69.wid] & 1 != 0) {
+                                            if (var69.hasColl(var370, var378 + 1)) {
                                                 var82 = var370 >= 0 && var370 < var69.wid && var378 - 1 >= 0 && var378 - 1 < var69.hei && var69.collisions[var370 + (var378 - 1) * var69.wid] & 512 != 0;
                                             } else {
                                                 var82 = true;
@@ -704,7 +704,7 @@ class Shockwave extends Power {
                                                     var546 = var383 + var396 * var544;
                                                     var548 = var543[var546];
                                                     if (var548 & 8 != 0) {
-                                                        if (var383 < 0 || var383 >= var80.wid || var396 + 1 < 0 || var396 + 1 >= var80.hei || var80.collisions[var383 + (var396 + 1) * var80.wid] & 1 != 0) {
+                                                        if (var80.hasColl(var383, var396 + 1)) {
                                                             var88 = var383 >= 0 && var383 < var80.wid && var396 - 1 >= 0 && var396 - 1 < var80.hei && var80.collisions[var383 + (var396 - 1) * var80.wid] & 512 != 0;
                                                         } else {
                                                             var88 = true;
@@ -737,7 +737,7 @@ class Shockwave extends Power {
                                             var546 = var383 + var396 * var544;
                                             var548 = var543[var546];
                                             if (var548 & 8 != 0) {
-                                                if (var383 < 0 || var383 >= var80.wid || var396 + 1 < 0 || var396 + 1 >= var80.hei || var80.collisions[var383 + (var396 + 1) * var80.wid] & 1 != 0) {
+                                                if (var80.hasColl(var383, var396 + 1)) {
                                                     var88 = var383 >= 0 && var383 < var80.wid && var396 - 1 >= 0 && var396 - 1 < var80.hei && var80.collisions[var383 + (var396 - 1) * var80.wid] & 512 != 0;
                                                 } else {
                                                     var88 = true;
@@ -856,7 +856,7 @@ class Shockwave extends Power {
                                                             var677 = var93 + var633 * var675;
                                                             var679 = var674[var677];
                                                             if (var679 & 8 != 0) {
-                                                                if (var93 < 0 || var93 >= var668.wid || var633 + 1 < 0 || var633 + 1 >= var668.hei || var668.collisions[var93 + (var633 + 1) * var668.wid] & 1 != 0) {
+                                                                if (var668.hasColl(var93, var633 + 1)) {
                                                                     var102 = var93 >= 0 && var93 < var668.wid && var633 - 1 >= 0 && var633 - 1 < var668.hei && var668.collisions[var93 + (var633 - 1) * var668.wid] & 512 != 0;
                                                                 } else {
                                                                     var102 = true;
@@ -889,7 +889,7 @@ class Shockwave extends Power {
                                                     var677 = var93 + var633 * var675;
                                                     var679 = var674[var677];
                                                     if (var679 & 8 != 0) {
-                                                        if (var93 < 0 || var93 >= var668.wid || var633 + 1 < 0 || var633 + 1 >= var668.hei || var668.collisions[var93 + (var633 + 1) * var668.wid] & 1 != 0) {
+                                                        if (var668.hasColl(var93, var633 + 1)) {
                                                             var102 = var93 >= 0 && var93 < var668.wid && var633 - 1 >= 0 && var633 - 1 < var668.hei && var668.collisions[var93 + (var633 - 1) * var668.wid] & 512 != 0;
                                                         } else {
                                                             var102 = true;
@@ -973,7 +973,7 @@ class Shockwave extends Power {
                                                             var796 = var749 + var93 * var794;
                                                             var798 = var793[var796];
                                                             if (var798 & 8 != 0) {
-                                                                if (var749 < 0 || var749 >= var787.wid || var93 + 1 < 0 || var93 + 1 >= var787.hei || var787.collisions[var749 + (var93 + 1) * var787.wid] & 1 != 0) {
+                                                                if (var787.hasColl(var749, var93 + 1)) {
                                                                     var842 = var749 >= 0 && var749 < var787.wid && var93 - 1 >= 0 && var93 - 1 < var787.hei && var787.collisions[var749 + (var93 - 1) * var787.wid] & 512 != 0;
                                                                 } else {
                                                                     var842 = true;
@@ -1006,7 +1006,7 @@ class Shockwave extends Power {
                                                     var796 = var749 + var93 * var794;
                                                     var798 = var793[var796];
                                                     if (var798 & 8 != 0) {
-                                                        if (var749 < 0 || var749 >= var787.wid || var93 + 1 < 0 || var93 + 1 >= var787.hei || var787.collisions[var749 + (var93 + 1) * var787.wid] & 1 != 0) {
+                                                        if (var787.hasColl(var749, var93 + 1)) {
                                                             var842 = var749 >= 0 && var749 < var787.wid && var93 - 1 >= 0 && var93 - 1 < var787.hei && var787.collisions[var749 + (var93 - 1) * var787.wid] & 512 != 0;
                                                         } else {
                                                             var842 = true;

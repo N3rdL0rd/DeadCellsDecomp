@@ -997,7 +997,7 @@ class FlameThrower extends tool.Cooldown.Weapon {
                                                 var963 = var882 + var895 * var961;
                                                 var965 = var960[var963];
                                                 if (var965 & 8 != 0) {
-                                                    if (var882 < 0 || var882 >= var63.wid || var895 + 1 < 0 || var895 + 1 >= var63.hei || var63.collisions[var882 + (var895 + 1) * var63.wid] & 1 != 0) {
+                                                    if (var63.hasColl(var882, var895 + 1)) {
                                                         var74 = var882 >= 0 && var882 < var63.wid && var895 - 1 >= 0 && var895 - 1 < var63.hei && var63.collisions[var882 + (var895 - 1) * var63.wid] & 512 != 0;
                                                     } else {
                                                         var74 = true;
@@ -1030,7 +1030,7 @@ class FlameThrower extends tool.Cooldown.Weapon {
                                         var963 = var882 + var895 * var961;
                                         var965 = var960[var963];
                                         if (var965 & 8 != 0) {
-                                            if (var882 < 0 || var882 >= var63.wid || var895 + 1 < 0 || var895 + 1 >= var63.hei || var63.collisions[var882 + (var895 + 1) * var63.wid] & 1 != 0) {
+                                            if (var63.hasColl(var882, var895 + 1)) {
                                                 var74 = var882 >= 0 && var882 < var63.wid && var895 - 1 >= 0 && var895 - 1 < var63.hei && var63.collisions[var882 + (var895 - 1) * var63.wid] & 512 != 0;
                                             } else {
                                                 var74 = true;
@@ -1100,7 +1100,7 @@ class FlameThrower extends tool.Cooldown.Weapon {
                                                     var1071 = var904 + var917 * var1069;
                                                     var1073 = var1068[var1071];
                                                     if (var1073 & 8 != 0) {
-                                                        if (var904 < 0 || var904 >= var72.wid || var917 + 1 < 0 || var917 + 1 >= var72.hei || var72.collisions[var904 + (var917 + 1) * var72.wid] & 1 != 0) {
+                                                        if (var72.hasColl(var904, var917 + 1)) {
                                                             var78 = var904 >= 0 && var904 < var72.wid && var917 - 1 >= 0 && var917 - 1 < var72.hei && var72.collisions[var904 + (var917 - 1) * var72.wid] & 512 != 0;
                                                         } else {
                                                             var78 = true;
@@ -1133,7 +1133,7 @@ class FlameThrower extends tool.Cooldown.Weapon {
                                             var1071 = var904 + var917 * var1069;
                                             var1073 = var1068[var1071];
                                             if (var1073 & 8 != 0) {
-                                                if (var904 < 0 || var904 >= var72.wid || var917 + 1 < 0 || var917 + 1 >= var72.hei || var72.collisions[var904 + (var917 + 1) * var72.wid] & 1 != 0) {
+                                                if (var72.hasColl(var904, var917 + 1)) {
                                                     var78 = var904 >= 0 && var904 < var72.wid && var917 - 1 >= 0 && var917 - 1 < var72.hei && var72.collisions[var904 + (var917 - 1) * var72.wid] & 512 != 0;
                                                 } else {
                                                     var78 = true;
@@ -1252,7 +1252,7 @@ class FlameThrower extends tool.Cooldown.Weapon {
                                                             var1202 = var83 + var1158 * var1200;
                                                             var1204 = var1199[var1202];
                                                             if (var1204 & 8 != 0) {
-                                                                if (var83 < 0 || var83 >= var1193.wid || var1158 + 1 < 0 || var1158 + 1 >= var1193.hei || var1193.collisions[var83 + (var1158 + 1) * var1193.wid] & 1 != 0) {
+                                                                if (var1193.hasColl(var83, var1158 + 1)) {
                                                                     var92 = var83 >= 0 && var83 < var1193.wid && var1158 - 1 >= 0 && var1158 - 1 < var1193.hei && var1193.collisions[var83 + (var1158 - 1) * var1193.wid] & 512 != 0;
                                                                 } else {
                                                                     var92 = true;
@@ -1285,7 +1285,7 @@ class FlameThrower extends tool.Cooldown.Weapon {
                                                     var1202 = var83 + var1158 * var1200;
                                                     var1204 = var1199[var1202];
                                                     if (var1204 & 8 != 0) {
-                                                        if (var83 < 0 || var83 >= var1193.wid || var1158 + 1 < 0 || var1158 + 1 >= var1193.hei || var1193.collisions[var83 + (var1158 + 1) * var1193.wid] & 1 != 0) {
+                                                        if (var1193.hasColl(var83, var1158 + 1)) {
                                                             var92 = var83 >= 0 && var83 < var1193.wid && var1158 - 1 >= 0 && var1158 - 1 < var1193.hei && var1193.collisions[var83 + (var1158 - 1) * var1193.wid] & 512 != 0;
                                                         } else {
                                                             var92 = true;
@@ -1369,7 +1369,7 @@ class FlameThrower extends tool.Cooldown.Weapon {
                                                             var1321 = var1274 + var83 * var1319;
                                                             var1323 = var1318[var1321];
                                                             if (var1323 & 8 != 0) {
-                                                                if (var1274 < 0 || var1274 >= var1312.wid || var83 + 1 < 0 || var83 + 1 >= var1312.hei || var1312.collisions[var1274 + (var83 + 1) * var1312.wid] & 1 != 0) {
+                                                                if (var1312.hasColl(var1274, var83 + 1)) {
                                                                     var1367 = var1274 >= 0 && var1274 < var1312.wid && var83 - 1 >= 0 && var83 - 1 < var1312.hei && var1312.collisions[var1274 + (var83 - 1) * var1312.wid] & 512 != 0;
                                                                 } else {
                                                                     var1367 = true;
@@ -1402,7 +1402,7 @@ class FlameThrower extends tool.Cooldown.Weapon {
                                                     var1321 = var1274 + var83 * var1319;
                                                     var1323 = var1318[var1321];
                                                     if (var1323 & 8 != 0) {
-                                                        if (var1274 < 0 || var1274 >= var1312.wid || var83 + 1 < 0 || var83 + 1 >= var1312.hei || var1312.collisions[var1274 + (var83 + 1) * var1312.wid] & 1 != 0) {
+                                                        if (var1312.hasColl(var1274, var83 + 1)) {
                                                             var1367 = var1274 >= 0 && var1274 < var1312.wid && var83 - 1 >= 0 && var83 - 1 < var1312.hei && var1312.collisions[var1274 + (var83 - 1) * var1312.wid] & 512 != 0;
                                                         } else {
                                                             var1367 = true;

@@ -928,7 +928,7 @@ class Taunt extends Power {
                                         }
                                         if (var238 >= 0 && var238 < var49.wid && var251 >= 0 && var251 < var49.hei) {
                                             if (var49.collisions[var238 + var251 * var49.wid] & 8 != 0) {
-                                                if (var238 < 0 || var238 >= var49.wid || var251 + 1 < 0 || var251 + 1 >= var49.hei || var49.collisions[var238 + (var251 + 1) * var49.wid] & 1 != 0) {
+                                                if (var49.hasColl(var238, var251 + 1)) {
                                                     var64 = var238 >= 0 && var238 < var49.wid && var251 - 1 >= 0 && var251 - 1 < var49.hei && var49.collisions[var238 + (var251 - 1) * var49.wid] & 512 != 0;
                                                 } else {
                                                     var64 = true;
@@ -957,7 +957,7 @@ class Taunt extends Power {
                                 }
                                 if (var238 >= 0 && var238 < var49.wid && var251 >= 0 && var251 < var49.hei) {
                                     if (var49.collisions[var238 + var251 * var49.wid] & 8 != 0) {
-                                        if (var238 < 0 || var238 >= var49.wid || var251 + 1 < 0 || var251 + 1 >= var49.hei || var49.collisions[var238 + (var251 + 1) * var49.wid] & 1 != 0) {
+                                        if (var49.hasColl(var238, var251 + 1)) {
                                             var64 = var238 >= 0 && var238 < var49.wid && var251 - 1 >= 0 && var251 - 1 < var49.hei && var49.collisions[var238 + (var251 - 1) * var49.wid] & 512 != 0;
                                         } else {
                                             var64 = true;
@@ -1019,7 +1019,7 @@ class Taunt extends Power {
                                             }
                                             if (var260 >= 0 && var260 < var62.wid && var273 >= 0 && var273 < var62.hei) {
                                                 if (var62.collisions[var260 + var273 * var62.wid] & 8 != 0) {
-                                                    if (var260 < 0 || var260 >= var62.wid || var273 + 1 < 0 || var273 + 1 >= var62.hei || var62.collisions[var260 + (var273 + 1) * var62.wid] & 1 != 0) {
+                                                    if (var62.hasColl(var260, var273 + 1)) {
                                                         var68 = var260 >= 0 && var260 < var62.wid && var273 - 1 >= 0 && var273 - 1 < var62.hei && var62.collisions[var260 + (var273 - 1) * var62.wid] & 512 != 0;
                                                     } else {
                                                         var68 = true;
@@ -1048,7 +1048,7 @@ class Taunt extends Power {
                                     }
                                     if (var260 >= 0 && var260 < var62.wid && var273 >= 0 && var273 < var62.hei) {
                                         if (var62.collisions[var260 + var273 * var62.wid] & 8 != 0) {
-                                            if (var260 < 0 || var260 >= var62.wid || var273 + 1 < 0 || var273 + 1 >= var62.hei || var62.collisions[var260 + (var273 + 1) * var62.wid] & 1 != 0) {
+                                            if (var62.hasColl(var260, var273 + 1)) {
                                                 var68 = var260 >= 0 && var260 < var62.wid && var273 - 1 >= 0 && var273 - 1 < var62.hei && var62.collisions[var260 + (var273 - 1) * var62.wid] & 512 != 0;
                                             } else {
                                                 var68 = true;
@@ -1159,7 +1159,7 @@ class Taunt extends Power {
                                                     }
                                                     if (var73 >= 0 && var73 < var546.wid && var511 >= 0 && var511 < var546.hei) {
                                                         if (var546.collisions[var73 + var511 * var546.wid] & 8 != 0) {
-                                                            if (var73 < 0 || var73 >= var546.wid || var511 + 1 < 0 || var511 + 1 >= var546.hei || var546.collisions[var73 + (var511 + 1) * var546.wid] & 1 != 0) {
+                                                            if (var546.hasColl(var73, var511 + 1)) {
                                                                 var82 = var73 >= 0 && var73 < var546.wid && var511 - 1 >= 0 && var511 - 1 < var546.hei && var546.collisions[var73 + (var511 - 1) * var546.wid] & 512 != 0;
                                                             } else {
                                                                 var82 = true;
@@ -1188,7 +1188,7 @@ class Taunt extends Power {
                                             }
                                             if (var73 >= 0 && var73 < var546.wid && var511 >= 0 && var511 < var546.hei) {
                                                 if (var546.collisions[var73 + var511 * var546.wid] & 8 != 0) {
-                                                    if (var73 < 0 || var73 >= var546.wid || var511 + 1 < 0 || var511 + 1 >= var546.hei || var546.collisions[var73 + (var511 + 1) * var546.wid] & 1 != 0) {
+                                                    if (var546.hasColl(var73, var511 + 1)) {
                                                         var82 = var73 >= 0 && var73 < var546.wid && var511 - 1 >= 0 && var511 - 1 < var546.hei && var546.collisions[var73 + (var511 - 1) * var546.wid] & 512 != 0;
                                                     } else {
                                                         var82 = true;
@@ -1264,7 +1264,7 @@ class Taunt extends Power {
                                                     }
                                                     if (var627 >= 0 && var627 < var665.wid && var73 >= 0 && var73 < var665.hei) {
                                                         if (var665.collisions[var627 + var73 * var665.wid] & 8 != 0) {
-                                                            if (var627 < 0 || var627 >= var665.wid || var73 + 1 < 0 || var73 + 1 >= var665.hei || var665.collisions[var627 + (var73 + 1) * var665.wid] & 1 != 0) {
+                                                            if (var665.hasColl(var627, var73 + 1)) {
                                                                 var720 = var627 >= 0 && var627 < var665.wid && var73 - 1 >= 0 && var73 - 1 < var665.hei && var665.collisions[var627 + (var73 - 1) * var665.wid] & 512 != 0;
                                                             } else {
                                                                 var720 = true;
@@ -1293,7 +1293,7 @@ class Taunt extends Power {
                                             }
                                             if (var627 >= 0 && var627 < var665.wid && var73 >= 0 && var73 < var665.hei) {
                                                 if (var665.collisions[var627 + var73 * var665.wid] & 8 != 0) {
-                                                    if (var627 < 0 || var627 >= var665.wid || var73 + 1 < 0 || var73 + 1 >= var665.hei || var665.collisions[var627 + (var73 + 1) * var665.wid] & 1 != 0) {
+                                                    if (var665.hasColl(var627, var73 + 1)) {
                                                         var720 = var627 >= 0 && var627 < var665.wid && var73 - 1 >= 0 && var73 - 1 < var665.hei && var665.collisions[var627 + (var73 - 1) * var665.wid] & 512 != 0;
                                                     } else {
                                                         var720 = true;

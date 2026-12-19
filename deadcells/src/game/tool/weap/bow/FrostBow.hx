@@ -296,7 +296,7 @@ class FrostBow extends tool.weap.BaseBow {
                                             }
                                             if (var233 >= 0 && var233 < var40.wid && var249 >= 0 && var249 < var40.hei) {
                                                 if (var40.collisions[var233 + var249 * var40.wid] & 8 != 0) {
-                                                    if (var233 < 0 || var233 >= var40.wid || var249 + 1 < 0 || var249 + 1 >= var40.hei || var40.collisions[var233 + (var249 + 1) * var40.wid] & 1 != 0) {
+                                                    if (var40.hasColl(var233, var249 + 1)) {
                                                         var55 = var233 >= 0 && var233 < var40.wid && var249 - 1 >= 0 && var249 - 1 < var40.hei && var40.collisions[var233 + (var249 - 1) * var40.wid] & 512 != 0;
                                                     } else {
                                                         var55 = true;
@@ -325,7 +325,7 @@ class FrostBow extends tool.weap.BaseBow {
                                     }
                                     if (var233 >= 0 && var233 < var40.wid && var249 >= 0 && var249 < var40.hei) {
                                         if (var40.collisions[var233 + var249 * var40.wid] & 8 != 0) {
-                                            if (var233 < 0 || var233 >= var40.wid || var249 + 1 < 0 || var249 + 1 >= var40.hei || var40.collisions[var233 + (var249 + 1) * var40.wid] & 1 != 0) {
+                                            if (var40.hasColl(var233, var249 + 1)) {
                                                 var55 = var233 >= 0 && var233 < var40.wid && var249 - 1 >= 0 && var249 - 1 < var40.hei && var40.collisions[var233 + (var249 - 1) * var40.wid] & 512 != 0;
                                             } else {
                                                 var55 = true;
@@ -385,7 +385,7 @@ class FrostBow extends tool.weap.BaseBow {
                                                 }
                                                 if (var258 >= 0 && var258 < var53.wid && var271 >= 0 && var271 < var53.hei) {
                                                     if (var53.collisions[var258 + var271 * var53.wid] & 8 != 0) {
-                                                        if (var258 < 0 || var258 >= var53.wid || var271 + 1 < 0 || var271 + 1 >= var53.hei || var53.collisions[var258 + (var271 + 1) * var53.wid] & 1 != 0) {
+                                                        if (var53.hasColl(var258, var271 + 1)) {
                                                             var62 = var258 >= 0 && var258 < var53.wid && var271 - 1 >= 0 && var271 - 1 < var53.hei && var53.collisions[var258 + (var271 - 1) * var53.wid] & 512 != 0;
                                                         } else {
                                                             var62 = true;
@@ -414,7 +414,7 @@ class FrostBow extends tool.weap.BaseBow {
                                         }
                                         if (var258 >= 0 && var258 < var53.wid && var271 >= 0 && var271 < var53.hei) {
                                             if (var53.collisions[var258 + var271 * var53.wid] & 8 != 0) {
-                                                if (var258 < 0 || var258 >= var53.wid || var271 + 1 < 0 || var271 + 1 >= var53.hei || var53.collisions[var258 + (var271 + 1) * var53.wid] & 1 != 0) {
+                                                if (var53.hasColl(var258, var271 + 1)) {
                                                     var62 = var258 >= 0 && var258 < var53.wid && var271 - 1 >= 0 && var271 - 1 < var53.hei && var53.collisions[var258 + (var271 - 1) * var53.wid] & 512 != 0;
                                                 } else {
                                                     var62 = true;
@@ -523,7 +523,7 @@ class FrostBow extends tool.weap.BaseBow {
                                                         }
                                                         if (var67 >= 0 && var67 < var542.wid && var507 >= 0 && var507 < var542.hei) {
                                                             if (var542.collisions[var67 + var507 * var542.wid] & 8 != 0) {
-                                                                if (var67 < 0 || var67 >= var542.wid || var507 + 1 < 0 || var507 + 1 >= var542.hei || var542.collisions[var67 + (var507 + 1) * var542.wid] & 1 != 0) {
+                                                                if (var542.hasColl(var67, var507 + 1)) {
                                                                     var76 = var67 >= 0 && var67 < var542.wid && var507 - 1 >= 0 && var507 - 1 < var542.hei && var542.collisions[var67 + (var507 - 1) * var542.wid] & 512 != 0;
                                                                 } else {
                                                                     var76 = true;
@@ -552,7 +552,7 @@ class FrostBow extends tool.weap.BaseBow {
                                                 }
                                                 if (var67 >= 0 && var67 < var542.wid && var507 >= 0 && var507 < var542.hei) {
                                                     if (var542.collisions[var67 + var507 * var542.wid] & 8 != 0) {
-                                                        if (var67 < 0 || var67 >= var542.wid || var507 + 1 < 0 || var507 + 1 >= var542.hei || var542.collisions[var67 + (var507 + 1) * var542.wid] & 1 != 0) {
+                                                        if (var542.hasColl(var67, var507 + 1)) {
                                                             var76 = var67 >= 0 && var67 < var542.wid && var507 - 1 >= 0 && var507 - 1 < var542.hei && var542.collisions[var67 + (var507 - 1) * var542.wid] & 512 != 0;
                                                         } else {
                                                             var76 = true;
@@ -626,7 +626,7 @@ class FrostBow extends tool.weap.BaseBow {
                                                         }
                                                         if (var623 >= 0 && var623 < var661.wid && var67 >= 0 && var67 < var661.hei) {
                                                             if (var661.collisions[var623 + var67 * var661.wid] & 8 != 0) {
-                                                                if (var623 < 0 || var623 >= var661.wid || var67 + 1 < 0 || var67 + 1 >= var661.hei || var661.collisions[var623 + (var67 + 1) * var661.wid] & 1 != 0) {
+                                                                if (var661.hasColl(var623, var67 + 1)) {
                                                                     var716 = var623 >= 0 && var623 < var661.wid && var67 - 1 >= 0 && var67 - 1 < var661.hei && var661.collisions[var623 + (var67 - 1) * var661.wid] & 512 != 0;
                                                                 } else {
                                                                     var716 = true;
@@ -655,7 +655,7 @@ class FrostBow extends tool.weap.BaseBow {
                                                 }
                                                 if (var623 >= 0 && var623 < var661.wid && var67 >= 0 && var67 < var661.hei) {
                                                     if (var661.collisions[var623 + var67 * var661.wid] & 8 != 0) {
-                                                        if (var623 < 0 || var623 >= var661.wid || var67 + 1 < 0 || var67 + 1 >= var661.hei || var661.collisions[var623 + (var67 + 1) * var661.wid] & 1 != 0) {
+                                                        if (var661.hasColl(var623, var67 + 1)) {
                                                             var716 = var623 >= 0 && var623 < var661.wid && var67 - 1 >= 0 && var67 - 1 < var661.hei && var661.collisions[var623 + (var67 - 1) * var661.wid] & 512 != 0;
                                                         } else {
                                                             var716 = true;

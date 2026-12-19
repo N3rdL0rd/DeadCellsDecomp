@@ -2165,7 +2165,7 @@ class ItemDrop extends en.Interactive {
                                     }
                                     if (var185 >= 0 && var185 < var21.wid && var196 >= 0 && var196 < var21.hei) {
                                         if (var21.collisions[var185 + var196 * var21.wid] & 8 != 0) {
-                                            if (var185 < 0 || var185 >= var21.wid || var196 + 1 < 0 || var196 + 1 >= var21.hei || var21.collisions[var185 + (var196 + 1) * var21.wid] & 1 != 0) {
+                                            if (var21.hasColl(var185, var196 + 1)) {
                                                 var44 = var185 >= 0 && var185 < var21.wid && var196 - 1 >= 0 && var196 - 1 < var21.hei && var21.collisions[var185 + (var196 - 1) * var21.wid] & 512 != 0;
                                             } else {
                                                 var44 = true;
@@ -2191,7 +2191,7 @@ class ItemDrop extends en.Interactive {
                                 }
                                 if (var185 >= 0 && var185 < var21.wid && var196 >= 0 && var196 < var21.hei) {
                                     if (var21.collisions[var185 + var196 * var21.wid] & 8 != 0) {
-                                        if (var185 < 0 || var185 >= var21.wid || var196 + 1 < 0 || var196 + 1 >= var21.hei || var21.collisions[var185 + (var196 + 1) * var21.wid] & 1 != 0) {
+                                        if (var21.hasColl(var185, var196 + 1)) {
                                             var44 = var185 >= 0 && var185 < var21.wid && var196 - 1 >= 0 && var196 - 1 < var21.hei && var21.collisions[var185 + (var196 - 1) * var21.wid] & 512 != 0;
                                         } else {
                                             var44 = true;
@@ -2248,7 +2248,7 @@ class ItemDrop extends en.Interactive {
                                         }
                                         if (var205 >= 0 && var205 < var42.wid && var216 >= 0 && var216 < var42.hei) {
                                             if (var42.collisions[var205 + var216 * var42.wid] & 8 != 0) {
-                                                if (var205 < 0 || var205 >= var42.wid || var216 + 1 < 0 || var216 + 1 >= var42.hei || var42.collisions[var205 + (var216 + 1) * var42.wid] & 1 != 0) {
+                                                if (var42.hasColl(var205, var216 + 1)) {
                                                     var51 = var205 >= 0 && var205 < var42.wid && var216 - 1 >= 0 && var216 - 1 < var42.hei && var42.collisions[var205 + (var216 - 1) * var42.wid] & 512 != 0;
                                                 } else {
                                                     var51 = true;
@@ -2274,7 +2274,7 @@ class ItemDrop extends en.Interactive {
                                     }
                                     if (var205 >= 0 && var205 < var42.wid && var216 >= 0 && var216 < var42.hei) {
                                         if (var42.collisions[var205 + var216 * var42.wid] & 8 != 0) {
-                                            if (var205 < 0 || var205 >= var42.wid || var216 + 1 < 0 || var216 + 1 >= var42.hei || var42.collisions[var205 + (var216 + 1) * var42.wid] & 1 != 0) {
+                                            if (var42.hasColl(var205, var216 + 1)) {
                                                 var51 = var205 >= 0 && var205 < var42.wid && var216 - 1 >= 0 && var216 - 1 < var42.hei && var42.collisions[var205 + (var216 - 1) * var42.wid] & 512 != 0;
                                             } else {
                                                 var51 = true;
@@ -2391,7 +2391,7 @@ class ItemDrop extends en.Interactive {
                                                     }
                                                     if (var56 >= 0 && var56 < var487.wid && var452 >= 0 && var452 < var487.hei) {
                                                         if (var487.collisions[var56 + var452 * var487.wid] & 8 != 0) {
-                                                            if (var56 < 0 || var56 >= var487.wid || var452 + 1 < 0 || var452 + 1 >= var487.hei || var487.collisions[var56 + (var452 + 1) * var487.wid] & 1 != 0) {
+                                                            if (var487.hasColl(var56, var452 + 1)) {
                                                                 var65 = var56 >= 0 && var56 < var487.wid && var452 - 1 >= 0 && var452 - 1 < var487.hei && var487.collisions[var56 + (var452 - 1) * var487.wid] & 512 != 0;
                                                             } else {
                                                                 var65 = true;
@@ -2420,7 +2420,7 @@ class ItemDrop extends en.Interactive {
                                             }
                                             if (var56 >= 0 && var56 < var487.wid && var452 >= 0 && var452 < var487.hei) {
                                                 if (var487.collisions[var56 + var452 * var487.wid] & 8 != 0) {
-                                                    if (var56 < 0 || var56 >= var487.wid || var452 + 1 < 0 || var452 + 1 >= var487.hei || var487.collisions[var56 + (var452 + 1) * var487.wid] & 1 != 0) {
+                                                    if (var487.hasColl(var56, var452 + 1)) {
                                                         var65 = var56 >= 0 && var56 < var487.wid && var452 - 1 >= 0 && var452 - 1 < var487.hei && var487.collisions[var56 + (var452 - 1) * var487.wid] & 512 != 0;
                                                     } else {
                                                         var65 = true;
@@ -2504,7 +2504,7 @@ class ItemDrop extends en.Interactive {
                                                     }
                                                     if (var568 >= 0 && var568 < var606.wid && var56 >= 0 && var56 < var606.hei) {
                                                         if (var606.collisions[var568 + var56 * var606.wid] & 8 != 0) {
-                                                            if (var568 < 0 || var568 >= var606.wid || var56 + 1 < 0 || var56 + 1 >= var606.hei || var606.collisions[var568 + (var56 + 1) * var606.wid] & 1 != 0) {
+                                                            if (var606.hasColl(var568, var56 + 1)) {
                                                                 var661 = var568 >= 0 && var568 < var606.wid && var56 - 1 >= 0 && var56 - 1 < var606.hei && var606.collisions[var568 + (var56 - 1) * var606.wid] & 512 != 0;
                                                             } else {
                                                                 var661 = true;
@@ -2533,7 +2533,7 @@ class ItemDrop extends en.Interactive {
                                             }
                                             if (var568 >= 0 && var568 < var606.wid && var56 >= 0 && var56 < var606.hei) {
                                                 if (var606.collisions[var568 + var56 * var606.wid] & 8 != 0) {
-                                                    if (var568 < 0 || var568 >= var606.wid || var56 + 1 < 0 || var56 + 1 >= var606.hei || var606.collisions[var568 + (var56 + 1) * var606.wid] & 1 != 0) {
+                                                    if (var606.hasColl(var568, var56 + 1)) {
                                                         var661 = var568 >= 0 && var568 < var606.wid && var56 - 1 >= 0 && var56 - 1 < var606.hei && var606.collisions[var568 + (var56 - 1) * var606.wid] & 512 != 0;
                                                     } else {
                                                         var661 = true;

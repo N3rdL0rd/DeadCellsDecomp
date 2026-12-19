@@ -312,9 +312,9 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
             while (y > 0) {
                 var var22: LevelMap = (this._level == null ? null : this._level.map);
                 var var104: Bool;
-                if (x < 0 || x >= var22.wid || y < 0 || y >= var22.hei || var22.collisions[x + y * var22.wid] & 1 != 0) {
+                if (var22.hasColl(x, y)) {
                     var var25: LevelMap = (this._level == null ? null : this._level.map);
-                    var104 = !(x < 0 || x >= var25.wid || y - 1 < 0 || y - 1 >= var25.hei || var25.collisions[x + (y - 1) * var25.wid] & 1 != 0);
+                    var104 = !(var25.hasColl(x, y - 1));
                 } else {
                     var104 = false;
                 }

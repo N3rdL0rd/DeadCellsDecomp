@@ -376,7 +376,7 @@ class Blacksmith extends en.inter.Npc {
                                 }
                                 if (var110 >= 0 && var110 < var19.wid && var116 >= 0 && var116 < var19.hei) {
                                     if (var19.collisions[var110 + var116 * var19.wid] & 8 != 0) {
-                                        if (var110 < 0 || var110 >= var19.wid || var116 + 1 < 0 || var116 + 1 >= var19.hei || var19.collisions[var110 + (var116 + 1) * var19.wid] & 1 != 0) {
+                                        if (var19.hasColl(var110, var116 + 1)) {
                                             var40 = var110 >= 0 && var110 < var19.wid && var116 - 1 >= 0 && var116 - 1 < var19.hei && var19.collisions[var110 + (var116 - 1) * var19.wid] & 512 != 0;
                                         } else {
                                             var40 = true;
@@ -402,7 +402,7 @@ class Blacksmith extends en.inter.Npc {
                             }
                             if (var110 >= 0 && var110 < var19.wid && var116 >= 0 && var116 < var19.hei) {
                                 if (var19.collisions[var110 + var116 * var19.wid] & 8 != 0) {
-                                    if (var110 < 0 || var110 >= var19.wid || var116 + 1 < 0 || var116 + 1 >= var19.hei || var19.collisions[var110 + (var116 + 1) * var19.wid] & 1 != 0) {
+                                    if (var19.hasColl(var110, var116 + 1)) {
                                         var40 = var110 >= 0 && var110 < var19.wid && var116 - 1 >= 0 && var116 - 1 < var19.hei && var19.collisions[var110 + (var116 - 1) * var19.wid] & 512 != 0;
                                     } else {
                                         var40 = true;
@@ -450,7 +450,7 @@ class Blacksmith extends en.inter.Npc {
                                     }
                                     if (var125 >= 0 && var125 < var38.wid && var136 >= 0 && var136 < var38.hei) {
                                         if (var38.collisions[var125 + var136 * var38.wid] & 8 != 0) {
-                                            if (var125 < 0 || var125 >= var38.wid || var136 + 1 < 0 || var136 + 1 >= var38.hei || var38.collisions[var125 + (var136 + 1) * var38.wid] & 1 != 0) {
+                                            if (var38.hasColl(var125, var136 + 1)) {
                                                 var47 = var125 >= 0 && var125 < var38.wid && var136 - 1 >= 0 && var136 - 1 < var38.hei && var38.collisions[var125 + (var136 - 1) * var38.wid] & 512 != 0;
                                             } else {
                                                 var47 = true;
@@ -476,7 +476,7 @@ class Blacksmith extends en.inter.Npc {
                                 }
                                 if (var125 >= 0 && var125 < var38.wid && var136 >= 0 && var136 < var38.hei) {
                                     if (var38.collisions[var125 + var136 * var38.wid] & 8 != 0) {
-                                        if (var125 < 0 || var125 >= var38.wid || var136 + 1 < 0 || var136 + 1 >= var38.hei || var38.collisions[var125 + (var136 + 1) * var38.wid] & 1 != 0) {
+                                        if (var38.hasColl(var125, var136 + 1)) {
                                             var47 = var125 >= 0 && var125 < var38.wid && var136 - 1 >= 0 && var136 - 1 < var38.hei && var38.collisions[var125 + (var136 - 1) * var38.wid] & 512 != 0;
                                         } else {
                                             var47 = true;
@@ -571,7 +571,7 @@ class Blacksmith extends en.inter.Npc {
                                                     var416 = var52 + var372 * var414;
                                                     var418 = var413[var416];
                                                     if (var418 & 8 != 0) {
-                                                        if (var52 < 0 || var52 >= var407.wid || var372 + 1 < 0 || var372 + 1 >= var407.hei || var407.collisions[var52 + (var372 + 1) * var407.wid] & 1 != 0) {
+                                                        if (var407.hasColl(var52, var372 + 1)) {
                                                             var61 = var52 >= 0 && var52 < var407.wid && var372 - 1 >= 0 && var372 - 1 < var407.hei && var407.collisions[var52 + (var372 - 1) * var407.wid] & 512 != 0;
                                                         } else {
                                                             var61 = true;
@@ -604,7 +604,7 @@ class Blacksmith extends en.inter.Npc {
                                             var416 = var52 + var372 * var414;
                                             var418 = var413[var416];
                                             if (var418 & 8 != 0) {
-                                                if (var52 < 0 || var52 >= var407.wid || var372 + 1 < 0 || var372 + 1 >= var407.hei || var407.collisions[var52 + (var372 + 1) * var407.wid] & 1 != 0) {
+                                                if (var407.hasColl(var52, var372 + 1)) {
                                                     var61 = var52 >= 0 && var52 < var407.wid && var372 - 1 >= 0 && var372 - 1 < var407.hei && var407.collisions[var52 + (var372 - 1) * var407.wid] & 512 != 0;
                                                 } else {
                                                     var61 = true;
@@ -679,7 +679,7 @@ class Blacksmith extends en.inter.Npc {
                                                     var535 = var488 + var52 * var533;
                                                     var537 = var532[var535];
                                                     if (var537 & 8 != 0) {
-                                                        if (var488 < 0 || var488 >= var526.wid || var52 + 1 < 0 || var52 + 1 >= var526.hei || var526.collisions[var488 + (var52 + 1) * var526.wid] & 1 != 0) {
+                                                        if (var526.hasColl(var488, var52 + 1)) {
                                                             var581 = var488 >= 0 && var488 < var526.wid && var52 - 1 >= 0 && var52 - 1 < var526.hei && var526.collisions[var488 + (var52 - 1) * var526.wid] & 512 != 0;
                                                         } else {
                                                             var581 = true;
@@ -712,7 +712,7 @@ class Blacksmith extends en.inter.Npc {
                                             var535 = var488 + var52 * var533;
                                             var537 = var532[var535];
                                             if (var537 & 8 != 0) {
-                                                if (var488 < 0 || var488 >= var526.wid || var52 + 1 < 0 || var52 + 1 >= var526.hei || var526.collisions[var488 + (var52 + 1) * var526.wid] & 1 != 0) {
+                                                if (var526.hasColl(var488, var52 + 1)) {
                                                     var581 = var488 >= 0 && var488 < var526.wid && var52 - 1 >= 0 && var52 - 1 < var526.hei && var526.collisions[var488 + (var52 - 1) * var526.wid] & 512 != 0;
                                                 } else {
                                                     var581 = true;
@@ -975,7 +975,7 @@ class Blacksmith extends en.inter.Npc {
                                 }
                                 if (var860 >= 0 && var860 < var937.wid && var873 >= 0 && var873 < var937.hei) {
                                     if (var937.collisions[var860 + var873 * var937.wid] & 8 != 0) {
-                                        if (var860 < 0 || var860 >= var937.wid || var873 + 1 < 0 || var873 + 1 >= var937.hei || var937.collisions[var860 + (var873 + 1) * var937.wid] & 1 != 0) {
+                                        if (var937.hasColl(var860, var873 + 1)) {
                                             var992 = var860 >= 0 && var860 < var937.wid && var873 - 1 >= 0 && var873 - 1 < var937.hei && var937.collisions[var860 + (var873 - 1) * var937.wid] & 512 != 0;
                                         } else {
                                             var992 = true;
@@ -1001,7 +1001,7 @@ class Blacksmith extends en.inter.Npc {
                             }
                             if (var860 >= 0 && var860 < var937.wid && var873 >= 0 && var873 < var937.hei) {
                                 if (var937.collisions[var860 + var873 * var937.wid] & 8 != 0) {
-                                    if (var860 < 0 || var860 >= var937.wid || var873 + 1 < 0 || var873 + 1 >= var937.hei || var937.collisions[var860 + (var873 + 1) * var937.wid] & 1 != 0) {
+                                    if (var937.hasColl(var860, var873 + 1)) {
                                         var992 = var860 >= 0 && var860 < var937.wid && var873 - 1 >= 0 && var873 - 1 < var937.hei && var937.collisions[var860 + (var873 - 1) * var937.wid] & 512 != 0;
                                     } else {
                                         var992 = true;
@@ -1049,7 +1049,7 @@ class Blacksmith extends en.inter.Npc {
                                     }
                                     if (var882 >= 0 && var882 < var1051.wid && var895 >= 0 && var895 < var1051.hei) {
                                         if (var1051.collisions[var882 + var895 * var1051.wid] & 8 != 0) {
-                                            if (var882 < 0 || var882 >= var1051.wid || var895 + 1 < 0 || var895 + 1 >= var1051.hei || var1051.collisions[var882 + (var895 + 1) * var1051.wid] & 1 != 0) {
+                                            if (var1051.hasColl(var882, var895 + 1)) {
                                                 var1106 = var882 >= 0 && var882 < var1051.wid && var895 - 1 >= 0 && var895 - 1 < var1051.hei && var1051.collisions[var882 + (var895 - 1) * var1051.wid] & 512 != 0;
                                             } else {
                                                 var1106 = true;
@@ -1075,7 +1075,7 @@ class Blacksmith extends en.inter.Npc {
                                 }
                                 if (var882 >= 0 && var882 < var1051.wid && var895 >= 0 && var895 < var1051.hei) {
                                     if (var1051.collisions[var882 + var895 * var1051.wid] & 8 != 0) {
-                                        if (var882 < 0 || var882 >= var1051.wid || var895 + 1 < 0 || var895 + 1 >= var1051.hei || var1051.collisions[var882 + (var895 + 1) * var1051.wid] & 1 != 0) {
+                                        if (var1051.hasColl(var882, var895 + 1)) {
                                             var1106 = var882 >= 0 && var882 < var1051.wid && var895 - 1 >= 0 && var895 - 1 < var1051.hei && var1051.collisions[var882 + (var895 - 1) * var1051.wid] & 512 != 0;
                                         } else {
                                             var1106 = true;
@@ -1170,7 +1170,7 @@ class Blacksmith extends en.inter.Npc {
                                                     var1202 = var1149 + var1155 * var1200;
                                                     var1204 = var1199[var1202];
                                                     if (var1204 & 8 != 0) {
-                                                        if (var1149 < 0 || var1149 >= var1193.wid || var1155 + 1 < 0 || var1155 + 1 >= var1193.hei || var1193.collisions[var1149 + (var1155 + 1) * var1193.wid] & 1 != 0) {
+                                                        if (var1193.hasColl(var1149, var1155 + 1)) {
                                                             var72 = var1149 >= 0 && var1149 < var1193.wid && var1155 - 1 >= 0 && var1155 - 1 < var1193.hei && var1193.collisions[var1149 + (var1155 - 1) * var1193.wid] & 512 != 0;
                                                         } else {
                                                             var72 = true;
@@ -1203,7 +1203,7 @@ class Blacksmith extends en.inter.Npc {
                                             var1202 = var1149 + var1155 * var1200;
                                             var1204 = var1199[var1202];
                                             if (var1204 & 8 != 0) {
-                                                if (var1149 < 0 || var1149 >= var1193.wid || var1155 + 1 < 0 || var1155 + 1 >= var1193.hei || var1193.collisions[var1149 + (var1155 + 1) * var1193.wid] & 1 != 0) {
+                                                if (var1193.hasColl(var1149, var1155 + 1)) {
                                                     var72 = var1149 >= 0 && var1149 < var1193.wid && var1155 - 1 >= 0 && var1155 - 1 < var1193.hei && var1193.collisions[var1149 + (var1155 - 1) * var1193.wid] & 512 != 0;
                                                 } else {
                                                     var72 = true;
@@ -1278,7 +1278,7 @@ class Blacksmith extends en.inter.Npc {
                                                     var1323 = var1276 + var1149 * var1321;
                                                     var1325 = var1320[var1323];
                                                     if (var1325 & 8 != 0) {
-                                                        if (var1276 < 0 || var1276 >= var1314.wid || var1149 + 1 < 0 || var1149 + 1 >= var1314.hei || var1314.collisions[var1276 + (var1149 + 1) * var1314.wid] & 1 != 0) {
+                                                        if (var1314.hasColl(var1276, var1149 + 1)) {
                                                             var1369 = var1276 >= 0 && var1276 < var1314.wid && var1149 - 1 >= 0 && var1149 - 1 < var1314.hei && var1314.collisions[var1276 + (var1149 - 1) * var1314.wid] & 512 != 0;
                                                         } else {
                                                             var1369 = true;
@@ -1311,7 +1311,7 @@ class Blacksmith extends en.inter.Npc {
                                             var1323 = var1276 + var1149 * var1321;
                                             var1325 = var1320[var1323];
                                             if (var1325 & 8 != 0) {
-                                                if (var1276 < 0 || var1276 >= var1314.wid || var1149 + 1 < 0 || var1149 + 1 >= var1314.hei || var1314.collisions[var1276 + (var1149 + 1) * var1314.wid] & 1 != 0) {
+                                                if (var1314.hasColl(var1276, var1149 + 1)) {
                                                     var1369 = var1276 >= 0 && var1276 < var1314.wid && var1149 - 1 >= 0 && var1149 - 1 < var1314.hei && var1314.collisions[var1276 + (var1149 - 1) * var1314.wid] & 512 != 0;
                                                 } else {
                                                     var1369 = true;

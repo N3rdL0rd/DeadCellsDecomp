@@ -835,7 +835,7 @@ class LeapingDuelyst extends en.Mob {
                                         }
                                         if (var163 >= 0 && var163 < var29.wid && var179 >= 0 && var179 < var29.hei) {
                                             if (var29.collisions[var163 + var179 * var29.wid] & 8 != 0) {
-                                                if (var163 < 0 || var163 >= var29.wid || var179 + 1 < 0 || var179 + 1 >= var29.hei || var29.collisions[var163 + (var179 + 1) * var29.wid] & 1 != 0) {
+                                                if (var29.hasColl(var163, var179 + 1)) {
                                                     var45 = var163 >= 0 && var163 < var29.wid && var179 - 1 >= 0 && var179 - 1 < var29.hei && var29.collisions[var163 + (var179 - 1) * var29.wid] & 512 != 0;
                                                 } else {
                                                     var45 = true;
@@ -864,7 +864,7 @@ class LeapingDuelyst extends en.Mob {
                                 }
                                 if (var163 >= 0 && var163 < var29.wid && var179 >= 0 && var179 < var29.hei) {
                                     if (var29.collisions[var163 + var179 * var29.wid] & 8 != 0) {
-                                        if (var163 < 0 || var163 >= var29.wid || var179 + 1 < 0 || var179 + 1 >= var29.hei || var29.collisions[var163 + (var179 + 1) * var29.wid] & 1 != 0) {
+                                        if (var29.hasColl(var163, var179 + 1)) {
                                             var45 = var163 >= 0 && var163 < var29.wid && var179 - 1 >= 0 && var179 - 1 < var29.hei && var29.collisions[var163 + (var179 - 1) * var29.wid] & 512 != 0;
                                         } else {
                                             var45 = true;
@@ -922,7 +922,7 @@ class LeapingDuelyst extends en.Mob {
                                             }
                                             if (var188 >= 0 && var188 < var43.wid && var199 >= 0 && var199 < var43.hei) {
                                                 if (var43.collisions[var188 + var199 * var43.wid] & 8 != 0) {
-                                                    if (var188 < 0 || var188 >= var43.wid || var199 + 1 < 0 || var199 + 1 >= var43.hei || var43.collisions[var188 + (var199 + 1) * var43.wid] & 1 != 0) {
+                                                    if (var43.hasColl(var188, var199 + 1)) {
                                                         var52 = var188 >= 0 && var188 < var43.wid && var199 - 1 >= 0 && var199 - 1 < var43.hei && var43.collisions[var188 + (var199 - 1) * var43.wid] & 512 != 0;
                                                     } else {
                                                         var52 = true;
@@ -951,7 +951,7 @@ class LeapingDuelyst extends en.Mob {
                                     }
                                     if (var188 >= 0 && var188 < var43.wid && var199 >= 0 && var199 < var43.hei) {
                                         if (var43.collisions[var188 + var199 * var43.wid] & 8 != 0) {
-                                            if (var188 < 0 || var188 >= var43.wid || var199 + 1 < 0 || var199 + 1 >= var43.hei || var43.collisions[var188 + (var199 + 1) * var43.wid] & 1 != 0) {
+                                            if (var43.hasColl(var188, var199 + 1)) {
                                                 var52 = var188 >= 0 && var188 < var43.wid && var199 - 1 >= 0 && var199 - 1 < var43.hei && var43.collisions[var188 + (var199 - 1) * var43.wid] & 512 != 0;
                                             } else {
                                                 var52 = true;
@@ -1044,7 +1044,7 @@ class LeapingDuelyst extends en.Mob {
                                                     }
                                                     if (pivot2 >= 0 && pivot2 < var470.wid && var435 >= 0 && var435 < var470.hei) {
                                                         if (var470.collisions[pivot2 + var435 * var470.wid] & 8 != 0) {
-                                                            if (pivot2 < 0 || pivot2 >= var470.wid || var435 + 1 < 0 || var435 + 1 >= var470.hei || var470.collisions[pivot2 + (var435 + 1) * var470.wid] & 1 != 0) {
+                                                            if (var470.hasColl(pivot2, var435 + 1)) {
                                                                 var66 = pivot2 >= 0 && pivot2 < var470.wid && var435 - 1 >= 0 && var435 - 1 < var470.hei && var470.collisions[pivot2 + (var435 - 1) * var470.wid] & 512 != 0;
                                                             } else {
                                                                 var66 = true;
@@ -1073,7 +1073,7 @@ class LeapingDuelyst extends en.Mob {
                                             }
                                             if (pivot2 >= 0 && pivot2 < var470.wid && var435 >= 0 && var435 < var470.hei) {
                                                 if (var470.collisions[pivot2 + var435 * var470.wid] & 8 != 0) {
-                                                    if (pivot2 < 0 || pivot2 >= var470.wid || var435 + 1 < 0 || var435 + 1 >= var470.hei || var470.collisions[pivot2 + (var435 + 1) * var470.wid] & 1 != 0) {
+                                                    if (var470.hasColl(pivot2, var435 + 1)) {
                                                         var66 = pivot2 >= 0 && pivot2 < var470.wid && var435 - 1 >= 0 && var435 - 1 < var470.hei && var470.collisions[pivot2 + (var435 - 1) * var470.wid] & 512 != 0;
                                                     } else {
                                                         var66 = true;
@@ -1144,7 +1144,7 @@ class LeapingDuelyst extends en.Mob {
                                                     }
                                                     if (var551 >= 0 && var551 < var589.wid && pivot2 >= 0 && pivot2 < var589.hei) {
                                                         if (var589.collisions[var551 + pivot2 * var589.wid] & 8 != 0) {
-                                                            if (var551 < 0 || var551 >= var589.wid || pivot2 + 1 < 0 || pivot2 + 1 >= var589.hei || var589.collisions[var551 + (pivot2 + 1) * var589.wid] & 1 != 0) {
+                                                            if (var589.hasColl(var551, pivot2 + 1)) {
                                                                 var644 = var551 >= 0 && var551 < var589.wid && pivot2 - 1 >= 0 && pivot2 - 1 < var589.hei && var589.collisions[var551 + (pivot2 - 1) * var589.wid] & 512 != 0;
                                                             } else {
                                                                 var644 = true;
@@ -1173,7 +1173,7 @@ class LeapingDuelyst extends en.Mob {
                                             }
                                             if (var551 >= 0 && var551 < var589.wid && pivot2 >= 0 && pivot2 < var589.hei) {
                                                 if (var589.collisions[var551 + pivot2 * var589.wid] & 8 != 0) {
-                                                    if (var551 < 0 || var551 >= var589.wid || pivot2 + 1 < 0 || pivot2 + 1 >= var589.hei || var589.collisions[var551 + (pivot2 + 1) * var589.wid] & 1 != 0) {
+                                                    if (var589.hasColl(var551, pivot2 + 1)) {
                                                         var644 = var551 >= 0 && var551 < var589.wid && pivot2 - 1 >= 0 && pivot2 - 1 < var589.hei && var589.collisions[var551 + (pivot2 - 1) * var589.wid] & 512 != 0;
                                                     } else {
                                                         var644 = true;
