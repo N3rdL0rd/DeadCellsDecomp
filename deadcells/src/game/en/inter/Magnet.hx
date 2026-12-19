@@ -297,7 +297,7 @@ class Magnet extends en.Interactive {
         var range: Null<Float> = this.infos.props.range;
         var th: tool.TargetHelper = this._team.get_targetHelper().init(this);
         th.filterUntargetables();
-        th.filterBySight(null, false, null);
+        th.filterBySight(null, null, null);
         th.filterByGrenadeDistance(cast(range, Float), null);
         var var12: Array<Entity> = ([] : Array<Entity>);
         for (var19 in th.currents) {

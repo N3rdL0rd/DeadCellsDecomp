@@ -92,7 +92,7 @@ class IceShield extends tool.weap.BaseShield {
         var th: tool.TargetHelper = owner2._team.get_targetHelper().init(owner2);
         var range: Null<Float> = this.itemInf.props.range;
         th.filterUntargetables();
-        th.filterBySight(null, false, null);
+        th.filterBySight(null, null, null);
         th.filterByGrenadeDistance(cast(range, Float), null);
         Bresenham.iterateDisc(this.owner.cx, this.owner.cy, Std.int(cast(range, Float)), function(x: Int, y: Int) {
         var var53: Bool;

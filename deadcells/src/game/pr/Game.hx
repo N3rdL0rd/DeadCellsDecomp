@@ -573,28 +573,7 @@ class Game extends Process implements hxbit.Serializable {
                 var21 = true;
             } else {
                 var var41: Float;
-                var41 = Math.ffloor(var37 * 1000.0) / 1000.0;
-                var get2: tool.Cooldown.CdInst;
-                get2 = heroCd.fastCheck.get(817889280);
-                if (get2 != null && var41 < get2.frames && false) {
-                } else {
-                    if (var41 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            heroCd.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            heroCd.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var41;
-                        } else {
-                            var cdInst: tool.Cooldown.CdInst;
-                            cdInst = new tool.Cooldown.CdInst(817889280, var41);
-                            heroCd.fastCheck.set(817889280, cdInst);
-                            heroCd.cdList.push(cdInst);
-                        }
-                    }
-                }
+                heroCd._setF(817889280, var37, false);
                 var21 = false;
             }
             var59 = !var21;
@@ -653,28 +632,7 @@ class Game extends Process implements hxbit.Serializable {
                     var heroCd: tool.Cooldown;
                     heroCd = this.hero.cd;
                     var var101: Float;
-                    var101 = Math.ffloor(10.0 * this.hero.cd.baseFps * 1000.0) / 1000.0;
-                    var get2: tool.Cooldown.CdInst;
-                    get2 = heroCd.fastCheck.get(819986432);
-                    if (get2 != null && var101 < get2.frames && false) {
-                    } else {
-                        if (var101 <= 0.0 && get2 != null) {
-                            if (get2 != null) {
-                                heroCd.cdList.remove(get2);
-                                get2.frames = 0.0;
-                                heroCd.fastCheck.remove(get2.k);
-                            }
-                        } else {
-                            if (get2 != null) {
-                                get2.frames = var101;
-                            } else {
-                                var cdInst: tool.Cooldown.CdInst;
-                                cdInst = new tool.Cooldown.CdInst(819986432, var101);
-                                heroCd.fastCheck.set(819986432, cdInst);
-                                heroCd.cdList.push(cdInst);
-                            }
-                        }
-                    }
+                    heroCd._setF(819986432, 10.0 * this.hero.cd.baseFps, false);
                 }
                 var mainSkill3: tool.mainSkills.HealCaptainChicken;
                 mainSkill3 = (cast this.hero.mainSkillsManager.getMainSkill(tool.mainSkills.HealCaptainChicken) : tool.mainSkills.HealCaptainChicken);
@@ -1874,52 +1832,12 @@ class Game extends Process implements hxbit.Serializable {
         var min: Float = cast 5;
         var max: Float = cast 30;
         var heroCd: tool.Cooldown = this.hero.cd;
-        var var84: Float = Math.ffloor((max - (max - min) * this.twitchParallelSubscribers / Std.int(cast 6)) * this.hero.cd.baseFps * 1000.0) / 1000.0;
-        var get3: tool.Cooldown.CdInst = heroCd.fastCheck.get(826277888);
-        if (get3 != null && var84 < get3.frames && false) {
-        } else {
-            if (var84 <= 0.0 && get3 != null) {
-                if (get3 != null) {
-                    heroCd.cdList.remove(get3);
-                    get3.frames = 0.0;
-                    heroCd.fastCheck.remove(get3.k);
-                }
-            } else {
-                if (get3 != null) {
-                    get3.frames = var84;
-                } else {
-                    var cdInst: tool.Cooldown.CdInst;
-                    cdInst = new tool.Cooldown.CdInst(826277888, var84);
-                    heroCd.fastCheck.set(826277888, cdInst);
-                    heroCd.cdList.push(cdInst);
-                }
-            }
-        }
+        heroCd._setF(826277888, (max - (max - min) * this.twitchParallelSubscribers / Std.int(cast 6)) * this.hero.cd.baseFps, false);
         var heroCd2: tool.Cooldown = this.hero.cd;
         var heroCd3: tool.Cooldown = this.hero.cd;
         var get4: tool.Cooldown.CdInst = this.hero.cd.fastCheck.get(826277888);
         var var110: Float = (get4 == null ? 0.0 : get4.frames);
-        var var123: Float = Math.ffloor((var110 / this.hero.cd.baseFps + 10.0) * heroCd3.baseFps * 1000.0) / 1000.0;
-        var get5: tool.Cooldown.CdInst = heroCd2.fastCheck.get(824180736);
-        if (get5 != null && var123 < get5.frames && false) {
-        } else {
-            if (var123 <= 0.0 && get5 != null) {
-                if (get5 != null) {
-                    heroCd2.cdList.remove(get5);
-                    get5.frames = 0.0;
-                    heroCd2.fastCheck.remove(get5.k);
-                }
-            } else {
-                if (get5 != null) {
-                    get5.frames = var123;
-                } else {
-                    var cdInst2: tool.Cooldown.CdInst;
-                    cdInst2 = new tool.Cooldown.CdInst(824180736, var123);
-                    heroCd2.fastCheck.set(824180736, cdInst2);
-                    heroCd2.cdList.push(cdInst2);
-                }
-            }
-        }
+        heroCd2._setF(824180736, (var110 / this.hero.cd.baseFps + 10.0) * heroCd3.baseFps, false);
     }
 
     public function launchChickenVote(): Void {
@@ -3540,55 +3458,13 @@ class Game extends Process implements hxbit.Serializable {
                     var petMobCd: tool.Cooldown;
                     petMobCd = petMob.cd;
                     var var36: Float;
-                    var36 = Math.ffloor(savedState.buffed * petMob.cd.baseFps * 1000.0) / 1000.0;
-                    var get2: tool.Cooldown.CdInst;
-                    get2 = petMobCd.fastCheck.get(230686720);
-                    if (get2 != null && var36 < get2.frames && false) {
-                    } else {
-                        if (var36 <= 0.0 && get2 != null) {
-                            if (get2 != null) {
-                                petMobCd.cdList.remove(get2);
-                                get2.frames = 0.0;
-                                petMobCd.fastCheck.remove(get2.k);
-                            }
-                        } else {
-                            if (get2 != null) {
-                                get2.frames = var36;
-                            } else {
-                                var cdInst: tool.Cooldown.CdInst;
-                                cdInst = new tool.Cooldown.CdInst(230686720, var36);
-                                petMobCd.fastCheck.set(230686720, cdInst);
-                                petMobCd.cdList.push(cdInst);
-                            }
-                        }
-                    }
+                    petMobCd._setF(230686720, savedState.buffed * petMob.cd.baseFps, false);
                 } else {
                     pet.buff(null);
                     var petCd: tool.Cooldown;
                     petCd = pet.cd;
                     var var61: Float;
-                    var61 = Math.ffloor(savedState.buffed * pet.cd.baseFps * 1000.0) / 1000.0;
-                    var get3: tool.Cooldown.CdInst;
-                    get3 = petCd.fastCheck.get(230686720);
-                    if (get3 != null && var61 < get3.frames && false) {
-                    } else {
-                        if (var61 <= 0.0 && get3 != null) {
-                            if (get3 != null) {
-                                petCd.cdList.remove(get3);
-                                get3.frames = 0.0;
-                                petCd.fastCheck.remove(get3.k);
-                            }
-                        } else {
-                            if (get3 != null) {
-                                get3.frames = var61;
-                            } else {
-                                var cdInst2: tool.Cooldown.CdInst;
-                                cdInst2 = new tool.Cooldown.CdInst(230686720, var61);
-                                petCd.fastCheck.set(230686720, cdInst2);
-                                petCd.cdList.push(cdInst2);
-                            }
-                        }
-                    }
+                    petCd._setF(230686720, savedState.buffed * pet.cd.baseFps, false);
                 }
             }
             this.hero.startCooldownForItem(savedState.item, savedState.oldCd);

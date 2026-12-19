@@ -122,7 +122,7 @@ class RepeledGrenade extends en.Grenade {
         var th: tool.TargetHelper = this._team.get_targetHelper().init(this);
         var range: Float = cast 5;
         th.filterUntargetables();
-        th.filterBySight(null, false, null);
+        th.filterBySight(null, null, null);
         th.filterByGrenadeDistance(range, null);
         var var11: Array<Entity> = ([] : Array<Entity>);
         for (var17 in th.currents) {

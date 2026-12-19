@@ -29,27 +29,7 @@ class LeechBuff extends PassivePower {
         var d: Float = this.owner.spr.get_anim().getDurationS(30.0) / spd - 0.05;
         (cast this.owner : en.Hero).lockControlsS(d + 0.1);
         var cd2: tool.Cooldown = this.cd;
-        var var56: Float = Math.ffloor(d * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(257949696);
-        if (get2 != null && var56 < get2.frames && false) {
-        } else {
-            if (var56 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var56;
-                } else {
-                    var cdInst: tool.Cooldown.CdInst;
-                    cdInst = new tool.Cooldown.CdInst(257949696, var56);
-                    cd2.fastCheck.set(257949696, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(257949696, d * this.cd.baseFps, false);
         var audioTmp1 = this.owner._level.lAudio;
         var loaderTmp1 = hxd.Res.get_loader();
         audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/active/active_dmgup.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
@@ -409,26 +389,7 @@ class LeechBuff extends PassivePower {
                 }
                 var45 = (cast item9._itemData);
             }
-            var var267: Float = Math.ffloor(cast(var45.props.duration2, Float) * cd3.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(245366784);
-            if (get2 != null && var267 < get2.frames && false) {
-            } else {
-                if (var267 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var267;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(245366784, var267);
-                        cd2.fastCheck.set(245366784, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(245366784, cast(var45.props.duration2, Float) * cd3.baseFps, false);
             if (this.item.hasAffix("EternalHunger")) {
                 cd4 = this.cd;
                 cd5 = this.cd;
@@ -471,26 +432,7 @@ class LeechBuff extends PassivePower {
                     }
                     var290 = (cast item10._itemData);
                 }
-                var322 = Math.ffloor(cast(var290.props.duration2, Float) * cd5.baseFps * 1000.0) / 1000.0;
-                get3 = cd4.fastCheck.get(243269632);
-                if (get3 != null && var322 < get3.frames && false) {
-                } else {
-                    if (var322 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            cd4.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            cd4.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var322;
-                        } else {
-                            cdInst2 = new tool.Cooldown.CdInst(243269632, var322);
-                            cd4.fastCheck.set(243269632, cdInst2);
-                            cd4.cdList.push(cdInst2);
-                        }
-                    }
-                }
+                cd4._setF(243269632, cast(var290.props.duration2, Float) * cd5.baseFps, false);
             }
             Boot.ME.slowMo(1.0, 0.5, null, null);
             var anim: AnimManager = this.owner.spr.get_anim();
@@ -517,52 +459,12 @@ class LeechBuff extends PassivePower {
             var cd2: tool.Cooldown = (cast this.owner : en.Hero).cd;
             var get2: tool.Cooldown.CdInst = (cast this.owner : en.Hero).cd.fastCheck.get(245366784);
             var var59: Float = (get2 == null ? 0.0 : get2.frames);
-            var var74: Float = Math.ffloor((var59 / (cast this.owner : en.Hero).cd.baseFps + cast(affInf.props.duration, Float)) * cd2.baseFps * 1000.0) / 1000.0;
-            var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(245366784);
-            if (get3 != null && var74 < get3.frames && false) {
-            } else {
-                if (var74 <= 0.0 && get3 != null) {
-                    if (get3 != null) {
-                        cd3.cdList.remove(get3);
-                        get3.frames = 0.0;
-                        cd3.fastCheck.remove(get3.k);
-                    }
-                } else {
-                    if (get3 != null) {
-                        get3.frames = var74;
-                    } else {
-                        var cdInst: tool.Cooldown.CdInst;
-                        cdInst = new tool.Cooldown.CdInst(245366784, var74);
-                        cd3.fastCheck.set(245366784, cdInst);
-                        cd3.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd3._setF(245366784, (var59 / (cast this.owner : en.Hero).cd.baseFps + cast(affInf.props.duration, Float)) * cd2.baseFps, false);
             var cd4: tool.Cooldown = this.cd;
             var cd5: tool.Cooldown = this.cd;
             var get4: tool.Cooldown.CdInst = this.cd.fastCheck.get(243269632);
             var var98: Float = (get4 == null ? 0.0 : get4.frames);
-            var var112: Float = Math.ffloor((var98 / this.cd.baseFps + cast(affInf.props.duration, Float)) * cd5.baseFps * 1000.0) / 1000.0;
-            var get5: tool.Cooldown.CdInst = cd4.fastCheck.get(243269632);
-            if (get5 != null && var112 < get5.frames && false) {
-            } else {
-                if (var112 <= 0.0 && get5 != null) {
-                    if (get5 != null) {
-                        cd4.cdList.remove(get5);
-                        get5.frames = 0.0;
-                        cd4.fastCheck.remove(get5.k);
-                    }
-                } else {
-                    if (get5 != null) {
-                        get5.frames = var112;
-                    } else {
-                        var cdInst2: tool.Cooldown.CdInst;
-                        cdInst2 = new tool.Cooldown.CdInst(243269632, var112);
-                        cd4.fastCheck.set(243269632, cdInst2);
-                        cd4.cdList.push(cdInst2);
-                    }
-                }
-            }
+            cd4._setF(243269632, (var98 / this.cd.baseFps + cast(affInf.props.duration, Float)) * cd5.baseFps, false);
             var owner2: Entity = this.owner;
             var owner3: Entity = this.owner;
             FlashLight.create(this.owner._level, (owner2.cx + owner2.xr) * 24.0, (owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5, this.color, 192.0, 0.5, 0.3, null);

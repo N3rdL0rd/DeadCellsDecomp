@@ -1651,27 +1651,7 @@ class CarnivorousPlant extends en.LevelTrap {
             var jumpBB: tool.mainSkills.blackboards.JumpBlackBoard = (cast hero.mainSkillsManager.getBlackBoard(tool.mainSkills.blackboards.JumpBlackBoard) : tool.mainSkills.blackboards.JumpBlackBoard);
             jumpBB.airJumps = 0;
             var eCd: tool.Cooldown = e.cd;
-            var var51: Float = Math.ffloor(0.35 * e.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = eCd.fastCheck.get(1235222528);
-            if (get2 != null && var51 < get2.frames && false) {
-            } else {
-                if (var51 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        eCd.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        eCd.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var51;
-                    } else {
-                        var cdInst: tool.Cooldown.CdInst;
-                        cdInst = new tool.Cooldown.CdInst(1235222528, var51);
-                        eCd.fastCheck.set(1235222528, cdInst);
-                        eCd.cdList.push(cdInst);
-                    }
-                }
-            }
+            eCd._setF(1235222528, 0.35 * e.cd.baseFps, false);
         }
         e.setAffectS(45, 0.45);
         this.bumpAnimRatio = 1.0;

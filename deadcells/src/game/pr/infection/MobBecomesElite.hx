@@ -115,26 +115,7 @@ class MobBecomesElite extends pr.InfectionRule {
                         this.currentMobTransformed = mob;
                         mob.setAffectS(8, this.infectionDelay);
                         mobCd = mob.cd;
-                        var170 = Math.ffloor(this.infectionDelay * mob.cd.baseFps * 1000.0) / 1000.0;
-                        get2 = mobCd.fastCheck.get(1134559232);
-                        if (get2 != null && var170 < get2.frames && false) {
-                        } else {
-                            if (var170 <= 0.0 && get2 != null) {
-                                if (get2 != null) {
-                                    mobCd.cdList.remove(get2);
-                                    get2.frames = 0.0;
-                                    mobCd.fastCheck.remove(get2.k);
-                                }
-                            } else {
-                                if (get2 != null) {
-                                    get2.frames = var170;
-                                } else {
-                                    cdInst = new tool.Cooldown.CdInst(1134559232, var170);
-                                    mobCd.fastCheck.set(1134559232, cdInst);
-                                    mobCd.cdList.push(cdInst);
-                                }
-                            }
-                        }
+                        mobCd._setF(1134559232, this.infectionDelay * mob.cd.baseFps, false);
                         cd2 = this.cd;
                         var191 = this.infectionDelay * this.cd.baseFps;
                         onCompleteSpawnElite2 = this.onCompleteSpawnElite;
@@ -205,28 +186,7 @@ class MobBecomesElite extends pr.InfectionRule {
                 var eliteCd: tool.Cooldown;
                 eliteCd = elite.cd;
                 var var75: Float;
-                var75 = Math.ffloor(99999.0 * elite.cd.baseFps * 1000.0) / 1000.0;
-                var get2: tool.Cooldown.CdInst;
-                get2 = eliteCd.fastCheck.get(190840832);
-                if (get2 != null && var75 < get2.frames && false) {
-                } else {
-                    if (var75 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            eliteCd.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            eliteCd.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var75;
-                        } else {
-                            var cdInst: tool.Cooldown.CdInst;
-                            cdInst = new tool.Cooldown.CdInst(190840832, var75);
-                            eliteCd.fastCheck.set(190840832, cdInst);
-                            eliteCd.cdList.push(cdInst);
-                        }
-                    }
-                }
+                eliteCd._setF(190840832, 99999.0 * elite.cd.baseFps, false);
             }
             elite.initLife(elite.maxLife * lifeRatio, elite.maxLife);
             for (loot in this.currentMobTransformed.loots) {

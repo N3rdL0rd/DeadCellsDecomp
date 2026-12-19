@@ -187,27 +187,7 @@ class BouncingStone extends Power {
         b.ignoreWalls = false;
         b.maxDist = 2399976.0;
         var bCd: tool.Cooldown = b.cd;
-        var var96: Float = Math.ffloor(0.4 * b.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = bCd.fastCheck.get(-1998585856);
-        if (get2 != null && var96 < get2.frames && false) {
-        } else {
-            if (var96 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    bCd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    bCd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var96;
-                } else {
-                    var cdInst: tool.Cooldown.CdInst;
-                    cdInst = new tool.Cooldown.CdInst(-1998585856, var96);
-                    bCd.fastCheck.set(-1998585856, cdInst);
-                    bCd.cdList.push(cdInst);
-                }
-            }
-        }
+        bCd._setF(-1998585856, 0.4 * b.cd.baseFps, false);
         var bCd2: tool.Cooldown = b.cd;
         var bCd3: tool.Cooldown = b.cd;
         var var36: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<DynElem>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<DynElem>; var tier1: String; var tier2: String; };
@@ -252,27 +232,7 @@ class BouncingStone extends Power {
             }
             var36 = (cast item7._itemData);
         }
-        var var147: Float = Math.ffloor(super.getModifiedDuration(cast(var36.props.duration, Float)) * bCd3.baseFps * 1000.0) / 1000.0;
-        var get3: tool.Cooldown.CdInst = bCd2.fastCheck.get(1035993088);
-        if (get3 != null && var147 < get3.frames && false) {
-        } else {
-            if (var147 <= 0.0 && get3 != null) {
-                if (get3 != null) {
-                    bCd2.cdList.remove(get3);
-                    get3.frames = 0.0;
-                    bCd2.fastCheck.remove(get3.k);
-                }
-            } else {
-                if (get3 != null) {
-                    get3.frames = var147;
-                } else {
-                    var cdInst2: tool.Cooldown.CdInst;
-                    cdInst2 = new tool.Cooldown.CdInst(1035993088, var147);
-                    bCd2.fastCheck.set(1035993088, cdInst2);
-                    bCd2.cdList.push(cdInst2);
-                }
-            }
-        }
+        bCd2._setF(1035993088, super.getModifiedDuration(cast(var36.props.duration, Float)) * bCd3.baseFps, false);
     }
 
     public override function getCLID(): Int {

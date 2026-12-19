@@ -1234,28 +1234,7 @@ class BackBlink extends Power {
                 var1192 = true;
             } else {
                 var var1197: Float;
-                var1197 = Math.ffloor(cdBaseFps * 1000.0) / 1000.0;
-                var get2: tool.Cooldown.CdInst;
-                get2 = oCd.fastCheck.get(-1981808640);
-                if (get2 != null && var1197 < get2.frames && false) {
-                } else {
-                    if (var1197 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            oCd.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            oCd.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var1197;
-                        } else {
-                            var cdInst: tool.Cooldown.CdInst;
-                            cdInst = new tool.Cooldown.CdInst(-1981808640, var1197);
-                            oCd.fastCheck.set(-1981808640, cdInst);
-                            oCd.cdList.push(cdInst);
-                        }
-                    }
-                }
+                oCd._setF(-1981808640, cdBaseFps, false);
                 var1192 = false;
             }
             if (!var1192) {
@@ -1266,27 +1245,7 @@ class BackBlink extends Power {
                 this.owner._level.fx.smokeBomb((owner14.cx + owner14.xr) * 24.0, (owner15.cy + owner15.yr) * 24.0 - owner15.hei * 0.5, 48.0, 13319224, null, null);
             }
             var oCd2: tool.Cooldown = o.cd;
-            var var1248: Float = Math.ffloor(0.2 * o.cd.baseFps * 1000.0) / 1000.0;
-            var get3: tool.Cooldown.CdInst = oCd2.fastCheck.get(482344960);
-            if (get3 != null && var1248 < get3.frames && false) {
-            } else {
-                if (var1248 <= 0.0 && get3 != null) {
-                    if (get3 != null) {
-                        oCd2.cdList.remove(get3);
-                        get3.frames = 0.0;
-                        oCd2.fastCheck.remove(get3.k);
-                    }
-                } else {
-                    if (get3 != null) {
-                        get3.frames = var1248;
-                    } else {
-                        var cdInst2: tool.Cooldown.CdInst;
-                        cdInst2 = new tool.Cooldown.CdInst(482344960, var1248);
-                        oCd2.fastCheck.set(482344960, cdInst2);
-                        oCd2.cdList.push(cdInst2);
-                    }
-                }
-            }
+            oCd2._setF(482344960, 0.2 * o.cd.baseFps, false);
         }
         var audioTmp1 = this.owner._level.lAudio;
         var loaderTmp1 = hxd.Res.get_loader();

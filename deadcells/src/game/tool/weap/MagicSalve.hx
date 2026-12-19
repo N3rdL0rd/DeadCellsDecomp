@@ -77,7 +77,7 @@ class MagicSalve extends tool.Cooldown.Weapon {
         th.filterOnlyInFront();
         th.filterUntargetables();
         th.filterByDistance(range + 3.0, null, null);
-        th.filterBySight(null, false, null);
+        th.filterBySight(null, null, null);
         th.removeBreakables();
         th.closestTo(th.owner, range, 1.0);
         th.wounded(cast 1);

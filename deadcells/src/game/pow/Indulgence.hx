@@ -290,27 +290,7 @@ class Indulgence extends Power {
             }
             var30 = (cast item7._itemData);
         }
-        var var179: Float = Math.ffloor(cast(var30.props.duration2, Float) * cd3.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-2017460224);
-        if (get2 != null && var179 < get2.frames && false) {
-        } else {
-            if (var179 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var179;
-                } else {
-                    var cdInst: tool.Cooldown.CdInst;
-                    cdInst = new tool.Cooldown.CdInst(-2017460224, var179);
-                    cd2.fastCheck.set(-2017460224, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(-2017460224, cast(var30.props.duration2, Float) * cd3.baseFps, false);
         (cast this.owner : en.Hero).spr.get_anim().play("AtkIndulgence", null, null);
         this.owner._level.fx.playWeaponFx(this.owner, "fxIndulgence", 1.0, null, null, null);
         var targetMob: en.Mob = (cast this.target : en.Mob);
@@ -462,27 +442,7 @@ class Indulgence extends Power {
         a.setTag(2, !(owner2.affects[32].length > 0 || owner2.hasWeaponEquipped("EvilSword") || owner2.hasWeaponEquippedInBackpack("EvilSword")));
         tool.atk.AttackUtils.hit(a, this.target);
         var targetCd: tool.Cooldown = this.target.cd;
-        var var222: Float = Math.ffloor(this.target.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = targetCd.fastCheck.get(-1962934272);
-        if (get2 != null && var222 < get2.frames && false) {
-        } else {
-            if (var222 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    targetCd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    targetCd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var222;
-                } else {
-                    var cdInst: tool.Cooldown.CdInst;
-                    cdInst = new tool.Cooldown.CdInst(-1962934272, var222);
-                    targetCd.fastCheck.set(-1962934272, cdInst);
-                    targetCd.cdList.push(cdInst);
-                }
-            }
-        }
+        targetCd._setF(-1962934272, this.target.cd.baseFps, false);
         this.nbExecute--;
         var targetMob: en.Mob = (cast this.target : en.Mob);
         if (a.isSuccess() && this.target.life <= 0 && !targetMob.isTrashMob()) {
@@ -628,27 +588,7 @@ class Indulgence extends Power {
                 }
                 var63 = (cast item7._itemData);
             }
-            var var358: Float = Math.ffloor(cast(var63.props.duration3, Float) * cd3.baseFps * 1000.0) / 1000.0;
-            var get3: tool.Cooldown.CdInst = cd2.fastCheck.get(-1956642816);
-            if (get3 != null && var358 < get3.frames && false) {
-            } else {
-                if (var358 <= 0.0 && get3 != null) {
-                    if (get3 != null) {
-                        cd2.cdList.remove(get3);
-                        get3.frames = 0.0;
-                        cd2.fastCheck.remove(get3.k);
-                    }
-                } else {
-                    if (get3 != null) {
-                        get3.frames = var358;
-                    } else {
-                        var cdInst2: tool.Cooldown.CdInst;
-                        cdInst2 = new tool.Cooldown.CdInst(-1956642816, var358);
-                        cd2.fastCheck.set(-1956642816, cdInst2);
-                        cd2.cdList.push(cdInst2);
-                    }
-                }
-            }
+            cd2._setF(-1956642816, cast(var63.props.duration3, Float) * cd3.baseFps, false);
         } else {
             if (!this.destroyed) {
                 this.destroyed = true;

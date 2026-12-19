@@ -185,28 +185,7 @@ class Tornado extends Power {
                 var15 = true;
             } else {
                 var var78: Float;
-                var78 = Math.ffloor(var72 * 1000.0) / 1000.0;
-                var get2: tool.Cooldown.CdInst;
-                get2 = cd2.fastCheck.get(-1937768448);
-                if (get2 != null && var78 < get2.frames && false) {
-                } else {
-                    if (var78 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var78;
-                        } else {
-                            var cdInst: tool.Cooldown.CdInst;
-                            cdInst = new tool.Cooldown.CdInst(-1937768448, var78);
-                            cd2.fastCheck.set(-1937768448, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
+                cd2._setF(-1937768448, var72, false);
                 var15 = false;
             }
             if (!var15) {
@@ -412,28 +391,7 @@ class Tornado extends Power {
                 var39 = true;
             } else {
                 var var224: Float;
-                var224 = Math.ffloor(var216 * 1000.0) / 1000.0;
-                var get3: tool.Cooldown.CdInst;
-                get3 = cd3.fastCheck.get(-1935671296);
-                if (get3 != null && var224 < get3.frames && false) {
-                } else {
-                    if (var224 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            cd3.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            cd3.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var224;
-                        } else {
-                            var cdInst2: tool.Cooldown.CdInst;
-                            cdInst2 = new tool.Cooldown.CdInst(-1935671296, var224);
-                            cd3.fastCheck.set(-1935671296, cdInst2);
-                            cd3.cdList.push(cdInst2);
-                        }
-                    }
-                }
+                cd3._setF(-1935671296, var216, false);
                 var39 = false;
             }
             var var42: Bool;
@@ -466,28 +424,7 @@ class Tornado extends Power {
                     var45 = true;
                 } else {
                     var var328: Float;
-                    var328 = Math.ffloor(var320 * 1000.0) / 1000.0;
-                    var get4: tool.Cooldown.CdInst;
-                    get4 = cd4.fastCheck.get(-1931476992);
-                    if (get4 != null && var328 < get4.frames && false) {
-                    } else {
-                        if (var328 <= 0.0 && get4 != null) {
-                            if (get4 != null) {
-                                cd4.cdList.remove(get4);
-                                get4.frames = 0.0;
-                                cd4.fastCheck.remove(get4.k);
-                            }
-                        } else {
-                            if (get4 != null) {
-                                get4.frames = var328;
-                            } else {
-                                var cdInst3: tool.Cooldown.CdInst;
-                                cdInst3 = new tool.Cooldown.CdInst(-1931476992, var328);
-                                cd4.fastCheck.set(-1931476992, cdInst3);
-                                cd4.cdList.push(cdInst3);
-                            }
-                        }
-                    }
+                    cd4._setF(-1931476992, var320, false);
                     var45 = false;
                 }
                 var348 = !var45;
@@ -1766,27 +1703,7 @@ class Tornado extends Power {
         if (cd4.fastCheck.exists(1463812096)) {
             var1275 = true;
         } else {
-            var var1280: Float = Math.ffloor(var1271 * 1000.0) / 1000.0;
-            var get4: tool.Cooldown.CdInst = cd4.fastCheck.get(1463812096);
-            if (get4 != null && var1280 < get4.frames && false) {
-            } else {
-                if (var1280 <= 0.0 && get4 != null) {
-                    if (get4 != null) {
-                        cd4.cdList.remove(get4);
-                        get4.frames = 0.0;
-                        cd4.fastCheck.remove(get4.k);
-                    }
-                } else {
-                    if (get4 != null) {
-                        get4.frames = var1280;
-                    } else {
-                        var cdInst2: tool.Cooldown.CdInst;
-                        cdInst2 = new tool.Cooldown.CdInst(1463812096, var1280);
-                        cd4.fastCheck.set(1463812096, cdInst2);
-                        cd4.cdList.push(cdInst2);
-                    }
-                }
-            }
+            cd4._setF(1463812096, var1271, false);
             var1275 = false;
         }
         if (!var1275) {
@@ -2742,27 +2659,7 @@ class Tornado extends Power {
         if (cd5.fastCheck.exists(-1929379840)) {
             var2184 = true;
         } else {
-            var var2189: Float = Math.ffloor(var2180 * 1000.0) / 1000.0;
-            var get5: tool.Cooldown.CdInst = cd5.fastCheck.get(-1929379840);
-            if (get5 != null && var2189 < get5.frames && false) {
-            } else {
-                if (var2189 <= 0.0 && get5 != null) {
-                    if (get5 != null) {
-                        cd5.cdList.remove(get5);
-                        get5.frames = 0.0;
-                        cd5.fastCheck.remove(get5.k);
-                    }
-                } else {
-                    if (get5 != null) {
-                        get5.frames = var2189;
-                    } else {
-                        var cdInst3: tool.Cooldown.CdInst;
-                        cdInst3 = new tool.Cooldown.CdInst(-1929379840, var2189);
-                        cd5.fastCheck.set(-1929379840, cdInst3);
-                        cd5.cdList.push(cdInst3);
-                    }
-                }
-            }
+            cd5._setF(-1929379840, var2180, false);
             var2184 = false;
         }
         if (!var2184) {

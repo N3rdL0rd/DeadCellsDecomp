@@ -65,26 +65,7 @@ class DamageBuff extends Power {
         super.setDurationS(d + super.getModifiedDuration(cast(var24.props.duration, Float)));
         (cast this.owner : en.Hero).lockControlsS(d + 0.03);
         var cd2: tool.Cooldown = this.cd;
-        var var88: Float = Math.ffloor(d * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(257949696);
-        if (get2 != null && var88 < get2.frames && false) {
-        } else {
-            if (var88 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var88;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(257949696, var88);
-                    cd2.fastCheck.set(257949696, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(257949696, d * this.cd.baseFps, false);
         var lAudio = this.owner._level.lAudio;
         var loader = hxd.Res.get_loader();
         lAudio.playEvent((cast loader.loadCache("sfx/active/active_corruptdmg.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
@@ -235,28 +216,7 @@ class DamageBuff extends Power {
                 var10 = true;
             } else {
                 var var28: Float;
-                var28 = Math.ffloor(var22 * 1000.0) / 1000.0;
-                var get2: tool.Cooldown.CdInst;
-                get2 = cd2.fastCheck.get(423624704);
-                if (get2 != null && var28 < get2.frames && false) {
-                } else {
-                    if (var28 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var28;
-                        } else {
-                            var cdInst: tool.Cooldown.CdInst;
-                            cdInst = new tool.Cooldown.CdInst(423624704, var28);
-                            cd2.fastCheck.set(423624704, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
+                cd2._setF(423624704, var22, false);
                 var10 = false;
             }
             if (!var10) {

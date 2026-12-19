@@ -3218,27 +3218,7 @@ class BubbleShieldPower extends Power {
         if (cd2.fastCheck.exists(1564475392)) {
             var9 = true;
         } else {
-            var var35: Float = Math.ffloor(var32 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1564475392);
-            if (get2 != null && var35 < get2.frames && false) {
-            } else {
-                if (var35 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var35;
-                    } else {
-                        var cdInst: tool.Cooldown.CdInst;
-                        cdInst = new tool.Cooldown.CdInst(1564475392, var35);
-                        cd2.fastCheck.set(1564475392, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(1564475392, var32, false);
             var9 = false;
         }
         if (!var9) {
@@ -3302,27 +3282,7 @@ class BubbleShieldPower extends Power {
         if (cd2.fastCheck.exists(1566572544)) {
             var9 = true;
         } else {
-            var var110: Float = Math.ffloor(var107 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1566572544);
-            if (get2 != null && var110 < get2.frames && false) {
-            } else {
-                if (var110 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var110;
-                    } else {
-                        var cdInst: tool.Cooldown.CdInst;
-                        cdInst = new tool.Cooldown.CdInst(1566572544, var110);
-                        cd2.fastCheck.set(1566572544, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(1566572544, var107, false);
             var9 = false;
         }
         if (!var9) {

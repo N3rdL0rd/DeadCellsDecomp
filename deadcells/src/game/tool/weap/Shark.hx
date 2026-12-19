@@ -80,7 +80,7 @@ class Shark extends tool.Cooldown.Weapon {
         th.scoreDistance(rcase, cast 1);
         th.filterUntargetables();
         th.removeBreakables();
-        th.filterBySight(null, false, null);
+        th.filterBySight(null, null, null);
         if (cast(prioritizeFlyings, Bool)) {
             th.flyingMob(1.4);
         }

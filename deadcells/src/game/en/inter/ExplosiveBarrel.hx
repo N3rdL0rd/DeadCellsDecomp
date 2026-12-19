@@ -512,7 +512,7 @@ class ExplosiveBarrel extends en.Interactive {
         this.haveExploded = true;
         var th: tool.TargetHelper = this._team.get_targetHelper().init(this);
         th.filterUntargetables();
-        th.filterBySight(null, false, null);
+        th.filterBySight(null, null, null);
         th.filterByGrenadeDistance(this.range * (this.activatedByHero ? 1.0 : 0.9), null);
         var var11: Array<Entity> = ([] : Array<Entity>);
         for (var19 in th.currents) {

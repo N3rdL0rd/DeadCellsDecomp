@@ -105,26 +105,7 @@ class GiantWhistle extends Power {
             }
             var31 = (cast item4._itemData);
         }
-        var var98: Float = Math.ffloor(cast(var31.props.duration, Float) * 0.5 * cd3.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1971322880);
-        if (get2 != null && var98 < get2.frames && false) {
-        } else {
-            if (var98 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var98;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(-1971322880, var98);
-                    cd2.fastCheck.set(-1971322880, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(-1971322880, cast(var31.props.duration, Float) * 0.5 * cd3.baseFps, false);
     }
 
     public override function onCooldownEnd(k: String, subIndex: Int): Void {
@@ -260,28 +241,7 @@ class GiantWhistle extends Power {
                                 var53 = (cast item4._itemData);
                             }
                             var var163: Float;
-                            var163 = Math.ffloor(cast(var53.props.duration, Float) / 8.0 * cd3.baseFps * 1000.0) / 1000.0;
-                            var get2: tool.Cooldown.CdInst;
-                            get2 = cd2.fastCheck.get(-1948254208);
-                            if (get2 != null && var163 < get2.frames && false) {
-                            } else {
-                                if (var163 <= 0.0 && get2 != null) {
-                                    if (get2 != null) {
-                                        cd2.cdList.remove(get2);
-                                        get2.frames = 0.0;
-                                        cd2.fastCheck.remove(get2.k);
-                                    }
-                                } else {
-                                    if (get2 != null) {
-                                        get2.frames = var163;
-                                    } else {
-                                        var cdInst: tool.Cooldown.CdInst;
-                                        cdInst = new tool.Cooldown.CdInst(-1948254208, var163);
-                                        cd2.fastCheck.set(-1948254208, cdInst);
-                                        cd2.cdList.push(cdInst);
-                                    }
-                                }
-                            }
+                            cd2._setF(-1948254208, cast(var53.props.duration, Float) / 8.0 * cd3.baseFps, false);
                             this.target = e;
                         } else {
                             if (!this.destroyed) {
@@ -437,28 +397,7 @@ class GiantWhistle extends Power {
                         var278 = (cast item6._itemData);
                     }
                     var var312: Float;
-                    var312 = Math.ffloor(cast(var278.props.duration, Float) / 8.0 * cd5.baseFps * 1000.0) / 1000.0;
-                    var get3: tool.Cooldown.CdInst;
-                    get3 = cd4.fastCheck.get(-1950351360);
-                    if (get3 != null && var312 < get3.frames && false) {
-                    } else {
-                        if (var312 <= 0.0 && get3 != null) {
-                            if (get3 != null) {
-                                cd4.cdList.remove(get3);
-                                get3.frames = 0.0;
-                                cd4.fastCheck.remove(get3.k);
-                            }
-                        } else {
-                            if (get3 != null) {
-                                get3.frames = var312;
-                            } else {
-                                var cdInst2: tool.Cooldown.CdInst;
-                                cdInst2 = new tool.Cooldown.CdInst(-1950351360, var312);
-                                cd4.fastCheck.set(-1950351360, cdInst2);
-                                cd4.cdList.push(cdInst2);
-                            }
-                        }
-                    }
+                    cd4._setF(-1950351360, cast(var278.props.duration, Float) / 8.0 * cd5.baseFps, false);
                     this.target = e;
                 } else {
                     this.fail();

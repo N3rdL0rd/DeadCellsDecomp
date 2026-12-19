@@ -2043,27 +2043,7 @@ class Wings extends Power {
     public function onOwnerJump(isDoubleJump: Bool): Void {
         if (isDoubleJump) {
             var cd2: tool.Cooldown = this.cd;
-            var var22: Float = Math.ffloor(0.6 * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1094713344);
-            if (get2 != null && var22 < get2.frames && false) {
-            } else {
-                if (var22 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var22;
-                    } else {
-                        var cdInst: tool.Cooldown.CdInst;
-                        cdInst = new tool.Cooldown.CdInst(1094713344, var22);
-                        cd2.fastCheck.set(1094713344, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(1094713344, 0.6 * this.cd.baseFps, false);
         }
         var owner2: Entity = this.owner;
         var get3: tool.Cooldown.CdInst = this.cd.fastCheck.get(241172480);
@@ -4128,27 +4108,7 @@ class Wings extends Power {
         }
         if (var1106) {
             var cd3: tool.Cooldown = this.cd;
-            var var1115: Float = Math.ffloor(1.5 * this.cd.baseFps * 1000.0) / 1000.0;
-            var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(1098907648);
-            if (get3 != null && var1115 < get3.frames && false) {
-            } else {
-                if (var1115 <= 0.0 && get3 != null) {
-                    if (get3 != null) {
-                        cd3.cdList.remove(get3);
-                        get3.frames = 0.0;
-                        cd3.fastCheck.remove(get3.k);
-                    }
-                } else {
-                    if (get3 != null) {
-                        get3.frames = var1115;
-                    } else {
-                        var cdInst: tool.Cooldown.CdInst;
-                        cdInst = new tool.Cooldown.CdInst(1098907648, var1115);
-                        cd3.fastCheck.set(1098907648, cdInst);
-                        cd3.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd3._setF(1098907648, 1.5 * this.cd.baseFps, false);
         }
         var map2: LevelMap = this.owner._level.map;
         var var1145: Int = this.owner.cx + 1 + this.owner.cy * map2.wid;
@@ -5177,27 +5137,7 @@ class Wings extends Power {
         if (cd5.fastCheck.exists(966787072)) {
             var2161 = true;
         } else {
-            var var2166: Float = Math.ffloor(var2157 * 1000.0) / 1000.0;
-            var get6: tool.Cooldown.CdInst = cd5.fastCheck.get(966787072);
-            if (get6 != null && var2166 < get6.frames && false) {
-            } else {
-                if (var2166 <= 0.0 && get6 != null) {
-                    if (get6 != null) {
-                        cd5.cdList.remove(get6);
-                        get6.frames = 0.0;
-                        cd5.fastCheck.remove(get6.k);
-                    }
-                } else {
-                    if (get6 != null) {
-                        get6.frames = var2166;
-                    } else {
-                        var cdInst2: tool.Cooldown.CdInst;
-                        cdInst2 = new tool.Cooldown.CdInst(966787072, var2166);
-                        cd5.fastCheck.set(966787072, cdInst2);
-                        cd5.cdList.push(cdInst2);
-                    }
-                }
-            }
+            cd5._setF(966787072, var2157, false);
             var2161 = false;
         }
         if (!var2161) {
@@ -5215,28 +5155,7 @@ class Wings extends Power {
                 var14 = true;
             } else {
                 var var39: Float;
-                var39 = Math.ffloor(var35 * 1000.0) / 1000.0;
-                var get2: tool.Cooldown.CdInst;
-                get2 = cd2.fastCheck.get(423624704);
-                if (get2 != null && var39 < get2.frames && false) {
-                } else {
-                    if (var39 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var39;
-                        } else {
-                            var cdInst: tool.Cooldown.CdInst;
-                            cdInst = new tool.Cooldown.CdInst(423624704, var39);
-                            cd2.fastCheck.set(423624704, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
+                cd2._setF(423624704, var35, false);
                 var14 = false;
             }
             if (!var14) {
@@ -5253,28 +5172,7 @@ class Wings extends Power {
                     var22 = true;
                 } else {
                     var var79: Float;
-                    var79 = Math.ffloor(var72 * 1000.0) / 1000.0;
-                    var get3: tool.Cooldown.CdInst;
-                    get3 = cd3.fastCheck.get(1101004800);
-                    if (get3 != null && var79 < get3.frames && false) {
-                    } else {
-                        if (var79 <= 0.0 && get3 != null) {
-                            if (get3 != null) {
-                                cd3.cdList.remove(get3);
-                                get3.frames = 0.0;
-                                cd3.fastCheck.remove(get3.k);
-                            }
-                        } else {
-                            if (get3 != null) {
-                                get3.frames = var79;
-                            } else {
-                                var cdInst2: tool.Cooldown.CdInst;
-                                cdInst2 = new tool.Cooldown.CdInst(1101004800, var79);
-                                cd3.fastCheck.set(1101004800, cdInst2);
-                                cd3.cdList.push(cdInst2);
-                            }
-                        }
-                    }
+                    cd3._setF(1101004800, var72, false);
                     var22 = false;
                 }
                 var99 = !var22;
@@ -5292,28 +5190,7 @@ class Wings extends Power {
                 var114 = true;
             } else {
                 var var119: Float;
-                var119 = Math.ffloor(var110 * 1000.0) / 1000.0;
-                var get4: tool.Cooldown.CdInst;
-                get4 = cd4.fastCheck.get(423624704);
-                if (get4 != null && var119 < get4.frames && false) {
-                } else {
-                    if (var119 <= 0.0 && get4 != null) {
-                        if (get4 != null) {
-                            cd4.cdList.remove(get4);
-                            get4.frames = 0.0;
-                            cd4.fastCheck.remove(get4.k);
-                        }
-                    } else {
-                        if (get4 != null) {
-                            get4.frames = var119;
-                        } else {
-                            var cdInst3: tool.Cooldown.CdInst;
-                            cdInst3 = new tool.Cooldown.CdInst(423624704, var119);
-                            cd4.fastCheck.set(423624704, cdInst3);
-                            cd4.cdList.push(cdInst3);
-                        }
-                    }
-                }
+                cd4._setF(423624704, var110, false);
                 var114 = false;
             }
             if (!var114 && this.owner.distToGroundCase() <= 4.0) {

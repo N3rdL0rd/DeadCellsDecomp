@@ -44,27 +44,7 @@ class Heal extends Power {
         if (cd2.fastCheck.exists(1463812096)) {
             var9 = true;
         } else {
-            var var25: Float = Math.ffloor(var22 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1463812096);
-            if (get2 != null && var25 < get2.frames && false) {
-            } else {
-                if (var25 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var25;
-                    } else {
-                        var cdInst: tool.Cooldown.CdInst;
-                        cdInst = new tool.Cooldown.CdInst(1463812096, var25);
-                        cd2.fastCheck.set(1463812096, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(1463812096, var22, false);
             var9 = false;
         }
         if (!var9) {

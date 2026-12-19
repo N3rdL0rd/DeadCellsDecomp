@@ -363,28 +363,7 @@ class Taunt extends Power {
                 get2 = owner3.cd.fastCheck.get(226492416);
                 var var304: Float = (get2 == null ? 0.0 : get2.frames);
                 var var314: Float;
-                var314 = Math.ffloor(var304 / owner3.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
-                var get3: tool.Cooldown.CdInst;
-                get3 = cd2.fastCheck.get(226492416);
-                if (get3 != null && var314 < get3.frames && false) {
-                } else {
-                    if (var314 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            cd2.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            cd2.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var314;
-                        } else {
-                            var cdInst: tool.Cooldown.CdInst;
-                            cdInst = new tool.Cooldown.CdInst(226492416, var314);
-                            cd2.fastCheck.set(226492416, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
+                cd2._setF(226492416, var304 / owner3.cd.baseFps * 0.7 * cd3.baseFps, false);
                 owner3.lastSay.hideBg();
                 owner3.lastSay.tf.set_textColor(cast(var36, Int));
             }

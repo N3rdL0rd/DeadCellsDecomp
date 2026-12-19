@@ -93,7 +93,7 @@ class Blowgun extends tool.Cooldown.Weapon {
         th.filterByDistance(rcase * 2.0, null, null);
         th.filterUntargetables();
         th.removeBreakables();
-        th.filterBySight(null, false, null);
+        th.filterBySight(null, null, null);
         var var76: Null<Float> = 1.6;
         if (var76 == null) {
             var76 = 1.0;

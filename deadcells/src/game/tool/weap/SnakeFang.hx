@@ -321,7 +321,7 @@ class SnakeFang extends tool.Cooldown.Weapon {
         if (shortRangeOpponents.length == 0) {
             var owner5: en.Hero = this.owner;
             var th: tool.TargetHelper = owner5._team.get_targetHelper().init(owner5);
-            th.filterBySight(null, false, null);
+            th.filterBySight(null, null, null);
             th.keepIf(function(e: Entity): Bool {
         var var9: Float;
         var relativeTo2: Entity;

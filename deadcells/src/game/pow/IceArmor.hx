@@ -90,28 +90,7 @@ class IceArmor extends Power {
                 var cd2: tool.Cooldown;
                 cd2 = this.cd;
                 var var125: Float;
-                var125 = Math.ffloor(cast(castTime, Float) * this.cd.baseFps * 1000.0) / 1000.0;
-                var get2: tool.Cooldown.CdInst;
-                get2 = cd2.fastCheck.get(-1969225728);
-                if (get2 != null && var125 < get2.frames && false) {
-                } else {
-                    if (var125 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var125;
-                        } else {
-                            var cdInst: tool.Cooldown.CdInst;
-                            cdInst = new tool.Cooldown.CdInst(-1969225728, var125);
-                            cd2.fastCheck.set(-1969225728, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
+                cd2._setF(-1969225728, cast(castTime, Float) * this.cd.baseFps, false);
                 var lAudio2: LevelAudio;
                 lAudio2 = this.owner._level.lAudio;
                 var loadCache2: hxd.res.Sound;
@@ -269,28 +248,7 @@ class IceArmor extends Power {
                 var cd2: tool.Cooldown;
                 cd2 = ice.cd;
                 var var77: Float;
-                var77 = Math.ffloor(99999.0 * ice.cd.baseFps * 1000.0) / 1000.0;
-                var get2: tool.Cooldown.CdInst;
-                get2 = cd2.fastCheck.get(973078528);
-                if (get2 != null && var77 < get2.frames && false) {
-                } else {
-                    if (var77 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var77;
-                        } else {
-                            var cdInst: tool.Cooldown.CdInst;
-                            cdInst = new tool.Cooldown.CdInst(973078528, var77);
-                            cd2.fastCheck.set(973078528, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
+                cd2._setF(973078528, 99999.0 * ice.cd.baseFps, false);
                 ice.onTrigger();
                 if (ice.hasReceivedAffix("OilDeploy")) {
                     var get3: { var allowStacking: Bool; @:optional var bonusItem: Array<DynElem>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<DynElem>; @:optional var forbiddenItem: Array<DynElem>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<DynElem>; var sortPriority: Int; @:optional var synergy: Array<DynElem>; };

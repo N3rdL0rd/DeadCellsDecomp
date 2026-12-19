@@ -77,7 +77,7 @@ class LaserGlaiveBullet extends en.Bullet {
         th.filterByDistance(this.maxDist * 0.041666666666666664, null, null);
         th.filterUntargetables();
         th.removeBreakables();
-        th.filterBySight(null, false, null);
+        th.filterBySight(null, null, null);
         th.importantMob(2.0);
         th.is(en.Mob, cast 10);
         for (ent in this.hitEntities) {

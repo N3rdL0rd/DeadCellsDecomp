@@ -503,7 +503,7 @@ class Mushroom extends en.Interactive {
         super.kill();
         var th: tool.TargetHelper = this._team.get_targetHelper().init(this);
         th.filterUntargetables();
-        th.filterBySight(null, false, null);
+        th.filterBySight(null, null, null);
         var targets: Array<Entity> = ([] : Array<Entity>);
         var thCurrents: Array<{ var e: Entity; var out: Bool; var score: Float; }> = cast th.currents;
         for (var19 in thCurrents) {

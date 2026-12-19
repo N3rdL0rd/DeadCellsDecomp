@@ -198,26 +198,7 @@ class DiverseDeckElectro extends pow.DiverseDeck.DiverseDeckBase {
             }
             var5 = item3._itemData;
         }
-        var var43: Float = Math.ffloor(cast(var5.props.tick, Float) * cd3.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(480247808);
-        if (get2 != null && var43 < get2.frames && false) {
-        } else {
-            if (var43 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var43;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(480247808, var43);
-                    cd2.fastCheck.set(480247808, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(480247808, cast(var5.props.tick, Float) * cd3.baseFps, false);
         super.doActive();
     }
 
@@ -330,26 +311,7 @@ class DiverseDeckElectro extends pow.DiverseDeck.DiverseDeckBase {
                     }
                     var11 = item3._itemData;
                 }
-                var49 = Math.ffloor(cast(var11.props.tick, Float) * cd3.baseFps * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(480247808);
-                if (get2 != null && var49 < get2.frames && false) {
-                } else {
-                    if (var49 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var49;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(480247808, var49);
-                            cd2.fastCheck.set(480247808, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
+                cd2._setF(480247808, cast(var11.props.tick, Float) * cd3.baseFps, false);
             }
             this.lightning();
         }

@@ -826,27 +826,7 @@ class Dash extends Power {
                 }
                 var32 = (cast item5._itemData);
             }
-            var var123: Float = Math.ffloor(cast(var32.commonProps.autoTransformAfter, Float) * cd3.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1946157056);
-            if (get2 != null && var123 < get2.frames && false) {
-            } else {
-                if (var123 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var123;
-                    } else {
-                        var cdInst: tool.Cooldown.CdInst;
-                        cdInst = new tool.Cooldown.CdInst(-1946157056, var123);
-                        cd2.fastCheck.set(-1946157056, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(-1946157056, cast(var32.commonProps.autoTransformAfter, Float) * cd3.baseFps, false);
         }
     }
 
@@ -1904,28 +1884,7 @@ class Dash extends Power {
                 var35 = true;
             } else {
                 var var80: Float;
-                var80 = Math.ffloor(var73 * 1000.0) / 1000.0;
-                var get3: tool.Cooldown.CdInst;
-                get3 = cd3.fastCheck.get(1795162112);
-                if (get3 != null && var80 < get3.frames && false) {
-                } else {
-                    if (var80 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            cd3.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            cd3.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var80;
-                        } else {
-                            var cdInst2: tool.Cooldown.CdInst;
-                            cdInst2 = new tool.Cooldown.CdInst(1795162112, var80);
-                            cd3.fastCheck.set(1795162112, cdInst2);
-                            cd3.cdList.push(cdInst2);
-                        }
-                    }
-                }
+                cd3._setF(1795162112, var73, false);
                 var35 = false;
             }
             if (!var35) {

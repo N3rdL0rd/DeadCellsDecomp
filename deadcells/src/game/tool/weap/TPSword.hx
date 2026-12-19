@@ -391,7 +391,7 @@ class TPSword extends tool.Cooldown.Weapon {
         if (shortRangeOpponents.length == 0) {
             var owner3: en.Hero = this.owner;
             var th: tool.TargetHelper = owner3._team.get_targetHelper().init(owner3);
-            th.filterBySight(null, false, null);
+            th.filterBySight(null, null, null);
             th.keepIf(function(e: Entity): Bool {
         var var10: Float;
         var relativeTo2: Entity;

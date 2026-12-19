@@ -873,27 +873,7 @@ class Screamer extends en.Mob {
         super.onDamage(ad);
         if (!this.isAwake && ad.finalDmg > 0) {
             var cd2: tool.Cooldown = this.cd;
-            var var37: Float = Math.ffloor(5.0 * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(656408576);
-            if (get2 != null && var37 < get2.frames && false) {
-            } else {
-                if (var37 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var37;
-                    } else {
-                        var cdInst: tool.Cooldown.CdInst;
-                        cdInst = new tool.Cooldown.CdInst(656408576, var37);
-                        cd2.fastCheck.set(656408576, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(656408576, 5.0 * this.cd.baseFps, false);
             this.isAwake = true;
             this.isAlwaysUpdated = true;
             super.setNemesisTarget(this._level.game.hero);

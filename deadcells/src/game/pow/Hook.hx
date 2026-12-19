@@ -117,26 +117,7 @@ class Hook extends Power {
         if (r > 0.0) {
             var stunDuration: Float = 0.2 * this_.getDiminishingFactor(37, 1, 3, null);
             var this_Cd: tool.Cooldown = this_.cd;
-            var var67: Float = Math.ffloor(stunDuration * this_.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = this_Cd.fastCheck.get(1717567488);
-            if (get2 != null && var67 < get2.frames && false) {
-            } else {
-                if (var67 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        this_Cd.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        this_Cd.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var67;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(1717567488, var67);
-                        this_Cd.fastCheck.set(1717567488, cdInst);
-                        this_Cd.cdList.push(cdInst);
-                    }
-                }
-            }
+            this_Cd._setF(1717567488, stunDuration * this_.cd.baseFps, false);
             this_.cancelVelocities();
             var var85: Float = chain.dir * 0.2;
             this_.bump(var85, 0.0, null);
@@ -223,26 +204,7 @@ class Hook extends Power {
                 }
                 item11 = (cast item4._itemData);
             }
-            var var156: Float = Math.ffloor(cast(item11.props.castTime, Float) * cd4.baseFps * 1000.0) / 1000.0;
-            var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(-1977614336);
-            if (get3 != null && var156 < get3.frames && false) {
-            } else {
-                if (var156 <= 0.0 && get3 != null) {
-                    if (get3 != null) {
-                        cd3.cdList.remove(get3);
-                        get3.frames = 0.0;
-                        cd3.fastCheck.remove(get3.k);
-                    }
-                } else {
-                    if (get3 != null) {
-                        get3.frames = var156;
-                    } else {
-                        cdInst2 = new tool.Cooldown.CdInst(-1977614336, var156);
-                        cd3.fastCheck.set(-1977614336, cdInst2);
-                        cd3.cdList.push(cdInst2);
-                    }
-                }
-            }
+            cd3._setF(-1977614336, cast(item11.props.castTime, Float) * cd4.baseFps, false);
         } else {
             var cd2: Cooldown = chain.cd;
             cd2._setCd(637534208, 0.1 * chain.cd.baseFps, false, null);

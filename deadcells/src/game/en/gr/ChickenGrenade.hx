@@ -193,7 +193,7 @@ class ChickenGrenade extends en.Grenade {
     public function explosion(g: en.Grenade, power: Float, range: Float, bonus: Float, stackTime: Float): Void {
         var th: tool.TargetHelper = this._team.get_targetHelper().init(this);
         th.filterUntargetables();
-        th.filterBySight(null, false, null);
+        th.filterBySight(null, null, null);
         th.filterByGrenadeDistance(range, null);
         var var14: Array<Entity> = ([] : Array<Entity>);
         for (var22 in th.currents) {

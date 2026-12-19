@@ -336,27 +336,7 @@ class LightningRod extends Power {
         }
         if (!this.first) {
             var ownerCd: tool.Cooldown = owner.cd;
-            var var571: Float = Math.ffloor(0.2 * owner.cd.baseFps * 1000.0) / 1000.0;
-            var get3: tool.Cooldown.CdInst = ownerCd.fastCheck.get(482344960);
-            if (get3 != null && var571 < get3.frames && false) {
-            } else {
-                if (var571 <= 0.0 && get3 != null) {
-                    if (get3 != null) {
-                        ownerCd.cdList.remove(get3);
-                        get3.frames = 0.0;
-                        ownerCd.fastCheck.remove(get3.k);
-                    }
-                } else {
-                    if (get3 != null) {
-                        get3.frames = var571;
-                    } else {
-                        var cdInst: tool.Cooldown.CdInst;
-                        cdInst = new tool.Cooldown.CdInst(482344960, var571);
-                        ownerCd.fastCheck.set(482344960, cdInst);
-                        ownerCd.cdList.push(cdInst);
-                    }
-                }
-            }
+            ownerCd._setF(482344960, 0.2 * owner.cd.baseFps, false);
         }
     }
 
@@ -2610,27 +2590,7 @@ class LightningRod extends Power {
         if (cd2.fastCheck.exists(423624704)) {
             var12 = true;
         } else {
-            var var42: Float = Math.ffloor(var37 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(423624704);
-            if (get2 != null && var42 < get2.frames && false) {
-            } else {
-                if (var42 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var42;
-                    } else {
-                        var cdInst: tool.Cooldown.CdInst;
-                        cdInst = new tool.Cooldown.CdInst(423624704, var42);
-                        cd2.fastCheck.set(423624704, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(423624704, var37, false);
             var12 = false;
         }
         if (!var12) {

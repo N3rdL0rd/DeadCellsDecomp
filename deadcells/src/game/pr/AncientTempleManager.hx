@@ -123,28 +123,7 @@ class AncientTempleManager extends Process implements hxbit.Serializable {
                     var atstCd: tool.Cooldown;
                     atstCd = atst.cd;
                     var var124: Float;
-                    var124 = Math.ffloor(0.2 * atst.cd.baseFps * 1000.0) / 1000.0;
-                    var get2: tool.Cooldown.CdInst;
-                    get2 = atstCd.fastCheck.get(52428800);
-                    if (get2 != null && var124 < get2.frames && false) {
-                    } else {
-                        if (var124 <= 0.0 && get2 != null) {
-                            if (get2 != null) {
-                                atstCd.cdList.remove(get2);
-                                get2.frames = 0.0;
-                                atstCd.fastCheck.remove(get2.k);
-                            }
-                        } else {
-                            if (get2 != null) {
-                                get2.frames = var124;
-                            } else {
-                                var cdInst: tool.Cooldown.CdInst;
-                                cdInst = new tool.Cooldown.CdInst(52428800, var124);
-                                atstCd.fastCheck.set(52428800, cdInst);
-                                atstCd.cdList.push(cdInst);
-                            }
-                        }
-                    }
+                    atstCd._setF(52428800, 0.2 * atst.cd.baseFps, false);
                     var attachMob2: en.Mob;
                     attachMob2 = atst._level.attachMob(atst.lMob);
                     attachMob2.setPosCase(atst.cx, atst.cy, null, null);

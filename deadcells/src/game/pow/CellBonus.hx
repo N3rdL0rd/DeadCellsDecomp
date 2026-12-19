@@ -128,27 +128,7 @@ class CellBonus extends Power {
         if (cd2.fastCheck.exists(423624704)) {
             var9 = true;
         } else {
-            var var22: Float = Math.ffloor(var19 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(423624704);
-            if (get2 != null && var22 < get2.frames && false) {
-            } else {
-                if (var22 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var22;
-                    } else {
-                        var cdInst: tool.Cooldown.CdInst;
-                        cdInst = new tool.Cooldown.CdInst(423624704, var22);
-                        cd2.fastCheck.set(423624704, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(423624704, var19, false);
             var9 = false;
         }
         if (!var9) {

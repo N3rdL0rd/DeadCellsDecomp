@@ -259,27 +259,7 @@ class CollectorSpin extends Power {
                 }
                 var35 = (cast item6._itemData);
             }
-            var var200: Float = Math.ffloor((cast(propsCastTime, Float) + cast(var35.props.duration, Float)) * ownerCd2.baseFps * 1000.0) / 1000.0;
-            var get3: tool.Cooldown.CdInst = ownerCd.fastCheck.get(-2002780159);
-            if (get3 != null && var200 < get3.frames && false) {
-            } else {
-                if (var200 <= 0.0 && get3 != null) {
-                    if (get3 != null) {
-                        ownerCd.cdList.remove(get3);
-                        get3.frames = 0.0;
-                        ownerCd.fastCheck.remove(get3.k);
-                    }
-                } else {
-                    if (get3 != null) {
-                        get3.frames = var200;
-                    } else {
-                        var cdInst: tool.Cooldown.CdInst;
-                        cdInst = new tool.Cooldown.CdInst(-2002780159, var200);
-                        ownerCd.fastCheck.set(-2002780159, cdInst);
-                        ownerCd.cdList.push(cdInst);
-                    }
-                }
-            }
+            ownerCd._setF(-2002780159, (cast(propsCastTime, Float) + cast(var35.props.duration, Float)) * ownerCd2.baseFps, false);
             var owner3: en.Hero = (cast this.owner : en.Hero);
             var var219: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<DynElem>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<DynElem>; var tier1: String; var tier2: String; };
             if (this.item == null) {
@@ -547,27 +527,7 @@ class CollectorSpin extends Power {
                 }
                 var50 = (cast item12._itemData);
             }
-            var var399: Float = Math.ffloor((cast(propsCastTime4, Float) + cast(var50.props.duration, Float) + 1.0) * cd3.baseFps * 1000.0) / 1000.0;
-            var get4: tool.Cooldown.CdInst = cd2.fastCheck.get(1264582656);
-            if (get4 != null && var399 < get4.frames && false) {
-            } else {
-                if (var399 <= 0.0 && get4 != null) {
-                    if (get4 != null) {
-                        cd2.cdList.remove(get4);
-                        get4.frames = 0.0;
-                        cd2.fastCheck.remove(get4.k);
-                    }
-                } else {
-                    if (get4 != null) {
-                        get4.frames = var399;
-                    } else {
-                        var cdInst2: tool.Cooldown.CdInst;
-                        cdInst2 = new tool.Cooldown.CdInst(1264582656, var399);
-                        cd2.fastCheck.set(1264582656, cdInst2);
-                        cd2.cdList.push(cdInst2);
-                    }
-                }
-            }
+            cd2._setF(1264582656, (cast(propsCastTime4, Float) + cast(var50.props.duration, Float) + 1.0) * cd3.baseFps, false);
             var owner4: en.Hero = (cast this.owner : en.Hero);
             var var422: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<DynElem>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<DynElem>; var tier1: String; var tier2: String; };
             if (this.item == null) {
@@ -661,27 +621,7 @@ class CollectorSpin extends Power {
                 }
                 var458 = (cast item14._itemData);
             }
-            var var490: Float = Math.ffloor(cast(var458.props.castTime, Float) * cd5.baseFps * 1000.0) / 1000.0;
-            var get5: tool.Cooldown.CdInst = cd4.fastCheck.get(-1967128576);
-            if (get5 != null && var490 < get5.frames && false) {
-            } else {
-                if (var490 <= 0.0 && get5 != null) {
-                    if (get5 != null) {
-                        cd4.cdList.remove(get5);
-                        get5.frames = 0.0;
-                        cd4.fastCheck.remove(get5.k);
-                    }
-                } else {
-                    if (get5 != null) {
-                        get5.frames = var490;
-                    } else {
-                        var cdInst3: tool.Cooldown.CdInst;
-                        cdInst3 = new tool.Cooldown.CdInst(-1967128576, var490);
-                        cd4.fastCheck.set(-1967128576, cdInst3);
-                        cd4.cdList.push(cdInst3);
-                    }
-                }
-            }
+            cd4._setF(-1967128576, cast(var458.props.castTime, Float) * cd5.baseFps, false);
             (cast this.owner : en.Hero).spr.get_anim().play("atkSpinStart", null, null).onEnd(function() {
         if (this.cd.fastCheck.exists(-1967128576)) {
             var arg0Cd: tool.Cooldown = this.cd;
@@ -793,27 +733,7 @@ class CollectorSpin extends Power {
                 }
                 var570 = (cast item16._itemData);
             }
-            var var603: Float = Math.ffloor((timeLeft + cast(var570.props.duration, Float)) * ownerCd5.baseFps * 1000.0) / 1000.0;
-            var get7: tool.Cooldown.CdInst = ownerCd4.fastCheck.get(var566);
-            if (get7 != null && var603 < get7.frames && false) {
-            } else {
-                if (var603 <= 0.0 && get7 != null) {
-                    if (get7 != null) {
-                        ownerCd4.cdList.remove(get7);
-                        get7.frames = 0.0;
-                        ownerCd4.fastCheck.remove(get7.k);
-                    }
-                } else {
-                    if (get7 != null) {
-                        get7.frames = var603;
-                    } else {
-                        var cdInst4: tool.Cooldown.CdInst;
-                        cdInst4 = new tool.Cooldown.CdInst(var566, var603);
-                        ownerCd4.fastCheck.set(var566, cdInst4);
-                        ownerCd4.cdList.push(cdInst4);
-                    }
-                }
-            }
+            ownerCd4._setF(var566, (timeLeft + cast(var570.props.duration, Float)) * ownerCd5.baseFps, false);
             var owner5: en.Hero = (cast this.owner : en.Hero);
             var var623: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<DynElem>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<DynElem>; var tier1: String; var tier2: String; };
             if (this.item == null) {
@@ -949,27 +869,7 @@ class CollectorSpin extends Power {
                 }
                 var697 = (cast item19._itemData);
             }
-            var var732: Float = Math.ffloor((timeLeft + cast(var697.props.duration, Float) + 1.0) * cd7.baseFps * 1000.0) / 1000.0;
-            var get8: tool.Cooldown.CdInst = cd6.fastCheck.get(1264582656);
-            if (get8 != null && var732 < get8.frames && false) {
-            } else {
-                if (var732 <= 0.0 && get8 != null) {
-                    if (get8 != null) {
-                        cd6.cdList.remove(get8);
-                        get8.frames = 0.0;
-                        cd6.fastCheck.remove(get8.k);
-                    }
-                } else {
-                    if (get8 != null) {
-                        get8.frames = var732;
-                    } else {
-                        var cdInst5: tool.Cooldown.CdInst;
-                        cdInst5 = new tool.Cooldown.CdInst(1264582656, var732);
-                        cd6.fastCheck.set(1264582656, cdInst5);
-                        cd6.cdList.push(cdInst5);
-                    }
-                }
-            }
+            cd6._setF(1264582656, (timeLeft + cast(var697.props.duration, Float) + 1.0) * cd7.baseFps, false);
             var audioTmp2 = Audio.ME;
             var loaderTmp2 = hxd.Res.get_loader();
             audioTmp2.playUIEvent((cast loaderTmp2.loadCache("sfx/active/absorb2.wav", hxd.res.Sound) : hxd.res.Sound), null);
@@ -4129,28 +4029,7 @@ class CollectorSpin extends Power {
                 var28 = true;
             } else {
                 var var83: Float;
-                var83 = Math.ffloor(var78 * 1000.0) / 1000.0;
-                var get2: tool.Cooldown.CdInst;
-                get2 = cd2.fastCheck.get(-1788870656);
-                if (get2 != null && var83 < get2.frames && false) {
-                } else {
-                    if (var83 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var83;
-                        } else {
-                            var cdInst: tool.Cooldown.CdInst;
-                            cdInst = new tool.Cooldown.CdInst(-1788870656, var83);
-                            cd2.fastCheck.set(-1788870656, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
+                cd2._setF(-1788870656, var78, false);
                 var28 = false;
             }
             if (!var28) {
@@ -4169,27 +4048,7 @@ class CollectorSpin extends Power {
         if (ownerCd.fastCheck.exists(1375731712)) {
             var43 = true;
         } else {
-            var var142: Float = Math.ffloor(var135 * 1000.0) / 1000.0;
-            var get3: tool.Cooldown.CdInst = ownerCd.fastCheck.get(1375731712);
-            if (get3 != null && var142 < get3.frames && false) {
-            } else {
-                if (var142 <= 0.0 && get3 != null) {
-                    if (get3 != null) {
-                        ownerCd.cdList.remove(get3);
-                        get3.frames = 0.0;
-                        ownerCd.fastCheck.remove(get3.k);
-                    }
-                } else {
-                    if (get3 != null) {
-                        get3.frames = var142;
-                    } else {
-                        var cdInst2: tool.Cooldown.CdInst;
-                        cdInst2 = new tool.Cooldown.CdInst(1375731712, var142);
-                        ownerCd.fastCheck.set(1375731712, cdInst2);
-                        ownerCd.cdList.push(cdInst2);
-                    }
-                }
-            }
+            ownerCd._setF(1375731712, var135, false);
             var43 = false;
         }
         if (!var43 && !this.cd.fastCheck.exists(-1967128576)) {

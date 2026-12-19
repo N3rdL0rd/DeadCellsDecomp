@@ -82,71 +82,11 @@ class PolloPower extends Entity {
         this.pHero.setAffectS(13, cast(this.baseInf.props.duration, Float));
         this.pHero.disableRepellingForS(cast(this.baseInf.props.duration, Float), null);
         var cd2: tool.Cooldown = this.cd;
-        var var61: Float = Math.ffloor(cast(this.baseInf.props.duration, Float) * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(354418688);
-        if (get2 != null && var61 < get2.frames && false) {
-        } else {
-            if (var61 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var61;
-                } else {
-                    var cdInst: tool.Cooldown.CdInst;
-                    cdInst = new tool.Cooldown.CdInst(354418688, var61);
-                    cd2.fastCheck.set(354418688, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(354418688, cast(this.baseInf.props.duration, Float) * this.cd.baseFps, false);
         var pHeroCd: tool.Cooldown = this.pHero.cd;
-        var var90: Float = Math.ffloor(cast(this.baseInf.props.duration, Float) * this.pHero.cd.baseFps * 1000.0) / 1000.0;
-        var get3: tool.Cooldown.CdInst = pHeroCd.fastCheck.get(354418688);
-        if (get3 != null && var90 < get3.frames && false) {
-        } else {
-            if (var90 <= 0.0 && get3 != null) {
-                if (get3 != null) {
-                    pHeroCd.cdList.remove(get3);
-                    get3.frames = 0.0;
-                    pHeroCd.fastCheck.remove(get3.k);
-                }
-            } else {
-                if (get3 != null) {
-                    get3.frames = var90;
-                } else {
-                    var cdInst2: tool.Cooldown.CdInst;
-                    cdInst2 = new tool.Cooldown.CdInst(354418688, var90);
-                    pHeroCd.fastCheck.set(354418688, cdInst2);
-                    pHeroCd.cdList.push(cdInst2);
-                }
-            }
-        }
+        pHeroCd._setF(354418688, cast(this.baseInf.props.duration, Float) * this.pHero.cd.baseFps, false);
         var cd3: tool.Cooldown = this.cd;
-        var var119: Float = Math.ffloor(this.delayBetweenBombs * this.cd.baseFps * 1000.0) / 1000.0;
-        var get4: tool.Cooldown.CdInst = cd3.fastCheck.get(970981376);
-        if (get4 != null && var119 < get4.frames && false) {
-        } else {
-            if (var119 <= 0.0 && get4 != null) {
-                if (get4 != null) {
-                    cd3.cdList.remove(get4);
-                    get4.frames = 0.0;
-                    cd3.fastCheck.remove(get4.k);
-                }
-            } else {
-                if (get4 != null) {
-                    get4.frames = var119;
-                } else {
-                    var cdInst3: tool.Cooldown.CdInst;
-                    cdInst3 = new tool.Cooldown.CdInst(970981376, var119);
-                    cd3.fastCheck.set(970981376, cdInst3);
-                    cd3.cdList.push(cdInst3);
-                }
-            }
-        }
+        cd3._setF(970981376, this.delayBetweenBombs * this.cd.baseFps, false);
     }
 
     public override function onCooldownEnd(k: String, subIndex: Int): Void {
@@ -160,28 +100,7 @@ class PolloPower extends Entity {
                 var cd2: tool.Cooldown;
                 cd2 = this.cd;
                 var var24: Float;
-                var24 = Math.ffloor(this.delayBetweenBombs * this.cd.baseFps * 1000.0) / 1000.0;
-                var get2: tool.Cooldown.CdInst;
-                get2 = cd2.fastCheck.get(970981376);
-                if (get2 != null && var24 < get2.frames && false) {
-                } else {
-                    if (var24 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var24;
-                        } else {
-                            var cdInst: tool.Cooldown.CdInst;
-                            cdInst = new tool.Cooldown.CdInst(970981376, var24);
-                            cd2.fastCheck.set(970981376, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
+                cd2._setF(970981376, this.delayBetweenBombs * this.cd.baseFps, false);
             }
         }
     }
@@ -428,27 +347,7 @@ class PolloPower extends Entity {
         }
         g.bump(-this.dir * 0.65, -0.25, null);
         var gCd: tool.Cooldown = g.cd;
-        var var177: Float = Math.ffloor(cast(this.baseInf.props.duration2, Float) * g.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = gCd.fastCheck.get(369098752);
-        if (get2 != null && var177 < get2.frames && false) {
-        } else {
-            if (var177 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    gCd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    gCd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var177;
-                } else {
-                    var cdInst: tool.Cooldown.CdInst;
-                    cdInst = new tool.Cooldown.CdInst(369098752, var177);
-                    gCd.fastCheck.set(369098752, cdInst);
-                    gCd.cdList.push(cdInst);
-                }
-            }
-        }
+        gCd._setF(369098752, cast(this.baseInf.props.duration2, Float) * g.cd.baseFps, false);
         g.onTrigger = () -> {
         var var9: Float;
         var var31: String;

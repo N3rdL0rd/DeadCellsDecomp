@@ -44,7 +44,7 @@ class ThrowingKnife extends tool.Cooldown.Weapon {
         th.filterByDistance(rcase * 2.0, null, null);
         th.filterUntargetables();
         th.removeBreakables();
-        th.filterBySight(null, false, null);
+        th.filterBySight(null, null, null);
         var var72: Null<Float> = 1.6;
         if (var72 == null) {
             var72 = 1.0;

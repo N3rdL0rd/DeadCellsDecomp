@@ -118,7 +118,7 @@ class Pokebomb extends en.gr.GrenadeSkill {
         var range: Null<Float> = item2._itemData.commonProps.explosionRange;
         th.filterUntargetables();
         th.filterByClass(en.Mob);
-        th.filterBySight(null, false, null);
+        th.filterBySight(null, null, null);
         th.filterByGrenadeDistance(cast(range, Float), null);
         th.canBeElite(cast 10000);
         var t1: Entity = th.getBest();

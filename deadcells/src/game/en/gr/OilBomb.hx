@@ -98,7 +98,7 @@ class OilBomb extends en.gr.GrenadeSkill {
         var var521: Null<Float>;
         var var596: Null<Float>;
         var th: tool.TargetHelper = this._team.get_targetHelper().init(this);
-        th.filterBySight(null, false, null);
+        th.filterBySight(null, null, null);
         th.filterUntargetables();
         var item3: tool.InventItem = this.item;
         if (item3._itemData == null) {

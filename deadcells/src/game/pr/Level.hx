@@ -2261,28 +2261,7 @@ import ui.hud.MiniMap;
                 get2 = gameHero.cd.fastCheck.get(226492416);
                 var var36: Float = (get2 == null ? 0.0 : get2.frames);
                 var var48: Float;
-                var48 = Math.ffloor(var36 / gameHero.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
-                var get3: tool.Cooldown.CdInst;
-                get3 = cd2.fastCheck.get(226492416);
-                if (get3 != null && var48 < get3.frames && false) {
-                } else {
-                    if (var48 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            cd2.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            cd2.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var48;
-                        } else {
-                            var cdInst: tool.Cooldown.CdInst;
-                            cdInst = new tool.Cooldown.CdInst(226492416, var48);
-                            cd2.fastCheck.set(226492416, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
+                cd2._setF(226492416, var36 / gameHero.cd.baseFps * 0.7 * cd3.baseFps, false);
                 gameHero.lastSay.hideBg();
                 gameHero.lastSay.tf.set_textColor(16777215);
             }
@@ -2485,27 +2464,7 @@ import ui.hud.MiniMap;
             }
         }
         var eCd: tool.Cooldown = e.cd;
-        var var114: Float = Math.ffloor(99999.0 * e.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = eCd.fastCheck.get(190840832);
-        if (get2 != null && var114 < get2.frames && false) {
-        } else {
-            if (var114 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    eCd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    eCd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var114;
-                } else {
-                    var cdInst: tool.Cooldown.CdInst;
-                    cdInst = new tool.Cooldown.CdInst(190840832, var114);
-                    eCd.fastCheck.set(190840832, cdInst);
-                    eCd.cdList.push(cdInst);
-                }
-            }
-        }
+        eCd._setF(190840832, 99999.0 * e.cd.baseFps, false);
         return e;
     }
 

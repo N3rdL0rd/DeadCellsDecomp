@@ -210,26 +210,7 @@ class DamageAura extends Power {
         if (cd2.fastCheck.exists(423624704)) {
             var12 = true;
         } else {
-            var var61: Float = Math.ffloor(var57 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(423624704);
-            if (get2 != null && var61 < get2.frames && false) {
-            } else {
-                if (var61 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var61;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(423624704, var61);
-                        cd2.fastCheck.set(423624704, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(423624704, var57, false);
             var12 = false;
         }
         if (!var12) {

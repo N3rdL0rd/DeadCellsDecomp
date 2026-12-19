@@ -29,26 +29,7 @@ class ExtraHeal extends Power {
         var d: Float = this.owner.spr.get_anim().getDurationS(30.0) / spd - 0.05;
         (cast this.owner : en.Hero).lockControlsS(d + 0.1);
         var cd2: tool.Cooldown = this.cd;
-        var var69: Float = Math.ffloor(d * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(257949696);
-        if (get2 != null && var69 < get2.frames && false) {
-        } else {
-            if (var69 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var69;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(257949696, var69);
-                    cd2.fastCheck.set(257949696, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(257949696, d * this.cd.baseFps, false);
         if (this.item == null) {
             var32 = null;
         } else {

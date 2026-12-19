@@ -36,26 +36,7 @@ class CastleFly extends en.mob.Fly {
             if (cd2.fastCheck.exists(643825664)) {
                 var11 = true;
             } else {
-                var25 = Math.ffloor(var21 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(643825664);
-                if (get2 != null && var25 < get2.frames && false) {
-                } else {
-                    if (var25 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var25;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(643825664, var25);
-                            cd2.fastCheck.set(643825664, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
+                cd2._setF(643825664, var21, false);
                 var11 = false;
             }
         } else {

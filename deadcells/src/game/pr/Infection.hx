@@ -191,27 +191,7 @@ class Infection extends Process {
         if (mob.cd != null) {
             var mobCd: tool.Cooldown = mob.cd;
             var var8: Float = (overrideTime > 0.0 ? overrideTime : cast 15);
-            var var24: Float = Math.ffloor(var8 * mob.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = mobCd.fastCheck.get(109051904);
-            if (get2 != null && var24 < get2.frames && false) {
-            } else {
-                if (var24 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        mobCd.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        mobCd.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var24;
-                    } else {
-                        var cdInst: tool.Cooldown.CdInst;
-                        cdInst = new tool.Cooldown.CdInst(109051904, var24);
-                        mobCd.fastCheck.set(109051904, cdInst);
-                        mobCd.cdList.push(cdInst);
-                    }
-                }
-            }
+            mobCd._setF(109051904, var8 * mob.cd.baseFps, false);
         }
     }
 

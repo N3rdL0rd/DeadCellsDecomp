@@ -74,26 +74,7 @@ class GardenerSicklesPower extends Power {
         this.owner.setAffectS(4, cast(castTime, Float));
         (cast this.owner : en.Hero).lockControlsS(cast(castTime, Float));
         var cd2: tool.Cooldown = this.cd;
-        var var101: Float = Math.ffloor(cast(castTime, Float) * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-2000683008);
-        if (get2 != null && var101 < get2.frames && false) {
-        } else {
-            if (var101 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var101;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(-2000683008, var101);
-                    cd2.fastCheck.set(-2000683008, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(-2000683008, cast(castTime, Float) * this.cd.baseFps, false);
         super.setDurationS(99999.0);
         var audioTmp1 = this.owner._level.lAudio;
         var loaderTmp1 = hxd.Res.get_loader();
@@ -259,27 +240,7 @@ class GardenerSicklesPower extends Power {
             }
             var30 = (cast item6._itemData);
         }
-        var var119: Float = Math.ffloor(cast(var30.props.lock, Float) * bCd2.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = bCd.fastCheck.get(-1998585856);
-        if (get2 != null && var119 < get2.frames && false) {
-        } else {
-            if (var119 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    bCd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    bCd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var119;
-                } else {
-                    var cdInst: tool.Cooldown.CdInst;
-                    cdInst = new tool.Cooldown.CdInst(-1998585856, var119);
-                    bCd.fastCheck.set(-1998585856, cdInst);
-                    bCd.cdList.push(cdInst);
-                }
-            }
-        }
+        bCd._setF(-1998585856, cast(var30.props.lock, Float) * bCd2.baseFps, false);
         return b;
     }
 

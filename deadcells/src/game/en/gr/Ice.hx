@@ -157,7 +157,7 @@ class Ice extends en.gr.GrenadeSkill {
         var var871: Null<Float>;
         var th: tool.TargetHelper = this._team.get_targetHelper().init(this);
         th.filterUntargetables();
-        th.filterBySight(null, false, null);
+        th.filterBySight(null, null, null);
         var item3: tool.InventItem = this.item;
         if (item3._itemData == null) {
             var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;

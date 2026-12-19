@@ -69,26 +69,7 @@ class BatVolley extends Power {
         super.setDurationS(d + cast(var24.props.duration, Float));
         (cast this.owner : en.Hero).lockControlsS(d + 0.05);
         var cd2: tool.Cooldown = this.cd;
-        var var87: Float = Math.ffloor(14.0 * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(257949696);
-        if (get2 != null && var87 < get2.frames && false) {
-        } else {
-            if (var87 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var87;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(257949696, var87);
-                    cd2.fastCheck.set(257949696, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(257949696, 14.0, false);
         var p: HSprite = this.owner._level.fx.playWeaponFx(o, "fxBatVolley", spd, null, null, null);
         var audioTmp1 = this.owner._level.lAudio;
         var loaderTmp1 = hxd.Res.get_loader();
@@ -377,27 +358,7 @@ class BatVolley extends Power {
             }
             var174 = (cast item8._itemData);
         }
-        var var205: Float = Math.ffloor(cast(var174.props.castTime, Float) * cd3.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1954545664);
-        if (get2 != null && var205 < get2.frames && false) {
-        } else {
-            if (var205 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var205;
-                } else {
-                    var cdInst: tool.Cooldown.CdInst;
-                    cdInst = new tool.Cooldown.CdInst(-1954545664, var205);
-                    cd2.fastCheck.set(-1954545664, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(-1954545664, cast(var174.props.castTime, Float) * cd3.baseFps, false);
     }
 
     public function throwBat(): Void {
@@ -851,27 +812,7 @@ class BatVolley extends Power {
                 }
                 var68 = (cast item12._itemData);
             }
-            var var379: Float = Math.ffloor(cast(var68.props.castTime, Float) * cd3.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1954545664);
-            if (get2 != null && var379 < get2.frames && false) {
-            } else {
-                if (var379 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var379;
-                    } else {
-                        var cdInst: tool.Cooldown.CdInst;
-                        cdInst = new tool.Cooldown.CdInst(-1954545664, var379);
-                        cd2.fastCheck.set(-1954545664, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(-1954545664, cast(var68.props.castTime, Float) * cd3.baseFps, false);
         }
     }
 
