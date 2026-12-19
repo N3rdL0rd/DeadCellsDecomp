@@ -16,7 +16,7 @@ class TwitchUpItemFound extends GameCinematic {
     public var icon: Icon;
 
     public function new(hero: en.Hero, e: Entity, item: tool.InventItem, iconX: Float, iconY: Float, onComplete: ((Bool) -> Void)) {
-        var var11: String = "";
+        var var11: String;
         super();
         hero.cancelVelocities();
         var itemKind3: tool.InventItemKind = item.kind;

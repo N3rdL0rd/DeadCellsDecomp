@@ -301,7 +301,7 @@ class BouncingStoneBullet extends en.Bullet {
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroItem(parent2, baseInventItem2, Std.int(var11 * (1.0 / (this.splitCount + 2))));
         atk.addTag(14);
         atk.addTag(7);
-        var ang: Float = 0.0;
+        var ang: Float;
         if (this.dir == 1) {
             if (isTop) {
                 ang = Math.PI * 1.8;

@@ -23,7 +23,7 @@ class AnathemaProjectile extends Entity {
     public var canTouch: Bool;
 
     public function new(from: en.Hero, w: tool.Cooldown.Weapon, angle: Float) {
-        var var17: String = "";
+        var var17: String;
         this.appliedCurse = false;
         super(from._level, from.cx, from.cy);
         this.parent = from;

@@ -1287,7 +1287,7 @@ class Beheaded extends en.Hero {
     }
 
     public override function hasWeaponEquipped(id: String): Bool {
-        var var11: String = "";
+        var var11: String;
         var var13: Bool;
         var notFlyingSwordWeapon: tool.Cooldown.Weapon = this.weaponsManager.findInMain(tool.weap.NotFlyingSword);
         if (notFlyingSwordWeapon != null) {

@@ -307,20 +307,10 @@ class RhythmicBlade extends tool.Cooldown.Weapon {
         this.beatFxAlpha = 1.0;
         var target: Float = this.beatFx.y + (cast -24);
         var tw2: Tweenie = this.tw;
-        var var40: (Void -> Dynamic) = () -> this.beatFxY;
-        var var41: (Void -> Float) = (var40 == null ? null : () -> cast(var40(), Float));
-        var var42: ((Dynamic) -> Void) = (_setV) -> this.beatFxY = cast(_setV, Float);
-        var var43: ((Float) -> Void);
-        var43 = var42;
-        var _tween: Tween = tw2.create_(var41, var43, null, target, TType.TBurnIn, 500.0);
+        var _tween: Tween = tw2.create_(function(): Dynamic { return this.beatFxY; }, function(_setV: Dynamic): Void { this.beatFxY = cast(_setV, Float); }, null, target, TType.TBurnIn, 500.0);
         _tween.end(this.resetBeatFx);
         var tw3: Tweenie = this.tw;
-        var var123: (Void -> Dynamic) = () -> this.beatFxAlpha;
-        var var124: (Void -> Float) = (var123 == null ? null : () -> cast(var123(), Float));
-        var var125: ((Dynamic) -> Void) = (_setV) -> this.beatFxAlpha = cast(_setV, Float);
-        var var126: ((Float) -> Void);
-        var126 = var125;
-        _tween = tw3.create_(var124, var126, null, 0.0, TType.TBurnOut, 500.0);
+        _tween = tw3.create_(function(): Dynamic { return this.beatFxAlpha; }, function(_setV: Dynamic): Void { this.beatFxAlpha = cast(_setV, Float); }, null, 0.0, TType.TBurnOut, 500.0);
     }
 
     public function resetBeatFx(): Void {

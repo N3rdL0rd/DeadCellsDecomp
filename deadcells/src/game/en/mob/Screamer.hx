@@ -562,7 +562,7 @@ class Screamer extends en.Mob {
 
     public function getDisabledSword(): en.mob.ScreamerSword {
         var s: en.mob.ScreamerSword;
-        var s: en.mob.ScreamerSword = null;
+        var s: en.mob.ScreamerSword;
         for (s_it in this.swords) {
             s = s_it;
             if (!s.isActivated) {

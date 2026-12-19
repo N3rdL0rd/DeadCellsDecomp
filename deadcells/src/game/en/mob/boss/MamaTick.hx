@@ -3583,13 +3583,8 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             arm.stopAnnounce();
         }
         var tw2: Tweenie = this.tw;
-        var var60: (Void -> Dynamic) = () -> this.sprOffsetY;
-        var var61: (Void -> Float) = (var60 == null ? null : () -> cast(var60(), Float));
-        var var62: ((Dynamic) -> Void) = (_setV) -> this.sprOffsetY = cast(_setV, Float);
-        var var63: ((Float) -> Void);
-        var63 = var62;
         var var65: TType = (t == this.changePosInf.charge ? TType.TElasticStart : TType.TEaseOut);
-        var _tween: Tween = tw2.create_(var61, var63, null, 610.0, var65, t * 1000.0);
+        var _tween: Tween = tw2.create_(function(): Dynamic { return this.sprOffsetY; }, function(_setV: Dynamic): Void { this.sprOffsetY = cast(_setV, Float); }, null, 610.0, var65, t * 1000.0);
         super.cleanDOT();
         super.removeAllAffects(94);
         this.cancelDelayers();
@@ -4279,12 +4274,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var offset: Array<Float> = [0.2];
         var width: Int = 10;
         var tw2: Tweenie = this.tw;
-        var var77: (Void -> Dynamic) = () -> offset[0];
-        var var78: (Void -> Float) = (var77 == null ? null : () -> cast(var77(), Float));
-        var var79: ((Dynamic) -> Void) = (_setV) -> offset[0] = cast(_setV, Float);
-        var var80: ((Float) -> Void);
-        var80 = var79;
-        var _tween: Tween = tw2.create_(var78, var80, null, 1.0, TType.TEaseOut, this.changeSideInf.charge * 0.3 * 1000.0);
+        var _tween: Tween = tw2.create_(function(): Dynamic { return offset[0]; }, function(_setV: Dynamic): Void { offset[0] = cast(_setV, Float); }, null, 1.0, TType.TEaseOut, this.changeSideInf.charge * 0.3 * 1000.0);
         _tween.update(() -> {
         var cd3: Bool;
         var x: Float;
@@ -8688,12 +8678,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var9 = var8;
         var _tween: Tween = tw2.create_(var7, var9, null, (switch (originalX) { case __ClosureCtx_15050.Ctx(__param, _, _): __param; })[0], TType.TEaseOut, 200.0);
         var tw3: Tweenie = (switch (originalX) { case __ClosureCtx_15050.Ctx(_, _, __param): __param; }).tw;
-        var var26: (Void -> Dynamic) = () -> (switch (originalX) { case __ClosureCtx_15050.Ctx(_, _, __param): __param; }).leftArm.ry;
-        var var27: (Void -> Float) = (var26 == null ? null : () -> cast(var26(), Float));
-        var var28: ((Dynamic) -> Void) = (originalY) -> (switch (originalX) { case __ClosureCtx_15050.Ctx(_, _, __param): __param; }).leftArm.ry = cast(originalY, Float);
-        var var29: ((Float) -> Void);
-        var29 = var28;
-        _tween = tw3.create_(var27, var29, null, (switch (originalX) { case __ClosureCtx_15050.Ctx(_, __param, _): __param; })[0], TType.TEaseOut, 200.0);
+        _tween = tw3.create_(function(): Dynamic { return (switch (originalX) { case __ClosureCtx_15050.Ctx(_, _, __param): __param; }).leftArm.ry; }, function(originalY: Dynamic): Void { (switch (originalX) { case __ClosureCtx_15050.Ctx(_, _, __param): __param; }).leftArm.ry = cast(originalY, Float); }, null, (switch (originalX) { case __ClosureCtx_15050.Ctx(_, __param, _): __param; })[0], TType.TEaseOut, 200.0);
     }
 
     public static function __anon_29790(atk: __ClosureCtx_15003): Void {

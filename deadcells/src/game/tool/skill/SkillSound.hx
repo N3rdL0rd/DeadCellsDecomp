@@ -50,7 +50,7 @@ class SkillSound extends tool.skill.SkillEvent {
     }
 
     public override function trigger(overrideDir: Null<Int>): Void {
-        var event: Event = null;
+        var event: Event;
         if (this.spatialized) {
             event = pr.Game.ME.curLevel.lAudio.playEventOn(this.sound, this.skill.owner, this.volume, this.pitch, null);
         } else {

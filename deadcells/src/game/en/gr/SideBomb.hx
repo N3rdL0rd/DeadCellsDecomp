@@ -62,7 +62,7 @@ class SideBomb extends en.gr.GrenadeSkill {
     }
 
     public override dynamic function onTrigger(): Void {
-        var var11: String = "";
+        var var11: String;
         var e: en.mob.S_HeroWorm;
         var commonPropsAmmo: Null<Int>;
         var item6: tool.InventItem;

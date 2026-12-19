@@ -306,7 +306,7 @@ class PrisonCourtyard extends BiomeDisp {
         var levelSlib: SpriteLib = this.level.slib;
         var var130: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
         var horizonY2: Int;
-        var horizonY2: Int = 0;
+        var horizonY2: Int;
         for (var54_it in (levelSlib.groups.get("bg/bgFar") : LibGroup).anim) {
             horizonY2 = var54_it;
             var130.push(this.level.slib.getTile("bg/bgFar", horizonY2, 0.0, 1.0, null));
@@ -324,7 +324,7 @@ class PrisonCourtyard extends BiomeDisp {
         this.cloudGroups.push(p1);
         var levelSlib2: SpriteLib = this.level.slib;
         var tiles: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
-        var horizonY2: Int = 0;
+        var horizonY2: Int;
         for (var54_it in (levelSlib2.groups.get("bg/fog") : LibGroup).anim) {
             horizonY2 = var54_it;
             tiles.push(this.level.slib.getTile("bg/fog", horizonY2, 0.0, 0.8, null));
@@ -335,7 +335,7 @@ class PrisonCourtyard extends BiomeDisp {
         super.applyLayerConf(p1, "BackgroundNear");
         var levelSlib3: SpriteLib = this.level.slib;
         var var186: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
-        var horizonY2: Int = 0;
+        var horizonY2: Int;
         for (var54_it in (levelSlib3.groups.get("bg/bgNearD") : LibGroup).anim) {
             horizonY2 = var54_it;
             var186.push(this.level.slib.getTile("bg/bgNearD", horizonY2, 0.0, 1.0, null));
@@ -343,7 +343,7 @@ class PrisonCourtyard extends BiomeDisp {
         var botTiles: Array<h2d.Tile> = var186;
         var levelSlib4: SpriteLib = this.level.slib;
         var topTiles: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
-        var horizonY2: Int = 0;
+        var horizonY2: Int;
         for (var54_it in (levelSlib4.groups.get("bg/bgNearDTile") : LibGroup).anim) {
             horizonY2 = var54_it;
             topTiles.push(this.level.slib.getTile("bg/bgNearDTile", horizonY2, 0.0, 1.0, null));
@@ -361,7 +361,7 @@ class PrisonCourtyard extends BiomeDisp {
         this.cloudGroups.push(p2);
         var levelSlib5: SpriteLib = this.level.slib;
         tiles = ([] : Array<h2d.Tile>);
-        var horizonY2: Int = 0;
+        var horizonY2: Int;
         for (var54_it in (levelSlib5.groups.get("bg/fog") : LibGroup).anim) {
             horizonY2 = var54_it;
             tiles.push(this.level.slib.getTile("bg/fog", horizonY2, 0.0, 0.75, null));
@@ -372,7 +372,7 @@ class PrisonCourtyard extends BiomeDisp {
         super.applyLayerConf(p2, "BackgroundNear");
         var levelSlib6: SpriteLib = this.level.slib;
         var var272: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
-        var horizonY2: Int = 0;
+        var horizonY2: Int;
         for (var54_it in (levelSlib6.groups.get("bg/bgNearC") : LibGroup).anim) {
             horizonY2 = var54_it;
             var272.push(this.level.slib.getTile("bg/bgNearC", horizonY2, 0.0, 1.0, null));
@@ -380,7 +380,7 @@ class PrisonCourtyard extends BiomeDisp {
         var botTiles1: Array<h2d.Tile> = var272;
         var levelSlib7: SpriteLib = this.level.slib;
         var topTiles1: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
-        var horizonY2: Int = 0;
+        var horizonY2: Int;
         for (var54_it in (levelSlib7.groups.get("bg/bgNearCTile") : LibGroup).anim) {
             horizonY2 = var54_it;
             topTiles1.push(this.level.slib.getTile("bg/bgNearCTile", horizonY2, 0.0, 1.0, null));
@@ -406,7 +406,7 @@ class PrisonCourtyard extends BiomeDisp {
         this.cloudGroups.push(p3);
         var levelSlib8: SpriteLib = this.level.slib;
         tiles = ([] : Array<h2d.Tile>);
-        var horizonY2: Int = 0;
+        var horizonY2: Int;
         for (var54_it in (levelSlib8.groups.get("bg/fog") : LibGroup).anim) {
             horizonY2 = var54_it;
             tiles.push(this.level.slib.getTile("bg/fog", horizonY2, 0.0, 0.7, null));
@@ -417,7 +417,7 @@ class PrisonCourtyard extends BiomeDisp {
         super.applyLayerConf(p3, "BackgroundNear");
         var levelSlib9: SpriteLib = this.level.slib;
         var var360: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
-        var horizonY2: Int = 0;
+        var horizonY2: Int;
         for (var54_it in (levelSlib9.groups.get("bg/bgNearB") : LibGroup).anim) {
             horizonY2 = var54_it;
             var360.push(this.level.slib.getTile("bg/bgNearB", horizonY2, 0.0, 1.0, null));
@@ -425,7 +425,7 @@ class PrisonCourtyard extends BiomeDisp {
         var botTiles2: Array<h2d.Tile> = var360;
         var levelSlib10: SpriteLib = this.level.slib;
         var topTiles2: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
-        var horizonY2: Int = 0;
+        var horizonY2: Int;
         for (var54_it in (levelSlib10.groups.get("bg/bgNearBTile") : LibGroup).anim) {
             horizonY2 = var54_it;
             topTiles2.push(this.level.slib.getTile("bg/bgNearBTile", horizonY2, 0.0, 1.0, null));
@@ -451,7 +451,7 @@ class PrisonCourtyard extends BiomeDisp {
         this.cloudGroups.push(p4);
         var levelSlib11: SpriteLib = this.level.slib;
         tiles = ([] : Array<h2d.Tile>);
-        var horizonY2: Int = 0;
+        var horizonY2: Int;
         for (var54_it in (levelSlib11.groups.get("bg/fog") : LibGroup).anim) {
             horizonY2 = var54_it;
             tiles.push(this.level.slib.getTile("bg/fog", horizonY2, 0.0, 0.65, null));

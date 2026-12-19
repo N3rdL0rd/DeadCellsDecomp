@@ -1334,12 +1334,7 @@ class Blobby extends en.Mob {
     public static function __anon_27440(inf: __ClosureCtx_12355): Void {
         (switch (inf) { case __ClosureCtx_12355.Ctx(_, _, __param): __param; }).setAffectS(5, (switch (inf) { case __ClosureCtx_12355.Ctx(__param, _, _): __param; }).charge + (switch (inf) { case __ClosureCtx_12355.Ctx(__param, _, _): __param; }).lockAiAfter);
         var tw2: Tweenie = (switch (inf) { case __ClosureCtx_12355.Ctx(_, _, __param): __param; }).tw;
-        var var11: (Void -> Dynamic) = () -> (switch (inf) { case __ClosureCtx_12355.Ctx(_, _, __param): __param; }).sprScaleY;
-        var var12: (Void -> Float) = (var11 == null ? null : () -> cast(var11(), Float));
-        var var13: ((Dynamic) -> Void) = (atk) -> (switch (inf) { case __ClosureCtx_12355.Ctx(_, _, __param): __param; }).sprScaleY = cast(atk, Float);
-        var var14: ((Float) -> Void);
-        var14 = var13;
-        var _tween: Tween = tw2.create_(var12, var14, null, 0.0, TType.TElasticStart, (switch (inf) { case __ClosureCtx_12355.Ctx(__param, _, _): __param; }).charge * 1000.0);
+        var _tween: Tween = tw2.create_(function(): Dynamic { return (switch (inf) { case __ClosureCtx_12355.Ctx(_, _, __param): __param; }).sprScaleY; }, function(atk: Dynamic): Void { (switch (inf) { case __ClosureCtx_12355.Ctx(_, _, __param): __param; }).sprScaleY = cast(atk, Float); }, null, 0.0, TType.TElasticStart, (switch (inf) { case __ClosureCtx_12355.Ctx(__param, _, _): __param; }).charge * 1000.0);
         var var37: (Void -> Float) = function(): Float {
         var var1: en.mob.Blobby = (switch (inf) { case __ClosureCtx_12355.Ctx(_, _, __param): __param; });
         var var5: Float = 2.0 - (switch (inf) { case __ClosureCtx_12355.Ctx(_, _, __param): __param; }).sprScaleY;
@@ -2341,12 +2336,7 @@ class Blobby extends en.Mob {
         }
         fx2.dirtExplosion(var1013 * 24.0, var1021 * 24.0, 3.0, cast(flesh12, Int), cast((switch (inf) { case __ClosureCtx_12355.Ctx(_, _, __param): __param; })._infos.flesh2, Int), true);
         var tw2: Tweenie = (switch (inf) { case __ClosureCtx_12355.Ctx(_, _, __param): __param; }).tw;
-        var var81: (Void -> Dynamic) = () -> (switch (inf) { case __ClosureCtx_12355.Ctx(_, _, __param): __param; }).sprScaleY;
-        var var82: (Void -> Float) = (var81 == null ? null : () -> cast(var81(), Float));
-        var var83: ((Dynamic) -> Void) = (atk) -> (switch (inf) { case __ClosureCtx_12355.Ctx(_, _, __param): __param; }).sprScaleY = cast(atk, Float);
-        var var84: ((Float) -> Void);
-        var84 = var83;
-        var _tween: Tween = tw2.create_(var82, var84, null, 1.0, TType.TElasticEnd, (switch (inf) { case __ClosureCtx_12355.Ctx(__param, _, _): __param; }).lockAiAfter * 1000.0);
+        var _tween: Tween = tw2.create_(function(): Dynamic { return (switch (inf) { case __ClosureCtx_12355.Ctx(_, _, __param): __param; }).sprScaleY; }, function(atk: Dynamic): Void { (switch (inf) { case __ClosureCtx_12355.Ctx(_, _, __param): __param; }).sprScaleY = cast(atk, Float); }, null, 1.0, TType.TElasticEnd, (switch (inf) { case __ClosureCtx_12355.Ctx(__param, _, _): __param; }).lockAiAfter * 1000.0);
         var var1056: (Void -> Float) = function(): Float {
         var var1: en.mob.Blobby = (switch (inf) { case __ClosureCtx_12355.Ctx(_, _, __param): __param; });
         var propsRange: Float = 2.0 - (switch (inf) { case __ClosureCtx_12355.Ctx(_, _, __param): __param; }).sprScaleY;

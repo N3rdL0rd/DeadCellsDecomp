@@ -2715,8 +2715,8 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public override function postUpdate(): Void {
         super.postUpdate();
         this.curActionTimeF += super.get_tmod();
-        var offsetX: Int = 0;
-        var offsetY: Int = 0;
+        var offsetX: Int;
+        var offsetY: Int;
         if (this.ligamentsLeft1 != null && this.ligamentsLeft1.length > 0) {
             var i: Int = 0;
             var e: tool.BrambleLigament = null;
@@ -3167,8 +3167,8 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function initMushroomSide(): Void {
-        var roomSide: Int = 0;
-        var plantCx: Int = 0;
+        var roomSide: Int;
+        var plantCx: Int;
         if (this.leftCarn == false) {
             roomSide = 1;
             plantCx = this.mainRoomLeftX + 1;
@@ -4270,7 +4270,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function createMushMob(): Void {
-        var e: en.Mob = null;
+        var e: en.Mob;
         if (this.bossRushModifiers.enabled && this.bossRushModifiers.spawnPitcher && this.nbPitchFork == 1) {
             e = this.createAlly("Pitcher", "", false);
         } else {

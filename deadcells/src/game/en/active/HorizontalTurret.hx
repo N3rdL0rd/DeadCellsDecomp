@@ -194,7 +194,7 @@ class HorizontalTurret extends en.active.Turret {
     }
 
     public override function shoot(e: Entity): Void {
-        var var12: String = "";
+        var var12: String;
         super.shoot(e);
         this.subShoot(e, 1.0);
         var delayer2: Delayer = this.delayer;
@@ -262,7 +262,7 @@ class HorizontalTurret extends en.active.Turret {
     }
 
     public function subShoot(e: Entity, offY: Float): Void {
-        var var25: String = "";
+        var var25: String;
         var var126: Float;
         var var239: String;
         var var37: Array<Float>;

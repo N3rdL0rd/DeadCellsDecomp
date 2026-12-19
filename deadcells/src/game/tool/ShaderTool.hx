@@ -51,7 +51,7 @@ class ShaderTool {
         var var7: Array<Int> = ([] : Array<Int>);
         var7[29] = cast(null, Int);
         var bitsArray: Array<Int> = var7;
-        var currentShaderConst: hxsl.SharedShader.ShaderConst = null;
+        var currentShaderConst: hxsl.SharedShader.ShaderConst;
         var shaderInstancesLength: Int = shaderInstances.length;
         for (i in 0...shaderInstancesLength) {
             var var17: { var bits: Int; var shader: hxsl.SharedShader; };

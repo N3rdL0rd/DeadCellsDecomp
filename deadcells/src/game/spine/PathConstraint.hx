@@ -2063,7 +2063,7 @@ class PathConstraint implements spine.Constraint {
         var boneX: Float = ((0 : UInt) >= (positions.length : UInt) ? 0.0 : positions2[0]);
         var boneY: Float = ((1 : UInt) >= (positions.length : UInt) ? 0.0 : positions2[1]);
         var offsetRotation: Float = data.offsetRotation;
-        var tip: Bool = false;
+        var tip: Bool;
         if (offsetRotation == 0.0) {
             tip = rotateMode == 1;
         } else {
@@ -2108,9 +2108,9 @@ class PathConstraint implements spine.Constraint {
                 var b: Float = bone.b;
                 var c: Float = bone.c;
                 var d: Float = bone.d;
-                var r: Float = 0.0;
-                var cos: Float = 0.0;
-                var sin: Float = 0.0;
+                var r: Float;
+                var cos: Float;
+                var sin: Float;
                 if (tangents) {
                     r = positions[p - 1];
                 } else {

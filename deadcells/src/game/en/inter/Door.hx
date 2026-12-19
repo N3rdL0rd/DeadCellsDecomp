@@ -817,12 +817,7 @@ class Door extends en.Interactive {
         this._level.viewport.bumpDir(dir, null);
         this.openFactor = 1.0;
         var tw2: Tweenie = this.tw;
-        var var31: (Void -> Dynamic) = () -> this.fxOpenFactor;
-        var var32: (Void -> Float) = (var31 == null ? null : () -> cast(var31(), Float));
-        var var33: ((Dynamic) -> Void) = (_setV) -> this.fxOpenFactor = cast(_setV, Float);
-        var var34: ((Float) -> Void);
-        var34 = var33;
-        var _tween: Tween = tw2.create_(var32, var34, cast 0, 1.0, TType.TLinear, cast 200);
+        var _tween: Tween = tw2.create_(function(): Dynamic { return this.fxOpenFactor; }, function(_setV: Dynamic): Void { this.fxOpenFactor = cast(_setV, Float); }, cast 0, 1.0, TType.TLinear, cast 200);
         _tween.delayMs(50.0);
         _tween.end(() -> this._level.viewport.shakeS(0.7, 0.4, 1.5)).chainMs(cast(finalFactor, Float), TType.TEaseOut, cast 1500);
         this._level.lAudio.playEventAt(this.openSfx, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);

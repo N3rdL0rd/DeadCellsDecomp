@@ -651,7 +651,7 @@ class Cemetery extends BiomeDisp {
     public function renderBackground(): Void {
         this.cloudGroups = ([] : Array<ParallaxGroup>);
         var outPlats: Array<DecoPlatform> = this.lmap.listDecoPlatforms(6, 512, 10);
-        var horizonY: Int = 0;
+        var horizonY: Int;
         var stack: Array<Int> = new Array<Int>();
         var lmapWid: Int = this.lmap.wid;
         var var19: Int;
@@ -762,7 +762,7 @@ class Cemetery extends BiomeDisp {
         super.applyLayerConf(p2, "BackgroundFar");
         var levelSlib4: SpriteLib = this.level.slib;
         var var233: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
-        var var19: Int = 0;
+        var var19: Int;
         for (var19_it in (levelSlib4.groups.get("bg/bgFarA") : LibGroup).anim) {
             var19 = var19_it;
             var233.push(this.level.slib.getTile("bg/bgFarA", var19, 0.0, 1.0, null));
@@ -780,7 +780,7 @@ class Cemetery extends BiomeDisp {
         this.cloudGroups.push(p2);
         var levelSlib5: SpriteLib = this.level.slib;
         var tiles: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
-        var var19: Int = 0;
+        var var19: Int;
         for (var19_it in (levelSlib5.groups.get("bg/fog") : LibGroup).anim) {
             var19 = var19_it;
             tiles.push(this.level.slib.getTile("bg/fog", var19, 0.0, 1.1, null));
@@ -791,7 +791,7 @@ class Cemetery extends BiomeDisp {
         super.applyLayerConf(p2, "BackgroundNear");
         var levelSlib6: SpriteLib = this.level.slib;
         var botTiles: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
-        var var19: Int = 0;
+        var var19: Int;
         for (var19_it in (levelSlib6.groups.get("bg/bgNearC") : LibGroup).anim) {
             var19 = var19_it;
             botTiles.push(this.level.slib.getTile("bg/bgNearC", var19, 0.0, 1.0, null));
@@ -809,7 +809,7 @@ class Cemetery extends BiomeDisp {
         this.cloudGroups.push(p2);
         var levelSlib7: SpriteLib = this.level.slib;
         tiles = ([] : Array<h2d.Tile>);
-        var var19: Int = 0;
+        var var19: Int;
         for (var19_it in (levelSlib7.groups.get("bg/fog") : LibGroup).anim) {
             var19 = var19_it;
             tiles.push(this.level.slib.getTile("bg/fog", var19, 0.0, 0.85, null));
@@ -822,7 +822,7 @@ class Cemetery extends BiomeDisp {
         super.applyLayerConf(p2, "BackgroundNear");
         var levelSlib8: SpriteLib = this.level.slib;
         botTiles = ([] : Array<h2d.Tile>);
-        var var19: Int = 0;
+        var var19: Int;
         for (var19_it in (levelSlib8.groups.get("bg/bgNearB") : LibGroup).anim) {
             var19 = var19_it;
             botTiles.push(this.level.slib.getTile("bg/bgNearB", var19, 0.0, 1.0, null));
@@ -874,7 +874,7 @@ class Cemetery extends BiomeDisp {
         var levelSlib10: SpriteLib = this.level.slib;
         botTiles = ([] : Array<h2d.Tile>);
         var var119: Int;
-        var var119: Int = 0;
+        var var119: Int;
         for (var119_it in (levelSlib10.groups.get("bg/bgNearA") : LibGroup).anim) {
             var119 = var119_it;
             botTiles.push(this.level.slib.getTile("bg/bgNearA", var119, 0.0, 1.0, null));

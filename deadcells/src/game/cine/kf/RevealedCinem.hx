@@ -19,12 +19,7 @@ class RevealedCinem extends KeyframesCinematic {
         this.onResize();
         Audio.ME.stopMusic(1.0);
         var tw2: Tweenie = this.tw;
-        var var18: (Void -> Dynamic) = () -> this.endMask.alpha;
-        var var19: (Void -> Float) = (var18 == null ? null : () -> cast(var18(), Float));
-        var var20: ((Dynamic) -> Void) = (_setV) -> this.endMask.alpha = cast(_setV, Float);
-        var var21: ((Float) -> Void);
-        var21 = var20;
-        var _tween: Tween = tw2.create_(var19, var21, cast 0, 1.0, null, 1000.0);
+        var _tween: Tween = tw2.create_(function(): Dynamic { return this.endMask.alpha; }, function(_setV: Dynamic): Void { this.endMask.alpha = cast(_setV, Float); }, cast 0, 1.0, null, 1000.0);
         _tween.end(function(): Void {
 
         var var7: ((Float) -> Void);

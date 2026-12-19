@@ -47,7 +47,7 @@ class ReplaceItem extends Process {
     public var closing: Bool;
 
     public function new(source: Entity, item: tool.InventItem, cb: ((Bool) -> Void)) {
-        var var45: String = "";
+        var var45: String;
         var var8: tool.InventItem;
         var var192: tool.InventItem;
         var var480: Int;
@@ -484,12 +484,7 @@ class ReplaceItem extends Process {
         var cd3: Cooldown = this.cd;
         cd3._setCd(33554432, 0.3 * this.cd.baseFps, null);
         var tw2: Tweenie = this.tw;
-        var var38: (Void -> Dynamic) = () -> this.fControlLabel.alpha;
-        var var39: (Void -> Float) = (var38 == null ? null : () -> cast(var38(), Float));
-        var var40: ((Dynamic) -> Void) = (cd2) -> this.fControlLabel.alpha = cast(cd2, Float);
-        var var41: ((Float) -> Void);
-        var41 = var40;
-        tw2.create_(var39, var41, null, 0.0, null, 100.0);
+        tw2.create_(function(): Dynamic { return this.fControlLabel.alpha; }, function(cd2: Dynamic): Void { this.fControlLabel.alpha = cast(cd2, Float); }, null, 0.0, null, 100.0);
         var tw3: Tweenie = this.tw;
         var var148: (Void -> Dynamic) = () -> this.fb.y;
         var var149: (Void -> Float) = (var148 == null ? null : () -> cast(var148(), Float));
@@ -514,7 +509,7 @@ class ReplaceItem extends Process {
     }
 
     public function onSwap(): Void {
-        var var19: String = "";
+        var var19: String;
         var var135: NewItemDesc;
         var var148: (Void -> Float);
         var var150: ((Float) -> Void);
@@ -640,7 +635,7 @@ class ReplaceItem extends Process {
     }
 
     public function select(newDesc: NewItemDesc, instant: Bool): Void {
-        var var46: String = "";
+        var var46: String;
         var var253: (Void -> Float);
         var var255: ((Float) -> Void);
         var offDesc: NewItemDesc;
@@ -1116,7 +1111,7 @@ class ReplaceItem extends Process {
     }
 
     public override function update(): Void {
-        var var10: String = "";
+        var var10: String;
         var var1628: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; };
         var var1635: Int;
         var var1644: tool.Controller;

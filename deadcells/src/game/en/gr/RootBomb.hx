@@ -61,7 +61,7 @@ class RootBomb extends en.gr.GrenadeSkill {
     }
 
     public override dynamic function onTrigger(): Void {
-        var var16: String = "";
+        var var16: String;
         var var107: Null<Float>;
         var item8: tool.InventItem;
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;

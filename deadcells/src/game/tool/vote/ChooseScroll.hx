@@ -207,7 +207,7 @@ class ChooseScroll extends tool.Cooldown.TwitchVote {
             case BossRushStatueUnlock(enumParam320):
                 var46 = Assets.getItem(enumParam320);
         }
-        var var207: String = null;
+        var var207: String;
         log2.twitch(var181, null, 11388623, var46);
         var iKind3: tool.InventItemKind = i.kind;
         switch (iKind3) {

@@ -322,6 +322,7 @@ class NecromantForceField extends en.Interactive {
         var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
         var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
         var rad: ((Float) -> Float) = MLib.toRad;
+        var pow: ((Float, Float) -> Float) = Math.pow;
         var mod: ((Float, Float) -> Float) = MLib.sMod;
         var min: ((Float, Float) -> Float) = MLib.fmin;
         var max: ((Float, Float) -> Float) = MLib.fmax;
@@ -400,6 +401,7 @@ class NecromantForceField extends en.Interactive {
             var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
             var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
             var rad: ((Float) -> Float) = MLib.toRad;
+            var pow: ((Float, Float) -> Float) = Math.pow;
             var mod: ((Float, Float) -> Float) = MLib.sMod;
             var min: ((Float, Float) -> Float) = MLib.fmin;
             var max: ((Float, Float) -> Float) = MLib.fmax;
@@ -512,6 +514,7 @@ class NecromantForceField extends en.Interactive {
             var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
             var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
             var rad: ((Float) -> Float) = MLib.toRad;
+            var pow: ((Float, Float) -> Float) = Math.pow;
             var mod: ((Float, Float) -> Float) = MLib.sMod;
             var min: ((Float, Float) -> Float) = MLib.fmin;
             var max: ((Float, Float) -> Float) = MLib.fmax;

@@ -826,12 +826,7 @@ class UIDlc extends Process {
     public function onCancel(): Void {
         Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_back.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
         var tw2: Tweenie = this.tw;
-        var var13: (Void -> Dynamic) = () -> this.fControlLabel.alpha;
-        var var14: (Void -> Float) = (var13 == null ? null : () -> cast(var13(), Float));
-        var var15: ((Dynamic) -> Void) = (var1) -> this.fControlLabel.alpha = cast(var1, Float);
-        var var16: ((Float) -> Void);
-        var16 = var15;
-        tw2.create_(var14, var16, null, 0.0, null, 100.0);
+        tw2.create_(function(): Dynamic { return this.fControlLabel.alpha; }, function(var1: Dynamic): Void { this.fControlLabel.alpha = cast(var1, Float); }, null, 0.0, null, 100.0);
         var tw3: Tweenie = this.tw;
         var var33: (Void -> Dynamic) = () -> this.fb.y;
         var var34: (Void -> Float) = (var33 == null ? null : () -> cast(var33(), Float));

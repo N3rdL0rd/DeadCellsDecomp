@@ -45,7 +45,7 @@ class PrisonStart extends level.LevelStruct {
         var createCross2: RoomNode = super.createCross("exitCross");
         createCross2.set_parent(id2);
         super.createExit("T_Courtyard", "PrisonStartExit", null, "eCourt").set_parent(createCross2);
-        var ladderGateNode: RoomNode = null;
+        var ladderGateNode: RoomNode;
         if (this.user.itemMeta.hasPermanentItem("WallJumpKey") && !this.user.itemMeta.hasPermanentItem("LadderKey")) {
             ladderGateNode = super.createNode(null, "LadderGate1", null, "gSewer");
         } else {

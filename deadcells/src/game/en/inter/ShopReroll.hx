@@ -738,7 +738,7 @@ class ShopReroll extends en.Interactive {
         var loader: hxd.res.Loader = hxd.Res.get_loader();
         audioRecv.playEvent((cast loader.loadCache("sfx/inter/pick_sell.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
         var e: en.inter.ShopBooth;
-        var e: en.inter.ShopBooth = null;
+        var e: en.inter.ShopBooth;
         for (e_it in (cast pr.Level.inlineL41(this._level.entitiesByClass, 65409) : Array<en.inter.ShopBooth>)) {
             e = e_it;
             var var106: Int;

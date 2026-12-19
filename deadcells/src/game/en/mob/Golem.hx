@@ -1399,12 +1399,7 @@ class Golem extends en.Mob {
         var105.lockAiS(var106 / (switch (inf) { case __ClosureCtx_13081.Ctx(_, _, __param): __param; }).cd.baseFps + cast((switch (inf) { case __ClosureCtx_13081.Ctx(__param, _, _): __param; }).props.duration, Float));
         (switch (inf) { case __ClosureCtx_13081.Ctx(_, __param, _): __param; }).playReleaseSfx(null, null, false, 0.0, null);
         var tw3: Tweenie = (switch (inf) { case __ClosureCtx_13081.Ctx(_, _, __param): __param; }).tw;
-        var var34: (Void -> Dynamic) = () -> (switch (inf) { case __ClosureCtx_13081.Ctx(_, _, __param): __param; }).fxPunch.alpha;
-        var var35: (Void -> Float) = (var34 == null ? null : () -> cast(var34(), Float));
-        var var36: ((Dynamic) -> Void) = (atk) -> (switch (inf) { case __ClosureCtx_13081.Ctx(_, _, __param): __param; }).fxPunch.alpha = cast(atk, Float);
-        var var37: ((Float) -> Void);
-        var37 = var36;
-        var _tween: Tween = Tweenie.inlineL357(tw3, var35, var37, null, 1.0, 100.0);
+        var _tween: Tween = Tweenie.inlineL357(tw3, function(): Dynamic { return (switch (inf) { case __ClosureCtx_13081.Ctx(_, _, __param): __param; }).fxPunch.alpha; }, function(atk: Dynamic): Void { (switch (inf) { case __ClosureCtx_13081.Ctx(_, _, __param): __param; }).fxPunch.alpha = cast(atk, Float); }, null, 1.0, 100.0);
         var var40: tool.Team.TeamIterator;
         if ((switch (inf) { case __ClosureCtx_13081.Ctx(_, _, __param): __param; })._team == null) {
             var40 = null;

@@ -222,20 +222,10 @@ class HeroDeath extends HeroDeathBase {
             }
         }
         var tw2: Tweenie = this.tw;
-        var var33: (Void -> Dynamic) = () -> this.hom.yr;
-        var var34: (Void -> Float) = (var33 == null ? null : () -> cast(var33(), Float));
-        var var35: ((Dynamic) -> Void) = (_setV) -> this.hom.yr = cast(_setV, Float);
-        var var36: ((Float) -> Void);
-        var36 = var35;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var34, var36, null, 1.0, cast 2000);
+        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.hom.yr; }, function(_setV: Dynamic): Void { this.hom.yr = cast(_setV, Float); }, null, 1.0, cast 2000);
         super.repeat((r) -> this.hom.dx = this.hom.dir * 0.02, 1.5, 0.1);
         var tw3: Tweenie = this.tw;
-        var var93: (Void -> Dynamic) = () -> this.hom.bodyScale;
-        var var94: (Void -> Float) = (var93 == null ? null : () -> cast(var93(), Float));
-        var var95: ((Dynamic) -> Void) = (_setV) -> this.hom.bodyScale = cast(_setV, Float);
-        var var96: ((Float) -> Void);
-        var96 = var95;
-        _tween = tw3.create_(var94, var96, 0.1, 0.8, TType.TEaseIn, 1100.0);
+        _tween = tw3.create_(function(): Dynamic { return this.hom.bodyScale; }, function(_setV: Dynamic): Void { this.hom.bodyScale = cast(_setV, Float); }, 0.1, 0.8, TType.TEaseIn, 1100.0);
         super.repeat(function(_arg: Float) {
         var arg0Corpse: en.HeroDeadCorpse = this.corpse;
         var var19: Float = (arg0Corpse.cx + arg0Corpse.xr) * 24.0 - this.corpse.dir * 22;

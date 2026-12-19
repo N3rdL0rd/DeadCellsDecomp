@@ -4529,12 +4529,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         (switch (arg0) { case __ClosureCtx_14478.Ctx(__param, _): __param; })._level.viewport.goTo((switch (arg0) { case __ClosureCtx_14478.Ctx(__param, _): __param; }).initialX, (switch (arg0) { case __ClosureCtx_14478.Ctx(__param, _): __param; }).initialY, null);
         var viewport2: Viewport = (switch (arg0) { case __ClosureCtx_14478.Ctx(__param, _): __param; })._level.viewport;
         var tw2: Tweenie = viewport2.tw;
-        var var16: (Void -> Dynamic) = () -> viewport2.zoom;
-        var var17: (Void -> Float) = (var16 == null ? null : () -> cast(var16(), Float));
-        var var18: ((Dynamic) -> Void) = (var1) -> viewport2.set_zoom(cast(var1, Float));
-        var var19: ((Float) -> Void);
-        var19 = var18;
-        tw2.create_(var17, var19, null, 0.5, null, 500.0).update(viewport2.updateSizes);
+        tw2.create_(function(): Dynamic { return viewport2.zoom; }, function(var1: Dynamic): Void { viewport2.set_zoom(cast(var1, Float)); }, null, 0.5, null, 500.0).update(viewport2.updateSizes);
         (switch (arg0) { case __ClosureCtx_14478.Ctx(__param, _): __param; }).isAttacking = true;
         var eye3: HSprite = (switch (arg0) { case __ClosureCtx_14478.Ctx(__param, _): __param; }).eye;
         if (null != null) {

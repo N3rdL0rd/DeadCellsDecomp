@@ -319,7 +319,7 @@ class Ammo extends en.Loot {
 
     public function retrieve(h: en.Hero): Void {
         var var16: Bool;
-        var var14: String = "";
+        var var14: String;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind3: tool.InventItemKind;
         var var21: Bool;

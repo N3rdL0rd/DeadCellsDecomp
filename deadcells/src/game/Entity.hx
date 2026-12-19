@@ -407,7 +407,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     }
 
     public function getRelevantTierFor(i: tool.InventItem): Int {
-        var var8: String = "";
+        var var8: String;
         var brutalityTier2: Int;
         var tacticTier2: Int;
         var var15: Int;
@@ -1931,7 +1931,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     }
 
     public function popDamage(a: tool.atk.AttackData): Void {
-        var var14: String = "";
+        var var14: String;
         var var22: String;
         var var21: tool.InventItemKind;
         var var24: Bool;
@@ -4716,12 +4716,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         }
         var blinkPow: Array<Null<Float>> = [pow_];
         var tw2: Tweenie = this.tw;
-        var var17: (Void -> Dynamic) = () -> blinkPow[0];
-        var var18: (Void -> Float) = (var17 == null ? null : () -> cast(var17(), Float));
-        var var19: ((Dynamic) -> Void) = (_setV) -> blinkPow[0] = _setV;
-        var var20: ((Float) -> Void);
-        var20 = var19;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var18, var20, null, 0.0, cast(t, Float) * 1000.0);
+        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return blinkPow[0]; }, function(_setV: Dynamic): Void { blinkPow[0] = _setV; }, null, 0.0, cast(t, Float) * 1000.0);
         var tween: Tween = _tween;
         _tween.onUpdate = () -> __anon_6874(__ClosureCtx_5117.Ctx(c, spr, blinkPow, _tween, this));
         _tween.onEnd = () -> __anon_6875(__ClosureCtx_5119.Ctx(spr, this));

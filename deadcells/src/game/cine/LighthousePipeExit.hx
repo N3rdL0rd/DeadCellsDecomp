@@ -413,12 +413,7 @@ class LighthousePipeExit extends GameCinematic {
         var6.setF64(0 << 3, (hom3.cy + hom3.yr) * 24.0);
         var hy: Array<Float> = cast hl.types.ArrayBase.allocF64(var6, 1);
         var tw2: Tweenie = this.tw;
-        var var13: (Void -> Dynamic) = () -> hy[0];
-        var var14: (Void -> Float) = (var13 == null ? null : () -> cast(var13(), Float));
-        var var15: ((Dynamic) -> Void) = (_setV) -> hy[0] = cast(_setV, Float);
-        var var16: ((Float) -> Void);
-        var16 = var15;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var14, var16, null, y, ms);
+        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return hy[0]; }, function(_setV: Dynamic): Void { hy[0] = cast(_setV, Float); }, null, y, ms);
         var t: Tween = _tween;
         _tween.onUpdate = () -> {
         var hom2: en.Homunculus = this.hom;

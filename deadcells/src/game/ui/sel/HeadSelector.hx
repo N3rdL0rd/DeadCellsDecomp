@@ -256,7 +256,7 @@ class HeadSelector extends GridSelector {
         var kind2: tool.InventItemKind;
         var onlyName: String;
         var var404: String;
-        var var25: String = "";
+        var var25: String;
         var onlyName2: String;
         var var412: String;
         var onlyName3: String;
@@ -283,7 +283,7 @@ class HeadSelector extends GridSelector {
         var kind3: tool.InventItemKind;
         var onlyName13: String;
         var var522: String;
-        var var26: String = "";
+        var var26: String;
         var onlyName14: String;
         var var530: String;
         var onlyName15: String;
@@ -316,7 +316,7 @@ class HeadSelector extends GridSelector {
         var kind6: tool.InventItemKind;
         var onlyName25: String;
         var var682: String;
-        var var27: String = "";
+        var var27: String;
         var onlyName26: String;
         var var690: String;
         var onlyName27: String;
@@ -3982,7 +3982,7 @@ class HeadSelector extends GridSelector {
     }
 
     public override function close(): Void {
-        var get2: Dynamic = null;
+        var get2: Dynamic;
         var var30: (Void -> Float);
         var var32: ((Float) -> Void);
         if (this.userHead != pr.Game.ME.user.heroHeadSkin) {

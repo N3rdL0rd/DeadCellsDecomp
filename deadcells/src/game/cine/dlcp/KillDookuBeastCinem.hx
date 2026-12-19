@@ -26,12 +26,7 @@ class KillDookuBeastCinem extends KeyframesCinematic {
         Audio.ME.keyFrameCineMute = true;
         this.onResize();
         var tw2: Tweenie = this.tw;
-        var var23: (Void -> Dynamic) = () -> this.endMask.alpha;
-        var var24: (Void -> Float) = (var23 == null ? null : () -> cast(var23(), Float));
-        var var25: ((Dynamic) -> Void) = (_setV) -> this.endMask.alpha = cast(_setV, Float);
-        var var26: ((Float) -> Void);
-        var26 = var25;
-        var _tween: Tween = tw2.create_(var24, var26, cast 0, 1.0, null, 1000.0);
+        var _tween: Tween = tw2.create_(function(): Dynamic { return this.endMask.alpha; }, function(_setV: Dynamic): Void { this.endMask.alpha = cast(_setV, Float); }, cast 0, 1.0, null, 1000.0);
         _tween.end(function() {
         var var6: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;

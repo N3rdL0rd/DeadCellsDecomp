@@ -80,7 +80,7 @@ class RootTrap extends en.Active {
     }
 
     public override function fixedUpdate(): Void {
-        var var76: String = "";
+        var var76: String;
         var lib6: SpriteLib;
         var groupName3: String;
         var var77: LibGroup;

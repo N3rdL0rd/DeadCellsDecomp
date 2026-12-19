@@ -82,7 +82,7 @@ class Rod extends Entity {
     }
 
     public override function initGfx(): Void {
-        var var43: String = "";
+        var var43: String;
         super.initGfx();
         super.initSprite(Assets.gameElements, "lightningRod", 0.5, cast 1, null, false, null, null);
         var var28: Bool;

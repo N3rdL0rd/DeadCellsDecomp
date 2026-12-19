@@ -6517,12 +6517,7 @@ class Collector extends en.mob.Boss {
         m.spr.alpha = m.set_sprAlpha(0.0);
         m.lockAiS(1.0);
         var tw2: Tweenie = (switch (mobs) { case __ClosureCtx_14574.Ctx(_, __param, _): __param; }).tw;
-        var var24: (Void -> Dynamic) = () -> m.sprAlpha;
-        var var25: (Void -> Float) = (var24 == null ? null : () -> cast(var24(), Float));
-        var var26: ((Dynamic) -> Void) = (_setV) -> m.set_sprAlpha(cast(_setV, Float));
-        var var27: ((Float) -> Void);
-        var27 = var26;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var25, var27, cast 0, 1.0, 250.0);
+        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return m.sprAlpha; }, function(_setV: Dynamic): Void { m.set_sprAlpha(cast(_setV, Float)); }, cast 0, 1.0, 250.0);
         (switch (mobs) { case __ClosureCtx_14574.Ctx(_, __param, _): __param; }).unlockAi();
     }
 
@@ -6538,12 +6533,7 @@ class Collector extends en.mob.Boss {
         m.spr.alpha = m.set_sprAlpha(0.0);
         m.lockAiS(1.0);
         var tw2: Tweenie = (switch (mobs) { case __ClosureCtx_14574.Ctx(_, __param, _): __param; }).tw;
-        var var24: (Void -> Dynamic) = () -> m.sprAlpha;
-        var var25: (Void -> Float) = (var24 == null ? null : () -> cast(var24(), Float));
-        var var26: ((Dynamic) -> Void) = (_setV) -> m.set_sprAlpha(cast(_setV, Float));
-        var var27: ((Float) -> Void);
-        var27 = var26;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var25, var27, cast 0, 1.0, 250.0);
+        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return m.sprAlpha; }, function(_setV: Dynamic): Void { m.set_sprAlpha(cast(_setV, Float)); }, cast 0, 1.0, 250.0);
         (switch (mobs) { case __ClosureCtx_14574.Ctx(_, __param, _): __param; }).unlockAi();
     }
 }

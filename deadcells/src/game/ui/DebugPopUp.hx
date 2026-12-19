@@ -48,12 +48,7 @@ class DebugPopUp extends Window {
         }
     };
         var tw2: Tweenie = this.tw;
-        var var31: (Void -> Dynamic) = () -> this.ctrap.alpha;
-        var var32: (Void -> Float) = (var31 == null ? null : () -> cast(var31(), Float));
-        var var33: ((Dynamic) -> Void) = (_setV) -> this.ctrap.alpha = cast(_setV, Float);
-        var var34: ((Float) -> Void);
-        var34 = var33;
-        var _tween: Tween = tw2.create_(var32, var34, cast 0, 1.0, null, cast 300);
+        var _tween: Tween = tw2.create_(function(): Dynamic { return this.ctrap.alpha; }, function(_setV: Dynamic): Void { this.ctrap.alpha = cast(_setV, Float); }, cast 0, 1.0, null, cast 300);
         var var125: Null<Int> = 0;
         var var127: Null<Float> = 0.25;
         var var129: Null<Float> = 0.5;

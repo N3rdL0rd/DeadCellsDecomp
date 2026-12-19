@@ -4418,12 +4418,7 @@ class CustomGame extends Process {
         this.root.addChildAt(fl, 999);
         fl.alpha = 0.1;
         var tw2: Tweenie = this.tw;
-        var var22: (Void -> Dynamic) = () -> fl.alpha;
-        var var23: (Void -> Float) = (var22 == null ? null : () -> cast(var22(), Float));
-        var var24: ((Dynamic) -> Void) = (_setV) -> fl.alpha = cast(_setV, Float);
-        var var25: ((Float) -> Void);
-        var25 = var24;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var23, var25, null, 0.0, 500.0);
+        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return fl.alpha; }, function(_setV: Dynamic): Void { fl.alpha = cast(_setV, Float); }, null, 0.0, 500.0);
         _tween.onEnd = function() {
         if (fl != null && fl.parent != null) {
             fl.parent.removeChild(fl);

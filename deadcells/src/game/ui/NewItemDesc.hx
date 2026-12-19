@@ -34,7 +34,7 @@ class NewItemDesc extends h2d.Layers {
     public var hei: Int;
 
     public function new(process: Process, ii: tool.InventItem, askedWid: Float = -1.0, p: h2d.Object<Dynamic>, includeSynergy: Bool = false, _useNeutralName: Bool = false) {
-        var var22: String = "";
+        var var22: String;
         var var25: Bool;
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
         var iiKind2: tool.InventItemKind;
@@ -176,7 +176,7 @@ class NewItemDesc extends h2d.Layers {
         var hero2: en.Hero;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var iiKind: tool.InventItemKind;
-        var var12: String = "";
+        var var12: String;
         var var15: Bool;
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
         var iiKind2: tool.InventItemKind;
@@ -299,7 +299,7 @@ class NewItemDesc extends h2d.Layers {
     }
 
     public function onResize(askedWid: Float = -1.0, askedHei: Float = -1.0): Void {
-        var var23: String = "";
+        var var23: String;
         var var337: Float;
         var ii10: tool.InventItem;
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
@@ -350,9 +350,9 @@ class NewItemDesc extends h2d.Layers {
         var langT2: GetText;
         var var807: Float;
         var onlyName: String;
-        var var92: String = "";
+        var var92: String;
         var var93: String = "";
-        var var91: String = "";
+        var var91: String;
         var onlyName2: String;
         var onlyName3: String;
         var onlyName4: String;
@@ -3608,7 +3608,7 @@ class NewItemDesc extends h2d.Layers {
             descInfo.y = lastScrollableY;
             lastScrollableY += Std.int(descInfo.get_textHeight() * descInfo.scaleY) + Std.int(this.get_pixelScale() * 3.0);
         }
-        var affixBg: HSprite = null;
+        var affixBg: HSprite;
         if (!this.isIngame) {
             var ii20: tool.InventItem = this.ii;
             if (ii20._itemData == null) {
@@ -4182,8 +4182,8 @@ class NewItemDesc extends h2d.Layers {
     }
 
     public function setWeaponMainInfo(mainInfo: Text): Void {
-        var var19: String = "";
-        var var18: String = "";
+        var var19: String;
+        var var18: String;
         var baseDps: Int;
         var critDps: Int;
         var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic>;

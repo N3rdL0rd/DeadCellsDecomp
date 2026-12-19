@@ -552,7 +552,7 @@ class LanternRanged extends tool.weap.BaseBow {
         th.weaks(cast 2);
         th.front(cast 3);
         var e: Entity;
-        var e: Entity = null;
+        var e: Entity;
         for (e_it in targeted) {
             e = e_it;
             th.same(e, cast -2);

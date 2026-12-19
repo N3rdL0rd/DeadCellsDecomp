@@ -877,12 +877,7 @@ class ChallengeGuy extends en.inter.Npc {
 
     public static function __anon_25410(gc: __ClosureCtx_11199): Void {
         var tw2: Tweenie = (switch (gc) { case __ClosureCtx_11199.Ctx(_, __param): __param; }).tw;
-        var var4: (Void -> Dynamic) = () -> (switch (gc) { case __ClosureCtx_11199.Ctx(_, __param): __param; }).sprAlpha;
-        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
-        var var6: ((Dynamic) -> Void) = (this_) -> (switch (gc) { case __ClosureCtx_11199.Ctx(_, __param): __param; }).set_sprAlpha(cast(this_, Float));
-        var var7: ((Float) -> Void);
-        var7 = var6;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var5, var7, null, 1.0, 100.0);
+        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return (switch (gc) { case __ClosureCtx_11199.Ctx(_, __param): __param; }).sprAlpha; }, function(this_: Dynamic): Void { (switch (gc) { case __ClosureCtx_11199.Ctx(_, __param): __param; }).set_sprAlpha(cast(this_, Float)); }, null, 1.0, 100.0);
         _tween.end(() -> (switch (gc) { case __ClosureCtx_11199.Ctx(__param, _): __param; }).cm.signal("twAlpha"));
     }
 

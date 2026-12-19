@@ -24,7 +24,7 @@ class Boomerang extends Entity {
     public var backHits: Int;
 
     public function new(from: Entity, i: tool.InventItem, ang: Float) {
-        var var16: String = "";
+        var var16: String;
         this.backHits = 0;
         super(from._level, 0, 0);
         this.item = i;
@@ -305,7 +305,7 @@ class Boomerang extends Entity {
         var var66: Bool;
         var var28: Bool;
         var kind2: tool.InventItemKind;
-        var var26: String = "";
+        var var26: String;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind3: tool.InventItemKind;
         var var33: Bool;

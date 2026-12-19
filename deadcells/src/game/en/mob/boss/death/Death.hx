@@ -1610,7 +1610,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var cd5: tool.Cooldown = this.cd;
         cd5._setF(1595932672, 99999.0 * this.cd.baseFps, false);
         this.resetMove();
-        var var32: String = null;
+        var var32: String;
         var bossSpot: Marker = this.bossRoom.getMarker("BossSpot", null, false);
         var moveDestX: Int = this.bossRoom.x + bossSpot.cx;
         var moveDestY: Int = this.bossRoom.y + bossSpot.cy - 3;

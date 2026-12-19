@@ -33,7 +33,7 @@ class S_Cat extends en.pet.PetMob {
     public var statusMultiplier: Float;
 
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int, parent: Entity, item: tool.InventItem) {
-        var var19: String = "";
+        var var19: String;
         this.statusMultiplier = 1.0;
         super(lvl, x, y, "S_Cat", dmgTier, lifeTier, parent, item);
         this.hei = 24.0;
@@ -561,7 +561,7 @@ class S_Cat extends en.pet.PetMob {
         var catTargetPosY: Array<Float> = ([] : Array<Float>);
         var furyChargeParabola: ((Float) -> Float) = (ratio) -> 4.0 * (1.0 - ratio) * ratio;
         this.furySkill.dynOnChargeStart = () -> {
-        var var18: String = "";
+        var var18: String;
         var totalDuration: Float = cast(this.furySkillInf.props.duration, Float) + this.furySkillInf.charge;
         this.detach();
         this.lockAiS(totalDuration);
@@ -2328,7 +2328,7 @@ class S_Cat extends en.pet.PetMob {
     }
 
     public function clawFuryUpdate(): Void {
-        var var30: String = "";
+        var var30: String;
         var var18: Array<Float>;
         var var75: Float;
         var var22: Float;
@@ -3014,7 +3014,7 @@ class S_Cat extends en.pet.PetMob {
     }
 
     public static function __anon_28494(arg0: __ClosureCtx_13756, randomClawSkillBInf: Float): Void {
-        var var32: String = "";
+        var var32: String;
         var var20: Array<Float>;
         var var64: Float;
         var var24: Float;

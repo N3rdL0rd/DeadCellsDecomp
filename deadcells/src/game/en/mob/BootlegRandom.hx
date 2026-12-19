@@ -9,7 +9,7 @@ class BootlegRandom {
     public static var rand: Rand = new Rand(Std.random(99999));
 
     public static function create(level_: pr.Level, cx: Int, cy: Int, dmgTier: Int, lifeTier: Int = -1, preventReveal: Bool = false): en.Mob {
-        var createFunc: ((pr.Level, Int, Int, Int, Int, Bool) -> en.Mob) = null;
+        var createFunc: ((pr.Level, Int, Int, Int, Int, Bool) -> en.Mob);
         if (lifeTier < 0) {
             lifeTier = dmgTier;
         }

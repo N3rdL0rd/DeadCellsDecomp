@@ -38,12 +38,7 @@ class ToolTipBossRune extends Pkg_ui_Process {
         super.createControlLabel(cast hl.types.ArrayObj.alloc(var10));
         this.onResize();
         var tw2: Tweenie = this.tw;
-        var var25: (Void -> Dynamic) = () -> this.root.alpha;
-        var var26: (Void -> Float) = (var25 == null ? null : () -> cast(var25(), Float));
-        var var27: ((Dynamic) -> Void) = (_setV) -> this.root.alpha = cast(_setV, Float);
-        var var28: ((Float) -> Void);
-        var28 = var27;
-        var _tween: Tween = tw2.create_(var26, var28, cast 0, 1.0, null, 150.0);
+        var _tween: Tween = tw2.create_(function(): Dynamic { return this.root.alpha; }, function(_setV: Dynamic): Void { this.root.alpha = cast(_setV, Float); }, cast 0, 1.0, null, 150.0);
         var tw3: Tweenie = this.tw;
         var fbY: Float = this.fb.y;
         var var71: Float = this.get_pixelScale() * 20.0;
@@ -649,12 +644,7 @@ class SwitchBossRune extends en.Interactive {
         this.needToDropValidate = false;
         var viewport2: Viewport = this._level.viewport;
         var tw2: Tweenie = viewport2.tw;
-        var var14: (Void -> Dynamic) = () -> viewport2.zoom;
-        var var15: (Void -> Float) = (var14 == null ? null : () -> cast(var14(), Float));
-        var var16: ((Dynamic) -> Void) = (var1) -> viewport2.set_zoom(cast(var1, Float));
-        var var17: ((Float) -> Void);
-        var17 = var16;
-        tw2.create_(var15, var17, null, 1.25, null, 200.0).update(viewport2.updateSizes);
+        tw2.create_(function(): Dynamic { return viewport2.zoom; }, function(var1: Dynamic): Void { viewport2.set_zoom(cast(var1, Float)); }, null, 1.25, null, 200.0).update(viewport2.updateSizes);
         this._level.viewport.showFocus((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - 100.0);
         HUD.ME.hide(null);
         this._level.game.hero.spr.get_anim().play("remain", null, null).loop(null);

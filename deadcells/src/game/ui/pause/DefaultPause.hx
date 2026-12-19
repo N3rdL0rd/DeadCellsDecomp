@@ -85,8 +85,8 @@ class DefaultPause extends Pause {
     public var shouldClose: Bool;
 
     public function new() {
-        var var124: String = "";
-        var var123: String = "";
+        var var124: String;
+        var var123: String;
         var isAffectedByTier2: Bool;
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
         var itemKind2: tool.InventItemKind;
@@ -118,12 +118,12 @@ class DefaultPause extends Pause {
         var var944: String;
         var onlyName12: String;
         var var953: String;
-        var var844: String = "";
+        var var844: String;
         var langT2: GetText;
         var itemKind5: tool.InventItemKind;
         var onlyName13: String;
         var var972: String;
-        var var127: String = "";
+        var var127: String;
         var onlyName14: String;
         var var980: String;
         var onlyName15: String;
@@ -156,7 +156,7 @@ class DefaultPause extends Pause {
         var itemKind8: tool.InventItemKind;
         var onlyName25: String;
         var var1136: String;
-        var var128: String = "";
+        var var128: String;
         var onlyName26: String;
         var var1144: String;
         var onlyName27: String;
@@ -2965,7 +2965,7 @@ class DefaultPause extends Pause {
     }
 
     public function reflowPerks(): Void {
-        var var48: String = "";
+        var var48: String;
         var mainTier: String;
         var tierIcon: TierIcon;
         var var111: Float;
@@ -2974,7 +2974,7 @@ class DefaultPause extends Pause {
         var t: String;
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
         var itemKind2: tool.InventItemKind;
-        var var55: String = "";
+        var var55: String;
         var t1: String;
         var tt: Text;
         var var171: Main;

@@ -24,7 +24,7 @@ class ThrowingAxeEntity extends Entity {
     public var canTouch: Bool;
 
     public function new(from: Entity, w: tool.Cooldown.Weapon, angle: Float) {
-        var var16: String = "";
+        var var16: String;
         super(from._level, from.cx, from.cy);
         this.parent = from;
         this.weapon = w;

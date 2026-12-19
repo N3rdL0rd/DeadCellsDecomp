@@ -12649,7 +12649,7 @@ class ScarfSegment {
         } else {
             this.runFactor += (s - this.runFactor) * 0.3 * dt;
         }
-        var len: Float = 0.0;
+        var len: Float;
         if (this.linkedSeg != null) {
             var thickness: Float = this.spr.t.height * this.spr.scaleY;
             var linkedThickness: Float = this.linkedSeg.spr.t.height * this.linkedSeg.spr.scaleY;

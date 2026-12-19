@@ -1,7 +1,7 @@
 // This file has been completely decompiled.
 class PassivePower extends Power {
     public static function create(o: en.Hero, i: tool.InventItem): PassivePower {
-        var var9: String = "";
+        var var9: String;
         if (i._itemData == null) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
             var iKind: tool.InventItemKind = i.kind;

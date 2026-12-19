@@ -150,7 +150,7 @@ class ShopMimicManager extends Entity {
     }
 
     public function getBonusAttackType(item: tool.InventItem): en.mob.BonusAttackType {
-        var var7: String = "";
+        var var7: String;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
         var itemKind: tool.InventItemKind = item.kind;
         switch (itemKind) {

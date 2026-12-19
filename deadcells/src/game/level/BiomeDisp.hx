@@ -322,9 +322,9 @@ class BiomeDisp extends LevelDisp {
         var p: tool.FPoint;
         var m: tool.ItemMetaManager.ItemProgress = cast null;
         var item: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; } = null;
-        var var319: Float = 0.0;
-        var var333: Float = 0.0;
-        var var348: Float = 0.0;
+        var var319: Float;
+        var var333: Float;
+        var var348: Float;
         var rseed: Rand = new Rand(this.level.map.seed);
         rseed.initSeed(this.level.game.user.userId, null);
         var var12: String = "SkinningRoom";
@@ -765,7 +765,7 @@ class BiomeDisp extends LevelDisp {
 
     public override function renderFrontWalls(): Void {
         var dirtPresenceByPositionId: haxe.ds.IntMap<Bool> = new haxe.ds.IntMap<Bool>();
-        var tileName: String = null;
+        var tileName: String;
         var i: Int = 0;
         var lmapHei: Int = this.lmap.hei;
         for (cy in 0...lmapHei) {
@@ -984,8 +984,8 @@ class BiomeDisp extends LevelDisp {
 
     public function computeDirtTileBoundaries(dirtPresenceByPositionId: haxe.ds.IntMap<Bool>): Void {
         var pendingTileBoundaries: Array<hxd.clipper.Rect> = ([] : Array<hxd.clipper.Rect>);
-        var currentTileBoundary: hxd.clipper.Rect = null;
-        var hasDirt: Bool = false;
+        var currentTileBoundary: hxd.clipper.Rect;
+        var hasDirt: Bool;
         this.dirtTileBoundaries = ([] : Array<hxd.clipper.Rect>);
         var getCurrentTileData: ((Int, Int) -> hxd.clipper.Rect) = function(cx: Int, cy: Int): hxd.clipper.Rect {
         var pendingTileBoundariesLength: Int = pendingTileBoundaries.length;
@@ -2561,7 +2561,7 @@ class BiomeDisp extends LevelDisp {
     public function getSlicingForWallTransition(trSize: Int, tname: String, pool: Array<Int>): Array<Int> {
         var poolAvailability: Array<Null<Bool>> = [];
         var size: Int;
-        var size: Int = 0;
+        var size: Int;
         for (size_it in pool) {
             size = size_it;
             poolAvailability.push(this.groupBackWalls.exists('$tname$size', 0, !(Main.ME != null && Main.ME.options.noBlood == false)));
@@ -6231,9 +6231,9 @@ class BiomeDisp extends LevelDisp {
         var diag: h2d.col.Voronoi.Diagram = cast null;
         var i: Int = 0;
         var relax2: h2d.col.Voronoi.Diagram = cast null;
-        var var29: Array<h2d.col.Point> = null;
-        var var101: Int = 0;
-        var diagCells: Array<h2d.col.Voronoi.Cell> = null;
+        var var29: Array<h2d.col.Point>;
+        var var101: Int;
+        var diagCells: Array<h2d.col.Voronoi.Cell>;
         var c: h2d.col.Voronoi.Cell = cast null;
         var p: h2d.col.Point = cast null;
         var t: h2d.Tile = cast null;

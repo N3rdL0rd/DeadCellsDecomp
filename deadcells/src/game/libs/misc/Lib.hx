@@ -13,8 +13,8 @@ class Lib {
     }
     public static function shuffleArray<T>(arr: Array<T>, randFunc: ((Int) -> Int)): Void {
         var m: Int = arr.length;
-        var i: Int = 0;
-        var tmp: Dynamic = null;
+        var i: Int;
+        var tmp: Dynamic;
         while (m > 0) {
             var var6: Int = m;
             m--;
@@ -30,8 +30,8 @@ class Lib {
 
     public static function shuffleVector<T>(arr: Array<T>, randFunc: ((Int) -> Int)): Void {
         var m: Int = arr.length;
-        var i: Int = 0;
-        var tmp: Dynamic = null;
+        var i: Int;
+        var tmp: Dynamic;
         while (m > 0) {
             var var6: Int = randFunc(m);
             i = var6;

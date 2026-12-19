@@ -762,7 +762,7 @@ class CursedChest extends en.Interactive {
     public override function onCooldownEnd(k: String, idx: Int): Void {
         var var84: Int;
         var cKind: tool.InventItemKind;
-        var var21: String = "";
+        var var21: String;
         var e: en.loot.GenericCell;
         var e1: en.inter.ItemDrop;
         var var148: Float;
@@ -2395,12 +2395,7 @@ class CursedChest extends en.Interactive {
         if (var867 && !this.isFocused && !this.isOpen) {
             var viewport2: Viewport = this._level.viewport;
             var tw2: Tweenie = viewport2.tw;
-            var var103: (Void -> Dynamic) = () -> viewport2.zoom;
-            var var104: (Void -> Float) = (var103 == null ? null : () -> cast(var103(), Float));
-            var var105: ((Dynamic) -> Void) = (var1) -> viewport2.set_zoom(cast(var1, Float));
-            var var106: ((Float) -> Void);
-            var106 = var105;
-            tw2.create_(var104, var106, null, 1.25, null, 500.0).update(viewport2.updateSizes);
+            tw2.create_(function(): Dynamic { return viewport2.zoom; }, function(var1: Dynamic): Void { viewport2.set_zoom(cast(var1, Float)); }, null, 1.25, null, 500.0).update(viewport2.updateSizes);
             this.isFocused = true;
         } else {
             var gameHero5: en.Hero = this._level.game.hero;

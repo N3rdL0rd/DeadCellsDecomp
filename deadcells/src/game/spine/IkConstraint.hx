@@ -240,9 +240,9 @@ class IkConstraint implements spine.Constraint {
         var psx: Float = parent.ascaleX;
         var psy: Float = parent.ascaleY;
         var csx: Float = child.ascaleX;
-        var os1: Int = 0;
-        var os2: Int = 0;
-        var s2: Int = 0;
+        var os1: Int;
+        var os2: Int;
+        var s2: Int;
         var var301: Int;
         if (psx < 0.0) {
             psx = -psx;
@@ -265,9 +265,9 @@ class IkConstraint implements spine.Constraint {
             os2 = 0;
         }
         var cx: Float = child.ax;
-        var cy: Float = 0.0;
-        var cwx: Float = 0.0;
-        var cwy: Float = 0.0;
+        var cy: Float;
+        var cwx: Float;
+        var cwy: Float;
         var a: Float = parent.a;
         var b: Float = parent.b;
         var c: Float = parent.c;

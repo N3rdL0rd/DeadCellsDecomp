@@ -14,7 +14,7 @@ class BackBlink extends Power {
         super(o, i);
         var all: Array<en.Mob> = ([] : Array<en.Mob>);
         var e: en.Mob;
-        var e: en.Mob = null;
+        var e: en.Mob;
         var var32: String;
         var var20: Float;
         for (e_it in (cast pr.Level.inlineL41(this.owner._level.entitiesByClass, 32068) : Array<en.Mob>)) {

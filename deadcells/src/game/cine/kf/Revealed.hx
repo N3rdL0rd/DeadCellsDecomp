@@ -22,12 +22,7 @@ class Revealed extends GameCinematic {
         }
         hero2.dir = 1;
         var tw2: Tweenie = this.tw;
-        var var21: (Void -> Dynamic) = () -> this.bars;
-        var var22: (Void -> Float) = (var21 == null ? null : () -> cast(var21(), Float));
-        var var23: ((Dynamic) -> Void) = (_setV) -> this.bars = cast(_setV, Float);
-        var var24: ((Float) -> Void);
-        var24 = var23;
-        tw2.terminate_(var22, var24, false);
+        tw2.terminate_(function(): Dynamic { return this.bars; }, function(_setV: Dynamic): Void { this.bars = cast(_setV, Float); }, false);
         this.bars = 1.0;
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         curLevelViewport.set_zoom(1.3);

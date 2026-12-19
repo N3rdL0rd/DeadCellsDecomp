@@ -78,22 +78,12 @@ class PopDamage extends Process {
         var _tween: Tween;
         if (Std.is(e, en.Hero)) {
             var tw2: Tweenie = this.tw;
-            var var41: (Void -> Dynamic) = () -> this.flow.alpha;
-            var var106: (Void -> Float) = (var41 == null ? null : () -> cast(var41(), Float));
-            var var42: ((Dynamic) -> Void) = (_setV) -> this.flow.alpha = cast(_setV, Float);
-            var var43: ((Float) -> Void);
-            var43 = var42;
-            _tween = Tweenie.inlineL357(tw2, var106, var43, cast 1, 0.0, tMul * 600.0);
+            _tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.flow.alpha; }, function(_setV: Dynamic): Void { this.flow.alpha = cast(_setV, Float); }, cast 1, 0.0, tMul * 600.0);
             _tween.delayMs(tMul * (!(1.33 < ad.dmgBonusMul) && !(0.0 < ad.dmgScaledAdd) ? 600 : 1000));
             _tween.end(this.destroy);
         } else {
             var tw3: Tweenie = this.tw;
-            var var118: (Void -> Dynamic) = () -> this.flow.alpha;
-            var var119: (Void -> Float) = (var118 == null ? null : () -> cast(var118(), Float));
-            var var120: ((Dynamic) -> Void) = (_setV) -> this.flow.alpha = cast(_setV, Float);
-            var var121: ((Float) -> Void);
-            var121 = var120;
-            _tween = Tweenie.inlineL357(tw3, var119, var121, cast 1, 0.0, tMul * 450.0);
+            _tween = Tweenie.inlineL357(tw3, function(): Dynamic { return this.flow.alpha; }, function(_setV: Dynamic): Void { this.flow.alpha = cast(_setV, Float); }, cast 1, 0.0, tMul * 450.0);
             _tween.delayMs(tMul * (!(1.33 < ad.dmgBonusMul) && !(0.0 < ad.dmgScaledAdd) ? 350 : 700));
             _tween.end(this.destroy);
         }

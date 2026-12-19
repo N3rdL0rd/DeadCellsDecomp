@@ -80,7 +80,7 @@ class EnemyGrenadeHardy extends en.Grenade {
     }
 
     public override function counter(item: tool.InventItem, tier: Int, playSound: Bool = true): Array<Entity> {
-        var var20: String = "";
+        var var20: String;
         var var62: Bool;
         var tHardy2: en.mob.ThrowableMushroom;
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;

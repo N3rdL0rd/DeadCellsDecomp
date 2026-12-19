@@ -76,17 +76,7 @@ class AlucardCoffin extends Entity {
         (cast this.glow_wireframe.addShader(glowSDR) : GlowKey);
         this._level.scroller.addChildAt(this.glow_wireframe, Const.DP_ROOM_MAIN);
         var tw2: Tweenie = this.tw;
-        var var38: (Void -> Dynamic) = () -> (this.cy + this.yr) * 24.0;
-        var var39: (Void -> Float);
-        if (var38 == null) {
-            var39 = null;
-        } else {
-            var39 = () -> cast(var38(), Float);
-        }
-        var var40: ((Dynamic) -> Void) = (_setV) -> this.setPosPixel((this.cx + this.xr) * 24.0, cast(_setV, Float));
-        var var41: ((Float) -> Void);
-        var41 = var40;
-        var _tween: Tween = tw2.create_(var39, var41, baseY, baseY - 40.0, TType.TEaseIn, 1200.0);
+        var _tween: Tween = tw2.create_(function(): Dynamic { return (this.cy + this.yr) * 24.0; }, function(_setV: Dynamic): Void { this.setPosPixel((this.cx + this.xr) * 24.0, cast(_setV, Float)); }, baseY, baseY - 40.0, TType.TEaseIn, 1200.0);
         _tween.onEnd = function() {
         var var10: (Void -> Float);
         var var12: ((Float) -> Void);
@@ -157,17 +147,7 @@ class AlucardCoffin extends Entity {
         (cast this.glow.addShader(glowSDR) : GlowKey);
         this._level.scroller.addChildAt(this.glow, Const.DP_ROOM_MAIN);
         var tw2: Tweenie = this.tw;
-        var var31: (Void -> Dynamic) = () -> this.glow.alpha;
-        var var32: (Void -> Float);
-        if (var31 == null) {
-            var32 = null;
-        } else {
-            var32 = () -> cast(var31(), Float);
-        }
-        var var33: ((Dynamic) -> Void) = (_setV) -> this.glow.alpha = cast(_setV, Float);
-        var var34: ((Float) -> Void);
-        var34 = var33;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var32, var34, cast 0, 1.0, 700.0);
+        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.glow.alpha; }, function(_setV: Dynamic): Void { this.glow.alpha = cast(_setV, Float); }, cast 0, 1.0, 700.0);
         _tween.onEnd = () -> this.disappear();
     }
 

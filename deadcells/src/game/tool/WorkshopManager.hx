@@ -99,7 +99,7 @@ class WorkshopManager {
     }
 
     public function updateProperties(item: Item, r: Pkg_steam_ugc_Query_Result): Void {
-        var w: String = null;
+        var w: String;
         var def: String;
         var field2: Dynamic;
         if (item == null) {
@@ -421,10 +421,10 @@ class WorkshopManager {
     }
 
     public static function __anon_35933(warn: __ClosureCtx_21832, filesContent: String, _subDirName: hxd.fmt.pak.FileSystem.PakEntry, _entry: String): Bool {
-        var var19: Dynamic = null;
-        var var42: Bool = false;
-        var var43: Array<Dynamic> = null;
-        var var47: Array<Dynamic> = null;
+        var var19: Dynamic;
+        var var42: Bool;
+        var var43: Array<Dynamic>;
+        var var47: Array<Dynamic>;
         var toLowerCase2: String = filesContent.toLowerCase();
         var var8: Array<Dynamic> = (switch (warn) { case __ClosureCtx_21832.Ctx(__param, _): __param; });
         var8[0] = toLowerCase2 == "item/";

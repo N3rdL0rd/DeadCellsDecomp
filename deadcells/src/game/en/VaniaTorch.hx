@@ -276,7 +276,7 @@ class VaniaTorch extends Entity {
         var drop: en.inter.ItemDrop;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var itemKind: tool.InventItemKind;
-        var var26: String = "";
+        var var26: String;
         var legendAffixes: Array<{ var affix: String; }>;
         var var167: Int;
         var var169: Int;

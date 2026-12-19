@@ -306,12 +306,12 @@ class CollectorPanel extends Process {
     }
 
     public function makeDesc(data: tool.ItemMetaManager.ItemProgress, flow: h2d.Flow): (Void -> Void) {
-        var var15: String = "";
+        var var15: String;
         var var107: String;
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
         var iKind2: tool.InventItemKind;
-        var var23: String = "";
-        var var22: String = "";
+        var var23: String;
+        var var22: String;
         var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic>;
         var iKind3: tool.InventItemKind;
         var tier22: String;
@@ -324,7 +324,7 @@ class CollectorPanel extends Process {
         var var198: Bool;
         var dataItem6: cdb.Types.IndexId<Dynamic, Dynamic>;
         var iKind6: tool.InventItemKind;
-        var var29: String = "";
+        var var29: String;
         var tier13: String;
         var var237: String;
         var dataItem7: cdb.Types.IndexId<Dynamic, Dynamic>;
@@ -339,7 +339,7 @@ class CollectorPanel extends Process {
         var var306: Bool;
         var dataItem10: cdb.Types.IndexId<Dynamic, Dynamic>;
         var iKind10: tool.InventItemKind;
-        var var32: String = "";
+        var var32: String;
         var tier14: String;
         var var346: String;
         var dataItem11: cdb.Types.IndexId<Dynamic, Dynamic>;
@@ -354,7 +354,7 @@ class CollectorPanel extends Process {
         var var415: Bool;
         var dataItem14: cdb.Types.IndexId<Dynamic, Dynamic>;
         var iKind14: tool.InventItemKind;
-        var var35: String = "";
+        var var35: String;
         var tier15: String;
         var var455: String;
         var dataItem15: cdb.Types.IndexId<Dynamic, Dynamic>;
@@ -362,7 +362,7 @@ class CollectorPanel extends Process {
         var var478: Bool;
         var dataItem16: cdb.Types.IndexId<Dynamic, Dynamic>;
         var iKind16: tool.InventItemKind;
-        var var36: String = "";
+        var var36: String;
         var tier16: String;
         var dataItem17: cdb.Types.IndexId<Dynamic, Dynamic>;
         var iKind17: tool.InventItemKind;
@@ -377,7 +377,7 @@ class CollectorPanel extends Process {
         var var38: Bool;
         var dataItem20: cdb.Types.IndexId<Dynamic, Dynamic>;
         var iKind20: tool.InventItemKind;
-        var var39: String = "";
+        var var39: String;
         var tier18: String;
         var dataItem21: cdb.Types.IndexId<Dynamic, Dynamic>;
         var iKind21: tool.InventItemKind;
@@ -2008,12 +2008,7 @@ class CollectorPanel extends Process {
             p.delayF = var180;
         }
         var tw2: Tweenie = this.tw;
-        var var57: (Void -> Dynamic) = () -> e.content.alpha;
-        var var184: (Void -> Float) = (var57 == null ? null : () -> cast(var57(), Float));
-        var var58: ((Dynamic) -> Void) = (_setV) -> e.content.alpha = cast(_setV, Float);
-        var var59: ((Float) -> Void);
-        var59 = var58;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var184, var59, cast 0, 1.0, d * 1000.0);
+        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return e.content.alpha; }, function(_setV: Dynamic): Void { e.content.alpha = cast(_setV, Float); }, cast 0, 1.0, d * 1000.0);
         return d + 0.75;
     }
 
@@ -4345,7 +4340,7 @@ class ListEntry extends ListItem {
     public var isPush: Bool;
 
     public function new(data: tool.ItemMetaManager.ItemProgress, header: ListHeader, flow: h2d.Flow) {
-        var var21: String = "";
+        var var21: String;
         this.isPush = false;
         super(flow);
         this.flow = flow;

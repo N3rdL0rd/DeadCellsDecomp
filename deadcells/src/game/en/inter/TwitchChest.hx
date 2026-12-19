@@ -230,7 +230,7 @@ class TwitchChest extends en.Interactive {
 
     public function open(): Void {
         var iKind: tool.InventItemKind;
-        var var13: String = "";
+        var var13: String;
         var e: en.loot.GenericCell;
         var e1: en.inter.ItemDrop;
         var var34: h2d.Tile = cast null;

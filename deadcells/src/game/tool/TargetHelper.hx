@@ -310,7 +310,7 @@ class TargetHelper {
     }
 
     public function filterByDistance(maxDistCase: Float, pow_: Null<Float> = 1.0, origin: Entity): Void {
-        var d: Float = 0.0;
+        var d: Float;
         for (t in this.currents) {
             if (!t.out) {
                 var var14: Entity;
@@ -338,8 +338,8 @@ class TargetHelper {
     }
 
     public function filterByGrenadeDistance(maxDistCase: Float, pow_: Null<Float> = 1.0): Void {
-        var d: Float = 0.0;
-        var max: Float = 0.0;
+        var d: Float;
+        var max: Float;
         for (t in this.currents) {
             if (!t.out) {
                 var owner2: Entity;
@@ -368,7 +368,7 @@ class TargetHelper {
     }
 
     public function scoreDistance(maxDistCase: Float, multiplier: Float = 1.0): Void {
-        var d: Float = 0.0;
+        var d: Float;
         for (t in this.currents) {
             if (!t.out) {
                 var owner2: Entity;
@@ -438,7 +438,7 @@ class TargetHelper {
     }
 
     public function closestTo(e: Entity, maxDistCase: Float, pow_: Null<Float> = 1.0): Void {
-        var d: Float = 0.0;
+        var d: Float;
         for (t in this.currents) {
             if (!t.out) {
                 var tE: Entity;

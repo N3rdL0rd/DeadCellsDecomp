@@ -6074,8 +6074,8 @@ class Homunculus extends Entity {
             }
             this.rotation = rotation3 + var44 * (var861 ? 1.0 : 0.5) * var51 * super.get_tmod();
         }
-        var pcx: Int = 0;
-        var pcy: Int = 0;
+        var pcx: Int;
+        var pcy: Int;
         var partsLength: Int = this.parts.length;
         for (i in 0...partsLength) {
             var44 = i;

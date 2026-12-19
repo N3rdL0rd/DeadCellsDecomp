@@ -341,7 +341,7 @@ class SkinSelector extends GridSelector {
     }
 
     public override function updateRightFlow(): Void {
-        var var29: String = "";
+        var var29: String;
         var onlyName2: String;
         var var423: String;
         var onlyName3: String;
@@ -368,7 +368,7 @@ class SkinSelector extends GridSelector {
         var kind3: tool.InventItemKind;
         var onlyName13: String;
         var var533: String;
-        var var30: String = "";
+        var var30: String;
         var onlyName14: String;
         var var541: String;
         var onlyName15: String;
@@ -401,7 +401,7 @@ class SkinSelector extends GridSelector {
         var kind6: tool.InventItemKind;
         var onlyName25: String;
         var var693: String;
-        var var31: String = "";
+        var var31: String;
         var onlyName26: String;
         var var701: String;
         var onlyName27: String;

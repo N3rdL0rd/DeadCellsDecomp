@@ -224,7 +224,7 @@ class ClockTower extends level.LevelStruct {
             n.subTeleportTo = dh.getBest();
         }
         var r: RoomNode;
-        var r: RoomNode = null;
+        var r: RoomNode;
         for (r_it in this.all) {
             r = r_it;
             if (r.children.length == 1 && r.parent != null) {

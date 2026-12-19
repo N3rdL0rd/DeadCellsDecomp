@@ -191,7 +191,7 @@ class CemeteryGraveCave extends en.Interactive {
 
     public function consumeKey(): Void {
         var kind2: tool.InventItemKind;
-        var var23: String = "";
+        var var23: String;
         var var25: Bool;
         var kind3: tool.InventItemKind;
         this._level.game.hero.inventory.removeOne("CavernKey");

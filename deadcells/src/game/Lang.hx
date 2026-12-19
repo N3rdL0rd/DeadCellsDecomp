@@ -1452,12 +1452,12 @@ class Lang {
 
     public static function readModPath(path: String, id: String): String {
         var b: haxe.io.Bytes = cast null;
-        var var46: Int = 0;
-        var var5: Dynamic = null;
+        var var46: Int;
+        var var5: Dynamic;
         var settings: { var lang: { var chars: String; var code: String; var src: String; }; var name: Dynamic; } = null;
-        var langId: String = null;
-        var langName: String = null;
-        var var53: Int = 0;
+        var langId: String;
+        var langName: String;
+        var var53: Int;
         var var17: Array<{ var chars: String; var codes: Array<String>; var id: String; var isMod: Bool; var mo: String; var name: String; var src: String; }> = null;
         var lg: { var chars: String; var codes: Array<String>; var id: String; var isMod: Bool; var mo: String; var name: String; var src: String; } = null;
         if (path == null || !sys.FileSystem.exists(path)) {
@@ -1742,7 +1742,7 @@ class Lang {
 
     public static function __anon_8338(t: __ClosureCtx_5521, __get: String): Void {
         var inf: { var chars: String; var codes: Array<String>; var id: String; var isMod: Bool; var mo: String; var name: String; var src: String; } = Lang.get(__get);
-        var data: haxe.io.Bytes = null;
+        var data: haxe.io.Bytes;
         if (inf.mo == null) {
             data = hxd.Res.load("lang/main." + __get + ".mo").entry.getBytes();
         } else {

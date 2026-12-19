@@ -102,7 +102,7 @@ class EnterDookuBossRoom {
                 }
             }
             this.boss._level.viewport.track(this.fakeDooku, null);
-            var pickedCine: Pkg_cine_EnterDookuBossRoom_EnterDookuBRCineBase = null;
+            var pickedCine: Pkg_cine_EnterDookuBossRoom_EnterDookuBRCineBase;
             if (!game.isBossRush() && !game.isTraining()) {
                 if (this.h.hasSkin("beheadedDooku", null)) {
                     pickedCine = new EDBR_Dooku(this);
@@ -160,17 +160,7 @@ class EnterDookuBossRoom {
         this.boss.spr.set_visible(true);
         if (this.nameBossTxt != null) {
             var tw2: Tweenie = pr.Game.ME.tw;
-            var var11: (Void -> Dynamic) = () -> this.nameBossTxt.alpha;
-            var var12: (Void -> Float);
-            if (var11 == null) {
-                var12 = null;
-            } else {
-                var12 = () -> cast(var11(), Float);
-            }
-            var var13: ((Dynamic) -> Void) = (_setV) -> this.nameBossTxt.alpha = cast(_setV, Float);
-            var var14: ((Float) -> Void);
-            var14 = var13;
-            var _tween: Tween = Tweenie.inlineL357(tw2, var12, var14, null, 0.0, 600.0);
+            var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.nameBossTxt.alpha; }, function(_setV: Dynamic): Void { this.nameBossTxt.alpha = cast(_setV, Float); }, null, 0.0, 600.0);
             _tween.end(this.nameBossTxt.remove);
         }
         if (!this.fakeDooku.destroyed) {
@@ -223,17 +213,7 @@ class EnterDookuBossRoom {
         this.boss.unlockAi();
         var viewport2: Viewport = this.boss._level.viewport;
         var tw3: Tweenie = viewport2.tw;
-        var var153: (Void -> Dynamic) = () -> viewport2.zoom;
-        var var154: (Void -> Float);
-        if (var153 == null) {
-            var154 = null;
-        } else {
-            var154 = () -> cast(var153(), Float);
-        }
-        var var155: ((Dynamic) -> Void) = (var1) -> viewport2.set_zoom(cast(var1, Float));
-        var var156: ((Float) -> Void);
-        var156 = var155;
-        tw3.create_(var154, var156, null, 1.0, null, 500.0).update(viewport2.updateSizes);
+        tw3.create_(function(): Dynamic { return viewport2.zoom; }, function(var1: Dynamic): Void { viewport2.set_zoom(cast(var1, Float)); }, null, 1.0, null, 500.0).update(viewport2.updateSizes);
         var bossCd: tool.Cooldown = this.boss.cd;
         var var173: Float = Math.ffloor(5.0 * this.boss.cd.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.CdInst = bossCd.fastCheck.get(1031798784);

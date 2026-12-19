@@ -31,7 +31,7 @@ class WorldMap {
     public var totalSize: { var height: Int; var width: Int; };
 
     public function new(curLevel: pr.Level) {
-        var depth: Int = 0;
+        var depth: Int;
         this.scale = 0.0;
         this.baseSelect = { column: 0, row: 0, special: -1 };
         this.curSelect = { column: 0, row: 0, special: -1 };

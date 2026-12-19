@@ -531,21 +531,11 @@ class DookuArena extends DynamicBiomeDisp {
             this.intensityTween.endWithoutCallbacks();
             var baseIntensity: Float = this.level.scroller.lightningAmount;
             var tw2: Tweenie = this.tw;
-            var var14: (Void -> Dynamic) = () -> this.level.scroller.lightningAmount;
-            var var15: (Void -> Float) = (var14 == null ? null : () -> cast(var14(), Float));
-            var var16: ((Dynamic) -> Void) = (_setV) -> this.level.scroller.lightningAmount = cast(_setV, Float);
-            var var17: ((Float) -> Void);
-            var17 = var16;
-            _tween = Tweenie.inlineL357(tw2, var15, var17, baseIntensity, 1.0, 0.2 * (1.0 - baseIntensity) * 1000.0);
+            _tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.level.scroller.lightningAmount; }, function(_setV: Dynamic): Void { this.level.scroller.lightningAmount = cast(_setV, Float); }, baseIntensity, 1.0, 0.2 * (1.0 - baseIntensity) * 1000.0);
             this.intensityTween = _tween;
         } else {
             var tw3: Tweenie = this.tw;
-            var var48: (Void -> Dynamic) = () -> this.level.scroller.lightningAmount;
-            var var49: (Void -> Float) = (var48 == null ? null : () -> cast(var48(), Float));
-            var var50: ((Dynamic) -> Void) = (_setV) -> this.level.scroller.lightningAmount = cast(_setV, Float);
-            var var51: ((Float) -> Void);
-            var51 = var50;
-            _tween = Tweenie.inlineL357(tw3, var49, var51, cast 0, 1.0, 200.0);
+            _tween = Tweenie.inlineL357(tw3, function(): Dynamic { return this.level.scroller.lightningAmount; }, function(_setV: Dynamic): Void { this.level.scroller.lightningAmount = cast(_setV, Float); }, cast 0, 1.0, 200.0);
             this.intensityTween = _tween;
         }
         this.intensityTween.onEnd = function() {

@@ -873,7 +873,7 @@ class U28_Steal extends en.Mob {
         if (hero._level.game.data.money == 0) {
             return;
         }
-        var loosedGoldFact: Float = 0.0;
+        var loosedGoldFact: Float;
         var var31: Float;
         if (hero._level.game.data.money < count) {
             var31 = count / hero._level.game.data.money;

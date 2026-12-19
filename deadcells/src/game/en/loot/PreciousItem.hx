@@ -41,7 +41,7 @@ class PreciousItem extends en.Loot {
     public static var __clid: Int = hxbit.Serializer.registerClass(en.loot.PreciousItem);
 
     public override function initGfx(): Void {
-        var var14: String = "";
+        var var14: String;
         super.initGfx();
         super.initSprite(Assets.gameElements, "empty", null, null, null, null, null, null);
         var itemKind: tool.InventItemKind = this.item.kind;
@@ -113,7 +113,7 @@ class PreciousItem extends en.Loot {
         var var79: Int;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind3: tool.InventItemKind;
-        var var21: String = "";
+        var var21: String;
         var var107: Int;
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind4: tool.InventItemKind;

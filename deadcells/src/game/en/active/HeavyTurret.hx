@@ -190,7 +190,7 @@ class HeavyTurret extends en.active.Turret {
     }
 
     public override function shoot(e: Entity): Void {
-        var var24: String = "";
+        var var24: String;
         var var151: Float;
         var var264: String;
         var var37: Array<Float>;

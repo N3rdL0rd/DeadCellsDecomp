@@ -99,12 +99,7 @@ class LineSelector extends Process {
         this.root.addChild(this.rightArrow);
         this.fbSelect = FlowBox.createBoxValidationWithBiomeParam(this.root, cast 10, cast 10);
         var tw2: Tweenie = this.tw;
-        var var52: (Void -> Dynamic) = () -> this.fbSelect.alpha;
-        var var53: (Void -> Float) = (var52 == null ? null : () -> cast(var52(), Float));
-        var var54: ((Dynamic) -> Void) = (_setV) -> this.fbSelect.alpha = cast(_setV, Float);
-        var var55: ((Float) -> Void);
-        var55 = var54;
-        var _tween: Tween = tw2.create_(var53, var55, cast 0, 1.0, null, 200.0);
+        var _tween: Tween = tw2.create_(function(): Dynamic { return this.fbSelect.alpha; }, function(_setV: Dynamic): Void { this.fbSelect.alpha = cast(_setV, Float); }, cast 0, 1.0, null, 200.0);
         this.selectText = Assets.makeText(this.get_selectTextStr(), null, true, null);
         this.fbSelect.addChild(this.selectText);
         this.currentText = Assets.makeText(this.get_currentTextStr(), 16760576, true, null);
@@ -125,19 +120,9 @@ class LineSelector extends Process {
         cd2._setCd(25165824, this.cd.baseFps, null);
         this.onResize();
         var tw3: Tweenie = this.tw;
-        var var221: (Void -> Dynamic) = () -> this.currentText.alpha;
-        var var222: (Void -> Float) = (var221 == null ? null : () -> cast(var221(), Float));
-        var var223: ((Dynamic) -> Void) = (_setV) -> this.currentText.alpha = cast(_setV, Float);
-        var var224: ((Float) -> Void);
-        var224 = var223;
-        tw3.terminate_(var222, var224, false);
+        tw3.terminate_(function(): Dynamic { return this.currentText.alpha; }, function(_setV: Dynamic): Void { this.currentText.alpha = cast(_setV, Float); }, false);
         var tw4: Tweenie = this.tw;
-        var var227: (Void -> Dynamic) = () -> this.nameText.alpha;
-        var var228: (Void -> Float) = (var227 == null ? null : () -> cast(var227(), Float));
-        var var229: ((Dynamic) -> Void) = (_setV) -> this.nameText.alpha = cast(_setV, Float);
-        var var230: ((Float) -> Void);
-        var230 = var229;
-        tw4.terminate_(var228, var230, false);
+        tw4.terminate_(function(): Dynamic { return this.nameText.alpha; }, function(_setV: Dynamic): Void { this.nameText.alpha = cast(_setV, Float); }, false);
         this.leftArrow.alpha = 0.0;
         this.rightArrow.alpha = 0.0;
         this.currentText.alpha = 0.0;
@@ -145,12 +130,7 @@ class LineSelector extends Process {
         this.wrapperSkin.alpha = 0.0;
         var i: Array<Float> = [0.0];
         var tw5: Tweenie = this.tw;
-        var var246: (Void -> Dynamic) = () -> i[0];
-        var var247: (Void -> Float) = (var246 == null ? null : () -> cast(var246(), Float));
-        var var248: ((Dynamic) -> Void) = (_setV) -> i[0] = cast(_setV, Float);
-        var var249: ((Float) -> Void);
-        var249 = var248;
-        _tween = tw5.create_(var247, var249, null, 1.0, null, 300.0);
+        _tween = tw5.create_(function(): Dynamic { return i[0]; }, function(_setV: Dynamic): Void { i[0] = cast(_setV, Float); }, null, 1.0, null, 300.0);
         var t: Tween = _tween;
         var box6: UIBox = this.box;
         box6.posChanged = true;
@@ -311,17 +291,7 @@ class LineSelector extends Process {
         var loader: hxd.res.Loader = hxd.Res.get_loader();
         audio.playUIEvent((cast loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound) : hxd.res.Sound), null);
         var tw2: Tweenie = this.tw;
-        var var13: (Void -> Dynamic) = () -> this.currentText.alpha;
-        var var14: (Void -> Float);
-        if (var13 == null) {
-            var14 = null;
-        } else {
-            var14 = () -> cast(var13(), Float);
-        }
-        var var15: ((Dynamic) -> Void) = (_setV) -> this.currentText.alpha = cast(_setV, Float);
-        var var16: ((Float) -> Void);
-        var16 = var15;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var14, var16, null, 1.0, 200.0);
+        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.currentText.alpha; }, function(_setV: Dynamic): Void { this.currentText.alpha = cast(_setV, Float); }, null, 1.0, 200.0);
         this.close();
     }
 

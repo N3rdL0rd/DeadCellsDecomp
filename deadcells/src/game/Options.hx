@@ -1873,18 +1873,18 @@ class Options {
 
     public static function __anon_8398(setObjectFields: __ClosureCtx_5566, o: String): Void {
         var d: Dynamic = null;
-        var var8: Dynamic = null;
+        var var8: Dynamic;
         var f: String;
-        var var11: Int = 0;
+        var var11: Int;
         var field: Dynamic = null;
-        var savedArray: Array<Dynamic> = null;
-        var localArray: Array<Dynamic> = null;
-        var i: Int = 0;
-        var var25: ((Dynamic, Dynamic) -> Void) = null;
-        var var17: Dynamic = null;
-        var dyn: Dynamic = null;
-        var fieldToSet: Dynamic = null;
-        var var13: Array<Dynamic> = null;
+        var savedArray: Array<Dynamic>;
+        var localArray: Array<Dynamic>;
+        var i: Int;
+        var var25: ((Dynamic, Dynamic) -> Void);
+        var var17: Dynamic;
+        var dyn: Dynamic;
+        var fieldToSet: Dynamic;
+        var var13: Array<Dynamic>;
         try {
             d = (@:privateAccess (@:privateAccess new haxe.format.JsonParser(tool.File.getBytes(o).toString())).doParse());
         } catch (var3:Dynamic) {

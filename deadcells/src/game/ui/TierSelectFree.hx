@@ -906,12 +906,7 @@ class TierSelectFree extends TierSelect {
             pr.Game.ME.resume();
         }
         var tw2: Tweenie = this.tw;
-        var var31: (Void -> Dynamic) = () -> this.fControlLabel.alpha;
-        var var32: (Void -> Float) = (var31 == null ? null : () -> cast(var31(), Float));
-        var var33: ((Dynamic) -> Void) = (var1) -> this.fControlLabel.alpha = cast(var1, Float);
-        var var34: ((Float) -> Void);
-        var34 = var33;
-        tw2.create_(var32, var34, null, 0.0, null, 100.0);
+        tw2.create_(function(): Dynamic { return this.fControlLabel.alpha; }, function(var1: Dynamic): Void { this.fControlLabel.alpha = cast(var1, Float); }, null, 0.0, null, 100.0);
         var tw3: Tweenie = this.tw;
         var var81: (Void -> Dynamic) = () -> this.fb.y;
         var var82: (Void -> Float) = (var81 == null ? null : () -> cast(var81(), Float));
@@ -940,12 +935,7 @@ class TierSelectFree extends TierSelect {
             pr.Game.ME.resume();
         }
         var tw2: Tweenie = this.tw;
-        var var22: (Void -> Dynamic) = () -> this.fControlLabel.alpha;
-        var var23: (Void -> Float) = (var22 == null ? null : () -> cast(var22(), Float));
-        var var24: ((Dynamic) -> Void) = (var1) -> this.fControlLabel.alpha = cast(var1, Float);
-        var var25: ((Float) -> Void);
-        var25 = var24;
-        tw2.create_(var23, var25, null, 0.0, null, 100.0);
+        tw2.create_(function(): Dynamic { return this.fControlLabel.alpha; }, function(var1: Dynamic): Void { this.fControlLabel.alpha = cast(var1, Float); }, null, 0.0, null, 100.0);
         var tw3: Tweenie = this.tw;
         var var45: (Void -> Dynamic) = () -> this.fb.y;
         var var46: (Void -> Float) = (var45 == null ? null : () -> cast(var45(), Float));

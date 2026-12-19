@@ -245,12 +245,7 @@ class TextInput extends Process {
         }
         this.controller = null;
         var tw2: Tweenie = this.tw;
-        var var8: (Void -> Dynamic) = () -> this.blackBG.alpha;
-        var var9: (Void -> Float) = (var8 == null ? null : () -> cast(var8(), Float));
-        var var10: ((Dynamic) -> Void) = (_setV) -> this.blackBG.alpha = cast(_setV, Float);
-        var var11: ((Float) -> Void);
-        var11 = var10;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var9, var11, null, 0.0, 200.0);
+        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.blackBG.alpha; }, function(_setV: Dynamic): Void { this.blackBG.alpha = cast(_setV, Float); }, null, 0.0, 200.0);
         var tw3: Tweenie = this.tw;
         var var44: (Void -> Dynamic) = () -> this.fb.y;
         var var45: (Void -> Float) = (var44 == null ? null : () -> cast(var44(), Float));

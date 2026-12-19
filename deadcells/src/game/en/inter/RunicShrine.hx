@@ -42,7 +42,7 @@ class RunicShrine extends en.Interactive {
     }
 
     public override function initGfx(): Void {
-        var var24: String = "";
+        var var24: String;
         super.initGfx();
         var k: String = (this.neededRunes > 3 ? "altarScroll4" : "altarScroll3");
         super.initSprite(Assets.gameElements, k, 0.5, cast 1, Const.DP_ROOM_BACK, null, null, null);
@@ -120,7 +120,7 @@ class RunicShrine extends en.Interactive {
     }
 
     public function getColor(): Int {
-        var var5: String = "";
+        var var5: String;
         if (this.item == null) {
             return 2386126;
         }
@@ -375,7 +375,7 @@ class RunicShrine extends en.Interactive {
     public override function onFocus(): Void {
         var onlyName: String;
         var var16: String;
-        var var15: String = "";
+        var var15: String;
         var onlyName2: String;
         var var50: String;
         var onlyName3: String;
@@ -1263,7 +1263,7 @@ class RunicShrine extends en.Interactive {
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
-        var var11: String = "";
+        var var11: String;
         var itemKind3: tool.InventItemKind;
         var var23: Bool;
         var itemKind4: tool.InventItemKind;

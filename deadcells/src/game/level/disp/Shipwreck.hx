@@ -1078,7 +1078,7 @@ class Shipwreck extends DynamicBiomeDisp {
 
     public function renderCornerExt(): Void {
         var flipMode: TileFlipMode = TileFlipMode.None;
-        var shouldDisplay: Bool = false;
+        var shouldDisplay: Bool;
         var var32: Int = this.level.map.wid - 1;
         for (cx in 1...var32) {
             var levelMap: LevelMap;

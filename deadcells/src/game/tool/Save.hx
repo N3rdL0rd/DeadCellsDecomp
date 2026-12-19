@@ -193,12 +193,12 @@ class Save {
     }
 
     public static function listSlots(includeUser: Bool = false): Array<{ @:optional var dlcMask: Null<Int>; var exists: Bool; @:optional var header: { var buildDate: String; var flags: Int; var hsize: Int; var version: String; }; var index: Int; @:optional var lastChange: Date; var loadError: Bool; var usable: Bool; @:optional var user: User; @:optional var versionNumber: Null<Float>; }> {
-        var chunkPos: Int = 0;
-        var timestamp: Float = 0.0;
+        var chunkPos: Int;
+        var timestamp: Float;
         var s: hxbit.Serializer = cast null;
-        var var34: Dynamic = null;
-        var var25: Dynamic = null;
-        var var71: Int = 0;
+        var var34: Dynamic;
+        var var25: Dynamic;
+        var var71: Int;
         var slots: Array<{ @:optional var dlcMask: Null<Int>; var exists: Bool; @:optional var header: { var buildDate: String; var flags: Int; var hsize: Int; var version: String; }; var index: Int; @:optional var lastChange: Date; var loadError: Bool; var usable: Bool; @:optional var user: User; @:optional var versionNumber: Null<Float>; }> = ([] : Array<{ @:optional var dlcMask: Null<Int>; var exists: Bool; @:optional var header: { var buildDate: String; var flags: Int; var hsize: Int; var version: String; }; var index: Int; @:optional var lastChange: Date; var loadError: Bool; var usable: Bool; @:optional var user: User; @:optional var versionNumber: Null<Float>; }>);
         var startIndex: Int = 0;
         var var7: Int = startIndex;
@@ -539,11 +539,11 @@ class Save {
         var s: hxbit.Serializer = cast null;
         var u2: User;
         var ref3: tool.GameData;
-        var var102: Dynamic = null;
+        var var102: Dynamic;
         var var5: Dynamic = null;
-        var var103: Int = 0;
-        var var108: Dynamic = null;
-        var var109: Int = 0;
+        var var103: Int;
+        var var108: Dynamic;
+        var var109: Int;
         var header: { var buildDate: String; var flags: Int; var hsize: Int; var version: String; } = tool.Save.readHeader(bytes);
         if (header == null) {
             return null;

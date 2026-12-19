@@ -1140,17 +1140,7 @@ class LifeBar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
             return;
         }
         var tw2: Tweenie = HUD.ME.tw;
-        var var9: (Void -> Dynamic) = () -> this.stateFade;
-        var var10: (Void -> Float);
-        if (var9 == null) {
-            var10 = null;
-        } else {
-            var10 = () -> cast(var9(), Float);
-        }
-        var var11: ((Dynamic) -> Void) = (_setV) -> this.stateFade = cast(_setV, Float);
-        var var12: ((Float) -> Void);
-        var12 = var11;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var10, var12, 0.0, 1.0, cast 1000);
+        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.stateFade; }, function(_setV: Dynamic): Void { this.stateFade = cast(_setV, Float); }, 0.0, 1.0, cast 1000);
         var t: Tween = _tween;
         _tween.onUpdate = function() {
         this.updateSize();

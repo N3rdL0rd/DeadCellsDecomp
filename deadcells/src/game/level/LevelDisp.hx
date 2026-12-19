@@ -1361,7 +1361,7 @@ class LevelDisp extends Process {
 
     public function decorateRoom(r: Room): Void {
         var m: Marker;
-        var m: Marker = null;
+        var m: Marker;
         var var7: Int;
         for (m_it in r.getMarkersOfType("DisableDecorator")) {
             m = m_it;
@@ -1370,7 +1370,7 @@ class LevelDisp extends Process {
             var7 = r.y;
             this.disableDecoratorAt(var37, r.y + m.cy, m.width, m.height, m.customId != null && m.customId.indexOf("noStamp", null) > -1);
         }
-        var m: Marker = null;
+        var m: Marker;
         for (m_it in r.getMarkersOfType("Examinable")) {
             m = m_it;
             var var46: Int;
@@ -1385,7 +1385,7 @@ class LevelDisp extends Process {
             mHeight = m.height;
             this.disableDecoratorAt(var46 - 3, var7, var17, m.height + 4);
         }
-        var m: Marker = null;
+        var m: Marker;
         for (m_it in r.getMarkersOfType("BreakableGround")) {
             m = m_it;
             var var57: Int;
@@ -1401,7 +1401,7 @@ class LevelDisp extends Process {
                 this.disableDecoratorAt(r.x + m.cx + (m.width >> 1) - 5, r.y + m.cy + m.height - 5, 10, 5);
             }
         }
-        var m: Marker = null;
+        var m: Marker;
         for (m_it in r.getMarkersOfType("ZDoor")) {
             m = m_it;
             var var97: Int;
@@ -3327,8 +3327,8 @@ class LevelDisp extends Process {
         }
         Boot.tryRender();
         var start: Int = -1;
-        var bgWall1: Null<Bool> = null;
-        var inv1: Null<Bool> = null;
+        var bgWall1: Null<Bool>;
+        var inv1: Null<Bool>;
         var lmapHei2: Int = this.lmap.hei;
         for (cy in 0...lmapHei2) {
             start = -1;

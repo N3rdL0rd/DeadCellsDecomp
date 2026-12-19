@@ -1403,8 +1403,8 @@ class WeakHomunculusHead extends Entity {
                 this.rotation = rotation3 + var44 * (var812 ? 1.0 : 0.5) * var49 * super.get_tmod();
             }
         }
-        var pcx: Int = 0;
-        var pcy: Int = 0;
+        var pcx: Int;
+        var pcy: Int;
         for (i in 0...(this.parts.length)) {
             var44 = i;
             var var892: Float;

@@ -43,10 +43,10 @@ class TierInfo {
     public var descInfo: Text;
 
     public function new(parent: h2d.Flow, hero: en.Hero, wid: Int, hei: Int, ii: tool.InventItem, mainTier: String) {
-        var var33: String = "";
+        var var33: String;
         var onlyName: String;
         var var314: String;
-        var var49: String = "";
+        var var49: String;
         var onlyName2: String;
         var var322: String;
         var onlyName3: String;
@@ -73,7 +73,7 @@ class TierInfo {
         var iiKind3: tool.InventItemKind;
         var onlyName13: String;
         var var431: String;
-        var var50: String = "";
+        var var50: String;
         var onlyName14: String;
         var var439: String;
         var onlyName15: String;
@@ -106,7 +106,7 @@ class TierInfo {
         var iiKind6: tool.InventItemKind;
         var onlyName25: String;
         var var586: String;
-        var var51: String = "";
+        var var51: String;
         var onlyName26: String;
         var var594: String;
         var onlyName27: String;
@@ -2636,7 +2636,7 @@ class TierSelect extends Process {
     public var tiersHei: Int;
 
     public function new(hero: en.Hero, sourceEnt: Entity, i: tool.InventItem) {
-        var var61: String = "";
+        var var61: String;
         var var65: Bool;
         var var66: Bool;
         var hasBr: Bool;
@@ -3133,7 +3133,7 @@ class TierSelect extends Process {
     }
 
     public function get_tiersWid(): Int {
-        var var6: String = "";
+        var var6: String;
         var var9: Bool;
         var iiKind: tool.InventItemKind = this.ii.kind;
         switch (iiKind) {
@@ -3338,7 +3338,7 @@ class TierSelect extends Process {
     public function updateCursor(): Void {
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind2: tool.InventItemKind;
-        var var19: String = "";
+        var var19: String;
         if (!this.closing && pr.Game.ME != null) {
             pr.Game.ME.hud.hideBuffs();
             var hud2: HUD = pr.Game.ME.hud;
@@ -3382,7 +3382,7 @@ class TierSelect extends Process {
     }
 
     public function validate(): Void {
-        var var14: String = "";
+        var var14: String;
         var var25: (Void -> Float);
         var var27: ((Float) -> Void);
         var var69: (Void -> Float);
@@ -3826,7 +3826,7 @@ class TierSelect extends Process {
     }
 
     public static function __anon_37610(hasBr: __ClosureCtx_24360): Void {
-        var var17: String = "";
+        var var17: String;
         var var26: Bool;
         (switch (hasBr) { case __ClosureCtx_24360.Ctx(_, _, _, __param): __param; }).fTier.removeChildren();
         var fTier3: h2d.Flow = (switch (hasBr) { case __ClosureCtx_24360.Ctx(_, _, _, __param): __param; }).fTier;

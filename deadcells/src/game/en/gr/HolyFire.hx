@@ -12,7 +12,7 @@ class HolyFire extends Entity {
     public var tickRate: Float;
 
     public function new(parent: Entity, item: tool.InventItem, lvl: pr.Level, px: Float, py: Float) {
-        var var17: String = "";
+        var var17: String;
         super(lvl, Std.int(px * 0.041666666666666664), Std.int(py * 0.041666666666666664));
         this.item = item;
         this.parent = parent;
@@ -63,7 +63,7 @@ class HolyFire extends Entity {
     }
 
     public override function init(): Void {
-        var var9: String = "";
+        var var9: String;
         super.init();
         var item3: tool.InventItem = this.item;
         if (item3._itemData == null) {
@@ -105,7 +105,7 @@ class HolyFire extends Entity {
     }
 
     public override function initGfx(): Void {
-        var var9: String = "";
+        var var9: String;
         super.initGfx();
         var item3: tool.InventItem = this.item;
         if (item3._itemData == null) {
@@ -164,7 +164,7 @@ class HolyFire extends Entity {
     }
 
     public override function fixedUpdate(): Void {
-        var var10: String = "";
+        var var10: String;
         var eCd: tool.Cooldown;
         var var79: Float;
         var fastCheck2: haxe.ds.IntMap<tool.Cooldown.CdInst>;

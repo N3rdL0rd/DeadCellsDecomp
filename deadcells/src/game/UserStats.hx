@@ -781,7 +781,7 @@ class UserStats implements hxbit.Serializable {
 
     public function killedByMob(id: String): Void {
         var m: MonsterStat;
-        var m: MonsterStat = null;
+        var m: MonsterStat;
         for (m_it in this.monsters) {
             m = m_it;
             if (m.id == id) {

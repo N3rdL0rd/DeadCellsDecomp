@@ -97,7 +97,7 @@ class Homunculus extends tool.Cooldown.HeroMainSkill {
     public override function onEnd(): Void {
         super.onEnd();
         var e: en.Homunculus;
-        var e: en.Homunculus = null;
+        var e: en.Homunculus;
         for (e_it in (cast pr.Level.inlineL41(this.hero._level.entitiesByClass, 17969) : Array<en.Homunculus>)) {
             e = e_it;
             e.kill();

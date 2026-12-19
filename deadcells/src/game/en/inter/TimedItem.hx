@@ -23,8 +23,8 @@ class TimedItem extends en.Interactive {
     public var frozenTime: Null<Float>;
 
     public function new(lvl: pr.Level, x: Int, y: Int, i: tool.InventItem, sec: Float) {
-        var var15: String = "";
-        var var14: String = "";
+        var var15: String;
+        var var14: String;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind2: tool.InventItemKind;
         var var23: Bool;
@@ -126,7 +126,7 @@ class TimedItem extends en.Interactive {
     }
 
     public override function initGfx(): Void {
-        var var17: String = "";
+        var var17: String;
         super.initGfx();
         super.initSprite(Assets.gameElements, "steleWeapon", 0.5, cast 1, null, null, null, null);
         this.spr.blendMode = h2d.BlendMode.None;
@@ -1274,7 +1274,7 @@ class TimedItem extends en.Interactive {
     }
 
     public override function postUpdate(): Void {
-        var var21: String = "";
+        var var21: String;
         var item2: tool.InventItem;
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind3: tool.InventItemKind;

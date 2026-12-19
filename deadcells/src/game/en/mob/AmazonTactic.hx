@@ -3263,7 +3263,7 @@ class AmazonTactic extends en.mob.AmazonBase {
         var bestSpotIndex: Array<Int> = [-1];
         var bestSpotHasHeroOnTrajectory: Bool = true;
         var oldSpot: tool.CPoint = this.currentSpot;
-        var checkHeroDistToSpot: Float = 0.0;
+        var checkHeroDistToSpot: Float;
         var checkHeroDistUpToSpot: Array<Float> = [0.0];
         var checkSpotHasHeroOnTrajectory: Bool = true;
         var checkLine: { var angle: Float; var centerX: Float; var centerY: Float; } = null;

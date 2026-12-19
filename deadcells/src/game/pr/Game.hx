@@ -2111,19 +2111,19 @@ class Game extends Process implements hxbit.Serializable {
     }
 
     public function loadMainLevel(cine_: cine.LevelTransition, id: String, activate: Bool = false, forcedSeed: Null<Int>): Void {
-        var var238: String = null;
+        var var238: String;
         var group2: Int;
-        var var47: String = "";
+        var var47: String;
         var user4: User;
         var var260: Array<{ var colorMap: String; var consoleCmdId: String; var glowData: Array<Dynamic>; var group: Int; var head: Bool; var incompatibleHeads: Array<Dynamic>; var item: String; var model: String; var onlyDefaultHead: Bool; var scarfBlendMode: Int; var scarfs: Array<Dynamic>; }>;
-        var var276: String = null;
+        var var276: String;
         var group3: Int;
         var availableHeads: Array<String>;
         var data3: tool.GameData;
         var dataCgData3: CustomGameData;
         var headsLocked2: Array<Dynamic>;
         var user5: User;
-        var var324: String = null;
+        var var324: String;
         var group4: Int;
         var var21: Bool;
         var curLevelPowers: Array<Power>;

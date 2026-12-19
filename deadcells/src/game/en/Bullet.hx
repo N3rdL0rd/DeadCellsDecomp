@@ -120,7 +120,7 @@ class Bullet extends Entity {
     public function hasAmmoToRetrieve(): Bool {
         var var12: Bool;
         var kind2: tool.InventItemKind;
-        var var10: String = "";
+        var var10: String;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind3: tool.InventItemKind;
         var var18: Bool;
@@ -574,7 +574,7 @@ class Bullet extends Entity {
     public function shootFromWeapon(w: tool.Cooldown.Weapon, useAmmo: Bool = true, xOff: Float = 0.0, yOff: Float = 0.0): Void {
         var var26: Bool;
         var kind2: tool.InventItemKind;
-        var var24: String = "";
+        var var24: String;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind3: tool.InventItemKind;
         var var32: Bool;
@@ -931,7 +931,7 @@ class Bullet extends Entity {
         if (!hasCollOnSpot) {
             return;
         }
-        var hasQuadElementOnSpot: Bool = false;
+        var hasQuadElementOnSpot: Bool;
         if (this._level != null) {
             var var21: Null<Int> = 5;
             var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this._level.map.infos.flagsProps;

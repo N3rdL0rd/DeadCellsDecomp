@@ -63,7 +63,7 @@ class FireBomb extends en.gr.GrenadeSkill {
     }
 
     public override dynamic function onTrigger(): Void {
-        var var12: String = "";
+        var var12: String;
         var var107: Null<Float>;
         var var146: Null<Float>;
         var item8: tool.InventItem;

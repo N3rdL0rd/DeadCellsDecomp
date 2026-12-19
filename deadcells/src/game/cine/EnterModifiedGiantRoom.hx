@@ -51,8 +51,8 @@ class EnterModifiedGiantRoom extends GameCinematic {
             nameBossTxt5.y = var96 * 0.18;
             this.nameBossTxt.alpha = 0.0;
             this.nameBossTxt.set_visible(!ui.Console.ME.flags.exists(ui.Console.HIDE_UI));
-            var secondaryLeftHand: en.mob.boss.giant.HandBase = null;
-            var secondaryRightHand: en.mob.boss.giant.HandBase = null;
+            var secondaryLeftHand: en.mob.boss.giant.HandBase;
+            var secondaryRightHand: en.mob.boss.giant.HandBase;
             var hand: en.mob.boss.giant.HandBase = null;
             for (hand_it in this.boss.hands) {
                 hand = hand_it;

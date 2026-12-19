@@ -385,7 +385,7 @@ class Tumulus extends BiomeDisp {
             var widthToComplete: Int = endX - var13;
             var13 = 0;
             var sampleArray: Array<Int> = ([] : Array<Int>);
-            var lastPickedInteger: Int = 0;
+            var lastPickedInteger: Int;
             var var22: Float;
             while (widthToComplete > 0) {
                 while (integerDeck.length > 0) {
@@ -478,14 +478,14 @@ class Tumulus extends BiomeDisp {
         var ncolSelector: Selector = new Selector(512, 2105864, Compare.Equal, 0, null);
         var rects1: Array<Rectangle> = this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.Horizontal);
         var rect: Rectangle;
-        var rect: Rectangle = null;
+        var rect: Rectangle;
         for (rect_it in rects1) {
             rect = rect_it;
             this.createRainDropEmitter(rect, true);
         }
         ncolSelector = new Selector(65536, 274792456, Compare.Equal, 0, null);
         var rects2: Array<Rectangle> = this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.Vertical);
-        var rect: Rectangle = null;
+        var rect: Rectangle;
         var var4: Int;
         for (rect_it in rects2) {
             rect = rect_it;
@@ -583,7 +583,7 @@ class Tumulus extends BiomeDisp {
         }
         ncolSelector = new Selector(8192, 532488, Compare.Equal, 0, null);
         var rects: Array<Rectangle> = this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.Horizontal);
-        var rect: Rectangle = null;
+        var rect: Rectangle;
         for (rect_it in rects) {
             rect = rect_it;
             this.createRainDropEmitter(rect, true, 0.25);
@@ -601,7 +601,7 @@ class Tumulus extends BiomeDisp {
         rects1 = this.lmap.parser.getCoveringRectangles(ncolSelector1, SplitMode.Horizontal);
         var horizontalOffset: Int = 0;
         flipMode = TileFlipMode.None;
-        var rect: Rectangle = null;
+        var rect: Rectangle;
         for (rect_it in rects1) {
             rect = rect_it;
             var20 = rect.wid;
@@ -1523,7 +1523,7 @@ class Tumulus extends BiomeDisp {
             integerDeck.resize(integerDeck.length - 1);
         }
         var sampleArray: Array<Int> = ([] : Array<Int>);
-        var lastPickedInteger: Int = 0;
+        var lastPickedInteger: Int;
         while (innerWidth > 2) {
             if (integerDeck.length <= 0) {
                 break;

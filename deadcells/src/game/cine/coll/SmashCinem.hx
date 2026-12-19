@@ -111,12 +111,7 @@ class SmashCinem extends KeyframesCinematic {
         this.onResize();
         super.next();
         var tw2: Tweenie = this.tw;
-        var var66: (Void -> Dynamic) = () -> this.startMask.alpha;
-        var var67: (Void -> Float) = (var66 == null ? null : () -> cast(var66(), Float));
-        var var68: ((Dynamic) -> Void) = (_setV) -> this.startMask.alpha = cast(_setV, Float);
-        var var69: ((Float) -> Void);
-        var69 = var68;
-        var _tween: Tween = tw2.create_(var67, var69, cast 1, 0.0, null, 300.0);
+        var _tween: Tween = tw2.create_(function(): Dynamic { return this.startMask.alpha; }, function(_setV: Dynamic): Void { this.startMask.alpha = cast(_setV, Float); }, cast 1, 0.0, null, 300.0);
         this.delayer.addS("newText", function() {
         var var1: String = (this.texts.length > 0 ? this.texts.shift() : GetText.inlineL113(Lang.t, "...", null));
         this.setText(var1);

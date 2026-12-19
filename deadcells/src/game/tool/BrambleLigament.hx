@@ -21,7 +21,7 @@ class BrambleLigament {
         this.offX = 0.0;
         this.parts = ([] : Array<HSpriteBE>);
         this.oscilSpd = 0.01 + Math.random() * 0.01;
-        var e: HSpriteBE = null;
+        var e: HSpriteBE;
         var i: Int = 0;
         while (i < n) {
             i++;

@@ -73,22 +73,12 @@ class SpeakingFlyingSword extends Entity {
         this.cachedPositionY = (this.cy + this.yr) * 24.0 + 24.0;
         this.anchorPositionX = targetX;
         var tw2: Tweenie = this.tw;
-        var var13: (Void -> Dynamic) = () -> this.cachedPositionX;
-        var var14: (Void -> Float) = (var13 == null ? null : () -> cast(var13(), Float));
-        var var15: ((Dynamic) -> Void) = (_setV) -> this.cachedPositionX = cast(_setV, Float);
-        var var16: ((Float) -> Void);
-        var16 = var15;
         var var18: TType = TType.TLinear;
-        var _tween: Tween = tw2.create_(var14, var16, null, targetX, var18, 500.0);
+        var _tween: Tween = tw2.create_(function(): Dynamic { return this.cachedPositionX; }, function(_setV: Dynamic): Void { this.cachedPositionX = cast(_setV, Float); }, null, targetX, var18, 500.0);
         var tweenie: Tween = _tween;
         var tw3: Tweenie = this.tw;
-        var var63: (Void -> Dynamic) = () -> this.cachedPositionY;
-        var var64: (Void -> Float) = (var63 == null ? null : () -> cast(var63(), Float));
-        var var65: ((Dynamic) -> Void) = (_setV) -> this.cachedPositionY = cast(_setV, Float);
-        var var66: ((Float) -> Void);
-        var66 = var65;
         var var69: TType = TType.TLinear;
-        var _tween1: Tween = tw3.create_(var64, var66, null, targetY, var69, 500.0);
+        var _tween1: Tween = tw3.create_(function(): Dynamic { return this.cachedPositionY; }, function(_setV: Dynamic): Void { this.cachedPositionY = cast(_setV, Float); }, null, targetY, var69, 500.0);
         _tween.onEnd = () -> this.moveState = false;
         var play2: AnimManager = this.spr.get_anim().play("atkC", null, null);
         if (!play2.destroyed && play2.stack.length > 0) {

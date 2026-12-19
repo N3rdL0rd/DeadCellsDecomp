@@ -33,7 +33,7 @@ class User implements hxbit.Serializable {
     public var __uid: Int;
 
     public function new() {
-        var var10: Dynamic = null;
+        var var10: Dynamic;
         var var24: Int = hxbit.Serializer.SEQ << 24;
         var var27: Int = hxbit.Serializer.UID + 1;
         hxbit.Serializer.UID = var27;
@@ -670,7 +670,7 @@ class User implements hxbit.Serializable {
     public function onReload(): Void {
         var var9: Bool;
         var eN: Int;
-        var var7: Dynamic = null;
+        var var7: Dynamic;
         var var56: Int;
         var var57: Int;
         var var58: Int;

@@ -822,12 +822,7 @@ class Lighthouse extends DynamicBiomeDisp {
             }
             fx1.a = 0.0;
             var tw3: Tweenie = this.tw;
-            var var39: (Void -> Dynamic) = () -> fx1.a;
-            var var40: (Void -> Float) = (var39 == null ? null : () -> cast(var39(), Float));
-            var var41: ((Dynamic) -> Void) = (_setV) -> fx1.a = cast(_setV, Float);
-            var var42: ((Float) -> Void);
-            var42 = var41;
-            _tween = tw3.create_(var40, var42, null, 1.0, TType.TEaseIn, 250.0);
+            _tween = tw3.create_(function(): Dynamic { return fx1.a; }, function(_setV: Dynamic): Void { fx1.a = cast(_setV, Float); }, null, 1.0, TType.TEaseIn, 250.0);
             this.flameFxArray.push(cast { hbe: fx1, baseScale: fx1.scaleY });
             var random3: Int = Std.random(3);
             var randomPick3: String = switch (random3) {
@@ -884,12 +879,7 @@ class Lighthouse extends DynamicBiomeDisp {
             }
             fx3.a = 0.0;
             var tw4: Tweenie = this.tw;
-            var var242: (Void -> Dynamic) = () -> fx3.a;
-            var var243: (Void -> Float) = (var242 == null ? null : () -> cast(var242(), Float));
-            var var244: ((Dynamic) -> Void) = (_setV) -> fx3.a = cast(_setV, Float);
-            var var245: ((Float) -> Void);
-            var245 = var244;
-            _tween = tw4.create_(var243, var245, null, 0.3 + Math.random() * 0.3, TType.TEaseIn, 250.0);
+            _tween = tw4.create_(function(): Dynamic { return fx3.a; }, function(_setV: Dynamic): Void { fx3.a = cast(_setV, Float); }, null, 0.3 + Math.random() * 0.3, TType.TEaseIn, 250.0);
             this.flameFxArray2.push(cast { hbe: fx3, baseScale: fx1.scaleY });
             var random4: Int = Std.random(3);
             var randomPick2: String = switch (random4) {
@@ -946,12 +936,7 @@ class Lighthouse extends DynamicBiomeDisp {
             }
             fx2.a = 0.0;
             var tw22: Tweenie = this.tw2;
-            var var352: (Void -> Dynamic) = () -> fx2.a;
-            var var353: (Void -> Float) = (var352 == null ? null : () -> cast(var352(), Float));
-            var var354: ((Dynamic) -> Void) = (_setV) -> fx2.a = cast(_setV, Float);
-            var var355: ((Float) -> Void);
-            var355 = var354;
-            _tween = tw22.create_(var353, var355, null, 1.0, TType.TEaseIn, 250.0);
+            _tween = tw22.create_(function(): Dynamic { return fx2.a; }, function(_setV: Dynamic): Void { fx2.a = cast(_setV, Float); }, null, 1.0, TType.TEaseIn, 250.0);
             this.flameFxBackArray.push(cast { hbe: fx2, baseScale: fx2.scaleY });
         } else {
             this.incFlamePool++;
@@ -962,12 +947,7 @@ class Lighthouse extends DynamicBiomeDisp {
             fireFxHbe.y = cy * 24 - 12.0;
             fireFx.hbe.a = 0.0;
             var tw5: Tweenie = this.tw;
-            var var390: (Void -> Dynamic) = () -> fireFx.hbe.a;
-            var var391: (Void -> Float) = (var390 == null ? null : () -> cast(var390(), Float));
-            var var392: ((Dynamic) -> Void) = (_setV) -> fireFx.hbe.a = cast(_setV, Float);
-            var var393: ((Float) -> Void);
-            var393 = var392;
-            _tween = tw5.create_(var391, var393, null, 1.0, TType.TEaseIn, 250.0);
+            _tween = tw5.create_(function(): Dynamic { return fireFx.hbe.a; }, function(_setV: Dynamic): Void { fireFx.hbe.a = cast(_setV, Float); }, null, 1.0, TType.TEaseIn, 250.0);
             var fireFx2: { var baseScale: Float; var hbe: HSpriteBE; } = this.flameFxArray2[this.incFlamePool];
             var fireFx2Hbe: HSpriteBE = fireFx2.hbe;
             var var412: Float = Math.random() * 24.0;
@@ -975,12 +955,7 @@ class Lighthouse extends DynamicBiomeDisp {
             fireFx2Hbe.y = cy * 24 - 12.0;
             fireFx2.hbe.a = 0.0;
             var tw6: Tweenie = this.tw;
-            var var423: (Void -> Dynamic) = () -> fireFx2.hbe.a;
-            var var424: (Void -> Float) = (var423 == null ? null : () -> cast(var423(), Float));
-            var var425: ((Dynamic) -> Void) = (_setV) -> fireFx2.hbe.a = cast(_setV, Float);
-            var var426: ((Float) -> Void);
-            var426 = var425;
-            _tween = tw6.create_(var424, var426, null, 0.3 + Math.random() * 0.3, TType.TEaseIn, 250.0);
+            _tween = tw6.create_(function(): Dynamic { return fireFx2.hbe.a; }, function(_setV: Dynamic): Void { fireFx2.hbe.a = cast(_setV, Float); }, null, 0.3 + Math.random() * 0.3, TType.TEaseIn, 250.0);
             var fireFxBack: { var baseScale: Float; var hbe: HSpriteBE; } = this.flameFxBackArray[this.incFlamePool];
             var fireFxBackHbe: HSpriteBE = fireFxBack.hbe;
             var var449: Float = Math.random() * 24.0;
@@ -988,12 +963,7 @@ class Lighthouse extends DynamicBiomeDisp {
             fireFxBackHbe.y = cy * 24 - 120;
             fireFxBack.hbe.a = 0.0;
             var tw23: Tweenie = this.tw2;
-            var var460: (Void -> Dynamic) = () -> fireFxBack.hbe.a;
-            var var461: (Void -> Float) = (var460 == null ? null : () -> cast(var460(), Float));
-            var var462: ((Dynamic) -> Void) = (_setV) -> fireFxBack.hbe.a = cast(_setV, Float);
-            var var463: ((Float) -> Void);
-            var463 = var462;
-            _tween = tw23.create_(var461, var463, null, 1.0, TType.TEaseIn, 250.0);
+            _tween = tw23.create_(function(): Dynamic { return fireFxBack.hbe.a; }, function(_setV: Dynamic): Void { fireFxBack.hbe.a = cast(_setV, Float); }, null, 1.0, TType.TEaseIn, 250.0);
             if (this.incFlamePool >= this.flameFxArray.length - 1) {
                 this.incFlamePool = 0;
             }

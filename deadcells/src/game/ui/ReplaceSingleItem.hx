@@ -238,12 +238,7 @@ class ReplaceSingleItem extends Process {
         cd3._setCd(33554432, 0.3 * this.cd.baseFps, null);
         SynergyUIHandler.resetIncludedAndExcluded();
         var tw2: Tweenie = this.tw;
-        var var36: (Void -> Dynamic) = () -> this.fControlLabel.alpha;
-        var var37: (Void -> Float) = (var36 == null ? null : () -> cast(var36(), Float));
-        var var38: ((Dynamic) -> Void) = (cd2) -> this.fControlLabel.alpha = cast(cd2, Float);
-        var var39: ((Float) -> Void);
-        var39 = var38;
-        tw2.create_(var37, var39, null, 0.0, null, 100.0);
+        tw2.create_(function(): Dynamic { return this.fControlLabel.alpha; }, function(cd2: Dynamic): Void { this.fControlLabel.alpha = cast(cd2, Float); }, null, 0.0, null, 100.0);
         var tw3: Tweenie = this.tw;
         var var155: (Void -> Dynamic) = () -> this.fb.y;
         var var156: (Void -> Float) = (var155 == null ? null : () -> cast(var155(), Float));

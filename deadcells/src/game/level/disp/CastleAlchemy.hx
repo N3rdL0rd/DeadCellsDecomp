@@ -142,9 +142,9 @@ class CastleAlchemy extends Castle {
         var roomHeight: Int = room.hei * 24;
         var roomX: Int = xmin * 24;
         var roomY: Int = ymax * 24;
-        var tile: h2d.Tile = null;
+        var tile: h2d.Tile;
         var sprite: Dynamic = null;
-        var name: String = null;
+        var name: String;
         var smokeSpeeds: Array<Int> = [4, 6, 8, 10, 12, 14, 16];
         var smokeLayers: Array<Dynamic> = [false, false, false, false, true, true, true];
         var movementRatio: Float = 0.5;

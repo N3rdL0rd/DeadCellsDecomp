@@ -840,6 +840,7 @@ class FakeHeroDeath extends GameCinematic {
         var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
         var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
         var rad: ((Float) -> Float) = MLib.toRad;
+        var pow: ((Float, Float) -> Float) = Math.pow;
         var mod: ((Float, Float) -> Float) = MLib.sMod;
         var min: ((Float, Float) -> Float) = MLib.fmin;
         var max: ((Float, Float) -> Float) = MLib.fmax;
@@ -944,17 +945,7 @@ class FakeHeroDeath extends GameCinematic {
         return;
     };
         var tw2: Tweenie = this.tw;
-        var var32: (Void -> Dynamic) = () -> this.recoverY;
-        var var33: (Void -> Float);
-        if (var32 == null) {
-            var33 = null;
-        } else {
-            var33 = () -> cast(var32(), Float);
-        }
-        var var34: ((Dynamic) -> Void) = (_setV) -> this.recoverY = cast(_setV, Float);
-        var var35: ((Float) -> Void);
-        var35 = var34;
-        var _tween: Tween = tw2.create_(var33, var35, startY, targetHeight, TType.TEase, this.moveTimeS * 0.5 * 1000.0);
+        var _tween: Tween = tw2.create_(function(): Dynamic { return this.recoverY; }, function(_setV: Dynamic): Void { this.recoverY = cast(_setV, Float); }, startY, targetHeight, TType.TEase, this.moveTimeS * 0.5 * 1000.0);
         var var41: (Void -> (Void -> Void)) = function(): (Void -> Void) {
 
         var var5: (Void -> Float);
@@ -978,17 +969,7 @@ class FakeHeroDeath extends GameCinematic {
         var43 = var41;
         _tween.onEnd = var43;
         var tw3: Tweenie = this.tw;
-        var var81: (Void -> Dynamic) = () -> this.recoverX;
-        var var82: (Void -> Float);
-        if (var81 == null) {
-            var82 = null;
-        } else {
-            var82 = () -> cast(var81(), Float);
-        }
-        var var83: ((Dynamic) -> Void) = (_setV) -> this.recoverX = cast(_setV, Float);
-        var var84: ((Float) -> Void);
-        var84 = var83;
-        _tween = tw3.create_(var82, var84, startX, targetX, TType.TEaseIn, this.moveTimeS * (this.lostBody ? 0.5 : 1.0) * 1000.0);
+        _tween = tw3.create_(function(): Dynamic { return this.recoverX; }, function(_setV: Dynamic): Void { this.recoverX = cast(_setV, Float); }, startX, targetX, TType.TEaseIn, this.moveTimeS * (this.lostBody ? 0.5 : 1.0) * 1000.0);
         var twPosX: Tween = _tween;
         _tween.onUpdateT = (remainingRatio) -> this.queen.fxChargeHand(remainingRatio, this.moveTimeS * (this.lostBody ? 0.5 : 1.0));
         _tween.onEnd = endingFn;
@@ -1035,20 +1016,10 @@ class FakeHeroDeath extends GameCinematic {
             }
         }
         var tw2: Tweenie = this.tw;
-        var var33: (Void -> Dynamic) = () -> this.hom.yr;
-        var var34: (Void -> Float) = (var33 == null ? null : () -> cast(var33(), Float));
-        var var35: ((Dynamic) -> Void) = (_setV) -> this.hom.yr = cast(_setV, Float);
-        var var36: ((Float) -> Void);
-        var36 = var35;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var34, var36, null, 1.0, cast 2000);
+        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.hom.yr; }, function(_setV: Dynamic): Void { this.hom.yr = cast(_setV, Float); }, null, 1.0, cast 2000);
         super.repeat((r) -> this.hom.dx = this.hom.dir * 0.02, 1.5, 0.1);
         var tw3: Tweenie = this.tw;
-        var var93: (Void -> Dynamic) = () -> this.hom.bodyScale;
-        var var94: (Void -> Float) = (var93 == null ? null : () -> cast(var93(), Float));
-        var var95: ((Dynamic) -> Void) = (_setV) -> this.hom.bodyScale = cast(_setV, Float);
-        var var96: ((Float) -> Void);
-        var96 = var95;
-        _tween = tw3.create_(var94, var96, 0.1, 0.8, TType.TEaseIn, 1100.0);
+        _tween = tw3.create_(function(): Dynamic { return this.hom.bodyScale; }, function(_setV: Dynamic): Void { this.hom.bodyScale = cast(_setV, Float); }, 0.1, 0.8, TType.TEaseIn, 1100.0);
         super.repeat(function(_arg: Float) {
         var arg0Corpse: en.HeroDeadCorpse = this.corpse;
         var var19: Float = (arg0Corpse.cx + arg0Corpse.xr) * 24.0 - this.corpse.dir * 22;

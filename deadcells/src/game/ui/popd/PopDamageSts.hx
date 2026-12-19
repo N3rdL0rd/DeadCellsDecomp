@@ -22,12 +22,7 @@ class PopDamageSts extends PopDamage {
         var var9: Int = (big ? 16711680 : this.text.textColor);
         var lerpC: ColorLerpText = (cast text2.addShader(new ColorLerpText(var9, 16777215, null)) : ColorLerpText);
         var tw2: Tweenie = e._level.tw;
-        var var22: (Void -> Dynamic) = () -> lerpC.lerpPos__;
-        var var23: (Void -> Float) = (var22 == null ? null : () -> cast(var22(), Float));
-        var var24: ((Dynamic) -> Void) = (_setV) -> lerpC.lerpPos__ = cast(_setV, Float);
-        var var25: ((Float) -> Void);
-        var25 = var24;
-        var _tween: Tween = tw2.create_(var23, var25, cast 0, 1.0, null, 400.0);
+        var _tween: Tween = tw2.create_(function(): Dynamic { return lerpC.lerpPos__; }, function(_setV: Dynamic): Void { lerpC.lerpPos__ = cast(_setV, Float); }, cast 0, 1.0, null, 400.0);
         this.dy = 2.9 + Math.random() * 0.6000000000000001;
         var dirSourceToTarget2: Int = ad.dirSourceToTarget();
         var var45: Float = Math.random() * 1.1;

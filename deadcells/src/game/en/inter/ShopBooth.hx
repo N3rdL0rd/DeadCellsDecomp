@@ -39,7 +39,7 @@ class ShopBooth extends en.Interactive {
     }
 
     public override function initGfx(): Void {
-        var var16: String = "";
+        var var16: String;
         super.initGfx();
         super.initSprite(Assets.gameElements, "empty", 0.5, cast 1, Const.DP_ROOM_FRONT, null, null, null);
         var itemKind: tool.InventItemKind = this.item.kind;

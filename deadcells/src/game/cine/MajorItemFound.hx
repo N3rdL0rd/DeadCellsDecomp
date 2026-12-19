@@ -14,7 +14,7 @@ class MajorItemFound extends GameCinematic {
     public var iconYr: Float;
 
     public function new(hero: en.Hero, e: Entity, item: tool.InventItem, iconX: Float, iconY: Float, onComplete: ((Bool) -> Void)) {
-        var var12: String = "";
+        var var12: String;
         this.iconYr = 1.0;
         super();
         var itemKind: tool.InventItemKind = item.kind;

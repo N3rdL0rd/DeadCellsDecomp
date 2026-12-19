@@ -397,7 +397,7 @@ class TreasureChest extends en.Interactive {
     }
 
     public function hasMultipleInvItem(): Bool {
-        var var14: String = "";
+        var var14: String;
         var invCount: Int;
         var var3: Int;
         var contentsLength: Int;
@@ -601,7 +601,7 @@ class TreasureChest extends en.Interactive {
     }
 
     public override function onCooldownEnd(k: String, idx: Int): Void {
-        var var25: String = "";
+        var var25: String;
         var e1: en.loot.GenericCell;
         var e2: en.inter.ItemDrop;
         var maxVel: Int;
@@ -2040,12 +2040,7 @@ class TreasureChest extends en.Interactive {
         if (var824 && !this.isFocused && !this.isOpen) {
             var viewport2: Viewport = this._level.viewport;
             var tw2: Tweenie = viewport2.tw;
-            var var89: (Void -> Dynamic) = () -> viewport2.zoom;
-            var var90: (Void -> Float) = (var89 == null ? null : () -> cast(var89(), Float));
-            var var91: ((Dynamic) -> Void) = (var1) -> viewport2.set_zoom(cast(var1, Float));
-            var var92: ((Float) -> Void);
-            var92 = var91;
-            tw2.create_(var90, var92, null, 1.25, null, 500.0).update(viewport2.updateSizes);
+            tw2.create_(function(): Dynamic { return viewport2.zoom; }, function(var1: Dynamic): Void { viewport2.set_zoom(cast(var1, Float)); }, null, 1.25, null, 500.0).update(viewport2.updateSizes);
             this.isFocused = true;
         } else {
             var gameHero5: en.Hero = this._level.game.hero;

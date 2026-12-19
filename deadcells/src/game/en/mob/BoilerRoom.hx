@@ -5856,12 +5856,7 @@ class BoilerRoom extends en.Mob {
         var cd: Float = (switch (inf) { case __ClosureCtx_12410.Ctx(__param, _, _, _): __param; }).charge * cast((switch (inf) { case __ClosureCtx_12410.Ctx(__param, _, _, _): __param; }).props.delay, Float);
         (switch (inf) { case __ClosureCtx_12410.Ctx(_, _, _, __param): __param; }).animPositionY = ((switch (inf) { case __ClosureCtx_12410.Ctx(_, _, _, __param): __param; }).cy + (switch (inf) { case __ClosureCtx_12410.Ctx(_, _, _, __param): __param; }).yr) * 24.0 - (switch (inf) { case __ClosureCtx_12410.Ctx(_, _, _, __param): __param; }).hei * 0.5;
         var tw2: Tweenie = (switch (inf) { case __ClosureCtx_12410.Ctx(_, _, _, __param): __param; }).tw;
-        var var47: (Void -> Dynamic) = () -> (switch (inf) { case __ClosureCtx_12410.Ctx(_, _, _, __param): __param; }).animPositionY;
-        var var48: (Void -> Float) = (var47 == null ? null : () -> cast(var47(), Float));
-        var var49: ((Dynamic) -> Void) = (atk) -> (switch (inf) { case __ClosureCtx_12410.Ctx(_, _, _, __param): __param; }).animPositionY = cast(atk, Float);
-        var var50: ((Float) -> Void);
-        var50 = var49;
-        var _tween: Tween = tw2.create_(var48, var50, null, (switch (inf) { case __ClosureCtx_12410.Ctx(_, _, _, __param): __param; }).bodyChargePositionY, TType.TBurnOut, cd * 1000.0);
+        var _tween: Tween = tw2.create_(function(): Dynamic { return (switch (inf) { case __ClosureCtx_12410.Ctx(_, _, _, __param): __param; }).animPositionY; }, function(atk: Dynamic): Void { (switch (inf) { case __ClosureCtx_12410.Ctx(_, _, _, __param): __param; }).animPositionY = cast(atk, Float); }, null, (switch (inf) { case __ClosureCtx_12410.Ctx(_, _, _, __param): __param; }).bodyChargePositionY, TType.TBurnOut, cd * 1000.0);
         (switch (inf) { case __ClosureCtx_12410.Ctx(_, _, _, __param): __param; }).bodyAnimatedY = true;
         (switch (inf) { case __ClosureCtx_12410.Ctx(_, _, _, __param): __param; }).hasCCTarget = false;
     }
@@ -5888,12 +5883,7 @@ class BoilerRoom extends en.Mob {
             var78.bodyHitPositionY = Math.max((ceilY + 1) * 24, targetSprPosY - var83);
             var cd: Float = (switch (inf) { case __ClosureCtx_12410.Ctx(__param, _, _, _): __param; }).charge - (switch (inf) { case __ClosureCtx_12410.Ctx(__param, _, _, _): __param; }).charge * cast((switch (inf) { case __ClosureCtx_12410.Ctx(__param, _, _, _): __param; }).props.stayDuration, Float);
             var tw2: Tweenie = (switch (inf) { case __ClosureCtx_12410.Ctx(_, _, _, __param): __param; }).tw;
-            var var28: (Void -> Dynamic) = () -> (switch (inf) { case __ClosureCtx_12410.Ctx(_, _, _, __param): __param; }).animPositionY;
-            var var29: (Void -> Float) = (var28 == null ? null : () -> cast(var28(), Float));
-            var var30: ((Dynamic) -> Void) = (atk) -> (switch (inf) { case __ClosureCtx_12410.Ctx(_, _, _, __param): __param; }).animPositionY = cast(atk, Float);
-            var var31: ((Float) -> Void);
-            var31 = var30;
-            var _tween: Tween = tw2.create_(var29, var31, null, (switch (inf) { case __ClosureCtx_12410.Ctx(_, _, _, __param): __param; }).bodyHitPositionY, TType.TElasticBoth, cd * 1000.0);
+            var _tween: Tween = tw2.create_(function(): Dynamic { return (switch (inf) { case __ClosureCtx_12410.Ctx(_, _, _, __param): __param; }).animPositionY; }, function(atk: Dynamic): Void { (switch (inf) { case __ClosureCtx_12410.Ctx(_, _, _, __param): __param; }).animPositionY = cast(atk, Float); }, null, (switch (inf) { case __ClosureCtx_12410.Ctx(_, _, _, __param): __param; }).bodyHitPositionY, TType.TElasticBoth, cd * 1000.0);
             (switch (inf) { case __ClosureCtx_12410.Ctx(_, _, _, __param): __param; }).hasCCTarget = true;
             (switch (inf) { case __ClosureCtx_12410.Ctx(_, _, _, __param): __param; })._level.fx.boilerRoomAttackTail((switch (inf) { case __ClosureCtx_12410.Ctx(_, _, _, __param): __param; }).get_targetSprPosX(), (switch (inf) { case __ClosureCtx_12410.Ctx(_, _, _, __param): __param; }).animPositionY, (switch (inf) { case __ClosureCtx_12410.Ctx(_, _, _, __param): __param; }).get_targetSprPosX(), (switch (inf) { case __ClosureCtx_12410.Ctx(_, _, _, __param): __param; }).bodyHitPositionY, 9109564);
             if ((switch (inf) { case __ClosureCtx_12410.Ctx(__param, _, _, _): __param; }).chargeAnim != null && (switch (inf) { case __ClosureCtx_12410.Ctx(__param, _, _, _): __param; }).chargeAnimSpd != null) {
@@ -5912,12 +5902,7 @@ class BoilerRoom extends en.Mob {
         (switch (atk) { case __ClosureCtx_12415.Ctx(__param, _): __param; }).playReleaseSfx(null, null, false, 0.0, null);
         (switch (atk) { case __ClosureCtx_12415.Ctx(_, __param): __param; })._level.viewport.shakeS(0.5, 0.3, 0.3);
         var tw2: Tweenie = (switch (atk) { case __ClosureCtx_12415.Ctx(_, __param): __param; }).tw;
-        var var19: (Void -> Dynamic) = () -> (switch (atk) { case __ClosureCtx_12415.Ctx(_, __param): __param; }).animPositionY;
-        var var20: (Void -> Float) = (var19 == null ? null : () -> cast(var19(), Float));
-        var var21: ((Dynamic) -> Void) = (this_) -> (switch (atk) { case __ClosureCtx_12415.Ctx(_, __param): __param; }).animPositionY = cast(this_, Float);
-        var var22: ((Float) -> Void);
-        var22 = var21;
-        var _tween: Tween = tw2.create_(var20, var22, null, ((switch (atk) { case __ClosureCtx_12415.Ctx(_, __param): __param; }).cy + (switch (atk) { case __ClosureCtx_12415.Ctx(_, __param): __param; }).yr) * 24.0 - (switch (atk) { case __ClosureCtx_12415.Ctx(_, __param): __param; }).hei * 0.5, TType.TElasticBoth, 300.0);
+        var _tween: Tween = tw2.create_(function(): Dynamic { return (switch (atk) { case __ClosureCtx_12415.Ctx(_, __param): __param; }).animPositionY; }, function(this_: Dynamic): Void { (switch (atk) { case __ClosureCtx_12415.Ctx(_, __param): __param; }).animPositionY = cast(this_, Float); }, null, ((switch (atk) { case __ClosureCtx_12415.Ctx(_, __param): __param; }).cy + (switch (atk) { case __ClosureCtx_12415.Ctx(_, __param): __param; }).yr) * 24.0 - (switch (atk) { case __ClosureCtx_12415.Ctx(_, __param): __param; }).hei * 0.5, TType.TElasticBoth, 300.0);
         var tweenieY: Tween = _tween;
         _tween.onEnd = () -> (switch (atk) { case __ClosureCtx_12415.Ctx(_, __param): __param; }).bodyAnimatedY = false;
     }
@@ -6441,12 +6426,7 @@ class BoilerRoom extends en.Mob {
         var cd: Float = (switch (arg0) { case __ClosureCtx_12423.Ctx(_, __param, _, _): __param; }).charge * cast((switch (arg0) { case __ClosureCtx_12423.Ctx(_, __param, _, _): __param; }).props.delay, Float);
         (switch (arg0) { case __ClosureCtx_12423.Ctx(__param, _, _, _): __param; }).animPositionY = ((switch (arg0) { case __ClosureCtx_12423.Ctx(__param, _, _, _): __param; }).cy + (switch (arg0) { case __ClosureCtx_12423.Ctx(__param, _, _, _): __param; }).yr) * 24.0 - (switch (arg0) { case __ClosureCtx_12423.Ctx(__param, _, _, _): __param; }).hei * 0.5;
         var tw2: Tweenie = (switch (arg0) { case __ClosureCtx_12423.Ctx(__param, _, _, _): __param; }).tw;
-        var var47: (Void -> Dynamic) = () -> (switch (arg0) { case __ClosureCtx_12423.Ctx(__param, _, _, _): __param; }).animPositionY;
-        var var48: (Void -> Float) = (var47 == null ? null : () -> cast(var47(), Float));
-        var var49: ((Dynamic) -> Void) = (inf) -> (switch (arg0) { case __ClosureCtx_12423.Ctx(__param, _, _, _): __param; }).animPositionY = cast(inf, Float);
-        var var50: ((Float) -> Void);
-        var50 = var49;
-        var _tween: Tween = tw2.create_(var48, var50, null, (switch (arg0) { case __ClosureCtx_12423.Ctx(__param, _, _, _): __param; }).bodyChargePositionY, TType.TBurnOut, cd * 1000.0);
+        var _tween: Tween = tw2.create_(function(): Dynamic { return (switch (arg0) { case __ClosureCtx_12423.Ctx(__param, _, _, _): __param; }).animPositionY; }, function(inf: Dynamic): Void { (switch (arg0) { case __ClosureCtx_12423.Ctx(__param, _, _, _): __param; }).animPositionY = cast(inf, Float); }, null, (switch (arg0) { case __ClosureCtx_12423.Ctx(__param, _, _, _): __param; }).bodyChargePositionY, TType.TBurnOut, cd * 1000.0);
         (switch (arg0) { case __ClosureCtx_12423.Ctx(__param, _, _, _): __param; }).bodyAnimatedY = true;
         (switch (arg0) { case __ClosureCtx_12423.Ctx(__param, _, _, _): __param; }).hasCCTarget = false;
     }
@@ -6473,12 +6453,7 @@ class BoilerRoom extends en.Mob {
             var75.bodyHitPositionY = Math.min(groundY * 24, targetSprPosY + var80);
             var cd: Float = (switch (arg0) { case __ClosureCtx_12423.Ctx(_, __param, _, _): __param; }).charge - (switch (arg0) { case __ClosureCtx_12423.Ctx(_, __param, _, _): __param; }).charge * cast((switch (arg0) { case __ClosureCtx_12423.Ctx(_, __param, _, _): __param; }).props.stayDuration, Float);
             var tw2: Tweenie = (switch (arg0) { case __ClosureCtx_12423.Ctx(__param, _, _, _): __param; }).tw;
-            var var26: (Void -> Dynamic) = () -> (switch (arg0) { case __ClosureCtx_12423.Ctx(__param, _, _, _): __param; }).animPositionY;
-            var var27: (Void -> Float) = (var26 == null ? null : () -> cast(var26(), Float));
-            var var28: ((Dynamic) -> Void) = (inf) -> (switch (arg0) { case __ClosureCtx_12423.Ctx(__param, _, _, _): __param; }).animPositionY = cast(inf, Float);
-            var var29: ((Float) -> Void);
-            var29 = var28;
-            var _tween: Tween = tw2.create_(var27, var29, null, (switch (arg0) { case __ClosureCtx_12423.Ctx(__param, _, _, _): __param; }).bodyHitPositionY, TType.TElasticBoth, cd * 1000.0);
+            var _tween: Tween = tw2.create_(function(): Dynamic { return (switch (arg0) { case __ClosureCtx_12423.Ctx(__param, _, _, _): __param; }).animPositionY; }, function(inf: Dynamic): Void { (switch (arg0) { case __ClosureCtx_12423.Ctx(__param, _, _, _): __param; }).animPositionY = cast(inf, Float); }, null, (switch (arg0) { case __ClosureCtx_12423.Ctx(__param, _, _, _): __param; }).bodyHitPositionY, TType.TElasticBoth, cd * 1000.0);
             (switch (arg0) { case __ClosureCtx_12423.Ctx(__param, _, _, _): __param; }).hasCCTarget = true;
             (switch (arg0) { case __ClosureCtx_12423.Ctx(__param, _, _, _): __param; })._level.fx.boilerRoomAttackTail((switch (arg0) { case __ClosureCtx_12423.Ctx(__param, _, _, _): __param; }).get_targetSprPosX(), (switch (arg0) { case __ClosureCtx_12423.Ctx(__param, _, _, _): __param; }).animPositionY, (switch (arg0) { case __ClosureCtx_12423.Ctx(__param, _, _, _): __param; }).get_targetSprPosX(), (switch (arg0) { case __ClosureCtx_12423.Ctx(__param, _, _, _): __param; }).bodyHitPositionY, 9109564);
             if ((switch (arg0) { case __ClosureCtx_12423.Ctx(_, __param, _, _): __param; }).chargeAnim != null && (switch (arg0) { case __ClosureCtx_12423.Ctx(_, __param, _, _): __param; }).chargeAnimSpd != null) {
@@ -6549,22 +6524,12 @@ class BoilerRoom extends en.Mob {
         (switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).bodyChargePositionX = ((switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).cx + (switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).xr) * 24.0 - (switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).dir * 48;
         (switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).animPositionX = ((switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).cx + (switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).xr) * 24.0;
         var tw2: Tweenie = (switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).tw;
-        var var37: (Void -> Dynamic) = () -> (switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).animPositionX;
-        var var38: (Void -> Float) = (var37 == null ? null : () -> cast(var37(), Float));
-        var var39: ((Dynamic) -> Void) = (inf) -> (switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).animPositionX = cast(inf, Float);
-        var var40: ((Float) -> Void);
-        var40 = var39;
-        var _tween: Tween = tw2.create_(var38, var40, null, (switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).bodyChargePositionX, TType.TBurnOut, cd * 1000.0);
+        var _tween: Tween = tw2.create_(function(): Dynamic { return (switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).animPositionX; }, function(inf: Dynamic): Void { (switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).animPositionX = cast(inf, Float); }, null, (switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).bodyChargePositionX, TType.TBurnOut, cd * 1000.0);
         (switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).bodyAnimatedX = true;
         (switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).bodyChargePositionY = ((switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).cy + (switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).yr) * 24.0 - (switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).hei * 0.5 - 24.0;
         (switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).animPositionY = ((switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).cy + (switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).yr) * 24.0 - (switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).hei * 0.5;
         var tw3: Tweenie = (switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).tw;
-        var var147: (Void -> Dynamic) = () -> (switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).animPositionY;
-        var var148: (Void -> Float) = (var147 == null ? null : () -> cast(var147(), Float));
-        var var149: ((Dynamic) -> Void) = (inf) -> (switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).animPositionY = cast(inf, Float);
-        var var150: ((Float) -> Void);
-        var150 = var149;
-        _tween = tw3.create_(var148, var150, null, (switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).bodyChargePositionY, TType.TBurnOut, cd * 1000.0);
+        _tween = tw3.create_(function(): Dynamic { return (switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).animPositionY; }, function(inf: Dynamic): Void { (switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).animPositionY = cast(inf, Float); }, null, (switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).bodyChargePositionY, TType.TBurnOut, cd * 1000.0);
         (switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).bodyAnimatedY = true;
         (switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).hasCCTarget = false;
     }
@@ -6597,22 +6562,12 @@ class BoilerRoom extends en.Mob {
             var cd: Float = (switch (arg0) { case __ClosureCtx_12436.Ctx(_, __param, _, _): __param; }).charge - (switch (arg0) { case __ClosureCtx_12436.Ctx(_, __param, _, _): __param; }).charge * cast((switch (arg0) { case __ClosureCtx_12436.Ctx(_, __param, _, _): __param; }).props.stayDuration, Float);
             (switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).bodyHitPositionX = ((switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).cx + (switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).xr) * 24.0 + (switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).dir * ((switch (arg0) { case __ClosureCtx_12436.Ctx(_, __param, _, _): __param; }).radius * 0.75) * 24.0;
             var tw2: Tweenie = (switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).tw;
-            var var26: (Void -> Dynamic) = () -> (switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).animPositionX;
-            var var27: (Void -> Float) = (var26 == null ? null : () -> cast(var26(), Float));
-            var var28: ((Dynamic) -> Void) = (inf) -> (switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).animPositionX = cast(inf, Float);
-            var var29: ((Float) -> Void);
-            var29 = var28;
-            var _tween: Tween = tw2.create_(var27, var29, null, (switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).bodyHitPositionX, TType.TElasticBoth, cd * 1000.0);
+            var _tween: Tween = tw2.create_(function(): Dynamic { return (switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).animPositionX; }, function(inf: Dynamic): Void { (switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).animPositionX = cast(inf, Float); }, null, (switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).bodyHitPositionX, TType.TElasticBoth, cd * 1000.0);
             var tweenie: Tween = _tween;
             (switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).hasCCTarget = true;
             (switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).bodyHitPositionY = ((switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).cy + (switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).yr) * 24.0 - (switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).hei * 0.5;
             var tw3: Tweenie = (switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).tw;
-            var var134: (Void -> Dynamic) = () -> (switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).animPositionY;
-            var var135: (Void -> Float) = (var134 == null ? null : () -> cast(var134(), Float));
-            var var136: ((Dynamic) -> Void) = (inf) -> (switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).animPositionY = cast(inf, Float);
-            var var137: ((Float) -> Void);
-            var137 = var136;
-            _tween = tw3.create_(var135, var137, null, (switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).bodyHitPositionY, TType.TElasticBoth, cd * 1000.0);
+            _tween = tw3.create_(function(): Dynamic { return (switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).animPositionY; }, function(inf: Dynamic): Void { (switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).animPositionY = cast(inf, Float); }, null, (switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).bodyHitPositionY, TType.TElasticBoth, cd * 1000.0);
             (switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).hasCCTarget = true;
             (switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; })._level.fx.boilerRoomAttackTail((switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).animPositionX, (switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).animPositionY, (switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).bodyHitPositionX, (switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).bodyHitPositionY, 9109564);
             if ((switch (arg0) { case __ClosureCtx_12436.Ctx(_, __param, _, _): __param; }).chargeAnim != null && (switch (arg0) { case __ClosureCtx_12436.Ctx(_, __param, _, _): __param; }).chargeAnimSpd != null) {

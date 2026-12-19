@@ -20,7 +20,7 @@ class Decoy extends en.Mob {
     public var item: tool.InventItem;
 
     public function new(owner: Entity, g: en.Grenade, i: tool.InventItem) {
-        var var31: String = "";
+        var var31: String;
         var e1: tool.Team.TeamIterator;
         var e3: en.Mob;
         var var60: Bool;
@@ -1001,7 +1001,7 @@ class Decoy extends en.Mob {
     }
 
     public function detonate(): Void {
-        var var10: String = "";
+        var var10: String;
         var var39: en.Hero;
         var e1: tool.Team.TeamIterator;
         var var292: Float;

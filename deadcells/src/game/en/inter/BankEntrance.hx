@@ -1710,12 +1710,7 @@ class BankEntrance extends en.Interactive {
         if (var869 && !this.isFocused && !this.isOpen) {
             var viewport2: Viewport = this._level.viewport;
             var tw2: Tweenie = viewport2.tw;
-            var var93: (Void -> Dynamic) = () -> viewport2.zoom;
-            var var94: (Void -> Float) = (var93 == null ? null : () -> cast(var93(), Float));
-            var var95: ((Dynamic) -> Void) = (var1) -> viewport2.set_zoom(cast(var1, Float));
-            var var96: ((Float) -> Void);
-            var96 = var95;
-            tw2.create_(var94, var96, null, 1.25, null, 500.0).update(viewport2.updateSizes);
+            tw2.create_(function(): Dynamic { return viewport2.zoom; }, function(var1: Dynamic): Void { viewport2.set_zoom(cast(var1, Float)); }, null, 1.25, null, 500.0).update(viewport2.updateSizes);
             this.isFocused = true;
         } else {
             var gameHero5: en.Hero = this._level.game.hero;

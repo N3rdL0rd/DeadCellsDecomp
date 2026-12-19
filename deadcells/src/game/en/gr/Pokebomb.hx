@@ -77,7 +77,7 @@ class Pokebomb extends en.gr.GrenadeSkill {
     }
 
     public override dynamic function onTrigger(): Void {
-        var var12: String = "";
+        var var12: String;
         var var28: Bool;
         var var33: User;
         var th: tool.TargetHelper = this._team.get_targetHelper().init(this);

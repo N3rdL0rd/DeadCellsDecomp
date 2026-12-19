@@ -25,12 +25,7 @@ class StartCollectorFight extends GameCinematic {
         this.hero = hero;
         this.boss = (pr.Level.inlineL41(pr.Game.ME.curLevel.entitiesByClass, 24919) : Array<en.mob.boss.Collector>)[0];
         var tw3: Tweenie = this.tw;
-        var var15: (Void -> Dynamic) = () -> this.bars;
-        var var16: (Void -> Float) = (var15 == null ? null : () -> cast(var15(), Float));
-        var var17: ((Dynamic) -> Void) = (_setV) -> this.bars = cast(_setV, Float);
-        var var18: ((Float) -> Void);
-        var18 = var17;
-        tw3.terminate_(var16, var18, false);
+        tw3.terminate_(function(): Dynamic { return this.bars; }, function(_setV: Dynamic): Void { this.bars = cast(_setV, Float); }, false);
         this.bars = 1.0;
         hero.cancelVelocities();
         hero.resetTpItems();

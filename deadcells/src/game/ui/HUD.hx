@@ -622,7 +622,7 @@ class HUD extends Process {
     }
 
     public function showCanBeEquippedHighlightFor(item: tool.InventItem): Void {
-        var var9: String = "";
+        var var9: String;
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
         var itemKind2: tool.InventItemKind;
         if (item._itemData == null) {
@@ -1105,7 +1105,7 @@ class HUD extends Process {
     }
 
     public function initItems(hero: en.Hero): Void {
-        var var53: String = "";
+        var var53: String;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind5: tool.InventItemKind;
         var kind6: tool.InventItemKind;
@@ -1541,7 +1541,7 @@ class HUD extends Process {
     }
 
     public function onItemPick(item: tool.InventItem, fromX: Float, fromY: Float): Void {
-        var var9: String = "";
+        var var9: String;
         var k: String;
         var targetBounds: h2d.col.Bounds;
         var var287: (Void -> Float);
@@ -1662,8 +1662,8 @@ class HUD extends Process {
             this.heroLifeBar.unfreeze(null);
             return;
         }
-        var size: Int = 0;
-        var ptTo: h2d.col.Point = null;
+        var size: Int;
+        var ptTo: h2d.col.Point;
         var targetSkill: Skill = Std.downcast(target, Skill);
         var targetFlow: h2d.Flow = Std.downcast(target, h2d.Flow);
         if (targetSkill != null) {
@@ -1780,17 +1780,7 @@ class HUD extends Process {
         if (b && !this.leftUIIsSemiHidden) {
             this.leftUIIsSemiHidden = b;
             var tw2: Tweenie = this.tw;
-            var var6: (Void -> Dynamic) = () -> this.leftFlow.alpha;
-            var var7: (Void -> Float);
-            if (var6 == null) {
-                var7 = null;
-            } else {
-                var7 = () -> cast(var6(), Float);
-            }
-            var var8: ((Dynamic) -> Void) = (_setV) -> this.leftFlow.alpha = cast(_setV, Float);
-            var var9: ((Float) -> Void);
-            var9 = var8;
-            _tween = Tweenie.inlineL357(tw2, var7, var9, null, this.get_maxAlpha() / 3.0, 200.0);
+            _tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.leftFlow.alpha; }, function(_setV: Dynamic): Void { this.leftFlow.alpha = cast(_setV, Float); }, null, this.get_maxAlpha() / 3.0, 200.0);
         } else {
             if (!b && this.leftUIIsSemiHidden) {
                 this.leftUIIsSemiHidden = b;
@@ -2366,7 +2356,7 @@ class HUD extends Process {
     }
 
     public static function __anon_37006(item: __ClosureCtx_24049): Void {
-        var var9: String = "";
+        var var9: String;
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind3: tool.InventItemKind;
         var get3: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; };
@@ -2482,7 +2472,7 @@ class HUD extends Process {
     }
 
     public static function __anon_37007(item: __ClosureCtx_24051): Void {
-        var var12: String = "";
+        var var12: String;
         var var31: Bool;
         var kind5: tool.InventItemKind;
         var var162: Int;
@@ -2496,8 +2486,8 @@ class HUD extends Process {
         var var233: tool.InventItem;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind8: tool.InventItemKind;
-        var var35: String = "";
-        var var13: String = "";
+        var var35: String;
+        var var13: String;
         var kind9: tool.InventItemKind;
         var createItemIcon2: Icon;
         var game2: pr.Game;

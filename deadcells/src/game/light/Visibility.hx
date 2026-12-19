@@ -4761,8 +4761,8 @@ class Visibility {
             edges = null;
         } else {
             var width: Int = 1;
-            var left: Int = 0;
-            var right: Int = 0;
+            var left: Int;
+            var right: Int;
             while (true) {
                 var cur: Edge = head;
                 head = null;

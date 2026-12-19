@@ -277,7 +277,7 @@ class FreeWeaponSelector extends TieredItemSelector {
     }
 
     public override function getInventItem(): tool.InventItem {
-        var var14: String = "";
+        var var14: String;
         var ii: tool.InventItem = tool.InventItem.fromItem(super.itemFromEntry(super.getEntryAt(this.curX, this.curY)), this.level);
         if (this.isLegendary()) {
             ii.addAffix("Legendary");

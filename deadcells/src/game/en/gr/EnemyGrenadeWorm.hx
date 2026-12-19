@@ -71,7 +71,7 @@ class EnemyGrenadeWorm extends en.Grenade {
     }
 
     public override function counter(item: tool.InventItem, tier: Int, playSound: Bool = true): Array<Entity> {
-        var var33: String = "";
+        var var33: String;
         if (playSound) {
             var audioRecv = this._level.lAudio;
             var loader: hxd.res.Loader = hxd.Res.get_loader();

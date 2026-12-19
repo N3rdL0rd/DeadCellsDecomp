@@ -21,7 +21,7 @@ class Orb extends en.Bullet {
     public var tickrate: Float;
 
     public function new(from: Entity, item: tool.InventItem) {
-        var var12: String = "";
+        var var12: String;
         this.item = item;
         var item2: tool.InventItem = this.item;
         if (item2._itemData == null) {
@@ -274,7 +274,7 @@ class Orb extends en.Bullet {
     }
 
     public function explode(): Void {
-        var var35: String = "";
+        var var35: String;
         var r: Int = 3;
         this._level.fx.deflagration((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 24 * r, this.startColor, this.startColor);
         FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.startColor, 24 * r * 2, cast 2, null, null);
@@ -360,7 +360,7 @@ class Orb extends en.Bullet {
     }
 
     public override function fixedUpdate(): Void {
-        var var36: String = "";
+        var var36: String;
         var propsDps: Dynamic;
         var var167: Float;
         var typeof2: Type.ValueType;

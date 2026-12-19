@@ -1277,12 +1277,7 @@ class FlaskGoggles extends en.Interactive {
         this._level.viewport.showFocus(var106, var121 + 36.0, 0.5);
         var viewport2: Viewport = this._level.viewport;
         var tw2: Tweenie = viewport2.tw;
-        var var35: (Void -> Dynamic) = () -> viewport2.zoom;
-        var var36: (Void -> Float) = (var35 == null ? null : () -> cast(var35(), Float));
-        var var37: ((Dynamic) -> Void) = (var1) -> viewport2.set_zoom(cast(var1, Float));
-        var var38: ((Float) -> Void);
-        var38 = var37;
-        tw2.create_(var36, var38, null, 1.4, null, 200.0).update(viewport2.updateSizes);
+        tw2.create_(function(): Dynamic { return viewport2.zoom; }, function(var1: Dynamic): Void { viewport2.set_zoom(cast(var1, Float)); }, null, 1.4, null, 200.0).update(viewport2.updateSizes);
         this.ui = new FlaskGogglesUI();
     }
 
@@ -1296,12 +1291,7 @@ class FlaskGoggles extends en.Interactive {
         this._level.viewport.closeFocus();
         var viewport2: Viewport = this._level.viewport;
         var tw2: Tweenie = viewport2.tw;
-        var var17: (Void -> Dynamic) = () -> viewport2.zoom;
-        var var18: (Void -> Float) = (var17 == null ? null : () -> cast(var17(), Float));
-        var var19: ((Dynamic) -> Void) = (var1) -> viewport2.set_zoom(cast(var1, Float));
-        var var20: ((Float) -> Void);
-        var20 = var19;
-        tw2.create_(var18, var20, null, 1.0, null, 500.0).update(viewport2.updateSizes);
+        tw2.create_(function(): Dynamic { return viewport2.zoom; }, function(var1: Dynamic): Void { viewport2.set_zoom(cast(var1, Float)); }, null, 1.0, null, 500.0).update(viewport2.updateSizes);
         if (this.ui != null) {
             this.ui.destroyed = true;
         }

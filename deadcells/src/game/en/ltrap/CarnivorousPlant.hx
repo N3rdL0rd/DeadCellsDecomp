@@ -352,12 +352,7 @@ class CarnivorousPlant extends en.LevelTrap {
         this.setOpenSprites();
         this.plantStretch = 0.75;
         var tw2: Tweenie = this.tw;
-        var var12: (Void -> Dynamic) = () -> this.plantStretch;
-        var var13: (Void -> Float) = (var12 == null ? null : () -> cast(var12(), Float));
-        var var14: ((Dynamic) -> Void) = (_setV) -> this.plantStretch = cast(_setV, Float);
-        var var15: ((Float) -> Void);
-        var15 = var14;
-        var _tween: Tween = tw2.create_(var13, var15, null, 1.0, TType.TElasticEnd, 100.0);
+        var _tween: Tween = tw2.create_(function(): Dynamic { return this.plantStretch; }, function(_setV: Dynamic): Void { this.plantStretch = cast(_setV, Float); }, null, 1.0, TType.TElasticEnd, 100.0);
     }
 
     public function close(): Void {
@@ -1618,17 +1613,7 @@ class CarnivorousPlant extends en.LevelTrap {
         }
         if (var27 && !this.cd.fastCheck.exists(1965031424) && !this.cd._hasSetF(796917760, 0.5 * this.cd.baseFps, false)) {
             var tw2: Tweenie = this.tw;
-            var var40: (Void -> Dynamic) = () -> this.plantStretch;
-            var var41: (Void -> Float);
-            if (var40 == null) {
-                var41 = null;
-            } else {
-                var41 = () -> cast(var40(), Float);
-            }
-            var var42: ((Dynamic) -> Void) = (_setV) -> this.plantStretch = cast(_setV, Float);
-            var var43: ((Float) -> Void);
-            var43 = var42;
-            var _tween: Tween = tw2.create_(var41, var43, null, 0.75, TType.TEaseOut, 500.0);
+            var _tween: Tween = tw2.create_(function(): Dynamic { return this.plantStretch; }, function(_setV: Dynamic): Void { this.plantStretch = cast(_setV, Float); }, null, 0.75, TType.TEaseOut, 500.0);
             this.announced = false;
         }
         var var174: Bool;
@@ -1691,17 +1676,7 @@ class CarnivorousPlant extends en.LevelTrap {
         e.setAffectS(45, 0.45);
         this.bumpAnimRatio = 1.0;
         var tw2: Tweenie = this.tw;
-        var var28: (Void -> Dynamic) = () -> this.bumpAnimRatio;
-        var var29: (Void -> Float);
-        if (var28 == null) {
-            var29 = null;
-        } else {
-            var29 = () -> cast(var28(), Float);
-        }
-        var var30: ((Dynamic) -> Void) = (_setV) -> this.bumpAnimRatio = cast(_setV, Float);
-        var var31: ((Float) -> Void);
-        var31 = var30;
-        var _tween: Tween = tw2.create_(var29, var31, null, 0.0, TType.TEaseOut, 700.0);
+        var _tween: Tween = tw2.create_(function(): Dynamic { return this.bumpAnimRatio; }, function(_setV: Dynamic): Void { this.bumpAnimRatio = cast(_setV, Float); }, null, 0.0, TType.TEaseOut, 700.0);
         var audioRecv = this._level.lAudio;
         var loader: hxd.res.Loader = hxd.Res.get_loader();
         audioRecv.playEventOn((cast loader.loadCache("sfx/inter/garden_plant_bounce.wav", hxd.res.Sound) : hxd.res.Sound), this, 1.0, null, null);

@@ -34,7 +34,7 @@ class Stunning extends en.gr.GrenadeSkill {
     }
 
     public override dynamic function onTrigger(): Void {
-        var var15: String = "";
+        var var15: String;
         var var102: Null<Float>;
         var var170: Null<Float>;
         var var233: Null<Float>;

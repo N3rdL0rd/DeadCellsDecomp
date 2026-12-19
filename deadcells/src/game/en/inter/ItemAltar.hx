@@ -41,7 +41,7 @@ class ItemAltar extends en.Interactive {
     }
 
     public override function initGfx(): Void {
-        var var33: String = "";
+        var var33: String;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind2: tool.InventItemKind;
         var item3: tool.InventItem;
@@ -265,7 +265,7 @@ class ItemAltar extends en.Interactive {
     }
 
     public override function minimapTracking(): Void {
-        var var13: String = "";
+        var var13: String;
         var var11: h2d.Tile = cast null;
         super.minimapTracking();
         if (this.isEnabled) {

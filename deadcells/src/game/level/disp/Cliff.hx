@@ -2058,12 +2058,7 @@ class Cliff extends DynamicBiomeDisp {
         rng3.seed = var122;
         var duration: Float = (var101 + ((Std.int(var122) & 1073741823) : Int) % 10007 / 10007.0 * (var115 - var101)) * this.lightningFlashPower;
         var tw2: Tweenie = this.tw;
-        var var32: (Void -> Dynamic) = () -> this.lightningFlashPower;
-        var var33: (Void -> Float) = (var32 == null ? null : () -> cast(var32(), Float));
-        var var34: ((Dynamic) -> Void) = (_setV) -> this.lightningFlashPower = cast(_setV, Float);
-        var var35: ((Float) -> Void);
-        var35 = var34;
-        var _tween: Tween = tw2.create_(var33, var35, null, 0.0, TType.TBurnOut, duration * 1000.0);
+        var _tween: Tween = tw2.create_(function(): Dynamic { return this.lightningFlashPower; }, function(_setV: Dynamic): Void { this.lightningFlashPower = cast(_setV, Float); }, null, 0.0, TType.TBurnOut, duration * 1000.0);
         var flashPosX: Float = this.level.viewport.x + this.level.viewport.wid * 2;
         var rng4: Rand = this.rng;
         var var146: Float = (rng4.seed * 16807.0) % 2147483647.0;
@@ -2325,12 +2320,7 @@ class Cliff extends DynamicBiomeDisp {
         var var148: Float = var144[1];
         var var154: Float = (rng3.seed * 16807.0) % 2147483647.0;
         rng3.seed = var154;
-        var var39: (Void -> Dynamic) = () -> this.lightningParallaxes[index].curAlpha;
-        var var41: (Void -> Float) = (var39 == null ? null : () -> cast(var39(), Float));
-        var var42: ((Dynamic) -> Void) = (this_) -> this.lightningParallaxes[index].curAlpha = cast(this_, Float);
-        var var43: ((Float) -> Void);
-        var43 = var42;
-        var _tween: Tween = tw2.create_(var41, var43, null, 0.0, TType.TBurnOut, (var134 + ((Std.int(var154) & 1073741823) : Int) % 10007 / 10007.0 * (var148 - var134)) * 1000.0);
+        var _tween: Tween = tw2.create_(function(): Dynamic { return this.lightningParallaxes[index].curAlpha; }, function(this_: Dynamic): Void { this.lightningParallaxes[index].curAlpha = cast(this_, Float); }, null, 0.0, TType.TBurnOut, (var134 + ((Std.int(var154) & 1073741823) : Int) % 10007 / 10007.0 * (var148 - var134)) * 1000.0);
         this.countParallaxFlash[index]++;
         var rng5: Rand = this.rng;
         var var178: Float = (rng5.seed * 16807.0) % 2147483647.0;
@@ -2831,7 +2821,7 @@ class Cliff extends DynamicBiomeDisp {
         var var64: LibGroup = (spriteName == null ? levelSlib.currentGroup : levelSlib.groups.get(spriteName));
         var idFrame: Int = (rngRandom == null ? Std.random : rngRandom)(var64.frames.length);
         var opaqueTile: h2d.Tile = this.level.slib.getTile(spriteName, idFrame, pivotX, pivotY, flipMode);
-        var alphaTile: h2d.Tile = null;
+        var alphaTile: h2d.Tile;
         var levelSlib2: SpriteLib = this.level.slib;
         var var72: String = spriteName + "_alpha";
         var var34: LibGroup = (var72 == null ? levelSlib2.currentGroup : levelSlib2.groups.get(var72));
@@ -2839,7 +2829,7 @@ class Cliff extends DynamicBiomeDisp {
         if (var41 != null) {
             alphaTile = this.level.slib.getTile(spriteName + "_alpha", idFrame, pivotX, pivotY, flipMode);
         }
-        var addTile: h2d.Tile = null;
+        var addTile: h2d.Tile;
         var levelSlib3: SpriteLib = this.level.slib;
         var var83: String = spriteName + "_add";
         var var42: LibGroup = (var83 == null ? levelSlib3.currentGroup : levelSlib3.groups.get(var83));

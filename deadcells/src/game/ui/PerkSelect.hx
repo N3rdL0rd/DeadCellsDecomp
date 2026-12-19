@@ -627,12 +627,12 @@ class PerkSelect extends Process {
     }
 
     public function addPerk(ii: tool.InventItem): { var canBeSelected: (Void -> Bool); var fb: FlowBox; var ii: tool.InventItem; } {
-        var var23: String = "";
+        var var23: String;
         var langT: GetText;
         var iiKind2: tool.InventItemKind;
         var onlyName: String;
         var var233: String;
-        var var38: String = "";
+        var var38: String;
         var onlyName2: String;
         var var241: String;
         var onlyName3: String;
@@ -659,7 +659,7 @@ class PerkSelect extends Process {
         var iiKind3: tool.InventItemKind;
         var onlyName13: String;
         var var350: String;
-        var var39: String = "";
+        var var39: String;
         var onlyName14: String;
         var var358: String;
         var onlyName15: String;
@@ -692,7 +692,7 @@ class PerkSelect extends Process {
         var iiKind6: tool.InventItemKind;
         var onlyName25: String;
         var var506: String;
-        var var40: String = "";
+        var var40: String;
         var onlyName26: String;
         var var514: String;
         var onlyName27: String;
@@ -2471,7 +2471,7 @@ class PerkSelect extends Process {
             fbPerk.addChild(subIcon);
             fbPerk.getProperties(subIcon).set_isAbsolute(true);
             fbPerk.onBeforeReflow = () -> {
-        var var28: String = "";
+        var var28: String;
         var var27: String = "";
         var pivot2: SpritePivot;
         var libDefaultCenterY: Float;
@@ -3182,8 +3182,8 @@ class PerkSelect extends Process {
     public function resetPerks(): Void {
         var perkAllowBypass2: haxe.Constraints.IMap<Dynamic, Dynamic>;
         var iKind: tool.InventItemKind;
-        var var18: String = "";
-        var var17: String = "";
+        var var18: String;
+        var var17: String;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind3: tool.InventItemKind;
         var kind4: tool.InventItemKind;
@@ -3405,8 +3405,8 @@ class PerkSelect extends Process {
     }
 
     public function onChoose(): Void {
-        var var23: String = "";
-        var var22: String = "";
+        var var23: String;
+        var var22: String;
         var iiKind2: tool.InventItemKind;
         var var87: Bool;
         var pt: h2d.col.Point;
@@ -3527,7 +3527,7 @@ class PerkSelect extends Process {
     }
 
     public function goToPrevCategory(): Void {
-        var var15: String = "";
+        var var15: String;
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind3: tool.InventItemKind;
         var tier22: String;
@@ -3809,7 +3809,7 @@ class PerkSelect extends Process {
         var ii2: tool.InventItem;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind2: tool.InventItemKind;
-        var var18: String = "";
+        var var18: String;
         var tier12: String;
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind3: tool.InventItemKind;

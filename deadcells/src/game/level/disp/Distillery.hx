@@ -921,7 +921,7 @@ class Distillery extends BiomeDisp {
     }
 
     public override function renderFrontCorner(type: CornerType, cx: Int, cy: Int, wid: Int, hei: Int, stonePF: Bool): Void {
-        var suffix: String = "";
+        var suffix: String;
         var t: h2d.Tile = cast null;
         var rng2: Rand = this.rng;
         var var41: Float = (rng2.seed * 16807.0) % 2147483647.0;

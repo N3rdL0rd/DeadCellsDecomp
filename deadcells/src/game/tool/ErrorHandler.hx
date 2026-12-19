@@ -69,36 +69,36 @@ class ErrorHandler {
 
     public static function prepareGameObj<T:{ var hero: { var actives: Array<Dynamic>; var cells: Int; var destroyed: Bool; var healings: Int; var inventory: Array<Dynamic>; var life: Int; var maxLife: Int; var tierBrutality: Int; var tierFinesse: Int; var tierSurvival: Int; var weapons: Array<Dynamic>; }; var game: { var curLevel: Array<Dynamic>; var custom: CustomGameData; var gameTimeS: Float; var isTwitch: Bool; var money: Int; var seed: Int; }; }>(obj: T): Void {
         var h: en.Hero = cast null;
-        var weaponItems: Array<String> = null;
-        var inventoryNbWeapons: Int = 0;
+        var weaponItems: Array<String>;
+        var inventoryNbWeapons: Int;
         var item: tool.InventItem = cast null;
         var itemKind: tool.InventItemKind = cast null;
-        var var16: Int = 0;
+        var var16: Int;
         var var20: String;
-        var activeItems: Array<String> = null;
-        var inventoryNbActives: Int = 0;
+        var activeItems: Array<String>;
+        var inventoryNbActives: Int;
         var itemKind2: tool.InventItemKind = cast null;
-        var var79: Int = 0;
+        var var79: Int;
         var healBB: tool.mainSkills.blackboards.HealBlackBoard = cast null;
-        var hDestroyed: Bool = false;
-        var hSurvivalTier: Int = 0;
-        var hBrutalityTier: Int = 0;
-        var hTacticTier: Int = 0;
-        var hLife: Int = 0;
-        var hMaxLife: Int = 0;
-        var healBBHealings: Int = 0;
-        var hCells: Int = 0;
+        var hDestroyed: Bool;
+        var hSurvivalTier: Int;
+        var hBrutalityTier: Int;
+        var hTacticTier: Int;
+        var hLife: Int;
+        var hMaxLife: Int;
+        var healBBHealings: Int;
+        var hCells: Int;
         var var31: Array<{ var affixes: Array<Dynamic>; var ammo: Int; var itemLevel: Int; var kind: String; var posID: Int; }> = null;
-        var var103: Int = 0;
-        var inventoryItems: Array<tool.InventItem> = null;
+        var var103: Int;
+        var inventoryItems: Array<tool.InventItem>;
         var var17: tool.InventItem = cast null;
         var var37: { var affixes: Array<Dynamic>; var ammo: Int; var itemLevel: Int; var kind: String; var posID: Int; } = null;
-        var string2: String = null;
-        var ammo2: Int = 0;
-        var var38: Array<String> = null;
-        var var112: Int = 0;
-        var affixes2: Array<String> = null;
-        var var114: String = null;
+        var string2: String;
+        var ammo2: Int;
+        var var38: Array<String>;
+        var var112: Int;
+        var affixes2: Array<String>;
+        var var114: String;
         var g: pr.Game = cast null;
         try {
             if (Main.ME != null && Main.ME.user != null && pr.Game.ME != null && pr.Game.ME.hero != null) {

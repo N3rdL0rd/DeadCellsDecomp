@@ -44,7 +44,7 @@ class ItemGen {
     }
 
     public function generateStats(i: tool.InventItem, u: User, realUpLevel: Int = 0, legendary: Bool = false, colorless: Bool = false, forceAdvanced: Bool = false, retry: Int = 0, keptAffixes: Array<String>): Bool {
-        var var31: String = "";
+        var var31: String;
         var kept: Bool;
         var var40: Bool;
         var ok: Bool = true;

@@ -599,7 +599,7 @@ import ui.hud.MiniMap;
         if (mainLevelRooms.length == 0) {
             return;
         }
-        var pickedPos: tool.CPoint = null;
+        var pickedPos: tool.CPoint;
         var var71: Bool;
         if (this.game.canSpawnEvents()) {
             var var13: Null<Int> = 0;
@@ -867,8 +867,8 @@ import ui.hud.MiniMap;
     }
 
     public function attachDeadCultistToPlatform(platform: Platform): Void {
-        var cx: Int = 0;
-        var cy: Int = 0;
+        var cx: Int;
+        var cy: Int;
         var dir: Int = 1;
         var deadCultistID: Int = 1;
         var map2: LevelMap = this.map;
@@ -2528,8 +2528,8 @@ import ui.hud.MiniMap;
     }
 
     public function attachRoomLoots(): Void {
-        var var33: String = "";
-        var var32: String = "";
+        var var33: String;
+        var var32: String;
         var var109: String;
         var drop: en.inter.ItemDrop;
         var var218: String;
@@ -3079,7 +3079,7 @@ import ui.hud.MiniMap;
     }
 
     public function attachMerchants(): Void {
-        var var10: Dynamic = null;
+        var var10: Dynamic;
         var mdat: MerchantData;
         var m: Marker;
         var dx: Int;
@@ -3129,10 +3129,10 @@ import ui.hud.MiniMap;
         var shopReroll: en.inter.ShopReroll;
         var n: Int;
         var mi: { @:optional var cat: String; @:optional var i: tool.InventItem; @:optional var oldCat: Null<Int>; var p: Int; };
-        var var36: Int = 0;
+        var var36: Int;
         var cy1: Int;
         var miI: tool.InventItem;
-        var var59: Int = 0;
+        var var59: Int;
         var shopBooth: en.inter.ShopBooth;
         var var249: Int;
         var merchant2: en.inter.Merchant;
@@ -3146,28 +3146,28 @@ import ui.hud.MiniMap;
         var var70: Float;
         var xmid: Float;
         var var73: Float;
-        var var74: Float = 0.0;
+        var var74: Float;
         var var72: Float;
-        var var75: Float = 0.0;
-        var var76: Float = 0.0;
+        var var75: Float;
+        var var76: Float;
         var points: Array<h2d.col.Point>;
         var voronoi: h2d.col.Voronoi;
         var diag: h2d.col.Voronoi.Diagram = cast null;
         var relax2: h2d.col.Voronoi.Diagram = cast null;
         var signDeck: RandDeck = cast null;
-        var groups1: haxe.ds.StringMap<LibGroup> = null;
+        var groups1: haxe.ds.StringMap<LibGroup>;
         var k: { function hasNext(): Bool; function next(): String; } = null;
-        var k1: String = null;
-        var frames: Array<FrameData> = null;
+        var k1: String;
+        var frames: Array<FrameData>;
         var assetsCommon: SpriteLib = cast null;
         var c: h2d.col.Voronoi.Cell = cast null;
         var p: h2d.col.Point = cast null;
         var t: h2d.Tile = cast null;
         var lDispGroupBackWallProps: StaticGeometryGroup = cast null;
-        var var90: Int = 0;
-        var var100: Int = 0;
-        var var102: Float = 0.0;
-        var var103: Float = 0.0;
+        var var90: Int;
+        var var100: Int;
+        var var102: Float;
+        var var103: Float;
         var l: PointLight = cast null;
         var ishop: Int = -1;
         for (r in this.map.rooms) {
@@ -4229,8 +4229,8 @@ import ui.hud.MiniMap;
     }
 
     public function updatedDelayedLoots(): Void {
-        var var21: String = "";
-        var var20: String = "";
+        var var21: String;
+        var var20: String;
         var itemDrop: en.inter.ItemDrop;
         var itemDrop2: en.inter.ItemDrop;
         var lCx: Int;
@@ -6595,7 +6595,7 @@ import ui.hud.MiniMap;
         }
         this.powersLocked = true;
         var p: Power;
-        var p: Power = null;
+        var p: Power;
         for (p_it in this.powers) {
             p = p_it;
             if (!p.destroyed) {
@@ -6668,8 +6668,8 @@ import ui.hud.MiniMap;
 
     public function resolveCircularCollisions(): Void {
         this.currentCirColEntitiesCount = 0;
-        var entityA: Entity = null;
-        var entityB: Entity = null;
+        var entityA: Entity;
+        var entityB: Entity;
         this.fillCircularCollisionEntitiesBuffer(this.entities);
         this.fillCircularCollisionEntitiesBuffer(this.listCurrentQuadElements);
         var currentCirColEntitiesCount2: Int = this.currentCirColEntitiesCount;

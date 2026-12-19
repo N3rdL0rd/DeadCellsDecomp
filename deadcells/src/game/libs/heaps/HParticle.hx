@@ -938,7 +938,7 @@ class ParticlePool {
     }
 
     public function alloc(sb: h2d.SpriteBatch, fxTile: tool.FxTileCache.FxTile, x: Float, y: Float, bDontKillEarly: Bool = false, pos: { var __alloc: Int; }, emptyTile: tool.FxTileCache.FxTile, ignoreParticleLimit: Bool = false, gravityFactor: Float = 1.0): HParticle {
-        var node: HParticleNode = null;
+        var node: HParticleNode;
         var t: h2d.Tile = fxTile.tile;
         this.particleLimiterPass = Main.ME.options.particleLimiterPass;
         this.particleLimiterBlock = Main.ME.options.particleLimiterBlock;

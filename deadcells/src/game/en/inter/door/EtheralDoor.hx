@@ -27,7 +27,7 @@ class EtheralDoor extends en.inter.Door {
     public var opacity: Float;
 
     public function new(lvl: pr.Level, x: Int, y: Int, xr: Float, ii: tool.InventItem) {
-        var var19: String = "";
+        var var19: String;
         var var72: Float;
         this.opacity = 1.0;
         this.elapsedTime = 0.0;
@@ -443,7 +443,7 @@ class EtheralDoor extends en.inter.Door {
     }
 
     public override function onDie(): Void {
-        var var41: String = "";
+        var var41: String;
         var a: tool.atk.AttackData;
         var hero2: en.Hero;
         var item4: tool.InventItem;
@@ -458,7 +458,7 @@ class EtheralDoor extends en.inter.Door {
         super.set_closed(false);
         this._level.viewport.bumpAng((this.dir == 1 ? 0.0 : 3.14), null);
         this.doorExplosionFx();
-        var active: en.active.EtheralDoorSocle = null;
+        var active: en.active.EtheralDoorSocle;
         if (this.socleRight != null && this.socleLeft != null) {
             if (this.lastHitDir == 1) {
                 active = this.socleRight;

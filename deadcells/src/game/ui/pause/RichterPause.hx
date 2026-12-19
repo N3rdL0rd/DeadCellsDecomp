@@ -671,12 +671,7 @@ class RichterPause extends Pause {
         pr.Game.ME.hero.activeSkillsManager.saveItemCooldowns();
         this.onResize();
         var tw2: Tweenie = this.tw;
-        var var104: (Void -> Dynamic) = () -> this.root.alpha;
-        var var105: (Void -> Float) = (var104 == null ? null : () -> cast(var104(), Float));
-        var var106: ((Dynamic) -> Void) = (_setV) -> this.root.alpha = cast(_setV, Float);
-        var var107: ((Float) -> Void);
-        var107 = var106;
-        var _tween: Tween = tw2.create_(var105, var107, cast 0, 1.0, TType.TBurnIn, 100.0);
+        var _tween: Tween = tw2.create_(function(): Dynamic { return this.root.alpha; }, function(_setV: Dynamic): Void { this.root.alpha = cast(_setV, Float); }, cast 0, 1.0, TType.TBurnIn, 100.0);
     }
 
     public override function onLeavingOptionsMenu(): Void {

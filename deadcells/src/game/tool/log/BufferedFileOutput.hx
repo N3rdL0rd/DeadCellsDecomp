@@ -21,8 +21,8 @@ class BufferedFileOutput implements tool.log.ILogOutput {
     }
 
     public function initLogFile(): Void {
-        var var33: String = null;
-        var var51: Int = 0;
+        var var33: String;
+        var var51: Int;
         this.logFile = '${this.logPrefix}-${DateTools.format(Date.now(), "%y-%m-%d")}.log';
         try {
             var exists2: Bool = sys.FileSystem.exists(this.logDir);
@@ -64,7 +64,7 @@ class BufferedFileOutput implements tool.log.ILogOutput {
     public function saveLogs(): Void {
         var next2: Dynamic = null;
         var log1: { var date: Date; var pos: haxe.PosInfos; var severity: tool.log.Severity; var text: String; } = null;
-        var logText: String = null;
+        var logText: String;
         var f: sys.io.FileOutput = null;
         try {
             f = sys.io.File.append(this.logDir + this.logFile);
@@ -86,7 +86,7 @@ class BufferedFileOutput implements tool.log.ILogOutput {
     }
 
     public function getLogs(): String {
-        var var15: String = null;
+        var var15: String;
         var allLogs: String = "";
         this.saveLogs();
         try {

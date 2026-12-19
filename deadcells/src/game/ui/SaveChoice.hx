@@ -490,12 +490,7 @@ class SaveChoice extends Process {
             this.fControlLabel.reflow();
         } else {
             var tw2: Tweenie = this.tw;
-            var var26: (Void -> Dynamic) = () -> this.fControlLabel.alpha;
-            var var27: (Void -> Float) = (var26 == null ? null : () -> cast(var26(), Float));
-            var var28: ((Dynamic) -> Void) = (var1) -> this.fControlLabel.alpha = cast(var1, Float);
-            var var29: ((Float) -> Void);
-            var29 = var28;
-            tw2.create_(var27, var29, null, 0.0, null, 100.0);
+            tw2.create_(function(): Dynamic { return this.fControlLabel.alpha; }, function(var1: Dynamic): Void { this.fControlLabel.alpha = cast(var1, Float); }, null, 0.0, null, 100.0);
             var tw3: Tweenie = this.tw;
             var var60: (Void -> Dynamic) = () -> this.fb.y;
             var var61: (Void -> Float) = (var60 == null ? null : () -> cast(var60(), Float));

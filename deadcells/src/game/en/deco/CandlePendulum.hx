@@ -29,7 +29,7 @@ class CandlePendulum extends en.deco.Pendulum {
             hasCandles = false;
             tname = "astronomyObject";
         }
-        var dc: HSprite = null;
+        var dc: HSprite;
         var slib2: SpriteLib = this._level.slib;
         if (tname == null || 0 < 0 || !slib2.groups.exists(tname) || (slib2.groups.get(tname) : LibGroup).frames.length <= 0) {
             throw "Unknown group " + tname;

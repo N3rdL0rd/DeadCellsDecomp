@@ -2106,7 +2106,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
     }
 
     public function triggerSacrifice(): Void {
-        var var18: String = "";
+        var var18: String;
         var itemToRemoveKind2: tool.InventItemKind;
         var var21: Bool;
         for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 38784) : Array<en.inter.npc.TickPriest>)) {

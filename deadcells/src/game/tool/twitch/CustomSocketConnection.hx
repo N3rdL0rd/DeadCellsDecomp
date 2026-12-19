@@ -114,7 +114,7 @@ class CustomSocketConnection {
 
     public function analyse(rawData: String): Void {
         var doParse2: Dynamic = null;
-        var var10: String = null;
+        var var10: String;
         var jsonObject: { var data: String; var type: String; } = null;
         var payloadDecoded: String = null;
         try {
@@ -174,8 +174,8 @@ class CustomSocketConnection {
     }
 
     public function update(): Void {
-        var buffer2: String = null;
-        var bufferLength: Int = 0;
+        var buffer2: String;
+        var bufferLength: Int;
         var var13: haxe.io.Error = cast null;
         if (this.destroyed || !this.connected && !this.connecting) {
             return;

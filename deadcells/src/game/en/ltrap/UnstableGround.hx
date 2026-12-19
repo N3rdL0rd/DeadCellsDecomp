@@ -94,19 +94,9 @@ class UnstableGround extends en.LevelTrap {
     public function closeGfx(): Void {
         this.sprOffsetY = (8 + Std.random(17)) * (Std.random(2) * 2 - 1);
         var tw2: Tweenie = this.tw;
-        var var8: (Void -> Dynamic) = () -> this.sprOffsetY;
-        var var9: (Void -> Float) = (var8 == null ? null : () -> cast(var8(), Float));
-        var var10: ((Dynamic) -> Void) = (_setV) -> this.sprOffsetY = cast(_setV, Float);
-        var var11: ((Float) -> Void);
-        var11 = var10;
-        var _tween: Tween = tw2.create_(var9, var11, null, 0.0, TType.TElasticEnd, 300.0);
+        var _tween: Tween = tw2.create_(function(): Dynamic { return this.sprOffsetY; }, function(_setV: Dynamic): Void { this.sprOffsetY = cast(_setV, Float); }, null, 0.0, TType.TElasticEnd, 300.0);
         var tw3: Tweenie = this.tw;
-        var var39: (Void -> Dynamic) = () -> this.spr.alpha;
-        var var40: (Void -> Float) = (var39 == null ? null : () -> cast(var39(), Float));
-        var var41: ((Dynamic) -> Void) = (_setV) -> this.spr.alpha = cast(_setV, Float);
-        var var42: ((Float) -> Void);
-        var42 = var41;
-        _tween = Tweenie.inlineL357(tw3, var40, var42, cast 0, 1.0, 200.0);
+        _tween = Tweenie.inlineL357(tw3, function(): Dynamic { return this.spr.alpha; }, function(_setV: Dynamic): Void { this.spr.alpha = cast(_setV, Float); }, cast 0, 1.0, 200.0);
         this.visible = true;
         var la: level.LevelAudio = this._level.lAudio;
         var loader: hxd.res.Loader = hxd.Res.get_loader();

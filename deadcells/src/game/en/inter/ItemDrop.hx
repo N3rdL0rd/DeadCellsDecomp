@@ -40,8 +40,8 @@ class ItemDrop extends en.Interactive {
     public var lockIcon: HSprite;
 
     public function new(lvl: pr.Level, x: Int, y: Int, i: tool.InventItem, isNew: Bool, inArmory: Bool = false) {
-        var var26: String = "";
-        var var25: String = "";
+        var var26: String;
+        var var25: String;
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind2: tool.InventItemKind;
         var var32: Bool;
@@ -584,7 +584,7 @@ class ItemDrop extends en.Interactive {
     }
 
     public function initItem(i: tool.InventItem): tool.InventItem {
-        var var10: String = "";
+        var var10: String;
         var var13: Bool;
         if (i.hasAffix("Legendary")) {
             if (i._itemData == null) {
@@ -957,7 +957,7 @@ class ItemDrop extends en.Interactive {
     }
 
     public function updateAffixIcon(): Void {
-        var var11: String = "";
+        var var11: String;
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind3: tool.InventItemKind;
         var var16: Bool;
@@ -2736,7 +2736,7 @@ class ItemDrop extends en.Interactive {
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
         var itemKind: tool.InventItemKind;
-        var var18: String = "";
+        var var18: String;
         super.onActivate(by, lp);
         if (this.life <= 0 || this.destroyed || this.pickLocked || this.cd.fastCheck.exists(425721856)) {
             return;
@@ -2992,7 +2992,7 @@ class ItemDrop extends en.Interactive {
     }
 
     public override function onDropAsLoot(): Void {
-        var var7: String = "";
+        var var7: String;
         var var11: Bool;
         var var12: Bool;
         var var13: Bool;

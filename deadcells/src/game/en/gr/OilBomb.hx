@@ -62,7 +62,7 @@ class OilBomb extends en.gr.GrenadeSkill {
     }
 
     public override dynamic function onTrigger(): Void {
-        var var16: String = "";
+        var var16: String;
         var var104: Null<Float>;
         var item5: tool.InventItem;
         var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic>;

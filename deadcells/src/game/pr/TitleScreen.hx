@@ -542,7 +542,7 @@ class TitleScreen extends Pkg_ui_Process {
                 this.menuItemsWrapper.addSpacing(Std.int(this.get_pixelScale() * 9.0));
             }
             var scoreEnabled: Bool = this.user != null && this.user.itemMeta.hasPermanentItem("ScoringKey");
-            var help: String = null;
+            var help: String;
             if (!scoreEnabled) {
                 help = GetText.inlineL113(Lang.t, "À débloquer dans le mode normal", null);
             } else {

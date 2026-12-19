@@ -14,7 +14,7 @@ class GetAudio {
     }
 
     public function get(id: String, sType: SoundType): hxd.res.Sound {
-        var s: hxd.res.Sound = null;
+        var s: hxd.res.Sound;
         var path: String = GetAudio.SFX_ROOT + Std.string(sType).toLowerCase() + "/" + id + GetAudio.SFX_FORMAT;
         if (hxd.Res.get_loader().exists(path)) {
             s = hxd.Res.load(path).toSound();

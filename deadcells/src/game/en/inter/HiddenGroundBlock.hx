@@ -168,7 +168,7 @@ class HiddenGroundBlock extends en.Interactive {
     public override function onDie(): Void {
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind2: tool.InventItemKind;
-        var var15: String = "";
+        var var15: String;
         var var100: Bool;
         var var29: h2d.Tile = cast null;
         var var181: Int;
@@ -374,7 +374,7 @@ class HiddenGroundBlock extends en.Interactive {
     }
 
     public function levelUpLoot(): Void {
-        var var6: String = "";
+        var var6: String;
         var itemKind: tool.InventItemKind = this.item.kind;
         switch (itemKind) {
             case Weapon(enumParam58):

@@ -111,17 +111,7 @@ class CollectorAddDoor extends en.Deco {
     public function open(cb: (Void -> Void)): Void {
         this.isOpen = true;
         var tw2: Tweenie = this.tw;
-        var var6: (Void -> Dynamic) = () -> this.offY;
-        var var7: (Void -> Float);
-        if (var6 == null) {
-            var7 = null;
-        } else {
-            var7 = () -> cast(var6(), Float);
-        }
-        var var8: ((Dynamic) -> Void) = (_setV) -> this.offY = cast(_setV, Float);
-        var var9: ((Float) -> Void);
-        var9 = var8;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var7, var9, null, 75.0, 500.0);
+        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.offY; }, function(_setV: Dynamic): Void { this.offY = cast(_setV, Float); }, null, 75.0, 500.0);
         _tween.onEnd = () -> {
         cb();
         var cd2: tool.Cooldown = this.cd;

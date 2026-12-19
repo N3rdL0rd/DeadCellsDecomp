@@ -307,8 +307,8 @@ class TranslateTimeline extends spine.Animation.CurveTimeline {
             }
             return;
         }
-        var x: Float = 0.0;
-        var y: Float = 0.0;
+        var x: Float;
+        var y: Float;
         if (time >= frames[frames.length - 3]) {
             x = frames[frames.length + -2];
             y = frames[frames.length + -1];
@@ -373,8 +373,8 @@ class ScaleTimeline extends spine.Animation.TranslateTimeline {
             }
             return;
         }
-        var x: Float = 0.0;
-        var y: Float = 0.0;
+        var x: Float;
+        var y: Float;
         if (time >= frames[frames.length - 3]) {
             x = frames[frames.length + -2] * bone.data.scaleX;
             y = frames[frames.length + -1] * bone.data.scaleY;
@@ -393,8 +393,8 @@ class ScaleTimeline extends spine.Animation.TranslateTimeline {
             bone.scaleX = x;
             bone.scaleY = y;
         } else {
-            var bx: Float = 0.0;
-            var by: Float = 0.0;
+            var bx: Float;
+            var by: Float;
             if (pose == 0) {
                 bx = bone.data.scaleX;
                 by = bone.data.scaleY;
@@ -459,8 +459,8 @@ class ShearTimeline extends spine.Animation.TranslateTimeline {
             }
             return;
         }
-        var x: Float = 0.0;
-        var y: Float = 0.0;
+        var x: Float;
+        var y: Float;
         if (time >= frames[frames.length - 3]) {
             x = frames[frames.length + -2];
             y = frames[frames.length + -1];
@@ -566,10 +566,10 @@ class ColorTimeline extends spine.Animation.CurveTimeline {
             }
             return;
         }
-        var r: Float = 0.0;
-        var g: Float = 0.0;
-        var b: Float = 0.0;
-        var a: Float = 0.0;
+        var r: Float;
+        var g: Float;
+        var b: Float;
+        var a: Float;
         if (time >= frames[frames.length - 5]) {
             var i: Int = frames.length;
             r = frames[i + -4];
@@ -732,13 +732,13 @@ class TwoColorTimeline extends spine.Animation.CurveTimeline {
             }
             return;
         }
-        var r: Float = 0.0;
-        var g: Float = 0.0;
-        var b: Float = 0.0;
-        var a: Float = 0.0;
-        var r2: Float = 0.0;
-        var g2: Float = 0.0;
-        var b2: Float = 0.0;
+        var r: Float;
+        var g: Float;
+        var b: Float;
+        var a: Float;
+        var r2: Float;
+        var g2: Float;
+        var b2: Float;
         if (time >= frames[frames.length - 8]) {
             var i: Int = frames.length;
             r = frames[i + -7];
@@ -902,7 +902,7 @@ class AttachmentTimeline implements spine.Timeline {
             }
             return;
         }
-        var frameIndex: Int = 0;
+        var frameIndex: Int;
         if (time >= frames[frames.length - 1]) {
             frameIndex = frames.length - 1;
         } else {
@@ -1266,7 +1266,7 @@ class DrawOrderTimeline implements spine.Timeline {
             }
             return;
         }
-        var frame: Int = 0;
+        var frame: Int;
         if (time >= frames[frames.length - 1]) {
             frame = frames.length - 1;
         } else {
@@ -1436,10 +1436,10 @@ class TransformConstraintTimeline extends spine.Animation.CurveTimeline {
             }
             return;
         }
-        var rotate: Float = 0.0;
-        var translate: Float = 0.0;
-        var scale: Float = 0.0;
-        var shear: Float = 0.0;
+        var rotate: Float;
+        var translate: Float;
+        var scale: Float;
+        var shear: Float;
         if (time >= frames[frames.length - 5]) {
             var i: Int = frames.length;
             rotate = frames[i + -4];
@@ -1545,7 +1545,7 @@ class PathConstraintPositionTimeline extends spine.Animation.CurveTimeline {
             }
             return;
         }
-        var position: Float = 0.0;
+        var position: Float;
         if (time >= frames[frames.length - 2]) {
             position = frames[frames.length + -1];
         } else {
@@ -1598,7 +1598,7 @@ class PathConstraintSpacingTimeline extends spine.Animation.PathConstraintPositi
             }
             return;
         }
-        var spacing: Float = 0.0;
+        var spacing: Float;
         if (time >= frames[frames.length - 2]) {
             spacing = frames[frames.length + -1];
         } else {
@@ -1678,8 +1678,8 @@ class PathConstraintMixTimeline extends spine.Animation.CurveTimeline {
             }
             return;
         }
-        var rotate: Float = 0.0;
-        var translate: Float = 0.0;
+        var rotate: Float;
+        var translate: Float;
         if (time >= frames[frames.length - 3]) {
             rotate = frames[frames.length + -2];
             translate = frames[frames.length + -1];

@@ -1577,12 +1577,7 @@ class BeholderTtcl extends en.Mob {
         }
         (switch (inf) { case __ClosureCtx_14508.Ctx(_, __param): __param; }).isStrokeAttk = true;
         var tw2: Tweenie = (switch (inf) { case __ClosureCtx_14508.Ctx(_, __param): __param; }).tw;
-        var var12: (Void -> Dynamic) = () -> (switch (inf) { case __ClosureCtx_14508.Ctx(_, __param): __param; }).sprScaleY;
-        var var13: (Void -> Float) = (var12 == null ? null : () -> cast(var12(), Float));
-        var var14: ((Dynamic) -> Void) = (this_) -> (switch (inf) { case __ClosureCtx_14508.Ctx(_, __param): __param; }).sprScaleY = cast(this_, Float);
-        var var15: ((Float) -> Void);
-        var15 = var14;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var13, var15, null, 1.0, 50.0);
+        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return (switch (inf) { case __ClosureCtx_14508.Ctx(_, __param): __param; }).sprScaleY; }, function(this_: Dynamic): Void { (switch (inf) { case __ClosureCtx_14508.Ctx(_, __param): __param; }).sprScaleY = cast(this_, Float); }, null, 1.0, 50.0);
         var lockAiAfter2: Float = (switch (inf) { case __ClosureCtx_14508.Ctx(__param, _): __param; }).lockAiAfter;
         var bLevel2: Int = (switch (inf) { case __ClosureCtx_14508.Ctx(_, __param): __param; }).bLevel;
         var var92: Float;

@@ -209,7 +209,7 @@ class Credits extends GameCinematic {
     public var kind: EndRunKind;
 
     public function new(kind: EndRunKind) {
-        var var31: String = "";
+        var var31: String;
         var delayer2: Delayer;
         var var173: (Void -> Void);
         var var174: Float;
@@ -762,17 +762,7 @@ class Credits extends GameCinematic {
     public function stop(): Void {
         this.fg.set_visible(true);
         var tw2: Tweenie = Main.ME.tw;
-        var var8: (Void -> Dynamic) = () -> this.fg.alpha;
-        var var9: (Void -> Float);
-        if (var8 == null) {
-            var9 = null;
-        } else {
-            var9 = () -> cast(var8(), Float);
-        }
-        var var10: ((Dynamic) -> Void) = (_setV) -> this.fg.alpha = cast(_setV, Float);
-        var var11: ((Float) -> Void);
-        var11 = var10;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var9, var11, cast 1, 0.0, Credits.FADE_TIME * 1000.0);
+        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.fg.alpha; }, function(_setV: Dynamic): Void { this.fg.alpha = cast(_setV, Float); }, cast 1, 0.0, Credits.FADE_TIME * 1000.0);
         _tween.end(this.fg.remove);
         Audio.ME.stopMusic(Credits.FADE_TIME);
         this.giveAchievements();
@@ -861,7 +851,7 @@ class Credits extends GameCinematic {
             var gc: Array<Pkg_cine_Credits_Section> = ([] : Array<Pkg_cine_Credits_Section>);
             var lastY: Float = 0.0;
             var s: Pkg_cine_Credits_Section;
-            var s: Pkg_cine_Credits_Section = null;
+            var s: Pkg_cine_Credits_Section;
             for (s_it in this.activeSections) {
                 s = s_it;
                 s.posChanged = true;
@@ -871,7 +861,7 @@ class Credits extends GameCinematic {
                     gc.push(s);
                 }
             }
-            var s: Pkg_cine_Credits_Section = null;
+            var s: Pkg_cine_Credits_Section;
             for (s_it in gc) {
                 s = s_it;
                 this.activeSections.remove(s);

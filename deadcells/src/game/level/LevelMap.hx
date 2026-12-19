@@ -1705,7 +1705,7 @@ class LevelMap implements hxbit.Serializable {
     }
 
     public function initDecoFlags(): Void {
-        var var27: String = "";
+        var var27: String;
         var wid35: Int;
         var var912: Int;
         var decoGrid30: Array<Int>;
@@ -3159,8 +3159,8 @@ class LevelMap implements hxbit.Serializable {
         if (pf != null && oldPlatforms.indexOf(pf, null) < 0) {
             oldPlatforms.push(pf);
         }
-        var left: Int = 0;
-        var right: Int = 0;
+        var left: Int;
+        var right: Int;
         if (oldPlatforms.length > 0) {
             left = oldPlatforms[0].left;
             var var74: Platform = oldPlatforms[0];

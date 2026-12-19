@@ -4668,7 +4668,7 @@ class CustomItemChooser extends Process {
     }
 
     public function updateSelection(): Void {
-        var var35: String = "";
+        var var35: String;
         var var103: tool.InventItem;
         var var107: Int;
         this.updateScrollingBox();
@@ -4794,7 +4794,7 @@ class CustomItemChooser extends Process {
     }
 
     public function selectSkill(): Void {
-        var var12: String = "";
+        var var12: String;
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind3: tool.InventItemKind;
         var var74: Skill;
@@ -4889,7 +4889,7 @@ class CustomItemChooser extends Process {
     }
 
     public function onReset(): Void {
-        var var15: String = "";
+        var var15: String;
         var var71: Bool;
         var var72: Skill;
         var ii: tool.InventItem = this.curSkillSelected.ii;
@@ -7938,7 +7938,7 @@ class CustomItemChooser extends Process {
     public override function postUpdate(): Void {
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind2: tool.InventItemKind;
-        var var29: String = "";
+        var var29: String;
         var var91: Bool;
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind3: tool.InventItemKind;

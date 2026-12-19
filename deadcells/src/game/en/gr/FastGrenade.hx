@@ -63,7 +63,7 @@ class FastGrenade extends en.gr.GrenadeSkill {
     }
 
     public override dynamic function onTrigger(): Void {
-        var var15: String = "";
+        var var15: String;
         var var97: Null<Float>;
         var item4: tool.InventItem;
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;

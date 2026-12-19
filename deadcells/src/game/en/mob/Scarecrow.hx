@@ -64,7 +64,7 @@ class Scarecrow extends en.Mob {
         var var142: Float;
         var onlyName: String;
         var var53: String;
-        var var52: String = "";
+        var var52: String;
         var onlyName2: String;
         var var191: String;
         var onlyName3: String;

@@ -259,8 +259,8 @@ class Tailor extends en.inter.Npc {
     }
 
     public function onComplete(): Void {
-        var var25: String = "";
-        var var24: String = "";
+        var var25: String;
+        var var24: String;
         var var144: User;
         var var148: User;
         var skinner: Skinner = (pr.Level.inlineL41(this._level.entitiesByClass, 29558) : Array<Dynamic>)[0];

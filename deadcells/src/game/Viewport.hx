@@ -695,17 +695,7 @@ class Viewport extends Process implements hxbit.Serializable {
             }
         }
         var tw2: Tweenie = this.tw;
-        var var53: (Void -> Dynamic) = () -> this.bmpFocus.alpha;
-        var var54: (Void -> Float);
-        if (var53 == null) {
-            var54 = null;
-        } else {
-            var54 = () -> cast(var53(), Float);
-        }
-        var var55: ((Dynamic) -> Void) = (_setV) -> this.bmpFocus.alpha = cast(_setV, Float);
-        var var56: ((Float) -> Void);
-        var56 = var55;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var54, var56, cast 0, alpha, 200.0);
+        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.bmpFocus.alpha; }, function(_setV: Dynamic): Void { this.bmpFocus.alpha = cast(_setV, Float); }, cast 0, alpha, 200.0);
     }
 
     public function closeFocus(): Void {

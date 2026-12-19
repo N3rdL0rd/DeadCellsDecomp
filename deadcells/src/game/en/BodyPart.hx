@@ -42,7 +42,7 @@ class BodyPart extends Entity {
             var j: Int = 0;
             while (j < 2) {
                 j++;
-                var e: en.BodyPart = null;
+                var e: en.BodyPart;
                 if (Std.is(from, en.mob.boss.Behemoth)) {
                     var var31: pr.Level = from._level;
                     var var78: Float = (from.cx + from.xr) * 24.0 + rnd(0.0, 72.0, false) * from.dir;

@@ -40,9 +40,13 @@ def main():
     ap.add_argument('--max-ops', type=int, default=1500)
     ap.add_argument('--top', type=int, default=40)
     ap.add_argument('--out')
+    ap.add_argument('--only', help='file with one function name per line; restrict to these')
     a = ap.parse_args()
     sc = json.load(open(a.scores))
     names = [n for n, r in sc.items() if r['status'] == 'partial' and r['score'] <= a.max_score and r['orig_ops'] <= a.max_ops]
+    if a.only:
+        keep = {l.strip() for l in open(a.only) if l.strip()}
+        names = [n for n in names if n in keep]
     o = Bytecode.from_path(a.original); oi = SearchIndex.build(o)
     r = Bytecode.from_path(a.recompiled); ri = SearchIndex.build(r)
     cnt = collections.Counter(); ex = {}; pos = collections.Counter()

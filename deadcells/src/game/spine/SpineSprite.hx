@@ -96,11 +96,11 @@ class SpineSprite extends h2d.Drawable {
         var drawOrder: Array<spine.Slot> = cast this.skeleton.drawOrder;
         var n: Int = drawOrder.length;
         var regionColor: spine.support.graphics.Color = null;
-        var slotColor: spine.support.graphics.Color = null;
-        var r: Float = 0.0;
-        var g: Float = 0.0;
-        var b: Float = 0.0;
-        var a: Float = 0.0;
+        var slotColor: spine.support.graphics.Color;
+        var r: Float;
+        var g: Float;
+        var b: Float;
+        var a: Float;
         var skeletonR: Float = this.skeleton.color.r;
         var skeletonG: Float = this.skeleton.color.g;
         var skeletonB: Float = this.skeleton.color.b;
@@ -152,8 +152,8 @@ class SpineSprite extends h2d.Drawable {
         if (index2.length < indexLength) {
             index2[indexLength - 1] = 0;
         }
-        var verticesLength: Int = 0;
-        var indicesLength: Int = 0;
+        var verticesLength: Int;
+        var indicesLength: Int;
         var startIndex: Int = 0;
         for (i in 0...n) {
             slot = drawOrder[i];

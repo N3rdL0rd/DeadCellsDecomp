@@ -28,12 +28,7 @@ class KillKingCinem extends KeyframesCinematic {
         this.onResize();
         Audio.ME.stopMusic(1.0);
         var tw2: Tweenie = this.tw;
-        var var22: (Void -> Dynamic) = () -> this.endMask.alpha;
-        var var23: (Void -> Float) = (var22 == null ? null : () -> cast(var22(), Float));
-        var var24: ((Dynamic) -> Void) = (_setV) -> this.endMask.alpha = cast(_setV, Float);
-        var var25: ((Float) -> Void);
-        var25 = var24;
-        var _tween: Tween = tw2.create_(var23, var25, cast 0, 1.0, null, 1000.0);
+        var _tween: Tween = tw2.create_(function(): Dynamic { return this.endMask.alpha; }, function(_setV: Dynamic): Void { this.endMask.alpha = cast(_setV, Float); }, cast 0, 1.0, null, 1000.0);
         _tween.end(function(): Void {
 
         var var7: ((Float) -> Void);

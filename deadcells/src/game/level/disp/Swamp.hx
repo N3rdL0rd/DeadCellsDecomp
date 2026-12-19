@@ -890,7 +890,7 @@ class Swamp extends BiomeDisp {
                 this.lmap.viewportRect.yMax = Math.floor(this.level.scroller.reflectNearY / 24.0);
             }
         }
-        var i1: Int = 0;
+        var i1: Int;
         var cd2: Cooldown = this.cd;
         var var263: Float = (0.6 + Math.random() * 0.30000000000000004) * this.cd.baseFps;
         if (cd2.fastCheck.exists(679477248)) {
@@ -1230,7 +1230,7 @@ class Swamp extends BiomeDisp {
     }
 
     public override function renderFrontCorner(type: CornerType, cx: Int, cy: Int, wid: Int, hei: Int, stonePF: Bool): Void {
-        var var9: String = "";
+        var var9: String;
         var var15: LibGroup;
         var f: Int;
         var realWid2: Float;

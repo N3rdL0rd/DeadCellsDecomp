@@ -102,10 +102,10 @@ class CDBManager {
     }
 
     public function expand(_cdbJson: String, _filesContent: haxe.ds.StringMap<Dynamic>, _fileTree: haxe.ds.StringMap<Array<Dynamic>>): Void {
-        var fileName: String = null;
-        var var23: Dynamic = null;
-        var var115: String = null;
-        var var116: String = null;
+        var fileName: String;
+        var var23: Dynamic;
+        var var115: String;
+        var var116: String;
         var indexString: String;
         var content: String;
         var var123: String;

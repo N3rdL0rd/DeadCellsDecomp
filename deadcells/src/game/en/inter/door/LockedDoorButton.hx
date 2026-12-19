@@ -177,7 +177,7 @@ class LockedDoorButton extends en.Interactive {
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
-        var var32: String = "";
+        var var32: String;
         var onlyName2: String;
         var var116: String;
         var onlyName3: String;

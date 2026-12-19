@@ -18,8 +18,8 @@ class TierItemFoundScoring extends GameCinematic {
     public var icon: Icon;
 
     public function new(hero: en.Hero, e: Entity, item: tool.InventItem, iconX: Float, iconY: Float, onComplete: ((Bool) -> Void)) {
-        var var13: String = "";
-        var var12: String = "";
+        var var13: String;
+        var var12: String;
         var c: Int;
         super();
         hero.cancelVelocities();

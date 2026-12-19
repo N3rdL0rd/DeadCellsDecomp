@@ -21,7 +21,7 @@ class SharkAmmo extends en.loot.Ammo {
     public var hasSnapped: Bool;
 
     public function new(lvl: pr.Level, x: Int, y: Int, i: tool.InventItem, parent: Entity) {
-        var var19: String = "";
+        var var19: String;
         super(lvl, x, y, i, null);
         this.victim = null;
         this.hero = null;
@@ -109,7 +109,7 @@ class SharkAmmo extends en.loot.Ammo {
     }
 
     public function snapEntity(e: Entity, bDir: Int): Void {
-        var var28: String = "";
+        var var28: String;
         var var153: Null<Float>;
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind3: tool.InventItemKind;

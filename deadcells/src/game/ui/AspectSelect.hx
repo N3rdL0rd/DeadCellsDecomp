@@ -462,12 +462,12 @@ class AspectSelect extends Process {
     }
 
     public function addaspect(ii: tool.InventItem): Void {
-        var var22: String = "";
+        var var22: String;
         var langT: GetText;
         var iiKind2: tool.InventItemKind;
         var onlyName: String;
         var var231: String;
-        var var37: String = "";
+        var var37: String;
         var onlyName2: String;
         var var239: String;
         var onlyName3: String;
@@ -494,7 +494,7 @@ class AspectSelect extends Process {
         var iiKind3: tool.InventItemKind;
         var onlyName13: String;
         var var348: String;
-        var var38: String = "";
+        var var38: String;
         var onlyName14: String;
         var var356: String;
         var onlyName15: String;
@@ -527,7 +527,7 @@ class AspectSelect extends Process {
         var iiKind6: tool.InventItemKind;
         var onlyName25: String;
         var var504: String;
-        var var39: String = "";
+        var var39: String;
         var onlyName26: String;
         var var512: String;
         var onlyName27: String;
@@ -2306,7 +2306,7 @@ class AspectSelect extends Process {
             fbAspect.addChild(subIcon);
             fbAspect.getProperties(subIcon).set_isAbsolute(true);
             fbAspect.onBeforeReflow = () -> {
-        var var26: String = "";
+        var var26: String;
         var pivot2: SpritePivot;
         var libDefaultCenterY: Float;
         var pivot3: SpritePivot;
@@ -2668,7 +2668,7 @@ class AspectSelect extends Process {
     }
 
     public function resetAspects(): Void {
-        var var24: String = "";
+        var var24: String;
         var kind3: tool.InventItemKind;
         for (i in this.hero.inventory.items.copy()) {
             if (i.isGroup(15)) {

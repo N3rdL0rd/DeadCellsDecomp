@@ -79,17 +79,7 @@ class HLDAltar extends en.Deco {
         var _tween: Tween;
         if (k == "startOffToOn") {
             var tw2: Tweenie = this.tw;
-            var var8: (Void -> Dynamic) = () -> this.glow.alpha;
-            var var9: (Void -> Float);
-            if (var8 == null) {
-                var9 = null;
-            } else {
-                var9 = () -> cast(var8(), Float);
-            }
-            var var10: ((Dynamic) -> Void) = (_setV) -> this.glow.alpha = cast(_setV, Float);
-            var var11: ((Float) -> Void);
-            var11 = var10;
-            _tween = tw2.create_(var9, var11, null, this.force, TType.TEaseIn, this.transitionTime * 1000.0);
+            _tween = tw2.create_(function(): Dynamic { return this.glow.alpha; }, function(_setV: Dynamic): Void { this.glow.alpha = cast(_setV, Float); }, null, this.force, TType.TEaseIn, this.transitionTime * 1000.0);
             this.cd._setS(1151336448, (this.transitionTime + this.onTime), false);
         } else {
             if (k == "startOnToOff") {

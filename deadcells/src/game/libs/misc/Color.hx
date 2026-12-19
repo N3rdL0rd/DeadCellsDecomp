@@ -5,12 +5,12 @@ class Color {
     public static var WHITE: { var b: Int; var g: Int; var r: Int; } = {r: 255, g: 255, b: 255};
 
     public static function capInt(c: Int, sat: Float, lum: Float): Int {
-        var var82: Int = 0;
-        var var83: Int = 0;
-        var var84: Int = 0;
-        var var99: Float = 0.0;
-        var var100: Float = 0.0;
-        var var101: Float = 0.0;
+        var var82: Int;
+        var var83: Int;
+        var var84: Int;
+        var var99: Float;
+        var var100: Float;
+        var var101: Float;
         var var39i: Int = c >> 16 & 255;
         var var41i: Int = c >> 8 & 255;
         var var43i: Int = c & 255;
@@ -224,9 +224,9 @@ class Color {
     }
 
     public static function brightness(c: { var b: Int; var g: Int; var r: Int; }, delta: Float): { var b: Int; var g: Int; var r: Int; } {
-        var var100: Float = 0.0;
-        var var101: Float = 0.0;
-        var var102: Float = 0.0;
+        var var100: Float;
+        var var101: Float;
+        var var102: Float;
         var var27: Float = c.r / 255.0;
         var var30: Float = c.g / 255.0;
         var var33: Float = c.b / 255.0;

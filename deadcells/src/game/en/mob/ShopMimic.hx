@@ -167,7 +167,7 @@ class ShopMimic extends en.Mob {
         var loader: hxd.res.Loader = hxd.Res.get_loader();
         super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/ShopMimic0_n.png", hxd.res.Image) : hxd.res.Image)));
         this.spr.get_anim().registerStateAnim("idle", 0, null, null);
-        var skin: String = "";
+        var skin: String;
         var var54: Int = Type.enumIndex(this.merchantType);
         skin = switch (var54) {
             case 2: "heall";

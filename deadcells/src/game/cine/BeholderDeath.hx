@@ -28,12 +28,7 @@ class BeholderDeath extends GameCinematic {
         this.b = b;
         var curLevelViewport2: Viewport = pr.Game.ME.curLevel.viewport;
         var tw3: Tweenie = curLevelViewport2.tw;
-        var var12: (Void -> Dynamic) = () -> curLevelViewport2.zoom;
-        var var13: (Void -> Float) = (var12 == null ? null : () -> cast(var12(), Float));
-        var var14: ((Dynamic) -> Void) = (var1) -> curLevelViewport2.set_zoom(cast(var1, Float));
-        var var15: ((Float) -> Void);
-        var15 = var14;
-        tw3.create_(var13, var15, null, 1.0, null, 500.0).update(curLevelViewport2.updateSizes);
+        tw3.create_(function(): Dynamic { return curLevelViewport2.zoom; }, function(var1: Dynamic): Void { curLevelViewport2.set_zoom(cast(var1, Float)); }, null, 1.0, null, 500.0).update(curLevelViewport2.updateSizes);
         pr.Game.ME.curLevel.viewport.track(b, null);
         Boot.ME.slowMo(0.8, 0.3, true, false);
         b._level.scroller.decalAlpha = 0.15;

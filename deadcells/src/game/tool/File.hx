@@ -12,8 +12,8 @@ class File {
     public static function makeBackupZip(useCloud: Bool, reason: String): Void {
         var b: haxe.io.Bytes = cast null;
         var var11: Dynamic;
-        var exists3: Bool = false;
-        var pathToBackupZip2: String = null;
+        var exists3: Bool;
+        var pathToBackupZip2: String;
         var now: Date = Date.now();
         var zipEntry: ((String, haxe.io.Bytes) -> { var compressed: Bool; @:optional var crc32: Null<Int>; @:optional var data: haxe.io.Bytes; var dataSize: Int; @:optional var extraFields: haxe.ds.List<Dynamic>; @:optional var fileName: String; var fileSize: Int; @:optional var fileTime: Date; }) = (f, b) -> cast { fileName: f, fileSize: b.length, fileTime: now, compressed: false, dataSize: 0, data: b, crc32: haxe.crypto.Crc32.make(b) };
         var entries: haxe.ds.List<Dynamic> = new haxe.ds.List<Dynamic>();
@@ -78,7 +78,7 @@ class File {
     }
 
     public static function purgeOldBackups(): Void {
-        var var8: String = null;
+        var var8: String;
         if (!sys.FileSystem.exists(tool.File.PATH)) {
             return;
         }
@@ -114,8 +114,8 @@ class File {
     }
 
     public static function transferCloudToLocal(): Bool {
-        var f: String = null;
-        var p: String = null;
+        var f: String;
+        var p: String;
         tool.File.makeBackupZip(false, "Backup of local saves before downloading cloud saves");
         try {
             var exists2: Bool = sys.FileSystem.exists(tool.File.PATH);
@@ -143,8 +143,8 @@ class File {
     }
 
     public static function transferLocalToCloud(): Bool {
-        var f: String = null;
-        var p: String = null;
+        var f: String;
+        var p: String;
         tool.File.makeBackupZip(true, "Backup of cloud saves before uploading local saves to cloud");
         try {
             var var4: Int = 0;

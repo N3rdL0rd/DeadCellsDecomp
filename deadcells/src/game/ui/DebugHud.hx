@@ -1040,7 +1040,7 @@ class DebugHud extends Pkg_libs_Process {
         if (logOutput == null) {
             return;
         }
-        var shouldResize: Bool = false;
+        var shouldResize: Bool;
         var severity: { function hasNext(): Bool; function next(): tool.log.Severity; } = logOutput.severityData.keys();
         while (severity.hasNext()) {
             var severity1: tool.log.Severity = severity.next();

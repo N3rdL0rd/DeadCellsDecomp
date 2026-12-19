@@ -394,12 +394,7 @@ class AmazonManager extends Entity {
             this.openedDoors = true;
             var viewport2: Viewport = this._level.viewport;
             var tw2: Tweenie = viewport2.tw;
-            var var27: (Void -> Dynamic) = () -> viewport2.zoom;
-            var var28: (Void -> Float) = (var27 == null ? null : () -> cast(var27(), Float));
-            var var29: ((Dynamic) -> Void) = (var1) -> viewport2.set_zoom(cast(var1, Float));
-            var var30: ((Float) -> Void);
-            var30 = var29;
-            tw2.create_(var28, var30, null, 1.0, null, 500.0).update(viewport2.updateSizes);
+            tw2.create_(function(): Dynamic { return viewport2.zoom; }, function(var1: Dynamic): Void { viewport2.set_zoom(cast(var1, Float)); }, null, 1.0, null, 500.0).update(viewport2.updateSizes);
             HUD.ME.hideBossBar();
             var hero: en.Hero = this._level.game.hero;
             var var40: Room;
@@ -1610,7 +1605,7 @@ class AmazonManager extends Entity {
         }
         var amazonBrutal2: en.mob.AmazonBrutal = this.amazonBrutal;
         if (amazonBrutal2.life > 0 && !amazonBrutal2.destroyed && !this.amazonBrutal.cd.fastCheck.exists(1042284544) && this.currentHeroRoom != null) {
-            var roomForDashAtk: Bool = false;
+            var roomForDashAtk: Bool;
             if (this.currentHeroRoom.getMarker("CustomEntity", "dashMode", false) != null && !this.amazonBrutal.cd.fastCheck.exists(155189248)) {
                 roomForDashAtk = true;
                 var amazonBrutalCd: tool.Cooldown;

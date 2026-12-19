@@ -35,7 +35,7 @@ class UpgradeShrine extends en.Interactive {
     public var brokenId: String;
 
     public function new(lvl: pr.Level, x: Int, y: Int, i: tool.InventItem) {
-        var var16: String = "";
+        var var16: String;
         var var17: String;
         this.dr = 0.0;
         this.landed = false;
@@ -89,7 +89,7 @@ class UpgradeShrine extends en.Interactive {
     }
 
     public override function initGfx(): Void {
-        var var6: String = "";
+        var var6: String;
         super.initGfx();
         var k: String;
         if (this.item == null) {
@@ -330,7 +330,7 @@ class UpgradeShrine extends en.Interactive {
     }
 
     public function getColor(): Int {
-        var var5: String = "";
+        var var5: String;
         if (this.item == null) {
             return 2386126;
         }
@@ -585,7 +585,7 @@ class UpgradeShrine extends en.Interactive {
     public override function onFocus(): Void {
         var onlyName: String;
         var var16: String;
-        var var15: String = "";
+        var var15: String;
         var onlyName2: String;
         var var49: String;
         var onlyName3: String;
@@ -1649,7 +1649,7 @@ class UpgradeShrine extends en.Interactive {
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
-        var var17: String = "";
+        var var17: String;
         var itemKind2: tool.InventItemKind;
         var var20: Bool;
         var itemKind3: tool.InventItemKind;

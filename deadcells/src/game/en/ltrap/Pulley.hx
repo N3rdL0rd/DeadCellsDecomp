@@ -569,17 +569,7 @@ class Pulley extends en.LevelTrap {
         super.onCooldownEnd(k, subIndex);
         if (k == "triggerCD") {
             var tw2: Tweenie = this.tw;
-            var var7: (Void -> Dynamic) = () -> this.ang;
-            var var8: (Void -> Float);
-            if (var7 == null) {
-                var8 = null;
-            } else {
-                var8 = () -> cast(var7(), Float);
-            }
-            var var9: ((Dynamic) -> Void) = (_setV) -> this.ang = cast(_setV, Float);
-            var var10: ((Float) -> Void);
-            var10 = var9;
-            var _tween: Tween = tw2.create_(var8, var10, null, this.endingAng, TType.TBurnIn, 100.0);
+            var _tween: Tween = tw2.create_(function(): Dynamic { return this.ang; }, function(_setV: Dynamic): Void { this.ang = cast(_setV, Float); }, null, this.endingAng, TType.TBurnIn, 100.0);
             var tween: Tween = _tween;
             _tween.onUpdateT = function(t: Float) {
         if (this.triggered && t > 0.7) {

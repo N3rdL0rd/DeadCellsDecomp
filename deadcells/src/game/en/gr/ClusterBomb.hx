@@ -29,7 +29,7 @@ class ClusterBomb extends en.gr.GrenadeSkill {
     }
 
     public override dynamic function onTrigger(): Void {
-        var var16: String = "";
+        var var16: String;
         var var104: Null<Float>;
         var var133: Float;
         var var244: String;

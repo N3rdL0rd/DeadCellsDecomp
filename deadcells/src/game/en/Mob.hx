@@ -5269,19 +5269,19 @@ class Mob extends Entity {
 
     public function addThreat(source: Entity, v: Float, max: Float = 999.0): Void {
         var cd2: tool.Cooldown = cast null;
-        var var67: Float = 0.0;
-        var get2: Dynamic = null;
+        var var67: Float;
+        var get2: Dynamic;
         var var24: tool.Cooldown.CdInst = cast null;
         var cdInst: tool.Cooldown.CdInst = cast null;
-        var var97: String = null;
-        var var29: Null<Int> = null;
-        var var98: String = null;
-        var var99: String = null;
-        var var101: String = null;
-        var var30: hl.Ref<Int> = null;
-        var var103: String = null;
-        var var105: String = null;
-        var var106: hl.Ref<Int> = null;
+        var var97: String;
+        var var29: Null<Int>;
+        var var98: String;
+        var var99: String;
+        var var101: String;
+        var var30: hl.Ref<Int>;
+        var var103: String;
+        var var105: String;
+        var var106: hl.Ref<Int>;
         var var6: Int = this.life;
         if (var6 > 0 && !this.destroyed && !(v < 0.0) && source != null) {
             var sourceAffects: Array<Dynamic> = source.affects;
@@ -5915,7 +5915,7 @@ class Mob extends Entity {
     }
 
     public override function onDie(): Void {
-        var var77: String = "";
+        var var77: String;
         var var69: Array<Float>;
         var var414: Float;
         var var15: Float;
@@ -7852,7 +7852,7 @@ class Mob extends Entity {
     }
 
     public override function onDamage(a: tool.atk.AttackData): Void {
-        var var43: String = "";
+        var var43: String;
         var onlyName2: String;
         var var143: String;
         var onlyName3: String;
@@ -15789,7 +15789,7 @@ class Mob extends Entity {
                         var var274: Dynamic;
                         var274 = pr.Level.inlineL41(entitiesByClass2, 55878);
                         var e: en.inter.ShieldPylon;
-                        var e: en.inter.ShieldPylon = null;
+                        var e: en.inter.ShieldPylon;
                         for (e_it in (cast var274 : Array<en.inter.ShieldPylon>)) {
                             e = e_it;
                             if (e.life > 0 && !e.destroyed) {

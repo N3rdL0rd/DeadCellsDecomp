@@ -16,18 +16,18 @@ class CdbTypeConverter {
     }
 
     public static function getGlowData(info: Dynamic): Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> {
-        var var7: Int = 0;
-        var var10: Array<Dynamic> = null;
+        var var7: Int;
+        var var10: Array<Dynamic>;
         var glowData: { @:optional var animationIntensity: Null<Float>; @:optional var animationMask: Dynamic; @:optional var animationSpeed: Null<Float>; var glowInner: Int; @:optional var glowKey: Null<Int>; @:optional var glowOuter: Null<Int>; var isAnimated: Bool; @:optional var power: Null<Float>; } = null;
         var animationTextureMask: h3d.mat.Texture = cast null;
         var noiseTexture: NoiseTexture = cast null;
-        var glowDataGlowKey: Null<Int> = null;
+        var glowDataGlowKey: Null<Int>;
         var var16: { @:optional var animationIntensity: Null<Float>; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; } = null;
-        var glowDataGlowInner: Int = 0;
-        var glowDataGlowOuter: Null<Int> = null;
-        var glowDataPower: Null<Float> = null;
-        var glowDataAnimationSpeed: Null<Float> = null;
-        var glowDataAnimationIntensity: Null<Float> = null;
+        var glowDataGlowInner: Int;
+        var glowDataGlowOuter: Null<Int>;
+        var glowDataPower: Null<Float>;
+        var glowDataAnimationSpeed: Null<Float>;
+        var glowDataAnimationIntensity: Null<Float>;
         var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = ([] : Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>);
         try {
             var var6: Dynamic = (info : Dynamic).glowData;

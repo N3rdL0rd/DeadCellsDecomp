@@ -23,7 +23,7 @@ class HolyRain extends Entity {
     public var sbRain: HSpriteBatch;
 
     public function new(parent: Entity, item: tool.InventItem, lvl: pr.Level) {
-        var var13: String = "";
+        var var13: String;
         super(lvl, parent.cx, parent.cy);
         this.item = item;
         this.parent = parent;
@@ -85,7 +85,7 @@ class HolyRain extends Entity {
     }
 
     public override function init(): Void {
-        var var9: String = "";
+        var var9: String;
         var var36: (Void -> Float);
         var var38: ((Float) -> Void);
         super.init();
@@ -155,7 +155,7 @@ class HolyRain extends Entity {
     }
 
     public override function initGfx(): Void {
-        var var9: String = "";
+        var var9: String;
         super.initGfx();
         var item3: tool.InventItem = this.item;
         if (item3._itemData == null) {
@@ -210,7 +210,7 @@ class HolyRain extends Entity {
     }
 
     public override function fixedUpdate(): Void {
-        var var12: String = "";
+        var var12: String;
         var eCd: tool.Cooldown;
         var var88: Float;
         var fastCheck2: haxe.ds.IntMap<tool.Cooldown.CdInst>;
@@ -543,7 +543,7 @@ class HolyWater extends en.gr.GrenadeSkill {
     }
 
     public override dynamic function onTrigger(): Void {
-        var var16: String = "";
+        var var16: String;
         var item3: tool.InventItem;
         var dataItem5: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind6: tool.InventItemKind;

@@ -39,7 +39,7 @@ class CellFlask extends en.deco.Pendulum {
     }
 
     public override function initGfx(): Void {
-        var var12: String = "";
+        var var12: String;
         var var14: Bool;
         var var71: LibGroup;
         var var28: Float;
@@ -172,7 +172,7 @@ class CellFlask extends en.deco.Pendulum {
 
     public function setItem(ii: tool.InventItem, immediate: Bool = true): Void {
         var t: h2d.Tile = cast null;
-        var var24: String = "";
+        var var24: String;
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
         var iiKind3: tool.InventItemKind;
         var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic>;

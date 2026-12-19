@@ -23,7 +23,7 @@ class Inventory implements hxbit.Serializable {
         var inv: tool.Inventory = new tool.Inventory();
         var pairedItemIds: Array<Int> = ([] : Array<Int>);
         var it: tool.InventItem;
-        var it: tool.InventItem = null;
+        var it: tool.InventItem;
         for (it_it in this.items) {
             it = it_it;
             if (it.get_pairedItem() != null) {

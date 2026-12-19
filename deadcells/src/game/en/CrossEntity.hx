@@ -138,7 +138,7 @@ class CrossEntity extends Entity {
     public var fakeCrosses: Array<en.CrossEntity.CrossFake>;
 
     public function new(from: Entity, w: tool.weap.Cross, item: tool.InventItem, shootX: Float, shootY: Float, shootDir: Int) {
-        var var19: String = "";
+        var var19: String;
         var var29: tool.atk.AttackData;
         super(from._level, from.cx, from.cy);
         this.parent = from;
@@ -471,7 +471,7 @@ class CrossEntity extends Entity {
     }
 
     public function retrieve(): Void {
-        var var26: String = "";
+        var var26: String;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind3: tool.InventItemKind;
         var var33: Bool;

@@ -230,7 +230,7 @@ class HiddenBlock extends en.Interactive {
     }
 
     public override function onDie(): Void {
-        var var37: String = "";
+        var var37: String;
         var var173: Bool;
         var var49: h2d.Tile = cast null;
         var var80: LibGroup;
@@ -466,7 +466,7 @@ class HiddenBlock extends en.Interactive {
     }
 
     public function levelUpLoot(): Void {
-        var var6: String = "";
+        var var6: String;
         var itemKind: tool.InventItemKind = this.item.kind;
         switch (itemKind) {
             case Weapon(enumParam58):

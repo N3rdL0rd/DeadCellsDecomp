@@ -26,12 +26,7 @@ class GameOver extends Process {
         super.createRootInLayers(Main.ME.root, Const.ROOT_DP_MASK);
         var str1: String = StringTools.replace(StringTools.replace(StringTools.replace(StringTools.replace(StringTools.replace(Std.string(str), " !", Lang.NBSP + "!"), " ?", Lang.NBSP + "?"), " :", Lang.NBSP + ":"), " ;", Lang.NBSP + ";"), " / ", Lang.NBSP + "/" + Lang.NBSP);
         var tw2: Tweenie = this.tw;
-        var var22: (Void -> Dynamic) = () -> this.root.alpha;
-        var var23: (Void -> Float) = (var22 == null ? null : () -> cast(var22(), Float));
-        var var24: ((Dynamic) -> Void) = (_setV) -> this.root.alpha = cast(_setV, Float);
-        var var25: ((Float) -> Void);
-        var25 = var24;
-        var _tween: Tween = tw2.create_(var23, var25, cast 0, 1.0, null, cast 1500);
+        var _tween: Tween = tw2.create_(function(): Dynamic { return this.root.alpha; }, function(_setV: Dynamic): Void { this.root.alpha = cast(_setV, Float); }, cast 0, 1.0, null, cast 1500);
         this.f = new h2d.Flow(this.root);
         this.f.set_isVertical(true);
         this.f.set_horizontalAlign(h2d.FlowAlign.Middle);

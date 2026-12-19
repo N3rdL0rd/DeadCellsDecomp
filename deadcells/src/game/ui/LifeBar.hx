@@ -275,7 +275,7 @@ class LifeBar {
         var hei2: Float;
         var eT2: h2d.Tile;
         this.max = max;
-        var e: HSpriteBE = null;
+        var e: HSpriteBE;
         for (e_it in this.lines) {
             e = e_it;
             e.remove();
