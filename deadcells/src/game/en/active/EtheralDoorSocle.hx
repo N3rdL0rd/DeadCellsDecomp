@@ -50,7 +50,7 @@ class EtheralDoorSocle extends en.Active {
         }
     }
 
-    public override function bump(dx: Float, dy: Float, ignoreResist: Null<Bool> = false): Void {
+    public override function bump(dx: Float, dy: Float, ignoreResist: Null<Bool> = null): Void {
     }
 
     public override function applyAttackResult(a: tool.atk.AttackData): Void {

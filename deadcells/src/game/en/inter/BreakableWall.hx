@@ -223,7 +223,7 @@ class BreakableWall extends en.Interactive {
         super.disposeGfx();
     }
 
-    public override function bump(dx: Float, dy: Float, ignoreResist: Null<Bool> = false): Void {
+    public override function bump(dx: Float, dy: Float, ignoreResist: Null<Bool> = null): Void {
     }
 
     public override function onDamage(a: tool.atk.AttackData): Void {

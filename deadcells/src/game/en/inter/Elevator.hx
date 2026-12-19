@@ -503,7 +503,7 @@ class Elevator extends en.Interactive {
         right.x = (this.cWid - 1) * 24 - off;
     }
 
-    public override function bump(dx: Float, dy: Float, ignoreResist: Null<Bool> = false): Void {
+    public override function bump(dx: Float, dy: Float, ignoreResist: Null<Bool> = null): Void {
     }
 
     public override function dispose(): Void {

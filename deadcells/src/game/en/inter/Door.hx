@@ -86,7 +86,7 @@ class Door extends en.Interactive {
         this.updateLightBlocking();
     }
 
-    public override function bump(dx: Float, dy: Float, ignoreResist: Null<Bool> = false): Void {
+    public override function bump(dx: Float, dy: Float, ignoreResist: Null<Bool> = null): Void {
     }
 
     public function set_closed(b: Bool): Bool {

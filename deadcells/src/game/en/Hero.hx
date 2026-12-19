@@ -8094,7 +8094,7 @@ this.applyHudLockFade();
         return super.getCurFallHeight() >= 1.7;
     }
 
-    public override function bump(dx: Float, dy: Float, ignoreResist: Null<Bool> = false): Void {
+    public override function bump(dx: Float, dy: Float, ignoreResist: Null<Bool> = null): Void {
         if (this.affects[80].length > 0) {
             this.recoilX += dx;
         }

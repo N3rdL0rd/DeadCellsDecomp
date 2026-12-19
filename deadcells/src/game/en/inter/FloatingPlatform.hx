@@ -440,7 +440,7 @@ class FloatingPlatform extends en.Interactive {
         super.initSprite(this._level.slib, this.customId, cast 0, cast 0, Const.DP_FOREGROUND, null, null, null);
     }
 
-    public override function bump(dx: Float, dy: Float, ignoreResist: Null<Bool> = false): Void {
+    public override function bump(dx: Float, dy: Float, ignoreResist: Null<Bool> = null): Void {
     }
 
     public override function canApplyRepelling(): Bool {

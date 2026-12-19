@@ -45,7 +45,7 @@ class LevelTrap extends Entity {
         this.initSprite(Assets.gameElements, "todoPink", null, null, null, null, null, null);
     }
 
-    public override function bump(dx: Float, dy: Float, ignoreResist: Null<Bool> = false): Void {
+    public override function bump(dx: Float, dy: Float, ignoreResist: Null<Bool> = null): Void {
     }
 
     public override function setAffectS(x: Int, sec: Float, v: Float = 0.0, ignoreResist: Null<Bool> = false): Void {
