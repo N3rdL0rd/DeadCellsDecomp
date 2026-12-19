@@ -132,55 +132,7 @@ class MultiCrossBow extends tool.weap.BaseBow {
             throw "Unknown group " + "smallBolt";
         }
         var var97: Int = (Std.random == null ? Std.random : Std.random)((lib2.groups.get("smallBolt") : LibGroup).frames.length);
-        if (null != null) {
-            if (null.pages == null || null.pages.length == 0) {
-                throw "sprite sheet has no backing texture, please generate one";
-            }
-            if (bSpr.allocated && bSpr.lib != null) {
-                bSpr.lib.removeChild(bSpr);
-            }
-            bSpr.lib = null;
-            if (bSpr.allocated) {
-                bSpr.lib.addChild(bSpr);
-            }
-            if (bSpr.pivot.isUndefined) {
-                var pivot2: SpritePivot;
-                pivot2 = bSpr.pivot;
-                pivot2.centerFactorX = bSpr.lib.defaultCenterX;
-                pivot2.centerFactorY = bSpr.lib.defaultCenterY;
-                pivot2.usingFactor = true;
-                pivot2.isUndefined = false;
-            }
-        }
-        if (bSpr.groupName != "smallBolt") {
-            bSpr.groupName = "smallBolt";
-        }
-        if (!bSpr.destroyed && bSpr.lib != null && bSpr.groupName != null) {
-            var lib4: SpriteLib = bSpr.lib;
-            var groupName2: String = bSpr.groupName;
-            var var123: LibGroup = (groupName2 == null ? lib4.currentGroup : lib4.groups.get(groupName2));
-            bSpr.group = var123;
-            var lib3: SpriteLib = bSpr.lib;
-            var groupName3: String = bSpr.groupName;
-            var var127: LibGroup = (groupName3 == null ? lib3.currentGroup : lib3.groups.get(groupName3));
-            var var48: FrameData = (var127 == null ? null : var127.frames[var97]);
-            bSpr.frameData = var48;
-            if (bSpr.frameData == null) {
-                throw 'Unknown frame: ${bSpr.groupName}($var97)';
-            }
-            if (bSpr.rawTile == null) {
-                bSpr.rawTile = bSpr.lib.pages[bSpr.frameData.page].clone();
-            } else {
-                bSpr.rawTile.setTexture(bSpr.lib.pages[bSpr.frameData.page].innerTex);
-            }
-            if (bSpr.lastPage != bSpr.frameData.page && bSpr.onPageChange != null) {
-                bSpr.onPageChange();
-            }
-            bSpr.lastPage = bSpr.frameData.page;
-            bSpr.setFrame(var97);
-        } else {
-            bSpr.setEmptyTexture();
-        }
+                bSpr.set(null, "smallBolt", var97);
         var glowColor2: Int = cast(super.get_curSkillInf().glowColor, Int);
         var var168: Null<Float> = 1.5;
         if (var168 == null) {

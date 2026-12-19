@@ -305,75 +305,7 @@ class BossRushStatueSelector extends GridSelector {
             bgGroup = bgGroup + "Highlight";
         }
         var zzLib0: Dynamic = null;
-        if (zzLib0 != null) {
-            if (zzLib0.pages == null || zzLib0.pages.length == 0) {
-                throw "sprite sheet has no backing texture, please generate one";
-            }
-            if (bgGroup == null) {
-                bgSpr.groupName = null;
-                bgSpr.group = null;
-                bgSpr.frameData = null;
-            }
-            if (bgSpr.allocated && bgSpr.lib != null) {
-                bgSpr.lib.removeChild(bgSpr);
-            }
-            bgSpr.lib = zzLib0;
-            if (bgSpr.allocated) {
-                bgSpr.lib.addChild(bgSpr);
-            }
-            if (bgSpr.pivot.isUndefined) {
-                var bgSprPivot: SpritePivot;
-                bgSprPivot = bgSpr.pivot;
-                bgSprPivot.centerFactorX = bgSpr.lib.defaultCenterX;
-                bgSprPivot.centerFactorY = bgSpr.lib.defaultCenterY;
-                bgSprPivot.usingFactor = true;
-                bgSprPivot.isUndefined = false;
-            }
-        }
-        if (bgGroup != null && bgGroup != bgSpr.groupName) {
-            bgSpr.groupName = bgGroup;
-        }
-        if (!bgSpr.destroyed && bgSpr.lib != null && bgSpr.groupName != null) {
-            var bgSprLib2: SpriteLib = bgSpr.lib;
-            var bgSprGroupName: String = bgSpr.groupName;
-            var var55: LibGroup;
-            if (bgSprGroupName == null) {
-                var55 = bgSprLib2.currentGroup;
-            } else {
-                var55 = bgSprLib2.groups.get(bgSprGroupName);
-            }
-            bgSpr.group = var55;
-            var bgSprLib: SpriteLib = bgSpr.lib;
-            var bgSprGroupName2: String = bgSpr.groupName;
-            var var57: LibGroup;
-            if (bgSprGroupName2 == null) {
-                var57 = bgSprLib.currentGroup;
-            } else {
-                var57 = bgSprLib.groups.get(bgSprGroupName2);
-            }
-            var var60: FrameData;
-            if (var57 == null) {
-                var60 = null;
-            } else {
-                var60 = var57.frames[0];
-            }
-            bgSpr.frameData = var60;
-            if (bgSpr.frameData == null) {
-                throw 'Unknown frame: ${bgSpr.groupName}(${0})';
-            }
-            if (bgSpr.rawTile == null) {
-                bgSpr.rawTile = bgSpr.lib.pages[bgSpr.frameData.page].clone();
-            } else {
-                bgSpr.rawTile.setTexture(bgSpr.lib.pages[bgSpr.frameData.page].innerTex);
-            }
-            if (bgSpr.lastPage != bgSpr.frameData.page && bgSpr.onPageChange != null) {
-                bgSpr.onPageChange();
-            }
-            bgSpr.lastPage = bgSpr.frameData.page;
-            bgSpr.setFrame(0);
-        } else {
-            bgSpr.setEmptyTexture();
-        }
+                bgSpr.set(zzLib0, bgGroup);
     }
 
     public override function setMainFlowPos(): Void {

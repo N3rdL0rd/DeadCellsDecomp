@@ -513,64 +513,7 @@ class HookChainSurvival extends Process {
             var grapplingLib: SpriteLib = this.grappling.lib;
             var grapplingGroupName: String = this.grappling.groupName;
             var grapplingFrame: Int = this.grappling.frame;
-            if (grapplingLib != null) {
-                if (grapplingLib.pages == null || grapplingLib.pages.length == 0) {
-                    throw "sprite sheet has no backing texture, please generate one";
-                }
-                if (grapplingGroupName == null) {
-                    sp.groupName = null;
-                    sp.group = null;
-                    sp.frameData = null;
-                }
-                if (sp.allocated && sp.lib != null) {
-                    sp.lib.removeChild(sp);
-                }
-                sp.lib = grapplingLib;
-                if (sp.allocated) {
-                    sp.lib.addChild(sp);
-                }
-                if (sp.pivot.isUndefined) {
-                    var spPivot2: SpritePivot;
-                    spPivot2 = sp.pivot;
-                    spPivot2.centerFactorX = sp.lib.defaultCenterX;
-                    spPivot2.centerFactorY = sp.lib.defaultCenterY;
-                    spPivot2.usingFactor = true;
-                    spPivot2.isUndefined = false;
-                }
-            }
-            if (grapplingGroupName != null && grapplingGroupName != sp.groupName) {
-                sp.groupName = grapplingGroupName;
-            }
-            if (!sp.destroyed && sp.lib != null && sp.groupName != null) {
-                var spLib2: SpriteLib;
-                spLib2 = sp.lib;
-                var spGroupName: String;
-                spGroupName = sp.groupName;
-                var var491: LibGroup = (spGroupName == null ? spLib2.currentGroup : spLib2.groups.get(spGroupName));
-                sp.group = var491;
-                var spLib: SpriteLib;
-                spLib = sp.lib;
-                var spGroupName2: String;
-                spGroupName2 = sp.groupName;
-                var var494: LibGroup = (spGroupName2 == null ? spLib.currentGroup : spLib.groups.get(spGroupName2));
-                var var497: FrameData = (var494 == null ? null : var494.frames[grapplingFrame]);
-                sp.frameData = var497;
-                if (sp.frameData == null) {
-                    throw 'Unknown frame: ${sp.groupName}($grapplingFrame)';
-                }
-                if (sp.rawTile == null) {
-                    sp.rawTile = sp.lib.pages[sp.frameData.page].clone();
-                } else {
-                    sp.rawTile.setTexture(sp.lib.pages[sp.frameData.page].innerTex);
-                }
-                if (sp.lastPage != sp.frameData.page && sp.onPageChange != null) {
-                    sp.onPageChange();
-                }
-                sp.lastPage = sp.frameData.page;
-                sp.setFrame(grapplingFrame);
-            } else {
-                sp.setEmptyTexture();
-            }
+                        sp.set(grapplingLib, grapplingGroupName, grapplingFrame);
             sp.posChanged = true;
             var grapplingX: Float = this.grappling.x;
             var wrapperX: Float = this.wrapper.x;

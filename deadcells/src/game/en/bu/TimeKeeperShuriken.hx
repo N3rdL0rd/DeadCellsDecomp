@@ -132,64 +132,7 @@ class TimeKeeperShuriken extends en.Bullet {
             var sprLib: SpriteLib = this.spr.lib;
             var sprGroupName: String = this.spr.groupName;
             var sprFrame: Int = this.spr.frame;
-            if (sprLib != null) {
-                if (sprLib.pages == null || sprLib.pages.length == 0) {
-                    throw "sprite sheet has no backing texture, please generate one";
-                }
-                if (sprGroupName == null) {
-                    sp.groupName = null;
-                    sp.group = null;
-                    sp.frameData = null;
-                }
-                if (sp.allocated && sp.lib != null) {
-                    sp.lib.removeChild(sp);
-                }
-                sp.lib = sprLib;
-                if (sp.allocated) {
-                    sp.lib.addChild(sp);
-                }
-                if (sp.pivot.isUndefined) {
-                    var spPivot2: SpritePivot;
-                    spPivot2 = sp.pivot;
-                    spPivot2.centerFactorX = sp.lib.defaultCenterX;
-                    spPivot2.centerFactorY = sp.lib.defaultCenterY;
-                    spPivot2.usingFactor = true;
-                    spPivot2.isUndefined = false;
-                }
-            }
-            if (sprGroupName != null && sprGroupName != sp.groupName) {
-                sp.groupName = sprGroupName;
-            }
-            if (!sp.destroyed && sp.lib != null && sp.groupName != null) {
-                var spLib2: SpriteLib;
-                spLib2 = sp.lib;
-                var spGroupName: String;
-                spGroupName = sp.groupName;
-                var var154: LibGroup = (spGroupName == null ? spLib2.currentGroup : spLib2.groups.get(spGroupName));
-                sp.group = var154;
-                var spLib: SpriteLib;
-                spLib = sp.lib;
-                var spGroupName2: String;
-                spGroupName2 = sp.groupName;
-                var var158: LibGroup = (spGroupName2 == null ? spLib.currentGroup : spLib.groups.get(spGroupName2));
-                var var161: FrameData = (var158 == null ? null : var158.frames[sprFrame]);
-                sp.frameData = var161;
-                if (sp.frameData == null) {
-                    throw 'Unknown frame: ${sp.groupName}($sprFrame)';
-                }
-                if (sp.rawTile == null) {
-                    sp.rawTile = sp.lib.pages[sp.frameData.page].clone();
-                } else {
-                    sp.rawTile.setTexture(sp.lib.pages[sp.frameData.page].innerTex);
-                }
-                if (sp.lastPage != sp.frameData.page && sp.onPageChange != null) {
-                    sp.onPageChange();
-                }
-                sp.lastPage = sp.frameData.page;
-                sp.setFrame(sprFrame);
-            } else {
-                sp.setEmptyTexture();
-            }
+                        sp.set(sprLib, sprGroupName, sprFrame);
             sp.posChanged = true;
             sp.x = this.spr.x;
             sp.posChanged = true;

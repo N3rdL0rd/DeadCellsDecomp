@@ -811,129 +811,11 @@ class Skill extends h2d.Layers {
             this.iconFg.set_visible(this.mainBg != null);
             var iconFg2: HSprite = this.iconFg;
             var zzLib0: Dynamic = null;
-            if (zzLib0 != null) {
-                if (zzLib0.pages == null || zzLib0.pages.length == 0) {
-                    throw "sprite sheet has no backing texture, please generate one";
-                }
-                if (iconFg2.allocated && iconFg2.lib != null) {
-                    iconFg2.lib.removeChild(iconFg2);
-                }
-                iconFg2.lib = zzLib0;
-                if (iconFg2.allocated) {
-                    iconFg2.lib.addChild(iconFg2);
-                }
-                if (iconFg2.pivot.isUndefined) {
-                    pivot2 = iconFg2.pivot;
-                    pivot2.centerFactorX = iconFg2.lib.defaultCenterX;
-                    pivot2.centerFactorY = iconFg2.lib.defaultCenterY;
-                    pivot2.usingFactor = true;
-                    pivot2.isUndefined = false;
-                }
-            }
-            if (iconFg2.groupName != "skillSlotLegendary") {
-                iconFg2.groupName = "skillSlotLegendary";
-            }
-            if (!iconFg2.destroyed && iconFg2.lib != null && iconFg2.groupName != null) {
-                lib3 = iconFg2.lib;
-                groupName2 = iconFg2.groupName;
-                if (groupName2 == null) {
-                    var39 = lib3.currentGroup;
-                } else {
-                    var39 = lib3.groups.get(groupName2);
-                }
-                iconFg2.group = var39;
-                lib2 = iconFg2.lib;
-                groupName3 = iconFg2.groupName;
-                if (groupName3 == null) {
-                    var147 = lib2.currentGroup;
-                } else {
-                    var147 = lib2.groups.get(groupName3);
-                }
-                if (var147 == null) {
-                    var42 = null;
-                } else {
-                    var42 = var147.frames[0];
-                }
-                iconFg2.frameData = var42;
-                if (iconFg2.frameData == null) {
-                    throw 'Unknown frame: ${iconFg2.groupName}(${0})';
-                }
-                if (iconFg2.rawTile == null) {
-                    iconFg2.rawTile = iconFg2.lib.pages[iconFg2.frameData.page].clone();
-                } else {
-                    iconFg2.rawTile.setTexture(iconFg2.lib.pages[iconFg2.frameData.page].innerTex);
-                }
-                if (iconFg2.lastPage != iconFg2.frameData.page && iconFg2.onPageChange != null) {
-                    iconFg2.onPageChange();
-                }
-                iconFg2.lastPage = iconFg2.frameData.page;
-                iconFg2.setFrame(0);
-            } else {
-                iconFg2.setEmptyTexture();
-            }
+                        iconFg2.set(zzLib0, "skillSlotLegendary");
             var iconBg2: HSprite = this.iconBg;
             var zzLib1: Dynamic = null;
-            if (zzLib1 != null) {
-                if (zzLib1.pages == null || zzLib1.pages.length == 0) {
-                    throw "sprite sheet has no backing texture, please generate one";
-                }
-                if (iconBg2.allocated && iconBg2.lib != null) {
-                    iconBg2.lib.removeChild(iconBg2);
-                }
-                iconBg2.lib = zzLib1;
-                if (iconBg2.allocated) {
-                    iconBg2.lib.addChild(iconBg2);
-                }
-                if (iconBg2.pivot.isUndefined) {
-                    pivot3 = iconBg2.pivot;
-                    pivot3.centerFactorX = iconBg2.lib.defaultCenterX;
-                    pivot3.centerFactorY = iconBg2.lib.defaultCenterY;
-                    pivot3.usingFactor = true;
-                    pivot3.isUndefined = false;
-                }
-            }
-            var var211: String = iconBg2.groupName;
-            if (var211 != "skillSlotFull") {
-                iconBg2.groupName = "skillSlotFull";
-            }
-            if (!iconBg2.destroyed && iconBg2.lib != null && iconBg2.groupName != null) {
-                lib4 = iconBg2.lib;
-                groupName4 = iconBg2.groupName;
-                if (groupName4 == null) {
-                    var218 = lib4.currentGroup;
-                } else {
-                    var218 = lib4.groups.get(groupName4);
-                }
-                iconBg2.group = var218;
-                lib5 = iconBg2.lib;
-                var211 = iconBg2.groupName;
-                if (var211 == null) {
-                    var222 = lib5.currentGroup;
-                } else {
-                    var222 = lib5.groups.get(var211);
-                }
-                if (var222 == null) {
-                    var225 = null;
-                } else {
-                    var225 = var222.frames[0];
-                }
-                iconBg2.frameData = var225;
-                if (iconBg2.frameData == null) {
-                    throw 'Unknown frame: ${iconBg2.groupName}(${0})';
-                }
-                if (iconBg2.rawTile == null) {
-                    iconBg2.rawTile = iconBg2.lib.pages[iconBg2.frameData.page].clone();
-                } else {
-                    iconBg2.rawTile.setTexture(iconBg2.lib.pages[iconBg2.frameData.page].innerTex);
-                }
-                if (iconBg2.lastPage != iconBg2.frameData.page && iconBg2.onPageChange != null) {
-                    iconBg2.onPageChange();
-                }
-                iconBg2.lastPage = iconBg2.frameData.page;
-                iconBg2.setFrame(0);
-            } else {
-                iconBg2.setEmptyTexture();
-            }
+                        var var211: String = iconBg2.groupName;
+            iconBg2.set(zzLib1, "skillSlotFull");
             if (i._itemData == null) {
                 dataItem3 = Data.item;
                 iKind = i.kind;
@@ -977,129 +859,11 @@ class Skill extends h2d.Layers {
                 this.iconFg.set_visible(this.mainBg != null);
                 iconFg3 = this.iconFg;
                 var zzLib2: Dynamic = null;
-                if (zzLib2 != null) {
-                    if (zzLib2.pages == null || zzLib2.pages.length == 0) {
-                        throw "sprite sheet has no backing texture, please generate one";
-                    }
-                    if (iconFg3.allocated && iconFg3.lib != null) {
-                        iconFg3.lib.removeChild(iconFg3);
-                    }
-                    iconFg3.lib = zzLib2;
-                    if (iconFg3.allocated) {
-                        iconFg3.lib.addChild(iconFg3);
-                    }
-                    if (iconFg3.pivot.isUndefined) {
-                        pivot4 = iconFg3.pivot;
-                        pivot4.centerFactorX = iconFg3.lib.defaultCenterX;
-                        pivot4.centerFactorY = iconFg3.lib.defaultCenterY;
-                        pivot4.usingFactor = true;
-                        pivot4.isUndefined = false;
-                    }
-                }
-                if (iconFg3.groupName != "skillSlotColorless") {
-                    iconFg3.groupName = "skillSlotColorless";
-                }
-                if (!iconFg3.destroyed && iconFg3.lib != null && iconFg3.groupName != null) {
-                    lib6 = iconFg3.lib;
-                    groupName5 = iconFg3.groupName;
-                    if (groupName5 == null) {
-                        var345 = lib6.currentGroup;
-                    } else {
-                        var345 = lib6.groups.get(groupName5);
-                    }
-                    iconFg3.group = var345;
-                    lib7 = iconFg3.lib;
-                    groupName6 = iconFg3.groupName;
-                    if (groupName6 == null) {
-                        var350 = lib7.currentGroup;
-                    } else {
-                        var350 = lib7.groups.get(groupName6);
-                    }
-                    if (var350 == null) {
-                        var353 = null;
-                    } else {
-                        var353 = var350.frames[0];
-                    }
-                    iconFg3.frameData = var353;
-                    if (iconFg3.frameData == null) {
-                        throw 'Unknown frame: ${iconFg3.groupName}(${0})';
-                    }
-                    if (iconFg3.rawTile == null) {
-                        iconFg3.rawTile = iconFg3.lib.pages[iconFg3.frameData.page].clone();
-                    } else {
-                        iconFg3.rawTile.setTexture(iconFg3.lib.pages[iconFg3.frameData.page].innerTex);
-                    }
-                    if (iconFg3.lastPage != iconFg3.frameData.page && iconFg3.onPageChange != null) {
-                        iconFg3.onPageChange();
-                    }
-                    iconFg3.lastPage = iconFg3.frameData.page;
-                    iconFg3.setFrame(0);
-                } else {
-                    iconFg3.setEmptyTexture();
-                }
+                                iconFg3.set(zzLib2, "skillSlotColorless");
                 iconBg3 = this.iconBg;
                 var zzLib3: Dynamic = null;
-                if (zzLib3 != null) {
-                    if (zzLib3.pages == null || zzLib3.pages.length == 0) {
-                        throw "sprite sheet has no backing texture, please generate one";
-                    }
-                    if (iconBg3.allocated && iconBg3.lib != null) {
-                        iconBg3.lib.removeChild(iconBg3);
-                    }
-                    iconBg3.lib = zzLib3;
-                    if (iconBg3.allocated) {
-                        iconBg3.lib.addChild(iconBg3);
-                    }
-                    if (iconBg3.pivot.isUndefined) {
-                        pivot5 = iconBg3.pivot;
-                        pivot5.centerFactorX = iconBg3.lib.defaultCenterX;
-                        pivot5.centerFactorY = iconBg3.lib.defaultCenterY;
-                        pivot5.usingFactor = true;
-                        pivot5.isUndefined = false;
-                    }
-                }
-                var423 = iconBg3.groupName;
-                if (var423 != "skillSlotFull") {
-                    iconBg3.groupName = "skillSlotFull";
-                }
-                if (!iconBg3.destroyed && iconBg3.lib != null && iconBg3.groupName != null) {
-                    lib8 = iconBg3.lib;
-                    groupName7 = iconBg3.groupName;
-                    if (groupName7 == null) {
-                        var430 = lib8.currentGroup;
-                    } else {
-                        var430 = lib8.groups.get(groupName7);
-                    }
-                    iconBg3.group = var430;
-                    lib9 = iconBg3.lib;
-                    var423 = iconBg3.groupName;
-                    if (var423 == null) {
-                        var434 = lib9.currentGroup;
-                    } else {
-                        var434 = lib9.groups.get(var423);
-                    }
-                    if (var434 == null) {
-                        var437 = null;
-                    } else {
-                        var437 = var434.frames[0];
-                    }
-                    iconBg3.frameData = var437;
-                    if (iconBg3.frameData == null) {
-                        throw 'Unknown frame: ${iconBg3.groupName}(${0})';
-                    }
-                    if (iconBg3.rawTile == null) {
-                        iconBg3.rawTile = iconBg3.lib.pages[iconBg3.frameData.page].clone();
-                    } else {
-                        iconBg3.rawTile.setTexture(iconBg3.lib.pages[iconBg3.frameData.page].innerTex);
-                    }
-                    if (iconBg3.lastPage != iconBg3.frameData.page && iconBg3.onPageChange != null) {
-                        iconBg3.onPageChange();
-                    }
-                    iconBg3.lastPage = iconBg3.frameData.page;
-                    iconBg3.setFrame(0);
-                } else {
-                    iconBg3.setEmptyTexture();
-                }
+                                var423 = iconBg3.groupName;
+                iconBg3.set(zzLib3, "skillSlotFull");
                 if (i._itemData == null) {
                     dataItem4 = Data.item;
                     iKind2 = i.kind;
@@ -1142,66 +906,7 @@ class Skill extends h2d.Layers {
                 if (this.availableTiers.length == 1) {
                     iconBg4 = this.iconBg;
                     var zzLib4: Dynamic = null;
-                    if (zzLib4 != null) {
-                        if (zzLib4.pages == null || zzLib4.pages.length == 0) {
-                            throw "sprite sheet has no backing texture, please generate one";
-                        }
-                        if (iconBg4.allocated && iconBg4.lib != null) {
-                            iconBg4.lib.removeChild(iconBg4);
-                        }
-                        iconBg4.lib = zzLib4;
-                        if (iconBg4.allocated) {
-                            iconBg4.lib.addChild(iconBg4);
-                        }
-                        if (iconBg4.pivot.isUndefined) {
-                            pivot6 = iconBg4.pivot;
-                            pivot6.centerFactorX = iconBg4.lib.defaultCenterX;
-                            pivot6.centerFactorY = iconBg4.lib.defaultCenterY;
-                            pivot6.usingFactor = true;
-                            pivot6.isUndefined = false;
-                        }
-                    }
-                    if (iconBg4.groupName != "skillSlotFull") {
-                        iconBg4.groupName = "skillSlotFull";
-                    }
-                    if (!iconBg4.destroyed && iconBg4.lib != null && iconBg4.groupName != null) {
-                        lib10 = iconBg4.lib;
-                        groupName8 = iconBg4.groupName;
-                        if (groupName8 == null) {
-                            var559 = lib10.currentGroup;
-                        } else {
-                            var559 = lib10.groups.get(groupName8);
-                        }
-                        iconBg4.group = var559;
-                        lib11 = iconBg4.lib;
-                        groupName9 = iconBg4.groupName;
-                        if (groupName9 == null) {
-                            var564 = lib11.currentGroup;
-                        } else {
-                            var564 = lib11.groups.get(groupName9);
-                        }
-                        if (var564 == null) {
-                            var567 = null;
-                        } else {
-                            var567 = var564.frames[0];
-                        }
-                        iconBg4.frameData = var567;
-                        if (iconBg4.frameData == null) {
-                            throw 'Unknown frame: ${iconBg4.groupName}(${0})';
-                        }
-                        if (iconBg4.rawTile == null) {
-                            iconBg4.rawTile = iconBg4.lib.pages[iconBg4.frameData.page].clone();
-                        } else {
-                            iconBg4.rawTile.setTexture(iconBg4.lib.pages[iconBg4.frameData.page].innerTex);
-                        }
-                        if (iconBg4.lastPage != iconBg4.frameData.page && iconBg4.onPageChange != null) {
-                            iconBg4.onPageChange();
-                        }
-                        iconBg4.lastPage = iconBg4.frameData.page;
-                        iconBg4.setFrame(0);
-                    } else {
-                        iconBg4.setEmptyTexture();
-                    }
+                                        iconBg4.set(zzLib4, "skillSlotFull");
                     this.setIconBgColors(Main.ME.options.getTierColor(newActiveTiers[0].id), null);
                 } else {
                     if (this.availableTiers.length >= 2) {
@@ -1213,135 +918,12 @@ class Skill extends h2d.Layers {
                             if (newActiveTiers.length == 2) {
                                 iconBg5 = this.iconBg;
                                 var zzLib5: Dynamic = null;
-                                if (zzLib5 != null) {
-                                    if (zzLib5.pages == null || zzLib5.pages.length == 0) {
-                                        throw "sprite sheet has no backing texture, please generate one";
-                                    }
-                                    if (iconBg5.allocated && iconBg5.lib != null) {
-                                        iconBg5.lib.removeChild(iconBg5);
-                                    }
-                                    iconBg5.lib = zzLib5;
-                                    if (iconBg5.allocated) {
-                                        iconBg5.lib.addChild(iconBg5);
-                                    }
-                                    if (iconBg5.pivot.isUndefined) {
-                                        pivot7 = iconBg5.pivot;
-                                        pivot7.centerFactorX = iconBg5.lib.defaultCenterX;
-                                        pivot7.centerFactorY = iconBg5.lib.defaultCenterY;
-                                        pivot7.usingFactor = true;
-                                        pivot7.isUndefined = false;
-                                    }
-                                }
-                                if (iconBg5.groupName != "skillSlotBi") {
-                                    iconBg5.groupName = "skillSlotBi";
-                                }
-                                if (!iconBg5.destroyed && iconBg5.lib != null && iconBg5.groupName != null) {
-                                    lib12 = iconBg5.lib;
-                                    groupName10 = iconBg5.groupName;
-                                    if (groupName10 == null) {
-                                        var686 = lib12.currentGroup;
-                                    } else {
-                                        var686 = lib12.groups.get(groupName10);
-                                    }
-                                    iconBg5.group = var686;
-                                    lib13 = iconBg5.lib;
-                                    groupName11 = iconBg5.groupName;
-                                    if (groupName11 == null) {
-                                        var691 = lib13.currentGroup;
-                                    } else {
-                                        var691 = lib13.groups.get(groupName11);
-                                    }
-                                    if (var691 == null) {
-                                        var694 = null;
-                                    } else {
-                                        var694 = var691.frames[0];
-                                    }
-                                    iconBg5.frameData = var694;
-                                    if (iconBg5.frameData == null) {
-                                        throw 'Unknown frame: ${iconBg5.groupName}(${0})';
-                                    }
-                                    if (iconBg5.rawTile == null) {
-                                        iconBg5.rawTile = iconBg5.lib.pages[iconBg5.frameData.page].clone();
-                                    } else {
-                                        iconBg5.rawTile.setTexture(iconBg5.lib.pages[iconBg5.frameData.page].innerTex);
-                                    }
-                                    if (iconBg5.lastPage != iconBg5.frameData.page && iconBg5.onPageChange != null) {
-                                        iconBg5.onPageChange();
-                                    }
-                                    iconBg5.lastPage = iconBg5.frameData.page;
-                                    iconBg5.setFrame(0);
-                                } else {
-                                    iconBg5.setEmptyTexture();
-                                }
+                                                                iconBg5.set(zzLib5, "skillSlotBi");
                             } else {
                                 iconBg6 = this.iconBg;
                                 var752 = (this.activeTiers[0] == this.availableTiers[0] ? "skillSlotBot" : "skillSlotTop");
                                 var zzLib6: Dynamic = null;
-                                if (zzLib6 != null) {
-                                    if (zzLib6.pages == null || zzLib6.pages.length == 0) {
-                                        throw "sprite sheet has no backing texture, please generate one";
-                                    }
-                                    if (var752 == null) {
-                                        iconBg6.groupName = null;
-                                        iconBg6.group = null;
-                                        iconBg6.frameData = null;
-                                    }
-                                    if (iconBg6.allocated && iconBg6.lib != null) {
-                                        iconBg6.lib.removeChild(iconBg6);
-                                    }
-                                    iconBg6.lib = zzLib6;
-                                    if (iconBg6.allocated) {
-                                        iconBg6.lib.addChild(iconBg6);
-                                    }
-                                    if (iconBg6.pivot.isUndefined) {
-                                        pivot8 = iconBg6.pivot;
-                                        pivot8.centerFactorX = iconBg6.lib.defaultCenterX;
-                                        pivot8.centerFactorY = iconBg6.lib.defaultCenterY;
-                                        pivot8.usingFactor = true;
-                                        pivot8.isUndefined = false;
-                                    }
-                                }
-                                if (var752 != null && var752 != iconBg6.groupName) {
-                                    iconBg6.groupName = var752;
-                                }
-                                if (!iconBg6.destroyed && iconBg6.lib != null && iconBg6.groupName != null) {
-                                    lib14 = iconBg6.lib;
-                                    groupName12 = iconBg6.groupName;
-                                    if (groupName12 == null) {
-                                        var784 = lib14.currentGroup;
-                                    } else {
-                                        var784 = lib14.groups.get(groupName12);
-                                    }
-                                    iconBg6.group = var784;
-                                    lib15 = iconBg6.lib;
-                                    groupName13 = iconBg6.groupName;
-                                    if (groupName13 == null) {
-                                        var789 = lib15.currentGroup;
-                                    } else {
-                                        var789 = lib15.groups.get(groupName13);
-                                    }
-                                    if (var789 == null) {
-                                        var792 = null;
-                                    } else {
-                                        var792 = var789.frames[0];
-                                    }
-                                    iconBg6.frameData = var792;
-                                    if (iconBg6.frameData == null) {
-                                        throw 'Unknown frame: ${iconBg6.groupName}(${0})';
-                                    }
-                                    if (iconBg6.rawTile == null) {
-                                        iconBg6.rawTile = iconBg6.lib.pages[iconBg6.frameData.page].clone();
-                                    } else {
-                                        iconBg6.rawTile.setTexture(iconBg6.lib.pages[iconBg6.frameData.page].innerTex);
-                                    }
-                                    if (iconBg6.lastPage != iconBg6.frameData.page && iconBg6.onPageChange != null) {
-                                        iconBg6.onPageChange();
-                                    }
-                                    iconBg6.lastPage = iconBg6.frameData.page;
-                                    iconBg6.setFrame(0);
-                                } else {
-                                    iconBg6.setEmptyTexture();
-                                }
+                                                                iconBg6.set(zzLib6, var752);
                             }
                         } else {
                             if (this.activeTiers.length == 2) {
@@ -1827,66 +1409,7 @@ class Skill extends h2d.Layers {
             this.partialAmmoIcon = null;
             var iconBg2: HSprite = this.iconBg;
             var zzLib7: Dynamic = null;
-            if (zzLib7 != null) {
-                if (zzLib7.pages == null || zzLib7.pages.length == 0) {
-                    throw "sprite sheet has no backing texture, please generate one";
-                }
-                if (iconBg2.allocated && iconBg2.lib != null) {
-                    iconBg2.lib.removeChild(iconBg2);
-                }
-                iconBg2.lib = zzLib7;
-                if (iconBg2.allocated) {
-                    iconBg2.lib.addChild(iconBg2);
-                }
-                if (iconBg2.pivot.isUndefined) {
-                    pivot2 = iconBg2.pivot;
-                    pivot2.centerFactorX = iconBg2.lib.defaultCenterX;
-                    pivot2.centerFactorY = iconBg2.lib.defaultCenterY;
-                    pivot2.usingFactor = true;
-                    pivot2.isUndefined = false;
-                }
-            }
-            if (iconBg2.groupName != "skillSlotFull") {
-                iconBg2.groupName = "skillSlotFull";
-            }
-            if (!iconBg2.destroyed && iconBg2.lib != null && iconBg2.groupName != null) {
-                lib3 = iconBg2.lib;
-                groupName2 = iconBg2.groupName;
-                if (groupName2 == null) {
-                    var40 = lib3.currentGroup;
-                } else {
-                    var40 = lib3.groups.get(groupName2);
-                }
-                iconBg2.group = var40;
-                lib2 = iconBg2.lib;
-                groupName3 = iconBg2.groupName;
-                if (groupName3 == null) {
-                    var236 = lib2.currentGroup;
-                } else {
-                    var236 = lib2.groups.get(groupName3);
-                }
-                if (var236 == null) {
-                    var43 = null;
-                } else {
-                    var43 = var236.frames[0];
-                }
-                iconBg2.frameData = var43;
-                if (iconBg2.frameData == null) {
-                    throw 'Unknown frame: ${iconBg2.groupName}(${0})';
-                }
-                if (iconBg2.rawTile == null) {
-                    iconBg2.rawTile = iconBg2.lib.pages[iconBg2.frameData.page].clone();
-                } else {
-                    iconBg2.rawTile.setTexture(iconBg2.lib.pages[iconBg2.frameData.page].innerTex);
-                }
-                if (iconBg2.lastPage != iconBg2.frameData.page && iconBg2.onPageChange != null) {
-                    iconBg2.onPageChange();
-                }
-                iconBg2.lastPage = iconBg2.frameData.page;
-                iconBg2.setFrame(0);
-            } else {
-                iconBg2.setEmptyTexture();
-            }
+                        iconBg2.set(zzLib7, "skillSlotFull");
             this.setIconBgColors(null, null);
             return;
         }
@@ -2219,70 +1742,8 @@ class Skill extends h2d.Layers {
             this.partialAmmoIcon = null;
             var iconBg3: HSprite = this.iconBg;
             var zzLib8: Dynamic = null;
-            if (zzLib8 != null) {
-                if (zzLib8.pages == null || zzLib8.pages.length == 0) {
-                    throw "sprite sheet has no backing texture, please generate one";
-                }
-                if (iconBg3.allocated && iconBg3.lib != null) {
-                    iconBg3.lib.removeChild(iconBg3);
-                }
-                iconBg3.lib = zzLib8;
-                if (iconBg3.allocated) {
-                    iconBg3.lib.addChild(iconBg3);
-                }
-                var26 = iconBg3.pivot.isUndefined;
-                if (var26) {
-                    pivot3 = iconBg3.pivot;
-                    pivot3.centerFactorX = iconBg3.lib.defaultCenterX;
-                    pivot3.centerFactorY = iconBg3.lib.defaultCenterY;
-                    pivot3.usingFactor = true;
-                    pivot3.isUndefined = false;
-                }
-            }
-            var var497: String = iconBg3.groupName;
-            if (var497 != "skillSlotFull") {
-                iconBg3.groupName = "skillSlotFull";
-            }
-            if (!iconBg3.destroyed && iconBg3.lib != null && iconBg3.groupName != null) {
-                lib4 = iconBg3.lib;
-                groupName4 = iconBg3.groupName;
-                if (groupName4 == null) {
-                    var503 = lib4.currentGroup;
-                } else {
-                    var503 = lib4.groups.get(groupName4);
-                }
-                iconBg3.group = var503;
-                lib5 = iconBg3.lib;
-                var497 = iconBg3.groupName;
-                var23 = var497;
-                if (var497 == null) {
-                    var507 = lib5.currentGroup;
-                } else {
-                    var23 = var497;
-                    var507 = lib5.groups.get(var497);
-                }
-                if (var507 == null) {
-                    var510 = null;
-                } else {
-                    var510 = var507.frames[0];
-                }
-                iconBg3.frameData = var510;
-                if (iconBg3.frameData == null) {
-                    throw 'Unknown frame: ${iconBg3.groupName}(${0})';
-                }
-                if (iconBg3.rawTile == null) {
-                    iconBg3.rawTile = iconBg3.lib.pages[iconBg3.frameData.page].clone();
-                } else {
-                    iconBg3.rawTile.setTexture(iconBg3.lib.pages[iconBg3.frameData.page].innerTex);
-                }
-                if (iconBg3.lastPage != iconBg3.frameData.page && iconBg3.onPageChange != null) {
-                    iconBg3.onPageChange();
-                }
-                iconBg3.lastPage = iconBg3.frameData.page;
-                iconBg3.setFrame(0);
-            } else {
-                iconBg3.setEmptyTexture();
-            }
+                        var var497: String = iconBg3.groupName;
+            iconBg3.set(zzLib8, "skillSlotFull");
             this.setIconBgColors(null, null);
             this.ii = i;
             this.availableTiers = ([] : Array<{ var color: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; }>);

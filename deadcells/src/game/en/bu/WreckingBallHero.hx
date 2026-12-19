@@ -60,70 +60,7 @@ class WreckingBallHero extends en.Bullet {
         super.initGfx();
         var spr2: HSprite = this.spr;
         var assetsGameElements: SpriteLib = Assets.gameElements;
-        if (assetsGameElements != null) {
-            if (assetsGameElements.pages == null || assetsGameElements.pages.length == 0) {
-                throw "sprite sheet has no backing texture, please generate one";
-            }
-            if (spr2.allocated && spr2.lib != null) {
-                spr2.lib.removeChild(spr2);
-            }
-            spr2.lib = assetsGameElements;
-            if (spr2.allocated) {
-                spr2.lib.addChild(spr2);
-            }
-            if (spr2.pivot.isUndefined) {
-                var pivot2: SpritePivot;
-                pivot2 = spr2.pivot;
-                pivot2.centerFactorX = spr2.lib.defaultCenterX;
-                pivot2.centerFactorY = spr2.lib.defaultCenterY;
-                pivot2.usingFactor = true;
-                pivot2.isUndefined = false;
-            }
-        }
-        if (spr2.groupName != "ServanteBall") {
-            spr2.groupName = "ServanteBall";
-        }
-        if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
-            var lib3: SpriteLib = spr2.lib;
-            var groupName2: String = spr2.groupName;
-            var var17: LibGroup;
-            if (groupName2 == null) {
-                var17 = lib3.currentGroup;
-            } else {
-                var17 = lib3.groups.get(groupName2);
-            }
-            spr2.group = var17;
-            var lib2: SpriteLib = spr2.lib;
-            var groupName3: String = spr2.groupName;
-            var var60: LibGroup;
-            if (groupName3 == null) {
-                var60 = lib2.currentGroup;
-            } else {
-                var60 = lib2.groups.get(groupName3);
-            }
-            var var22: FrameData;
-            if (var60 == null) {
-                var22 = null;
-            } else {
-                var22 = var60.frames[0];
-            }
-            spr2.frameData = var22;
-            if (spr2.frameData == null) {
-                throw 'Unknown frame: ${spr2.groupName}(${0})';
-            }
-            if (spr2.rawTile == null) {
-                spr2.rawTile = spr2.lib.pages[spr2.frameData.page].clone();
-            } else {
-                spr2.rawTile.setTexture(spr2.lib.pages[spr2.frameData.page].innerTex);
-            }
-            if (spr2.lastPage != spr2.frameData.page && spr2.onPageChange != null) {
-                spr2.onPageChange();
-            }
-            spr2.lastPage = spr2.frameData.page;
-            spr2.setFrame(0);
-        } else {
-            spr2.setEmptyTexture();
-        }
+                spr2.set(assetsGameElements, "ServanteBall");
         super.setGlowColor(this.glowInnerColor, this.glowOuterColor, null, null);
         var var101: Null<Float> = 2.0;
         if (var101 == null) {
@@ -176,70 +113,7 @@ class WreckingBallHero extends en.Bullet {
     public override function createFakeBulletSprite(): HSprite {
         var s: HSprite = super.createFakeBulletSprite();
         var assetsGameElements: SpriteLib = Assets.gameElements;
-        if (assetsGameElements != null) {
-            if (assetsGameElements.pages == null || assetsGameElements.pages.length == 0) {
-                throw "sprite sheet has no backing texture, please generate one";
-            }
-            if (s.allocated && s.lib != null) {
-                s.lib.removeChild(s);
-            }
-            s.lib = assetsGameElements;
-            if (s.allocated) {
-                s.lib.addChild(s);
-            }
-            if (s.pivot.isUndefined) {
-                var sPivot: SpritePivot;
-                sPivot = s.pivot;
-                sPivot.centerFactorX = s.lib.defaultCenterX;
-                sPivot.centerFactorY = s.lib.defaultCenterY;
-                sPivot.usingFactor = true;
-                sPivot.isUndefined = false;
-            }
-        }
-        if (s.groupName != "ServanteBallNoGlow") {
-            s.groupName = "ServanteBallNoGlow";
-        }
-        if (!s.destroyed && s.lib != null && s.groupName != null) {
-            var sLib2: SpriteLib = s.lib;
-            var sGroupName: String = s.groupName;
-            var var17: LibGroup;
-            if (sGroupName == null) {
-                var17 = sLib2.currentGroup;
-            } else {
-                var17 = sLib2.groups.get(sGroupName);
-            }
-            s.group = var17;
-            var sLib: SpriteLib = s.lib;
-            var sGroupName2: String = s.groupName;
-            var var51: LibGroup;
-            if (sGroupName2 == null) {
-                var51 = sLib.currentGroup;
-            } else {
-                var51 = sLib.groups.get(sGroupName2);
-            }
-            var var22: FrameData;
-            if (var51 == null) {
-                var22 = null;
-            } else {
-                var22 = var51.frames[0];
-            }
-            s.frameData = var22;
-            if (s.frameData == null) {
-                throw 'Unknown frame: ${s.groupName}(${0})';
-            }
-            if (s.rawTile == null) {
-                s.rawTile = s.lib.pages[s.frameData.page].clone();
-            } else {
-                s.rawTile.setTexture(s.lib.pages[s.frameData.page].innerTex);
-            }
-            if (s.lastPage != s.frameData.page && s.onPageChange != null) {
-                s.onPageChange();
-            }
-            s.lastPage = s.frameData.page;
-            s.setFrame(0);
-        } else {
-            s.setEmptyTexture();
-        }
+                s.set(assetsGameElements, "ServanteBallNoGlow");
         return s;
     }
 

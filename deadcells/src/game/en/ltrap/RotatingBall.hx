@@ -348,55 +348,7 @@ class RotatingBall extends en.LevelTrap {
 
     public function setBloodSprite(): Void {
         var ball2: HSprite = this.ball;
-        if (null != null) {
-            if (null.pages == null || null.pages.length == 0) {
-                throw "sprite sheet has no backing texture, please generate one";
-            }
-            if (ball2.allocated && ball2.lib != null) {
-                ball2.lib.removeChild(ball2);
-            }
-            ball2.lib = null;
-            if (ball2.allocated) {
-                ball2.lib.addChild(ball2);
-            }
-            if (ball2.pivot.isUndefined) {
-                var pivot2: SpritePivot;
-                pivot2 = ball2.pivot;
-                pivot2.centerFactorX = ball2.lib.defaultCenterX;
-                pivot2.centerFactorY = ball2.lib.defaultCenterY;
-                pivot2.usingFactor = true;
-                pivot2.isUndefined = false;
-            }
-        }
-        if (ball2.groupName != "spikeBallBlood") {
-            ball2.groupName = "spikeBallBlood";
-        }
-        if (!ball2.destroyed && ball2.lib != null && ball2.groupName != null) {
-            var lib3: SpriteLib = ball2.lib;
-            var groupName2: String = ball2.groupName;
-            var var16: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
-            ball2.group = var16;
-            var lib2: SpriteLib = ball2.lib;
-            var groupName3: String = ball2.groupName;
-            var var50: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
-            var var21: FrameData = (var50 == null ? null : var50.frames[0]);
-            ball2.frameData = var21;
-            if (ball2.frameData == null) {
-                throw 'Unknown frame: ${ball2.groupName}(${0})';
-            }
-            if (ball2.rawTile == null) {
-                ball2.rawTile = ball2.lib.pages[ball2.frameData.page].clone();
-            } else {
-                ball2.rawTile.setTexture(ball2.lib.pages[ball2.frameData.page].innerTex);
-            }
-            if (ball2.lastPage != ball2.frameData.page && ball2.onPageChange != null) {
-                ball2.onPageChange();
-            }
-            ball2.lastPage = ball2.frameData.page;
-            ball2.setFrame(0);
-        } else {
-            ball2.setEmptyTexture();
-        }
+                ball2.set(null, "spikeBallBlood");
     }
 
     public function onHitHero(h: en.Hero): Void {

@@ -88,55 +88,7 @@ class TriggeredDoor extends en.inter.Door {
     public override function onDie(): Void {
         super.onDie();
         var face2: HSprite = this.face;
-        if (null != null) {
-            if (null.pages == null || null.pages.length == 0) {
-                throw "sprite sheet has no backing texture, please generate one";
-            }
-            if (face2.allocated && face2.lib != null) {
-                face2.lib.removeChild(face2);
-            }
-            face2.lib = null;
-            if (face2.allocated) {
-                face2.lib.addChild(face2);
-            }
-            if (face2.pivot.isUndefined) {
-                var pivot2: SpritePivot;
-                pivot2 = face2.pivot;
-                pivot2.centerFactorX = face2.lib.defaultCenterX;
-                pivot2.centerFactorY = face2.lib.defaultCenterY;
-                pivot2.usingFactor = true;
-                pivot2.isUndefined = false;
-            }
-        }
-        if (face2.groupName != "collectorDoorBroken") {
-            face2.groupName = "collectorDoorBroken";
-        }
-        if (!face2.destroyed && face2.lib != null && face2.groupName != null) {
-            var lib3: SpriteLib = face2.lib;
-            var groupName2: String = face2.groupName;
-            var var16: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
-            face2.group = var16;
-            var lib2: SpriteLib = face2.lib;
-            var groupName3: String = face2.groupName;
-            var var50: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
-            var var21: FrameData = (var50 == null ? null : var50.frames[0]);
-            face2.frameData = var21;
-            if (face2.frameData == null) {
-                throw 'Unknown frame: ${face2.groupName}(${0})';
-            }
-            if (face2.rawTile == null) {
-                face2.rawTile = face2.lib.pages[face2.frameData.page].clone();
-            } else {
-                face2.rawTile.setTexture(face2.lib.pages[face2.frameData.page].innerTex);
-            }
-            if (face2.lastPage != face2.frameData.page && face2.onPageChange != null) {
-                face2.onPageChange();
-            }
-            face2.lastPage = face2.frameData.page;
-            face2.setFrame(0);
-        } else {
-            face2.setEmptyTexture();
-        }
+                face2.set(null, "collectorDoorBroken");
         this.side.set_visible(false);
     }
 

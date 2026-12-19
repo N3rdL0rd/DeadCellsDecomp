@@ -71,70 +71,7 @@ class RiskOfRainRoom extends LoreManager {
     public override function onDropLoot(e: en.inter.Examinable, by: Entity, examinableId: String): Void {
         super.onDropLoot(e, by, examinableId);
         var chestSprite: HSprite = super.getSprite("RoR_chest");
-        if (null != null) {
-            if (null.pages == null || null.pages.length == 0) {
-                throw "sprite sheet has no backing texture, please generate one";
-            }
-            if (chestSprite.allocated && chestSprite.lib != null) {
-                chestSprite.lib.removeChild(chestSprite);
-            }
-            chestSprite.lib = null;
-            if (chestSprite.allocated) {
-                chestSprite.lib.addChild(chestSprite);
-            }
-            if (chestSprite.pivot.isUndefined) {
-                var chestSpritePivot: SpritePivot;
-                chestSpritePivot = chestSprite.pivot;
-                chestSpritePivot.centerFactorX = chestSprite.lib.defaultCenterX;
-                chestSpritePivot.centerFactorY = chestSprite.lib.defaultCenterY;
-                chestSpritePivot.usingFactor = true;
-                chestSpritePivot.isUndefined = false;
-            }
-        }
-        if (chestSprite.groupName != "RoR_chestOpen") {
-            chestSprite.groupName = "RoR_chestOpen";
-        }
-        if (!chestSprite.destroyed && chestSprite.lib != null && chestSprite.groupName != null) {
-            var chestSpriteLib2: SpriteLib = chestSprite.lib;
-            var chestSpriteGroupName: String = chestSprite.groupName;
-            var var19: LibGroup;
-            if (chestSpriteGroupName == null) {
-                var19 = chestSpriteLib2.currentGroup;
-            } else {
-                var19 = chestSpriteLib2.groups.get(chestSpriteGroupName);
-            }
-            chestSprite.group = var19;
-            var chestSpriteLib: SpriteLib = chestSprite.lib;
-            var chestSpriteGroupName2: String = chestSprite.groupName;
-            var var54: LibGroup;
-            if (chestSpriteGroupName2 == null) {
-                var54 = chestSpriteLib.currentGroup;
-            } else {
-                var54 = chestSpriteLib.groups.get(chestSpriteGroupName2);
-            }
-            var var24: FrameData;
-            if (var54 == null) {
-                var24 = null;
-            } else {
-                var24 = var54.frames[0];
-            }
-            chestSprite.frameData = var24;
-            if (chestSprite.frameData == null) {
-                throw 'Unknown frame: ${chestSprite.groupName}(${0})';
-            }
-            if (chestSprite.rawTile == null) {
-                chestSprite.rawTile = chestSprite.lib.pages[chestSprite.frameData.page].clone();
-            } else {
-                chestSprite.rawTile.setTexture(chestSprite.lib.pages[chestSprite.frameData.page].innerTex);
-            }
-            if (chestSprite.lastPage != chestSprite.frameData.page && chestSprite.onPageChange != null) {
-                chestSprite.onPageChange();
-            }
-            chestSprite.lastPage = chestSprite.frameData.page;
-            chestSprite.setFrame(0);
-        } else {
-            chestSprite.setEmptyTexture();
-        }
+                chestSprite.set(null, "RoR_chestOpen");
     }
 
     public override function onCustomEvent(id: String, e: en.inter.Examinable): Void {

@@ -227,55 +227,7 @@ class Bar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
         this.icon.set_visible(true);
         var icon2: HSprite = this.icon;
         var zzLib0: Dynamic = null;
-        if (zzLib0 != null) {
-            if (zzLib0.pages == null || zzLib0.pages.length == 0) {
-                throw "sprite sheet has no backing texture, please generate one";
-            }
-            if (icon2.allocated && icon2.lib != null) {
-                icon2.lib.removeChild(icon2);
-            }
-            icon2.lib = zzLib0;
-            if (icon2.allocated) {
-                icon2.lib.addChild(icon2);
-            }
-            if (icon2.pivot.isUndefined) {
-                var pivot2: SpritePivot;
-                pivot2 = icon2.pivot;
-                pivot2.centerFactorX = icon2.lib.defaultCenterX;
-                pivot2.centerFactorY = icon2.lib.defaultCenterY;
-                pivot2.usingFactor = true;
-                pivot2.isUndefined = false;
-            }
-        }
-        if (icon2.groupName != "locked") {
-            icon2.groupName = "locked";
-        }
-        if (!icon2.destroyed && icon2.lib != null && icon2.groupName != null) {
-            var lib3: SpriteLib = icon2.lib;
-            var groupName2: String = icon2.groupName;
-            var var17: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
-            icon2.group = var17;
-            var lib2: SpriteLib = icon2.lib;
-            var groupName3: String = icon2.groupName;
-            var var56: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
-            var var22: FrameData = (var56 == null ? null : var56.frames[0]);
-            icon2.frameData = var22;
-            if (icon2.frameData == null) {
-                throw 'Unknown frame: ${icon2.groupName}(${0})';
-            }
-            if (icon2.rawTile == null) {
-                icon2.rawTile = icon2.lib.pages[icon2.frameData.page].clone();
-            } else {
-                icon2.rawTile.setTexture(icon2.lib.pages[icon2.frameData.page].innerTex);
-            }
-            if (icon2.lastPage != icon2.frameData.page && icon2.onPageChange != null) {
-                icon2.onPageChange();
-            }
-            icon2.lastPage = icon2.frameData.page;
-            icon2.setFrame(0);
-        } else {
-            icon2.setEmptyTexture();
-        }
+                icon2.set(zzLib0, "locked");
         var icon3: HSprite = this.icon;
         icon3.posChanged = true;
         icon3.x = this.outerWid >> 1;
@@ -289,55 +241,7 @@ class Bar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
         this.icon.set_visible(true);
         var icon2: HSprite = this.icon;
         var zzLib1: Dynamic = null;
-        if (zzLib1 != null) {
-            if (zzLib1.pages == null || zzLib1.pages.length == 0) {
-                throw "sprite sheet has no backing texture, please generate one";
-            }
-            if (icon2.allocated && icon2.lib != null) {
-                icon2.lib.removeChild(icon2);
-            }
-            icon2.lib = zzLib1;
-            if (icon2.allocated) {
-                icon2.lib.addChild(icon2);
-            }
-            if (icon2.pivot.isUndefined) {
-                var pivot2: SpritePivot;
-                pivot2 = icon2.pivot;
-                pivot2.centerFactorX = icon2.lib.defaultCenterX;
-                pivot2.centerFactorY = icon2.lib.defaultCenterY;
-                pivot2.usingFactor = true;
-                pivot2.isUndefined = false;
-            }
-        }
-        if (icon2.groupName != "unlocked") {
-            icon2.groupName = "unlocked";
-        }
-        if (!icon2.destroyed && icon2.lib != null && icon2.groupName != null) {
-            var lib3: SpriteLib = icon2.lib;
-            var groupName2: String = icon2.groupName;
-            var var17: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
-            icon2.group = var17;
-            var lib2: SpriteLib = icon2.lib;
-            var groupName3: String = icon2.groupName;
-            var var56: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
-            var var22: FrameData = (var56 == null ? null : var56.frames[0]);
-            icon2.frameData = var22;
-            if (icon2.frameData == null) {
-                throw 'Unknown frame: ${icon2.groupName}(${0})';
-            }
-            if (icon2.rawTile == null) {
-                icon2.rawTile = icon2.lib.pages[icon2.frameData.page].clone();
-            } else {
-                icon2.rawTile.setTexture(icon2.lib.pages[icon2.frameData.page].innerTex);
-            }
-            if (icon2.lastPage != icon2.frameData.page && icon2.onPageChange != null) {
-                icon2.onPageChange();
-            }
-            icon2.lastPage = icon2.frameData.page;
-            icon2.setFrame(0);
-        } else {
-            icon2.setEmptyTexture();
-        }
+                icon2.set(zzLib1, "unlocked");
         var icon3: HSprite = this.icon;
         icon3.posChanged = true;
         icon3.x = this.outerWid >> 1;

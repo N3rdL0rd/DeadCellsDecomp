@@ -513,59 +513,7 @@ class LeapingDuelyst extends en.Mob {
         g.init();
         var gSpr: HSprite = g.spr;
         var pivot2: SpritePivot;
-        if (null != null) {
-            if (null.pages == null || null.pages.length == 0) {
-                throw "sprite sheet has no backing texture, please generate one";
-            }
-            if (gSpr.allocated && gSpr.lib != null) {
-                gSpr.lib.removeChild(gSpr);
-            }
-            gSpr.lib = null;
-            if (gSpr.allocated) {
-                gSpr.lib.addChild(gSpr);
-            }
-            if (gSpr.pivot.isUndefined) {
-                pivot2 = gSpr.pivot;
-                pivot2.centerFactorX = gSpr.lib.defaultCenterX;
-                pivot2.centerFactorY = gSpr.lib.defaultCenterY;
-                pivot2.usingFactor = true;
-                pivot2.isUndefined = false;
-            }
-        }
-        if (gSpr.groupName != "duelystBomb") {
-            gSpr.groupName = "duelystBomb";
-        }
-        var var19: LibGroup;
-        if (!gSpr.destroyed && gSpr.lib != null && gSpr.groupName != null) {
-            var lib3: SpriteLib = gSpr.lib;
-            var groupName2: String = gSpr.groupName;
-            if (groupName2 == null) {
-                var19 = lib3.currentGroup;
-            } else {
-                var19 = lib3.groups.get(groupName2);
-            }
-            gSpr.group = var19;
-            var lib2: SpriteLib = gSpr.lib;
-            var groupName3: String = gSpr.groupName;
-            var var71: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
-            var var24: FrameData = (var71 == null ? null : var71.frames[0]);
-            gSpr.frameData = var24;
-            if (gSpr.frameData == null) {
-                throw 'Unknown frame: ${gSpr.groupName}(${0})';
-            }
-            if (gSpr.rawTile == null) {
-                gSpr.rawTile = gSpr.lib.pages[gSpr.frameData.page].clone();
-            } else {
-                gSpr.rawTile.setTexture(gSpr.lib.pages[gSpr.frameData.page].innerTex);
-            }
-            if (gSpr.lastPage != gSpr.frameData.page && gSpr.onPageChange != null) {
-                gSpr.onPageChange();
-            }
-            gSpr.lastPage = gSpr.frameData.page;
-            gSpr.setFrame(0);
-        } else {
-            gSpr.setEmptyTexture();
-        }
+                gSpr.set(null, "duelystBomb");
         var gCd: tool.Cooldown = g.cd;
         gCd._setF(369098752, cast(inf.props.triggerDelay, Float) * g.cd.baseFps, false);
         g.throwFree(this.dir * 0.1, -0.3);

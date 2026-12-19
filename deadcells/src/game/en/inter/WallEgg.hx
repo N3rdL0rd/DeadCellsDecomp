@@ -2033,110 +2033,14 @@ class WallEgg extends en.Interactive {
             throw "Unknown group " + "wallEggOpen";
         }
         var var828: Int = (Std.random == null ? Std.random : Std.random)((lib2.groups.get("wallEggOpen") : LibGroup).frames.length);
-        if (null != null) {
-            if (null.pages == null || null.pages.length == 0) {
-                throw "sprite sheet has no backing texture, please generate one";
-            }
-            if (spr2.allocated && spr2.lib != null) {
-                spr2.lib.removeChild(spr2);
-            }
-            spr2.lib = null;
-            if (spr2.allocated) {
-                spr2.lib.addChild(spr2);
-            }
-            if (spr2.pivot.isUndefined) {
-                var pivot2: SpritePivot;
-                pivot2 = spr2.pivot;
-                pivot2.centerFactorX = spr2.lib.defaultCenterX;
-                pivot2.centerFactorY = spr2.lib.defaultCenterY;
-                pivot2.usingFactor = true;
-                pivot2.isUndefined = false;
-            }
-        }
-        if (spr2.groupName != "wallEggOpen") {
-            spr2.groupName = "wallEggOpen";
-        }
-        if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
-            var lib4: SpriteLib = spr2.lib;
-            var groupName2: String = spr2.groupName;
-            var var855: LibGroup = (groupName2 == null ? lib4.currentGroup : lib4.groups.get(groupName2));
-            spr2.group = var855;
-            var lib3: SpriteLib = spr2.lib;
-            var groupName3: String = spr2.groupName;
-            var var859: LibGroup = (groupName3 == null ? lib3.currentGroup : lib3.groups.get(groupName3));
-            var var104: FrameData = (var859 == null ? null : var859.frames[var828]);
-            spr2.frameData = var104;
-            if (spr2.frameData == null) {
-                throw 'Unknown frame: ${spr2.groupName}($var828)';
-            }
-            if (spr2.rawTile == null) {
-                spr2.rawTile = spr2.lib.pages[spr2.frameData.page].clone();
-            } else {
-                spr2.rawTile.setTexture(spr2.lib.pages[spr2.frameData.page].innerTex);
-            }
-            if (spr2.lastPage != spr2.frameData.page && spr2.onPageChange != null) {
-                spr2.onPageChange();
-            }
-            spr2.lastPage = spr2.frameData.page;
-            spr2.setFrame(var828);
-        } else {
-            spr2.setEmptyTexture();
-        }
+                spr2.set(null, "wallEggOpen", var828);
         var core22: HSprite = this.core2;
         var lib5: SpriteLib = core22.lib;
         if (0 < 0 || !lib5.groups.exists("wallEggOpen") || (lib5.groups.get("wallEggOpen") : LibGroup).frames.length <= 0) {
             throw "Unknown group " + "wallEggOpen";
         }
         var var923: Int = (Std.random == null ? Std.random : Std.random)((lib5.groups.get("wallEggOpen") : LibGroup).frames.length);
-        if (null != null) {
-            if (null.pages == null || null.pages.length == 0) {
-                throw "sprite sheet has no backing texture, please generate one";
-            }
-            if (core22.allocated && core22.lib != null) {
-                core22.lib.removeChild(core22);
-            }
-            core22.lib = null;
-            if (core22.allocated) {
-                core22.lib.addChild(core22);
-            }
-            if (core22.pivot.isUndefined) {
-                var pivot3: SpritePivot;
-                pivot3 = core22.pivot;
-                pivot3.centerFactorX = core22.lib.defaultCenterX;
-                pivot3.centerFactorY = core22.lib.defaultCenterY;
-                pivot3.usingFactor = true;
-                pivot3.isUndefined = false;
-            }
-        }
-        if (core22.groupName != "wallEggOpen") {
-            core22.groupName = "wallEggOpen";
-        }
-        if (!core22.destroyed && core22.lib != null && core22.groupName != null) {
-            var lib6: SpriteLib = core22.lib;
-            var groupName4: String = core22.groupName;
-            var var953: LibGroup = (groupName4 == null ? lib6.currentGroup : lib6.groups.get(groupName4));
-            core22.group = var953;
-            var lib7: SpriteLib = core22.lib;
-            var groupName5: String = core22.groupName;
-            var var958: LibGroup = (groupName5 == null ? lib7.currentGroup : lib7.groups.get(groupName5));
-            var var961: FrameData = (var958 == null ? null : var958.frames[var923]);
-            core22.frameData = var961;
-            if (core22.frameData == null) {
-                throw 'Unknown frame: ${core22.groupName}($var923)';
-            }
-            if (core22.rawTile == null) {
-                core22.rawTile = core22.lib.pages[core22.frameData.page].clone();
-            } else {
-                core22.rawTile.setTexture(core22.lib.pages[core22.frameData.page].innerTex);
-            }
-            if (core22.lastPage != core22.frameData.page && core22.onPageChange != null) {
-                core22.onPageChange();
-            }
-            core22.lastPage = core22.frameData.page;
-            core22.setFrame(var923);
-        } else {
-            core22.setEmptyTexture();
-        }
+                core22.set(null, "wallEggOpen", var923);
         this.mobData = null;
     }
 

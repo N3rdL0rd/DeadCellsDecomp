@@ -46,70 +46,7 @@ class FrostCrossBow extends tool.weap.BaseBow {
             throw "Unknown group " + "iceArrow";
         }
         var var88: Int = (Std.random == null ? Std.random : Std.random)((lib2.groups.get("iceArrow") : LibGroup).frames.length);
-        if (null != null) {
-            if (null.pages == null || null.pages.length == 0) {
-                throw "sprite sheet has no backing texture, please generate one";
-            }
-            if (bSpr.allocated && bSpr.lib != null) {
-                bSpr.lib.removeChild(bSpr);
-            }
-            bSpr.lib = null;
-            if (bSpr.allocated) {
-                bSpr.lib.addChild(bSpr);
-            }
-            if (bSpr.pivot.isUndefined) {
-                var pivot2: SpritePivot;
-                pivot2 = bSpr.pivot;
-                pivot2.centerFactorX = bSpr.lib.defaultCenterX;
-                pivot2.centerFactorY = bSpr.lib.defaultCenterY;
-                pivot2.usingFactor = true;
-                pivot2.isUndefined = false;
-            }
-        }
-        if (bSpr.groupName != "iceArrow") {
-            bSpr.groupName = "iceArrow";
-        }
-        if (!bSpr.destroyed && bSpr.lib != null && bSpr.groupName != null) {
-            var lib4: SpriteLib = bSpr.lib;
-            var groupName2: String = bSpr.groupName;
-            var var114: LibGroup;
-            if (groupName2 == null) {
-                var114 = lib4.currentGroup;
-            } else {
-                var114 = lib4.groups.get(groupName2);
-            }
-            bSpr.group = var114;
-            var lib3: SpriteLib = bSpr.lib;
-            var groupName3: String = bSpr.groupName;
-            var var118: LibGroup;
-            if (groupName3 == null) {
-                var118 = lib3.currentGroup;
-            } else {
-                var118 = lib3.groups.get(groupName3);
-            }
-            var var42: FrameData;
-            if (var118 == null) {
-                var42 = null;
-            } else {
-                var42 = var118.frames[var88];
-            }
-            bSpr.frameData = var42;
-            if (bSpr.frameData == null) {
-                throw 'Unknown frame: ${bSpr.groupName}($var88)';
-            }
-            if (bSpr.rawTile == null) {
-                bSpr.rawTile = bSpr.lib.pages[bSpr.frameData.page].clone();
-            } else {
-                bSpr.rawTile.setTexture(bSpr.lib.pages[bSpr.frameData.page].innerTex);
-            }
-            if (bSpr.lastPage != bSpr.frameData.page && bSpr.onPageChange != null) {
-                bSpr.onPageChange();
-            }
-            bSpr.lastPage = bSpr.frameData.page;
-            bSpr.setFrame(var88);
-        } else {
-            bSpr.setEmptyTexture();
-        }
+                bSpr.set(null, "iceArrow", var88);
         var var157: Null<Float> = cast 2;
         if (var157 == null) {
             var157 = 1.0;

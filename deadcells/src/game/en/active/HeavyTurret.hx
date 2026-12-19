@@ -395,66 +395,7 @@ class HeavyTurret extends en.active.Turret {
         b.init();
         b.addAllAffixesFrom(this.item);
         var bSpr: HSprite = b.spr;
-        if (null != null) {
-            if (null.pages == null || null.pages.length == 0) {
-                throw "sprite sheet has no backing texture, please generate one";
-            }
-            if (bSpr.allocated && bSpr.lib != null) {
-                bSpr.lib.removeChild(bSpr);
-            }
-            bSpr.lib = null;
-            if (bSpr.allocated) {
-                bSpr.lib.addChild(bSpr);
-            }
-            if (bSpr.pivot.isUndefined) {
-                pivot2 = bSpr.pivot;
-                pivot2.centerFactorX = bSpr.lib.defaultCenterX;
-                pivot2.centerFactorY = bSpr.lib.defaultCenterY;
-                pivot2.usingFactor = true;
-                pivot2.isUndefined = false;
-            }
-        }
-        if (bSpr.groupName != "bumperArrow") {
-            bSpr.groupName = "bumperArrow";
-        }
-        if (!bSpr.destroyed && bSpr.lib != null && bSpr.groupName != null) {
-            var lib3: SpriteLib = bSpr.lib;
-            var groupName2: String = bSpr.groupName;
-            if (groupName2 == null) {
-                var57 = lib3.currentGroup;
-            } else {
-                var57 = lib3.groups.get(groupName2);
-            }
-            bSpr.group = var57;
-            var lib2: SpriteLib = bSpr.lib;
-            var groupName3: String = bSpr.groupName;
-            if (groupName3 == null) {
-                var354 = lib2.currentGroup;
-            } else {
-                var354 = lib2.groups.get(groupName3);
-            }
-            if (var354 == null) {
-                var60 = null;
-            } else {
-                var60 = var354.frames[0];
-            }
-            bSpr.frameData = var60;
-            if (bSpr.frameData == null) {
-                throw 'Unknown frame: ${bSpr.groupName}(${0})';
-            }
-            if (bSpr.rawTile == null) {
-                bSpr.rawTile = bSpr.lib.pages[bSpr.frameData.page].clone();
-            } else {
-                bSpr.rawTile.setTexture(bSpr.lib.pages[bSpr.frameData.page].innerTex);
-            }
-            if (bSpr.lastPage != bSpr.frameData.page && bSpr.onPageChange != null) {
-                bSpr.onPageChange();
-            }
-            bSpr.lastPage = bSpr.frameData.page;
-            bSpr.setFrame(0);
-        } else {
-            bSpr.setEmptyTexture();
-        }
+                bSpr.set(null, "bumperArrow");
         var bSpr2: HSprite = b.spr;
         bSpr2.posChanged = true;
         bSpr2.scaleX *= 1.5;

@@ -132,66 +132,7 @@ class ShovelSleep extends GameCinematic {
         var var50: LibGroup;
         var var21: FrameData;
         var campFireSpr: HSprite = campFire.spr;
-        if (null != null) {
-            if (null.pages == null || null.pages.length == 0) {
-                throw "sprite sheet has no backing texture, please generate one";
-            }
-            if (campFireSpr.allocated && campFireSpr.lib != null) {
-                campFireSpr.lib.removeChild(campFireSpr);
-            }
-            campFireSpr.lib = null;
-            if (campFireSpr.allocated) {
-                campFireSpr.lib.addChild(campFireSpr);
-            }
-            if (campFireSpr.pivot.isUndefined) {
-                pivot2 = campFireSpr.pivot;
-                pivot2.centerFactorX = campFireSpr.lib.defaultCenterX;
-                pivot2.centerFactorY = campFireSpr.lib.defaultCenterY;
-                pivot2.usingFactor = true;
-                pivot2.isUndefined = false;
-            }
-        }
-        if (campFireSpr.groupName != "SKR_ash") {
-            campFireSpr.groupName = "SKR_ash";
-        }
-        if (!campFireSpr.destroyed && campFireSpr.lib != null && campFireSpr.groupName != null) {
-            var lib3: SpriteLib = campFireSpr.lib;
-            var groupName2: String = campFireSpr.groupName;
-            if (groupName2 == null) {
-                var16 = lib3.currentGroup;
-            } else {
-                var16 = lib3.groups.get(groupName2);
-            }
-            campFireSpr.group = var16;
-            var lib2: SpriteLib = campFireSpr.lib;
-            var groupName3: String = campFireSpr.groupName;
-            if (groupName3 == null) {
-                var50 = lib2.currentGroup;
-            } else {
-                var50 = lib2.groups.get(groupName3);
-            }
-            if (var50 == null) {
-                var21 = null;
-            } else {
-                var21 = var50.frames[0];
-            }
-            campFireSpr.frameData = var21;
-            if (campFireSpr.frameData == null) {
-                throw 'Unknown frame: ${campFireSpr.groupName}(${0})';
-            }
-            if (campFireSpr.rawTile == null) {
-                campFireSpr.rawTile = campFireSpr.lib.pages[campFireSpr.frameData.page].clone();
-            } else {
-                campFireSpr.rawTile.setTexture(campFireSpr.lib.pages[campFireSpr.frameData.page].innerTex);
-            }
-            if (campFireSpr.lastPage != campFireSpr.frameData.page && campFireSpr.onPageChange != null) {
-                campFireSpr.onPageChange();
-            }
-            campFireSpr.lastPage = campFireSpr.frameData.page;
-            campFireSpr.setFrame(0);
-        } else {
-            campFireSpr.setEmptyTexture();
-        }
+                campFireSpr.set(null, "SKR_ash");
     }, 0, null);
         this.cm.__add(function() {
         var sprPivot: SpritePivot = campFire.spr.pivot;

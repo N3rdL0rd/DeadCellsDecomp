@@ -28687,60 +28687,7 @@ this.applyHudLockFade();
         g.init();
         g.color = 13674063;
         var gSpr: HSprite = g.spr;
-        if (null != null) {
-            if (null.pages == null || null.pages.length == 0) {
-                throw "sprite sheet has no backing texture, please generate one";
-            }
-            if (gSpr.allocated && gSpr.lib != null) {
-                gSpr.lib.removeChild(gSpr);
-            }
-            gSpr.lib = null;
-            if (gSpr.allocated) {
-                gSpr.lib.addChild(gSpr);
-            }
-            if (gSpr.pivot.isUndefined) {
-                var pivot2: SpritePivot;
-                pivot2 = gSpr.pivot;
-                pivot2.centerFactorX = gSpr.lib.defaultCenterX;
-                pivot2.centerFactorY = gSpr.lib.defaultCenterY;
-                pivot2.usingFactor = true;
-                pivot2.isUndefined = false;
-            }
-        }
-        if (gSpr.groupName != "alchemyGrenade") {
-            gSpr.groupName = "alchemyGrenade";
-        }
-        var var32: LibGroup;
-        if (!gSpr.destroyed && gSpr.lib != null && gSpr.groupName != null) {
-            var lib3: SpriteLib = gSpr.lib;
-            var groupName2: String = gSpr.groupName;
-            if (groupName2 == null) {
-                var32 = lib3.currentGroup;
-            } else {
-                var32 = lib3.groups.get(groupName2);
-            }
-            gSpr.group = var32;
-            var lib2: SpriteLib = gSpr.lib;
-            var groupName3: String = gSpr.groupName;
-            var var98: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
-            var var36: FrameData = (var98 == null ? null : var98.frames[0]);
-            gSpr.frameData = var36;
-            if (gSpr.frameData == null) {
-                throw 'Unknown frame: ${gSpr.groupName}(${0})';
-            }
-            if (gSpr.rawTile == null) {
-                gSpr.rawTile = gSpr.lib.pages[gSpr.frameData.page].clone();
-            } else {
-                gSpr.rawTile.setTexture(gSpr.lib.pages[gSpr.frameData.page].innerTex);
-            }
-            if (gSpr.lastPage != gSpr.frameData.page && gSpr.onPageChange != null) {
-                gSpr.onPageChange();
-            }
-            gSpr.lastPage = gSpr.frameData.page;
-            gSpr.setFrame(0);
-        } else {
-            gSpr.setEmptyTexture();
-        }
+                gSpr.set(null, "alchemyGrenade");
         g.isMinorGrenade = true;
         var gCd: tool.Cooldown = g.cd;
         gCd._setF(369098752, cast(inf.props.duration, Float) * g.cd.baseFps, false);

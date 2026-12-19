@@ -48,59 +48,7 @@ class CrossBow extends tool.weap.BaseBow {
             b.tail = en.BulletTail.Custom("fxChain", 3247327, 0.8, 0.4);
             b.removeAmmoDrop();
             var bSpr: HSprite = b.spr;
-            if (null != null) {
-                if (null.pages == null || null.pages.length == 0) {
-                    throw "sprite sheet has no backing texture, please generate one";
-                }
-                if (bSpr.allocated && bSpr.lib != null) {
-                    bSpr.lib.removeChild(bSpr);
-                }
-                bSpr.lib = null;
-                if (bSpr.allocated) {
-                    bSpr.lib.addChild(bSpr);
-                }
-                if (bSpr.pivot.isUndefined) {
-                    var pivot2: SpritePivot;
-                    pivot2 = bSpr.pivot;
-                    pivot2.centerFactorX = bSpr.lib.defaultCenterX;
-                    pivot2.centerFactorY = bSpr.lib.defaultCenterY;
-                    pivot2.usingFactor = true;
-                    pivot2.isUndefined = false;
-                }
-            }
-            if (bSpr.groupName != "kunai") {
-                bSpr.groupName = "kunai";
-            }
-            if (!bSpr.destroyed && bSpr.lib != null && bSpr.groupName != null) {
-                var lib3: SpriteLib;
-                lib3 = bSpr.lib;
-                var groupName2: String;
-                groupName2 = bSpr.groupName;
-                var var31: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
-                bSpr.group = var31;
-                var lib2: SpriteLib;
-                lib2 = bSpr.lib;
-                var groupName3: String;
-                groupName3 = bSpr.groupName;
-                var var95: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
-                var var36: FrameData = (var95 == null ? null : var95.frames[0]);
-                bSpr.frameData = var36;
-                if (bSpr.frameData == null) {
-                    throw 'Unknown frame: ${bSpr.groupName}(${0})';
-                }
-                if (bSpr.rawTile == null) {
-                    bSpr.rawTile = bSpr.lib.pages[bSpr.frameData.page].clone();
-                } else {
-                    bSpr.rawTile.setTexture(bSpr.lib.pages[bSpr.frameData.page].innerTex);
-                }
-                if (bSpr.lastPage != bSpr.frameData.page && bSpr.onPageChange != null) {
-                    bSpr.onPageChange();
-                }
-                bSpr.lastPage = bSpr.frameData.page;
-                bSpr.setFrame(0);
-            } else {
-                bSpr.setEmptyTexture();
-            }
+                        bSpr.set(null, "kunai");
             b.ignoreTrashMobs = true;
             b.onBulletHit = function(e: Entity, a: tool.atk.AttackData) {
         var var8: Float;
@@ -297,55 +245,7 @@ class CrossBow extends tool.weap.BaseBow {
             var var259: LibGroup = get3;
             var frames2: Array<FrameData> = cast var259.frames;
             var var262: Int = var57(var259.frames.length);
-            if (null != null) {
-                if (null.pages == null || null.pages.length == 0) {
-                    throw "sprite sheet has no backing texture, please generate one";
-                }
-                if (bSpr.allocated && bSpr.lib != null) {
-                    bSpr.lib.removeChild(bSpr);
-                }
-                bSpr.lib = null;
-                if (bSpr.allocated) {
-                    bSpr.lib.addChild(bSpr);
-                }
-                if (bSpr.pivot.isUndefined) {
-                    var pivot2: SpritePivot;
-                    pivot2 = bSpr.pivot;
-                    pivot2.centerFactorX = bSpr.lib.defaultCenterX;
-                    pivot2.centerFactorY = bSpr.lib.defaultCenterY;
-                    pivot2.usingFactor = true;
-                    pivot2.isUndefined = false;
-                }
-            }
-            if (bSpr.groupName != "smallBolt") {
-                bSpr.groupName = "smallBolt";
-            }
-            if (!bSpr.destroyed && bSpr.lib != null && bSpr.groupName != null) {
-                var lib4: SpriteLib = bSpr.lib;
-                var groupName2: String = bSpr.groupName;
-                var var288: LibGroup = (groupName2 == null ? lib4.currentGroup : lib4.groups.get(groupName2));
-                bSpr.group = var288;
-                var lib3: SpriteLib = bSpr.lib;
-                var groupName3: String = bSpr.groupName;
-                var var292: LibGroup = (groupName3 == null ? lib3.currentGroup : lib3.groups.get(groupName3));
-                var var64: FrameData = (var292 == null ? null : var292.frames[var262]);
-                bSpr.frameData = var64;
-                if (bSpr.frameData == null) {
-                    throw 'Unknown frame: ${bSpr.groupName}($var262)';
-                }
-                if (bSpr.rawTile == null) {
-                    bSpr.rawTile = bSpr.lib.pages[bSpr.frameData.page].clone();
-                } else {
-                    bSpr.rawTile.setTexture(bSpr.lib.pages[bSpr.frameData.page].innerTex);
-                }
-                if (bSpr.lastPage != bSpr.frameData.page && bSpr.onPageChange != null) {
-                    bSpr.onPageChange();
-                }
-                bSpr.lastPage = bSpr.frameData.page;
-                bSpr.setFrame(var262);
-            } else {
-                bSpr.setEmptyTexture();
-            }
+                        bSpr.set(null, "smallBolt", var262);
             var var332: Null<Float> = cast 2;
             if (var332 == null) {
                 var332 = 1.0;

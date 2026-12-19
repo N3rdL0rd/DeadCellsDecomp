@@ -103,129 +103,14 @@ class Throne extends en.Interactive {
         if (var90.itemMeta.hasUnlockedItem("KingDefault") || this._level.game.isBossRush()) {
             this.isEndingState = true;
             var spr2: HSprite = this.spr;
-            if (null != null) {
-                if (null.pages == null || null.pages.length == 0) {
-                    throw "sprite sheet has no backing texture, please generate one";
-                }
-                if (spr2.allocated && spr2.lib != null) {
-                    spr2.lib.removeChild(spr2);
-                }
-                spr2.lib = null;
-                if (spr2.allocated) {
-                    spr2.lib.addChild(spr2);
-                }
-                if (spr2.pivot.isUndefined) {
-                    var pivot3: SpritePivot;
-                    pivot3 = spr2.pivot;
-                    pivot3.centerFactorX = spr2.lib.defaultCenterX;
-                    pivot3.centerFactorY = spr2.lib.defaultCenterY;
-                    pivot3.usingFactor = true;
-                    pivot3.isUndefined = false;
-                }
-            }
-            if (spr2.groupName != "throneEmpty") {
-                spr2.groupName = "throneEmpty";
-            }
-            if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
-                var lib3: SpriteLib;
-                lib3 = spr2.lib;
-                var groupName2: String;
-                groupName2 = spr2.groupName;
-                var var40: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
-                spr2.group = var40;
-                var lib2: SpriteLib;
-                lib2 = spr2.lib;
-                var groupName3: String;
-                groupName3 = spr2.groupName;
-                var var128: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
-                var var44: FrameData = (var128 == null ? null : var128.frames[0]);
-                spr2.frameData = var44;
-                if (spr2.frameData == null) {
-                    throw 'Unknown frame: ${spr2.groupName}(${0})';
-                }
-                if (spr2.rawTile == null) {
-                    spr2.rawTile = spr2.lib.pages[spr2.frameData.page].clone();
-                } else {
-                    spr2.rawTile.setTexture(spr2.lib.pages[spr2.frameData.page].innerTex);
-                }
-                if (spr2.lastPage != spr2.frameData.page && spr2.onPageChange != null) {
-                    spr2.onPageChange();
-                }
-                spr2.lastPage = spr2.frameData.page;
-                spr2.setFrame(0);
-            } else {
-                spr2.setEmptyTexture();
-            }
+                        spr2.set(null, "throneEmpty");
         }
     }
 
     public function setEndingRTCState(): Void {
         this.isEndingState = true;
         var spr2: HSprite = this.spr;
-        if (null != null) {
-            if (null.pages == null || null.pages.length == 0) {
-                throw "sprite sheet has no backing texture, please generate one";
-            }
-            if (spr2.allocated && spr2.lib != null) {
-                spr2.lib.removeChild(spr2);
-            }
-            spr2.lib = null;
-            if (spr2.allocated) {
-                spr2.lib.addChild(spr2);
-            }
-            if (spr2.pivot.isUndefined) {
-                var pivot2: SpritePivot;
-                pivot2 = spr2.pivot;
-                pivot2.centerFactorX = spr2.lib.defaultCenterX;
-                pivot2.centerFactorY = spr2.lib.defaultCenterY;
-                pivot2.usingFactor = true;
-                pivot2.isUndefined = false;
-            }
-        }
-        if (spr2.groupName != "throneEnding") {
-            spr2.groupName = "throneEnding";
-        }
-        if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
-            var lib3: SpriteLib = spr2.lib;
-            var groupName2: String = spr2.groupName;
-            var var16: LibGroup;
-            if (groupName2 == null) {
-                var16 = lib3.currentGroup;
-            } else {
-                var16 = lib3.groups.get(groupName2);
-            }
-            spr2.group = var16;
-            var lib2: SpriteLib = spr2.lib;
-            var groupName3: String = spr2.groupName;
-            var var51: LibGroup;
-            if (groupName3 == null) {
-                var51 = lib2.currentGroup;
-            } else {
-                var51 = lib2.groups.get(groupName3);
-            }
-            var var21: FrameData;
-            if (var51 == null) {
-                var21 = null;
-            } else {
-                var21 = var51.frames[0];
-            }
-            spr2.frameData = var21;
-            if (spr2.frameData == null) {
-                throw 'Unknown frame: ${spr2.groupName}(${0})';
-            }
-            if (spr2.rawTile == null) {
-                spr2.rawTile = spr2.lib.pages[spr2.frameData.page].clone();
-            } else {
-                spr2.rawTile.setTexture(spr2.lib.pages[spr2.frameData.page].innerTex);
-            }
-            if (spr2.lastPage != spr2.frameData.page && spr2.onPageChange != null) {
-                spr2.onPageChange();
-            }
-            spr2.lastPage = spr2.frameData.page;
-            spr2.setFrame(0);
-        } else {
-            spr2.setEmptyTexture();
-        }
+                spr2.set(null, "throneEnding");
     }
 
     public override function canBeHitBy(by: Entity): Bool {
@@ -344,66 +229,7 @@ class Throne extends en.Interactive {
         hom.comeBack();
         this.isEndingState = true;
         var spr2: HSprite = this.spr;
-        if (null != null) {
-            if (null.pages == null || null.pages.length == 0) {
-                throw "sprite sheet has no backing texture, please generate one";
-            }
-            if (spr2.allocated && spr2.lib != null) {
-                spr2.lib.removeChild(spr2);
-            }
-            spr2.lib = null;
-            if (spr2.allocated) {
-                spr2.lib.addChild(spr2);
-            }
-            if (spr2.pivot.isUndefined) {
-                pivot2 = spr2.pivot;
-                pivot2.centerFactorX = spr2.lib.defaultCenterX;
-                pivot2.centerFactorY = spr2.lib.defaultCenterY;
-                pivot2.usingFactor = true;
-                pivot2.isUndefined = false;
-            }
-        }
-        if (spr2.groupName != "throneEmpty") {
-            spr2.groupName = "throneEmpty";
-        }
-        if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
-            var lib3: SpriteLib = spr2.lib;
-            var groupName2: String = spr2.groupName;
-            if (groupName2 == null) {
-                var18 = lib3.currentGroup;
-            } else {
-                var18 = lib3.groups.get(groupName2);
-            }
-            spr2.group = var18;
-            var lib2: SpriteLib = spr2.lib;
-            var groupName3: String = spr2.groupName;
-            if (groupName3 == null) {
-                var54 = lib2.currentGroup;
-            } else {
-                var54 = lib2.groups.get(groupName3);
-            }
-            if (var54 == null) {
-                var23 = null;
-            } else {
-                var23 = var54.frames[0];
-            }
-            spr2.frameData = var23;
-            if (spr2.frameData == null) {
-                throw 'Unknown frame: ${spr2.groupName}(${0})';
-            }
-            if (spr2.rawTile == null) {
-                spr2.rawTile = spr2.lib.pages[spr2.frameData.page].clone();
-            } else {
-                spr2.rawTile.setTexture(spr2.lib.pages[spr2.frameData.page].innerTex);
-            }
-            if (spr2.lastPage != spr2.frameData.page && spr2.onPageChange != null) {
-                spr2.onPageChange();
-            }
-            spr2.lastPage = spr2.frameData.page;
-            spr2.setFrame(0);
-        } else {
-            spr2.setEmptyTexture();
-        }
+                spr2.set(null, "throneEmpty");
         return;
     });
     }
@@ -418,70 +244,7 @@ class Throne extends en.Interactive {
         var5.story.counters.set("kingKilled", 1);
         var spr2: HSprite = this.spr;
         var slib2: SpriteLib = this._level.slib;
-        if (slib2 != null) {
-            if (slib2.pages == null || slib2.pages.length == 0) {
-                throw "sprite sheet has no backing texture, please generate one";
-            }
-            if (spr2.allocated && spr2.lib != null) {
-                spr2.lib.removeChild(spr2);
-            }
-            spr2.lib = slib2;
-            if (spr2.allocated) {
-                spr2.lib.addChild(spr2);
-            }
-            if (spr2.pivot.isUndefined) {
-                var pivot2: SpritePivot;
-                pivot2 = spr2.pivot;
-                pivot2.centerFactorX = spr2.lib.defaultCenterX;
-                pivot2.centerFactorY = spr2.lib.defaultCenterY;
-                pivot2.usingFactor = true;
-                pivot2.isUndefined = false;
-            }
-        }
-        if (spr2.groupName != "trhoneBroken") {
-            spr2.groupName = "trhoneBroken";
-        }
-        if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
-            var lib3: SpriteLib = spr2.lib;
-            var groupName2: String = spr2.groupName;
-            var var23: LibGroup;
-            if (groupName2 == null) {
-                var23 = lib3.currentGroup;
-            } else {
-                var23 = lib3.groups.get(groupName2);
-            }
-            spr2.group = var23;
-            var lib2: SpriteLib = spr2.lib;
-            var groupName3: String = spr2.groupName;
-            var var66: LibGroup;
-            if (groupName3 == null) {
-                var66 = lib2.currentGroup;
-            } else {
-                var66 = lib2.groups.get(groupName3);
-            }
-            var var27: FrameData;
-            if (var66 == null) {
-                var27 = null;
-            } else {
-                var27 = var66.frames[0];
-            }
-            spr2.frameData = var27;
-            if (spr2.frameData == null) {
-                throw 'Unknown frame: ${spr2.groupName}(${0})';
-            }
-            if (spr2.rawTile == null) {
-                spr2.rawTile = spr2.lib.pages[spr2.frameData.page].clone();
-            } else {
-                spr2.rawTile.setTexture(spr2.lib.pages[spr2.frameData.page].innerTex);
-            }
-            if (spr2.lastPage != spr2.frameData.page && spr2.onPageChange != null) {
-                spr2.onPageChange();
-            }
-            spr2.lastPage = spr2.frameData.page;
-            spr2.setFrame(0);
-        } else {
-            spr2.setEmptyTexture();
-        }
+                spr2.set(slib2, "trhoneBroken");
         var var104: User;
         if (this._level == null) {
             var104 = null;

@@ -4832,71 +4832,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                         sprLib = this.spr.lib;
                         sprGroupName = this.spr.groupName;
                         var10 = this.spr.frame;
-                        if (sprLib != null) {
-                            if (sprLib.pages == null || sprLib.pages.length == 0) {
-                                throw "sprite sheet has no backing texture, please generate one";
-                            }
-                            if (sprGroupName == null) {
-                                outlineDummy2.groupName = null;
-                                outlineDummy2.group = null;
-                                outlineDummy2.frameData = null;
-                            }
-                            if (outlineDummy2.allocated && outlineDummy2.lib != null) {
-                                outlineDummy2.lib.removeChild(outlineDummy2);
-                            }
-                            outlineDummy2.lib = sprLib;
-                            if (outlineDummy2.allocated) {
-                                outlineDummy2.lib.addChild(outlineDummy2);
-                            }
-                            if (outlineDummy2.pivot.isUndefined) {
-                                pivot2 = outlineDummy2.pivot;
-                                pivot2.centerFactorX = outlineDummy2.lib.defaultCenterX;
-                                pivot2.centerFactorY = outlineDummy2.lib.defaultCenterY;
-                                pivot2.usingFactor = true;
-                                pivot2.isUndefined = false;
-                            }
-                        }
-                        if (sprGroupName != null && sprGroupName != outlineDummy2.groupName) {
-                            outlineDummy2.groupName = sprGroupName;
-                        }
-                        if (!outlineDummy2.destroyed && outlineDummy2.lib != null && outlineDummy2.groupName != null) {
-                            lib3 = outlineDummy2.lib;
-                            groupName2 = outlineDummy2.groupName;
-                            if (groupName2 == null) {
-                                var281 = lib3.currentGroup;
-                            } else {
-                                var281 = lib3.groups.get(groupName2);
-                            }
-                            outlineDummy2.group = var281;
-                            lib2 = outlineDummy2.lib;
-                            groupName3 = outlineDummy2.groupName;
-                            if (groupName3 == null) {
-                                var284 = lib2.currentGroup;
-                            } else {
-                                var284 = lib2.groups.get(groupName3);
-                            }
-                            if (var284 == null) {
-                                var287 = null;
-                            } else {
-                                var287 = var284.frames[var10];
-                            }
-                            outlineDummy2.frameData = var287;
-                            if (outlineDummy2.frameData == null) {
-                                throw 'Unknown frame: ${outlineDummy2.groupName}($var10)';
-                            }
-                            if (outlineDummy2.rawTile == null) {
-                                outlineDummy2.rawTile = outlineDummy2.lib.pages[outlineDummy2.frameData.page].clone();
-                            } else {
-                                outlineDummy2.rawTile.setTexture(outlineDummy2.lib.pages[outlineDummy2.frameData.page].innerTex);
-                            }
-                            if (outlineDummy2.lastPage != outlineDummy2.frameData.page && outlineDummy2.onPageChange != null) {
-                                outlineDummy2.onPageChange();
-                            }
-                            outlineDummy2.lastPage = outlineDummy2.frameData.page;
-                            outlineDummy2.setFrame(var10);
-                        } else {
-                            outlineDummy2.setEmptyTexture();
-                        }
+                                                outlineDummy2.set(sprLib, sprGroupName, var10);
                         this.outlineDummy.pivot.copyFrom(this.spr.pivot);
                     }
                     outlineDummy3 = this.outlineDummy;

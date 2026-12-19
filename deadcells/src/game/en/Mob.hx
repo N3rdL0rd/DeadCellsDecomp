@@ -6738,67 +6738,8 @@ class Mob extends Entity {
             var g: en.Grenade = new en.Grenade(this, 3.0);
             g.init();
             var gSpr: HSprite = g.spr;
-            if (null != null) {
-                if (null.pages == null || null.pages.length == 0) {
-                    throw "sprite sheet has no backing texture, please generate one";
-                }
-                if (gSpr.allocated && gSpr.lib != null) {
-                    gSpr.lib.removeChild(gSpr);
-                }
-                gSpr.lib = null;
-                if (gSpr.allocated) {
-                    gSpr.lib.addChild(gSpr);
-                }
-                if (gSpr.pivot.isUndefined) {
-                    pivot2 = gSpr.pivot;
-                    pivot2.centerFactorX = gSpr.lib.defaultCenterX;
-                    pivot2.centerFactorY = gSpr.lib.defaultCenterY;
-                    pivot2.usingFactor = true;
-                    pivot2.isUndefined = false;
-                }
-            }
-            var77 = gSpr.groupName;
-            if (var77 != "alchemyGrenade") {
-                gSpr.groupName = "alchemyGrenade";
-            }
-            if (!gSpr.destroyed && gSpr.lib != null && gSpr.groupName != null) {
-                lib3 = gSpr.lib;
-                groupName2 = gSpr.groupName;
-                if (groupName2 == null) {
-                    var103 = lib3.currentGroup;
-                } else {
-                    var103 = lib3.groups.get(groupName2);
-                }
-                gSpr.group = var103;
-                lib2 = gSpr.lib;
-                var77 = gSpr.groupName;
-                if (var77 == null) {
-                    var1132 = lib2.currentGroup;
-                } else {
-                    var1132 = lib2.groups.get(var77);
-                }
-                if (var1132 == null) {
-                    var106 = null;
-                } else {
-                    var106 = var1132.frames[0];
-                }
-                gSpr.frameData = var106;
-                if (gSpr.frameData == null) {
-                    throw 'Unknown frame: ${gSpr.groupName}(${0})';
-                }
-                if (gSpr.rawTile == null) {
-                    gSpr.rawTile = gSpr.lib.pages[gSpr.frameData.page].clone();
-                } else {
-                    gSpr.rawTile.setTexture(gSpr.lib.pages[gSpr.frameData.page].innerTex);
-                }
-                if (gSpr.lastPage != gSpr.frameData.page && gSpr.onPageChange != null) {
-                    gSpr.onPageChange();
-                }
-                gSpr.lastPage = gSpr.frameData.page;
-                gSpr.setFrame(0);
-            } else {
-                gSpr.setEmptyTexture();
-            }
+                        var77 = gSpr.groupName;
+            gSpr.set(null, "alchemyGrenade");
             g.isMinorGrenade = true;
             g.throwFree(-this.dir * 0.05, -0.15);
             g.color = 13674063;

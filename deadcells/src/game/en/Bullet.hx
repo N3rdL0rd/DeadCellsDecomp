@@ -275,64 +275,7 @@ class Bullet extends Entity {
             var aSpr: HSprite = a.spr;
             var sprLib: SpriteLib = this.spr.lib;
             var ammoSkin2: String = this.ammoSkin;
-            if (sprLib != null) {
-                if (sprLib.pages == null || sprLib.pages.length == 0) {
-                    throw "sprite sheet has no backing texture, please generate one";
-                }
-                if (ammoSkin2 == null) {
-                    aSpr.groupName = null;
-                    aSpr.group = null;
-                    aSpr.frameData = null;
-                }
-                if (aSpr.allocated && aSpr.lib != null) {
-                    aSpr.lib.removeChild(aSpr);
-                }
-                aSpr.lib = sprLib;
-                if (aSpr.allocated) {
-                    aSpr.lib.addChild(aSpr);
-                }
-                if (aSpr.pivot.isUndefined) {
-                    var pivot2: SpritePivot;
-                    pivot2 = aSpr.pivot;
-                    pivot2.centerFactorX = aSpr.lib.defaultCenterX;
-                    pivot2.centerFactorY = aSpr.lib.defaultCenterY;
-                    pivot2.usingFactor = true;
-                    pivot2.isUndefined = false;
-                }
-            }
-            if (ammoSkin2 != null && ammoSkin2 != aSpr.groupName) {
-                aSpr.groupName = ammoSkin2;
-            }
-            if (!aSpr.destroyed && aSpr.lib != null && aSpr.groupName != null) {
-                var lib3: SpriteLib;
-                lib3 = aSpr.lib;
-                var groupName2: String;
-                groupName2 = aSpr.groupName;
-                var var86: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
-                aSpr.group = var86;
-                var lib2: SpriteLib;
-                lib2 = aSpr.lib;
-                var groupName3: String;
-                groupName3 = aSpr.groupName;
-                var var88: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
-                var var91: FrameData = (var88 == null ? null : var88.frames[0]);
-                aSpr.frameData = var91;
-                if (aSpr.frameData == null) {
-                    throw 'Unknown frame: ${aSpr.groupName}(${0})';
-                }
-                if (aSpr.rawTile == null) {
-                    aSpr.rawTile = aSpr.lib.pages[aSpr.frameData.page].clone();
-                } else {
-                    aSpr.rawTile.setTexture(aSpr.lib.pages[aSpr.frameData.page].innerTex);
-                }
-                if (aSpr.lastPage != aSpr.frameData.page && aSpr.onPageChange != null) {
-                    aSpr.onPageChange();
-                }
-                aSpr.lastPage = aSpr.frameData.page;
-                aSpr.setFrame(0);
-            } else {
-                aSpr.setEmptyTexture();
-            }
+                        aSpr.set(sprLib, ammoSkin2);
         } else {
             var sprGroupName: String = this.spr.groupName;
             if (sprGroupName == null) {
@@ -344,123 +287,14 @@ class Bullet extends Entity {
                 sprGroupName2 = this.spr.groupName;
                 var sprFrame: Int;
                 sprFrame = this.spr.frame;
-                if (sprLib2 != null) {
-                    if (sprLib2.pages == null || sprLib2.pages.length == 0) {
-                        throw "sprite sheet has no backing texture, please generate one";
-                    }
-                    if (sprGroupName2 == null) {
-                        aSpr2.groupName = null;
-                        aSpr2.group = null;
-                        aSpr2.frameData = null;
-                    }
-                    if (aSpr2.allocated && aSpr2.lib != null) {
-                        aSpr2.lib.removeChild(aSpr2);
-                    }
-                    aSpr2.lib = sprLib2;
-                    if (aSpr2.allocated) {
-                        aSpr2.lib.addChild(aSpr2);
-                    }
-                    if (aSpr2.pivot.isUndefined) {
-                        var pivot3: SpritePivot;
-                        pivot3 = aSpr2.pivot;
-                        pivot3.centerFactorX = aSpr2.lib.defaultCenterX;
-                        pivot3.centerFactorY = aSpr2.lib.defaultCenterY;
-                        pivot3.usingFactor = true;
-                        pivot3.isUndefined = false;
-                    }
-                }
-                if (sprGroupName2 != null && sprGroupName2 != aSpr2.groupName) {
-                    aSpr2.groupName = sprGroupName2;
-                }
-                if (!aSpr2.destroyed && aSpr2.lib != null && aSpr2.groupName != null) {
-                    var lib4: SpriteLib;
-                    lib4 = aSpr2.lib;
-                    var groupName4: String;
-                    groupName4 = aSpr2.groupName;
-                    var var165: LibGroup = (groupName4 == null ? lib4.currentGroup : lib4.groups.get(groupName4));
-                    aSpr2.group = var165;
-                    var lib5: SpriteLib;
-                    lib5 = aSpr2.lib;
-                    var groupName5: String;
-                    groupName5 = aSpr2.groupName;
-                    var var170: LibGroup = (groupName5 == null ? lib5.currentGroup : lib5.groups.get(groupName5));
-                    var var173: FrameData = (var170 == null ? null : var170.frames[sprFrame]);
-                    aSpr2.frameData = var173;
-                    if (aSpr2.frameData == null) {
-                        throw 'Unknown frame: ${aSpr2.groupName}($sprFrame)';
-                    }
-                    if (aSpr2.rawTile == null) {
-                        aSpr2.rawTile = aSpr2.lib.pages[aSpr2.frameData.page].clone();
-                    } else {
-                        aSpr2.rawTile.setTexture(aSpr2.lib.pages[aSpr2.frameData.page].innerTex);
-                    }
-                    if (aSpr2.lastPage != aSpr2.frameData.page && aSpr2.onPageChange != null) {
-                        aSpr2.onPageChange();
-                    }
-                    aSpr2.lastPage = aSpr2.frameData.page;
-                    aSpr2.setFrame(sprFrame);
-                } else {
-                    aSpr2.setEmptyTexture();
-                }
+                                aSpr2.set(sprLib2, sprGroupName2, sprFrame);
             } else {
                 if (sprGroupName == "ballArrow") {
                     var aSpr3: HSprite;
                     aSpr3 = a.spr;
                     var assetsGameElements: SpriteLib;
                     assetsGameElements = Assets.gameElements;
-                    if (assetsGameElements != null) {
-                        if (assetsGameElements.pages == null || assetsGameElements.pages.length == 0) {
-                            throw "sprite sheet has no backing texture, please generate one";
-                        }
-                        if (aSpr3.allocated && aSpr3.lib != null) {
-                            aSpr3.lib.removeChild(aSpr3);
-                        }
-                        aSpr3.lib = assetsGameElements;
-                        if (aSpr3.allocated) {
-                            aSpr3.lib.addChild(aSpr3);
-                        }
-                        if (aSpr3.pivot.isUndefined) {
-                            var pivot4: SpritePivot;
-                            pivot4 = aSpr3.pivot;
-                            pivot4.centerFactorX = aSpr3.lib.defaultCenterX;
-                            pivot4.centerFactorY = aSpr3.lib.defaultCenterY;
-                            pivot4.usingFactor = true;
-                            pivot4.isUndefined = false;
-                        }
-                    }
-                    if (aSpr3.groupName != "tinyArrow") {
-                        aSpr3.groupName = "tinyArrow";
-                    }
-                    if (!aSpr3.destroyed && aSpr3.lib != null && aSpr3.groupName != null) {
-                        var lib6: SpriteLib;
-                        lib6 = aSpr3.lib;
-                        var groupName6: String;
-                        groupName6 = aSpr3.groupName;
-                        var var250: LibGroup = (groupName6 == null ? lib6.currentGroup : lib6.groups.get(groupName6));
-                        aSpr3.group = var250;
-                        var lib7: SpriteLib;
-                        lib7 = aSpr3.lib;
-                        var groupName7: String;
-                        groupName7 = aSpr3.groupName;
-                        var var255: LibGroup = (groupName7 == null ? lib7.currentGroup : lib7.groups.get(groupName7));
-                        var var258: FrameData = (var255 == null ? null : var255.frames[0]);
-                        aSpr3.frameData = var258;
-                        if (aSpr3.frameData == null) {
-                            throw 'Unknown frame: ${aSpr3.groupName}(${0})';
-                        }
-                        if (aSpr3.rawTile == null) {
-                            aSpr3.rawTile = aSpr3.lib.pages[aSpr3.frameData.page].clone();
-                        } else {
-                            aSpr3.rawTile.setTexture(aSpr3.lib.pages[aSpr3.frameData.page].innerTex);
-                        }
-                        if (aSpr3.lastPage != aSpr3.frameData.page && aSpr3.onPageChange != null) {
-                            aSpr3.onPageChange();
-                        }
-                        aSpr3.lastPage = aSpr3.frameData.page;
-                        aSpr3.setFrame(0);
-                    } else {
-                        aSpr3.setEmptyTexture();
-                    }
+                                        aSpr3.set(assetsGameElements, "tinyArrow");
                 } else {
                     var aSpr4: HSprite;
                     aSpr4 = a.spr;
@@ -470,64 +304,7 @@ class Bullet extends Entity {
                     sprGroupName3 = this.spr.groupName;
                     var sprFrame2: Int;
                     sprFrame2 = this.spr.frame;
-                    if (sprLib3 != null) {
-                        if (sprLib3.pages == null || sprLib3.pages.length == 0) {
-                            throw "sprite sheet has no backing texture, please generate one";
-                        }
-                        if (sprGroupName3 == null) {
-                            aSpr4.groupName = null;
-                            aSpr4.group = null;
-                            aSpr4.frameData = null;
-                        }
-                        if (aSpr4.allocated && aSpr4.lib != null) {
-                            aSpr4.lib.removeChild(aSpr4);
-                        }
-                        aSpr4.lib = sprLib3;
-                        if (aSpr4.allocated) {
-                            aSpr4.lib.addChild(aSpr4);
-                        }
-                        if (aSpr4.pivot.isUndefined) {
-                            var pivot5: SpritePivot;
-                            pivot5 = aSpr4.pivot;
-                            pivot5.centerFactorX = aSpr4.lib.defaultCenterX;
-                            pivot5.centerFactorY = aSpr4.lib.defaultCenterY;
-                            pivot5.usingFactor = true;
-                            pivot5.isUndefined = false;
-                        }
-                    }
-                    if (sprGroupName3 != null && sprGroupName3 != aSpr4.groupName) {
-                        aSpr4.groupName = sprGroupName3;
-                    }
-                    if (!aSpr4.destroyed && aSpr4.lib != null && aSpr4.groupName != null) {
-                        var lib8: SpriteLib;
-                        lib8 = aSpr4.lib;
-                        var groupName8: String;
-                        groupName8 = aSpr4.groupName;
-                        var var340: LibGroup = (groupName8 == null ? lib8.currentGroup : lib8.groups.get(groupName8));
-                        aSpr4.group = var340;
-                        var lib9: SpriteLib;
-                        lib9 = aSpr4.lib;
-                        var groupName9: String;
-                        groupName9 = aSpr4.groupName;
-                        var var345: LibGroup = (groupName9 == null ? lib9.currentGroup : lib9.groups.get(groupName9));
-                        var var348: FrameData = (var345 == null ? null : var345.frames[sprFrame2]);
-                        aSpr4.frameData = var348;
-                        if (aSpr4.frameData == null) {
-                            throw 'Unknown frame: ${aSpr4.groupName}($sprFrame2)';
-                        }
-                        if (aSpr4.rawTile == null) {
-                            aSpr4.rawTile = aSpr4.lib.pages[aSpr4.frameData.page].clone();
-                        } else {
-                            aSpr4.rawTile.setTexture(aSpr4.lib.pages[aSpr4.frameData.page].innerTex);
-                        }
-                        if (aSpr4.lastPage != aSpr4.frameData.page && aSpr4.onPageChange != null) {
-                            aSpr4.onPageChange();
-                        }
-                        aSpr4.lastPage = aSpr4.frameData.page;
-                        aSpr4.setFrame(sprFrame2);
-                    } else {
-                        aSpr4.setEmptyTexture();
-                    }
+                                        aSpr4.set(sprLib3, sprGroupName3, sprFrame2);
                 }
             }
         }
@@ -1555,74 +1332,7 @@ if (var109 <= 0.0) {
             if (var72) {
                 var spr2: HSprite;
                 spr2 = this.spr;
-                if (null != null) {
-                    if (null.pages == null || null.pages.length == 0) {
-                        throw "sprite sheet has no backing texture, please generate one";
-                    }
-                    if (spr2.allocated && spr2.lib != null) {
-                        spr2.lib.removeChild(spr2);
-                    }
-                    spr2.lib = null;
-                    if (spr2.allocated) {
-                        spr2.lib.addChild(spr2);
-                    }
-                    if (spr2.pivot.isUndefined) {
-                        var pivot2: SpritePivot;
-                        pivot2 = spr2.pivot;
-                        pivot2.centerFactorX = spr2.lib.defaultCenterX;
-                        pivot2.centerFactorY = spr2.lib.defaultCenterY;
-                        pivot2.usingFactor = true;
-                        pivot2.isUndefined = false;
-                    }
-                }
-                if (spr2.groupName != "magicArrow") {
-                    spr2.groupName = "magicArrow";
-                }
-                if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
-                    var lib3: SpriteLib;
-                    lib3 = spr2.lib;
-                    var groupName2: String;
-                    groupName2 = spr2.groupName;
-                    var var101: LibGroup;
-                    if (groupName2 == null) {
-                        var101 = lib3.currentGroup;
-                    } else {
-                        var101 = lib3.groups.get(groupName2);
-                    }
-                    spr2.group = var101;
-                    var lib2: SpriteLib;
-                    lib2 = spr2.lib;
-                    var groupName3: String;
-                    groupName3 = spr2.groupName;
-                    var var105: LibGroup;
-                    if (groupName3 == null) {
-                        var105 = lib2.currentGroup;
-                    } else {
-                        var105 = lib2.groups.get(groupName3);
-                    }
-                    var var31: FrameData;
-                    if (var105 == null) {
-                        var31 = null;
-                    } else {
-                        var31 = var105.frames[0];
-                    }
-                    spr2.frameData = var31;
-                    if (spr2.frameData == null) {
-                        throw 'Unknown frame: ${spr2.groupName}(${0})';
-                    }
-                    if (spr2.rawTile == null) {
-                        spr2.rawTile = spr2.lib.pages[spr2.frameData.page].clone();
-                    } else {
-                        spr2.rawTile.setTexture(spr2.lib.pages[spr2.frameData.page].innerTex);
-                    }
-                    if (spr2.lastPage != spr2.frameData.page && spr2.onPageChange != null) {
-                        spr2.onPageChange();
-                    }
-                    spr2.lastPage = spr2.frameData.page;
-                    spr2.setFrame(0);
-                } else {
-                    spr2.setEmptyTexture();
-                }
+                                spr2.set(null, "magicArrow");
             }
             this.onBlock = function(byEnt: Bool) {
 };

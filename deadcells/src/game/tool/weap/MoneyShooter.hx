@@ -109,70 +109,7 @@ class MoneyShooter extends tool.Cooldown.Weapon {
         b.tail = en.BulletTail.Line(cast(super.get_curSkillInf().glowColor, Int), 0.7, null);
         var bSpr: HSprite = b.spr;
         var var153: Int = 1 + Std.random(3);
-        if (null != null) {
-            if (null.pages == null || null.pages.length == 0) {
-                throw "sprite sheet has no backing texture, please generate one";
-            }
-            if (bSpr.allocated && bSpr.lib != null) {
-                bSpr.lib.removeChild(bSpr);
-            }
-            bSpr.lib = null;
-            if (bSpr.allocated) {
-                bSpr.lib.addChild(bSpr);
-            }
-            if (bSpr.pivot.isUndefined) {
-                var pivot2: SpritePivot;
-                pivot2 = bSpr.pivot;
-                pivot2.centerFactorX = bSpr.lib.defaultCenterX;
-                pivot2.centerFactorY = bSpr.lib.defaultCenterY;
-                pivot2.usingFactor = true;
-                pivot2.isUndefined = false;
-            }
-        }
-        if (bSpr.groupName != "goldNugget") {
-            bSpr.groupName = "goldNugget";
-        }
-        if (!bSpr.destroyed && bSpr.lib != null && bSpr.groupName != null) {
-            var lib3: SpriteLib = bSpr.lib;
-            var groupName2: String = bSpr.groupName;
-            var var50: LibGroup;
-            if (groupName2 == null) {
-                var50 = lib3.currentGroup;
-            } else {
-                var50 = lib3.groups.get(groupName2);
-            }
-            bSpr.group = var50;
-            var lib2: SpriteLib = bSpr.lib;
-            var groupName3: String = bSpr.groupName;
-            var var179: LibGroup;
-            if (groupName3 == null) {
-                var179 = lib2.currentGroup;
-            } else {
-                var179 = lib2.groups.get(groupName3);
-            }
-            var var55: FrameData;
-            if (var179 == null) {
-                var55 = null;
-            } else {
-                var55 = var179.frames[var153];
-            }
-            bSpr.frameData = var55;
-            if (bSpr.frameData == null) {
-                throw 'Unknown frame: ${bSpr.groupName}($var153)';
-            }
-            if (bSpr.rawTile == null) {
-                bSpr.rawTile = bSpr.lib.pages[bSpr.frameData.page].clone();
-            } else {
-                bSpr.rawTile.setTexture(bSpr.lib.pages[bSpr.frameData.page].innerTex);
-            }
-            if (bSpr.lastPage != bSpr.frameData.page && bSpr.onPageChange != null) {
-                bSpr.onPageChange();
-            }
-            bSpr.lastPage = bSpr.frameData.page;
-            bSpr.setFrame(var153);
-        } else {
-            bSpr.setEmptyTexture();
-        }
+                bSpr.set(null, "goldNugget", var153);
         var glowColor2: Int = cast(super.get_curSkillInf().glowColor, Int);
         b.removeAllLights(true);
         b.createLight(glowColor2, 1.2, 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);

@@ -572,67 +572,8 @@ class StandardTurret extends en.active.Turret {
         var b: en.Bullet = new en.Bullet(this, atk, (var385 == 1 ? 0.0 : 3.14) + var400 * (Std.random(2) * 2 - 1), 1.0, "smallArrow");
         b.init();
         var bSpr: HSprite = b.spr;
-        if (null != null) {
-            if (null.pages == null || null.pages.length == 0) {
-                throw "sprite sheet has no backing texture, please generate one";
-            }
-            if (bSpr.allocated && bSpr.lib != null) {
-                bSpr.lib.removeChild(bSpr);
-            }
-            bSpr.lib = null;
-            if (bSpr.allocated) {
-                bSpr.lib.addChild(bSpr);
-            }
-            if (bSpr.pivot.isUndefined) {
-                pivot2 = bSpr.pivot;
-                pivot2.centerFactorX = bSpr.lib.defaultCenterX;
-                pivot2.centerFactorY = bSpr.lib.defaultCenterY;
-                pivot2.usingFactor = true;
-                pivot2.isUndefined = false;
-            }
-        }
-        var var434: String = bSpr.groupName;
-        if (var434 != "flyingSaw") {
-            bSpr.groupName = "flyingSaw";
-        }
-        if (!bSpr.destroyed && bSpr.lib != null && bSpr.groupName != null) {
-            var lib3: SpriteLib = bSpr.lib;
-            var groupName2: String = bSpr.groupName;
-            if (groupName2 == null) {
-                var63 = lib3.currentGroup;
-            } else {
-                var63 = lib3.groups.get(groupName2);
-            }
-            bSpr.group = var63;
-            var lib2: SpriteLib = bSpr.lib;
-            var434 = bSpr.groupName;
-            if (var434 == null) {
-                var443 = lib2.currentGroup;
-            } else {
-                var443 = lib2.groups.get(var434);
-            }
-            if (var443 == null) {
-                var66 = null;
-            } else {
-                var66 = var443.frames[0];
-            }
-            bSpr.frameData = var66;
-            if (bSpr.frameData == null) {
-                throw 'Unknown frame: ${bSpr.groupName}(${0})';
-            }
-            if (bSpr.rawTile == null) {
-                bSpr.rawTile = bSpr.lib.pages[bSpr.frameData.page].clone();
-            } else {
-                bSpr.rawTile.setTexture(bSpr.lib.pages[bSpr.frameData.page].innerTex);
-            }
-            if (bSpr.lastPage != bSpr.frameData.page && bSpr.onPageChange != null) {
-                bSpr.onPageChange();
-            }
-            bSpr.lastPage = bSpr.frameData.page;
-            bSpr.setFrame(0);
-        } else {
-            bSpr.setEmptyTexture();
-        }
+                var var434: String = bSpr.groupName;
+        bSpr.set(null, "flyingSaw");
         b.maxDist = this.rangeCase * 1.3 * 24.0;
         b.tail = en.BulletTail.Line(5668508, 0.5, null);
         b.addAllAffixesFrom(this.item);

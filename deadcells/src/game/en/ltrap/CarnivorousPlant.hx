@@ -134,213 +134,21 @@ class CarnivorousPlant extends en.LevelTrap {
     public function setOpenSprites(): Void {
         var rootSprite2: HSprite = this.rootSprite;
         var assetsGameElements: SpriteLib = Assets.gameElements;
-        if (assetsGameElements != null) {
-            if (assetsGameElements.pages == null || assetsGameElements.pages.length == 0) {
-                throw "sprite sheet has no backing texture, please generate one";
-            }
-            if (rootSprite2.allocated && rootSprite2.lib != null) {
-                rootSprite2.lib.removeChild(rootSprite2);
-            }
-            rootSprite2.lib = assetsGameElements;
-            if (rootSprite2.allocated) {
-                rootSprite2.lib.addChild(rootSprite2);
-            }
-            if (rootSprite2.pivot.isUndefined) {
-                var pivot2: SpritePivot;
-                pivot2 = rootSprite2.pivot;
-                pivot2.centerFactorX = rootSprite2.lib.defaultCenterX;
-                pivot2.centerFactorY = rootSprite2.lib.defaultCenterY;
-                pivot2.usingFactor = true;
-                pivot2.isUndefined = false;
-            }
-        }
-        if (rootSprite2.groupName != "flytrapOpen_Plants") {
-            rootSprite2.groupName = "flytrapOpen_Plants";
-        }
-        if (!rootSprite2.destroyed && rootSprite2.lib != null && rootSprite2.groupName != null) {
-            var lib3: SpriteLib = rootSprite2.lib;
-            var groupName2: String = rootSprite2.groupName;
-            var var17: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
-            rootSprite2.group = var17;
-            var lib2: SpriteLib = rootSprite2.lib;
-            var groupName3: String = rootSprite2.groupName;
-            var var51: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
-            var var22: FrameData = (var51 == null ? null : var51.frames[0]);
-            rootSprite2.frameData = var22;
-            if (rootSprite2.frameData == null) {
-                throw 'Unknown frame: ${rootSprite2.groupName}(${0})';
-            }
-            if (rootSprite2.rawTile == null) {
-                rootSprite2.rawTile = rootSprite2.lib.pages[rootSprite2.frameData.page].clone();
-            } else {
-                rootSprite2.rawTile.setTexture(rootSprite2.lib.pages[rootSprite2.frameData.page].innerTex);
-            }
-            if (rootSprite2.lastPage != rootSprite2.frameData.page && rootSprite2.onPageChange != null) {
-                rootSprite2.onPageChange();
-            }
-            rootSprite2.lastPage = rootSprite2.frameData.page;
-            rootSprite2.setFrame(0);
-        } else {
-            rootSprite2.setEmptyTexture();
-        }
+                rootSprite2.set(assetsGameElements, "flytrapOpen_Plants");
         this.backSprite.set_visible(true);
         var frontSprite2: HSprite = this.frontSprite;
         var assetsGameElements2: SpriteLib = Assets.gameElements;
-        if (assetsGameElements2 != null) {
-            if (assetsGameElements2.pages == null || assetsGameElements2.pages.length == 0) {
-                throw "sprite sheet has no backing texture, please generate one";
-            }
-            if (frontSprite2.allocated && frontSprite2.lib != null) {
-                frontSprite2.lib.removeChild(frontSprite2);
-            }
-            frontSprite2.lib = assetsGameElements2;
-            if (frontSprite2.allocated) {
-                frontSprite2.lib.addChild(frontSprite2);
-            }
-            if (frontSprite2.pivot.isUndefined) {
-                var pivot3: SpritePivot;
-                pivot3 = frontSprite2.pivot;
-                pivot3.centerFactorX = frontSprite2.lib.defaultCenterX;
-                pivot3.centerFactorY = frontSprite2.lib.defaultCenterY;
-                pivot3.usingFactor = true;
-                pivot3.isUndefined = false;
-            }
-        }
-        if (frontSprite2.groupName != "flytrapOpen_MouthFront") {
-            frontSprite2.groupName = "flytrapOpen_MouthFront";
-        }
-        if (!frontSprite2.destroyed && frontSprite2.lib != null && frontSprite2.groupName != null) {
-            var lib4: SpriteLib = frontSprite2.lib;
-            var groupName4: String = frontSprite2.groupName;
-            var var124: LibGroup = (groupName4 == null ? lib4.currentGroup : lib4.groups.get(groupName4));
-            frontSprite2.group = var124;
-            var lib5: SpriteLib = frontSprite2.lib;
-            var groupName5: String = frontSprite2.groupName;
-            var var129: LibGroup = (groupName5 == null ? lib5.currentGroup : lib5.groups.get(groupName5));
-            var var132: FrameData = (var129 == null ? null : var129.frames[0]);
-            frontSprite2.frameData = var132;
-            if (frontSprite2.frameData == null) {
-                throw 'Unknown frame: ${frontSprite2.groupName}(${0})';
-            }
-            if (frontSprite2.rawTile == null) {
-                frontSprite2.rawTile = frontSprite2.lib.pages[frontSprite2.frameData.page].clone();
-            } else {
-                frontSprite2.rawTile.setTexture(frontSprite2.lib.pages[frontSprite2.frameData.page].innerTex);
-            }
-            if (frontSprite2.lastPage != frontSprite2.frameData.page && frontSprite2.onPageChange != null) {
-                frontSprite2.onPageChange();
-            }
-            frontSprite2.lastPage = frontSprite2.frameData.page;
-            frontSprite2.setFrame(0);
-        } else {
-            frontSprite2.setEmptyTexture();
-        }
+                frontSprite2.set(assetsGameElements2, "flytrapOpen_MouthFront");
     }
 
     public function setClosedSprites(): Void {
         var rootSprite2: HSprite = this.rootSprite;
         var assetsGameElements: SpriteLib = Assets.gameElements;
-        if (assetsGameElements != null) {
-            if (assetsGameElements.pages == null || assetsGameElements.pages.length == 0) {
-                throw "sprite sheet has no backing texture, please generate one";
-            }
-            if (rootSprite2.allocated && rootSprite2.lib != null) {
-                rootSprite2.lib.removeChild(rootSprite2);
-            }
-            rootSprite2.lib = assetsGameElements;
-            if (rootSprite2.allocated) {
-                rootSprite2.lib.addChild(rootSprite2);
-            }
-            if (rootSprite2.pivot.isUndefined) {
-                var pivot2: SpritePivot;
-                pivot2 = rootSprite2.pivot;
-                pivot2.centerFactorX = rootSprite2.lib.defaultCenterX;
-                pivot2.centerFactorY = rootSprite2.lib.defaultCenterY;
-                pivot2.usingFactor = true;
-                pivot2.isUndefined = false;
-            }
-        }
-        if (rootSprite2.groupName != "flytrapClosed_Plants") {
-            rootSprite2.groupName = "flytrapClosed_Plants";
-        }
-        if (!rootSprite2.destroyed && rootSprite2.lib != null && rootSprite2.groupName != null) {
-            var lib3: SpriteLib = rootSprite2.lib;
-            var groupName2: String = rootSprite2.groupName;
-            var var17: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
-            rootSprite2.group = var17;
-            var lib2: SpriteLib = rootSprite2.lib;
-            var groupName3: String = rootSprite2.groupName;
-            var var51: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
-            var var22: FrameData = (var51 == null ? null : var51.frames[0]);
-            rootSprite2.frameData = var22;
-            if (rootSprite2.frameData == null) {
-                throw 'Unknown frame: ${rootSprite2.groupName}(${0})';
-            }
-            if (rootSprite2.rawTile == null) {
-                rootSprite2.rawTile = rootSprite2.lib.pages[rootSprite2.frameData.page].clone();
-            } else {
-                rootSprite2.rawTile.setTexture(rootSprite2.lib.pages[rootSprite2.frameData.page].innerTex);
-            }
-            if (rootSprite2.lastPage != rootSprite2.frameData.page && rootSprite2.onPageChange != null) {
-                rootSprite2.onPageChange();
-            }
-            rootSprite2.lastPage = rootSprite2.frameData.page;
-            rootSprite2.setFrame(0);
-        } else {
-            rootSprite2.setEmptyTexture();
-        }
+                rootSprite2.set(assetsGameElements, "flytrapClosed_Plants");
         this.backSprite.set_visible(false);
         var frontSprite2: HSprite = this.frontSprite;
         var assetsGameElements2: SpriteLib = Assets.gameElements;
-        if (assetsGameElements2 != null) {
-            if (assetsGameElements2.pages == null || assetsGameElements2.pages.length == 0) {
-                throw "sprite sheet has no backing texture, please generate one";
-            }
-            if (frontSprite2.allocated && frontSprite2.lib != null) {
-                frontSprite2.lib.removeChild(frontSprite2);
-            }
-            frontSprite2.lib = assetsGameElements2;
-            if (frontSprite2.allocated) {
-                frontSprite2.lib.addChild(frontSprite2);
-            }
-            if (frontSprite2.pivot.isUndefined) {
-                var pivot3: SpritePivot;
-                pivot3 = frontSprite2.pivot;
-                pivot3.centerFactorX = frontSprite2.lib.defaultCenterX;
-                pivot3.centerFactorY = frontSprite2.lib.defaultCenterY;
-                pivot3.usingFactor = true;
-                pivot3.isUndefined = false;
-            }
-        }
-        if (frontSprite2.groupName != "flytrapClosed_Mouth") {
-            frontSprite2.groupName = "flytrapClosed_Mouth";
-        }
-        if (!frontSprite2.destroyed && frontSprite2.lib != null && frontSprite2.groupName != null) {
-            var lib4: SpriteLib = frontSprite2.lib;
-            var groupName4: String = frontSprite2.groupName;
-            var var124: LibGroup = (groupName4 == null ? lib4.currentGroup : lib4.groups.get(groupName4));
-            frontSprite2.group = var124;
-            var lib5: SpriteLib = frontSprite2.lib;
-            var groupName5: String = frontSprite2.groupName;
-            var var129: LibGroup = (groupName5 == null ? lib5.currentGroup : lib5.groups.get(groupName5));
-            var var132: FrameData = (var129 == null ? null : var129.frames[0]);
-            frontSprite2.frameData = var132;
-            if (frontSprite2.frameData == null) {
-                throw 'Unknown frame: ${frontSprite2.groupName}(${0})';
-            }
-            if (frontSprite2.rawTile == null) {
-                frontSprite2.rawTile = frontSprite2.lib.pages[frontSprite2.frameData.page].clone();
-            } else {
-                frontSprite2.rawTile.setTexture(frontSprite2.lib.pages[frontSprite2.frameData.page].innerTex);
-            }
-            if (frontSprite2.lastPage != frontSprite2.frameData.page && frontSprite2.onPageChange != null) {
-                frontSprite2.onPageChange();
-            }
-            frontSprite2.lastPage = frontSprite2.frameData.page;
-            frontSprite2.setFrame(0);
-        } else {
-            frontSprite2.setEmptyTexture();
-        }
+                frontSprite2.set(assetsGameElements2, "flytrapClosed_Mouth");
     }
 
     public function open(): Void {

@@ -338,66 +338,7 @@ class Hammer extends en.Mob {
         var var73: Float = 0.25 + Math.random() * 0.15000000000000002;
         g.throwFree(var68, -var73);
         var gSpr: HSprite = g.spr;
-        if (null != null) {
-            if (null.pages == null || null.pages.length == 0) {
-                throw "sprite sheet has no backing texture, please generate one";
-            }
-            if (gSpr.allocated && gSpr.lib != null) {
-                gSpr.lib.removeChild(gSpr);
-            }
-            gSpr.lib = null;
-            if (gSpr.allocated) {
-                gSpr.lib.addChild(gSpr);
-            }
-            if (gSpr.pivot.isUndefined) {
-                pivot2 = gSpr.pivot;
-                pivot2.centerFactorX = gSpr.lib.defaultCenterX;
-                pivot2.centerFactorY = gSpr.lib.defaultCenterY;
-                pivot2.usingFactor = true;
-                pivot2.isUndefined = false;
-            }
-        }
-        if (gSpr.groupName != "ennemyGrenade") {
-            gSpr.groupName = "ennemyGrenade";
-        }
-        if (!gSpr.destroyed && gSpr.lib != null && gSpr.groupName != null) {
-            var lib3: SpriteLib = gSpr.lib;
-            var groupName2: String = gSpr.groupName;
-            if (groupName2 == null) {
-                var25 = lib3.currentGroup;
-            } else {
-                var25 = lib3.groups.get(groupName2);
-            }
-            gSpr.group = var25;
-            var lib2: SpriteLib = gSpr.lib;
-            var groupName3: String = gSpr.groupName;
-            if (groupName3 == null) {
-                var98 = lib2.currentGroup;
-            } else {
-                var98 = lib2.groups.get(groupName3);
-            }
-            if (var98 == null) {
-                var30 = null;
-            } else {
-                var30 = var98.frames[0];
-            }
-            gSpr.frameData = var30;
-            if (gSpr.frameData == null) {
-                throw 'Unknown frame: ${gSpr.groupName}(${0})';
-            }
-            if (gSpr.rawTile == null) {
-                gSpr.rawTile = gSpr.lib.pages[gSpr.frameData.page].clone();
-            } else {
-                gSpr.rawTile.setTexture(gSpr.lib.pages[gSpr.frameData.page].innerTex);
-            }
-            if (gSpr.lastPage != gSpr.frameData.page && gSpr.onPageChange != null) {
-                gSpr.onPageChange();
-            }
-            gSpr.lastPage = gSpr.frameData.page;
-            gSpr.setFrame(0);
-        } else {
-            gSpr.setEmptyTexture();
-        }
+                gSpr.set(null, "ennemyGrenade");
         g.color = 16711680;
         var propsTriggerDelay: Null<Float> = inf1.props.triggerDelay;
         var var141: Float = 1.0 + Math.random() * 0.30000000000000004;

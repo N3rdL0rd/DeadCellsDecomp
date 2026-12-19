@@ -27,55 +27,7 @@ class WallFragment extends en.Bullet {
             throw "Unknown group " + "rockStomper";
         }
         var var46: Int = (Std.random == null ? Std.random : Std.random)((lib2.groups.get("rockStomper") : LibGroup).frames.length);
-        if (null != null) {
-            if (null.pages == null || null.pages.length == 0) {
-                throw "sprite sheet has no backing texture, please generate one";
-            }
-            if (spr2.allocated && spr2.lib != null) {
-                spr2.lib.removeChild(spr2);
-            }
-            spr2.lib = null;
-            if (spr2.allocated) {
-                spr2.lib.addChild(spr2);
-            }
-            if (spr2.pivot.isUndefined) {
-                var pivot2: SpritePivot;
-                pivot2 = spr2.pivot;
-                pivot2.centerFactorX = spr2.lib.defaultCenterX;
-                pivot2.centerFactorY = spr2.lib.defaultCenterY;
-                pivot2.usingFactor = true;
-                pivot2.isUndefined = false;
-            }
-        }
-        if (spr2.groupName != "rockStomper") {
-            spr2.groupName = "rockStomper";
-        }
-        if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
-            var lib4: SpriteLib = spr2.lib;
-            var groupName2: String = spr2.groupName;
-            var var71: LibGroup = (groupName2 == null ? lib4.currentGroup : lib4.groups.get(groupName2));
-            spr2.group = var71;
-            var lib3: SpriteLib = spr2.lib;
-            var groupName3: String = spr2.groupName;
-            var var75: LibGroup = (groupName3 == null ? lib3.currentGroup : lib3.groups.get(groupName3));
-            var var25: FrameData = (var75 == null ? null : var75.frames[var46]);
-            spr2.frameData = var25;
-            if (spr2.frameData == null) {
-                throw 'Unknown frame: ${spr2.groupName}($var46)';
-            }
-            if (spr2.rawTile == null) {
-                spr2.rawTile = spr2.lib.pages[spr2.frameData.page].clone();
-            } else {
-                spr2.rawTile.setTexture(spr2.lib.pages[spr2.frameData.page].innerTex);
-            }
-            if (spr2.lastPage != spr2.frameData.page && spr2.onPageChange != null) {
-                spr2.onPageChange();
-            }
-            spr2.lastPage = spr2.frameData.page;
-            spr2.setFrame(var46);
-        } else {
-            spr2.setEmptyTexture();
-        }
+                spr2.set(null, "rockStomper", var46);
         this.bulletRotation = Math.random() * 6.28;
         var var116: Float = Math.random() * 0.30000000000000004;
         this.sprScaleX = this.sprScaleY = 1.2 + var116;

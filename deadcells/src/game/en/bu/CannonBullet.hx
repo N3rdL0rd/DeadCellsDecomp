@@ -25,70 +25,7 @@ class CannonBullet extends en.Bullet {
         super.initGfx();
         var spr2: HSprite = this.spr;
         var assetsGameElements: SpriteLib = Assets.gameElements;
-        if (assetsGameElements != null) {
-            if (assetsGameElements.pages == null || assetsGameElements.pages.length == 0) {
-                throw "sprite sheet has no backing texture, please generate one";
-            }
-            if (spr2.allocated && spr2.lib != null) {
-                spr2.lib.removeChild(spr2);
-            }
-            spr2.lib = assetsGameElements;
-            if (spr2.allocated) {
-                spr2.lib.addChild(spr2);
-            }
-            if (spr2.pivot.isUndefined) {
-                var pivot2: SpritePivot;
-                pivot2 = spr2.pivot;
-                pivot2.centerFactorX = spr2.lib.defaultCenterX;
-                pivot2.centerFactorY = spr2.lib.defaultCenterY;
-                pivot2.usingFactor = true;
-                pivot2.isUndefined = false;
-            }
-        }
-        if (spr2.groupName != "cannonballAlly") {
-            spr2.groupName = "cannonballAlly";
-        }
-        if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
-            var lib3: SpriteLib = spr2.lib;
-            var groupName2: String = spr2.groupName;
-            var var18: LibGroup;
-            if (groupName2 == null) {
-                var18 = lib3.currentGroup;
-            } else {
-                var18 = lib3.groups.get(groupName2);
-            }
-            spr2.group = var18;
-            var lib2: SpriteLib = spr2.lib;
-            var groupName3: String = spr2.groupName;
-            var var61: LibGroup;
-            if (groupName3 == null) {
-                var61 = lib2.currentGroup;
-            } else {
-                var61 = lib2.groups.get(groupName3);
-            }
-            var var23: FrameData;
-            if (var61 == null) {
-                var23 = null;
-            } else {
-                var23 = var61.frames[0];
-            }
-            spr2.frameData = var23;
-            if (spr2.frameData == null) {
-                throw 'Unknown frame: ${spr2.groupName}(${0})';
-            }
-            if (spr2.rawTile == null) {
-                spr2.rawTile = spr2.lib.pages[spr2.frameData.page].clone();
-            } else {
-                spr2.rawTile.setTexture(spr2.lib.pages[spr2.frameData.page].innerTex);
-            }
-            if (spr2.lastPage != spr2.frameData.page && spr2.onPageChange != null) {
-                spr2.onPageChange();
-            }
-            spr2.lastPage = spr2.frameData.page;
-            spr2.setFrame(0);
-        } else {
-            spr2.setEmptyTexture();
-        }
+                spr2.set(assetsGameElements, "cannonballAlly");
         var sprPivot: SpritePivot = this.spr.pivot;
         sprPivot.centerFactorX = 0.5;
         sprPivot.centerFactorY = 0.5;

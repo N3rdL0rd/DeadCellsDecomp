@@ -954,82 +954,8 @@ class RootTrap extends en.Active {
                         this.victim = e;
                         var spr2: HSprite;
                         spr2 = this.spr;
-                        if (null != null) {
-                            if (null.pages == null || null.pages.length == 0) {
-                                throw "sprite sheet has no backing texture, please generate one";
-                            }
-                            if (spr2.allocated && spr2.lib != null) {
-                                spr2.lib.removeChild(spr2);
-                            }
-                            spr2.lib = null;
-                            if (spr2.allocated) {
-                                spr2.lib.addChild(spr2);
-                            }
-                            if (spr2.pivot.isUndefined) {
-                                var pivot2: SpritePivot;
-                                pivot2 = spr2.pivot;
-                                var lib4: SpriteLib;
-                                lib4 = spr2.lib;
-                                pivot2.centerFactorX = spr2.lib.defaultCenterX;
-                                var lib5: SpriteLib;
-                                lib5 = spr2.lib;
-                                pivot2.centerFactorY = spr2.lib.defaultCenterY;
-                                pivot2.usingFactor = true;
-                                pivot2.isUndefined = false;
-                            }
-                        }
-                        var76 = spr2.groupName;
-                        if (var76 != "rootTrapClosed") {
-                            spr2.groupName = "rootTrapClosed";
-                        }
-                        if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
-                            lib6 = spr2.lib;
-                            groupName3 = spr2.groupName;
-                            if (groupName3 == null) {
-                                var77 = lib6.currentGroup;
-                            } else {
-                                groups2 = lib6.groups;
-                                var77 = lib6.groups.get(groupName3);
-                            }
-                            spr2.group = var77;
-                            lib2 = spr2.lib;
-                            var76 = spr2.groupName;
-                            if (var76 == null) {
-                                var813 = lib2.currentGroup;
-                            } else {
-                                groups3 = lib2.groups;
-                                var813 = lib2.groups.get(var76);
-                            }
-                            if (var813 == null) {
-                                var82 = null;
-                            } else {
-                                var82 = var813.frames[0];
-                            }
-                            spr2.frameData = var82;
-                            if (spr2.frameData == null) {
-                                groupName2 = spr2.groupName;
-                                throw 'Unknown frame: ${spr2.groupName}(${0})';
-                            }
-                            if (spr2.rawTile == null) {
-                                lib3 = spr2.lib;
-                                libPages = cast spr2.lib.pages;
-                                frameData2 = spr2.frameData;
-                                spr2.rawTile = libPages[spr2.frameData.page].clone();
-                            } else {
-                                lib7 = spr2.lib;
-                                libPages2 = cast spr2.lib.pages;
-                                frameData3 = spr2.frameData;
-                                spr2.rawTile.setTexture(libPages2[spr2.frameData.page].innerTex);
-                            }
-                            if (spr2.lastPage != spr2.frameData.page && spr2.onPageChange != null) {
-                                spr2.onPageChange();
-                            }
-                            frameData4 = spr2.frameData;
-                            spr2.lastPage = spr2.frameData.page;
-                            spr2.setFrame(0);
-                        } else {
-                            spr2.setEmptyTexture();
-                        }
+                                                var76 = spr2.groupName;
+                        spr2.set(null, "rootTrapClosed");
                         var852 = this._level;
                         fx2 = this._level.fx;
                         cx5 = this.cx;

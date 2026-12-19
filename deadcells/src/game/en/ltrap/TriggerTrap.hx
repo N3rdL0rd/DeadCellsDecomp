@@ -463,59 +463,7 @@ class TriggerTrap extends en.LevelTrap {
             if (!this.cd._hasSetF(929038336, 99999.0 * this.cd.baseFps, false)) {
                 var ball2: HSprite;
                 ball2 = this.ball;
-                if (null != null) {
-                    if (null.pages == null || null.pages.length == 0) {
-                        throw "sprite sheet has no backing texture, please generate one";
-                    }
-                    if (ball2.allocated && ball2.lib != null) {
-                        ball2.lib.removeChild(ball2);
-                    }
-                    ball2.lib = null;
-                    if (ball2.allocated) {
-                        ball2.lib.addChild(ball2);
-                    }
-                    if (ball2.pivot.isUndefined) {
-                        var pivot2: SpritePivot;
-                        pivot2 = ball2.pivot;
-                        pivot2.centerFactorX = ball2.lib.defaultCenterX;
-                        pivot2.centerFactorY = ball2.lib.defaultCenterY;
-                        pivot2.usingFactor = true;
-                        pivot2.isUndefined = false;
-                    }
-                }
-                if (ball2.groupName != "rondinBroken") {
-                    ball2.groupName = "rondinBroken";
-                }
-                if (!ball2.destroyed && ball2.lib != null && ball2.groupName != null) {
-                    var lib3: SpriteLib;
-                    lib3 = ball2.lib;
-                    var groupName2: String;
-                    groupName2 = ball2.groupName;
-                    var var37: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
-                    ball2.group = var37;
-                    var lib2: SpriteLib;
-                    lib2 = ball2.lib;
-                    var groupName3: String;
-                    groupName3 = ball2.groupName;
-                    var var105: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
-                    var var42: FrameData = (var105 == null ? null : var105.frames[0]);
-                    ball2.frameData = var42;
-                    if (ball2.frameData == null) {
-                        throw 'Unknown frame: ${ball2.groupName}(${0})';
-                    }
-                    if (ball2.rawTile == null) {
-                        ball2.rawTile = ball2.lib.pages[ball2.frameData.page].clone();
-                    } else {
-                        ball2.rawTile.setTexture(ball2.lib.pages[ball2.frameData.page].innerTex);
-                    }
-                    if (ball2.lastPage != ball2.frameData.page && ball2.onPageChange != null) {
-                        ball2.onPageChange();
-                    }
-                    ball2.lastPage = ball2.frameData.page;
-                    ball2.setFrame(0);
-                } else {
-                    ball2.setEmptyTexture();
-                }
+                                ball2.set(null, "rondinBroken");
             }
             this._level.fx.wood((this.cx + this.xr) * 24.0 + Math.cos(this.ang) * this.radius - dir * 36, (this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.sin(this.ang) * this.radius, 100, dir);
         }

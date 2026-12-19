@@ -763,74 +763,7 @@ class FireTurret extends en.active.Turret {
             if (this.spr.groupName == "turretFlame") {
                 var spr2: HSprite;
                 spr2 = this.spr;
-                if (null != null) {
-                    if (null.pages == null || null.pages.length == 0) {
-                        throw "sprite sheet has no backing texture, please generate one";
-                    }
-                    if (spr2.allocated && spr2.lib != null) {
-                        spr2.lib.removeChild(spr2);
-                    }
-                    spr2.lib = null;
-                    if (spr2.allocated) {
-                        spr2.lib.addChild(spr2);
-                    }
-                    if (spr2.pivot.isUndefined) {
-                        var pivot2: SpritePivot;
-                        pivot2 = spr2.pivot;
-                        pivot2.centerFactorX = spr2.lib.defaultCenterX;
-                        pivot2.centerFactorY = spr2.lib.defaultCenterY;
-                        pivot2.usingFactor = true;
-                        pivot2.isUndefined = false;
-                    }
-                }
-                if (spr2.groupName != "turretFlameOn") {
-                    spr2.groupName = "turretFlameOn";
-                }
-                if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
-                    var lib3: SpriteLib;
-                    lib3 = spr2.lib;
-                    var groupName2: String;
-                    groupName2 = spr2.groupName;
-                    var var19: LibGroup;
-                    if (groupName2 == null) {
-                        var19 = lib3.currentGroup;
-                    } else {
-                        var19 = lib3.groups.get(groupName2);
-                    }
-                    spr2.group = var19;
-                    var lib2: SpriteLib;
-                    lib2 = spr2.lib;
-                    var groupName3: String;
-                    groupName3 = spr2.groupName;
-                    var var73: LibGroup;
-                    if (groupName3 == null) {
-                        var73 = lib2.currentGroup;
-                    } else {
-                        var73 = lib2.groups.get(groupName3);
-                    }
-                    var var24: FrameData;
-                    if (var73 == null) {
-                        var24 = null;
-                    } else {
-                        var24 = var73.frames[0];
-                    }
-                    spr2.frameData = var24;
-                    if (spr2.frameData == null) {
-                        throw 'Unknown frame: ${spr2.groupName}(${0})';
-                    }
-                    if (spr2.rawTile == null) {
-                        spr2.rawTile = spr2.lib.pages[spr2.frameData.page].clone();
-                    } else {
-                        spr2.rawTile.setTexture(spr2.lib.pages[spr2.frameData.page].innerTex);
-                    }
-                    if (spr2.lastPage != spr2.frameData.page && spr2.onPageChange != null) {
-                        spr2.onPageChange();
-                    }
-                    spr2.lastPage = spr2.frameData.page;
-                    spr2.setFrame(0);
-                } else {
-                    spr2.setEmptyTexture();
-                }
+                                spr2.set(null, "turretFlameOn");
             }
             var spr3: HSprite = this.spr;
             var var121: Float = spr3.x + Std.random(2) * (Std.random(2) * 2 - 1);
@@ -840,74 +773,7 @@ class FireTurret extends en.active.Turret {
             if (this.spr.groupName == "turretFlameOn") {
                 var spr4: HSprite;
                 spr4 = this.spr;
-                if (null != null) {
-                    if (null.pages == null || null.pages.length == 0) {
-                        throw "sprite sheet has no backing texture, please generate one";
-                    }
-                    if (spr4.allocated && spr4.lib != null) {
-                        spr4.lib.removeChild(spr4);
-                    }
-                    spr4.lib = null;
-                    if (spr4.allocated) {
-                        spr4.lib.addChild(spr4);
-                    }
-                    if (spr4.pivot.isUndefined) {
-                        var pivot3: SpritePivot;
-                        pivot3 = spr4.pivot;
-                        pivot3.centerFactorX = spr4.lib.defaultCenterX;
-                        pivot3.centerFactorY = spr4.lib.defaultCenterY;
-                        pivot3.usingFactor = true;
-                        pivot3.isUndefined = false;
-                    }
-                }
-                if (spr4.groupName != "turretFlame") {
-                    spr4.groupName = "turretFlame";
-                }
-                if (!spr4.destroyed && spr4.lib != null && spr4.groupName != null) {
-                    var lib4: SpriteLib;
-                    lib4 = spr4.lib;
-                    var groupName4: String;
-                    groupName4 = spr4.groupName;
-                    var var158: LibGroup;
-                    if (groupName4 == null) {
-                        var158 = lib4.currentGroup;
-                    } else {
-                        var158 = lib4.groups.get(groupName4);
-                    }
-                    spr4.group = var158;
-                    var lib5: SpriteLib;
-                    lib5 = spr4.lib;
-                    var groupName5: String;
-                    groupName5 = spr4.groupName;
-                    var var163: LibGroup;
-                    if (groupName5 == null) {
-                        var163 = lib5.currentGroup;
-                    } else {
-                        var163 = lib5.groups.get(groupName5);
-                    }
-                    var var166: FrameData;
-                    if (var163 == null) {
-                        var166 = null;
-                    } else {
-                        var166 = var163.frames[0];
-                    }
-                    spr4.frameData = var166;
-                    if (spr4.frameData == null) {
-                        throw 'Unknown frame: ${spr4.groupName}(${0})';
-                    }
-                    if (spr4.rawTile == null) {
-                        spr4.rawTile = spr4.lib.pages[spr4.frameData.page].clone();
-                    } else {
-                        spr4.rawTile.setTexture(spr4.lib.pages[spr4.frameData.page].innerTex);
-                    }
-                    if (spr4.lastPage != spr4.frameData.page && spr4.onPageChange != null) {
-                        spr4.onPageChange();
-                    }
-                    spr4.lastPage = spr4.frameData.page;
-                    spr4.setFrame(0);
-                } else {
-                    spr4.setEmptyTexture();
-                }
+                                spr4.set(null, "turretFlame");
             }
         }
         if (this.cd.fastCheck.exists(-1900019712) && !this.cd._hasSetF(-1885339648, 0.03 * this.cd.baseFps, false)) {

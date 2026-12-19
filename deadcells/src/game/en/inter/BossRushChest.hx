@@ -311,59 +311,7 @@ class BossRushChest extends en.Interactive {
         this.godRays.a = 1.0;
         if (this.isOpen) {
             var spr2: HSprite = this.spr;
-            if (null != null) {
-                if (null.pages == null || null.pages.length == 0) {
-                    throw "sprite sheet has no backing texture, please generate one";
-                }
-                if (spr2.allocated && spr2.lib != null) {
-                    spr2.lib.removeChild(spr2);
-                }
-                spr2.lib = null;
-                if (spr2.allocated) {
-                    spr2.lib.addChild(spr2);
-                }
-                if (spr2.pivot.isUndefined) {
-                    var pivot9: SpritePivot;
-                    pivot9 = spr2.pivot;
-                    pivot9.centerFactorX = spr2.lib.defaultCenterX;
-                    pivot9.centerFactorY = spr2.lib.defaultCenterY;
-                    pivot9.usingFactor = true;
-                    pivot9.isUndefined = false;
-                }
-            }
-            if (spr2.groupName != "chestBossRushOpen") {
-                spr2.groupName = "chestBossRushOpen";
-            }
-            if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
-                var lib3: SpriteLib;
-                lib3 = spr2.lib;
-                var groupName2: String;
-                groupName2 = spr2.groupName;
-                var var103: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
-                spr2.group = var103;
-                var lib2: SpriteLib;
-                lib2 = spr2.lib;
-                var groupName3: String;
-                groupName3 = spr2.groupName;
-                var var451: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
-                var var108: FrameData = (var451 == null ? null : var451.frames[0]);
-                spr2.frameData = var108;
-                if (spr2.frameData == null) {
-                    throw 'Unknown frame: ${spr2.groupName}(${0})';
-                }
-                if (spr2.rawTile == null) {
-                    spr2.rawTile = spr2.lib.pages[spr2.frameData.page].clone();
-                } else {
-                    spr2.rawTile.setTexture(spr2.lib.pages[spr2.frameData.page].innerTex);
-                }
-                if (spr2.lastPage != spr2.frameData.page && spr2.onPageChange != null) {
-                    spr2.onPageChange();
-                }
-                spr2.lastPage = spr2.frameData.page;
-                spr2.setFrame(0);
-            } else {
-                spr2.setEmptyTexture();
-            }
+                        spr2.set(null, "chestBossRushOpen");
         }
     }
 
@@ -2623,55 +2571,7 @@ class BossRushChest extends en.Interactive {
         tw2.create_(function(): Dynamic { return viewport2.zoom; }, function(var1: Dynamic): Void { viewport2.set_zoom(cast(var1, Float)); }, null, 1.0, null, 500.0).update(viewport2.updateSizes);
         this.isFocused = false;
         var spr2: HSprite = this.spr;
-        if (null != null) {
-            if (null.pages == null || null.pages.length == 0) {
-                throw "sprite sheet has no backing texture, please generate one";
-            }
-            if (spr2.allocated && spr2.lib != null) {
-                spr2.lib.removeChild(spr2);
-            }
-            spr2.lib = null;
-            if (spr2.allocated) {
-                spr2.lib.addChild(spr2);
-            }
-            if (spr2.pivot.isUndefined) {
-                var pivot2: SpritePivot;
-                pivot2 = spr2.pivot;
-                pivot2.centerFactorX = spr2.lib.defaultCenterX;
-                pivot2.centerFactorY = spr2.lib.defaultCenterY;
-                pivot2.usingFactor = true;
-                pivot2.isUndefined = false;
-            }
-        }
-        if (spr2.groupName != "chestBossRushOpen") {
-            spr2.groupName = "chestBossRushOpen";
-        }
-        if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
-            var lib3: SpriteLib = spr2.lib;
-            var groupName2: String = spr2.groupName;
-            var var45: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
-            spr2.group = var45;
-            var lib2: SpriteLib = spr2.lib;
-            var groupName3: String = spr2.groupName;
-            var var132: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
-            var var50: FrameData = (var132 == null ? null : var132.frames[0]);
-            spr2.frameData = var50;
-            if (spr2.frameData == null) {
-                throw 'Unknown frame: ${spr2.groupName}(${0})';
-            }
-            if (spr2.rawTile == null) {
-                spr2.rawTile = spr2.lib.pages[spr2.frameData.page].clone();
-            } else {
-                spr2.rawTile.setTexture(spr2.lib.pages[spr2.frameData.page].innerTex);
-            }
-            if (spr2.lastPage != spr2.frameData.page && spr2.onPageChange != null) {
-                spr2.onPageChange();
-            }
-            spr2.lastPage = spr2.frameData.page;
-            spr2.setFrame(0);
-        } else {
-            spr2.setEmptyTexture();
-        }
+                spr2.set(null, "chestBossRushOpen");
         var audioRecv = this._level.lAudio;
         var loader: hxd.res.Loader = hxd.Res.get_loader();
         audioRecv.playEventAt((cast loader.loadCache("sfx/inter/bossrush_chest.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);

@@ -94,59 +94,7 @@ class RockPile extends en.Interactive {
                 e.x = this.hole.x;
                 e.posChanged = true;
                 e.y = this.hole.y;
-                if (null != null) {
-                    if (null.pages == null || null.pages.length == 0) {
-                        throw "sprite sheet has no backing texture, please generate one";
-                    }
-                    if (e.allocated && e.lib != null) {
-                        e.lib.removeChild(e);
-                    }
-                    e.lib = null;
-                    if (e.allocated) {
-                        e.lib.addChild(e);
-                    }
-                    if (e.pivot.isUndefined) {
-                        var ePivot3: SpritePivot;
-                        ePivot3 = e.pivot;
-                        ePivot3.centerFactorX = e.lib.defaultCenterX;
-                        ePivot3.centerFactorY = e.lib.defaultCenterY;
-                        ePivot3.usingFactor = true;
-                        ePivot3.isUndefined = false;
-                    }
-                }
-                if (e.groupName != "gravatsRock") {
-                    e.groupName = "gravatsRock";
-                }
-                if (!e.destroyed && e.lib != null && e.groupName != null) {
-                    var eLib2: SpriteLib;
-                    eLib2 = e.lib;
-                    var eGroupName: String;
-                    eGroupName = e.groupName;
-                    var var172: LibGroup = (eGroupName == null ? eLib2.currentGroup : eLib2.groups.get(eGroupName));
-                    e.group = var172;
-                    var eLib: SpriteLib;
-                    eLib = e.lib;
-                    var eGroupName2: String;
-                    eGroupName2 = e.groupName;
-                    var var176: LibGroup = (eGroupName2 == null ? eLib.currentGroup : eLib.groups.get(eGroupName2));
-                    var var50: FrameData = (var176 == null ? null : var176.frames[0]);
-                    e.frameData = var50;
-                    if (e.frameData == null) {
-                        throw 'Unknown frame: ${e.groupName}(${0})';
-                    }
-                    if (e.rawTile == null) {
-                        e.rawTile = e.lib.pages[e.frameData.page].clone();
-                    } else {
-                        e.rawTile.setTexture(e.lib.pages[e.frameData.page].innerTex);
-                    }
-                    if (e.lastPage != e.frameData.page && e.onPageChange != null) {
-                        e.onPageChange();
-                    }
-                    e.lastPage = e.frameData.page;
-                    e.setFrame(0);
-                } else {
-                    e.setEmptyTexture();
-                }
+                                e.set(null, "gravatsRock");
             } else {
                 var var225: Float;
                 var225 = this.hole.x + Math.cos(a) * d + Math.random() * 8.0 * (Std.random(2) * 2 - 1);

@@ -66,71 +66,7 @@ class CryptDemon extends en.inter.Npc {
         var var55: FrameData;
         var arg0RimLight: HSprite = this.rimLight;
         var var5: String = (this.headFlip ? "cryptDemonRimLightFlip" : "cryptDemonRimLight");
-        if (null != null) {
-            if (null.pages == null || null.pages.length == 0) {
-                throw "sprite sheet has no backing texture, please generate one";
-            }
-            if (var5 == null) {
-                arg0RimLight.groupName = null;
-                arg0RimLight.group = null;
-                arg0RimLight.frameData = null;
-            }
-            if (arg0RimLight.allocated && arg0RimLight.lib != null) {
-                arg0RimLight.lib.removeChild(arg0RimLight);
-            }
-            arg0RimLight.lib = null;
-            if (arg0RimLight.allocated) {
-                arg0RimLight.lib.addChild(arg0RimLight);
-            }
-            if (arg0RimLight.pivot.isUndefined) {
-                pivot2 = arg0RimLight.pivot;
-                pivot2.centerFactorX = arg0RimLight.lib.defaultCenterX;
-                pivot2.centerFactorY = arg0RimLight.lib.defaultCenterY;
-                pivot2.usingFactor = true;
-                pivot2.isUndefined = false;
-            }
-        }
-        if (var5 != null && var5 != arg0RimLight.groupName) {
-            arg0RimLight.groupName = var5;
-        }
-        if (!arg0RimLight.destroyed && arg0RimLight.lib != null && arg0RimLight.groupName != null) {
-            var lib3: SpriteLib = arg0RimLight.lib;
-            var groupName2: String = arg0RimLight.groupName;
-            if (groupName2 == null) {
-                var50 = lib3.currentGroup;
-            } else {
-                var50 = lib3.groups.get(groupName2);
-            }
-            arg0RimLight.group = var50;
-            var lib2: SpriteLib = arg0RimLight.lib;
-            var groupName3: String = arg0RimLight.groupName;
-            if (groupName3 == null) {
-                var52 = lib2.currentGroup;
-            } else {
-                var52 = lib2.groups.get(groupName3);
-            }
-            if (var52 == null) {
-                var55 = null;
-            } else {
-                var55 = var52.frames[f];
-            }
-            arg0RimLight.frameData = var55;
-            if (arg0RimLight.frameData == null) {
-                throw 'Unknown frame: ${arg0RimLight.groupName}($f)';
-            }
-            if (arg0RimLight.rawTile == null) {
-                arg0RimLight.rawTile = arg0RimLight.lib.pages[arg0RimLight.frameData.page].clone();
-            } else {
-                arg0RimLight.rawTile.setTexture(arg0RimLight.lib.pages[arg0RimLight.frameData.page].innerTex);
-            }
-            if (arg0RimLight.lastPage != arg0RimLight.frameData.page && arg0RimLight.onPageChange != null) {
-                arg0RimLight.onPageChange();
-            }
-            arg0RimLight.lastPage = arg0RimLight.frameData.page;
-            arg0RimLight.setFrame(f);
-        } else {
-            arg0RimLight.setEmptyTexture();
-        }
+                arg0RimLight.set(null, var5, f);
     };
         var hSprite: HSprite = new HSprite(Assets.lib.get("atlas/cryptDemon.atlas"), "cryptDemonWillo", 0, null);
         if (null != null) {

@@ -116,66 +116,7 @@ class RichterUpsideDown extends GameCinematic {
         var var49: LibGroup;
         var var20: FrameData;
         var npcCage: HSprite = npc.cage;
-        if (null != null) {
-            if (null.pages == null || null.pages.length == 0) {
-                throw "sprite sheet has no backing texture, please generate one";
-            }
-            if (npcCage.allocated && npcCage.lib != null) {
-                npcCage.lib.removeChild(npcCage);
-            }
-            npcCage.lib = null;
-            if (npcCage.allocated) {
-                npcCage.lib.addChild(npcCage);
-            }
-            if (npcCage.pivot.isUndefined) {
-                pivot2 = npcCage.pivot;
-                pivot2.centerFactorX = npcCage.lib.defaultCenterX;
-                pivot2.centerFactorY = npcCage.lib.defaultCenterY;
-                pivot2.usingFactor = true;
-                pivot2.isUndefined = false;
-            }
-        }
-        if (npcCage.groupName != "upsideDownCage") {
-            npcCage.groupName = "upsideDownCage";
-        }
-        if (!npcCage.destroyed && npcCage.lib != null && npcCage.groupName != null) {
-            var lib3: SpriteLib = npcCage.lib;
-            var groupName2: String = npcCage.groupName;
-            if (groupName2 == null) {
-                var15 = lib3.currentGroup;
-            } else {
-                var15 = lib3.groups.get(groupName2);
-            }
-            npcCage.group = var15;
-            var lib2: SpriteLib = npcCage.lib;
-            var groupName3: String = npcCage.groupName;
-            if (groupName3 == null) {
-                var49 = lib2.currentGroup;
-            } else {
-                var49 = lib2.groups.get(groupName3);
-            }
-            if (var49 == null) {
-                var20 = null;
-            } else {
-                var20 = var49.frames[1];
-            }
-            npcCage.frameData = var20;
-            if (npcCage.frameData == null) {
-                throw 'Unknown frame: ${npcCage.groupName}(${1})';
-            }
-            if (npcCage.rawTile == null) {
-                npcCage.rawTile = npcCage.lib.pages[npcCage.frameData.page].clone();
-            } else {
-                npcCage.rawTile.setTexture(npcCage.lib.pages[npcCage.frameData.page].innerTex);
-            }
-            if (npcCage.lastPage != npcCage.frameData.page && npcCage.onPageChange != null) {
-                npcCage.onPageChange();
-            }
-            npcCage.lastPage = npcCage.frameData.page;
-            npcCage.setFrame(1);
-        } else {
-            npcCage.setEmptyTexture();
-        }
+                npcCage.set(null, "upsideDownCage", 1);
     }, 0, null);
         this.cm.__add(function(): Void {
 

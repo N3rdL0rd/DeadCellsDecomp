@@ -562,74 +562,7 @@ class Mimic extends en.Mob {
             b.tail = en.BulletTail.Line(10370559, 0.3, null);
             var bSpr: HSprite;
             bSpr = b.spr;
-            if (null != null) {
-                if (null.pages == null || null.pages.length == 0) {
-                    throw "sprite sheet has no backing texture, please generate one";
-                }
-                if (bSpr.allocated && bSpr.lib != null) {
-                    bSpr.lib.removeChild(bSpr);
-                }
-                bSpr.lib = null;
-                if (bSpr.allocated) {
-                    bSpr.lib.addChild(bSpr);
-                }
-                if (bSpr.pivot.isUndefined) {
-                    var pivot2: SpritePivot;
-                    pivot2 = bSpr.pivot;
-                    pivot2.centerFactorX = bSpr.lib.defaultCenterX;
-                    pivot2.centerFactorY = bSpr.lib.defaultCenterY;
-                    pivot2.usingFactor = true;
-                    pivot2.isUndefined = false;
-                }
-            }
-            if (bSpr.groupName != "mimicSpike") {
-                bSpr.groupName = "mimicSpike";
-            }
-            if (!bSpr.destroyed && bSpr.lib != null && bSpr.groupName != null) {
-                var lib3: SpriteLib;
-                lib3 = bSpr.lib;
-                var groupName2: String;
-                groupName2 = bSpr.groupName;
-                var var38: LibGroup;
-                if (groupName2 == null) {
-                    var38 = lib3.currentGroup;
-                } else {
-                    var38 = lib3.groups.get(groupName2);
-                }
-                bSpr.group = var38;
-                var lib2: SpriteLib;
-                lib2 = bSpr.lib;
-                var groupName3: String;
-                groupName3 = bSpr.groupName;
-                var var126: LibGroup;
-                if (groupName3 == null) {
-                    var126 = lib2.currentGroup;
-                } else {
-                    var126 = lib2.groups.get(groupName3);
-                }
-                var var43: FrameData;
-                if (var126 == null) {
-                    var43 = null;
-                } else {
-                    var43 = var126.frames[0];
-                }
-                bSpr.frameData = var43;
-                if (bSpr.frameData == null) {
-                    throw 'Unknown frame: ${bSpr.groupName}(${0})';
-                }
-                if (bSpr.rawTile == null) {
-                    bSpr.rawTile = bSpr.lib.pages[bSpr.frameData.page].clone();
-                } else {
-                    bSpr.rawTile.setTexture(bSpr.lib.pages[bSpr.frameData.page].innerTex);
-                }
-                if (bSpr.lastPage != bSpr.frameData.page && bSpr.onPageChange != null) {
-                    bSpr.onPageChange();
-                }
-                bSpr.lastPage = bSpr.frameData.page;
-                bSpr.setFrame(0);
-            } else {
-                bSpr.setEmptyTexture();
-            }
+                        bSpr.set(null, "mimicSpike");
             var var164: Null<Float>;
             var164 = 0.7;
             if (var164 == null) {

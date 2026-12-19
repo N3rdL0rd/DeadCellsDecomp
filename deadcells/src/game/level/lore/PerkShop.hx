@@ -141,59 +141,7 @@ class PerkShop extends LoreManager {
         if (s != null) {
             var e: en.inter.Examinable = super.getExaminable("pile");
             var size2: Int = this.size;
-            if (null != null) {
-                if (null.pages == null || null.pages.length == 0) {
-                    throw "sprite sheet has no backing texture, please generate one";
-                }
-                if (s.allocated && s.lib != null) {
-                    s.lib.removeChild(s);
-                }
-                s.lib = null;
-                if (s.allocated) {
-                    s.lib.addChild(s);
-                }
-                if (s.pivot.isUndefined) {
-                    var sPivot: SpritePivot;
-                    sPivot = s.pivot;
-                    sPivot.centerFactorX = s.lib.defaultCenterX;
-                    sPivot.centerFactorY = s.lib.defaultCenterY;
-                    sPivot.usingFactor = true;
-                    sPivot.isUndefined = false;
-                }
-            }
-            if (s.groupName != "shopPerk") {
-                s.groupName = "shopPerk";
-            }
-            if (!s.destroyed && s.lib != null && s.groupName != null) {
-                var sLib2: SpriteLib;
-                sLib2 = s.lib;
-                var sGroupName: String;
-                sGroupName = s.groupName;
-                var var17: LibGroup = (sGroupName == null ? sLib2.currentGroup : sLib2.groups.get(sGroupName));
-                s.group = var17;
-                var sLib: SpriteLib;
-                sLib = s.lib;
-                var sGroupName2: String;
-                sGroupName2 = s.groupName;
-                var var54: LibGroup = (sGroupName2 == null ? sLib.currentGroup : sLib.groups.get(sGroupName2));
-                var var22: FrameData = (var54 == null ? null : var54.frames[size2]);
-                s.frameData = var22;
-                if (s.frameData == null) {
-                    throw 'Unknown frame: ${s.groupName}($size2)';
-                }
-                if (s.rawTile == null) {
-                    s.rawTile = s.lib.pages[s.frameData.page].clone();
-                } else {
-                    s.rawTile.setTexture(s.lib.pages[s.frameData.page].innerTex);
-                }
-                if (s.lastPage != s.frameData.page && s.onPageChange != null) {
-                    s.onPageChange();
-                }
-                s.lastPage = s.frameData.page;
-                s.setFrame(size2);
-            } else {
-                s.setEmptyTexture();
-            }
+                        s.set(null, "shopPerk", size2);
             var sPivot2: SpritePivot = s.pivot;
             sPivot2.centerFactorX = 0.5;
             sPivot2.centerFactorY = 0.0;

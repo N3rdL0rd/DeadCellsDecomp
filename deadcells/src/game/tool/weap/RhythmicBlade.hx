@@ -266,55 +266,7 @@ class RhythmicBlade extends tool.Cooldown.Weapon {
         this.beatFx.set_visible(false);
         this.beatFx.alpha = 1.0;
         var beatFx2: HSprite = this.beatFx;
-        if (null != null) {
-            if (null.pages == null || null.pages.length == 0) {
-                throw "sprite sheet has no backing texture, please generate one";
-            }
-            if (beatFx2.allocated && beatFx2.lib != null) {
-                beatFx2.lib.removeChild(beatFx2);
-            }
-            beatFx2.lib = null;
-            if (beatFx2.allocated) {
-                beatFx2.lib.addChild(beatFx2);
-            }
-            if (beatFx2.pivot.isUndefined) {
-                var pivot2: SpritePivot;
-                pivot2 = beatFx2.pivot;
-                pivot2.centerFactorX = beatFx2.lib.defaultCenterX;
-                pivot2.centerFactorY = beatFx2.lib.defaultCenterY;
-                pivot2.usingFactor = true;
-                pivot2.isUndefined = false;
-            }
-        }
-        if (beatFx2.groupName != "fxOudeNoteWhite") {
-            beatFx2.groupName = "fxOudeNoteWhite";
-        }
-        if (!beatFx2.destroyed && beatFx2.lib != null && beatFx2.groupName != null) {
-            var lib3: SpriteLib = beatFx2.lib;
-            var groupName2: String = beatFx2.groupName;
-            var var16: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
-            beatFx2.group = var16;
-            var lib2: SpriteLib = beatFx2.lib;
-            var groupName3: String = beatFx2.groupName;
-            var var55: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
-            var var21: FrameData = (var55 == null ? null : var55.frames[0]);
-            beatFx2.frameData = var21;
-            if (beatFx2.frameData == null) {
-                throw 'Unknown frame: ${beatFx2.groupName}(${0})';
-            }
-            if (beatFx2.rawTile == null) {
-                beatFx2.rawTile = beatFx2.lib.pages[beatFx2.frameData.page].clone();
-            } else {
-                beatFx2.rawTile.setTexture(beatFx2.lib.pages[beatFx2.frameData.page].innerTex);
-            }
-            if (beatFx2.lastPage != beatFx2.frameData.page && beatFx2.onPageChange != null) {
-                beatFx2.onPageChange();
-            }
-            beatFx2.lastPage = beatFx2.frameData.page;
-            beatFx2.setFrame(0);
-        } else {
-            beatFx2.setEmptyTexture();
-        }
+                beatFx2.set(null, "fxOudeNoteWhite");
         this.beatFxActivated = false;
     }
 

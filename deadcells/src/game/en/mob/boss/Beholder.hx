@@ -301,66 +301,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var50: LibGroup;
         var var21: FrameData;
         var arg0Eyelid: HSprite = this.eyelid;
-        if (null != null) {
-            if (null.pages == null || null.pages.length == 0) {
-                throw "sprite sheet has no backing texture, please generate one";
-            }
-            if (arg0Eyelid.allocated && arg0Eyelid.lib != null) {
-                arg0Eyelid.lib.removeChild(arg0Eyelid);
-            }
-            arg0Eyelid.lib = null;
-            if (arg0Eyelid.allocated) {
-                arg0Eyelid.lib.addChild(arg0Eyelid);
-            }
-            if (arg0Eyelid.pivot.isUndefined) {
-                pivot2 = arg0Eyelid.pivot;
-                pivot2.centerFactorX = arg0Eyelid.lib.defaultCenterX;
-                pivot2.centerFactorY = arg0Eyelid.lib.defaultCenterY;
-                pivot2.usingFactor = true;
-                pivot2.isUndefined = false;
-            }
-        }
-        if (arg0Eyelid.groupName != "peaupiere") {
-            arg0Eyelid.groupName = "peaupiere";
-        }
-        if (!arg0Eyelid.destroyed && arg0Eyelid.lib != null && arg0Eyelid.groupName != null) {
-            var lib3: SpriteLib = arg0Eyelid.lib;
-            var groupName2: String = arg0Eyelid.groupName;
-            if (groupName2 == null) {
-                var16 = lib3.currentGroup;
-            } else {
-                var16 = lib3.groups.get(groupName2);
-            }
-            arg0Eyelid.group = var16;
-            var lib2: SpriteLib = arg0Eyelid.lib;
-            var groupName3: String = arg0Eyelid.groupName;
-            if (groupName3 == null) {
-                var50 = lib2.currentGroup;
-            } else {
-                var50 = lib2.groups.get(groupName3);
-            }
-            if (var50 == null) {
-                var21 = null;
-            } else {
-                var21 = var50.frames[0];
-            }
-            arg0Eyelid.frameData = var21;
-            if (arg0Eyelid.frameData == null) {
-                throw 'Unknown frame: ${arg0Eyelid.groupName}(${0})';
-            }
-            if (arg0Eyelid.rawTile == null) {
-                arg0Eyelid.rawTile = arg0Eyelid.lib.pages[arg0Eyelid.frameData.page].clone();
-            } else {
-                arg0Eyelid.rawTile.setTexture(arg0Eyelid.lib.pages[arg0Eyelid.frameData.page].innerTex);
-            }
-            if (arg0Eyelid.lastPage != arg0Eyelid.frameData.page && arg0Eyelid.onPageChange != null) {
-                arg0Eyelid.onPageChange();
-            }
-            arg0Eyelid.lastPage = arg0Eyelid.frameData.page;
-            arg0Eyelid.setFrame(0);
-        } else {
-            arg0Eyelid.setEmptyTexture();
-        }
+                arg0Eyelid.set(null, "peaupiere");
     });
     }
 
@@ -421,74 +362,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
             case "spikesIn":
                 this.hasSpikesOut = false;
                 var spr2: HSprite = this.spr;
-                if (null != null) {
-                    if (null.pages == null || null.pages.length == 0) {
-                        throw "sprite sheet has no backing texture, please generate one";
-                    }
-                    if (spr2.allocated && spr2.lib != null) {
-                        spr2.lib.removeChild(spr2);
-                    }
-                    spr2.lib = null;
-                    if (spr2.allocated) {
-                        spr2.lib.addChild(spr2);
-                    }
-                    if (spr2.pivot.isUndefined) {
-                        var pivot2: SpritePivot;
-                        pivot2 = spr2.pivot;
-                        pivot2.centerFactorX = spr2.lib.defaultCenterX;
-                        pivot2.centerFactorY = spr2.lib.defaultCenterY;
-                        pivot2.usingFactor = true;
-                        pivot2.isUndefined = false;
-                    }
-                }
-                if (spr2.groupName != "bodyNaked") {
-                    spr2.groupName = "bodyNaked";
-                }
-                if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
-                    var lib3: SpriteLib;
-                    lib3 = spr2.lib;
-                    var groupName2: String;
-                    groupName2 = spr2.groupName;
-                    var var20: LibGroup;
-                    if (groupName2 == null) {
-                        var20 = lib3.currentGroup;
-                    } else {
-                        var20 = lib3.groups.get(groupName2);
-                    }
-                    spr2.group = var20;
-                    var lib2: SpriteLib;
-                    lib2 = spr2.lib;
-                    var groupName3: String;
-                    groupName3 = spr2.groupName;
-                    var var76: LibGroup;
-                    if (groupName3 == null) {
-                        var76 = lib2.currentGroup;
-                    } else {
-                        var76 = lib2.groups.get(groupName3);
-                    }
-                    var var25: FrameData;
-                    if (var76 == null) {
-                        var25 = null;
-                    } else {
-                        var25 = var76.frames[0];
-                    }
-                    spr2.frameData = var25;
-                    if (spr2.frameData == null) {
-                        throw 'Unknown frame: ${spr2.groupName}(${0})';
-                    }
-                    if (spr2.rawTile == null) {
-                        spr2.rawTile = spr2.lib.pages[spr2.frameData.page].clone();
-                    } else {
-                        spr2.rawTile.setTexture(spr2.lib.pages[spr2.frameData.page].innerTex);
-                    }
-                    if (spr2.lastPage != spr2.frameData.page && spr2.onPageChange != null) {
-                        spr2.onPageChange();
-                    }
-                    spr2.lastPage = spr2.frameData.page;
-                    spr2.setFrame(0);
-                } else {
-                    spr2.setEmptyTexture();
-                }
+                                spr2.set(null, "bodyNaked");
             case "spikesShoot":
                 this.shootSpikes();
         }
@@ -1650,59 +1524,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (aborted) {
             this.hasSpikesOut = false;
             var spr2: HSprite = this.spr;
-            if (null != null) {
-                if (null.pages == null || null.pages.length == 0) {
-                    throw "sprite sheet has no backing texture, please generate one";
-                }
-                if (spr2.allocated && spr2.lib != null) {
-                    spr2.lib.removeChild(spr2);
-                }
-                spr2.lib = null;
-                if (spr2.allocated) {
-                    spr2.lib.addChild(spr2);
-                }
-                if (spr2.pivot.isUndefined) {
-                    var pivot2: SpritePivot;
-                    pivot2 = spr2.pivot;
-                    pivot2.centerFactorX = spr2.lib.defaultCenterX;
-                    pivot2.centerFactorY = spr2.lib.defaultCenterY;
-                    pivot2.usingFactor = true;
-                    pivot2.isUndefined = false;
-                }
-            }
-            if (spr2.groupName != "bodyNaked") {
-                spr2.groupName = "bodyNaked";
-            }
-            if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
-                var lib3: SpriteLib;
-                lib3 = spr2.lib;
-                var groupName2: String;
-                groupName2 = spr2.groupName;
-                var var17: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
-                spr2.group = var17;
-                var lib2: SpriteLib;
-                lib2 = spr2.lib;
-                var groupName3: String;
-                groupName3 = spr2.groupName;
-                var var64: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
-                var var22: FrameData = (var64 == null ? null : var64.frames[0]);
-                spr2.frameData = var22;
-                if (spr2.frameData == null) {
-                    throw 'Unknown frame: ${spr2.groupName}(${0})';
-                }
-                if (spr2.rawTile == null) {
-                    spr2.rawTile = spr2.lib.pages[spr2.frameData.page].clone();
-                } else {
-                    spr2.rawTile.setTexture(spr2.lib.pages[spr2.frameData.page].innerTex);
-                }
-                if (spr2.lastPage != spr2.frameData.page && spr2.onPageChange != null) {
-                    spr2.onPageChange();
-                }
-                spr2.lastPage = spr2.frameData.page;
-                spr2.setFrame(0);
-            } else {
-                spr2.setEmptyTexture();
-            }
+                        spr2.set(null, "bodyNaked");
         } else {
             this._level.viewport.shakeS(Math.abs(Math.cos(Math.atan2(this.dy + this.bdy, this.dx + this.bdx))), Math.abs(Math.sin(Math.atan2(this.dy + this.bdy, this.dx + this.bdx))), 1.0);
             var cd2: tool.Cooldown = this.cd;
@@ -1711,60 +1533,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.dx = this.dy = 0.0;
         this.speedDash = null;
         var eye2: HSprite = this.eye;
-        if (null != null) {
-            if (null.pages == null || null.pages.length == 0) {
-                throw "sprite sheet has no backing texture, please generate one";
-            }
-            if (null == null) {
-                eye2.groupName = null;
-                eye2.group = null;
-                eye2.frameData = null;
-            }
-            if (eye2.allocated && eye2.lib != null) {
-                eye2.lib.removeChild(eye2);
-            }
-            eye2.lib = null;
-            if (eye2.allocated) {
-                eye2.lib.addChild(eye2);
-            }
-            if (eye2.pivot.isUndefined) {
-                var pivot3: SpritePivot;
-                pivot3 = eye2.pivot;
-                pivot3.centerFactorX = eye2.lib.defaultCenterX;
-                pivot3.centerFactorY = eye2.lib.defaultCenterY;
-                pivot3.usingFactor = true;
-                pivot3.isUndefined = false;
-            }
-        }
-        if (null != null && eye2.groupName != null) {
-            eye2.groupName = null;
-        }
-        if (!eye2.destroyed && eye2.lib != null && eye2.groupName != null) {
-            var lib4: SpriteLib = eye2.lib;
-            var groupName4: String = eye2.groupName;
-            var var175: LibGroup = (groupName4 == null ? lib4.currentGroup : lib4.groups.get(groupName4));
-            eye2.group = var175;
-            var lib5: SpriteLib = eye2.lib;
-            var groupName5: String = eye2.groupName;
-            var var180: LibGroup = (groupName5 == null ? lib5.currentGroup : lib5.groups.get(groupName5));
-            var var183: FrameData = (var180 == null ? null : var180.frames[0]);
-            eye2.frameData = var183;
-            if (eye2.frameData == null) {
-                throw 'Unknown frame: ${eye2.groupName}(${0})';
-            }
-            if (eye2.rawTile == null) {
-                eye2.rawTile = eye2.lib.pages[eye2.frameData.page].clone();
-            } else {
-                eye2.rawTile.setTexture(eye2.lib.pages[eye2.frameData.page].innerTex);
-            }
-            if (eye2.lastPage != eye2.frameData.page && eye2.onPageChange != null) {
-                eye2.onPageChange();
-            }
-            eye2.lastPage = eye2.frameData.page;
-            eye2.setFrame(0);
-        } else {
-            eye2.setEmptyTexture();
-        }
+                eye2.set(null, null);
     }
 
     public function setGlobalCD(): Void {
@@ -2023,66 +1792,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var50: LibGroup;
         var var21: FrameData;
         var arg0Eyelid: HSprite = this.eyelid;
-        if (null != null) {
-            if (null.pages == null || null.pages.length == 0) {
-                throw "sprite sheet has no backing texture, please generate one";
-            }
-            if (arg0Eyelid.allocated && arg0Eyelid.lib != null) {
-                arg0Eyelid.lib.removeChild(arg0Eyelid);
-            }
-            arg0Eyelid.lib = null;
-            if (arg0Eyelid.allocated) {
-                arg0Eyelid.lib.addChild(arg0Eyelid);
-            }
-            if (arg0Eyelid.pivot.isUndefined) {
-                pivot2 = arg0Eyelid.pivot;
-                pivot2.centerFactorX = arg0Eyelid.lib.defaultCenterX;
-                pivot2.centerFactorY = arg0Eyelid.lib.defaultCenterY;
-                pivot2.usingFactor = true;
-                pivot2.isUndefined = false;
-            }
-        }
-        if (arg0Eyelid.groupName != "peaupiere") {
-            arg0Eyelid.groupName = "peaupiere";
-        }
-        if (!arg0Eyelid.destroyed && arg0Eyelid.lib != null && arg0Eyelid.groupName != null) {
-            var lib3: SpriteLib = arg0Eyelid.lib;
-            var groupName2: String = arg0Eyelid.groupName;
-            if (groupName2 == null) {
-                var16 = lib3.currentGroup;
-            } else {
-                var16 = lib3.groups.get(groupName2);
-            }
-            arg0Eyelid.group = var16;
-            var lib2: SpriteLib = arg0Eyelid.lib;
-            var groupName3: String = arg0Eyelid.groupName;
-            if (groupName3 == null) {
-                var50 = lib2.currentGroup;
-            } else {
-                var50 = lib2.groups.get(groupName3);
-            }
-            if (var50 == null) {
-                var21 = null;
-            } else {
-                var21 = var50.frames[0];
-            }
-            arg0Eyelid.frameData = var21;
-            if (arg0Eyelid.frameData == null) {
-                throw 'Unknown frame: ${arg0Eyelid.groupName}(${0})';
-            }
-            if (arg0Eyelid.rawTile == null) {
-                arg0Eyelid.rawTile = arg0Eyelid.lib.pages[arg0Eyelid.frameData.page].clone();
-            } else {
-                arg0Eyelid.rawTile.setTexture(arg0Eyelid.lib.pages[arg0Eyelid.frameData.page].innerTex);
-            }
-            if (arg0Eyelid.lastPage != arg0Eyelid.frameData.page && arg0Eyelid.onPageChange != null) {
-                arg0Eyelid.onPageChange();
-            }
-            arg0Eyelid.lastPage = arg0Eyelid.frameData.page;
-            arg0Eyelid.setFrame(0);
-        } else {
-            arg0Eyelid.setEmptyTexture();
-        }
+                arg0Eyelid.set(null, "peaupiere");
     });
         }
     }
@@ -2997,66 +2707,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var50: LibGroup;
         var var21: FrameData;
         var arg0Eyelid: HSprite = this.eyelid;
-        if (null != null) {
-            if (null.pages == null || null.pages.length == 0) {
-                throw "sprite sheet has no backing texture, please generate one";
-            }
-            if (arg0Eyelid.allocated && arg0Eyelid.lib != null) {
-                arg0Eyelid.lib.removeChild(arg0Eyelid);
-            }
-            arg0Eyelid.lib = null;
-            if (arg0Eyelid.allocated) {
-                arg0Eyelid.lib.addChild(arg0Eyelid);
-            }
-            if (arg0Eyelid.pivot.isUndefined) {
-                pivot2 = arg0Eyelid.pivot;
-                pivot2.centerFactorX = arg0Eyelid.lib.defaultCenterX;
-                pivot2.centerFactorY = arg0Eyelid.lib.defaultCenterY;
-                pivot2.usingFactor = true;
-                pivot2.isUndefined = false;
-            }
-        }
-        if (arg0Eyelid.groupName != "peaupiere") {
-            arg0Eyelid.groupName = "peaupiere";
-        }
-        if (!arg0Eyelid.destroyed && arg0Eyelid.lib != null && arg0Eyelid.groupName != null) {
-            var lib3: SpriteLib = arg0Eyelid.lib;
-            var groupName2: String = arg0Eyelid.groupName;
-            if (groupName2 == null) {
-                eyeReflect2 = lib3.currentGroup;
-            } else {
-                eyeReflect2 = lib3.groups.get(groupName2);
-            }
-            arg0Eyelid.group = eyeReflect2;
-            var lib2: SpriteLib = arg0Eyelid.lib;
-            var groupName3: String = arg0Eyelid.groupName;
-            if (groupName3 == null) {
-                var50 = lib2.currentGroup;
-            } else {
-                var50 = lib2.groups.get(groupName3);
-            }
-            if (var50 == null) {
-                var21 = null;
-            } else {
-                var21 = var50.frames[0];
-            }
-            arg0Eyelid.frameData = var21;
-            if (arg0Eyelid.frameData == null) {
-                throw 'Unknown frame: ${arg0Eyelid.groupName}(${0})';
-            }
-            if (arg0Eyelid.rawTile == null) {
-                arg0Eyelid.rawTile = arg0Eyelid.lib.pages[arg0Eyelid.frameData.page].clone();
-            } else {
-                arg0Eyelid.rawTile.setTexture(arg0Eyelid.lib.pages[arg0Eyelid.frameData.page].innerTex);
-            }
-            if (arg0Eyelid.lastPage != arg0Eyelid.frameData.page && arg0Eyelid.onPageChange != null) {
-                arg0Eyelid.onPageChange();
-            }
-            arg0Eyelid.lastPage = arg0Eyelid.frameData.page;
-            arg0Eyelid.setFrame(0);
-        } else {
-            arg0Eyelid.setEmptyTexture();
-        }
+                arg0Eyelid.set(null, "peaupiere");
     });
         }
         var cd4: tool.Cooldown = this.cd;
@@ -3950,55 +3601,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public static function __anon_29006(destX: __ClosureCtx_14474, destY: Float): Void {
         (switch (destX) { case __ClosureCtx_14474.Ctx(_, _, _, __param): __param; }).hasSpikesOut = true;
         var spr2: HSprite = (switch (destX) { case __ClosureCtx_14474.Ctx(_, _, _, __param): __param; }).spr;
-        if (null != null) {
-            if (null.pages == null || null.pages.length == 0) {
-                throw "sprite sheet has no backing texture, please generate one";
-            }
-            if (spr2.allocated && spr2.lib != null) {
-                spr2.lib.removeChild(spr2);
-            }
-            spr2.lib = null;
-            if (spr2.allocated) {
-                spr2.lib.addChild(spr2);
-            }
-            if (spr2.pivot.isUndefined) {
-                var pivot2: SpritePivot;
-                pivot2 = spr2.pivot;
-                pivot2.centerFactorX = spr2.lib.defaultCenterX;
-                pivot2.centerFactorY = spr2.lib.defaultCenterY;
-                pivot2.usingFactor = true;
-                pivot2.isUndefined = false;
-            }
-        }
-        if (spr2.groupName != "body") {
-            spr2.groupName = "body";
-        }
-        if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
-            var lib3: SpriteLib = spr2.lib;
-            var groupName2: String = spr2.groupName;
-            var var18: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
-            spr2.group = var18;
-            var lib2: SpriteLib = spr2.lib;
-            var groupName3: String = spr2.groupName;
-            var var66: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
-            var var23: FrameData = (var66 == null ? null : var66.frames[0]);
-            spr2.frameData = var23;
-            if (spr2.frameData == null) {
-                throw 'Unknown frame: ${spr2.groupName}(${0})';
-            }
-            if (spr2.rawTile == null) {
-                spr2.rawTile = spr2.lib.pages[spr2.frameData.page].clone();
-            } else {
-                spr2.rawTile.setTexture(spr2.lib.pages[spr2.frameData.page].innerTex);
-            }
-            if (spr2.lastPage != spr2.frameData.page && spr2.onPageChange != null) {
-                spr2.onPageChange();
-            }
-            spr2.lastPage = spr2.frameData.page;
-            spr2.setFrame(0);
-        } else {
-            spr2.setEmptyTexture();
-        }
+                spr2.set(null, "body");
         (switch (destX) { case __ClosureCtx_14474.Ctx(_, _, _, __param): __param; }).dashTo((switch (destX) { case __ClosureCtx_14474.Ctx(__param, _, _, _): __param; })[0], (switch (destX) { case __ClosureCtx_14474.Ctx(_, __param, _, _): __param; })[0], 1.0, function() {
         (switch (destX) { case __ClosureCtx_14474.Ctx(_, _, _, __param): __param; }).endDash(false);
         (switch (destX) { case __ClosureCtx_14474.Ctx(_, _, _, __param): __param; }).lockAiS((switch (destX) { case __ClosureCtx_14474.Ctx(_, _, __param, _): __param; }).lockAiAfter);

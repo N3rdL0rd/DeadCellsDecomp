@@ -58,66 +58,7 @@ class GiantDeath extends GameCinematic {
         var var50: LibGroup;
         var var21: FrameData;
         var bossSpr: HSprite = this.boss.spr;
-        if (null != null) {
-            if (null.pages == null || null.pages.length == 0) {
-                throw "sprite sheet has no backing texture, please generate one";
-            }
-            if (bossSpr.allocated && bossSpr.lib != null) {
-                bossSpr.lib.removeChild(bossSpr);
-            }
-            bossSpr.lib = null;
-            if (bossSpr.allocated) {
-                bossSpr.lib.addChild(bossSpr);
-            }
-            if (bossSpr.pivot.isUndefined) {
-                pivot2 = bossSpr.pivot;
-                pivot2.centerFactorX = bossSpr.lib.defaultCenterX;
-                pivot2.centerFactorY = bossSpr.lib.defaultCenterY;
-                pivot2.usingFactor = true;
-                pivot2.isUndefined = false;
-            }
-        }
-        if (bossSpr.groupName != "sadBroken") {
-            bossSpr.groupName = "sadBroken";
-        }
-        if (!bossSpr.destroyed && bossSpr.lib != null && bossSpr.groupName != null) {
-            var lib3: SpriteLib = bossSpr.lib;
-            var groupName2: String = bossSpr.groupName;
-            if (groupName2 == null) {
-                var16 = lib3.currentGroup;
-            } else {
-                var16 = lib3.groups.get(groupName2);
-            }
-            bossSpr.group = var16;
-            var lib2: SpriteLib = bossSpr.lib;
-            var groupName3: String = bossSpr.groupName;
-            if (groupName3 == null) {
-                var50 = lib2.currentGroup;
-            } else {
-                var50 = lib2.groups.get(groupName3);
-            }
-            if (var50 == null) {
-                var21 = null;
-            } else {
-                var21 = var50.frames[0];
-            }
-            bossSpr.frameData = var21;
-            if (bossSpr.frameData == null) {
-                throw 'Unknown frame: ${bossSpr.groupName}(${0})';
-            }
-            if (bossSpr.rawTile == null) {
-                bossSpr.rawTile = bossSpr.lib.pages[bossSpr.frameData.page].clone();
-            } else {
-                bossSpr.rawTile.setTexture(bossSpr.lib.pages[bossSpr.frameData.page].innerTex);
-            }
-            if (bossSpr.lastPage != bossSpr.frameData.page && bossSpr.onPageChange != null) {
-                bossSpr.onPageChange();
-            }
-            bossSpr.lastPage = bossSpr.frameData.page;
-            bossSpr.setFrame(0);
-        } else {
-            bossSpr.setEmptyTexture();
-        }
+                bossSpr.set(null, "sadBroken");
     }, 0, null);
             this.cm.__add(function(): Void {
         this.boss.moveTo(this.boss.get_idleX(), groundY - 144.0, 0.5, null);
@@ -216,66 +157,7 @@ class GiantDeath extends GameCinematic {
         var var50: LibGroup;
         var var21: FrameData;
         var bossSpr: HSprite = this.boss.spr;
-        if (null != null) {
-            if (null.pages == null || null.pages.length == 0) {
-                throw "sprite sheet has no backing texture, please generate one";
-            }
-            if (bossSpr.allocated && bossSpr.lib != null) {
-                bossSpr.lib.removeChild(bossSpr);
-            }
-            bossSpr.lib = null;
-            if (bossSpr.allocated) {
-                bossSpr.lib.addChild(bossSpr);
-            }
-            if (bossSpr.pivot.isUndefined) {
-                pivot2 = bossSpr.pivot;
-                pivot2.centerFactorX = bossSpr.lib.defaultCenterX;
-                pivot2.centerFactorY = bossSpr.lib.defaultCenterY;
-                pivot2.usingFactor = true;
-                pivot2.isUndefined = false;
-            }
-        }
-        if (bossSpr.groupName != "coughStart") {
-            bossSpr.groupName = "coughStart";
-        }
-        if (!bossSpr.destroyed && bossSpr.lib != null && bossSpr.groupName != null) {
-            var lib3: SpriteLib = bossSpr.lib;
-            var groupName2: String = bossSpr.groupName;
-            if (groupName2 == null) {
-                var16 = lib3.currentGroup;
-            } else {
-                var16 = lib3.groups.get(groupName2);
-            }
-            bossSpr.group = var16;
-            var lib2: SpriteLib = bossSpr.lib;
-            var groupName3: String = bossSpr.groupName;
-            if (groupName3 == null) {
-                var50 = lib2.currentGroup;
-            } else {
-                var50 = lib2.groups.get(groupName3);
-            }
-            if (var50 == null) {
-                var21 = null;
-            } else {
-                var21 = var50.frames[0];
-            }
-            bossSpr.frameData = var21;
-            if (bossSpr.frameData == null) {
-                throw 'Unknown frame: ${bossSpr.groupName}(${0})';
-            }
-            if (bossSpr.rawTile == null) {
-                bossSpr.rawTile = bossSpr.lib.pages[bossSpr.frameData.page].clone();
-            } else {
-                bossSpr.rawTile.setTexture(bossSpr.lib.pages[bossSpr.frameData.page].innerTex);
-            }
-            if (bossSpr.lastPage != bossSpr.frameData.page && bossSpr.onPageChange != null) {
-                bossSpr.onPageChange();
-            }
-            bossSpr.lastPage = bossSpr.frameData.page;
-            bossSpr.setFrame(0);
-        } else {
-            bossSpr.setEmptyTexture();
-        }
+                bossSpr.set(null, "coughStart");
     }, 0, null);
             this.cm.__add(function(): Void {
         this.boss.setHeadOffset(0.0, -4.0, null, null);
@@ -290,66 +172,7 @@ class GiantDeath extends GameCinematic {
         var var50: LibGroup;
         var var21: FrameData;
         var bossSpr: HSprite = this.boss.spr;
-        if (null != null) {
-            if (null.pages == null || null.pages.length == 0) {
-                throw "sprite sheet has no backing texture, please generate one";
-            }
-            if (bossSpr.allocated && bossSpr.lib != null) {
-                bossSpr.lib.removeChild(bossSpr);
-            }
-            bossSpr.lib = null;
-            if (bossSpr.allocated) {
-                bossSpr.lib.addChild(bossSpr);
-            }
-            if (bossSpr.pivot.isUndefined) {
-                pivot2 = bossSpr.pivot;
-                pivot2.centerFactorX = bossSpr.lib.defaultCenterX;
-                pivot2.centerFactorY = bossSpr.lib.defaultCenterY;
-                pivot2.usingFactor = true;
-                pivot2.isUndefined = false;
-            }
-        }
-        if (bossSpr.groupName != "coughEnd") {
-            bossSpr.groupName = "coughEnd";
-        }
-        if (!bossSpr.destroyed && bossSpr.lib != null && bossSpr.groupName != null) {
-            var lib3: SpriteLib = bossSpr.lib;
-            var groupName2: String = bossSpr.groupName;
-            if (groupName2 == null) {
-                var16 = lib3.currentGroup;
-            } else {
-                var16 = lib3.groups.get(groupName2);
-            }
-            bossSpr.group = var16;
-            var lib2: SpriteLib = bossSpr.lib;
-            var groupName3: String = bossSpr.groupName;
-            if (groupName3 == null) {
-                var50 = lib2.currentGroup;
-            } else {
-                var50 = lib2.groups.get(groupName3);
-            }
-            if (var50 == null) {
-                var21 = null;
-            } else {
-                var21 = var50.frames[0];
-            }
-            bossSpr.frameData = var21;
-            if (bossSpr.frameData == null) {
-                throw 'Unknown frame: ${bossSpr.groupName}(${0})';
-            }
-            if (bossSpr.rawTile == null) {
-                bossSpr.rawTile = bossSpr.lib.pages[bossSpr.frameData.page].clone();
-            } else {
-                bossSpr.rawTile.setTexture(bossSpr.lib.pages[bossSpr.frameData.page].innerTex);
-            }
-            if (bossSpr.lastPage != bossSpr.frameData.page && bossSpr.onPageChange != null) {
-                bossSpr.onPageChange();
-            }
-            bossSpr.lastPage = bossSpr.frameData.page;
-            bossSpr.setFrame(0);
-        } else {
-            bossSpr.setEmptyTexture();
-        }
+                bossSpr.set(null, "coughEnd");
     }, 0, null);
             this.cm.__add(function(): Void {
         this.boss.setHeadOffset(0.0, 0.0, cast 0, 28.799999999999997);
@@ -393,66 +216,7 @@ class GiantDeath extends GameCinematic {
         var var50: LibGroup;
         var var21: FrameData;
         var bossSpr: HSprite = this.boss.spr;
-        if (null != null) {
-            if (null.pages == null || null.pages.length == 0) {
-                throw "sprite sheet has no backing texture, please generate one";
-            }
-            if (bossSpr.allocated && bossSpr.lib != null) {
-                bossSpr.lib.removeChild(bossSpr);
-            }
-            bossSpr.lib = null;
-            if (bossSpr.allocated) {
-                bossSpr.lib.addChild(bossSpr);
-            }
-            if (bossSpr.pivot.isUndefined) {
-                pivot2 = bossSpr.pivot;
-                pivot2.centerFactorX = bossSpr.lib.defaultCenterX;
-                pivot2.centerFactorY = bossSpr.lib.defaultCenterY;
-                pivot2.usingFactor = true;
-                pivot2.isUndefined = false;
-            }
-        }
-        if (bossSpr.groupName != "sadBroken") {
-            bossSpr.groupName = "sadBroken";
-        }
-        if (!bossSpr.destroyed && bossSpr.lib != null && bossSpr.groupName != null) {
-            var lib3: SpriteLib = bossSpr.lib;
-            var groupName2: String = bossSpr.groupName;
-            if (groupName2 == null) {
-                var16 = lib3.currentGroup;
-            } else {
-                var16 = lib3.groups.get(groupName2);
-            }
-            bossSpr.group = var16;
-            var lib2: SpriteLib = bossSpr.lib;
-            var groupName3: String = bossSpr.groupName;
-            if (groupName3 == null) {
-                var50 = lib2.currentGroup;
-            } else {
-                var50 = lib2.groups.get(groupName3);
-            }
-            if (var50 == null) {
-                var21 = null;
-            } else {
-                var21 = var50.frames[0];
-            }
-            bossSpr.frameData = var21;
-            if (bossSpr.frameData == null) {
-                throw 'Unknown frame: ${bossSpr.groupName}(${0})';
-            }
-            if (bossSpr.rawTile == null) {
-                bossSpr.rawTile = bossSpr.lib.pages[bossSpr.frameData.page].clone();
-            } else {
-                bossSpr.rawTile.setTexture(bossSpr.lib.pages[bossSpr.frameData.page].innerTex);
-            }
-            if (bossSpr.lastPage != bossSpr.frameData.page && bossSpr.onPageChange != null) {
-                bossSpr.onPageChange();
-            }
-            bossSpr.lastPage = bossSpr.frameData.page;
-            bossSpr.setFrame(0);
-        } else {
-            bossSpr.setEmptyTexture();
-        }
+                bossSpr.set(null, "sadBroken");
     }, 0, null);
             this.cm.__add(function(): Void {
 
@@ -509,66 +273,7 @@ class GiantDeath extends GameCinematic {
         var var50: LibGroup;
         var var21: FrameData;
         var bossSpr: HSprite = this.boss.spr;
-        if (null != null) {
-            if (null.pages == null || null.pages.length == 0) {
-                throw "sprite sheet has no backing texture, please generate one";
-            }
-            if (bossSpr.allocated && bossSpr.lib != null) {
-                bossSpr.lib.removeChild(bossSpr);
-            }
-            bossSpr.lib = null;
-            if (bossSpr.allocated) {
-                bossSpr.lib.addChild(bossSpr);
-            }
-            if (bossSpr.pivot.isUndefined) {
-                pivot2 = bossSpr.pivot;
-                pivot2.centerFactorX = bossSpr.lib.defaultCenterX;
-                pivot2.centerFactorY = bossSpr.lib.defaultCenterY;
-                pivot2.usingFactor = true;
-                pivot2.isUndefined = false;
-            }
-        }
-        if (bossSpr.groupName != "coughStart") {
-            bossSpr.groupName = "coughStart";
-        }
-        if (!bossSpr.destroyed && bossSpr.lib != null && bossSpr.groupName != null) {
-            var lib3: SpriteLib = bossSpr.lib;
-            var groupName2: String = bossSpr.groupName;
-            if (groupName2 == null) {
-                var16 = lib3.currentGroup;
-            } else {
-                var16 = lib3.groups.get(groupName2);
-            }
-            bossSpr.group = var16;
-            var lib2: SpriteLib = bossSpr.lib;
-            var groupName3: String = bossSpr.groupName;
-            if (groupName3 == null) {
-                var50 = lib2.currentGroup;
-            } else {
-                var50 = lib2.groups.get(groupName3);
-            }
-            if (var50 == null) {
-                var21 = null;
-            } else {
-                var21 = var50.frames[0];
-            }
-            bossSpr.frameData = var21;
-            if (bossSpr.frameData == null) {
-                throw 'Unknown frame: ${bossSpr.groupName}(${0})';
-            }
-            if (bossSpr.rawTile == null) {
-                bossSpr.rawTile = bossSpr.lib.pages[bossSpr.frameData.page].clone();
-            } else {
-                bossSpr.rawTile.setTexture(bossSpr.lib.pages[bossSpr.frameData.page].innerTex);
-            }
-            if (bossSpr.lastPage != bossSpr.frameData.page && bossSpr.onPageChange != null) {
-                bossSpr.onPageChange();
-            }
-            bossSpr.lastPage = bossSpr.frameData.page;
-            bossSpr.setFrame(0);
-        } else {
-            bossSpr.setEmptyTexture();
-        }
+                bossSpr.set(null, "coughStart");
     }, 0, null);
             this.cm.__add(function(): Void {
         this.boss.setHeadOffset(0.0, -4.0, null, null);
@@ -583,66 +288,7 @@ class GiantDeath extends GameCinematic {
         var var50: LibGroup;
         var var21: FrameData;
         var bossSpr: HSprite = this.boss.spr;
-        if (null != null) {
-            if (null.pages == null || null.pages.length == 0) {
-                throw "sprite sheet has no backing texture, please generate one";
-            }
-            if (bossSpr.allocated && bossSpr.lib != null) {
-                bossSpr.lib.removeChild(bossSpr);
-            }
-            bossSpr.lib = null;
-            if (bossSpr.allocated) {
-                bossSpr.lib.addChild(bossSpr);
-            }
-            if (bossSpr.pivot.isUndefined) {
-                pivot2 = bossSpr.pivot;
-                pivot2.centerFactorX = bossSpr.lib.defaultCenterX;
-                pivot2.centerFactorY = bossSpr.lib.defaultCenterY;
-                pivot2.usingFactor = true;
-                pivot2.isUndefined = false;
-            }
-        }
-        if (bossSpr.groupName != "coughEnd") {
-            bossSpr.groupName = "coughEnd";
-        }
-        if (!bossSpr.destroyed && bossSpr.lib != null && bossSpr.groupName != null) {
-            var lib3: SpriteLib = bossSpr.lib;
-            var groupName2: String = bossSpr.groupName;
-            if (groupName2 == null) {
-                var16 = lib3.currentGroup;
-            } else {
-                var16 = lib3.groups.get(groupName2);
-            }
-            bossSpr.group = var16;
-            var lib2: SpriteLib = bossSpr.lib;
-            var groupName3: String = bossSpr.groupName;
-            if (groupName3 == null) {
-                var50 = lib2.currentGroup;
-            } else {
-                var50 = lib2.groups.get(groupName3);
-            }
-            if (var50 == null) {
-                var21 = null;
-            } else {
-                var21 = var50.frames[0];
-            }
-            bossSpr.frameData = var21;
-            if (bossSpr.frameData == null) {
-                throw 'Unknown frame: ${bossSpr.groupName}(${0})';
-            }
-            if (bossSpr.rawTile == null) {
-                bossSpr.rawTile = bossSpr.lib.pages[bossSpr.frameData.page].clone();
-            } else {
-                bossSpr.rawTile.setTexture(bossSpr.lib.pages[bossSpr.frameData.page].innerTex);
-            }
-            if (bossSpr.lastPage != bossSpr.frameData.page && bossSpr.onPageChange != null) {
-                bossSpr.onPageChange();
-            }
-            bossSpr.lastPage = bossSpr.frameData.page;
-            bossSpr.setFrame(0);
-        } else {
-            bossSpr.setEmptyTexture();
-        }
+                bossSpr.set(null, "coughEnd");
     }, 0, null);
             this.cm.__add(function(): Void {
         this.boss.setHeadOffset(0.0, 0.0, cast 0, 28.799999999999997);
@@ -665,66 +311,7 @@ class GiantDeath extends GameCinematic {
         var var50: LibGroup;
         var var21: FrameData;
         var bossSpr: HSprite = this.boss.spr;
-        if (null != null) {
-            if (null.pages == null || null.pages.length == 0) {
-                throw "sprite sheet has no backing texture, please generate one";
-            }
-            if (bossSpr.allocated && bossSpr.lib != null) {
-                bossSpr.lib.removeChild(bossSpr);
-            }
-            bossSpr.lib = null;
-            if (bossSpr.allocated) {
-                bossSpr.lib.addChild(bossSpr);
-            }
-            if (bossSpr.pivot.isUndefined) {
-                pivot2 = bossSpr.pivot;
-                pivot2.centerFactorX = bossSpr.lib.defaultCenterX;
-                pivot2.centerFactorY = bossSpr.lib.defaultCenterY;
-                pivot2.usingFactor = true;
-                pivot2.isUndefined = false;
-            }
-        }
-        if (bossSpr.groupName != "sadBroken") {
-            bossSpr.groupName = "sadBroken";
-        }
-        if (!bossSpr.destroyed && bossSpr.lib != null && bossSpr.groupName != null) {
-            var lib3: SpriteLib = bossSpr.lib;
-            var groupName2: String = bossSpr.groupName;
-            if (groupName2 == null) {
-                var16 = lib3.currentGroup;
-            } else {
-                var16 = lib3.groups.get(groupName2);
-            }
-            bossSpr.group = var16;
-            var lib2: SpriteLib = bossSpr.lib;
-            var groupName3: String = bossSpr.groupName;
-            if (groupName3 == null) {
-                var50 = lib2.currentGroup;
-            } else {
-                var50 = lib2.groups.get(groupName3);
-            }
-            if (var50 == null) {
-                var21 = null;
-            } else {
-                var21 = var50.frames[0];
-            }
-            bossSpr.frameData = var21;
-            if (bossSpr.frameData == null) {
-                throw 'Unknown frame: ${bossSpr.groupName}(${0})';
-            }
-            if (bossSpr.rawTile == null) {
-                bossSpr.rawTile = bossSpr.lib.pages[bossSpr.frameData.page].clone();
-            } else {
-                bossSpr.rawTile.setTexture(bossSpr.lib.pages[bossSpr.frameData.page].innerTex);
-            }
-            if (bossSpr.lastPage != bossSpr.frameData.page && bossSpr.onPageChange != null) {
-                bossSpr.onPageChange();
-            }
-            bossSpr.lastPage = bossSpr.frameData.page;
-            bossSpr.setFrame(0);
-        } else {
-            bossSpr.setEmptyTexture();
-        }
+                bossSpr.set(null, "sadBroken");
     }, 0, null);
             this.cm.__add(function(): Void {
         this.boss.setHeadOffset(0.0, 28.799999999999997, null, null);
@@ -753,66 +340,7 @@ class GiantDeath extends GameCinematic {
         var var50: LibGroup;
         var var21: FrameData;
         var bossSpr: HSprite = this.boss.spr;
-        if (null != null) {
-            if (null.pages == null || null.pages.length == 0) {
-                throw "sprite sheet has no backing texture, please generate one";
-            }
-            if (bossSpr.allocated && bossSpr.lib != null) {
-                bossSpr.lib.removeChild(bossSpr);
-            }
-            bossSpr.lib = null;
-            if (bossSpr.allocated) {
-                bossSpr.lib.addChild(bossSpr);
-            }
-            if (bossSpr.pivot.isUndefined) {
-                pivot2 = bossSpr.pivot;
-                pivot2.centerFactorX = bossSpr.lib.defaultCenterX;
-                pivot2.centerFactorY = bossSpr.lib.defaultCenterY;
-                pivot2.usingFactor = true;
-                pivot2.isUndefined = false;
-            }
-        }
-        if (bossSpr.groupName != "coughEnd") {
-            bossSpr.groupName = "coughEnd";
-        }
-        if (!bossSpr.destroyed && bossSpr.lib != null && bossSpr.groupName != null) {
-            var lib3: SpriteLib = bossSpr.lib;
-            var groupName2: String = bossSpr.groupName;
-            if (groupName2 == null) {
-                var16 = lib3.currentGroup;
-            } else {
-                var16 = lib3.groups.get(groupName2);
-            }
-            bossSpr.group = var16;
-            var lib2: SpriteLib = bossSpr.lib;
-            var groupName3: String = bossSpr.groupName;
-            if (groupName3 == null) {
-                var50 = lib2.currentGroup;
-            } else {
-                var50 = lib2.groups.get(groupName3);
-            }
-            if (var50 == null) {
-                var21 = null;
-            } else {
-                var21 = var50.frames[0];
-            }
-            bossSpr.frameData = var21;
-            if (bossSpr.frameData == null) {
-                throw 'Unknown frame: ${bossSpr.groupName}(${0})';
-            }
-            if (bossSpr.rawTile == null) {
-                bossSpr.rawTile = bossSpr.lib.pages[bossSpr.frameData.page].clone();
-            } else {
-                bossSpr.rawTile.setTexture(bossSpr.lib.pages[bossSpr.frameData.page].innerTex);
-            }
-            if (bossSpr.lastPage != bossSpr.frameData.page && bossSpr.onPageChange != null) {
-                bossSpr.onPageChange();
-            }
-            bossSpr.lastPage = bossSpr.frameData.page;
-            bossSpr.setFrame(0);
-        } else {
-            bossSpr.setEmptyTexture();
-        }
+                bossSpr.set(null, "coughEnd");
     }, 0, null);
             this.cm.__add(function(): Void {
         this.boss.setHeadOffset(0.0, 28.799999999999997, cast 0, 57.599999999999994);
@@ -957,66 +485,7 @@ class GiantDeath extends GameCinematic {
         var var50: LibGroup;
         var var21: FrameData;
         var bossSpr: HSprite = this.boss.spr;
-        if (null != null) {
-            if (null.pages == null || null.pages.length == 0) {
-                throw "sprite sheet has no backing texture, please generate one";
-            }
-            if (bossSpr.allocated && bossSpr.lib != null) {
-                bossSpr.lib.removeChild(bossSpr);
-            }
-            bossSpr.lib = null;
-            if (bossSpr.allocated) {
-                bossSpr.lib.addChild(bossSpr);
-            }
-            if (bossSpr.pivot.isUndefined) {
-                pivot2 = bossSpr.pivot;
-                pivot2.centerFactorX = bossSpr.lib.defaultCenterX;
-                pivot2.centerFactorY = bossSpr.lib.defaultCenterY;
-                pivot2.usingFactor = true;
-                pivot2.isUndefined = false;
-            }
-        }
-        if (bossSpr.groupName != "sadBroken") {
-            bossSpr.groupName = "sadBroken";
-        }
-        if (!bossSpr.destroyed && bossSpr.lib != null && bossSpr.groupName != null) {
-            var lib3: SpriteLib = bossSpr.lib;
-            var groupName2: String = bossSpr.groupName;
-            if (groupName2 == null) {
-                var16 = lib3.currentGroup;
-            } else {
-                var16 = lib3.groups.get(groupName2);
-            }
-            bossSpr.group = var16;
-            var lib2: SpriteLib = bossSpr.lib;
-            var groupName3: String = bossSpr.groupName;
-            if (groupName3 == null) {
-                var50 = lib2.currentGroup;
-            } else {
-                var50 = lib2.groups.get(groupName3);
-            }
-            if (var50 == null) {
-                var21 = null;
-            } else {
-                var21 = var50.frames[0];
-            }
-            bossSpr.frameData = var21;
-            if (bossSpr.frameData == null) {
-                throw 'Unknown frame: ${bossSpr.groupName}(${0})';
-            }
-            if (bossSpr.rawTile == null) {
-                bossSpr.rawTile = bossSpr.lib.pages[bossSpr.frameData.page].clone();
-            } else {
-                bossSpr.rawTile.setTexture(bossSpr.lib.pages[bossSpr.frameData.page].innerTex);
-            }
-            if (bossSpr.lastPage != bossSpr.frameData.page && bossSpr.onPageChange != null) {
-                bossSpr.onPageChange();
-            }
-            bossSpr.lastPage = bossSpr.frameData.page;
-            bossSpr.setFrame(0);
-        } else {
-            bossSpr.setEmptyTexture();
-        }
+                bossSpr.set(null, "sadBroken");
     }, 0, null);
             this.cm.__add(function(): Void {
         this.boss.moveTo(this.boss.get_idleX(), groundY - 144.0, 0.5, null);
@@ -1101,66 +570,7 @@ class GiantDeath extends GameCinematic {
         var var50: LibGroup;
         var var21: FrameData;
         var bossSpr: HSprite = this.boss.spr;
-        if (null != null) {
-            if (null.pages == null || null.pages.length == 0) {
-                throw "sprite sheet has no backing texture, please generate one";
-            }
-            if (bossSpr.allocated && bossSpr.lib != null) {
-                bossSpr.lib.removeChild(bossSpr);
-            }
-            bossSpr.lib = null;
-            if (bossSpr.allocated) {
-                bossSpr.lib.addChild(bossSpr);
-            }
-            if (bossSpr.pivot.isUndefined) {
-                pivot2 = bossSpr.pivot;
-                pivot2.centerFactorX = bossSpr.lib.defaultCenterX;
-                pivot2.centerFactorY = bossSpr.lib.defaultCenterY;
-                pivot2.usingFactor = true;
-                pivot2.isUndefined = false;
-            }
-        }
-        if (bossSpr.groupName != "sadBroken") {
-            bossSpr.groupName = "sadBroken";
-        }
-        if (!bossSpr.destroyed && bossSpr.lib != null && bossSpr.groupName != null) {
-            var lib3: SpriteLib = bossSpr.lib;
-            var groupName2: String = bossSpr.groupName;
-            if (groupName2 == null) {
-                var16 = lib3.currentGroup;
-            } else {
-                var16 = lib3.groups.get(groupName2);
-            }
-            bossSpr.group = var16;
-            var lib2: SpriteLib = bossSpr.lib;
-            var groupName3: String = bossSpr.groupName;
-            if (groupName3 == null) {
-                var50 = lib2.currentGroup;
-            } else {
-                var50 = lib2.groups.get(groupName3);
-            }
-            if (var50 == null) {
-                var21 = null;
-            } else {
-                var21 = var50.frames[0];
-            }
-            bossSpr.frameData = var21;
-            if (bossSpr.frameData == null) {
-                throw 'Unknown frame: ${bossSpr.groupName}(${0})';
-            }
-            if (bossSpr.rawTile == null) {
-                bossSpr.rawTile = bossSpr.lib.pages[bossSpr.frameData.page].clone();
-            } else {
-                bossSpr.rawTile.setTexture(bossSpr.lib.pages[bossSpr.frameData.page].innerTex);
-            }
-            if (bossSpr.lastPage != bossSpr.frameData.page && bossSpr.onPageChange != null) {
-                bossSpr.onPageChange();
-            }
-            bossSpr.lastPage = bossSpr.frameData.page;
-            bossSpr.setFrame(0);
-        } else {
-            bossSpr.setEmptyTexture();
-        }
+                bossSpr.set(null, "sadBroken");
     }, 0, null);
             this.cm.__add(function(): Void {
 

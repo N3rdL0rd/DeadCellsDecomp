@@ -688,66 +688,7 @@ class Blowgunner extends en.Mob {
         b.init();
         var color: Int = 2489600;
         var bSpr: HSprite = b.spr;
-        if (null != null) {
-            if (null.pages == null || null.pages.length == 0) {
-                throw "sprite sheet has no backing texture, please generate one";
-            }
-            if (bSpr.allocated && bSpr.lib != null) {
-                bSpr.lib.removeChild(bSpr);
-            }
-            bSpr.lib = null;
-            if (bSpr.allocated) {
-                bSpr.lib.addChild(bSpr);
-            }
-            if (bSpr.pivot.isUndefined) {
-                pivot2 = bSpr.pivot;
-                pivot2.centerFactorX = bSpr.lib.defaultCenterX;
-                pivot2.centerFactorY = bSpr.lib.defaultCenterY;
-                pivot2.usingFactor = true;
-                pivot2.isUndefined = false;
-            }
-        }
-        if (bSpr.groupName != "blowdart") {
-            bSpr.groupName = "blowdart";
-        }
-        if (!bSpr.destroyed && bSpr.lib != null && bSpr.groupName != null) {
-            var lib3: SpriteLib = bSpr.lib;
-            var groupName2: String = bSpr.groupName;
-            if (groupName2 == null) {
-                var31 = lib3.currentGroup;
-            } else {
-                var31 = lib3.groups.get(groupName2);
-            }
-            bSpr.group = var31;
-            var lib2: SpriteLib = bSpr.lib;
-            var groupName3: String = bSpr.groupName;
-            if (groupName3 == null) {
-                var88 = lib2.currentGroup;
-            } else {
-                var88 = lib2.groups.get(groupName3);
-            }
-            if (var88 == null) {
-                var36 = null;
-            } else {
-                var36 = var88.frames[0];
-            }
-            bSpr.frameData = var36;
-            if (bSpr.frameData == null) {
-                throw 'Unknown frame: ${bSpr.groupName}(${0})';
-            }
-            if (bSpr.rawTile == null) {
-                bSpr.rawTile = bSpr.lib.pages[bSpr.frameData.page].clone();
-            } else {
-                bSpr.rawTile.setTexture(bSpr.lib.pages[bSpr.frameData.page].innerTex);
-            }
-            if (bSpr.lastPage != bSpr.frameData.page && bSpr.onPageChange != null) {
-                bSpr.onPageChange();
-            }
-            bSpr.lastPage = bSpr.frameData.page;
-            bSpr.setFrame(0);
-        } else {
-            bSpr.setEmptyTexture();
-        }
+                bSpr.set(null, "blowdart");
         var bSpr2: HSprite = b.spr;
         bSpr2.posChanged = true;
         bSpr2.scaleX *= 5.0;

@@ -684,66 +684,7 @@ class OptionsBase extends Process {
                 if (!var171[this.curWidgetId].selectionIsMiddle) {
                     var177 = this.selection;
                     var zzLib0: Dynamic = null;
-                    if (zzLib0 != null) {
-                        if (zzLib0.pages == null || zzLib0.pages.length == 0) {
-                            throw "sprite sheet has no backing texture, please generate one";
-                        }
-                        if (var177.allocated && var177.lib != null) {
-                            var177.lib.removeChild(var177);
-                        }
-                        var177.lib = zzLib0;
-                        if (var177.allocated) {
-                            var177.lib.addChild(var177);
-                        }
-                        if (var177.pivot.isUndefined) {
-                            var193 = var177.pivot;
-                            var193.centerFactorX = var177.lib.defaultCenterX;
-                            var193.centerFactorY = var177.lib.defaultCenterY;
-                            var193.usingFactor = true;
-                            var193.isUndefined = false;
-                        }
-                    }
-                    if (var177.groupName != "selectLeftRight") {
-                        var177.groupName = "selectLeftRight";
-                    }
-                    if (!var177.destroyed && var177.lib != null && var177.groupName != null) {
-                        var206 = var177.lib;
-                        var207 = var177.groupName;
-                        if (var207 == null) {
-                            var208 = var206.currentGroup;
-                        } else {
-                            var208 = var206.groups.get(var207);
-                        }
-                        var177.group = var208;
-                        var211 = var177.lib;
-                        var212 = var177.groupName;
-                        if (var212 == null) {
-                            var213 = var211.currentGroup;
-                        } else {
-                            var213 = var211.groups.get(var212);
-                        }
-                        if (var213 == null) {
-                            var216 = null;
-                        } else {
-                            var216 = var213.frames[0];
-                        }
-                        var177.frameData = var216;
-                        if (var177.frameData == null) {
-                            throw 'Unknown frame: ${var177.groupName}(${0})';
-                        }
-                        if (var177.rawTile == null) {
-                            var177.rawTile = var177.lib.pages[var177.frameData.page].clone();
-                        } else {
-                            var177.rawTile.setTexture(var177.lib.pages[var177.frameData.page].innerTex);
-                        }
-                        if (var177.lastPage != var177.frameData.page && var177.onPageChange != null) {
-                            var177.onPageChange();
-                        }
-                        var177.lastPage = var177.frameData.page;
-                        var177.setFrame(0);
-                    } else {
-                        var177.setEmptyTexture();
-                    }
+                                        var177.set(zzLib0, "selectLeftRight");
                     var257 = this.selection.pivot;
                     var257.centerFactorX = 0.0;
                     var257.centerFactorY = 0.0;
@@ -758,59 +699,7 @@ class OptionsBase extends Process {
                 var selection5: HSprite;
                 selection5 = this.selection;
                 var zzLib1: Dynamic = null;
-                if (zzLib1 != null) {
-                    if (zzLib1.pages == null || zzLib1.pages.length == 0) {
-                        throw "sprite sheet has no backing texture, please generate one";
-                    }
-                    if (selection5.allocated && selection5.lib != null) {
-                        selection5.lib.removeChild(selection5);
-                    }
-                    selection5.lib = zzLib1;
-                    if (selection5.allocated) {
-                        selection5.lib.addChild(selection5);
-                    }
-                    if (selection5.pivot.isUndefined) {
-                        var pivot4: SpritePivot;
-                        pivot4 = selection5.pivot;
-                        pivot4.centerFactorX = selection5.lib.defaultCenterX;
-                        pivot4.centerFactorY = selection5.lib.defaultCenterY;
-                        pivot4.usingFactor = true;
-                        pivot4.isUndefined = false;
-                    }
-                }
-                if (selection5.groupName != "selectMid") {
-                    selection5.groupName = "selectMid";
-                }
-                if (!selection5.destroyed && selection5.lib != null && selection5.groupName != null) {
-                    var lib3: SpriteLib;
-                    lib3 = selection5.lib;
-                    var groupName2: String;
-                    groupName2 = selection5.groupName;
-                    var var31: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
-                    selection5.group = var31;
-                    var lib2: SpriteLib;
-                    lib2 = selection5.lib;
-                    var groupName3: String;
-                    groupName3 = selection5.groupName;
-                    var var129: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
-                    var var36: FrameData = (var129 == null ? null : var129.frames[0]);
-                    selection5.frameData = var36;
-                    if (selection5.frameData == null) {
-                        throw 'Unknown frame: ${selection5.groupName}(${0})';
-                    }
-                    if (selection5.rawTile == null) {
-                        selection5.rawTile = selection5.lib.pages[selection5.frameData.page].clone();
-                    } else {
-                        selection5.rawTile.setTexture(selection5.lib.pages[selection5.frameData.page].innerTex);
-                    }
-                    if (selection5.lastPage != selection5.frameData.page && selection5.onPageChange != null) {
-                        selection5.onPageChange();
-                    }
-                    selection5.lastPage = selection5.frameData.page;
-                    selection5.setFrame(0);
-                } else {
-                    selection5.setEmptyTexture();
-                }
+                                selection5.set(zzLib1, "selectMid");
                 var selectionPivot: SpritePivot;
                 selectionPivot = this.selection.pivot;
                 selectionPivot.centerFactorX = 0.5;
@@ -824,66 +713,7 @@ class OptionsBase extends Process {
                     if (!var171[this.curWidgetId].selectionIsMiddle) {
                         var177 = this.selection;
                         var zzLib2: Dynamic = null;
-                        if (zzLib2 != null) {
-                            if (zzLib2.pages == null || zzLib2.pages.length == 0) {
-                                throw "sprite sheet has no backing texture, please generate one";
-                            }
-                            if (var177.allocated && var177.lib != null) {
-                                var177.lib.removeChild(var177);
-                            }
-                            var177.lib = zzLib2;
-                            if (var177.allocated) {
-                                var177.lib.addChild(var177);
-                            }
-                            if (var177.pivot.isUndefined) {
-                                var193 = var177.pivot;
-                                var193.centerFactorX = var177.lib.defaultCenterX;
-                                var193.centerFactorY = var177.lib.defaultCenterY;
-                                var193.usingFactor = true;
-                                var193.isUndefined = false;
-                            }
-                        }
-                        if (var177.groupName != "selectLeftRight") {
-                            var177.groupName = "selectLeftRight";
-                        }
-                        if (!var177.destroyed && var177.lib != null && var177.groupName != null) {
-                            var206 = var177.lib;
-                            var207 = var177.groupName;
-                            if (var207 == null) {
-                                var208 = var206.currentGroup;
-                            } else {
-                                var208 = var206.groups.get(var207);
-                            }
-                            var177.group = var208;
-                            var211 = var177.lib;
-                            var212 = var177.groupName;
-                            if (var212 == null) {
-                                var213 = var211.currentGroup;
-                            } else {
-                                var213 = var211.groups.get(var212);
-                            }
-                            if (var213 == null) {
-                                var216 = null;
-                            } else {
-                                var216 = var213.frames[0];
-                            }
-                            var177.frameData = var216;
-                            if (var177.frameData == null) {
-                                throw 'Unknown frame: ${var177.groupName}(${0})';
-                            }
-                            if (var177.rawTile == null) {
-                                var177.rawTile = var177.lib.pages[var177.frameData.page].clone();
-                            } else {
-                                var177.rawTile.setTexture(var177.lib.pages[var177.frameData.page].innerTex);
-                            }
-                            if (var177.lastPage != var177.frameData.page && var177.onPageChange != null) {
-                                var177.onPageChange();
-                            }
-                            var177.lastPage = var177.frameData.page;
-                            var177.setFrame(0);
-                        } else {
-                            var177.setEmptyTexture();
-                        }
+                                                var177.set(zzLib2, "selectLeftRight");
                         var257 = this.selection.pivot;
                         var257.centerFactorX = 0.0;
                         var257.centerFactorY = 0.0;
