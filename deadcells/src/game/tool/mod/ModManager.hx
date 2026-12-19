@@ -35,7 +35,7 @@ class ModManager {
 
     public function refreshModsList(): Void {
         var bytes: haxe.io.Bytes = cast null;
-        var data: { var buildInfos: { var date: String; var id: String; }; var category: String; var lang: { var chars: String; var code: String; var src: String; }; var name: String; var previewImage: { var file: String; var sha1: String; var size: Int; }; var visibility: String; var warnings: Array<Dynamic>; } = null;
+        var data: { var buildInfos: { var date: String; var id: String; }; var category: String; var lang: { var chars: String; var code: String; var src: String; }; var name: String; var previewImage: { var file: String; var sha1: String; var size: Int; }; var visibility: String; var warnings: Array<DynElem>; } = null;
         var var1: tool.mod.ModManager = this;
         var pop2: Dynamic;
         do {

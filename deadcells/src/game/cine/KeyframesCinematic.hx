@@ -44,7 +44,7 @@ class KeyframesCinematic extends GameCinematic {
             entry2 = load2.entry;
             var str: String;
             str = load2.entry.getBytes().toString();
-            var data: { var animation_frame_count: Int; var animation_groups: Array<Dynamic>; var canvas_size: Array<Int>; var features: Array<Dynamic>; var formatVersion: String; var frame_rate: Float; var key: Int; var name: String; };
+            var data: { var animation_frame_count: Int; var animation_groups: Array<Dynamic>; var canvas_size: Array<Int>; var features: Array<DynElem>; var formatVersion: String; var frame_rate: Float; var key: Int; var name: String; };
             data = (@:privateAccess (@:privateAccess new haxe.format.JsonParser(str)).doParse());
             kf = new HKeyFrames(data, path, this.zoomWrapper);
             kf.set_smooth(false);

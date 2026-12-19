@@ -22,7 +22,7 @@ import shader.GlowKey;
 class Sewer extends BiomeDisp {
     public var PROBA_ALCO_PARAL: Int;
     public var old: Bool;
-    public var arPipes: Array<{ var childs: Array<Dynamic>; var cx: Int; var cy: Int; }>;
+    public var arPipes: Array<{ var childs: Array<DynElem>; var cx: Int; var cy: Int; }>;
     public var arDPforParalax: Array<{ var cx: Int; var cy: Int; var dp: DecoPlatform; var hei: Int; var wid: Int; }>;
     public var arTunnel: Array<{ var end: Int; var start: Int; var wid: Int; var y: Int; }>;
     public var cacheArTunnel: Array<Bool>;
@@ -977,9 +977,9 @@ class Sewer extends BiomeDisp {
                 if (!var427) {
                     continue;
                 }
-                this.arPipes = ([] : Array<{ var childs: Array<Dynamic>; var cx: Int; var cy: Int; }>);
-                var origin: { var childs: Array<Dynamic>; var cx: Int; var cy: Int; };
-                origin = this.drawPipe(cx, cy, ([] : Array<{ var childs: Array<Dynamic>; var cx: Int; var cy: Int; }>));
+                this.arPipes = ([] : Array<{ var childs: Array<DynElem>; var cx: Int; var cy: Int; }>);
+                var origin: { var childs: Array<DynElem>; var cx: Int; var cy: Int; };
+                origin = this.drawPipe(cx, cy, ([] : Array<{ var childs: Array<DynElem>; var cx: Int; var cy: Int; }>));
                 var off: Array<{ var x: Int; var y: Int; }>;
                 off = ([] : Array<{ var x: Int; var y: Int; }>);
                 var var438: Int;
@@ -1761,9 +1761,9 @@ class Sewer extends BiomeDisp {
                 if (!var451) {
                     continue;
                 }
-                this.arPipes = ([] : Array<{ var childs: Array<Dynamic>; var cx: Int; var cy: Int; }>);
-                var origin: { var childs: Array<Dynamic>; var cx: Int; var cy: Int; };
-                origin = this.drawPipe(cx, cy, ([] : Array<{ var childs: Array<Dynamic>; var cx: Int; var cy: Int; }>));
+                this.arPipes = ([] : Array<{ var childs: Array<DynElem>; var cx: Int; var cy: Int; }>);
+                var origin: { var childs: Array<DynElem>; var cx: Int; var cy: Int; };
+                origin = this.drawPipe(cx, cy, ([] : Array<{ var childs: Array<DynElem>; var cx: Int; var cy: Int; }>));
                 var off: Array<{ var x: Int; var y: Int; }>;
                 off = ([] : Array<{ var x: Int; var y: Int; }>);
                 var var462: Int;
@@ -2101,10 +2101,10 @@ class Sewer extends BiomeDisp {
         return this.cacheArTunnel[cx + cy * this.lmap.wid];
     }
 
-    public function setPipes(lastP: { var childs: Array<Dynamic>; var cx: Int; var cy: Int; }, offX: Int = 0, offY: Int = 0, onBW: Bool = true): Void {
+    public function setPipes(lastP: { var childs: Array<DynElem>; var cx: Int; var cy: Int; }, offX: Int = 0, offY: Int = 0, onBW: Bool = true): Void {
         var cx: Int = lastP.cx + offX;
         var cy: Int = lastP.cy + offY;
-        var last: { var childs: Array<Dynamic>; var cx: Int; var cy: Int; } = lastP;
+        var last: { var childs: Array<DynElem>; var cx: Int; var cy: Int; } = lastP;
         var proba: Int = 100;
         var i: Int = 0;
         var var22: Bool;
@@ -2330,8 +2330,8 @@ class Sewer extends BiomeDisp {
             if (!var22) {
                 break;
             }
-            var var34: Array<{ var childs: Array<Dynamic>; var cx: Int; var cy: Int; }> = ([] : Array<{ var childs: Array<Dynamic>; var cx: Int; var cy: Int; }>);
-            var p: { var childs: Array<Dynamic>; var cx: Int; var cy: Int; } = this.drawPipe(cx, cy, var34);
+            var var34: Array<{ var childs: Array<DynElem>; var cx: Int; var cy: Int; }> = ([] : Array<{ var childs: Array<DynElem>; var cx: Int; var cy: Int; }>);
+            var p: { var childs: Array<DynElem>; var cx: Int; var cy: Int; } = this.drawPipe(cx, cy, var34);
             var lastChilds: Array<Dynamic> = last.childs;
             last.childs.push(p);
             last = p;
@@ -3082,8 +3082,8 @@ class Sewer extends BiomeDisp {
         }
     }
 
-    public function drawPipe(cx: Int, cy: Int, childs: Array<Dynamic>): { var childs: Array<Dynamic>; var cx: Int; var cy: Int; } {
-        var pipe: { var childs: Array<Dynamic>; var cx: Int; var cy: Int; } = { cx: cx, cy: cy, childs: childs };
+    public function drawPipe(cx: Int, cy: Int, childs: Array<Dynamic>): { var childs: Array<DynElem>; var cx: Int; var cy: Int; } {
+        var pipe: { var childs: Array<DynElem>; var cx: Int; var cy: Int; } = { cx: cx, cy: cy, childs: childs };
         var lmap2: LevelMap = this.lmap;
         var var5: Int = cx + cy * lmap2.wid;
         var decoGrid2: Array<Int> = lmap2.decoGrid;
@@ -3147,7 +3147,7 @@ class Sewer extends BiomeDisp {
         levelFx.waterDropOnViewport(var56, cast(var63, Int), this.old);
     }
 
-    public function drawPipes(p: { var childs: Array<Dynamic>; var cx: Int; var cy: Int; }, parent: { var childs: Array<Dynamic>; var cx: Int; var cy: Int; }, onBW: Bool = true, breakRecursion: Bool = false): Void {
+    public function drawPipes(p: { var childs: Array<DynElem>; var cx: Int; var cy: Int; }, parent: { var childs: Array<DynElem>; var cx: Int; var cy: Int; }, onBW: Bool = true, breakRecursion: Bool = false): Void {
         var type: String = "";
         if (parent != null) {
             if (parent.cx == p.cx && parent.cy == p.cy - 1) {
@@ -3183,7 +3183,7 @@ class Sewer extends BiomeDisp {
                 }
             }
         }
-        var pipe: { var childs: Array<Dynamic>; var cx: Int; var cy: Int; };
+        var pipe: { var childs: Array<DynElem>; var cx: Int; var cy: Int; };
         var pref: String = (onBW ? "pipe" : "pipeFt");
         var id: String = "";
         var err: Bool = false;
@@ -3274,7 +3274,7 @@ class Sewer extends BiomeDisp {
             for (info in pipes) {
                 var infoChild2: Dynamic;
                 infoChild2 = (info : Dynamic).child;
-                var infoChild: { var childs: Array<Dynamic>; var cx: Int; var cy: Int; };
+                var infoChild: { var childs: Array<DynElem>; var cx: Int; var cy: Int; };
                 infoChild = (info : Dynamic).child;
                 var infoParent: Dynamic;
                 infoParent = (info : Dynamic).parent;

@@ -141,7 +141,7 @@ class ServerApi {
         tool.ServerApi.request("/streamer/status?services=" + tool.ServerApi.SUPPORTED_STREAM_SERVICES, null, true, onData);
     }
 
-    public static function sendStats(u: User, runStats: { var bossRune: Int; var endKind: String; var forge: Array<Float>; var hasMods: Bool; var history: Array<{ var brut: Int; var cellsEarned: Int; var level: String; var surv: Int; var tact: Int; var time: Int; }>; var isCustom: Bool; var meta: Array<Dynamic>; var runNum: Int; }): Void {
+    public static function sendStats(u: User, runStats: { var bossRune: Int; var endKind: String; var forge: Array<Float>; var hasMods: Bool; var history: Array<{ var brut: Int; var cellsEarned: Int; var level: String; var surv: Int; var tact: Int; var time: Int; }>; var isCustom: Bool; var meta: Array<DynElem>; var runNum: Int; }): Void {
         var stringMap: haxe.Constraints.IMap<Dynamic, Dynamic> = new haxe.ds.StringMap<Dynamic>();
         for (m in u.userStats.monsters) {
             stringMap.set(m.id, { killed: m.killed, killedBy: m.killedBy, elites: m.elites });

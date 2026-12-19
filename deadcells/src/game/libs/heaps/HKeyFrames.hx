@@ -4,13 +4,13 @@ package libs.heaps;
 class HKeyFrames extends h2d.KeyFrames {
     public var groupFirstIndex: Int;
 
-    public function new(file: { var animation_frame_count: Int; var animation_groups: Array<Dynamic>; var canvas_size: Array<Int>; var features: Array<Dynamic>; var formatVersion: String; var frame_rate: Float; var key: Int; var name: String; }, filePrefix: String, parent: h2d.Object<Dynamic>) {
+    public function new(file: { var animation_frame_count: Int; var animation_groups: Array<Dynamic>; var canvas_size: Array<Int>; var features: Array<DynElem>; var formatVersion: String; var frame_rate: Float; var key: Int; var name: String; }, filePrefix: String, parent: h2d.Object<Dynamic>) {
         super(file, filePrefix, parent);
         this.addAnimationGroups(file);
         this.reparseParents(file);
     }
 
-    public function addAnimationGroups(file: { var animation_frame_count: Int; var animation_groups: Array<Dynamic>; var canvas_size: Array<Int>; var features: Array<Dynamic>; var formatVersion: String; var frame_rate: Float; var key: Int; var name: String; }): Void {
+    public function addAnimationGroups(file: { var animation_frame_count: Int; var animation_groups: Array<Dynamic>; var canvas_size: Array<Int>; var features: Array<DynElem>; var formatVersion: String; var frame_rate: Float; var key: Int; var name: String; }): Void {
         this.groupFirstIndex = this.layers.length;
         for (animGroup in file.animation_groups) {
             var spr: h2d.Object<Dynamic>;
@@ -19,7 +19,7 @@ class HKeyFrames extends h2d.KeyFrames {
             animGroupGroup_id2 = (animGroup : Dynamic).group_id;
             var animGroupGroup_id: Int;
             animGroupGroup_id = cast((animGroup : Dynamic).group_id, Int);
-            var var10: { var animations: Array<{ var key_values: Array<Dynamic>; var property: String; var timing_curves: Array<Dynamic>; }>; var from: Int; var id: Int; var name: String; var spr: h2d.Object<Dynamic>; var tiles: Array<Dynamic>; var to: Int; };
+            var var10: { var animations: Array<{ var key_values: Array<DynElem>; var property: String; var timing_curves: Array<DynElem>; }>; var from: Int; var id: Int; var name: String; var spr: h2d.Object<Dynamic>; var tiles: Array<DynElem>; var to: Int; };
             var10 = cast {};
             var10.id = animGroupGroup_id;
             var animGroupGroup_name: Dynamic;
@@ -30,8 +30,8 @@ class HKeyFrames extends h2d.KeyFrames {
             var10.to = file.animation_frame_count;
             var10.tiles = null;
             var10.spr = spr;
-            var animations: Array<{ var key_values: Array<Dynamic>; var property: String; var timing_curves: Array<Dynamic>; }>;
-            var10.animations = ([] : Array<{ var key_values: Array<Dynamic>; var property: String; var timing_curves: Array<Dynamic>; }>);
+            var animations: Array<{ var key_values: Array<DynElem>; var property: String; var timing_curves: Array<DynElem>; }>;
+            var10.animations = ([] : Array<{ var key_values: Array<DynElem>; var property: String; var timing_curves: Array<DynElem>; }>);
             var animGroupAnimations: Dynamic;
             animGroupAnimations = (animGroup : Dynamic).animations;
             animations = (animGroup : Dynamic).animations;
@@ -51,9 +51,9 @@ class HKeyFrames extends h2d.KeyFrames {
         }
     }
 
-    public function reparseParents(file: { var animation_frame_count: Int; var animation_groups: Array<Dynamic>; var canvas_size: Array<Int>; var features: Array<Dynamic>; var formatVersion: String; var frame_rate: Float; var key: Int; var name: String; }): Void {
+    public function reparseParents(file: { var animation_frame_count: Int; var animation_groups: Array<Dynamic>; var canvas_size: Array<Int>; var features: Array<DynElem>; var formatVersion: String; var frame_rate: Float; var key: Int; var name: String; }): Void {
         var spr: h2d.Object<Dynamic>;
-        var feature: { @:optional var animation_group: Null<Int>; @:optional var backed_image: String; @:optional var feature_animations: Array<Dynamic>; var feature_id: Int; @:optional var from_frame: Null<Int>; @:optional var name: String; @:optional var size: Array<Int>; @:optional var to_frame: Null<Int>; };
+        var feature: { @:optional var animation_group: Null<Int>; @:optional var backed_image: String; @:optional var feature_animations: Array<DynElem>; var feature_id: Int; @:optional var from_frame: Null<Int>; @:optional var name: String; @:optional var size: Array<Int>; @:optional var to_frame: Null<Int>; };
         var groupId: Int;
         var groupSpr: h2d.Object<Dynamic>;
         var layersLength: Int;

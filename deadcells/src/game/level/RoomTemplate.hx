@@ -82,7 +82,7 @@ class RoomTemplate {
         var markerId: String;
         var dataRoomMarker: cdb.Types.IndexId<Dynamic, Dynamic> = cast null;
         var byId2: haxe.ds.StringMap<Dynamic>;
-        var cdbMarkerDef: { @:optional var cdbChecks: Array<Dynamic>; var color: Int; @:optional var defaultXr: Null<Float>; @:optional var defaultYr: Null<Float>; @:optional var icon2: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var keep: Bool; @:optional var pfOccupationDist: Null<Int>; @:optional var tmxProps: Null<Int>; } = null;
+        var cdbMarkerDef: { @:optional var cdbChecks: Array<DynElem>; var color: Int; @:optional var defaultXr: Null<Float>; @:optional var defaultYr: Null<Float>; @:optional var icon2: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var keep: Bool; @:optional var pfOccupationDist: Null<Int>; @:optional var tmxProps: Null<Int>; } = null;
         var tmxMarkerType: String;
         var var518: String;
         var tmxMarkerX: Float;

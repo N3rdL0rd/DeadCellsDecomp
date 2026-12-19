@@ -21,7 +21,7 @@ enum __ClosureCtx_21825 {
 }
 
 enum __ClosureCtx_21829 {
-    Ctx(arg0: String, arg1: { var buildInfos: { var date: String; var id: String; }; var category: String; var lang: { var chars: String; var code: String; var src: String; }; var name: String; var previewImage: { var file: String; var sha1: String; var size: Int; }; var visibility: String; var warnings: Array<Dynamic>; }, arg2: tool.WorkshopManager);
+    Ctx(arg0: String, arg1: { var buildInfos: { var date: String; var id: String; }; var category: String; var lang: { var chars: String; var code: String; var src: String; }; var name: String; var previewImage: { var file: String; var sha1: String; var size: Int; }; var visibility: String; var warnings: Array<DynElem>; }, arg2: tool.WorkshopManager);
 }
 
 enum __ClosureCtx_21832 {
@@ -29,7 +29,7 @@ enum __ClosureCtx_21832 {
 }
 
 enum __ClosureCtx_21836 {
-    Ctx(arg0: Pkg_steam_ugc_Query_Result, arg1: String, arg2: { var buildInfos: { var date: String; var id: String; }; var category: String; var lang: { var chars: String; var code: String; var src: String; }; var name: String; var previewImage: { var file: String; var sha1: String; var size: Int; }; var visibility: String; var warnings: Array<Dynamic>; }, arg3: ((Item) -> Void), arg4: tool.WorkshopManager);
+    Ctx(arg0: Pkg_steam_ugc_Query_Result, arg1: String, arg2: { var buildInfos: { var date: String; var id: String; }; var category: String; var lang: { var chars: String; var code: String; var src: String; }; var name: String; var previewImage: { var file: String; var sha1: String; var size: Int; }; var visibility: String; var warnings: Array<DynElem>; }, arg3: ((Item) -> Void), arg4: tool.WorkshopManager);
 }
 
 class WorkshopManager {
@@ -115,11 +115,11 @@ class WorkshopManager {
         Sys.println("By submitting this item, you agree to the workshop terms of service available at http://steamcommunity.com/sharedfiles/workshoplegalagreement.");
         var path: String = this.read("Local path", def, __anon_35928);
         path = sys.FileSystem.absolutePath(path);
-        var dat: { var buildInfos: { var date: String; var id: String; }; var category: String; var lang: { var chars: String; var code: String; var src: String; }; var name: String; var previewImage: { var file: String; var sha1: String; var size: Int; }; var visibility: String; var warnings: Array<Dynamic>; } = null;
+        var dat: { var buildInfos: { var date: String; var id: String; }; var category: String; var lang: { var chars: String; var code: String; var src: String; }; var name: String; var previewImage: { var file: String; var sha1: String; var size: Int; }; var visibility: String; var warnings: Array<DynElem>; } = null;
         while (true) {
             try {
                 Sys.println("Reading data...");
-                var parsePath2: { var buildInfos: { var date: String; var id: String; }; var category: String; var lang: { var chars: String; var code: String; var src: String; }; var name: String; var previewImage: { var file: String; var sha1: String; var size: Int; }; var visibility: String; var warnings: Array<Dynamic>; } = tool.WorkshopManager.Mod.parsePath(path);
+                var parsePath2: { var buildInfos: { var date: String; var id: String; }; var category: String; var lang: { var chars: String; var code: String; var src: String; }; var name: String; var previewImage: { var file: String; var sha1: String; var size: Int; }; var visibility: String; var warnings: Array<DynElem>; } = tool.WorkshopManager.Mod.parsePath(path);
                 dat = parsePath2;
                 if (dat.warnings == null || dat.warnings.length <= 0) {
                     break;
@@ -397,7 +397,7 @@ class WorkshopManager {
                 }
                 var var108: hl.NativeArray<String>;
                 var108 = new hl.NativeArray<String>(1);
-                var var109: { var buildInfos: { var date: String; var id: String; }; var category: String; var lang: { var chars: String; var code: String; var src: String; }; var name: String; var previewImage: { var file: String; var sha1: String; var size: Int; }; var visibility: String; var warnings: Array<Dynamic>; };
+                var var109: { var buildInfos: { var date: String; var id: String; }; var category: String; var lang: { var chars: String; var code: String; var src: String; }; var name: String; var previewImage: { var file: String; var sha1: String; var size: Int; }; var visibility: String; var warnings: Array<DynElem>; };
                 var109 = (switch (r) { case __ClosureCtx_21836.Ctx(_, _, __param, _, _): __param; });
                 var108[0] = var109.category;
                 h.setTags(cast hl.types.ArrayObj.alloc(var108));
@@ -448,10 +448,10 @@ class WorkshopManager {
 }
 
 class Mod {
-    public static function parsePath(path: String): { var buildInfos: { var date: String; var id: String; }; var category: String; var lang: { var chars: String; var code: String; var src: String; }; var name: String; var previewImage: { var file: String; var sha1: String; var size: Int; }; var visibility: String; var warnings: Array<Dynamic>; } {
+    public static function parsePath(path: String): { var buildInfos: { var date: String; var id: String; }; var category: String; var lang: { var chars: String; var code: String; var src: String; }; var name: String; var previewImage: { var file: String; var sha1: String; var size: Int; }; var visibility: String; var warnings: Array<DynElem>; } {
         var b: haxe.io.Bytes = cast null;
-        var var14: { var buildInfos: { var date: String; var id: String; }; var category: String; var lang: { var chars: String; var code: String; var src: String; }; var name: String; var previewImage: { var file: String; var sha1: String; var size: Int; }; var visibility: String; var warnings: Array<Dynamic>; } = null;
-        var dat: { var buildInfos: { var date: String; var id: String; }; var category: String; var lang: { var chars: String; var code: String; var src: String; }; var name: String; var previewImage: { var file: String; var sha1: String; var size: Int; }; var visibility: String; var warnings: Array<Dynamic>; } = null;
+        var var14: { var buildInfos: { var date: String; var id: String; }; var category: String; var lang: { var chars: String; var code: String; var src: String; }; var name: String; var previewImage: { var file: String; var sha1: String; var size: Int; }; var visibility: String; var warnings: Array<DynElem>; } = null;
+        var dat: { var buildInfos: { var date: String; var id: String; }; var category: String; var lang: { var chars: String; var code: String; var src: String; }; var name: String; var previewImage: { var file: String; var sha1: String; var size: Int; }; var visibility: String; var warnings: Array<DynElem>; } = null;
         var content: haxe.io.Bytes;
         if (!sys.FileSystem.exists(path)) {
             throw "Invalid path: " + path;
@@ -562,14 +562,14 @@ class LangMod {
         }
     }
 
-    public static function parsePath(path: String): { var buildInfos: { var date: String; var id: String; }; var category: String; var lang: { var chars: String; var code: String; var src: String; }; var name: String; var previewImage: { var file: String; var sha1: String; var size: Int; }; var visibility: String; var warnings: Array<Dynamic>; } {
+    public static function parsePath(path: String): { var buildInfos: { var date: String; var id: String; }; var category: String; var lang: { var chars: String; var code: String; var src: String; }; var name: String; var previewImage: { var file: String; var sha1: String; var size: Int; }; var visibility: String; var warnings: Array<DynElem>; } {
         var var14: haxe.ds.StringMap<String> = null;
         var datTexts: haxe.ds.StringMap<String> = null;
         var str1: String = null;
         var str1Length: Int = 0;
         var c: Null<Int> = null;
         var content: haxe.io.Bytes;
-        var dat: { var buildInfos: { var date: String; var id: String; }; var category: String; var lang: { var chars: String; var code: String; var src: String; }; var name: String; var previewImage: { var file: String; var sha1: String; var size: Int; }; var visibility: String; var warnings: Array<Dynamic>; } = tool.WorkshopManager.LangMod.checkLangModValidity(path);
+        var dat: { var buildInfos: { var date: String; var id: String; }; var category: String; var lang: { var chars: String; var code: String; var src: String; }; var name: String; var previewImage: { var file: String; var sha1: String; var size: Int; }; var visibility: String; var warnings: Array<DynElem>; } = tool.WorkshopManager.LangMod.checkLangModValidity(path);
         var src: haxe.io.Bytes = hxd.Res.load("lang/main." + dat.lang.src + ".mo").entry.getBytes();
         var srcTexts: haxe.ds.StringMap<String> = cast (new MoReader(src)).parse();
         try {
@@ -582,7 +582,7 @@ class LangMod {
         if (var14 == null) {
             throw "Invalid file main.mo";
         }
-        dat.warnings = GetText.checkSyntax(var14, srcTexts);
+        dat.warnings = (cast GetText.checkSyntax(var14, srcTexts));
         tool.WorkshopManager.LangMod.checkTags(var14, cast dat.warnings, dat.lang.chars == "schinese" || dat.lang.chars == "tchinese" || dat.lang.chars == "korean" || dat.lang.chars == "japanese");
         var var67: Array<String> = ([] : Array<String>);
         var v: { function hasNext(): Bool; function next(): String; } = srcTexts.iterator();
@@ -644,9 +644,9 @@ class LangMod {
         return dat;
     }
 
-    public static function checkLangModValidity(path: String): { var buildInfos: { var date: String; var id: String; }; var category: String; var lang: { var chars: String; var code: String; var src: String; }; var name: String; var previewImage: { var file: String; var sha1: String; var size: Int; }; var visibility: String; var warnings: Array<Dynamic>; } {
+    public static function checkLangModValidity(path: String): { var buildInfos: { var date: String; var id: String; }; var category: String; var lang: { var chars: String; var code: String; var src: String; }; var name: String; var previewImage: { var file: String; var sha1: String; var size: Int; }; var visibility: String; var warnings: Array<DynElem>; } {
         var b: haxe.io.Bytes = cast null;
-        var dat: { var buildInfos: { var date: String; var id: String; }; var category: String; var lang: { var chars: String; var code: String; var src: String; }; var name: String; var previewImage: { var file: String; var sha1: String; var size: Int; }; var visibility: String; var warnings: Array<Dynamic>; } = null;
+        var dat: { var buildInfos: { var date: String; var id: String; }; var category: String; var lang: { var chars: String; var code: String; var src: String; }; var name: String; var previewImage: { var file: String; var sha1: String; var size: Int; }; var visibility: String; var warnings: Array<DynElem>; } = null;
         if (!sys.FileSystem.exists(path)) {
             throw "Invalid path: " + path;
         }

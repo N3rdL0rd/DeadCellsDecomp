@@ -64,7 +64,7 @@ class EndCollectorPostSmash extends GameCinematic {
         }
         this.deadHero = hSprite;
         this.deadHero.set_visible(false);
-        var inf: { var colorMap: String; var consoleCmdId: String; var glowData: Array<Dynamic>; var group: Int; var head: Bool; var incompatibleHeads: Array<Dynamic>; var item: String; var model: String; var onlyDefaultHead: Bool; var scarfBlendMode: Int; var scarfs: Array<Dynamic>; } = this.hero.getSkinInfo();
+        var inf: { var colorMap: String; var consoleCmdId: String; var glowData: Array<DynElem>; var group: Int; var head: Bool; var incompatibleHeads: Array<DynElem>; var item: String; var model: String; var onlyDefaultHead: Bool; var scarfBlendMode: Int; var scarfs: Array<DynElem>; } = this.hero.getSkinInfo();
         var map: h3d.mat.Texture = Assets.getHeroColorMap(inf);
         var normalTexture: h3d.mat.Texture = spriteLib.getNormalMapFromGroup(animGroup);
         if (map != null) {

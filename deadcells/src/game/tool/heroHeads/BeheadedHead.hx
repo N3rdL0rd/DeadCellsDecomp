@@ -136,7 +136,7 @@ class BeheadedHead extends tool.HeroHead {
     }
 
     public override function mainFireFx(color1: Int, color0: Int): Void {
-        var var9: { var atlas: String; var glowData: Array<Dynamic>; var item: String; var particleEffects: Array<Dynamic>; var properties: Array<Dynamic>; };
+        var var9: { var atlas: String; var glowData: Array<DynElem>; var item: String; var particleEffects: Array<DynElem>; var properties: Array<DynElem>; };
         if (Main.ME.user.heroHeadSkin == null && this.forcedCustomHead == null) {
             var9 = null;
         } else {
@@ -151,7 +151,7 @@ class BeheadedHead extends tool.HeroHead {
         }
         var var11: Bool;
         if (var9 != null) {
-            var var10: { var atlas: String; var glowData: Array<Dynamic>; var item: String; var particleEffects: Array<Dynamic>; var properties: Array<Dynamic>; };
+            var var10: { var atlas: String; var glowData: Array<DynElem>; var item: String; var particleEffects: Array<DynElem>; var properties: Array<DynElem>; };
             if (Main.ME.user.heroHeadSkin == null && this.forcedCustomHead == null) {
                 var10 = null;
             } else {

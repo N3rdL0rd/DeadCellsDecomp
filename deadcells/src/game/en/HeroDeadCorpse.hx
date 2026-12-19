@@ -60,7 +60,7 @@ class HeroDeadCorpse extends Entity {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var inf: { var colorMap: String; var consoleCmdId: String; var glowData: Array<Dynamic>; var group: Int; var head: Bool; var incompatibleHeads: Array<Dynamic>; var item: String; var model: String; var onlyDefaultHead: Bool; var scarfBlendMode: Int; var scarfs: Array<Dynamic>; } = this.from.getSkinInfo();
+        var inf: { var colorMap: String; var consoleCmdId: String; var glowData: Array<DynElem>; var group: Int; var head: Bool; var incompatibleHeads: Array<DynElem>; var item: String; var model: String; var onlyDefaultHead: Bool; var scarfBlendMode: Int; var scarfs: Array<DynElem>; } = this.from.getSkinInfo();
         super.set_easeSpritePos(true);
         var animGroup: String = "lethalHit";
         var spriteLib: SpriteLib = Assets.getHeroLib(inf);

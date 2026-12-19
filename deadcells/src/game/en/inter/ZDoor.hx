@@ -221,7 +221,7 @@ class ZDoor extends en.Interactive {
         var glowColor: Null<Int> = this._level.lDisp.lmap.infos.props.zDoorColor;
         for (b in this._level.map.infos.specificSubBiome) {
             var id2: String;
-            id2 = (b : Data.Level_specificSubBiome).biome.id;
+            id2 = (cast b : Data.Level_specificSubBiome).biome.id;
             if (id2 == this.destMap.forcedBiome) {
                 glowColor = b.zDoorColor;
                 break;

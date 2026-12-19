@@ -32,7 +32,7 @@ class Castle extends BiomeDisp {
     public var sprGc: Array<h2d.Object<Dynamic>>;
     public var lightFxs: Array<HSpriteBE>;
     public var torchLights: Array<PointLight>;
-    public var godRays: Array<{ var mask: h2d.Mask; var rays: Array<Dynamic>; var room: Room; }>;
+    public var godRays: Array<{ var mask: h2d.Mask; var rays: Array<DynElem>; var room: Room; }>;
     public var sbAlcovesTorches: HSpriteBatch;
     public var alcoveGlows: Array<HSprite>;
     public var groundWallDecks: Array<SizedTileDeck>;
@@ -45,7 +45,7 @@ class Castle extends BiomeDisp {
     public function new(p: pr.Level, m: LevelMap, biome: String) {
         this.shovelPaintPlaced = false;
         this.landmarksActivated = true;
-        this.godRays = ([] : Array<{ var mask: h2d.Mask; var rays: Array<Dynamic>; var room: Room; }>);
+        this.godRays = ([] : Array<{ var mask: h2d.Mask; var rays: Array<DynElem>; var room: Room; }>);
         super(p, m, null);
         this.biome = biome;
         var groups: haxe.ds.StringMap<LibGroup> = this.level.slib.groups;

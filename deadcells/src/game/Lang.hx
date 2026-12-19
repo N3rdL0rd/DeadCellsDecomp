@@ -1644,7 +1644,7 @@ class Lang {
     public static function init(): Void {
         var inf: { var path: String; var size: Dynamic; var timestamp: Dynamic; };
         var arg: String;
-        var dat: { var buildInfos: { var date: String; var id: String; }; var category: String; var lang: { var chars: String; var code: String; var src: String; }; var name: String; var previewImage: { var file: String; var sha1: String; var size: Int; }; var visibility: String; var warnings: Array<Dynamic>; } = null;
+        var dat: { var buildInfos: { var date: String; var id: String; }; var category: String; var lang: { var chars: String; var code: String; var src: String; }; var name: String; var previewImage: { var file: String; var sha1: String; var size: Int; }; var visibility: String; var warnings: Array<DynElem>; } = null;
         var var44: Int = 0;
         var datWarnings: Array<String> = null;
         var w: String = null;

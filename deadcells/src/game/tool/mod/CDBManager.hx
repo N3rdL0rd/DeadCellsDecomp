@@ -112,7 +112,7 @@ class CDBManager {
         var var125: String;
         var var132: String;
         var lineids: Array<String> = ["id", "item", "name", "room", "animId"];
-        var json: { var compress: Bool; var customTypes: Array<Dynamic>; var format: String; var sheets: Array<Dynamic>; } = (@:privateAccess (@:privateAccess new haxe.format.JsonParser(_cdbJson)).doParse());
+        var json: { var compress: Bool; var customTypes: Array<DynElem>; var format: String; var sheets: Array<DynElem>; } = (@:privateAccess (@:privateAccess new haxe.format.JsonParser(_cdbJson)).doParse());
         var sheetIndex: Int = 0;
         for (sheet in json.sheets) {
             var columnNames: Array<Dynamic>;

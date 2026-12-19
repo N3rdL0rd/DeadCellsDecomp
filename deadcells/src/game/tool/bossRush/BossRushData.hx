@@ -167,7 +167,7 @@ class BossRushData implements hxbit.Serializable {
     }
 
     public function hasSeenEnoughBoss(isShort: Bool): Bool {
-        for (brData in (cast (cast (Data.bossRush.all)) : Array<{ var baseLootLevel: Int; var bosses: Array<Dynamic>; var id: String; var longModeLength: Int; var name: String; }>)) {
+        for (brData in (cast (cast (Data.bossRush.all)) : Array<{ var baseLootLevel: Int; var bosses: Array<DynElem>; var id: String; var longModeLength: Int; var name: String; }>)) {
             var count: Int;
             count = 0;
             var length: Int = (isShort ? 1 : brData.longModeLength);

@@ -18,7 +18,7 @@ class UsableBody extends en.Interactive {
     public static var __eclids: Array<Int> = [10111, 47977, 38538];
 
     public var skinId: String;
-    public var skin: { var colorMap: String; var consoleCmdId: String; var glowData: Array<Dynamic>; var group: Int; var head: Bool; var incompatibleHeads: Array<Dynamic>; var item: String; var model: String; var onlyDefaultHead: Bool; var scarfBlendMode: Int; var scarfs: Array<Dynamic>; };
+    public var skin: { var colorMap: String; var consoleCmdId: String; var glowData: Array<DynElem>; var group: Int; var head: Bool; var incompatibleHeads: Array<DynElem>; var item: String; var model: String; var onlyDefaultHead: Bool; var scarfBlendMode: Int; var scarfs: Array<DynElem>; };
 
     public function new(lvl: pr.Level, x: Int, y: Int, dir: Int, sk: String) {
         super(lvl, x, y);
@@ -133,7 +133,7 @@ class UsableBody extends en.Interactive {
             }
             (@:privateAccess __ctx.out.__add((@:privateAccess ofString2.b), 0, ofString2.length));
         }
-        var v: { var colorMap: String; var consoleCmdId: String; var glowData: Array<Dynamic>; var group: Int; var head: Bool; var incompatibleHeads: Array<Dynamic>; var item: String; var model: String; var onlyDefaultHead: Bool; var scarfBlendMode: Int; var scarfs: Array<Dynamic>; } = this.skin;
+        var v: { var colorMap: String; var consoleCmdId: String; var glowData: Array<DynElem>; var group: Int; var head: Bool; var incompatibleHeads: Array<DynElem>; var item: String; var model: String; var onlyDefaultHead: Bool; var scarfBlendMode: Int; var scarfs: Array<DynElem>; } = this.skin;
         if (v == null) {
             var out6: haxe.io.BytesBuffer = __ctx.out;
             if ((@:privateAccess out6.pos) == (@:privateAccess out6.size)) {
@@ -2409,7 +2409,7 @@ class UsableBody extends en.Interactive {
             __ctx.inPos += 4;
         }
         var fbits: Int = var88;
-        var var12: { var colorMap: String; var consoleCmdId: String; var glowData: Array<Dynamic>; var group: Int; var head: Bool; var incompatibleHeads: Array<Dynamic>; var item: String; var model: String; var onlyDefaultHead: Bool; var scarfBlendMode: Int; var scarfs: Array<Dynamic>; };
+        var var12: { var colorMap: String; var consoleCmdId: String; var glowData: Array<DynElem>; var group: Int; var head: Bool; var incompatibleHeads: Array<DynElem>; var item: String; var model: String; var onlyDefaultHead: Bool; var scarfBlendMode: Int; var scarfs: Array<DynElem>; };
         if (var88 == 0) {
             var12 = null;
         } else {
@@ -2909,7 +2909,7 @@ class UsableBody extends en.Interactive {
                 }
                 scarfs = var454;
             }
-            var v0: { var colorMap: String; var consoleCmdId: String; var glowData: Array<Dynamic>; var group: Int; var head: Bool; var incompatibleHeads: Array<Dynamic>; var item: String; var model: String; var onlyDefaultHead: Bool; var scarfBlendMode: Int; var scarfs: Array<Dynamic>; } = { colorMap: colorMap, consoleCmdId: consoleCmdId, glowData: glowData, group: group, head: head, incompatibleHeads: incompatibleHeads, item: item, model: model, onlyDefaultHead: onlyDefaultHead, scarfBlendMode: scarfBlendMode, scarfs: scarfs };
+            var v0: { var colorMap: String; var consoleCmdId: String; var glowData: Array<DynElem>; var group: Int; var head: Bool; var incompatibleHeads: Array<DynElem>; var item: String; var model: String; var onlyDefaultHead: Bool; var scarfBlendMode: Int; var scarfs: Array<DynElem>; } = { colorMap: colorMap, consoleCmdId: consoleCmdId, glowData: (cast glowData), group: group, head: head, incompatibleHeads: (cast incompatibleHeads), item: item, model: model, onlyDefaultHead: onlyDefaultHead, scarfBlendMode: scarfBlendMode, scarfs: (cast scarfs) };
             var12 = v0;
         }
         this.skin = var12;

@@ -20,7 +20,7 @@ import libs.tilemap.CornerType;
 import shader.GlowKey;
 
 class Prison extends BiomeDisp {
-    public var godRays: Array<{ var mask: h2d.Mask; var rays: Array<Dynamic>; var room: Room; }>;
+    public var godRays: Array<{ var mask: h2d.Mask; var rays: Array<DynElem>; var room: Room; }>;
     public var bigHoleBgTex: h3d.mat.Texture;
     public var bigHoleFgTex: h3d.mat.Texture;
     public var smallHoleBgTex: Array<h3d.mat.Texture>;
@@ -30,7 +30,7 @@ class Prison extends BiomeDisp {
     public var smallDoorTiles: Array<{ var space: Int; var tile: String; }>;
 
     public function new(p: pr.Level, map: LevelMap, biome: String) {
-        this.godRays = ([] : Array<{ var mask: h2d.Mask; var rays: Array<Dynamic>; var room: Room; }>);
+        this.godRays = ([] : Array<{ var mask: h2d.Mask; var rays: Array<DynElem>; var room: Room; }>);
         super(p, map, null);
         this.biome = biome;
         switch (biome) {
@@ -1005,7 +1005,7 @@ class Prison extends BiomeDisp {
         var var12: Bool;
         if (pr.Game.ME.hero != null) {
             var heroHeroHead: tool.HeroHead = pr.Game.ME.hero.heroHead;
-            var var11: { var atlas: String; var glowData: Array<Dynamic>; var item: String; var particleEffects: Array<Dynamic>; var properties: Array<Dynamic>; };
+            var var11: { var atlas: String; var glowData: Array<DynElem>; var item: String; var particleEffects: Array<DynElem>; var properties: Array<DynElem>; };
             if (Main.ME.user.heroHeadSkin == null && heroHeroHead.forcedCustomHead == null) {
                 var11 = null;
             } else {
