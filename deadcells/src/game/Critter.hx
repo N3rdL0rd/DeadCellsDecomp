@@ -359,39 +359,7 @@ class Critter {
                 var cd2: Cooldown;
                 cd2 = this.cd;
                 var var183: Float;
-                var183 = Math.ffloor(this.onScreenPersistenceS * this.cd.baseFps * 1000.0) / 1000.0;
-                var var26: CdInst;
-                var26 = cd2._getCdObject(356515840);
-                if (var26 != null && var183 < var26.frames && false) {
-                } else {
-                    if (var183 <= 0.0) {
-                        if (var26 != null) {
-                            cd2.cdList.remove(var26);
-                            var26.frames = 0.0;
-                            var26.cb = null;
-                            cd2.fastCheck.remove(var26.k);
-                        }
-                    } else {
-                        cd2.fastCheck.set(356515840, true);
-                        if (var26 != null) {
-                            var26.frames = var183;
-                        } else {
-                            cd2.cdList.push(new CdInst(356515840, var183));
-                        }
-                    }
-                    if (null != null) {
-                        if (var183 <= 0.0) {
-                            (null : () -> Dynamic)();
-                        } else {
-                            var var203: CdInst;
-                            var203 = cd2._getCdObject(356515840);
-                            if (var203 == null) {
-                                throw 'cannot bind onComplete(${356515840}): cooldown ${356515840} isn\'t running';
-                            }
-                            var203.cb = null;
-                        }
-                    }
-                }
+                cd2._setCd(356515840, this.onScreenPersistenceS * this.cd.baseFps, false, null);
             } else {
                 if (!this.cd.fastCheck.exists(356515840)) {
                     this.onLeaveScreen();

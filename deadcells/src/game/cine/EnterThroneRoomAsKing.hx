@@ -309,37 +309,7 @@ class EnterThroneRoomAsKing extends GameCinematic {
         this.cm.__add(function() {
         var var40: CdInst;
         var arg0Cd: Cooldown = this.cd;
-        var var24: Float = Math.ffloor(0.7 * this.cd.baseFps * 1000.0) / 1000.0;
-        var var8: CdInst = arg0Cd._getCdObject(536870912);
-        if (var8 != null && var24 < var8.frames && false) {
-        } else {
-            if (var24 <= 0.0) {
-                if (var8 != null) {
-                    arg0Cd.cdList.remove(var8);
-                    var8.frames = 0.0;
-                    var8.cb = null;
-                    arg0Cd.fastCheck.remove(var8.k);
-                }
-            } else {
-                arg0Cd.fastCheck.set(536870912, true);
-                if (var8 != null) {
-                    var8.frames = var24;
-                } else {
-                    arg0Cd.cdList.push(new CdInst(536870912, var24));
-                }
-            }
-            if (null != null) {
-                if (var24 <= 0.0) {
-                    (null : () -> Dynamic)();
-                } else {
-                    var40 = arg0Cd._getCdObject(536870912);
-                    if (var40 == null) {
-                        throw 'cannot bind onComplete(${536870912}): cooldown ${536870912} isn\'t running';
-                    }
-                    var40.cb = null;
-                }
-            }
-        }
+        arg0Cd._setCd(536870912, 0.7 * this.cd.baseFps, false, null);
     }, 0, null);
         this.cm.__add(function(): Void {
 
@@ -449,37 +419,7 @@ class EnterThroneRoomAsKing extends GameCinematic {
         this.cm.__add(function() {
         var var40: CdInst;
         var arg0Cd: Cooldown = this.cd;
-        var var24: Float = Math.ffloor(0.4 * this.cd.baseFps * 1000.0) / 1000.0;
-        var var8: CdInst = arg0Cd._getCdObject(545259520);
-        if (var8 != null && var24 < var8.frames && false) {
-        } else {
-            if (var24 <= 0.0) {
-                if (var8 != null) {
-                    arg0Cd.cdList.remove(var8);
-                    var8.frames = 0.0;
-                    var8.cb = null;
-                    arg0Cd.fastCheck.remove(var8.k);
-                }
-            } else {
-                arg0Cd.fastCheck.set(545259520, true);
-                if (var8 != null) {
-                    var8.frames = var24;
-                } else {
-                    arg0Cd.cdList.push(new CdInst(545259520, var24));
-                }
-            }
-            if (null != null) {
-                if (var24 <= 0.0) {
-                    (null : () -> Dynamic)();
-                } else {
-                    var40 = arg0Cd._getCdObject(545259520);
-                    if (var40 == null) {
-                        throw 'cannot bind onComplete(${545259520}): cooldown ${545259520} isn\'t running';
-                    }
-                    var40.cb = null;
-                }
-            }
-        }
+        arg0Cd._setCd(545259520, 0.4 * this.cd.baseFps, false, null);
     }, 0, null);
         this.cm.__add(function() {
         var reverse2: AnimManager = this.hero.spr.get_anim().play("rolling", null, null).reverse();
@@ -501,37 +441,7 @@ class EnterThroneRoomAsKing extends GameCinematic {
         this.cm.__add(function() {
         var var40: CdInst;
         var arg0Cd: Cooldown = this.cd;
-        var var24: Float = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
-        var var8: CdInst = arg0Cd._getCdObject(549453824);
-        if (var8 != null && var24 < var8.frames && false) {
-        } else {
-            if (var24 <= 0.0) {
-                if (var8 != null) {
-                    arg0Cd.cdList.remove(var8);
-                    var8.frames = 0.0;
-                    var8.cb = null;
-                    arg0Cd.fastCheck.remove(var8.k);
-                }
-            } else {
-                arg0Cd.fastCheck.set(549453824, true);
-                if (var8 != null) {
-                    var8.frames = var24;
-                } else {
-                    arg0Cd.cdList.push(new CdInst(549453824, var24));
-                }
-            }
-            if (null != null) {
-                if (var24 <= 0.0) {
-                    (null : () -> Dynamic)();
-                } else {
-                    var40 = arg0Cd._getCdObject(549453824);
-                    if (var40 == null) {
-                        throw 'cannot bind onComplete(${549453824}): cooldown ${549453824} isn\'t running';
-                    }
-                    var40.cb = null;
-                }
-            }
-        }
+        arg0Cd._setCd(549453824, 0.5 * this.cd.baseFps, false, null);
     }, 0, null);
         this.cm.__add(function(): Void {
 
@@ -550,37 +460,7 @@ class EnterThroneRoomAsKing extends GameCinematic {
         this.cm.__add(function() {
         var var38: CdInst;
         var arg0Cd: Cooldown = this.cd;
-        var var22: Float = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
-        var var8: CdInst = arg0Cd._getCdObject(553648128);
-        if (var8 != null && var22 < var8.frames && false) {
-        } else {
-            if (var22 <= 0.0) {
-                if (var8 != null) {
-                    arg0Cd.cdList.remove(var8);
-                    var8.frames = 0.0;
-                    var8.cb = null;
-                    arg0Cd.fastCheck.remove(var8.k);
-                }
-            } else {
-                arg0Cd.fastCheck.set(553648128, true);
-                if (var8 != null) {
-                    var8.frames = var22;
-                } else {
-                    arg0Cd.cdList.push(new CdInst(553648128, var22));
-                }
-            }
-            if (null != null) {
-                if (var22 <= 0.0) {
-                    (null : () -> Dynamic)();
-                } else {
-                    var38 = arg0Cd._getCdObject(553648128);
-                    if (var38 == null) {
-                        throw 'cannot bind onComplete(${553648128}): cooldown ${553648128} isn\'t running';
-                    }
-                    var38.cb = null;
-                }
-            }
-        }
+        arg0Cd._setCd(553648128, this.cd.baseFps, false, null);
     }, 0, null);
         this.cm.__add(function(): Void {
 

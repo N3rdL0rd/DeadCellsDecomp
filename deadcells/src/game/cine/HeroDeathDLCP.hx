@@ -176,37 +176,7 @@ class HeroDeathDLCP extends HeroDeathBase {
 
         var var43: CdInst;
         var cd2: Cooldown = Main.ME.cd;
-        var var27: Float = Math.ffloor(25.0 * Main.ME.cd.baseFps * 1000.0) / 1000.0;
-        var var9: CdInst = cd2._getCdObject(243269632);
-        if (var9 != null && var27 < var9.frames && false) {
-        } else {
-            if (var27 <= 0.0) {
-                if (var9 != null) {
-                    cd2.cdList.remove(var9);
-                    var9.frames = 0.0;
-                    var9.cb = null;
-                    cd2.fastCheck.remove(var9.k);
-                }
-            } else {
-                cd2.fastCheck.set(243269632, true);
-                if (var9 != null) {
-                    var9.frames = var27;
-                } else {
-                    cd2.cdList.push(new CdInst(243269632, var27));
-                }
-            }
-            if (null != null) {
-                if (var27 <= 0.0) {
-                    (null : () -> Dynamic)();
-                } else {
-                    var43 = cd2._getCdObject(243269632);
-                    if (var43 == null) {
-                        throw 'cannot bind onComplete(${243269632}): cooldown ${243269632} isn\'t running';
-                    }
-                    var43.cb = null;
-                }
-            }
-        }
+        cd2._setCd(243269632, 25.0 * Main.ME.cd.baseFps, false, null);
     
         }, 0, null);
             this.cm.__add(function(): Void {

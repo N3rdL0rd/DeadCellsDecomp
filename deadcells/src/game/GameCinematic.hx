@@ -94,38 +94,7 @@ class GameCinematic extends Process {
         var _tween: Tween = tw2.create_(function(): Dynamic { return this.bars; }, function(_setV: Dynamic): Void { this.bars = cast(_setV, Float); }, cast 0, 1.0, TType.TEaseOut, 400.0);
         this.onResize();
         var cd2: Cooldown = this.cd;
-        var var164: Float = Math.ffloor(0.4 * this.cd.baseFps * 1000.0) / 1000.0;
-        var var57: CdInst = cd2._getCdObject(37748736);
-        if (var57 != null && var164 < var57.frames && false) {
-        } else {
-            if (var164 <= 0.0) {
-                if (var57 != null) {
-                    cd2.cdList.remove(var57);
-                    var57.frames = 0.0;
-                    var57.cb = null;
-                    cd2.fastCheck.remove(var57.k);
-                }
-            } else {
-                cd2.fastCheck.set(37748736, true);
-                if (var57 != null) {
-                    var57.frames = var164;
-                } else {
-                    cd2.cdList.push(new CdInst(37748736, var164));
-                }
-            }
-            if (null != null) {
-                if (var164 <= 0.0) {
-                    (null : () -> Dynamic)();
-                } else {
-                    var var185: CdInst;
-                    var185 = cd2._getCdObject(37748736);
-                    if (var185 == null) {
-                        throw 'cannot bind onComplete(${37748736}): cooldown ${37748736} isn\'t running';
-                    }
-                    var185.cb = null;
-                }
-            }
-        }
+        cd2._setCd(37748736, 0.4 * this.cd.baseFps, false, null);
     }
 
     public function closeAllSays(): Void {

@@ -237,38 +237,7 @@ class Viewport extends Process implements hxbit.Serializable {
         }
         this.tracked = e;
         var cd2: Cooldown = this.cd;
-        var var39: Float = Math.ffloor(0.2 * this.cd.baseFps * 1000.0) / 1000.0;
-        var var20: CdInst = cd2._getCdObject(46137344);
-        if (var20 != null && var39 < var20.frames && false) {
-        } else {
-            if (var39 <= 0.0) {
-                if (var20 != null) {
-                    cd2.cdList.remove(var20);
-                    var20.frames = 0.0;
-                    var20.cb = null;
-                    cd2.fastCheck.remove(var20.k);
-                }
-            } else {
-                cd2.fastCheck.set(46137344, true);
-                if (var20 != null) {
-                    var20.frames = var39;
-                } else {
-                    cd2.cdList.push(new CdInst(46137344, var39));
-                }
-            }
-            if (null != null) {
-                if (var39 <= 0.0) {
-                    (null : () -> Dynamic)();
-                } else {
-                    var var58: CdInst;
-                    var58 = cd2._getCdObject(46137344);
-                    if (var58 == null) {
-                        throw 'cannot bind onComplete(${46137344}): cooldown ${46137344} isn\'t running';
-                    }
-                    var58.cb = null;
-                }
-            }
-        }
+        cd2._setCd(46137344, 0.2 * this.cd.baseFps, false, null);
         if (cast(immediate, Bool)) {
             var tracked2: Entity = this.tracked;
             var tracked3: Entity = this.tracked;
@@ -320,38 +289,7 @@ class Viewport extends Process implements hxbit.Serializable {
         this.bAng = ang + Math.random() * 0.1 * (Std.random(2) * 2 - 1);
         this.bDist = cast(pow_, Float) * 15.0;
         var cd2: Cooldown = this.cd;
-        var var44: Float = Math.ffloor(0.1 * this.cd.baseFps * 1000.0) / 1000.0;
-        var var17: CdInst = cd2._getCdObject(20971520);
-        if (var17 != null && var44 < var17.frames && false) {
-        } else {
-            if (var44 <= 0.0) {
-                if (var17 != null) {
-                    cd2.cdList.remove(var17);
-                    var17.frames = 0.0;
-                    var17.cb = null;
-                    cd2.fastCheck.remove(var17.k);
-                }
-            } else {
-                cd2.fastCheck.set(20971520, true);
-                if (var17 != null) {
-                    var17.frames = var44;
-                } else {
-                    cd2.cdList.push(new CdInst(20971520, var44));
-                }
-            }
-            if (null != null) {
-                if (var44 <= 0.0) {
-                    (null : () -> Dynamic)();
-                } else {
-                    var var62: CdInst;
-                    var62 = cd2._getCdObject(20971520);
-                    if (var62 == null) {
-                        throw 'cannot bind onComplete(${20971520}): cooldown ${20971520} isn\'t running';
-                    }
-                    var62.cb = null;
-                }
-            }
-        }
+        cd2._setCd(20971520, 0.1 * this.cd.baseFps, false, null);
     }
 
     public function bumpDir(dir: Int, pow_: Null<Float> = 1.0): Void {
@@ -361,38 +299,7 @@ class Viewport extends Process implements hxbit.Serializable {
         this.bAng = (dir == 1 ? 0.0 : 3.14) + Math.random() * 0.1 * (Std.random(2) * 2 - 1);
         this.bDist = cast(pow_, Float) * 15.0;
         var cd2: Cooldown = this.cd;
-        var var46: Float = Math.ffloor(0.1 * this.cd.baseFps * 1000.0) / 1000.0;
-        var var17: CdInst = cd2._getCdObject(20971520);
-        if (var17 != null && var46 < var17.frames && false) {
-        } else {
-            if (var46 <= 0.0) {
-                if (var17 != null) {
-                    cd2.cdList.remove(var17);
-                    var17.frames = 0.0;
-                    var17.cb = null;
-                    cd2.fastCheck.remove(var17.k);
-                }
-            } else {
-                cd2.fastCheck.set(20971520, true);
-                if (var17 != null) {
-                    var17.frames = var46;
-                } else {
-                    cd2.cdList.push(new CdInst(20971520, var46));
-                }
-            }
-            if (null != null) {
-                if (var46 <= 0.0) {
-                    (null : () -> Dynamic)();
-                } else {
-                    var var64: CdInst;
-                    var64 = cd2._getCdObject(20971520);
-                    if (var64 == null) {
-                        throw 'cannot bind onComplete(${20971520}): cooldown ${20971520} isn\'t running';
-                    }
-                    var64.cb = null;
-                }
-            }
-        }
+        cd2._setCd(20971520, 0.1 * this.cd.baseFps, false, null);
     }
 
     public function shakeS(xPow: Float, yPow: Float, d: Float): Void {
@@ -660,38 +567,7 @@ class Viewport extends Process implements hxbit.Serializable {
         pr.Game.ME.root.addChildAt(this.bmpFocus, Const.ROOT_DP_CTX_UI);
         this.goTo(x, y, null);
         var cd2: Cooldown = this.cd;
-        var var250: Float = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
-        var var43: CdInst = cd2._getCdObject(457179136);
-        if (var43 != null && var250 < var43.frames && false) {
-        } else {
-            if (var250 <= 0.0) {
-                if (var43 != null) {
-                    cd2.cdList.remove(var43);
-                    var43.frames = 0.0;
-                    var43.cb = null;
-                    cd2.fastCheck.remove(var43.k);
-                }
-            } else {
-                cd2.fastCheck.set(457179136, true);
-                if (var43 != null) {
-                    var43.frames = var250;
-                } else {
-                    cd2.cdList.push(new CdInst(457179136, var250));
-                }
-            }
-            if (null != null) {
-                if (var250 <= 0.0) {
-                    (null : () -> Dynamic)();
-                } else {
-                    var var262: CdInst;
-                    var262 = cd2._getCdObject(457179136);
-                    if (var262 == null) {
-                        throw 'cannot bind onComplete(${457179136}): cooldown ${457179136} isn\'t running';
-                    }
-                    var262.cb = null;
-                }
-            }
-        }
+        cd2._setCd(457179136, this.cd.baseFps, false, null);
         var tw2: Tweenie = this.tw;
         var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.bmpFocus.alpha; }, function(_setV: Dynamic): Void { this.bmpFocus.alpha = cast(_setV, Float); }, cast 0, alpha, 200.0);
     }

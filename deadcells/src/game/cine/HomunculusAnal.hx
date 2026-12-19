@@ -111,37 +111,7 @@ class HomunculusAnal extends GameCinematic {
         var var41: CdInst;
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var cd2: Cooldown = curLevelViewport.cd;
-        var var25: Float = Math.ffloor(curLevelViewport.cd.baseFps * 1000.0) / 1000.0;
-        var var11: CdInst = cd2._getCdObject(226492416);
-        if (var11 != null && var25 < var11.frames && false) {
-        } else {
-            if (var25 <= 0.0) {
-                if (var11 != null) {
-                    cd2.cdList.remove(var11);
-                    var11.frames = 0.0;
-                    var11.cb = null;
-                    cd2.fastCheck.remove(var11.k);
-                }
-            } else {
-                cd2.fastCheck.set(226492416, true);
-                if (var11 != null) {
-                    var11.frames = var25;
-                } else {
-                    cd2.cdList.push(new CdInst(226492416, var25));
-                }
-            }
-            if (null != null) {
-                if (var25 <= 0.0) {
-                    (null : () -> Dynamic)();
-                } else {
-                    var41 = cd2._getCdObject(226492416);
-                    if (var41 == null) {
-                        throw 'cannot bind onComplete(${226492416}): cooldown ${226492416} isn\'t running';
-                    }
-                    var41.cb = null;
-                }
-            }
-        }
+        cd2._setCd(226492416, curLevelViewport.cd.baseFps, false, null);
     
         }, 0, null);
             this.cm.__add(function(): Void {
@@ -287,37 +257,7 @@ class HomunculusAnal extends GameCinematic {
         if (cd2.fastCheck.exists(230686720)) {
             var24 = true;
         } else {
-            var var151: Float = Math.ffloor(var145 * 1000.0) / 1000.0;
-            var var26: CdInst = cd2._getCdObject(230686720);
-            if (var26 != null && var151 < var26.frames && false) {
-            } else {
-                if (var151 <= 0.0) {
-                    if (var26 != null) {
-                        cd2.cdList.remove(var26);
-                        var26.frames = 0.0;
-                        var26.cb = null;
-                        cd2.fastCheck.remove(var26.k);
-                    }
-                } else {
-                    cd2.fastCheck.set(230686720, true);
-                    if (var26 != null) {
-                        var26.frames = var151;
-                    } else {
-                        cd2.cdList.push(new CdInst(230686720, var151));
-                    }
-                }
-                if (null != null) {
-                    if (var151 <= 0.0) {
-                        (null : () -> Dynamic)();
-                    } else {
-                        var170 = cd2._getCdObject(230686720);
-                        if (var170 == null) {
-                            throw 'cannot bind onComplete(${230686720}): cooldown ${230686720} isn\'t running';
-                        }
-                        var170.cb = null;
-                    }
-                }
-            }
+            cd2._setCd(230686720, var145, false, null);
             var24 = false;
         }
         if (!var24) {
@@ -423,37 +363,7 @@ class HomunculusAnal extends GameCinematic {
         if (cd3.fastCheck.exists(234881024)) {
             var69 = true;
         } else {
-            var var296: Float = Math.ffloor(var287 * 1000.0) / 1000.0;
-            var var299: CdInst = cd3._getCdObject(234881024);
-            if (var299 != null && var296 < var299.frames && false) {
-            } else {
-                if (var296 <= 0.0) {
-                    if (var299 != null) {
-                        cd3.cdList.remove(var299);
-                        var299.frames = 0.0;
-                        var299.cb = null;
-                        cd3.fastCheck.remove(var299.k);
-                    }
-                } else {
-                    cd3.fastCheck.set(234881024, true);
-                    if (var299 != null) {
-                        var299.frames = var296;
-                    } else {
-                        cd3.cdList.push(new CdInst(234881024, var296));
-                    }
-                }
-                if (null != null) {
-                    if (var296 <= 0.0) {
-                        (null : () -> Dynamic)();
-                    } else {
-                        var320 = cd3._getCdObject(234881024);
-                        if (var320 == null) {
-                            throw 'cannot bind onComplete(${234881024}): cooldown ${234881024} isn\'t running';
-                        }
-                        var320.cb = null;
-                    }
-                }
-            }
+            cd3._setCd(234881024, var287, false, null);
             var69 = false;
         }
         if (!var69) {

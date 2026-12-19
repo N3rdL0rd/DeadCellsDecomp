@@ -107,37 +107,7 @@ class SpawnTheBeast extends Entity {
         var var42: CdInst;
         var viewport2: Viewport = this._level.viewport;
         var cd2: Cooldown = viewport2.cd;
-        var var26: Float = Math.ffloor(4.0 * viewport2.cd.baseFps * 1000.0) / 1000.0;
-        var var10: CdInst = cd2._getCdObject(226492416);
-        if (var10 != null && var26 < var10.frames && false) {
-        } else {
-            if (var26 <= 0.0) {
-                if (var10 != null) {
-                    cd2.cdList.remove(var10);
-                    var10.frames = 0.0;
-                    var10.cb = null;
-                    cd2.fastCheck.remove(var10.k);
-                }
-            } else {
-                cd2.fastCheck.set(226492416, true);
-                if (var10 != null) {
-                    var10.frames = var26;
-                } else {
-                    cd2.cdList.push(new CdInst(226492416, var26));
-                }
-            }
-            if (null != null) {
-                if (var26 <= 0.0) {
-                    (null : () -> Dynamic)();
-                } else {
-                    var42 = cd2._getCdObject(226492416);
-                    if (var42 == null) {
-                        throw 'cannot bind onComplete(${226492416}): cooldown ${226492416} isn\'t running';
-                    }
-                    var42.cb = null;
-                }
-            }
-        }
+        cd2._setCd(226492416, 4.0 * viewport2.cd.baseFps, false, null);
     }, 0, null);
         gc.cm.__add(function(): Void {
         this.boss.head.visible = false;
@@ -864,39 +834,7 @@ class FakeKillDooku extends GameCinematic {
                         var44 = true;
                     } else {
                         var var79: Float;
-                        var79 = Math.ffloor(var73 * 1000.0) / 1000.0;
-                        var var47: CdInst;
-                        var47 = cd2._getCdObject(662700032);
-                        if (var47 != null && var79 < var47.frames && false) {
-                        } else {
-                            if (var79 <= 0.0) {
-                                if (var47 != null) {
-                                    cd2.cdList.remove(var47);
-                                    var47.frames = 0.0;
-                                    var47.cb = null;
-                                    cd2.fastCheck.remove(var47.k);
-                                }
-                            } else {
-                                cd2.fastCheck.set(662700032, true);
-                                if (var47 != null) {
-                                    var47.frames = var79;
-                                } else {
-                                    cd2.cdList.push(new CdInst(662700032, var79));
-                                }
-                            }
-                            if (null != null) {
-                                if (var79 <= 0.0) {
-                                    (null : () -> Dynamic)();
-                                } else {
-                                    var var100: CdInst;
-                                    var100 = cd2._getCdObject(662700032);
-                                    if (var100 == null) {
-                                        throw 'cannot bind onComplete(${662700032}): cooldown ${662700032} isn\'t running';
-                                    }
-                                    var100.cb = null;
-                                }
-                            }
-                        }
+                        cd2._setCd(662700032, var73, false, null);
                         var44 = false;
                     }
                     var113 = !var44;
@@ -955,39 +893,7 @@ class FakeKillDooku extends GameCinematic {
                 var11 = true;
             } else {
                 var var34: Float;
-                var34 = Math.ffloor(var31 * 1000.0) / 1000.0;
-                var var15: CdInst;
-                var15 = cd2._getCdObject(662700032);
-                if (var15 != null && var34 < var15.frames && false) {
-                } else {
-                    if (var34 <= 0.0) {
-                        if (var15 != null) {
-                            cd2.cdList.remove(var15);
-                            var15.frames = 0.0;
-                            var15.cb = null;
-                            cd2.fastCheck.remove(var15.k);
-                        }
-                    } else {
-                        cd2.fastCheck.set(662700032, true);
-                        if (var15 != null) {
-                            var15.frames = var34;
-                        } else {
-                            cd2.cdList.push(new CdInst(662700032, var34));
-                        }
-                    }
-                    if (null != null) {
-                        if (var34 <= 0.0) {
-                            (null : () -> Dynamic)();
-                        } else {
-                            var var53: CdInst;
-                            var53 = cd2._getCdObject(662700032);
-                            if (var53 == null) {
-                                throw 'cannot bind onComplete(${662700032}): cooldown ${662700032} isn\'t running';
-                            }
-                            var53.cb = null;
-                        }
-                    }
-                }
+                cd2._setCd(662700032, var31, false, null);
                 var11 = false;
             }
             var65 = !var11;

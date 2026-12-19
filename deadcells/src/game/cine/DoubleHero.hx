@@ -134,37 +134,7 @@ class DoubleHero extends GameCinematic {
         }
         curLevelViewport.customSlowSpeed = cast(var6, Float);
         var cd2: Cooldown = curLevelViewport.cd;
-        var var32: Float = Math.ffloor(99999.0 * curLevelViewport.cd.baseFps * 1000.0) / 1000.0;
-        var var14: CdInst = cd2._getCdObject(159383552);
-        if (var14 != null && var32 < var14.frames && false) {
-        } else {
-            if (var32 <= 0.0) {
-                if (var14 != null) {
-                    cd2.cdList.remove(var14);
-                    var14.frames = 0.0;
-                    var14.cb = null;
-                    cd2.fastCheck.remove(var14.k);
-                }
-            } else {
-                cd2.fastCheck.set(159383552, true);
-                if (var14 != null) {
-                    var14.frames = var32;
-                } else {
-                    cd2.cdList.push(new CdInst(159383552, var32));
-                }
-            }
-            if (null != null) {
-                if (var32 <= 0.0) {
-                    (null : () -> Dynamic)();
-                } else {
-                    var49 = cd2._getCdObject(159383552);
-                    if (var49 == null) {
-                        throw 'cannot bind onComplete(${159383552}): cooldown ${159383552} isn\'t running';
-                    }
-                    var49.cb = null;
-                }
-            }
-        }
+        cd2._setCd(159383552, 99999.0 * curLevelViewport.cd.baseFps, false, null);
     
         }, 0, null);
         this.cm.__add(function(): Void {
@@ -234,37 +204,7 @@ class DoubleHero extends GameCinematic {
         }
         curLevelViewport.customSlowSpeed = cast(var6, Float);
         var cd2: Cooldown = curLevelViewport.cd;
-        var var32: Float = Math.ffloor(2.0 * curLevelViewport.cd.baseFps * 1000.0) / 1000.0;
-        var var14: CdInst = cd2._getCdObject(159383552);
-        if (var14 != null && var32 < var14.frames && false) {
-        } else {
-            if (var32 <= 0.0) {
-                if (var14 != null) {
-                    cd2.cdList.remove(var14);
-                    var14.frames = 0.0;
-                    var14.cb = null;
-                    cd2.fastCheck.remove(var14.k);
-                }
-            } else {
-                cd2.fastCheck.set(159383552, true);
-                if (var14 != null) {
-                    var14.frames = var32;
-                } else {
-                    cd2.cdList.push(new CdInst(159383552, var32));
-                }
-            }
-            if (null != null) {
-                if (var32 <= 0.0) {
-                    (null : () -> Dynamic)();
-                } else {
-                    var49 = cd2._getCdObject(159383552);
-                    if (var49 == null) {
-                        throw 'cannot bind onComplete(${159383552}): cooldown ${159383552} isn\'t running';
-                    }
-                    var49.cb = null;
-                }
-            }
-        }
+        cd2._setCd(159383552, 2.0 * curLevelViewport.cd.baseFps, false, null);
     
         }, 0, null);
         this.cm.__add(function(): Void {
@@ -562,37 +502,7 @@ class DoubleHero extends GameCinematic {
         this.cm.__add(function() {
         var var40: CdInst;
         var arg0Cd: Cooldown = this.cd;
-        var king3: Float = Math.ffloor(3.8 * this.cd.baseFps * 1000.0) / 1000.0;
-        var var8: CdInst = arg0Cd._getCdObject(826277888);
-        if (var8 != null && king3 < var8.frames && false) {
-        } else {
-            if (king3 <= 0.0) {
-                if (var8 != null) {
-                    arg0Cd.cdList.remove(var8);
-                    var8.frames = 0.0;
-                    var8.cb = null;
-                    arg0Cd.fastCheck.remove(var8.k);
-                }
-            } else {
-                arg0Cd.fastCheck.set(826277888, true);
-                if (var8 != null) {
-                    var8.frames = king3;
-                } else {
-                    arg0Cd.cdList.push(new CdInst(826277888, king3));
-                }
-            }
-            if (null != null) {
-                if (king3 <= 0.0) {
-                    (null : () -> Dynamic)();
-                } else {
-                    var40 = arg0Cd._getCdObject(826277888);
-                    if (var40 == null) {
-                        throw 'cannot bind onComplete(${826277888}): cooldown ${826277888} isn\'t running';
-                    }
-                    var40.cb = null;
-                }
-            }
-        }
+        arg0Cd._setCd(826277888, 3.8 * this.cd.baseFps, false, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         Audio.ME.playMusic(tool.MusicManager.get("ending_king_throne_glitch", null), null);

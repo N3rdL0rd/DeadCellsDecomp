@@ -1060,37 +1060,7 @@ class GiantDeath4 extends GameCinematic {
         this.cm.__add(function() {
         var var40: CdInst;
         var arg0Cd: Cooldown = this.cd;
-        var pivot3: Float = Math.ffloor(1.5 * this.cd.baseFps * 1000.0) / 1000.0;
-        var var8: CdInst = arg0Cd._getCdObject(813694976);
-        if (var8 != null && pivot3 < var8.frames && false) {
-        } else {
-            if (pivot3 <= 0.0) {
-                if (var8 != null) {
-                    arg0Cd.cdList.remove(var8);
-                    var8.frames = 0.0;
-                    var8.cb = null;
-                    arg0Cd.fastCheck.remove(var8.k);
-                }
-            } else {
-                arg0Cd.fastCheck.set(813694976, true);
-                if (var8 != null) {
-                    var8.frames = pivot3;
-                } else {
-                    arg0Cd.cdList.push(new CdInst(813694976, pivot3));
-                }
-            }
-            if (null != null) {
-                if (pivot3 <= 0.0) {
-                    (null : () -> Dynamic)();
-                } else {
-                    var40 = arg0Cd._getCdObject(813694976);
-                    if (var40 == null) {
-                        throw 'cannot bind onComplete(${813694976}): cooldown ${813694976} isn\'t running';
-                    }
-                    var40.cb = null;
-                }
-            }
-        }
+        arg0Cd._setCd(813694976, 1.5 * this.cd.baseFps, false, null);
     }, 0, null);
         this.cm.__add(function() {
         var var6: ((Float) -> Void);

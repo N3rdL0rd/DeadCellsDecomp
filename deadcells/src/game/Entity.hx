@@ -3218,39 +3218,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 var30 = true;
             } else {
                 var var71: Float;
-                var71 = Math.ffloor(var66 * 1000.0) / 1000.0;
-                var var34: CdInst;
-                var34 = gameCd._getCdObject(92274688);
-                if (var34 != null && var71 < var34.frames && false) {
-                } else {
-                    if (var71 <= 0.0) {
-                        if (var34 != null) {
-                            gameCd.cdList.remove(var34);
-                            var34.frames = 0.0;
-                            var34.cb = null;
-                            gameCd.fastCheck.remove(var34.k);
-                        }
-                    } else {
-                        gameCd.fastCheck.set(92274688, true);
-                        if (var34 != null) {
-                            var34.frames = var71;
-                        } else {
-                            gameCd.cdList.push(new CdInst(92274688, var71));
-                        }
-                    }
-                    if (null != null) {
-                        if (var71 <= 0.0) {
-                            (null : () -> Dynamic)();
-                        } else {
-                            var var91: CdInst;
-                            var91 = gameCd._getCdObject(92274688);
-                            if (var91 == null) {
-                                throw 'cannot bind onComplete(${92274688}): cooldown ${92274688} isn\'t running';
-                            }
-                            var91.cb = null;
-                        }
-                    }
-                }
+                gameCd._setCd(92274688, var66, false, null);
                 var30 = false;
             }
             if (!var30 && !a.hasTag(28)) {

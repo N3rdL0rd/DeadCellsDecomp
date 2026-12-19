@@ -144,38 +144,7 @@ class GiantEscape extends GameCinematic {
         if (cd2.fastCheck.exists(566231040)) {
             var9 = true;
         } else {
-            var var37: Float = Math.ffloor(var34 * 1000.0) / 1000.0;
-            var var13: CdInst = cd2._getCdObject(566231040);
-            if (var13 != null && var37 < var13.frames && false) {
-            } else {
-                if (var37 <= 0.0) {
-                    if (var13 != null) {
-                        cd2.cdList.remove(var13);
-                        var13.frames = 0.0;
-                        var13.cb = null;
-                        cd2.fastCheck.remove(var13.k);
-                    }
-                } else {
-                    cd2.fastCheck.set(566231040, true);
-                    if (var13 != null) {
-                        var13.frames = var37;
-                    } else {
-                        cd2.cdList.push(new CdInst(566231040, var37));
-                    }
-                }
-                if (null != null) {
-                    if (var37 <= 0.0) {
-                        (null : () -> Dynamic)();
-                    } else {
-                        var var56: CdInst;
-                        var56 = cd2._getCdObject(566231040);
-                        if (var56 == null) {
-                            throw 'cannot bind onComplete(${566231040}): cooldown ${566231040} isn\'t running';
-                        }
-                        var56.cb = null;
-                    }
-                }
-            }
+            cd2._setCd(566231040, var34, false, null);
             var9 = false;
         }
         if (!var9) {

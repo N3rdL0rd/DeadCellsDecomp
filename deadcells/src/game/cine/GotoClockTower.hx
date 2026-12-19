@@ -72,37 +72,7 @@ class GotoClockTower extends GameCinematic {
         this.cm.__add(function() {
         var var40: CdInst;
         var arg0Cd: Cooldown = this.cd;
-        var var24: Float = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
-        var var8: CdInst = arg0Cd._getCdObject(503316480);
-        if (var8 != null && var24 < var8.frames && false) {
-        } else {
-            if (var24 <= 0.0) {
-                if (var8 != null) {
-                    arg0Cd.cdList.remove(var8);
-                    var8.frames = 0.0;
-                    var8.cb = null;
-                    arg0Cd.fastCheck.remove(var8.k);
-                }
-            } else {
-                arg0Cd.fastCheck.set(503316480, true);
-                if (var8 != null) {
-                    var8.frames = var24;
-                } else {
-                    arg0Cd.cdList.push(new CdInst(503316480, var24));
-                }
-            }
-            if (null != null) {
-                if (var24 <= 0.0) {
-                    (null : () -> Dynamic)();
-                } else {
-                    var40 = arg0Cd._getCdObject(503316480);
-                    if (var40 == null) {
-                        throw 'cannot bind onComplete(${503316480}): cooldown ${503316480} isn\'t running';
-                    }
-                    var40.cb = null;
-                }
-            }
-        }
+        arg0Cd._setCd(503316480, 0.5 * this.cd.baseFps, false, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         hero.heroHead.cineHeadMode = tool.HeadMode.NormalNoEye;

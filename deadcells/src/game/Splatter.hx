@@ -588,38 +588,7 @@ class Splatter {
         this.dsX = 0.9985 + Math.random() * 0.0014999999999999458;
         this.dsY = 0.9985 + Math.random() * 0.0014999999999999458;
         var cd2: Cooldown = this.cd;
-        var var238: Float = Math.ffloor((2.0 + Math.random() * 2.0) * this.cd.baseFps * 1000.0) / 1000.0;
-        var var57: CdInst = cd2._getCdObject(4194304);
-        if (var57 != null && var238 < var57.frames && false) {
-        } else {
-            if (var238 <= 0.0) {
-                if (var57 != null) {
-                    cd2.cdList.remove(var57);
-                    var57.frames = 0.0;
-                    var57.cb = null;
-                    cd2.fastCheck.remove(var57.k);
-                }
-            } else {
-                cd2.fastCheck.set(4194304, true);
-                if (var57 != null) {
-                    var57.frames = var238;
-                } else {
-                    cd2.cdList.push(new CdInst(4194304, var238));
-                }
-            }
-            if (null != null) {
-                if (var238 <= 0.0) {
-                    (null : () -> Dynamic)();
-                } else {
-                    var var258: CdInst;
-                    var258 = cd2._getCdObject(4194304);
-                    if (var258 == null) {
-                        throw 'cannot bind onComplete(${4194304}): cooldown ${4194304} isn\'t running';
-                    }
-                    var258.cb = null;
-                }
-            }
-        }
+        cd2._setCd(4194304, (2.0 + Math.random() * 2.0) * this.cd.baseFps, false, null);
     }
 
 

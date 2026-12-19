@@ -472,37 +472,7 @@ class Credits extends GameCinematic {
         }
         this.roleDeck.shuffle();
         var cd2: Cooldown = pr.Game.ME.cd;
-        var var313: Float = Math.ffloor(99999.0 * pr.Game.ME.cd.baseFps * 1000.0) / 1000.0;
-        var var69: CdInst = cd2._getCdObject(583008256);
-        if (var69 != null && var313 < var69.frames && false) {
-        } else {
-            if (var313 <= 0.0) {
-                if (var69 != null) {
-                    cd2.cdList.remove(var69);
-                    var69.frames = 0.0;
-                    var69.cb = null;
-                    cd2.fastCheck.remove(var69.k);
-                }
-            } else {
-                cd2.fastCheck.set(583008256, true);
-                if (var69 != null) {
-                    var69.frames = var313;
-                } else {
-                    cd2.cdList.push(new CdInst(583008256, var313));
-                }
-            }
-            if (null != null) {
-                if (var313 <= 0.0) {
-                    (null : () -> Dynamic)();
-                } else {
-                    var327 = cd2._getCdObject(583008256);
-                    if (var327 == null) {
-                        throw 'cannot bind onComplete(${583008256}): cooldown ${583008256} isn\'t running';
-                    }
-                    var327.cb = null;
-                }
-            }
-        }
+        cd2._setCd(583008256, 99999.0 * pr.Game.ME.cd.baseFps, false, null);
         this.onDisposeCb = () -> this.checkForSpeedrun(function(): Void {
 
         pr.Game.ME.user.endMainGame();
