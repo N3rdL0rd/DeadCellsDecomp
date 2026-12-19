@@ -3226,7 +3226,7 @@ class Cliff extends DynamicBiomeDisp {
         if (cd2.fastCheck.exists(var31)) {
             var12 = true;
         } else {
-            cd2._setCd(var31, var33, null);
+            cd2._setCd(var31, var33, false, null);
             var12 = false;
         }
         if (!var12) {
@@ -3325,7 +3325,7 @@ class Cliff extends DynamicBiomeDisp {
         if (cd2.fastCheck.exists(var31)) {
             var12 = true;
         } else {
-            cd2._setCd(var31, var33, null);
+            cd2._setCd(var31, var33, false, null);
             var12 = false;
         }
         if (!var12) {

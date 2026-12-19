@@ -140,7 +140,7 @@ class HomunculusFlush extends en.Deco {
         if (!this.emit.cd.fastCheck.exists(465567744)) {
             var emitCd2: Cooldown = this.emit.cd;
             var emitCd: Cooldown = this.emit.cd;
-            emitCd2._setCd(465567744, (0.2 + Math.random() * 1.8) * emitCd.baseFps, null);
+            emitCd2._setCd(465567744, (0.2 + Math.random() * 1.8) * emitCd.baseFps, false, null);
             this._level.fx.drips(this.emit.x + Math.random() * 10.0 * (Std.random(2) * 2 - 1), this.emit.y, 1 + Std.random(4), (Std.random(3) == 0 ? 13144360 : 6849710), null, null);
         }
     };

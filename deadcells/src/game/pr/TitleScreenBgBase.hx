@@ -170,39 +170,7 @@ class TitleScreenBgBase extends Process {
                 var10 = true;
             } else {
                 var var27: Float;
-                var27 = Math.ffloor(var24 * 1000.0) / 1000.0;
-                var var14: CdInst;
-                var14 = cd2._getCdObject(209715200);
-                if (var14 != null && var27 < var14.frames && false) {
-                } else {
-                    if (var27 <= 0.0) {
-                        if (var14 != null) {
-                            cd2.cdList.remove(var14);
-                            var14.frames = 0.0;
-                            var14.cb = null;
-                            cd2.fastCheck.remove(var14.k);
-                        }
-                    } else {
-                        cd2.fastCheck.set(209715200, true);
-                        if (var14 != null) {
-                            var14.frames = var27;
-                        } else {
-                            cd2.cdList.push(new CdInst(209715200, var27));
-                        }
-                    }
-                    if (null != null) {
-                        if (var27 <= 0.0) {
-                            (null : () -> Dynamic)();
-                        } else {
-                            var var46: CdInst;
-                            var46 = cd2._getCdObject(209715200);
-                            if (var46 == null) {
-                                throw 'cannot bind onComplete(${209715200}): cooldown ${209715200} isn\'t running';
-                            }
-                            var46.cb = null;
-                        }
-                    }
-                }
+                cd2._setCd(209715200, var24, false, null);
                 var10 = false;
             }
             if (!var10) {

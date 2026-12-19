@@ -6016,7 +6016,7 @@ class BiomeDisp extends LevelDisp {
             if (cd2.fastCheck.exists(109051904)) {
                 var13 = true;
             } else {
-                cd2._setCd(109051904, var53, null);
+                cd2._setCd(109051904, var53, false, null);
                 var13 = false;
             }
             var89 = !var13;
@@ -7142,7 +7142,7 @@ class BiomeDisp extends LevelDisp {
                     cd3 = __cx19.cd;
                     var cd2: Cooldown;
                     cd2 = __cx19.cd;
-                    cd3._setCd(96468992, (0.75 + Math.random() * 0.75) * cd2.baseFps, null);
+                    cd3._setCd(96468992, (0.75 + Math.random() * 0.75) * cd2.baseFps, false, null);
                 }
                 var var858: Bool;
                 var858 = __cx9[0];
@@ -8078,7 +8078,7 @@ class BiomeDisp extends LevelDisp {
                     cd3 = __cx3.cd;
                     var cd2: Cooldown;
                     cd2 = __cx3.cd;
-                    cd3._setCd(100663296, (0.4 + Math.random() * 0.19999999999999996) * cd2.baseFps, null);
+                    cd3._setCd(100663296, (0.4 + Math.random() * 0.19999999999999996) * cd2.baseFps, false, null);
                 }
                 var levelViewport: Viewport;
                 levelViewport = __cx3.level.viewport;

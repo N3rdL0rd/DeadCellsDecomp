@@ -1391,39 +1391,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
                 var47 = true;
             } else {
                 var var1428: Float;
-                var1428 = Math.ffloor(var1422 * 1000.0) / 1000.0;
-                var var49: CdInst;
-                var49 = cd2._getCdObject(314572800);
-                if (var49 != null && var1428 < var49.frames && false) {
-                } else {
-                    if (var1428 <= 0.0) {
-                        if (var49 != null) {
-                            cd2.cdList.remove(var49);
-                            var49.frames = 0.0;
-                            var49.cb = null;
-                            cd2.fastCheck.remove(var49.k);
-                        }
-                    } else {
-                        cd2.fastCheck.set(314572800, true);
-                        if (var49 != null) {
-                            var49.frames = var1428;
-                        } else {
-                            cd2.cdList.push(new CdInst(314572800, var1428));
-                        }
-                    }
-                    if (null != null) {
-                        if (var1428 <= 0.0) {
-                            (null : () -> Dynamic)();
-                        } else {
-                            var var1443: CdInst;
-                            var1443 = cd2._getCdObject(314572800);
-                            if (var1443 == null) {
-                                throw 'cannot bind onComplete(${314572800}): cooldown ${314572800} isn\'t running';
-                            }
-                            var1443.cb = null;
-                        }
-                    }
-                }
+                cd2._setCd(314572800, var1422, false, null);
                 var47 = false;
             }
             var1455 = !var47;
@@ -1737,38 +1705,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         if (cd2.fastCheck.exists(318767104)) {
             var9 = true;
         } else {
-            var var30: Float = Math.ffloor(var27 * 1000.0) / 1000.0;
-            var var13: CdInst = cd2._getCdObject(318767104);
-            if (var13 != null && var30 < var13.frames && false) {
-            } else {
-                if (var30 <= 0.0) {
-                    if (var13 != null) {
-                        cd2.cdList.remove(var13);
-                        var13.frames = 0.0;
-                        var13.cb = null;
-                        cd2.fastCheck.remove(var13.k);
-                    }
-                } else {
-                    cd2.fastCheck.set(318767104, true);
-                    if (var13 != null) {
-                        var13.frames = var30;
-                    } else {
-                        cd2.cdList.push(new CdInst(318767104, var30));
-                    }
-                }
-                if (null != null) {
-                    if (var30 <= 0.0) {
-                        (null : () -> Dynamic)();
-                    } else {
-                        var var49: CdInst;
-                        var49 = cd2._getCdObject(318767104);
-                        if (var49 == null) {
-                            throw 'cannot bind onComplete(${318767104}): cooldown ${318767104} isn\'t running';
-                        }
-                        var49.cb = null;
-                    }
-                }
-            }
+            cd2._setCd(318767104, var27, false, null);
             var9 = false;
         }
         if (!var9) {
@@ -1784,38 +1721,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         if (cd3.fastCheck.exists(322961408)) {
             var25 = true;
         } else {
-            var var100: Float = Math.ffloor(var91 * 1000.0) / 1000.0;
-            var var103: CdInst = cd3._getCdObject(322961408);
-            if (var103 != null && var100 < var103.frames && false) {
-            } else {
-                if (var100 <= 0.0) {
-                    if (var103 != null) {
-                        cd3.cdList.remove(var103);
-                        var103.frames = 0.0;
-                        var103.cb = null;
-                        cd3.fastCheck.remove(var103.k);
-                    }
-                } else {
-                    cd3.fastCheck.set(322961408, true);
-                    if (var103 != null) {
-                        var103.frames = var100;
-                    } else {
-                        cd3.cdList.push(new CdInst(322961408, var100));
-                    }
-                }
-                if (null != null) {
-                    if (var100 <= 0.0) {
-                        (null : () -> Dynamic)();
-                    } else {
-                        var var124: CdInst;
-                        var124 = cd3._getCdObject(322961408);
-                        if (var124 == null) {
-                            throw 'cannot bind onComplete(${322961408}): cooldown ${322961408} isn\'t running';
-                        }
-                        var124.cb = null;
-                    }
-                }
-            }
+            cd3._setCd(322961408, var91, false, null);
             var25 = false;
         }
         if (var25) {

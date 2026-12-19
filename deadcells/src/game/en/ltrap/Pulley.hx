@@ -1746,7 +1746,7 @@ class Pulley extends en.LevelTrap {
                 viewport2 = this._level.viewport;
                 var cd2: Cooldown;
                 cd2 = viewport2.cd;
-                cd2._setCd(226492416, 1.5 * viewport2.cd.baseFps, null);
+                cd2._setCd(226492416, 1.5 * viewport2.cd.baseFps, false, null);
                 var cd3: tool.Cooldown;
                 cd3 = this.cd;
                 cd3._setF(-1595932672, 0.2 * this.cd.baseFps, false);

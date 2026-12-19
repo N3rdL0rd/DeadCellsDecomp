@@ -90,7 +90,7 @@ class ScoringMode {
         this.isSuccess = true;
         ScoringInfo.ME.onResize();
         var gameCd: Cooldown = this.game.cd;
-        gameCd._setCd(125829120, 3.0 * this.game.cd.baseFps, null);
+        gameCd._setCd(125829120, 3.0 * this.game.cd.baseFps, false, null);
     }
 
     public function getTimeLeftS(): Float {
@@ -113,7 +113,7 @@ class ScoringMode {
             if (gameCd.fastCheck.exists(125829120)) {
                 var11 = true;
             } else {
-                gameCd._setCd(125829120, var30, null);
+                gameCd._setCd(125829120, var30, false, null);
                 var11 = false;
             }
             if (!var11 && (pr.Level.inlineL41(this.game.curLevel.entitiesByClass, 60887) : Array<Dynamic>).length == 0) {

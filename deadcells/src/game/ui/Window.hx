@@ -151,7 +151,7 @@ class Window extends Process {
         if (cd2.fastCheck.exists(750780416)) {
             var9 = true;
         } else {
-            cd2._setCd(750780416, var39, null);
+            cd2._setCd(750780416, var39, false, null);
             var9 = false;
         }
         if (!var9) {

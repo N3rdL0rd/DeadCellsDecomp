@@ -345,7 +345,7 @@ class BossRushDoor extends en.Interactive {
         var tw4: Tweenie = viewport3.tw;
         tw4.create_(function(): Dynamic { return viewport3.realY; }, function(var1: Dynamic): Void { viewport3.realY = cast(var1, Float); }, null, var80, null, 500.0);
         var cd2: Cooldown = viewport3.cd;
-        cd2._setCd(155189248, 0.5 * viewport3.cd.baseFps, null);
+        cd2._setCd(155189248, 0.5 * viewport3.cd.baseFps, false, null);
         viewport3.goTo(var68, var80, true);
         this.delayer.addS(null, () -> (new BossSelector(this)).setOnCloseCallback(this.onBossSelectorUIClose), 0.25);
         this.isCustomBossRushUIOpen = true;

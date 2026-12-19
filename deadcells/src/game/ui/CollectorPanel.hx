@@ -2361,9 +2361,9 @@ class CollectorPanel extends Process {
         } else {
             var36 = 0.2;
         }
-        cd3._setCd(62914560, var36 * cd2.baseFps, null);
+        cd3._setCd(62914560, var36 * cd2.baseFps, false, null);
         var cd4: Cooldown = this.cd;
-        cd4._setCd(67108864, 0.3 * this.cd.baseFps, null);
+        cd4._setCd(67108864, 0.3 * this.cd.baseFps, false, null);
         this.adds++;
         return true;
     }
@@ -2446,7 +2446,7 @@ class CollectorPanel extends Process {
                     if (cd2.fastCheck.exists(71303168)) {
                         var15 = true;
                     } else {
-                        cd2._setCd(71303168, var44, null);
+                        cd2._setCd(71303168, var44, false, null);
                         var15 = false;
                     }
                     if (!var15) {
@@ -2599,7 +2599,7 @@ class CollectorPanel extends Process {
                     if (cd4.fastCheck.exists(79691776)) {
                         var201 = true;
                     } else {
-                        cd4._setCd(79691776, var197, null);
+                        cd4._setCd(79691776, var197, false, null);
                         var201 = false;
                     }
                     if (!var201) {
@@ -2883,10 +2883,10 @@ class CollectorPanel extends Process {
                     this.metaList.tryDecSel();
                     var cd3: Cooldown;
                     cd3 = this.cd;
-                    cd3._setCd(54525952, (this.cd.fastCheck.exists(58720256) ? 0.06 : 0.2) * this.cd.baseFps, null);
+                    cd3._setCd(54525952, (this.cd.fastCheck.exists(58720256) ? 0.06 : 0.2) * this.cd.baseFps, false, null);
                     var cd4: Cooldown;
                     cd4 = this.cd;
-                    cd4._setCd(58720256, 0.3 * this.cd.baseFps, null);
+                    cd4._setCd(58720256, 0.3 * this.cd.baseFps, false, null);
                 }
                 var metaList5: MetaList;
                 metaList5 = this.metaList;
@@ -3049,10 +3049,10 @@ class CollectorPanel extends Process {
                     this.metaList.tryIncSel();
                     var cd6: Cooldown;
                     cd6 = this.cd;
-                    cd6._setCd(54525952, (this.cd.fastCheck.exists(58720256) ? 0.06 : 0.2) * this.cd.baseFps, null);
+                    cd6._setCd(54525952, (this.cd.fastCheck.exists(58720256) ? 0.06 : 0.2) * this.cd.baseFps, false, null);
                     var cd7: Cooldown;
                     cd7 = this.cd;
-                    cd7._setCd(58720256, 0.3 * this.cd.baseFps, null);
+                    cd7._setCd(58720256, 0.3 * this.cd.baseFps, false, null);
                 } else {
                     var controller8: tool.Controller.ControllerAccess;
                     controller8 = this.controller;

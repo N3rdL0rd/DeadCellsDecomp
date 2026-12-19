@@ -1041,7 +1041,7 @@ class Distillery extends BiomeDisp {
             if (cd2.fastCheck.exists(448790528)) {
                 var94 = true;
             } else {
-                cd2._setCd(448790528, var92, null);
+                cd2._setCd(448790528, var92, false, null);
                 var94 = false;
             }
             var130 = !var94;

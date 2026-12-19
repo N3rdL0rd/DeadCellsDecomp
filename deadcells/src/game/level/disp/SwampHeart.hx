@@ -481,7 +481,7 @@ class SwampHeart extends BiomeDisp {
     public override function update(): Void {
         if (!this.cd.fastCheck.exists(675282944)) {
             var cd2: Cooldown = this.cd;
-            cd2._setCd(675282944, Math.POSITIVE_INFINITY * this.cd.baseFps, null);
+            cd2._setCd(675282944, Math.POSITIVE_INFINITY * this.cd.baseFps, false, null);
             var var70: Bool = tool.DLC.installMaskCacheDirty;
             if (var70) {
                 var var71: Int;
@@ -635,7 +635,7 @@ class SwampHeart extends BiomeDisp {
         if (cd2.fastCheck.exists(683671552)) {
             var11 = true;
         } else {
-            cd2._setCd(683671552, var75, null);
+            cd2._setCd(683671552, var75, false, null);
             var11 = false;
         }
         if (!var11) {
@@ -678,7 +678,7 @@ class SwampHeart extends BiomeDisp {
         if (cd3.fastCheck.exists(687865856)) {
             var54 = true;
         } else {
-            cd3._setCd(687865856, var218, null);
+            cd3._setCd(687865856, var218, false, null);
             var54 = false;
         }
         var i: Int;
@@ -749,7 +749,7 @@ class SwampHeart extends BiomeDisp {
         if (cd4.fastCheck.exists(692060160)) {
             var332 = true;
         } else {
-            cd4._setCd(692060160, var328, null);
+            cd4._setCd(692060160, var328, false, null);
             var332 = false;
         }
         var var61: Bool;

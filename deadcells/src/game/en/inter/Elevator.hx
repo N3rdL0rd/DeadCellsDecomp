@@ -816,7 +816,7 @@ class Elevator extends en.Interactive {
                         viewport2 = this._level.viewport;
                         var cd2: Cooldown;
                         cd2 = viewport2.cd;
-                        cd2._setCd(226492416, 0.06 * viewport2.cd.baseFps, null);
+                        cd2._setCd(226492416, 0.06 * viewport2.cd.baseFps, false, null);
                     }
                     this.snappeds[i] = e;
                     i++;

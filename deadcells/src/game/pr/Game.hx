@@ -756,39 +756,7 @@ class Game extends Process implements hxbit.Serializable {
                     var25 = true;
                 } else {
                     var var91: Float;
-                    var91 = Math.ffloor(var86 * 1000.0) / 1000.0;
-                    var var14: CdInst;
-                    var14 = cd2._getCdObject(255852544);
-                    if (var14 != null && var91 < var14.frames && false) {
-                    } else {
-                        if (var91 <= 0.0) {
-                            if (var14 != null) {
-                                cd2.cdList.remove(var14);
-                                var14.frames = 0.0;
-                                var14.cb = null;
-                                cd2.fastCheck.remove(var14.k);
-                            }
-                        } else {
-                            cd2.fastCheck.set(255852544, true);
-                            if (var14 != null) {
-                                var14.frames = var91;
-                            } else {
-                                cd2.cdList.push(new CdInst(255852544, var91));
-                            }
-                        }
-                        if (null != null) {
-                            if (var91 <= 0.0) {
-                                (null : () -> Dynamic)();
-                            } else {
-                                var var104: CdInst;
-                                var104 = cd2._getCdObject(255852544);
-                                if (var104 == null) {
-                                    throw 'cannot bind onComplete(${255852544}): cooldown ${255852544} isn\'t running';
-                                }
-                                var104.cb = null;
-                            }
-                        }
-                    }
+                    cd2._setCd(255852544, var86, false, null);
                     var25 = false;
                 }
                 if (!var25) {
@@ -1852,39 +1820,7 @@ class Game extends Process implements hxbit.Serializable {
                     var cd3: Cooldown;
                     cd3 = this.cd;
                     var var357: Float;
-                    var357 = Math.ffloor((cast 20) * this.cd.baseFps * 1000.0) / 1000.0;
-                    var var359: CdInst;
-                    var359 = cd3._getCdObject(251658240);
-                    if (var359 != null && var357 < var359.frames && false) {
-                    } else {
-                        if (var357 <= 0.0) {
-                            if (var359 != null) {
-                                cd3.cdList.remove(var359);
-                                var359.frames = 0.0;
-                                var359.cb = null;
-                                cd3.fastCheck.remove(var359.k);
-                            }
-                        } else {
-                            cd3.fastCheck.set(251658240, true);
-                            if (var359 != null) {
-                                var359.frames = var357;
-                            } else {
-                                cd3.cdList.push(new CdInst(251658240, var357));
-                            }
-                        }
-                        if (null != null) {
-                            if (var357 <= 0.0) {
-                                (null : () -> Dynamic)();
-                            } else {
-                                var var375: CdInst;
-                                var375 = cd3._getCdObject(251658240);
-                                if (var375 == null) {
-                                    throw 'cannot bind onComplete(${251658240}): cooldown ${251658240} isn\'t running';
-                                }
-                                var375.cb = null;
-                            }
-                        }
-                    }
+                    cd3._setCd(251658240, (cast 20) * this.cd.baseFps, false, null);
                 }
                 if (this.cd.fastCheck.exists(251658240)) {
                     var var393: CdInst;
@@ -3176,37 +3112,7 @@ class Game extends Process implements hxbit.Serializable {
         if (this.hero != null) {
             if (this.hero.hasSkin(null, "KatanaZero")) {
                 cd3 = this.cd;
-                var1186 = Math.ffloor(0.65 * this.cd.baseFps * 1000.0) / 1000.0;
-                var1188 = cd3._getCdObject(247463936);
-                if (var1188 != null && var1186 < var1188.frames && false) {
-                } else {
-                    if (var1186 <= 0.0) {
-                        if (var1188 != null) {
-                            cd3.cdList.remove(var1188);
-                            var1188.frames = 0.0;
-                            var1188.cb = null;
-                            cd3.fastCheck.remove(var1188.k);
-                        }
-                    } else {
-                        cd3.fastCheck.set(247463936, true);
-                        if (var1188 != null) {
-                            var1188.frames = var1186;
-                        } else {
-                            cd3.cdList.push(new CdInst(247463936, var1186));
-                        }
-                    }
-                    if (null != null) {
-                        if (var1186 <= 0.0) {
-                            (null : () -> Dynamic)();
-                        } else {
-                            var1201 = cd3._getCdObject(247463936);
-                            if (var1201 == null) {
-                                throw 'cannot bind onComplete(${247463936}): cooldown ${247463936} isn\'t running';
-                            }
-                            var1201.cb = null;
-                        }
-                    }
-                }
+                cd3._setCd(247463936, 0.65 * this.cd.baseFps, false, null);
                 var1216 = this.cd._getCdObject(247463936);
                 if (var1216 == null) {
                     throw 'cannot bind onComplete(${247463936}): cooldown ${247463936} isn\'t running';
@@ -4335,38 +4241,7 @@ class Game extends Process implements hxbit.Serializable {
         var var29: Float = 1.0 - this.recentSlowMos / 4.0;
         Boot.ME.slowMo(durationS * (var29 < 0.0 ? 0.0 : (var29 > 1.0 ? 1.0 : var29)), spd, false, false);
         var cd2: Cooldown = this.cd;
-        var var41: Float = Math.ffloor(3.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var var17: CdInst = cd2._getCdObject(88080384);
-        if (var17 != null && var41 < var17.frames && false) {
-        } else {
-            if (var41 <= 0.0) {
-                if (var17 != null) {
-                    cd2.cdList.remove(var17);
-                    var17.frames = 0.0;
-                    var17.cb = null;
-                    cd2.fastCheck.remove(var17.k);
-                }
-            } else {
-                cd2.fastCheck.set(88080384, true);
-                if (var17 != null) {
-                    var17.frames = var41;
-                } else {
-                    cd2.cdList.push(new CdInst(88080384, var41));
-                }
-            }
-            if (null != null) {
-                if (var41 <= 0.0) {
-                    (null : () -> Dynamic)();
-                } else {
-                    var var59: CdInst;
-                    var59 = cd2._getCdObject(88080384);
-                    if (var59 == null) {
-                        throw 'cannot bind onComplete(${88080384}): cooldown ${88080384} isn\'t running';
-                    }
-                    var59.cb = null;
-                }
-            }
-        }
+        cd2._setCd(88080384, 3.0 * this.cd.baseFps, false, null);
         if (this.recentSlowMos < 4) {
             this.recentSlowMos++;
         }
@@ -4472,38 +4347,7 @@ class Game extends Process implements hxbit.Serializable {
         if (this.recentSlowMos > 0 && !this.cd.fastCheck.exists(88080384)) {
             this.recentSlowMos--;
             var cd2: Cooldown = this.cd;
-            var var88: Float = Math.ffloor(0.7 * this.cd.baseFps * 1000.0) / 1000.0;
-            var var22: CdInst = cd2._getCdObject(88080384);
-            if (var22 != null && var88 < var22.frames && false) {
-            } else {
-                if (var88 <= 0.0) {
-                    if (var22 != null) {
-                        cd2.cdList.remove(var22);
-                        var22.frames = 0.0;
-                        var22.cb = null;
-                        cd2.fastCheck.remove(var22.k);
-                    }
-                } else {
-                    cd2.fastCheck.set(88080384, true);
-                    if (var22 != null) {
-                        var22.frames = var88;
-                    } else {
-                        cd2.cdList.push(new CdInst(88080384, var88));
-                    }
-                }
-                if (null != null) {
-                    if (var88 <= 0.0) {
-                        (null : () -> Dynamic)();
-                    } else {
-                        var var109: CdInst;
-                        var109 = cd2._getCdObject(88080384);
-                        if (var109 == null) {
-                            throw 'cannot bind onComplete(${88080384}): cooldown ${88080384} isn\'t running';
-                        }
-                        var109.cb = null;
-                    }
-                }
-            }
+            cd2._setCd(88080384, 0.7 * this.cd.baseFps, false, null);
         }
         var controller2: tool.Controller.ControllerAccess = this.controller;
         var var30: tool.Controller.ControllerAccess;

@@ -235,39 +235,7 @@ class Rat extends Critter {
                 var109 = true;
             } else {
                 var var112: Float;
-                var112 = Math.ffloor(var105 * 1000.0) / 1000.0;
-                var var24: CdInst;
-                var24 = cd2._getCdObject(385875968);
-                if (var24 != null && var112 < var24.frames && false) {
-                } else {
-                    if (var112 <= 0.0) {
-                        if (var24 != null) {
-                            cd2.cdList.remove(var24);
-                            var24.frames = 0.0;
-                            var24.cb = null;
-                            cd2.fastCheck.remove(var24.k);
-                        }
-                    } else {
-                        cd2.fastCheck.set(385875968, true);
-                        if (var24 != null) {
-                            var24.frames = var112;
-                        } else {
-                            cd2.cdList.push(new CdInst(385875968, var112));
-                        }
-                    }
-                    if (null != null) {
-                        if (var112 <= 0.0) {
-                            (null : () -> Dynamic)();
-                        } else {
-                            var var131: CdInst;
-                            var131 = cd2._getCdObject(385875968);
-                            if (var131 == null) {
-                                throw 'cannot bind onComplete(${385875968}): cooldown ${385875968} isn\'t running';
-                            }
-                            var131.cb = null;
-                        }
-                    }
-                }
+                cd2._setCd(385875968, var105, false, null);
                 var109 = false;
             }
             var144 = !var109;
@@ -325,41 +293,7 @@ class Rat extends Critter {
                     var cd4: Cooldown;
                     cd4 = this.cd;
                     var var196: Float;
-                    var196 = Math.ffloor(d * this.cd.baseFps * 1000.0) / 1000.0;
-                    var var199: CdInst;
-                    var199 = cd3._getCdObject(373293056);
-                    if (var199 != null && var196 < var199.frames && false) {
-                    } else {
-                        if (var196 <= 0.0) {
-                            if (var199 != null) {
-                                var cdList2: Array<CdInst>;
-                                cdList2 = cast cd3.cdList;
-                                cd3.cdList.remove(var199);
-                                var199.frames = 0.0;
-                                var199.cb = null;
-                                cd3.fastCheck.remove(var199.k);
-                            }
-                        } else {
-                            cd3.fastCheck.set(373293056, true);
-                            if (var199 != null) {
-                                var199.frames = var196;
-                            } else {
-                                cd3.cdList.push(new CdInst(373293056, var196));
-                            }
-                        }
-                        if (null != null) {
-                            if (var196 <= 0.0) {
-                                (null : () -> Dynamic)();
-                            } else {
-                                var var219: CdInst;
-                                var219 = cd3._getCdObject(373293056);
-                                if (var219 == null) {
-                                    throw 'cannot bind onComplete(${373293056}): cooldown ${373293056} isn\'t running';
-                                }
-                                var219.cb = null;
-                            }
-                        }
-                    }
+                    cd3._setCd(373293056, d * this.cd.baseFps, false, null);
                     var cd5: Cooldown;
                     cd5 = this.cd;
                     var cd6: Cooldown;
@@ -466,41 +400,7 @@ class Rat extends Critter {
                         var cd8: Cooldown;
                         cd8 = this.cd;
                         var var333: Float;
-                        var333 = Math.ffloor(1.5 * this.cd.baseFps * 1000.0) / 1000.0;
-                        var var336: CdInst;
-                        var336 = cd7._getCdObject(381681664);
-                        if (var336 != null && var333 < var336.frames && false) {
-                        } else {
-                            if (var333 <= 0.0) {
-                                if (var336 != null) {
-                                    var cdList4: Array<CdInst>;
-                                    cdList4 = cast cd7.cdList;
-                                    cd7.cdList.remove(var336);
-                                    var336.frames = 0.0;
-                                    var336.cb = null;
-                                    cd7.fastCheck.remove(var336.k);
-                                }
-                            } else {
-                                cd7.fastCheck.set(381681664, true);
-                                if (var336 != null) {
-                                    var336.frames = var333;
-                                } else {
-                                    cd7.cdList.push(new CdInst(381681664, var333));
-                                }
-                            }
-                            if (null != null) {
-                                if (var333 <= 0.0) {
-                                    (null : () -> Dynamic)();
-                                } else {
-                                    var var357: CdInst;
-                                    var357 = cd7._getCdObject(381681664);
-                                    if (var357 == null) {
-                                        throw 'cannot bind onComplete(${381681664}): cooldown ${381681664} isn\'t running';
-                                    }
-                                    var357.cb = null;
-                                }
-                            }
-                        }
+                        cd7._setCd(381681664, 1.5 * this.cd.baseFps, false, null);
                     }
                     break;
                 }
@@ -592,39 +492,7 @@ class Rat extends Critter {
                         var cd10: Cooldown;
                         cd10 = this.cd;
                         var var475: Float;
-                        var475 = Math.ffloor((2.0 + Math.random() * 4.0) * this.cd.baseFps * 1000.0) / 1000.0;
-                        var var478: CdInst;
-                        var478 = cd10._getCdObject(335544320);
-                        if (var478 != null && var475 < var478.frames && false) {
-                        } else {
-                            if (var475 <= 0.0) {
-                                if (var478 != null) {
-                                    cd10.cdList.remove(var478);
-                                    var478.frames = 0.0;
-                                    var478.cb = null;
-                                    cd10.fastCheck.remove(var478.k);
-                                }
-                            } else {
-                                cd10.fastCheck.set(335544320, true);
-                                if (var478 != null) {
-                                    var478.frames = var475;
-                                } else {
-                                    cd10.cdList.push(new CdInst(335544320, var475));
-                                }
-                            }
-                            if (null != null) {
-                                if (var475 <= 0.0) {
-                                    (null : () -> Dynamic)();
-                                } else {
-                                    var var499: CdInst;
-                                    var499 = cd10._getCdObject(335544320);
-                                    if (var499 == null) {
-                                        throw 'cannot bind onComplete(${335544320}): cooldown ${335544320} isn\'t running';
-                                    }
-                                    var499.cb = null;
-                                }
-                            }
-                        }
+                        cd10._setCd(335544320, (2.0 + Math.random() * 4.0) * this.cd.baseFps, false, null);
                     }
                 }
             }
@@ -633,39 +501,7 @@ class Rat extends Critter {
                 var cd11: Cooldown;
                 cd11 = this.cd;
                 var var533: Float;
-                var533 = Math.ffloor((0.3 + Math.random() * 0.3) * this.cd.baseFps * 1000.0) / 1000.0;
-                var var536: CdInst;
-                var536 = cd11._getCdObject(348127232);
-                if (var536 != null && var533 < var536.frames && false) {
-                } else {
-                    if (var533 <= 0.0) {
-                        if (var536 != null) {
-                            cd11.cdList.remove(var536);
-                            var536.frames = 0.0;
-                            var536.cb = null;
-                            cd11.fastCheck.remove(var536.k);
-                        }
-                    } else {
-                        cd11.fastCheck.set(348127232, true);
-                        if (var536 != null) {
-                            var536.frames = var533;
-                        } else {
-                            cd11.cdList.push(new CdInst(348127232, var533));
-                        }
-                    }
-                    if (null != null) {
-                        if (var533 <= 0.0) {
-                            (null : () -> Dynamic)();
-                        } else {
-                            var var557: CdInst;
-                            var557 = cd11._getCdObject(348127232);
-                            if (var557 == null) {
-                                throw 'cannot bind onComplete(${348127232}): cooldown ${348127232} isn\'t running';
-                            }
-                            var557.cb = null;
-                        }
-                    }
-                }
+                cd11._setCd(348127232, (0.3 + Math.random() * 0.3) * this.cd.baseFps, false, null);
                 var cd12: Cooldown;
                 cd12 = this.cd;
                 var cd13: Cooldown;
@@ -674,77 +510,13 @@ class Rat extends Critter {
                 var576 = this.cd._getCdObject(348127232);
                 var var577: Float = (var576 == null ? 0.0 : var576.frames);
                 var var594: Float;
-                var594 = Math.ffloor((var577 / this.cd.baseFps + (0.5 + Math.random() * 2.0)) * cd13.baseFps * 1000.0) / 1000.0;
-                var var597: CdInst;
-                var597 = cd12._getCdObject(360710144);
-                if (var597 != null && var594 < var597.frames && false) {
-                } else {
-                    if (var594 <= 0.0) {
-                        if (var597 != null) {
-                            cd12.cdList.remove(var597);
-                            var597.frames = 0.0;
-                            var597.cb = null;
-                            cd12.fastCheck.remove(var597.k);
-                        }
-                    } else {
-                        cd12.fastCheck.set(360710144, true);
-                        if (var597 != null) {
-                            var597.frames = var594;
-                        } else {
-                            cd12.cdList.push(new CdInst(360710144, var594));
-                        }
-                    }
-                    if (null != null) {
-                        if (var594 <= 0.0) {
-                            (null : () -> Dynamic)();
-                        } else {
-                            var var617: CdInst;
-                            var617 = cd12._getCdObject(360710144);
-                            if (var617 == null) {
-                                throw 'cannot bind onComplete(${360710144}): cooldown ${360710144} isn\'t running';
-                            }
-                            var617.cb = null;
-                        }
-                    }
-                }
+                cd12._setCd(360710144, (var577 / this.cd.baseFps + (0.5 + Math.random() * 2.0)) * cd13.baseFps, false, null);
             }
             if (!this.cd.fastCheck.exists(390070272)) {
                 var cd14: Cooldown;
                 cd14 = this.cd;
                 var var651: Float;
-                var651 = Math.ffloor((0.5 + Math.random() * 1.5) * this.cd.baseFps * 1000.0) / 1000.0;
-                var var654: CdInst;
-                var654 = cd14._getCdObject(377487360);
-                if (var654 != null && var651 < var654.frames && false) {
-                } else {
-                    if (var651 <= 0.0) {
-                        if (var654 != null) {
-                            cd14.cdList.remove(var654);
-                            var654.frames = 0.0;
-                            var654.cb = null;
-                            cd14.fastCheck.remove(var654.k);
-                        }
-                    } else {
-                        cd14.fastCheck.set(377487360, true);
-                        if (var654 != null) {
-                            var654.frames = var651;
-                        } else {
-                            cd14.cdList.push(new CdInst(377487360, var651));
-                        }
-                    }
-                    if (null != null) {
-                        if (var651 <= 0.0) {
-                            (null : () -> Dynamic)();
-                        } else {
-                            var var675: CdInst;
-                            var675 = cd14._getCdObject(377487360);
-                            if (var675 == null) {
-                                throw 'cannot bind onComplete(${377487360}): cooldown ${377487360} isn\'t running';
-                            }
-                            var675.cb = null;
-                        }
-                    }
-                }
+                cd14._setCd(377487360, (0.5 + Math.random() * 1.5) * this.cd.baseFps, false, null);
                 var cd15: Cooldown;
                 cd15 = this.cd;
                 var cd16: Cooldown;
@@ -753,78 +525,14 @@ class Rat extends Critter {
                 var695 = this.cd._getCdObject(377487360);
                 var var696: Float = (var695 == null ? 0.0 : var695.frames);
                 var var711: Float;
-                var711 = Math.ffloor((var696 / this.cd.baseFps + Math.random() * 0.6) * cd16.baseFps * 1000.0) / 1000.0;
-                var var714: CdInst;
-                var714 = cd15._getCdObject(390070272);
-                if (var714 != null && var711 < var714.frames && false) {
-                } else {
-                    if (var711 <= 0.0) {
-                        if (var714 != null) {
-                            cd15.cdList.remove(var714);
-                            var714.frames = 0.0;
-                            var714.cb = null;
-                            cd15.fastCheck.remove(var714.k);
-                        }
-                    } else {
-                        cd15.fastCheck.set(390070272, true);
-                        if (var714 != null) {
-                            var714.frames = var711;
-                        } else {
-                            cd15.cdList.push(new CdInst(390070272, var711));
-                        }
-                    }
-                    if (null != null) {
-                        if (var711 <= 0.0) {
-                            (null : () -> Dynamic)();
-                        } else {
-                            var var735: CdInst;
-                            var735 = cd15._getCdObject(390070272);
-                            if (var735 == null) {
-                                throw 'cannot bind onComplete(${390070272}): cooldown ${390070272} isn\'t running';
-                            }
-                            var735.cb = null;
-                        }
-                    }
-                }
+                cd15._setCd(390070272, (var696 / this.cd.baseFps + Math.random() * 0.6) * cd16.baseFps, false, null);
             }
             if (!this.cd.fastCheck.exists(54525952)) {
                 this.spd = 0.6 + Math.random() * 0.7000000000000001;
                 var cd17: Cooldown;
                 cd17 = this.cd;
                 var var774: Float;
-                var774 = Math.ffloor((0.1 + Math.random() * 1.0999999999999999) * this.cd.baseFps * 1000.0) / 1000.0;
-                var var777: CdInst;
-                var777 = cd17._getCdObject(373293056);
-                if (var777 != null && var774 < var777.frames && false) {
-                } else {
-                    if (var774 <= 0.0) {
-                        if (var777 != null) {
-                            cd17.cdList.remove(var777);
-                            var777.frames = 0.0;
-                            var777.cb = null;
-                            cd17.fastCheck.remove(var777.k);
-                        }
-                    } else {
-                        cd17.fastCheck.set(373293056, true);
-                        if (var777 != null) {
-                            var777.frames = var774;
-                        } else {
-                            cd17.cdList.push(new CdInst(373293056, var774));
-                        }
-                    }
-                    if (null != null) {
-                        if (var774 <= 0.0) {
-                            (null : () -> Dynamic)();
-                        } else {
-                            var var798: CdInst;
-                            var798 = cd17._getCdObject(373293056);
-                            if (var798 == null) {
-                                throw 'cannot bind onComplete(${373293056}): cooldown ${373293056} isn\'t running';
-                            }
-                            var798.cb = null;
-                        }
-                    }
-                }
+                cd17._setCd(373293056, (0.1 + Math.random() * 1.0999999999999999) * this.cd.baseFps, false, null);
                 var cd18: Cooldown;
                 cd18 = this.cd;
                 var cd19: Cooldown;
@@ -833,39 +541,7 @@ class Rat extends Critter {
                 var818 = this.cd._getCdObject(373293056);
                 var var819: Float = (var818 == null ? 0.0 : var818.frames);
                 var var836: Float;
-                var836 = Math.ffloor((var819 / this.cd.baseFps + (0.4 + Math.random() * 5.1)) * cd19.baseFps * 1000.0) / 1000.0;
-                var var839: CdInst;
-                var839 = cd18._getCdObject(54525952);
-                if (var839 != null && var836 < var839.frames && false) {
-                } else {
-                    if (var836 <= 0.0) {
-                        if (var839 != null) {
-                            cd18.cdList.remove(var839);
-                            var839.frames = 0.0;
-                            var839.cb = null;
-                            cd18.fastCheck.remove(var839.k);
-                        }
-                    } else {
-                        cd18.fastCheck.set(54525952, true);
-                        if (var839 != null) {
-                            var839.frames = var836;
-                        } else {
-                            cd18.cdList.push(new CdInst(54525952, var836));
-                        }
-                    }
-                    if (null != null) {
-                        if (var836 <= 0.0) {
-                            (null : () -> Dynamic)();
-                        } else {
-                            var var860: CdInst;
-                            var860 = cd18._getCdObject(54525952);
-                            if (var860 == null) {
-                                throw 'cannot bind onComplete(${54525952}): cooldown ${54525952} isn\'t running';
-                            }
-                            var860.cb = null;
-                        }
-                    }
-                }
+                cd18._setCd(54525952, (var819 / this.cd.baseFps + (0.4 + Math.random() * 5.1)) * cd19.baseFps, false, null);
                 var cd20: Cooldown;
                 cd20 = this.cd;
                 var cd21: Cooldown;
@@ -874,39 +550,7 @@ class Rat extends Critter {
                 var880 = this.cd._getCdObject(373293056);
                 var var881: Float = (var880 == null ? 0.0 : var880.frames);
                 var var896: Float;
-                var896 = Math.ffloor((var881 / this.cd.baseFps + Math.random() * 0.5) * cd21.baseFps * 1000.0) / 1000.0;
-                var var899: CdInst;
-                var899 = cd20._getCdObject(390070272);
-                if (var899 != null && var896 < var899.frames && false) {
-                } else {
-                    if (var896 <= 0.0) {
-                        if (var899 != null) {
-                            cd20.cdList.remove(var899);
-                            var899.frames = 0.0;
-                            var899.cb = null;
-                            cd20.fastCheck.remove(var899.k);
-                        }
-                    } else {
-                        cd20.fastCheck.set(390070272, true);
-                        if (var899 != null) {
-                            var899.frames = var896;
-                        } else {
-                            cd20.cdList.push(new CdInst(390070272, var896));
-                        }
-                    }
-                    if (null != null) {
-                        if (var896 <= 0.0) {
-                            (null : () -> Dynamic)();
-                        } else {
-                            var var920: CdInst;
-                            var920 = cd20._getCdObject(390070272);
-                            if (var920 == null) {
-                                throw 'cannot bind onComplete(${390070272}): cooldown ${390070272} isn\'t running';
-                            }
-                            var920.cb = null;
-                        }
-                    }
-                }
+                cd20._setCd(390070272, (var881 / this.cd.baseFps + Math.random() * 0.5) * cd21.baseFps, false, null);
             }
         }
     }

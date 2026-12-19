@@ -1397,10 +1397,10 @@ class ForgeUnderground extends Process {
                     }
                     var cd3: Cooldown;
                     cd3 = this.cd;
-                    cd3._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * this.cd.baseFps, null);
+                    cd3._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * this.cd.baseFps, false, null);
                     var cd4: Cooldown;
                     cd4 = this.cd;
-                    cd4._setCd(218103808, 0.3 * this.cd.baseFps, null);
+                    cd4._setCd(218103808, 0.3 * this.cd.baseFps, false, null);
                 }
                 var var553: Bool;
                 if (!this.currentIsFirst()) {
@@ -1521,10 +1521,10 @@ class ForgeUnderground extends Process {
                     }
                     var cd6: Cooldown;
                     cd6 = this.cd;
-                    cd6._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * this.cd.baseFps, null);
+                    cd6._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * this.cd.baseFps, false, null);
                     var cd7: Cooldown;
                     cd7 = this.cd;
-                    cd7._setCd(218103808, 0.3 * this.cd.baseFps, null);
+                    cd7._setCd(218103808, 0.3 * this.cd.baseFps, false, null);
                 }
                 var controller9: tool.Controller.ControllerAccess;
                 controller9 = this.controller;

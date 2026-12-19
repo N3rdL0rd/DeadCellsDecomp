@@ -57,7 +57,7 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
         frontPivot.usingFactor = true;
         frontPivot.isUndefined = false;
         var cd2: Cooldown = this.cd;
-        cd2._setCd(264241152, (1.0 + Math.random() * 2.0) * this.cd.baseFps, null);
+        cd2._setCd(264241152, (1.0 + Math.random() * 2.0) * this.cd.baseFps, false, null);
         this.initTitleScreen();
         super.onResize();
     }
@@ -320,7 +320,7 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
         var i: Int;
         if (!this.cd.fastCheck.exists(264241152)) {
             var cd2: Cooldown = this.cd;
-            cd2._setCd(264241152, (8.0 + Math.random() * 7.0) * this.cd.baseFps, null);
+            cd2._setCd(264241152, (8.0 + Math.random() * 7.0) * this.cd.baseFps, false, null);
             var var5: Int = Std.random(100);
             if (var5 < 33) {
                 var bg2: HSprite;
@@ -958,7 +958,7 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
             return;
         }
         var cd2: Cooldown = this.cd;
-        cd2._setCd(327155712, (0.3 + Math.random() * 0.3) * this.cd.baseFps, null);
+        cd2._setCd(327155712, (0.3 + Math.random() * 0.3) * this.cd.baseFps, false, null);
         var var92: Float = 613.0 + Math.random() * 40.0;
         var var96: Float = 249.0 + Math.random() * 7.0;
         var p: HParticle = this.pool.alloc(this.fxSbNormal, new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxPixelWhite", 0.0, 0.0, null, null)), var92, var96, false, null, null);
@@ -1462,7 +1462,7 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
         if (cd2.fastCheck.exists(318767104)) {
             var9 = true;
         } else {
-            cd2._setCd(318767104, var23, null);
+            cd2._setCd(318767104, var23, false, null);
             var9 = false;
         }
         if (!var9) {

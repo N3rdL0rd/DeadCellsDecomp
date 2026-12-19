@@ -2187,7 +2187,7 @@ class HUD extends Process {
             if (cd2.fastCheck.exists(725614592)) {
                 var36 = true;
             } else {
-                cd2._setCd(725614592, var146, null);
+                cd2._setCd(725614592, var146, false, null);
                 var36 = false;
             }
             if (!var36) {
@@ -2231,7 +2231,7 @@ class HUD extends Process {
             if (var31) {
                 var261 = true;
             } else {
-                cd3._setCd(729808896, cdBaseFps, null);
+                cd3._setCd(729808896, cdBaseFps, false, null);
                 var261 = false;
             }
             if (!var261 && this.game.curLevel != null) {

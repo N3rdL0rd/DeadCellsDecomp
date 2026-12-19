@@ -76,7 +76,7 @@ class Emitter {
     }
 
     public function setDurationS(t: Float): Void {
-        this.cd._setCd(767557632, t * this.cd.baseFps, null);
+        this.cd._setCd(767557632, t * this.cd.baseFps, false, null);
         this.permanent = false;
     }
 

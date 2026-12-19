@@ -5447,7 +5447,7 @@ class Mob extends Entity {
                 if (gameCd.fastCheck.exists(16777216)) {
                     var92 = true;
                 } else {
-                    gameCd._setCd(16777216, var88, null);
+                    gameCd._setCd(16777216, var88, false, null);
                     var92 = false;
                 }
                 var130 = !var92;
@@ -12263,7 +12263,7 @@ class Mob extends Entity {
                 }
                 var var408: Int;
                 var408 = 83886080 | (var397 + btTargetCy * var401.wid & 4194303);
-                gameCd2._setCd(var408, cast(inf.props.stayDuration, Float) * this._level.game.cd.baseFps, null);
+                gameCd2._setCd(var408, cast(inf.props.stayDuration, Float) * this._level.game.cd.baseFps, false, null);
                 var gameCd3: Cooldown;
                 gameCd3 = this._level.game.cd;
                 var var457: Int;
@@ -12278,7 +12278,7 @@ class Mob extends Entity {
                 }
                 var var468: Int;
                 var468 = 83886080 | (var457 + btTargetCy2 * var461.wid & 4194303);
-                gameCd3._setCd(var468, cast(inf.props.stayDuration, Float) * this._level.game.cd.baseFps, null);
+                gameCd3._setCd(var468, cast(inf.props.stayDuration, Float) * this._level.game.cd.baseFps, false, null);
                 var gameCd4: Cooldown;
                 gameCd4 = this._level.game.cd;
                 var btTargetCx: Int;
@@ -12293,7 +12293,7 @@ class Mob extends Entity {
                 }
                 var var534: Int;
                 var534 = 83886080 | (btTargetCx + btTargetCy3 * var527.wid & 4194303);
-                gameCd4._setCd(var534, cast(inf.props.stayDuration, Float) * this._level.game.cd.baseFps, null);
+                gameCd4._setCd(var534, cast(inf.props.stayDuration, Float) * this._level.game.cd.baseFps, false, null);
                 var gameCd5: Cooldown;
                 gameCd5 = this._level.game.cd;
                 var var591: Int;
@@ -12308,7 +12308,7 @@ class Mob extends Entity {
                 }
                 var var602: Int;
                 var602 = 83886080 | (var591 + btTargetCy4 * var595.wid & 4194303);
-                gameCd5._setCd(var602, cast(inf.props.stayDuration, Float) * this._level.game.cd.baseFps, null);
+                gameCd5._setCd(var602, cast(inf.props.stayDuration, Float) * this._level.game.cd.baseFps, false, null);
                 var gameCd6: Cooldown;
                 gameCd6 = this._level.game.cd;
                 var var659: Int;
@@ -12323,7 +12323,7 @@ class Mob extends Entity {
                 }
                 var var670: Int;
                 var670 = 83886080 | (var659 + btTargetCy5 * var663.wid & 4194303);
-                gameCd6._setCd(var670, cast(inf.props.stayDuration, Float) * this._level.game.cd.baseFps, null);
+                gameCd6._setCd(var670, cast(inf.props.stayDuration, Float) * this._level.game.cd.baseFps, false, null);
                 for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 32068) : Array<en.Mob>)) {
                     var var72: Bool;
                     if (!this.cd.fastCheck.exists(322961408) && e != this && e.life > 0 && !e.destroyed && e.aTarget == null && this._level.game.infection.mobTpWithNeighbourRange.isActive) {
@@ -12704,7 +12704,7 @@ class Mob extends Entity {
                     }
                     var var397: Int;
                     var397 = 83886080 | (var386 + btTargetCy * var390.wid & 4194303);
-                    gameCd2._setCd(var397, cast(inf.props.stayDuration, Float) * this._level.game.cd.baseFps, null);
+                    gameCd2._setCd(var397, cast(inf.props.stayDuration, Float) * this._level.game.cd.baseFps, false, null);
                     var gameCd3: Cooldown;
                     gameCd3 = this._level.game.cd;
                     var var445: Int;
@@ -12719,7 +12719,7 @@ class Mob extends Entity {
                     }
                     var var456: Int;
                     var456 = 83886080 | (var445 + btTargetCy2 * var449.wid & 4194303);
-                    gameCd3._setCd(var456, cast(inf.props.stayDuration, Float) * this._level.game.cd.baseFps, null);
+                    gameCd3._setCd(var456, cast(inf.props.stayDuration, Float) * this._level.game.cd.baseFps, false, null);
                     var gameCd4: Cooldown;
                     gameCd4 = this._level.game.cd;
                     var btTargetCx: Int;
@@ -12734,7 +12734,7 @@ class Mob extends Entity {
                     }
                     var var522: Int;
                     var522 = 83886080 | (btTargetCx + btTargetCy3 * var515.wid & 4194303);
-                    gameCd4._setCd(var522, cast(inf.props.stayDuration, Float) * this._level.game.cd.baseFps, null);
+                    gameCd4._setCd(var522, cast(inf.props.stayDuration, Float) * this._level.game.cd.baseFps, false, null);
                     var gameCd5: Cooldown;
                     gameCd5 = this._level.game.cd;
                     var var579: Int;
@@ -12749,7 +12749,7 @@ class Mob extends Entity {
                     }
                     var var590: Int;
                     var590 = 83886080 | (var579 + btTargetCy4 * var583.wid & 4194303);
-                    gameCd5._setCd(var590, cast(inf.props.stayDuration, Float) * this._level.game.cd.baseFps, null);
+                    gameCd5._setCd(var590, cast(inf.props.stayDuration, Float) * this._level.game.cd.baseFps, false, null);
                     var gameCd6: Cooldown;
                     gameCd6 = this._level.game.cd;
                     var var647: Int;
@@ -12764,7 +12764,7 @@ class Mob extends Entity {
                     }
                     var var658: Int;
                     var658 = 83886080 | (var647 + btTargetCy5 * var651.wid & 4194303);
-                    gameCd6._setCd(var658, cast(inf.props.stayDuration, Float) * this._level.game.cd.baseFps, null);
+                    gameCd6._setCd(var658, cast(inf.props.stayDuration, Float) * this._level.game.cd.baseFps, false, null);
                     for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 32068) : Array<en.Mob>)) {
                         if (e != this && e.life > 0 && !e.destroyed && e._team == this._team && e.canUseAggressiveTeleport()) {
                             var eCd: tool.Cooldown;

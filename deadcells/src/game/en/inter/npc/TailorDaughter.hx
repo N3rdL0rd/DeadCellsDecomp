@@ -244,7 +244,7 @@ class TailorDaughter extends en.inter.Npc {
             var tw4: Tweenie = viewport3.tw;
             tw4.create_(function(): Dynamic { return viewport3.realY; }, function(cd2: Dynamic): Void { viewport3.realY = cast(cd2, Float); }, null, var103, null, 500.0);
             var cd3: Cooldown = viewport3.cd;
-            cd3._setCd(155189248, 0.5 * viewport3.cd.baseFps, null);
+            cd3._setCd(155189248, 0.5 * viewport3.cd.baseFps, false, null);
             viewport3.goTo(var91, var103, true);
             this.delayer.addS(null, () -> new HeadSelector(), 0.25);
         }

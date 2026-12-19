@@ -697,7 +697,7 @@ class Swamp extends BiomeDisp {
     public override function update(): Void {
         if (!this.cd.fastCheck.exists(675282944)) {
             var cd2: Cooldown = this.cd;
-            cd2._setCd(675282944, Math.POSITIVE_INFINITY * this.cd.baseFps, null);
+            cd2._setCd(675282944, Math.POSITIVE_INFINITY * this.cd.baseFps, false, null);
             var var70: Bool = tool.DLC.installMaskCacheDirty;
             if (var70) {
                 var var71: Int;
@@ -898,7 +898,7 @@ class Swamp extends BiomeDisp {
         if (cd2.fastCheck.exists(679477248)) {
             var266 = true;
         } else {
-            cd2._setCd(679477248, var263, null);
+            cd2._setCd(679477248, var263, false, null);
             var266 = false;
         }
         if (!var266) {
@@ -1046,7 +1046,7 @@ class Swamp extends BiomeDisp {
         if (cd2.fastCheck.exists(683671552)) {
             var11 = true;
         } else {
-            cd2._setCd(683671552, var77, null);
+            cd2._setCd(683671552, var77, false, null);
             var11 = false;
         }
         if (!var11) {
@@ -1092,7 +1092,7 @@ class Swamp extends BiomeDisp {
         if (cd3.fastCheck.exists(687865856)) {
             var54 = true;
         } else {
-            cd3._setCd(687865856, var220, null);
+            cd3._setCd(687865856, var220, false, null);
             var54 = false;
         }
         if (!var54) {
@@ -1137,7 +1137,7 @@ class Swamp extends BiomeDisp {
         if (cd4.fastCheck.exists(692060160)) {
             var334 = true;
         } else {
-            cd4._setCd(692060160, var330, null);
+            cd4._setCd(692060160, var330, false, null);
             var334 = false;
         }
         if (!var334) {
@@ -1189,7 +1189,7 @@ class Swamp extends BiomeDisp {
         if (cd5.fastCheck.exists(696254464)) {
             var502 = true;
         } else {
-            cd5._setCd(696254464, var498, null);
+            cd5._setCd(696254464, var498, false, null);
             var502 = false;
         }
         if (!var502) {

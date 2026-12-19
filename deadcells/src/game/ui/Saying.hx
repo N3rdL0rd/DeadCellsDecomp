@@ -332,22 +332,22 @@ class Saying extends Process {
                         this.shake = 0.5;
                         var cd2: Cooldown;
                         cd2 = this.cd;
-                        cd2._setCd(859832320, 0.5 * this.cd.baseFps, null);
+                        cd2._setCd(859832320, 0.5 * this.cd.baseFps, false, null);
                     }
                     if (c == 46 || c == 65294) {
                         var cd3: Cooldown;
                         cd3 = this.cd;
-                        cd3._setCd(859832320, (this.chars[Std.int(this.charId) + 1] == 46 || this.chars[Std.int(this.charId) + 1] == 65294 ? 0.2 : 0.3) * this.cd.baseFps, null);
+                        cd3._setCd(859832320, (this.chars[Std.int(this.charId) + 1] == 46 || this.chars[Std.int(this.charId) + 1] == 65294 ? 0.2 : 0.3) * this.cd.baseFps, false, null);
                     }
                     if (c == 8230) {
                         var cd4: Cooldown;
                         cd4 = this.cd;
-                        cd4._setCd(859832320, 0.4 * this.cd.baseFps, null);
+                        cd4._setCd(859832320, 0.4 * this.cd.baseFps, false, null);
                     }
                     if (c == 44 || c == 65292) {
                         var cd5: Cooldown;
                         cd5 = this.cd;
-                        cd5._setCd(859832320, 0.2 * this.cd.baseFps, null);
+                        cd5._setCd(859832320, 0.2 * this.cd.baseFps, false, null);
                     }
                     if ((this.chars[Std.int(this.charId)] : Null<Int>) != null && (this.chars[Std.int(this.charId) + 1] : Null<Int>) != null && cast(this.chars[Std.int(this.charId)], Int) >= 65 && cast(this.chars[Std.int(this.charId)], Int) <= 90 && cast(this.chars[Std.int(this.charId) + 1], Int) >= 65 && cast(this.chars[Std.int(this.charId) + 1], Int) <= 90) {
                         this.shake = (punct != 63 && punct != 33 ? 0.4 : 1.0);
@@ -373,7 +373,7 @@ class Saying extends Process {
             if (cd2.fastCheck.exists(817889280)) {
                 var10 = true;
             } else {
-                cd2._setCd(817889280, var28, null);
+                cd2._setCd(817889280, var28, false, null);
                 var10 = false;
             }
         } else {

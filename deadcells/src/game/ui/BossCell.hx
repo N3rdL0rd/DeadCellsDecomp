@@ -455,7 +455,7 @@ class BossCell extends Pkg_libs_Process {
         if (cd2.fastCheck.exists(209715200)) {
             var26 = true;
         } else {
-            cd2._setCd(209715200, var160, null);
+            cd2._setCd(209715200, var160, false, null);
             var26 = false;
         }
         if (!var26) {

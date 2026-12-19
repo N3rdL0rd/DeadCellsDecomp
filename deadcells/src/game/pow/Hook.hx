@@ -245,37 +245,7 @@ class Hook extends Power {
             }
         } else {
             var cd2: Cooldown = chain.cd;
-            var var185: Float = Math.ffloor(0.1 * chain.cd.baseFps * 1000.0) / 1000.0;
-            var var39: CdInst = cd2._getCdObject(637534208);
-            if (var39 != null && var185 < var39.frames && false) {
-            } else {
-                if (var185 <= 0.0) {
-                    if (var39 != null) {
-                        cd2.cdList.remove(var39);
-                        var39.frames = 0.0;
-                        var39.cb = null;
-                        cd2.fastCheck.remove(var39.k);
-                    }
-                } else {
-                    cd2.fastCheck.set(637534208, true);
-                    if (var39 != null) {
-                        var39.frames = var185;
-                    } else {
-                        cd2.cdList.push(new CdInst(637534208, var185));
-                    }
-                }
-                if (null != null) {
-                    if (var185 <= 0.0) {
-                        (null : () -> Dynamic)();
-                    } else {
-                        var206 = cd2._getCdObject(637534208);
-                        if (var206 == null) {
-                            throw 'cannot bind onComplete(${637534208}): cooldown ${637534208} isn\'t running';
-                        }
-                        var206.cb = null;
-                    }
-                }
-            }
+            cd2._setCd(637534208, 0.1 * chain.cd.baseFps, false, null);
         }
         var tier: Int = this.owner.getRelevantTierFor(this.item);
         if (this.item == null) {

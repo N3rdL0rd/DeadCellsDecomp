@@ -472,7 +472,7 @@ class ReplaceItem extends Process {
 
     public function onValidate(): Void {
         var cd2: Cooldown = this.cd;
-        cd2._setCd(33554432, 0.3 * this.cd.baseFps, null);
+        cd2._setCd(33554432, 0.3 * this.cd.baseFps, false, null);
         this.select(this.curDesc, true);
         this.item.posID = this.curDesc.ii.posID;
         var i: tool.InventItem = pr.Game.ME.hero.dropAndUpdateItem(this.curDesc.ii);
@@ -482,7 +482,7 @@ class ReplaceItem extends Process {
         SynergyUIHandler.resetIncludedAndExcluded();
         this.closing = true;
         var cd3: Cooldown = this.cd;
-        cd3._setCd(33554432, 0.3 * this.cd.baseFps, null);
+        cd3._setCd(33554432, 0.3 * this.cd.baseFps, false, null);
         var tw2: Tweenie = this.tw;
         tw2.create_(function(): Dynamic { return this.fControlLabel.alpha; }, function(cd2: Dynamic): Void { this.fControlLabel.alpha = cast(cd2, Float); }, null, 0.0, null, 100.0);
         var tw3: Tweenie = this.tw;
@@ -516,7 +516,7 @@ class ReplaceItem extends Process {
         var var169: (Void -> Float);
         var var171: ((Float) -> Void);
         var cd2: Cooldown = this.cd;
-        cd2._setCd(33554432, 0.3 * this.cd.baseFps, null);
+        cd2._setCd(33554432, 0.3 * this.cd.baseFps, false, null);
         var leftIsSelected: Bool = this.curDesc == this.liDesc;
         var xLeft: Float = this.liDesc.x;
         var xRight: Float = this.riDesc.x;
@@ -820,7 +820,7 @@ class ReplaceItem extends Process {
             return;
         }
         var cd2: Cooldown = this.cd;
-        cd2._setCd(197132288, ReplaceItem.tArrow * this.cd.baseFps, null);
+        cd2._setCd(197132288, ReplaceItem.tArrow * this.cd.baseFps, false, null);
         var m: Int = 15;
         var arrowDown2: HSprite = this.arrowDown;
         arrowDown2.posChanged = true;
@@ -858,7 +858,7 @@ class ReplaceItem extends Process {
         if (cd2.fastCheck.exists(201326592)) {
             var10 = true;
         } else {
-            cd2._setCd(201326592, var26, null);
+            cd2._setCd(201326592, var26, false, null);
             var10 = false;
         }
         if (var10) {
@@ -2923,7 +2923,7 @@ class ReplaceItem extends Process {
                                 SynergyUIHandler.resetIncludedAndExcluded();
                                 this.closing = true;
                                 cd2 = this.cd;
-                                cd2._setCd(33554432, 0.3 * this.cd.baseFps, null);
+                                cd2._setCd(33554432, 0.3 * this.cd.baseFps, false, null);
                                 tw2 = this.tw;
                                 var98 = () -> this.fControlLabel.alpha;
                                 if (var98 == null) {
@@ -3009,7 +3009,7 @@ class ReplaceItem extends Process {
                                 SynergyUIHandler.resetIncludedAndExcluded();
                                 this.closing = true;
                                 cd3 = this.cd;
-                                cd3._setCd(33554432, 0.3 * this.cd.baseFps, null);
+                                cd3._setCd(33554432, 0.3 * this.cd.baseFps, false, null);
                                 tw4 = this.tw;
                                 var2052 = () -> this.fControlLabel.alpha;
                                 if (var2052 == null) {

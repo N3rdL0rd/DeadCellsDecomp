@@ -257,7 +257,7 @@ class Pointer extends Process {
         if (cd2.fastCheck.exists(188743680)) {
             var35 = true;
         } else {
-            cd2._setCd(188743680, var253, null);
+            cd2._setCd(188743680, var253, false, null);
             var35 = false;
         }
         if (!var35) {

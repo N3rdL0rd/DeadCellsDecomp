@@ -232,7 +232,7 @@ class LoreManager implements hxbit.Serializable {
         if (cd2.fastCheck.exists(239075328)) {
             emitters2 = true;
         } else {
-            cd2._setCd(239075328, var35, null);
+            cd2._setCd(239075328, var35, false, null);
             emitters2 = false;
         }
         if (!emitters2) {
@@ -2245,7 +2245,7 @@ class LoreManager implements hxbit.Serializable {
         if (cd2.fastCheck.exists(239075328)) {
             var10 = true;
         } else {
-            cd2._setCd(239075328, var32, null);
+            cd2._setCd(239075328, var32, false, null);
             var10 = false;
         }
         if (!var10) {

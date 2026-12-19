@@ -1084,7 +1084,7 @@ class LifeBar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
             if (cd2.fastCheck.exists(721420288)) {
                 var11 = true;
             } else {
-                cd2._setCd(721420288, var41, null);
+                cd2._setCd(721420288, var41, false, null);
                 var11 = false;
             }
             if (!var11) {

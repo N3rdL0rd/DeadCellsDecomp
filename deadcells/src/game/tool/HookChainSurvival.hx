@@ -293,7 +293,7 @@ class HookChainSurvival extends Process {
             }
         }
         var cd6: Pkg_libs_Cooldown = this.cd;
-        cd6._setCd(633339904, 0.5 * this.cd.baseFps, null);
+        cd6._setCd(633339904, 0.5 * this.cd.baseFps, false, null);
         var cd7: Pkg_libs_Cooldown = this.cd;
         var cd8: Pkg_libs_Cooldown = this.cd;
         var var165: CdInst = this.cd._getCdObject(633339904);
@@ -305,7 +305,7 @@ class HookChainSurvival extends Process {
         var5 /= this.cd.baseFps;
         var5 += 0.2;
         var5 *= cd8.baseFps;
-        cd7._setCd(637534208, var5, null);
+        cd7._setCd(637534208, var5, false, null);
         this.grappling.set_visible(true);
         for (p in this.parts) {
             p.set_visible(true);
@@ -480,7 +480,7 @@ class HookChainSurvival extends Process {
             if (cd2.fastCheck.exists(771751936)) {
                 var44 = true;
             } else {
-                cd2._setCd(771751936, var398, null);
+                cd2._setCd(771751936, var398, false, null);
                 var44 = false;
             }
             var433 = !var44;
@@ -656,7 +656,7 @@ class HookChainSurvival extends Process {
                     }
                     var cd3: Pkg_libs_Cooldown;
                     cd3 = this.cd;
-                    cd3._setCd(637534208, 0.06 * this.cd.baseFps, null);
+                    cd3._setCd(637534208, 0.06 * this.cd.baseFps, false, null);
                     this.wx = this.lastWx;
                     this.wy = this.lastWy;
                 }
@@ -838,7 +838,7 @@ class HookChainSurvival extends Process {
                         this.owner._level.fx.hookedMultSurvival(this, false);
                         var cd2: Pkg_libs_Cooldown;
                         cd2 = this.cd;
-                        cd2._setCd(637534208, 0.5 * this.cd.baseFps, null);
+                        cd2._setCd(637534208, 0.5 * this.cd.baseFps, false, null);
                         if (this.atkType == en.mob.BallAtkType.Top) {
                             this.owner.pullBack(this.atkType);
                         }
@@ -848,7 +848,7 @@ class HookChainSurvival extends Process {
                         this.owner._level.fx.hookTensionSurvival(this);
                         var cd3: Pkg_libs_Cooldown;
                         cd3 = this.cd;
-                        cd3._setCd(637534208, 0.2 * this.cd.baseFps, null);
+                        cd3._setCd(637534208, 0.2 * this.cd.baseFps, false, null);
                     }
                     var cd4: Pkg_libs_Cooldown;
                     cd4 = this.cd;
@@ -888,7 +888,7 @@ class HookChainSurvival extends Process {
                     if (cd5.fastCheck.exists(666894336)) {
                         var517 = true;
                     } else {
-                        cd5._setCd(666894336, var513, null);
+                        cd5._setCd(666894336, var513, false, null);
                         var517 = false;
                     }
                     if (!var517) {

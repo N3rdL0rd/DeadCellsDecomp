@@ -148,7 +148,7 @@ class DookuManager extends Entity {
         var lvlDisp: DookuArena = (cast this._level.lDisp : DookuArena);
         lvlDisp.startPhase(this.phase, noParralax);
         var lvlDispCd: Cooldown = lvlDisp.cd;
-        lvlDispCd._setCd(650117120, 10.0 * lvlDisp.cd.baseFps, null);
+        lvlDispCd._setCd(650117120, 10.0 * lvlDisp.cd.baseFps, false, null);
         dooku.anchorPoint = lvlDisp.getParallax("DBA_moon");
     }
 

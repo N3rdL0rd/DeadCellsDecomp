@@ -112,7 +112,7 @@ class UIManager extends Process {
                 this.handleAction(moveAct, var251);
                 var cd2: Cooldown;
                 cd2 = this.cd;
-                cd2._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * this.cd.baseFps, null);
+                cd2._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * this.cd.baseFps, false, null);
                 var cd3: Cooldown;
                 cd3 = this.cd;
                 var var307: Float;

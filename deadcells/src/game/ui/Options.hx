@@ -1242,7 +1242,7 @@ class Options extends OptionsBase {
             }
         }
         var cd2: Cooldown = this.cd;
-        cd2._setCd(306184192, 99999.0 * this.cd.baseFps, null);
+        cd2._setCd(306184192, 99999.0 * this.cd.baseFps, false, null);
         super.updateScroller();
         this.sliderScroller.set_visible(this.boxScroller.set_visible(localBG.set_visible(this.scrollerFlow.get_outerHeight() > this.cbmpScroller.height)));
     }

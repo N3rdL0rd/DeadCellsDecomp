@@ -96,10 +96,10 @@ import cine.EDBR_Maria;
         return var7 / max;
     }
 
-    public inline function _setCd(k: Int, frames: Float, cb: (Void -> Void)): Void {
+    public inline function _setCd(k: Int, frames: Float, onlyIfLonger: Bool, cb: (Void -> Void)): Void {
         frames = Math.ffloor(frames * 1000.0) / 1000.0;
         var inst: CdInst = _getCdObject(k);
-        if (inst != null && frames < inst.frames && cb != null) {
+        if (inst != null && frames < inst.frames && onlyIfLonger) {
             return;
         }
         if (frames <= 0.0) {

@@ -488,7 +488,7 @@ class ReplaceItemWithDual extends Process {
         var var217: ((Float) -> Void);
         var var223: Int;
         var cd2: Cooldown = this.cd;
-        cd2._setCd(33554432, 0.3 * this.cd.baseFps, null);
+        cd2._setCd(33554432, 0.3 * this.cd.baseFps, false, null);
         this.select(this.curDesc, true);
         this.item.posID = (this.curDesc == this.liDesc ? 0 : 1);
         if (this.curDesc.ii != null) {
@@ -657,7 +657,7 @@ class ReplaceItemWithDual extends Process {
         var var218: (Void -> Float);
         var var220: ((Float) -> Void);
         var cd2: Cooldown = this.cd;
-        cd2._setCd(33554432, 0.3 * this.cd.baseFps, null);
+        cd2._setCd(33554432, 0.3 * this.cd.baseFps, false, null);
         var leftIsSelected: Bool = this.curDesc == this.liDesc;
         var xLeft: Float = this.liDesc.x;
         var xRight: Float = this.riDesc.x;
@@ -968,7 +968,7 @@ class ReplaceItemWithDual extends Process {
             return;
         }
         var cd2: Cooldown = this.cd;
-        cd2._setCd(197132288, ReplaceItemWithDual.tArrow * this.cd.baseFps, null);
+        cd2._setCd(197132288, ReplaceItemWithDual.tArrow * this.cd.baseFps, false, null);
         var m: Int = 15;
         var arrowDown2: HSprite = this.arrowDown;
         arrowDown2.posChanged = true;
@@ -1034,7 +1034,7 @@ class ReplaceItemWithDual extends Process {
         if (cd2.fastCheck.exists(201326592)) {
             var10 = true;
         } else {
-            cd2._setCd(201326592, var26, null);
+            cd2._setCd(201326592, var26, false, null);
             var10 = false;
         }
         if (var10) {

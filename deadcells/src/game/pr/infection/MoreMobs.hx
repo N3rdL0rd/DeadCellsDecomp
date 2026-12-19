@@ -27,38 +27,7 @@ class MoreMobs extends pr.InfectionRule {
 
     public override function onActivate(): Void {
         var cd2: Cooldown = this.cd;
-        var var24: Float = Math.ffloor(this.generateCDforMoreMobsRule() * this.cd.baseFps * 1000.0) / 1000.0;
-        var var8: CdInst = cd2._getCdObject(734003200);
-        if (var8 != null && var24 < var8.frames && false) {
-        } else {
-            if (var24 <= 0.0) {
-                if (var8 != null) {
-                    cd2.cdList.remove(var8);
-                    var8.frames = 0.0;
-                    var8.cb = null;
-                    cd2.fastCheck.remove(var8.k);
-                }
-            } else {
-                cd2.fastCheck.set(734003200, true);
-                if (var8 != null) {
-                    var8.frames = var24;
-                } else {
-                    cd2.cdList.push(new CdInst(734003200, var24));
-                }
-            }
-            if (null != null) {
-                if (var24 <= 0.0) {
-                    (null : () -> Dynamic)();
-                } else {
-                    var var40: CdInst;
-                    var40 = cd2._getCdObject(734003200);
-                    if (var40 == null) {
-                        throw 'cannot bind onComplete(${734003200}): cooldown ${734003200} isn\'t running';
-                    }
-                    var40.cb = null;
-                }
-            }
-        }
+        cd2._setCd(734003200, this.generateCDforMoreMobsRule() * this.cd.baseFps, false, null);
     }
 
     public override function onDeactivate(): Void {
@@ -100,39 +69,7 @@ class MoreMobs extends pr.InfectionRule {
                 var cd2: Cooldown;
                 cd2 = this.cd;
                 var var84: Float;
-                var84 = Math.ffloor(this.generateCDforMoreMobsRule() * this.cd.baseFps * 1000.0) / 1000.0;
-                var var28: CdInst;
-                var28 = cd2._getCdObject(734003200);
-                if (var28 != null && var84 < var28.frames && false) {
-                } else {
-                    if (var84 <= 0.0) {
-                        if (var28 != null) {
-                            cd2.cdList.remove(var28);
-                            var28.frames = 0.0;
-                            var28.cb = null;
-                            cd2.fastCheck.remove(var28.k);
-                        }
-                    } else {
-                        cd2.fastCheck.set(734003200, true);
-                        if (var28 != null) {
-                            var28.frames = var84;
-                        } else {
-                            cd2.cdList.push(new CdInst(734003200, var84));
-                        }
-                    }
-                    if (null != null) {
-                        if (var84 <= 0.0) {
-                            (null : () -> Dynamic)();
-                        } else {
-                            var var103: CdInst;
-                            var103 = cd2._getCdObject(734003200);
-                            if (var103 == null) {
-                                throw 'cannot bind onComplete(${734003200}): cooldown ${734003200} isn\'t running';
-                            }
-                            var103.cb = null;
-                        }
-                    }
-                }
+                cd2._setCd(734003200, this.generateCDforMoreMobsRule() * this.cd.baseFps, false, null);
             }
         }
     }

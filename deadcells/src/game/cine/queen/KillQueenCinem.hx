@@ -44,38 +44,7 @@ class KillQueenCinem extends KeyframesCinematic {
         if (cd2.fastCheck.exists(868220928)) {
             var10 = true;
         } else {
-            var var122: Float = Math.ffloor(var4 * 1000.0) / 1000.0;
-            var var14: CdInst = cd2._getCdObject(868220928);
-            if (var14 != null && var122 < var14.frames && false) {
-            } else {
-                if (var122 <= 0.0) {
-                    if (var14 != null) {
-                        cd2.cdList.remove(var14);
-                        var14.frames = 0.0;
-                        var14.cb = null;
-                        cd2.fastCheck.remove(var14.k);
-                    }
-                } else {
-                    cd2.fastCheck.set(868220928, true);
-                    if (var14 != null) {
-                        var14.frames = var122;
-                    } else {
-                        cd2.cdList.push(new CdInst(868220928, var122));
-                    }
-                }
-                if (null != null) {
-                    if (var122 <= 0.0) {
-                        (null : () -> Dynamic)();
-                    } else {
-                        var var137: CdInst;
-                        var137 = cd2._getCdObject(868220928);
-                        if (var137 == null) {
-                            throw 'cannot bind onComplete(${868220928}): cooldown ${868220928} isn\'t running';
-                        }
-                        var137.cb = null;
-                    }
-                }
-            }
+            cd2._setCd(868220928, var4, false, null);
             var10 = false;
         }
         if (!var10) {

@@ -797,10 +797,10 @@ class GridSelector extends Process {
             if (isPressed) {
                 var cd2: Cooldown;
                 cd2 = this.cd;
-                cd2._setCd(159383552, 0.3 * this.cd.baseFps, null);
+                cd2._setCd(159383552, 0.3 * this.cd.baseFps, false, null);
             }
             var cd3: Cooldown = this.cd;
-            cd3._setCd(54525952, (this.cd.fastCheck.exists(159383552) ? 0.2 : 0.06) * this.cd.baseFps, null);
+            cd3._setCd(54525952, (this.cd.fastCheck.exists(159383552) ? 0.2 : 0.06) * this.cd.baseFps, false, null);
         }
     }
 

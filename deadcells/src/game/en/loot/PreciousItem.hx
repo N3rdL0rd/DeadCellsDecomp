@@ -205,7 +205,7 @@ class PreciousItem extends en.Loot {
         super.popText(Lang.t.get("+::n:: {iconCoin@img}", { _n: var107 }), 16760576);
         if (!this._level.cd.fastCheck.exists(134217728)) {
             var cd2: Cooldown = this._level.cd;
-            cd2._setCd(134217728, 0.05 * this._level.cd.baseFps, null);
+            cd2._setCd(134217728, 0.05 * this._level.cd.baseFps, false, null);
             var audioRecv = this._level.lAudio;
             var loader: hxd.res.Loader = hxd.Res.get_loader();
             audioRecv.playEvent((cast loader.loadCache("sfx/inter/gold_1.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);

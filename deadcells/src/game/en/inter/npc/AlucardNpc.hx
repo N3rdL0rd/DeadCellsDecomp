@@ -638,7 +638,7 @@ class AlucardNpc extends en.inter.Npc {
             var p: ModalPopUp = new ModalPopUp(true, null);
             p.text(GetText.inlineL113(Lang.t, "DLCP_ALUCARD_POPUP", null), null, true);
             var pCd: Cooldown = p.cd;
-            pCd._setCd(33554432, 0.5 * p.cd.baseFps, null);
+            pCd._setCd(33554432, 0.5 * p.cd.baseFps, false, null);
         }
         if (this.progress == 1) {
             for (elev in (cast pr.Level.inlineL41(this._level.entitiesByClass, 24519) : Array<en.inter.elevator.PurpleElevator>)) {

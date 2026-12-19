@@ -261,7 +261,7 @@ class HookChain extends Process {
             }
         }
         var cd5: Pkg_libs_Cooldown = this.cd;
-        cd5._setCd(633339904, 0.2 * this.cd.baseFps, null);
+        cd5._setCd(633339904, 0.2 * this.cd.baseFps, false, null);
         var cd6: Pkg_libs_Cooldown = this.cd;
         var cd7: Pkg_libs_Cooldown = this.cd;
         var var120: CdInst = this.cd._getCdObject(633339904);
@@ -269,7 +269,7 @@ class HookChain extends Process {
         var17 /= this.cd.baseFps;
         var17 += 0.2;
         var17 *= cd7.baseFps;
-        cd6._setCd(637534208, var17, null);
+        cd6._setCd(637534208, var17, false, null);
         if (this.audible) {
             var lAudio2: LevelAudio = this.owner._level.lAudio;
             var loadCache2: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/active/active_hookshot.wav", hxd.res.Sound); }) : hxd.res.Sound);
@@ -410,7 +410,7 @@ class HookChain extends Process {
                 if (cd2.fastCheck.exists(771751936)) {
                     var44 = true;
                 } else {
-                    cd2._setCd(771751936, var256, null);
+                    cd2._setCd(771751936, var256, false, null);
                     var44 = false;
                 }
                 var290 = !var44;
@@ -606,7 +606,7 @@ class HookChain extends Process {
                 }
             }
             var cd3: Pkg_libs_Cooldown = this.cd;
-            cd3._setCd(637534208, 0.4 * this.cd.baseFps, null);
+            cd3._setCd(637534208, 0.4 * this.cd.baseFps, false, null);
             this.onReachWall();
             this.oscil = 1.0;
         }
@@ -626,7 +626,7 @@ class HookChain extends Process {
             if (cd4.fastCheck.exists(629145600)) {
                 var49 = true;
             } else {
-                cd4._setCd(629145600, var15, null);
+                cd4._setCd(629145600, var15, false, null);
                 var49 = false;
             }
             var378 = !var49;
@@ -646,7 +646,7 @@ class HookChain extends Process {
             if (cd5.fastCheck.exists(624951296)) {
                 var390 = true;
             } else {
-                cd5._setCd(624951296, var15, null);
+                cd5._setCd(624951296, var15, false, null);
                 var390 = false;
             }
             var436 = !var390;
@@ -677,7 +677,7 @@ class HookChain extends Process {
             if (cd6.fastCheck.exists(620756992)) {
                 var59 = true;
             } else {
-                cd6._setCd(620756992, var481, null);
+                cd6._setCd(620756992, var481, false, null);
                 var59 = false;
             }
             var530 = !var59;

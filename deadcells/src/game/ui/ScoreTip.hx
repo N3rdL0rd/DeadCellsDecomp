@@ -92,7 +92,7 @@ class ScoreTip extends Process {
             this.f.addChild(this.hs);
         }
         var cd2: Cooldown = this.cd;
-        cd2._setCd(8388608, (cast(isTop, Bool) ? 2.0 : 1.0) * this.cd.baseFps, null);
+        cd2._setCd(8388608, (cast(isTop, Bool) ? 2.0 : 1.0) * this.cd.baseFps, false, null);
     }
 
     public override function onDispose(): Void {

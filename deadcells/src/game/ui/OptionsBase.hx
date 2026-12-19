@@ -1501,7 +1501,7 @@ class OptionsBase extends Process {
         ow.onValidate = () -> {
         if (!this.cd.fastCheck.exists(285212672)) {
             var cd2: Cooldown = this.cd;
-            cd2._setCd(285212672, 99999.0, null);
+            cd2._setCd(285212672, 99999.0, false, null);
             icon.set_visible(false);
             this.pressText.set_visible(true);
             var pressText3: Text = this.pressText;
@@ -1517,7 +1517,7 @@ class OptionsBase extends Process {
             pressText4.posChanged = true;
             pressText4.y = var94;
             var cd3: Cooldown = this.cd;
-            cd3._setCd(293601280, 1.0, null);
+            cd3._setCd(293601280, 1.0, false, null);
         }
         return;
     };
@@ -1541,7 +1541,7 @@ class OptionsBase extends Process {
                     icon.set_visible(true);
                     this.pressText.set_visible(false);
                     cd2 = this.cd;
-                    cd2._setCd(285212672, 5.0, null);
+                    cd2._setCd(285212672, 5.0, false, null);
                     Main.ME.options.setPadMapping(action, k);
                     Main.ME.options.apply();
                     return;
@@ -1586,7 +1586,7 @@ class OptionsBase extends Process {
             }
             if (var185) {
                 cd3 = this.cd;
-                cd3._setCd(285212672, 5.0, null);
+                cd3._setCd(285212672, 5.0, false, null);
                 icon.set_visible(true);
                 this.pressText.set_visible(false);
             }
@@ -1737,7 +1737,7 @@ class OptionsBase extends Process {
             pressText4.posChanged = true;
             pressText4.y = var100;
             var cd3: Cooldown = this.cd;
-            cd3._setCd(293601280, 1.0, null);
+            cd3._setCd(293601280, 1.0, false, null);
         }
         return;
     };
@@ -1894,7 +1894,7 @@ class OptionsBase extends Process {
                         subs[this.curSubKeyboard].icon.alpha = 1.0;
                         this.pressText.set_visible(false);
                         cd2 = this.cd;
-                        cd2._setCd(285212672, 5.0, null);
+                        cd2._setCd(285212672, 5.0, false, null);
                         break;
                     }
                 }
@@ -1937,7 +1937,7 @@ class OptionsBase extends Process {
                 }
                 if (var437) {
                     cd3 = this.cd;
-                    cd3._setCd(285212672, 5.0, null);
+                    cd3._setCd(285212672, 5.0, false, null);
                     subs[this.curSubKeyboard].icon.alpha = 1.0;
                     this.pressText.set_visible(false);
                 }
@@ -2246,9 +2246,9 @@ class OptionsBase extends Process {
             updatePos();
             var cd3: Cooldown = this.cd;
             var cd2: Cooldown = this.cd;
-            cd3._setCd(297795584, (this.cd.fastCheck.exists(301989888) ? 0.06 : 0.2) * cd2.baseFps, null);
+            cd3._setCd(297795584, (this.cd.fastCheck.exists(301989888) ? 0.06 : 0.2) * cd2.baseFps, false, null);
             var cd4: Cooldown = this.cd;
-            cd4._setCd(301989888, 0.3 * this.cd.baseFps, null);
+            cd4._setCd(301989888, 0.3 * this.cd.baseFps, false, null);
         }
         var controller3: tool.Controller.ControllerAccess = this.controller;
         if (!controller3.manualLock && !controller3.parent.isLocked && (controller3.parent.exclusiveId == null || controller3.parent.exclusiveId == controller3.id) && !(Sys.time() < controller3.parent.suspendTimer)) {
@@ -2294,9 +2294,9 @@ class OptionsBase extends Process {
             updatePos();
             var cd5: Cooldown = this.cd;
             var cd6: Cooldown = this.cd;
-            cd5._setCd(297795584, (this.cd.fastCheck.exists(301989888) ? 0.06 : 0.2) * cd6.baseFps, null);
+            cd5._setCd(297795584, (this.cd.fastCheck.exists(301989888) ? 0.06 : 0.2) * cd6.baseFps, false, null);
             var cd7: Cooldown = this.cd;
-            cd7._setCd(301989888, 0.3 * this.cd.baseFps, null);
+            cd7._setCd(301989888, 0.3 * this.cd.baseFps, false, null);
         }
         var controller4: tool.Controller.ControllerAccess = this.controller;
         if (!controller4.manualLock && !controller4.parent.isLocked && (controller4.parent.exclusiveId == null || controller4.parent.exclusiveId == controller4.id) && !(Sys.time() < controller4.parent.suspendTimer)) {
@@ -3325,10 +3325,10 @@ class OptionsBase extends Process {
                     }
                     var cd2: Cooldown;
                     cd2 = this.cd;
-                    cd2._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * this.cd.baseFps, null);
+                    cd2._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * this.cd.baseFps, false, null);
                     var cd3: Cooldown;
                     cd3 = this.cd;
-                    cd3._setCd(218103808, 0.3 * this.cd.baseFps, null);
+                    cd3._setCd(218103808, 0.3 * this.cd.baseFps, false, null);
                 }
                 var var457: Bool;
                 if (this.curWidgetId > 0) {
@@ -3421,10 +3421,10 @@ class OptionsBase extends Process {
                     }
                     var cd4: Cooldown;
                     cd4 = this.cd;
-                    cd4._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * this.cd.baseFps, null);
+                    cd4._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * this.cd.baseFps, false, null);
                     var cd5: Cooldown;
                     cd5 = this.cd;
-                    cd5._setCd(218103808, 0.3 * this.cd.baseFps, null);
+                    cd5._setCd(218103808, 0.3 * this.cd.baseFps, false, null);
                 }
                 var controller7: tool.Controller.ControllerAccess;
                 controller7 = this.controller;
@@ -3832,7 +3832,7 @@ class OptionsBase extends Process {
         if (cd2.fastCheck.exists(289406976)) {
             var11 = true;
         } else {
-            cd2._setCd(289406976, var28, null);
+            cd2._setCd(289406976, var28, false, null);
             var11 = false;
         }
         if (var11) {

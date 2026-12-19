@@ -9089,10 +9089,10 @@ class StatsPanel extends Process {
                 this.select(this.curStatId + 1);
                 var cd2: Cooldown;
                 cd2 = this.cd;
-                cd2._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * this.cd.baseFps, null);
+                cd2._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * this.cd.baseFps, false, null);
                 var cd3: Cooldown;
                 cd3 = this.cd;
-                cd3._setCd(218103808, 0.3 * this.cd.baseFps, null);
+                cd3._setCd(218103808, 0.3 * this.cd.baseFps, false, null);
             }
             var var494: Bool;
             if (this.curStatId > 0) {
@@ -9178,10 +9178,10 @@ class StatsPanel extends Process {
                 this.select(this.curStatId - 1);
                 var cd4: Cooldown;
                 cd4 = this.cd;
-                cd4._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * this.cd.baseFps, null);
+                cd4._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * this.cd.baseFps, false, null);
                 var cd5: Cooldown;
                 cd5 = this.cd;
-                cd5._setCd(218103808, 0.3 * this.cd.baseFps, null);
+                cd5._setCd(218103808, 0.3 * this.cd.baseFps, false, null);
             }
             var controller9: tool.Controller.ControllerAccess = this.controller;
             var var802: Bool;

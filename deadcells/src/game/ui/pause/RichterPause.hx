@@ -64,7 +64,7 @@ class RichterPause extends Pause {
         var controller2: tool.Controller = Boot.ME.controller;
         this.controller = controller2.createAccess("pause", true);
         var cd2: Cooldown = this.cd;
-        cd2._setCd(33554432, 0.1 * this.cd.baseFps, null);
+        cd2._setCd(33554432, 0.1 * this.cd.baseFps, false, null);
         pr.Game.ME.hud.hide(true);
         pr.Game.ME.modalPause();
         this.bg = new BG(this, false);
@@ -1095,10 +1095,10 @@ class RichterPause extends Pause {
                 selection3.y = var356;
                 var cd2: Cooldown;
                 cd2 = this.cd;
-                cd2._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * this.cd.baseFps, null);
+                cd2._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * this.cd.baseFps, false, null);
                 var cd3: Cooldown;
                 cd3 = this.cd;
-                cd3._setCd(218103808, 0.3 * this.cd.baseFps, null);
+                cd3._setCd(218103808, 0.3 * this.cd.baseFps, false, null);
             }
             var var670: Bool;
             if (this.curOptionId > 0) {
@@ -1254,10 +1254,10 @@ class RichterPause extends Pause {
                 selection5.y = var841;
                 var cd4: Cooldown;
                 cd4 = this.cd;
-                cd4._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * this.cd.baseFps, null);
+                cd4._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * this.cd.baseFps, false, null);
                 var cd5: Cooldown;
                 cd5 = this.cd;
-                cd5._setCd(218103808, 0.3 * this.cd.baseFps, null);
+                cd5._setCd(218103808, 0.3 * this.cd.baseFps, false, null);
             }
             var controller11: tool.Controller.ControllerAccess = this.controller;
             var var1162: Bool;

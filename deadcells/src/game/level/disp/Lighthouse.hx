@@ -2644,7 +2644,7 @@ class Lighthouse extends DynamicBiomeDisp {
         if (cd2.fastCheck.exists(117440512)) {
             var25 = true;
         } else {
-            cd2._setCd(117440512, var87, null);
+            cd2._setCd(117440512, var87, false, null);
             var25 = false;
         }
         if (!var25 && this.manager.canPlaceFire) {

@@ -506,7 +506,7 @@ class EndScoreMode extends Process {
                     } else {
                         var cd2: Cooldown;
                         cd2 = this.cd;
-                        cd2._setCd(645922816, 0.5 * this.cd.baseFps, null);
+                        cd2._setCd(645922816, 0.5 * this.cd.baseFps, false, null);
                         this.cm.skip();
                     }
                 } else {
@@ -561,7 +561,7 @@ class EndScoreMode extends Process {
                         } else {
                             var cd3: Cooldown;
                             cd3 = this.cd;
-                            cd3._setCd(645922816, 0.5 * this.cd.baseFps, null);
+                            cd3._setCd(645922816, 0.5 * this.cd.baseFps, false, null);
                             this.cm.skip();
                         }
                     }

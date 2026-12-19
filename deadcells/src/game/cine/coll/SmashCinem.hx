@@ -282,37 +282,7 @@ class SmashCinem extends KeyframesCinematic {
         if (cd2.fastCheck.exists(855638016)) {
             var12 = true;
         } else {
-            var var87: Float = Math.ffloor(var83 * 1000.0) / 1000.0;
-            var var15: CdInst = cd2._getCdObject(855638016);
-            if (var15 != null && var87 < var15.frames && false) {
-            } else {
-                if (var87 <= 0.0) {
-                    if (var15 != null) {
-                        cd2.cdList.remove(var15);
-                        var15.frames = 0.0;
-                        var15.cb = null;
-                        cd2.fastCheck.remove(var15.k);
-                    }
-                } else {
-                    cd2.fastCheck.set(855638016, true);
-                    if (var15 != null) {
-                        var15.frames = var87;
-                    } else {
-                        cd2.cdList.push(new CdInst(855638016, var87));
-                    }
-                }
-                if (null != null) {
-                    if (var87 <= 0.0) {
-                        (null : () -> Dynamic)();
-                    } else {
-                        var103 = cd2._getCdObject(855638016);
-                        if (var103 == null) {
-                            throw 'cannot bind onComplete(${855638016}): cooldown ${855638016} isn\'t running';
-                        }
-                        var103.cb = null;
-                    }
-                }
-            }
+            cd2._setCd(855638016, var83, false, null);
             var12 = false;
         }
         if (!var12 && !this.cd.fastCheck.exists(33554432)) {
@@ -490,37 +460,7 @@ class SmashCinem extends KeyframesCinematic {
                         this.delayer.addS("newText", () -> this.setText(this.painTexts.splice(Std.random(this.painTexts.length), 1)[0]), 0.1);
                     }
                     cd3 = this.cd;
-                    var392 = Math.ffloor(0.2 * this.cd.baseFps * 1000.0) / 1000.0;
-                    var395 = cd3._getCdObject(33554432);
-                    if (var395 != null && var392 < var395.frames && false) {
-                    } else {
-                        if (var392 <= 0.0) {
-                            if (var395 != null) {
-                                cd3.cdList.remove(var395);
-                                var395.frames = 0.0;
-                                var395.cb = null;
-                                cd3.fastCheck.remove(var395.k);
-                            }
-                        } else {
-                            cd3.fastCheck.set(33554432, true);
-                            if (var395 != null) {
-                                var395.frames = var392;
-                            } else {
-                                cd3.cdList.push(new CdInst(33554432, var392));
-                            }
-                        }
-                        if (null != null) {
-                            if (var392 <= 0.0) {
-                                (null : () -> Dynamic)();
-                            } else {
-                                var416 = cd3._getCdObject(33554432);
-                                if (var416 == null) {
-                                    throw 'cannot bind onComplete(${33554432}): cooldown ${33554432} isn\'t running';
-                                }
-                                var416.cb = null;
-                            }
-                        }
-                    }
+                    cd3._setCd(33554432, 0.2 * this.cd.baseFps, false, null);
                     tw4 = this.tw;
                     var433 = () -> this.shake;
                     if (var433 == null) {
@@ -561,37 +501,7 @@ class SmashCinem extends KeyframesCinematic {
         if (cd2.fastCheck.exists(209715200)) {
             var9 = true;
         } else {
-            var var52: Float = Math.ffloor(var49 * 1000.0) / 1000.0;
-            var var13: CdInst = cd2._getCdObject(209715200);
-            if (var13 != null && var52 < var13.frames && false) {
-            } else {
-                if (var52 <= 0.0) {
-                    if (var13 != null) {
-                        cd2.cdList.remove(var13);
-                        var13.frames = 0.0;
-                        var13.cb = null;
-                        cd2.fastCheck.remove(var13.k);
-                    }
-                } else {
-                    cd2.fastCheck.set(209715200, true);
-                    if (var13 != null) {
-                        var13.frames = var52;
-                    } else {
-                        cd2.cdList.push(new CdInst(209715200, var52));
-                    }
-                }
-                if (null != null) {
-                    if (var52 <= 0.0) {
-                        (null : () -> Dynamic)();
-                    } else {
-                        var71 = cd2._getCdObject(209715200);
-                        if (var71 == null) {
-                            throw 'cannot bind onComplete(${209715200}): cooldown ${209715200} isn\'t running';
-                        }
-                        var71.cb = null;
-                    }
-                }
-            }
+            cd2._setCd(209715200, var49, false, null);
             var9 = false;
         }
         if (!var9) {

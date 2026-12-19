@@ -238,38 +238,7 @@ class MobBecomesElite extends pr.InfectionRule {
             this.currentMobTransformed.destroy();
         }
         var cd2: Cooldown = this.cd;
-        var var105: Float = Math.ffloor(this.generateCDforMobBecomesEliteRule() * this.cd.baseFps * 1000.0) / 1000.0;
-        var var46: CdInst = cd2._getCdObject(738197504);
-        if (var46 != null && var105 < var46.frames && false) {
-        } else {
-            if (var105 <= 0.0) {
-                if (var46 != null) {
-                    cd2.cdList.remove(var46);
-                    var46.frames = 0.0;
-                    var46.cb = null;
-                    cd2.fastCheck.remove(var46.k);
-                }
-            } else {
-                cd2.fastCheck.set(738197504, true);
-                if (var46 != null) {
-                    var46.frames = var105;
-                } else {
-                    cd2.cdList.push(new CdInst(738197504, var105));
-                }
-            }
-            if (null != null) {
-                if (var105 <= 0.0) {
-                    (null : () -> Dynamic)();
-                } else {
-                    var var120: CdInst;
-                    var120 = cd2._getCdObject(738197504);
-                    if (var120 == null) {
-                        throw 'cannot bind onComplete(${738197504}): cooldown ${738197504} isn\'t running';
-                    }
-                    var120.cb = null;
-                }
-            }
-        }
+        cd2._setCd(738197504, this.generateCDforMobBecomesEliteRule() * this.cd.baseFps, false, null);
         this.currentMobTransformed = null;
     }
 

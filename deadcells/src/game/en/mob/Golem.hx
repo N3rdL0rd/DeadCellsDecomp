@@ -605,7 +605,7 @@ class Golem extends en.Mob {
         atk1.dynOnChargeComplete = () -> {
         var viewport2: Viewport = this._level.viewport;
         var cd2: Cooldown = viewport2.cd;
-        cd2._setCd(226492416, 0.5 * viewport2.cd.baseFps, null);
+        cd2._setCd(226492416, 0.5 * viewport2.cd.baseFps, false, null);
         this.lockAiS(0.75);
         var nemesisTarget2: Entity = this.nemesisTarget;
         var nemesisTarget3: Entity = this.nemesisTarget;

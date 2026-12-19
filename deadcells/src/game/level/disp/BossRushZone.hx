@@ -461,7 +461,7 @@ class BossRushZone extends BiomeDisp {
             if (cd2.fastCheck.exists(var47)) {
                 var18 = true;
             } else {
-                cd2._setCd(var47, var48, null);
+                cd2._setCd(var47, var48, false, null);
                 var18 = false;
             }
             if (!var18) {

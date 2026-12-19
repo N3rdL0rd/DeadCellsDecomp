@@ -820,7 +820,7 @@ class Blueprint extends en.Loot {
             }
             if (var84.rType == "Boss") {
                 gameCd = this._level.game.cd;
-                gameCd._setCd(125829120, 3.0 * this._level.game.cd.baseFps, null);
+                gameCd._setCd(125829120, 3.0 * this._level.game.cd.baseFps, false, null);
             }
         }
         super.destroy();

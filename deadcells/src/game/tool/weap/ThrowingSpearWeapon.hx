@@ -189,7 +189,7 @@ class ThrowingSpearWeapon extends tool.Cooldown.Weapon {
         this.owner._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/weapon/weapon_throwingspear_tp.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null);
         var viewport2: Viewport = this.owner._level.viewport;
         var cd2: Pkg_libs_Cooldown = viewport2.cd;
-        cd2._setCd(226492416, 0.5 * viewport2.cd.baseFps, null);
+        cd2._setCd(226492416, 0.5 * viewport2.cd.baseFps, false, null);
         if (!this.owner.safeTpTo(tcx, tcy, txr, 1.0, true)) {
             return;
         }

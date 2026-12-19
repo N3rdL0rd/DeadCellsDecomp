@@ -185,7 +185,7 @@ class ReplaceSingleItem extends Process {
 
     public function showArrow(): Void {
         var cd2: Cooldown = this.cd;
-        cd2._setCd(197132288, ReplaceSingleItem.tArrow * this.cd.baseFps, null);
+        cd2._setCd(197132288, ReplaceSingleItem.tArrow * this.cd.baseFps, false, null);
         var m: Int = 15;
         var arrowLeft2: HSprite = this.arrowLeft;
         arrowLeft2.posChanged = true;
@@ -218,7 +218,7 @@ class ReplaceSingleItem extends Process {
 
     public function onValidate(): Void {
         var cd2: Cooldown = this.cd;
-        cd2._setCd(33554432, 0.3 * this.cd.baseFps, null);
+        cd2._setCd(33554432, 0.3 * this.cd.baseFps, false, null);
         if (this.oldItem != null) {
             this.item.posID = this.oldItem.posID;
         } else {
@@ -235,7 +235,7 @@ class ReplaceSingleItem extends Process {
         this.endCb(true);
         pr.Game.ME.hero.onEquipedItemsChange();
         var cd3: Cooldown = this.cd;
-        cd3._setCd(33554432, 0.3 * this.cd.baseFps, null);
+        cd3._setCd(33554432, 0.3 * this.cd.baseFps, false, null);
         SynergyUIHandler.resetIncludedAndExcluded();
         var tw2: Tweenie = this.tw;
         tw2.create_(function(): Dynamic { return this.fControlLabel.alpha; }, function(cd2: Dynamic): Void { this.fControlLabel.alpha = cast(cd2, Float); }, null, 0.0, null, 100.0);
@@ -1109,7 +1109,7 @@ class ReplaceSingleItem extends Process {
                     Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_back.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
                     var cd2: Cooldown;
                     cd2 = this.cd;
-                    cd2._setCd(33554432, 0.3 * this.cd.baseFps, null);
+                    cd2._setCd(33554432, 0.3 * this.cd.baseFps, false, null);
                     SynergyUIHandler.resetIncludedAndExcluded();
                     var tw2: Tweenie;
                     tw2 = this.tw;

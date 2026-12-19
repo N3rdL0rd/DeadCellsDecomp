@@ -235,39 +235,7 @@ class EndCollectorPostSmashKS extends GameCinematic {
                 var10 = true;
             } else {
                 var var40: Float;
-                var40 = Math.ffloor(var33 * 1000.0) / 1000.0;
-                var var13: CdInst;
-                var13 = cd2._getCdObject(851443712);
-                if (var13 != null && var40 < var13.frames && false) {
-                } else {
-                    if (var40 <= 0.0) {
-                        if (var13 != null) {
-                            cd2.cdList.remove(var13);
-                            var13.frames = 0.0;
-                            var13.cb = null;
-                            cd2.fastCheck.remove(var13.k);
-                        }
-                    } else {
-                        cd2.fastCheck.set(851443712, true);
-                        if (var13 != null) {
-                            var13.frames = var40;
-                        } else {
-                            cd2.cdList.push(new CdInst(851443712, var40));
-                        }
-                    }
-                    if (null != null) {
-                        if (var40 <= 0.0) {
-                            (null : () -> Dynamic)();
-                        } else {
-                            var var59: CdInst;
-                            var59 = cd2._getCdObject(851443712);
-                            if (var59 == null) {
-                                throw 'cannot bind onComplete(${851443712}): cooldown ${851443712} isn\'t running';
-                            }
-                            var59.cb = null;
-                        }
-                    }
-                }
+                cd2._setCd(851443712, var33, false, null);
                 var10 = false;
             }
             var71 = !var10;

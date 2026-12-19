@@ -31,7 +31,7 @@ class ModalPopUp extends Process {
         ModalPopUp.ME = this;
         this.controller = Boot.ME.controller.createAccess("modal", true);
         var cd2: Cooldown = this.cd;
-        cd2._setCd(33554432, 0.15 * this.cd.baseFps, null);
+        cd2._setCd(33554432, 0.15 * this.cd.baseFps, false, null);
         if (pr.Game.ME != null) {
             if (pause) {
                 pr.Game.ME.modalPause();

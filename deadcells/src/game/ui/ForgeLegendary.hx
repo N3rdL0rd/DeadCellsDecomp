@@ -1210,7 +1210,7 @@ class ForgeLegendary extends Process {
             if (cd3.fastCheck.exists(71303168)) {
                 var74 = true;
             } else {
-                cd3._setCd(71303168, var179, null);
+                cd3._setCd(71303168, var179, false, null);
                 var74 = false;
             }
             if (!var74) {
@@ -1247,9 +1247,9 @@ class ForgeLegendary extends Process {
         } else {
             var36 = 0.2;
         }
-        cd3._setCd(494927872, var36 * cd2.baseFps, null);
+        cd3._setCd(494927872, var36 * cd2.baseFps, false, null);
         var cd4: Cooldown = this.cd;
-        cd4._setCd(499122176, 0.3 * this.cd.baseFps, null);
+        cd4._setCd(499122176, 0.3 * this.cd.baseFps, false, null);
         return true;
     }
 
@@ -1327,7 +1327,7 @@ class ForgeLegendary extends Process {
                     if (cd3.fastCheck.exists(79691776)) {
                         var29 = true;
                     } else {
-                        cd3._setCd(79691776, var106, null);
+                        cd3._setCd(79691776, var106, false, null);
                         var29 = false;
                     }
                     if (!var29) {
@@ -1559,10 +1559,10 @@ class ForgeLegendary extends Process {
                 this.updateCursor(this.currentIdx + 1);
                 var cd3: Cooldown;
                 cd3 = this.cd;
-                cd3._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * this.cd.baseFps, null);
+                cd3._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * this.cd.baseFps, false, null);
                 var cd4: Cooldown;
                 cd4 = this.cd;
-                cd4._setCd(218103808, 0.3 * this.cd.baseFps, null);
+                cd4._setCd(218103808, 0.3 * this.cd.baseFps, false, null);
             }
             var var513: Bool;
             if (this.currentIdx > 0) {
@@ -1672,10 +1672,10 @@ class ForgeLegendary extends Process {
                 this.updateCursor(this.currentIdx - 1);
                 var cd6: Cooldown;
                 cd6 = this.cd;
-                cd6._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * this.cd.baseFps, null);
+                cd6._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * this.cd.baseFps, false, null);
                 var cd7: Cooldown;
                 cd7 = this.cd;
-                cd7._setCd(218103808, 0.3 * this.cd.baseFps, null);
+                cd7._setCd(218103808, 0.3 * this.cd.baseFps, false, null);
             }
             var controller9: tool.Controller.ControllerAccess = this.controller;
             var var851: Bool;

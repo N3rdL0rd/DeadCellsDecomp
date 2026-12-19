@@ -176,7 +176,7 @@ class DebugPopUp extends Window {
         this.uSpacing = 1;
         super.onResize();
         var cd2: Cooldown = this.cd;
-        cd2._setCd(746586112, 0.15 * this.cd.baseFps, null);
+        cd2._setCd(746586112, 0.15 * this.cd.baseFps, false, null);
         if (pr.Game.ME != null) {
             pr.Game.ME.hud.hide(null);
         }
@@ -434,10 +434,10 @@ class DebugPopUp extends Window {
                 this.setFocus(this.getPreviousInteractive(this.focus));
                 var cd2: Cooldown;
                 cd2 = this.cd;
-                cd2._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * this.cd.baseFps, null);
+                cd2._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * this.cd.baseFps, false, null);
                 var cd3: Cooldown;
                 cd3 = this.cd;
-                cd3._setCd(218103808, 0.3 * this.cd.baseFps, null);
+                cd3._setCd(218103808, 0.3 * this.cd.baseFps, false, null);
             }
             var controller3: tool.Controller.ControllerAccess = this.controller;
             var var350: Bool;
@@ -480,10 +480,10 @@ class DebugPopUp extends Window {
                 this.setFocus(this.getNextInteractive(this.focus));
                 var cd4: Cooldown;
                 cd4 = this.cd;
-                cd4._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * this.cd.baseFps, null);
+                cd4._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * this.cd.baseFps, false, null);
                 var cd5: Cooldown;
                 cd5 = this.cd;
-                cd5._setCd(218103808, 0.3 * this.cd.baseFps, null);
+                cd5._setCd(218103808, 0.3 * this.cd.baseFps, false, null);
             }
             var controller4: tool.Controller.ControllerAccess = this.controller;
             var var559: Bool;
@@ -852,10 +852,10 @@ class DebugPopUp extends Window {
                 this.setFocus(this.getRightInteractive(this.focus));
                 var cd7: Cooldown;
                 cd7 = this.cd;
-                cd7._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * this.cd.baseFps, null);
+                cd7._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * this.cd.baseFps, false, null);
                 var cd8: Cooldown;
                 cd8 = this.cd;
-                cd8._setCd(218103808, 0.3 * this.cd.baseFps, null);
+                cd8._setCd(218103808, 0.3 * this.cd.baseFps, false, null);
             }
             var controller12: tool.Controller.ControllerAccess = this.controller;
             var var1474: Bool;
@@ -898,10 +898,10 @@ class DebugPopUp extends Window {
                 this.setFocus(this.getLeftInteractive(this.focus));
                 var cd9: Cooldown;
                 cd9 = this.cd;
-                cd9._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * this.cd.baseFps, null);
+                cd9._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * this.cd.baseFps, false, null);
                 var cd10: Cooldown;
                 cd10 = this.cd;
-                cd10._setCd(218103808, 0.3 * this.cd.baseFps, null);
+                cd10._setCd(218103808, 0.3 * this.cd.baseFps, false, null);
             }
             var controller13: tool.Controller.ControllerAccess = this.controller;
             var var1659: Bool;

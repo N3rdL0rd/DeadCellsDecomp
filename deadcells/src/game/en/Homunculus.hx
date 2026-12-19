@@ -1929,7 +1929,7 @@ class Homunculus extends Entity {
                             viewport2 = this._level.viewport;
                             var cd2: Cooldown;
                             cd2 = viewport2.cd;
-                            cd2._setCd(226492416, 0.4 * viewport2.cd.baseFps, null);
+                            cd2._setCd(226492416, 0.4 * viewport2.cd.baseFps, false, null);
                         } else {
                             super.bump(-this.dir * 0.25, 0.0, null);
                             var var1810: Int;

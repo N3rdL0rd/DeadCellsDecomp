@@ -1062,7 +1062,7 @@ class MiniMap extends Process {
             controller2.parent.exclusiveList.push(controller2);
             controller2.parent.exclusiveId = controller2.id;
             var cd2: Cooldown = this.cd;
-            cd2._setCd(25165824, 0.2 * this.cd.baseFps, null);
+            cd2._setCd(25165824, 0.2 * this.cd.baseFps, false, null);
         }
         this.updateTitles();
         this.fControl.reflow();
@@ -1142,7 +1142,7 @@ class MiniMap extends Process {
         this.revealRoom(var9);
         this.currentFocusPoint++;
         var cd2: Cooldown = this.cd;
-        cd2._setCd(25165824, 0.8 * this.cd.baseFps, null);
+        cd2._setCd(25165824, 0.8 * this.cd.baseFps, false, null);
         this.delayer.addS(null, this.scrollThroughFocusPoints, 0.8);
     }
 
@@ -1342,7 +1342,7 @@ class MiniMap extends Process {
 
     public function swapTarget(ta: Float): Void {
         var cd2: Cooldown = this.cd;
-        cd2._setCd(884998144, 0.2 * this.cd.baseFps, null);
+        cd2._setCd(884998144, 0.2 * this.cd.baseFps, false, null);
         var ref: Entity = this.target.current;
         if (ref == null) {
             ref = this.target.origin;
@@ -1911,7 +1911,7 @@ class MiniMap extends Process {
                 if (cd2.fastCheck.exists(889192448)) {
                     var590 = true;
                 } else {
-                    cd2._setCd(889192448, var587, null);
+                    cd2._setCd(889192448, var587, false, null);
                     var590 = false;
                 }
                 var627 = !var590;
@@ -1966,7 +1966,7 @@ class MiniMap extends Process {
                 if (cd3.fastCheck.exists(889192448)) {
                     var738 = true;
                 } else {
-                    cd3._setCd(889192448, var734, null);
+                    cd3._setCd(889192448, var734, false, null);
                     var738 = false;
                 }
                 var784 = !var738;
@@ -2021,7 +2021,7 @@ class MiniMap extends Process {
                 if (cd4.fastCheck.exists(889192448)) {
                     var896 = true;
                 } else {
-                    cd4._setCd(889192448, var892, null);
+                    cd4._setCd(889192448, var892, false, null);
                     var896 = false;
                 }
                 var942 = !var896;
@@ -2076,7 +2076,7 @@ class MiniMap extends Process {
                 if (cd5.fastCheck.exists(889192448)) {
                     var1054 = true;
                 } else {
-                    cd5._setCd(889192448, var1050, null);
+                    cd5._setCd(889192448, var1050, false, null);
                     var1054 = false;
                 }
                 var1100 = !var1054;
@@ -4408,7 +4408,7 @@ class MiniMap extends Process {
             var cd7: Cooldown = this.cd;
             var cdBaseFps2: Float = this.cd.baseFps;
             if (!cd7.fastCheck.exists(897581056)) {
-                cd7._setCd(897581056, cdBaseFps2, null);
+                cd7._setCd(897581056, cdBaseFps2, false, null);
             }
             for (tpSonar in this.tpSonars) {
                 var tpSonarSonar: HSprite;
@@ -4582,7 +4582,7 @@ class MiniMap extends Process {
                 if (cd11.fastCheck.exists(901775360)) {
                     var88 = true;
                 } else {
-                    cd11._setCd(901775360, var927, null);
+                    cd11._setCd(901775360, var927, false, null);
                     var88 = false;
                 }
                 var976 = !var88;

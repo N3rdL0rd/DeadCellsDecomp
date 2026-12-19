@@ -2495,7 +2495,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (cd3.fastCheck.exists(775946240)) {
                 var26 = true;
             } else {
-                cd3._setCd(775946240, var134, null);
+                cd3._setCd(775946240, var134, false, null);
                 var26 = false;
             }
             if (!var26) {
@@ -2515,7 +2515,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (cd4.fastCheck.exists(780140544)) {
                 var45 = true;
             } else {
-                cd4._setCd(780140544, var191, null);
+                cd4._setCd(780140544, var191, false, null);
                 var45 = false;
             }
             if (!var45) {

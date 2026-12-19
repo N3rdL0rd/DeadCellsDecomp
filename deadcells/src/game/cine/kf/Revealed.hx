@@ -78,37 +78,7 @@ class Revealed extends GameCinematic {
 
         var var40: CdInst;
         var arg0Cd: Cooldown = (this).cd;
-        var var24: Float = Math.ffloor(99999.0 * (this).cd.baseFps * 1000.0) / 1000.0;
-        var var8: CdInst = arg0Cd._getCdObject(591396864);
-        if (var8 != null && var24 < var8.frames && false) {
-        } else {
-            if (var24 <= 0.0) {
-                if (var8 != null) {
-                    arg0Cd.cdList.remove(var8);
-                    var8.frames = 0.0;
-                    var8.cb = null;
-                    arg0Cd.fastCheck.remove(var8.k);
-                }
-            } else {
-                arg0Cd.fastCheck.set(591396864, true);
-                if (var8 != null) {
-                    var8.frames = var24;
-                } else {
-                    arg0Cd.cdList.push(new CdInst(591396864, var24));
-                }
-            }
-            if (null != null) {
-                if (var24 <= 0.0) {
-                    (null : () -> Dynamic)();
-                } else {
-                    var40 = arg0Cd._getCdObject(591396864);
-                    if (var40 == null) {
-                        throw 'cannot bind onComplete(${591396864}): cooldown ${591396864} isn\'t running';
-                    }
-                    var40.cb = null;
-                }
-            }
-        }
+        arg0Cd._setCd(591396864, 99999.0 * (this).cd.baseFps, false, null);
     
         }, 300, null);
     }, 0, null);
@@ -119,37 +89,7 @@ class Revealed extends GameCinematic {
         this.cm.__add(function() {
         var var40: CdInst;
         var arg0Cd: Cooldown = this.cd;
-        var var24: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var var8: CdInst = arg0Cd._getCdObject(171966464);
-        if (var8 != null && var24 < var8.frames && false) {
-        } else {
-            if (var24 <= 0.0) {
-                if (var8 != null) {
-                    arg0Cd.cdList.remove(var8);
-                    var8.frames = 0.0;
-                    var8.cb = null;
-                    arg0Cd.fastCheck.remove(var8.k);
-                }
-            } else {
-                arg0Cd.fastCheck.set(171966464, true);
-                if (var8 != null) {
-                    var8.frames = var24;
-                } else {
-                    arg0Cd.cdList.push(new CdInst(171966464, var24));
-                }
-            }
-            if (null != null) {
-                if (var24 <= 0.0) {
-                    (null : () -> Dynamic)();
-                } else {
-                    var40 = arg0Cd._getCdObject(171966464);
-                    if (var40 == null) {
-                        throw 'cannot bind onComplete(${171966464}): cooldown ${171966464} isn\'t running';
-                    }
-                    var40.cb = null;
-                }
-            }
-        }
+        arg0Cd._setCd(171966464, 99999.0 * this.cd.baseFps, false, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         this.cm.__addParallel(() -> this.hero.spr.get_anim().stopWithStateAnims(), 200, null);

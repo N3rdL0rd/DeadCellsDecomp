@@ -124,7 +124,7 @@ class WaterFall extends Process {
             if (cd2.fastCheck.exists(239075328)) {
                 var18 = true;
             } else {
-                cd2._setCd(239075328, var110, null);
+                cd2._setCd(239075328, var110, false, null);
                 var18 = false;
             }
             var148 = !var18;

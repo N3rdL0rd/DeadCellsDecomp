@@ -79,7 +79,7 @@ class LightTip extends Process {
 
     public function setDelayS(t: Float): Void {
         var cd2: Cooldown = this.cd;
-        cd2._setCd(8388608, t * this.cd.baseFps, null);
+        cd2._setCd(8388608, t * this.cd.baseFps, false, null);
     }
 
     public function hide(): Void {

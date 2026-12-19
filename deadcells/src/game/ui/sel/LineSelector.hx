@@ -117,7 +117,7 @@ class LineSelector extends Process {
         this.root.addChild(this.descText);
         this.controller = Boot.ME.controller.createAccess("switchBossRune", true);
         var cd2: Cooldown = this.cd;
-        cd2._setCd(25165824, this.cd.baseFps, null);
+        cd2._setCd(25165824, this.cd.baseFps, false, null);
         this.onResize();
         var tw3: Tweenie = this.tw;
         tw3.terminate_(function(): Dynamic { return this.currentText.alpha; }, function(_setV: Dynamic): Void { this.currentText.alpha = cast(_setV, Float); }, false);
@@ -466,11 +466,11 @@ class LineSelector extends Process {
             Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
             this.updatePos(this.curId + 1);
             var cd2: Cooldown = this.cd;
-            cd2._setCd(25165824, 0.2 * this.cd.baseFps, null);
+            cd2._setCd(25165824, 0.2 * this.cd.baseFps, false, null);
             var cd3: Cooldown = this.cd;
-            cd3._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * this.cd.baseFps, null);
+            cd3._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * this.cd.baseFps, false, null);
             var cd4: Cooldown = this.cd;
-            cd4._setCd(218103808, 0.3 * this.cd.baseFps, null);
+            cd4._setCd(218103808, 0.3 * this.cd.baseFps, false, null);
         }
         var var502: Bool;
         if (this.curId > 0) {
@@ -554,11 +554,11 @@ class LineSelector extends Process {
             Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
             this.updatePos(this.curId - 1);
             var cd5: Cooldown = this.cd;
-            cd5._setCd(25165824, 0.2 * this.cd.baseFps, null);
+            cd5._setCd(25165824, 0.2 * this.cd.baseFps, false, null);
             var cd6: Cooldown = this.cd;
-            cd6._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * this.cd.baseFps, null);
+            cd6._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * this.cd.baseFps, false, null);
             var cd7: Cooldown = this.cd;
-            cd7._setCd(218103808, 0.3 * this.cd.baseFps, null);
+            cd7._setCd(218103808, 0.3 * this.cd.baseFps, false, null);
         }
         var controller8: tool.Controller.ControllerAccess = this.controller;
         var var871: Bool;

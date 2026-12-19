@@ -2871,9 +2871,9 @@ class CustomGame extends Process {
             var240[0] = var240[0] + step;
             var cd3: Cooldown = this.cd;
             var cd2: Cooldown = this.cd;
-            cd3._setCd(272629760, (this.cd.fastCheck.exists(276824064) ? 0.06 : 0.2) * cd2.baseFps, null);
+            cd3._setCd(272629760, (this.cd.fastCheck.exists(276824064) ? 0.06 : 0.2) * cd2.baseFps, false, null);
             var cd4: Cooldown = this.cd;
-            cd4._setCd(276824064, 0.3 * this.cd.baseFps, null);
+            cd4._setCd(276824064, 0.3 * this.cd.baseFps, false, null);
             updatePos();
         }
         var var352: Int = v[0];
@@ -2962,9 +2962,9 @@ class CustomGame extends Process {
             var568[0] = var568[0] - step;
             var cd5: Cooldown = this.cd;
             var cd6: Cooldown = this.cd;
-            cd5._setCd(272629760, (this.cd.fastCheck.exists(276824064) ? 0.06 : 0.2) * cd6.baseFps, null);
+            cd5._setCd(272629760, (this.cd.fastCheck.exists(276824064) ? 0.06 : 0.2) * cd6.baseFps, false, null);
             var cd7: Cooldown = this.cd;
-            cd7._setCd(276824064, 0.3 * this.cd.baseFps, null);
+            cd7._setCd(276824064, 0.3 * this.cd.baseFps, false, null);
             updatePos();
         }
         var controller7: tool.Controller.ControllerAccess = this.controller;
@@ -4885,10 +4885,10 @@ class CustomGame extends Process {
                 this.select(this.curWidgetId + 1);
                 var cd2: Cooldown;
                 cd2 = this.cd;
-                cd2._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * this.cd.baseFps, null);
+                cd2._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * this.cd.baseFps, false, null);
                 var cd3: Cooldown;
                 cd3 = this.cd;
-                cd3._setCd(218103808, 0.3 * this.cd.baseFps, null);
+                cd3._setCd(218103808, 0.3 * this.cd.baseFps, false, null);
             }
             var var465: Bool;
             if (this.curWidgetId > 0) {
@@ -4975,10 +4975,10 @@ class CustomGame extends Process {
                 this.select(this.curWidgetId - 1);
                 var cd4: Cooldown;
                 cd4 = this.cd;
-                cd4._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * this.cd.baseFps, null);
+                cd4._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * this.cd.baseFps, false, null);
                 var cd5: Cooldown;
                 cd5 = this.cd;
-                cd5._setCd(218103808, 0.3 * this.cd.baseFps, null);
+                cd5._setCd(218103808, 0.3 * this.cd.baseFps, false, null);
             }
             var controller10: tool.Controller.ControllerAccess = this.controller;
             var var784: Bool;

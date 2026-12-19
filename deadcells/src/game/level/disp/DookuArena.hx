@@ -375,7 +375,7 @@ class DookuArena extends DynamicBiomeDisp {
                 super.renderParallax(null, p);
             }
             var cd2: Cooldown = this.cd;
-            cd2._setCd(658505728, 5.0 * this.cd.baseFps, null);
+            cd2._setCd(658505728, 5.0 * this.cd.baseFps, false, null);
             var var86: CdInst = this.cd._getCdObject(658505728);
             if (var86 == null) {
                 throw 'cannot bind onComplete(${658505728}): cooldown ${658505728} isn\'t running';
@@ -862,7 +862,7 @@ class DookuArena extends DynamicBiomeDisp {
 
     public function dissolveAllFallingObj(forS: Float = 10.0): Void {
         var cd2: Cooldown = this.cd;
-        cd2._setCd(650117120, forS * this.cd.baseFps, null);
+        cd2._setCd(650117120, forS * this.cd.baseFps, false, null);
         var var76: CdInst = this.cd._getCdObject(650117120);
         if (var76 == null) {
             throw 'cannot bind onComplete(${650117120}): cooldown ${650117120} isn\'t running';

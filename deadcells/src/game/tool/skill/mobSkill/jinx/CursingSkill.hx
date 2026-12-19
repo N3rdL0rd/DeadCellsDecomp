@@ -23,7 +23,7 @@ class CursingSkill extends tool.skill.MobSkill {
                 if (cd2.fastCheck.exists(222298112)) {
                     var21 = true;
                 } else {
-                    cd2._setCd(222298112, 1.0, null);
+                    cd2._setCd(222298112, 1.0, false, null);
                     var21 = false;
                 }
                 var82 = !var21;

@@ -551,7 +551,7 @@ class DeathArena extends BiomeDisp {
         if (cd2.fastCheck.exists(394264576)) {
             var37 = true;
         } else {
-            cd2._setCd(394264576, var106, null);
+            cd2._setCd(394264576, var106, false, null);
             var37 = false;
         }
         if (!var37) {
@@ -631,7 +631,7 @@ class DeathArena extends BiomeDisp {
         if (cd5.fastCheck.exists(402653184)) {
             var57 = true;
         } else {
-            cd5._setCd(402653184, var262, null);
+            cd5._setCd(402653184, var262, false, null);
             var57 = false;
         }
         if (!var57) {

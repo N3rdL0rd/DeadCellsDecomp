@@ -270,37 +270,7 @@ class MeetCollectorEnd extends GameCinematic {
             this.cm.__add(function() {
         var var40: CdInst;
         var arg0Cd: Cooldown = this.cd;
-        var var24: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var var8: CdInst = arg0Cd._getCdObject(171966464);
-        if (var8 != null && var24 < var8.frames && false) {
-        } else {
-            if (var24 <= 0.0) {
-                if (var8 != null) {
-                    arg0Cd.cdList.remove(var8);
-                    var8.frames = 0.0;
-                    var8.cb = null;
-                    arg0Cd.fastCheck.remove(var8.k);
-                }
-            } else {
-                arg0Cd.fastCheck.set(171966464, true);
-                if (var8 != null) {
-                    var8.frames = var24;
-                } else {
-                    arg0Cd.cdList.push(new CdInst(171966464, var24));
-                }
-            }
-            if (null != null) {
-                if (var24 <= 0.0) {
-                    (null : () -> Dynamic)();
-                } else {
-                    var40 = arg0Cd._getCdObject(171966464);
-                    if (var40 == null) {
-                        throw 'cannot bind onComplete(${171966464}): cooldown ${171966464} isn\'t running';
-                    }
-                    var40.cb = null;
-                }
-            }
-        }
+        arg0Cd._setCd(171966464, 99999.0 * this.cd.baseFps, false, null);
     }, 0, null);
             this.cm.__add(function(): Void {
 
@@ -395,37 +365,7 @@ class MeetCollectorEnd extends GameCinematic {
         }
         curLevelViewport.customSlowSpeed = cast(var6, Float);
         var cd2: Cooldown = curLevelViewport.cd;
-        var var32: Float = Math.ffloor(99999.0 * curLevelViewport.cd.baseFps * 1000.0) / 1000.0;
-        var var14: CdInst = cd2._getCdObject(159383552);
-        if (var14 != null && var32 < var14.frames && false) {
-        } else {
-            if (var32 <= 0.0) {
-                if (var14 != null) {
-                    cd2.cdList.remove(var14);
-                    var14.frames = 0.0;
-                    var14.cb = null;
-                    cd2.fastCheck.remove(var14.k);
-                }
-            } else {
-                cd2.fastCheck.set(159383552, true);
-                if (var14 != null) {
-                    var14.frames = var32;
-                } else {
-                    cd2.cdList.push(new CdInst(159383552, var32));
-                }
-            }
-            if (null != null) {
-                if (var32 <= 0.0) {
-                    (null : () -> Dynamic)();
-                } else {
-                    var49 = cd2._getCdObject(159383552);
-                    if (var49 == null) {
-                        throw 'cannot bind onComplete(${159383552}): cooldown ${159383552} isn\'t running';
-                    }
-                    var49.cb = null;
-                }
-            }
-        }
+        cd2._setCd(159383552, 99999.0 * curLevelViewport.cd.baseFps, false, null);
     
         }, 0, null);
         this.cm.__add(function(): Void {
@@ -450,37 +390,7 @@ class MeetCollectorEnd extends GameCinematic {
         }
         curLevelViewport.customSlowSpeed = cast(var6, Float);
         var cd2: Cooldown = curLevelViewport.cd;
-        var var32: Float = Math.ffloor(99999.0 * curLevelViewport.cd.baseFps * 1000.0) / 1000.0;
-        var var14: CdInst = cd2._getCdObject(159383552);
-        if (var14 != null && var32 < var14.frames && false) {
-        } else {
-            if (var32 <= 0.0) {
-                if (var14 != null) {
-                    cd2.cdList.remove(var14);
-                    var14.frames = 0.0;
-                    var14.cb = null;
-                    cd2.fastCheck.remove(var14.k);
-                }
-            } else {
-                cd2.fastCheck.set(159383552, true);
-                if (var14 != null) {
-                    var14.frames = var32;
-                } else {
-                    cd2.cdList.push(new CdInst(159383552, var32));
-                }
-            }
-            if (null != null) {
-                if (var32 <= 0.0) {
-                    (null : () -> Dynamic)();
-                } else {
-                    var49 = cd2._getCdObject(159383552);
-                    if (var49 == null) {
-                        throw 'cannot bind onComplete(${159383552}): cooldown ${159383552} isn\'t running';
-                    }
-                    var49.cb = null;
-                }
-            }
-        }
+        cd2._setCd(159383552, 99999.0 * curLevelViewport.cd.baseFps, false, null);
     
         }, 0, null);
         this.cm.__add(function(): Void {
@@ -542,37 +452,7 @@ class MeetCollectorEnd extends GameCinematic {
         var56 = var55;
         tw3.create_(var54, var56, null, var49, null, cast 3000);
         var cd2: Cooldown = curLevelViewport.cd;
-        var var69: Float = Math.ffloor(3.0 * curLevelViewport.cd.baseFps * 1000.0) / 1000.0;
-        var var29: CdInst = cd2._getCdObject(155189248);
-        if (var29 != null && var69 < var29.frames && false) {
-        } else {
-            if (var69 <= 0.0) {
-                if (var29 != null) {
-                    cd2.cdList.remove(var29);
-                    var29.frames = 0.0;
-                    var29.cb = null;
-                    cd2.fastCheck.remove(var29.k);
-                }
-            } else {
-                cd2.fastCheck.set(155189248, true);
-                if (var29 != null) {
-                    var29.frames = var69;
-                } else {
-                    cd2.cdList.push(new CdInst(155189248, var69));
-                }
-            }
-            if (null != null) {
-                if (var69 <= 0.0) {
-                    (null : () -> Dynamic)();
-                } else {
-                    var86 = cd2._getCdObject(155189248);
-                    if (var86 == null) {
-                        throw 'cannot bind onComplete(${155189248}): cooldown ${155189248} isn\'t running';
-                    }
-                    var86.cb = null;
-                }
-            }
-        }
+        cd2._setCd(155189248, 3.0 * curLevelViewport.cd.baseFps, false, null);
         curLevelViewport.goTo(viewportX, var49, true);
     }, 0, null);
         this.cm.__add(function(): Void {
@@ -589,37 +469,7 @@ class MeetCollectorEnd extends GameCinematic {
         }
         curLevelViewport.customSlowSpeed = cast(var6, Float);
         var cd2: Cooldown = curLevelViewport.cd;
-        var var32: Float = Math.ffloor(99999.0 * curLevelViewport.cd.baseFps * 1000.0) / 1000.0;
-        var var14: CdInst = cd2._getCdObject(159383552);
-        if (var14 != null && var32 < var14.frames && false) {
-        } else {
-            if (var32 <= 0.0) {
-                if (var14 != null) {
-                    cd2.cdList.remove(var14);
-                    var14.frames = 0.0;
-                    var14.cb = null;
-                    cd2.fastCheck.remove(var14.k);
-                }
-            } else {
-                cd2.fastCheck.set(159383552, true);
-                if (var14 != null) {
-                    var14.frames = var32;
-                } else {
-                    cd2.cdList.push(new CdInst(159383552, var32));
-                }
-            }
-            if (null != null) {
-                if (var32 <= 0.0) {
-                    (null : () -> Dynamic)();
-                } else {
-                    var49 = cd2._getCdObject(159383552);
-                    if (var49 == null) {
-                        throw 'cannot bind onComplete(${159383552}): cooldown ${159383552} isn\'t running';
-                    }
-                    var49.cb = null;
-                }
-            }
-        }
+        cd2._setCd(159383552, 99999.0 * curLevelViewport.cd.baseFps, false, null);
     
         }, 0, null);
         this.cm.__add(function(): Void {
@@ -705,37 +555,7 @@ class MeetCollectorEnd extends GameCinematic {
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         curLevelViewport.customSlowSpeed = -1.0;
         var cd2: Cooldown = curLevelViewport.cd;
-        var var28: Float = Math.ffloor(99999.0 * curLevelViewport.cd.baseFps * 1000.0) / 1000.0;
-        var var11: CdInst = cd2._getCdObject(159383552);
-        if (var11 != null && var28 < var11.frames && false) {
-        } else {
-            if (var28 <= 0.0) {
-                if (var11 != null) {
-                    cd2.cdList.remove(var11);
-                    var11.frames = 0.0;
-                    var11.cb = null;
-                    cd2.fastCheck.remove(var11.k);
-                }
-            } else {
-                cd2.fastCheck.set(159383552, true);
-                if (var11 != null) {
-                    var11.frames = var28;
-                } else {
-                    cd2.cdList.push(new CdInst(159383552, var28));
-                }
-            }
-            if (null != null) {
-                if (var28 <= 0.0) {
-                    (null : () -> Dynamic)();
-                } else {
-                    var44 = cd2._getCdObject(159383552);
-                    if (var44 == null) {
-                        throw 'cannot bind onComplete(${159383552}): cooldown ${159383552} isn\'t running';
-                    }
-                    var44.cb = null;
-                }
-            }
-        }
+        cd2._setCd(159383552, 99999.0 * curLevelViewport.cd.baseFps, false, null);
     
         }, 0, null);
         this.cm.__add(function(): Void {
@@ -760,37 +580,7 @@ class MeetCollectorEnd extends GameCinematic {
         this.cm.__add(function() {
         var var40: CdInst;
         var arg0Cd: Cooldown = this.cd;
-        var var24: Float = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
-        var var8: CdInst = arg0Cd._getCdObject(176160768);
-        if (var8 != null && var24 < var8.frames && false) {
-        } else {
-            if (var24 <= 0.0) {
-                if (var8 != null) {
-                    arg0Cd.cdList.remove(var8);
-                    var8.frames = 0.0;
-                    var8.cb = null;
-                    arg0Cd.fastCheck.remove(var8.k);
-                }
-            } else {
-                arg0Cd.fastCheck.set(176160768, true);
-                if (var8 != null) {
-                    var8.frames = var24;
-                } else {
-                    arg0Cd.cdList.push(new CdInst(176160768, var24));
-                }
-            }
-            if (null != null) {
-                if (var24 <= 0.0) {
-                    (null : () -> Dynamic)();
-                } else {
-                    var40 = arg0Cd._getCdObject(176160768);
-                    if (var40 == null) {
-                        throw 'cannot bind onComplete(${176160768}): cooldown ${176160768} isn\'t running';
-                    }
-                    var40.cb = null;
-                }
-            }
-        }
+        arg0Cd._setCd(176160768, 0.5 * this.cd.baseFps, false, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.shakeS(0.0, 0.5, 5.0);
@@ -1209,37 +999,7 @@ class MeetCollectorEnd extends GameCinematic {
         }
         curLevelViewport.customSlowSpeed = cast(var6, Float);
         var cd2: Cooldown = curLevelViewport.cd;
-        var var32: Float = Math.ffloor(99999.0 * curLevelViewport.cd.baseFps * 1000.0) / 1000.0;
-        var var14: CdInst = cd2._getCdObject(159383552);
-        if (var14 != null && var32 < var14.frames && false) {
-        } else {
-            if (var32 <= 0.0) {
-                if (var14 != null) {
-                    cd2.cdList.remove(var14);
-                    var14.frames = 0.0;
-                    var14.cb = null;
-                    cd2.fastCheck.remove(var14.k);
-                }
-            } else {
-                cd2.fastCheck.set(159383552, true);
-                if (var14 != null) {
-                    var14.frames = var32;
-                } else {
-                    cd2.cdList.push(new CdInst(159383552, var32));
-                }
-            }
-            if (null != null) {
-                if (var32 <= 0.0) {
-                    (null : () -> Dynamic)();
-                } else {
-                    var49 = cd2._getCdObject(159383552);
-                    if (var49 == null) {
-                        throw 'cannot bind onComplete(${159383552}): cooldown ${159383552} isn\'t running';
-                    }
-                    var49.cb = null;
-                }
-            }
-        }
+        cd2._setCd(159383552, 99999.0 * curLevelViewport.cd.baseFps, false, null);
     
         }, 0, null);
         this.cm.__add(function(): Void {
@@ -1349,37 +1109,7 @@ class MeetCollectorEnd extends GameCinematic {
         }
         curLevelViewport.customSlowSpeed = cast(var6, Float);
         var cd2: Cooldown = curLevelViewport.cd;
-        var var32: Float = Math.ffloor(99999.0 * curLevelViewport.cd.baseFps * 1000.0) / 1000.0;
-        var var14: CdInst = cd2._getCdObject(159383552);
-        if (var14 != null && var32 < var14.frames && false) {
-        } else {
-            if (var32 <= 0.0) {
-                if (var14 != null) {
-                    cd2.cdList.remove(var14);
-                    var14.frames = 0.0;
-                    var14.cb = null;
-                    cd2.fastCheck.remove(var14.k);
-                }
-            } else {
-                cd2.fastCheck.set(159383552, true);
-                if (var14 != null) {
-                    var14.frames = var32;
-                } else {
-                    cd2.cdList.push(new CdInst(159383552, var32));
-                }
-            }
-            if (null != null) {
-                if (var32 <= 0.0) {
-                    (null : () -> Dynamic)();
-                } else {
-                    var49 = cd2._getCdObject(159383552);
-                    if (var49 == null) {
-                        throw 'cannot bind onComplete(${159383552}): cooldown ${159383552} isn\'t running';
-                    }
-                    var49.cb = null;
-                }
-            }
-        }
+        cd2._setCd(159383552, 99999.0 * curLevelViewport.cd.baseFps, false, null);
     
         }, 0, null);
         this.cm.__add(function() {
@@ -2339,38 +2069,7 @@ class MeetCollectorEnd extends GameCinematic {
         if (cd3.fastCheck.exists(180355072)) {
             var44 = true;
         } else {
-            var var153: Float = Math.ffloor(var144 * 1000.0) / 1000.0;
-            var var156: CdInst = cd3._getCdObject(180355072);
-            if (var156 != null && var153 < var156.frames && false) {
-            } else {
-                if (var153 <= 0.0) {
-                    if (var156 != null) {
-                        cd3.cdList.remove(var156);
-                        var156.frames = 0.0;
-                        var156.cb = null;
-                        cd3.fastCheck.remove(var156.k);
-                    }
-                } else {
-                    cd3.fastCheck.set(180355072, true);
-                    if (var156 != null) {
-                        var156.frames = var153;
-                    } else {
-                        cd3.cdList.push(new CdInst(180355072, var153));
-                    }
-                }
-                if (null != null) {
-                    if (var153 <= 0.0) {
-                        (null : () -> Dynamic)();
-                    } else {
-                        var var175: CdInst;
-                        var175 = cd3._getCdObject(180355072);
-                        if (var175 == null) {
-                            throw 'cannot bind onComplete(${180355072}): cooldown ${180355072} isn\'t running';
-                        }
-                        var175.cb = null;
-                    }
-                }
-            }
+            cd3._setCd(180355072, var144, false, null);
             var44 = false;
         }
         if (!var44) {

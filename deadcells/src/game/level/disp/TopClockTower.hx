@@ -713,7 +713,7 @@ class TopClockTower extends BiomeDisp {
             if (cd2.fastCheck.exists(452984832)) {
                 var14 = true;
             } else {
-                cd2._setCd(452984832, var78, null);
+                cd2._setCd(452984832, var78, false, null);
                 var14 = false;
             }
             var106 = !var14;

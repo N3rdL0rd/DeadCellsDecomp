@@ -44,37 +44,7 @@ class DiscoverPurpleBridge extends GameCinematic {
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         curLevelViewport.customSlowSpeed = -1.0;
         var cd2: Cooldown = curLevelViewport.cd;
-        var var28: Float = Math.ffloor(3.0 * curLevelViewport.cd.baseFps * 1000.0) / 1000.0;
-        var var11: CdInst = cd2._getCdObject(159383552);
-        if (var11 != null && var28 < var11.frames && false) {
-        } else {
-            if (var28 <= 0.0) {
-                if (var11 != null) {
-                    cd2.cdList.remove(var11);
-                    var11.frames = 0.0;
-                    var11.cb = null;
-                    cd2.fastCheck.remove(var11.k);
-                }
-            } else {
-                cd2.fastCheck.set(159383552, true);
-                if (var11 != null) {
-                    var11.frames = var28;
-                } else {
-                    cd2.cdList.push(new CdInst(159383552, var28));
-                }
-            }
-            if (null != null) {
-                if (var28 <= 0.0) {
-                    (null : () -> Dynamic)();
-                } else {
-                    var44 = cd2._getCdObject(159383552);
-                    if (var44 == null) {
-                        throw 'cannot bind onComplete(${159383552}): cooldown ${159383552} isn\'t running';
-                    }
-                    var44.cb = null;
-                }
-            }
-        }
+        cd2._setCd(159383552, 3.0 * curLevelViewport.cd.baseFps, false, null);
     
         }, 0, null);
         this.cm.__add(function(): Void {
@@ -100,69 +70,9 @@ class DiscoverPurpleBridge extends GameCinematic {
         var var25: Float = (-1.0 - curLevelViewport.tiltY) * 0.12;
         curLevelViewport.tiltY = tiltY2 + var25;
         var cd2: Cooldown = curLevelViewport.cd;
-        var var34: Float = Math.ffloor(0.2 * curLevelViewport.cd.baseFps * 1000.0) / 1000.0;
-        var var11: CdInst = cd2._getCdObject(557842432);
-        if (var11 != null && var34 < var11.frames && false) {
-        } else {
-            if (var34 <= 0.0) {
-                if (var11 != null) {
-                    cd2.cdList.remove(var11);
-                    var11.frames = 0.0;
-                    var11.cb = null;
-                    cd2.fastCheck.remove(var11.k);
-                }
-            } else {
-                cd2.fastCheck.set(557842432, true);
-                if (var11 != null) {
-                    var11.frames = var34;
-                } else {
-                    cd2.cdList.push(new CdInst(557842432, var34));
-                }
-            }
-            if (null != null) {
-                if (var34 <= 0.0) {
-                    (null : () -> Dynamic)();
-                } else {
-                    var50 = cd2._getCdObject(557842432);
-                    if (var50 == null) {
-                        throw 'cannot bind onComplete(${557842432}): cooldown ${557842432} isn\'t running';
-                    }
-                    var50.cb = null;
-                }
-            }
-        }
+        cd2._setCd(557842432, 0.2 * curLevelViewport.cd.baseFps, false, null);
         var cd3: Cooldown = curLevelViewport.cd;
-        var var72: Float = Math.ffloor(0.2 * curLevelViewport.cd.baseFps * 1000.0) / 1000.0;
-        var var75: CdInst = cd3._getCdObject(562036736);
-        if (var75 != null && var72 < var75.frames && false) {
-        } else {
-            if (var72 <= 0.0) {
-                if (var75 != null) {
-                    cd3.cdList.remove(var75);
-                    var75.frames = 0.0;
-                    var75.cb = null;
-                    cd3.fastCheck.remove(var75.k);
-                }
-            } else {
-                cd3.fastCheck.set(562036736, true);
-                if (var75 != null) {
-                    var75.frames = var72;
-                } else {
-                    cd3.cdList.push(new CdInst(562036736, var72));
-                }
-            }
-            if (null != null) {
-                if (var72 <= 0.0) {
-                    (null : () -> Dynamic)();
-                } else {
-                    var96 = cd3._getCdObject(562036736);
-                    if (var96 == null) {
-                        throw 'cannot bind onComplete(${562036736}): cooldown ${562036736} isn\'t running';
-                    }
-                    var96.cb = null;
-                }
-            }
-        }
+        cd3._setCd(562036736, 0.2 * curLevelViewport.cd.baseFps, false, null);
     
         }, 0, null);
         this.cm.__add(function(): Void {

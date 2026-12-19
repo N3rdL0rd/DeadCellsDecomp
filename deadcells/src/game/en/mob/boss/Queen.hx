@@ -284,9 +284,9 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             focus.isActive = true;
         }
         var lDispCd: Cooldown = this._level.lDisp.cd;
-        lDispCd._setCd(423624704, 2.0 * this._level.lDisp.cd.baseFps, null);
+        lDispCd._setCd(423624704, 2.0 * this._level.lDisp.cd.baseFps, false, null);
         var lDispCd2: Cooldown = this._level.lDisp.cd;
-        lDispCd2._setCd(260046848, 99999.0 * this._level.lDisp.cd.baseFps, null);
+        lDispCd2._setCd(260046848, 99999.0 * this._level.lDisp.cd.baseFps, false, null);
         if (this.nemesisTarget != null) {
             var nemesisTargetCd: tool.Cooldown = this.nemesisTarget.cd;
             nemesisTargetCd._setF(1063256064, 99999.0 * this.nemesisTarget.cd.baseFps, false);
