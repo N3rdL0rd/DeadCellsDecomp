@@ -222,7 +222,7 @@ class BehemothHammer extends tool.Cooldown.Weapon {
             if (var189 == null) {
                 var189 = 99999;
             }
-            var p: HSprite = new HSprite(Assets.fxWeapon, atkFx2, 0, null);
+            var p: HSprite = new HSprite(Assets.fxWeapon, atkFx2);
             if (ownerSpr != null) {
                 ownerSpr.addChild(p);
             }

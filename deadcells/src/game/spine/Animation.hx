@@ -1015,7 +1015,9 @@ class DeformTimeline extends spine.Animation.CurveTimeline {
                         setupVertices = vertexAttachment.vertices;
                         i = 0;
                         while (i < vertexCount) {
-                            vertices[i] = vertices[i] + (setupVertices[i] - vertices[i]) * alpha;
+                            var varrmw0: Float;
+                            varrmw0 = vertices[i];
+                            vertices[i] = varrmw0 + (setupVertices[i] - vertices[i]) * alpha;
                             i++;
                         }
                     } else {
@@ -1071,7 +1073,9 @@ class DeformTimeline extends spine.Animation.CurveTimeline {
                 } else {
                     i = 0;
                     while (i < vertexCount) {
-                        vertices[i] = vertices[i] + (lastVertices[i] - vertices[i]) * alpha;
+                        var varrmw0: Float;
+                        varrmw0 = vertices[i];
+                        vertices[i] = varrmw0 + (lastVertices[i] - vertices[i]) * alpha;
                         i++;
                     }
                 }
@@ -1115,7 +1119,9 @@ class DeformTimeline extends spine.Animation.CurveTimeline {
                 i = 0;
                 while (i < vertexCount) {
                     prev = prevVertices[i];
-                    vertices[i] = vertices[i] + (prev + (nextVertices[i] - prev) * percent - vertices[i]) * alpha;
+                    var varrmw0: Float;
+                    varrmw0 = vertices[i];
+                    vertices[i] = varrmw0 + (prev + (nextVertices[i] - prev) * percent - vertices[i]) * alpha;
                     i++;
                 }
             }

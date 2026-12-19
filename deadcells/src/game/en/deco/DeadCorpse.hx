@@ -53,7 +53,7 @@ class DeadCorpse extends en.deco.Pendulum {
             if (var28 == null) {
                 var28 = 0;
             }
-            dc = new HSprite(this._level.slib, dcName + "_noblood", var28, null);
+            dc = new HSprite(this._level.slib, dcName + "_noblood", var28);
             if (null != null) {
                 null.addChild(dc);
             }
@@ -70,7 +70,7 @@ class DeadCorpse extends en.deco.Pendulum {
             if (var73 == null) {
                 var73 = 0;
             }
-            dc = new HSprite(this._level.slib, dcName, var73, null);
+            dc = new HSprite(this._level.slib, dcName, var73);
             if (null != null) {
                 null.addChild(dc);
             }

@@ -37,7 +37,7 @@ class RewardPopup extends Process {
         var ii: tool.InventItem = tool.InventItem.fromItem(item.id, null);
         super.createRootInLayers(this.parent.root, Const.ROOT_DP_MENU);
         this.controller = Boot.ME.controller.createAccess("RewardPopup", true);
-        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
+        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite");
         var zzParent0: h2d.Object<Dynamic> = null;
         if (zzParent0 != null) {
             zzParent0.addChild(hSprite);
@@ -74,7 +74,7 @@ class RewardPopup extends Process {
             this.title = Assets.makeMedievalText(GetText.inlineL113(Lang.t, "NOUVEL OBJET DÉBLOQUÉ !", null), null, this.wrapper, null);
         }
         var wrapper2: h2d.Object<Dynamic> = this.wrapper;
-        var hSprite2: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
+        var hSprite2: HSprite = new HSprite(Assets.ui, "walterWhite");
         if (wrapper2 != null) {
             wrapper2.addChild(hSprite2);
         }
@@ -94,7 +94,7 @@ class RewardPopup extends Process {
         }
         this.topLine.alpha = cast(v02, Float);
         var wrapper3: h2d.Object<Dynamic> = this.wrapper;
-        var hSprite3: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
+        var hSprite3: HSprite = new HSprite(Assets.ui, "walterWhite");
         if (wrapper3 != null) {
             wrapper3.addChild(hSprite3);
         }

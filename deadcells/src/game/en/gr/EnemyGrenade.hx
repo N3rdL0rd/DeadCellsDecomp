@@ -70,7 +70,7 @@ class EnemyGrenade extends en.Grenade {
         } else {
             spr2.setEmptyTexture();
         }
-        var hSprite: HSprite = new HSprite(Assets.gameElements, "ennemyGrenadeGlow", 0, null);
+        var hSprite: HSprite = new HSprite(Assets.gameElements, "ennemyGrenadeGlow");
         if (__dcNp != null) {
             __dcNp.addChild(hSprite);
         }

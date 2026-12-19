@@ -51,7 +51,7 @@ class SideDoor extends en.inter.Exit {
         if (var105 == null) {
             var105 = 0.0;
         }
-        var hSprite: HSprite = new HSprite(this._level.slib, "enterDoorFront", 0, null);
+        var hSprite: HSprite = new HSprite(this._level.slib, "enterDoorFront");
         if (null != null) {
             null.addChild(hSprite);
         }
@@ -83,7 +83,7 @@ class SideDoor extends en.inter.Exit {
         if (var144 == null) {
             var144 = 0.0;
         }
-        var hSprite2: HSprite = new HSprite(this._level.slib, "enterDoorGrid", 0, null);
+        var hSprite2: HSprite = new HSprite(this._level.slib, "enterDoorGrid");
         if (null != null) {
             null.addChild(hSprite2);
         }

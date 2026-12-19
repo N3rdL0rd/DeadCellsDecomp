@@ -229,20 +229,20 @@ class ItemAltar extends en.Interactive {
             if (var46) {
                 bmp = null;
                 if (this.item.hasAffix("QuadDamage")) {
-                    bmp = new h2d.Bitmap(Assets.gameElements.getTile("affectQuad", 0, (null : libs.heaps.slib.TileFlipMode)), null);
+                    bmp = new h2d.Bitmap(Assets.gameElements.getTile("affectQuad"), null);
                 } else {
                     if (this.item.hasAffix("DoubleDamage")) {
-                        bmp = new h2d.Bitmap(Assets.gameElements.getTile("affectDouble", 0, (null : libs.heaps.slib.TileFlipMode)), null);
+                        bmp = new h2d.Bitmap(Assets.gameElements.getTile("affectDouble"), null);
                     } else {
                         if (this.item.hasAffix("Leech")) {
-                            bmp = new h2d.Bitmap(Assets.gameElements.getTile("affectLeech", 0, (null : libs.heaps.slib.TileFlipMode)), null);
+                            bmp = new h2d.Bitmap(Assets.gameElements.getTile("affectLeech"), null);
                         } else {
                             for (a in this.item.affixes) {
                                 dataAffix = Data.affix;
                                 byId2 = dataAffix.byId;
                                 affix = dataAffix.byId.get(a);
                                 if (affix.group == 3 && !cast(affix.commonProps.isBadAffix, Bool)) {
-                                    bmp = new h2d.Bitmap(Assets.gameElements.getTile("affectStar", 0, (null : libs.heaps.slib.TileFlipMode)), null);
+                                    bmp = new h2d.Bitmap(Assets.gameElements.getTile("affectStar"), null);
                                     break;
                                 }
                             }
@@ -386,7 +386,7 @@ class ItemAltar extends en.Interactive {
         if (var5 == null) {
             var5 = 0;
         }
-        var hSprite: HSprite = new HSprite(Assets.gameElements, "steleWeaponLink", var5, null);
+        var hSprite: HSprite = new HSprite(Assets.gameElements, "steleWeaponLink", var5);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite);
         }
@@ -413,7 +413,7 @@ class ItemAltar extends en.Interactive {
         if (var63 == null) {
             var63 = 0;
         }
-        var hSprite2: HSprite = new HSprite(Assets.gameElements, "steleWeaponLinkGlow", var63, null);
+        var hSprite2: HSprite = new HSprite(Assets.gameElements, "steleWeaponLinkGlow", var63);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite2);
         }

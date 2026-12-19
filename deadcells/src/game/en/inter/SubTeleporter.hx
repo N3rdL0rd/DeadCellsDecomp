@@ -370,7 +370,7 @@ class SubTeleporter extends en.Interactive {
         var to: { var isTeleporter: Bool; var pt: tool.CPoint; };
         if (this.tpId == "MI_BankChallenge" && this._level.map.id == "Bank") {
             to = this.getTarget(true);
-            new cine.SubTeleportation(by, this, to.pt, to.isTeleporter, function() {}, () -> (pr.Level.inlineL41(this._level.entitiesByClass, 37352) : Array<Dynamic>)[0].endChallenge(true));
+            new cine.SubTeleportation(by, this, to.pt, to.isTeleporter, function() {}, () -> (pr.Level.inlineL41(this._level.entitiesByClass, 37352) : Array<en.MIChallengeRoom>)[0].endChallenge(true));
             return;
         }
         to = this.getTarget();

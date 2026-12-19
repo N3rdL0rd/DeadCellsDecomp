@@ -364,7 +364,7 @@ class Pulley extends en.LevelTrap {
         if (var82 == null) {
             var82 = 0;
         }
-        var hSprite: HSprite = new HSprite(Assets.gameElements, "gear", var82, null);
+        var hSprite: HSprite = new HSprite(Assets.gameElements, "gear", var82);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite);
         }
@@ -389,7 +389,7 @@ class Pulley extends en.LevelTrap {
         if (var99 == null) {
             var99 = 0;
         }
-        var hSprite2: HSprite = new HSprite(Assets.gameElements, "gear", var99, null);
+        var hSprite2: HSprite = new HSprite(Assets.gameElements, "gear", var99);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite2);
         }
@@ -432,7 +432,7 @@ class Pulley extends en.LevelTrap {
                     var134 = 0;
                 }
                 var hSprite3: HSprite;
-                hSprite3 = new HSprite(Assets.gameElements, "pulleyInteriorLeft", var134, null);
+                hSprite3 = new HSprite(Assets.gameElements, "pulleyInteriorLeft", var134);
                 if (__dcNp != null) {
                     __dcNp.addChild(hSprite3);
                 }
@@ -463,7 +463,7 @@ class Pulley extends en.LevelTrap {
                     var151 = 0;
                 }
                 var hSprite4: HSprite;
-                hSprite4 = new HSprite(Assets.gameElements, "pulleyInteriorRight", var151, null);
+                hSprite4 = new HSprite(Assets.gameElements, "pulleyInteriorRight", var151);
                 if (__dcNp != null) {
                     __dcNp.addChild(hSprite4);
                 }

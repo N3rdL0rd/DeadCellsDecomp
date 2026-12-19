@@ -82,7 +82,7 @@ class Throne extends en.Interactive {
         if (var62 == null) {
             var62 = 0;
         }
-        var hSprite: HSprite = new HSprite(this._level.slib, "trhoneBrokenGlow", var62, null);
+        var hSprite: HSprite = new HSprite(this._level.slib, "trhoneBrokenGlow", var62);
         if (null != null) {
             null.addChild(hSprite);
         }

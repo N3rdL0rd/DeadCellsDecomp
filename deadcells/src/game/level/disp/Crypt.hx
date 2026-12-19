@@ -317,7 +317,9 @@ class Crypt extends BiomeDisp {
                 decoGrid2 = lmap2.decoGrid;
                 var var144: Int;
                 var144 = 1 << Type.enumIndex(var47);
-                decoGrid2[var141] = decoGrid2[var141] | var144;
+                var varrmw0: Int;
+                varrmw0 = decoGrid2[var141];
+                decoGrid2[var141] = varrmw0 | var144;
             }
         }
     }

@@ -39,7 +39,7 @@ class Dodge extends tool.Cooldown.HeroMainSkill {
         if (this.canUse() && this.hero.controlsLocked() && !this.hero.weaponsManager.tryToCancelCharge(false)) {
             if (!this.hero._level.game.hasCinematic()) {
                 if (this.hero.affects[8].length <= 0) {
-                    if (this.hero.affects[23].length <= 0 && (pr.Level.inlineL41(this.hero._level.entitiesByClass, 17969) : Array<Dynamic>).length == 0) {
+                    if (this.hero.affects[23].length <= 0 && (pr.Level.inlineL41(this.hero._level.entitiesByClass, 17969) : Array<en.Homunculus>).length == 0) {
                         var cd2: tool.Cooldown;
                         cd2 = this.cd;
                         cd2._setF(744488960, 0.3 * this.cd.baseFps, false);

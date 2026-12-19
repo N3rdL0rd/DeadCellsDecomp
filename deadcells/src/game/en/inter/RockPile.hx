@@ -57,7 +57,7 @@ class RockPile extends en.Interactive {
             if (var109 == null) {
                 var109 = 0;
             }
-            e = new HSprite(slib2, "gravatsParticle", var109, null);
+            e = new HSprite(slib2, "gravatsParticle", var109);
             if (null != null) {
                 null.addChild(e);
             }

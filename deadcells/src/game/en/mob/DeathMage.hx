@@ -307,7 +307,7 @@ class DeathMage extends en.Mob {
         if (var156 == null) {
             var156 = 0;
         }
-        var hSprite: HSprite = new HSprite(get3, "idle", var156, null);
+        var hSprite: HSprite = new HSprite(get3, "idle", var156);
         if (null != null) {
             null.addChild(hSprite);
         }

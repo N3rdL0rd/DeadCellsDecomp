@@ -232,7 +232,7 @@ class Hurler extends en.Mob {
         if (var153 == null) {
             var153 = 0;
         }
-        var hSprite: HSprite = new HSprite(Assets.gameElements, "explosiveBarrel", var153, null);
+        var hSprite: HSprite = new HSprite(Assets.gameElements, "explosiveBarrel", var153);
         if (parentSprite != null) {
             parentSprite.addChild(hSprite);
         }

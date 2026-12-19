@@ -369,7 +369,7 @@ class Grenade extends Entity {
         if (var6 == null) {
             var6 = 0;
         }
-        var s: HSprite = new HSprite(this.spr.lib, this.spr.groupName, var6, null);
+        var s: HSprite = new HSprite(this.spr.lib, this.spr.groupName, var6);
         if (null != null) {
             null.addChild(s);
         }

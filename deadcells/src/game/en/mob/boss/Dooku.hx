@@ -161,7 +161,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.speedMultiplier = 0.75;
         super.init();
         if (this.manager == null) {
-            this.manager = (pr.Level.inlineL41(this._level.entitiesByClass, 23126) : Array<Dynamic>)[0];
+            this.manager = (pr.Level.inlineL41(this._level.entitiesByClass, 23126) : Array<en.DookuManager>)[0];
         }
         this._level.fx.gravityFactor = 1.0;
         var var13: Room;
@@ -190,8 +190,8 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
             this.roomMiddle = new tool.CPoint(var68, var70.y + middleM.cy);
         }
-        this.levelUpSteps.push(cast { curLB: 1, lifeStep: 0.8, cond: null });
-        this.levelUpSteps.push(cast { curLB: 2, lifeStep: 0.45, cond: null });
+        this.levelUpSteps.push({ curLB: 1, lifeStep: 0.8, cond: null });
+        this.levelUpSteps.push({ curLB: 2, lifeStep: 0.45, cond: null });
         if (this.phaseActions == null) {
             this.phaseActions = ([] : Array<RandDeck>);
             var phase1Action: RandDeck = new RandDeck(null);

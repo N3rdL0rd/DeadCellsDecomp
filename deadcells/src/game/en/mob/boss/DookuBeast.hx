@@ -213,7 +213,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public override function init(): Void {
         if (this.manager == null) {
-            this.manager = (pr.Level.inlineL41(this._level.entitiesByClass, 23126) : Array<Dynamic>)[0];
+            this.manager = (pr.Level.inlineL41(this._level.entitiesByClass, 23126) : Array<en.DookuManager>)[0];
         }
         this.rseed = new Rand(this._level.map.seed);
         this.currentBossCells = this._level.game.user.br_numActivated();
@@ -241,8 +241,8 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         this.skyBallYSpawnPos = (this.floatingPlatforms[1].get_floorY() - 30) * 24;
         this.maxBattleZoneY = (this.combatRoom.y + this.combatRoom.hei) * 24;
-        this.levelUpSteps.push(cast { curLB: 1, lifeStep: 0.65, cond: null });
-        this.levelUpSteps.push(cast { curLB: 2, lifeStep: 0.35, cond: null });
+        this.levelUpSteps.push({ curLB: 1, lifeStep: 0.65, cond: null });
+        this.levelUpSteps.push({ curLB: 2, lifeStep: 0.35, cond: null });
         if (this.phase1Action == null) {
             this.phase1Action = new RandDeck(this.rseed.random);
             this.phase1Action.push(en.mob.boss.DookuBeastAction.HeadLaser);
@@ -4301,7 +4301,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (var14 == null) {
             var14 = 0.0;
         }
-        var alertGradient: HSprite = new HSprite(this._level.slib, "rampRedDookuMeteor", 0, null);
+        var alertGradient: HSprite = new HSprite(this._level.slib, "rampRedDookuMeteor");
         if (null != null) {
             null.addChild(alertGradient);
         }
@@ -4335,7 +4335,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (var96 == null) {
             var96 = 0.0;
         }
-        var alertGradient1: HSprite = new HSprite(this._level.slib, "rampRedDookuMeteor", 0, null);
+        var alertGradient1: HSprite = new HSprite(this._level.slib, "rampRedDookuMeteor");
         if (null != null) {
             null.addChild(alertGradient1);
         }
@@ -4369,7 +4369,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (var134 == null) {
             var134 = 0.0;
         }
-        var alertGradient11: HSprite = new HSprite(this._level.slib, "rampRedDookuMeteor", 0, null);
+        var alertGradient11: HSprite = new HSprite(this._level.slib, "rampRedDookuMeteor");
         if (null != null) {
             null.addChild(alertGradient11);
         }
@@ -19099,7 +19099,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var __dcNp: Null<h2d.Object<Dynamic>> = null;
         var __dcNs: Null<Bool> = null;
         var fxDooku: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.FxDooku);
-        var alertSmoke: HSprite = new HSprite(fxDooku, "dookuBigSmokeFx", 0, null);
+        var alertSmoke: HSprite = new HSprite(fxDooku, "dookuBigSmokeFx");
         if (__dcNp != null) {
             __dcNp.addChild(alertSmoke);
         }
@@ -20387,7 +20387,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     if (var942 == null) {
                         var942 = 0.0;
                     }
-                    hSprite = new HSprite(tryGetAtlas2, "dookuFist", 0, null);
+                    hSprite = new HSprite(tryGetAtlas2, "dookuFist");
                     if (__dcNp != null) {
                         __dcNp.addChild(hSprite);
                     }

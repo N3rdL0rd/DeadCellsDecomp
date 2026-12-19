@@ -37,7 +37,7 @@ class LineSelector extends Process {
         this.canCancel = true;
         super.createRootInLayers(Main.ME.root, Const.ROOT_DP_CTX_UI);
         var var10: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }> = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(2);
-        var10[0] = cast { acts: [14], label: Lang.t.get("Valider", null), cond: null };
+        var10[0] = cast { acts: [14], label: Lang.t.get("Valider", null), cond: (null : (Void -> Bool)) };
         var10[1] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: () -> this.canCancel };
         super.createControlLabel(cast hl.types.ArrayObj.alloc(var10));
         this.box = UIBox.drawBoxValidation(0.0, 0.0, 2, 6, false, null);
@@ -54,7 +54,7 @@ class LineSelector extends Process {
         if (var32 == null) {
             var32 = 0.0;
         }
-        var hSprite: HSprite = new HSprite(Assets.ui, "arrowLight", 0, null);
+        var hSprite: HSprite = new HSprite(Assets.ui, "arrowLight");
         var zzParent0: h2d.Object<Dynamic> = null;
         if (zzParent0 != null) {
             zzParent0.addChild(hSprite);
@@ -78,7 +78,7 @@ class LineSelector extends Process {
         if (var109 == null) {
             var109 = 0.0;
         }
-        var hSprite2: HSprite = new HSprite(Assets.ui, "arrowLight", 0, null);
+        var hSprite2: HSprite = new HSprite(Assets.ui, "arrowLight");
         var zzParent1: h2d.Object<Dynamic> = null;
         if (zzParent1 != null) {
             zzParent1.addChild(hSprite2);

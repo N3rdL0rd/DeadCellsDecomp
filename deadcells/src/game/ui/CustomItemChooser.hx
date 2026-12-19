@@ -61,7 +61,7 @@ class CustomItemChooser extends Process {
         if (cg != null) {
             cg.blur();
         }
-        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
+        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite");
         var zzParent0: h2d.Object<Dynamic> = null;
         if (zzParent0 != null) {
             zzParent0.addChild(hSprite);
@@ -94,7 +94,7 @@ class CustomItemChooser extends Process {
         this.fbItems.set_verticalAlign(h2d.FlowAlign.Middle);
         this.fbItems.set_horizontalAlign(h2d.FlowAlign.Middle);
         this.root.addChildAt(this.fbItems, 1);
-        this.selectionSG = new h2d.TileGroup.ScaleGrid(Assets.ui.getTile("boxSelect", 0, (null : libs.heaps.slib.TileFlipMode)), 8, 8, null);
+        this.selectionSG = new h2d.TileGroup.ScaleGrid(Assets.ui.getTile("boxSelect"), 8, 8, null);
         this.root.addChildAt(this.selectionSG, 2);
         var ii: tool.InventItem;
         this.items = ([] : Array<{ var cx: Int; var cy: Int; var f: h2d.Flow; var ii: tool.InventItem; }>);
@@ -131,7 +131,7 @@ class CustomItemChooser extends Process {
         if (var192 == null) {
             var192 = 0.0;
         }
-        var hSprite2: HSprite = new HSprite(Assets.ui, "sliderButtonOff", 0, null);
+        var hSprite2: HSprite = new HSprite(Assets.ui, "sliderButtonOff");
         if (mask2 != null) {
             mask2.addChild(hSprite2);
         }
@@ -683,7 +683,7 @@ class CustomItemChooser extends Process {
                                 var54[1] = cast var50;
                                 var54[2] = cast var51;
                                 var54[3] = cast var52;
-                                var54[4] = cast { acts: [16], label: get2, cond: null };
+                                var54[4] = cast { acts: [16], label: get2, cond: (null : (Void -> Bool)) };
                                 this.createControlLabel(cast hl.types.ArrayObj.alloc(var54));
                             } else {
                                 var416 = { acts: [20], label: Lang.t.get("Retirer", null), cond: null };
@@ -692,7 +692,7 @@ class CustomItemChooser extends Process {
                                 var455 = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(3);
                                 var455[0] = cast var416;
                                 var455[1] = cast var432;
-                                var455[2] = cast { acts: [16], label: get3, cond: null };
+                                var455[2] = cast { acts: [16], label: get3, cond: (null : (Void -> Bool)) };
                                 this.createControlLabel(cast hl.types.ArrayObj.alloc(var455));
                             }
                             this.curSkillSelected = arg0CurSkillSelected2;
@@ -1023,7 +1023,7 @@ class CustomItemChooser extends Process {
                     var940[1] = cast var885;
                     var940[2] = cast var901;
                     var940[3] = cast var917;
-                    var940[4] = cast { acts: [16], label: get6, cond: null };
+                    var940[4] = cast { acts: [16], label: get6, cond: (null : (Void -> Bool)) };
                     this.createControlLabel(cast hl.types.ArrayObj.alloc(var940));
                 } else {
                     var963 = { acts: [20], label: Lang.t.get("Retirer", null), cond: null };
@@ -1032,7 +1032,7 @@ class CustomItemChooser extends Process {
                     var1002 = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(3);
                     var1002[0] = cast var963;
                     var1002[1] = cast var979;
-                    var1002[2] = cast { acts: [16], label: get7, cond: null };
+                    var1002[2] = cast { acts: [16], label: get7, cond: (null : (Void -> Bool)) };
                     this.createControlLabel(cast hl.types.ArrayObj.alloc(var1002));
                 }
             }
@@ -1570,7 +1570,7 @@ class CustomItemChooser extends Process {
                                 var54[1] = cast var50;
                                 var54[2] = cast var51;
                                 var54[3] = cast var52;
-                                var54[4] = cast { acts: [16], label: get2, cond: null };
+                                var54[4] = cast { acts: [16], label: get2, cond: (null : (Void -> Bool)) };
                                 this.createControlLabel(cast hl.types.ArrayObj.alloc(var54));
                             } else {
                                 var416 = { acts: [20], label: Lang.t.get("Retirer", null), cond: null };
@@ -1579,7 +1579,7 @@ class CustomItemChooser extends Process {
                                 var455 = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(3);
                                 var455[0] = cast var416;
                                 var455[1] = cast var432;
-                                var455[2] = cast { acts: [16], label: get3, cond: null };
+                                var455[2] = cast { acts: [16], label: get3, cond: (null : (Void -> Bool)) };
                                 this.createControlLabel(cast hl.types.ArrayObj.alloc(var455));
                             }
                             this.curSkillSelected = arg0CurSkillSelected2;
@@ -1910,7 +1910,7 @@ class CustomItemChooser extends Process {
                     var940[1] = cast var885;
                     var940[2] = cast var901;
                     var940[3] = cast var917;
-                    var940[4] = cast { acts: [16], label: get6, cond: null };
+                    var940[4] = cast { acts: [16], label: get6, cond: (null : (Void -> Bool)) };
                     this.createControlLabel(cast hl.types.ArrayObj.alloc(var940));
                 } else {
                     var963 = { acts: [20], label: Lang.t.get("Retirer", null), cond: null };
@@ -1919,7 +1919,7 @@ class CustomItemChooser extends Process {
                     var1002 = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(3);
                     var1002[0] = cast var963;
                     var1002[1] = cast var979;
-                    var1002[2] = cast { acts: [16], label: get7, cond: null };
+                    var1002[2] = cast { acts: [16], label: get7, cond: (null : (Void -> Bool)) };
                     this.createControlLabel(cast hl.types.ArrayObj.alloc(var1002));
                 }
             }
@@ -2458,7 +2458,7 @@ class CustomItemChooser extends Process {
                                 var54[1] = cast var50;
                                 var54[2] = cast var51;
                                 var54[3] = cast var52;
-                                var54[4] = cast { acts: [16], label: get2, cond: null };
+                                var54[4] = cast { acts: [16], label: get2, cond: (null : (Void -> Bool)) };
                                 this.createControlLabel(cast hl.types.ArrayObj.alloc(var54));
                             } else {
                                 var418 = { acts: [20], label: Lang.t.get("Retirer", null), cond: null };
@@ -2467,7 +2467,7 @@ class CustomItemChooser extends Process {
                                 var457 = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(3);
                                 var457[0] = cast var418;
                                 var457[1] = cast var434;
-                                var457[2] = cast { acts: [16], label: get3, cond: null };
+                                var457[2] = cast { acts: [16], label: get3, cond: (null : (Void -> Bool)) };
                                 this.createControlLabel(cast hl.types.ArrayObj.alloc(var457));
                             }
                             this.curSkillSelected = arg0CurSkillSelected2;
@@ -2798,7 +2798,7 @@ class CustomItemChooser extends Process {
                     var942[1] = cast var887;
                     var942[2] = cast var903;
                     var942[3] = cast var919;
-                    var942[4] = cast { acts: [16], label: get6, cond: null };
+                    var942[4] = cast { acts: [16], label: get6, cond: (null : (Void -> Bool)) };
                     this.createControlLabel(cast hl.types.ArrayObj.alloc(var942));
                 } else {
                     var965 = { acts: [20], label: Lang.t.get("Retirer", null), cond: null };
@@ -2807,7 +2807,7 @@ class CustomItemChooser extends Process {
                     var1004 = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(3);
                     var1004[0] = cast var965;
                     var1004[1] = cast var981;
-                    var1004[2] = cast { acts: [16], label: get7, cond: null };
+                    var1004[2] = cast { acts: [16], label: get7, cond: (null : (Void -> Bool)) };
                     this.createControlLabel(cast hl.types.ArrayObj.alloc(var1004));
                 }
             }
@@ -3344,7 +3344,7 @@ class CustomItemChooser extends Process {
                                 var54[1] = cast var50;
                                 var54[2] = cast var51;
                                 var54[3] = cast var52;
-                                var54[4] = cast { acts: [16], label: get2, cond: null };
+                                var54[4] = cast { acts: [16], label: get2, cond: (null : (Void -> Bool)) };
                                 this.createControlLabel(cast hl.types.ArrayObj.alloc(var54));
                             } else {
                                 var418 = { acts: [20], label: Lang.t.get("Retirer", null), cond: null };
@@ -3353,7 +3353,7 @@ class CustomItemChooser extends Process {
                                 var457 = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(3);
                                 var457[0] = cast var418;
                                 var457[1] = cast var434;
-                                var457[2] = cast { acts: [16], label: get3, cond: null };
+                                var457[2] = cast { acts: [16], label: get3, cond: (null : (Void -> Bool)) };
                                 this.createControlLabel(cast hl.types.ArrayObj.alloc(var457));
                             }
                             this.curSkillSelected = arg0CurSkillSelected2;
@@ -3684,7 +3684,7 @@ class CustomItemChooser extends Process {
                     var942[1] = cast var887;
                     var942[2] = cast var903;
                     var942[3] = cast var919;
-                    var942[4] = cast { acts: [16], label: get6, cond: null };
+                    var942[4] = cast { acts: [16], label: get6, cond: (null : (Void -> Bool)) };
                     this.createControlLabel(cast hl.types.ArrayObj.alloc(var942));
                 } else {
                     var965 = { acts: [20], label: Lang.t.get("Retirer", null), cond: null };
@@ -3693,7 +3693,7 @@ class CustomItemChooser extends Process {
                     var1004 = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(3);
                     var1004[0] = cast var965;
                     var1004[1] = cast var981;
-                    var1004[2] = cast { acts: [16], label: get7, cond: null };
+                    var1004[2] = cast { acts: [16], label: get7, cond: (null : (Void -> Bool)) };
                     this.createControlLabel(cast hl.types.ArrayObj.alloc(var1004));
                 }
             }
@@ -3708,7 +3708,7 @@ class CustomItemChooser extends Process {
         if (var375 == null) {
             var375 = 0.0;
         }
-        var hSprite3: HSprite = new HSprite(Assets.ui, "arrowDown", 0, null);
+        var hSprite3: HSprite = new HSprite(Assets.ui, "arrowDown");
         if (equipmentFlow2 != null) {
             equipmentFlow2.addChild(hSprite3);
         }
@@ -3732,7 +3732,7 @@ class CustomItemChooser extends Process {
         if (var399 == null) {
             var399 = 0.0;
         }
-        var hSprite4: HSprite = new HSprite(Assets.ui, "arrowDownEmpty", 0, null);
+        var hSprite4: HSprite = new HSprite(Assets.ui, "arrowDownEmpty");
         if (equipmentFlow3 != null) {
             equipmentFlow3.addChild(hSprite4);
         }
@@ -3755,7 +3755,7 @@ class CustomItemChooser extends Process {
         var f: h2d.Flow = new h2d.Flow(this.flowHelp);
         f.set_verticalAlign(h2d.FlowAlign.Middle);
         f.set_horizontalSpacing(Std.int(this.get_pixelScale() * 5.0));
-        var statusIcon: HSprite = new HSprite(Assets.ui, "locked", 0, null);
+        var statusIcon: HSprite = new HSprite(Assets.ui, "locked");
         if (f != null) {
             f.addChild(statusIcon);
         }
@@ -3814,7 +3814,7 @@ class CustomItemChooser extends Process {
                 var bmp: h2d.Drawable;
                 if (isLocked) {
                     var hSprite: HSprite;
-                    hSprite = new HSprite(Assets.ui, "locked", 0, null);
+                    hSprite = new HSprite(Assets.ui, "locked");
                     if (f != null) {
                         f.addChild(hSprite);
                     }
@@ -4264,7 +4264,7 @@ class CustomItemChooser extends Process {
                                 var54[1] = cast var50;
                                 var54[2] = cast var51;
                                 var54[3] = cast var52;
-                                var54[4] = cast { acts: [16], label: get2, cond: null };
+                                var54[4] = cast { acts: [16], label: get2, cond: (null : (Void -> Bool)) };
                                 this.createControlLabel(cast hl.types.ArrayObj.alloc(var54));
                             } else {
                                 var383 = { acts: [20], label: Lang.t.get("Retirer", null), cond: null };
@@ -4273,7 +4273,7 @@ class CustomItemChooser extends Process {
                                 var422 = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(3);
                                 var422[0] = cast var383;
                                 var422[1] = cast var399;
-                                var422[2] = cast { acts: [16], label: get3, cond: null };
+                                var422[2] = cast { acts: [16], label: get3, cond: (null : (Void -> Bool)) };
                                 this.createControlLabel(cast hl.types.ArrayObj.alloc(var422));
                             }
                             this.curSkillSelected = arg0CurSkillSelected2;
@@ -4604,7 +4604,7 @@ class CustomItemChooser extends Process {
                     var907[1] = cast var852;
                     var907[2] = cast var868;
                     var907[3] = cast var884;
-                    var907[4] = cast { acts: [16], label: get6, cond: null };
+                    var907[4] = cast { acts: [16], label: get6, cond: (null : (Void -> Bool)) };
                     this.createControlLabel(cast hl.types.ArrayObj.alloc(var907));
                 } else {
                     var930 = { acts: [20], label: Lang.t.get("Retirer", null), cond: null };
@@ -4613,7 +4613,7 @@ class CustomItemChooser extends Process {
                     var969 = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(3);
                     var969[0] = cast var930;
                     var969[1] = cast var946;
-                    var969[2] = cast { acts: [16], label: get7, cond: null };
+                    var969[2] = cast { acts: [16], label: get7, cond: (null : (Void -> Bool)) };
                     this.createControlLabel(cast hl.types.ArrayObj.alloc(var969));
                 }
             }
@@ -4960,17 +4960,17 @@ class CustomItemChooser extends Process {
         }
         if (this.curSkillSelected == null) {
             var var22: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }> = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(5);
-            var22[0] = cast { acts: [22, 23], label: Lang.t.get("Changer de groupe d'objet", null), cond: null };
-            var22[1] = cast { acts: [21], label: Lang.t.get("Changer la qualité", null), cond: null };
-            var22[2] = cast { acts: [20], label: Lang.t.get("Tout retirer", null), cond: null };
-            var22[3] = cast { acts: [14], label: Lang.t.get("Choisir", null), cond: null };
-            var22[4] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: null };
+            var22[0] = cast { acts: [22, 23], label: Lang.t.get("Changer de groupe d'objet", null), cond: (null : (Void -> Bool)) };
+            var22[1] = cast { acts: [21], label: Lang.t.get("Changer la qualité", null), cond: (null : (Void -> Bool)) };
+            var22[2] = cast { acts: [20], label: Lang.t.get("Tout retirer", null), cond: (null : (Void -> Bool)) };
+            var22[3] = cast { acts: [14], label: Lang.t.get("Choisir", null), cond: (null : (Void -> Bool)) };
+            var22[4] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) };
             super.createControlLabel(cast hl.types.ArrayObj.alloc(var22));
         } else {
             var var163: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }> = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(3);
-            var163[0] = cast { acts: [20], label: Lang.t.get("Retirer", null), cond: null };
-            var163[1] = cast { acts: [14], label: Lang.t.get("Valider", null), cond: null };
-            var163[2] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: null };
+            var163[0] = cast { acts: [20], label: Lang.t.get("Retirer", null), cond: (null : (Void -> Bool)) };
+            var163[1] = cast { acts: [14], label: Lang.t.get("Valider", null), cond: (null : (Void -> Bool)) };
+            var163[2] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) };
             super.createControlLabel(cast hl.types.ArrayObj.alloc(var163));
         }
     }
@@ -4987,17 +4987,17 @@ class CustomItemChooser extends Process {
         blackBG3.scaleY = var81;
         if (this.curSkillSelected == null) {
             var var12: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }> = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(5);
-            var12[0] = cast { acts: [22, 23], label: Lang.t.get("Changer de groupe d'objet", null), cond: null };
-            var12[1] = cast { acts: [21], label: Lang.t.get("Changer la qualité", null), cond: null };
-            var12[2] = cast { acts: [20], label: Lang.t.get("Tout retirer", null), cond: null };
-            var12[3] = cast { acts: [14], label: Lang.t.get("Choisir", null), cond: null };
-            var12[4] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: null };
+            var12[0] = cast { acts: [22, 23], label: Lang.t.get("Changer de groupe d'objet", null), cond: (null : (Void -> Bool)) };
+            var12[1] = cast { acts: [21], label: Lang.t.get("Changer la qualité", null), cond: (null : (Void -> Bool)) };
+            var12[2] = cast { acts: [20], label: Lang.t.get("Tout retirer", null), cond: (null : (Void -> Bool)) };
+            var12[3] = cast { acts: [14], label: Lang.t.get("Choisir", null), cond: (null : (Void -> Bool)) };
+            var12[4] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) };
             super.createControlLabel(cast hl.types.ArrayObj.alloc(var12));
         } else {
             var var172: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }> = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(3);
-            var172[0] = cast { acts: [20], label: Lang.t.get("Retirer", null), cond: null };
-            var172[1] = cast { acts: [14], label: Lang.t.get("Valider", null), cond: null };
-            var172[2] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: null };
+            var172[0] = cast { acts: [20], label: Lang.t.get("Retirer", null), cond: (null : (Void -> Bool)) };
+            var172[1] = cast { acts: [14], label: Lang.t.get("Valider", null), cond: (null : (Void -> Bool)) };
+            var172[2] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) };
             super.createControlLabel(cast hl.types.ArrayObj.alloc(var172));
         }
         this.equipmentFlow.set_horizontalSpacing(Std.int(this.get_pixelScale() * 5.0));
@@ -6166,34 +6166,34 @@ class CustomItemChooser extends Process {
                                 }
                                 if (this.curSkillSelected == null) {
                                     var63 = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(5);
-                                    var63[0] = cast { acts: [22, 23], label: Lang.t.get("Changer de groupe d'objet", null), cond: null };
-                                    var63[1] = cast { acts: [21], label: Lang.t.get("Changer la qualité", null), cond: null };
-                                    var63[2] = cast { acts: [20], label: Lang.t.get("Tout retirer", null), cond: null };
-                                    var63[3] = cast { acts: [14], label: Lang.t.get("Choisir", null), cond: null };
-                                    var63[4] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: null };
+                                    var63[0] = cast { acts: [22, 23], label: Lang.t.get("Changer de groupe d'objet", null), cond: (null : (Void -> Bool)) };
+                                    var63[1] = cast { acts: [21], label: Lang.t.get("Changer la qualité", null), cond: (null : (Void -> Bool)) };
+                                    var63[2] = cast { acts: [20], label: Lang.t.get("Tout retirer", null), cond: (null : (Void -> Bool)) };
+                                    var63[3] = cast { acts: [14], label: Lang.t.get("Choisir", null), cond: (null : (Void -> Bool)) };
+                                    var63[4] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) };
                                     super.createControlLabel(cast hl.types.ArrayObj.alloc(var63));
                                 } else {
                                     var890 = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(3);
-                                    var890[0] = cast { acts: [20], label: Lang.t.get("Retirer", null), cond: null };
-                                    var890[1] = cast { acts: [14], label: Lang.t.get("Valider", null), cond: null };
-                                    var890[2] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: null };
+                                    var890[0] = cast { acts: [20], label: Lang.t.get("Retirer", null), cond: (null : (Void -> Bool)) };
+                                    var890[1] = cast { acts: [14], label: Lang.t.get("Valider", null), cond: (null : (Void -> Bool)) };
+                                    var890[2] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) };
                                     super.createControlLabel(cast hl.types.ArrayObj.alloc(var890));
                                 }
                                 this.curSkillSelected = curSkillSelected3;
                             }
                             if (this.curSkillSelected == null) {
                                 var949 = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(5);
-                                var949[0] = cast { acts: [22, 23], label: Lang.t.get("Changer de groupe d'objet", null), cond: null };
-                                var949[1] = cast { acts: [21], label: Lang.t.get("Changer la qualité", null), cond: null };
-                                var949[2] = cast { acts: [20], label: Lang.t.get("Tout retirer", null), cond: null };
-                                var949[3] = cast { acts: [14], label: Lang.t.get("Choisir", null), cond: null };
-                                var949[4] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: null };
+                                var949[0] = cast { acts: [22, 23], label: Lang.t.get("Changer de groupe d'objet", null), cond: (null : (Void -> Bool)) };
+                                var949[1] = cast { acts: [21], label: Lang.t.get("Changer la qualité", null), cond: (null : (Void -> Bool)) };
+                                var949[2] = cast { acts: [20], label: Lang.t.get("Tout retirer", null), cond: (null : (Void -> Bool)) };
+                                var949[3] = cast { acts: [14], label: Lang.t.get("Choisir", null), cond: (null : (Void -> Bool)) };
+                                var949[4] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) };
                                 super.createControlLabel(cast hl.types.ArrayObj.alloc(var949));
                             } else {
                                 var1047 = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(3);
-                                var1047[0] = cast { acts: [20], label: Lang.t.get("Retirer", null), cond: null };
-                                var1047[1] = cast { acts: [14], label: Lang.t.get("Valider", null), cond: null };
-                                var1047[2] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: null };
+                                var1047[0] = cast { acts: [20], label: Lang.t.get("Retirer", null), cond: (null : (Void -> Bool)) };
+                                var1047[1] = cast { acts: [14], label: Lang.t.get("Valider", null), cond: (null : (Void -> Bool)) };
+                                var1047[2] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) };
                                 super.createControlLabel(cast hl.types.ArrayObj.alloc(var1047));
                             }
                             this.curSkillSelected = curSkillSelected2;
@@ -6480,17 +6480,17 @@ class CustomItemChooser extends Process {
                     }
                     if (this.curSkillSelected == null) {
                         var1339 = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(5);
-                        var1339[0] = cast { acts: [22, 23], label: Lang.t.get("Changer de groupe d'objet", null), cond: null };
-                        var1339[1] = cast { acts: [21], label: Lang.t.get("Changer la qualité", null), cond: null };
-                        var1339[2] = cast { acts: [20], label: Lang.t.get("Tout retirer", null), cond: null };
-                        var1339[3] = cast { acts: [14], label: Lang.t.get("Choisir", null), cond: null };
-                        var1339[4] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: null };
+                        var1339[0] = cast { acts: [22, 23], label: Lang.t.get("Changer de groupe d'objet", null), cond: (null : (Void -> Bool)) };
+                        var1339[1] = cast { acts: [21], label: Lang.t.get("Changer la qualité", null), cond: (null : (Void -> Bool)) };
+                        var1339[2] = cast { acts: [20], label: Lang.t.get("Tout retirer", null), cond: (null : (Void -> Bool)) };
+                        var1339[3] = cast { acts: [14], label: Lang.t.get("Choisir", null), cond: (null : (Void -> Bool)) };
+                        var1339[4] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) };
                         super.createControlLabel(cast hl.types.ArrayObj.alloc(var1339));
                     } else {
                         var1437 = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(3);
-                        var1437[0] = cast { acts: [20], label: Lang.t.get("Retirer", null), cond: null };
-                        var1437[1] = cast { acts: [14], label: Lang.t.get("Valider", null), cond: null };
-                        var1437[2] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: null };
+                        var1437[0] = cast { acts: [20], label: Lang.t.get("Retirer", null), cond: (null : (Void -> Bool)) };
+                        var1437[1] = cast { acts: [14], label: Lang.t.get("Valider", null), cond: (null : (Void -> Bool)) };
+                        var1437[2] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) };
                         super.createControlLabel(cast hl.types.ArrayObj.alloc(var1437));
                     }
                 }
@@ -6588,17 +6588,17 @@ class CustomItemChooser extends Process {
                         this.cg.cgData.forcedRightSkill = null;
                         if (this.curSkillSelected == null) {
                             var1689 = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(5);
-                            var1689[0] = cast { acts: [22, 23], label: Lang.t.get("Changer de groupe d'objet", null), cond: null };
-                            var1689[1] = cast { acts: [21], label: Lang.t.get("Changer la qualité", null), cond: null };
-                            var1689[2] = cast { acts: [20], label: Lang.t.get("Tout retirer", null), cond: null };
-                            var1689[3] = cast { acts: [14], label: Lang.t.get("Choisir", null), cond: null };
-                            var1689[4] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: null };
+                            var1689[0] = cast { acts: [22, 23], label: Lang.t.get("Changer de groupe d'objet", null), cond: (null : (Void -> Bool)) };
+                            var1689[1] = cast { acts: [21], label: Lang.t.get("Changer la qualité", null), cond: (null : (Void -> Bool)) };
+                            var1689[2] = cast { acts: [20], label: Lang.t.get("Tout retirer", null), cond: (null : (Void -> Bool)) };
+                            var1689[3] = cast { acts: [14], label: Lang.t.get("Choisir", null), cond: (null : (Void -> Bool)) };
+                            var1689[4] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) };
                             super.createControlLabel(cast hl.types.ArrayObj.alloc(var1689));
                         } else {
                             var1787 = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(3);
-                            var1787[0] = cast { acts: [20], label: Lang.t.get("Retirer", null), cond: null };
-                            var1787[1] = cast { acts: [14], label: Lang.t.get("Valider", null), cond: null };
-                            var1787[2] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: null };
+                            var1787[0] = cast { acts: [20], label: Lang.t.get("Retirer", null), cond: (null : (Void -> Bool)) };
+                            var1787[1] = cast { acts: [14], label: Lang.t.get("Valider", null), cond: (null : (Void -> Bool)) };
+                            var1787[2] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) };
                             super.createControlLabel(cast hl.types.ArrayObj.alloc(var1787));
                         }
                     } else {
@@ -7307,34 +7307,34 @@ class CustomItemChooser extends Process {
                                 }
                                 if (this.curSkillSelected == null) {
                                     var2695 = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(5);
-                                    var2695[0] = cast { acts: [22, 23], label: Lang.t.get("Changer de groupe d'objet", null), cond: null };
-                                    var2695[1] = cast { acts: [21], label: Lang.t.get("Changer la qualité", null), cond: null };
-                                    var2695[2] = cast { acts: [20], label: Lang.t.get("Tout retirer", null), cond: null };
-                                    var2695[3] = cast { acts: [14], label: Lang.t.get("Choisir", null), cond: null };
-                                    var2695[4] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: null };
+                                    var2695[0] = cast { acts: [22, 23], label: Lang.t.get("Changer de groupe d'objet", null), cond: (null : (Void -> Bool)) };
+                                    var2695[1] = cast { acts: [21], label: Lang.t.get("Changer la qualité", null), cond: (null : (Void -> Bool)) };
+                                    var2695[2] = cast { acts: [20], label: Lang.t.get("Tout retirer", null), cond: (null : (Void -> Bool)) };
+                                    var2695[3] = cast { acts: [14], label: Lang.t.get("Choisir", null), cond: (null : (Void -> Bool)) };
+                                    var2695[4] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) };
                                     super.createControlLabel(cast hl.types.ArrayObj.alloc(var2695));
                                 } else {
                                     var2793 = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(3);
-                                    var2793[0] = cast { acts: [20], label: Lang.t.get("Retirer", null), cond: null };
-                                    var2793[1] = cast { acts: [14], label: Lang.t.get("Valider", null), cond: null };
-                                    var2793[2] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: null };
+                                    var2793[0] = cast { acts: [20], label: Lang.t.get("Retirer", null), cond: (null : (Void -> Bool)) };
+                                    var2793[1] = cast { acts: [14], label: Lang.t.get("Valider", null), cond: (null : (Void -> Bool)) };
+                                    var2793[2] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) };
                                     super.createControlLabel(cast hl.types.ArrayObj.alloc(var2793));
                                 }
                                 this.curSkillSelected = curSkillSelected6;
                             }
                             if (this.curSkillSelected == null) {
                                 var2852 = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(5);
-                                var2852[0] = cast { acts: [22, 23], label: Lang.t.get("Changer de groupe d'objet", null), cond: null };
-                                var2852[1] = cast { acts: [21], label: Lang.t.get("Changer la qualité", null), cond: null };
-                                var2852[2] = cast { acts: [20], label: Lang.t.get("Tout retirer", null), cond: null };
-                                var2852[3] = cast { acts: [14], label: Lang.t.get("Choisir", null), cond: null };
-                                var2852[4] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: null };
+                                var2852[0] = cast { acts: [22, 23], label: Lang.t.get("Changer de groupe d'objet", null), cond: (null : (Void -> Bool)) };
+                                var2852[1] = cast { acts: [21], label: Lang.t.get("Changer la qualité", null), cond: (null : (Void -> Bool)) };
+                                var2852[2] = cast { acts: [20], label: Lang.t.get("Tout retirer", null), cond: (null : (Void -> Bool)) };
+                                var2852[3] = cast { acts: [14], label: Lang.t.get("Choisir", null), cond: (null : (Void -> Bool)) };
+                                var2852[4] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) };
                                 super.createControlLabel(cast hl.types.ArrayObj.alloc(var2852));
                             } else {
                                 var2950 = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(3);
-                                var2950[0] = cast { acts: [20], label: Lang.t.get("Retirer", null), cond: null };
-                                var2950[1] = cast { acts: [14], label: Lang.t.get("Valider", null), cond: null };
-                                var2950[2] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: null };
+                                var2950[0] = cast { acts: [20], label: Lang.t.get("Retirer", null), cond: (null : (Void -> Bool)) };
+                                var2950[1] = cast { acts: [14], label: Lang.t.get("Valider", null), cond: (null : (Void -> Bool)) };
+                                var2950[2] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) };
                                 super.createControlLabel(cast hl.types.ArrayObj.alloc(var2950));
                             }
                             this.curSkillSelected = curSkillSelected5;
@@ -7621,17 +7621,17 @@ class CustomItemChooser extends Process {
                     }
                     if (this.curSkillSelected == null) {
                         var3244 = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(5);
-                        var3244[0] = cast { acts: [22, 23], label: Lang.t.get("Changer de groupe d'objet", null), cond: null };
-                        var3244[1] = cast { acts: [21], label: Lang.t.get("Changer la qualité", null), cond: null };
-                        var3244[2] = cast { acts: [20], label: Lang.t.get("Tout retirer", null), cond: null };
-                        var3244[3] = cast { acts: [14], label: Lang.t.get("Choisir", null), cond: null };
-                        var3244[4] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: null };
+                        var3244[0] = cast { acts: [22, 23], label: Lang.t.get("Changer de groupe d'objet", null), cond: (null : (Void -> Bool)) };
+                        var3244[1] = cast { acts: [21], label: Lang.t.get("Changer la qualité", null), cond: (null : (Void -> Bool)) };
+                        var3244[2] = cast { acts: [20], label: Lang.t.get("Tout retirer", null), cond: (null : (Void -> Bool)) };
+                        var3244[3] = cast { acts: [14], label: Lang.t.get("Choisir", null), cond: (null : (Void -> Bool)) };
+                        var3244[4] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) };
                         super.createControlLabel(cast hl.types.ArrayObj.alloc(var3244));
                     } else {
                         var3342 = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(3);
-                        var3342[0] = cast { acts: [20], label: Lang.t.get("Retirer", null), cond: null };
-                        var3342[1] = cast { acts: [14], label: Lang.t.get("Valider", null), cond: null };
-                        var3342[2] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: null };
+                        var3342[0] = cast { acts: [20], label: Lang.t.get("Retirer", null), cond: (null : (Void -> Bool)) };
+                        var3342[1] = cast { acts: [14], label: Lang.t.get("Valider", null), cond: (null : (Void -> Bool)) };
+                        var3342[2] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) };
                         super.createControlLabel(cast hl.types.ArrayObj.alloc(var3342));
                     }
                 }
@@ -7844,34 +7844,34 @@ class CustomItemChooser extends Process {
                         }
                         if (this.curSkillSelected == null) {
                             var3604 = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(5);
-                            var3604[0] = cast { acts: [22, 23], label: Lang.t.get("Changer de groupe d'objet", null), cond: null };
-                            var3604[1] = cast { acts: [21], label: Lang.t.get("Changer la qualité", null), cond: null };
-                            var3604[2] = cast { acts: [20], label: Lang.t.get("Tout retirer", null), cond: null };
-                            var3604[3] = cast { acts: [14], label: Lang.t.get("Choisir", null), cond: null };
-                            var3604[4] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: null };
+                            var3604[0] = cast { acts: [22, 23], label: Lang.t.get("Changer de groupe d'objet", null), cond: (null : (Void -> Bool)) };
+                            var3604[1] = cast { acts: [21], label: Lang.t.get("Changer la qualité", null), cond: (null : (Void -> Bool)) };
+                            var3604[2] = cast { acts: [20], label: Lang.t.get("Tout retirer", null), cond: (null : (Void -> Bool)) };
+                            var3604[3] = cast { acts: [14], label: Lang.t.get("Choisir", null), cond: (null : (Void -> Bool)) };
+                            var3604[4] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) };
                             super.createControlLabel(cast hl.types.ArrayObj.alloc(var3604));
                         } else {
                             var3702 = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(3);
-                            var3702[0] = cast { acts: [20], label: Lang.t.get("Retirer", null), cond: null };
-                            var3702[1] = cast { acts: [14], label: Lang.t.get("Valider", null), cond: null };
-                            var3702[2] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: null };
+                            var3702[0] = cast { acts: [20], label: Lang.t.get("Retirer", null), cond: (null : (Void -> Bool)) };
+                            var3702[1] = cast { acts: [14], label: Lang.t.get("Valider", null), cond: (null : (Void -> Bool)) };
+                            var3702[2] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) };
                             super.createControlLabel(cast hl.types.ArrayObj.alloc(var3702));
                         }
                         this.curSkillSelected = curSkillSelected8;
                     }
                     if (this.curSkillSelected == null) {
                         var3761 = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(5);
-                        var3761[0] = cast { acts: [22, 23], label: Lang.t.get("Changer de groupe d'objet", null), cond: null };
-                        var3761[1] = cast { acts: [21], label: Lang.t.get("Changer la qualité", null), cond: null };
-                        var3761[2] = cast { acts: [20], label: Lang.t.get("Tout retirer", null), cond: null };
-                        var3761[3] = cast { acts: [14], label: Lang.t.get("Choisir", null), cond: null };
-                        var3761[4] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: null };
+                        var3761[0] = cast { acts: [22, 23], label: Lang.t.get("Changer de groupe d'objet", null), cond: (null : (Void -> Bool)) };
+                        var3761[1] = cast { acts: [21], label: Lang.t.get("Changer la qualité", null), cond: (null : (Void -> Bool)) };
+                        var3761[2] = cast { acts: [20], label: Lang.t.get("Tout retirer", null), cond: (null : (Void -> Bool)) };
+                        var3761[3] = cast { acts: [14], label: Lang.t.get("Choisir", null), cond: (null : (Void -> Bool)) };
+                        var3761[4] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) };
                         super.createControlLabel(cast hl.types.ArrayObj.alloc(var3761));
                     } else {
                         var3859 = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(3);
-                        var3859[0] = cast { acts: [20], label: Lang.t.get("Retirer", null), cond: null };
-                        var3859[1] = cast { acts: [14], label: Lang.t.get("Valider", null), cond: null };
-                        var3859[2] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: null };
+                        var3859[0] = cast { acts: [20], label: Lang.t.get("Retirer", null), cond: (null : (Void -> Bool)) };
+                        var3859[1] = cast { acts: [14], label: Lang.t.get("Valider", null), cond: (null : (Void -> Bool)) };
+                        var3859[2] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) };
                         super.createControlLabel(cast hl.types.ArrayObj.alloc(var3859));
                     }
                 } else {
@@ -7916,17 +7916,17 @@ class CustomItemChooser extends Process {
                         this.curSkillSelected = null;
                         if (this.curSkillSelected == null) {
                             var4003 = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(5);
-                            var4003[0] = cast { acts: [22, 23], label: Lang.t.get("Changer de groupe d'objet", null), cond: null };
-                            var4003[1] = cast { acts: [21], label: Lang.t.get("Changer la qualité", null), cond: null };
-                            var4003[2] = cast { acts: [20], label: Lang.t.get("Tout retirer", null), cond: null };
-                            var4003[3] = cast { acts: [14], label: Lang.t.get("Choisir", null), cond: null };
-                            var4003[4] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: null };
+                            var4003[0] = cast { acts: [22, 23], label: Lang.t.get("Changer de groupe d'objet", null), cond: (null : (Void -> Bool)) };
+                            var4003[1] = cast { acts: [21], label: Lang.t.get("Changer la qualité", null), cond: (null : (Void -> Bool)) };
+                            var4003[2] = cast { acts: [20], label: Lang.t.get("Tout retirer", null), cond: (null : (Void -> Bool)) };
+                            var4003[3] = cast { acts: [14], label: Lang.t.get("Choisir", null), cond: (null : (Void -> Bool)) };
+                            var4003[4] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) };
                             super.createControlLabel(cast hl.types.ArrayObj.alloc(var4003));
                         } else {
                             var4101 = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(3);
-                            var4101[0] = cast { acts: [20], label: Lang.t.get("Retirer", null), cond: null };
-                            var4101[1] = cast { acts: [14], label: Lang.t.get("Valider", null), cond: null };
-                            var4101[2] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: null };
+                            var4101[0] = cast { acts: [20], label: Lang.t.get("Retirer", null), cond: (null : (Void -> Bool)) };
+                            var4101[1] = cast { acts: [14], label: Lang.t.get("Valider", null), cond: (null : (Void -> Bool)) };
+                            var4101[2] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) };
                             super.createControlLabel(cast hl.types.ArrayObj.alloc(var4101));
                         }
                     }

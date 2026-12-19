@@ -1610,7 +1610,7 @@ class RenderContextExtender {
         baseShaderViewport__.w = -2.0 * ctx.targetFlipY / height;
         ctx.targetsStackIndex++;
         if (ctx.targetsStack.length < ctx.targetsStackIndex) {
-            ctx.targetsStack.push(cast { t: t, x: startX, y: startY, w: width, h: height, hasRZ: ctx.hasRenderZone, rzX: ctx.renderX, rzY: ctx.renderY, rzW: ctx.renderW, rzH: ctx.renderH });
+            ctx.targetsStack.push({ t: t, x: startX, y: startY, w: width, h: height, hasRZ: ctx.hasRenderZone, rzX: ctx.renderX, rzY: ctx.renderY, rzW: ctx.renderW, rzH: ctx.renderH });
         } else {
             var o: { var h: Int; var hasRZ: Bool; var rzH: Float; var rzW: Float; var rzX: Float; var rzY: Float; var t: h3d.mat.Texture; var w: Int; var x: Int; var y: Int; } = ctx.targetsStack[ctx.targetsStackIndex - 1];
             o.t = t;

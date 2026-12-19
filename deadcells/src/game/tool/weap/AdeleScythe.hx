@@ -61,7 +61,7 @@ class AdeleScythe extends tool.Cooldown.Weapon {
         if (var22 == null) {
             var22 = 99999;
         }
-        var p: HSprite = new HSprite(Assets.fxWeapon, "FXghostTransformation", 0, null);
+        var p: HSprite = new HSprite(Assets.fxWeapon, "FXghostTransformation");
         if (null != null) {
             null.addChild(p);
         }

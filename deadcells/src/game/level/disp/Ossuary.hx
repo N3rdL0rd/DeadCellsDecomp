@@ -706,7 +706,9 @@ class Ossuary extends BiomeDisp {
                 decoGrid2 = lmap2.decoGrid;
                 var var130: Int;
                 var130 = 1 << Type.enumIndex(var40);
-                decoGrid2[var127] = decoGrid2[var127] | var130;
+                var varrmw0: Int;
+                varrmw0 = decoGrid2[var127];
+                decoGrid2[var127] = varrmw0 | var130;
             }
         }
     }

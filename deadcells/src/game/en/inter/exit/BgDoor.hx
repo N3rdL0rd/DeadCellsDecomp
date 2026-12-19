@@ -169,7 +169,7 @@ class BgDoor extends en.inter.Exit {
         if (var267 == null) {
             var267 = 0.0;
         }
-        var hSprite: HSprite = new HSprite(Assets.common, "exitGrid", 0, null);
+        var hSprite: HSprite = new HSprite(Assets.common, "exitGrid");
         if (null != null) {
             null.addChild(hSprite);
         }

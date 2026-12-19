@@ -54,7 +54,7 @@ class SlayTheSpireNeow extends en.inter.Npc {
     public override function initGfx(): Void {
         super.initGfx();
         super.initSprite(Assets.lib.get("atlas/slayTheSpireNPC.atlas"), "whaleBody", 0.0, 1.0, Const.DP_ROOM_MAIN, null, null, null);
-        this.mouth = new HSprite(Assets.lib.get("atlas/slayTheSpireNPC.atlas"), "whaleMouth", 0, null);
+        this.mouth = new HSprite(Assets.lib.get("atlas/slayTheSpireNPC.atlas"), "whaleMouth");
         var mouth2: HSprite = this.mouth;
         mouth2.posChanged = true;
         mouth2.x = (this.cx + this.xr) * 24.0 + 216.0;
@@ -67,7 +67,7 @@ class SlayTheSpireNeow extends en.inter.Npc {
         mouthPivot.isUndefined = false;
         (cast this.mouth.addShader(new DirLighted()) : DirLighted);
         this._level.scroller.addChildAt(this.mouth, Const.DP_ROOM_MAIN);
-        this.back = new HSprite(Assets.lib.get("atlas/slayTheSpireNPC.atlas"), "whaleBack", 0, null);
+        this.back = new HSprite(Assets.lib.get("atlas/slayTheSpireNPC.atlas"), "whaleBack");
         var back2: HSprite = this.back;
         back2.posChanged = true;
         back2.x = (this.cx + this.xr) * 24.0;
@@ -81,19 +81,19 @@ class SlayTheSpireNeow extends en.inter.Npc {
         backPivot.isUndefined = false;
         (cast this.back.addShader(new DirLighted()) : DirLighted);
         this._level.scroller.addChildAt(this.back, Const.DP_ROOM_MAIN);
-        var holeA: HSprite = new HSprite(Assets.lib.get("atlas/slayTheSpireNPC.atlas"), "holeA", 0, null);
+        var holeA: HSprite = new HSprite(Assets.lib.get("atlas/slayTheSpireNPC.atlas"), "holeA");
         holeA.posChanged = true;
         holeA.x = (this.cx + this.xr) * 24.0 + 360.0;
         holeA.posChanged = true;
         holeA.y = (this.cy + this.yr) * 24.0 + -187.2;
         this.noses.push(holeA);
-        var holeB: HSprite = new HSprite(Assets.lib.get("atlas/slayTheSpireNPC.atlas"), "holeB", 0, null);
+        var holeB: HSprite = new HSprite(Assets.lib.get("atlas/slayTheSpireNPC.atlas"), "holeB");
         holeB.posChanged = true;
         holeB.x = (this.cx + this.xr) * 24.0 + 324.0;
         holeB.posChanged = true;
         holeB.y = (this.cy + this.yr) * 24.0 + (cast -216);
         this.noses.push(holeB);
-        var holeC: HSprite = new HSprite(Assets.lib.get("atlas/slayTheSpireNPC.atlas"), "holeC", 0, null);
+        var holeC: HSprite = new HSprite(Assets.lib.get("atlas/slayTheSpireNPC.atlas"), "holeC");
         holeC.posChanged = true;
         holeC.x = (this.cx + this.xr) * 24.0 + 360.0;
         holeC.posChanged = true;
@@ -110,19 +110,19 @@ class SlayTheSpireNeow extends en.inter.Npc {
             this._level.scroller.addChildAt(n, Const.DP_ROOM_MAIN);
         }
         this.breath();
-        var eyeA: HSprite = new HSprite(Assets.lib.get("atlas/slayTheSpireNPC.atlas"), "eyeA", 0, null);
+        var eyeA: HSprite = new HSprite(Assets.lib.get("atlas/slayTheSpireNPC.atlas"), "eyeA");
         eyeA.posChanged = true;
         eyeA.x = (this.cx + this.xr) * 24.0 + 264.0;
         eyeA.posChanged = true;
         eyeA.y = (this.cy + this.yr) * 24.0 + (cast -48) - 1.0;
         this.eyes.push(eyeA);
-        var eyeB: HSprite = new HSprite(Assets.lib.get("atlas/slayTheSpireNPC.atlas"), "eyeB", 0, null);
+        var eyeB: HSprite = new HSprite(Assets.lib.get("atlas/slayTheSpireNPC.atlas"), "eyeB");
         eyeB.posChanged = true;
         eyeB.x = (this.cx + this.xr) * 24.0 + 288.0;
         eyeB.posChanged = true;
         eyeB.y = (this.cy + this.yr) * 24.0 + (cast -48) - 1.0;
         this.eyes.push(eyeB);
-        var eyeC: HSprite = new HSprite(Assets.lib.get("atlas/slayTheSpireNPC.atlas"), "eyeC", 0, null);
+        var eyeC: HSprite = new HSprite(Assets.lib.get("atlas/slayTheSpireNPC.atlas"), "eyeC");
         eyeC.posChanged = true;
         eyeC.x = (this.cx + this.xr) * 24.0 + 336.0;
         eyeC.posChanged = true;

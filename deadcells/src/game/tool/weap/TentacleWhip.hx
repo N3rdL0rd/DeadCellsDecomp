@@ -338,7 +338,7 @@ class TentacleWhip extends tool.Cooldown.Weapon {
                 spr2.parent.removeChild(spr2);
             }
         }
-        this.spr = new HSprite(lib, group, 0, null);
+        this.spr = new HSprite(lib, group);
         var nrmShader: NormalMap = null;
         if (cast(lighted, Bool)) {
             if (depth == null) {

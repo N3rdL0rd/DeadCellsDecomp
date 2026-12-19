@@ -645,7 +645,7 @@ class RichterPause extends Pause {
         if (var314 == null) {
             var314 = 0;
         }
-        var hSprite: HSprite = new HSprite(Assets.ui, "selectMid", var314, null);
+        var hSprite: HSprite = new HSprite(Assets.ui, "selectMid", var314);
         var zzParent0: h2d.Object<Dynamic> = null;
         if (zzParent0 != null) {
             zzParent0.addChild(hSprite);

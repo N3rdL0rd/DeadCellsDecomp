@@ -45,7 +45,7 @@ class Arm {
         if (var17 == null) {
             var17 = 0.0;
         }
-        var hSprite: HSprite = new HSprite(get2, (hand.right ? "rightArm" : "leftArm"), 0, null);
+        var hSprite: HSprite = new HSprite(get2, (hand.right ? "rightArm" : "leftArm"));
         if (__dcNp != null) {
             __dcNp.addChild(hSprite);
         }
@@ -67,7 +67,7 @@ class Arm {
         if (var101 == null) {
             var101 = 0.0;
         }
-        var hSprite2: HSprite = new HSprite(get3, (hand.right ? "rightForeArm" : "leftForeArm"), 0, null);
+        var hSprite2: HSprite = new HSprite(get3, (hand.right ? "rightForeArm" : "leftForeArm"));
         if (__dcNp != null) {
             __dcNp.addChild(hSprite2);
         }
@@ -89,7 +89,7 @@ class Arm {
         if (var119 == null) {
             var119 = 0.0;
         }
-        var hSprite3: HSprite = new HSprite(get4, (hand.right ? "rightHandBracelet" : "leftHandBracelet"), 0, null);
+        var hSprite3: HSprite = new HSprite(get4, (hand.right ? "rightHandBracelet" : "leftHandBracelet"));
         if (__dcNp != null) {
             __dcNp.addChild(hSprite3);
         }
@@ -111,7 +111,7 @@ class Arm {
         if (var137 == null) {
             var137 = 0.0;
         }
-        var hSprite4: HSprite = new HSprite(get5, (hand.right ? "rightArmGlow" : "leftArmGlow"), 0, null);
+        var hSprite4: HSprite = new HSprite(get5, (hand.right ? "rightArmGlow" : "leftArmGlow"));
         if (__dcNp != null) {
             __dcNp.addChild(hSprite4);
         }
@@ -133,7 +133,7 @@ class Arm {
         if (var155 == null) {
             var155 = 0.0;
         }
-        var hSprite5: HSprite = new HSprite(get6, (hand.right ? "rightForeArmGlow" : "leftForeArmGlow"), 0, null);
+        var hSprite5: HSprite = new HSprite(get6, (hand.right ? "rightForeArmGlow" : "leftForeArmGlow"));
         if (__dcNp != null) {
             __dcNp.addChild(hSprite5);
         }
@@ -155,7 +155,7 @@ class Arm {
         if (var173 == null) {
             var173 = 0.0;
         }
-        var hSprite6: HSprite = new HSprite(get7, (hand.right ? "rightHandBraceletGlow" : "leftHandBraceletGlow"), 0, null);
+        var hSprite6: HSprite = new HSprite(get7, (hand.right ? "rightHandBraceletGlow" : "leftHandBraceletGlow"));
         if (__dcNp != null) {
             __dcNp.addChild(hSprite6);
         }

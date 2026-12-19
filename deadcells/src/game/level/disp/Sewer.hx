@@ -89,7 +89,7 @@ class Sewer extends BiomeDisp {
                     }
                 }
                 if (var22) {
-                    this.arDPforParalax.push(cast { cx: var79, cy: var82, wid: 5, hei: 5, dp: var18 });
+                    this.arDPforParalax.push({ cx: var79, cy: var82, wid: 5, hei: 5, dp: var18 });
                 }
             }
         }
@@ -3087,7 +3087,9 @@ class Sewer extends BiomeDisp {
         var lmap2: LevelMap = this.lmap;
         var var5: Int = cx + cy * lmap2.wid;
         var decoGrid2: Array<Int> = lmap2.decoGrid;
-        decoGrid2[var5] = decoGrid2[var5] | 262144;
+        var varrmw0: Int;
+        varrmw0 = decoGrid2[var5];
+        decoGrid2[var5] = varrmw0 | 262144;
         return pipe;
     }
 

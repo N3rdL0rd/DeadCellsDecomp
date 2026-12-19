@@ -132,7 +132,7 @@ class CGWidget extends h2d.Flow {
         if (var2 == null) {
             var2 = 0;
         }
-        var hSprite: HSprite = new HSprite(Assets.gameElements, "metaLock", var2, null);
+        var hSprite: HSprite = new HSprite(Assets.gameElements, "metaLock", var2);
         super.addChild(hSprite);
         var pivot2: SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = cast(var5, Float);
@@ -349,7 +349,7 @@ class CustomGame extends Process {
         if (var51 == null) {
             var51 = 0.0;
         }
-        var hSprite: HSprite = new HSprite(Assets.ui, "sliderButtonOff", 0, null);
+        var hSprite: HSprite = new HSprite(Assets.ui, "sliderButtonOff");
         if (mask2 != null) {
             mask2.addChild(hSprite);
         }
@@ -363,7 +363,7 @@ class CustomGame extends Process {
             hSprite.smooth = zzSmooth1;
         }
         this.sliderScroller = hSprite;
-        var hSprite2: HSprite = new HSprite(Assets.ui, "selectLeftRight", 0, null);
+        var hSprite2: HSprite = new HSprite(Assets.ui, "selectLeftRight");
         var zzParent0: h2d.Object<Dynamic> = null;
         if (zzParent0 != null) {
             zzParent0.addChild(hSprite2);
@@ -379,7 +379,7 @@ class CustomGame extends Process {
         }
         this.selection = hSprite2;
         this.mask.addChildAt(this.selection, 0);
-        this.selectionSG = new h2d.TileGroup.ScaleGrid(Assets.ui.getTile("boxSelect", 0, (null : libs.heaps.slib.TileFlipMode)), 8, 8, null);
+        this.selectionSG = new h2d.TileGroup.ScaleGrid(Assets.ui.getTile("boxSelect"), 8, 8, null);
         this.mask.addChildAt(this.selectionSG, 0);
         this.cgData = CustomGameData.load(false, null);
         this.widgets = ([] : Array<Pkg_ui_CustomGame_CGWidget>);
@@ -868,7 +868,7 @@ class CustomGame extends Process {
         } else {
             if (this.curPage == CGPage.CGItems) {
                 this.createSimpleText(null, GetText.inlineL113(Lang.t, "Enlever trop d'objets peut entrainer des cas étranges tel que l'absence de coffres, ou des étals vides chez vos marchands préférés !", null), Text.COLORS.get("ST"));
-                this.createSimpleText(Assets.gameElements.getTile("metaLock", 0, (null : libs.heaps.slib.TileFlipMode)), GetText.inlineL113(Lang.t, "= Désactivera l'obtention de Haut Fait", null), Text.COLORS.get("ST"));
+                this.createSimpleText(Assets.gameElements.getTile("metaLock"), GetText.inlineL113(Lang.t, "= Désactivera l'obtention de Haut Fait", null), Text.COLORS.get("ST"));
                 this.createSimpleText(null, GetText.inlineL113(Lang.t, "Équipement de départ", null));
                 this.createBaseEquipmentWidget().disableAchievement();
                 for (g in this.arItemGroups) {
@@ -943,7 +943,7 @@ class CustomGame extends Process {
             } else {
                 if (this.curPage == CGPage.CGDetails) {
                     this.createSimpleText(null, GetText.inlineL113(Lang.t, "Si une option est décoché, le jeu se basera sur la progression de la sauvegarde en cours.", null), Text.COLORS.get("ST"));
-                    this.createSimpleText(Assets.gameElements.getTile("metaLock", 0, (null : libs.heaps.slib.TileFlipMode)), GetText.inlineL113(Lang.t, "= Désactivera l'obtention de Haut Fait", null), Text.COLORS.get("ST"));
+                    this.createSimpleText(Assets.gameElements.getTile("metaLock"), GetText.inlineL113(Lang.t, "= Désactivera l'obtention de Haut Fait", null), Text.COLORS.get("ST"));
                     this.createSimpleText(null, GetText.inlineL113(Lang.t, "Modifications Méta", null));
                     var var751: String;
                     var751 = GetText.inlineL113(Lang.t, "Nombre de potions maximum", null);
@@ -1632,7 +1632,7 @@ class CustomGame extends Process {
                 } else {
                     if (this.curPage == CGPage.CGBindings) {
                         this.createSimpleText(null, GetText.inlineL113(Lang.t, "Alternate binding profile can only be used in Custom Mode, if the corresponding option is active. It enables binding multiple actions on the same button. || Alt binding desc", null), Text.COLORS.get("ST"));
-                        this.createSimpleText(Assets.gameElements.getTile("metaLock", 0, (null : libs.heaps.slib.TileFlipMode)), GetText.inlineL113(Lang.t, "= Désactivera l'obtention de Haut Fait", null), Text.COLORS.get("ST"));
+                        this.createSimpleText(Assets.gameElements.getTile("metaLock"), GetText.inlineL113(Lang.t, "= Désactivera l'obtention de Haut Fait", null), Text.COLORS.get("ST"));
                         var get20: String;
                         get20 = Lang.t.get("Use alternate binding profile || Alt binding custom", null);
                         var cgDataUseCustomBindings: Bool;
@@ -1740,7 +1740,7 @@ class CustomGame extends Process {
         }
         return false;
     } };
-        var1734[8] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: null };
+        var1734[8] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) };
         super.createControlLabel(cast hl.types.ArrayObj.alloc(var1734));
     }
 
@@ -1879,13 +1879,13 @@ class CustomGame extends Process {
     public function createCustomSlider(str: String, tiles: Array<h2d.Tile>, isEnable: Bool, value: Int, userMetaValue: Int, onUpdateValue: ((Int) -> Void)): Pkg_ui_CustomGame_CGWidget {
         var var9: Int = (value == -1 && userMetaValue != -1 ? userMetaValue : value);
         value = var9;
-        tiles.unshift(Assets.gameElements.getTile("forbidden", 0, (null : libs.heaps.slib.TileFlipMode)));
+        tiles.unshift(Assets.gameElements.getTile("forbidden"));
         var cgw: Pkg_ui_CustomGame_CGWidget = new Pkg_ui_CustomGame_CGWidget(this, isEnable, this.mainFlow);
         cgw.isSlider = true;
         cgw.set_verticalAlign(h2d.FlowAlign.Middle);
         cgw.set_minHeight(Std.int(this.get_pixelScale() * 24.0));
         this.widgets.push(cgw);
-        var hSprite: HSprite = new HSprite(Assets.ui, (isEnable ? "checkOn" : "checkOff"), 0, null);
+        var hSprite: HSprite = new HSprite(Assets.ui, (isEnable ? "checkOn" : "checkOff"));
         if (cgw != null) {
             cgw.addChild(hSprite);
         }
@@ -1920,7 +1920,7 @@ class CustomGame extends Process {
         if (var47 == null) {
             var47 = 0.0;
         }
-        var hSprite2: HSprite = new HSprite(Assets.ui, "arrowLight", 0, null);
+        var hSprite2: HSprite = new HSprite(Assets.ui, "arrowLight");
         var zzParent1: h2d.Object<Dynamic> = null;
         if (zzParent1 != null) {
             zzParent1.addChild(hSprite2);
@@ -1951,7 +1951,7 @@ class CustomGame extends Process {
         if (var148 == null) {
             var148 = 0.0;
         }
-        var hSprite3: HSprite = new HSprite(Assets.ui, "arrowLight", 0, null);
+        var hSprite3: HSprite = new HSprite(Assets.ui, "arrowLight");
         var zzParent2: h2d.Object<Dynamic> = null;
         if (zzParent2 != null) {
             zzParent2.addChild(hSprite3);
@@ -2015,7 +2015,7 @@ class CustomGame extends Process {
             }
             if (userMetaValue < i && i > 0) {
                 var statusIcon: HSprite;
-                statusIcon = new HSprite(Assets.ui, "locked", 0, null);
+                statusIcon = new HSprite(Assets.ui, "locked");
                 if (iconFlow != null) {
                     iconFlow.addChild(statusIcon);
                 }
@@ -2328,7 +2328,7 @@ class CustomGame extends Process {
 
     public function createToggleWidget(str: String, subStr: String, isEnable: Bool, onUpdateValue: ((Bool) -> Void)): Pkg_ui_CustomGame_CGWidget {
         var cgw: Pkg_ui_CustomGame_CGWidget = new Pkg_ui_CustomGame_CGWidget(this, isEnable, this.mainFlow);
-        var bmp: HSprite = new HSprite(Assets.ui, (isEnable ? "checkOn" : "checkOff"), 0, null);
+        var bmp: HSprite = new HSprite(Assets.ui, (isEnable ? "checkOn" : "checkOff"));
         if (cgw != null) {
             cgw.addChild(bmp);
         }
@@ -2470,7 +2470,7 @@ class CustomGame extends Process {
     public function createRadioWidget(str: String, subStr: String, onValidate: (Void -> Void), isEnable: Bool): Pkg_ui_CustomGame_CGWidget {
         var cgw: Pkg_ui_CustomGame_CGWidget = new Pkg_ui_CustomGame_CGWidget(this, true, this.mainFlow);
         this.widgets.push(cgw);
-        var bmp: HSprite = new HSprite(Assets.ui, (isEnable ? "radioButtonOn" : "radioButtonOff"), 0, null);
+        var bmp: HSprite = new HSprite(Assets.ui, (isEnable ? "radioButtonOn" : "radioButtonOff"));
         if (cgw != null) {
             cgw.addChild(bmp);
         }
@@ -3296,7 +3296,7 @@ class CustomGame extends Process {
         cgw.set_verticalAlign(h2d.FlowAlign.Top);
         cgw.hasAlt = true;
         this.widgets.push(cgw);
-        var hSprite: HSprite = new HSprite(Assets.ui, (isEnable ? "checkOn" : "checkOff"), 0, null);
+        var hSprite: HSprite = new HSprite(Assets.ui, (isEnable ? "checkOn" : "checkOff"));
         if (cgw != null) {
             cgw.addChild(hSprite);
         }
@@ -3334,7 +3334,7 @@ class CustomGame extends Process {
         numFlow.set_horizontalSpacing(Std.int(this.get_pixelScale() * 2.0));
         var nums: Array<Text> = ([] : Array<Text>);
         var curNum: Array<Int> = [0];
-        var sel: h2d.TileGroup.ScaleGrid = new h2d.TileGroup.ScaleGrid(Assets.ui.getTile("boxSelect", 0, (null : libs.heaps.slib.TileFlipMode)), 8, 8, null);
+        var sel: h2d.TileGroup.ScaleGrid = new h2d.TileGroup.ScaleGrid(Assets.ui.getTile("boxSelect"), 8, 8, null);
         numFlow.addChild(sel);
         numFlow.getProperties(sel).set_isAbsolute(true);
         sel.set_width(Std.int(this.get_pixelScale() * 12.0));
@@ -3348,7 +3348,7 @@ class CustomGame extends Process {
         if (var57 == null) {
             var57 = 0.0;
         }
-        var hSprite2: HSprite = new HSprite(Assets.ui, "arrowLight", 0, null);
+        var hSprite2: HSprite = new HSprite(Assets.ui, "arrowLight");
         var zzParent3: h2d.Object<Dynamic> = null;
         if (zzParent3 != null) {
             zzParent3.addChild(hSprite2);
@@ -3381,7 +3381,7 @@ class CustomGame extends Process {
         if (var196 == null) {
             var196 = 0.0;
         }
-        var hSprite3: HSprite = new HSprite(Assets.ui, "arrowLight", 0, null);
+        var hSprite3: HSprite = new HSprite(Assets.ui, "arrowLight");
         var zzParent4: h2d.Object<Dynamic> = null;
         if (zzParent4 != null) {
             zzParent4.addChild(hSprite3);
@@ -4771,7 +4771,7 @@ class CustomGame extends Process {
         }
         return false;
     } };
-        var58[8] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: null };
+        var58[8] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) };
         super.createControlLabel(cast hl.types.ArrayObj.alloc(var58));
         this.setAchievWarning();
         this.fControlLabel.reflow();

@@ -203,7 +203,7 @@ class CeilTurret extends en.active.Turret {
         if (var55 == null) {
             var55 = 0;
         }
-        var e: HSprite = new HSprite(assetsGameElements, "ceilTurretBalloon", var55, null);
+        var e: HSprite = new HSprite(assetsGameElements, "ceilTurretBalloon", var55);
         if (null != null) {
             null.addChild(e);
         }
@@ -757,7 +757,7 @@ class CeilTurret extends en.active.Turret {
         if (var35 == null) {
             var35 = 0;
         }
-        e = new HSprite(assetsGameElements, "ceilTurretBalloon", var35, null);
+        e = new HSprite(assetsGameElements, "ceilTurretBalloon", var35);
         if (null != null) {
             null.addChild(e);
         }
@@ -792,7 +792,7 @@ class CeilTurret extends en.active.Turret {
         if (var175 == null) {
             var175 = 0;
         }
-        var e1: HSprite = new HSprite(assetsGameElements2, "ceilTurretBalloon", var175, null);
+        var e1: HSprite = new HSprite(assetsGameElements2, "ceilTurretBalloon", var175);
         if (null != null) {
             null.addChild(e1);
         }
@@ -827,7 +827,7 @@ class CeilTurret extends en.active.Turret {
         if (var224 == null) {
             var224 = 0;
         }
-        var e11: HSprite = new HSprite(assetsGameElements3, "ceilTurretBalloon", var224, null);
+        var e11: HSprite = new HSprite(assetsGameElements3, "ceilTurretBalloon", var224);
         if (null != null) {
             null.addChild(e11);
         }
@@ -862,7 +862,7 @@ class CeilTurret extends en.active.Turret {
         if (var273 == null) {
             var273 = 0;
         }
-        e = new HSprite(assetsGameElements4, "ceilTurretBalloon", var273, null);
+        e = new HSprite(assetsGameElements4, "ceilTurretBalloon", var273);
         if (null != null) {
             null.addChild(e);
         }
@@ -985,7 +985,7 @@ class CeilTurret extends en.active.Turret {
                 if (var59 == null) {
                     var59 = 0;
                 }
-                e = new HSprite(assetsGameElements, "ceilTurretLink", var59, null);
+                e = new HSprite(assetsGameElements, "ceilTurretLink", var59);
                 if (null != null) {
                     null.addChild(e);
                 }

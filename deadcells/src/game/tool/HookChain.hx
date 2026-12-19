@@ -86,7 +86,7 @@ class HookChain extends Process {
             if (var37 == null) {
                 var37 = 0;
             }
-            var e1: HSprite = new HSprite(assetsGameElements, k, var37, null);
+            var e1: HSprite = new HSprite(assetsGameElements, k, var37);
             if (wrapper2 != null) {
                 wrapper2.addChild(e1);
             }
@@ -154,7 +154,7 @@ class HookChain extends Process {
         if (var175 == null) {
             var175 = 0;
         }
-        var hSprite: HSprite = new HSprite(Assets.gameElements, idProjectile, var175, null);
+        var hSprite: HSprite = new HSprite(Assets.gameElements, idProjectile, var175);
         if (wrapper3 != null) {
             wrapper3.addChild(hSprite);
         }
@@ -427,7 +427,7 @@ class HookChain extends Process {
                     }
                 }
                 if (sp == null) {
-                    sp = new HSprite(this.grappling.lib, this.grappling.groupName, this.grappling.frame, null);
+                    sp = new HSprite(this.grappling.lib, this.grappling.groupName, this.grappling.frame);
                     var spPivot: SpritePivot;
                     spPivot = sp.pivot;
                     spPivot.centerFactorX = 1.0;

@@ -37,7 +37,7 @@ class Loading extends h2d.Layers {
         this.loadingFlow.set_verticalAlign(h2d.FlowAlign.Middle);
         super.addChildAt(this.loadingFlow, 100);
         var loadingFlow2: h2d.Flow = this.loadingFlow;
-        var hSprite: HSprite = new HSprite(Assets.loading, "loading", 0, null);
+        var hSprite: HSprite = new HSprite(Assets.loading, "loading");
         if (loadingFlow2 != null) {
             loadingFlow2.addChild(hSprite);
         }
@@ -156,7 +156,7 @@ class Loading extends h2d.Layers {
             throw "Cannot access tile when there is multiple pages";
         }
         this.tgCorners = new h2d.TileGroup(assetsUi.pages[0], this.lvlContent);
-        var t: h2d.Tile = Assets.ui.getTile("gradientCorner", 0, (null : libs.heaps.slib.TileFlipMode));
+        var t: h2d.Tile = Assets.ui.getTile("gradientCorner");
         this.cornerTile = t;
         var tgCorners2: h2d.TileGroup = this.tgCorners;
         tgCorners2.content.addTransform(0, 0, 1.0, 1.0, 0.0, tgCorners2.curColor, t);

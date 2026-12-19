@@ -68,7 +68,7 @@ class ScoreTip extends Process {
                     default: "dailyRunBonus20";
                 }
             }
-            var hSprite: HSprite = new HSprite(Assets.gameElements, t, 0, null);
+            var hSprite: HSprite = new HSprite(Assets.gameElements, t);
             var zzParent0: h2d.Object<Dynamic> = null;
             if (zzParent0 != null) {
                 zzParent0.addChild(hSprite);

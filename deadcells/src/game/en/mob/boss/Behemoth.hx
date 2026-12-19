@@ -1356,7 +1356,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
         super.initLife(this.maxLife * 0.8 * tool.bossRush.BossRushMode.getBossLifePrctModifier(), null);
         this.bossLevel = (pr.Game.ME.user.br_numActivated() < 5 ? 3 : 6);
         this.initSkills();
-        var length2: Int = (pr.Level.inlineL41(this._level.entitiesByClass, 13045) : Array<Dynamic>).length;
+        var length2: Int = (pr.Level.inlineL41(this._level.entitiesByClass, 13045) : Array<en.mob.boss.Behemoth>).length;
         if (length2 < 2) {
             var var44: Float = (this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0;
             var behemoth2: en.mob.boss.Behemoth = new en.mob.boss.Behemoth(this._level, this.cx + 1, this.cy, Std.int(var44), this.trueLifeTier);

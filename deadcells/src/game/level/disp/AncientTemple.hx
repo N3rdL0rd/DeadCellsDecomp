@@ -424,7 +424,9 @@ class AncientTemple extends BiomeDisp {
                 decoGrid2 = lmap2.decoGrid;
                 var var135: Int;
                 var135 = 1 << Type.enumIndex(var39);
-                decoGrid2[var132] = decoGrid2[var132] | var135;
+                var varrmw0: Int;
+                varrmw0 = decoGrid2[var132];
+                decoGrid2[var132] = varrmw0 | var135;
             }
         }
     }

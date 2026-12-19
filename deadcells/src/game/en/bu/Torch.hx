@@ -129,7 +129,7 @@ class Torch extends en.Bullet {
         if (var40 == null) {
             var40 = 0;
         }
-        var hSprite: HSprite = new HSprite(assetsGameElements2, "torchBullet", var40, null);
+        var hSprite: HSprite = new HSprite(assetsGameElements2, "torchBullet", var40);
         if (null != null) {
             null.addChild(hSprite);
         }

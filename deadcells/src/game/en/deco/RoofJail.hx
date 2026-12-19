@@ -31,7 +31,7 @@ class RoofJail extends en.deco.Pendulum {
         if (var18 == null) {
             var18 = 0;
         }
-        var dc: HSprite = new HSprite(slib2, "jail", var18, null);
+        var dc: HSprite = new HSprite(slib2, "jail", var18);
         if (null != null) {
             null.addChild(dc);
         }

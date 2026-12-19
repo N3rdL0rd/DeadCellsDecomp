@@ -59,7 +59,7 @@ class ConditionalZDoor extends en.inter.ZDoor {
         if (var57 == null) {
             var57 = 0;
         }
-        var hSprite: HSprite = new HSprite(Assets.common, "smallDoorMetaNoCell", var57, null);
+        var hSprite: HSprite = new HSprite(Assets.common, "smallDoorMetaNoCell", var57);
         if (null != null) {
             null.addChild(hSprite);
         }
@@ -89,7 +89,7 @@ class ConditionalZDoor extends en.inter.ZDoor {
         if (var95 == null) {
             var95 = 0;
         }
-        var hSprite2: HSprite = new HSprite(Assets.common, "smallDoorMetaGradient", var95, null);
+        var hSprite2: HSprite = new HSprite(Assets.common, "smallDoorMetaGradient", var95);
         if (null != null) {
             null.addChild(hSprite2);
         }
@@ -121,7 +121,7 @@ class ConditionalZDoor extends en.inter.ZDoor {
         if (var128 == null) {
             var128 = 0;
         }
-        var hSprite3: HSprite = new HSprite(this._level.slib, "smallDoorMetaFront", var128, null);
+        var hSprite3: HSprite = new HSprite(this._level.slib, "smallDoorMetaFront", var128);
         if (null != null) {
             null.addChild(hSprite3);
         }

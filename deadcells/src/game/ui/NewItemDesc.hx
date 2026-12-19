@@ -845,7 +845,7 @@ class NewItemDesc extends h2d.Layers {
         }
         var group2: Int = ii11._itemData.group;
         if (group2 != 7) {
-            var hSprite: HSprite = new HSprite(Assets.ui, "gradientTop", 0, null);
+            var hSprite: HSprite = new HSprite(Assets.ui, "gradientTop");
             super.addChild(hSprite);
             var pivot2: SpritePivot = hSprite.pivot;
             pivot2.centerFactorX = 0.0;
@@ -1084,7 +1084,7 @@ class NewItemDesc extends h2d.Layers {
             flowCD.set_isVertical(true);
             flowCD.set_horizontalAlign(h2d.FlowAlign.Middle);
             if (pr.Game.ME != null && pr.Game.ME.hero != null && Std.is(pr.Game.ME.hero, en.hero.Richter)) {
-                hSprite2 = new HSprite(Assets.gameElements, "RichterHeart", 0, null);
+                hSprite2 = new HSprite(Assets.gameElements, "RichterHeart");
                 if (flow != null) {
                     flow.addChild(hSprite2);
                 }
@@ -1108,7 +1108,7 @@ class NewItemDesc extends h2d.Layers {
                 var780 = heartsCost * var779;
                 Assets.makeText(langT.untranslated(Std.int((var780 > 0.0 ? var780 + 0.5 : (var780 < 0.0 ? var780 - 0.5 : 0.0))) / var779), null, null, flow);
             } else {
-                hSprite3 = new HSprite(Assets.ui, "hourglass", 0, null);
+                hSprite3 = new HSprite(Assets.ui, "hourglass");
                 if (flow != null) {
                     flow.addChild(hSprite3);
                 }
@@ -2949,7 +2949,7 @@ class NewItemDesc extends h2d.Layers {
             var250 = true;
         }
         if (var250) {
-            var hSprite4: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
+            var hSprite4: HSprite = new HSprite(Assets.ui, "walterWhite");
             super.addChild(hSprite4);
             var pivot7: SpritePivot = hSprite4.pivot;
             pivot7.centerFactorX = 0.0;
@@ -3662,7 +3662,7 @@ class NewItemDesc extends h2d.Layers {
             if (var2893 == null) {
                 var2893 = 0;
             }
-            affixBg = new HSprite(Assets.ui, "gradientBot", var2893, null);
+            affixBg = new HSprite(Assets.ui, "gradientBot", var2893);
             if (scrollableContent3 != null) {
                 scrollableContent3.addChild(affixBg);
             }
@@ -3771,7 +3771,7 @@ class NewItemDesc extends h2d.Layers {
         if (a.length > 0 || this.ii.hasTag("NoAmmoPerk") || this.ii.hasTag("DualWeaponBase") || this.ii.hasTag("DualWeaponOffhand")) {
             if (descInfo != null) {
                 scrollableContent4 = this.scrollableContent;
-                line = new HSprite(Assets.ui, "walterWhite", 0, null);
+                line = new HSprite(Assets.ui, "walterWhite");
                 if (scrollableContent4 != null) {
                     scrollableContent4.addChild(line);
                 }

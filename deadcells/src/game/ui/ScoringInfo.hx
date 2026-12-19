@@ -51,7 +51,7 @@ class ScoringInfo extends Process {
         this.wrapper = new h2d.Object<Dynamic>(this.root);
         this.leftPart = new h2d.Object<Dynamic>(this.wrapper);
         var leftPart2: h2d.Object<Dynamic> = this.leftPart;
-        var hSprite: HSprite = new HSprite(Assets.ui, "combo", 0, null);
+        var hSprite: HSprite = new HSprite(Assets.ui, "combo");
         if (leftPart2 != null) {
             leftPart2.addChild(hSprite);
         }
@@ -72,7 +72,7 @@ class ScoringInfo extends Process {
         this.textCombo.set_textColor(895743);
         this.rightPart = new h2d.Object<Dynamic>(this.wrapper);
         var rightPart2: h2d.Object<Dynamic> = this.rightPart;
-        var hSprite2: HSprite = new HSprite(Assets.ui, "score", 0, null);
+        var hSprite2: HSprite = new HSprite(Assets.ui, "score");
         if (rightPart2 != null) {
             rightPart2.addChild(hSprite2);
         }
@@ -89,7 +89,7 @@ class ScoringInfo extends Process {
         this.textScore = new h2d.Text(Assets.fontOnlyNum16, this.rightPart);
         this.textScore.set_textColor(8770815);
         var wrapper2: h2d.Object<Dynamic> = this.wrapper;
-        var hSprite3: HSprite = new HSprite(Assets.fx, "fxStrongGlow", 0, null);
+        var hSprite3: HSprite = new HSprite(Assets.fx, "fxStrongGlow");
         if (wrapper2 != null) {
             wrapper2.addChild(hSprite3);
         }
@@ -125,7 +125,7 @@ class ScoringInfo extends Process {
         fxNovaCombo2.posChanged = true;
         fxNovaCombo2.scaleY = 0.0;
         var wrapper3: h2d.Object<Dynamic> = this.wrapper;
-        var hSprite4: HSprite = new HSprite(Assets.fx, "fxStrongGlow", 0, null);
+        var hSprite4: HSprite = new HSprite(Assets.fx, "fxStrongGlow");
         if (wrapper3 != null) {
             wrapper3.addChild(hSprite4);
         }

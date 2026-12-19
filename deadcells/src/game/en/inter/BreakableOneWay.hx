@@ -195,7 +195,7 @@ class BreakableOneWay extends en.Interactive {
         if (var34 == null) {
             var34 = 0;
         }
-        var hSprite: HSprite = new HSprite(slib2, t, var34, null);
+        var hSprite: HSprite = new HSprite(slib2, t, var34);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite);
         }

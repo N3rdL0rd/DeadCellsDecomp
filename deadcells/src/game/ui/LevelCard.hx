@@ -62,7 +62,7 @@ class LevelCard {
         if (var11 == null) {
             var11 = 0;
         }
-        var frame: HSprite = new HSprite(Assets.ui, frameName, var11, null);
+        var frame: HSprite = new HSprite(Assets.ui, frameName, var11);
         if (zzParent0 != null) {
             zzParent0.addChild(frame);
         }
@@ -104,7 +104,7 @@ class LevelCard {
         levelLogoBitmapTile.setSize(var14, var15);
         levelCard.addChild(this.levelLogoBitmap);
         if (locked) {
-            var bg: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
+            var bg: HSprite = new HSprite(Assets.ui, "walterWhite");
             var zzParent1: h2d.Object<Dynamic> = null;
             if (zzParent1 != null) {
                 zzParent1.addChild(bg);
@@ -188,7 +188,7 @@ class LevelCard {
                     var39 = 0;
                 }
                 var nameBg: HSprite;
-                nameBg = new HSprite(Assets.ui, "worldMapFrameRamp", var39, null);
+                nameBg = new HSprite(Assets.ui, "worldMapFrameRamp", var39);
                 var zzParent2: h2d.Object<Dynamic> = null;
                 if (zzParent2 != null) {
                     zzParent2.addChild(nameBg);
@@ -252,7 +252,7 @@ class LevelCard {
         if (achievement_id == null) {
             return null;
         }
-        var tile: h2d.Tile = Assets.achievements.getTile(Std.string(achievement_id), 0, (null : libs.heaps.slib.TileFlipMode));
+        var tile: h2d.Tile = Assets.achievements.getTile(Std.string(achievement_id));
         tile.dx = -Std.int(0.5 * tile.width);
         tile.dy = -Std.int(0.5 * tile.height);
         var bmp: h2d.Bitmap = new h2d.Bitmap(tile, null);

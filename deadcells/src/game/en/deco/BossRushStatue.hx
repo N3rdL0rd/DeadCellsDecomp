@@ -63,18 +63,18 @@ class BossRushStatue extends Entity {
     public function setSprites(): Void {
         var lib: SpriteLib = Assets.lib.get("atlas/bossRushZone.atlas");
         var fxLevelFire: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.LevelFire);
-        this.basement = new HSprite(lib, "statueBRBase", 0, null);
-        this.basementFireLeft = new HSprite(fxLevelFire, "fxQueenArenaFlame", 0, null);
-        this.basementFireRight = new HSprite(fxLevelFire, "fxQueenArenaFlame", 0, null);
-        this.cap = new HSprite(lib, "statueBRCap0", 0, null);
-        this.capTop = new HSprite(lib, "statueBRCapTop", 0, null);
-        this.pant = new HSprite(lib, "statueBRPantStone", 0, null);
-        this.skirt = new HSprite(lib, "statueBRSkirt0", 0, null);
-        this.skull = new HSprite(lib, "statueBRSkull", 0, null);
-        this.skullBack = new HSprite(lib, "statueBRSkullback", 0, null);
-        this.skullFire = new HSprite(fxLevelFire, "fxLittleFire", 0, null);
-        this.top = new HSprite(lib, "statueBRTopStone", 0, null);
-        this.weapon = new HSprite(lib, "statueBRWeapon", 0, null);
+        this.basement = new HSprite(lib, "statueBRBase");
+        this.basementFireLeft = new HSprite(fxLevelFire, "fxQueenArenaFlame");
+        this.basementFireRight = new HSprite(fxLevelFire, "fxQueenArenaFlame");
+        this.cap = new HSprite(lib, "statueBRCap0");
+        this.capTop = new HSprite(lib, "statueBRCapTop");
+        this.pant = new HSprite(lib, "statueBRPantStone");
+        this.skirt = new HSprite(lib, "statueBRSkirt0");
+        this.skull = new HSprite(lib, "statueBRSkull");
+        this.skullBack = new HSprite(lib, "statueBRSkullback");
+        this.skullFire = new HSprite(fxLevelFire, "fxLittleFire");
+        this.top = new HSprite(lib, "statueBRTopStone");
+        this.weapon = new HSprite(lib, "statueBRWeapon");
         var loop2: AnimManager = this.basementFireLeft.get_anim().play("fxQueenArenaFlame", null, null).loop(null);
         if (!loop2.destroyed && loop2.stack.length > 0) {
             loop2.stack[loop2.stack.length - 1].speed = 0.67;

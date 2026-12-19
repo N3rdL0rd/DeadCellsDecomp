@@ -142,7 +142,7 @@ class TrainingMobSpawnerStatue extends en.Interactive {
                     var14 = 0.0;
                 }
                 var hSprite: HSprite;
-                hSprite = new HSprite(loreAtlas, "dummyTrainingRoom", 0, null);
+                hSprite = new HSprite(loreAtlas, "dummyTrainingRoom");
                 if (null != null) {
                     null.addChild(hSprite);
                 }

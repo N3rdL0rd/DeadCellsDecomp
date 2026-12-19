@@ -34,10 +34,10 @@ class BossSelector extends GridSelector {
         this.closeOnValidate = false;
         this.parentDoor = parentDoor;
         var var6: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }> = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(4);
-        var6[0] = cast { acts: [14], label: Lang.t.get("Sélectionner", null), cond: null };
-        var6[1] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: null };
-        var6[2] = cast { acts: [15], label: Lang.t.get("Valider", null), cond: null };
-        var6[3] = cast { acts: [21], label: Lang.t.get("Sélectionner/Désélectionner tout", null), cond: null };
+        var6[0] = cast { acts: [14], label: Lang.t.get("Sélectionner", null), cond: (null : (Void -> Bool)) };
+        var6[1] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) };
+        var6[2] = cast { acts: [15], label: Lang.t.get("Valider", null), cond: (null : (Void -> Bool)) };
+        var6[3] = cast { acts: [21], label: Lang.t.get("Sélectionner/Désélectionner tout", null), cond: (null : (Void -> Bool)) };
         super.createControlLabel(cast hl.types.ArrayObj.alloc(var6));
     }
 
@@ -238,7 +238,7 @@ class BossSelector extends GridSelector {
                 curSection = addOrderListSection2;
                 curSectionIndex = entryIndex;
             } else {
-                arrow = new HSprite(Assets.ui, "listArrowDownOff", 0, null);
+                arrow = new HSprite(Assets.ui, "listArrowDownOff");
                 var zzParent1: h2d.Object<Dynamic> = null;
                 if (zzParent1 != null) {
                     zzParent1.addChild(arrow);

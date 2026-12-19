@@ -16,7 +16,7 @@ class Pokecharge extends Power {
 
     public function new(owner: Entity, i: tool.InventItem) {
         super(owner, i);
-        var dh: tool.DecisionHelper = new tool.DecisionHelper((cast pr.Level.inlineL41(this.owner._level.entitiesByClass, 32068) : Array<Dynamic>));
+        var dh: tool.DecisionHelper = new tool.DecisionHelper((cast pr.Level.inlineL41(this.owner._level.entitiesByClass, 32068) : Array<en.Mob>));
         var dhElementsCount: Int = dh.elementsCount;
         for (var15 in 0...dhElementsCount) {
             var dhAll: Array<tool.DecisionHelper.DecisionElement>;

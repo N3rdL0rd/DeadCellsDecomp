@@ -2083,7 +2083,7 @@ class Greenhouse extends DynamicBiomeDisp {
             var var100: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
             var var39: LibGroup = (var96 == null ? atlas.currentGroup : atlas.groups.get(var96));
             for (var103 in var39.anim) {
-                var100.push(atlas.getTile(var96, var103, (null : libs.heaps.slib.TileFlipMode)));
+                var100.push(atlas.getTile(var96, var103));
             }
             var cloudTiles: Array<h2d.Tile> = var100;
             var cloudAvgArea: Float = 0.0;

@@ -39,7 +39,7 @@ class Teleport extends en.Interactive {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var t: h2d.Tile = Assets.common.getTile("teleportAltar", 0, (null : libs.heaps.slib.TileFlipMode));
+        var t: h2d.Tile = Assets.common.getTile("teleportAltar");
         t.dx = -Std.int(0.5 * t.width);
         t.dy = -Std.int(t.height);
         this._level.lDisp.groupGameplayProps.add(Std.int((this.cx + this.xr) * 24.0), Std.int((this.cy + this.yr) * 24.0), t);

@@ -102,7 +102,7 @@ class PurpleBridge extends en.Interactive {
 
     public override function initGfx(): Void {
         super.initGfx();
-        this.bridgeSpr = new HSprite(this._level.slib, "pontLevisTile", 0, null);
+        this.bridgeSpr = new HSprite(this._level.slib, "pontLevisTile");
         var bridgeSprPivot: SpritePivot = this.bridgeSpr.pivot;
         bridgeSprPivot.centerFactorX = 1.0;
         bridgeSprPivot.centerFactorY = 0.5;
@@ -292,11 +292,11 @@ class PurpleBridge extends en.Interactive {
         var var445: Float = (this.isBridgeUp ? Math.PI / 2.0 : 0.0);
         bridgeSpr6.rotation = var445;
         this.mechaSpr = ([] : Array<HSprite>);
-        this.mechaSpr.push(new HSprite(this._level.slib, "pontLevisMechanismeZ_A_back", 0, null));
-        this.mechaSpr.push(new HSprite(this._level.slib, "pontLevisMechanismeZ_B", 0, null));
-        this.mechaSpr.push(new HSprite(this._level.slib, "pontLevisMechanismeZ_C", 0, null));
-        this.mechaSpr.push(new HSprite(this._level.slib, "pontLevisMechanismeZ_D", 0, null));
-        this.mechaSpr.push(new HSprite(this._level.slib, "pontLevisMechanismeZ_E_front", 0, null));
+        this.mechaSpr.push(new HSprite(this._level.slib, "pontLevisMechanismeZ_A_back"));
+        this.mechaSpr.push(new HSprite(this._level.slib, "pontLevisMechanismeZ_B"));
+        this.mechaSpr.push(new HSprite(this._level.slib, "pontLevisMechanismeZ_C"));
+        this.mechaSpr.push(new HSprite(this._level.slib, "pontLevisMechanismeZ_D"));
+        this.mechaSpr.push(new HSprite(this._level.slib, "pontLevisMechanismeZ_E_front"));
         for (spr in this.mechaSpr) {
             this._level.scroller.addChildAt(spr, Const.DP_FOREGROUND);
             var sprPivot: SpritePivot;

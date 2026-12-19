@@ -123,7 +123,9 @@ class RichterCastle extends DookuCastle {
                         decoGrid2 = lmap2.decoGrid;
                         var var91: Int;
                         var91 = 1 << Type.enumIndex(var25);
-                        decoGrid2[var88] = decoGrid2[var88] | var91;
+                        var varrmw0: Int;
+                        varrmw0 = decoGrid2[var88];
+                        decoGrid2[var88] = varrmw0 | var91;
                     }
                 }
                 var lmap3: LevelMap;
@@ -149,7 +151,9 @@ class RichterCastle extends DookuCastle {
                 decoGrid2 = lmap2.decoGrid;
                 var var32: Int;
                 var32 = 1 << Type.enumIndex(var21);
-                decoGrid2[var29] = decoGrid2[var29] | var32;
+                var varrmw0: Int;
+                varrmw0 = decoGrid2[var29];
+                decoGrid2[var29] = varrmw0 | var32;
             }
         }
         var lmap3: LevelMap = this.lmap;
@@ -162,7 +166,9 @@ class RichterCastle extends DookuCastle {
                 decoGrid3 = lmap3.decoGrid;
                 var var56: Int;
                 var56 = 1 << Type.enumIndex(var41);
-                decoGrid3[var52] = decoGrid3[var52] | var56;
+                var varrmw0: Int;
+                varrmw0 = decoGrid3[var52];
+                decoGrid3[var52] = varrmw0 | var56;
             }
         }
     }

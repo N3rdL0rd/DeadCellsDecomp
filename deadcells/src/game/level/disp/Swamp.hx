@@ -1278,7 +1278,7 @@ class Swamp extends BiomeDisp {
         }
         switch (type) {
             case TopLeft:
-                t = this.level.slib.getTile(tname, f, (null : libs.heaps.slib.TileFlipMode));
+                t = this.level.slib.getTile(tname, f);
             case TopRight:
                 t = this.level.slib.getTile(tname, f, 1.0, 0.0, null);
                 cx++;
@@ -1651,7 +1651,9 @@ class Swamp extends BiomeDisp {
                         var80 = cx + cy * lmap2.wid;
                         var decoGrid2: Array<Int>;
                         decoGrid2 = lmap2.decoGrid;
-                        decoGrid2[var80] = decoGrid2[var80] | 2;
+                        var varrmw0: Int;
+                        varrmw0 = decoGrid2[var80];
+                        decoGrid2[var80] = varrmw0 | 2;
                     }
                 }
                 super.addPixelTile(this.groupFrontWalls, t, px, py, null, null, null, null, null, null);

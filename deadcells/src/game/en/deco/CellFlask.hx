@@ -111,7 +111,7 @@ class CellFlask extends en.deco.Pendulum {
             if (var29 == null) {
                 var29 = 0;
             }
-            var hSprite: HSprite = new HSprite(slib2, var63, var29, null);
+            var hSprite: HSprite = new HSprite(slib2, var63, var29);
             if (null != null) {
                 null.addChild(hSprite);
             }
@@ -134,7 +134,7 @@ class CellFlask extends en.deco.Pendulum {
             if (var95 == null) {
                 var95 = 0.0;
             }
-            var hSprite2: HSprite = new HSprite(this._level.slib, this.nameFlask, 0, null);
+            var hSprite2: HSprite = new HSprite(this._level.slib, this.nameFlask);
             if (null != null) {
                 null.addChild(hSprite2);
             }
@@ -869,7 +869,7 @@ class CellFlask extends en.deco.Pendulum {
         if (var30 == null) {
             var30 = 0.0;
         }
-        var hSprite: HSprite = new HSprite(this._level.slib, this.nameFlask + "liquid" + colorLiquid, 0, null);
+        var hSprite: HSprite = new HSprite(this._level.slib, this.nameFlask + "liquid" + colorLiquid);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite);
         }
@@ -896,7 +896,7 @@ class CellFlask extends en.deco.Pendulum {
         if (var478 == null) {
             var478 = 0.0;
         }
-        var hSprite2: HSprite = new HSprite(Assets.fx, "fioleGlow" + colorLiquid, 0, null);
+        var hSprite2: HSprite = new HSprite(Assets.fx, "fioleGlow" + colorLiquid);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite2);
         }

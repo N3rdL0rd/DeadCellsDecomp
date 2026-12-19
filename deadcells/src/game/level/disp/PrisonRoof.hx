@@ -490,7 +490,9 @@ class PrisonRoof extends BiomeDisp {
                     var39 = x + y * lmap2.wid;
                     var decoGrid2: Array<Int>;
                     decoGrid2 = lmap2.decoGrid;
-                    decoGrid2[var39] = decoGrid2[var39] | 262144;
+                    var varrmw0: Int;
+                    varrmw0 = decoGrid2[var39];
+                    decoGrid2[var39] = varrmw0 | 262144;
                 }
                 var var128: Int;
                 var128 = z.ymax - 1;
@@ -503,7 +505,9 @@ class PrisonRoof extends BiomeDisp {
                     var132 = x + y * lmap3.wid;
                     var decoGrid3: Array<Int>;
                     decoGrid3 = lmap3.decoGrid;
-                    decoGrid3[var132] = decoGrid3[var132] | 16;
+                    var varrmw0: Int;
+                    varrmw0 = decoGrid3[var132];
+                    decoGrid3[var132] = varrmw0 | 16;
                 }
             }
             var lightX: Int;
@@ -545,7 +549,7 @@ class PrisonRoof extends BiomeDisp {
         var horizonT3: Float = this.horizonMean + horizonTierSize;
         var scrollY: Float = 0.2;
         var p: Parallax = super.createParallax(Const.DP_BACKGROUND, 0.0, scrollY);
-        var sky: h2d.Bitmap = new h2d.Bitmap(atlas.getTile("bg/" + "sky", 0, (null : libs.heaps.slib.TileFlipMode)), p);
+        var sky: h2d.Bitmap = new h2d.Bitmap(atlas.getTile("bg/" + "sky"), p);
         var var24: Float = p.vwid;
         var pBounds: h2d.col.Bounds = p.bounds;
         sky.posChanged = true;
@@ -595,7 +599,7 @@ class PrisonRoof extends BiomeDisp {
             var var55: Int = 0;
             for (var55_it in var53.anim) {
                 var55 = var55_it;
-                tiles1.push(atlas.getTile(var216, var55, (null : libs.heaps.slib.TileFlipMode)));
+                tiles1.push(atlas.getTile(var216, var55));
             }
             var pC: ParallaxGroup = super.createParallaxGroup(t, Const.DP_BACKGROUND, 0.25, 0.2);
             pC.hfill(tiles1, 0.0, null, null, null, this.rng.random, null);
@@ -605,7 +609,7 @@ class PrisonRoof extends BiomeDisp {
             var var55: Int = 0;
             for (var55_it in var236.anim) {
                 var55 = var55_it;
-                tiles.push(atlas.getTile(var233, var55, (null : libs.heaps.slib.TileFlipMode)));
+                tiles.push(atlas.getTile(var233, var55));
             }
             var pB: ParallaxGroup = super.createParallaxGroup(t, Const.DP_BACKGROUND, 0.35, 0.3);
             pB.hfill(tiles, 0.0, null, null, null, this.rng.random, null);
@@ -613,7 +617,7 @@ class PrisonRoof extends BiomeDisp {
             tiles = ([] : Array<h2d.Tile>);
             var var260: LibGroup = (var257 == null ? atlas.currentGroup : atlas.groups.get(var257));
             for (var55 in var260.anim) {
-                tiles.push(atlas.getTile(var257, var55, (null : libs.heaps.slib.TileFlipMode)));
+                tiles.push(atlas.getTile(var257, var55));
             }
             var pA: ParallaxGroup = super.createParallaxGroup(t, Const.DP_BACKGROUND, 0.45, 0.4);
             pA.hfill(tiles, 0.0, null, null, null, this.rng.random, null);
@@ -635,7 +639,7 @@ class PrisonRoof extends BiomeDisp {
             p1.blendMode = h2d.BlendMode.None;
             super.applyLayerConf(p1, "BackgroundFar");
             var l: ParallaxLayer = p1.createLayer(0, 0.0, scrollY);
-            var e: ParallaxElement = l.alloc(atlas.getTile("bg/" + "water", 0, (null : libs.heaps.slib.TileFlipMode)));
+            var e: ParallaxElement = l.alloc(atlas.getTile("bg/" + "water"));
             var lmapBounds5: h2d.col.Bounds = this.lmap.bounds;
             var lmapBounds3: h2d.col.Bounds = this.lmap.bounds;
             e.scaleTo(lmapBounds5.xMax - lmapBounds5.xMin, lmapBounds3.yMax - lmapBounds3.yMin);
@@ -729,14 +733,14 @@ class PrisonRoof extends BiomeDisp {
         var var111: Int = 0;
         for (var111_it in var458.anim) {
             var111 = var111_it;
-            var64.push(atlas.getTile(var455, var111, (null : libs.heaps.slib.TileFlipMode)));
+            var64.push(atlas.getTile(var455, var111));
         }
         this.addTowers(p2, var439, var64, 0.5);
         var var472: String = "bg/" + "fog";
         tiles = ([] : Array<h2d.Tile>);
         var var475: LibGroup = (var472 == null ? atlas.currentGroup : atlas.groups.get(var472));
         for (var111 in var475.anim) {
-            tiles.push(atlas.getTile(var472, var111, (null : libs.heaps.slib.TileFlipMode)));
+            tiles.push(atlas.getTile(var472, var111));
         }
         p2 = super.createParallaxGroup(t, Const.DP_BACKGROUND, 0.45, 0.45);
         p2.blendMode = h2d.BlendMode.Add;
@@ -772,7 +776,7 @@ class PrisonRoof extends BiomeDisp {
         var var127: Float;
         if (this.isCorrupt()) {
             p = super.createParallax(Const.DP_BACKGROUND, 0.0, 0.0);
-            e1 = new h2d.Bitmap(atlas.getTile("bg/" + "linearGradientAlpha", 0, (null : libs.heaps.slib.TileFlipMode)), p);
+            e1 = new h2d.Bitmap(atlas.getTile("bg/" + "linearGradientAlpha"), p);
             e1.posChanged = true;
             e1.y = -1.0;
             var127 = p.vwid;
@@ -793,7 +797,7 @@ class PrisonRoof extends BiomeDisp {
             e1.alpha = 0.65;
         } else {
             p = super.createParallax(Const.DP_BACKGROUND, 0.0, 0.0);
-            e1 = new h2d.Bitmap(atlas.getTile("bg/" + "linearGradientAlpha", 0, (null : libs.heaps.slib.TileFlipMode)), p);
+            e1 = new h2d.Bitmap(atlas.getTile("bg/" + "linearGradientAlpha"), p);
             e1.posChanged = true;
             e1.y = -1.0;
             var127 = p.vwid;
@@ -841,14 +845,14 @@ class PrisonRoof extends BiomeDisp {
         var var131: Int = 0;
         for (var131_it in var611.anim) {
             var131 = var131_it;
-            var610.push(atlas.getTile(var607, var131, (null : libs.heaps.slib.TileFlipMode)));
+            var610.push(atlas.getTile(var607, var131));
         }
         this.addTowers(p2, var591, var610, 0.66);
         var var625: String = "bg/" + "fog";
         tiles = ([] : Array<h2d.Tile>);
         var var628: LibGroup = (var625 == null ? atlas.currentGroup : atlas.groups.get(var625));
         for (var131 in var628.anim) {
-            tiles.push(atlas.getTile(var625, var131, (null : libs.heaps.slib.TileFlipMode)));
+            tiles.push(atlas.getTile(var625, var131));
         }
         p2 = super.createParallaxGroup(t, Const.DP_BACKGROUND, 0.65, 0.65);
         p2.blendMode = h2d.BlendMode.Add;
@@ -884,7 +888,7 @@ class PrisonRoof extends BiomeDisp {
         p2.blendMode = h2d.BlendMode.None;
         super.applyLayerConf(p2, "BackgroundNear");
         var topTiles: Array<h2d.Tile> = [atlas.getTile("bg/" + "towerWall4", 0, 0.0, 1.0, null)];
-        var botTiles: Array<h2d.Tile> = [atlas.getTile("bg/" + "towerWall4_tile", 0, (null : libs.heaps.slib.TileFlipMode))];
+        var botTiles: Array<h2d.Tile> = [atlas.getTile("bg/" + "towerWall4_tile")];
         var list: Array<DecoPlatform> = this.lmap.listDecoPlatforms(0, 67108864, 0);
         for (plat in list) {
             if (plat.cx != 0 && plat.cx + plat.wid < this.lmap.wid) {
@@ -916,7 +920,7 @@ class PrisonRoof extends BiomeDisp {
         p.x = 0.0;
         p.posChanged = true;
         p.y = pBounds7.yMax - pBounds7.yMin;
-        t = atlas.getTile("bg/" + "linearGradientAlpha", 0, (null : libs.heaps.slib.TileFlipMode));
+        t = atlas.getTile("bg/" + "linearGradientAlpha");
         t.flipY();
         t.dx = -Std.int(0.0 * t.width);
         t.dy = -Std.int(1.0 * t.height);

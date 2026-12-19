@@ -28,7 +28,7 @@ class HSprite extends h2d.Drawable implements SpriteInterface {
     @:extern public var animAllocated: Bool;
     public var anim(get, never): AnimManager;
 
-    public function new(l: SpriteLib, g: String, f: Int = 0, parent: h2d.Object<Dynamic>) {
+    public function new(l: SpriteLib, g: String, f: Int = 0, parent: h2d.Object<Dynamic> = null) {
         super(parent);
         this.destroyed = false;
         this.pivot = new SpritePivot();

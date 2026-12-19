@@ -272,7 +272,7 @@ class DamageAura extends Power {
                 if (var32 == null) {
                     var32 = 0;
                 }
-                hSprite = new HSprite(assetsGameElements, "auraShard", var32, null);
+                hSprite = new HSprite(assetsGameElements, "auraShard", var32);
                 if (null != null) {
                     null.addChild(hSprite);
                 }

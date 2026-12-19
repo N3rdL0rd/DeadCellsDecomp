@@ -47,7 +47,7 @@ class UpdatePopUp extends Process {
         if (from != null) {
             from.blur();
         }
-        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
+        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite");
         var zzParent0: h2d.Object<Dynamic> = null;
         if (zzParent0 != null) {
             zzParent0.addChild(hSprite);
@@ -83,7 +83,7 @@ class UpdatePopUp extends Process {
         this.title.set_textAlign(h2d.Align.MultilineCenter);
         this.fb.addSpacing(Std.int(this.get_pixelScale() * 4.0));
         var fb2: FlowBox = this.fb;
-        var hSprite2: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
+        var hSprite2: HSprite = new HSprite(Assets.ui, "walterWhite");
         if (fb2 != null) {
             fb2.addChild(hSprite2);
         }
@@ -99,7 +99,7 @@ class UpdatePopUp extends Process {
         this.line = hSprite2;
         this.line.alpha = 0.2;
         this.fb.addSpacing(Std.int(this.get_pixelScale() * 4.0));
-        this.bmp = new h2d.Bitmap(Assets.lib.get("atlas/titleScreen.atlas").getTile("updateBanner", 0, (null : libs.heaps.slib.TileFlipMode)), this.fb);
+        this.bmp = new h2d.Bitmap(Assets.lib.get("atlas/titleScreen.atlas").getTile("updateBanner"), this.fb);
         this.fb.addSpacing(Std.int(this.get_pixelScale() * 4.0));
         this.text = Assets.makeText(GetText.inlineL113(Lang.t, "UPDATE_POPUP_DESC", null), 13421772, false, this.fb);
         this.text.set_textAlign(h2d.Align.MultilineCenter);
@@ -128,7 +128,7 @@ class UpdatePopUp extends Process {
     };
         this.fb.addChild(this.fControl);
         this.fb.getProperties(this.fControl).set_isAbsolute(true);
-        var hSprite3: HSprite = new HSprite(Assets.ui, "leftCorner", 0, null);
+        var hSprite3: HSprite = new HSprite(Assets.ui, "leftCorner");
         var zzParent1: h2d.Object<Dynamic> = null;
         if (zzParent1 != null) {
             zzParent1.addChild(hSprite3);
@@ -144,7 +144,7 @@ class UpdatePopUp extends Process {
         }
         this.leftCorner = hSprite3;
         this.root.addChildAt(this.leftCorner, 2);
-        var hSprite4: HSprite = new HSprite(Assets.ui, "rightCorner", 0, null);
+        var hSprite4: HSprite = new HSprite(Assets.ui, "rightCorner");
         var zzParent2: h2d.Object<Dynamic> = null;
         if (zzParent2 != null) {
             zzParent2.addChild(hSprite4);
@@ -160,7 +160,7 @@ class UpdatePopUp extends Process {
         }
         this.rightCornerTop = hSprite4;
         this.root.addChildAt(this.rightCornerTop, 2);
-        var hSprite5: HSprite = new HSprite(Assets.ui, "rightCorner_bot", 0, null);
+        var hSprite5: HSprite = new HSprite(Assets.ui, "rightCorner_bot");
         var zzParent3: h2d.Object<Dynamic> = null;
         if (zzParent3 != null) {
             zzParent3.addChild(hSprite5);
@@ -747,7 +747,7 @@ class UpdatePopUp extends Process {
         var spriteHeights: Array<Float> = ([] : Array<Float>);
         for (name in spriteNames) {
             var spr: HSprite;
-            spr = new HSprite(Assets.ui, name, 0, null);
+            spr = new HSprite(Assets.ui, name);
             var zzParent4: h2d.Object<Dynamic> = null;
             if (zzParent4 != null) {
                 zzParent4.addChild(spr);
@@ -838,7 +838,7 @@ class UpdatePopUp extends Process {
             if (var61 == null) {
                 var61 = 0;
             }
-            var spr1: HSprite = new HSprite(assetsUi, var463, var61, null);
+            var spr1: HSprite = new HSprite(assetsUi, var463, var61);
             var zzParent5: h2d.Object<Dynamic> = null;
             if (zzParent5 != null) {
                 zzParent5.addChild(spr1);

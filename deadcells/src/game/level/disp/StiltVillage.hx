@@ -411,12 +411,16 @@ class StiltVillage extends BiomeDisp {
                             wid3 = lmap2.wid;
                             var61 = tx + ty * lmap2.wid;
                             decoGrid2 = lmap2.decoGrid;
-                            decoGrid2[var61] = decoGrid2[var61] | 262144;
+                            var varrmw0: Int;
+                            varrmw0 = decoGrid2[var61];
+                            decoGrid2[var61] = varrmw0 | 262144;
                             lmap3 = this.lmap;
                             wid4 = lmap3.wid;
                             var168 = tx + ty * lmap3.wid;
                             decoGrid3 = lmap3.decoGrid;
-                            decoGrid3[var168] = decoGrid3[var168] | 16;
+                            var varrmw0: Int;
+                            varrmw0 = decoGrid3[var168];
+                            decoGrid3[var168] = varrmw0 | 16;
                         }
                     }
                     cx += 5;
@@ -773,7 +777,7 @@ class StiltVillage extends BiomeDisp {
         }
         p2.hfill(tiles, this.horizonY, null, null, null, this.rng.random, null);
         p = super.createParallax(Const.DP_BACKGROUND, 0.0, 0.0);
-        var e: h2d.Bitmap = new h2d.Bitmap(this.level.slib.getTile("bg/linearGradientAlpha", 0, (null : libs.heaps.slib.TileFlipMode)), p);
+        var e: h2d.Bitmap = new h2d.Bitmap(this.level.slib.getTile("bg/linearGradientAlpha"), p);
         e.posChanged = true;
         e.y = -1.0;
         var var81: Float = p.vwid;

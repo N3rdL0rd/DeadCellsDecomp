@@ -30,7 +30,7 @@ class CastleVegan extends Castle {
                     var48 = 0.0;
                 }
                 var glow: HSprite;
-                glow = new HSprite(this.level.slib, "landmarkVeganGlow", 0, null);
+                glow = new HSprite(this.level.slib, "landmarkVeganGlow");
                 if (null != null) {
                     null.addChild(glow);
                 }

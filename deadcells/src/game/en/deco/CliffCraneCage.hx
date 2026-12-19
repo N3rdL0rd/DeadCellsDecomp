@@ -66,7 +66,7 @@ class CliffCraneCage extends en.deco.Pendulum {
             if (var28 == null) {
                 var28 = 0;
             }
-            var hSprite: HSprite = new HSprite(this._level.slib, dcName + "_noblood", var28, null);
+            var hSprite: HSprite = new HSprite(this._level.slib, dcName + "_noblood", var28);
             if (__dcNp != null) {
                 __dcNp.addChild(hSprite);
             }
@@ -84,7 +84,7 @@ class CliffCraneCage extends en.deco.Pendulum {
             if (var74 == null) {
                 var74 = 0;
             }
-            var hSprite2: HSprite = new HSprite(this._level.slib, dcName, var74, null);
+            var hSprite2: HSprite = new HSprite(this._level.slib, dcName, var74);
             if (__dcNp != null) {
                 __dcNp.addChild(hSprite2);
             }
@@ -202,7 +202,7 @@ class CliffCraneCage extends en.deco.Pendulum {
         cont2.x = this.x;
         cont2.posChanged = true;
         cont2.y = this.y;
-        this.heiTileChain = this._level.slib.getTile(this.idChain, 0, (null : libs.heaps.slib.TileFlipMode)).height;
+        this.heiTileChain = this._level.slib.getTile(this.idChain).height;
         if (this.chains != null) {
             var max: Int = Std.int(this.distToCeil / this.heiTileChain);
             for (i in 0...max) {

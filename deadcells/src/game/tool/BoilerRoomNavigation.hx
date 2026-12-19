@@ -37,7 +37,7 @@ class BoilerRoomNavigation extends Process {
                 return;
             }
         }
-        this.pathRequestQueue.push(cast { requester: requester, target: target });
+        this.pathRequestQueue.push({ requester: requester, target: target });
     }
 
     public function cancelPathRequest(requester: en.mob.BoilerRoom): Void {

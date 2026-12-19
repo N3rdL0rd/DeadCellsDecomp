@@ -25,7 +25,7 @@ class UpgradeCell extends h2d.Object<h2d.TileGroup.ScaleGrid> {
         this.proc = p.createChildProcess(null, null, null);
         this.proc.onUpdateCb = this.update;
         this.id = Std.random(999);
-        this.radius = Assets.gameElements.getTile("cytoplasm", 0, (null : libs.heaps.slib.TileFlipMode)).width;
+        this.radius = Assets.gameElements.getTile("cytoplasm").width;
         var var15: Int = Color.brightnessInt(8060927, 0.2);
         this.coreColor = var15;
         if (colorOverride == null) {
@@ -55,7 +55,7 @@ class UpgradeCell extends h2d.Object<h2d.TileGroup.ScaleGrid> {
             if (var24 == null) {
                 var24 = 0;
             }
-            e = new HSprite(Assets.gameElements, "cytoplasm", var24, null);
+            e = new HSprite(Assets.gameElements, "cytoplasm", var24);
             var zzParent0: h2d.Object<Dynamic> = null;
             if (zzParent0 != null) {
                 zzParent0.addChild(e);
@@ -109,7 +109,7 @@ class UpgradeCell extends h2d.Object<h2d.TileGroup.ScaleGrid> {
             if (var115 == null) {
                 var115 = 0;
             }
-            e = new HSprite(Assets.gameElements, "nucleus", var115, null);
+            e = new HSprite(Assets.gameElements, "nucleus", var115);
             var zzParent1: h2d.Object<Dynamic> = null;
             if (zzParent1 != null) {
                 zzParent1.addChild(e);
@@ -160,7 +160,7 @@ class UpgradeCell extends h2d.Object<h2d.TileGroup.ScaleGrid> {
         if (var182 == null) {
             var182 = 0;
         }
-        var hSprite: HSprite = new HSprite(Assets.fx, "fxSmallStar", var182, null);
+        var hSprite: HSprite = new HSprite(Assets.fx, "fxSmallStar", var182);
         var zzParent2: h2d.Object<Dynamic> = null;
         if (zzParent2 != null) {
             zzParent2.addChild(hSprite);

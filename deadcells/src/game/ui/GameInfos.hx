@@ -56,7 +56,7 @@ class GameInfos extends Process {
         if (var33 == null) {
             var33 = 0.0;
         }
-        var hSprite: HSprite = new HSprite(Assets.ui, "sliderButtonOff", 0, null);
+        var hSprite: HSprite = new HSprite(Assets.ui, "sliderButtonOff");
         var zzParent0: h2d.Object<Dynamic> = null;
         if (zzParent0 != null) {
             zzParent0.addChild(hSprite);
@@ -100,7 +100,7 @@ class GameInfos extends Process {
         var var91: Int = Std.int(this.get_pixelScale() * 2.0);
         this.fGameplayMod.getProperties(text).paddingLeft = var91;
         var arg0FGameplayMod4: h2d.Flow = this.fGameplayMod;
-        var line: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
+        var line: HSprite = new HSprite(Assets.ui, "walterWhite");
         if (arg0FGameplayMod4 != null) {
             arg0FGameplayMod4.addChild(line);
         }
@@ -156,7 +156,7 @@ class GameInfos extends Process {
         this.mainFlow.addChild(this.fBlueprint);
         var bpText: Text = Assets.makeText(GetText.inlineL113(Lang.t, "Schémas", null), null, true, this.fBlueprint);
         var fBlueprint2: FlowBox = this.fBlueprint;
-        var hSprite2: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
+        var hSprite2: HSprite = new HSprite(Assets.ui, "walterWhite");
         if (fBlueprint2 != null) {
             fBlueprint2.addChild(hSprite2);
         }
@@ -188,7 +188,7 @@ class GameInfos extends Process {
         var realHei3: Float;
         for (bp in pr.Game.ME.hero.blueprints) {
             var scroll: HSprite;
-            scroll = new HSprite(Assets.gameElements, "scroll", 0, null);
+            scroll = new HSprite(Assets.gameElements, "scroll");
             if (fBp != null) {
                 fBp.addChild(scroll);
             }
@@ -381,7 +381,7 @@ class GameInfos extends Process {
         var text: Text = Assets.makeText(var87, null, true, this.fBossCell);
         this.fBossCell.getProperties(text).horizontalAlign = h2d.FlowAlign.Middle;
         var arg0FBossCell4: FlowBox = this.fBossCell;
-        var line: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
+        var line: HSprite = new HSprite(Assets.ui, "walterWhite");
         if (arg0FBossCell4 != null) {
             arg0FBossCell4.addChild(line);
         }
@@ -755,7 +755,7 @@ class GameInfos extends Process {
         var text: Text = Assets.makeText(GetText.inlineL113(Lang.t, "Niveau d'infection au Malaise : ::level::", { _level: pr.Game.ME.data.infectionTier }), null, true, this.fInfection);
         this.fInfection.getProperties(text).horizontalAlign = h2d.FlowAlign.Middle;
         var arg0FInfection4: FlowBox = this.fInfection;
-        var line: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
+        var line: HSprite = new HSprite(Assets.ui, "walterWhite");
         if (arg0FInfection4 != null) {
             arg0FInfection4.addChild(line);
         }
@@ -812,7 +812,7 @@ class GameInfos extends Process {
         var var9: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         return outerWidth > var9;
     } };
-        var442[1] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: null };
+        var442[1] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) };
         super.createControlLabel(cast hl.types.ArrayObj.alloc(var442));
         this.onResize();
     }

@@ -820,7 +820,7 @@ class VineLadder extends en.Interactive {
                 if (var96 == null) {
                     var96 = 0;
                 }
-                e = new HSprite(assetsGameElements, var86, var96, null);
+                e = new HSprite(assetsGameElements, var86, var96);
                 if (null != null) {
                     null.addChild(e);
                 }
@@ -899,7 +899,7 @@ class VineLadder extends en.Interactive {
                 if (var161 == null) {
                     var161 = 0;
                 }
-                e = new HSprite(assetsGameElements2, var143, var161, null);
+                e = new HSprite(assetsGameElements2, var143, var161);
                 if (null != null) {
                     null.addChild(e);
                 }

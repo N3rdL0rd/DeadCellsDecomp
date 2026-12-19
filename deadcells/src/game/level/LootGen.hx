@@ -7344,7 +7344,7 @@ class LootGen {
                             var4166 = var4165;
                             var145 = Assets.gameElements;
                             var74 = up - 1;
-                            var4170 = var145.getTile("itemUpgrade", var74, (null : libs.heaps.slib.TileFlipMode));
+                            var4170 = var145.getTile("itemUpgrade", var74);
                             var4172 = 16773905;
                             if (var4172 == null) {
                                 var4172 = 16777215;
@@ -7546,7 +7546,7 @@ class LootGen {
                     var4166 = var4165;
                     var145 = Assets.gameElements;
                     var74 = up - 1;
-                    var4170 = var145.getTile("itemUpgrade", var74, (null : libs.heaps.slib.TileFlipMode));
+                    var4170 = var145.getTile("itemUpgrade", var74);
                     var4172 = 16773905;
                     if (var4172 == null) {
                         var4172 = 16777215;
@@ -10662,7 +10662,9 @@ class LootGen {
                 var145 = (rseed.seed * 16807.0) % 2147483647.0;
                 rseed.seed = var145;
                 var149 = ((Std.int(var145) & 1073741823) : Int) % stacksLength2;
-                stacks[var149] = stacks[var149] + n;
+                var varrmw0: Int;
+                varrmw0 = stacks[var149];
+                stacks[var149] = varrmw0 + n;
                 total -= n;
             }
             var stacksLength3: Int = stacks.length;
@@ -10675,12 +10677,16 @@ class LootGen {
                 var180 = (rseed.seed * 16807.0) % 2147483647.0;
                 rseed.seed = var180;
                 n = var171 + ((Std.int(var180) & 1073741823) : Int) % ((var175 - var171 + 1) : Int);
-                stacks[i] = stacks[i] - n;
+                var varrmw0: Int;
+                varrmw0 = stacks[i];
+                stacks[i] = varrmw0 - n;
                 stacksLength4 = stacks.length;
                 var200 = (rseed.seed * 16807.0) % 2147483647.0;
                 rseed.seed = var200;
                 var204 = ((Std.int(var200) & 1073741823) : Int) % stacksLength4;
-                stacks[var204] = stacks[var204] + n;
+                var varrmw0: Int;
+                varrmw0 = stacks[var204];
+                stacks[var204] = varrmw0 + n;
             }
             return stacks;
         }

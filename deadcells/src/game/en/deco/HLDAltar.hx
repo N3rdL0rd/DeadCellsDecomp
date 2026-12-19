@@ -57,7 +57,7 @@ class HLDAltar extends en.Deco {
         if (var39 == null) {
             var39 = 0;
         }
-        var hSprite: HSprite = new HSprite(friendAtlas, "hyperLightDrifterRoomLight", var39, null);
+        var hSprite: HSprite = new HSprite(friendAtlas, "hyperLightDrifterRoomLight", var39);
         if (spr2 != null) {
             spr2.addChild(hSprite);
         }

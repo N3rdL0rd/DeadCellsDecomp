@@ -104,7 +104,7 @@ class PetMob extends en.Mob {
     public override function init(): Void {
         super.init();
         this.delayer.addS(null, function() {
-        if ((pr.Level.inlineL41(this._level.entitiesByClass, 48197) : Array<Dynamic>).length + (pr.Level.inlineL41(this._level.entitiesByClass, 35936) : Array<Dynamic>).length >= 2) {
+        if ((pr.Level.inlineL41(this._level.entitiesByClass, 48197) : Array<en.Pet>).length + (pr.Level.inlineL41(this._level.entitiesByClass, 35936) : Array<en.pet.PetMob>).length >= 2) {
             Achievements.setAchievement(EAchievement.FEAT_TWO_PETS);
         }
     }, 0.5);

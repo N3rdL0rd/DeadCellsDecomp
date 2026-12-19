@@ -83,7 +83,7 @@ class CureMachine extends en.Interactive {
         if (var4 == null) {
             var4 = 0;
         }
-        var hSprite: HSprite = new HSprite(this._level.slib, "cureMachineBack", var4, null);
+        var hSprite: HSprite = new HSprite(this._level.slib, "cureMachineBack", var4);
         if (null != null) {
             null.addChild(hSprite);
         }
@@ -131,7 +131,7 @@ class CureMachine extends en.Interactive {
         if (var136 == null) {
             var136 = 0;
         }
-        var hSprite2: HSprite = new HSprite(this._level.slib, "cureMachinePotion", var136, null);
+        var hSprite2: HSprite = new HSprite(this._level.slib, "cureMachinePotion", var136);
         if (null != null) {
             null.addChild(hSprite2);
         }
@@ -158,7 +158,7 @@ class CureMachine extends en.Interactive {
         if (var159 == null) {
             var159 = 0;
         }
-        var hSprite3: HSprite = new HSprite(this._level.slib, "cureMachineWater", var159, null);
+        var hSprite3: HSprite = new HSprite(this._level.slib, "cureMachineWater", var159);
         if (null != null) {
             null.addChild(hSprite3);
         }
@@ -187,7 +187,7 @@ class CureMachine extends en.Interactive {
         if (var191 == null) {
             var191 = 0;
         }
-        var hSprite4: HSprite = new HSprite(this._level.slib, "cureMachine", var191, null);
+        var hSprite4: HSprite = new HSprite(this._level.slib, "cureMachine", var191);
         if (null != null) {
             null.addChild(hSprite4);
         }
@@ -214,7 +214,7 @@ class CureMachine extends en.Interactive {
         if (var215 == null) {
             var215 = 0;
         }
-        var hSprite5: HSprite = new HSprite(this._level.slib, "cureMachine", var215, null);
+        var hSprite5: HSprite = new HSprite(this._level.slib, "cureMachine", var215);
         if (null != null) {
             null.addChild(hSprite5);
         }
@@ -240,7 +240,7 @@ class CureMachine extends en.Interactive {
         if (var234 == null) {
             var234 = 0;
         }
-        var hSprite6: HSprite = new HSprite(this._level.slib, "cureMachineHole", var234, null);
+        var hSprite6: HSprite = new HSprite(this._level.slib, "cureMachineHole", var234);
         if (null != null) {
             null.addChild(hSprite6);
         }

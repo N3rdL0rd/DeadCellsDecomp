@@ -174,7 +174,7 @@ class ZDoor extends en.Interactive {
         if (var117 == null) {
             var117 = 0;
         }
-        var hSprite: HSprite = new HSprite(Assets.gameElements, "uiPointer", var117, null);
+        var hSprite: HSprite = new HSprite(Assets.gameElements, "uiPointer", var117);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite);
         }
@@ -202,7 +202,7 @@ class ZDoor extends en.Interactive {
             if (var137 == null) {
                 var137 = 0;
             }
-            var hSprite2: HSprite = new HSprite(Assets.gameElements, cid, var137, null);
+            var hSprite2: HSprite = new HSprite(Assets.gameElements, cid, var137);
             if (__dcNp != null) {
                 __dcNp.addChild(hSprite2);
             }

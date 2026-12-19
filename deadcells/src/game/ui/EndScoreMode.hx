@@ -309,7 +309,7 @@ class EndScoreMode extends Process {
         if (var2 == null) {
             var2 = 0;
         }
-        var line: HSprite = new HSprite(Assets.ui, "walterWhite", var2, null);
+        var line: HSprite = new HSprite(Assets.ui, "walterWhite", var2);
         var zzParent0: h2d.Object<Dynamic> = null;
         if (zzParent0 != null) {
             zzParent0.addChild(line);

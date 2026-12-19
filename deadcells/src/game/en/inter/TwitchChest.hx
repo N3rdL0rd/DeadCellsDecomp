@@ -75,7 +75,7 @@ class TwitchChest extends en.Interactive {
         if (var4 == null) {
             var4 = 0;
         }
-        var hSprite: HSprite = new HSprite(Assets.common, "chestTwRockBack", var4, null);
+        var hSprite: HSprite = new HSprite(Assets.common, "chestTwRockBack", var4);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite);
         }
@@ -106,7 +106,7 @@ class TwitchChest extends en.Interactive {
         if (var98 == null) {
             var98 = 0;
         }
-        var hSprite2: HSprite = new HSprite(Assets.common, "chestTwRockFront", var98, null);
+        var hSprite2: HSprite = new HSprite(Assets.common, "chestTwRockFront", var98);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite2);
         }
@@ -145,7 +145,7 @@ class TwitchChest extends en.Interactive {
         if (var163 == null) {
             var163 = 0;
         }
-        var hSprite3: HSprite = new HSprite(Assets.common, "chestTwRune", var163, null);
+        var hSprite3: HSprite = new HSprite(Assets.common, "chestTwRune", var163);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite3);
         }
@@ -171,7 +171,7 @@ class TwitchChest extends en.Interactive {
         if (var185 == null) {
             var185 = 0;
         }
-        var hSprite4: HSprite = new HSprite(Assets.common, "chestTwRuneGlow", var185, null);
+        var hSprite4: HSprite = new HSprite(Assets.common, "chestTwRuneGlow", var185);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite4);
         }

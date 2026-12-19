@@ -276,7 +276,9 @@ class Shipwreck extends DynamicBiomeDisp {
                 decoGrid2 = lmap5.decoGrid;
                 var var219: Int;
                 var219 = 1 << Type.enumIndex(var70);
-                decoGrid2[var215] = decoGrid2[var215] | var219;
+                var varrmw0: Int;
+                varrmw0 = decoGrid2[var215];
+                decoGrid2[var215] = varrmw0 | var219;
             }
         }
         this.level.lAudio.addAmbientPoint((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/torch_loop1.wav", hxd.res.Sound); }) : hxd.res.Sound), px1, py1, 0.1);
@@ -1263,7 +1265,7 @@ class Shipwreck extends DynamicBiomeDisp {
         if (var11 == null) {
             var11 = 0;
         }
-        var hSprite: HSprite = new HSprite(this.level.slib, spriteName, var11, null);
+        var hSprite: HSprite = new HSprite(this.level.slib, spriteName, var11);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite);
         }
@@ -1302,7 +1304,9 @@ class Shipwreck extends DynamicBiomeDisp {
                 var86 = cx + var53 + (cy + var50) * lmap2.wid;
                 decoGrid2 = lmap2.decoGrid;
                 var89 = 1 << Type.enumIndex(var46);
-                decoGrid2[var86] = decoGrid2[var86] | var89;
+                var varrmw0: Int;
+                varrmw0 = decoGrid2[var86];
+                decoGrid2[var86] = varrmw0 | var89;
             }
         }
         if (withGlow) {
@@ -1435,7 +1439,7 @@ class Shipwreck extends DynamicBiomeDisp {
     }
 
     public function addFish(inner: Int, outer: Int): Void {
-        this.fishSprite = new HSprite(Assets.gameElements, "AnchorWeapon", 0, null);
+        this.fishSprite = new HSprite(Assets.gameElements, "AnchorWeapon");
         this.level.scroller.addChildAt(this.fishSprite, Const.DP_BACKGROUND);
         var fishSpritePivot: SpritePivot = this.fishSprite.pivot;
         fishSpritePivot.centerFactorX = 0.5;
@@ -2017,7 +2021,9 @@ class Shipwreck extends DynamicBiomeDisp {
                 var100 = cx + cy * lmap4.wid;
                 var decoGrid2: Array<Int>;
                 decoGrid2 = lmap4.decoGrid;
-                decoGrid2[var100] = decoGrid2[var100] | 16;
+                var varrmw0: Int;
+                varrmw0 = decoGrid2[var100];
+                decoGrid2[var100] = varrmw0 | 16;
                 if (cx < xmin) {
                     xmin = cx;
                 } else {

@@ -194,7 +194,7 @@ class Mob extends Entity {
         super.setTacticTier(dmgTier);
         this.revivals = 0;
         this.radius = 14.399999999999999;
-        var var71: Int = ((((pr.Level.inlineL41(this._level.entitiesByClass, 32068) : Array<Dynamic>).length : Int) % 2 == 0 ? 1 : -1) >= 0 ? 1 : -1);
+        var var71: Int = ((((pr.Level.inlineL41(this._level.entitiesByClass, 32068) : Array<en.Mob>).length : Int) % 2 == 0 ? 1 : -1) >= 0 ? 1 : -1);
         if (this.onDirChange != null && this.dir != var71) {
             this.onDirChange(var71);
         }
@@ -6289,7 +6289,7 @@ class Mob extends Entity {
         if (this._level.game.infection != null && this.cd.fastCheck.exists(109051904)) {
             this._level.game.infection.cancelGracePeriodFrom(this);
         }
-        if (this._team == this._level.teamMob && (pr.Level.inlineL41(this._level.entitiesByClass, 63942) : Array<Dynamic>).length > 0) {
+        if (this._team == this._level.teamMob && (pr.Level.inlineL41(this._level.entitiesByClass, 63942) : Array<en.pet.SpeedRunner>).length > 0) {
             for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 63942) : Array<en.pet.SpeedRunner>)) {
                 e.onMobDeath();
             }

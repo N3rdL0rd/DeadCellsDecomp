@@ -1401,7 +1401,7 @@ class Options extends OptionsBase {
         f.set_paddingRight(Std.int(var695 * var28 * 0.5));
         f.set_verticalSpacing(Std.int(this.get_pixelScale() * 5.0));
         Assets.makeText(GetText.inlineL113(Lang.t, "Remerciements", null), null, true, f);
-        var cncLogo: HSprite = new HSprite(Assets.ui, "logoCNC", 0, null);
+        var cncLogo: HSprite = new HSprite(Assets.ui, "logoCNC");
         if (f != null) {
             f.addChild(cncLogo);
         }
@@ -1471,7 +1471,7 @@ class Options extends OptionsBase {
         if (var868 == null) {
             var868 = 0.0;
         }
-        var hSprite: HSprite = new HSprite(Assets.ui, "sliderButtonOff", 0, null);
+        var hSprite: HSprite = new HSprite(Assets.ui, "sliderButtonOff");
         if (cbmpScroller3 != null) {
             cbmpScroller3.addChild(hSprite);
         }
@@ -2488,7 +2488,7 @@ class Options extends OptionsBase {
         var ow: OptionWidget = new OptionWidget((switch (f) { case __ClosureCtx_24180.Ctx(_, __param): __param; }), (switch (f) { case __ClosureCtx_24180.Ctx(__param, _): __param; }));
         ow.set_verticalAlign(h2d.FlowAlign.Middle);
         (switch (f) { case __ClosureCtx_24180.Ctx(_, __param): __param; }).widgets.push(ow);
-        var fbLogo: HSprite = new HSprite(Assets.ui, text, 0, null);
+        var fbLogo: HSprite = new HSprite(Assets.ui, text);
         if (ow != null) {
             ow.addChild(fbLogo);
         }

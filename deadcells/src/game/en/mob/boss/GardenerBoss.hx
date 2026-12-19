@@ -3209,8 +3209,8 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function initMushroom(posX: Int): Void {
-        var isLastSeed: Bool = (pr.Level.inlineL41(this._level.entitiesByClass, 14796) : Array<Dynamic>).length == 1;
-        var hasSpiker: Bool = (pr.Level.inlineL41(this._level.entitiesByClass, 43653) : Array<Dynamic>).length > 0;
+        var isLastSeed: Bool = (pr.Level.inlineL41(this._level.entitiesByClass, 14796) : Array<en.mob.boss.gardener.GardenerSeed>).length == 1;
+        var hasSpiker: Bool = (pr.Level.inlineL41(this._level.entitiesByClass, 43653) : Array<en.mob.Spiker>).length > 0;
         if (this.bossRushModifiers.enabled && this.bossRushModifiers.spawnSpiker && isLastSeed && !hasSpiker && !this.cd._hasSetF(1973420032, 15.0 * this.cd.baseFps, false)) {
             var var67: pr.Level = this._level;
             var var23: LevelMap;

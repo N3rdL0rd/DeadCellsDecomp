@@ -327,7 +327,7 @@ class LeaderboardPanel extends Process {
         if (var163 == null) {
             var163 = 0.0;
         }
-        var hSprite: HSprite = new HSprite(Assets.ui, "sliderButtonOff", 0, null);
+        var hSprite: HSprite = new HSprite(Assets.ui, "sliderButtonOff");
         if (cont != null) {
             cont.addChild(hSprite);
         }

@@ -64,7 +64,7 @@ class BossRushTierHotel extends Entity {
         if (var59 == null) {
             var59 = 0;
         }
-        var hSprite: HSprite = new HSprite(get3, "scrollerHotelGlow", var59, null);
+        var hSprite: HSprite = new HSprite(get3, "scrollerHotelGlow", var59);
         if (spr2 != null) {
             spr2.addChild(hSprite);
         }
@@ -92,7 +92,7 @@ class BossRushTierHotel extends Entity {
         if (var77 == null) {
             var77 = 0;
         }
-        var hSprite2: HSprite = new HSprite(get4, "scrollerHotelGlow", var77, null);
+        var hSprite2: HSprite = new HSprite(get4, "scrollerHotelGlow", var77);
         if (spr3 != null) {
             spr3.addChild(hSprite2);
         }
@@ -120,7 +120,7 @@ class BossRushTierHotel extends Entity {
         if (var96 == null) {
             var96 = 0;
         }
-        var hSprite3: HSprite = new HSprite(get5, "scrollerHotelGlow", var96, null);
+        var hSprite3: HSprite = new HSprite(get5, "scrollerHotelGlow", var96);
         if (spr4 != null) {
             spr4.addChild(hSprite3);
         }

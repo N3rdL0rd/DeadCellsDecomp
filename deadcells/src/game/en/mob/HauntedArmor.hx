@@ -273,7 +273,7 @@ class HauntedArmor extends en.Mob {
         if (var121 == null) {
             var121 = 0;
         }
-        var hSprite: HSprite = new HSprite(Assets.gameElements, "hauntedArmorStatue", var121, null);
+        var hSprite: HSprite = new HSprite(Assets.gameElements, "hauntedArmorStatue", var121);
         if (parentSprite != null) {
             parentSprite.addChild(hSprite);
         }

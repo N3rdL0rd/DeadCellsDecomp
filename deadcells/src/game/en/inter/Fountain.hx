@@ -81,7 +81,7 @@ class Fountain extends en.Interactive {
         if (var24 == null) {
             var24 = 0;
         }
-        var hSprite: HSprite = new HSprite(assetsFx2, "fxAlambic", var24, null);
+        var hSprite: HSprite = new HSprite(assetsFx2, "fxAlambic", var24);
         if (null != null) {
             null.addChild(hSprite);
         }

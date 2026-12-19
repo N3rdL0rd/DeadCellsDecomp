@@ -307,7 +307,7 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
         }
         if (this.parent.inventory.hasItem("ASP_Menagerie")) {
             inf = Data.item.byId.get("ASP_Menagerie");
-            dmgBonusMulAspect += ((pr.Level.inlineL41(this.parent._level.entitiesByClass, 48197) : Array<Dynamic>).length + (pr.Level.inlineL41(this.parent._level.entitiesByClass, 35936) : Array<Dynamic>).length) * cast(inf.props.prct, Float) + (pr.Level.inlineL41(this.parent._level.entitiesByClass, 43454) : Array<Dynamic>).length * cast(inf.props.prct2, Float);
+            dmgBonusMulAspect += ((pr.Level.inlineL41(this.parent._level.entitiesByClass, 48197) : Array<en.Pet>).length + (pr.Level.inlineL41(this.parent._level.entitiesByClass, 35936) : Array<en.pet.PetMob>).length) * cast(inf.props.prct, Float) + (pr.Level.inlineL41(this.parent._level.entitiesByClass, 43454) : Array<en.mob.S_HeroWorm>).length * cast(inf.props.prct2, Float);
         }
         var var143: Bool;
         if (this.parent.inventory.hasItem("ASP_Damned")) {

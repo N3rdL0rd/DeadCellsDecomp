@@ -96,7 +96,7 @@ class CarmillaEye {
         if (var3 == null) {
             var3 = 0;
         }
-        var hSprite: HSprite = new HSprite(Assets.common, "chestHeadEye", var3, null);
+        var hSprite: HSprite = new HSprite(Assets.common, "chestHeadEye", var3);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite);
         }

@@ -170,7 +170,7 @@ class RotatingBall extends en.LevelTrap {
         if (var2 == null) {
             var2 = 0;
         }
-        var hSprite: HSprite = new HSprite(Assets.gameElements, (Main.ME != null && Main.ME.options.noBlood == false ? "spikeBall" : "spikeBall_noblood"), var2, null);
+        var hSprite: HSprite = new HSprite(Assets.gameElements, (Main.ME != null && Main.ME.options.noBlood == false ? "spikeBall" : "spikeBall_noblood"), var2);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite);
         }

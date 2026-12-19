@@ -823,7 +823,7 @@ class Lighthouse extends DynamicBiomeDisp {
             fx1.a = 0.0;
             var tw3: Tweenie = this.tw;
             _tween = tw3.create_(function(): Dynamic { return fx1.a; }, function(_setV: Dynamic): Void { fx1.a = cast(_setV, Float); }, null, 1.0, TType.TEaseIn, 250.0);
-            this.flameFxArray.push(cast { hbe: fx1, baseScale: fx1.scaleY });
+            this.flameFxArray.push({ hbe: fx1, baseScale: fx1.scaleY });
             var random3: Int = Std.random(3);
             var randomPick3: String = switch (random3) {
                 case 0: "fxLHFireSmall/fxLHFireSmall";
@@ -880,7 +880,7 @@ class Lighthouse extends DynamicBiomeDisp {
             fx3.a = 0.0;
             var tw4: Tweenie = this.tw;
             _tween = tw4.create_(function(): Dynamic { return fx3.a; }, function(_setV: Dynamic): Void { fx3.a = cast(_setV, Float); }, null, 0.3 + Math.random() * 0.3, TType.TEaseIn, 250.0);
-            this.flameFxArray2.push(cast { hbe: fx3, baseScale: fx1.scaleY });
+            this.flameFxArray2.push({ hbe: fx3, baseScale: fx1.scaleY });
             var random4: Int = Std.random(3);
             var randomPick2: String = switch (random4) {
                 case 0: "fxLHFireSmall/fxLHFireSmall";
@@ -937,7 +937,7 @@ class Lighthouse extends DynamicBiomeDisp {
             fx2.a = 0.0;
             var tw22: Tweenie = this.tw2;
             _tween = tw22.create_(function(): Dynamic { return fx2.a; }, function(_setV: Dynamic): Void { fx2.a = cast(_setV, Float); }, null, 1.0, TType.TEaseIn, 250.0);
-            this.flameFxBackArray.push(cast { hbe: fx2, baseScale: fx2.scaleY });
+            this.flameFxBackArray.push({ hbe: fx2, baseScale: fx2.scaleY });
         } else {
             this.incFlamePool++;
             var fireFx: { var baseScale: Float; var hbe: HSpriteBE; } = this.flameFxArray[this.incFlamePool];
@@ -1204,7 +1204,7 @@ class Lighthouse extends DynamicBiomeDisp {
             this.placeHoleInRect(r, 5, 6, ["sideBrisure"]);
         }
         super.decorateLevel();
-        this.manager = (pr.Level.inlineL41(this.level.entitiesByClass, 26020) : Array<Dynamic>)[0];
+        this.manager = (pr.Level.inlineL41(this.level.entitiesByClass, 26020) : Array<en.AmazonManager>)[0];
         if (this.manager != null && !pr.Game.ME.isBossRush()) {
             var var35: (Void -> Void) = () -> __anon_33068(this.setSmogGradientBossFightMode);
             this.manager.onBossFightCinematicStarted = var35;
@@ -1399,7 +1399,9 @@ class Lighthouse extends DynamicBiomeDisp {
                             var433 = cx + cy * lmap5.wid;
                             var decoGrid2: Array<Int>;
                             decoGrid2 = lmap5.decoGrid;
-                            decoGrid2[var433] = decoGrid2[var433] | 2;
+                            var varrmw0: Int;
+                            varrmw0 = decoGrid2[var433];
+                            decoGrid2[var433] = varrmw0 | 2;
                         }
                     }
                     var71 = px;
@@ -1978,7 +1980,9 @@ class Lighthouse extends DynamicBiomeDisp {
                             var110 = x + room.x + (y + room.y) * lmap2.wid;
                             var decoGrid2: Array<Int>;
                             decoGrid2 = lmap2.decoGrid;
-                            decoGrid2[var110] = decoGrid2[var110] | 2;
+                            var varrmw0: Int;
+                            varrmw0 = decoGrid2[var110];
+                            decoGrid2[var110] = varrmw0 | 2;
                         }
                         super.addTile(this.groupBackWalls, type, x + room.x, y + room.y, null, null, null, null, null, null, null, null, null, null);
                     }
@@ -2406,7 +2410,7 @@ class Lighthouse extends DynamicBiomeDisp {
                     var40 = atlas.groups.get(var99);
                 }
                 for (var105 in var40.anim) {
-                    var102.push(atlas.getTile(var99, var105, (null : libs.heaps.slib.TileFlipMode)));
+                    var102.push(atlas.getTile(var99, var105));
                 }
                 cloudTiles = var102;
                 cloudAvgArea = 0.0;

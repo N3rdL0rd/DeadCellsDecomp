@@ -673,7 +673,7 @@ class Pitcher extends en.Mob {
         var var172: tool.DecisionHelper.DecisionElement;
         var var206: tool.DecisionHelper.DecisionElement;
         var var216: Int;
-        var dHardy: tool.DecisionHelper = new tool.DecisionHelper((cast pr.Level.inlineL41(this._level.entitiesByClass, 55332) : Array<Dynamic>));
+        var dHardy: tool.DecisionHelper = new tool.DecisionHelper((cast pr.Level.inlineL41(this._level.entitiesByClass, 55332) : Array<en.mob.ThrowableMushroom.NunchuckThrowableMushroom>));
         var dHardyElementsCount: Int = dHardy.elementsCount;
         for (var10 in 0...dHardyElementsCount) {
             if (!dHardy.all[var10].out) {

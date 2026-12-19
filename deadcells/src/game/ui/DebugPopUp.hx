@@ -62,7 +62,7 @@ class DebugPopUp extends Window {
         if (var125 == null) {
             var125 = 0;
         }
-        var hSprite: HSprite = new HSprite(Assets.gameElements, "uiArrow", var125, null);
+        var hSprite: HSprite = new HSprite(Assets.gameElements, "uiArrow", var125);
         if (win2 != null) {
             win2.addChild(hSprite);
         }
@@ -82,7 +82,7 @@ class DebugPopUp extends Window {
         focusSpr2.posChanged = true;
         focusSpr2.scaleY *= 2.0;
         var win3: Wrapper = this.win;
-        var hSprite2: HSprite = new HSprite(Assets.gameElements, "uiCorner", 0, null);
+        var hSprite2: HSprite = new HSprite(Assets.gameElements, "uiCorner");
         if (win3 != null) {
             win3.addChild(hSprite2);
         }
@@ -102,7 +102,7 @@ class DebugPopUp extends Window {
         fc02.posChanged = true;
         fc02.scaleY = 1.0;
         var win4: Wrapper = this.win;
-        var hSprite3: HSprite = new HSprite(Assets.gameElements, "uiCorner", 0, null);
+        var hSprite3: HSprite = new HSprite(Assets.gameElements, "uiCorner");
         if (win4 != null) {
             win4.addChild(hSprite3);
         }
@@ -125,7 +125,7 @@ class DebugPopUp extends Window {
         fc13.posChanged = true;
         fc13.scaleX *= -1.0;
         var win5: Wrapper = this.win;
-        var hSprite4: HSprite = new HSprite(Assets.gameElements, "uiCorner", 0, null);
+        var hSprite4: HSprite = new HSprite(Assets.gameElements, "uiCorner");
         if (win5 != null) {
             win5.addChild(hSprite4);
         }
@@ -151,7 +151,7 @@ class DebugPopUp extends Window {
         fc24.posChanged = true;
         fc24.scaleY *= -1.0;
         var win6: Wrapper = this.win;
-        var hSprite5: HSprite = new HSprite(Assets.gameElements, "uiCorner", 0, null);
+        var hSprite5: HSprite = new HSprite(Assets.gameElements, "uiCorner");
         if (win6 != null) {
             win6.addChild(hSprite5);
         }

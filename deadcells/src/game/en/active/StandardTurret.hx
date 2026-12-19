@@ -135,7 +135,7 @@ class StandardTurret extends en.active.Turret {
             if (var18 == null) {
                 var18 = 0;
             }
-            var e: HSprite = new HSprite(Assets.gameElements, "flyingSaw", var18, null);
+            var e: HSprite = new HSprite(Assets.gameElements, "flyingSaw", var18);
             if (null != null) {
                 null.addChild(e);
             }
@@ -163,7 +163,7 @@ class StandardTurret extends en.active.Turret {
         if (var75 == null) {
             var75 = 0;
         }
-        var hSprite: HSprite = new HSprite(Assets.gameElements, "sawThrowerBow", var75, null);
+        var hSprite: HSprite = new HSprite(Assets.gameElements, "sawThrowerBow", var75);
         if (null != null) {
             null.addChild(hSprite);
         }

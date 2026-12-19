@@ -122,7 +122,7 @@ class TreasureChest extends en.Interactive {
         if (var3 == null) {
             var3 = 0;
         }
-        var hSprite: HSprite = new HSprite(Assets.common, "chestBasicRockBack", var3, null);
+        var hSprite: HSprite = new HSprite(Assets.common, "chestBasicRockBack", var3);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite);
         }
@@ -153,7 +153,7 @@ class TreasureChest extends en.Interactive {
         if (var111 == null) {
             var111 = 0;
         }
-        var hSprite2: HSprite = new HSprite(Assets.common, "chestBasicRockFront", var111, null);
+        var hSprite2: HSprite = new HSprite(Assets.common, "chestBasicRockFront", var111);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite2);
         }
@@ -192,7 +192,7 @@ class TreasureChest extends en.Interactive {
         if (var176 == null) {
             var176 = 0;
         }
-        var hSprite3: HSprite = new HSprite(Assets.common, "chestBasicRune", var176, null);
+        var hSprite3: HSprite = new HSprite(Assets.common, "chestBasicRune", var176);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite3);
         }
@@ -218,7 +218,7 @@ class TreasureChest extends en.Interactive {
         if (var198 == null) {
             var198 = 0;
         }
-        var hSprite4: HSprite = new HSprite(Assets.common, "chestBasicRuneGlow", var198, null);
+        var hSprite4: HSprite = new HSprite(Assets.common, "chestBasicRuneGlow", var198);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite4);
         }

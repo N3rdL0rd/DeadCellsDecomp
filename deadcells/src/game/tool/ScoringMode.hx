@@ -116,7 +116,7 @@ class ScoringMode {
                 gameCd._setCd(125829120, var30, false, null);
                 var11 = false;
             }
-            if (!var11 && (pr.Level.inlineL41(this.game.curLevel.entitiesByClass, 60887) : Array<Dynamic>).length == 0) {
+            if (!var11 && (pr.Level.inlineL41(this.game.curLevel.entitiesByClass, 60887) : Array<en.loot.Blueprint>).length == 0) {
                 new EndScoreMode();
             }
         }

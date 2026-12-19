@@ -29,7 +29,7 @@ class BossCell extends Pkg_libs_Process {
         super(p);
         super.createRoot(null);
         this.id = Std.random(9999);
-        this.wid = Assets.gameElements.getTile("cytoplasm", 0, (null : libs.heaps.slib.TileFlipMode)).width;
+        this.wid = Assets.gameElements.getTile("cytoplasm").width;
         var coreColor: Int = 5645459;
         var assetsFx2: SpriteLib = Assets.fx;
         if (assetsFx2.pages.length > 1) {
@@ -62,7 +62,7 @@ class BossCell extends Pkg_libs_Process {
             if (var29 == null) {
                 var29 = 0;
             }
-            e = new HSprite(Assets.fx, "fxBlurrySmoke", var29, null);
+            e = new HSprite(Assets.fx, "fxBlurrySmoke", var29);
             if (root2 != null) {
                 root2.addChild(e);
             }
@@ -115,7 +115,7 @@ class BossCell extends Pkg_libs_Process {
             if (var121 == null) {
                 var121 = 0;
             }
-            e = new HSprite(Assets.gameElements, "nucleus", var121, null);
+            e = new HSprite(Assets.gameElements, "nucleus", var121);
             if (root3 != null) {
                 root3.addChild(e);
             }
@@ -171,7 +171,7 @@ class BossCell extends Pkg_libs_Process {
         if (var206 == null) {
             var206 = 0;
         }
-        var hSprite: HSprite = new HSprite(Assets.gameElements, "nucleusCore", var206, null);
+        var hSprite: HSprite = new HSprite(Assets.gameElements, "nucleusCore", var206);
         if (root4 != null) {
             root4.addChild(hSprite);
         }
@@ -209,7 +209,7 @@ class BossCell extends Pkg_libs_Process {
         if (var262 == null) {
             var262 = 0;
         }
-        var hSprite2: HSprite = new HSprite(Assets.gameElements, "nucleusPhong", var262, null);
+        var hSprite2: HSprite = new HSprite(Assets.gameElements, "nucleusPhong", var262);
         if (root5 != null) {
             root5.addChild(hSprite2);
         }

@@ -154,7 +154,7 @@ class BleedAxeBullet extends en.Bullet {
                 var135 = 0;
             }
             var e: HSprite;
-            e = new HSprite(Assets.gameElements, "bleedAxe", var135, null);
+            e = new HSprite(Assets.gameElements, "bleedAxe", var135);
             if (null != null) {
                 null.addChild(e);
             }

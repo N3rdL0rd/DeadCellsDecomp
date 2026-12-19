@@ -242,7 +242,7 @@ class TopClockTower extends BiomeDisp {
                     var var366: Float;
                     var366 = (rng4.seed * 16807.0) % 2147483647.0;
                     rng4.seed = var366;
-                    this.gears.push(cast { hbe: hbe, delay: ((Std.int(var366) & 1073741823) : Int) % 10007 / 10007.0 });
+                    this.gears.push({ hbe: hbe, delay: ((Std.int(var366) & 1073741823) : Int) % 10007 / 10007.0 });
                 }
             }
         }
@@ -413,7 +413,7 @@ class TopClockTower extends BiomeDisp {
                 var85 = 0;
             }
             var rune: HSprite;
-            rune = new HSprite(this.level.slib, "clockRune", var85, null);
+            rune = new HSprite(this.level.slib, "clockRune", var85);
             if (null != null) {
                 null.addChild(rune);
             }
@@ -439,7 +439,7 @@ class TopClockTower extends BiomeDisp {
             rune.posChanged = true;
             rune.y = (var40 + var107 * 7.8) * 24.0;
             this.level.scroller.addChildAt(rune, Const.DP_ROOM_WALLS_FX);
-            this.runes.push(cast { hs: rune, ang: ang });
+            this.runes.push({ hs: rune, ang: ang });
         }
         var var116: Null<Int> = 0;
         var var118: Null<Float> = 0.5;
@@ -453,7 +453,7 @@ class TopClockTower extends BiomeDisp {
         if (var116 == null) {
             var116 = 0;
         }
-        var hSprite: HSprite = new HSprite(this.level.slib, "clockMinuteHarm", var116, null);
+        var hSprite: HSprite = new HSprite(this.level.slib, "clockMinuteHarm", var116);
         if (null != null) {
             null.addChild(hSprite);
         }
@@ -486,7 +486,7 @@ class TopClockTower extends BiomeDisp {
         if (var148 == null) {
             var148 = 0;
         }
-        var hSprite2: HSprite = new HSprite(this.level.slib, "clockHourArm", var148, null);
+        var hSprite2: HSprite = new HSprite(this.level.slib, "clockHourArm", var148);
         if (null != null) {
             null.addChild(hSprite2);
         }
@@ -519,7 +519,7 @@ class TopClockTower extends BiomeDisp {
         if (var177 == null) {
             var177 = 0;
         }
-        var hSprite3: HSprite = new HSprite(this.level.slib, "clockCog", var177, null);
+        var hSprite3: HSprite = new HSprite(this.level.slib, "clockCog", var177);
         if (null != null) {
             null.addChild(hSprite3);
         }
@@ -552,7 +552,7 @@ class TopClockTower extends BiomeDisp {
         if (var208 == null) {
             var208 = 0;
         }
-        var hSprite4: HSprite = new HSprite(this.level.slib, "clockCircle", var208, null);
+        var hSprite4: HSprite = new HSprite(this.level.slib, "clockCircle", var208);
         if (null != null) {
             null.addChild(hSprite4);
         }
@@ -624,7 +624,7 @@ class TopClockTower extends BiomeDisp {
         }
         var t: h2d.Tile = atlas.pages[0];
         var p: Parallax = super.createParallax(Const.DP_BACKGROUND, 0.0, 0.0);
-        var e: h2d.Bitmap = new h2d.Bitmap(atlas.getTile("bg/" + "sky", 0, (null : libs.heaps.slib.TileFlipMode)), p);
+        var e: h2d.Bitmap = new h2d.Bitmap(atlas.getTile("bg/" + "sky"), p);
         e.posChanged = true;
         e.y = -1.0;
         var var14: Float = p.vwid;
@@ -672,7 +672,7 @@ class TopClockTower extends BiomeDisp {
         if (var55 == null) {
             var55 = 0;
         }
-        var clockBloom: HSprite = new HSprite(this.level.slib, "clockBloom", var55, null);
+        var clockBloom: HSprite = new HSprite(this.level.slib, "clockBloom", var55);
         if (null != null) {
             null.addChild(clockBloom);
         }
@@ -1012,7 +1012,9 @@ class TopClockTower extends BiomeDisp {
         cloudBmp.posChanged = true;
         cloudBmp.y = var14 * 10.0;
         var var8: Array<Float> = __cx1;
-        var8[0] = var8[0] + 0.4;
+        var varrmw0: Float;
+        varrmw0 = var8[0];
+        var8[0] = varrmw0 + 0.4;
         cloudBmp.tile.setPosition(Std.int(__cx1[0]), 0);
     }
 }

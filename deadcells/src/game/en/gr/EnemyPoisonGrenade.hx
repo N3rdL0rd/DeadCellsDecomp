@@ -114,7 +114,7 @@ class EnemyPoisonGrenade extends en.Grenade {
         if (var38 == null) {
             var38 = 0;
         }
-        var hSprite: HSprite = new HSprite(assetsGameElements2, "bodyPart", var38, null);
+        var hSprite: HSprite = new HSprite(assetsGameElements2, "bodyPart", var38);
         if (null != null) {
             null.addChild(hSprite);
         }

@@ -1093,7 +1093,7 @@ class Bullet extends Entity {
         if (var5 == null) {
             var5 = 0;
         }
-        var hSprite: HSprite = new HSprite(this.spr.lib, this.spr.groupName, var5, null);
+        var hSprite: HSprite = new HSprite(this.spr.lib, this.spr.groupName, var5);
         if (null != null) {
             null.addChild(hSprite);
         }
@@ -1255,7 +1255,7 @@ if (var58 <= 0.0) {
         if (var4 == null) {
             var4 = 0;
         }
-        var s: HSprite = new HSprite(this.spr.lib, this.spr.groupName, var4, null);
+        var s: HSprite = new HSprite(this.spr.lib, this.spr.groupName, var4);
         if (null != null) {
             null.addChild(s);
         }

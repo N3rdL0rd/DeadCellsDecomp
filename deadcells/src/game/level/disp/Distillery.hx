@@ -313,7 +313,9 @@ class Distillery extends BiomeDisp {
                         var461 = cx + cy * lmap7.wid;
                         var decoGrid2: Array<Int>;
                         decoGrid2 = lmap7.decoGrid;
-                        decoGrid2[var461] = decoGrid2[var461] | 524288;
+                        var varrmw0: Int;
+                        varrmw0 = decoGrid2[var461];
+                        decoGrid2[var461] = varrmw0 | 524288;
                     }
                 }
             }
@@ -352,7 +354,7 @@ class Distillery extends BiomeDisp {
         var minWidth: Float = Math.POSITIVE_INFINITY;
         var minHeight: Float = Math.POSITIVE_INFINITY;
         for (i in 0...archCount) {
-            tile = this.level.slib.getTile("arche", i, (null : libs.heaps.slib.TileFlipMode));
+            tile = this.level.slib.getTile("arche", i);
             var88 = tile.width / 24.0;
             info = { w: var88, h: tile.height / 24.0, frame: i };
             this.archInfo.push(info);
@@ -589,7 +591,7 @@ class Distillery extends BiomeDisp {
                         subWidth++;
                     }
                     if (subWidth >= minWidth) {
-                        this.zones.push(cast { x: cx + i1, y: cy, w: subWidth, h: highest });
+                        this.zones.push({ x: cx + i1, y: cy, w: subWidth, h: highest });
                         if (i1 > 0) {
                             this.parsePlatform(cx, cy, i1, minWidth, minHeight);
                         }
@@ -943,7 +945,7 @@ class Distillery extends BiomeDisp {
         var name: String = 'web$size$suffix';
         switch (type) {
             case TopLeft:
-                t = this.level.slib.getTile(name, 0, (null : libs.heaps.slib.TileFlipMode));
+                t = this.level.slib.getTile(name);
             case TopRight:
                 t = this.level.slib.getTile(name, 0, 1.0, 0.0, null);
                 cx++;
@@ -986,18 +988,18 @@ class Distillery extends BiomeDisp {
             var junkId: Int = junk.id;
             switch (junkId) {
                 case 1:
-                    this.pshhtMachines.push(cast { x: x - 58.0, y: y + 48.0, r: -0.75 });
-                    this.pshhtMachines.push(cast { x: x + 43.0, y: y + 102.0, r: cast 0 });
-                    this.pshhtMachines.push(cast { x: x + 30.0, y: y + 205.0, r: 0.25 });
+                    this.pshhtMachines.push({ x: x - 58.0, y: y + 48.0, r: -0.75 });
+                    this.pshhtMachines.push({ x: x + 43.0, y: y + 102.0, r: cast 0 });
+                    this.pshhtMachines.push({ x: x + 30.0, y: y + 205.0, r: 0.25 });
                 case 2:
-                    this.pshhtMachines.push(cast { x: x + 37.0, y: y + 33.0, r: -0.25 });
-                    this.pshhtMachines.push(cast { x: x - 23.0, y: y + 70.0, r: 0.5 });
+                    this.pshhtMachines.push({ x: x + 37.0, y: y + 33.0, r: -0.25 });
+                    this.pshhtMachines.push({ x: x - 23.0, y: y + 70.0, r: 0.5 });
                 case 3:
-                    this.pshhtMachines.push(cast { x: x - 34.0, y: y + 56.0, r: -0.75 });
-                    this.pshhtMachines.push(cast { x: x + 12.0, y: y + 88.0, r: 0.25 });
+                    this.pshhtMachines.push({ x: x - 34.0, y: y + 56.0, r: -0.75 });
+                    this.pshhtMachines.push({ x: x + 12.0, y: y + 88.0, r: 0.25 });
                 case 4:
-                    this.pshhtMachines.push(cast { x: x + 95.0, y: y + 65.0, r: 0.25 });
-                    this.pshhtMachines.push(cast { x: x - 2.0, y: y + 73.0, r: 0.5 });
+                    this.pshhtMachines.push({ x: x + 95.0, y: y + 65.0, r: 0.25 });
+                    this.pshhtMachines.push({ x: x - 2.0, y: y + 73.0, r: 0.5 });
             }
             this.addFXLight("fxWallJunk", junk.id, x, y, 0.5, 0.0);
         }
@@ -1099,7 +1101,9 @@ class Distillery extends BiomeDisp {
         var lmap2: LevelMap = this.lmap;
         var var66: Int = Math.floor(px / 24.0);
         var var70: Int = Math.floor(ymax / 24.0);
-        lmap2.decoGrid[var66 + var70 * lmap2.wid] = lmap2.decoGrid[var66 + var70 * lmap2.wid] | 262144;
+        var varrmw0: Int;
+        varrmw0 = lmap2.decoGrid[var66 + var70 * lmap2.wid];
+        lmap2.decoGrid[var66 + var70 * lmap2.wid] = varrmw0 | 262144;
     }
 
     public override function render(): Void {
@@ -1449,7 +1453,9 @@ class Distillery extends BiomeDisp {
         var t: h2d.Tile = levelSlib.getTileRandom(px, 0.5, cast 0, rngRandom, null);
         (switch (arg0) { case __ClosureCtx_18527.Ctx(__param, _, _): __param; }).addPixelTile((switch (arg0) { case __ClosureCtx_18527.Ctx(__param, _, _): __param; }).groupBackWallProps, t, (switch (arg0) { case __ClosureCtx_18527.Ctx(_, __param, _): __param; }), (switch (arg0) { case __ClosureCtx_18527.Ctx(_, _, __param): __param; })[0], 262144, null, null, null, null, null);
         var var39: Array<Int> = (switch (arg0) { case __ClosureCtx_18527.Ctx(_, _, __param): __param; });
-        var39[0] = var39[0] + t.height;
+        var varrmw0: Int;
+        varrmw0 = var39[0];
+        var39[0] = varrmw0 + t.height;
         return var39[0];
     }
 

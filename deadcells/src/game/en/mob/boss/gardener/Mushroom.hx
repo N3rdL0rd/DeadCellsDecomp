@@ -86,7 +86,7 @@ class Mushroom extends en.Interactive {
 
     public override function init(): Void {
         super.init();
-        this.gardenerBoss = (pr.Level.inlineL41(this._level.entitiesByClass, 65130) : Array<Dynamic>)[0];
+        this.gardenerBoss = (pr.Level.inlineL41(this._level.entitiesByClass, 65130) : Array<en.mob.boss.GardenerBoss>)[0];
         if (this.coll != null) {
             this.inf = this.coll.getOldSkillInfos("mushroom");
             super.set_team(this.coll._team);

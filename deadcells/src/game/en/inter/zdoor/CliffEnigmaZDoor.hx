@@ -67,7 +67,7 @@ class CliffEnigmaZDoor extends en.inter.zdoor.ChallengeZDoor {
         if (var17 == null) {
             var17 = 0;
         }
-        var hSprite: HSprite = new HSprite(this._level.slib, "enigmaDoorFrame", var17, null);
+        var hSprite: HSprite = new HSprite(this._level.slib, "enigmaDoorFrame", var17);
         if (null != null) {
             null.addChild(hSprite);
         }
@@ -99,7 +99,7 @@ class CliffEnigmaZDoor extends en.inter.zdoor.ChallengeZDoor {
         if (var99 == null) {
             var99 = 0;
         }
-        var hSprite2: HSprite = new HSprite(Assets.fx, runeName1, var99, null);
+        var hSprite2: HSprite = new HSprite(Assets.fx, runeName1, var99);
         if (null != null) {
             null.addChild(hSprite2);
         }
@@ -130,7 +130,7 @@ class CliffEnigmaZDoor extends en.inter.zdoor.ChallengeZDoor {
         if (var134 == null) {
             var134 = 0;
         }
-        var hSprite3: HSprite = new HSprite(Assets.fx, runeName2, var134, null);
+        var hSprite3: HSprite = new HSprite(Assets.fx, runeName2, var134);
         if (null != null) {
             null.addChild(hSprite3);
         }

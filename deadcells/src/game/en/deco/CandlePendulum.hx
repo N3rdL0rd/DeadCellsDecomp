@@ -55,7 +55,7 @@ class CandlePendulum extends en.deco.Pendulum {
             if (var32 == null) {
                 var32 = 0;
             }
-            dc = new HSprite(this._level.slib, tname + "_noblood", var32, null);
+            dc = new HSprite(this._level.slib, tname + "_noblood", var32);
             if (null != null) {
                 null.addChild(dc);
             }
@@ -72,7 +72,7 @@ class CandlePendulum extends en.deco.Pendulum {
             if (var99 == null) {
                 var99 = 0;
             }
-            dc = new HSprite(this._level.slib, tname, var99, null);
+            dc = new HSprite(this._level.slib, tname, var99);
             if (null != null) {
                 null.addChild(dc);
             }

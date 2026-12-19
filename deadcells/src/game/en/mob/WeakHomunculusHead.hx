@@ -120,7 +120,7 @@ class WeakHomunculusHead extends Entity {
                 var28 = 0;
             }
             var e1: HSprite;
-            e1 = new HSprite(Assets.gameElements, "bodyPart", var28, null);
+            e1 = new HSprite(Assets.gameElements, "bodyPart", var28);
             if (__dcNp != null) {
                 __dcNp.addChild(e1);
             }
@@ -175,7 +175,7 @@ class WeakHomunculusHead extends Entity {
                 var145 = 0;
             }
             var e11: HSprite;
-            e11 = new HSprite(Assets.gameElements, "bodyPart", var145, null);
+            e11 = new HSprite(Assets.gameElements, "bodyPart", var145);
             if (__dcNp != null) {
                 __dcNp.addChild(e11);
             }
@@ -227,7 +227,7 @@ class WeakHomunculusHead extends Entity {
         if (var223 == null) {
             var223 = 0;
         }
-        var hSprite: HSprite = new HSprite(Assets.fx, "fxSmallStar", var223, null);
+        var hSprite: HSprite = new HSprite(Assets.fx, "fxSmallStar", var223);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite);
         }

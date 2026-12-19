@@ -1890,7 +1890,9 @@ class LevelDisp extends Process {
                 var16 = x + y * lmap2.wid;
                 var decoGrid2: Array<Int>;
                 decoGrid2 = lmap2.decoGrid;
-                decoGrid2[var16] = decoGrid2[var16] | 2;
+                var varrmw0: Int;
+                varrmw0 = decoGrid2[var16];
+                decoGrid2[var16] = varrmw0 | 2;
                 if (noStamp) {
                     var lmap3: LevelMap;
                     lmap3 = this.lmap;
@@ -1898,7 +1900,9 @@ class LevelDisp extends Process {
                     var35 = x + y * lmap3.wid;
                     var decoGrid3: Array<Int>;
                     decoGrid3 = lmap3.decoGrid;
-                    decoGrid3[var35] = decoGrid3[var35] | 8388608;
+                    var varrmw0: Int;
+                    varrmw0 = decoGrid3[var35];
+                    decoGrid3[var35] = varrmw0 | 8388608;
                 }
             }
         }
@@ -3315,7 +3319,9 @@ class LevelDisp extends Process {
                                     decoGrid2 = lmap16.decoGrid;
                                     var var312: Int;
                                     var312 = Type.enumIndex(var41);
-                                    decoGrid2[var309] = decoGrid2[var309] | 1 << var312;
+                                    var varrmw0: Int;
+                                    varrmw0 = decoGrid2[var309];
+                                    decoGrid2[var309] = varrmw0 | 1 << var312;
                                 }
                             }
                             zones.push(z);
@@ -3453,7 +3459,9 @@ class LevelDisp extends Process {
                                 decoGrid3 = lmap23.decoGrid;
                                 var var451: Int;
                                 var451 = Type.enumIndex(var430);
-                                decoGrid3[var448] = decoGrid3[var448] | 1 << var451;
+                                var varrmw0: Int;
+                                varrmw0 = decoGrid3[var448];
+                                decoGrid3[var448] = varrmw0 | 1 << var451;
                             }
                         }
                         zones.push(decoZone);
@@ -3561,7 +3569,9 @@ class LevelDisp extends Process {
                                 decoGrid4 = lmap28.decoGrid;
                                 var var568: Int;
                                 var568 = Type.enumIndex(var547);
-                                decoGrid4[var565] = decoGrid4[var565] | 1 << var568;
+                                var varrmw0: Int;
+                                varrmw0 = decoGrid4[var565];
+                                decoGrid4[var565] = varrmw0 | 1 << var568;
                             }
                         }
                         zones.push(decoZone2);
@@ -3720,7 +3730,9 @@ class LevelDisp extends Process {
                                 decoGrid5 = lmap37.decoGrid;
                                 var var748: Int;
                                 var748 = Type.enumIndex(var727);
-                                decoGrid5[var745] = decoGrid5[var745] | 1 << var748;
+                                var varrmw0: Int;
+                                varrmw0 = decoGrid5[var745];
+                                decoGrid5[var745] = varrmw0 | 1 << var748;
                             }
                         }
                         zones.push(decoZone3);
@@ -3852,7 +3864,9 @@ class LevelDisp extends Process {
                                 decoGrid6 = lmap44.decoGrid;
                                 var var900: Int;
                                 var900 = Type.enumIndex(var879);
-                                decoGrid6[var897] = decoGrid6[var897] | 1 << var900;
+                                var varrmw0: Int;
+                                varrmw0 = decoGrid6[var897];
+                                decoGrid6[var897] = varrmw0 | 1 << var900;
                             }
                         }
                         zones.push(decoZone4);
@@ -3893,7 +3907,9 @@ class LevelDisp extends Process {
                         decoGrid7 = lmap45.decoGrid;
                         var var954: Int;
                         var954 = Type.enumIndex(var933);
-                        decoGrid7[var951] = decoGrid7[var951] | 1 << var954;
+                        var varrmw0: Int;
+                        varrmw0 = decoGrid7[var951];
+                        decoGrid7[var951] = varrmw0 | 1 << var954;
                     }
                 }
             }

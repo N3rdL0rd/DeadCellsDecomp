@@ -999,7 +999,7 @@ class Spiker extends en.Mob {
                         if (var41 == null) {
                             var41 = 0;
                         }
-                        e = new HSprite(Assets.gameElements, eName + "_noblood", var41, null);
+                        e = new HSprite(Assets.gameElements, eName + "_noblood", var41);
                         if (null != null) {
                             null.addChild(e);
                         }
@@ -1016,7 +1016,7 @@ class Spiker extends en.Mob {
                         if (var125 == null) {
                             var125 = 0;
                         }
-                        e = new HSprite(Assets.gameElements, eName, var125, null);
+                        e = new HSprite(Assets.gameElements, eName, var125);
                         if (null != null) {
                             null.addChild(e);
                         }
@@ -1054,7 +1054,7 @@ class Spiker extends en.Mob {
                     e.scaleX = var181;
                     e.posChanged = true;
                     e.scaleY = var181;
-                    this.spikes.push(cast { e: e, s: s, t: -0.2 + Math.random() * 0.2 });
+                    this.spikes.push({ e: e, s: s, t: -0.2 + Math.random() * 0.2 });
                 }
             }
         }

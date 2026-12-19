@@ -48,7 +48,7 @@ class Cinematic {
     }
 
     public function __add(cb: (Void -> Void), t: Int, signal: String): Void {
-        this.curQueue.push(cast { f: cb, t: this.fps * t / 1000.0, s: signal });
+        this.curQueue.push({ f: cb, t: this.fps * t / 1000.0, s: signal });
     }
 
     public function __beginNewQueue(): Void {

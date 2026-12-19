@@ -150,7 +150,7 @@ class MobThrowingAxe extends en.Bullet {
                 var148 = 0;
             }
             var e: HSprite;
-            e = new HSprite(Assets.gameElements, "axe", var148, null);
+            e = new HSprite(Assets.gameElements, "axe", var148);
             if (null != null) {
                 null.addChild(e);
             }

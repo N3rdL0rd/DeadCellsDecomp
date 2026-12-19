@@ -53,7 +53,7 @@ class TriggerTorch extends en.Deco {
         if (var12 == null) {
             var12 = 0;
         }
-        var torchStartFx: HSprite = new HSprite(Assets.fx, "fxTorchBlueDouble_start", var12, null);
+        var torchStartFx: HSprite = new HSprite(Assets.fx, "fxTorchBlueDouble_start", var12);
         if (null != null) {
             null.addChild(torchStartFx);
         }

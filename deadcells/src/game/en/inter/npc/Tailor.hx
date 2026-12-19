@@ -70,7 +70,7 @@ class Tailor extends en.inter.Npc {
     public override function onActivate(by: en.Hero, lp: Bool): Void {
         super.onActivate(by, lp);
         var hero: en.Hero = by;
-        var skinner: Skinner = (pr.Level.inlineL41(this._level.entitiesByClass, 29558) : Array<Dynamic>)[0];
+        var skinner: Skinner = (pr.Level.inlineL41(this._level.entitiesByClass, 29558) : Array<en.inter.Skinner>)[0];
         if (this.progress == 0) {
             for (fe in (cast pr.Level.inlineL41(this._level.entitiesByClass, 8781) : Array<en.FocusEntity>)) {
                 var var17: Room;
@@ -263,7 +263,7 @@ class Tailor extends en.inter.Npc {
         var var24: String;
         var var144: User;
         var var148: User;
-        var skinner: Skinner = (pr.Level.inlineL41(this._level.entitiesByClass, 29558) : Array<Dynamic>)[0];
+        var skinner: Skinner = (pr.Level.inlineL41(this._level.entitiesByClass, 29558) : Array<en.inter.Skinner>)[0];
         for (fe in (cast pr.Level.inlineL41(this._level.entitiesByClass, 8781) : Array<en.FocusEntity>)) {
             var var12: Room;
             if (fe._level == null) {

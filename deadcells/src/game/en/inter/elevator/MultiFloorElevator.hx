@@ -128,7 +128,7 @@ class MultiFloorElevator extends en.inter.Elevator {
         if (var5 == null) {
             var5 = 0;
         }
-        var b: HSprite = new HSprite(this._level.slib, "elevator/elevatorBack", var5, null);
+        var b: HSprite = new HSprite(this._level.slib, "elevator/elevatorBack", var5);
         if (spr2 != null) {
             spr2.addChild(b);
         }
@@ -156,7 +156,7 @@ class MultiFloorElevator extends en.inter.Elevator {
         if (var98 == null) {
             var98 = 0;
         }
-        var hSprite: HSprite = new HSprite(this._level.slib, "elevator/elevatorFront", var98, null);
+        var hSprite: HSprite = new HSprite(this._level.slib, "elevator/elevatorFront", var98);
         if (null != null) {
             null.addChild(hSprite);
         }
@@ -188,7 +188,7 @@ class MultiFloorElevator extends en.inter.Elevator {
         if (var127 == null) {
             var127 = 0;
         }
-        var hSprite3: HSprite = new HSprite(this._level.slib, "elevator/ceilGramophone", var127, null);
+        var hSprite3: HSprite = new HSprite(this._level.slib, "elevator/ceilGramophone", var127);
         if (null != null) {
             null.addChild(hSprite3);
         }
@@ -221,7 +221,7 @@ class MultiFloorElevator extends en.inter.Elevator {
         if (var164 == null) {
             var164 = 0;
         }
-        var buttonLeft: HSprite = new HSprite(this._level.slib, "elevator/elevatorUp", var164, null);
+        var buttonLeft: HSprite = new HSprite(this._level.slib, "elevator/elevatorUp", var164);
         if (null != null) {
             null.addChild(buttonLeft);
         }
@@ -250,7 +250,7 @@ class MultiFloorElevator extends en.inter.Elevator {
         if (var192 == null) {
             var192 = 0;
         }
-        var buttonLeftHover: HSprite = new HSprite(this._level.slib, "elevator/elevatorUpActive", var192, null);
+        var buttonLeftHover: HSprite = new HSprite(this._level.slib, "elevator/elevatorUpActive", var192);
         if (null != null) {
             null.addChild(buttonLeftHover);
         }
@@ -279,7 +279,7 @@ class MultiFloorElevator extends en.inter.Elevator {
         if (var220 == null) {
             var220 = 0;
         }
-        var buttonRight: HSprite = new HSprite(this._level.slib, "elevator/elevatorDown", var220, null);
+        var buttonRight: HSprite = new HSprite(this._level.slib, "elevator/elevatorDown", var220);
         if (null != null) {
             null.addChild(buttonRight);
         }
@@ -309,7 +309,7 @@ class MultiFloorElevator extends en.inter.Elevator {
         if (var250 == null) {
             var250 = 0;
         }
-        var buttonRightHover: HSprite = new HSprite(this._level.slib, "elevator/elevatorDownActive", var250, null);
+        var buttonRightHover: HSprite = new HSprite(this._level.slib, "elevator/elevatorDownActive", var250);
         if (null != null) {
             null.addChild(buttonRightHover);
         }
@@ -339,7 +339,7 @@ class MultiFloorElevator extends en.inter.Elevator {
         if (var280 == null) {
             var280 = 0;
         }
-        var hSprite2: HSprite = new HSprite(Assets.fx, "fxBlurrySmoke", var280, null);
+        var hSprite2: HSprite = new HSprite(Assets.fx, "fxBlurrySmoke", var280);
         if (null != null) {
             null.addChild(hSprite2);
         }

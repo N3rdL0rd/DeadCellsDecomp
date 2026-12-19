@@ -130,7 +130,7 @@ class PoisonSpit extends en.Bullet {
         if (var39 == null) {
             var39 = 0;
         }
-        var hSprite: HSprite = new HSprite(assetsGameElements2, "bodyPart", var39, null);
+        var hSprite: HSprite = new HSprite(assetsGameElements2, "bodyPart", var39);
         if (null != null) {
             null.addChild(hSprite);
         }

@@ -44,7 +44,7 @@ class AlucardCoffin extends Entity {
         this.spr.get_anim().stopOnLastFrame();
         var atlas: SpriteLib = this._level.lDisp.level.slib;
         var baseY: Float = (this.cy + this.yr) * 24.0;
-        var hSprite: HSprite = new HSprite(atlas, "ukood_coffin_glowWireframe", 0, null);
+        var hSprite: HSprite = new HSprite(atlas, "ukood_coffin_glowWireframe");
         if (null != null) {
             null.addChild(hSprite);
         }

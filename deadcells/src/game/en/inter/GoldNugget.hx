@@ -76,7 +76,7 @@ class GoldNugget extends en.Interactive {
                 var61 = 0;
             }
             var s: HSprite;
-            s = new HSprite(assetsCommon, "goldNugget", var61, null);
+            s = new HSprite(assetsCommon, "goldNugget", var61);
             if (null != null) {
                 null.addChild(s);
             }

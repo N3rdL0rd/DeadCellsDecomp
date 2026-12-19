@@ -75,7 +75,7 @@ class HiddenGroundBlock extends en.Interactive {
             if (var67 == null) {
                 var67 = 0;
             }
-            var hSprite: HSprite = new HSprite(Assets.common, backSpriteName, var67, null);
+            var hSprite: HSprite = new HSprite(Assets.common, backSpriteName, var67);
             if (null != null) {
                 null.addChild(hSprite);
             }
@@ -101,7 +101,7 @@ class HiddenGroundBlock extends en.Interactive {
             if (var82 == null) {
                 var82 = 0;
             }
-            var hSprite2: HSprite = new HSprite(this._level.slib, backSpriteName, var82, null);
+            var hSprite2: HSprite = new HSprite(this._level.slib, backSpriteName, var82);
             if (null != null) {
                 null.addChild(hSprite2);
             }
@@ -130,7 +130,7 @@ class HiddenGroundBlock extends en.Interactive {
         if (var114 == null) {
             var114 = 0;
         }
-        var hSprite3: HSprite = new HSprite(Assets.gameElements, "stompRune", var114, null);
+        var hSprite3: HSprite = new HSprite(Assets.gameElements, "stompRune", var114);
         if (null != null) {
             null.addChild(hSprite3);
         }

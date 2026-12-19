@@ -88,7 +88,7 @@ class HookChainTimeKeeper extends Process {
         if (var25 == null) {
             var25 = 0;
         }
-        var hSprite: HSprite = new HSprite(Assets.gameElements, idProjectile, var25, null);
+        var hSprite: HSprite = new HSprite(Assets.gameElements, idProjectile, var25);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite);
         }
@@ -153,7 +153,7 @@ class HookChainTimeKeeper extends Process {
             if (var158 == null) {
                 var158 = 0;
             }
-            var e1: HSprite = new HSprite(assetsGameElements, k, var158, null);
+            var e1: HSprite = new HSprite(assetsGameElements, k, var158);
             if (__dcNp != null) {
                 __dcNp.addChild(e1);
             }
@@ -785,7 +785,7 @@ class HookChainTimeKeeper extends Process {
                 }
             }
             if (sp == null) {
-                sp = new HSprite(this.grappling.lib, this.grappling.groupName, this.grappling.frame, null);
+                sp = new HSprite(this.grappling.lib, this.grappling.groupName, this.grappling.frame);
                 var spPivot: SpritePivot;
                 spPivot = sp.pivot;
                 spPivot.centerFactorX = 1.0;

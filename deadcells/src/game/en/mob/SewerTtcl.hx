@@ -352,7 +352,7 @@ class SewerTtcl extends en.Mob {
         spr2.scaleY = 0.75;
         this.sprScaleY = (this.isInGround ? 0.0 : 0.75);
         if (this.sweepAtk != null) {
-            var hSprite: HSprite = new HSprite(Assets.fxEnemy, "fxDashBeholderA", 0, null);
+            var hSprite: HSprite = new HSprite(Assets.fxEnemy, "fxDashBeholderA");
             if (null != null) {
                 null.addChild(hSprite);
             }

@@ -84,7 +84,7 @@ class RunicZDoor extends en.inter.ZDoor {
             if (var80 == null) {
                 var80 = 0;
             }
-            var hSprite: HSprite = new HSprite(assetsCommon, "smallDoorMeta", var80, null);
+            var hSprite: HSprite = new HSprite(assetsCommon, "smallDoorMeta", var80);
             if (null != null) {
                 null.addChild(hSprite);
             }
@@ -110,7 +110,7 @@ class RunicZDoor extends en.inter.ZDoor {
             if (var97 == null) {
                 var97 = 0;
             }
-            var hSprite2: HSprite = new HSprite(Assets.common, "smallDoorMetaNoCell", var97, null);
+            var hSprite2: HSprite = new HSprite(Assets.common, "smallDoorMetaNoCell", var97);
             if (null != null) {
                 null.addChild(hSprite2);
             }
@@ -141,7 +141,7 @@ class RunicZDoor extends en.inter.ZDoor {
         if (var140 == null) {
             var140 = 0;
         }
-        var hSprite3: HSprite = new HSprite(Assets.common, "smallDoorMetaGradient", var140, null);
+        var hSprite3: HSprite = new HSprite(Assets.common, "smallDoorMetaGradient", var140);
         if (null != null) {
             null.addChild(hSprite3);
         }
@@ -173,7 +173,7 @@ class RunicZDoor extends en.inter.ZDoor {
         if (var178 == null) {
             var178 = 0;
         }
-        var hSprite4: HSprite = new HSprite(this._level.slib, "smallDoorMetaFront", var178, null);
+        var hSprite4: HSprite = new HSprite(this._level.slib, "smallDoorMetaFront", var178);
         if (null != null) {
             null.addChild(hSprite4);
         }
@@ -203,7 +203,7 @@ class RunicZDoor extends en.inter.ZDoor {
         if (var219 == null) {
             var219 = 0;
         }
-        var hSprite5: HSprite = new HSprite(Assets.common, "smallDoorMetaRuneOn", var219, null);
+        var hSprite5: HSprite = new HSprite(Assets.common, "smallDoorMetaRuneOn", var219);
         if (null != null) {
             null.addChild(hSprite5);
         }

@@ -89,7 +89,7 @@ class SaveWindow extends h2d.Layers {
             if (var146 == null) {
                 var146 = 0;
             }
-            var gbBot: HSprite = new HSprite(Assets.ui, "gradientBot", var146, null);
+            var gbBot: HSprite = new HSprite(Assets.ui, "gradientBot", var146);
             super.addChild(gbBot);
             var gbBotPivot: SpritePivot = gbBot.pivot;
             gbBotPivot.centerFactorX = cast(var43, Float);
@@ -130,7 +130,7 @@ class SaveWindow extends h2d.Layers {
             if (var191 == null) {
                 var191 = 0;
             }
-            var gbTop: HSprite = new HSprite(Assets.ui, "gradientBot", var191, null);
+            var gbTop: HSprite = new HSprite(Assets.ui, "gradientBot", var191);
             super.addChild(gbTop);
             var gbTopPivot: SpritePivot = gbTop.pivot;
             gbTopPivot.centerFactorX = cast(var193, Float);
@@ -175,7 +175,7 @@ class SaveWindow extends h2d.Layers {
             if (var251 == null) {
                 var251 = 0;
             }
-            var logo: HSprite = new HSprite(Assets.ui, "logoDeadCellsSmall", var251, null);
+            var logo: HSprite = new HSprite(Assets.ui, "logoDeadCellsSmall", var251);
             super.addChild(logo);
             var logoPivot: SpritePivot = logo.pivot;
             logoPivot.centerFactorX = cast(var253, Float);
@@ -220,7 +220,7 @@ class SaveWindow extends h2d.Layers {
         var var55: Int = pixel(3.0);
         tSlot.posChanged = true;
         tSlot.y = var55;
-        var line: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
+        var line: HSprite = new HSprite(Assets.ui, "walterWhite");
         super.addChild(line);
         var linePivot: SpritePivot = line.pivot;
         linePivot.centerFactorX = 0.0;
@@ -384,7 +384,7 @@ class SaveWindow extends h2d.Layers {
         fBossCell.x = var591;
         fBossCell.posChanged = true;
         fBossCell.y = var62;
-        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
+        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite");
         super.addChild(hSprite);
         var pivot2: SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = 0.0;
@@ -463,7 +463,7 @@ class SaveWindow extends h2d.Layers {
         fMetaKey.x = var732;
         fMetaKey.posChanged = true;
         fMetaKey.y = var738;
-        line = new HSprite(Assets.ui, "walterWhite", 0, null);
+        line = new HSprite(Assets.ui, "walterWhite");
         super.addChild(line);
         var linePivot2: SpritePivot = line.pivot;
         linePivot2.centerFactorX = 0.0;

@@ -50,7 +50,7 @@ class EndCollectorPostSmash extends GameCinematic {
         if (var13 == null) {
             var13 = 0.0;
         }
-        var hSprite: HSprite = new HSprite(spriteLib, animGroup, 0, null);
+        var hSprite: HSprite = new HSprite(spriteLib, animGroup);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite);
         }
@@ -77,7 +77,7 @@ class EndCollectorPostSmash extends GameCinematic {
             (cast this.deadHero.addShader(new GlowKey(glowColorsData)) : GlowKey);
         }
         pr.Game.ME.curLevel.scroller.addChildAt(this.deadHero, Const.DP_ROOM_FRONT_HERO + 1);
-        var hSprite2: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
+        var hSprite2: HSprite = new HSprite(Assets.ui, "walterWhite");
         if (__dcNp != null) {
             __dcNp.addChild(hSprite2);
         }
@@ -110,7 +110,7 @@ class EndCollectorPostSmash extends GameCinematic {
         if (var138 == null) {
             var138 = 0.0;
         }
-        var hSprite3: HSprite = new HSprite(pr.Game.ME.curLevel.slib, "endingLight", 0, null);
+        var hSprite3: HSprite = new HSprite(pr.Game.ME.curLevel.slib, "endingLight");
         if (__dcNp != null) {
             __dcNp.addChild(hSprite3);
         }

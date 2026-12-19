@@ -49,7 +49,7 @@ class TrainingDoor extends en.Interactive {
         if (var64 == null) {
             var64 = 0;
         }
-        var hSprite: HSprite = new HSprite(Assets.common, "smallDoorMetaNoCell", var64, null);
+        var hSprite: HSprite = new HSprite(Assets.common, "smallDoorMetaNoCell", var64);
         if (null != null) {
             null.addChild(hSprite);
         }
@@ -79,7 +79,7 @@ class TrainingDoor extends en.Interactive {
         if (var101 == null) {
             var101 = 0;
         }
-        var hSprite2: HSprite = new HSprite(Assets.common, "smallDoorMetaGradient", var101, null);
+        var hSprite2: HSprite = new HSprite(Assets.common, "smallDoorMetaGradient", var101);
         if (null != null) {
             null.addChild(hSprite2);
         }
@@ -111,7 +111,7 @@ class TrainingDoor extends en.Interactive {
         if (var134 == null) {
             var134 = 0;
         }
-        var hSprite3: HSprite = new HSprite(this._level.slib, "smallDoorMetaFront", var134, null);
+        var hSprite3: HSprite = new HSprite(this._level.slib, "smallDoorMetaFront", var134);
         if (null != null) {
             null.addChild(hSprite3);
         }

@@ -825,7 +825,9 @@ class Castle extends BiomeDisp {
                     var19 = tx + ty * lmap2.wid;
                     var decoGrid2: Array<Int>;
                     decoGrid2 = lmap2.decoGrid;
-                    decoGrid2[var19] = decoGrid2[var19] | 262144;
+                    var varrmw0: Int;
+                    varrmw0 = decoGrid2[var19];
+                    decoGrid2[var19] = varrmw0 | 262144;
                 }
             }
         }
@@ -1051,7 +1053,9 @@ class Castle extends BiomeDisp {
                         decoGrid2 = lmap2.decoGrid;
                         var var129: Int;
                         var129 = 1 << Type.enumIndex(var124);
-                        decoGrid2[var126] = decoGrid2[var126] | var129;
+                        var varrmw0: Int;
+                        varrmw0 = decoGrid2[var126];
+                        decoGrid2[var126] = varrmw0 | var129;
                     }
                 }
                 if (fxLevelCandle != null) {
@@ -1138,7 +1142,7 @@ class Castle extends BiomeDisp {
                 if (var193 == null) {
                     var193 = 0;
                 }
-                var glow: HSprite = new HSprite(this.level.slib, "alcoveGlow" + _postFix, var193, null);
+                var glow: HSprite = new HSprite(this.level.slib, "alcoveGlow" + _postFix, var193);
                 if (null != null) {
                     null.addChild(glow);
                 }

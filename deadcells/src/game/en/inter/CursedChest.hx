@@ -135,7 +135,7 @@ class CursedChest extends en.Interactive {
         if (var10 == null) {
             var10 = 0;
         }
-        var hSprite: HSprite = new HSprite(Assets.common, "chestRockBack", var10, null);
+        var hSprite: HSprite = new HSprite(Assets.common, "chestRockBack", var10);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite);
         }
@@ -164,7 +164,7 @@ class CursedChest extends en.Interactive {
         if (var221 == null) {
             var221 = 0;
         }
-        var hSprite2: HSprite = new HSprite(Assets.common, "chestChainLeft", var221, null);
+        var hSprite2: HSprite = new HSprite(Assets.common, "chestChainLeft", var221);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite2);
         }
@@ -197,7 +197,7 @@ class CursedChest extends en.Interactive {
         if (var264 == null) {
             var264 = 0;
         }
-        var hSprite3: HSprite = new HSprite(Assets.common, "chestTop", var264, null);
+        var hSprite3: HSprite = new HSprite(Assets.common, "chestTop", var264);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite3);
         }
@@ -223,7 +223,7 @@ class CursedChest extends en.Interactive {
         if (var288 == null) {
             var288 = 0;
         }
-        var hSprite4: HSprite = new HSprite(Assets.common, "chestChainRight", var288, null);
+        var hSprite4: HSprite = new HSprite(Assets.common, "chestChainRight", var288);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite4);
         }
@@ -254,7 +254,7 @@ class CursedChest extends en.Interactive {
         if (var319 == null) {
             var319 = 0;
         }
-        var hSprite5: HSprite = new HSprite(Assets.common, "chestHeadBot", var319, null);
+        var hSprite5: HSprite = new HSprite(Assets.common, "chestHeadBot", var319);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite5);
         }
@@ -280,7 +280,7 @@ class CursedChest extends en.Interactive {
         if (var340 == null) {
             var340 = 0;
         }
-        var hSprite6: HSprite = new HSprite(Assets.common, "chestHeadTop", var340, null);
+        var hSprite6: HSprite = new HSprite(Assets.common, "chestHeadTop", var340);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite6);
         }
@@ -306,7 +306,7 @@ class CursedChest extends en.Interactive {
         if (var361 == null) {
             var361 = 0;
         }
-        var hSprite7: HSprite = new HSprite(Assets.common, "chestHeadSurprised", var361, null);
+        var hSprite7: HSprite = new HSprite(Assets.common, "chestHeadSurprised", var361);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite7);
         }
@@ -333,7 +333,7 @@ class CursedChest extends en.Interactive {
         if (var385 == null) {
             var385 = 0;
         }
-        var hSprite8: HSprite = new HSprite(Assets.common, "chestHeadEye", var385, null);
+        var hSprite8: HSprite = new HSprite(Assets.common, "chestHeadEye", var385);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite8);
         }
@@ -367,7 +367,7 @@ class CursedChest extends en.Interactive {
         if (var414 == null) {
             var414 = 0;
         }
-        var hSprite9: HSprite = new HSprite(Assets.common, "chestHeadEye", var414, null);
+        var hSprite9: HSprite = new HSprite(Assets.common, "chestHeadEye", var414);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite9);
         }
@@ -401,7 +401,7 @@ class CursedChest extends en.Interactive {
         if (var447 == null) {
             var447 = 0;
         }
-        var hSprite10: HSprite = new HSprite(Assets.common, "chestRockFront", var447, null);
+        var hSprite10: HSprite = new HSprite(Assets.common, "chestRockFront", var447);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite10);
         }
@@ -1798,7 +1798,7 @@ class CursedChest extends en.Interactive {
         }
         if (var176) {
             this.cd._setS(914358272, 99999.0, false);
-            this._level.game.log.text(GetText.inlineL113(Lang.t, "Trésor maudit découvert", null), 16777215, Assets.ui.getTile("chestCurse", 0, (null : libs.heaps.slib.TileFlipMode)), 0.6);
+            this._level.game.log.text(GetText.inlineL113(Lang.t, "Trésor maudit découvert", null), 16777215, Assets.ui.getTile("chestCurse"), 0.6);
             if (this._level.game.data._twitchMode && Main.ME.options.twitchCommentary) {
                 new tool.vote.DoOrDont(GetText.inlineL113(Lang.t, "Un coffre maudit a été trouvé !", null));
             }

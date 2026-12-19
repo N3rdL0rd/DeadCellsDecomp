@@ -45,7 +45,7 @@ class HorizontalTurret extends en.active.Turret {
         if (var34 == null) {
             var34 = 0;
         }
-        var hSprite: HSprite = new HSprite(Assets.gameElements, "turretBow", var34, null);
+        var hSprite: HSprite = new HSprite(Assets.gameElements, "turretBow", var34);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite);
         }
@@ -70,7 +70,7 @@ class HorizontalTurret extends en.active.Turret {
         if (var50 == null) {
             var50 = 0;
         }
-        var hSprite2: HSprite = new HSprite(Assets.gameElements, "turretBow", var50, null);
+        var hSprite2: HSprite = new HSprite(Assets.gameElements, "turretBow", var50);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite2);
         }

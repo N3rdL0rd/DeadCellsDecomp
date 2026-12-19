@@ -45,7 +45,7 @@ class Cannon extends en.active.Turret {
         if (var35 == null) {
             var35 = 0;
         }
-        var hSprite: HSprite = new HSprite(Assets.gameElements, "CannonBody", var35, null);
+        var hSprite: HSprite = new HSprite(Assets.gameElements, "CannonBody", var35);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite);
         }
@@ -70,7 +70,7 @@ class Cannon extends en.active.Turret {
         if (var51 == null) {
             var51 = 0;
         }
-        var hSprite2: HSprite = new HSprite(Assets.gameElements, "CannonBody", var51, null);
+        var hSprite2: HSprite = new HSprite(Assets.gameElements, "CannonBody", var51);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite2);
         }

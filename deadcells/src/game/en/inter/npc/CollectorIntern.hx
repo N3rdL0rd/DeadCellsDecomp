@@ -105,7 +105,7 @@ class CollectorIntern extends en.inter.npc.CollectorPanelNpc {
         if (var3 == null) {
             var3 = 0;
         }
-        var hSprite: HSprite = new HSprite(this.spr.lib, "Idle", var3, null);
+        var hSprite: HSprite = new HSprite(this.spr.lib, "Idle", var3);
         if (listMask != null) {
             listMask.addChild(hSprite);
         }

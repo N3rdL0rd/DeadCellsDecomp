@@ -23,7 +23,7 @@ class BG extends h2d.Layers {
         this.process = process;
         this.exceptionDeMerde = false;
         var biome: { var ambient: Int; @:optional var ambientScale: Null<Float>; @:optional var atlasName: String; @:optional var camEffects: { @:optional var ambianceChangeBufferSize: Null<Float>; @:optional var camFogBotAlpha: Null<Float>; @:optional var camFogBotColor: Null<Int>; @:optional var camFogTopAlpha: Null<Float>; @:optional var camFogTopColor: Null<Int>; @:optional var lensDustBigAlpha: Null<Float>; @:optional var lensDustBigColor: Null<Int>; @:optional var lensDustSmallAlpha: Null<Float>; @:optional var lensDustSmallColor: Null<Int>; }; var celShadow: Int; @:optional var cloud: Null<Int>; @:optional var commonAtlas: Null<Int>; var floorJunkDensity: Float; var floorStamps: Float; var fog: Int; var fogScale: Float; @:optional var glowData: Array<DynElem>; @:optional var id: String; @:optional var lavaBg: Null<Int>; @:optional var lavaSurface: Null<Int>; @:optional var layers: Array<DynElem>; @:optional var lightColors: Array<DynElem>; var oneWayOpaque: Bool; @:optional var reverbKind: Null<Int>; @:optional var reverbMix: Null<Float>; @:optional var scatterConf: String; var smoke: Int; @:optional var smokeShader: { @:optional var alpha: Null<Float>; @:optional var contrib: Null<Float>; @:optional var mode: Null<Int>; @:optional var power: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; }; @:optional var uiProps: { var alphaBlack: Float; var alphaBlue: Float; var alphaGradientBot: Float; }; var vegetation: Float; var vegetationRandScale: Bool; var wallJunkDensity: Float; var water: Int; @:optional var waterLight: Null<Int>; } = (pr.Game.ME != null && pr.Game.ME.curLevel != null ? (cast pr.Game.ME.curLevel.map.biome) : null);
-        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
+        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite");
         var zzParent0: h2d.Object<Dynamic> = null;
         if (zzParent0 != null) {
             zzParent0.addChild(hSprite);
@@ -85,7 +85,7 @@ class BG extends h2d.Layers {
         if (var42 == null) {
             var42 = 0;
         }
-        var hSprite2: HSprite = new HSprite(Assets.ui, "logoDeadCells", var42, null);
+        var hSprite2: HSprite = new HSprite(Assets.ui, "logoDeadCells", var42);
         var zzParent1: h2d.Object<Dynamic> = null;
         if (zzParent1 != null) {
             zzParent1.addChild(hSprite2);
@@ -113,7 +113,7 @@ class BG extends h2d.Layers {
         if (var126 == null) {
             var126 = 0;
         }
-        var hSprite3: HSprite = new HSprite(Assets.ui, "gradientTop", var126, null);
+        var hSprite3: HSprite = new HSprite(Assets.ui, "gradientTop", var126);
         var zzParent2: h2d.Object<Dynamic> = null;
         if (zzParent2 != null) {
             zzParent2.addChild(hSprite3);
@@ -146,7 +146,7 @@ class BG extends h2d.Layers {
         botGradient3.alpha = var175;
         super.addChildAt(this.botGradient, 0);
         if (lines) {
-            var hSprite4: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
+            var hSprite4: HSprite = new HSprite(Assets.ui, "walterWhite");
             var zzParent3: h2d.Object<Dynamic> = null;
             if (zzParent3 != null) {
                 zzParent3.addChild(hSprite4);
@@ -163,7 +163,7 @@ class BG extends h2d.Layers {
             this.topLine = hSprite4;
             this.topLine.alpha = 0.2;
             super.addChildAt(this.topLine, 0);
-            var hSprite5: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
+            var hSprite5: HSprite = new HSprite(Assets.ui, "walterWhite");
             var zzParent4: h2d.Object<Dynamic> = null;
             if (zzParent4 != null) {
                 zzParent4.addChild(hSprite5);

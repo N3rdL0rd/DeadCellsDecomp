@@ -34,7 +34,7 @@ class ShopCategory extends en.Interactive {
         this._level.lDisp.applyLayerConf(this.spr, "MainAction");
         var t: h2d.Tile;
         if (this.cat == null) {
-            t = Assets.gameElements.getTile("shopCatReroll", 0, (null : libs.heaps.slib.TileFlipMode));
+            t = Assets.gameElements.getTile("shopCatReroll");
         } else {
             var var59: String = this.cat;
             switch (var59) {

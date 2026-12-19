@@ -169,7 +169,7 @@ class RotatingBallChallenge extends en.ltrap.RotatingBall {
                 if (var82 == null) {
                     var82 = 0;
                 }
-                var hSprite3: HSprite = new HSprite(Assets.gameElements, "spikeBallBankMedium", var82, null);
+                var hSprite3: HSprite = new HSprite(Assets.gameElements, "spikeBallBankMedium", var82);
                 if (null != null) {
                     null.addChild(hSprite3);
                 }
@@ -195,7 +195,7 @@ class RotatingBallChallenge extends en.ltrap.RotatingBall {
                 if (var105 == null) {
                     var105 = 0;
                 }
-                var hSprite4: HSprite = new HSprite(Assets.gameElements, "spikeBallBankMedium0_glow", var105, null);
+                var hSprite4: HSprite = new HSprite(Assets.gameElements, "spikeBallBankMedium0_glow", var105);
                 if (ball3 != null) {
                     ball3.addChild(hSprite4);
                 }
@@ -220,7 +220,7 @@ class RotatingBallChallenge extends en.ltrap.RotatingBall {
                 if (var129 == null) {
                     var129 = 0;
                 }
-                var hSprite5: HSprite = new HSprite(Assets.gameElements, "spikeBallBankBig", var129, null);
+                var hSprite5: HSprite = new HSprite(Assets.gameElements, "spikeBallBankBig", var129);
                 if (null != null) {
                     null.addChild(hSprite5);
                 }
@@ -246,7 +246,7 @@ class RotatingBallChallenge extends en.ltrap.RotatingBall {
                 if (var152 == null) {
                     var152 = 0;
                 }
-                var hSprite6: HSprite = new HSprite(Assets.gameElements, "spikeBallBankBig0_glow", var152, null);
+                var hSprite6: HSprite = new HSprite(Assets.gameElements, "spikeBallBankBig0_glow", var152);
                 if (ball4 != null) {
                     ball4.addChild(hSprite6);
                 }
@@ -271,7 +271,7 @@ class RotatingBallChallenge extends en.ltrap.RotatingBall {
                 if (var5 == null) {
                     var5 = 0;
                 }
-                var hSprite: HSprite = new HSprite(Assets.gameElements, "spikeBallBank", var5, null);
+                var hSprite: HSprite = new HSprite(Assets.gameElements, "spikeBallBank", var5);
                 if (null != null) {
                     null.addChild(hSprite);
                 }
@@ -297,7 +297,7 @@ class RotatingBallChallenge extends en.ltrap.RotatingBall {
                 if (var64 == null) {
                     var64 = 0;
                 }
-                var hSprite2: HSprite = new HSprite(Assets.gameElements, "spikeBallBank0_glow", var64, null);
+                var hSprite2: HSprite = new HSprite(Assets.gameElements, "spikeBallBank0_glow", var64);
                 if (ball2 != null) {
                     ball2.addChild(hSprite2);
                 }
@@ -584,7 +584,7 @@ class RotatingBallChallenge extends en.ltrap.RotatingBall {
         if (!this.useOnChallenge) {
             return;
         }
-        var challengeRoom: en.MIChallengeRoom = (pr.Level.inlineL41(this._level.entitiesByClass, 37352) : Array<Dynamic>)[0];
+        var challengeRoom: en.MIChallengeRoom = (pr.Level.inlineL41(this._level.entitiesByClass, 37352) : Array<en.MIChallengeRoom>)[0];
         if (challengeRoom != null) {
             challengeRoom.endChallenge();
         }

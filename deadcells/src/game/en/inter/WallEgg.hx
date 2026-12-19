@@ -352,7 +352,7 @@ class WallEgg extends en.Interactive {
         if (var114 == null) {
             var114 = 0;
         }
-        var hSprite: HSprite = new HSprite(assetsGameElements2, var105, var114, null);
+        var hSprite: HSprite = new HSprite(assetsGameElements2, var105, var114);
         if (null != null) {
             null.addChild(hSprite);
         }
@@ -573,7 +573,7 @@ class WallEgg extends en.Interactive {
                 if (var316 == null) {
                     var316 = 0;
                 }
-                e = new HSprite(assetsGameElements, "eggLink", var316, null);
+                e = new HSprite(assetsGameElements, "eggLink", var316);
                 if (null != null) {
                     null.addChild(e);
                 }
@@ -755,7 +755,7 @@ class WallEgg extends en.Interactive {
         if (var499 == null) {
             var499 = 0;
         }
-        e = new HSprite(assetsGameElements3, "wallEggVein", var499, null);
+        e = new HSprite(assetsGameElements3, "wallEggVein", var499);
         if (null != null) {
             null.addChild(e);
         }
@@ -811,7 +811,7 @@ class WallEgg extends en.Interactive {
         if (var620 == null) {
             var620 = 0;
         }
-        var e1: HSprite = new HSprite(assetsGameElements4, "wallEggVein", var620, null);
+        var e1: HSprite = new HSprite(assetsGameElements4, "wallEggVein", var620);
         if (null != null) {
             null.addChild(e1);
         }
@@ -867,7 +867,7 @@ class WallEgg extends en.Interactive {
         if (var752 == null) {
             var752 = 0;
         }
-        var e11: HSprite = new HSprite(assetsGameElements5, "wallEggVein", var752, null);
+        var e11: HSprite = new HSprite(assetsGameElements5, "wallEggVein", var752);
         if (null != null) {
             null.addChild(e11);
         }
@@ -925,7 +925,7 @@ class WallEgg extends en.Interactive {
         if (var894 == null) {
             var894 = 0;
         }
-        e = new HSprite(assetsGameElements6, "wallEggGib", var894, null);
+        e = new HSprite(assetsGameElements6, "wallEggGib", var894);
         if (null != null) {
             null.addChild(e);
         }
@@ -966,7 +966,7 @@ class WallEgg extends en.Interactive {
         eColor3.z = (var69 & 255) / 255.0;
         eColor3.w = (var69 >>> 24) / 255.0;
         this._level.scroller.addChildAt(e, Const.DP_FOREGROUND);
-        this.gibs.push(cast { sy: 0.8 + Math.random() * 0.8, e: e });
+        this.gibs.push({ sy: 0.8 + Math.random() * 0.8, e: e });
         var assetsGameElements7: SpriteLib = Assets.gameElements;
         if (0 < 0 || !assetsGameElements7.groups.exists("wallEggGib") || (assetsGameElements7.groups.get("wallEggGib") : LibGroup).frames.length <= 0) {
             throw "Unknown group " + "wallEggGib";
@@ -978,7 +978,7 @@ class WallEgg extends en.Interactive {
         if (var1013 == null) {
             var1013 = 0;
         }
-        e1 = new HSprite(assetsGameElements7, "wallEggGib", var1013, null);
+        e1 = new HSprite(assetsGameElements7, "wallEggGib", var1013);
         if (null != null) {
             null.addChild(e1);
         }
@@ -1019,7 +1019,7 @@ class WallEgg extends en.Interactive {
         e1Color2.z = (var71 & 255) / 255.0;
         e1Color2.w = (var71 >>> 24) / 255.0;
         this._level.scroller.addChildAt(e1, Const.DP_FOREGROUND);
-        this.gibs.push(cast { sy: 0.8 + Math.random() * 0.8, e: e1 });
+        this.gibs.push({ sy: 0.8 + Math.random() * 0.8, e: e1 });
         var assetsGameElements8: SpriteLib = Assets.gameElements;
         if (0 < 0 || !assetsGameElements8.groups.exists("wallEggGib") || (assetsGameElements8.groups.get("wallEggGib") : LibGroup).frames.length <= 0) {
             throw "Unknown group " + "wallEggGib";
@@ -1031,7 +1031,7 @@ class WallEgg extends en.Interactive {
         if (var1145 == null) {
             var1145 = 0;
         }
-        e11 = new HSprite(assetsGameElements8, "wallEggGib", var1145, null);
+        e11 = new HSprite(assetsGameElements8, "wallEggGib", var1145);
         if (null != null) {
             null.addChild(e11);
         }
@@ -1072,7 +1072,7 @@ class WallEgg extends en.Interactive {
         e11Color2.z = (var1234 & 255) / 255.0;
         e11Color2.w = (var1234 >>> 24) / 255.0;
         this._level.scroller.addChildAt(e11, Const.DP_FOREGROUND);
-        this.gibs.push(cast { sy: 0.8 + Math.random() * 0.8, e: e11 });
+        this.gibs.push({ sy: 0.8 + Math.random() * 0.8, e: e11 });
     }
 
     public override function setDepth(layer: Int): Void {

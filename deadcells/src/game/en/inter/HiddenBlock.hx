@@ -114,7 +114,7 @@ class HiddenBlock extends en.Interactive {
             if (var74 == null) {
                 var74 = 0;
             }
-            var hSprite: HSprite = new HSprite(Assets.common, backSpriteName, var74, null);
+            var hSprite: HSprite = new HSprite(Assets.common, backSpriteName, var74);
             if (null != null) {
                 null.addChild(hSprite);
             }
@@ -140,7 +140,7 @@ class HiddenBlock extends en.Interactive {
             if (var89 == null) {
                 var89 = 0;
             }
-            var hSprite2: HSprite = new HSprite(this._level.slib, backSpriteName, var89, null);
+            var hSprite2: HSprite = new HSprite(this._level.slib, backSpriteName, var89);
             if (null != null) {
                 null.addChild(hSprite2);
             }
@@ -169,7 +169,7 @@ class HiddenBlock extends en.Interactive {
         if (var122 == null) {
             var122 = 0;
         }
-        var hSprite3: HSprite = new HSprite(Assets.common, "wallSecretRune", var122, null);
+        var hSprite3: HSprite = new HSprite(Assets.common, "wallSecretRune", var122);
         if (null != null) {
             null.addChild(hSprite3);
         }

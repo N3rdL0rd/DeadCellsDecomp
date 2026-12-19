@@ -39,7 +39,7 @@ class PurpleElevator extends SimpleElevator {
         if (var2 == null) {
             var2 = 0;
         }
-        var hSprite: HSprite = new HSprite(Assets.gameElements, "elevatorPurple", var2, null);
+        var hSprite: HSprite = new HSprite(Assets.gameElements, "elevatorPurple", var2);
         if (spr2 != null) {
             spr2.addChild(hSprite);
         }

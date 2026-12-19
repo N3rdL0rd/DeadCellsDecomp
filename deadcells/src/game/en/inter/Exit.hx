@@ -610,7 +610,7 @@ class Exit extends en.Interactive {
                     var9 = 0;
                 }
                 var hSprite: HSprite;
-                hSprite = new HSprite(Assets.gameElements, "ok", var9, null);
+                hSprite = new HSprite(Assets.gameElements, "ok", var9);
                 if (null != null) {
                     null.addChild(hSprite);
                 }

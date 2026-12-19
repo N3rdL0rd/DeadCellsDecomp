@@ -2698,7 +2698,9 @@ class BiomeDisp extends LevelDisp {
                 var33 = tx + ty * lmap2.wid;
                 var decoGrid2: Array<Int>;
                 decoGrid2 = lmap2.decoGrid;
-                decoGrid2[var33] = decoGrid2[var33] | 16;
+                var varrmw0: Int;
+                varrmw0 = decoGrid2[var33];
+                decoGrid2[var33] = varrmw0 | 16;
             }
         }
     }
@@ -2933,7 +2935,9 @@ class BiomeDisp extends LevelDisp {
                         var91 = cx + w + cy * lmap4.wid;
                         var decoGrid2: Array<Int>;
                         decoGrid2 = lmap4.decoGrid;
-                        decoGrid2[var91] = decoGrid2[var91] | 33554432;
+                        var varrmw0: Int;
+                        varrmw0 = decoGrid2[var91];
+                        decoGrid2[var91] = varrmw0 | 33554432;
                         w++;
                         if (cx + w < this.lmap.wid && w < 5) {
                             continue;
@@ -3542,7 +3546,9 @@ class BiomeDisp extends LevelDisp {
                 decoGrid2 = lmap5.decoGrid;
                 var var216: Int;
                 var216 = 1 << Type.enumIndex(var70);
-                decoGrid2[var212] = decoGrid2[var212] | var216;
+                var varrmw0: Int;
+                varrmw0 = decoGrid2[var212];
+                decoGrid2[var212] = varrmw0 | var216;
             }
         }
         this.level.lAudio.addAmbientPoint((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/torch_loop1.wav", hxd.res.Sound); }) : hxd.res.Sound), px1, py1, 0.1);
@@ -3627,7 +3633,7 @@ class BiomeDisp extends LevelDisp {
         var rng2: Rand = this.rng;
         var var127: Float = (rng2.seed * 16807.0) % 2147483647.0;
         rng2.seed = var127;
-        this.lanterns.push(cast { a: fxA, b: hSpriteBE, t: 0.003 + ((Std.int(var127) & 1073741823) : Int) % 10007 / 10007.0 * 0.007 });
+        this.lanterns.push({ a: fxA, b: hSpriteBE, t: 0.003 + ((Std.int(var127) & 1073741823) : Int) % 10007 / 10007.0 * 0.007 });
         if (this.lmap.decoGrid != null) {
             var lmap3: LevelMap = this.lmap;
             var var56: DecoFlag = DecoFlag.WallUsed;
@@ -3641,7 +3647,9 @@ class BiomeDisp extends LevelDisp {
                     decoGrid2 = lmap3.decoGrid;
                     var var153: Int;
                     var153 = 1 << Type.enumIndex(var56);
-                    decoGrid2[var149] = decoGrid2[var149] | var153;
+                    var varrmw0: Int;
+                    varrmw0 = decoGrid2[var149];
+                    decoGrid2[var149] = varrmw0 | var153;
                 }
             }
         }
@@ -3973,7 +3981,9 @@ class BiomeDisp extends LevelDisp {
                 var105 = cx + cy * lmap4.wid;
                 var decoGrid2: Array<Int>;
                 decoGrid2 = lmap4.decoGrid;
-                decoGrid2[var105] = decoGrid2[var105] | 16;
+                var varrmw0: Int;
+                varrmw0 = decoGrid2[var105];
+                decoGrid2[var105] = varrmw0 | 16;
                 if (cx < xmin) {
                     xmin = cx;
                 } else {
@@ -4786,7 +4796,7 @@ class BiomeDisp extends LevelDisp {
                                         var322 = 0;
                                     }
                                     var junk: HSprite;
-                                    junk = new HSprite(assetsCommon, "foundryJunk", var322, null);
+                                    junk = new HSprite(assetsCommon, "foundryJunk", var322);
                                     if (__dcNp != null) {
                                         __dcNp.addChild(junk);
                                     }
@@ -4908,7 +4918,7 @@ class BiomeDisp extends LevelDisp {
                                             var372 = 0;
                                         }
                                         var junk1: HSprite;
-                                        junk1 = new HSprite(assetsCommon2, var356, var372, null);
+                                        junk1 = new HSprite(assetsCommon2, var356, var372);
                                         if (__dcNp != null) {
                                             __dcNp.addChild(junk1);
                                         }
@@ -5010,7 +5020,7 @@ class BiomeDisp extends LevelDisp {
                                     var416 = 0;
                                 }
                                 var hammerBot: HSprite;
-                                hammerBot = new HSprite(Assets.common, "foundryHammerBot", var416, null);
+                                hammerBot = new HSprite(Assets.common, "foundryHammerBot", var416);
                                 if (__dcNp != null) {
                                     __dcNp.addChild(hammerBot);
                                 }
@@ -5050,7 +5060,7 @@ class BiomeDisp extends LevelDisp {
                                     var446 = 0;
                                 }
                                 var hammerTop: HSprite;
-                                hammerTop = new HSprite(Assets.common, "foundryHammerTop", var446, null);
+                                hammerTop = new HSprite(Assets.common, "foundryHammerTop", var446);
                                 if (__dcNp != null) {
                                     __dcNp.addChild(hammerTop);
                                 }
@@ -5086,7 +5096,7 @@ class BiomeDisp extends LevelDisp {
                                     var474 = 0.0;
                                 }
                                 var light2: HSprite;
-                                light2 = new HSprite(Assets.common, "foundryLight2", 0, null);
+                                light2 = new HSprite(Assets.common, "foundryLight2");
                                 if (__dcNp != null) {
                                     __dcNp.addChild(light2);
                                 }
@@ -5241,7 +5251,7 @@ class BiomeDisp extends LevelDisp {
                                     var628 = 0.0;
                                 }
                                 var hSprite: HSprite;
-                                hSprite = new HSprite(Assets.common, "foundryLight1", 0, null);
+                                hSprite = new HSprite(Assets.common, "foundryLight1");
                                 if (__dcNp != null) {
                                     __dcNp.addChild(hSprite);
                                 }
@@ -5282,7 +5292,7 @@ class BiomeDisp extends LevelDisp {
                                     var658 = 0;
                                 }
                                 var bellow: HSprite;
-                                bellow = new HSprite(Assets.common, "foundryBellows", var658, null);
+                                bellow = new HSprite(Assets.common, "foundryBellows", var658);
                                 if (__dcNp != null) {
                                     __dcNp.addChild(bellow);
                                 }
@@ -5364,7 +5374,7 @@ class BiomeDisp extends LevelDisp {
                                     var749 = 0;
                                 }
                                 var topBellow: HSprite;
-                                topBellow = new HSprite(Assets.common, "foundryBellowsTop", var749, null);
+                                topBellow = new HSprite(Assets.common, "foundryBellowsTop", var749);
                                 if (__dcNp != null) {
                                     __dcNp.addChild(topBellow);
                                 }
@@ -5412,7 +5422,7 @@ class BiomeDisp extends LevelDisp {
                                     var800 = 0.0;
                                 }
                                 var foundry: HSprite;
-                                foundry = new HSprite(Assets.common, "foundry", 0, null);
+                                foundry = new HSprite(Assets.common, "foundry");
                                 if (__dcNp != null) {
                                     __dcNp.addChild(foundry);
                                 }
@@ -5435,7 +5445,7 @@ class BiomeDisp extends LevelDisp {
                                 this.applyLayerConf(foundry, "MainBackProps");
                                 this.level.scroller.addChildAt(foundry, Const.DP_ROOM_BACK_DECO);
                                 var hSprite2: HSprite;
-                                hSprite2 = new HSprite(Assets.common, "foundryCellsContainer", 0, null);
+                                hSprite2 = new HSprite(Assets.common, "foundryCellsContainer");
                                 if (__dcNp != null) {
                                     __dcNp.addChild(hSprite2);
                                 }
@@ -5478,7 +5488,7 @@ class BiomeDisp extends LevelDisp {
                                     var assetsGameElements: SpriteLib;
                                     assetsGameElements = Assets.gameElements;
                                     var cell1: HSprite;
-                                    cell1 = new HSprite(assetsGameElements, "cell", var854, null);
+                                    cell1 = new HSprite(assetsGameElements, "cell", var854);
                                     if (__dcNp != null) {
                                         __dcNp.addChild(cell1);
                                     }
@@ -5701,9 +5711,9 @@ class BiomeDisp extends LevelDisp {
             var t: h2d.Tile;
             if (startsWith2) {
                 var level6: pr.Level = this.level;
-                t = this.level.slib.getTile(sprName, 0, (null : libs.heaps.slib.TileFlipMode));
+                t = this.level.slib.getTile(sprName);
             } else {
-                t = Assets.common.getTile(sprName, 0, (null : libs.heaps.slib.TileFlipMode));
+                t = Assets.common.getTile(sprName);
             }
             var var44: Int = m.width;
             var44 = m.width * 24;
@@ -5801,7 +5811,9 @@ class BiomeDisp extends LevelDisp {
                     var153 = cx + cy * lmap3.wid;
                     var decoGrid3: Array<Int>;
                     decoGrid3 = lmap3.decoGrid;
-                    decoGrid3[var153] = decoGrid3[var153] | 262144;
+                    var varrmw0: Int;
+                    varrmw0 = decoGrid3[var153];
+                    decoGrid3[var153] = varrmw0 | 262144;
                 }
             }
             var groupMainProps2: StaticGeometryGroup;
@@ -6128,7 +6140,9 @@ class BiomeDisp extends LevelDisp {
                 var50 = cx + i + (cy + j) * lmap3.wid;
                 var decoGrid2: Array<Int>;
                 decoGrid2 = lmap3.decoGrid;
-                decoGrid2[var50] = decoGrid2[var50] | 8388608;
+                var varrmw0: Int;
+                varrmw0 = decoGrid2[var50];
+                decoGrid2[var50] = varrmw0 | 8388608;
             }
         }
         return true;

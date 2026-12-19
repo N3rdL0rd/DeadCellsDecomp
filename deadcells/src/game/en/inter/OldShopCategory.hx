@@ -34,7 +34,7 @@ class OldShopCategory extends en.Interactive {
         this._level.lDisp.applyLayerConf(this.spr, "MainAction");
         var t: h2d.Tile;
         if (this.oldCat == null) {
-            t = Assets.gameElements.getTile("shopCatReroll", 0, (null : libs.heaps.slib.TileFlipMode));
+            t = Assets.gameElements.getTile("shopCatReroll");
         } else {
             var oldCat2: Null<Int> = this.oldCat;
             var var24: String;
@@ -53,7 +53,7 @@ class OldShopCategory extends en.Interactive {
                     default: "todoRed";
                 }
             }
-            t = Assets.gameElements.getTile(var24, 0, (null : libs.heaps.slib.TileFlipMode));
+            t = Assets.gameElements.getTile(var24);
         }
         this.icon = new h2d.Bitmap(t, null);
         var iconTile: h2d.Tile = this.icon.tile;

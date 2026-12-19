@@ -87,7 +87,7 @@ class Pendulum extends en.Deco {
         cont2.x = this.x;
         cont2.posChanged = true;
         cont2.y = this.y;
-        this.heiTileChain = this._level.slib.getTile(this.idChain, 0, (null : libs.heaps.slib.TileFlipMode)).height;
+        this.heiTileChain = this._level.slib.getTile(this.idChain).height;
         if (this.chains != null) {
             var max: Int = Std.int(this.distToCeil / this.heiTileChain);
             for (i in 0...max) {

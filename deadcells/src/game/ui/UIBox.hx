@@ -79,7 +79,7 @@ class UIBox extends h2d.Layers {
             var145 = Std.int(this.get_pixelScale() * var148);
         }
         this.hei = var145;
-        this.sg = new h2d.TileGroup.ScaleGrid(Assets.ui.getTile(idTile, 0, (null : libs.heaps.slib.TileFlipMode)), this.borderW, this.borderH, null);
+        this.sg = new h2d.TileGroup.ScaleGrid(Assets.ui.getTile(idTile), this.borderW, this.borderH, null);
         this.sg.set_width(Std.int(this.wid / this.get_pixelScale() + 2 * padH));
         this.sg.set_height(Std.int(this.hei / this.get_pixelScale() + 2 * padV));
         super.addChildAt(this.sg, 2);
@@ -195,7 +195,7 @@ class UIBox extends h2d.Layers {
             default:
                 throw "You forget to set BorderW & BorderH in UIBox for " + idTile;
         }
-        this.secondarySg = new h2d.TileGroup.ScaleGrid(Assets.ui.getTile(idTile, 0, (null : libs.heaps.slib.TileFlipMode)), borderW, borderH, null);
+        this.secondarySg = new h2d.TileGroup.ScaleGrid(Assets.ui.getTile(idTile), borderW, borderH, null);
         this.secondarySg.set_width(Std.int(this.wid / this.get_pixelScale() + 2 * this.padH));
         this.secondarySg.set_height(Std.int(this.hei / this.get_pixelScale() + 2 * this.padV));
         super.addChildAt(this.secondarySg, 3);
@@ -290,7 +290,7 @@ class UIBox extends h2d.Layers {
         if (var7 == null) {
             var7 = 0;
         }
-        var hSprite: HSprite = new HSprite(Assets.ui, "logoDeadCellsSmall", var7, null);
+        var hSprite: HSprite = new HSprite(Assets.ui, "logoDeadCellsSmall", var7);
         if (maskLogo2 != null) {
             maskLogo2.addChild(hSprite);
         }

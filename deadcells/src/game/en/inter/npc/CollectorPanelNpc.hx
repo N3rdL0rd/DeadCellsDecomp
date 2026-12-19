@@ -110,7 +110,7 @@ class CollectorPanelNpc extends en.inter.Npc {
         if (var3 == null) {
             var3 = 0;
         }
-        var hSprite: HSprite = new HSprite(this.spr.lib, "npcCollectorIdle", var3, null);
+        var hSprite: HSprite = new HSprite(this.spr.lib, "npcCollectorIdle", var3);
         if (listMask != null) {
             listMask.addChild(hSprite);
         }

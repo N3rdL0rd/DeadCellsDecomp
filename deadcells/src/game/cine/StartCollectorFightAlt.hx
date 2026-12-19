@@ -56,7 +56,7 @@ class StartCollectorFightAlt extends GameCinematic {
             if (var73 == null) {
                 var73 = 0;
             }
-            var blueGlow: HSprite = new HSprite(Assets.fx, "fxGlowBlue", var73, null);
+            var blueGlow: HSprite = new HSprite(Assets.fx, "fxGlowBlue", var73);
             if (__dcNp != null) {
                 __dcNp.addChild(blueGlow);
             }

@@ -89,7 +89,7 @@ class BossRushChest extends en.Interactive {
         if (var7 == null) {
             var7 = 0;
         }
-        var hSprite: HSprite = new HSprite(get2, "chestBossRushRockBack", var7, null);
+        var hSprite: HSprite = new HSprite(get2, "chestBossRushRockBack", var7);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite);
         }
@@ -121,7 +121,7 @@ class BossRushChest extends en.Interactive {
         if (var145 == null) {
             var145 = 0;
         }
-        var hSprite2: HSprite = new HSprite(get6, "chestBossRushRockFront", var145, null);
+        var hSprite2: HSprite = new HSprite(get6, "chestBossRushRockFront", var145);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite2);
         }
@@ -161,7 +161,7 @@ class BossRushChest extends en.Interactive {
         if (var211 == null) {
             var211 = 0;
         }
-        var hSprite3: HSprite = new HSprite(get7, "chestBossRushRune", var211, null);
+        var hSprite3: HSprite = new HSprite(get7, "chestBossRushRune", var211);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite3);
         }
@@ -188,7 +188,7 @@ class BossRushChest extends en.Interactive {
         if (var234 == null) {
             var234 = 0;
         }
-        var hSprite4: HSprite = new HSprite(get3, "chestBossRushRuneGlow", var234, null);
+        var hSprite4: HSprite = new HSprite(get3, "chestBossRushRuneGlow", var234);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite4);
         }
@@ -216,7 +216,7 @@ class BossRushChest extends en.Interactive {
         if (var258 == null) {
             var258 = 0;
         }
-        var hSprite5: HSprite = new HSprite(get4, "ramSkull", var258, null);
+        var hSprite5: HSprite = new HSprite(get4, "ramSkull", var258);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite5);
         }
@@ -244,7 +244,7 @@ class BossRushChest extends en.Interactive {
         if (var286 == null) {
             var286 = 0;
         }
-        var hSprite6: HSprite = new HSprite(get5, "ramSkull_glow", var286, null);
+        var hSprite6: HSprite = new HSprite(get5, "ramSkull_glow", var286);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite6);
         }
@@ -391,7 +391,7 @@ class BossRushChest extends en.Interactive {
             }
         }
         if (this.canAddBlueprint(itemData.group == 16, kind)) {
-            this.blueprints.push(cast { kind: kind, step: step, flawless: flawless });
+            this.blueprints.push({ kind: kind, step: step, flawless: flawless });
             return true;
         }
         return false;

@@ -44,7 +44,7 @@ class RotatingAxes extends en.LevelTrap {
         var var73: Float = Sys.time();
         this.secondLastTail.tailTime = var73 - 99.0;
         super.initSprite(Assets.gameElements, "fixation", 0.5, 0.5, Const.DP_FOREGROUND, null, null, null);
-        var var82: Float = this.radius / Assets.gameElements.getTile("stick", 0, (null : libs.heaps.slib.TileFlipMode)).width;
+        var var82: Float = this.radius / Assets.gameElements.getTile("stick").width;
         var var11: Int;
         var var23: Int;
         if (var82 > 0.0) {
@@ -81,7 +81,7 @@ class RotatingAxes extends en.LevelTrap {
                 var96 = 0;
             }
             var e: HSprite;
-            e = new HSprite(Assets.gameElements, "stick", var96, null);
+            e = new HSprite(Assets.gameElements, "stick", var96);
             if (null != null) {
                 null.addChild(e);
             }
@@ -153,7 +153,7 @@ class RotatingAxes extends en.LevelTrap {
             this._level.scroller.addChildAt(e, this.curLayer);
             this.chains0[i] = e;
         }
-        var var209: Float = this.radius / Assets.gameElements.getTile("stick", 0, (null : libs.heaps.slib.TileFlipMode)).width;
+        var var209: Float = this.radius / Assets.gameElements.getTile("stick").width;
         var var215: Int;
         if (var209 > 0.0) {
             var11 = Std.int(var209 + 0.5);
@@ -189,7 +189,7 @@ class RotatingAxes extends en.LevelTrap {
                 var227 = 0;
             }
             var e1: HSprite;
-            e1 = new HSprite(Assets.gameElements, "stick", var227, null);
+            e1 = new HSprite(Assets.gameElements, "stick", var227);
             if (null != null) {
                 null.addChild(e1);
             }
@@ -273,7 +273,7 @@ class RotatingAxes extends en.LevelTrap {
         if (var349 == null) {
             var349 = 0;
         }
-        var hSprite: HSprite = new HSprite(Assets.gameElements, "axeBall", var349, null);
+        var hSprite: HSprite = new HSprite(Assets.gameElements, "axeBall", var349);
         if (null != null) {
             null.addChild(hSprite);
         }
@@ -342,7 +342,7 @@ class RotatingAxes extends en.LevelTrap {
         if (var445 == null) {
             var445 = 0;
         }
-        var hSprite2: HSprite = new HSprite(Assets.gameElements, "axeBall", var445, null);
+        var hSprite2: HSprite = new HSprite(Assets.gameElements, "axeBall", var445);
         if (null != null) {
             null.addChild(hSprite2);
         }

@@ -102,7 +102,7 @@ class LightningWallChallenge extends en.ltrap.LightningWall {
         var var102: Float = super.getEndX() / 24.0;
         var var104: Float = super.getEndY() / 24.0;
         var chainDistance: Float = Math.sqrt((var95 - var102) * (var95 - var102) + (var100 - var104) * (var100 - var104));
-        var var113: Float = chainDistance / (Assets.gameElements.getTile("chainBank", 0, (null : libs.heaps.slib.TileFlipMode)).width / 24.0);
+        var var113: Float = chainDistance / (Assets.gameElements.getTile("chainBank").width / 24.0);
         var var120: Int;
         if (var113 > 0.0) {
             var var117: Int = Std.int(var113 + 0.5);
@@ -145,7 +145,7 @@ class LightningWallChallenge extends en.ltrap.LightningWall {
                 var41 = 0;
             }
             var e: HSprite;
-            e = new HSprite(assetsGameElements, "chainBank", var41, null);
+            e = new HSprite(assetsGameElements, "chainBank", var41);
             if (null != null) {
                 null.addChild(e);
             }
@@ -161,7 +161,7 @@ class LightningWallChallenge extends en.ltrap.LightningWall {
             var var161: Int;
             var161 = this.cx + (this.rot != 0 && this.rot != 2 ? 0 : 1);
             var tile: h2d.Tile;
-            tile = Assets.gameElements.getTile("chainBank", 0, (null : libs.heaps.slib.TileFlipMode));
+            tile = Assets.gameElements.getTile("chainBank");
             var width2: Int;
             width2 = tile.width;
             var var175: Float;
@@ -169,7 +169,7 @@ class LightningWallChallenge extends en.ltrap.LightningWall {
             var var178: Int;
             var178 = this.cy * 24;
             var tile2: h2d.Tile;
-            tile2 = Assets.gameElements.getTile("chainBank", 0, (null : libs.heaps.slib.TileFlipMode));
+            tile2 = Assets.gameElements.getTile("chainBank");
             var width3: Int;
             width3 = tile2.width;
             var var191: Float;

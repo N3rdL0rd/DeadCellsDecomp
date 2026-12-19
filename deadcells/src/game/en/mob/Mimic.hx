@@ -282,7 +282,7 @@ class Mimic extends en.Mob {
             if (var110 == null) {
                 var110 = 0.0;
             }
-            var hSprite: HSprite = new HSprite(Assets.gameElements, "mimic_hidden", 0, null);
+            var hSprite: HSprite = new HSprite(Assets.gameElements, "mimic_hidden");
             if (parentSprite != null) {
                 parentSprite.addChild(hSprite);
             }

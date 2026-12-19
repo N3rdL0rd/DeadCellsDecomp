@@ -174,7 +174,7 @@ class LightningWall extends en.LevelTrap {
         if (var43 == null) {
             var43 = 0;
         }
-        var hSprite: HSprite = new HSprite(Assets.gameElements, (invert ? "trapWall_Left" : "trapWall_Right"), var43, null);
+        var hSprite: HSprite = new HSprite(Assets.gameElements, (invert ? "trapWall_Left" : "trapWall_Right"), var43);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite);
         }

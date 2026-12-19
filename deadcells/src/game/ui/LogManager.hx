@@ -111,7 +111,7 @@ class LogManager extends Process {
         if (var35 == null) {
             var35 = 0;
         }
-        var box: HSprite = new HSprite(Assets.ui, "boxEvent", var35, null);
+        var box: HSprite = new HSprite(Assets.ui, "boxEvent", var35);
         if (fb != null) {
             fb.addChild(box);
         }
@@ -454,7 +454,7 @@ class LogManager extends Process {
         if (var17 == null) {
             var17 = 0;
         }
-        var hSprite: HSprite = new HSprite(Assets.ui, "boxEventBig", var17, null);
+        var hSprite: HSprite = new HSprite(Assets.ui, "boxEventBig", var17);
         if (fb != null) {
             fb.addChild(hSprite);
         }
@@ -872,7 +872,7 @@ class LogManager extends Process {
         if (var11 == null) {
             var11 = 0;
         }
-        var box: HSprite = new HSprite(Assets.ui, "boxEvent", var11, null);
+        var box: HSprite = new HSprite(Assets.ui, "boxEvent", var11);
         if (fb != null) {
             fb.addChild(box);
         }
@@ -986,7 +986,7 @@ class LogManager extends Process {
         if (var12 == null) {
             var12 = 0;
         }
-        var box: HSprite = new HSprite(Assets.ui, "boxEventBig", var12, null);
+        var box: HSprite = new HSprite(Assets.ui, "boxEventBig", var12);
         if (fb != null) {
             fb.addChild(box);
         }
@@ -1778,7 +1778,7 @@ class LogManager extends Process {
         if (var9 == null) {
             var9 = 0;
         }
-        var box: HSprite = new HSprite(Assets.ui, "boxEventBig", var9, null);
+        var box: HSprite = new HSprite(Assets.ui, "boxEventBig", var9);
         if (fb != null) {
             fb.addChild(box);
         }
@@ -2202,7 +2202,7 @@ class LogManager extends Process {
         if (var14 == null) {
             var14 = 0;
         }
-        var hSprite: HSprite = new HSprite(Assets.ui, "boxEventBig", var14, null);
+        var hSprite: HSprite = new HSprite(Assets.ui, "boxEventBig", var14);
         if (fb != null) {
             fb.addChild(hSprite);
         }

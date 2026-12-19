@@ -124,7 +124,7 @@ class Eye extends en.Mob {
         if (var32 == null) {
             var32 = 0;
         }
-        var hSprite: HSprite = new HSprite(get2, "eyeNerve", var32, null);
+        var hSprite: HSprite = new HSprite(get2, "eyeNerve", var32);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite);
         }

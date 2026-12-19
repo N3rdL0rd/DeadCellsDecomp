@@ -15,7 +15,7 @@ class DeathCustomChain extends tool.Chain {
         var __dcNp: Null<h2d.Object<Dynamic>> = null;
         var __dcNs: Null<Bool> = null;
         super(Assets.gameElements, "RottingCorps", false, null, 1);
-        var hSprite: HSprite = new HSprite(Assets.gameElements, "RottingCorps", 0, null);
+        var hSprite: HSprite = new HSprite(Assets.gameElements, "RottingCorps");
         if (__dcNp != null) {
             __dcNp.addChild(hSprite);
         }
@@ -200,7 +200,7 @@ class DeathChain extends Entity {
                     this.gameCine.cm.signal("heroCaught");
                 }
                 if (firstTimeCaught) {
-                    this.chainGrabSprite = new HSprite(Assets.tryGetAtlas(DynamicLoadAtlas.FxDeath), "fx_AdelechainGrab", 0, null);
+                    this.chainGrabSprite = new HSprite(Assets.tryGetAtlas(DynamicLoadAtlas.FxDeath), "fx_AdelechainGrab");
                     var chainGrabSpritePivot: SpritePivot;
                     chainGrabSpritePivot = this.chainGrabSprite.pivot;
                     chainGrabSpritePivot.centerFactorX = 0.5;

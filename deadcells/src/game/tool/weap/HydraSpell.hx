@@ -113,7 +113,7 @@ class HydraSpell extends tool.Cooldown.Weapon {
         if (var146 == null) {
             var146 = 99999;
         }
-        var hSprite: HSprite = new HSprite(assetsFxWeapon, propsHitFx, 0, null);
+        var hSprite: HSprite = new HSprite(assetsFxWeapon, propsHitFx);
         if (ownerSpr != null) {
             ownerSpr.addChild(hSprite);
         }

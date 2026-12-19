@@ -85,7 +85,7 @@ class BreakableGround extends en.Interactive {
         if (var17 == null) {
             var17 = 0;
         }
-        var hSprite: HSprite = new HSprite(Assets.gameElements, "stompRune", var17, null);
+        var hSprite: HSprite = new HSprite(Assets.gameElements, "stompRune", var17);
         if (null != null) {
             null.addChild(hSprite);
         }
@@ -123,7 +123,7 @@ class BreakableGround extends en.Interactive {
                 var root3: h2d.Object<Dynamic>;
                 root3 = this.root;
                 var b: HSprite;
-                b = new HSprite(this._level.slib, "dirt", 0, null);
+                b = new HSprite(this._level.slib, "dirt");
                 if (root3 != null) {
                     root3.addChild(b);
                 }
@@ -160,7 +160,7 @@ class BreakableGround extends en.Interactive {
                         var124 = 0.0;
                     }
                     var e: HSprite;
-                    e = new HSprite(this._level.slib, "ground", 0, null);
+                    e = new HSprite(this._level.slib, "ground");
                     if (b != null) {
                         b.addChild(e);
                     }
@@ -188,7 +188,7 @@ class BreakableGround extends en.Interactive {
                         var146 = 0.0;
                     }
                     var e1: HSprite;
-                    e1 = new HSprite(this._level.slib, "ceiling", 0, null);
+                    e1 = new HSprite(this._level.slib, "ceiling");
                     if (b != null) {
                         b.addChild(e1);
                     }
@@ -218,7 +218,7 @@ class BreakableGround extends en.Interactive {
         if (var170 == null) {
             var170 = 0;
         }
-        var hSprite2: HSprite = new HSprite(Assets.common, "wallSecret", var170, null);
+        var hSprite2: HSprite = new HSprite(Assets.common, "wallSecret", var170);
         if (null != null) {
             null.addChild(hSprite2);
         }

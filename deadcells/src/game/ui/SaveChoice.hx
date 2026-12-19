@@ -47,7 +47,7 @@ class SaveChoice extends Process {
         this.title = Assets.makeMedievalText(GetText.inlineL113(Lang.t, "SAUVEGARDES", null), null, this.fb, null);
         this.title.set_textAlign(h2d.Align.MultilineCenter);
         var fb2: FlowBox = this.fb;
-        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
+        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite");
         if (fb2 != null) {
             fb2.addChild(hSprite);
         }
@@ -80,12 +80,12 @@ class SaveChoice extends Process {
         }
         return false;
     } };
-        var101[2] = cast { acts: [14], label: Lang.t.get("Valider", null), cond: null };
-        var101[3] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: null };
+        var101[2] = cast { acts: [14], label: Lang.t.get("Valider", null), cond: (null : (Void -> Bool)) };
+        var101[3] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) };
         super.createControlLabel(cast hl.types.ArrayObj.alloc(var101));
         this.saveMask = new h2d.Mask(0, 0, this.fb);
         this.fSave = new h2d.Flow(this.saveMask);
-        this.selection = new h2d.TileGroup.ScaleGrid(Assets.ui.getTile("boxSelect", 0, (null : libs.heaps.slib.TileFlipMode)), 8, 8, null);
+        this.selection = new h2d.TileGroup.ScaleGrid(Assets.ui.getTile("boxSelect"), 8, 8, null);
         this.fSave.onBeforeReflow = function() {
         var var33: Int;
         var sw: SaveWindow;
@@ -122,7 +122,7 @@ class SaveChoice extends Process {
         if (var61 == null) {
             var61 = 0.0;
         }
-        var hSprite2: HSprite = new HSprite(Assets.ui, "sliderButtonOff", 0, null);
+        var hSprite2: HSprite = new HSprite(Assets.ui, "sliderButtonOff");
         if (saveMask2 != null) {
             saveMask2.addChild(hSprite2);
         }

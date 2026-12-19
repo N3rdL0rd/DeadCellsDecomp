@@ -1040,7 +1040,7 @@ class Cliff extends DynamicBiomeDisp {
         if (var19 == null) {
             var19 = 0;
         }
-        var spriteFabric: HSprite = new HSprite(levelSlib, tileName, var19, null);
+        var spriteFabric: HSprite = new HSprite(levelSlib, tileName, var19);
         if (null != null) {
             null.addChild(spriteFabric);
         }
@@ -2034,7 +2034,7 @@ class Cliff extends DynamicBiomeDisp {
             if (this.lightningParallaxes[index] == null) {
                 this.lightningParallaxes[index] = { parallaxes: ([] : Array<{ var maxAlpha: Float; var parallax: Parallax; var parallaxGroup: ParallaxGroup; }>), curAlpha: 0.0, isBackgroundLayer: true };
             }
-            this.lightningParallaxes[index].parallaxes.push(cast { parallax: p, parallaxGroup: pg, maxAlpha: inf.props.alpha });
+            this.lightningParallaxes[index].parallaxes.push({ parallax: p, parallaxGroup: pg, maxAlpha: inf.props.alpha });
         }
     }
 
@@ -2845,7 +2845,7 @@ class Cliff extends DynamicBiomeDisp {
         var t: h3d.mat.Texture = (cast hxd.Res.get_loader().loadCache("rgbCloud.png", hxd.res.Image) : hxd.res.Image).toTexture();
         t.set_wrap(h3d.mat.Wrap.Repeat);
         w.shader.normal__ = t;
-        var tileBackStretch: h2d.Tile = this.level.slib.getTile("backWater", 0, (null : libs.heaps.slib.TileFlipMode)).clone();
+        var tileBackStretch: h2d.Tile = this.level.slib.getTile("backWater").clone();
         var gStretch: h2d.Bitmap = new h2d.Bitmap(tileBackStretch, w);
         gStretch.posChanged = true;
         gStretch.x = 0.0;
@@ -2861,7 +2861,7 @@ class Cliff extends DynamicBiomeDisp {
         gStretch.x = 0.0;
         gStretch.set_tileWrap(true);
         gStretch.blendMode = h2d.BlendMode.None;
-        var tile: h2d.Tile = this.level.slib.getTile("bridgeWaterGradient", 0, (null : libs.heaps.slib.TileFlipMode)).clone();
+        var tile: h2d.Tile = this.level.slib.getTile("bridgeWaterGradient").clone();
         var g: h2d.Bitmap = new h2d.Bitmap(tile, w);
         g.posChanged = true;
         g.x = 0.0;
@@ -3415,7 +3415,7 @@ class Cliff extends DynamicBiomeDisp {
     }
 
     public static function __anon_32810(cx: __ClosureCtx_18452, cy: Int, this_: Int, xmin: Int, xmax: Int, ymin: Float, ymax: Float, pxmin: Float, pxmax: Float): Void {
-        (switch (cx) { case __ClosureCtx_18452.Ctx(_, _, __param): __param; }).placedScroller.push(cast { cx: (switch (cx) { case __ClosureCtx_18452.Ctx(__param, _, _): __param; }), cy: (switch (cx) { case __ClosureCtx_18452.Ctx(_, __param, _): __param; }) });
+        (switch (cx) { case __ClosureCtx_18452.Ctx(_, _, __param): __param; }).placedScroller.push({ cx: (switch (cx) { case __ClosureCtx_18452.Ctx(__param, _, _): __param; }), cy: (switch (cx) { case __ClosureCtx_18452.Ctx(_, __param, _): __param; }) });
         var lightPx: Float = (cy + this_) / 2.0 * 24.0;
         var lightPy: Float = (xmin + xmax) / 2.0 * 24.0;
         (switch (cx) { case __ClosureCtx_18452.Ctx(_, _, __param): __param; }).addDecoLight(lightPx, lightPy, "CliffScroller");

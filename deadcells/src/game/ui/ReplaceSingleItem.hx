@@ -51,7 +51,7 @@ class ReplaceSingleItem extends Process {
         this.root.addChild(this.fb);
         this.wrapper = new h2d.Layers(this.fb);
         var wrapper2: h2d.Layers = this.wrapper;
-        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
+        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite");
         if (wrapper2 != null) {
             wrapper2.addChild(hSprite);
         }
@@ -71,7 +71,7 @@ class ReplaceSingleItem extends Process {
         }
         this.line.alpha = cast(v02, Float);
         if (isBackpack) {
-            var backpackTile: h2d.Tile = Assets.ui.getTile("btnBackpack", 0, (null : libs.heaps.slib.TileFlipMode));
+            var backpackTile: h2d.Tile = Assets.ui.getTile("btnBackpack");
             backpackTile.dx = -Std.int(1.25 * backpackTile.width);
             backpackTile.dy = -Std.int(0.1 * backpackTile.height);
             this.backPackSprite = new h2d.Bitmap(backpackTile, this.wrapper);
@@ -97,7 +97,7 @@ class ReplaceSingleItem extends Process {
         if (var46 == null) {
             var46 = 0.0;
         }
-        var hSprite3: HSprite = new HSprite(Assets.ui, "redCross", 0, null);
+        var hSprite3: HSprite = new HSprite(Assets.ui, "redCross");
         if (wrapper3 != null) {
             wrapper3.addChild(hSprite3);
         }
@@ -111,7 +111,7 @@ class ReplaceSingleItem extends Process {
             hSprite3.smooth = zzSmooth1;
         }
         this.redCross = hSprite3;
-        this.selection = new h2d.TileGroup.ScaleGrid(Assets.ui.getTile("boxSelect", 0, (null : libs.heaps.slib.TileFlipMode)), 8, 8, null);
+        this.selection = new h2d.TileGroup.ScaleGrid(Assets.ui.getTile("boxSelect"), 8, 8, null);
         this.wrapper.addChild(this.selection);
         var var167: Null<Float> = 0.5;
         var var67: Null<Float> = 0.5;
@@ -122,7 +122,7 @@ class ReplaceSingleItem extends Process {
         if (var167 == null) {
             var167 = 0.0;
         }
-        var hSprite2: HSprite = new HSprite(Assets.ui, "arrowDown", 0, null);
+        var hSprite2: HSprite = new HSprite(Assets.ui, "arrowDown");
         if (wrapper4 != null) {
             wrapper4.addChild(hSprite2);
         }
@@ -149,8 +149,8 @@ class ReplaceSingleItem extends Process {
         }
         return true;
     } };
-        var184[1] = cast { acts: [14], label: Lang.t.get("Valider", null), cond: null };
-        var184[2] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: null };
+        var184[1] = cast { acts: [14], label: Lang.t.get("Valider", null), cond: (null : (Void -> Bool)) };
+        var184[2] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) };
         super.createControlLabel(cast hl.types.ArrayObj.alloc(var184));
         Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
         this.onResize();

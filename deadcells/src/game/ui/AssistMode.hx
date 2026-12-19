@@ -177,7 +177,7 @@ class AssistMode extends OptionsBase {
         arg0BotFlow.y = var27 - var31;
     };
         var botFlow2: h2d.Flow = this.botFlow;
-        var line: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
+        var line: HSprite = new HSprite(Assets.ui, "walterWhite");
         if (botFlow2 != null) {
             botFlow2.addChild(line);
         }

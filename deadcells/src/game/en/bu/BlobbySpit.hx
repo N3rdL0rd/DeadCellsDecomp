@@ -100,7 +100,7 @@ class BlobbySpit extends en.Bullet {
         if (var34 == null) {
             var34 = 0;
         }
-        var sub: HSprite = new HSprite(assetsGameElements2, "bodyPart", var34, null);
+        var sub: HSprite = new HSprite(assetsGameElements2, "bodyPart", var34);
         if (null != null) {
             null.addChild(sub);
         }
@@ -148,7 +148,7 @@ class BlobbySpit extends en.Bullet {
         if (var203 == null) {
             var203 = 0;
         }
-        var sub1: HSprite = new HSprite(assetsGameElements3, "bodyPart", var203, null);
+        var sub1: HSprite = new HSprite(assetsGameElements3, "bodyPart", var203);
         if (null != null) {
             null.addChild(sub1);
         }

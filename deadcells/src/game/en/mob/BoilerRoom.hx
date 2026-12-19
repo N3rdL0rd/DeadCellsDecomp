@@ -221,7 +221,7 @@ class BoilerRoom extends en.Mob {
         if (var10 == null) {
             var10 = 0;
         }
-        var hSprite: HSprite = new HSprite(get2, "fxEyeGlow", var10, null);
+        var hSprite: HSprite = new HSprite(get2, "fxEyeGlow", var10);
         if (null != null) {
             null.addChild(hSprite);
         }

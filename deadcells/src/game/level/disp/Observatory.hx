@@ -94,7 +94,9 @@ class Observatory extends Astrolab {
                         decoGrid2 = lmap2.decoGrid;
                         var var188: Int;
                         var188 = 1 << Type.enumIndex(var42);
-                        decoGrid2[var185] = decoGrid2[var185] | var188;
+                        var varrmw0: Int;
+                        varrmw0 = decoGrid2[var185];
+                        decoGrid2[var185] = varrmw0 | var188;
                     }
                 }
             } else {
@@ -118,7 +120,9 @@ class Observatory extends Astrolab {
                             decoGrid3 = lmap3.decoGrid;
                             var var241: Int;
                             var241 = 1 << Type.enumIndex(var219);
-                            decoGrid3[var237] = decoGrid3[var237] | var241;
+                            var varrmw0: Int;
+                            varrmw0 = decoGrid3[var237];
+                            decoGrid3[var237] = varrmw0 | var241;
                         }
                     }
                 } else {
@@ -142,7 +146,9 @@ class Observatory extends Astrolab {
                                 decoGrid4 = lmap4.decoGrid;
                                 var var297: Int;
                                 var297 = 1 << Type.enumIndex(var275);
-                                decoGrid4[var293] = decoGrid4[var293] | var297;
+                                var varrmw0: Int;
+                                varrmw0 = decoGrid4[var293];
+                                decoGrid4[var293] = varrmw0 | var297;
                             }
                         }
                     } else {
@@ -166,7 +172,9 @@ class Observatory extends Astrolab {
                                     decoGrid5 = lmap5.decoGrid;
                                     var var353: Int;
                                     var353 = 1 << Type.enumIndex(var331);
-                                    decoGrid5[var349] = decoGrid5[var349] | var353;
+                                    var varrmw0: Int;
+                                    varrmw0 = decoGrid5[var349];
+                                    decoGrid5[var349] = varrmw0 | var353;
                                 }
                             }
                         } else {
@@ -190,7 +198,9 @@ class Observatory extends Astrolab {
                                         decoGrid6 = lmap6.decoGrid;
                                         var var407: Int;
                                         var407 = 1 << Type.enumIndex(var385);
-                                        decoGrid6[var403] = decoGrid6[var403] | var407;
+                                        var varrmw0: Int;
+                                        varrmw0 = decoGrid6[var403];
+                                        decoGrid6[var403] = varrmw0 | var407;
                                     }
                                 }
                             } else {
@@ -213,13 +223,15 @@ class Observatory extends Astrolab {
                                             decoGrid7 = lmap7.decoGrid;
                                             var var462: Int;
                                             var462 = 1 << Type.enumIndex(var443);
-                                            decoGrid7[var458] = decoGrid7[var458] | var462;
+                                            var varrmw0: Int;
+                                            varrmw0 = decoGrid7[var458];
+                                            decoGrid7[var458] = varrmw0 | var462;
                                         }
                                     }
                                 } else {
                                     var t: h2d.Tile;
                                     if (m.customId == "observatoryArcLeft") {
-                                        t = this.level.slib.getTile("observatoryArc", 0, (null : libs.heaps.slib.TileFlipMode));
+                                        t = this.level.slib.getTile("observatoryArc");
                                         var7 = r.x;
                                         var7 = r.x + m.cx;
                                         var7 *= 24;
@@ -265,7 +277,9 @@ class Observatory extends Astrolab {
                                                                                 decoGrid8 = lmap8.decoGrid;
                                                                                 var var757: Int;
                                                                                 var757 = 1 << Type.enumIndex(var736);
-                                                                                decoGrid8[var753] = decoGrid8[var753] | var757;
+                                                                                var varrmw0: Int;
+                                                                                varrmw0 = decoGrid8[var753];
+                                                                                decoGrid8[var753] = varrmw0 | var757;
                                                                             }
                                                                         }
                                                                     }

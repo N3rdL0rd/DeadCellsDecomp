@@ -35,7 +35,7 @@ class HomunculusFlush extends en.Deco {
         if (var61 == null) {
             var61 = 0.0;
         }
-        var hSprite: HSprite = new HSprite(Assets.common, "homonculusFlushFg", 0, null);
+        var hSprite: HSprite = new HSprite(Assets.common, "homonculusFlushFg");
         if (null != null) {
             null.addChild(hSprite);
         }

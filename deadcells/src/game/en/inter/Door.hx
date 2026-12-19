@@ -343,7 +343,7 @@ class Door extends en.Interactive {
             lib = Assets.common;
         }
         var var94: SpriteLib = (lib == Assets.common ? this.getLevelAtlas(hingeId) : lib);
-        this.hinge = new HSprite(var94, hingeId, 0, null);
+        this.hinge = new HSprite(var94, hingeId);
         var hingePivot: SpritePivot = this.hinge.pivot;
         hingePivot.centerFactorX = 0.5;
         hingePivot.centerFactorY = 1.0;
@@ -351,7 +351,7 @@ class Door extends en.Interactive {
         hingePivot.isUndefined = false;
         this._level.scroller.addChildAt(this.hinge, Const.DP_ROOM_BACK);
         var var102: SpriteLib = (lib == Assets.common ? this.getLevelAtlas(faceId) : lib);
-        this.face = new HSprite(var102, faceId, 0, null);
+        this.face = new HSprite(var102, faceId);
         var facePivot: SpritePivot = this.face.pivot;
         facePivot.centerFactorX = 0.0;
         facePivot.centerFactorY = 1.0;
@@ -371,7 +371,7 @@ class Door extends en.Interactive {
             if (var115 == null) {
                 var115 = 0;
             }
-            var hSprite: HSprite = new HSprite(Assets.gameElements, "whiteGradient", var115, null);
+            var hSprite: HSprite = new HSprite(Assets.gameElements, "whiteGradient", var115);
             if (null != null) {
                 null.addChild(hSprite);
             }
@@ -398,7 +398,7 @@ class Door extends en.Interactive {
             if (var137 == null) {
                 var137 = 0;
             }
-            var hSprite2: HSprite = new HSprite(levelAtlas, gradientId, var137, null);
+            var hSprite2: HSprite = new HSprite(levelAtlas, gradientId, var137);
             if (null != null) {
                 null.addChild(hSprite2);
             }
@@ -573,7 +573,7 @@ class Door extends en.Interactive {
         this._level.scroller.addChildAt(this.gradient, Const.DP_ROOM_BACK);
         this.closedSideId = sideId;
         var var318: SpriteLib = (lib == Assets.common ? this.getLevelAtlas(sideId) : lib);
-        this.side = new HSprite(var318, sideId, 0, null);
+        this.side = new HSprite(var318, sideId);
         var sidePivot: SpritePivot = this.side.pivot;
         sidePivot.centerFactorX = 0.5;
         sidePivot.centerFactorY = 1.0;
@@ -641,7 +641,7 @@ class Door extends en.Interactive {
         if (var412 == null) {
             var412 = 0;
         }
-        var hSprite3: HSprite = new HSprite(Assets.common, "doorOcclusion", var412, null);
+        var hSprite3: HSprite = new HSprite(Assets.common, "doorOcclusion", var412);
         if (null != null) {
             null.addChild(hSprite3);
         }

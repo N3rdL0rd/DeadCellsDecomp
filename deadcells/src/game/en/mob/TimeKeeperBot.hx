@@ -1584,7 +1584,9 @@ class TimeKeeperBot extends en.Mob {
                             }
                             var var134: Array<Float>;
                             var134 = (switch (distance) { case __ClosureCtx_14269.Ctx(__param, _): __param; });
-                            var134[0] = var134[0] + 1.0;
+                            var varrmw0: Float;
+                            varrmw0 = var134[0];
+                            var134[0] = varrmw0 + 1.0;
                         } else {
                             break;
                         }

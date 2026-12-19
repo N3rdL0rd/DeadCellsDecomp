@@ -97,7 +97,7 @@ class HParticle extends h2d.SpriteBatch.BatchElement {
         var animId3: String = this.animId;
         var var16: LibGroup = (animId3 == null ? animLib3.currentGroup : animLib3.groups.get(animId3));
         var var23: FrameData = (var16 == null ? null : var16.frames[var46]);
-        var tile: h2d.Tile = this.animLib.getTile(this.animId, var46, (null : libs.heaps.slib.TileFlipMode));
+        var tile: h2d.Tile = this.animLib.getTile(this.animId, var46);
         if (this.batchGroup != null && this.t.innerTex != tile.innerTex) {
             var objectFromTile: HSpriteBatch = this.batchGroup.getObjectFromTile(tile);
             if (objectFromTile != null) {
@@ -129,7 +129,7 @@ class HParticle extends h2d.SpriteBatch.BatchElement {
         var animId3: String = this.animId;
         var var16: LibGroup = (animId3 == null ? animLib3.currentGroup : animLib3.groups.get(animId3));
         var var23: FrameData = (var16 == null ? null : var16.frames[var46]);
-        var tile: h2d.Tile = this.animLib.getTile(this.animId, var46, (null : libs.heaps.slib.TileFlipMode));
+        var tile: h2d.Tile = this.animLib.getTile(this.animId, var46);
         if (this.batchGroup != null && this.t.innerTex != tile.innerTex) {
             var objectFromTile: HSpriteBatch = this.batchGroup.getObjectFromTile(tile);
             if (objectFromTile != null) {
@@ -161,7 +161,7 @@ class HParticle extends h2d.SpriteBatch.BatchElement {
         var animId3: String = this.animId;
         var var16: LibGroup = (animId3 == null ? animLib3.currentGroup : animLib3.groups.get(animId3));
         var var23: FrameData = (var16 == null ? null : var16.frames[var46]);
-        var tile: h2d.Tile = this.animLib.getTile(this.animId, var46, (null : libs.heaps.slib.TileFlipMode));
+        var tile: h2d.Tile = this.animLib.getTile(this.animId, var46);
         if (this.batchGroup != null && this.t.innerTex != tile.innerTex) {
             var objectFromTile: HSpriteBatch = this.batchGroup.getObjectFromTile(tile);
             if (objectFromTile != null) {
@@ -515,7 +515,7 @@ class HParticle extends h2d.SpriteBatch.BatchElement {
         var animId3: String = this.animId;
         var var11: LibGroup = (animId3 == null ? animLib3.currentGroup : animLib3.groups.get(animId3));
         var fd: FrameData = (var11 == null ? null : var11.frames[f]);
-        var tile: h2d.Tile = this.animLib.getTile(this.animId, f, (null : libs.heaps.slib.TileFlipMode));
+        var tile: h2d.Tile = this.animLib.getTile(this.animId, f);
         if (this.batchGroup != null && this.t.innerTex != tile.innerTex) {
             var currentFrameSpriteBatch: HSpriteBatch = this.batchGroup.getObjectFromTile(tile);
             if (currentFrameSpriteBatch != null) {
@@ -585,7 +585,7 @@ class HParticle extends h2d.SpriteBatch.BatchElement {
                     var23 = var17.frames[var75];
                 }
                 var tile: h2d.Tile;
-                tile = this.animLib.getTile(this.animId, var75, (null : libs.heaps.slib.TileFlipMode));
+                tile = this.animLib.getTile(this.animId, var75);
                 if (this.batchGroup != null && this.t.innerTex != tile.innerTex) {
                     var objectFromTile: HSpriteBatch;
                     objectFromTile = this.batchGroup.getObjectFromTile(tile);
@@ -1208,7 +1208,7 @@ class ParticlePool {
                     } else {
                         var29 = var23.frames[var83];
                     }
-                    tile = p.animLib.getTile(p.animId, var83, (null : libs.heaps.slib.TileFlipMode));
+                    tile = p.animLib.getTile(p.animId, var83);
                     if (p.batchGroup != null && p.t.innerTex != tile.innerTex) {
                         objectFromTile = p.batchGroup.getObjectFromTile(tile);
                         if (objectFromTile != null) {
@@ -1449,7 +1449,7 @@ class ParticlePool {
                     } else {
                         var448 = var445.frames[var441];
                     }
-                    tile2 = p.animLib.getTile(p.animId, var441, (null : libs.heaps.slib.TileFlipMode));
+                    tile2 = p.animLib.getTile(p.animId, var441);
                     if (p.batchGroup != null && p.t.innerTex != tile2.innerTex) {
                         objectFromTile2 = p.batchGroup.getObjectFromTile(tile2);
                         if (objectFromTile2 != null) {

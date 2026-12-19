@@ -422,7 +422,7 @@ class Elevator extends en.Interactive {
         if (var5 == null) {
             var5 = 0;
         }
-        var left: HSprite = new HSprite(Assets.common, "elevatorSide", var5, null);
+        var left: HSprite = new HSprite(Assets.common, "elevatorSide", var5);
         if (spr2 != null) {
             spr2.addChild(left);
         }
@@ -456,7 +456,7 @@ class Elevator extends en.Interactive {
                 var45 = 0;
             }
             var e: HSprite;
-            e = new HSprite(Assets.common, "elevatorMid", var45, null);
+            e = new HSprite(Assets.common, "elevatorMid", var45);
             if (spr3 != null) {
                 spr3.addChild(e);
             }
@@ -485,7 +485,7 @@ class Elevator extends en.Interactive {
         if (var67 == null) {
             var67 = 0;
         }
-        var right: HSprite = new HSprite(Assets.common, "elevatorSide", var67, null);
+        var right: HSprite = new HSprite(Assets.common, "elevatorSide", var67);
         if (spr4 != null) {
             spr4.addChild(right);
         }

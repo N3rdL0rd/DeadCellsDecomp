@@ -57,7 +57,7 @@ class TPSword extends tool.Cooldown.Weapon {
             var alucardShield: tool.Cooldown.Weapon = owner.weaponsManager.findItemKindInMain("AlucardShield");
             if (this.owner.inventory.getBackpackWeapon() != this.item && alucardShield != null) {
                 var tile: h2d.Tile;
-                tile = Assets.ui.getTile("skillSlotAlucard", 0, (null : libs.heaps.slib.TileFlipMode));
+                tile = Assets.ui.getTile("skillSlotAlucard");
                 HUD.ME.setCustomWeaponsFg(tile);
             } else {
                 HUD.ME.setCustomWeaponsFg(null);

@@ -59,7 +59,7 @@ class SuspendedCage extends en.deco.Pendulum {
         }
         if (var60) {
             var var191: Null<Int> = (dcFrame == null ? 0 : dcFrame);
-            var hSprite: HSprite = new HSprite(this._level.slib, this.bottomName + "_noblood", var191, null);
+            var hSprite: HSprite = new HSprite(this._level.slib, this.bottomName + "_noblood", var191);
             if (null != null) {
                 null.addChild(hSprite);
             }
@@ -74,7 +74,7 @@ class SuspendedCage extends en.deco.Pendulum {
             this.dc = hSprite;
         } else {
             var var192: Null<Int> = (dcFrame == null ? 0 : dcFrame);
-            var hSprite2: HSprite = new HSprite(this._level.slib, this.bottomName, var192, null);
+            var hSprite2: HSprite = new HSprite(this._level.slib, this.bottomName, var192);
             if (null != null) {
                 null.addChild(hSprite2);
             }

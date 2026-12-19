@@ -143,8 +143,8 @@ class TierSelectFree extends TierSelect {
         super(hero, sourceEnt, tool.InventItem.fromItem("AnyUp", null));
         this.title.set_text(GetText.inlineL113(Lang.t, "U34_CHOOSE_SCROLLS", null));
         var var18: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }> = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(2);
-        var18[0] = cast { acts: [14], label: Lang.t.get("Valider", null), cond: null };
-        var18[1] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: null };
+        var18[0] = cast { acts: [14], label: Lang.t.get("Valider", null), cond: (null : (Void -> Bool)) };
+        var18[1] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) };
         super.createControlLabel(cast hl.types.ArrayObj.alloc(var18));
         this.updateTexts();
     }
@@ -167,7 +167,7 @@ class TierSelectFree extends TierSelect {
         if (var2 == null) {
             var2 = 0.0;
         }
-        var hSprite: HSprite = new HSprite(Assets.ui, "selectArrowUpOff", 0, null);
+        var hSprite: HSprite = new HSprite(Assets.ui, "selectArrowUpOff");
         if (selection2 != null) {
             selection2.addChild(hSprite);
         }
@@ -190,7 +190,7 @@ class TierSelectFree extends TierSelect {
         if (var62 == null) {
             var62 = 0.0;
         }
-        var hSprite2: HSprite = new HSprite(Assets.ui, "selectArrowUp", 0, null);
+        var hSprite2: HSprite = new HSprite(Assets.ui, "selectArrowUp");
         if (arrowUp3 != null) {
             arrowUp3.addChild(hSprite2);
         }
@@ -217,7 +217,7 @@ class TierSelectFree extends TierSelect {
         if (var85 == null) {
             var85 = 0.0;
         }
-        var hSprite3: HSprite = new HSprite(Assets.ui, "selectArrowDownOff", 0, null);
+        var hSprite3: HSprite = new HSprite(Assets.ui, "selectArrowDownOff");
         if (selection3 != null) {
             selection3.addChild(hSprite3);
         }
@@ -240,7 +240,7 @@ class TierSelectFree extends TierSelect {
         if (var102 == null) {
             var102 = 0.0;
         }
-        var hSprite4: HSprite = new HSprite(Assets.ui, "selectArrowDown", 0, null);
+        var hSprite4: HSprite = new HSprite(Assets.ui, "selectArrowDown");
         if (arrowDown3 != null) {
             arrowDown3.addChild(hSprite4);
         }

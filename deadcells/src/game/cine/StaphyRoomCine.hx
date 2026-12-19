@@ -21,7 +21,7 @@ class StaphyRoomCine extends GameCinematic {
         this.hero = h;
         var x: Float = (manager.cx + manager.xr) * 24.0;
         var y: Float = (manager.cy + manager.yr) * 24.0 - manager.hei * 0.5;
-        var heart: HSprite = new HSprite(Assets.gameElements, "littleheart", 0, null);
+        var heart: HSprite = new HSprite(Assets.gameElements, "littleheart");
         if (__dcNp != null) {
             __dcNp.addChild(heart);
         }

@@ -129,7 +129,7 @@ class AnswerBox extends Process {
         }
         var parent: h2d.Object<Dynamic> = null;
         var smooth: Null<Bool> = null;
-        var hSprite: HSprite = new HSprite(Assets.gameElements, "uiArrow", var18, null);
+        var hSprite: HSprite = new HSprite(Assets.gameElements, "uiArrow", var18);
         if (parent != null) {
             parent.addChild(hSprite);
         }

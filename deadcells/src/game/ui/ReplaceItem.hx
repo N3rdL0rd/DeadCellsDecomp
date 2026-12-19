@@ -68,7 +68,7 @@ class ReplaceItem extends Process {
         this.root.addChild(this.fb);
         this.wrapper = new h2d.Layers(this.fb);
         var wrapper2: h2d.Layers = this.wrapper;
-        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
+        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite");
         if (wrapper2 != null) {
             wrapper2.addChild(hSprite);
         }
@@ -207,7 +207,7 @@ class ReplaceItem extends Process {
         if (var44 == null) {
             var44 = 0.0;
         }
-        var hSprite6: HSprite = new HSprite(Assets.ui, "redCross", 0, null);
+        var hSprite6: HSprite = new HSprite(Assets.ui, "redCross");
         if (wrapper3 != null) {
             wrapper3.addChild(hSprite6);
         }
@@ -230,7 +230,7 @@ class ReplaceItem extends Process {
         if (var242 == null) {
             var242 = 0.0;
         }
-        var hSprite2: HSprite = new HSprite(Assets.ui, "redCross", 0, null);
+        var hSprite2: HSprite = new HSprite(Assets.ui, "redCross");
         if (wrapper4 != null) {
             wrapper4.addChild(hSprite2);
         }
@@ -244,7 +244,7 @@ class ReplaceItem extends Process {
             hSprite2.smooth = zzSmooth2;
         }
         this.redCrossBis = hSprite2;
-        this.selection = new h2d.TileGroup.ScaleGrid(Assets.ui.getTile("boxSelect", 0, (null : libs.heaps.slib.TileFlipMode)), 8, 8, null);
+        this.selection = new h2d.TileGroup.ScaleGrid(Assets.ui.getTile("boxSelect"), 8, 8, null);
         this.wrapper.addChild(this.selection);
         var var267: Null<Float> = 0.5;
         var var76: Null<Float> = 0.5;
@@ -255,7 +255,7 @@ class ReplaceItem extends Process {
         if (var267 == null) {
             var267 = 0.0;
         }
-        var hSprite3: HSprite = new HSprite(Assets.ui, "arrowDown", 0, null);
+        var hSprite3: HSprite = new HSprite(Assets.ui, "arrowDown");
         if (wrapper5 != null) {
             wrapper5.addChild(hSprite3);
         }
@@ -278,7 +278,7 @@ class ReplaceItem extends Process {
         if (var283 == null) {
             var283 = 0.0;
         }
-        var hSprite4: HSprite = new HSprite(Assets.ui, "arrowLight", 0, null);
+        var hSprite4: HSprite = new HSprite(Assets.ui, "arrowLight");
         if (wrapper6 != null) {
             wrapper6.addChild(hSprite4);
         }
@@ -301,7 +301,7 @@ class ReplaceItem extends Process {
         if (var299 == null) {
             var299 = 0.0;
         }
-        var hSprite5: HSprite = new HSprite(Assets.ui, "arrowLight", 0, null);
+        var hSprite5: HSprite = new HSprite(Assets.ui, "arrowLight");
         if (wrapper7 != null) {
             wrapper7.addChild(hSprite5);
         }
@@ -315,13 +315,13 @@ class ReplaceItem extends Process {
             hSprite5.smooth = zzSmooth5;
         }
         this.arrowRight = hSprite5;
-        this.backpackIco = Assets.ui.getTile("btnBackpack", 0, (null : libs.heaps.slib.TileFlipMode));
+        this.backpackIco = Assets.ui.getTile("btnBackpack");
         var backpackIco2: h2d.Tile = this.backpackIco;
         backpackIco2.dx = -Std.int(0.0 * backpackIco2.width);
         backpackIco2.dy = -Std.int(0.0 * backpackIco2.height);
         Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
         pr.Game.ME.hero.activeSkillsManager.saveItemCooldowns();
-        var backpackTile: h2d.Tile = Assets.ui.getTile("btnBackpack", 0, (null : libs.heaps.slib.TileFlipMode));
+        var backpackTile: h2d.Tile = Assets.ui.getTile("btnBackpack");
         backpackTile.dx = -Std.int(0.0 * backpackTile.width);
         backpackTile.dy = -Std.int(0.0 * backpackTile.height);
         var var100: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; } = { acts: [10, 12, 26, 27], label: Lang.t.get("Défiler", null), cond: function(): Bool {
@@ -424,9 +424,9 @@ class ReplaceItem extends Process {
         var111[1] = var108;
         var var417: hl.Bytes = new hl.Bytes(4);
         var417.setI32(0 << 2, (var412.group != 4 && var412.group != 5 && var412.group != 6 ? 21 : 20));
-        var111[2] = cast { acts: cast hl.types.ArrayBase.allocI32(var417, 1), label: Lang.t.get("Inverser", null), cond: null };
+        var111[2] = cast { acts: cast hl.types.ArrayBase.allocI32(var417, 1), label: Lang.t.get("Inverser", null), cond: (null : (Void -> Bool)) };
         var111[3] = cast { acts: [14], label: Lang.t.get("Valider", null), cond: () -> this.curDesc != null };
-        var111[4] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: null };
+        var111[4] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) };
         super.createControlLabel(cast hl.types.ArrayObj.alloc(var111));
         this.curDesc = null;
         this.onResize();
@@ -874,7 +874,7 @@ class ReplaceItem extends Process {
         if (var2 == null) {
             var2 = 0.0;
         }
-        var circleLeft: HSprite = new HSprite(Assets.fx, "fxHalo", 0, null);
+        var circleLeft: HSprite = new HSprite(Assets.fx, "fxHalo");
         var zzParent0: h2d.Object<Dynamic> = null;
         if (zzParent0 != null) {
             zzParent0.addChild(circleLeft);
@@ -909,7 +909,7 @@ class ReplaceItem extends Process {
         if (var52 == null) {
             var52 = 0.0;
         }
-        var circleRight: HSprite = new HSprite(Assets.fx, "fxHalo", 0, null);
+        var circleRight: HSprite = new HSprite(Assets.fx, "fxHalo");
         var zzParent1: h2d.Object<Dynamic> = null;
         if (zzParent1 != null) {
             zzParent1.addChild(circleRight);

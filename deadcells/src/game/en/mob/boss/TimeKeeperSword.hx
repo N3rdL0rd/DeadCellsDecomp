@@ -438,7 +438,7 @@ class TimeKeeperSword extends Entity {
                 }
             }
             if (sp == null) {
-                sp = new HSprite(this.spr.lib, this.spr.groupName, this.spr.frame, null);
+                sp = new HSprite(this.spr.lib, this.spr.groupName, this.spr.frame);
                 var spPivot: SpritePivot;
                 spPivot = sp.pivot;
                 spPivot.centerFactorX = 0.5;

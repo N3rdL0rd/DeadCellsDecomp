@@ -69,11 +69,11 @@ class CollectorSaying extends Pkg_ui_Process {
             stringBuf.add(Text.REG_TAG.matchedLeft());
             stringBuf2.add(Text.REG_TAG.matchedLeft());
             if (!var89) {
-                this.tags.push(cast { from: (@:privateAccess stringBuf.pos) >> 1, to: ((@:privateAccess stringBuf.pos) >> 1) + Text.REG_TAG.matched(1).length, id: Text.REG_TAG.matched(2) });
+                this.tags.push({ from: (@:privateAccess stringBuf.pos) >> 1, to: ((@:privateAccess stringBuf.pos) >> 1) + Text.REG_TAG.matched(1).length, id: Text.REG_TAG.matched(2) });
                 stringBuf.add(Text.REG_TAG.matched(1));
                 stringBuf2.add(Text.REG_TAG.matched(1));
             } else {
-                this.tags.push(cast { from: (@:privateAccess stringBuf.pos) >> 1, to: null, id: Text.REG_TAG.matched(0) });
+                this.tags.push({ from: (@:privateAccess stringBuf.pos) >> 1, to: null, id: Text.REG_TAG.matched(0) });
                 stringBuf2.add(Text.REG_TAG.matched(0));
             }
             var82 = Text.REG_TAG.matchedRight();

@@ -1297,7 +1297,7 @@ class U28_VacuumCleaner extends en.Mob {
                     var38 = 0;
                 }
                 var e: HSprite;
-                e = new HSprite(fxGoldGorger2, "goldGorgerOrgue", var38, null);
+                e = new HSprite(fxGoldGorger2, "goldGorgerOrgue", var38);
                 if (null != null) {
                     null.addChild(e);
                 }
@@ -1327,7 +1327,7 @@ class U28_VacuumCleaner extends en.Mob {
                 e.scaleX = s;
                 e.posChanged = true;
                 e.scaleY = s;
-                this.spikes.push(cast { e: e, s: s, t: cast 0 });
+                this.spikes.push({ e: e, s: s, t: cast 0 });
             }
         }
     }

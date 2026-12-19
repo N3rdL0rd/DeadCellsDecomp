@@ -87,7 +87,7 @@ class CarnivorousPlant extends en.LevelTrap {
     public override function initGfx(): Void {
         super.initGfx();
         var initSpritePlant: ((String, Int, h3d.mat.Texture) -> HSprite) = function(groupName: String, layer: Int, nrmTex: h3d.mat.Texture): HSprite {
-        var spr: HSprite = new HSprite(Assets.gameElements, groupName, 0, null);
+        var spr: HSprite = new HSprite(Assets.gameElements, groupName);
         this._level.scroller.addChildAt(spr, layer);
         var sprPivot: SpritePivot = spr.pivot;
         sprPivot.centerFactorX = 0.5;

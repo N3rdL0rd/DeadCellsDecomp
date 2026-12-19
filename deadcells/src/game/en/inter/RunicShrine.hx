@@ -103,7 +103,7 @@ class RunicShrine extends en.Interactive {
         if (var74 == null) {
             var74 = 0;
         }
-        var hSprite: HSprite = new HSprite(Assets.gameElements, (this.neededRunes > 3 ? "altarScrollCells4" : "altarScrollCells3"), var74, null);
+        var hSprite: HSprite = new HSprite(Assets.gameElements, (this.neededRunes > 3 ? "altarScrollCells4" : "altarScrollCells3"), var74);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite);
         }

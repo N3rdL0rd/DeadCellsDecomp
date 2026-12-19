@@ -381,7 +381,7 @@ class LoreManager implements hxbit.Serializable {
             if (frame == null) {
                 var146 = 0;
             }
-            var34 = new HSprite(atlas, "" + spriteName + "_noblood", var146, null);
+            var34 = new HSprite(atlas, "" + spriteName + "_noblood", var146);
             if (null != null) {
                 null.addChild(var34);
             }
@@ -399,7 +399,7 @@ class LoreManager implements hxbit.Serializable {
             if (frame == null) {
                 var153 = 0;
             }
-            var34 = new HSprite(atlas, spriteName, var153, null);
+            var34 = new HSprite(atlas, spriteName, var153);
             if (null != null) {
                 null.addChild(var34);
             }
@@ -518,7 +518,7 @@ class LoreManager implements hxbit.Serializable {
                 if (var281 == null) {
                     var281 = 99999;
                 }
-                s = new HSprite(atlas, "fxCandleLoreA", 0, null);
+                s = new HSprite(atlas, "fxCandleLoreA");
                 if (null != null) {
                     null.addChild(s);
                 }
@@ -547,7 +547,7 @@ class LoreManager implements hxbit.Serializable {
                 if (var306 == null) {
                     var306 = 99999;
                 }
-                s = new HSprite(atlas, "fxCandleLoreB", 0, null);
+                s = new HSprite(atlas, "fxCandleLoreB");
                 if (null != null) {
                     null.addChild(s);
                 }
@@ -1394,7 +1394,7 @@ class LoreManager implements hxbit.Serializable {
                 if (var316 == null) {
                     var316 = 0.0;
                 }
-                var hSprite: HSprite = new HSprite(friendAtlas, "update26_loreroomCurseofTheDeadGodsEyeGlowV2", 0, null);
+                var hSprite: HSprite = new HSprite(friendAtlas, "update26_loreroomCurseofTheDeadGodsEyeGlowV2");
                 if (null != null) {
                     null.addChild(hSprite);
                 }
@@ -1414,7 +1414,7 @@ class LoreManager implements hxbit.Serializable {
                 if (var328 == null) {
                     var328 = 0.0;
                 }
-                var hSprite2: HSprite = new HSprite(friendAtlas, "update26_loreroomCurseofTheDeadGodsEyeGlowV2", 0, null);
+                var hSprite2: HSprite = new HSprite(friendAtlas, "update26_loreroomCurseofTheDeadGodsEyeGlowV2");
                 if (null != null) {
                     null.addChild(hSprite2);
                 }

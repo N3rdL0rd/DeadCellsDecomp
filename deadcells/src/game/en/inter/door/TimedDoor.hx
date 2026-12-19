@@ -94,7 +94,7 @@ class TimedDoor extends en.inter.Door {
         if (var40 == null) {
             var40 = 0;
         }
-        var hSprite: HSprite = new HSprite(Assets.common, "timeDoorLightOn", var40, null);
+        var hSprite: HSprite = new HSprite(Assets.common, "timeDoorLightOn", var40);
         if (null != null) {
             null.addChild(hSprite);
         }
@@ -120,7 +120,7 @@ class TimedDoor extends en.inter.Door {
         if (var51 == null) {
             var51 = 0;
         }
-        var hSprite2: HSprite = new HSprite(Assets.common, "timeDoorLightOnGlow", var51, null);
+        var hSprite2: HSprite = new HSprite(Assets.common, "timeDoorLightOnGlow", var51);
         if (null != null) {
             null.addChild(hSprite2);
         }

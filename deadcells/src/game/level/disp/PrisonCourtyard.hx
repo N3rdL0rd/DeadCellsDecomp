@@ -195,7 +195,9 @@ class PrisonCourtyard extends BiomeDisp {
                 decoGrid2 = lmap2.decoGrid;
                 var var155: Int;
                 var155 = 1 << Type.enumIndex(var49);
-                decoGrid2[var152] = decoGrid2[var152] | var155;
+                var varrmw0: Int;
+                varrmw0 = decoGrid2[var152];
+                decoGrid2[var152] = varrmw0 | var155;
             }
         }
     }
@@ -247,7 +249,9 @@ class PrisonCourtyard extends BiomeDisp {
                 decoGrid2 = lmap2.decoGrid;
                 var var125: Int;
                 var125 = 1 << Type.enumIndex(var51);
-                decoGrid2[var121] = decoGrid2[var121] | var125;
+                var varrmw0: Int;
+                varrmw0 = decoGrid2[var121];
+                decoGrid2[var121] = varrmw0 | var125;
             }
         }
     }
@@ -458,7 +462,7 @@ class PrisonCourtyard extends BiomeDisp {
         }
         p4.hfill(tiles, this.horizonY, null, null, null, this.rng.random, null);
         p = super.createParallax(Const.DP_BACKGROUND, 0.0, 0.0);
-        var e: h2d.Bitmap = new h2d.Bitmap(atlas.getTile("bg/" + "linearGradientAlpha", 0, (null : libs.heaps.slib.TileFlipMode)), p);
+        var e: h2d.Bitmap = new h2d.Bitmap(atlas.getTile("bg/" + "linearGradientAlpha"), p);
         e.posChanged = true;
         e.y = -1.0;
         var var96: Float = p.vwid;
@@ -499,7 +503,7 @@ class PrisonCourtyard extends BiomeDisp {
         p.x = 0.0;
         p.posChanged = true;
         p.y = pBounds5.yMax - pBounds5.yMin;
-        t = atlas.getTile("bg/" + "linearGradientAlpha", 0, (null : libs.heaps.slib.TileFlipMode));
+        t = atlas.getTile("bg/" + "linearGradientAlpha");
         t.flipY();
         t.dx = -Std.int(0.0 * t.width);
         t.dy = -Std.int(1.0 * t.height);
@@ -521,7 +525,7 @@ class PrisonCourtyard extends BiomeDisp {
         e1Color.w = 1.0;
         e1.alpha = 0.6;
         p = super.createParallax(Const.DP_BACKGROUND, 0.0, 0.0);
-        t = atlas.getTile("bg/" + "sun", 0, (null : libs.heaps.slib.TileFlipMode));
+        t = atlas.getTile("bg/" + "sun");
         var e11: h2d.Bitmap = new h2d.Bitmap(t, p);
         e11.blendMode = h2d.BlendMode.Add;
         e11.alpha = 0.5;

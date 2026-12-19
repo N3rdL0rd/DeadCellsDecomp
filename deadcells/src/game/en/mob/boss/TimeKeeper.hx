@@ -137,8 +137,8 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.needLevelUp = false;
         this.isDashing = false;
         this.animationTracks = Assets.getAnimationTracks(({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/timeKeeper_tracks.json", hxd.res.Resource); }));
-        this.levelUpSteps.push(cast { curLB: 1, lifeStep: 0.8, cond: null });
-        this.levelUpSteps.push(cast { curLB: 2, lifeStep: 0.5, cond: function(): Bool {
+        this.levelUpSteps.push({ curLB: 1, lifeStep: 0.8, cond: null });
+        this.levelUpSteps.push({ curLB: 2, lifeStep: 0.5, cond: function(): Bool {
         var var2: Float;
         var cdInst: tool.Cooldown.CdInst;
         var cdInst: Float;
@@ -1375,7 +1375,9 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 break;
             }
             var var89: Array<Float> = distance;
-            var89[0] = var89[0] - 1.0;
+            var varrmw0: Float;
+            varrmw0 = var89[0];
+            var89[0] = varrmw0 - 1.0;
         }
         var var98: Array<Float> = rDist;
         var var101: Float = distance[0];
@@ -3793,7 +3795,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     }
                 }
                 if (sp == null) {
-                    sp = new HSprite(this.spr.lib, this.spr.groupName, this.spr.frame, null);
+                    sp = new HSprite(this.spr.lib, this.spr.groupName, this.spr.frame);
                     var spPivot: SpritePivot;
                     spPivot = sp.pivot;
                     spPivot.centerFactorX = 0.5;
@@ -4923,7 +4925,7 @@ private class RadiusSword {
         if (var7 == null) {
             var7 = 0.0;
         }
-        var hSprite: HSprite = new HSprite(Assets.gameElements, "shuriken", 0, null);
+        var hSprite: HSprite = new HSprite(Assets.gameElements, "shuriken");
         if (__dcNp != null) {
             __dcNp.addChild(hSprite);
         }
@@ -5015,7 +5017,7 @@ private class RadiusSword {
                 }
             }
             if (sp == null) {
-                sp = new HSprite(this.spr.lib, this.spr.groupName, this.spr.frame, null);
+                sp = new HSprite(this.spr.lib, this.spr.groupName, this.spr.frame);
                 var spPivot: SpritePivot;
                 spPivot = sp.pivot;
                 spPivot.centerFactorX = 0.5;

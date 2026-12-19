@@ -68,7 +68,9 @@ class RandMap {
             for (j in 0...dataLength3) {
                 var data2: Array<Float>;
                 data2 = this.data;
-                data2[j] = data2[j] + this.weights[i] * this.noises[i][j];
+                var varrmw0: Float;
+                varrmw0 = data2[j];
+                data2[j] = varrmw0 + this.weights[i] * this.noises[i][j];
             }
         }
         var max: Float = 0.0;

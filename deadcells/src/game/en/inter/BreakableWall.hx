@@ -103,7 +103,7 @@ class BreakableWall extends en.Interactive {
         if (var72 == null) {
             var72 = 0;
         }
-        var hSprite: HSprite = new HSprite(this._level.slib, "breakableWallPipe", var72, null);
+        var hSprite: HSprite = new HSprite(this._level.slib, "breakableWallPipe", var72);
         if (null != null) {
             null.addChild(hSprite);
         }
@@ -156,7 +156,7 @@ class BreakableWall extends en.Interactive {
                     if (var148 == null) {
                         var148 = 0;
                     }
-                    tile = new HSprite(slib2, "stoneWall", var148, null);
+                    tile = new HSprite(slib2, "stoneWall", var148);
                     if (root3 != null) {
                         root3.addChild(tile);
                     }
@@ -172,7 +172,7 @@ class BreakableWall extends en.Interactive {
                 } else {
                     var root4: h2d.Object<Dynamic>;
                     root4 = this.root;
-                    tile = new HSprite(this._level.slib, "dirt", 0, null);
+                    tile = new HSprite(this._level.slib, "dirt");
                     if (root4 != null) {
                         root4.addChild(tile);
                     }

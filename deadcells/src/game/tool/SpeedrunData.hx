@@ -56,7 +56,7 @@ class SpeedrunData implements hxbit.Serializable {
                 return;
             }
         }
-        this.bestRunTime.push(cast { bc: pr.Game.ME.user.br_numActivated(), t: pr.Game.ME.data.gameTimeS });
+        this.bestRunTime.push({ bc: pr.Game.ME.user.br_numActivated(), t: pr.Game.ME.data.gameTimeS });
     }
 
     public function onLevelSaveGameTime(id: String): Void {
@@ -82,7 +82,7 @@ class SpeedrunData implements hxbit.Serializable {
             }
         }
         this.saveLevelDelta(id, 0.0);
-        this.bestTimePerLevel.push(cast { id: id, t: pr.Game.ME.data.gameTimeS - this.previousLevelTime });
+        this.bestTimePerLevel.push({ id: id, t: pr.Game.ME.data.gameTimeS - this.previousLevelTime });
         this.previousLevelTime = pr.Game.ME.data.gameTimeS;
     }
 
@@ -97,7 +97,7 @@ class SpeedrunData implements hxbit.Serializable {
                 return;
             }
         }
-        this.runTimePerLevel.push(cast { id: id, t: pr.Game.ME.data.gameTimeS - this.previousLevelTime });
+        this.runTimePerLevel.push({ id: id, t: pr.Game.ME.data.gameTimeS - this.previousLevelTime });
     }
 
     public function saveAnchoredLevelGameTime(id: String): Void {
@@ -113,7 +113,7 @@ class SpeedrunData implements hxbit.Serializable {
             }
         }
         this.saveAnchoredDelta(id, 0.0);
-        this.bestAnchoredTimePerLevel.push(cast { id: id, t: pr.Game.ME.data.gameTimeS });
+        this.bestAnchoredTimePerLevel.push({ id: id, t: pr.Game.ME.data.gameTimeS });
     }
 
     public function saveAnchoredDelta(id: String, delta: Float): Void {
@@ -123,7 +123,7 @@ class SpeedrunData implements hxbit.Serializable {
                 return;
             }
         }
-        this.anchoredRunLevelDelta.push(cast { id: id, t: delta });
+        this.anchoredRunLevelDelta.push({ id: id, t: delta });
     }
 
     public function saveLevelDelta(id: String, delta: Float): Void {
@@ -133,7 +133,7 @@ class SpeedrunData implements hxbit.Serializable {
                 return;
             }
         }
-        this.runLevelDelta.push(cast { id: id, t: delta });
+        this.runLevelDelta.push({ id: id, t: delta });
     }
 
     public function getLevelBestTime(id: String): Null<Float> {

@@ -77,7 +77,7 @@ class EliteShrine extends en.Interactive {
         if (var34 == null) {
             var34 = 0;
         }
-        var hSprite: HSprite = new HSprite(Assets.common, "EliteTombstoneLight", var34, null);
+        var hSprite: HSprite = new HSprite(Assets.common, "EliteTombstoneLight", var34);
         if (spr2 != null) {
             spr2.addChild(hSprite);
         }
@@ -103,7 +103,7 @@ class EliteShrine extends en.Interactive {
         if (var51 == null) {
             var51 = 0;
         }
-        var hSprite2: HSprite = new HSprite(Assets.fx, "fxGlowRed", var51, null);
+        var hSprite2: HSprite = new HSprite(Assets.fx, "fxGlowRed", var51);
         if (spr3 != null) {
             spr3.addChild(hSprite2);
         }

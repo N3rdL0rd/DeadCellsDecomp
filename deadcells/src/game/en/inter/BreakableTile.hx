@@ -110,7 +110,7 @@ class BreakableTile extends en.Interactive {
         if (var31 == null) {
             var31 = 0;
         }
-        var tile: HSprite = new HSprite(slib2, name, var31, null);
+        var tile: HSprite = new HSprite(slib2, name, var31);
         if (root3 != null) {
             root3.addChild(tile);
         }
@@ -146,7 +146,7 @@ class BreakableTile extends en.Interactive {
             if (var133 == null) {
                 var133 = 0;
             }
-            var hSprite: HSprite = new HSprite(slib3, "breakableStampRight", var133, null);
+            var hSprite: HSprite = new HSprite(slib3, "breakableStampRight", var133);
             if (root4 != null) {
                 root4.addChild(hSprite);
             }
@@ -171,7 +171,7 @@ class BreakableTile extends en.Interactive {
             if (var160 == null) {
                 var160 = 0;
             }
-            var hSprite2: HSprite = new HSprite(slib4, "breakableStampLeft", var160, null);
+            var hSprite2: HSprite = new HSprite(slib4, "breakableStampLeft", var160);
             if (root5 != null) {
                 root5.addChild(hSprite2);
             }
@@ -223,7 +223,7 @@ class BreakableTile extends en.Interactive {
             if (var234 == null) {
                 var234 = 0;
             }
-            var hSprite3: HSprite = new HSprite(slib5, "breakableStampUp", var234, null);
+            var hSprite3: HSprite = new HSprite(slib5, "breakableStampUp", var234);
             if (root6 != null) {
                 root6.addChild(hSprite3);
             }
@@ -248,7 +248,7 @@ class BreakableTile extends en.Interactive {
             if (var268 == null) {
                 var268 = 0;
             }
-            var hSprite4: HSprite = new HSprite(slib6, "breakableStampDown", var268, null);
+            var hSprite4: HSprite = new HSprite(slib6, "breakableStampDown", var268);
             if (root7 != null) {
                 root7.addChild(hSprite4);
             }

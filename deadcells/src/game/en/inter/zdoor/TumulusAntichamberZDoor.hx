@@ -124,7 +124,7 @@ class TumulusAntichamberZDoor extends en.inter.ZDoor {
         if (var50 == null) {
             var50 = 0;
         }
-        var hSprite: HSprite = new HSprite(this._level.slib, "statuePorteContour", var50, null);
+        var hSprite: HSprite = new HSprite(this._level.slib, "statuePorteContour", var50);
         if (null != null) {
             null.addChild(hSprite);
         }
@@ -155,7 +155,7 @@ class TumulusAntichamberZDoor extends en.inter.ZDoor {
         if (var90 == null) {
             var90 = 0;
         }
-        var hSprite2: HSprite = new HSprite(this._level.slib, "fxTumulusTresorDoor", var90, null);
+        var hSprite2: HSprite = new HSprite(this._level.slib, "fxTumulusTresorDoor", var90);
         if (null != null) {
             null.addChild(hSprite2);
         }

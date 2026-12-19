@@ -124,7 +124,7 @@ class OptionsBase extends Process {
         this.title = Assets.makeMedievalText(null, null, null, null);
         this.root.addChildAt(this.title, 0);
         this.initControlLabel();
-        var hSprite: HSprite = new HSprite(Assets.ui, "selectLeftRight", 0, null);
+        var hSprite: HSprite = new HSprite(Assets.ui, "selectLeftRight");
         var zzParent0: h2d.Object<Dynamic> = null;
         if (zzParent0 != null) {
             zzParent0.addChild(hSprite);
@@ -622,7 +622,7 @@ class OptionsBase extends Process {
             if (selection2 != null && selection2.parent != null) {
                 selection2.parent.removeChild(selection2);
             }
-            var hSprite: HSprite = new HSprite(Assets.ui, "selectLeftRight", 0, null);
+            var hSprite: HSprite = new HSprite(Assets.ui, "selectLeftRight");
             var zzParent1: h2d.Object<Dynamic> = null;
             if (zzParent1 != null) {
                 zzParent1.addChild(hSprite);
@@ -647,7 +647,7 @@ class OptionsBase extends Process {
                     selection3.parent.removeChild(selection3);
                 }
                 var hSprite2: HSprite;
-                hSprite2 = new HSprite(Assets.ui, "selectLeftRight", 0, null);
+                hSprite2 = new HSprite(Assets.ui, "selectLeftRight");
                 var zzParent2: h2d.Object<Dynamic> = null;
                 if (zzParent2 != null) {
                     zzParent2.addChild(hSprite2);
@@ -973,7 +973,7 @@ class OptionsBase extends Process {
         if (var168 == null) {
             var168 = 0.0;
         }
-        var hSprite: HSprite = new HSprite(Assets.ui, "sliderButtonOff", 0, null);
+        var hSprite: HSprite = new HSprite(Assets.ui, "sliderButtonOff");
         if (cbmpScroller2 != null) {
             cbmpScroller2.addChild(hSprite);
         }
@@ -2092,7 +2092,7 @@ class OptionsBase extends Process {
         var assetsUi: SpriteLib = Assets.ui;
         var22 = 0;
         new hl.Ref(var22);
-        var slider: HSprite = new HSprite(assetsUi, buttonOff, var22, null);
+        var slider: HSprite = new HSprite(assetsUi, buttonOff, var22);
         if (subFlow != null) {
             subFlow.addChild(slider);
         }
@@ -2290,7 +2290,9 @@ class OptionsBase extends Process {
         }
         if (var359 && !this.cd.fastCheck.exists(297795584)) {
             var var366: Array<Float> = v;
-            var366[0] = var366[0] + step;
+            var varrmw0: Float;
+            varrmw0 = var366[0];
+            var366[0] = varrmw0 + step;
             updatePos();
             var cd5: Cooldown = this.cd;
             var cd6: Cooldown = this.cd;
@@ -2650,7 +2652,7 @@ class OptionsBase extends Process {
         var ow: Pkg_ui_OptionsBase_OptionWidget = new Pkg_ui_OptionsBase_OptionWidget(this, flow);
         ow.isInScroller = parentFlow != null;
         this.widgets.push(ow);
-        var bmp: HSprite = new HSprite(Assets.ui, (enabled1[0] ? "checkOn" : "checkOff"), 0, null);
+        var bmp: HSprite = new HSprite(Assets.ui, (enabled1[0] ? "checkOn" : "checkOff"));
         if (ow != null) {
             ow.addChild(bmp);
         }

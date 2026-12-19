@@ -2186,7 +2186,7 @@ class Game extends Process implements hxbit.Serializable {
             }
             if (this.serverStats != null) {
                 this.updateServerStatsHistory();
-                this.serverStats.history.push(cast { level: id, brut: -1, surv: -1, tact: -1, cellsEarned: 0, time: -1 });
+                this.serverStats.history.push({ level: id, brut: -1, surv: -1, tact: -1, cellsEarned: 0, time: -1 });
             }
         }
         if (this.hero != null) {
@@ -2252,7 +2252,7 @@ class Game extends Process implements hxbit.Serializable {
                     this.data.gameFlags.set("FlawlessBiome", 1);
                 }
                 var80 = HUD.ME;
-                var80.killCount.setIcon(Assets.fx.getTile("iconPerfect", 0, (null : libs.heaps.slib.TileFlipMode)));
+                var80.killCount.setIcon(Assets.fx.getTile("iconPerfect"));
                 var80.killCount.setValue(0, false);
                 var80.killCount.onResize();
             } else {

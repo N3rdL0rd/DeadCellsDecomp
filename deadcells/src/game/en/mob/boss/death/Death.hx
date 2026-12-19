@@ -140,18 +140,18 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         switch (nbBossCells) {
             case 1, 2, 3:
                 this.phases = [1, 2, 3, 5];
-                this.levelUpSteps.push(cast { curLB: 0, lifeStep: 0.8, cond: null });
-                this.levelUpSteps.push(cast { curLB: 1, lifeStep: 0.6, cond: null });
-                this.levelUpSteps.push(cast { curLB: 2, lifeStep: 0.3, cond: null });
+                this.levelUpSteps.push({ curLB: 0, lifeStep: 0.8, cond: null });
+                this.levelUpSteps.push({ curLB: 1, lifeStep: 0.6, cond: null });
+                this.levelUpSteps.push({ curLB: 2, lifeStep: 0.3, cond: null });
             case 4, 5:
                 this.phases = [2, 4, 5];
-                this.levelUpSteps.push(cast { curLB: 0, lifeStep: 0.6, cond: null });
-                this.levelUpSteps.push(cast { curLB: 1, lifeStep: 0.3, cond: null });
+                this.levelUpSteps.push({ curLB: 0, lifeStep: 0.6, cond: null });
+                this.levelUpSteps.push({ curLB: 1, lifeStep: 0.3, cond: null });
             default:
                 this.phases = [0, 1, 2, 3];
-                this.levelUpSteps.push(cast { curLB: 0, lifeStep: 0.8, cond: null });
-                this.levelUpSteps.push(cast { curLB: 1, lifeStep: 0.6, cond: null });
-                this.levelUpSteps.push(cast { curLB: 2, lifeStep: 0.3, cond: null });
+                this.levelUpSteps.push({ curLB: 0, lifeStep: 0.8, cond: null });
+                this.levelUpSteps.push({ curLB: 1, lifeStep: 0.6, cond: null });
+                this.levelUpSteps.push({ curLB: 2, lifeStep: 0.3, cond: null });
         }
         this.onBossLevelUp();
         this.availableDests = ([] : Array<tool.CPoint>);
@@ -2402,7 +2402,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (this._level.game.hero == null) {
             return;
         }
-        var curNbSickles: Int = (pr.Level.inlineL41(this._level.entitiesByClass, 6565) : Array<Dynamic>).length;
+        var curNbSickles: Int = (pr.Level.inlineL41(this._level.entitiesByClass, 6565) : Array<en.mob.boss.death.DeathSickle>).length;
         var viewport2: Viewport = this._level.viewport;
         var minX: Float = viewport2.realX - viewport2.wid * 0.5;
         var viewport3: Viewport = this._level.viewport;

@@ -75,7 +75,7 @@ class RichterNpc extends en.inter.Npc {
             if (var45 == null) {
                 var45 = 0;
             }
-            var hSprite: HSprite = new HSprite(atlas, "upsideDownCage", var45, null);
+            var hSprite: HSprite = new HSprite(atlas, "upsideDownCage", var45);
             if (null != null) {
                 null.addChild(hSprite);
             }

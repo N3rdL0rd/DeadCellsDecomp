@@ -1130,7 +1130,7 @@ class SpriteLib {
     }
 
     public function be_get(sb: h2d.SpriteBatch, k: String, f: Int = 0, xr: Float = 0.0, yr: Float = 0.0): h2d.SpriteBatch.BatchElement {
-        var e: h2d.SpriteBatch.BatchElement = new h2d.SpriteBatch.BatchElement(this.getTile(k, f, (null : libs.heaps.slib.TileFlipMode)));
+        var e: h2d.SpriteBatch.BatchElement = new h2d.SpriteBatch.BatchElement(this.getTile(k, f));
         var eT: h2d.Tile = e.t;
         eT.dx = -Std.int(xr * eT.width);
         eT.dy = -Std.int(yr * eT.height);
@@ -1138,7 +1138,7 @@ class SpriteLib {
         return e;
     }
 
-    public function getTile(g: String, frame: Int = 0, pivotX: Float = 0.0, pivotY: Float = 0.0, flipMode: TileFlipMode): h2d.Tile {
+    public function getTile(g: String, frame: Int = 0, pivotX: Float = 0.0, pivotY: Float = 0.0, flipMode: Null<TileFlipMode> = null): h2d.Tile {
         if (flipMode == null) {
             flipMode = TileFlipMode.None;
         }

@@ -253,20 +253,20 @@ class LegendaryAltar extends en.Interactive {
             if (var46) {
                 bmp = null;
                 if (this.item.hasAffix("QuadDamage")) {
-                    bmp = new h2d.Bitmap(Assets.gameElements.getTile("affectQuad", 0, (null : libs.heaps.slib.TileFlipMode)), null);
+                    bmp = new h2d.Bitmap(Assets.gameElements.getTile("affectQuad"), null);
                 } else {
                     if (this.item.hasAffix("DoubleDamage")) {
-                        bmp = new h2d.Bitmap(Assets.gameElements.getTile("affectDouble", 0, (null : libs.heaps.slib.TileFlipMode)), null);
+                        bmp = new h2d.Bitmap(Assets.gameElements.getTile("affectDouble"), null);
                     } else {
                         if (this.item.hasAffix("Leech")) {
-                            bmp = new h2d.Bitmap(Assets.gameElements.getTile("affectleech", 0, (null : libs.heaps.slib.TileFlipMode)), null);
+                            bmp = new h2d.Bitmap(Assets.gameElements.getTile("affectleech"), null);
                         } else {
                             for (a in this.item.affixes) {
                                 dataAffix = Data.affix;
                                 byId2 = dataAffix.byId;
                                 affix = dataAffix.byId.get(a);
                                 if (affix.group == 3 && !cast(affix.commonProps.isBadAffix, Bool)) {
-                                    bmp = new h2d.Bitmap(Assets.gameElements.getTile("affectStar", 0, (null : libs.heaps.slib.TileFlipMode)), null);
+                                    bmp = new h2d.Bitmap(Assets.gameElements.getTile("affectStar"), null);
                                     break;
                                 }
                             }

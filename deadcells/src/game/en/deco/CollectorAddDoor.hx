@@ -40,7 +40,7 @@ class CollectorAddDoor extends en.Deco {
         if (var48 == null) {
             var48 = 0;
         }
-        var hSprite: HSprite = new HSprite(Assets.common, "smallDoorMetaGradient", var48, null);
+        var hSprite: HSprite = new HSprite(Assets.common, "smallDoorMetaGradient", var48);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite);
         }
@@ -68,7 +68,7 @@ class CollectorAddDoor extends en.Deco {
         if (var75 == null) {
             var75 = 0;
         }
-        var hSprite2: HSprite = new HSprite(this._level.slib, "smallDoorMetaFront", var75, null);
+        var hSprite2: HSprite = new HSprite(this._level.slib, "smallDoorMetaFront", var75);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite2);
         }

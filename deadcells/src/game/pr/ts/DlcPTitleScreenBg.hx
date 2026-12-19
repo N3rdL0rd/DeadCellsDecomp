@@ -45,7 +45,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         super(wrapper, titleLib);
         this.gameOverVersion = gameOverVersion;
         this.layer = new h2d.Layers(wrapper);
-        var hSprite: HSprite = new HSprite(titleLib, "tilteFrontPineTree_DLCP", 0, null);
+        var hSprite: HSprite = new HSprite(titleLib, "tilteFrontPineTree_DLCP");
         if (__dcNp != null) {
             __dcNp.addChild(hSprite);
         }
@@ -58,7 +58,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             hSprite.smooth = __dcNs;
         }
         this.front = hSprite;
-        var hSprite2: HSprite = new HSprite(titleLib, "tilteFrontRock_DLCP", 0, null);
+        var hSprite2: HSprite = new HSprite(titleLib, "tilteFrontRock_DLCP");
         if (__dcNp != null) {
             __dcNp.addChild(hSprite2);
         }
@@ -71,7 +71,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             hSprite2.smooth = __dcNs;
         }
         this.frontRock = hSprite2;
-        var hSprite3: HSprite = new HSprite(titleLib, "PineTree1", 0, null);
+        var hSprite3: HSprite = new HSprite(titleLib, "PineTree1");
         if (__dcNp != null) {
             __dcNp.addChild(hSprite3);
         }
@@ -84,7 +84,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             hSprite3.smooth = __dcNs;
         }
         this.pineTreeFront1 = hSprite3;
-        var hSprite4: HSprite = new HSprite(titleLib, "PineTree2", 0, null);
+        var hSprite4: HSprite = new HSprite(titleLib, "PineTree2");
         if (__dcNp != null) {
             __dcNp.addChild(hSprite4);
         }
@@ -97,7 +97,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             hSprite4.smooth = __dcNs;
         }
         this.pineTreeFront2 = hSprite4;
-        var hSprite5: HSprite = new HSprite(titleLib, "PineTree3", 0, null);
+        var hSprite5: HSprite = new HSprite(titleLib, "PineTree3");
         if (__dcNp != null) {
             __dcNp.addChild(hSprite5);
         }
@@ -110,7 +110,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             hSprite5.smooth = __dcNs;
         }
         this.pineTreeFront3 = hSprite5;
-        var hSprite6: HSprite = new HSprite(titleLib, "PineTree4", 0, null);
+        var hSprite6: HSprite = new HSprite(titleLib, "PineTree4");
         if (__dcNp != null) {
             __dcNp.addChild(hSprite6);
         }
@@ -123,7 +123,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             hSprite6.smooth = __dcNs;
         }
         this.pineTreeMid1 = hSprite6;
-        var hSprite7: HSprite = new HSprite(titleLib, "PineTree5", 0, null);
+        var hSprite7: HSprite = new HSprite(titleLib, "PineTree5");
         if (__dcNp != null) {
             __dcNp.addChild(hSprite7);
         }
@@ -136,7 +136,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             hSprite7.smooth = __dcNs;
         }
         this.pineTreeMid2 = hSprite7;
-        var hSprite8: HSprite = new HSprite(titleLib, "tilteBGPineTree3_DLCP", 0, null);
+        var hSprite8: HSprite = new HSprite(titleLib, "tilteBGPineTree3_DLCP");
         if (__dcNp != null) {
             __dcNp.addChild(hSprite8);
         }
@@ -149,7 +149,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             hSprite8.smooth = __dcNs;
         }
         this.pineTreeBack1 = hSprite8;
-        var hSprite9: HSprite = new HSprite(titleLib, "lightPixel", 0, null);
+        var hSprite9: HSprite = new HSprite(titleLib, "lightPixel");
         if (__dcNp != null) {
             __dcNp.addChild(hSprite9);
         }
@@ -162,7 +162,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             hSprite9.smooth = __dcNs;
         }
         this.lightWindow = hSprite9;
-        var hSprite10: HSprite = new HSprite(titleLib, "castle_DLCP", 0, null);
+        var hSprite10: HSprite = new HSprite(titleLib, "castle_DLCP");
         if (__dcNp != null) {
             __dcNp.addChild(hSprite10);
         }
@@ -175,7 +175,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             hSprite10.smooth = __dcNs;
         }
         this.castle = hSprite10;
-        var hSprite11: HSprite = new HSprite(titleLib, "mountainBG_DLCP", 0, null);
+        var hSprite11: HSprite = new HSprite(titleLib, "mountainBG_DLCP");
         if (__dcNp != null) {
             __dcNp.addChild(hSprite11);
         }
@@ -188,7 +188,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             hSprite11.smooth = __dcNs;
         }
         this.mountainBG = hSprite11;
-        var hSprite12: HSprite = new HSprite(titleLib, "clouds002_DLCP", 0, null);
+        var hSprite12: HSprite = new HSprite(titleLib, "clouds002_DLCP");
         if (__dcNp != null) {
             __dcNp.addChild(hSprite12);
         }
@@ -201,7 +201,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             hSprite12.smooth = __dcNs;
         }
         this.lowCloudsFront = hSprite12;
-        var hSprite13: HSprite = new HSprite(titleLib, "clouds001_DLCP", 0, null);
+        var hSprite13: HSprite = new HSprite(titleLib, "clouds001_DLCP");
         if (__dcNp != null) {
             __dcNp.addChild(hSprite13);
         }
@@ -214,7 +214,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             hSprite13.smooth = __dcNs;
         }
         this.lowCloudsBack = hSprite13;
-        var hSprite14: HSprite = new HSprite(titleLib, "clouds003_DLCP", 0, null);
+        var hSprite14: HSprite = new HSprite(titleLib, "clouds003_DLCP");
         if (__dcNp != null) {
             __dcNp.addChild(hSprite14);
         }
@@ -227,7 +227,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             hSprite14.smooth = __dcNs;
         }
         this.topClouds = hSprite14;
-        var hSprite15: HSprite = new HSprite(titleLib, "titleScreen_DLCP", 0, null);
+        var hSprite15: HSprite = new HSprite(titleLib, "titleScreen_DLCP");
         if (__dcNp != null) {
             __dcNp.addChild(hSprite15);
         }
@@ -525,7 +525,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         var i: Int = 0;
         while (i < 30) {
             i++;
-            this.birds.push(cast { e: this.makeBird("bat", 7538696), x: cast 382, y: cast 200, ox: -50.0 + Math.random() * 80.0, oy: -30.0 + Math.random() * 75.0 });
+            this.birds.push({ e: this.makeBird("bat", 7538696), x: cast 382, y: cast 200, ox: -50.0 + Math.random() * 80.0, oy: -30.0 + Math.random() * 75.0 });
         }
         for (i in 0...grassCount) {
             var titleLib2: SpriteLib;
@@ -588,11 +588,11 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             var58.alpha = hSpriteBE.a;
             grass2.push(var58);
         }
-        this.windInfluenceObj.push(cast { e: this.front, rotPow: 0.05, sXPow: 0.001, sYPow: 0.001, r: (0.7 + Math.random() * 0.6000000000000001) * (Std.random(2) * 2 - 1) });
-        this.windInfluenceObj.push(cast { e: this.pineTreeFront1, rotPow: 0.27, sXPow: 0.007, sYPow: 0.003, r: (0.7 + Math.random() * 0.6000000000000001) * (Std.random(2) * 2 - 1) });
-        this.windInfluenceObj.push(cast { e: this.pineTreeFront2, rotPow: cast 0, sXPow: 0.0005, sYPow: 0.0012, r: (0.7 + Math.random() * 0.6000000000000001) * (Std.random(2) * 2 - 1) });
-        this.windInfluenceObj.push(cast { e: this.pineTreeFront3, rotPow: cast 0, sXPow: 0.00034, sYPow: 0.0008, r: (0.7 + Math.random() * 0.6000000000000001) * (Std.random(2) * 2 - 1) });
-        this.windInfluenceObj.push(cast { e: this.pineTreeMid1, rotPow: cast 0, sXPow: 0.00019, sYPow: 0.0006, r: (0.7 + Math.random() * 0.6000000000000001) * (Std.random(2) * 2 - 1) });
+        this.windInfluenceObj.push({ e: this.front, rotPow: 0.05, sXPow: 0.001, sYPow: 0.001, r: (0.7 + Math.random() * 0.6000000000000001) * (Std.random(2) * 2 - 1) });
+        this.windInfluenceObj.push({ e: this.pineTreeFront1, rotPow: 0.27, sXPow: 0.007, sYPow: 0.003, r: (0.7 + Math.random() * 0.6000000000000001) * (Std.random(2) * 2 - 1) });
+        this.windInfluenceObj.push({ e: this.pineTreeFront2, rotPow: cast 0, sXPow: 0.0005, sYPow: 0.0012, r: (0.7 + Math.random() * 0.6000000000000001) * (Std.random(2) * 2 - 1) });
+        this.windInfluenceObj.push({ e: this.pineTreeFront3, rotPow: cast 0, sXPow: 0.00034, sYPow: 0.0008, r: (0.7 + Math.random() * 0.6000000000000001) * (Std.random(2) * 2 - 1) });
+        this.windInfluenceObj.push({ e: this.pineTreeMid1, rotPow: cast 0, sXPow: 0.00019, sYPow: 0.0006, r: (0.7 + Math.random() * 0.6000000000000001) * (Std.random(2) * 2 - 1) });
         super.initTitleScreen();
     }
 

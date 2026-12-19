@@ -131,7 +131,7 @@ class MiniMap extends Process {
             this.controller.leftDeadZone = Main.ME.options.leftStickDeadzone;
             this.controller.rightDeadZone = Main.ME.options.rightStickDeadzone;
         }
-        this.target = new MMTarget(null, null, null, new h2d.TileGroup.ScaleGrid(Assets.ui.getTile("boxSelect", 0, (null : libs.heaps.slib.TileFlipMode)), 8, 8, null), new h2d.TileGroup.ScaleGrid(Assets.ui.getTile("miniMapLineBox", 0, (null : libs.heaps.slib.TileFlipMode)), 10, 1, null), null);
+        this.target = new MMTarget(null, null, null, new h2d.TileGroup.ScaleGrid(Assets.ui.getTile("boxSelect"), 8, 8, null), new h2d.TileGroup.ScaleGrid(Assets.ui.getTile("miniMapLineBox"), 10, 1, null), null);
         this.fgContainer.addChild(this.target.line);
         this.map.addChildAt(this.target.highlight, 3);
         var targetHighlight: h2d.TileGroup.ScaleGrid = this.target.highlight;
@@ -154,7 +154,7 @@ class MiniMap extends Process {
         if (var164 == null) {
             var164 = 0;
         }
-        var hSprite: HSprite = new HSprite(Assets.fx, "fxGlowRed", var164, null);
+        var hSprite: HSprite = new HSprite(Assets.fx, "fxGlowRed", var164);
         var zzParent0: h2d.Object<Dynamic> = null;
         if (zzParent0 != null) {
             zzParent0.addChild(hSprite);
@@ -188,7 +188,7 @@ class MiniMap extends Process {
         if (var190 == null) {
             var190 = 0;
         }
-        var hSprite2: HSprite = new HSprite(Assets.ui, "mapCircleHero", var190, null);
+        var hSprite2: HSprite = new HSprite(Assets.ui, "mapCircleHero", var190);
         var zzParent1: h2d.Object<Dynamic> = null;
         if (zzParent1 != null) {
             zzParent1.addChild(hSprite2);
@@ -527,7 +527,7 @@ class MiniMap extends Process {
         if (this.isFullscreen) {
             this.bgBorders = UIBox.drawBoxValidation(this.innerWid, this.innerHei, MiniMap.INNER_PADDING * 2, MiniMap.INNER_PADDING * 2, false, true);
             this.bgBorders.alpha = this.level.map.biome.uiProps.alphaBlue;
-            var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
+            var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite");
             var zzParent3: h2d.Object<Dynamic> = null;
             if (zzParent3 != null) {
                 zzParent3.addChild(hSprite);
@@ -685,7 +685,7 @@ class MiniMap extends Process {
                     switch (itemKind) {
                         case "AllUp", "BSUp", "BTUp", "BrutalityStuff", "BrutalityUp", "SurvivalStuff", "SurvivalUp", "TSUp", "TacticStuff", "TacticUp":
                             icon = this.sbIconWithShader.alloc(t);
-                            bgTile = Assets.gameElements.getTile("scrollUpBg", 0, (null : libs.heaps.slib.TileFlipMode));
+                            bgTile = Assets.gameElements.getTile("scrollUpBg");
                             bgTile.dx = -Std.int(0.5 * bgTile.width);
                             bgTile.dy = -Std.int(1.0 * bgTile.height);
                             bgIcon = this.sbGame.alloc(bgTile);
@@ -1235,7 +1235,7 @@ class MiniMap extends Process {
                 var16 = 0;
             }
             var tpSonar: HSprite;
-            tpSonar = new HSprite(Assets.ui, "mapCircleTeleport", var16, null);
+            tpSonar = new HSprite(Assets.ui, "mapCircleTeleport", var16);
             var zzParent4: h2d.Object<Dynamic> = null;
             if (zzParent4 != null) {
                 zzParent4.addChild(tpSonar);
@@ -1274,7 +1274,7 @@ class MiniMap extends Process {
                 var63 = 0;
             }
             var tpGlow: HSprite;
-            tpGlow = new HSprite(Assets.fx, "fxGlowBlue", var63, null);
+            tpGlow = new HSprite(Assets.fx, "fxGlowBlue", var63);
             var zzParent5: h2d.Object<Dynamic> = null;
             if (zzParent5 != null) {
                 zzParent5.addChild(tpGlow);
@@ -1305,7 +1305,7 @@ class MiniMap extends Process {
             }
             tpGlow.alpha = cast(v02, Float);
             this.map.addChildAt(tpGlow, 3);
-            this.tpSonars.push(cast { sonar: tpSonar, glow: tpGlow });
+            this.tpSonars.push({ sonar: tpSonar, glow: tpGlow });
         }
         if (this.cells != null) {
             this.cells.alpha = 0.75;

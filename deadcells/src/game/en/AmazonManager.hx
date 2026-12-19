@@ -183,9 +183,9 @@ class AmazonManager extends Entity {
         if (this.hero == null) {
             this.hero = this._level.game.hero;
         }
-        this.amazonSurvival = (pr.Level.inlineL41(this._level.entitiesByClass, 17814) : Array<Dynamic>)[0];
-        this.amazonTactic = (pr.Level.inlineL41(this._level.entitiesByClass, 52880) : Array<Dynamic>)[0];
-        this.amazonBrutal = (pr.Level.inlineL41(this._level.entitiesByClass, 38651) : Array<Dynamic>)[0];
+        this.amazonSurvival = (pr.Level.inlineL41(this._level.entitiesByClass, 17814) : Array<en.mob.AmazonSurvival>)[0];
+        this.amazonTactic = (pr.Level.inlineL41(this._level.entitiesByClass, 52880) : Array<en.mob.AmazonTactic>)[0];
+        this.amazonBrutal = (pr.Level.inlineL41(this._level.entitiesByClass, 38651) : Array<en.mob.AmazonBrutal>)[0];
         this.hitAreaFire = new tool.Area(this._level.viewport.wid, 24.0 * (this.fireHitDownOffset - this.fireHitUpOffset));
         this._level.onMusicInitialized = this.overrideLevelInitMusic;
         this.fireAmbientChannel = this._level.lAudio.addAmbientLoop(tool.MusicManager.get(this._level.map.infos.props.droneMusic, null), cast 0);
@@ -209,7 +209,7 @@ class AmazonManager extends Entity {
         if (var3 == null) {
             var3 = 0;
         }
-        var hSprite: HSprite = new HSprite(this._level.slib, "afterImage_amazon", var3, null);
+        var hSprite: HSprite = new HSprite(this._level.slib, "afterImage_amazon", var3);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite);
         }
@@ -278,7 +278,7 @@ class AmazonManager extends Entity {
             var22 = false;
         }
         if (var22 && !this.amazonSurvival.cd.fastCheck.exists(-1746927616) && !this.amazonSurvival.fledChase) {
-            this.activeAmazon.push(cast { amazon: this.amazonSurvival, name: "survival" });
+            this.activeAmazon.push({ amazon: this.amazonSurvival, name: "survival" });
             if (this.amazonSurvival.insideRoom()) {
                 this.inFightAmazon++;
             }
@@ -291,7 +291,7 @@ class AmazonManager extends Entity {
             var40 = false;
         }
         if (var40 && !this.amazonTactic.cd.fastCheck.exists(-1746927616) && !this.amazonTactic.fledChase) {
-            this.activeAmazon.push(cast { amazon: this.amazonTactic, name: "tactic" });
+            this.activeAmazon.push({ amazon: this.amazonTactic, name: "tactic" });
             if (this.amazonTactic.insideRoom()) {
                 this.inFightAmazon++;
             }
@@ -304,7 +304,7 @@ class AmazonManager extends Entity {
             var62 = false;
         }
         if (var62 && !this.amazonBrutal.cd.fastCheck.exists(-1746927616) && !this.amazonBrutal.fledChase) {
-            this.activeAmazon.push(cast { amazon: this.amazonBrutal, name: "brutal" });
+            this.activeAmazon.push({ amazon: this.amazonBrutal, name: "brutal" });
             if (this.amazonBrutal.insideRoom()) {
                 this.inFightAmazon++;
             }

@@ -964,7 +964,7 @@ class Richter extends en.Hero {
         } else {
             var18 = false;
         }
-        return var18 && (pr.Level.inlineL41(this._level.entitiesByClass, 17969) : Array<Dynamic>).length > 0;
+        return var18 && (pr.Level.inlineL41(this._level.entitiesByClass, 17969) : Array<en.Homunculus>).length > 0;
     });
         this.spr.get_anim().registerStateAnim("idle", 0, null, null);
         this.spr.get_anim().registerTransition("richterMode_tackle_loop", "crouch", "endDashCrouch", null, null, null);

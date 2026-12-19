@@ -89,7 +89,7 @@ class CollectorPanel extends Process {
         }
         this.title = Assets.makeMedievalText(titleText, null, this.mainFlow, null);
         var mainFlow2: FlowBox = this.mainFlow;
-        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
+        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite");
         if (mainFlow2 != null) {
             mainFlow2.addChild(hSprite);
         }
@@ -144,8 +144,8 @@ class CollectorPanel extends Process {
         var get2: String = Lang.t.get("Retour", null);
         var var228: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }> = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(3);
         var228[0] = cast var77;
-        var228[1] = cast { acts: [21], label: var218, cond: null };
-        var228[2] = cast { acts: [16], label: get2, cond: null };
+        var228[1] = cast { acts: [21], label: var218, cond: (null : (Void -> Bool)) };
+        var228[2] = cast { acts: [16], label: get2, cond: (null : (Void -> Bool)) };
         super.createControlLabel(cast hl.types.ArrayObj.alloc(var228));
         var mainFlow3: FlowBox = this.mainFlow;
         var var260: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
@@ -1645,7 +1645,7 @@ class CollectorPanel extends Process {
             }
         }
         var title: Text = Assets.makeText(var107, null, true, fTitle);
-        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
+        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite");
         if (flow != null) {
             flow.addChild(hSprite);
         }
@@ -1672,7 +1672,7 @@ class CollectorPanel extends Process {
             var790 = Lang.t.untranslated("");
         }
         var lore: Text = Assets.makeText(var790, Text.COLORS.get("ST"), true, fLore);
-        var hSprite2: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
+        var hSprite2: HSprite = new HSprite(Assets.ui, "walterWhite");
         if (flow != null) {
             flow.addChild(hSprite2);
         }
@@ -3372,8 +3372,8 @@ class CollectorPanel extends Process {
                 var var1411: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>;
                 var1411 = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(3);
                 var1411[0] = cast var54;
-                var1411[1] = cast { acts: [21], label: var1400, cond: null };
-                var1411[2] = cast { acts: [16], label: get2, cond: null };
+                var1411[1] = cast { acts: [21], label: var1400, cond: (null : (Void -> Bool)) };
+                var1411[2] = cast { acts: [16], label: get2, cond: (null : (Void -> Bool)) };
                 super.createControlLabel(cast hl.types.ArrayObj.alloc(var1411));
                 this.updateItemDesc();
             }
@@ -3678,7 +3678,7 @@ class MetaList extends h2d.Flow {
         if (var39 == null) {
             var39 = 0.0;
         }
-        var hSprite: HSprite = new HSprite(Assets.ui, "sliderButtonOff", 0, null);
+        var hSprite: HSprite = new HSprite(Assets.ui, "sliderButtonOff");
         if (listMask2 != null) {
             listMask2.addChild(hSprite);
         }

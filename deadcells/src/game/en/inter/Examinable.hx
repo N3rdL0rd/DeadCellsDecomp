@@ -60,7 +60,7 @@ class Examinable extends en.Interactive {
         if (var3 == null) {
             var3 = 0;
         }
-        var hSprite: HSprite = new HSprite(Assets.gameElements, "magnifier", var3, null);
+        var hSprite: HSprite = new HSprite(Assets.gameElements, "magnifier", var3);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite);
         }

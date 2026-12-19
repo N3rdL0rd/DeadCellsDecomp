@@ -98,7 +98,7 @@ class Tooltip extends Window {
         if (var6 == null) {
             var6 = 0;
         }
-        var hSprite: HSprite = new HSprite(Assets.gameElements, "uiTipPointer", var6, null);
+        var hSprite: HSprite = new HSprite(Assets.gameElements, "uiTipPointer", var6);
         if (win2 != null) {
             win2.addChild(hSprite);
         }

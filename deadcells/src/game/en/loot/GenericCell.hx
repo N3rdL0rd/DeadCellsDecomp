@@ -203,7 +203,7 @@ class GenericCell extends en.Loot {
         (cast this.magnetedTo : en.Hero).setHeadMode(tool.HeadMode.Electric(this.cell.coreColor, this.cell.outColor), 0.5, null);
         var fx2: Fx = this._level.fx;
         var cellOutColor: Int = this.cell.outColor;
-        var length2: Int = (pr.Level.inlineL41(this._level.entitiesByClass, 58390) : Array<Dynamic>).length;
+        var length2: Int = (pr.Level.inlineL41(this._level.entitiesByClass, 58390) : Array<Entity>).length;
         var var48: Null<Int> = (length2 >= 4 ? 7 : 50);
         fx2.pickUpUpgrade(h, cellOutColor, var48);
         super.destroy();
@@ -276,7 +276,7 @@ class GenericCell extends en.Loot {
         if (!this.cd._hasSetF(417333248, 0.06 * this.cd.baseFps, false)) {
             var var89: Float = this.dx + this.bdx;
             var var92: Float = this.dy + this.bdy;
-            this._level.fx.cell(this.cell.x, this.cell.y, (var89 < 0.0 ? -var89 : var89) + (var92 < 0.0 ? -var92 : var92), this.smokeColor, (pr.Level.inlineL41(this._level.entitiesByClass, 58390) : Array<Dynamic>).length >= 4);
+            this._level.fx.cell(this.cell.x, this.cell.y, (var89 < 0.0 ? -var89 : var89) + (var92 < 0.0 ? -var92 : var92), this.smokeColor, (pr.Level.inlineL41(this._level.entitiesByClass, 58390) : Array<Entity>).length >= 4);
         }
     }
 

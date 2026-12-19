@@ -615,7 +615,7 @@ class Fugitive extends en.Mob {
         if (var122 == null) {
             var122 = 0;
         }
-        var hSprite: HSprite = new HSprite(Assets.fxEnemy, "fxFugitiveCharge", var122, null);
+        var hSprite: HSprite = new HSprite(Assets.fxEnemy, "fxFugitiveCharge", var122);
         if (parentSprite != null) {
             parentSprite.addChild(hSprite);
         }

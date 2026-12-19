@@ -73,7 +73,7 @@ class SkinSelector extends GridSelector {
         if (var16 == null) {
             var16 = 0.0;
         }
-        var hSprite: HSprite = new HSprite(get2, "beheaded_idle", 0, null);
+        var hSprite: HSprite = new HSprite(get2, "beheaded_idle");
         if (skinContainer2 != null) {
             skinContainer2.addChild(hSprite);
         }
@@ -162,7 +162,7 @@ class SkinSelector extends GridSelector {
                     var219 = 0.0;
                 }
                 var hSprite2: HSprite;
-                hSprite2 = new HSprite(get3, s.model + "_idle", 0, null);
+                hSprite2 = new HSprite(get3, s.model + "_idle");
                 if (skinContainer3 != null) {
                     skinContainer3.addChild(hSprite2);
                 }

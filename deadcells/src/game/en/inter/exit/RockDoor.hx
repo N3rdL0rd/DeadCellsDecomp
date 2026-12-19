@@ -164,7 +164,7 @@ class RockDoor extends en.inter.Exit {
             if (var204 == null) {
                 var204 = 0.0;
             }
-            var hSprite: HSprite = new HSprite(this._level.slib, "tumulusDoorFx", 0, null);
+            var hSprite: HSprite = new HSprite(this._level.slib, "tumulusDoorFx");
             if (null != null) {
                 null.addChild(hSprite);
             }
@@ -193,7 +193,7 @@ class RockDoor extends en.inter.Exit {
             if (var243 == null) {
                 var243 = 0.0;
             }
-            var hSprite2: HSprite = new HSprite(this._level.slib, tname + "Background", 0, null);
+            var hSprite2: HSprite = new HSprite(this._level.slib, tname + "Background");
             if (null != null) {
                 null.addChild(hSprite2);
             }

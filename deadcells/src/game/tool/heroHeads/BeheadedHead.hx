@@ -36,7 +36,7 @@ class BeheadedHead extends tool.HeroHead {
             if (var11 == null) {
                 var11 = 0;
             }
-            var hSprite: HSprite = new HSprite(Assets.gameElements, "glasses", var11, null);
+            var hSprite: HSprite = new HSprite(Assets.gameElements, "glasses", var11);
             if (parent != null) {
                 parent.addChild(hSprite);
             }
@@ -73,7 +73,7 @@ class BeheadedHead extends tool.HeroHead {
             if (var7 == null) {
                 var7 = 0;
             }
-            var hSprite: HSprite = new HSprite(Assets.gameElements, "glasses", var7, null);
+            var hSprite: HSprite = new HSprite(Assets.gameElements, "glasses", var7);
             if (parent2 != null) {
                 parent2.addChild(hSprite);
             }

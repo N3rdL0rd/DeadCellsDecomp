@@ -824,7 +824,7 @@ class DookuArena extends DynamicBiomeDisp {
                 for (m in (cast r.markers : Array<Marker>)) {
                     if (m.kind == "CustomDeco" && m.customId == "chandelier") {
                         var hSprite: HSprite;
-                        hSprite = new HSprite(this.level.slib, "hotelFx", 0, null);
+                        hSprite = new HSprite(this.level.slib, "hotelFx");
                         if (null != null) {
                             null.addChild(hSprite);
                         }

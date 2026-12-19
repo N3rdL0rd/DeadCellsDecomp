@@ -219,7 +219,7 @@ class SpikedSatyr extends en.Mob {
         if (var148 == null) {
             var148 = 0;
         }
-        var hSprite: HSprite = new HSprite(Assets.fx, "fxSpin", var148, null);
+        var hSprite: HSprite = new HSprite(Assets.fx, "fxSpin", var148);
         if (parentSprite != null) {
             parentSprite.addChild(hSprite);
         }

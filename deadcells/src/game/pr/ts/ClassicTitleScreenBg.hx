@@ -25,7 +25,7 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
     public function new(wrapper: h2d.Object<Dynamic>, titleLib: SpriteLib) {
         var __dcNs: Null<Bool> = null;
         super(wrapper, titleLib);
-        var hSprite: HSprite = new HSprite(titleLib, "titleScreen", 0, null);
+        var hSprite: HSprite = new HSprite(titleLib, "titleScreen");
         if (wrapper != null) {
             wrapper.addChild(hSprite);
         }
@@ -38,7 +38,7 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
             hSprite.smooth = __dcNs;
         }
         this.bg = hSprite;
-        var hSprite2: HSprite = new HSprite(titleLib, "titleFrontLand", 0, null);
+        var hSprite2: HSprite = new HSprite(titleLib, "titleFrontLand");
         if (wrapper != null) {
             wrapper.addChild(hSprite2);
         }

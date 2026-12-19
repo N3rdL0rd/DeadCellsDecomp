@@ -66,7 +66,7 @@ class MonsterDoor extends en.inter.ZDoor {
         if (var5 == null) {
             var5 = 0;
         }
-        var hSprite: HSprite = new HSprite(this._level.slib, "monsterDoorBack", var5, null);
+        var hSprite: HSprite = new HSprite(this._level.slib, "monsterDoorBack", var5);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite);
         }
@@ -98,7 +98,7 @@ class MonsterDoor extends en.inter.ZDoor {
         if (var118 == null) {
             var118 = 0;
         }
-        var hSprite2: HSprite = new HSprite(this._level.slib, "monsterDoorCircleShadow", var118, null);
+        var hSprite2: HSprite = new HSprite(this._level.slib, "monsterDoorCircleShadow", var118);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite2);
         }
@@ -125,7 +125,7 @@ class MonsterDoor extends en.inter.ZDoor {
         if (var144 == null) {
             var144 = 0;
         }
-        var hSprite3: HSprite = new HSprite(this._level.slib, "monsterDoorCircle", var144, null);
+        var hSprite3: HSprite = new HSprite(this._level.slib, "monsterDoorCircle", var144);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite3);
         }
@@ -162,7 +162,7 @@ class MonsterDoor extends en.inter.ZDoor {
             if (var181 == null) {
                 var181 = 0;
             }
-            var w1: HSprite = new HSprite(loreAtlas, "woodJunk1", var181, null);
+            var w1: HSprite = new HSprite(loreAtlas, "woodJunk1", var181);
             if (__dcNp != null) {
                 __dcNp.addChild(w1);
             }
@@ -186,7 +186,7 @@ class MonsterDoor extends en.inter.ZDoor {
             if (var196 == null) {
                 var196 = 0;
             }
-            var w2: HSprite = new HSprite(loreAtlas, "woodJunk2", var196, null);
+            var w2: HSprite = new HSprite(loreAtlas, "woodJunk2", var196);
             if (__dcNp != null) {
                 __dcNp.addChild(w2);
             }
@@ -210,7 +210,7 @@ class MonsterDoor extends en.inter.ZDoor {
             if (var211 == null) {
                 var211 = 0;
             }
-            var w3: HSprite = new HSprite(loreAtlas, "woodJunk3", var211, null);
+            var w3: HSprite = new HSprite(loreAtlas, "woodJunk3", var211);
             if (__dcNp != null) {
                 __dcNp.addChild(w3);
             }

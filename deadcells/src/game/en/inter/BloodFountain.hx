@@ -58,7 +58,7 @@ class BloodFountain extends en.Interactive {
             if (var58 == null) {
                 var58 = 0;
             }
-            var hSprite: HSprite = new HSprite(this._level.slib, "bloodFountainFlow_noblood", var58, null);
+            var hSprite: HSprite = new HSprite(this._level.slib, "bloodFountainFlow_noblood", var58);
             if (spr2 != null) {
                 spr2.addChild(hSprite);
             }
@@ -86,7 +86,7 @@ class BloodFountain extends en.Interactive {
             if (var76 == null) {
                 var76 = 0;
             }
-            var hSprite2: HSprite = new HSprite(this._level.slib, "bloodFountainFlow", var76, null);
+            var hSprite2: HSprite = new HSprite(this._level.slib, "bloodFountainFlow", var76);
             if (spr3 != null) {
                 spr3.addChild(hSprite2);
             }

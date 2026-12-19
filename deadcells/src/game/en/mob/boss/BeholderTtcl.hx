@@ -475,7 +475,7 @@ class BeholderTtcl extends en.Mob {
         this.spr.get_anim().registerStateAnim("groundTentacleIdle" + this.idLevel, 0, this.getSpeedAnim(), null);
         this.spr.get_anim().registerTransition("groundTentacleAtk" + this.idLevel, "groundTentacleIdle" + this.idLevel, "groundTentacleAtkIdle" + this.idLevel, null, null, null);
         this.sprScaleY = (this._isInGround ? 0.0 : 1.0);
-        var hSprite: HSprite = new HSprite(Assets.fxEnemy, "fxDashBeholderA", 0, null);
+        var hSprite: HSprite = new HSprite(Assets.fxEnemy, "fxDashBeholderA");
         if (null != null) {
             null.addChild(hSprite);
         }

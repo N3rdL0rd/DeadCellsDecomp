@@ -44,7 +44,7 @@ class ShopReroll extends en.Interactive {
         super.setGlowColor(16416773, null, null, null);
         this.spr.blendMode = h2d.BlendMode.None;
         this._level.lDisp.applyLayerConf(this.spr, "MainAction");
-        this.icon = new h2d.Bitmap(Assets.gameElements.getTile("shopCatReroll", 0, (null : libs.heaps.slib.TileFlipMode)), null);
+        this.icon = new h2d.Bitmap(Assets.gameElements.getTile("shopCatReroll"), null);
         this._level.scroller.addChildAt(this.icon, Const.DP_ROOM_BACK);
         var iconTile: h2d.Tile = this.icon.tile;
         iconTile.dx = -Std.int(0.5 * iconTile.width);

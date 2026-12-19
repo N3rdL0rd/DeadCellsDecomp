@@ -2011,7 +2011,9 @@ class Tumulus extends BiomeDisp {
                             var120 = cx + cy * lmap4.wid;
                             var decoGrid2: Array<Int>;
                             decoGrid2 = lmap4.decoGrid;
-                            decoGrid2[var120] = decoGrid2[var120] | 4;
+                            var varrmw0: Int;
+                            varrmw0 = decoGrid2[var120];
+                            decoGrid2[var120] = varrmw0 | 4;
                         }
                     }
                 }

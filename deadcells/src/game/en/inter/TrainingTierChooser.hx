@@ -52,7 +52,7 @@ class TrainingTierChooser extends en.Interactive {
         if (var55 == null) {
             var55 = 0;
         }
-        var hSprite: HSprite = new HSprite(get3, "scrollerHotelGlow", var55, null);
+        var hSprite: HSprite = new HSprite(get3, "scrollerHotelGlow", var55);
         if (spr2 != null) {
             spr2.addChild(hSprite);
         }
@@ -80,7 +80,7 @@ class TrainingTierChooser extends en.Interactive {
         if (var73 == null) {
             var73 = 0;
         }
-        var hSprite2: HSprite = new HSprite(get4, "scrollerHotelGlow", var73, null);
+        var hSprite2: HSprite = new HSprite(get4, "scrollerHotelGlow", var73);
         if (spr3 != null) {
             spr3.addChild(hSprite2);
         }
@@ -108,7 +108,7 @@ class TrainingTierChooser extends en.Interactive {
         if (var92 == null) {
             var92 = 0;
         }
-        var hSprite3: HSprite = new HSprite(get5, "scrollerHotelGlow", var92, null);
+        var hSprite3: HSprite = new HSprite(get5, "scrollerHotelGlow", var92);
         if (spr4 != null) {
             spr4.addChild(hSprite3);
         }

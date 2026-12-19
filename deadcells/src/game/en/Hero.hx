@@ -1014,7 +1014,7 @@ class Hero extends Entity {
         for (var30 in pr.Infection.getRulesActivatingAtTier(this._level.game.data.infectionTier)) {
             iconList.push(Assets.getInfectionRule(var30.ruleId));
         }
-        this._level.game.log.titleWithIconList(GetText.inlineL113(Lang.t, "Your malaise tier has increased!", null), iconList, 16754176, Assets.gameElements.getTile("affectInfection", 0, (null : libs.heaps.slib.TileFlipMode)));
+        this._level.game.log.titleWithIconList(GetText.inlineL113(Lang.t, "Your malaise tier has increased!", null), iconList, 16754176, Assets.gameElements.getTile("affectInfection"));
     }
 
     public function getInfectionTickLimitS(): Null<Float> {
@@ -1100,11 +1100,11 @@ class Hero extends Entity {
             var gameHud: HUD = this._level.game.hud;
             var11 = this._level.game.data.killCount;
             if (gameHud.game.data.maxKillCount >= Std.int(Std.int(cast 60))) {
-                gameHud.killCount.setIcon(Assets.fx.getTile("iconPerfect60", 0, (null : libs.heaps.slib.TileFlipMode)));
+                gameHud.killCount.setIcon(Assets.fx.getTile("iconPerfect60"));
                 gameHud.killCount.onResize();
             } else {
                 if (gameHud.game.data.maxKillCount >= Std.int(Std.int(cast 60) * 0.5)) {
-                    gameHud.killCount.setIcon(Assets.fx.getTile("iconPerfect30", 0, (null : libs.heaps.slib.TileFlipMode)));
+                    gameHud.killCount.setIcon(Assets.fx.getTile("iconPerfect30"));
                     gameHud.killCount.onResize();
                 }
             }
@@ -1331,7 +1331,7 @@ class Hero extends Entity {
         var trailLength: Int = this.trail.length;
         var e: HSprite;
         for (i in 0...trailLength) {
-            e = new HSprite(this.spr.lib, this.spr.groupName, this.spr.frame, null);
+            e = new HSprite(this.spr.lib, this.spr.groupName, this.spr.frame);
             this._level.scroller.addChildAt(e, Const.DP_ROOM_MAIN);
             var ePivot: SpritePivot;
             ePivot = e.pivot;
@@ -3842,7 +3842,7 @@ this.applyHudLockFade();
                             }
                             var382 = "BankFloor1Keycard";
                             if (var19 == "BankFloor1Keycard") {
-                                (pr.Level.inlineL41(this._level.entitiesByClass, 28307) : Array<Dynamic>)[0].openAndUnlock();
+                                (pr.Level.inlineL41(this._level.entitiesByClass, 28307) : Array<en.inter.door.BankNpcDoor>)[0].openAndUnlock();
                             }
                             var389 = 0;
                             var394 = pr.Level.inlineL41(this._level.entitiesByClass, 63440);
@@ -5912,7 +5912,7 @@ this.applyHudLockFade();
             } else {
                 e.text(reason, 16760576, true);
             }
-            e.icon(Assets.ui.getTile("iconCursed18", 0, (null : libs.heaps.slib.TileFlipMode)));
+            e.icon(Assets.ui.getTile("iconCursed18"));
             e.text(GetText.inlineL113(Lang.t, "Un seul coup reçu... et vous êtes MORT. Eliminez ::n:: ennemis pour lever cette malédiction.", { _n: count }), null, true);
             if (this._level.game.isScoring()) {
                 e.text(GetText.inlineL113(Lang.t, "Une fois levée, vous gagnerez 25 points supplémentaires !", null), 16760576);
@@ -7359,7 +7359,7 @@ this.applyHudLockFade();
                 }
                 langT = Lang.t;
                 var907 = GetText.inlineL113(langT, "Mort évitée !", null);
-                tile = Assets.gameElements.getTile("affectCurse", 0, (null : libs.heaps.slib.TileFlipMode));
+                tile = Assets.gameElements.getTile("affectCurse");
                 gameLog.textWithTitle(var19, var907, null, tile);
                 var911 = this._level;
                 fx2 = this._level.fx;

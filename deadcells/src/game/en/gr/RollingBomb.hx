@@ -224,7 +224,7 @@ class RollingBomb extends en.Grenade {
         if (var33 == null) {
             var33 = 0.0;
         }
-        var hSprite: HSprite = new HSprite(Assets.gameElements, (this.isFromHero ? "cannonballAllyLight" : "cannonballLight"), 0, null);
+        var hSprite: HSprite = new HSprite(Assets.gameElements, (this.isFromHero ? "cannonballAllyLight" : "cannonballLight"));
         if (null != null) {
             null.addChild(hSprite);
         }

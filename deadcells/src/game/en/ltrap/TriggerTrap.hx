@@ -60,7 +60,7 @@ class TriggerTrap extends en.LevelTrap {
     public override function initGfx(): Void {
         super.initGfx();
         super.initSprite(Assets.gameElements, "fixation", 0.5, 0.5, Const.DP_FOREGROUND, null, null, null);
-        var var57: Float = this.radius / Assets.gameElements.getTile("chain", 0, (null : libs.heaps.slib.TileFlipMode)).width;
+        var var57: Float = this.radius / Assets.gameElements.getTile("chain").width;
         var var8: Int;
         var var21: Int;
         if (var57 > 0.0) {
@@ -97,7 +97,7 @@ class TriggerTrap extends en.LevelTrap {
                 var72 = 0;
             }
             var e: HSprite;
-            e = new HSprite(Assets.gameElements, "chain", var72, null);
+            e = new HSprite(Assets.gameElements, "chain", var72);
             if (null != null) {
                 null.addChild(e);
             }
@@ -181,7 +181,7 @@ class TriggerTrap extends en.LevelTrap {
         if (var177 == null) {
             var177 = 0;
         }
-        var hSprite: HSprite = new HSprite(Assets.gameElements, "rondin", var177, null);
+        var hSprite: HSprite = new HSprite(Assets.gameElements, "rondin", var177);
         if (null != null) {
             null.addChild(hSprite);
         }

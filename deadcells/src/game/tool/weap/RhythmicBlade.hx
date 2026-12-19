@@ -42,7 +42,7 @@ class RhythmicBlade extends tool.Cooldown.Weapon {
         if (var8 == null) {
             var8 = 0.0;
         }
-        var hSprite: HSprite = new HSprite(Assets.fx, "fxOudeNoteWhite", 0, null);
+        var hSprite: HSprite = new HSprite(Assets.fx, "fxOudeNoteWhite");
         if (__dcNp != null) {
             __dcNp.addChild(hSprite);
         }
@@ -96,7 +96,7 @@ class RhythmicBlade extends tool.Cooldown.Weapon {
                     var20 = 99999;
                 }
                 var p: HSprite;
-                p = new HSprite(Assets.fxWeapon, var58, 0, null);
+                p = new HSprite(Assets.fxWeapon, var58);
                 if (ownerSpr != null) {
                     ownerSpr.addChild(p);
                 }

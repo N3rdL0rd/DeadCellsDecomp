@@ -67,7 +67,7 @@ class WiggleWhip extends tool.Cooldown.Weapon {
         this.wigglingChain.getEndX = () -> this.displayBoulderPosX();
         this.wigglingChain.getEndY = () -> this.displayBoulderPosY();
         this.wigglingChain.setVisible(false);
-        this.chainBoulderSprite = new HSprite(Assets.gameElements, "wiggleWhipBall", 0, null);
+        this.chainBoulderSprite = new HSprite(Assets.gameElements, "wiggleWhipBall");
         var chainBoulderSpritePivot: SpritePivot = this.chainBoulderSprite.pivot;
         chainBoulderSpritePivot.centerFactorX = 0.5;
         chainBoulderSpritePivot.centerFactorY = 0.5;

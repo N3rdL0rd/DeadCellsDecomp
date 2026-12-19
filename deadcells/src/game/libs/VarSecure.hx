@@ -51,7 +51,9 @@ class VarSecure {
         for (i in 0...this.dummies.length) {
             var dummies2: Array<Dynamic>;
             dummies2 = this.dummies;
-            dummies2[i] = dummies2[i] + (this.key1 + i);
+            var varrmw0: Dynamic;
+            varrmw0 = dummies2[i];
+            dummies2[i] = varrmw0 + (this.key1 + i);
         }
     }
 }

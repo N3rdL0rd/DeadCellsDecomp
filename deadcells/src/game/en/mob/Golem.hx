@@ -644,7 +644,7 @@ class Golem extends en.Mob {
                 var23 = 0;
             }
             var e: HSprite;
-            e = new HSprite(assetsFxEnemy, "golemOrgue", var23, null);
+            e = new HSprite(assetsFxEnemy, "golemOrgue", var23);
             if (null != null) {
                 null.addChild(e);
             }
@@ -676,7 +676,7 @@ class Golem extends en.Mob {
             e.scaleX = var80;
             e.posChanged = true;
             e.scaleY = var80;
-            this.orgues.push(cast { e: e, s: s, t: -0.2 + Math.random() * 0.2 });
+            this.orgues.push({ e: e, s: s, t: -0.2 + Math.random() * 0.2 });
         }
     }
 

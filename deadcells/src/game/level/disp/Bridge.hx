@@ -682,7 +682,7 @@ class Bridge extends BiomeDisp {
         if (var70 == null) {
             var70 = 0;
         }
-        var hSprite: HSprite = new HSprite(Assets.fx, "fxMoonHalo", var70, null);
+        var hSprite: HSprite = new HSprite(Assets.fx, "fxMoonHalo", var70);
         if (p != null) {
             p.addChild(hSprite);
         }

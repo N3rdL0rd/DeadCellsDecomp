@@ -281,7 +281,9 @@ class ClockTower extends BiomeDisp {
                             var344 = cx + cy * lmap4.wid;
                             var decoGrid2: Array<Int>;
                             decoGrid2 = lmap4.decoGrid;
-                            decoGrid2[var344] = decoGrid2[var344] | 2;
+                            var varrmw0: Int;
+                            varrmw0 = decoGrid2[var344];
+                            decoGrid2[var344] = varrmw0 | 2;
                         }
                     }
                     super.addPixelTile(this.groupFrontWalls, t1, var278, var282 + (vdir > 0 ? 2 : 0), null, null, null, null, null, null);
@@ -349,7 +351,7 @@ class ClockTower extends BiomeDisp {
                 if (var19 == null) {
                     var19 = 0.0;
                 }
-                e = new HSprite(this.level.slib, "bridgeArch", 0, null);
+                e = new HSprite(this.level.slib, "bridgeArch");
                 if (__dcNp != null) {
                     __dcNp.addChild(e);
                 }
@@ -618,7 +620,7 @@ class ClockTower extends BiomeDisp {
         var var225: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
         var var65: LibGroup = (var221 == null ? atlas.currentGroup : atlas.groups.get(var221));
         for (var228 in var65.anim) {
-            var225.push(atlas.getTile(var221, var228, (null : libs.heaps.slib.TileFlipMode)));
+            var225.push(atlas.getTile(var221, var228));
         }
         var cloudTiles: Array<h2d.Tile> = var225;
         var cloudAvgArea: Float = 0.0;

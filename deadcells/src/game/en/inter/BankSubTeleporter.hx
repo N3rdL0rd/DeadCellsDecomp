@@ -52,12 +52,12 @@ class BankSubTeleporter extends en.inter.SubTeleporter {
                     }
                     return;
                 }
-                (pr.Level.inlineL41(this._level.entitiesByClass, 44218) : Array<Dynamic>)[0].callFromLevel(to.pt.cy);
+                (pr.Level.inlineL41(this._level.entitiesByClass, 44218) : Array<en.inter.elevator.MultiFloorElevator>)[0].callFromLevel(to.pt.cy);
                 this.activated = true;
                 new cine.SubTeleportation(by, this, to.pt, to.isTeleporter, null, null);
                 return;
             case "MI_BankChallenge":
-                new cine.SubTeleportation(by, this, to.pt, to.isTeleporter, function() {}, () -> (pr.Level.inlineL41(this._level.entitiesByClass, 37352) : Array<Dynamic>)[0].endChallenge(true));
+                new cine.SubTeleportation(by, this, to.pt, to.isTeleporter, function() {}, () -> (pr.Level.inlineL41(this._level.entitiesByClass, 37352) : Array<en.MIChallengeRoom>)[0].endChallenge(true));
                 return;
             default:
                 this.activated = true;

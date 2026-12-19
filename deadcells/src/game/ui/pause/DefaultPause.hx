@@ -1064,7 +1064,7 @@ class DefaultPause extends Pause {
         if (var493 == null) {
             var493 = 0;
         }
-        var hSprite: HSprite = new HSprite(Assets.ui, "selectMid", var493, null);
+        var hSprite: HSprite = new HSprite(Assets.ui, "selectMid", var493);
         var zzParent0: h2d.Object<Dynamic> = null;
         if (zzParent0 != null) {
             zzParent0.addChild(hSprite);
@@ -1097,7 +1097,7 @@ class DefaultPause extends Pause {
         if (var518 == null) {
             var518 = 0;
         }
-        var hSprite4: HSprite = new HSprite(Assets.ui, "arrow", var518, null);
+        var hSprite4: HSprite = new HSprite(Assets.ui, "arrow", var518);
         if (flowMiddleWea2 != null) {
             flowMiddleWea2.addChild(hSprite4);
         }
@@ -1126,7 +1126,7 @@ class DefaultPause extends Pause {
         if (var547 == null) {
             var547 = 0;
         }
-        var hSprite5: HSprite = new HSprite(Assets.ui, "arrowReverse", var547, null);
+        var hSprite5: HSprite = new HSprite(Assets.ui, "arrowReverse", var547);
         if (flowMiddleWea3 != null) {
             flowMiddleWea3.addChild(hSprite5);
         }
@@ -1157,7 +1157,7 @@ class DefaultPause extends Pause {
         if (var576 == null) {
             var576 = 0;
         }
-        var hSprite2: HSprite = new HSprite(Assets.ui, "arrow", var576, null);
+        var hSprite2: HSprite = new HSprite(Assets.ui, "arrow", var576);
         if (flowMiddleSki2 != null) {
             flowMiddleSki2.addChild(hSprite2);
         }
@@ -1186,7 +1186,7 @@ class DefaultPause extends Pause {
         if (var601 == null) {
             var601 = 0;
         }
-        var hSprite3: HSprite = new HSprite(Assets.ui, "arrowReverse", var601, null);
+        var hSprite3: HSprite = new HSprite(Assets.ui, "arrowReverse", var601);
         if (flowMiddleSki3 != null) {
             flowMiddleSki3.addChild(hSprite3);
         }
@@ -1227,7 +1227,7 @@ class DefaultPause extends Pause {
             if (pr.Game.ME.hero.inventory.hasWeaponInBackpack()) {
                 this.skillBackpack.useItem(item);
             }
-            var backpackTile: h2d.Tile = Assets.ui.getTile("btnBackpack", 0, (null : libs.heaps.slib.TileFlipMode));
+            var backpackTile: h2d.Tile = Assets.ui.getTile("btnBackpack");
             backpackTile.dx = -Std.int(0.5 * backpackTile.width);
             backpackTile.dy = -Std.int(0.5 * backpackTile.height);
             this.skillBackpack.setCustomIcon(backpackTile);
@@ -2999,7 +2999,7 @@ class DefaultPause extends Pause {
                 var flowPerks2: h2d.Flow;
                 flowPerks2 = this.flowPerks;
                 var hSprite: HSprite;
-                hSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
+                hSprite = new HSprite(Assets.ui, "walterWhite");
                 if (flowPerks2 != null) {
                     flowPerks2.addChild(hSprite);
                 }
@@ -3146,7 +3146,7 @@ class DefaultPause extends Pause {
             var171 = Main.ME;
             options2 = var171.options;
             tt.customScale = var171.options.itemDescTextScale;
-            this.perks.push(cast { f: flow, bmp: bmp, t: tt, l: line });
+            this.perks.push({ f: flow, bmp: bmp, t: tt, l: line });
         }
         if (this.getPerkPagesCount() > 1) {
             var clScroll: ControlLabel = new ControlLabel([26, 27], Lang.t.untranslated((this.perkPage + 1) + "/" + this.getPerkPagesCount()), null, null, null, null);

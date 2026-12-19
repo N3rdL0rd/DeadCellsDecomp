@@ -31,7 +31,7 @@ class GameOver extends Process {
         this.f.set_isVertical(true);
         this.f.set_horizontalAlign(h2d.FlowAlign.Middle);
         var f2: h2d.Flow = this.f;
-        var hSprite: HSprite = new HSprite(Assets.gameElements, "levelNameLine", 0, null);
+        var hSprite: HSprite = new HSprite(Assets.gameElements, "levelNameLine");
         if (f2 != null) {
             f2.addChild(hSprite);
         }
@@ -83,7 +83,7 @@ class GameOver extends Process {
         if (var55 == null) {
             var55 = 0;
         }
-        var hSprite2: HSprite = new HSprite(Assets.gameElements, "levelNameLine", var55, null);
+        var hSprite2: HSprite = new HSprite(Assets.gameElements, "levelNameLine", var55);
         if (f3 != null) {
             f3.addChild(hSprite2);
         }

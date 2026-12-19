@@ -44,12 +44,12 @@ class UIDlc extends Process {
         this.title = Assets.makeMedievalText(GetText.inlineL113(Lang.t, "Contenu Additionnel", null), null, this.fb, null);
         this.title.set_textAlign(h2d.Align.MultilineCenter);
         var var30: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }> = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(2);
-        var30[0] = cast { acts: [14], label: Lang.t.get("Valider", null), cond: null };
-        var30[1] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: null };
+        var30[0] = cast { acts: [14], label: Lang.t.get("Valider", null), cond: (null : (Void -> Bool)) };
+        var30[1] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) };
         super.createControlLabel(cast hl.types.ArrayObj.alloc(var30));
         this.mask = new h2d.Mask(0, 0, this.fb);
         this.fMenu = new h2d.Flow(this.mask);
-        this.selection = new h2d.TileGroup.ScaleGrid(Assets.ui.getTile("boxSelect", 0, (null : libs.heaps.slib.TileFlipMode)), 8, 8, null);
+        this.selection = new h2d.TileGroup.ScaleGrid(Assets.ui.getTile("boxSelect"), 8, 8, null);
         this.fMenu.onBeforeReflow = function() {
         var var36: Int;
         var dlcId: tool.DLCId;
@@ -92,7 +92,7 @@ class UIDlc extends Process {
         if (var56 == null) {
             var56 = 0.0;
         }
-        var hSprite: HSprite = new HSprite(Assets.ui, "sliderButtonOff", 0, null);
+        var hSprite: HSprite = new HSprite(Assets.ui, "sliderButtonOff");
         if (mask2 != null) {
             mask2.addChild(hSprite);
         }

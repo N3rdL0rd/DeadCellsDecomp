@@ -51,7 +51,7 @@ class SecretLever extends en.Interactive {
         if (var3 == null) {
             var3 = 0;
         }
-        var hSprite: HSprite = new HSprite(Assets.gameElements, "portalRune", var3, null);
+        var hSprite: HSprite = new HSprite(Assets.gameElements, "portalRune", var3);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite);
         }
@@ -78,7 +78,7 @@ class SecretLever extends en.Interactive {
         if (var45 == null) {
             var45 = 0;
         }
-        var hSprite2: HSprite = new HSprite(Assets.common, "wallSecret", var45, null);
+        var hSprite2: HSprite = new HSprite(Assets.common, "wallSecret", var45);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite2);
         }

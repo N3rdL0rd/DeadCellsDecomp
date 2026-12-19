@@ -49,7 +49,7 @@ class CustomItemManager extends Process {
         if (cg != null) {
             cg.blur();
         }
-        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
+        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite");
         var zzParent0: h2d.Object<Dynamic> = null;
         if (zzParent0 != null) {
             zzParent0.addChild(hSprite);
@@ -85,13 +85,13 @@ class CustomItemManager extends Process {
         this.fbItems.set_verticalAlign(h2d.FlowAlign.Middle);
         this.fbItems.set_horizontalAlign(h2d.FlowAlign.Middle);
         this.root.addChildAt(this.fbItems, 1);
-        this.selectionSG = new h2d.TileGroup.ScaleGrid(Assets.ui.getTile("boxSelect", 0, (null : libs.heaps.slib.TileFlipMode)), 8, 8, null);
+        this.selectionSG = new h2d.TileGroup.ScaleGrid(Assets.ui.getTile("boxSelect"), 8, 8, null);
         this.root.addChildAt(this.selectionSG, 2);
         var var49: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }> = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(4);
         var49[0] = cast { acts: [22, 23], label: Lang.t.get("Changer de groupe d'objet", null), cond: () -> group != null };
-        var49[1] = cast { acts: [21], label: Lang.t.get("Défaut", null), cond: null };
-        var49[2] = cast { acts: [20], label: Lang.t.get("Sélectionner/Désélectionner tout", null), cond: null };
-        var49[3] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: null };
+        var49[1] = cast { acts: [21], label: Lang.t.get("Défaut", null), cond: (null : (Void -> Bool)) };
+        var49[2] = cast { acts: [20], label: Lang.t.get("Sélectionner/Désélectionner tout", null), cond: (null : (Void -> Bool)) };
+        var49[3] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) };
         super.createControlLabel(cast hl.types.ArrayObj.alloc(var49));
         this.items = ([] : Array<{ var cx: Int; var cy: Int; var f: h2d.Flow; var id: String; var isLocked: Bool; }>);
         this.mask = new h2d.Mask(0, 0, null);
@@ -127,7 +127,7 @@ class CustomItemManager extends Process {
         if (var191 == null) {
             var191 = 0.0;
         }
-        var hSprite2: HSprite = new HSprite(Assets.ui, "sliderButtonOff", 0, null);
+        var hSprite2: HSprite = new HSprite(Assets.ui, "sliderButtonOff");
         if (mask2 != null) {
             mask2.addChild(hSprite2);
         }
@@ -167,7 +167,7 @@ class CustomItemManager extends Process {
             f.set_horizontalSpacing(Std.int(this.get_pixelScale() * 5.0));
             switch (i) {
                 case 0:
-                    statusIcon = new HSprite(Assets.ui, "locked", 0, null);
+                    statusIcon = new HSprite(Assets.ui, "locked");
                     if (f != null) {
                         f.addChild(statusIcon);
                     }

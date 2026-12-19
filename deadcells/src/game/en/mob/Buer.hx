@@ -55,7 +55,7 @@ class Buer extends en.Mob {
         this.spr.get_anim().registerStateAnim("Walk", 0, null, null);
         var fxBuer: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.FxBuer);
         if (fxBuer != null) {
-            this.backFx = new HSprite(fxBuer, "fxBuerIdle", (null : Null<Int>), null);
+            this.backFx = new HSprite(fxBuer, "fxBuerIdle");
             var backFxPivot: SpritePivot = this.backFx.pivot;
             backFxPivot.centerFactorX = 0.5;
             backFxPivot.centerFactorY = 0.5;

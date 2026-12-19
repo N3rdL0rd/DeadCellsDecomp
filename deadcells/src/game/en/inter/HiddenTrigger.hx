@@ -468,7 +468,7 @@ class HiddenTrigger extends en.Interactive {
                             if (Std.is(by, en.Hero)) {
                                 hero = (cast by : en.Hero);
                                 var hasBanker: Bool;
-                                hasBanker = (pr.Level.inlineL41(this._level.entitiesByClass, 37380) : Array<Dynamic>)[0] != null;
+                                hasBanker = (pr.Level.inlineL41(this._level.entitiesByClass, 37380) : Array<en.inter.npc.Banker>)[0] != null;
                                 var var659: Bool;
                                 if (hero.hasSkin(null, "PrisonerGold")) {
                                     var userStory: tool.StoryManager;
@@ -1930,9 +1930,9 @@ class HiddenTrigger extends en.Interactive {
                             }
                             this.used = false;
                         case "startAmazonBrutalBossFight":
-                            survival = (pr.Level.inlineL41(this._level.entitiesByClass, 17814) : Array<Dynamic>)[0];
-                            tactic = (pr.Level.inlineL41(this._level.entitiesByClass, 52880) : Array<Dynamic>)[0];
-                            brutal = (pr.Level.inlineL41(this._level.entitiesByClass, 38651) : Array<Dynamic>)[0];
+                            survival = (pr.Level.inlineL41(this._level.entitiesByClass, 17814) : Array<en.mob.AmazonSurvival>)[0];
+                            tactic = (pr.Level.inlineL41(this._level.entitiesByClass, 52880) : Array<en.mob.AmazonTactic>)[0];
+                            brutal = (pr.Level.inlineL41(this._level.entitiesByClass, 38651) : Array<en.mob.AmazonBrutal>)[0];
                             if (Std.is(by, en.Hero) && (survival != null && survival.life > 0 && !survival.destroyed || tactic != null && tactic.life > 0 && !tactic.destroyed || brutal != null && brutal.life > 0 && !brutal.destroyed)) {
                                 new cine.StartAmazonBrutalBossFight((cast by : en.Hero));
                                 var var2097: Int;
@@ -1967,7 +1967,7 @@ class HiddenTrigger extends en.Interactive {
                                 this.used = false;
                             }
                         case "startAmazonSurvivalBossFight":
-                            survival = (pr.Level.inlineL41(this._level.entitiesByClass, 17814) : Array<Dynamic>)[0];
+                            survival = (pr.Level.inlineL41(this._level.entitiesByClass, 17814) : Array<en.mob.AmazonSurvival>)[0];
                             if (Std.is(by, en.Hero) && survival != null && survival.life > 0 && !survival.destroyed) {
                                 new cine.StartAmazonSurvivalBossFight((cast by : en.Hero));
                                 var var2140: Int;
@@ -2002,8 +2002,8 @@ class HiddenTrigger extends en.Interactive {
                                 this.used = false;
                             }
                         case "startAmazonTacticBossFight":
-                            survival = (pr.Level.inlineL41(this._level.entitiesByClass, 17814) : Array<Dynamic>)[0];
-                            tactic = (pr.Level.inlineL41(this._level.entitiesByClass, 52880) : Array<Dynamic>)[0];
+                            survival = (pr.Level.inlineL41(this._level.entitiesByClass, 17814) : Array<en.mob.AmazonSurvival>)[0];
+                            tactic = (pr.Level.inlineL41(this._level.entitiesByClass, 52880) : Array<en.mob.AmazonTactic>)[0];
                             if (Std.is(by, en.Hero) && (survival != null && survival.life > 0 && !survival.destroyed || tactic != null && tactic.life > 0 && !tactic.destroyed)) {
                                 new cine.StartAmazonTacticBossFight((cast by : en.Hero));
                                 var var2195: Int;

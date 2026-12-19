@@ -376,7 +376,7 @@ class Bank extends BiomeDisp {
                 if (var496 == null) {
                     var496 = 0;
                 }
-                var grad: HSprite = new HSprite(this.level.slib, "bankRampParkourroom", var496, null);
+                var grad: HSprite = new HSprite(this.level.slib, "bankRampParkourroom", var496);
                 if (null != null) {
                     null.addChild(grad);
                 }
@@ -495,7 +495,9 @@ class Bank extends BiomeDisp {
                 decoGrid2 = lmap2.decoGrid;
                 var var59: Int;
                 var59 = 1 << Type.enumIndex(var22);
-                decoGrid2[var56] = decoGrid2[var56] | var59;
+                var varrmw0: Int;
+                varrmw0 = decoGrid2[var56];
+                decoGrid2[var56] = varrmw0 | var59;
             }
         }
     }
@@ -574,7 +576,9 @@ class Bank extends BiomeDisp {
                             decoGrid2 = lmap2.decoGrid;
                             var var179: Int;
                             var179 = 1 << Type.enumIndex(var172);
-                            decoGrid2[var176] = decoGrid2[var176] | var179;
+                            var varrmw0: Int;
+                            varrmw0 = decoGrid2[var176];
+                            decoGrid2[var176] = varrmw0 | var179;
                         }
                     }
                 }
@@ -784,7 +788,9 @@ class Bank extends BiomeDisp {
                 var53 = cx + i + (cy + j) * lmap3.wid;
                 var decoGrid2: Array<Int>;
                 decoGrid2 = lmap3.decoGrid;
-                decoGrid2[var53] = decoGrid2[var53] | 8388608;
+                var varrmw0: Int;
+                varrmw0 = decoGrid2[var53];
+                decoGrid2[var53] = varrmw0 | 8388608;
             }
         }
         return true;

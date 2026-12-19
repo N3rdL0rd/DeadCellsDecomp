@@ -70,7 +70,7 @@ class BossGrenade extends en.Grenade {
         } else {
             spr2.setEmptyTexture();
         }
-        var hSprite: HSprite = new HSprite(Assets.gameElements, "ennemyGrenadeGlowBoss", 0, null);
+        var hSprite: HSprite = new HSprite(Assets.gameElements, "ennemyGrenadeGlowBoss");
         if (__dcNp != null) {
             __dcNp.addChild(hSprite);
         }

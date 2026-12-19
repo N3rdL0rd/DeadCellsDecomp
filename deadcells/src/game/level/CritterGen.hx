@@ -28,7 +28,7 @@ class CritterGen {
         if (var4 == null) {
             var4 = 16777215;
         }
-        CritterGen.LAST_LOG.push(cast { str: "--- INIT ---", c: cast(var4, Int) });
+        CritterGen.LAST_LOG.push({ str: "--- INIT ---", c: cast(var4, Int) });
         this.rseed = new Rand(Std.random(99999));
         var rooms: Array<Room> = cast this.level.map.rooms;
         this.rseed = new Rand(Std.random(99999));
@@ -145,7 +145,7 @@ class CritterGen {
             if (var189 == null) {
                 var189 = 16777215;
             }
-            CritterGen.LAST_LOG.push(cast { str: Std.string(total + " rats"), c: cast(var189, Int) });
+            CritterGen.LAST_LOG.push({ str: Std.string(total + " rats"), c: cast(var189, Int) });
         }
         this.rseed = new Rand(Std.random(99999));
         total = 0;
@@ -271,7 +271,7 @@ class CritterGen {
             if (var369 == null) {
                 var369 = 16777215;
             }
-            CritterGen.LAST_LOG.push(cast { str: Std.string(total + " crows"), c: cast(var369, Int) });
+            CritterGen.LAST_LOG.push({ str: Std.string(total + " crows"), c: cast(var369, Int) });
         }
         this.rseed = new Rand(Std.random(99999));
         total = 0;
@@ -287,7 +287,7 @@ class CritterGen {
             if (var412 == null) {
                 var412 = 16777215;
             }
-            CritterGen.LAST_LOG.push(cast { str: Std.string(nests + " bat nest(s)"), c: cast(var412, Int) });
+            CritterGen.LAST_LOG.push({ str: Std.string(nests + " bat nest(s)"), c: cast(var412, Int) });
             var spots: Array<Dynamic> = this.level.map.getSpots(11).copy();
             while (nests > 0) {
                 if (spots.length <= 0) {
@@ -442,7 +442,7 @@ class CritterGen {
                 if (var677 == null) {
                     var677 = 16777215;
                 }
-                CritterGen.LAST_LOG.push(cast { str: Std.string("ERROR: no room for " + (totalNests - nests) + " nest(s)"), c: cast(var677, Int) });
+                CritterGen.LAST_LOG.push({ str: Std.string("ERROR: no room for " + (totalNests - nests) + " nest(s)"), c: cast(var677, Int) });
             }
         }
         if (total > 0) {
@@ -450,8 +450,8 @@ class CritterGen {
             if (var696 == null) {
                 var696 = 16777215;
             }
-            CritterGen.LAST_LOG.push(cast { str: Std.string(" -> " + total + " bats"), c: cast(var696, Int) });
+            CritterGen.LAST_LOG.push({ str: Std.string(" -> " + total + " bats"), c: cast(var696, Int) });
         }
-        CritterGen.LAST_LOG.push(cast { str: "Done.", c: 16777215 });
+        CritterGen.LAST_LOG.push({ str: "Done.", c: 16777215 });
     }
 }

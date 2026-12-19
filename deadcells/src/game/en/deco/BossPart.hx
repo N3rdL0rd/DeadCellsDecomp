@@ -53,7 +53,7 @@ class BossPart extends en.deco.Pendulum {
             var55 = var53 != null && 0 >= 0 && get2.groups.exists(var53) && (get2.groups.get(var53) : LibGroup).frames.length > 0;
         }
         if (var55) {
-            var hSprite: HSprite = new HSprite(Assets.lib.get("atlas/bossRushZone.atlas"), "bossRests" + this.bossName, 0, null);
+            var hSprite: HSprite = new HSprite(Assets.lib.get("atlas/bossRushZone.atlas"), "bossRests" + this.bossName);
             if (null != null) {
                 null.addChild(hSprite);
             }
@@ -75,7 +75,7 @@ class BossPart extends en.deco.Pendulum {
                 var83 = false;
             }
             if (var83) {
-                hSprite2 = new HSprite(Assets.lib.get("atlas/bossRushZone.atlas"), "bossRests" + this.bossName + "Empty", 0, null);
+                hSprite2 = new HSprite(Assets.lib.get("atlas/bossRushZone.atlas"), "bossRests" + this.bossName + "Empty");
                 if (null != null) {
                     null.addChild(hSprite2);
                 }

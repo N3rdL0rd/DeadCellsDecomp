@@ -66,7 +66,7 @@ class WorldMap {
         this.specialFrameContainer = new h2d.Object<Dynamic>(null);
         this.currentPathContainer = new h2d.Object<Dynamic>(null);
         this.dlcLock = new h2d.Object<Dynamic>(null);
-        var hSprite: HSprite = new HSprite(Assets.ui, "locked", 0, null);
+        var hSprite: HSprite = new HSprite(Assets.ui, "locked");
         var zzParent0: h2d.Object<Dynamic> = null;
         if (zzParent0 != null) {
             zzParent0.addChild(hSprite);
@@ -445,7 +445,7 @@ class WorldMap {
             if (var70 == null) {
                 var70 = 0;
             }
-            var beheadedFlame: HSprite = new HSprite(Assets.ui, "worldMapBeheaded", var70, null);
+            var beheadedFlame: HSprite = new HSprite(Assets.ui, "worldMapBeheaded", var70);
             var zzParent1: h2d.Object<Dynamic> = null;
             if (zzParent1 != null) {
                 zzParent1.addChild(beheadedFlame);
@@ -490,7 +490,7 @@ class WorldMap {
             if (var109 == null) {
                 var109 = 0;
             }
-            var bossIcon: HSprite = new HSprite(Assets.ui, "worldMapBoss", var109, null);
+            var bossIcon: HSprite = new HSprite(Assets.ui, "worldMapBoss", var109);
             var zzParent2: h2d.Object<Dynamic> = null;
             if (zzParent2 != null) {
                 zzParent2.addChild(bossIcon);
@@ -699,7 +699,7 @@ class WorldMap {
                     var21 = 0;
                 }
                 var frame: HSprite;
-                frame = new HSprite(Assets.ui, "worldMapFrameHighlight", var21, null);
+                frame = new HSprite(Assets.ui, "worldMapFrameHighlight", var21);
                 var zzParent4: h2d.Object<Dynamic> = null;
                 if (zzParent4 != null) {
                     zzParent4.addChild(frame);
@@ -797,7 +797,7 @@ class WorldMap {
                 var21 = 0;
             }
             var frame: HSprite;
-            frame = new HSprite(Assets.ui, "worldMapFrameHighlight", var21, null);
+            frame = new HSprite(Assets.ui, "worldMapFrameHighlight", var21);
             var zzParent5: h2d.Object<Dynamic> = null;
             if (zzParent5 != null) {
                 zzParent5.addChild(frame);
@@ -847,7 +847,7 @@ class WorldMap {
         if (var87 == null) {
             var87 = 0;
         }
-        var frame1: HSprite = new HSprite(Assets.ui, "worldMapFrameSelect", var87, null);
+        var frame1: HSprite = new HSprite(Assets.ui, "worldMapFrameSelect", var87);
         var zzParent6: h2d.Object<Dynamic> = null;
         if (zzParent6 != null) {
             zzParent6.addChild(frame1);

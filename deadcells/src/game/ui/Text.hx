@@ -146,7 +146,7 @@ class Text extends h2d.HtmlText {
         if (k == null || 0 < 0 || !assetsUi2.groups.exists(k) || (assetsUi2.groups.get(k) : LibGroup).frames.length <= 0) {
             return null;
         }
-        var tile: h2d.Tile = Assets.ui.getTile(k, 0, (null : libs.heaps.slib.TileFlipMode));
+        var tile: h2d.Tile = Assets.ui.getTile(k);
         if (shouldResize) {
             var ratio: Float = targetSize / curSize;
             var9 = tile.width;

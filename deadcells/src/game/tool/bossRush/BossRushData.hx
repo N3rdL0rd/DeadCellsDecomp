@@ -32,11 +32,11 @@ class BossRushData implements hxbit.Serializable {
         var var17: Int = hxbit.Serializer.SEQ << 24;
         this.__uid = var17 | (++hxbit.Serializer.UID);
         this.unlockedGameMode = ([] : Array<{ var idx: Int; var unlock: Bool; }>);
-        this.unlockedGameMode.push(cast { idx: 0, unlock: true });
-        this.unlockedGameMode.push(cast { idx: 1, unlock: false });
-        this.unlockedGameMode.push(cast { idx: 2, unlock: false });
-        this.unlockedGameMode.push(cast { idx: 3, unlock: false });
-        this.unlockedGameMode.push(cast { idx: 4, unlock: false });
+        this.unlockedGameMode.push({ idx: 0, unlock: true });
+        this.unlockedGameMode.push({ idx: 1, unlock: false });
+        this.unlockedGameMode.push({ idx: 2, unlock: false });
+        this.unlockedGameMode.push({ idx: 3, unlock: false });
+        this.unlockedGameMode.push({ idx: 4, unlock: false });
         this.unlockCustomMode = false;
         this.basement = 0;
         this.cap = 0;
@@ -56,41 +56,41 @@ class BossRushData implements hxbit.Serializable {
         this.materialUnlock = ([] : Array<{ var idx: Int; var unlock: Bool; }>);
         var dyn: Int = Std.int(cast(((haxe.rtti.Meta.getFields(tool.bossRush.BossRushData) : Dynamic).basement : Dynamic).range[0], Float));
         for (i in 0...dyn) {
-            this.basementUnlock.push(cast { idx: i, unlock: i == 0 });
+            this.basementUnlock.push({ idx: i, unlock: i == 0 });
         }
         var dyn2: Int = Std.int(cast(((haxe.rtti.Meta.getFields(tool.bossRush.BossRushData) : Dynamic).cap : Dynamic).range[0], Float));
         for (i in 0...dyn2) {
-            this.capUnlock.push(cast { idx: i, unlock: i == 0 });
+            this.capUnlock.push({ idx: i, unlock: i == 0 });
         }
         var dyn3: Int = Std.int(cast(((haxe.rtti.Meta.getFields(tool.bossRush.BossRushData) : Dynamic).pant : Dynamic).range[0], Float));
         for (i in 0...dyn3) {
-            this.pantUnlock.push(cast { idx: i, unlock: i == 0 });
+            this.pantUnlock.push({ idx: i, unlock: i == 0 });
         }
         var dyn4: Int = Std.int(cast(((haxe.rtti.Meta.getFields(tool.bossRush.BossRushData) : Dynamic).skirt : Dynamic).range[0], Float));
         for (i in 0...dyn4) {
-            this.skirtUnlock.push(cast { idx: i, unlock: i == 0 });
+            this.skirtUnlock.push({ idx: i, unlock: i == 0 });
         }
         var dyn5: Int = Std.int(cast(((haxe.rtti.Meta.getFields(tool.bossRush.BossRushData) : Dynamic).skull : Dynamic).range[0], Float));
         for (i in 0...dyn5) {
-            this.skullUnlock.push(cast { idx: i, unlock: i == 0 });
+            this.skullUnlock.push({ idx: i, unlock: i == 0 });
         }
         var dyn6: Int = Std.int(cast(((haxe.rtti.Meta.getFields(tool.bossRush.BossRushData) : Dynamic).top : Dynamic).range[0], Float));
         for (i in 0...dyn6) {
-            this.topUnlock.push(cast { idx: i, unlock: i == 0 });
+            this.topUnlock.push({ idx: i, unlock: i == 0 });
         }
         var dyn7: Int = Std.int(cast(((haxe.rtti.Meta.getFields(tool.bossRush.BossRushData) : Dynamic).weapon : Dynamic).range[0], Float));
         for (i in 0...dyn7) {
-            this.weaponUnlock.push(cast { idx: i, unlock: i == 0 });
+            this.weaponUnlock.push({ idx: i, unlock: i == 0 });
         }
         var dyn8: Int = Std.int(cast(((haxe.rtti.Meta.getFields(tool.bossRush.BossRushData) : Dynamic).material : Dynamic).range[0], Float));
         for (i in 0...dyn8) {
-            this.materialUnlock.push(cast { idx: i, unlock: i == 0 });
+            this.materialUnlock.push({ idx: i, unlock: i == 0 });
         }
     }
 
     public function unlockGameMode(idx: Int = 0): Void {
         if (idx >= this.unlockedGameMode.length) {
-            this.unlockedGameMode.push(cast { idx: idx, unlock: true });
+            this.unlockedGameMode.push({ idx: idx, unlock: true });
             return;
         }
         if (!this.unlockedGameMode[idx].unlock) {
@@ -105,7 +105,7 @@ class BossRushData implements hxbit.Serializable {
 
     public function isAvailable(idx: Int): Bool {
         if (idx >= this.unlockedGameMode.length) {
-            this.unlockedGameMode.push(cast { idx: idx, unlock: false });
+            this.unlockedGameMode.push({ idx: idx, unlock: false });
             return false;
         }
         var var16: Bool;

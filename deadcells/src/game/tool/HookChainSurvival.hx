@@ -97,7 +97,7 @@ class HookChainSurvival extends Process {
             if (var36 == null) {
                 var36 = 0;
             }
-            var e1: HSprite = new HSprite(assetsGameElements, k, var36, null);
+            var e1: HSprite = new HSprite(assetsGameElements, k, var36);
             if (__dcNp != null) {
                 __dcNp.addChild(e1);
             }
@@ -166,7 +166,7 @@ class HookChainSurvival extends Process {
         if (var191 == null) {
             var191 = 0;
         }
-        var hSprite: HSprite = new HSprite(Assets.gameElements, idProjectile, var191, null);
+        var hSprite: HSprite = new HSprite(Assets.gameElements, idProjectile, var191);
         if (wrapper2 != null) {
             wrapper2.addChild(hSprite);
         }
@@ -496,7 +496,7 @@ class HookChainSurvival extends Process {
                 }
             }
             if (sp == null) {
-                sp = new HSprite(this.grappling.lib, this.grappling.groupName, this.grappling.frame, null);
+                sp = new HSprite(this.grappling.lib, this.grappling.groupName, this.grappling.frame);
                 var spPivot: SpritePivot;
                 spPivot = sp.pivot;
                 spPivot.centerFactorX = 1.0;

@@ -70,7 +70,7 @@ class Cavern extends BiomeDisp {
                     framesLength2 = frames.length;
                     for (i in 0...framesLength2) {
                         if (frames[i] != null) {
-                            this.rockCeilingDeck.push(this.level.slib.getTile(k1, i, (null : libs.heaps.slib.TileFlipMode)));
+                            this.rockCeilingDeck.push(this.level.slib.getTile(k1, i));
                         }
                     }
                 } else {
@@ -672,7 +672,9 @@ class Cavern extends BiomeDisp {
                 decoGrid2 = lmap2.decoGrid;
                 var var173: Int;
                 var173 = 1 << Type.enumIndex(var58);
-                decoGrid2[var169] = decoGrid2[var169] | var173;
+                var varrmw0: Int;
+                varrmw0 = decoGrid2[var169];
+                decoGrid2[var169] = varrmw0 | var173;
             }
         }
     }
@@ -1069,21 +1071,21 @@ class Cavern extends BiomeDisp {
         var var105: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
         var var40: LibGroup = (var102 == null ? atlas.currentGroup : atlas.groups.get(var102));
         for (var108 in var40.anim) {
-            var105.push(atlas.getTile(var102, var108, (null : libs.heaps.slib.TileFlipMode)));
+            var105.push(atlas.getTile(var102, var108));
         }
         var tilesC: Array<h2d.Tile> = var105;
         var var114: String = "bg/" + "bgB";
         var var47: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
         var var119: LibGroup = (var114 == null ? atlas.currentGroup : atlas.groups.get(var114));
         for (var123 in var119.anim) {
-            var47.push(atlas.getTile(var114, var123, (null : libs.heaps.slib.TileFlipMode)));
+            var47.push(atlas.getTile(var114, var123));
         }
         var tilesB: Array<h2d.Tile> = var47;
         var var131: String = "bg/" + "bgA";
         var tilesA: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
         var var136: LibGroup = (var131 == null ? atlas.currentGroup : atlas.groups.get(var131));
         for (var140 in var136.anim) {
-            tilesA.push(atlas.getTile(var131, var140, (null : libs.heaps.slib.TileFlipMode)));
+            tilesA.push(atlas.getTile(var131, var140));
         }
         var p1: ParallaxBatch = super.createParallaxBatch(t, Const.DP_BACKGROUND);
         var l: ParallaxLayer = p1.createLayer(0, 0.0, 0.0);
@@ -1160,7 +1162,7 @@ class Cavern extends BiomeDisp {
         p.x = 0.0;
         p.posChanged = true;
         p.y = pBounds.yMax - pBounds.yMin;
-        var t: h2d.Tile = this.level.slib.getTile("bg/linearGradientAlpha", 0, (null : libs.heaps.slib.TileFlipMode));
+        var t: h2d.Tile = this.level.slib.getTile("bg/linearGradientAlpha");
         t.flipY();
         t.dx = -Std.int(0.0 * t.width);
         t.dy = -Std.int(1.0 * t.height);

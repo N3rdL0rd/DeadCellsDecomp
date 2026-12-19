@@ -29,7 +29,7 @@ class RetractableSpikesChallenge extends en.ltrap.RetractableSpikes {
 
     public override function onHitHero(): Void {
         super.onHitHero();
-        var challengeRoom: en.MIChallengeRoom = (pr.Level.inlineL41(this._level.entitiesByClass, 37352) : Array<Dynamic>)[0];
+        var challengeRoom: en.MIChallengeRoom = (pr.Level.inlineL41(this._level.entitiesByClass, 37352) : Array<en.MIChallengeRoom>)[0];
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(952107008, 0.25 * this.cd.baseFps, false);
         if (challengeRoom != null) {

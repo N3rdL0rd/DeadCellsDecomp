@@ -28,7 +28,7 @@ class SpacerLine extends WindowElement {
         if (var10 == null) {
             var10 = 0;
         }
-        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", var10, null);
+        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", var10);
         if (contentWrapper2 != null) {
             contentWrapper2.addChild(hSprite);
         }

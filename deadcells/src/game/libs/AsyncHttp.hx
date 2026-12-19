@@ -80,7 +80,7 @@ class AsyncHttp {
         var var9: ((Dynamic) -> Bool);
         var9 = var8;
         this.params = Lambda.filter(params2, var9);
-        this.params.push(cast { param: param, value: value });
+        this.params.push({ param: param, value: value });
         return this;
     }
 
@@ -774,7 +774,7 @@ class AsyncHttp {
         var headers3: { function iterator(): { function hasNext(): Bool; function next(): Dynamic; }; } = this.headers;
         var var324: ((Dynamic) -> Bool) = (((h) -> h.header.toLowerCase() == "accept-encoding") == null ? null : (h) -> h.header.toLowerCase() == "accept-encoding");
         if (!Lambda.exists(headers3, var324)) {
-            var59 = this.headers.push(cast { header: "Accept-Encoding", value: "gzip, deflate" });
+            var59 = this.headers.push({ header: "Accept-Encoding", value: "gzip, deflate" });
         }
         var59 = 0;
         var headers4: Array<{ var header: String; var value: String; }> = cast this.headers;

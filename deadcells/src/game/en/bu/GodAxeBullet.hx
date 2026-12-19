@@ -141,7 +141,7 @@ class GodAxeBullet extends en.Bullet {
                 var129 = 0;
             }
             var e: HSprite;
-            e = new HSprite(Assets.gameElements, "godAxeBlur", var129, null);
+            e = new HSprite(Assets.gameElements, "godAxeBlur", var129);
             if (null != null) {
                 null.addChild(e);
             }

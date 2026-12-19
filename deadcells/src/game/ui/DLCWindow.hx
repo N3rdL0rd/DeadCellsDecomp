@@ -106,7 +106,7 @@ class DLCWindow extends h2d.Layers {
         var8 = pixel(3.0);
         tSlot.posChanged = true;
         tSlot.y = var8;
-        var line: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
+        var line: HSprite = new HSprite(Assets.ui, "walterWhite");
         super.addChild(line);
         var linePivot: SpritePivot = line.pivot;
         linePivot.centerFactorX = 0.0;
@@ -171,7 +171,7 @@ class DLCWindow extends h2d.Layers {
         imageSlot.set_maxWidth(wid - pixel(4.0));
         imageSlot.set_verticalAlign(h2d.FlowAlign.Bottom);
         imageSlot.set_padding(pixel(5.0));
-        var bmp: h2d.Bitmap = new h2d.Bitmap(Assets.lib.get("atlas/titleScreen.atlas").getTile(dlcInfo.img, 0, (null : libs.heaps.slib.TileFlipMode)), imageSlot);
+        var bmp: h2d.Bitmap = new h2d.Bitmap(Assets.lib.get("atlas/titleScreen.atlas").getTile(dlcInfo.img), imageSlot);
         bmp.alpha = 0.3;
         imageSlot.onAfterReflow = () -> {
         bmp.tile.scaleToSize(imageSlot.get_innerWidth(), imageSlot.get_innerHeight());

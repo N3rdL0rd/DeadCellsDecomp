@@ -53,7 +53,7 @@ class Cliff extends level.LevelStruct {
             setConstraint3.set_parent(current3);
             current = setConstraint3;
             if (i >= 1) {
-                this.branches.push(cast { start: "endBorder" + (i - 1), end: "startBorder" + i });
+                this.branches.push({ start: "endBorder" + (i - 1), end: "startBorder" + i });
             }
             i++;
         }
@@ -62,7 +62,7 @@ class Cliff extends level.LevelStruct {
         var setConstraint5: RoomNode = super.createNode("Combat", null, 98, null).addFlag(RoomFlag.Outside).setChildPriority(100).setConstraint(LinkConstraint.RightOnly);
         setConstraint5.set_parent(setConstraint4);
         super.createExit("T_GardenerStage", "CL_ExitGardener", null, "exit").setChildPriority(100).addFlag(RoomFlag.Outside).setConstraint(LinkConstraint.RightOnly).set_parent(setConstraint5);
-        this.branches.push(cast { start: "endBorder" + (i - 1), end: "startBorder" + i });
+        this.branches.push({ start: "endBorder" + (i - 1), end: "startBorder" + i });
         return this.nodes.get("start");
     }
 

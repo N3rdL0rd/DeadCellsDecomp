@@ -147,7 +147,7 @@ class UpgradeShrine extends en.Interactive {
         if (var62 == null) {
             var62 = 0;
         }
-        var e: HSprite = new HSprite(Assets.gameElements, "steleGlow", var62, null);
+        var e: HSprite = new HSprite(Assets.gameElements, "steleGlow", var62);
         if (null != null) {
             null.addChild(e);
         }
@@ -186,7 +186,7 @@ class UpgradeShrine extends en.Interactive {
         if (var84 == null) {
             var84 = 0;
         }
-        var e1: HSprite = new HSprite(Assets.gameElements, "steleGlow", var84, null);
+        var e1: HSprite = new HSprite(Assets.gameElements, "steleGlow", var84);
         if (null != null) {
             null.addChild(e1);
         }
@@ -225,7 +225,7 @@ class UpgradeShrine extends en.Interactive {
         if (var125 == null) {
             var125 = 0;
         }
-        var e11: HSprite = new HSprite(Assets.gameElements, "steleGlow", var125, null);
+        var e11: HSprite = new HSprite(Assets.gameElements, "steleGlow", var125);
         if (null != null) {
             null.addChild(e11);
         }
@@ -264,7 +264,7 @@ class UpgradeShrine extends en.Interactive {
         if (var169 == null) {
             var169 = 0;
         }
-        e = new HSprite(Assets.gameElements, "steleGlow", var169, null);
+        e = new HSprite(Assets.gameElements, "steleGlow", var169);
         if (null != null) {
             null.addChild(e);
         }

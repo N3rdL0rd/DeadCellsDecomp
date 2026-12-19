@@ -370,7 +370,9 @@ class LevelAudio extends Process {
                             }
                             var var234: Float;
                             var234 = var24[0] + e.pos.y;
-                            var25[0] = var25[0] + e.pos.x;
+                            var varrmw0: Float;
+                            varrmw0 = var25[0];
+                            var25[0] = varrmw0 + e.pos.x;
                             var24[0] = var234;
                             groupCount[0]++;
                         }

@@ -229,7 +229,7 @@ class WorkshopManager {
         if (key == null) {
             key = Std.string(++this.promptIndex);
         }
-        this.promptList.push(cast { str: str, val: val, key: key });
+        this.promptList.push({ str: str, val: val, key: key });
     }
 
     public function listSeparator(): Void {

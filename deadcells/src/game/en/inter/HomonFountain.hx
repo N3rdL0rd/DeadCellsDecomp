@@ -44,7 +44,7 @@ class HomonFountain extends en.Interactive {
         if (var33 == null) {
             var33 = 0;
         }
-        var hSprite: HSprite = new HSprite(this._level.slib, "fountain_add", var33, null);
+        var hSprite: HSprite = new HSprite(this._level.slib, "fountain_add", var33);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite);
         }
@@ -71,7 +71,7 @@ class HomonFountain extends en.Interactive {
         if (var52 == null) {
             var52 = 0;
         }
-        var hSprite2: HSprite = new HSprite(this._level.slib, "fountainFlowers", var52, null);
+        var hSprite2: HSprite = new HSprite(this._level.slib, "fountainFlowers", var52);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite2);
         }

@@ -111,7 +111,7 @@ class ForgeUnderground extends Process {
         this.title = Assets.makeMedievalText(GetText.inlineL113(Lang.t, "FORGE MINEURE", null), null, this.fb, null);
         this.title.set_textAlign(h2d.Align.MultilineCenter);
         var fb2: FlowBox = this.fb;
-        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
+        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite");
         if (fb2 != null) {
             fb2.addChild(hSprite);
         }
@@ -131,7 +131,7 @@ class ForgeUnderground extends Process {
         }
         this.line.alpha = cast(v02, Float);
         this.subText = Assets.makeText(null, null, true, this.fb);
-        this.cursor = new h2d.TileGroup.ScaleGrid(Assets.ui.getTile("boxSelect", 0, (null : libs.heaps.slib.TileFlipMode)), 8, 8, null);
+        this.cursor = new h2d.TileGroup.ScaleGrid(Assets.ui.getTile("boxSelect"), 8, 8, null);
         var var176: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }> = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(2);
         var176[0] = cast { acts: [14], label: Lang.t.get("Valider", null), cond: function(): Bool {
         var var11: Bool;
@@ -148,12 +148,12 @@ class ForgeUnderground extends Process {
         }
         return !var11;
     } };
-        var176[1] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: null };
+        var176[1] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) };
         super.createControlLabel(cast hl.types.ArrayObj.alloc(var176));
         this.fCount = new h2d.Flow(null);
         this.fCount.set_horizontalAlign(h2d.FlowAlign.Right);
         this.root.addChildAt(this.fCount, 1);
-        this.count = new Count(Assets.ui.getTile("iconGold", 0, (null : libs.heaps.slib.TileFlipMode)), this.fCount);
+        this.count = new Count(Assets.ui.getTile("iconGold"), this.fCount);
         this.choices = ([] : Array<{ var canBeUsed: (Void -> Bool); var cb: (Void -> Void); var f: FlowBox; var isDisabled: Bool; var onSelect: (Void -> Void); }>);
         this.fBars = new h2d.Flow(this.fb);
         this.fBars.set_isVertical(true);
@@ -852,7 +852,7 @@ class ForgeUnderground extends Process {
         this.tw.completeAll();
         if (this.choices[this.currentIdx] != null) {
             var pt: h2d.col.Point = this.cursor.parent.globalToLocal(this.choices[this.currentIdx].f.localToGlobal(null));
-            var var24: h2d.Tile = (this.choices[this.currentIdx].canBeUsed() ? Assets.ui.getTile("boxSelect", 0, (null : libs.heaps.slib.TileFlipMode)) : Assets.ui.getTile("boxSelectRed", 0, (null : libs.heaps.slib.TileFlipMode)));
+            var var24: h2d.Tile = (this.choices[this.currentIdx].canBeUsed() ? Assets.ui.getTile("boxSelect") : Assets.ui.getTile("boxSelectRed"));
             this.cursor.tile = var24;
             var cursor4: h2d.TileGroup.ScaleGrid = this.cursor;
             var var133: Float = pt.x - Std.int(this.get_pixelScale() * 3.0);

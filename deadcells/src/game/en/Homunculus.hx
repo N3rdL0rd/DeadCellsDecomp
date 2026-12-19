@@ -174,7 +174,7 @@ class Homunculus extends Entity {
                 var28 = 0;
             }
             var e1: HSprite;
-            e1 = new HSprite(Assets.gameElements, "bodyPart", var28, null);
+            e1 = new HSprite(Assets.gameElements, "bodyPart", var28);
             if (null != null) {
                 null.addChild(e1);
             }
@@ -223,7 +223,7 @@ class Homunculus extends Entity {
                 var138 = 0;
             }
             var e11: HSprite;
-            e11 = new HSprite(Assets.gameElements, "bodyPart", var138, null);
+            e11 = new HSprite(Assets.gameElements, "bodyPart", var138);
             if (null != null) {
                 null.addChild(e11);
             }
@@ -265,7 +265,7 @@ class Homunculus extends Entity {
         if (var203 == null) {
             var203 = 0;
         }
-        var hSprite: HSprite = new HSprite(Assets.fx, "fxSmallStar", var203, null);
+        var hSprite: HSprite = new HSprite(Assets.fx, "fxSmallStar", var203);
         if (null != null) {
             null.addChild(hSprite);
         }
@@ -6443,7 +6443,7 @@ class Homunculus extends Entity {
             e2.scaleY = bodyScale9 * (1.0 + 0.3 * var1436 + (!fallStretch ? 0.0 : 0.2));
         }
         if (this.eye.visible && !this.cd._hasSetS(1910505472, 0.02, false)) {
-            var p: HParticle = this.pool.alloc(this.fxSb, this._level.fx.makeFxTile(Assets.fx.getTile("fxDotWhite", 0, (null : libs.heaps.slib.TileFlipMode)), null), Math.random() * 2.0 * (Std.random(2) * 2 - 1), Math.random() * 1.6 * (Std.random(2) * 2 - 1) + 3.0, false, null, null);
+            var p: HParticle = this.pool.alloc(this.fxSb, this._level.fx.makeFxTile(Assets.fx.getTile("fxDotWhite"), null), Math.random() * 2.0 * (Std.random(2) * 2 - 1), Math.random() * 1.6 * (Std.random(2) * 2 - 1) + 3.0, false, null, null);
             var var1517: Float = 16777215 >>> 16;
             var var1524: Float = var1517 + ((13049661 >>> 16) - var1517) * 1.0;
             p.r = Std.int((var1524 > 0.0 ? var1524 + 0.5 : (var1524 < 0.0 ? var1524 - 0.5 : 0.0))) / 255.0;
@@ -6462,7 +6462,7 @@ class Homunculus extends Entity {
             p.rotation = Math.random() * 6.28;
             p.scaleMul = 0.97;
             p.set_lifeS(0.2 + Math.random() * 0.3);
-            p = this.pool.alloc(this.fxSb, this._level.fx.makeFxTile(Assets.fx.getTile("fxDotWhite", 0, (null : libs.heaps.slib.TileFlipMode)), null), Math.random() * 2.0 * (Std.random(2) * 2 - 1), Math.random() * 1.6 * (Std.random(2) * 2 - 1) + 3.0, false, null, null);
+            p = this.pool.alloc(this.fxSb, this._level.fx.makeFxTile(Assets.fx.getTile("fxDotWhite"), null), Math.random() * 2.0 * (Std.random(2) * 2 - 1), Math.random() * 1.6 * (Std.random(2) * 2 - 1) + 3.0, false, null, null);
             var var1663: Float = 16777215 >>> 16;
             var var1670: Float = var1663 + ((13049661 >>> 16) - var1663) * 1.0;
             p.r = Std.int((var1670 > 0.0 ? var1670 + 0.5 : (var1670 < 0.0 ? var1670 - 0.5 : 0.0))) / 255.0;
@@ -8997,7 +8997,7 @@ class Homunculus extends Entity {
         }
         var var128: Int;
         if (this.attachedToHero && this.victim == null && this.grabbed == null && !this.cd._hasSetF(-1493172224, 0.03 * this.cd.baseFps, false) && !this.cd.fastCheck.exists(1166016512)) {
-            var dh: tool.DecisionHelper = new tool.DecisionHelper((cast pr.Level.inlineL41(this._level.entitiesByClass, 32068) : Array<Dynamic>));
+            var dh: tool.DecisionHelper = new tool.DecisionHelper((cast pr.Level.inlineL41(this._level.entitiesByClass, 32068) : Array<en.Mob>));
             var dhElementsCount: Int = dh.elementsCount;
             for (var2598 in 0...dhElementsCount) {
                 var dhAll: Array<tool.DecisionHelper.DecisionElement>;

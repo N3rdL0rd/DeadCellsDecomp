@@ -318,9 +318,9 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         this.voronoi = new h2d.col.Voronoi(Const.VORONOI_EPSILON);
         this.cameraTrackingDisabled = true;
-        this.levelUpSteps.push(cast { curLB: 1, lifeStep: 0.75, cond: null });
-        this.levelUpSteps.push(cast { curLB: 3, lifeStep: 0.5, cond: null });
-        this.levelUpSteps.push(cast { curLB: 5, lifeStep: 0.25, cond: null });
+        this.levelUpSteps.push({ curLB: 1, lifeStep: 0.75, cond: null });
+        this.levelUpSteps.push({ curLB: 3, lifeStep: 0.5, cond: null });
+        this.levelUpSteps.push({ curLB: 5, lifeStep: 0.25, cond: null });
         this.middlePoint = this.bossRoom.getMarkerCenterByType("CustomSpot", "arenaCenter");
         this.ambiantChannel = this._level.lAudio.addAmbientLoop(tool.MusicManager.get(this._level.map.infos.props.droneMusic, null), 1.0);
     }
@@ -7628,7 +7628,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (var74 == null) {
             var74 = 0;
         }
-        var hSprite: HSprite = new HSprite(Assets.fx, "fxLineWhiteSharp", var74, null);
+        var hSprite: HSprite = new HSprite(Assets.fx, "fxLineWhiteSharp", var74);
         if (null != null) {
             null.addChild(hSprite);
         }
@@ -7664,7 +7664,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (var267 == null) {
             var267 = 0;
         }
-        var hSprite2: HSprite = new HSprite(Assets.fx, "fxSmallStar", var267, null);
+        var hSprite2: HSprite = new HSprite(Assets.fx, "fxSmallStar", var267);
         if (null != null) {
             null.addChild(hSprite2);
         }
@@ -7700,7 +7700,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (var296 == null) {
             var296 = 0;
         }
-        var hSprite3: HSprite = new HSprite(Assets.fx, "fxSmallStar", var296, null);
+        var hSprite3: HSprite = new HSprite(Assets.fx, "fxSmallStar", var296);
         if (null != null) {
             null.addChild(hSprite3);
         }
@@ -11199,7 +11199,9 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         event.holdWhile(() -> charged[0], false, (switch (inf) { case __ClosureCtx_15071.Ctx(_, __param, _, _, _, _): __param; }).sfxCharge.getData().get_duration(), null);
         (switch (inf) { case __ClosureCtx_15071.Ctx(_, _, _, _, __param, _): __param; })._level.fx.queenCutLine(cutLine);
         var var34: Array<Float> = (switch (inf) { case __ClosureCtx_15071.Ctx(_, _, __param, _, _, _): __param; });
-        var34[0] = var34[0] - 1.0;
+        var varrmw0: Float;
+        varrmw0 = var34[0];
+        var34[0] = varrmw0 - 1.0;
         var lastAttack: Bool = (switch (inf) { case __ClosureCtx_15071.Ctx(_, _, __param, _, _, _): __param; })[0] <= 0.0;
         if (lastAttack) {
             var bossLevel4: Int = (switch (inf) { case __ClosureCtx_15071.Ctx(_, _, _, _, __param, _): __param; }).bossLevel;

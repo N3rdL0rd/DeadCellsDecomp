@@ -87,7 +87,7 @@ class LoreDeco {
                     var46 = 0;
                 }
                 var hSprite: HSprite;
-                hSprite = new HSprite(this.atlas, noBloodSpriteName, var46, null);
+                hSprite = new HSprite(this.atlas, noBloodSpriteName, var46);
                 if (__dcNp != null) {
                     __dcNp.addChild(hSprite);
                 }
@@ -108,7 +108,7 @@ class LoreDeco {
                     var139 = 0;
                 }
                 var hSprite2: HSprite;
-                hSprite2 = new HSprite(this.atlas, this.spriteName, var139, null);
+                hSprite2 = new HSprite(this.atlas, this.spriteName, var139);
                 if (__dcNp != null) {
                     __dcNp.addChild(hSprite2);
                 }
@@ -223,7 +223,7 @@ class LoreDeco {
                             var280 = 0;
                         }
                         var hSprite5: HSprite;
-                        hSprite5 = new HSprite(this.atlas, noBloodSpriteName, var280, null);
+                        hSprite5 = new HSprite(this.atlas, noBloodSpriteName, var280);
                         if (__dcNp != null) {
                             __dcNp.addChild(hSprite5);
                         }
@@ -244,7 +244,7 @@ class LoreDeco {
                             var293 = 0;
                         }
                         var hSprite6: HSprite;
-                        hSprite6 = new HSprite(this.atlas, this.spriteName, var293, null);
+                        hSprite6 = new HSprite(this.atlas, this.spriteName, var293);
                         if (__dcNp != null) {
                             __dcNp.addChild(hSprite6);
                         }
@@ -275,7 +275,7 @@ class LoreDeco {
                     }
                     if (var44) {
                         var hSprite7: HSprite;
-                        hSprite7 = new HSprite(this.atlas, noBloodSpriteName, 0, null);
+                        hSprite7 = new HSprite(this.atlas, noBloodSpriteName);
                         if (__dcNp != null) {
                             __dcNp.addChild(hSprite7);
                         }
@@ -294,7 +294,7 @@ class LoreDeco {
                         var spriteName4: String;
                         spriteName4 = this.spriteName;
                         var hSprite8: HSprite;
-                        hSprite8 = new HSprite(this.atlas, spriteName4, 0, null);
+                        hSprite8 = new HSprite(this.atlas, spriteName4);
                         if (__dcNp != null) {
                             __dcNp.addChild(hSprite8);
                         }
@@ -415,7 +415,7 @@ class LoreDeco {
                             var526 = 0;
                         }
                         var hSprite9: HSprite;
-                        hSprite9 = new HSprite(this.atlas, noBloodSpriteName, var526, null);
+                        hSprite9 = new HSprite(this.atlas, noBloodSpriteName, var526);
                         if (__dcNp != null) {
                             __dcNp.addChild(hSprite9);
                         }
@@ -436,7 +436,7 @@ class LoreDeco {
                             var535 = 0;
                         }
                         var hSprite10: HSprite;
-                        hSprite10 = new HSprite(this.atlas, this.spriteName, var535, null);
+                        hSprite10 = new HSprite(this.atlas, this.spriteName, var535);
                         if (__dcNp != null) {
                             __dcNp.addChild(hSprite10);
                         }
@@ -484,7 +484,7 @@ class LoreDeco {
                             var180 = 0;
                         }
                         var hSprite3: HSprite;
-                        hSprite3 = new HSprite(this.atlas, noBloodSpriteName, var180, null);
+                        hSprite3 = new HSprite(this.atlas, noBloodSpriteName, var180);
                         if (__dcNp != null) {
                             __dcNp.addChild(hSprite3);
                         }
@@ -505,7 +505,7 @@ class LoreDeco {
                             var189 = 0;
                         }
                         var hSprite4: HSprite;
-                        hSprite4 = new HSprite(this.atlas, this.spriteName, var189, null);
+                        hSprite4 = new HSprite(this.atlas, this.spriteName, var189);
                         if (__dcNp != null) {
                             __dcNp.addChild(hSprite4);
                         }

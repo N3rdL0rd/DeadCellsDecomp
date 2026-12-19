@@ -1931,7 +1931,7 @@ class TierInfo {
         nameText.set_text(var34);
         this.fName.reflow();
         var wrapper3: h2d.Layers = this.wrapper;
-        var line: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
+        var line: HSprite = new HSprite(Assets.ui, "walterWhite");
         if (wrapper3 != null) {
             wrapper3.addChild(line);
         }
@@ -1992,7 +1992,7 @@ class TierInfo {
         line.posChanged = true;
         line.y = var1829;
         var wrapper4: h2d.Layers = this.wrapper;
-        var mainInfoBg: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
+        var mainInfoBg: HSprite = new HSprite(Assets.ui, "walterWhite");
         if (wrapper4 != null) {
             wrapper4.addChild(mainInfoBg);
         }
@@ -2122,7 +2122,7 @@ class TierInfo {
         if (var2028 == null) {
             var2028 = 0;
         }
-        var affixBg: HSprite = new HSprite(Assets.ui, "gradientBot", var2028, null);
+        var affixBg: HSprite = new HSprite(Assets.ui, "gradientBot", var2028);
         if (wrapper5 != null) {
             wrapper5.addChild(affixBg);
         }
@@ -2252,7 +2252,7 @@ class TierInfo {
         if (var2247 == null) {
             var2247 = 0;
         }
-        var hSprite: HSprite = new HSprite(Assets.ui, "iconTacticBig", var2247, null);
+        var hSprite: HSprite = new HSprite(Assets.ui, "iconTacticBig", var2247);
         if (wrapper6 != null) {
             wrapper6.addChild(hSprite);
         }
@@ -2319,7 +2319,7 @@ class TierInfo {
         descInfo3.posChanged = true;
         descInfo3.y = var2376;
         var wrapper7: h2d.Layers = this.wrapper;
-        line = new HSprite(Assets.ui, "walterWhite", 0, null);
+        line = new HSprite(Assets.ui, "walterWhite");
         if (wrapper7 != null) {
             wrapper7.addChild(line);
         }
@@ -2667,7 +2667,7 @@ class TierSelect extends Process {
         this.title = Assets.makeMedievalText(GetText.inlineL113(Lang.t, "CHOISISSEZ 1 AMÉLIORATION", null), null, this.fb, null);
         this.title.set_textAlign(h2d.Align.MultilineCenter);
         var fb2: FlowBox = this.fb;
-        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
+        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite");
         if (fb2 != null) {
             fb2.addChild(hSprite);
         }
@@ -2683,10 +2683,10 @@ class TierSelect extends Process {
         this.line = hSprite;
         this.line.alpha = 0.2;
         var var45: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }> = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(1);
-        var45[0] = cast { acts: [14], label: Lang.t.get("Valider", null), cond: null };
+        var45[0] = cast { acts: [14], label: Lang.t.get("Valider", null), cond: (null : (Void -> Bool)) };
         super.createControlLabel(cast hl.types.ArrayObj.alloc(var45));
         this.fTier = new h2d.Flow(this.fb);
-        this.selection = new h2d.TileGroup.ScaleGrid(Assets.ui.getTile("boxSelect", 0, (null : libs.heaps.slib.TileFlipMode)), 8, 8, null);
+        this.selection = new h2d.TileGroup.ScaleGrid(Assets.ui.getTile("boxSelect"), 8, 8, null);
         var iiKind: tool.InventItemKind = this.ii.kind;
         switch (iiKind) {
             case Weapon(enumParam381):

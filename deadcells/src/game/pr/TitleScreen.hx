@@ -85,7 +85,7 @@ class TitleScreen extends Pkg_ui_Process {
         this.mainFlow.set_isVertical(true);
         this.mainFlow.set_horizontalAlign(h2d.FlowAlign.Left);
         var mainFlow2: h2d.Flow = this.mainFlow;
-        var hSprite: HSprite = new HSprite(titleLib, "logo", 0, null);
+        var hSprite: HSprite = new HSprite(titleLib, "logo");
         if (mainFlow2 != null) {
             mainFlow2.addChild(hSprite);
         }
@@ -100,7 +100,7 @@ class TitleScreen extends Pkg_ui_Process {
         this.logo = hSprite;
         this.logo.smooth = true;
         var mainFlow3: h2d.Flow = this.mainFlow;
-        var hSprite2: HSprite = new HSprite(titleLib, "updateBanner", 0, null);
+        var hSprite2: HSprite = new HSprite(titleLib, "updateBanner");
         if (mainFlow3 != null) {
             mainFlow3.addChild(hSprite2);
         }
@@ -129,7 +129,7 @@ class TitleScreen extends Pkg_ui_Process {
         if (var39 == null) {
             var39 = 0;
         }
-        var hSprite3: HSprite = new HSprite(Assets.ui, "selectLeftRight", var39, null);
+        var hSprite3: HSprite = new HSprite(Assets.ui, "selectLeftRight", var39);
         if (mainFlow4 != null) {
             mainFlow4.addChild(hSprite3);
         }
@@ -295,7 +295,7 @@ class TitleScreen extends Pkg_ui_Process {
 
     public function setControlLabel(): Void {
         var var3: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }> = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(3);
-        var3[0] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: null };
+        var3[0] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) };
         var3[1] = cast { acts: [20], label: Lang.t.get("Rafraîchir", null), cond: function(): Bool {
         if (this.leaderboard != null) {
             return this.leaderboard.visible;

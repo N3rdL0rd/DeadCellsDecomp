@@ -416,7 +416,7 @@ class GiantWhistle extends Power {
     }
 
     public function lockTarget(): en.Mob {
-        var dh: tool.DecisionHelper = new tool.DecisionHelper((cast pr.Level.inlineL41(this.owner._level.entitiesByClass, 32068) : Array<Dynamic>));
+        var dh: tool.DecisionHelper = new tool.DecisionHelper((cast pr.Level.inlineL41(this.owner._level.entitiesByClass, 32068) : Array<en.Mob>));
         var dhElementsCount: Int = dh.elementsCount;
         for (var12 in 0...dhElementsCount) {
             var var101: Bool;

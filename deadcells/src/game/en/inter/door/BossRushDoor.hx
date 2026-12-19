@@ -92,7 +92,7 @@ class BossRushDoor extends en.Interactive {
             if (var107 == null) {
                 var107 = 0;
             }
-            var hSprite: HSprite = new HSprite(this._level.slib, glowSpriteName, var107, null);
+            var hSprite: HSprite = new HSprite(this._level.slib, glowSpriteName, var107);
             if (spr2 != null) {
                 spr2.addChild(hSprite);
             }
@@ -181,7 +181,7 @@ class BossRushDoor extends en.Interactive {
         if (var243 == null) {
             var243 = 0.0;
         }
-        var hSprite2: HSprite = new HSprite(Assets.common, "exitGrid", 0, null);
+        var hSprite2: HSprite = new HSprite(Assets.common, "exitGrid");
         if (null != null) {
             null.addChild(hSprite2);
         }

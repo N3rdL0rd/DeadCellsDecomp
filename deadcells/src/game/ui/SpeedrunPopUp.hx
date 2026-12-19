@@ -162,7 +162,7 @@ class SpeedrunPopUp extends Process {
         this.parent.root.addChildAt(this.bg, Const.ROOT_DP_CINE_BARS);
         super.createRootInLayers(this.parent.root, Const.ROOT_DP_MAX);
         this.controller = Boot.ME.controller.createAccess("speedrunPopUp", true);
-        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
+        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite");
         var zzParent0: h2d.Object<Dynamic> = null;
         if (zzParent0 != null) {
             zzParent0.addChild(hSprite);
@@ -206,7 +206,7 @@ class SpeedrunPopUp extends Process {
             var40 = hxd.Window.getInstance().get_width();
         }
         fl_title.set_minWidth(fl_title.set_maxWidth(Std.int(var40 * this.lineWidth)));
-        this.bossCellCount = new Count(Assets.fx.getTile("bossCellHud", 0, (null : libs.heaps.slib.TileFlipMode)), null);
+        this.bossCellCount = new Count(Assets.fx.getTile("bossCellHud"), null);
         this.bossCellCount.text.set_textColor(16412813);
         fl_title.addChild(this.bossCellCount);
         fl_title.getProperties(this.bossCellCount).horizontalAlign = h2d.FlowAlign.Right;
@@ -400,7 +400,7 @@ class SpeedrunPopUp extends Process {
         }
         fl_timeText = new Pkg_ui_SpeedrunPopUp_LineSection(fl_total, Std.int(var40 * 0.12), Lang.sprTime(pr.Game.ME.data.gameTimeS, true, false), h2d.FlowAlign.Right, 1.15);
         var fb2: FlowBox = this.fb;
-        var hSprite2: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
+        var hSprite2: HSprite = new HSprite(Assets.ui, "walterWhite");
         if (fb2 != null) {
             fb2.addChild(hSprite2);
         }

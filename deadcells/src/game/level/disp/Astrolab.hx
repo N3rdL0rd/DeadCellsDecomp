@@ -260,7 +260,9 @@ class Astrolab extends BiomeDisp {
                 var35 = var12 + var20 + (var28 + var33) * arg0Lmap.wid;
                 decoGrid2 = arg0Lmap.decoGrid;
                 var38 = 1 << Type.enumIndex(var11);
-                decoGrid2[var35] = decoGrid2[var35] | var38;
+                var varrmw0: Int;
+                varrmw0 = decoGrid2[var35];
+                decoGrid2[var35] = varrmw0 | var38;
             }
         }
     }, null, null, null);
@@ -306,7 +308,9 @@ class Astrolab extends BiomeDisp {
                 var31 = var12 + var19 + (ymin + var16) * arg0Lmap.wid;
                 decoGrid2 = arg0Lmap.decoGrid;
                 var34 = 1 << Type.enumIndex(var11);
-                decoGrid2[var31] = decoGrid2[var31] | var34;
+                var varrmw0: Int;
+                varrmw0 = decoGrid2[var31];
+                decoGrid2[var31] = varrmw0 | var34;
             }
         }
     }, null, null, null);
@@ -352,7 +356,9 @@ class Astrolab extends BiomeDisp {
                 var27 = xmin + var18 + (ymin + var15) * arg0Lmap.wid;
                 decoGrid2 = arg0Lmap.decoGrid;
                 var30 = 1 << Type.enumIndex(var11);
-                decoGrid2[var27] = decoGrid2[var27] | var30;
+                var varrmw0: Int;
+                varrmw0 = decoGrid2[var27];
+                decoGrid2[var27] = varrmw0 | var30;
             }
         }
     }, null, null, null);
@@ -615,7 +621,9 @@ class Astrolab extends BiomeDisp {
                                 var225 = cx + cy * lmap5.wid;
                                 var decoGrid2: Array<Int>;
                                 decoGrid2 = lmap5.decoGrid;
-                                decoGrid2[var225] = decoGrid2[var225] | 2;
+                                var varrmw0: Int;
+                                varrmw0 = decoGrid2[var225];
+                                decoGrid2[var225] = varrmw0 | 2;
                             }
                         }
                         super.addPixelTile(this.groupBackStructures, t, px, py + (vdir > 0 ? 2 : 0), null, null, null, null, null, null);

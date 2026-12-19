@@ -122,7 +122,7 @@ class GardenerSickleBullet extends en.Bullet {
                 var74 = 0;
             }
             var e: HSprite;
-            e = new HSprite(get3, "spin", var74, null);
+            e = new HSprite(get3, "spin", var74);
             if (null != null) {
                 null.addChild(e);
             }

@@ -307,7 +307,7 @@ class Skill extends h2d.Layers {
         if (ctrlBg) {
             this.mainBg = UIBox.drawBoxHud(0.0, 0.0, 0, 0, null);
         }
-        var hSprite: HSprite = new HSprite(Assets.ui, "skillSlotFull", 0, null);
+        var hSprite: HSprite = new HSprite(Assets.ui, "skillSlotFull");
         var zzParent0: h2d.Object<Dynamic> = null;
         if (zzParent0 != null) {
             zzParent0.addChild(hSprite);
@@ -326,7 +326,7 @@ class Skill extends h2d.Layers {
         this.iconBgShader = new RGBReplace(0, 0, null);
         (cast this.iconBg.addShader(this.iconBgShader) : RGBReplace);
         this.setIconBgColors(null, null);
-        var hSprite2: HSprite = new HSprite(Assets.ui, "skillSlotLegendary", 0, null);
+        var hSprite2: HSprite = new HSprite(Assets.ui, "skillSlotLegendary");
         var zzParent1: h2d.Object<Dynamic> = null;
         if (zzParent1 != null) {
             zzParent1.addChild(hSprite2);
@@ -2840,7 +2840,7 @@ class Skill extends h2d.Layers {
             if (var28 == null) {
                 var28 = 0;
             }
-            var hSprite: HSprite = new HSprite(Assets.ui, "gradientTop", var28, null);
+            var hSprite: HSprite = new HSprite(Assets.ui, "gradientTop", var28);
             var zzParent3: h2d.Object<Dynamic> = null;
             if (zzParent3 != null) {
                 zzParent3.addChild(hSprite);
@@ -3142,7 +3142,7 @@ class Skill extends h2d.Layers {
 
     public function setCooldown(t: Float, r: Float): Void {
         if (this.cdOvl == null) {
-            this.cdOvl = new h2d.Bitmap(Assets.ui.getTile("walterWhite", 0, (null : libs.heaps.slib.TileFlipMode)), null);
+            this.cdOvl = new h2d.Bitmap(Assets.ui.getTile("walterWhite"), null);
             var cdOvlColor: h3d.Vector = this.cdOvl.color;
             cdOvlColor.x = 0.0;
             cdOvlColor.y = 0.0;
@@ -3180,8 +3180,8 @@ class Skill extends h2d.Layers {
     }
 
     public function playMirroredFx(fxName: String): Void {
-        var p1: HParticle = HUD.ME.createPart(Assets.fx.getTile(fxName, 0, (null : libs.heaps.slib.TileFlipMode)), null, null, null);
-        var p2: HParticle = HUD.ME.createPart(Assets.fx.getTile(fxName, 0, (null : libs.heaps.slib.TileFlipMode)), null, null, null);
+        var p1: HParticle = HUD.ME.createPart(Assets.fx.getTile(fxName), null, null, null);
+        var p2: HParticle = HUD.ME.createPart(Assets.fx.getTile(fxName), null, null, null);
         var tmpPoint2: h2d.col.Point = this.tmpPoint;
         var var18: Int = Skill.ICONBG_SIZE;
         var var21: Float = this.get_pixelScale();

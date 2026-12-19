@@ -33,8 +33,8 @@ class ToolTipBossRune extends Pkg_ui_Process {
         this.sbr = sbr;
         super.createRootInLayers(Main.ME.root, Const.ROOT_DP_CTX_UI);
         var var10: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }> = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(2);
-        var10[0] = cast { acts: [14], label: Lang.t.get("Valider", null), cond: null };
-        var10[1] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: null };
+        var10[0] = cast { acts: [14], label: Lang.t.get("Valider", null), cond: (null : (Void -> Bool)) };
+        var10[1] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) };
         super.createControlLabel(cast hl.types.ArrayObj.alloc(var10));
         this.onResize();
         var tw2: Tweenie = this.tw;
@@ -155,7 +155,7 @@ class ToolTipBossRune extends Pkg_ui_Process {
         if (var42 == null) {
             var42 = 0;
         }
-        var line: HSprite = new HSprite(Assets.ui, "walterWhite", var42, null);
+        var line: HSprite = new HSprite(Assets.ui, "walterWhite", var42);
         if (fb2 != null) {
             fb2.addChild(line);
         }
@@ -575,7 +575,7 @@ class SwitchBossRune extends en.Interactive {
         if (var83 == null) {
             var83 = 0;
         }
-        var hSprite: HSprite = new HSprite(this._level.slib, "alchemyAlcoveMask", var83, null);
+        var hSprite: HSprite = new HSprite(this._level.slib, "alchemyAlcoveMask", var83);
         if (null != null) {
             null.addChild(hSprite);
         }
@@ -606,7 +606,7 @@ class SwitchBossRune extends en.Interactive {
                 cRoot2.x = this.backX;
                 c.root.set_visible(false);
             }
-            this.dataCells.push(cast { varY: cast 1, speedY: cast 10, baseScale: this.cells[i].root.scaleX });
+            this.dataCells.push({ varY: cast 1, speedY: cast 10, baseScale: this.cells[i].root.scaleX });
             i++;
         }
         this._level.lAudio.addAmbientPoint((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/bosscells_pipeloop.wav", hxd.res.Sound); }) : hxd.res.Sound), super.get_headX(), super.get_headY(), 0.5);

@@ -141,7 +141,7 @@ class QueenArena extends BiomeDisp {
                 this.frontInf = inf;
                 this.sbFireFront = spriteBatch;
             }
-            var width: Float = fxLevelFire.getTile(inf.tileName, 0, (null : libs.heaps.slib.TileFlipMode)).width * cast(inf.scaling.scaleX, Float) / cast(inf.fill.densityX, Float);
+            var width: Float = fxLevelFire.getTile(inf.tileName).width * cast(inf.scaling.scaleX, Float) / cast(inf.fill.densityX, Float);
             var parallax_Bounds: h2d.col.Bounds = parallax_.bounds;
             var parallax_Bounds2: h2d.col.Bounds = parallax_.bounds;
             var boundsWidth: Float = (parallax_Bounds.xMax - parallax_Bounds.xMin) * cast(inf.fill.toX, Float) - (parallax_Bounds2.xMax - parallax_Bounds2.xMin) * cast(inf.fill.fromX, Float);

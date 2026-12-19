@@ -1894,7 +1894,9 @@ class LevelMap implements hxbit.Serializable {
                         var87 = cx + cy * this.wid;
                         var decoGrid2: Array<Int>;
                         decoGrid2 = this.decoGrid;
-                        decoGrid2[var87] = decoGrid2[var87] | 16384;
+                        var varrmw0: Int;
+                        varrmw0 = decoGrid2[var87];
+                        decoGrid2[var87] = varrmw0 | 16384;
                         var wid7: Int;
                         wid7 = this.wid;
                         if (this.collisions[cx + (cy - 1) * this.wid] & 16 == 0) {
@@ -1904,21 +1906,27 @@ class LevelMap implements hxbit.Serializable {
                             var117 = cx + (cy - 1) * this.wid;
                             var decoGrid3: Array<Int>;
                             decoGrid3 = this.decoGrid;
-                            decoGrid3[var117] = decoGrid3[var117] | 16384;
+                            var varrmw0: Int;
+                            varrmw0 = decoGrid3[var117];
+                            decoGrid3[var117] = varrmw0 | 16384;
                             var wid9: Int;
                             wid9 = this.wid;
                             var var134: Int;
                             var134 = cx + (cy - 1) * this.wid;
                             var decoGrid4: Array<Int>;
                             decoGrid4 = this.decoGrid;
-                            decoGrid4[var134] = decoGrid4[var134] | 128;
+                            var varrmw0: Int;
+                            varrmw0 = decoGrid4[var134];
+                            decoGrid4[var134] = varrmw0 | 128;
                             var wid10: Int;
                             wid10 = this.wid;
                             var var151: Int;
                             var151 = cx + (cy - 2) * this.wid;
                             var decoGrid5: Array<Int>;
                             decoGrid5 = this.decoGrid;
-                            decoGrid5[var151] = decoGrid5[var151] | 32768;
+                            var varrmw0: Int;
+                            varrmw0 = decoGrid5[var151];
+                            decoGrid5[var151] = varrmw0 | 32768;
                         }
                     }
                 }
@@ -1998,7 +2006,9 @@ class LevelMap implements hxbit.Serializable {
                         wid11 = this.wid;
                         var282 = var276 + var279 * this.wid;
                         decoGrid6 = this.decoGrid;
-                        decoGrid6[var282] = decoGrid6[var282] | 131072;
+                        var varrmw0: Int;
+                        varrmw0 = decoGrid6[var282];
+                        decoGrid6[var282] = varrmw0 | 131072;
                         mCx2 = m.cx;
                         var297 = r.x + m.cx;
                         mCy3 = m.cy;
@@ -2006,7 +2016,9 @@ class LevelMap implements hxbit.Serializable {
                         wid12 = this.wid;
                         var305 = var297 + (var300 - 1) * this.wid;
                         decoGrid7 = this.decoGrid;
-                        decoGrid7[var305] = decoGrid7[var305] | 131072;
+                        var varrmw0: Int;
+                        varrmw0 = decoGrid7[var305];
+                        decoGrid7[var305] = varrmw0 | 131072;
                         mCx3 = m.cx;
                         var320 = r.x + m.cx;
                         mCy4 = m.cy;
@@ -2014,7 +2026,9 @@ class LevelMap implements hxbit.Serializable {
                         wid13 = this.wid;
                         var328 = var320 + (var323 - 2) * this.wid;
                         decoGrid8 = this.decoGrid;
-                        decoGrid8[var328] = decoGrid8[var328] | 131072;
+                        var varrmw0: Int;
+                        varrmw0 = decoGrid8[var328];
+                        decoGrid8[var328] = varrmw0 | 131072;
                     case "BreakableGround":
                         mWidth = m.width;
                         for (x in 0...mWidth) {
@@ -2035,7 +2049,9 @@ class LevelMap implements hxbit.Serializable {
                                 var354 = var348 + var351 * this.wid;
                                 var decoGrid9: Array<Int>;
                                 decoGrid9 = this.decoGrid;
-                                decoGrid9[var354] = decoGrid9[var354] | 262144;
+                                var varrmw0: Int;
+                                varrmw0 = decoGrid9[var354];
+                                decoGrid9[var354] = varrmw0 | 262144;
                             }
                         }
                         mWidth2 = m.width;
@@ -2054,7 +2070,9 @@ class LevelMap implements hxbit.Serializable {
                             var379 = var371 + (var374 - 1) * this.wid;
                             var decoGrid10: Array<Int>;
                             decoGrid10 = this.decoGrid;
-                            decoGrid10[var379] = decoGrid10[var379] | 512;
+                            var varrmw0: Int;
+                            varrmw0 = decoGrid10[var379];
+                            decoGrid10[var379] = varrmw0 | 512;
                             var mCx6: Int;
                             mCx6 = m.cx;
                             var var395: Int;
@@ -2069,7 +2087,9 @@ class LevelMap implements hxbit.Serializable {
                             var403 = var395 + (var398 - 1) * this.wid;
                             var decoGrid11: Array<Int>;
                             decoGrid11 = this.decoGrid;
-                            decoGrid11[var403] = decoGrid11[var403] | 2;
+                            var varrmw0: Int;
+                            varrmw0 = decoGrid11[var403];
+                            decoGrid11[var403] = varrmw0 | 2;
                             var mCx7: Int;
                             mCx7 = m.cx;
                             var var419: Int;
@@ -2084,7 +2104,9 @@ class LevelMap implements hxbit.Serializable {
                             var427 = var419 + (var422 - 1) * this.wid;
                             var decoGrid12: Array<Int>;
                             decoGrid12 = this.decoGrid;
-                            decoGrid12[var427] = decoGrid12[var427] | 134217728;
+                            var varrmw0: Int;
+                            varrmw0 = decoGrid12[var427];
+                            decoGrid12[var427] = varrmw0 | 134217728;
                         }
                     case "BreakableOneWay":
                         mWidth3 = m.width;
@@ -2103,7 +2125,9 @@ class LevelMap implements hxbit.Serializable {
                             var453 = var445 + (var448 - 1) * this.wid;
                             var decoGrid13: Array<Int>;
                             decoGrid13 = this.decoGrid;
-                            decoGrid13[var453] = decoGrid13[var453] | 524288;
+                            var varrmw0: Int;
+                            varrmw0 = decoGrid13[var453];
+                            decoGrid13[var453] = varrmw0 | 524288;
                             var mCx9: Int;
                             mCx9 = m.cx;
                             var var469: Int;
@@ -2118,7 +2142,9 @@ class LevelMap implements hxbit.Serializable {
                             var475 = var469 + var472 * this.wid;
                             var decoGrid14: Array<Int>;
                             decoGrid14 = this.decoGrid;
-                            decoGrid14[var475] = decoGrid14[var475] | 524288;
+                            var varrmw0: Int;
+                            varrmw0 = decoGrid14[var475];
+                            decoGrid14[var475] = varrmw0 | 524288;
                         }
                     case "BreakableTile":
                         mWidth4 = m.width;
@@ -2140,7 +2166,9 @@ class LevelMap implements hxbit.Serializable {
                                 var502 = var495 + var499 * this.wid;
                                 var decoGrid15: Array<Int>;
                                 decoGrid15 = this.decoGrid;
-                                decoGrid15[var502] = decoGrid15[var502] | 32;
+                                var varrmw0: Int;
+                                varrmw0 = decoGrid15[var502];
+                                decoGrid15[var502] = varrmw0 | 32;
                                 var mCx11: Int;
                                 mCx11 = m.cx;
                                 var var518: Int;
@@ -2155,7 +2183,9 @@ class LevelMap implements hxbit.Serializable {
                                 var525 = var518 + var522 * this.wid;
                                 var decoGrid16: Array<Int>;
                                 decoGrid16 = this.decoGrid;
-                                decoGrid16[var525] = decoGrid16[var525] | 64;
+                                var varrmw0: Int;
+                                varrmw0 = decoGrid16[var525];
+                                decoGrid16[var525] = varrmw0 | 64;
                                 var mCx12: Int;
                                 mCx12 = m.cx;
                                 var var541: Int;
@@ -2170,7 +2200,9 @@ class LevelMap implements hxbit.Serializable {
                                 var548 = var541 + var545 * this.wid;
                                 var decoGrid17: Array<Int>;
                                 decoGrid17 = this.decoGrid;
-                                decoGrid17[var548] = decoGrid17[var548] | 262144;
+                                var varrmw0: Int;
+                                varrmw0 = decoGrid17[var548];
+                                decoGrid17[var548] = varrmw0 | 262144;
                                 var mCx13: Int;
                                 mCx13 = m.cx;
                                 var var564: Int;
@@ -2185,7 +2217,9 @@ class LevelMap implements hxbit.Serializable {
                                 var571 = var564 + var568 * this.wid;
                                 var decoGrid18: Array<Int>;
                                 decoGrid18 = this.decoGrid;
-                                decoGrid18[var571] = decoGrid18[var571] | 2;
+                                var varrmw0: Int;
+                                varrmw0 = decoGrid18[var571];
+                                decoGrid18[var571] = varrmw0 | 2;
                                 var mCx14: Int;
                                 mCx14 = m.cx;
                                 var var587: Int;
@@ -2200,7 +2234,9 @@ class LevelMap implements hxbit.Serializable {
                                 var594 = var587 + var591 * this.wid;
                                 var decoGrid19: Array<Int>;
                                 decoGrid19 = this.decoGrid;
-                                decoGrid19[var594] = decoGrid19[var594] | 268435456;
+                                var varrmw0: Int;
+                                varrmw0 = decoGrid19[var594];
+                                decoGrid19[var594] = varrmw0 | 268435456;
                             }
                         }
                     case "CarnivorousPlant":
@@ -2211,7 +2247,9 @@ class LevelMap implements hxbit.Serializable {
                         wid25 = this.wid;
                         var619 = var611 + (var614 - 1) * this.wid;
                         decoGrid20 = this.decoGrid;
-                        decoGrid20[var619] = decoGrid20[var619] | 2;
+                        var varrmw0: Int;
+                        varrmw0 = decoGrid20[var619];
+                        decoGrid20[var619] = varrmw0 | 2;
                         mCx16 = m.cx;
                         var634 = r.x + m.cx;
                         mCy16 = m.cy;
@@ -2219,7 +2257,9 @@ class LevelMap implements hxbit.Serializable {
                         wid26 = this.wid;
                         var642 = var634 + (var637 - 1) * this.wid;
                         decoGrid21 = this.decoGrid;
-                        decoGrid21[var642] = decoGrid21[var642] | 2;
+                        var varrmw0: Int;
+                        varrmw0 = decoGrid21[var642];
+                        decoGrid21[var642] = varrmw0 | 2;
                         mCx17 = m.cx;
                         var659 = r.x + m.cx + 1;
                         mCy17 = m.cy;
@@ -2227,7 +2267,9 @@ class LevelMap implements hxbit.Serializable {
                         wid27 = this.wid;
                         var667 = var659 + (var662 - 1) * this.wid;
                         decoGrid22 = this.decoGrid;
-                        decoGrid22[var667] = decoGrid22[var667] | 2;
+                        var varrmw0: Int;
+                        varrmw0 = decoGrid22[var667];
+                        decoGrid22[var667] = varrmw0 | 2;
                     case "CustomDeco":
                         if (m.customId != "noHoles") {
                             continue;
@@ -2251,7 +2293,9 @@ class LevelMap implements hxbit.Serializable {
                                 var695 = var688 + var692 * this.wid;
                                 var decoGrid23: Array<Int>;
                                 decoGrid23 = this.decoGrid;
-                                decoGrid23[var695] = decoGrid23[var695] | 32;
+                                var varrmw0: Int;
+                                varrmw0 = decoGrid23[var695];
+                                decoGrid23[var695] = varrmw0 | 32;
                             }
                         }
                     case "FakeBlackWall":
@@ -2277,7 +2321,9 @@ class LevelMap implements hxbit.Serializable {
                                 var730 = var721 + (var725 - 1) * this.wid;
                                 var decoGrid24: Array<Int>;
                                 decoGrid24 = this.decoGrid;
-                                decoGrid24[var730] = decoGrid24[var730] | 268435456;
+                                var varrmw0: Int;
+                                varrmw0 = decoGrid24[var730];
+                                decoGrid24[var730] = varrmw0 | 268435456;
                             }
                         }
                     case "FlipPF", "UnstablePF":
@@ -2300,7 +2346,9 @@ class LevelMap implements hxbit.Serializable {
                                 var759 = var750 + (var754 - 1) * this.wid;
                                 var decoGrid25: Array<Int>;
                                 decoGrid25 = this.decoGrid;
-                                decoGrid25[var759] = decoGrid25[var759] | 524288;
+                                var varrmw0: Int;
+                                varrmw0 = decoGrid25[var759];
+                                decoGrid25[var759] = varrmw0 | 524288;
                             }
                         }
                     case "Lava":
@@ -2323,7 +2371,9 @@ class LevelMap implements hxbit.Serializable {
                                 var786 = var779 + var783 * this.wid;
                                 var decoGrid26: Array<Int>;
                                 decoGrid26 = this.decoGrid;
-                                decoGrid26[var786] = decoGrid26[var786] | 2;
+                                var varrmw0: Int;
+                                varrmw0 = decoGrid26[var786];
+                                decoGrid26[var786] = varrmw0 | 2;
                             }
                         }
                     case "SecretBlackWall":
@@ -2346,7 +2396,9 @@ class LevelMap implements hxbit.Serializable {
                                 var813 = var806 + var810 * this.wid;
                                 var decoGrid27: Array<Int>;
                                 decoGrid27 = this.decoGrid;
-                                decoGrid27[var813] = decoGrid27[var813] | 64;
+                                var varrmw0: Int;
+                                varrmw0 = decoGrid27[var813];
+                                decoGrid27[var813] = varrmw0 | 64;
                             }
                         }
                         mWidth10 = m.width;
@@ -2371,7 +2423,9 @@ class LevelMap implements hxbit.Serializable {
                                 var848 = var839 + (var843 - 1) * this.wid;
                                 var decoGrid28: Array<Int>;
                                 decoGrid28 = this.decoGrid;
-                                decoGrid28[var848] = decoGrid28[var848] | 268435456;
+                                var varrmw0: Int;
+                                varrmw0 = decoGrid28[var848];
+                                decoGrid28[var848] = varrmw0 | 268435456;
                             }
                         }
                     case "Water":
@@ -2394,7 +2448,9 @@ class LevelMap implements hxbit.Serializable {
                                 var875 = var868 + var872 * this.wid;
                                 var decoGrid29: Array<Int>;
                                 decoGrid29 = this.decoGrid;
-                                decoGrid29[var875] = decoGrid29[var875] | 2097152;
+                                var varrmw0: Int;
+                                varrmw0 = decoGrid29[var875];
+                                decoGrid29[var875] = varrmw0 | 2097152;
                             }
                         }
                     default:
@@ -2441,11 +2497,15 @@ class LevelMap implements hxbit.Serializable {
                                 wid35 = this.wid;
                                 var912 = enumParam1845 + enumParam1844 * this.wid;
                                 decoGrid30 = this.decoGrid;
-                                decoGrid30[var912] = decoGrid30[var912] | 2;
+                                var varrmw0: Int;
+                                varrmw0 = decoGrid30[var912];
+                                decoGrid30[var912] = varrmw0 | 2;
                                 wid36 = this.wid;
                                 var929 = enumParam1845 + (enumParam1844 - 1) * this.wid;
                                 decoGrid31 = this.decoGrid;
-                                decoGrid31[var929] = decoGrid31[var929] | 2;
+                                var varrmw0: Int;
+                                varrmw0 = decoGrid31[var929];
+                                decoGrid31[var929] = varrmw0 | 2;
                             }
                         } else {
                             switch (var27) {
@@ -2453,11 +2513,15 @@ class LevelMap implements hxbit.Serializable {
                                     wid39 = this.wid;
                                     var1006 = enumParam1845 + enumParam1844 * this.wid;
                                     decoGrid34 = this.decoGrid;
-                                    decoGrid34[var1006] = decoGrid34[var1006] | 2;
+                                    var varrmw0: Int;
+                                    varrmw0 = decoGrid34[var1006];
+                                    decoGrid34[var1006] = varrmw0 | 2;
                                     wid40 = this.wid;
                                     var1023 = enumParam1845 + (enumParam1844 - 1) * this.wid;
                                     decoGrid35 = this.decoGrid;
-                                    decoGrid35[var1023] = decoGrid35[var1023] | 2;
+                                    var varrmw0: Int;
+                                    varrmw0 = decoGrid35[var1023];
+                                    decoGrid35[var1023] = varrmw0 | 2;
                                 default:
                                     if (!onAltar) {
                                         continue;
@@ -2465,11 +2529,15 @@ class LevelMap implements hxbit.Serializable {
                                     wid37 = this.wid;
                                     var974 = enumParam1845 + enumParam1844 * this.wid;
                                     decoGrid32 = this.decoGrid;
-                                    decoGrid32[var974] = decoGrid32[var974] | 2;
+                                    var varrmw0: Int;
+                                    varrmw0 = decoGrid32[var974];
+                                    decoGrid32[var974] = varrmw0 | 2;
                                     wid38 = this.wid;
                                     var991 = enumParam1845 + (enumParam1844 - 1) * this.wid;
                                     decoGrid33 = this.decoGrid;
-                                    decoGrid33[var991] = decoGrid33[var991] | 2;
+                                    var varrmw0: Int;
+                                    varrmw0 = decoGrid33[var991];
+                                    decoGrid33[var991] = varrmw0 | 2;
                             }
                         }
                     default:
@@ -2521,7 +2589,9 @@ class LevelMap implements hxbit.Serializable {
                         wid46 = this.wid;
                         var1123 = cx1 + 1 + cy * this.wid;
                         decoGrid36 = this.decoGrid;
-                        decoGrid36[var1123] = decoGrid36[var1123] | 1024;
+                        var varrmw0: Int;
+                        varrmw0 = decoGrid36[var1123];
+                        decoGrid36[var1123] = varrmw0 | 1024;
                     }
                     var1137 = cx1 - 1;
                     if (cx1 - 1 >= 0 && cx1 - 1 < this.wid && cy >= 0 && cy < this.hei) {
@@ -2545,7 +2615,9 @@ class LevelMap implements hxbit.Serializable {
                         wid48 = this.wid;
                         var1183 = cx1 - 1 + cy * this.wid;
                         decoGrid37 = this.decoGrid;
-                        decoGrid37[var1183] = decoGrid37[var1183] | 1024;
+                        var varrmw0: Int;
+                        varrmw0 = decoGrid37[var1183];
+                        decoGrid37[var1183] = varrmw0 | 1024;
                     }
                 }
             }
@@ -2640,7 +2712,9 @@ class LevelMap implements hxbit.Serializable {
                         wid55 = this.wid;
                         var1373 = cx + cy * this.wid;
                         decoGrid38 = this.decoGrid;
-                        decoGrid38[var1373] = decoGrid38[var1373] | 8;
+                        var varrmw0: Int;
+                        varrmw0 = decoGrid38[var1373];
+                        decoGrid38[var1373] = varrmw0 | 8;
                     }
                 }
             }
@@ -2694,7 +2768,9 @@ class LevelMap implements hxbit.Serializable {
                     wid59 = this.wid;
                     var1432 = cx1 + cy1 * this.wid;
                     decoGrid39 = this.decoGrid;
-                    decoGrid39[var1432] = decoGrid39[var1432] | 67108864;
+                    var varrmw0: Int;
+                    varrmw0 = decoGrid39[var1432];
+                    decoGrid39[var1432] = varrmw0 | 67108864;
                 }
                 if (cx1 >= 0 && cx1 < this.wid && cy1 >= 0 && cy1 < this.hei) {
                     wid60 = this.wid;
@@ -2706,7 +2782,9 @@ class LevelMap implements hxbit.Serializable {
                     wid61 = this.wid;
                     var1464 = cx1 + cy1 * this.wid;
                     decoGrid40 = this.decoGrid;
-                    decoGrid40[var1464] = decoGrid40[var1464] | 64;
+                    var varrmw0: Int;
+                    varrmw0 = decoGrid40[var1464];
+                    decoGrid40[var1464] = varrmw0 | 64;
                     if (cx1 >= 0 && cx1 < this.wid && cy1 >= 0 && cy1 < this.hei) {
                         wid62 = this.wid;
                         if (this.collisions[cx1 + cy1 * this.wid] & 8 != 0) {
@@ -2737,7 +2815,9 @@ class LevelMap implements hxbit.Serializable {
                         wid65 = this.wid;
                         var1533 = cx1 + cy1 * this.wid;
                         decoGrid41 = this.decoGrid;
-                        decoGrid41[var1533] = decoGrid41[var1533] | 128;
+                        var varrmw0: Int;
+                        varrmw0 = decoGrid41[var1533];
+                        decoGrid41[var1533] = varrmw0 | 128;
                     }
                 } else {
                     collisions2 = this.collisions;
@@ -2747,7 +2827,9 @@ class LevelMap implements hxbit.Serializable {
                         wid67 = this.wid;
                         var1563 = cx1 + cy1 * this.wid;
                         decoGrid42 = this.decoGrid;
-                        decoGrid42[var1563] = decoGrid42[var1563] | 256;
+                        var varrmw0: Int;
+                        varrmw0 = decoGrid42[var1563];
+                        decoGrid42[var1563] = varrmw0 | 256;
                     } else {
                         hei5 = this.hei;
                         if (cy1 < this.hei - 1) {
@@ -2761,7 +2843,9 @@ class LevelMap implements hxbit.Serializable {
                             wid69 = this.wid;
                             var1599 = cx1 + cy1 * this.wid;
                             decoGrid43 = this.decoGrid;
-                            decoGrid43[var1599] = decoGrid43[var1599] | 8192;
+                            var varrmw0: Int;
+                            varrmw0 = decoGrid43[var1599];
+                            decoGrid43[var1599] = varrmw0 | 8192;
                         }
                     }
                     hei6 = this.hei;
@@ -2771,7 +2855,9 @@ class LevelMap implements hxbit.Serializable {
                             wid71 = this.wid;
                             var1633 = cx1 + cy1 * this.wid;
                             decoGrid44 = this.decoGrid;
-                            decoGrid44[var1633] = decoGrid44[var1633] | 1073741824;
+                            var varrmw0: Int;
+                            varrmw0 = decoGrid44[var1633];
+                            decoGrid44[var1633] = varrmw0 | 1073741824;
                         } else {
                             var1646 = this.hei;
                             var1648 = this.hei - 1;
@@ -2808,7 +2894,9 @@ class LevelMap implements hxbit.Serializable {
                                     var1736 = this.wid;
                                     var1738 = cx1 + cy1 * var1736;
                                     var1739 = this.decoGrid;
-                                    var1739[var1738] = var1739[var1738] | 2048;
+                                    var varrmw0: Int;
+                                    varrmw0 = var1739[var1738];
+                                    var1739[var1738] = varrmw0 | 2048;
                                 }
                                 var1752 = cy1 + 2;
                                 var1769 = cx1 < 0 || cx1 >= this.wid || cy1 + 2 < 0 || cy1 + 2 >= this.hei || this.collisions[cx1 + var1752 * this.wid] & 1 != 0;
@@ -2827,7 +2915,9 @@ class LevelMap implements hxbit.Serializable {
                                     var1790 = this.wid;
                                     var1792 = cx1 + (cy1 + 1) * var1790;
                                     var1793 = this.decoGrid;
-                                    var1793[var1792] = var1793[var1792] | 1048576;
+                                    var varrmw0: Int;
+                                    varrmw0 = var1793[var1792];
+                                    var1793[var1792] = varrmw0 | 1048576;
                                 }
                             }
                         }
@@ -2867,7 +2957,9 @@ class LevelMap implements hxbit.Serializable {
                                 var1736 = this.wid;
                                 var1738 = cx1 + cy1 * var1736;
                                 var1739 = this.decoGrid;
-                                var1739[var1738] = var1739[var1738] | 2048;
+                                var varrmw0: Int;
+                                varrmw0 = var1739[var1738];
+                                var1739[var1738] = varrmw0 | 2048;
                             }
                             var1752 = cy1 + 2;
                             var1769 = cx1 < 0 || cx1 >= this.wid || cy1 + 2 < 0 || cy1 + 2 >= this.hei || this.collisions[cx1 + var1752 * this.wid] & 1 != 0;
@@ -2887,7 +2979,9 @@ class LevelMap implements hxbit.Serializable {
                                 var1790 = this.wid;
                                 var1792 = cx1 + (cy1 + 1) * var1790;
                                 var1793 = this.decoGrid;
-                                var1793[var1792] = var1793[var1792] | 1048576;
+                                var varrmw0: Int;
+                                varrmw0 = var1793[var1792];
+                                var1793[var1792] = varrmw0 | 1048576;
                             }
                         }
                     }
@@ -2905,7 +2999,9 @@ class LevelMap implements hxbit.Serializable {
                         wid74 = this.wid;
                         var1827 = cx1 + cy1 * this.wid;
                         decoGrid45 = this.decoGrid;
-                        decoGrid45[var1827] = decoGrid45[var1827] | 4194304;
+                        var varrmw0: Int;
+                        varrmw0 = decoGrid45[var1827];
+                        decoGrid45[var1827] = varrmw0 | 4194304;
                         var1841 = cy1 - 1;
                         if (cx1 >= 0 && cx1 < this.wid && cy1 - 1 >= 0 && cy1 - 1 < this.hei) {
                             wid75 = this.wid;
@@ -2937,7 +3033,9 @@ class LevelMap implements hxbit.Serializable {
                             wid78 = this.wid;
                             var1898 = cx1 + cy1 * this.wid;
                             decoGrid46 = this.decoGrid;
-                            decoGrid46[var1898] = decoGrid46[var1898] | 4096;
+                            var varrmw0: Int;
+                            varrmw0 = decoGrid46[var1898];
+                            decoGrid46[var1898] = varrmw0 | 4096;
                         }
                     }
                     var1912 = cx1 + 1;
@@ -2961,7 +3059,9 @@ class LevelMap implements hxbit.Serializable {
                         wid81 = this.wid;
                         var1951 = cx1 + cy1 * this.wid;
                         decoGrid47 = this.decoGrid;
-                        decoGrid47[var1951] = decoGrid47[var1951] | 65536;
+                        var varrmw0: Int;
+                        varrmw0 = decoGrid47[var1951];
+                        decoGrid47[var1951] = varrmw0 | 65536;
                     }
                 }
             }
@@ -4373,7 +4473,9 @@ class LevelMap implements hxbit.Serializable {
             for (cx in 0...wid3) {
                 var var34: Int = (cx >= 0 && cx < this.wid && cy >= 0 && cy < this.hei ? this.decoGrid[cx + cy * this.wid] : 0);
                 if (var34 & mask == req) {
-                    tmpRow[cx] = tmpRow[cx] + 1;
+                    var varrmw0: Int;
+                    varrmw0 = tmpRow[cx];
+                    tmpRow[cx] = varrmw0 + 1;
                 } else {
                     tmpRow[cx] = 0;
                 }
@@ -4432,7 +4534,9 @@ class LevelMap implements hxbit.Serializable {
                     decoGrid2 = this.decoGrid;
                     var var82: Int;
                     var82 = 1 << Type.enumIndex(var31);
-                    decoGrid2[var79] = decoGrid2[var79] | var82;
+                    var varrmw0: Int;
+                    varrmw0 = decoGrid2[var79];
+                    decoGrid2[var79] = varrmw0 | var82;
                 }
             }
             var z: DecoZone = new DecoZone(null, null, null, null);

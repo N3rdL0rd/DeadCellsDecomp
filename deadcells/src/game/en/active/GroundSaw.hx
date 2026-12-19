@@ -102,7 +102,7 @@ class GroundSaw extends en.Active {
                 var39 = 0;
             }
             var e: HSprite;
-            e = new HSprite(Assets.gameElements, "saw", var39, null);
+            e = new HSprite(Assets.gameElements, "saw", var39);
             if (null != null) {
                 null.addChild(e);
             }
@@ -278,8 +278,8 @@ class GroundSaw extends en.Active {
         this.saws = ([] : Array<{ var dr: Float; var s: Float; var x: Float; }>);
         var var184: Int = this.right + 1;
         for (x in this.left...var184) {
-            this.saws.push(cast { x: (x + (0.1 + Math.random() * 0.15)) * 24.0, dr: 0.15 + Math.random() * 0.1, s: 0.7 + Math.random() * 0.30000000000000004 });
-            this.saws.push(cast { x: (x + (0.75 + Math.random() * 0.15000000000000002)) * 24.0, dr: 0.12 + Math.random() * 0.06, s: 0.5 + Math.random() * 0.09999999999999998 });
+            this.saws.push({ x: (x + (0.1 + Math.random() * 0.15)) * 24.0, dr: 0.15 + Math.random() * 0.1, s: 0.7 + Math.random() * 0.30000000000000004 });
+            this.saws.push({ x: (x + (0.75 + Math.random() * 0.15000000000000002)) * 24.0, dr: 0.12 + Math.random() * 0.06, s: 0.5 + Math.random() * 0.09999999999999998 });
         }
         super.init();
     }

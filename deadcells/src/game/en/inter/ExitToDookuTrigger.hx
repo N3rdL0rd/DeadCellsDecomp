@@ -43,7 +43,7 @@ class ExitToDookuTrigger extends en.Interactive {
         if (var7 == null) {
             var7 = 0.0;
         }
-        var exitLight: HSprite = new HSprite(this._level.slib, "transitionLight", 0, null);
+        var exitLight: HSprite = new HSprite(this._level.slib, "transitionLight");
         if (__dcNp != null) {
             __dcNp.addChild(exitLight);
         }
@@ -63,7 +63,7 @@ class ExitToDookuTrigger extends en.Interactive {
         if (var65 == null) {
             var65 = 0.0;
         }
-        var hSprite: HSprite = new HSprite(this._level.slib, "transitionColumnsRight", 0, null);
+        var hSprite: HSprite = new HSprite(this._level.slib, "transitionColumnsRight");
         if (__dcNp != null) {
             __dcNp.addChild(hSprite);
         }
@@ -138,7 +138,7 @@ class ExitToDookuTrigger extends en.Interactive {
                 if (var177 == null) {
                     var177 = 0.0;
                 }
-                leftColumns = new HSprite(this._level.slib, "transitionColumnsLeft", 0, null);
+                leftColumns = new HSprite(this._level.slib, "transitionColumnsLeft");
                 if (__dcNp != null) {
                     __dcNp.addChild(leftColumns);
                 }
@@ -159,7 +159,7 @@ class ExitToDookuTrigger extends en.Interactive {
                 if (var193 == null) {
                     var193 = 0.0;
                 }
-                leftColumns = new HSprite(this._level.slib, "transitionColumnsLeftBis", 0, null);
+                leftColumns = new HSprite(this._level.slib, "transitionColumnsLeftBis");
                 if (__dcNp != null) {
                     __dcNp.addChild(leftColumns);
                 }

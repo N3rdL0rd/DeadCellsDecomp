@@ -72,7 +72,7 @@ class GridSelector extends Process {
         this.fbItems.addChild(this.mask);
         this.wrapperItem = new h2d.Object<Dynamic>(null);
         this.mask.addChild(this.wrapperItem);
-        this.selectionSG = new h2d.TileGroup.ScaleGrid(Assets.ui.getTile("boxSelect", 0, (null : libs.heaps.slib.TileFlipMode)), 8, 8, null);
+        this.selectionSG = new h2d.TileGroup.ScaleGrid(Assets.ui.getTile("boxSelect"), 8, 8, null);
         this.mask.addChild(this.selectionSG);
         this.inter = new h2d.Interactive(this.mask.width, this.mask.height, this.mask, null);
         this.inter.propagateEvents = true;
@@ -103,7 +103,7 @@ class GridSelector extends Process {
         if (var51 == null) {
             var51 = 0.0;
         }
-        var hSprite: HSprite = new HSprite(Assets.ui, "sliderButtonOff", 0, null);
+        var hSprite: HSprite = new HSprite(Assets.ui, "sliderButtonOff");
         if (mask2 != null) {
             mask2.addChild(hSprite);
         }
@@ -850,7 +850,9 @@ class GridSelector extends Process {
         return (switch (dy) { case __ClosureCtx_24660.Ctx(_, _, _, _, __param): __param; }).getEntryAt(newVal[0], (switch (dy) { case __ClosureCtx_24660.Ctx(_, _, _, __param, _): __param; })[0]);
     };
         while (true) {
-            newVal[0] = newVal[0] + newX;
+            var varrmw0: Int;
+            varrmw0 = newVal[0];
+            newVal[0] = varrmw0 + newX;
             if (newVal[0] < 0) {
                 if (!(switch (dy) { case __ClosureCtx_24660.Ctx(_, __param, _, _, _): __param; })) {
                     return wrapAround;

@@ -114,7 +114,7 @@ class Cemetery extends BiomeDisp {
                 if (var17 == null) {
                     var17 = 0.0;
                 }
-                hSprite = new HSprite(this.level.slib, "buildingTop", 0, null);
+                hSprite = new HSprite(this.level.slib, "buildingTop");
                 if (null != null) {
                     null.addChild(hSprite);
                 }
@@ -144,7 +144,7 @@ class Cemetery extends BiomeDisp {
                 if (var88 == null) {
                     var88 = 0.0;
                 }
-                hSprite2 = new HSprite(this.level.slib, "buildingBot", 0, null);
+                hSprite2 = new HSprite(this.level.slib, "buildingBot");
                 if (null != null) {
                     null.addChild(hSprite2);
                 }
@@ -175,7 +175,7 @@ class Cemetery extends BiomeDisp {
                 if (var139 == null) {
                     var139 = 0.0;
                 }
-                e = new HSprite(this.level.slib, "buildingTop", 0, null);
+                e = new HSprite(this.level.slib, "buildingTop");
                 if (null != null) {
                     null.addChild(e);
                 }
@@ -212,7 +212,7 @@ class Cemetery extends BiomeDisp {
                 if (var190 == null) {
                     var190 = 0.0;
                 }
-                e = new HSprite(this.level.slib, "buildingBot", 0, null);
+                e = new HSprite(this.level.slib, "buildingBot");
                 if (null != null) {
                     null.addChild(e);
                 }
@@ -248,7 +248,7 @@ class Cemetery extends BiomeDisp {
                 if (var233 == null) {
                     var233 = 0.0;
                 }
-                e = new HSprite(this.level.slib, "buildingInterior", 0, null);
+                e = new HSprite(this.level.slib, "buildingInterior");
                 if (null != null) {
                     null.addChild(e);
                 }
@@ -847,7 +847,7 @@ class Cemetery extends BiomeDisp {
         var e1: h2d.Bitmap;
         if (this.lmap.infos.id == "Cemetery") {
             p = super.createParallax(Const.DP_BACKGROUND, 0.0, 0.0);
-            e1 = new h2d.Bitmap(atlas.getTile("bg/" + "linearGradientAlpha", 0, (null : libs.heaps.slib.TileFlipMode)), p);
+            e1 = new h2d.Bitmap(atlas.getTile("bg/" + "linearGradientAlpha"), p);
             e1.posChanged = true;
             e1.y = -1.0;
             var var114: Float = p.vwid;
@@ -910,7 +910,7 @@ class Cemetery extends BiomeDisp {
             p.x = 0.0;
             p.posChanged = true;
             p.y = pBounds5.yMax - pBounds5.yMin;
-            t = atlas.getTile("bg/" + "linearGradientAlpha", 0, (null : libs.heaps.slib.TileFlipMode));
+            t = atlas.getTile("bg/" + "linearGradientAlpha");
             t.flipY();
             t.dx = -Std.int(0.0 * t.width);
             t.dy = -Std.int(1.0 * t.height);
@@ -1038,7 +1038,7 @@ class Cemetery extends BiomeDisp {
             p.posChanged = true;
             p.y = min2 - (2.0 + var90 * 6.0) * 24.0 * (1.0 - scrollX * scrollX);
             if (fxLevelFire != null) {
-                var e: HSprite = new HSprite(fxLevelFire, "fxWillo/fxWillo", 0, null);
+                var e: HSprite = new HSprite(fxLevelFire, "fxWillo/fxWillo");
                 if (p != null) {
                     p.addChild(e);
                 }

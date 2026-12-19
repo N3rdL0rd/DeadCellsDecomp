@@ -2592,7 +2592,7 @@ class Collector extends en.mob.Boss {
                 var23 = 0;
             }
             var e: HSprite;
-            e = new HSprite(assetsFxEnemy, "golemOrgue", var23, null);
+            e = new HSprite(assetsFxEnemy, "golemOrgue", var23);
             if (null != null) {
                 null.addChild(e);
             }
@@ -2624,7 +2624,7 @@ class Collector extends en.mob.Boss {
             e.scaleX = var80;
             e.posChanged = true;
             e.scaleY = var80;
-            this.orgues.push(cast { e: e, s: s, t: -0.2 + Math.random() * 0.2 });
+            this.orgues.push({ e: e, s: s, t: -0.2 + Math.random() * 0.2 });
         }
     }
 
@@ -3174,7 +3174,7 @@ class Collector extends en.mob.Boss {
             if (var11 == null) {
                 var11 = 0.0;
             }
-            var hSprite: HSprite = new HSprite(Assets.fx, "portalEnterRing", 0, null);
+            var hSprite: HSprite = new HSprite(Assets.fx, "portalEnterRing");
             if (null != null) {
                 null.addChild(hSprite);
             }
@@ -3252,7 +3252,7 @@ class Collector extends en.mob.Boss {
         }, cast 0, 1.0, 200.0);
         this._level.fx.collectorPortalEnd(this.ringPortal.x, this.ringPortal.y, 8450041);
         this.ringPortal.set_visible(false);
-        var numSB: Int = (pr.Level.inlineL41(this._level.entitiesByClass, 40219) : Array<Dynamic>).length;
+        var numSB: Int = (pr.Level.inlineL41(this._level.entitiesByClass, 40219) : Array<en.mob.boss.collector.CollectorSpikeBall>).length;
         if (numSB != 3 && numSB != this.stepPhase1 - 1) {
             var cd3: tool.Cooldown = this.cd;
             cd3._setF(-1587544064, 0.5 * this.cd.baseFps, false);

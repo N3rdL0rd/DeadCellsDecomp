@@ -139,7 +139,7 @@ class GameData implements hxbit.Serializable {
                 return;
             }
         }
-        this.gameTimePerLevel.push(cast { id: id, t: this.gameTimeS });
+        this.gameTimePerLevel.push({ id: id, t: this.gameTimeS });
     }
 
     public function onReload(): Void {

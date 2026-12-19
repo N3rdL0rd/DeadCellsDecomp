@@ -522,21 +522,21 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (!this.bHidden && super.isReady()) {
             super.removeAllAffects(5);
         }
-        this.levelUpSteps.push(cast { curLB: 1, lifeStep: 0.9, cond: null });
+        this.levelUpSteps.push({ curLB: 1, lifeStep: 0.9, cond: null });
         if (this.bossRushModifiers.enabled) {
-            this.levelUpSteps.push(cast { curLB: 2, lifeStep: 0.9, cond: null });
-            this.levelUpSteps.push(cast { curLB: 3, lifeStep: 0.75, cond: null });
-            this.levelUpSteps.push(cast { curLB: 4, lifeStep: 0.6, cond: null });
-            this.levelUpSteps.push(cast { curLB: 5, lifeStep: 0.45, cond: null });
-            this.levelUpSteps.push(cast { curLB: 6, lifeStep: 0.3, cond: null });
-            this.levelUpSteps.push(cast { curLB: 7, lifeStep: 0.15, cond: null });
+            this.levelUpSteps.push({ curLB: 2, lifeStep: 0.9, cond: null });
+            this.levelUpSteps.push({ curLB: 3, lifeStep: 0.75, cond: null });
+            this.levelUpSteps.push({ curLB: 4, lifeStep: 0.6, cond: null });
+            this.levelUpSteps.push({ curLB: 5, lifeStep: 0.45, cond: null });
+            this.levelUpSteps.push({ curLB: 6, lifeStep: 0.3, cond: null });
+            this.levelUpSteps.push({ curLB: 7, lifeStep: 0.15, cond: null });
         } else {
             if (this._level.game.user.itemMeta.hasPermanentItem("BossRune1")) {
-                this.levelUpSteps.push(cast { curLB: 3, lifeStep: 0.7, cond: null });
-                this.levelUpSteps.push(cast { curLB: 5, lifeStep: 0.35, cond: null });
+                this.levelUpSteps.push({ curLB: 3, lifeStep: 0.7, cond: null });
+                this.levelUpSteps.push({ curLB: 5, lifeStep: 0.35, cond: null });
             } else {
-                this.levelUpSteps.push(cast { curLB: 3, lifeStep: 0.63, cond: null });
-                this.levelUpSteps.push(cast { curLB: 5, lifeStep: 0.31, cond: null });
+                this.levelUpSteps.push({ curLB: 3, lifeStep: 0.63, cond: null });
+                this.levelUpSteps.push({ curLB: 5, lifeStep: 0.31, cond: null });
             }
         }
         this.defeatAchievement = EAchievement.FIGHT_BEAT_BEHOLDER;
@@ -564,7 +564,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (var19 == null) {
             var19 = 0.0;
         }
-        var hSprite: HSprite = new HSprite(get2, "giggle", 0, null);
+        var hSprite: HSprite = new HSprite(get2, "giggle");
         if (contMandible2 != null) {
             contMandible2.addChild(hSprite);
         }
@@ -612,7 +612,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (var196 == null) {
             var196 = 0.0;
         }
-        var hSprite2: HSprite = new HSprite(get3, "giggle", 0, null);
+        var hSprite2: HSprite = new HSprite(get3, "giggle");
         if (contMandible3 != null) {
             contMandible3.addChild(hSprite2);
         }
@@ -660,7 +660,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (var247 == null) {
             var247 = 0.0;
         }
-        var hSprite3: HSprite = new HSprite(get4, "giggle", 0, null);
+        var hSprite3: HSprite = new HSprite(get4, "giggle");
         if (contMandible4 != null) {
             contMandible4.addChild(hSprite3);
         }
@@ -708,7 +708,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (var297 == null) {
             var297 = 0.0;
         }
-        var hSprite4: HSprite = new HSprite(get5, "giggle", 0, null);
+        var hSprite4: HSprite = new HSprite(get5, "giggle");
         if (contMandible5 != null) {
             contMandible5.addChild(hSprite4);
         }
@@ -765,7 +765,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (var354 == null) {
             var354 = 0.0;
         }
-        var hSprite5: HSprite = new HSprite(get6, "giggle", 0, null);
+        var hSprite5: HSprite = new HSprite(get6, "giggle");
         if (contMandible6 != null) {
             contMandible6.addChild(hSprite5);
         }
@@ -822,7 +822,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (var412 == null) {
             var412 = 0.0;
         }
-        var hSprite6: HSprite = new HSprite(get7, "giggle", 0, null);
+        var hSprite6: HSprite = new HSprite(get7, "giggle");
         if (contMandible7 != null) {
             contMandible7.addChild(hSprite6);
         }
@@ -881,7 +881,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (var483 == null) {
             var483 = 0.0;
         }
-        var hSprite7: HSprite = new HSprite(lib, "carapace", 0, null);
+        var hSprite7: HSprite = new HSprite(lib, "carapace");
         if (cont2 != null) {
             cont2.addChild(hSprite7);
         }
@@ -907,7 +907,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (var504 == null) {
             var504 = 0.0;
         }
-        var hSprite12: HSprite = new HSprite(lib, "globe", 0, null);
+        var hSprite12: HSprite = new HSprite(lib, "globe");
         if (contEye2 != null) {
             contEye2.addChild(hSprite12);
         }
@@ -929,7 +929,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (var519 == null) {
             var519 = 0.0;
         }
-        var hSprite8: HSprite = new HSprite(lib, "iris", 0, null);
+        var hSprite8: HSprite = new HSprite(lib, "iris");
         if (contEye3 != null) {
             contEye3.addChild(hSprite8);
         }
@@ -951,7 +951,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (var533 == null) {
             var533 = 0.0;
         }
-        var hSprite9: HSprite = new HSprite(lib, "reflet", 0, null);
+        var hSprite9: HSprite = new HSprite(lib, "reflet");
         if (contEye4 != null) {
             contEye4.addChild(hSprite9);
         }
@@ -973,7 +973,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (var547 == null) {
             var547 = 0.0;
         }
-        var hSprite10: HSprite = new HSprite(lib, "peaupiere", 0, null);
+        var hSprite10: HSprite = new HSprite(lib, "peaupiere");
         if (contEye5 != null) {
             contEye5.addChild(hSprite10);
         }
@@ -995,7 +995,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (var561 == null) {
             var561 = 0.0;
         }
-        var hSprite11: HSprite = new HSprite(lib, "mouth", 0, null);
+        var hSprite11: HSprite = new HSprite(lib, "mouth");
         if (cont3 != null) {
             cont3.addChild(hSprite11);
         }
@@ -1881,7 +1881,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var32: Bool;
         if (this.bossRushModifiers.moreTentacles > 0) {
             var var249: Bool = (this.bossRushModifiers.enabled ? this.bossLevel == 4 : this.bossLevel == 2 || this.bossLevel == 4 || this.bossLevel == 6);
-            if (!var249 && (pr.Level.inlineL41(this._level.entitiesByClass, 31357) : Array<Dynamic>).length < this.bossRushModifiers.moreTentacles) {
+            if (!var249 && (pr.Level.inlineL41(this._level.entitiesByClass, 31357) : Array<en.mob.boss.BeholderTtcl>).length < this.bossRushModifiers.moreTentacles) {
                 var cd2: tool.Cooldown;
                 cd2 = this.cd;
                 var var267: Float;
@@ -2627,7 +2627,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         var37 = 0;
                     }
                     var hSprite: HSprite;
-                    hSprite = new HSprite(get2, "beholderChain", var37, null);
+                    hSprite = new HSprite(get2, "beholderChain", var37);
                     if (contChainLeft2 != null) {
                         contChainLeft2.addChild(hSprite);
                     }
@@ -2748,7 +2748,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         var470 = 0;
                     }
                     var hSprite2: HSprite;
-                    hSprite2 = new HSprite(get4, "beholderChain", var470, null);
+                    hSprite2 = new HSprite(get4, "beholderChain", var470);
                     if (contChainRight2 != null) {
                         contChainRight2.addChild(hSprite2);
                     }
@@ -2864,7 +2864,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         var635 = 0;
                     }
                     var hSprite3: HSprite;
-                    hSprite3 = new HSprite(get5, "beholderChain", var635, null);
+                    hSprite3 = new HSprite(get5, "beholderChain", var635);
                     if (contChainTop2 != null) {
                         contChainTop2.addChild(hSprite3);
                     }
@@ -4062,7 +4062,7 @@ private class Anchor {
         if (var10 == null) {
             var10 = 0;
         }
-        var hSprite: HSprite = new HSprite(get2, "chainAnchor", var10, null);
+        var hSprite: HSprite = new HSprite(get2, "chainAnchor", var10);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite);
         }

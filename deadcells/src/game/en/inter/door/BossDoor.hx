@@ -43,7 +43,7 @@ class BossDoor extends en.inter.Door {
         this._level.game.hero.resetTpItems();
         this.locked = true;
         if (this.get_isADlcPLevel()) {
-            this.bgFx = new HSprite(super.getLevelAtlas("prisonBossDoorSideFx"), "prisonBossDoorSideFx", 0, null);
+            this.bgFx = new HSprite(super.getLevelAtlas("prisonBossDoorSideFx"), "prisonBossDoorSideFx");
             var bgFx2: HSprite = this.bgFx;
             bgFx2.posChanged = true;
             bgFx2.x = (this.cx + this.xr) * 24.0;

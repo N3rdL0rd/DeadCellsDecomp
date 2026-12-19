@@ -78,7 +78,7 @@ class CellShrine extends en.Interactive {
                 var14 = 0;
             }
             var e1: HSprite;
-            e1 = new HSprite(Assets.gameElements, "cell", var14, null);
+            e1 = new HSprite(Assets.gameElements, "cell", var14);
             if (null != null) {
                 null.addChild(e1);
             }
@@ -93,7 +93,7 @@ class CellShrine extends en.Interactive {
             }
             this._level.scroller.addChildAt(e1, Const.DP_ROOM_MAIN);
             e1.alpha = 0.7 + Math.random() * 0.20000000000000007;
-            this.cellIcons.push(cast { e: e1, off: Math.random() });
+            this.cellIcons.push({ e: e1, off: Math.random() });
             if (i % 2 == 0) {
                 e1.blendMode = h2d.BlendMode.Add;
             }
@@ -126,7 +126,7 @@ class CellShrine extends en.Interactive {
         if (var45 == null) {
             var45 = 0;
         }
-        var e: HSprite = new HSprite(Assets.gameElements, "steleGlow", var45, null);
+        var e: HSprite = new HSprite(Assets.gameElements, "steleGlow", var45);
         if (__dcNp != null) {
             __dcNp.addChild(e);
         }
@@ -168,7 +168,7 @@ class CellShrine extends en.Interactive {
         if (var95 == null) {
             var95 = 0;
         }
-        var e1: HSprite = new HSprite(Assets.gameElements, "steleGlow", var95, null);
+        var e1: HSprite = new HSprite(Assets.gameElements, "steleGlow", var95);
         if (__dcNp != null) {
             __dcNp.addChild(e1);
         }
@@ -210,7 +210,7 @@ class CellShrine extends en.Interactive {
         if (var162 == null) {
             var162 = 0;
         }
-        var e11: HSprite = new HSprite(Assets.gameElements, "steleGlow", var162, null);
+        var e11: HSprite = new HSprite(Assets.gameElements, "steleGlow", var162);
         if (__dcNp != null) {
             __dcNp.addChild(e11);
         }
@@ -252,7 +252,7 @@ class CellShrine extends en.Interactive {
         if (var237 == null) {
             var237 = 0;
         }
-        e = new HSprite(Assets.gameElements, "steleGlow", var237, null);
+        e = new HSprite(Assets.gameElements, "steleGlow", var237);
         if (__dcNp != null) {
             __dcNp.addChild(e);
         }

@@ -51,7 +51,7 @@ class Pointer extends Process {
         if (var18 == null) {
             var18 = 0;
         }
-        var hSprite: HSprite = new HSprite(Assets.gameElements, "uiPointer", var18, null);
+        var hSprite: HSprite = new HSprite(Assets.gameElements, "uiPointer", var18);
         if (root2 != null) {
             root2.addChild(hSprite);
         }

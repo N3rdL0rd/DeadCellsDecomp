@@ -88,7 +88,7 @@ class BreakableGroundTriggered extends en.Interactive {
                 var root3: h2d.Object<Dynamic>;
                 root3 = this.root;
                 var b: HSprite;
-                b = new HSprite(this._level.slib, "dirt", 0, null);
+                b = new HSprite(this._level.slib, "dirt");
                 if (root3 != null) {
                     root3.addChild(b);
                 }
@@ -125,7 +125,7 @@ class BreakableGroundTriggered extends en.Interactive {
                         var44 = 0.0;
                     }
                     var e: HSprite;
-                    e = new HSprite(this._level.slib, "ground", 0, null);
+                    e = new HSprite(this._level.slib, "ground");
                     if (b != null) {
                         b.addChild(e);
                     }
@@ -153,7 +153,7 @@ class BreakableGroundTriggered extends en.Interactive {
                         var123 = 0.0;
                     }
                     var e1: HSprite;
-                    e1 = new HSprite(this._level.slib, "ceiling", 0, null);
+                    e1 = new HSprite(this._level.slib, "ceiling");
                     if (b != null) {
                         b.addChild(e1);
                     }

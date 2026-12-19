@@ -227,7 +227,7 @@ class BossRushZone extends BiomeDisp {
             var rng7: Rand = this.rng;
             var var291: Float = (rng7.seed * 16807.0) % 2147483647.0;
             rng7.seed = var291;
-            this.gears.push(cast { hbe: hbe, delay: ((Std.int(var291) & 1073741823) : Int) % 10007 / 10007.0 });
+            this.gears.push({ hbe: hbe, delay: ((Std.int(var291) & 1073741823) : Int) % 10007 / 10007.0 });
         }
         var rng8: Rand = this.rng;
         var var307: Float = (rng8.seed * 16807.0) % 2147483647.0;
@@ -288,7 +288,9 @@ class BossRushZone extends BiomeDisp {
                 decoGrid2 = lmap2.decoGrid;
                 var var96: Int;
                 var96 = 1 << Type.enumIndex(var34);
-                decoGrid2[var93] = decoGrid2[var93] | var96;
+                var varrmw0: Int;
+                varrmw0 = decoGrid2[var93];
+                decoGrid2[var93] = varrmw0 | var96;
             }
         }
     }
@@ -368,7 +370,9 @@ class BossRushZone extends BiomeDisp {
                 decoGrid2 = lmap2.decoGrid;
                 var var173: Int;
                 var173 = 1 << Type.enumIndex(var54);
-                decoGrid2[var170] = decoGrid2[var170] | var173;
+                var varrmw0: Int;
+                varrmw0 = decoGrid2[var170];
+                decoGrid2[var170] = varrmw0 | var173;
             }
         }
     }
@@ -392,7 +396,9 @@ class BossRushZone extends BiomeDisp {
                 wid2 = lmap2.wid;
                 var32 = cx + cy * lmap2.wid;
                 decoGrid2 = lmap2.decoGrid;
-                decoGrid2[var32] = decoGrid2[var32] | 16;
+                var varrmw0: Int;
+                varrmw0 = decoGrid2[var32];
+                decoGrid2[var32] = varrmw0 | 16;
             }
         }
         var bg2: h2d.Bitmap = super.addBgScroller(xmin, xmax, ymin, ymax, (cast hxd.Res.get_loader().loadCache("scroller/secretRooms/archeSmallBg_0.png", hxd.res.Image) : hxd.res.Image).toTile(), 0.75, cast 1, true, null, null);

@@ -31,7 +31,7 @@ class TrainingPuppet extends en.deco.Pendulum {
         if (var18 == null) {
             var18 = 0;
         }
-        var dc: HSprite = new HSprite(slib2, "puppet", var18, null);
+        var dc: HSprite = new HSprite(slib2, "puppet", var18);
         if (null != null) {
             null.addChild(dc);
         }

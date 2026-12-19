@@ -51,7 +51,7 @@ class StatsPanel extends Process {
         this.title = Assets.makeText(GetText.inlineL113(Lang.t, "PROGRESSION", null), null, true, this.fb);
         this.title.set_textAlign(h2d.Align.MultilineCenter);
         var fb2: FlowBox = this.fb;
-        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
+        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite");
         if (fb2 != null) {
             fb2.addChild(hSprite);
         }
@@ -67,8 +67,8 @@ class StatsPanel extends Process {
         this.line = hSprite;
         this.line.alpha = 0.2;
         var var41: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }> = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(2);
-        var41[0] = cast { acts: [26, 27], label: Lang.t.get("Défiler", null), cond: null };
-        var41[1] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: null };
+        var41[0] = cast { acts: [26, 27], label: Lang.t.get("Défiler", null), cond: (null : (Void -> Bool)) };
+        var41[1] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) };
         super.createControlLabel(cast hl.types.ArrayObj.alloc(var41));
         this.fStats = new h2d.Flow(this.fb);
         this.fStats.set_verticalAlign(h2d.FlowAlign.Top);
@@ -85,7 +85,7 @@ class StatsPanel extends Process {
         if (var156 == null) {
             var156 = 0;
         }
-        var hSprite3: HSprite = new HSprite(Assets.ui, "selectLeftRight", var156, null);
+        var hSprite3: HSprite = new HSprite(Assets.ui, "selectLeftRight", var156);
         if (fStats4 != null) {
             fStats4.addChild(hSprite3);
         }
@@ -378,7 +378,7 @@ class StatsPanel extends Process {
         if (var195 == null) {
             var195 = 0.0;
         }
-        var hSprite4: HSprite = new HSprite(Assets.ui, "sliderButtonOff", 0, null);
+        var hSprite4: HSprite = new HSprite(Assets.ui, "sliderButtonOff");
         if (contentMask2 != null) {
             contentMask2.addChild(hSprite4);
         }
@@ -404,7 +404,7 @@ class StatsPanel extends Process {
         if (var212 == null) {
             var212 = 0;
         }
-        var hSprite2: HSprite = new HSprite(Assets.ui, "gradientTop", var212, null);
+        var hSprite2: HSprite = new HSprite(Assets.ui, "gradientTop", var212);
         var zzParent0: h2d.Object<Dynamic> = null;
         if (zzParent0 != null) {
             zzParent0.addChild(hSprite2);
@@ -444,7 +444,7 @@ class StatsPanel extends Process {
         if (var266 == null) {
             var266 = 0;
         }
-        var hSprite5: HSprite = new HSprite(Assets.ui, "gradientTop", var266, null);
+        var hSprite5: HSprite = new HSprite(Assets.ui, "gradientTop", var266);
         var zzParent1: h2d.Object<Dynamic> = null;
         if (zzParent1 != null) {
             zzParent1.addChild(hSprite5);
@@ -729,7 +729,7 @@ class StatsPanel extends Process {
             b = true;
         }
         var fContent2: h2d.Flow = this.fContent;
-        var line1: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
+        var line1: HSprite = new HSprite(Assets.ui, "walterWhite");
         if (fContent2 != null) {
             fContent2.addChild(line1);
         }
@@ -862,7 +862,7 @@ class StatsPanel extends Process {
             b = true;
         }
         var fContent3: h2d.Flow = this.fContent;
-        var line2: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
+        var line2: HSprite = new HSprite(Assets.ui, "walterWhite");
         if (fContent3 != null) {
             fContent3.addChild(line2);
         }
@@ -976,7 +976,7 @@ class StatsPanel extends Process {
             b = true;
         }
         var fContent4: h2d.Flow = this.fContent;
-        var line3: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
+        var line3: HSprite = new HSprite(Assets.ui, "walterWhite");
         if (fContent4 != null) {
             fContent4.addChild(line3);
         }
@@ -1096,7 +1096,7 @@ class StatsPanel extends Process {
         makeText3.onResize();
         Assets.makeText(Lang.t.untranslated("{" + Std.string(weaponsUnlocked) + "@PE}"), null, true, flow2);
         var fContent2: h2d.Flow = this.fContent;
-        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
+        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite");
         if (fContent2 != null) {
             fContent2.addChild(hSprite);
         }
@@ -1215,7 +1215,7 @@ class StatsPanel extends Process {
         makeText3.onResize();
         Assets.makeText(Lang.t.untranslated("{" + Std.string(activesUnlocked) + "@PE}"), null, true, flow2);
         var fContent2: h2d.Flow = this.fContent;
-        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
+        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite");
         if (fContent2 != null) {
             fContent2.addChild(hSprite);
         }
@@ -1334,7 +1334,7 @@ class StatsPanel extends Process {
         makeText3.onResize();
         Assets.makeText(Lang.t.untranslated("{" + Std.string(perksUnlocked) + "@PE}"), null, true, flow2);
         var fContent2: h2d.Flow = this.fContent;
-        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
+        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite");
         if (fContent2 != null) {
             fContent2.addChild(hSprite);
         }
@@ -1485,7 +1485,7 @@ class StatsPanel extends Process {
         var fContent2: h2d.Flow = this.fContent;
         var assetsUi: SpriteLib = Assets.ui;
         var14 = 0;
-        var hSprite: HSprite = new HSprite(assetsUi, "walterWhite", var14, null);
+        var hSprite: HSprite = new HSprite(assetsUi, "walterWhite", var14);
         if (fContent2 != null) {
             fContent2.addChild(hSprite);
         }
@@ -1569,7 +1569,7 @@ class StatsPanel extends Process {
         makeText6.onResize();
         Assets.makeText(Lang.t.untranslated("{" + Std.string(userStatsGoldSpent) + "@PE}"), null, true, flow5);
         var fContent3: h2d.Flow = this.fContent;
-        var hSprite2: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
+        var hSprite2: HSprite = new HSprite(Assets.ui, "walterWhite");
         if (fContent3 != null) {
             fContent3.addChild(hSprite2);
         }
@@ -1653,7 +1653,7 @@ class StatsPanel extends Process {
         makeText9.onResize();
         Assets.makeText(Lang.t.untranslated("{" + Std.string(userStatsCellsSpent) + "@PE}"), null, true, flow8);
         var fContent4: h2d.Flow = this.fContent;
-        var hSprite3: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
+        var hSprite3: HSprite = new HSprite(Assets.ui, "walterWhite");
         if (fContent4 != null) {
             fContent4.addChild(hSprite3);
         }
@@ -1777,7 +1777,7 @@ class StatsPanel extends Process {
         makeText3.onResize();
         Assets.makeText(Lang.t.untranslated("{" + Std.string(userStatsCursedChestOpened) + "@PE}"), null, true, flow2);
         var fContent2: h2d.Flow = this.fContent;
-        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
+        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite");
         if (fContent2 != null) {
             fContent2.addChild(hSprite);
         }
@@ -1953,7 +1953,7 @@ class StatsPanel extends Process {
         var fContent3: h2d.Flow = this.fContent;
         var assetsUi: SpriteLib = Assets.ui;
         var39 = 0;
-        var hSprite2: HSprite = new HSprite(assetsUi, "walterWhite", var39, null);
+        var hSprite2: HSprite = new HSprite(assetsUi, "walterWhite", var39);
         if (fContent3 != null) {
             fContent3.addChild(hSprite2);
         }
@@ -2105,7 +2105,7 @@ class StatsPanel extends Process {
         var fContent4: h2d.Flow = this.fContent;
         var assetsUi2: SpriteLib = Assets.ui;
         var42 = 0;
-        var hSprite3: HSprite = new HSprite(assetsUi2, "walterWhite", var42, null);
+        var hSprite3: HSprite = new HSprite(assetsUi2, "walterWhite", var42);
         if (fContent4 != null) {
             fContent4.addChild(hSprite3);
         }
@@ -2390,7 +2390,7 @@ class StatsPanel extends Process {
                         msKilledBy = ms.killedBy;
                         var44 = null;
                         try {
-                            hSprite = new HSprite(Assets.lib.get("atlas/monsters.atlas"), msId, 0, null);
+                            hSprite = new HSprite(Assets.lib.get("atlas/monsters.atlas"), msId);
                             var zzParent2: h2d.Object<Dynamic> = null;
                             if (zzParent2 != null) {
                                 zzParent2.addChild(hSprite);
@@ -2408,7 +2408,7 @@ class StatsPanel extends Process {
                         } catch (var13:Dynamic) {
                         }
                         fContent2 = this.fContent;
-                        hSprite2 = new HSprite(Assets.ui, "walterWhite", 0, null);
+                        hSprite2 = new HSprite(Assets.ui, "walterWhite");
                         if (fContent2 != null) {
                             fContent2.addChild(hSprite2);
                         }
@@ -3067,7 +3067,7 @@ class StatsPanel extends Process {
         var fContent2: h2d.Flow = this.fContent;
         var assetsUi: SpriteLib = Assets.ui;
         var75 = 0;
-        var hSprite: HSprite = new HSprite(assetsUi, "walterWhite", var75, null);
+        var hSprite: HSprite = new HSprite(assetsUi, "walterWhite", var75);
         if (fContent2 != null) {
             fContent2.addChild(hSprite);
         }

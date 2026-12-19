@@ -66,7 +66,7 @@ class MeetCollectorEnd extends GameCinematic {
             if (var118 == null) {
                 var118 = 0;
             }
-            var blueGlow: HSprite = new HSprite(Assets.fx, "fxGlowBlue", var118, null);
+            var blueGlow: HSprite = new HSprite(Assets.fx, "fxGlowBlue", var118);
             if (__dcNp != null) {
                 __dcNp.addChild(blueGlow);
             }

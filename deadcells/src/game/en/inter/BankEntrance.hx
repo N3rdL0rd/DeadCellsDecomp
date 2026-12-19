@@ -73,7 +73,7 @@ class BankEntrance extends en.Interactive {
         if (var3 == null) {
             var3 = 0;
         }
-        var hSprite: HSprite = new HSprite(Assets.common, "chestBasicRockBack", var3, null);
+        var hSprite: HSprite = new HSprite(Assets.common, "chestBasicRockBack", var3);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite);
         }
@@ -104,7 +104,7 @@ class BankEntrance extends en.Interactive {
         if (var118 == null) {
             var118 = 0;
         }
-        var hSprite2: HSprite = new HSprite(Assets.gameElements, "chestBankOpenTop", var118, null);
+        var hSprite2: HSprite = new HSprite(Assets.gameElements, "chestBankOpenTop", var118);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite2);
         }
@@ -136,7 +136,7 @@ class BankEntrance extends en.Interactive {
         if (var150 == null) {
             var150 = 0;
         }
-        var hSprite3: HSprite = new HSprite(Assets.common, "chestBasicRockFront", var150, null);
+        var hSprite3: HSprite = new HSprite(Assets.common, "chestBasicRockFront", var150);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite3);
         }
@@ -175,7 +175,7 @@ class BankEntrance extends en.Interactive {
         if (var211 == null) {
             var211 = 0;
         }
-        var hSprite4: HSprite = new HSprite(Assets.gameElements, "U28Bank/chestBankRune", var211, null);
+        var hSprite4: HSprite = new HSprite(Assets.gameElements, "U28Bank/chestBankRune", var211);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite4);
         }
@@ -201,7 +201,7 @@ class BankEntrance extends en.Interactive {
         if (var233 == null) {
             var233 = 0;
         }
-        var hSprite5: HSprite = new HSprite(Assets.gameElements, "U28Bank/chestBankRuneGlow", var233, null);
+        var hSprite5: HSprite = new HSprite(Assets.gameElements, "U28Bank/chestBankRuneGlow", var233);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite5);
         }

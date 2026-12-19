@@ -201,8 +201,8 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         super.init();
         var emergeRatio: Float = 0.75;
-        this.levelUpSteps.push(cast { curLB: 1, lifeStep: emergeRatio, cond: null });
-        this.levelUpSteps.push(cast { curLB: 2, lifeStep: emergeRatio, cond: function(): Bool {
+        this.levelUpSteps.push({ curLB: 1, lifeStep: emergeRatio, cond: null });
+        this.levelUpSteps.push({ curLB: 2, lifeStep: emergeRatio, cond: function(): Bool {
         var var39: Bool;
         var var67: Bool;
         var var71: Array<en.mob.boss.mamaTick.TickArm>;
@@ -241,8 +241,8 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         return var71.length == 0;
     } });
-        this.levelUpSteps.push(cast { curLB: 3, lifeStep: 0.5, cond: null });
-        this.levelUpSteps.push(cast { curLB: 4, lifeStep: 0.5, cond: function(): Bool {
+        this.levelUpSteps.push({ curLB: 3, lifeStep: 0.5, cond: null });
+        this.levelUpSteps.push({ curLB: 4, lifeStep: 0.5, cond: function(): Bool {
         var var39: Bool;
         var var67: Bool;
         var var71: Array<en.mob.boss.mamaTick.TickArm>;
@@ -5870,7 +5870,9 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var heroDx: Float = this._level.game.hero.dx;
         var propsX: Float = cast(this.impaleInf.props.x, Float);
         var var37: Array<Float> = x;
-        var37[0] = var37[0] + (heroDx > 0.0 ? 1 : (heroDx < 0.0 ? -1 : 0)) * Std.int(propsX);
+        var varrmw0: Float;
+        varrmw0 = var37[0];
+        var37[0] = varrmw0 + (heroDx > 0.0 ? 1 : (heroDx < 0.0 ? -1 : 0)) * Std.int(propsX);
         var var49: Float = x[0];
         if (var49 >= this.battleZone.cx + this.battleZone.width + this.bossRoom.x) {
             var var63: Array<Float> = x;

@@ -34,7 +34,7 @@ class HangedDeadBody extends en.deco.Pendulum {
         if (var18 == null) {
             var18 = 0;
         }
-        var hSprite: HSprite = new HSprite(slib2, "cadavre", var18, null);
+        var hSprite: HSprite = new HSprite(slib2, "cadavre", var18);
         if (null != null) {
             null.addChild(hSprite);
         }

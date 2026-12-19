@@ -399,7 +399,7 @@ class HeroHead implements hxbit.Serializable {
             if (var31 == null) {
                 var31 = 0;
             }
-            var hSprite: HSprite = new HSprite(Assets.fx, "fxSmallStar", var31, null);
+            var hSprite: HSprite = new HSprite(Assets.fx, "fxSmallStar", var31);
             if (parent2 != null) {
                 parent2.addChild(hSprite);
             }
@@ -678,7 +678,7 @@ class HeroHead implements hxbit.Serializable {
                     if (var33 == null) {
                         var33 = 0;
                     }
-                    hSprite = new HSprite(atlas, baseSpr, var33, null);
+                    hSprite = new HSprite(atlas, baseSpr, var33);
                     if (parent2 != null) {
                         parent2.addChild(hSprite);
                     }
@@ -708,7 +708,7 @@ class HeroHead implements hxbit.Serializable {
                     if (var144 == null) {
                         var144 = 0;
                     }
-                    hSprite2 = new HSprite(atlas, baseSpr, var144, null);
+                    hSprite2 = new HSprite(atlas, baseSpr, var144);
                     if (parent3 != null) {
                         parent3.addChild(hSprite2);
                     }
@@ -738,7 +738,7 @@ class HeroHead implements hxbit.Serializable {
                     if (var166 == null) {
                         var166 = 0;
                     }
-                    hSprite3 = new HSprite(atlas, baseSpr, var166, null);
+                    hSprite3 = new HSprite(atlas, baseSpr, var166);
                     if (parent4 != null) {
                         parent4.addChild(hSprite3);
                     }
