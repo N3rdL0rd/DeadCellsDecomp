@@ -340,6 +340,19 @@ def op_clamp(body: str):
     return res
 
 
+def op_nullarr(body: str):
+    """`cast null` / `null` passed for an Array<Dynamic> slot -> `(null : Array<DynElem>)` (ArrayObj null, as in the original)."""
+    spans = [m.span() for m in re.finditer(r"\bcast null\b", body)]
+    if not spans:
+        return []
+    rep = "(null : Array<DynElem>)"
+    res = [_rewrite(body, [(a, b, rep) for a, b in spans])]
+    if len(spans) > 1:
+        for a, b in spans[:4]:
+            res.append(_rewrite(body, [(a, b, rep)]))
+    return res
+
+
 TEMP = re.compile(r"var\d+")
 SIMPLE = re.compile(r"[\w.]+(\([^()]*\))?|\d+(\.\d+)?|\"[^\"]*\"")
 
@@ -419,7 +432,7 @@ def op_inline(body: str):
     return res
 
 
-OPERATORS = {"defargs": op_defargs, "clamp": op_clamp, "polarity": op_polarity, "ifswap": op_ifswap, "castdrop": op_castdrop, "inline": op_inline}
+OPERATORS = {"nullarr": op_nullarr, "defargs": op_defargs, "clamp": op_clamp, "polarity": op_polarity, "ifswap": op_ifswap, "castdrop": op_castdrop, "inline": op_inline}
 
 
 # --------------------------------------------------------------------------- project plumbing
