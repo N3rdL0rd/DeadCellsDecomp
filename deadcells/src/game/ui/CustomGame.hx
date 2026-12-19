@@ -1871,11 +1871,11 @@ class CustomGame extends Process {
         this.flash();
         return;
     };
-        if (slotCustom != null) {
-            cgw.onUpdate = () -> __anon_36689(__ClosureCtx_23828.Ctx(pr_, slotCustom, this));
-        }
         if (pr_ != null && this.cgData.getPreset() == pr_) {
             this.curWidgetId = this.widgets.indexOf(cgw, null);
+        }
+        if (slotCustom != null) {
+            cgw.onUpdate = () -> __anon_36689(__ClosureCtx_23828.Ctx(pr_, slotCustom, this));
         }
         return cgw;
     }

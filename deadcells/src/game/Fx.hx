@@ -13602,12 +13602,7 @@ class Fx extends Process {
         pPivot2.usingFactor = true;
         pPivot2.isUndefined = false;
         if (innerColorOverride != null) {
-            var var87: Int;
-            if (outerColorOverride != null) {
-                var87 = cast(outerColorOverride, Int);
-            } else {
-                var87 = cast(innerColorOverride, Int);
-            }
+            var var87: Int = outerColorOverride != null ? cast(outerColorOverride, Int) : cast(innerColorOverride, Int);
             (cast p.addShader(new GradientHiLo(var87, cast(innerColorOverride, Int), null)) : GradientHiLo);
         }
         return p;
@@ -17522,7 +17517,8 @@ class Fx extends Process {
         e.scaleX = scaleX;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
         var var28: hl.NativeArray<h2d.Bitmap> = new hl.NativeArray<h2d.Bitmap>(1);
-        var var65: tool.FxTileCache.FxTile = assetsFxTile._fxSquareWhite[Std.random(assetsFxTile._fxSquareWhite.length)];
+        var fxSq: Array<tool.FxTileCache.FxTile> = assetsFxTile._fxSquareWhite;
+        var var65: tool.FxTileCache.FxTile = fxSq[Std.random(fxSq.length)];
         var28[0] = new h2d.Bitmap(var65.tile, null);
         var e2: Array<h2d.Bitmap> = cast hl.types.ArrayObj.alloc(var28);
         e2[0].blendMode = h2d.BlendMode.Add;

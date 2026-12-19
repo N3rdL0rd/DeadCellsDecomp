@@ -255,9 +255,11 @@ class GardenerSickleBullet extends en.Bullet {
         var var48: Float = ((propsColor2 >>> 16 & 255) : UInt) / (255 : UInt);
         var var55: Float = ((propsColor2 >>> 8 & 255) : UInt) / (255 : UInt);
         var var60: Float = ((propsColor2 & 255) : UInt) / (255 : UInt);
-        var max2: Float = Math.max(0.0, hitRatio);
-        var min2: Float = Math.min(1.0, max2);
-        return Std.int((var29 + (var48 - var29) * min2) * 255.0) << 16 | Std.int((var36 + (var55 - var36) * min2) * 255.0) << 8 | Std.int((var41 + (var60 - var41) * min2) * 255.0);
+        var min2: Float = Math.min(1.0, Math.max(0.0, hitRatio));
+        var rf: Float = var29 + (var48 - var29) * min2;
+        var gf: Float = var36 + (var55 - var36) * min2;
+        var bf: Float = var41 + (var60 - var41) * min2;
+        return Std.int(rf * 255.0) << 16 | Std.int(gf * 255.0) << 8 | Std.int(bf * 255.0);
     }
 
     public function setAppropriateGlowColor(): Void {

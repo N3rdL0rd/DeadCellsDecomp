@@ -147,12 +147,7 @@ class Rampart extends tool.weap.BaseShield {
         }
         if (a.isBlocked()) {
             if (this.owner.affects[28].length > 0 && this.owner.cd.fastCheck.exists(1497366528)) {
-                if (!a.hasTag(18) && (a.source == null || a.carrier != null || a.hasTag(14) || a.hasTag(29))) {
-                    var49 = false;
-                } else {
-                    aSource = a.source;
-                    var49 = aSource.life > 0 && !aSource.destroyed;
-                }
+                var49 = a.hasTag(18) || (a.source != null && a.carrier == null && !a.hasTag(14) && !a.hasTag(29) && a.source.life > 0 && !a.source.destroyed);
                 if (var49) {
                     super.onShieldBlock(a, false);
                     this.owner._level.fx.frontShieldHit(this.owner, 6921449);

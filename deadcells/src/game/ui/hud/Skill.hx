@@ -1399,7 +1399,10 @@ class Skill extends h2d.Layers {
     public function setTierIcon(item: tool.InventItem): Void {
         this.removeTierIcon();
         if (item.hasAffix("Colorless")) {
-            for (t in (cast (cast (Data.tier.all)) : Array<{ var color: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; }>)) {
+            var tiers: Array<{ var color: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; }> = cast (cast (Data.tier.all));
+            var ti: Int = 0;
+            while (ti < tiers.length) {
+                var t: { var color: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; } = tiers[ti++];
                 if (pr.Game.ME != null && this.ii.isAffectedByTier(pr.Game.ME.hero, t.id)) {
                     this.tierIcon1 = new TierIcon(t.id, null);
                     super.addChildAt(this.tierIcon1, Skill.DP_ICON);
@@ -3003,7 +3006,7 @@ class Skill extends h2d.Layers {
             this.heartsFlow.set_horizontalSpacing(Std.int(this.get_pixelScale() * 2.0));
             this.heartsTxt = Assets.makeText(null, null, true, this.heartsFlow);
             this.heartsIconFlow = new h2d.Flow(this.heartsFlow);
-            var heartsIconFlow2: h2d.Flow = this.heartsIconFlow;
+            var heartsIconFlow2: h2d.Object<Dynamic> = this.heartsIconFlow;
             var hSprite: HSprite = new HSprite(Assets.gameElements, "RichterHeart", 0, null);
             if (heartsIconFlow2 != null) {
                 heartsIconFlow2.addChild(hSprite);

@@ -75,13 +75,13 @@ class MobSkill extends tool.skill.Skill {
 
     public override function useMobSkillInfos(inf: { var area: Array<Dynamic>; var autoInit: Bool; var breachResistance: Float; var charge: Float; var chargeAnim: { @:optional var duration: Null<Float>; var loop: Bool; @:optional var name: String; @:optional var speed: Null<Float>; }; var commonEffects: Array<Dynamic>; var cooldown: Float; var execAnim: { @:optional var duration: Null<Float>; var loop: Bool; @:optional var name: String; @:optional var speed: Null<Float>; }; var fx: Array<Dynamic>; var hitFrame: Int; var id: String; var lockAiAfter: Float; var power: Dynamic; var projectile: Array<Dynamic>; var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var sfx: Array<Dynamic>; var triggerFlags: Int; }): Void {
         super.useMobSkillInfos(inf);
-        this.hasAnnounceFx = inf.triggerFlags & 1 << 0 == 0;
-        this.manual = inf.triggerFlags & 1 << 1 != 0;
-        this.allowInAir = inf.triggerFlags & 1 << 2 != 0;
-        this.allowSameSkillNearby = inf.triggerFlags & 1 << 3 != 0;
-        this.ignoreGlobalCD = inf.triggerFlags & 1 << 4 != 0;
-        this.canCancelOtherSkills = inf.triggerFlags & 1 << 5 != 0;
-        this.canTriggerThroughWalls = inf.triggerFlags & 1 << 6 != 0;
+        this.hasAnnounceFx = inf.triggerFlags & ((cast 1 : Int) << 0) == 0;
+        this.manual = inf.triggerFlags & ((cast 1 : Int) << 1) != 0;
+        this.allowInAir = inf.triggerFlags & ((cast 1 : Int) << 2) != 0;
+        this.allowSameSkillNearby = inf.triggerFlags & ((cast 1 : Int) << 3) != 0;
+        this.ignoreGlobalCD = inf.triggerFlags & ((cast 1 : Int) << 4) != 0;
+        this.canCancelOtherSkills = inf.triggerFlags & ((cast 1 : Int) << 5) != 0;
+        this.canTriggerThroughWalls = inf.triggerFlags & ((cast 1 : Int) << 6) != 0;
     }
 
     public function getTouchingAreaFor(e: Entity, ignoreNoTrigger: Bool = false): tool.skill.SkillArea {

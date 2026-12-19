@@ -134,11 +134,13 @@ class Homunculus extends tool.Cooldown.HeroMainSkill {
         } else {
             var22 = false;
         }
-        if (!var22 || (this.hero._level.entitiesByClass.get(17969) : Array<Dynamic>).length <= 0) {
+        if (!var22 || (cast pr.Level.inlineL41(this.hero._level.entitiesByClass, 17969) : Array<en.Homunculus>).length <= 0) {
             if (this.hero.heroHead.eye != null) {
                 this.hero.heroHead.eyeShine(772192);
             }
-            this.hero._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/hero/homunculus_ready.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+            var audioRecv: level.LevelAudio = this.hero._level.lAudio;
+            var loader: hxd.res.Loader = hxd.Res.get_loader();
+            audioRecv.playEvent((cast loader.loadCache("sfx/hero/homunculus_ready.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
             this.hero.eyeShine = true;
         }
     }
@@ -252,8 +254,8 @@ class Homunculus extends tool.Cooldown.HeroMainSkill {
         } else {
             var19 = false;
         }
-        if (var19 && (this.hero._level.entitiesByClass.get(17969) : Array<Dynamic>).length > 0 && !this.hero.cd.fastCheck.exists(767557632) && (attack.source != null && Std.is(attack.source, en.Mob) || attack.dmgType == DamageType.Physical)) {
-            (this.hero._level.entitiesByClass.get(17969) : Array<Dynamic>)[0].comeBack();
+        if (var19 && (cast pr.Level.inlineL41(this.hero._level.entitiesByClass, 17969) : Array<en.Homunculus>).length > 0 && !this.hero.cd.fastCheck.exists(767557632) && (attack.source != null && Std.is(attack.source, en.Mob) || attack.dmgType == DamageType.Physical)) {
+            (cast pr.Level.inlineL41(this.hero._level.entitiesByClass, 17969) : Array<en.Homunculus>)[0].comeBack();
         }
     }
 

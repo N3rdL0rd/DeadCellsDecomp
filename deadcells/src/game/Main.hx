@@ -384,8 +384,6 @@ class Main extends Process {
     }
 
     public function transition(col: Null<Int>, next: (Void -> Process), pause: Bool = true, fadeOutS: Null<Float>, dispData: { @:optional var bossRuneActivated: Null<Int>; @:optional var gameTimeS: Null<Float>; @:optional var level: String; }): Void {
-        var var18: (Void -> Float);
-        var var20: ((Float) -> Void);
         if (this.curProcess != null) {
             if (pause) {
                 this.curProcess.pause();
@@ -397,15 +395,11 @@ class Main extends Process {
             this.showLoading(col, dispData);
             var delay: Float = 0.3;
             var tw2: Tweenie = this.tw;
-            var var17: (Void -> Dynamic) = () -> this.mask.alpha;
-            if (var17 == null) {
-                var18 = null;
-            } else {
-                var18 = () -> cast(var17(), Float);
-            }
-            var var19: ((Dynamic) -> Void) = (_setV) -> this.mask.alpha = cast(_setV, Float);
-            var20 = var19;
-            var _tween: Tween = tw2.create_(var18, var20, cast 0, 1.0, TType.TEaseIn, cast((fadeOutS != null ? fadeOutS : delay), Float) * 1000.0);
+            var _tween: Tween = tw2.create_(function(): Dynamic {
+                return this.mask.alpha;
+            }, function(_setV: Dynamic): Void {
+                this.mask.alpha = cast(_setV, Float);
+            }, cast 0, 1.0, TType.TEaseIn, cast((fadeOutS != null ? fadeOutS : delay), Float) * 1000.0);
             _tween.end(() -> __anon_8380(__ClosureCtx_5554.Ctx(next, this)));
         } else {
             if (this.prepareAssets) {

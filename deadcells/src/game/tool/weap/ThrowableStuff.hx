@@ -196,7 +196,7 @@ class ThrowableStuff extends tool.Cooldown.Weapon {
         th.filterByDistance(rcase * 2.0, null, null);
         th.filterUntargetables();
         th.removeBreakables();
-        th.filterBySight(null, false, null);
+        th.filterBySight(null, null, null);
         var var37: Null<Float> = 1.6;
         if (var37 == null) {
             var37 = 1.0;
@@ -213,7 +213,7 @@ class ThrowableStuff extends tool.Cooldown.Weapon {
             }
             ang = var47;
         } else {
-            var owner3: en.Hero = this.owner;
+            var owner3: Entity = this.owner;
             if (t == null) {
                 var47 = 0.0;
             } else {

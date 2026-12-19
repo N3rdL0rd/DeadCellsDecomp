@@ -12,7 +12,7 @@ class TargetHelper {
         var allLength: Int = all.length;
         var var3: Array<{ var e: Entity; var out: Bool; var score: Float; }> = ([] : Array<{ var e: Entity; var out: Bool; var score: Float; }>);
         if (allLength > 0) {
-            var3[allLength - 1] = null;
+            var3[allLength - 1] = cast null;
         }
         this.currents = var3;
         var i: Int = 0;
@@ -36,7 +36,7 @@ class TargetHelper {
         var var17: Int = old.length + 1;
         var var5: Array<{ var e: Entity; var out: Bool; var score: Float; }> = ([] : Array<{ var e: Entity; var out: Bool; var score: Float; }>);
         if (var17 > 0) {
-            var5[var17 - 1] = null;
+            var5[var17 - 1] = cast null;
         }
         this.currents = var5;
         (cast this.currents : hl.types.ArrayBase).blit(0, cast old, 0, old.length);
@@ -59,7 +59,7 @@ class TargetHelper {
             var var21: Int = old.length - 1;
             var var14: Array<{ var e: Entity; var out: Bool; var score: Float; }> = ([] : Array<{ var e: Entity; var out: Bool; var score: Float; }>);
             if (var21 > 0) {
-                var14[var21 - 1] = null;
+                var14[var21 - 1] = cast null;
             }
             this.currents = var14;
             if (idx > 0) {
@@ -581,7 +581,7 @@ class TargetHelper {
         }
     }
 
-    public function filterBySight(otherSource: Entity, ignoreOneWay: Bool = false, ignoreSpotType: Null<Int>): Void {
+    public function filterBySight(otherSource: Entity, ignoreOneWay: Null<Bool> = null, ignoreSpotType: Null<Int>): Void {
         var lMap: LevelMap;
         var var18: Bool;
         var tE: Entity;
@@ -2276,16 +2276,14 @@ class TargetHelper {
     }
 
     public function filterAng(ang: Float, idealMaxAngDist: Float, maxAngDist: Float, pow_: Null<Float> = 1.0): Void {
-        var owner2: Entity;
-        var tE: Entity;
         var var28: Float;
         var var60: Float;
         var var67: Float;
         var var73: Float;
         var d: Float;
         for (t in this.currents) {
-            owner2 = this.owner;
-            tE = t.e;
+            var owner2: Entity = this.owner;
+            var tE: Entity = t.e;
             if (tE == null) {
                 var28 = 0.0;
             } else {

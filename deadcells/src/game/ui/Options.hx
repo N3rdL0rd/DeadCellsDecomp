@@ -2146,7 +2146,8 @@ class Options extends OptionsBase {
             var9 = (0.8 + 0.2 * Math.cos(var37 * cast(v02, Float)) - this.selection.alpha) * 0.2;
         }
         selection2.alpha = alpha2 + var9;
-        if (this.controller.manualLock || this.controller.parent.isLocked || this.controller.parent.exclusiveId != null && this.controller.parent.exclusiveId != this.controller.id || Sys.time() < this.controller.parent.suspendTimer || this.widgets.length == 0) {
+        var controller = this.controller;
+        if (controller.manualLock || controller.parent.isLocked || controller.parent.exclusiveId != null && controller.parent.exclusiveId != controller.id || Sys.time() < controller.parent.suspendTimer || this.widgets.length == 0) {
             this.selection.alpha = 0.0;
         }
     }

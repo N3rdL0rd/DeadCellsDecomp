@@ -71,7 +71,7 @@ class Assets {
 
     public static var initDone: Bool = false;
 
-    public static var AVAILABLE_FONTS: Array<Dynamic> = ["latin", "schinese", "tchinese", "greek", "cyrillic", "korean", "japanese", "thai"];
+    public static var AVAILABLE_FONTS: Array<String> = ["latin", "schinese", "tchinese", "greek", "cyrillic", "korean", "japanese", "thai"];
 
     public static var FONT_LANGS_CHARS: String = "nsraeucovmскиทยългаνικньñüiçtpâêEgFDIРTБΕSУїRăčšPlhkйλурη日ά한국体中本어简文語繁體ไ";
 

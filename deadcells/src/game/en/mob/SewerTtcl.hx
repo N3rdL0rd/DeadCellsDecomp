@@ -436,6 +436,10 @@ class SewerTtcl extends en.Mob {
         }
     }
 
+    public inline function setGenSpeed(anim: AnimManager, v: Float): Void {
+        anim.genSpeed = v;
+    }
+
     public override function onAffectChange(x: Int, isActive: Bool): Void {
         var var9: Float;
         var get2: tool.Cooldown.CdInst;
@@ -449,12 +453,7 @@ class SewerTtcl extends en.Mob {
         super.onAffectChange(x, isActive);
         if (x == 133 && this.fxSweep != null) {
             var anim: AnimManager = this.fxSweep.get_anim();
-            if (isActive) {
-                var9 = super.get_slowFactor();
-            } else {
-                var9 = 0.5;
-            }
-            anim.genSpeed = var9;
+            this.setGenSpeed(anim, isActive ? super.get_slowFactor() : 0.5);
         }
         if ((x == 23 || x == 8 || x == 15) && this.isStrokeAttk) {
             if (isActive) {
@@ -473,11 +472,11 @@ class SewerTtcl extends en.Mob {
                     cd2.fastCheck.remove(get3.k);
                 }
                 if (this.fxSweep != null) {
-                    this.fxSweep.get_anim().genSpeed = 0.0;
+                    this.setGenSpeed(this.fxSweep.get_anim(), 0.0);
                 }
             } else {
                 if (this.fxSweep != null) {
-                    this.fxSweep.get_anim().genSpeed = 0.5;
+                    this.setGenSpeed(this.fxSweep.get_anim(), 0.5);
                 }
                 cd3 = this.cd;
                 var50 = Math.ffloor(this.timeLeftOffGround * this.cd.baseFps * 1000.0) / 1000.0;
@@ -502,7 +501,7 @@ class SewerTtcl extends en.Mob {
             }
         }
         if (x == 24 && this.fxSweep != null) {
-            this.fxSweep.get_anim().genSpeed = (isActive ? 0.05 : 0.5);
+            this.setGenSpeed(this.fxSweep.get_anim(), isActive ? 0.05 : 0.5);
         }
     }
 

@@ -3008,11 +3008,8 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
             i++;
             var posX: Float = minX + Math.random() * (maxX - minX);
             var gameHero: en.Hero = this._level.game.hero;
-            var cx2: Int = gameHero.cx;
-            var cx3: Float = gameHero.cx;
-            var xr2: Float = gameHero.xr;
-            var diffX: Float = Math.abs((cx3 + gameHero.xr) * 24.0 - posX);
-            if (diffX < 96.0 && (this._level.game.hero.cx + this._level.game.hero.xr) * 24.0 < posX) {
+            var diffX: Float = Math.abs((gameHero.cx + gameHero.xr) * 24.0 - posX);
+            if (diffX < 96.0 && (gameHero.cx + gameHero.xr) * 24.0 < posX) {
                 var var68: Float = 96.0 - diffX;
                 posX += var68 + Math.random() * (maxX - posX - var68);
             }

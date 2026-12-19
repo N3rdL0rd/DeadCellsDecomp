@@ -2292,8 +2292,6 @@ class ShopMimic extends en.Mob {
     }
 
     public function eatItem(t: Float): Void {
-        var var10: (Void -> Float);
-        var var12: ((Float) -> Void);
         if (this.itemToEat == null) {
             return;
         }
@@ -2301,21 +2299,13 @@ class ShopMimic extends en.Mob {
         this.itemToEat.disableAllPhysics(true);
         var itemToEat2: en.inter.ItemDrop = this.itemToEat;
         var tw2: Tweenie = this.tw;
-        var var9: (Void -> Dynamic) = function(): Dynamic {
+        var _tween: Tween = tw2.create_(function(): Dynamic {
         var arg0ItemToEat: en.inter.ItemDrop = this.itemToEat;
         return (arg0ItemToEat.cx + arg0ItemToEat.xr) * 24.0;
-    };
-        if (var9 == null) {
-            var10 = null;
-        } else {
-            var10 = () -> cast(var9(), Float);
-        }
-        var var11: ((Dynamic) -> Void) = function(_setV: Dynamic) {
+    }, function(_setV: Dynamic) {
         var arg0ItemToEat: en.inter.ItemDrop = this.itemToEat;
         arg0ItemToEat.setPosPixel(cast(_setV, Float), (arg0ItemToEat.cy + arg0ItemToEat.yr) * 24.0);
-    };
-        var12 = var11;
-        var _tween: Tween = tw2.create_(var10, var12, (itemToEat2.cx + itemToEat2.xr) * 24.0, (this.cx + this.xr) * 24.0, TType.TElasticStart, t * 1000.0);
+    }, (itemToEat2.cx + itemToEat2.xr) * 24.0, (this.cx + this.xr) * 24.0, TType.TElasticStart, t * 1000.0);
         _tween.end(this.destroyItem);
     }
 

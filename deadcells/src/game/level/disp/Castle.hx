@@ -870,18 +870,7 @@ class Castle extends BiomeDisp {
             while (height >= currentSize) {
                 var frame: Int = 0;
                 if (currentSize == 3) {
-                    var rng3: Rand = this.rng;
-                    var var22: Float = rng3.seed;
-                    var22 = rng3.seed * 16807.0;
-                    var22 %= 2147483647.0;
-                    rng3.seed = var22;
-                    var40 = Std.int(var22);
-                    var40 = var40 & 1073741823;
-                    var40 = var40 % 10007;
-                    var var35: Float = var40;
-                    var35 /= 10007.0;
-                    var40 = (var35 > 0.06 ? 0 : 1);
-                    frame = var40;
+                    frame = (this.rng.rand() > 0.06 ? 0 : 1);
                 }
                 var levelSlib: SpriteLib = this.level.slib;
                 var var91: String = "columnTile" + currentSize;

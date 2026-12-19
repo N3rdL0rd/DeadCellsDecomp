@@ -641,7 +641,7 @@ class CustomItemManager extends Process {
             userItemMeta = this.cg.user.itemMeta;
             itemAt = this.getItemAt(this.curX, this.curY);
             id2 = itemAt.id;
-            if (!userItemMeta.hasUnlockedItem(itemAt.id)) {
+            if (!userItemMeta.hasUnlockedItem(id2)) {
                 continue;
             }
             if (isUnavailable) {

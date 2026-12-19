@@ -378,7 +378,7 @@ class MapGenerator {
         context.childRoom.parentLink = chosenTemplate.lnk;
         context.parentRoom.childrenLinks[context.indexChild] = context.parentLink;
         var datId: String = chosenTemplate.tpl.dat.id;
-        this.tplUseCounts.set(datId, cast(this.tplUseCounts.get(datId), Int) + 1);
+        this.tplUseCounts.set(datId, (cast(this.tplUseCounts.get(datId) : Int)) + 1);
         if (context.childRoom.x < this.xMin) {
             this.xMin = context.childRoom.x;
         }

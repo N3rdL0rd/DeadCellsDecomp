@@ -208,8 +208,7 @@ class Text extends h2d.HtmlText {
 
     public function setLangCharset(altCharset: String): Void {
         var useLangs: Bool = this.text.length > 0;
-        var textLength: Int = this.text.length;
-        for (i in 0...textLength) {
+        for (i in 0...this.text.length) {
             if (Assets.FONT_LANGS_CHARS.indexOf(this.text.charAt(i), null) < 0) {
                 useLangs = false;
                 break;

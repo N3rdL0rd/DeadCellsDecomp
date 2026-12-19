@@ -109,8 +109,9 @@ class CrossFake extends HSprite {
         if (this.parentCross.cd != null && this.parentCross.cd.fastCheck.exists(1361051648)) {
             mul = 2;
         }
-        this.posChanged = true;
-        this.rotation += this.dr * tmod * mul;
+        var self: CrossFake = this;
+        self.posChanged = true;
+        self.rotation += self.dr * tmod * mul;
     }
 }
 
@@ -364,12 +365,12 @@ class CrossEntity extends Entity {
                 }
             }
             if (this.counter < en.CrossEntity.DELAY_COUNTER * en.CrossEntity.NB_ONION) {
-                var39 = 0;
-                while (var39 < en.CrossEntity.NB_ONION) {
-                    i = var39;
-                    var39++;
-                    if (this.counter == en.CrossEntity.DELAY_COUNTER * i) {
-                        this.fakeCrosses[i].activate(this.spr.rotation + Math.PI * 0.25 * (i + 1));
+                i = 0;
+                while (i < en.CrossEntity.NB_ONION) {
+                    var39 = i;
+                    i++;
+                    if (this.counter == en.CrossEntity.DELAY_COUNTER * var39) {
+                        this.fakeCrosses[var39].activate(this.spr.rotation + Math.PI * 0.25 * (var39 + 1));
                     }
                 }
             }
@@ -381,22 +382,24 @@ class CrossEntity extends Entity {
             }
         } else {
             var canBeDestroyed: Bool = true;
-            var fakeCrossesLength: Int = this.fakeCrosses.length;
-            for (i in 0...fakeCrossesLength) {
-                if (this.fakeCrosses[i].isActive()) {
+            var i2: Int = 0;
+            while (i2 < this.fakeCrosses.length) {
+                if (this.fakeCrosses[i2].isActive()) {
                     canBeDestroyed = false;
                     break;
                 }
+                i2++;
             }
             if (canBeDestroyed) {
                 super.destroy();
             }
         }
-        var fakeCrossesLength2: Int = this.fakeCrosses.length;
-        for (i in 0...fakeCrossesLength2) {
-            if (this.fakeCrosses[i].isActive()) {
-                this.fakeCrosses[i].fixedUpdate();
+        var i3: Int = 0;
+        while (i3 < this.fakeCrosses.length) {
+            if (this.fakeCrosses[i3].isActive()) {
+                this.fakeCrosses[i3].fixedUpdate();
             }
+            i3++;
         }
     }
 

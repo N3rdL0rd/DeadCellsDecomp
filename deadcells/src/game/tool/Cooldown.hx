@@ -9799,7 +9799,7 @@ class Weapon {
             var a: AnimManager = this.owner.spr.get_anim().play(cinf.animId, null, null).stopOnLastFrame();
             if (cinf.animSpd != null) {
                 cinfAnimSpd = cast(cinf.animSpd, Float);
-                var13 = (cinfAnimSpd < 0.0 ? -cinfAnimSpd : cinfAnimSpd);
+                var13 = Math.abs(cinfAnimSpd);
             } else {
                 cinfAnimSpd = 1.0;
                 var13 = cinfAnimSpd;

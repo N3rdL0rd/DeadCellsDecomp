@@ -1195,11 +1195,7 @@ class MobsGen {
                         dmgTier += cast(Cdb.getExtraMobTierValue(this.lInfos.id, this.user.br_getDifficulty()), Int);
                         lifeTier += cast(Cdb.getExtraMobTierValue(this.lInfos.id, this.user.br_getDifficulty(), true), Int);
                     }
-                    mCx = m.cx;
-                    var58 = r.x + m.cx;
-                    mCy = m.cy;
-                    var60 = r.y + m.cy;
-                    mob = new Mob(k, var58, var60, dmgTier, lifeTier, null);
+                    mob = new Mob(k, r.x + m.cx, r.y + m.cy, dmgTier, lifeTier, null);
                     var29 = cast {};
                     var29.pf = null;
                     var29.m = mob;

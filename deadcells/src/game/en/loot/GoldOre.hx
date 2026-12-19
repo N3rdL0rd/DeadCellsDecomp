@@ -3,7 +3,6 @@ package en.loot;
 
 import level.LevelAudio;
 import libs.Cooldown;
-import libs.Cooldown.CdInst;
 import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.FrameData;
@@ -211,41 +210,12 @@ class GoldOre extends en.Loot {
     }
 
     public override function pickUpFeedBack(isHero: Bool = true): Void {
-        var var75: CdInst;
         super.pickUpFeedBack();
         this._level.fx.pickUpMoney((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
         if (isHero && !this._level.cd.fastCheck.exists(134217728)) {
             var cd2: Cooldown = this._level.cd;
-            var var56: Float = Math.ffloor(0.05 * this._level.cd.baseFps * 1000.0) / 1000.0;
-            var var16: CdInst = cd2._getCdObject(134217728);
-            if (var16 == null || !(var56 < var16.frames) || !false) {
-                if (var56 <= 0.0) {
-                    if (var16 != null) {
-                        cd2.cdList.remove(var16);
-                        var16.frames = 0.0;
-                        var16.cb = null;
-                        cd2.fastCheck.remove(var16.k);
-                    }
-                } else {
-                    cd2.fastCheck.set(134217728, true);
-                    if (var16 != null) {
-                        var16.frames = var56;
-                    } else {
-                        cd2.cdList.push(new CdInst(134217728, var56));
-                    }
-                }
-                if (null != null) {
-                    if (var56 <= 0.0) {
-                        (null : () -> Dynamic)();
-                    } else {
-                        var75 = cd2._getCdObject(134217728);
-                        if (var75 == null) {
-                            throw 'cannot bind onComplete(${134217728}): cooldown ${134217728} isn\'t running';
-                        }
-                        var75.cb = null;
-                    }
-                }
-            }
+            var var56: Float = 0.05 * this._level.cd.baseFps;
+            cd2._setCd(134217728, var56, null);
             var audioRecv = this._level.lAudio;
             var loader: hxd.res.Loader = hxd.Res.get_loader();
             audioRecv.playEvent((cast loader.loadCache("sfx/inter/gold_1.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);

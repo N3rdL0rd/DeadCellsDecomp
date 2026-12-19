@@ -565,17 +565,20 @@ class RoomTemplate {
         RoomTemplate.ALL = ([] : Array<RoomTemplate>);
         var start: Float = Sys.time();
         ltick();
-        for (rdat in (cast (cast (Data.room.all)) : Array<{ var active: Bool; var flags: Int; var group: Int; var id: String; var type: String; }>)) {
+        var allRooms = (cast (cast (Data.room.all)) : Array<{ var active: Bool; var flags: Int; var group: Int; var id: String; var type: String; }>);
+        var ri = 0;
+        while (ri < allRooms.length) {
+            var rdat = allRooms[ri++];
             template = RoomTemplate.getTemplate(rdat, false, null);
             RoomTemplate.ALL.push(template);
-            if (rdat.flags & 1 << 2 == 0) {
+            if (rdat.flags & (cast 1 : Int) << 2 == 0) {
                 template2 = RoomTemplate.getTemplate(rdat, true, null);
                 RoomTemplate.ALL.push(template2);
             }
-            if (rdat.flags & 1 << 0 != 0) {
+            if (rdat.flags & (cast 1 : Int) << 0 != 0) {
                 template3 = RoomTemplate.getTemplate(rdat, false, true);
                 RoomTemplate.ALL.push(template3);
-                if (rdat.flags & 1 << 2 == 0) {
+                if (rdat.flags & (cast 1 : Int) << 2 == 0) {
                     template4 = RoomTemplate.getTemplate(rdat, true, true);
                     RoomTemplate.ALL.push(template4);
                 }
@@ -884,7 +887,10 @@ class RoomTemplate {
     public function getExitLinkCombos(nexits: Int, filter: Array<RoomTemplateLink>): Array<Dynamic> {
         var exitLinks: Array<RoomTemplateLink> = ([] : Array<RoomTemplateLink>);
         for (lnk in this.links) {
-            if (lnk.type == RoomLinkType.Enter || filter != null && filter.indexOf(lnk, null) >= 0) {
+            if (lnk.type == RoomLinkType.Enter) {
+                continue;
+            }
+            if (filter != null && filter.indexOf(lnk, null) >= 0) {
                 continue;
             }
             exitLinks.push(lnk);
@@ -895,22 +901,22 @@ class RoomTemplate {
         }
         var mask: Int = (1 << nexits) - 1;
         var ncombos: Int = Std.int(MLib.factorial(exitCount) / (MLib.factorial(nexits) * MLib.factorial(exitCount - nexits)));
-        var combos: Array<Array<Dynamic>> = [];
+        var combos: Array<Array<RoomTemplateLink>> = [];
         var i: Int = 0;
         while (i < ncombos) {
             i++;
             var c: Array<RoomTemplateLink> = ([] : Array<RoomTemplateLink>);
-            for (j in 0...exitCount) {
-                if (1 << j & mask == 0) {
-                    continue;
+            var j: Int = 0;
+            while (j < exitCount) {
+                if (1 << j & mask != 0) {
+                    c.push(exitLinks[j]);
                 }
-                c.push(exitLinks[j]);
+                j++;
             }
             combos.push(c);
             if (c.length >= 2) {
                 var copy2: Array<RoomTemplateLink> = cast c.copy();
-                c = copy2;
-                c.reverse();
+                copy2.reverse();
                 combos.push(c);
             }
             var u: Int = mask & -mask;
@@ -918,7 +924,7 @@ class RoomTemplate {
             var var77: Int = Std.int(((v ^ mask) : Int) / u);
             mask = v + (var77 >> 2);
         }
-        return combos;
+        return (cast combos : Array<Dynamic>);
     }
 
     public function getVariant(rnd: Rand): Array<RndBlock> {

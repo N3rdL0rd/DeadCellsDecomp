@@ -41,7 +41,7 @@ class TrainingArmoryButton extends en.Interactive {
         if (!this.hasLinkedSpawners) {
             for (spawner in (cast pr.Level.inlineL41(this._level.entitiesByClass, 63211) : Array<en.inter.RandomWeaponSpawner>)) {
                 var23 = spawner.cx + spawner.xr - (this.cx + this.xr);
-                if ((var23 < 0.0 ? -var23 : var23) < 2.0) {
+                if (Math.abs(var23) < 2.0) {
                     this.linkedSpawners.push(spawner);
                 }
             }
@@ -289,7 +289,7 @@ class TrainingArmoryButton extends en.Interactive {
                     }
                 }
                 var105 = item.cx + item.xr - (this.cx + this.xr);
-                if ((var105 < 0.0 ? -var105 : var105) < 3.0) {
+                if (Math.abs(var105) < 3.0) {
                     item.inArmory = false;
                     item.hasGravity = true;
                     item.deinterlaceBumpStrength = 0.5;

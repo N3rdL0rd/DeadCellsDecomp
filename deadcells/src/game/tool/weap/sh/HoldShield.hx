@@ -99,7 +99,7 @@ class HoldShield extends tool.weap.BaseShield {
             ownerCd.fastCheck.remove(get2.k);
         }
         var ownerCd2: tool.Cooldown = this.owner.cd;
-        var var52: Float = Math.ffloor(cast(inf.props.castTime, Float) * this.owner.cd.baseFps * 1000.0) / 1000.0;
+        var var52: Float = Math.ffloor(cast(inf.props.castTime, Float) * ownerCd2.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.CdInst = ownerCd2.fastCheck.get(1482686464);
         if (get3 == null || !(var52 < get3.frames) || !false) {
             if (var52 <= 0.0 && get3 != null) {

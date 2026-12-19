@@ -6,6 +6,7 @@ import level.LevelTypes.SpotFlags;
 import level.Room;
 import libs.RandDeck;
 import libs.data.GetText;
+import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.FrameData;
@@ -40,7 +41,9 @@ class ChallengeGuy extends en.inter.Npc {
         glowSprPivot.centerFactorY = 1.0;
         glowSprPivot.usingFactor = true;
         glowSprPivot.isUndefined = false;
-        this.glowSpr.onAnimManAlloc = (a) -> a.genSpeed = 0.5;
+        this.glowSpr.onAnimManAlloc = function(a: AnimManager): Void {
+            a.genSpeed = 0.5;
+        };
         var glowSpr2: HSprite = this.glowSpr;
         glowSpr2.posChanged = true;
         glowSpr2.x = (this.cx + this.xr) * 24.0;
@@ -159,15 +162,9 @@ class ChallengeGuy extends en.inter.Npc {
         }
         var8.story.incNpcProgress(this.npcId);
         var tw2: Tweenie = this.tw;
-        var var12: (Void -> Dynamic) = () -> this.sprAlpha;
-        if (var12 == null) {
-            var13 = null;
-        } else {
-            var13 = () -> cast(var12(), Float);
-        }
-        var var14: ((Dynamic) -> Void) = (_setV) -> this.set_sprAlpha(cast(_setV, Float));
-        var15 = var14;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var13, var15, null, 0.0, 300.0);
+        var var12: (Void -> Float) = () -> this.sprAlpha;
+        var var14: ((Float) -> Void) = (_setV) -> this.set_sprAlpha(_setV);
+        var _tween: Tween = Tweenie.inlineL357(tw2, var12, var14, null, 0.0, 300.0);
         if (this._level == null) {
             var30 = null;
         } else {

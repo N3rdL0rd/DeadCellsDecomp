@@ -984,7 +984,7 @@ class HandBase extends en.Mob {
                 var6 = ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
             }
             var5.lastHitDir = -var6;
-            (cast e : en.inter.door.EtheralDoor).onDie();
+            var5.onDie();
         }
     }
 

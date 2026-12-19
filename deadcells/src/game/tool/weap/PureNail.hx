@@ -14,7 +14,7 @@ class PureNail extends tool.Cooldown.Weapon {
     public function new(o: en.Hero, i: tool.InventItem) {
         this.jumpStreakCount = 0;
         super(o, i);
-        this.hitObjectSounds = ([] : Array<hxd.res.Sound>);
+        this.hitObjectSounds = (cast hl.types.ArrayBase.allocI32(new hl.Bytes(0), 0) : Array<hxd.res.Sound>);
         for (cinf in this.wInfos.strikeChain) {
             this.hitObjectSounds.push(hxd.Res.load(cinf.props.hitFx).toSound());
         }

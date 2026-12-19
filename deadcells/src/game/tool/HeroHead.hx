@@ -280,6 +280,16 @@ class HeroHead implements hxbit.Serializable {
     public function onCooldownEnd(k: String, subIndex: Int): Void {
     }
 
+    public inline function getHeroHeadInfo(): { var atlas: String; var glowData: Array<Dynamic>; var item: String; var particleEffects: Array<Dynamic>; var properties: Array<Dynamic>; } {
+        if (Main.ME.user.heroHeadSkin == null && this.forcedCustomHead == null) {
+            return null;
+        }
+        if (this._customHeadInfoCache == null) {
+            this._customHeadInfoCache = Main.ME.user.getHeroHeadSkinInfos();
+        }
+        return this.forcedCustomHead == null ? this._customHeadInfoCache : this.forcedCustomHead;
+    }
+
     public function initHead(level_: pr.Level, layer: Int): Void {
         var var28: { var atlas: String; var glowData: Array<Dynamic>; var item: String; var particleEffects: Array<Dynamic>; var properties: Array<Dynamic>; };
         var var29: { var atlas: String; var glowData: Array<Dynamic>; var item: String; var particleEffects: Array<Dynamic>; var properties: Array<Dynamic>; };
@@ -629,78 +639,23 @@ class HeroHead implements hxbit.Serializable {
     };
         var getStateAnimPrio: ((Int, Int) -> Int) = __anon_34896;
         var atlas: SpriteLib = Assets.fx;
-        if (Main.ME.user.heroHeadSkin == null && this.forcedCustomHead == null) {
-            var11 = null;
-        } else {
-            if (this._customHeadInfoCache == null) {
-                this._customHeadInfoCache = Main.ME.user.getHeroHeadSkinInfos();
-            }
-            if (this.forcedCustomHead == null) {
-                var11 = this._customHeadInfoCache;
-            } else {
-                var11 = this.forcedCustomHead;
-            }
-        }
+        var var11: { var atlas: String; var glowData: Array<Dynamic>; var item: String; var particleEffects: Array<Dynamic>; var properties: Array<Dynamic>; } = this.getHeroHeadInfo();
         if (var11.atlas != null) {
-            if (Main.ME.user.heroHeadSkin == null && this.forcedCustomHead == null) {
-                var12 = null;
-            } else {
-                if (this._customHeadInfoCache == null) {
-                    this._customHeadInfoCache = Main.ME.user.getHeroHeadSkinInfos();
-                }
-                if (this.forcedCustomHead == null) {
-                    var12 = this._customHeadInfoCache;
-                } else {
-                    var12 = this.forcedCustomHead;
-                }
-            }
+            var12 = this.getHeroHeadInfo();
             var13 = var12.atlas != "";
         } else {
             var13 = false;
         }
         if (var13) {
-            if (Main.ME.user.heroHeadSkin == null && this.forcedCustomHead == null) {
-                var103 = null;
-            } else {
-                if (this._customHeadInfoCache == null) {
-                    this._customHeadInfoCache = Main.ME.user.getHeroHeadSkinInfos();
-                }
-                if (this.forcedCustomHead == null) {
-                    var103 = this._customHeadInfoCache;
-                } else {
-                    var103 = this.forcedCustomHead;
-                }
-            }
+            var103 = this.getHeroHeadInfo();
             var dynamicLoadAtlas: DynamicLoadAtlas = Assets.getDynamicLoadAtlasEnumFromString(var103.atlas);
             if (dynamicLoadAtlas != DynamicLoadAtlas.Unknow) {
                 atlas = Assets.tryGetAtlas(dynamicLoadAtlas);
             }
         }
-        if (Main.ME.user.heroHeadSkin == null && this.forcedCustomHead == null) {
-            var116 = null;
-        } else {
-            if (this._customHeadInfoCache == null) {
-                this._customHeadInfoCache = Main.ME.user.getHeroHeadSkinInfos();
-            }
-            if (this.forcedCustomHead == null) {
-                var116 = this._customHeadInfoCache;
-            } else {
-                var116 = this.forcedCustomHead;
-            }
-        }
+        var var116: { var atlas: String; var glowData: Array<Dynamic>; var item: String; var particleEffects: Array<Dynamic>; var properties: Array<Dynamic>; } = this.getHeroHeadInfo();
         var glowData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = tool.CdbTypeConverter.getGlowData(cast var116);
-        if (Main.ME.user.heroHeadSkin == null && this.forcedCustomHead == null) {
-            var19 = null;
-        } else {
-            if (this._customHeadInfoCache == null) {
-                this._customHeadInfoCache = Main.ME.user.getHeroHeadSkinInfos();
-            }
-            if (this.forcedCustomHead == null) {
-                var19 = this._customHeadInfoCache;
-            } else {
-                var19 = this.forcedCustomHead;
-            }
-        }
+        var var19: { var atlas: String; var glowData: Array<Dynamic>; var item: String; var particleEffects: Array<Dynamic>; var properties: Array<Dynamic>; } = this.getHeroHeadInfo();
         for (props in var19.properties) {
             part = props.part;
             baseSpr = props.baseSpr;
@@ -2905,6 +2860,9 @@ class HeroHead implements hxbit.Serializable {
         schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("tool.Cooldown"));
         schema.fieldsNames.push("headModes");
         var schemaFieldsTypes: Array<hxbit.PropTypeDesc> = cast schema.fieldsTypes;
+        if (schemaFieldsTypes == null) {
+            return schema;
+        }
         var var8: hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }> = new hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }>(3);
         var8[0] = cast { name: "duration", opt: false, type: hxbit.PropTypeDesc.PFloat };
         var8[1] = cast { name: "id", opt: false, type: hxbit.PropTypeDesc.PInt };

@@ -70,11 +70,11 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public override function init(): Void {
         super.init();
-        this.levelUpSteps.push(cast { curLB: 1, lifeStep: 0.9, cond: null });
-        this.levelUpSteps.push(cast { curLB: 2, lifeStep: 0.8, cond: null });
-        this.levelUpSteps.push(cast { curLB: 3, lifeStep: 0.6, cond: null });
-        this.levelUpSteps.push(cast { curLB: 4, lifeStep: 0.45, cond: null });
-        this.levelUpSteps.push(cast { curLB: 5, lifeStep: 0.3, cond: null });
+        this.levelUpSteps.push({ curLB: 1, lifeStep: 0.9, cond: null });
+        this.levelUpSteps.push({ curLB: 2, lifeStep: 0.8, cond: null });
+        this.levelUpSteps.push({ curLB: 3, lifeStep: 0.6, cond: null });
+        this.levelUpSteps.push({ curLB: 4, lifeStep: 0.45, cond: null });
+        this.levelUpSteps.push({ curLB: 5, lifeStep: 0.3, cond: null });
         this.defeatAchievement = EAchievement.FIGHT_BEAT_BEHEMOTH;
         this.defeatFlawlessAchievement = EAchievement.FIGHT_BEAT_BEHEMOTH_NODAMAGE;
         if (pr.Game.ME.isBossRush()) {

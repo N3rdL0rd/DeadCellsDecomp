@@ -2693,6 +2693,7 @@ class BiomeDisp extends LevelDisp {
         var wid2: Int;
         var var40: Int;
         var decoGrid2: Array<Int>;
+        var ty: Int;
         var tname: String = "wallTr";
         var forcedWidth: Int = this.getForcedWallTrWidth();
         if (forcedWidth > 0) {
@@ -2730,7 +2731,7 @@ class BiomeDisp extends LevelDisp {
         Lib.shuffleArray((cast heights : Array<Dynamic>), this.rng.random);
         var cx: Int = t.xmin;
         var cy: Int = t.ymin;
-        var ty: Int = cy;
+        ty = cy;
         if (left) {
             tname = tname + "Left";
             cx = t.xmax - wid;
@@ -2751,15 +2752,19 @@ class BiomeDisp extends LevelDisp {
             ty += cast(h, Int);
         }
         var var116: Int = cy + hei;
-        for (ty in cy...var116) {
+        ty = cy;
+        while (ty < var116) {
             var38 = cx + wid;
-            for (tx in cx...var38) {
+            tx = cx;
+            while (tx < var38) {
                 lmap2 = this.lmap;
                 wid2 = lmap2.wid;
                 var40 = tx + ty * lmap2.wid;
                 decoGrid2 = lmap2.decoGrid;
                 decoGrid2[var40] = decoGrid2[var40] | 16;
+                tx++;
             }
+            ty++;
         }
     }
 
@@ -3872,15 +3877,18 @@ class BiomeDisp extends LevelDisp {
         light_._animManager.unsync();
         super.addDecoLight(px, py - t.height, "Brasero");
         var fx: Fx = this.level.fx;
+        var nx: Dynamic = null;
+        var ny: Dynamic = null;
+        var nt: Dynamic = null;
         var e: Emitter = new Emitter("brasero", 60);
-        if (null != null) {
-            e.x = cast(null, Float);
+        if (nx != null) {
+            e.x = cast(nx, Float);
         }
-        if (null != null) {
-            e.y = cast(null, Float);
+        if (ny != null) {
+            e.y = cast(ny, Float);
         }
-        if (null != null) {
-            e.tickS = cast(null, Float);
+        if (nt != null) {
+            e.tickS = cast(nt, Float);
         }
         e.padding = 100;
         fx.emitters.push(e);
@@ -3907,16 +3915,18 @@ class BiomeDisp extends LevelDisp {
         }
         return false;
     };
+        var w: Dynamic = null;
+        var h: Dynamic = null;
         e.x = px;
         e.y = py - 42.0;
-        if (null != null) {
-            e.wid = cast(null, Float);
+        if (w != null) {
+            e.wid = cast(w, Float);
         }
-        if (null != null) {
-            e.hei = cast(null, Float);
+        if (h != null) {
+            e.hei = cast(h, Float);
         }
-        if (null == null && null != null) {
-            e.hei = cast(null, Float);
+        if (h == null && w != null) {
+            e.hei = cast(w, Float);
         }
         e.padding = 50;
         e.tickS = 0.3;
@@ -3966,15 +3976,18 @@ class BiomeDisp extends LevelDisp {
             light_._animManager.unsync();
             super.addDecoLight(px, light_.y - 5.0, "Cauldron");
             var fx: Fx = this.level.fx;
+            var nx: Dynamic = null;
+            var ny: Dynamic = null;
+            var nt: Dynamic = null;
             var e: Emitter = new Emitter("cauldron", 60);
-            if (null != null) {
-                e.x = cast(null, Float);
+            if (nx != null) {
+                e.x = cast(nx, Float);
             }
-            if (null != null) {
-                e.y = cast(null, Float);
+            if (ny != null) {
+                e.y = cast(ny, Float);
             }
-            if (null != null) {
-                e.tickS = cast(null, Float);
+            if (nt != null) {
+                e.tickS = cast(nt, Float);
             }
             e.padding = 100;
             fx.emitters.push(e);
@@ -4001,16 +4014,18 @@ class BiomeDisp extends LevelDisp {
         }
         return false;
     };
+            var w: Dynamic = null;
+            var h: Dynamic = null;
             e.x = px;
             e.y = py - 62.400000000000006;
-            if (null != null) {
-                e.wid = cast(null, Float);
+            if (w != null) {
+                e.wid = cast(w, Float);
             }
-            if (null != null) {
-                e.hei = cast(null, Float);
+            if (h != null) {
+                e.hei = cast(h, Float);
             }
-            if (null == null && null != null) {
-                e.hei = cast(null, Float);
+            if (h == null && w != null) {
+                e.hei = cast(w, Float);
             }
             e.padding = 50;
             e.tickS = 0.3;
