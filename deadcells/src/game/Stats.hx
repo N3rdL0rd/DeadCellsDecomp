@@ -8,9 +8,7 @@ class Stats extends Process implements hxbit.Serializable {
 
     public function new(parent: Process) {
         var var6: Int = hxbit.Serializer.SEQ << 24;
-        var var9: Int = hxbit.Serializer.UID + 1;
-        hxbit.Serializer.UID = var9;
-        this.__uid = var6 | var9;
+        this.__uid = var6 | (++hxbit.Serializer.UID);
         super(parent);
     }
 
@@ -42,9 +40,7 @@ class RunStats implements hxbit.Serializable {
 
     public function new() {
         var var5: Int = hxbit.Serializer.SEQ << 24;
-        var var8: Int = hxbit.Serializer.UID + 1;
-        hxbit.Serializer.UID = var8;
-        this.__uid = var5 | var8;
+        this.__uid = var5 | (++hxbit.Serializer.UID);
     }
 
     public function getCLID(): Int {

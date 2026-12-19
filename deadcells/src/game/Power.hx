@@ -12,9 +12,7 @@ class Power implements hxbit.Serializable {
 
     public function new(owner: Entity, item: tool.InventItem) {
         var var13: Int = hxbit.Serializer.SEQ << 24;
-        var var16: Int = hxbit.Serializer.UID + 1;
-        hxbit.Serializer.UID = var16;
-        this.__uid = var13 | var16;
+        this.__uid = var13 | (++hxbit.Serializer.UID);
         this.destroyed = false;
         owner._level.registerPower(this);
         this.accu = 0.0;
@@ -236,10 +234,7 @@ class Power implements hxbit.Serializable {
     public function unserialize(__ctx: hxbit.Serializer): Void {
         this.owner = (cast __ctx.getRef(Entity, Entity.__clid) : Entity);
         var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var8: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var21: Int = input2.get(inPos2);
+        var var21: Int = input2.get(__ctx.inPos++);
         if (var21 == 128) {
             var21 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -247,9 +242,7 @@ class Power implements hxbit.Serializable {
         this.tier = var21;
         this.cd = (cast __ctx.getRef(tool.Cooldown, tool.Cooldown.__clid) : tool.Cooldown);
         var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        __ctx.inPos = inPos3 + 1;
-        this.destroyed = input3.get(inPos3) != 0;
+        this.destroyed = input3.get(__ctx.inPos++) != 0;
         this.item = (cast __ctx.getRef(tool.InventItem, tool.InventItem.__clid) : tool.InventItem);
         var float: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;

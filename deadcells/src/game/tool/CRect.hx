@@ -12,9 +12,7 @@ class CRect implements hxbit.Serializable {
 
     public function new(x: Int, y: Int, w: Int, h: Int) {
         var var9: Int = hxbit.Serializer.SEQ << 24;
-        var var12: Int = hxbit.Serializer.UID + 1;
-        hxbit.Serializer.UID = var12;
-        this.__uid = var9 | var12;
+        this.__uid = var9 | (++hxbit.Serializer.UID);
         this.cx = x;
         this.cy = y;
         this.wid = w;

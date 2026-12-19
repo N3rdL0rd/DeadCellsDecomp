@@ -115,18 +115,19 @@ class Ossuary extends level.LevelStruct {
             var249 = false;
             tool.DLC.installMaskCacheDirty = false;
         }
-        var var265: Int = Type.enumIndex(tool.DLCId.Purple);
+        var var265: tool.DLCId = tool.DLCId.Purple;
         switch (var265) {
-            case 0:
+            case RiseOfTheGiant:
                 var249 = tool.DLC.installMask & 1 != 0;
-            case 1:
+            case BadSeed:
                 var249 = tool.DLC.installMask & 2 != 0;
-            case 2:
+            case FatalFalls:
                 var249 = tool.DLC.installMask & 4 != 0;
-            case 3:
+            case TheQueenAndTheSea:
                 var249 = tool.DLC.installMask & 8 != 0;
-            case 4:
+            case Purple:
                 var249 = tool.DLC.installMask & 16 != 0;
+        
         }
         if (var249 && cast(story.getNpcProgress(NpcId.AlucardNpc), Int) >= 2) {
             var parentNode: RoomNode = super.getId("mainExit").parent;

@@ -2725,12 +2725,7 @@ class Room implements hxbit.Serializable {
         schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
         schema.fieldsNames.push("zLinks");
         var schemaFieldsTypes: Array<hxbit.PropTypeDesc> = cast schema.fieldsTypes;
-        var var8: hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }> = new hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }>(4);
-        var8[0] = cast { name: "contentClue", opt: true, type: hxbit.PropTypeDesc.PEnum("level.ZDoorContentClue") };
-        var8[1] = cast { name: "doorId", opt: false, type: hxbit.PropTypeDesc.PString };
-        var8[2] = cast { name: "id", opt: false, type: hxbit.PropTypeDesc.PInt };
-        var8[3] = cast { name: "map", opt: false, type: hxbit.PropTypeDesc.PSerializable("level.LevelMap") };
-        schemaFieldsTypes.push(hxbit.PropTypeDesc.PArray((hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc(var8)) : Dynamic)));
+        schemaFieldsTypes.push(hxbit.PropTypeDesc.PArray((hxbit.PropTypeDesc.PObj([{ name: "contentClue", opt: true, type: hxbit.PropTypeDesc.PEnum("level.ZDoorContentClue") }, { name: "doorId", opt: false, type: hxbit.PropTypeDesc.PString }, { name: "id", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "map", opt: false, type: hxbit.PropTypeDesc.PSerializable("level.LevelMap") }]) : Dynamic)));
         schema.fieldsNames.push("npcs");
         schema.fieldsTypes.push(hxbit.PropTypeDesc.PArray((hxbit.PropTypeDesc.PEnum("NpcId") : Dynamic)));
         schema.fieldsNames.push("mobs");
@@ -2743,31 +2738,7 @@ class Room implements hxbit.Serializable {
         schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("level.MerchantData"));
         schema.fieldsNames.push("genData");
         var schemaFieldsTypes2: Array<hxbit.PropTypeDesc> = cast schema.fieldsTypes;
-        var var232: hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }> = new hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }>(23);
-        var232[0] = cast { name: "altarItemGroup", opt: true, type: hxbit.PropTypeDesc.PNull((hxbit.PropTypeDesc.PInt : Dynamic)) };
-        var232[1] = cast { name: "brLegendaryMultiTreasure", opt: true, type: hxbit.PropTypeDesc.PNull((hxbit.PropTypeDesc.PBool : Dynamic)) };
-        var232[2] = cast { name: "broken", opt: true, type: hxbit.PropTypeDesc.PNull((hxbit.PropTypeDesc.PBool : Dynamic)) };
-        var232[3] = cast { name: "cells", opt: true, type: hxbit.PropTypeDesc.PNull((hxbit.PropTypeDesc.PInt : Dynamic)) };
-        var232[4] = cast { name: "doorCost", opt: true, type: hxbit.PropTypeDesc.PNull((hxbit.PropTypeDesc.PInt : Dynamic)) };
-        var232[5] = cast { name: "doorCurse", opt: true, type: hxbit.PropTypeDesc.PNull((hxbit.PropTypeDesc.PInt : Dynamic)) };
-        var232[6] = cast { name: "flaskRefill", opt: true, type: hxbit.PropTypeDesc.PNull((hxbit.PropTypeDesc.PBool : Dynamic)) };
-        var232[7] = cast { name: "forcePauseTimer", opt: true, type: hxbit.PropTypeDesc.PNull((hxbit.PropTypeDesc.PBool : Dynamic)) };
-        var232[8] = cast { name: "forcedMerchantType", opt: true, type: hxbit.PropTypeDesc.PEnum("level.MerchantType") };
-        var232[9] = cast { name: "isCliffPath", opt: true, type: hxbit.PropTypeDesc.PNull((hxbit.PropTypeDesc.PBool : Dynamic)) };
-        var232[10] = cast { name: "itemInWall", opt: true, type: hxbit.PropTypeDesc.PString };
-        var232[11] = cast { name: "itemLevelBonus", opt: true, type: hxbit.PropTypeDesc.PNull((hxbit.PropTypeDesc.PInt : Dynamic)) };
-        var232[12] = cast { name: "killsMultiTreasure", opt: true, type: hxbit.PropTypeDesc.PNull((hxbit.PropTypeDesc.PBool : Dynamic)) };
-        var232[13] = cast { name: "locked", opt: true, type: hxbit.PropTypeDesc.PNull((hxbit.PropTypeDesc.PBool : Dynamic)) };
-        var232[14] = cast { name: "maxPerks", opt: true, type: hxbit.PropTypeDesc.PNull((hxbit.PropTypeDesc.PInt : Dynamic)) };
-        var232[15] = cast { name: "mins", opt: true, type: hxbit.PropTypeDesc.PNull((hxbit.PropTypeDesc.PFloat : Dynamic)) };
-        var232[16] = cast { name: "noHealingShop", opt: true, type: hxbit.PropTypeDesc.PNull((hxbit.PropTypeDesc.PBool : Dynamic)) };
-        var232[17] = cast { name: "shouldBeFlipped", opt: true, type: hxbit.PropTypeDesc.PNull((hxbit.PropTypeDesc.PBool : Dynamic)) };
-        var232[18] = cast { name: "specificBiome", opt: true, type: hxbit.PropTypeDesc.PString };
-        var232[19] = cast { name: "subTeleportTo", opt: true, type: hxbit.PropTypeDesc.PNull((hxbit.PropTypeDesc.PInt : Dynamic)) };
-        var232[20] = cast { name: "timedMultiTreasure", opt: true, type: hxbit.PropTypeDesc.PNull((hxbit.PropTypeDesc.PBool : Dynamic)) };
-        var232[21] = cast { name: "zDoorLock", opt: true, type: hxbit.PropTypeDesc.PNull((hxbit.PropTypeDesc.PBool : Dynamic)) };
-        var232[22] = cast { name: "zDoorType", opt: true, type: hxbit.PropTypeDesc.PEnum("level.ZDoorType") };
-        schemaFieldsTypes2.push(hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc(var232)));
+        schemaFieldsTypes2.push(hxbit.PropTypeDesc.PObj([{ name: "altarItemGroup", opt: true, type: hxbit.PropTypeDesc.PNull((hxbit.PropTypeDesc.PInt : Dynamic)) }, { name: "brLegendaryMultiTreasure", opt: true, type: hxbit.PropTypeDesc.PNull((hxbit.PropTypeDesc.PBool : Dynamic)) }, { name: "broken", opt: true, type: hxbit.PropTypeDesc.PNull((hxbit.PropTypeDesc.PBool : Dynamic)) }, { name: "cells", opt: true, type: hxbit.PropTypeDesc.PNull((hxbit.PropTypeDesc.PInt : Dynamic)) }, { name: "doorCost", opt: true, type: hxbit.PropTypeDesc.PNull((hxbit.PropTypeDesc.PInt : Dynamic)) }, { name: "doorCurse", opt: true, type: hxbit.PropTypeDesc.PNull((hxbit.PropTypeDesc.PInt : Dynamic)) }, { name: "flaskRefill", opt: true, type: hxbit.PropTypeDesc.PNull((hxbit.PropTypeDesc.PBool : Dynamic)) }, { name: "forcePauseTimer", opt: true, type: hxbit.PropTypeDesc.PNull((hxbit.PropTypeDesc.PBool : Dynamic)) }, { name: "forcedMerchantType", opt: true, type: hxbit.PropTypeDesc.PEnum("level.MerchantType") }, { name: "isCliffPath", opt: true, type: hxbit.PropTypeDesc.PNull((hxbit.PropTypeDesc.PBool : Dynamic)) }, { name: "itemInWall", opt: true, type: hxbit.PropTypeDesc.PString }, { name: "itemLevelBonus", opt: true, type: hxbit.PropTypeDesc.PNull((hxbit.PropTypeDesc.PInt : Dynamic)) }, { name: "killsMultiTreasure", opt: true, type: hxbit.PropTypeDesc.PNull((hxbit.PropTypeDesc.PBool : Dynamic)) }, { name: "locked", opt: true, type: hxbit.PropTypeDesc.PNull((hxbit.PropTypeDesc.PBool : Dynamic)) }, { name: "maxPerks", opt: true, type: hxbit.PropTypeDesc.PNull((hxbit.PropTypeDesc.PInt : Dynamic)) }, { name: "mins", opt: true, type: hxbit.PropTypeDesc.PNull((hxbit.PropTypeDesc.PFloat : Dynamic)) }, { name: "noHealingShop", opt: true, type: hxbit.PropTypeDesc.PNull((hxbit.PropTypeDesc.PBool : Dynamic)) }, { name: "shouldBeFlipped", opt: true, type: hxbit.PropTypeDesc.PNull((hxbit.PropTypeDesc.PBool : Dynamic)) }, { name: "specificBiome", opt: true, type: hxbit.PropTypeDesc.PString }, { name: "subTeleportTo", opt: true, type: hxbit.PropTypeDesc.PNull((hxbit.PropTypeDesc.PInt : Dynamic)) }, { name: "timedMultiTreasure", opt: true, type: hxbit.PropTypeDesc.PNull((hxbit.PropTypeDesc.PBool : Dynamic)) }, { name: "zDoorLock", opt: true, type: hxbit.PropTypeDesc.PNull((hxbit.PropTypeDesc.PBool : Dynamic)) }, { name: "zDoorType", opt: true, type: hxbit.PropTypeDesc.PEnum("level.ZDoorType") }]));
         schema.isFinal = hxbit.Serializer.isClassFinal(Room.__clid);
         return schema;
     }
@@ -2778,20 +2749,14 @@ class Room implements hxbit.Serializable {
 
     public function unserialize(__ctx: hxbit.Serializer): Void {
         var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var4: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var99: Int = input2.get(inPos2);
+        var var99: Int = input2.get(__ctx.inPos++);
         if (var99 == 128) {
             var99 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.id = var99;
         var input3: haxe.io.Bytes = __ctx.input;
-        var inPos4: Int = __ctx.inPos;
-        var var108: Int = inPos4;
-        __ctx.inPos = inPos4 + 1;
-        var var110: Int = input3.get(inPos4);
+        var var110: Int = input3.get(__ctx.inPos++);
         if (var110 == 128) {
             var110 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -2805,20 +2770,14 @@ class Room implements hxbit.Serializable {
         }
         this.rType = v0;
         var input4: haxe.io.Bytes = __ctx.input;
-        var inPos5: Int = __ctx.inPos;
-        var var125: Int = inPos5;
-        __ctx.inPos = inPos5 + 1;
-        var v01: Int = input4.get(inPos5);
+        var v01: Int = input4.get(__ctx.inPos++);
         if (v01 == 128) {
             v01 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.rGroup = v01;
         var input5: haxe.io.Bytes = __ctx.input;
-        var inPos6: Int = __ctx.inPos;
-        var var136: Int = inPos6;
-        __ctx.inPos = inPos6 + 1;
-        var var138: Int = input5.get(inPos6);
+        var var138: Int = input5.get(__ctx.inPos++);
         if (var138 == 128) {
             var138 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -2834,40 +2793,28 @@ class Room implements hxbit.Serializable {
         var inPos7: Int = __ctx.inPos++;
         this.revealed = input6.get(inPos7) != 0;
         var input7: haxe.io.Bytes = __ctx.input;
-        var inPos8: Int = __ctx.inPos;
-        var var162: Int = inPos8;
-        __ctx.inPos = inPos8 + 1;
-        var var164: Int = input7.get(inPos8);
+        var var164: Int = input7.get(__ctx.inPos++);
         if (var164 == 128) {
             var164 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.x = var164;
         var input8: haxe.io.Bytes = __ctx.input;
-        var inPos9: Int = __ctx.inPos;
-        var var174: Int = inPos9;
-        __ctx.inPos = inPos9 + 1;
-        var var176: Int = input8.get(inPos9);
+        var var176: Int = input8.get(__ctx.inPos++);
         if (var176 == 128) {
             var176 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.y = var176;
         var input9: haxe.io.Bytes = __ctx.input;
-        var inPos10: Int = __ctx.inPos;
-        var var186: Int = inPos10;
-        __ctx.inPos = inPos10 + 1;
-        var var188: Int = input9.get(inPos10);
+        var var188: Int = input9.get(__ctx.inPos++);
         if (var188 == 128) {
             var188 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.wid = var188;
         var input10: haxe.io.Bytes = __ctx.input;
-        var inPos11: Int = __ctx.inPos;
-        var var197: Int = inPos11;
-        __ctx.inPos = inPos11 + 1;
-        var var199: Int = input10.get(inPos11);
+        var var199: Int = input10.get(__ctx.inPos++);
         if (var199 == 128) {
             var199 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -2875,10 +2822,7 @@ class Room implements hxbit.Serializable {
         this.hei = var199;
         this.map = (cast __ctx.getRef(LevelMap, LevelMap.__clid) : LevelMap);
         var input11: haxe.io.Bytes = __ctx.input;
-        var inPos12: Int = __ctx.inPos;
-        var var209: Int = inPos12;
-        __ctx.inPos = inPos12 + 1;
-        var var211: Int = input11.get(inPos12);
+        var var211: Int = input11.get(__ctx.inPos++);
         if (var211 == 128) {
             var211 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -2897,10 +2841,7 @@ class Room implements hxbit.Serializable {
         }
         this.markers = var21;
         var input12: haxe.io.Bytes = __ctx.input;
-        var inPos13: Int = __ctx.inPos;
-        var var227: Int = inPos13;
-        __ctx.inPos = inPos13 + 1;
-        var var229: Int = input12.get(inPos13);
+        var var229: Int = input12.get(__ctx.inPos++);
         if (var229 == 128) {
             var229 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -2914,10 +2855,7 @@ class Room implements hxbit.Serializable {
         }
         this.tplName = var9;
         var input13: haxe.io.Bytes = __ctx.input;
-        var inPos14: Int = __ctx.inPos;
-        var var247: Int = inPos14;
-        __ctx.inPos = inPos14 + 1;
-        var var249: Int = input13.get(inPos14);
+        var var249: Int = input13.get(__ctx.inPos++);
         if (var249 == 128) {
             var249 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -2932,10 +2870,7 @@ class Room implements hxbit.Serializable {
         this.name = var11;
         this.parent = (cast __ctx.getRef(Room, Room.__clid) : Room);
         var input14: haxe.io.Bytes = __ctx.input;
-        var inPos15: Int = __ctx.inPos;
-        var var269: Int = inPos15;
-        __ctx.inPos = inPos15 + 1;
-        var var271: Int = input14.get(inPos15);
+        var var271: Int = input14.get(__ctx.inPos++);
         if (var271 == 128) {
             var271 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -2954,10 +2889,7 @@ class Room implements hxbit.Serializable {
         }
         this.children = var280;
         var input15: haxe.io.Bytes = __ctx.input;
-        var inPos16: Int = __ctx.inPos;
-        var var293: Int = inPos16;
-        __ctx.inPos = inPos16 + 1;
-        var var295: Int = input15.get(inPos16);
+        var var295: Int = input15.get(__ctx.inPos++);
         if (var295 == 128) {
             var295 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -2976,30 +2908,21 @@ class Room implements hxbit.Serializable {
         }
         this.links = var305;
         var input16: haxe.io.Bytes = __ctx.input;
-        var inPos17: Int = __ctx.inPos;
-        var var319: Int = inPos17;
-        __ctx.inPos = inPos17 + 1;
-        var v: Int = input16.get(inPos17);
+        var v: Int = input16.get(__ctx.inPos++);
         if (v == 128) {
             v = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.flags = new hxbit.EnumFlagsProxy.EnumFlagsData(v);
         var input17: haxe.io.Bytes = __ctx.input;
-        var inPos18: Int = __ctx.inPos;
-        var var331: Int = inPos18;
-        __ctx.inPos = inPos18 + 1;
-        var var333: Int = input17.get(inPos18);
+        var var333: Int = input17.get(__ctx.inPos++);
         if (var333 == 128) {
             var333 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.spawnDistance = var333;
         var input18: haxe.io.Bytes = __ctx.input;
-        var inPos19: Int = __ctx.inPos;
-        var var343: Int = inPos19;
-        __ctx.inPos = inPos19 + 1;
-        var var345: Int = input18.get(inPos19);
+        var var345: Int = input18.get(__ctx.inPos++);
         if (var345 == 128) {
             var345 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -3013,13 +2936,8 @@ class Room implements hxbit.Serializable {
             for (var362 in 0...var361) {
                 var input19: haxe.io.Bytes;
                 input19 = __ctx.input;
-                var inPos3: Int;
-                inPos3 = __ctx.inPos;
-                var var45: Int;
-                var45 = inPos3;
-                __ctx.inPos = inPos3 + 1;
                 var var365: Int;
-                var365 = input19.get(inPos3);
+                var365 = input19.get(__ctx.inPos++);
                 if (var365 == 128) {
                     var inPos20: Int;
                     inPos20 = __ctx.inPos;
@@ -3044,10 +2962,7 @@ class Room implements hxbit.Serializable {
         }
         this.metaGates = var355;
         var input20: haxe.io.Bytes = __ctx.input;
-        var inPos23: Int = __ctx.inPos;
-        var var383: Int = inPos23;
-        __ctx.inPos = inPos23 + 1;
-        var var385: Int = input20.get(inPos23);
+        var var385: Int = input20.get(__ctx.inPos++);
         if (var385 == 128) {
             var385 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -3060,10 +2975,7 @@ class Room implements hxbit.Serializable {
         }
         this.exitLevel = v0;
         var input21: haxe.io.Bytes = __ctx.input;
-        var inPos24: Int = __ctx.inPos;
-        var var403: Int = inPos24;
-        __ctx.inPos = inPos24 + 1;
-        var var405: Int = input21.get(inPos24);
+        var var405: Int = input21.get(__ctx.inPos++);
         if (var405 == 128) {
             var405 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -3077,18 +2989,12 @@ class Room implements hxbit.Serializable {
         }
         this.exitName = var30;
         var input22: haxe.io.Bytes = __ctx.input;
-        var inPos25: Int = __ctx.inPos;
-        var var423: Int = inPos25;
-        __ctx.inPos = inPos25 + 1;
-        var get2: Int = input22.get(inPos25);
+        var get2: Int = input22.get(__ctx.inPos++);
         if (get2 == 0) {
             this.exitColor = null;
         } else {
             var input23: haxe.io.Bytes = __ctx.input;
-            var inPos26: Int = __ctx.inPos;
-            var var429: Int = inPos26;
-            __ctx.inPos = inPos26 + 1;
-            var var431: Int = input23.get(inPos26);
+            var var431: Int = input23.get(__ctx.inPos++);
             if (var431 == 128) {
                 var431 = __ctx.input.getInt32(__ctx.inPos);
                 __ctx.inPos += 4;
@@ -3099,10 +3005,7 @@ class Room implements hxbit.Serializable {
         var inPos27: Int = __ctx.inPos++;
         this.isZChild = input24.get(inPos27) != 0;
         var input25: haxe.io.Bytes = __ctx.input;
-        var inPos28: Int = __ctx.inPos;
-        var var449: Int = inPos28;
-        __ctx.inPos = inPos28 + 1;
-        var var451: Int = input25.get(inPos28);
+        var var451: Int = input25.get(__ctx.inPos++);
         if (var451 == 128) {
             var451 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -3116,13 +3019,8 @@ class Room implements hxbit.Serializable {
             for (var468 in 0...var467) {
                 var input26: haxe.io.Bytes;
                 input26 = __ctx.input;
-                var inPos29: Int;
-                inPos29 = __ctx.inPos;
-                var var471: Int;
-                var471 = inPos29;
-                __ctx.inPos = inPos29 + 1;
                 var var473: Int;
-                var473 = input26.get(inPos29);
+                var473 = input26.get(__ctx.inPos++);
                 if (var473 == 128) {
                     var inPos30: Int;
                     inPos30 = __ctx.inPos;
@@ -3149,13 +3047,8 @@ class Room implements hxbit.Serializable {
                     if (var481 & 2 != 0) {
                         var input27: haxe.io.Bytes;
                         input27 = __ctx.input;
-                        var inPos32: Int;
-                        inPos32 = __ctx.inPos;
-                        var var492: Int;
-                        var492 = inPos32;
-                        __ctx.inPos = inPos32 + 1;
                         var var494: Int;
-                        var494 = input27.get(inPos32);
+                        var494 = input27.get(__ctx.inPos++);
                         if (var494 == 128) {
                             var inPos33: Int;
                             inPos33 = __ctx.inPos;
@@ -3179,13 +3072,8 @@ class Room implements hxbit.Serializable {
                     }
                     var input28: haxe.io.Bytes;
                     input28 = __ctx.input;
-                    var inPos36: Int;
-                    inPos36 = __ctx.inPos;
-                    var var510: Int;
-                    var510 = inPos36;
-                    __ctx.inPos = inPos36 + 1;
                     var var512: Int;
-                    var512 = input28.get(inPos36);
+                    var512 = input28.get(__ctx.inPos++);
                     if (var512 == 128) {
                         var inPos37: Int;
                         inPos37 = __ctx.inPos;
@@ -3204,10 +3092,7 @@ class Room implements hxbit.Serializable {
         }
         this.zLinks = var461;
         var input29: haxe.io.Bytes = __ctx.input;
-        var inPos39: Int = __ctx.inPos;
-        var var531: Int = inPos39;
-        __ctx.inPos = inPos39 + 1;
-        var var533: Int = input29.get(inPos39);
+        var var533: Int = input29.get(__ctx.inPos++);
         if (var533 == 128) {
             var533 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -3226,10 +3111,7 @@ class Room implements hxbit.Serializable {
         }
         this.npcs = var543;
         var input30: haxe.io.Bytes = __ctx.input;
-        var inPos40: Int = __ctx.inPos;
-        var var555: Int = inPos40;
-        __ctx.inPos = inPos40 + 1;
-        var var557: Int = input30.get(inPos40);
+        var var557: Int = input30.get(__ctx.inPos++);
         if (var557 == 128) {
             var557 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -3248,10 +3130,7 @@ class Room implements hxbit.Serializable {
         }
         this.mobs = var567;
         var input31: haxe.io.Bytes = __ctx.input;
-        var inPos41: Int = __ctx.inPos;
-        var var581: Int = inPos41;
-        __ctx.inPos = inPos41 + 1;
-        var var583: Int = input31.get(inPos41);
+        var var583: Int = input31.get(__ctx.inPos++);
         if (var583 == 128) {
             var583 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -3270,10 +3149,7 @@ class Room implements hxbit.Serializable {
         }
         this.loots = var593;
         var input32: haxe.io.Bytes = __ctx.input;
-        var inPos42: Int = __ctx.inPos;
-        var var605: Int = inPos42;
-        __ctx.inPos = inPos42 + 1;
-        var var607: Int = input32.get(inPos42);
+        var var607: Int = input32.get(__ctx.inPos++);
         if (var607 == 128) {
             var607 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -3293,10 +3169,7 @@ class Room implements hxbit.Serializable {
         this.secretLevels = var617;
         this.merchant = (cast __ctx.getRef(MerchantData, MerchantData.__clid) : MerchantData);
         var input33: haxe.io.Bytes = __ctx.input;
-        var inPos43: Int = __ctx.inPos;
-        var var633: Int = inPos43;
-        __ctx.inPos = inPos43 + 1;
-        var var635: Int = input33.get(inPos43);
+        var var635: Int = input33.get(__ctx.inPos++);
         if (var635 == 128) {
             var635 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -3332,25 +3205,15 @@ class Room implements hxbit.Serializable {
             if (fbits & 1 != 0) {
                 var input34: haxe.io.Bytes;
                 input34 = __ctx.input;
-                var inPos44: Int;
-                inPos44 = __ctx.inPos;
-                var var649: Int;
-                var649 = inPos44;
-                __ctx.inPos = inPos44 + 1;
                 var get3: Int;
-                get3 = input34.get(inPos44);
+                get3 = input34.get(__ctx.inPos++);
                 if (get3 == 0) {
                     altarItemGroup = null;
                 } else {
                     var input35: haxe.io.Bytes;
                     input35 = __ctx.input;
-                    var inPos45: Int;
-                    inPos45 = __ctx.inPos;
-                    var var655: Int;
-                    var655 = inPos45;
-                    __ctx.inPos = inPos45 + 1;
                     var v11: Int;
-                    v11 = input35.get(inPos45);
+                    v11 = input35.get(__ctx.inPos++);
                     if (v11 == 128) {
                         v11 = __ctx.input.getInt32(__ctx.inPos);
                         __ctx.inPos += 4;
@@ -3361,67 +3224,41 @@ class Room implements hxbit.Serializable {
             if (fbits & 2 != 0) {
                 var input36: haxe.io.Bytes;
                 input36 = __ctx.input;
-                var inPos46: Int;
-                inPos46 = __ctx.inPos;
-                var var670: Int;
-                var670 = inPos46;
-                __ctx.inPos = inPos46 + 1;
                 var get4: Int;
-                get4 = input36.get(inPos46);
+                get4 = input36.get(__ctx.inPos++);
                 if (get4 == 0) {
                     brLegendaryMultiTreasure = null;
                 } else {
                     var input37: haxe.io.Bytes;
                     input37 = __ctx.input;
-                    var inPos47: Int;
-                    inPos47 = __ctx.inPos;
-                    __ctx.inPos = inPos47 + 1;
-                    brLegendaryMultiTreasure = input37.get(inPos47) != 0;
+                    brLegendaryMultiTreasure = input37.get(__ctx.inPos++) != 0;
                 }
             }
             if (fbits & 4 != 0) {
                 var input38: haxe.io.Bytes;
                 input38 = __ctx.input;
-                var inPos48: Int;
-                inPos48 = __ctx.inPos;
-                var var687: Int;
-                var687 = inPos48;
-                __ctx.inPos = inPos48 + 1;
                 var get5: Int;
-                get5 = input38.get(inPos48);
+                get5 = input38.get(__ctx.inPos++);
                 if (get5 == 0) {
                     broken = null;
                 } else {
                     var input39: haxe.io.Bytes;
                     input39 = __ctx.input;
-                    var inPos49: Int;
-                    inPos49 = __ctx.inPos;
-                    __ctx.inPos = inPos49 + 1;
-                    broken = input39.get(inPos49) != 0;
+                    broken = input39.get(__ctx.inPos++) != 0;
                 }
             }
             if (fbits & 8 != 0) {
                 var input40: haxe.io.Bytes;
                 input40 = __ctx.input;
-                var inPos50: Int;
-                inPos50 = __ctx.inPos;
-                var var705: Int;
-                var705 = inPos50;
-                __ctx.inPos = inPos50 + 1;
                 var get6: Int;
-                get6 = input40.get(inPos50);
+                get6 = input40.get(__ctx.inPos++);
                 if (get6 == 0) {
                     cells = null;
                 } else {
                     var input41: haxe.io.Bytes;
                     input41 = __ctx.input;
-                    var inPos51: Int;
-                    inPos51 = __ctx.inPos;
-                    var var712: Int;
-                    var712 = inPos51;
-                    __ctx.inPos = inPos51 + 1;
                     var var714: Int;
-                    var714 = input41.get(inPos51);
+                    var714 = input41.get(__ctx.inPos++);
                     if (var714 == 128) {
                         var714 = __ctx.input.getInt32(__ctx.inPos);
                         __ctx.inPos += 4;
@@ -3432,25 +3269,15 @@ class Room implements hxbit.Serializable {
             if (fbits & 16 != 0) {
                 var input42: haxe.io.Bytes;
                 input42 = __ctx.input;
-                var inPos52: Int;
-                inPos52 = __ctx.inPos;
-                var var728: Int;
-                var728 = inPos52;
-                __ctx.inPos = inPos52 + 1;
                 var get7: Int;
-                get7 = input42.get(inPos52);
+                get7 = input42.get(__ctx.inPos++);
                 if (get7 == 0) {
                     doorCost = null;
                 } else {
                     var input43: haxe.io.Bytes;
                     input43 = __ctx.input;
-                    var inPos53: Int;
-                    inPos53 = __ctx.inPos;
-                    var var735: Int;
-                    var735 = inPos53;
-                    __ctx.inPos = inPos53 + 1;
                     var var737: Int;
-                    var737 = input43.get(inPos53);
+                    var737 = input43.get(__ctx.inPos++);
                     if (var737 == 128) {
                         var737 = __ctx.input.getInt32(__ctx.inPos);
                         __ctx.inPos += 4;
@@ -3461,25 +3288,15 @@ class Room implements hxbit.Serializable {
             if (fbits & 32 != 0) {
                 var input44: haxe.io.Bytes;
                 input44 = __ctx.input;
-                var inPos54: Int;
-                inPos54 = __ctx.inPos;
-                var var751: Int;
-                var751 = inPos54;
-                __ctx.inPos = inPos54 + 1;
                 var get8: Int;
-                get8 = input44.get(inPos54);
+                get8 = input44.get(__ctx.inPos++);
                 if (get8 == 0) {
                     doorCurse = null;
                 } else {
                     var input45: haxe.io.Bytes;
                     input45 = __ctx.input;
-                    var inPos55: Int;
-                    inPos55 = __ctx.inPos;
-                    var var758: Int;
-                    var758 = inPos55;
-                    __ctx.inPos = inPos55 + 1;
                     var var760: Int;
-                    var760 = input45.get(inPos55);
+                    var760 = input45.get(__ctx.inPos++);
                     if (var760 == 128) {
                         var760 = __ctx.input.getInt32(__ctx.inPos);
                         __ctx.inPos += 4;
@@ -3490,43 +3307,27 @@ class Room implements hxbit.Serializable {
             if (fbits & 64 != 0) {
                 var input46: haxe.io.Bytes;
                 input46 = __ctx.input;
-                var inPos56: Int;
-                inPos56 = __ctx.inPos;
-                var var774: Int;
-                var774 = inPos56;
-                __ctx.inPos = inPos56 + 1;
                 var get9: Int;
-                get9 = input46.get(inPos56);
+                get9 = input46.get(__ctx.inPos++);
                 if (get9 == 0) {
                     flaskRefill = null;
                 } else {
                     var input47: haxe.io.Bytes;
                     input47 = __ctx.input;
-                    var inPos57: Int;
-                    inPos57 = __ctx.inPos;
-                    __ctx.inPos = inPos57 + 1;
-                    flaskRefill = input47.get(inPos57) != 0;
+                    flaskRefill = input47.get(__ctx.inPos++) != 0;
                 }
             }
             if (fbits & 128 != 0) {
                 var input48: haxe.io.Bytes;
                 input48 = __ctx.input;
-                var inPos58: Int;
-                inPos58 = __ctx.inPos;
-                var var792: Int;
-                var792 = inPos58;
-                __ctx.inPos = inPos58 + 1;
                 var get10: Int;
-                get10 = input48.get(inPos58);
+                get10 = input48.get(__ctx.inPos++);
                 if (get10 == 0) {
                     forcePauseTimer = null;
                 } else {
                     var input49: haxe.io.Bytes;
                     input49 = __ctx.input;
-                    var inPos59: Int;
-                    inPos59 = __ctx.inPos;
-                    __ctx.inPos = inPos59 + 1;
-                    forcePauseTimer = input49.get(inPos59) != 0;
+                    forcePauseTimer = input49.get(__ctx.inPos++) != 0;
                 }
             }
             if (fbits & 256 != 0) {
@@ -3537,35 +3338,22 @@ class Room implements hxbit.Serializable {
             if (fbits & 512 != 0) {
                 var input50: haxe.io.Bytes;
                 input50 = __ctx.input;
-                var inPos60: Int;
-                inPos60 = __ctx.inPos;
-                var var813: Int;
-                var813 = inPos60;
-                __ctx.inPos = inPos60 + 1;
                 var get11: Int;
-                get11 = input50.get(inPos60);
+                get11 = input50.get(__ctx.inPos++);
                 if (get11 == 0) {
                     isCliffPath = null;
                 } else {
                     var input51: haxe.io.Bytes;
                     input51 = __ctx.input;
-                    var inPos61: Int;
-                    inPos61 = __ctx.inPos;
-                    __ctx.inPos = inPos61 + 1;
-                    isCliffPath = input51.get(inPos61) != 0;
+                    isCliffPath = input51.get(__ctx.inPos++) != 0;
                 }
             }
             var v1: String;
             if (fbits & 1024 != 0) {
                 var input52: haxe.io.Bytes;
                 input52 = __ctx.input;
-                var inPos62: Int;
-                inPos62 = __ctx.inPos;
-                var var831: Int;
-                var831 = inPos62;
-                __ctx.inPos = inPos62 + 1;
                 var var833: Int;
-                var833 = input52.get(inPos62);
+                var833 = input52.get(__ctx.inPos++);
                 if (var833 == 128) {
                     var833 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -3581,25 +3369,15 @@ class Room implements hxbit.Serializable {
             if (fbits & 2048 != 0) {
                 var input53: haxe.io.Bytes;
                 input53 = __ctx.input;
-                var inPos63: Int;
-                inPos63 = __ctx.inPos;
-                var var854: Int;
-                var854 = inPos63;
-                __ctx.inPos = inPos63 + 1;
                 var get12: Int;
-                get12 = input53.get(inPos63);
+                get12 = input53.get(__ctx.inPos++);
                 if (get12 == 0) {
                     itemLevelBonus = null;
                 } else {
                     var input54: haxe.io.Bytes;
                     input54 = __ctx.input;
-                    var inPos64: Int;
-                    inPos64 = __ctx.inPos;
-                    var var861: Int;
-                    var861 = inPos64;
-                    __ctx.inPos = inPos64 + 1;
                     var var863: Int;
-                    var863 = input54.get(inPos64);
+                    var863 = input54.get(__ctx.inPos++);
                     if (var863 == 128) {
                         var863 = __ctx.input.getInt32(__ctx.inPos);
                         __ctx.inPos += 4;
@@ -3610,67 +3388,41 @@ class Room implements hxbit.Serializable {
             if (fbits & 4096 != 0) {
                 var input55: haxe.io.Bytes;
                 input55 = __ctx.input;
-                var inPos65: Int;
-                inPos65 = __ctx.inPos;
-                var var877: Int;
-                var877 = inPos65;
-                __ctx.inPos = inPos65 + 1;
                 var get13: Int;
-                get13 = input55.get(inPos65);
+                get13 = input55.get(__ctx.inPos++);
                 if (get13 == 0) {
                     killsMultiTreasure = null;
                 } else {
                     var input56: haxe.io.Bytes;
                     input56 = __ctx.input;
-                    var inPos66: Int;
-                    inPos66 = __ctx.inPos;
-                    __ctx.inPos = inPos66 + 1;
-                    killsMultiTreasure = input56.get(inPos66) != 0;
+                    killsMultiTreasure = input56.get(__ctx.inPos++) != 0;
                 }
             }
             if (fbits & 8192 != 0) {
                 var input57: haxe.io.Bytes;
                 input57 = __ctx.input;
-                var inPos67: Int;
-                inPos67 = __ctx.inPos;
-                var var895: Int;
-                var895 = inPos67;
-                __ctx.inPos = inPos67 + 1;
                 var get14: Int;
-                get14 = input57.get(inPos67);
+                get14 = input57.get(__ctx.inPos++);
                 if (get14 == 0) {
                     locked = null;
                 } else {
                     var input58: haxe.io.Bytes;
                     input58 = __ctx.input;
-                    var inPos68: Int;
-                    inPos68 = __ctx.inPos;
-                    __ctx.inPos = inPos68 + 1;
-                    locked = input58.get(inPos68) != 0;
+                    locked = input58.get(__ctx.inPos++) != 0;
                 }
             }
             if (fbits & 16384 != 0) {
                 var input59: haxe.io.Bytes;
                 input59 = __ctx.input;
-                var inPos69: Int;
-                inPos69 = __ctx.inPos;
-                var var913: Int;
-                var913 = inPos69;
-                __ctx.inPos = inPos69 + 1;
                 var get15: Int;
-                get15 = input59.get(inPos69);
+                get15 = input59.get(__ctx.inPos++);
                 if (get15 == 0) {
                     maxPerks = null;
                 } else {
                     var input60: haxe.io.Bytes;
                     input60 = __ctx.input;
-                    var inPos70: Int;
-                    inPos70 = __ctx.inPos;
-                    var var920: Int;
-                    var920 = inPos70;
-                    __ctx.inPos = inPos70 + 1;
                     var var922: Int;
-                    var922 = input60.get(inPos70);
+                    var922 = input60.get(__ctx.inPos++);
                     if (var922 == 128) {
                         var922 = __ctx.input.getInt32(__ctx.inPos);
                         __ctx.inPos += 4;
@@ -3681,12 +3433,7 @@ class Room implements hxbit.Serializable {
             if (fbits & 32768 != 0) {
                 var input61: haxe.io.Bytes;
                 input61 = __ctx.input;
-                var inPos71: Int;
-                inPos71 = __ctx.inPos;
-                var var936: Int;
-                var936 = inPos71;
-                __ctx.inPos = inPos71 + 1;
-                if (input61.get(inPos71) == 0) {
+                if (input61.get(__ctx.inPos++) == 0) {
                     mins = null;
                 } else {
                     var float: Float;
@@ -3698,55 +3445,34 @@ class Room implements hxbit.Serializable {
             if (fbits & 65536 != 0) {
                 var input62: haxe.io.Bytes;
                 input62 = __ctx.input;
-                var inPos72: Int;
-                inPos72 = __ctx.inPos;
-                var var951: Int;
-                var951 = inPos72;
-                __ctx.inPos = inPos72 + 1;
                 var get16: Int;
-                get16 = input62.get(inPos72);
+                get16 = input62.get(__ctx.inPos++);
                 if (get16 == 0) {
                     noHealingShop = null;
                 } else {
                     var input63: haxe.io.Bytes;
                     input63 = __ctx.input;
-                    var inPos73: Int;
-                    inPos73 = __ctx.inPos;
-                    __ctx.inPos = inPos73 + 1;
-                    noHealingShop = input63.get(inPos73) != 0;
+                    noHealingShop = input63.get(__ctx.inPos++) != 0;
                 }
             }
             if (fbits & 131072 != 0) {
                 var input64: haxe.io.Bytes;
                 input64 = __ctx.input;
-                var inPos74: Int;
-                inPos74 = __ctx.inPos;
-                var var969: Int;
-                var969 = inPos74;
-                __ctx.inPos = inPos74 + 1;
                 var get17: Int;
-                get17 = input64.get(inPos74);
+                get17 = input64.get(__ctx.inPos++);
                 if (get17 == 0) {
                     shouldBeFlipped = null;
                 } else {
                     var input65: haxe.io.Bytes;
                     input65 = __ctx.input;
-                    var inPos75: Int;
-                    inPos75 = __ctx.inPos;
-                    __ctx.inPos = inPos75 + 1;
-                    shouldBeFlipped = input65.get(inPos75) != 0;
+                    shouldBeFlipped = input65.get(__ctx.inPos++) != 0;
                 }
             }
             if (fbits & 262144 != 0) {
                 var input66: haxe.io.Bytes;
                 input66 = __ctx.input;
-                var inPos76: Int;
-                inPos76 = __ctx.inPos;
-                var var987: Int;
-                var987 = inPos76;
-                __ctx.inPos = inPos76 + 1;
                 var var989: Int;
-                var989 = input66.get(inPos76);
+                var989 = input66.get(__ctx.inPos++);
                 if (var989 == 128) {
                     var989 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -3762,25 +3488,15 @@ class Room implements hxbit.Serializable {
             if (fbits & 524288 != 0) {
                 var input67: haxe.io.Bytes;
                 input67 = __ctx.input;
-                var inPos77: Int;
-                inPos77 = __ctx.inPos;
-                var var1010: Int;
-                var1010 = inPos77;
-                __ctx.inPos = inPos77 + 1;
                 var get18: Int;
-                get18 = input67.get(inPos77);
+                get18 = input67.get(__ctx.inPos++);
                 if (get18 == 0) {
                     subTeleportTo = null;
                 } else {
                     var input68: haxe.io.Bytes;
                     input68 = __ctx.input;
-                    var inPos78: Int;
-                    inPos78 = __ctx.inPos;
-                    var var1017: Int;
-                    var1017 = inPos78;
-                    __ctx.inPos = inPos78 + 1;
                     var var1019: Int;
-                    var1019 = input68.get(inPos78);
+                    var1019 = input68.get(__ctx.inPos++);
                     if (var1019 == 128) {
                         var1019 = __ctx.input.getInt32(__ctx.inPos);
                         __ctx.inPos += 4;
@@ -3791,43 +3507,27 @@ class Room implements hxbit.Serializable {
             if (fbits & 1048576 != 0) {
                 var input69: haxe.io.Bytes;
                 input69 = __ctx.input;
-                var inPos79: Int;
-                inPos79 = __ctx.inPos;
-                var var1033: Int;
-                var1033 = inPos79;
-                __ctx.inPos = inPos79 + 1;
                 var get19: Int;
-                get19 = input69.get(inPos79);
+                get19 = input69.get(__ctx.inPos++);
                 if (get19 == 0) {
                     timedMultiTreasure = null;
                 } else {
                     var input70: haxe.io.Bytes;
                     input70 = __ctx.input;
-                    var inPos80: Int;
-                    inPos80 = __ctx.inPos;
-                    __ctx.inPos = inPos80 + 1;
-                    timedMultiTreasure = input70.get(inPos80) != 0;
+                    timedMultiTreasure = input70.get(__ctx.inPos++) != 0;
                 }
             }
             if (fbits & 2097152 != 0) {
                 var input71: haxe.io.Bytes;
                 input71 = __ctx.input;
-                var inPos81: Int;
-                inPos81 = __ctx.inPos;
-                var var1051: Int;
-                var1051 = inPos81;
-                __ctx.inPos = inPos81 + 1;
                 var get20: Int;
-                get20 = input71.get(inPos81);
+                get20 = input71.get(__ctx.inPos++);
                 if (get20 == 0) {
                     zDoorLock = null;
                 } else {
                     var input72: haxe.io.Bytes;
                     input72 = __ctx.input;
-                    var inPos82: Int;
-                    inPos82 = __ctx.inPos;
-                    __ctx.inPos = inPos82 + 1;
-                    zDoorLock = input72.get(inPos82) != 0;
+                    zDoorLock = input72.get(__ctx.inPos++) != 0;
                 }
             }
             if (fbits & 4194304 != 0) {

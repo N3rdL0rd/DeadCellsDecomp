@@ -65,9 +65,7 @@ class LoreManager implements hxbit.Serializable {
 
     public function new(l: pr.Level, r: Room) {
         var var19: Int = hxbit.Serializer.SEQ << 24;
-        var var22: Int = hxbit.Serializer.UID + 1;
-        hxbit.Serializer.UID = var22;
-        this.__uid = var19 | var22;
+        this.__uid = var19 | (++hxbit.Serializer.UID);
         this.oldDebug = false;
         this.lastCuveMaster = null;
         this.r = r;
@@ -2178,10 +2176,7 @@ class LoreManager implements hxbit.Serializable {
         this.r = (cast __ctx.getRef(Room, Room.__clid) : Room);
         this.level = (cast __ctx.getRef(pr.Level, pr.Level.__clid) : pr.Level);
         var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var15: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var38: Int = input2.get(inPos2);
+        var var38: Int = input2.get(__ctx.inPos++);
         if (var38 == 128) {
             var38 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -2199,13 +2194,8 @@ class LoreManager implements hxbit.Serializable {
                 }
                 var input3: haxe.io.Bytes;
                 input3 = __ctx.input;
-                var inPos3: Int;
-                inPos3 = __ctx.inPos;
-                var var49: Int;
-                var49 = inPos3;
-                __ctx.inPos = inPos3 + 1;
                 var var51: Int;
-                var51 = input3.get(inPos3);
+                var51 = input3.get(__ctx.inPos++);
                 if (var51 == 128) {
                     var51 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -2219,13 +2209,8 @@ class LoreManager implements hxbit.Serializable {
                 }
                 var input4: haxe.io.Bytes;
                 input4 = __ctx.input;
-                var inPos4: Int;
-                inPos4 = __ctx.inPos;
-                var var66: Int;
-                var66 = inPos4;
-                __ctx.inPos = inPos4 + 1;
                 var var68: Int;
-                var68 = input4.get(inPos4);
+                var68 = input4.get(__ctx.inPos++);
                 if (var68 == 128) {
                     var68 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;

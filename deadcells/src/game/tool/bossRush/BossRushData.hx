@@ -30,9 +30,7 @@ class BossRushData implements hxbit.Serializable {
 
     public function new() {
         var var17: Int = hxbit.Serializer.SEQ << 24;
-        var var20: Int = hxbit.Serializer.UID + 1;
-        hxbit.Serializer.UID = var20;
-        this.__uid = var17 | var20;
+        this.__uid = var17 | (++hxbit.Serializer.UID);
         this.unlockedGameMode = ([] : Array<{ var idx: Int; var unlock: Bool; }>);
         this.unlockedGameMode.push(cast { idx: 0, unlock: true });
         this.unlockedGameMode.push(cast { idx: 1, unlock: false });

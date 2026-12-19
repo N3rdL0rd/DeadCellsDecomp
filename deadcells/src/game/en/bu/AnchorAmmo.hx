@@ -407,11 +407,7 @@ class AnchorAmmo extends Entity {
         schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
         schema.fieldsNames.push("snapOff");
         var schemaFieldsTypes: Array<hxbit.PropTypeDesc> = cast schema.fieldsTypes;
-        var var7: hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }> = new hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }>(3);
-        var7[0] = cast { name: "dir", opt: false, type: hxbit.PropTypeDesc.PInt };
-        var7[1] = cast { name: "ox", opt: false, type: hxbit.PropTypeDesc.PFloat };
-        var7[2] = cast { name: "oy", opt: false, type: hxbit.PropTypeDesc.PFloat };
-        schemaFieldsTypes.push(hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc(var7)));
+        schemaFieldsTypes.push(hxbit.PropTypeDesc.PObj([{ name: "dir", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "ox", opt: false, type: hxbit.PropTypeDesc.PFloat }, { name: "oy", opt: false, type: hxbit.PropTypeDesc.PFloat }]));
         schema.fieldsNames.push("stuckInWall");
         schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
         schema.isFinal = hxbit.Serializer.isClassFinal(en.bu.AnchorAmmo.__clid);

@@ -61,9 +61,7 @@ class Viewport extends Process implements hxbit.Serializable {
 
     public function new(lvl: pr.Level) {
         var var8: Int = hxbit.Serializer.SEQ << 24;
-        var var11: Int = hxbit.Serializer.UID + 1;
-        hxbit.Serializer.UID = var11;
-        this.__uid = var8 | var11;
+        this.__uid = var8 | (++hxbit.Serializer.UID);
         this.padding = 72;
         this.shakeY = 0.0;
         this.shakeX = 0.0;
@@ -6438,20 +6436,14 @@ class Viewport extends Process implements hxbit.Serializable {
         __ctx.inPos += 4;
         this.oldRealY = float6;
         var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var55: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var57: Int = input2.get(inPos2);
+        var var57: Int = input2.get(__ctx.inPos++);
         if (var57 == 128) {
             var57 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.wid = var57;
         var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        var var66: Int = inPos3;
-        __ctx.inPos = inPos3 + 1;
-        var var68: Int = input3.get(inPos3);
+        var var68: Int = input3.get(__ctx.inPos++);
         if (var68 == 128) {
             var68 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;

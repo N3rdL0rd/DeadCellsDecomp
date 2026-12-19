@@ -714,18 +714,19 @@ class Swamp extends BiomeDisp {
                 var70 = false;
                 tool.DLC.installMaskCacheDirty = false;
             }
-            var var82: Int = Type.enumIndex(tool.DLCId.BadSeed);
+            var var82: tool.DLCId = tool.DLCId.BadSeed;
             switch (var82) {
-                case 0:
+                case RiseOfTheGiant:
                     var70 = tool.DLC.installMask & 1 != 0;
-                case 1:
+                case BadSeed:
                     var70 = tool.DLC.installMask & 2 != 0;
-                case 2:
+                case FatalFalls:
                     var70 = tool.DLC.installMask & 4 != 0;
-                case 3:
+                case TheQueenAndTheSea:
                     var70 = tool.DLC.installMask & 8 != 0;
-                case 4:
+                case Purple:
                     var70 = tool.DLC.installMask & 16 != 0;
+            
             }
             if (!var70) {
                 var delayer2: Delayer;
@@ -746,18 +747,19 @@ class Swamp extends BiomeDisp {
             var2 = false;
             tool.DLC.installMaskCacheDirty = false;
         }
-        var var24: Int = Type.enumIndex(tool.DLCId.BadSeed);
+        var var24: tool.DLCId = tool.DLCId.BadSeed;
         switch (var24) {
-            case 0:
+            case RiseOfTheGiant:
                 var2 = tool.DLC.installMask & 1 != 0;
-            case 1:
+            case BadSeed:
                 var2 = tool.DLC.installMask & 2 != 0;
-            case 2:
+            case FatalFalls:
                 var2 = tool.DLC.installMask & 4 != 0;
-            case 3:
+            case TheQueenAndTheSea:
                 var2 = tool.DLC.installMask & 8 != 0;
-            case 4:
+            case Purple:
                 var2 = tool.DLC.installMask & 16 != 0;
+        
         }
         if (!var2) {
             this.spawnPirates();

@@ -230,18 +230,19 @@ class TitleScreen extends Pkg_ui_Process {
             var5 = false;
             tool.DLC.installMaskCacheDirty = false;
         }
-        var var36: Int = Type.enumIndex(tool.DLCId.Purple);
+        var var36: tool.DLCId = tool.DLCId.Purple;
         switch (var36) {
-            case 0:
+            case RiseOfTheGiant:
                 var5 = tool.DLC.installMask & 1 != 0;
-            case 1:
+            case BadSeed:
                 var5 = tool.DLC.installMask & 2 != 0;
-            case 2:
+            case FatalFalls:
                 var5 = tool.DLC.installMask & 4 != 0;
-            case 3:
+            case TheQueenAndTheSea:
                 var5 = tool.DLC.installMask & 8 != 0;
-            case 4:
+            case Purple:
                 var5 = tool.DLC.installMask & 16 != 0;
+        
         }
         if (!var5 && bgType == 1) {
             bgType = 0;

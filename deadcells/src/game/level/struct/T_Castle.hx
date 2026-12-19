@@ -64,18 +64,19 @@ class T_Castle extends Transition {
             var100 = false;
             tool.DLC.installMaskCacheDirty = false;
         }
-        var var112: Int = Type.enumIndex(tool.DLCId.TheQueenAndTheSea);
+        var var112: tool.DLCId = tool.DLCId.TheQueenAndTheSea;
         switch (var112) {
-            case 0:
+            case RiseOfTheGiant:
                 var100 = tool.DLC.installMask & 1 != 0;
-            case 1:
+            case BadSeed:
                 var100 = tool.DLC.installMask & 2 != 0;
-            case 2:
+            case FatalFalls:
                 var100 = tool.DLC.installMask & 4 != 0;
-            case 3:
+            case TheQueenAndTheSea:
                 var100 = tool.DLC.installMask & 8 != 0;
-            case 4:
+            case Purple:
                 var100 = tool.DLC.installMask & 16 != 0;
+        
         }
         if (var100) {
             this.createZDoorToShipwreck().addBefore(super.getId("exit"), null);

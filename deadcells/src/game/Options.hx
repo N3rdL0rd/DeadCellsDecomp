@@ -1063,18 +1063,19 @@ class Options {
                 var352 = false;
                 tool.DLC.installMaskCacheDirty = false;
             }
-            var var366: Int = Type.enumIndex(tool.DLCId.Purple);
+            var var366: tool.DLCId = tool.DLCId.Purple;
             switch (var366) {
-                case 0:
+                case RiseOfTheGiant:
                     var352 = tool.DLC.installMask & 1 != 0;
-                case 1:
+                case BadSeed:
                     var352 = tool.DLC.installMask & 2 != 0;
-                case 2:
+                case FatalFalls:
                     var352 = tool.DLC.installMask & 4 != 0;
-                case 3:
+                case TheQueenAndTheSea:
                     var352 = tool.DLC.installMask & 8 != 0;
-                case 4:
+                case Purple:
                     var352 = tool.DLC.installMask & 16 != 0;
+            
             }
             o.titleScreen = (var352 ? 1 : 0);
         }

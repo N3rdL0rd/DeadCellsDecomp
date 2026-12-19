@@ -46,18 +46,19 @@ class PrisonDepths extends CursedLevel {
             var11 = false;
             tool.DLC.installMaskCacheDirty = false;
         }
-        var var41: Int = Type.enumIndex(tool.DLCId.BadSeed);
+        var var41: tool.DLCId = tool.DLCId.BadSeed;
         switch (var41) {
-            case 0:
+            case RiseOfTheGiant:
                 var11 = tool.DLC.installMask & 1 != 0;
-            case 1:
+            case BadSeed:
                 var11 = tool.DLC.installMask & 2 != 0;
-            case 2:
+            case FatalFalls:
                 var11 = tool.DLC.installMask & 4 != 0;
-            case 3:
+            case TheQueenAndTheSea:
                 var11 = tool.DLC.installMask & 8 != 0;
-            case 4:
+            case Purple:
                 var11 = tool.DLC.installMask & 16 != 0;
+        
         }
         if (var11 && hasFlag) {
             var addBefore2: RoomNode = super.createCross(null).addBefore(null, "exit");

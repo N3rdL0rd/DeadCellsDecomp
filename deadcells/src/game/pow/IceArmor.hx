@@ -567,12 +567,7 @@ class IceArmor extends Power {
         var schema: hxbit.Schema = super.getSerializeSchema();
         schema.fieldsNames.push("aff");
         var schemaFieldsTypes: Array<hxbit.PropTypeDesc> = cast schema.fieldsTypes;
-        var var7: hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }> = new hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }>(4);
-        var7[0] = cast { name: "a", opt: false, type: hxbit.PropTypeDesc.PInt };
-        var7[1] = cast { name: "t", opt: false, type: hxbit.PropTypeDesc.PFloat };
-        var7[2] = cast { name: "uniqId", opt: false, type: hxbit.PropTypeDesc.PInt };
-        var7[3] = cast { name: "val", opt: false, type: hxbit.PropTypeDesc.PFloat };
-        schemaFieldsTypes.push(hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc(var7)));
+        schemaFieldsTypes.push(hxbit.PropTypeDesc.PObj([{ name: "a", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "t", opt: false, type: hxbit.PropTypeDesc.PFloat }, { name: "uniqId", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "val", opt: false, type: hxbit.PropTypeDesc.PFloat }]));
         schema.isFinal = hxbit.Serializer.isClassFinal(pow.IceArmor.__clid);
         return schema;
     }

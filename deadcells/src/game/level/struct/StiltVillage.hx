@@ -225,18 +225,19 @@ class StiltVillage extends level.LevelStruct {
             var2 = false;
             tool.DLC.installMaskCacheDirty = false;
         }
-        var var36: Int = Type.enumIndex(tool.DLCId.TheQueenAndTheSea);
+        var var36: tool.DLCId = tool.DLCId.TheQueenAndTheSea;
         switch (var36) {
-            case 0:
+            case RiseOfTheGiant:
                 var2 = tool.DLC.installMask & 1 != 0;
-            case 1:
+            case BadSeed:
                 var2 = tool.DLC.installMask & 2 != 0;
-            case 2:
+            case FatalFalls:
                 var2 = tool.DLC.installMask & 4 != 0;
-            case 3:
+            case TheQueenAndTheSea:
                 var2 = tool.DLC.installMask & 8 != 0;
-            case 4:
+            case Purple:
                 var2 = tool.DLC.installMask & 16 != 0;
+        
         }
         if (var2 && cast(this.user.story.getNpcProgress(NpcId.Fisherfish), Int) >= 2) {
             var userStory: tool.StoryManager = this.user.story;

@@ -17,9 +17,7 @@ class StoryManager implements hxbit.Serializable {
 
     public function new() {
         var var10: Int = hxbit.Serializer.SEQ << 24;
-        var var13: Int = hxbit.Serializer.UID + 1;
-        hxbit.Serializer.UID = var13;
-        this.__uid = var10 | var13;
+        this.__uid = var10 | (++hxbit.Serializer.UID);
         this.counters = new haxe.ds.StringMap<Int>();
         this.npcProgresses = new haxe.ds.EnumValueMap<Dynamic,Int>();
         this.loreRoomRunIds = new haxe.ds.StringMap<Dynamic>();

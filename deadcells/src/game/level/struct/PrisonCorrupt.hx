@@ -39,18 +39,19 @@ class PrisonCorrupt extends CursedLevel {
             var6 = false;
             tool.DLC.installMaskCacheDirty = false;
         }
-        var var36: Int = Type.enumIndex(tool.DLCId.Purple);
+        var var36: tool.DLCId = tool.DLCId.Purple;
         switch (var36) {
-            case 0:
+            case RiseOfTheGiant:
                 var6 = tool.DLC.installMask & 1 != 0;
-            case 1:
+            case BadSeed:
                 var6 = tool.DLC.installMask & 2 != 0;
-            case 2:
+            case FatalFalls:
                 var6 = tool.DLC.installMask & 4 != 0;
-            case 3:
+            case TheQueenAndTheSea:
                 var6 = tool.DLC.installMask & 8 != 0;
-            case 4:
+            case Purple:
                 var6 = tool.DLC.installMask & 16 != 0;
+        
         }
         if (var6 && cast(story.getNpcProgress(NpcId.AlucardNpc), Int) >= 2) {
             var addBefore2: RoomNode = super.createCross(null).addBefore(null, "exit");

@@ -64,18 +64,19 @@ class PrisonCourtyard extends level.LevelStruct {
             var34 = false;
             tool.DLC.installMaskCacheDirty = false;
         }
-        var var232: Int = Type.enumIndex(tool.DLCId.BadSeed);
+        var var232: tool.DLCId = tool.DLCId.BadSeed;
         switch (var232) {
-            case 0:
+            case RiseOfTheGiant:
                 var34 = tool.DLC.installMask & 1 != 0;
-            case 1:
+            case BadSeed:
                 var34 = tool.DLC.installMask & 2 != 0;
-            case 2:
+            case FatalFalls:
                 var34 = tool.DLC.installMask & 4 != 0;
-            case 3:
+            case TheQueenAndTheSea:
                 var34 = tool.DLC.installMask & 8 != 0;
-            case 4:
+            case Purple:
                 var34 = tool.DLC.installMask & 16 != 0;
+        
         }
         if (var34 && hasFlag) {
             var f: RoomNode = super.createExit("T_Swamp", null, null, null).branchBetween("cliff", "eRoof", null, null);

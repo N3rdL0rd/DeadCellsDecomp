@@ -10,9 +10,7 @@ class AutoMove implements hxbit.Serializable {
 
     public function new(entity: Entity) {
         var var7: Int = hxbit.Serializer.SEQ << 24;
-        var var10: Int = hxbit.Serializer.UID + 1;
-        hxbit.Serializer.UID = var10;
-        this.__uid = var7 | var10;
+        this.__uid = var7 | (++hxbit.Serializer.UID);
         this.speed = 1.0;
         this.parent = entity;
         this.init();

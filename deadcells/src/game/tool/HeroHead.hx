@@ -64,9 +64,7 @@ class HeroHead implements hxbit.Serializable {
 
     public function new() {
         var var11: Int = hxbit.Serializer.SEQ << 24;
-        var var14: Int = hxbit.Serializer.UID + 1;
-        hxbit.Serializer.UID = var14;
-        this.__uid = var11 | var14;
+        this.__uid = var11 | (++hxbit.Serializer.UID);
         this.fromUI = false;
         this.headModes = new Array();
         this.alwaysShowEye = false;
@@ -2590,11 +2588,7 @@ class HeroHead implements hxbit.Serializable {
         if (schemaFieldsTypes == null) {
             return schema;
         }
-        var var8: hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }> = new hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }>(3);
-        var8[0] = cast { name: "duration", opt: false, type: hxbit.PropTypeDesc.PFloat };
-        var8[1] = cast { name: "id", opt: false, type: hxbit.PropTypeDesc.PInt };
-        var8[2] = cast { name: "mode", opt: false, type: hxbit.PropTypeDesc.PEnum("tool.HeadMode") };
-        schemaFieldsTypes.push(hxbit.PropTypeDesc.PArray((hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc(var8)) : Dynamic)));
+        schemaFieldsTypes.push(hxbit.PropTypeDesc.PArray((hxbit.PropTypeDesc.PObj([{ name: "duration", opt: false, type: hxbit.PropTypeDesc.PFloat }, { name: "id", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "mode", opt: false, type: hxbit.PropTypeDesc.PEnum("tool.HeadMode") }]) : Dynamic)));
         schema.fieldsNames.push("cineHeadMode");
         schema.fieldsTypes.push(hxbit.PropTypeDesc.PEnum("tool.HeadMode"));
         schema.isFinal = hxbit.Serializer.isClassFinal(tool.HeroHead.__clid);

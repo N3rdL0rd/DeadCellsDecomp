@@ -45,18 +45,19 @@ class SewerShort extends level.LevelStruct {
             var23 = false;
             tool.DLC.installMaskCacheDirty = false;
         }
-        var var171: Int = Type.enumIndex(tool.DLCId.Purple);
+        var var171: tool.DLCId = tool.DLCId.Purple;
         switch (var171) {
-            case 0:
+            case RiseOfTheGiant:
                 var23 = tool.DLC.installMask & 1 != 0;
-            case 1:
+            case BadSeed:
                 var23 = tool.DLC.installMask & 2 != 0;
-            case 2:
+            case FatalFalls:
                 var23 = tool.DLC.installMask & 4 != 0;
-            case 3:
+            case TheQueenAndTheSea:
                 var23 = tool.DLC.installMask & 8 != 0;
-            case 4:
+            case Purple:
                 var23 = tool.DLC.installMask & 16 != 0;
+        
         }
         if (var23 && cast(story.getNpcProgress(NpcId.AlucardNpc), Int) >= 2) {
             super.createExit("T_DookuCastle", null, null, null).branchBetween("exitCross", "gDepths", null, null).addToList(cast this.exits, null);
@@ -79,18 +80,19 @@ class SewerShort extends level.LevelStruct {
             var2 = false;
             tool.DLC.installMaskCacheDirty = false;
         }
-        var var34: Int = Type.enumIndex(tool.DLCId.TheQueenAndTheSea);
+        var var34: tool.DLCId = tool.DLCId.TheQueenAndTheSea;
         switch (var34) {
-            case 0:
+            case RiseOfTheGiant:
                 var2 = tool.DLC.installMask & 1 != 0;
-            case 1:
+            case BadSeed:
                 var2 = tool.DLC.installMask & 2 != 0;
-            case 2:
+            case FatalFalls:
                 var2 = tool.DLC.installMask & 4 != 0;
-            case 3:
+            case TheQueenAndTheSea:
                 var2 = tool.DLC.installMask & 8 != 0;
-            case 4:
+            case Purple:
                 var2 = tool.DLC.installMask & 16 != 0;
+        
         }
         if (var2 && this.user.story.getNpcProgress(NpcId.Fisherfish) == 1) {
             for (r in (cast (cast (Data.loreRoom.all)) : Array<{ @:optional var Intention: String; var arc: Int; @:optional var examinables: Array<DynElem>; @:optional var fxEmitters: Array<DynElem>; @:optional var levels: Array<DynElem>; var onlyUseOnce: Bool; var rarity: Int; @:optional var requiredLore: String; @:optional var requiredMeta: String; @:optional var room: String; @:optional var roomLoot: Null<Int>; @:optional var sprites: Array<DynElem>; var status: Int; var structMode: Int; }>)) {

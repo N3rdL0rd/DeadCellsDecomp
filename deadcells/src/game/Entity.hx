@@ -186,9 +186,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
 
     public function new(lvl: pr.Level, x: Int, y: Int) {
         var var115: Int = hxbit.Serializer.SEQ << 24;
-        var var118: Int = hxbit.Serializer.UID + 1;
-        hxbit.Serializer.UID = var118;
-        this.__uid = var115 | var118;
+        this.__uid = var115 | (++hxbit.Serializer.UID);
         this.lastSprY = 0.0;
         this.lastSprX = 0.0;
         this.onDieDone = false;
@@ -13309,12 +13307,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
         schema.fieldsNames.push("affects");
         var schemaFieldsTypes: Array<hxbit.PropTypeDesc> = cast schema.fieldsTypes;
-        var var8: hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }> = new hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }>(4);
-        var8[0] = cast { name: "a", opt: false, type: hxbit.PropTypeDesc.PInt };
-        var8[1] = cast { name: "t", opt: false, type: hxbit.PropTypeDesc.PFloat };
-        var8[2] = cast { name: "uniqId", opt: false, type: hxbit.PropTypeDesc.PInt };
-        var8[3] = cast { name: "val", opt: false, type: hxbit.PropTypeDesc.PFloat };
-        schemaFieldsTypes.push(hxbit.PropTypeDesc.PVector((hxbit.PropTypeDesc.PArray((hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc(var8)) : Dynamic)) : Dynamic)));
+        schemaFieldsTypes.push(hxbit.PropTypeDesc.PVector((hxbit.PropTypeDesc.PArray((hxbit.PropTypeDesc.PObj([{ name: "a", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "t", opt: false, type: hxbit.PropTypeDesc.PFloat }, { name: "uniqId", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "val", opt: false, type: hxbit.PropTypeDesc.PFloat }]) : Dynamic)) : Dynamic)));
         schema.fieldsNames.push("customStatuses");
         schema.fieldsTypes.push(hxbit.PropTypeDesc.PArray((hxbit.PropTypeDesc.PString : Dynamic)));
         schema.fieldsNames.push("affectResists");
@@ -13325,10 +13318,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
         schema.fieldsNames.push("ignoreGround");
         var schemaFieldsTypes2: Array<hxbit.PropTypeDesc> = cast schema.fieldsTypes;
-        var var353: hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }> = new hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }>(2);
-        var353[0] = cast { name: "cx", opt: false, type: hxbit.PropTypeDesc.PInt };
-        var353[1] = cast { name: "untilY", opt: false, type: hxbit.PropTypeDesc.PInt };
-        schemaFieldsTypes2.push(hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc(var353)));
+        schemaFieldsTypes2.push(hxbit.PropTypeDesc.PObj([{ name: "cx", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "untilY", opt: false, type: hxbit.PropTypeDesc.PInt }]));
         schema.fieldsNames.push("fallStartY");
         schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
         schema.fieldsNames.push("activationPriority");
@@ -13351,10 +13341,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
         schema.fieldsNames.push("receivedAffixes");
         var schemaFieldsTypes3: Array<hxbit.PropTypeDesc> = cast schema.fieldsTypes;
-        var var435: hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }> = new hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }>(2);
-        var435[0] = cast { name: "k", opt: false, type: hxbit.PropTypeDesc.PString };
-        var435[1] = cast { name: "t", opt: false, type: hxbit.PropTypeDesc.PFloat };
-        schemaFieldsTypes3.push(hxbit.PropTypeDesc.PArray((hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc(var435)) : Dynamic)));
+        schemaFieldsTypes3.push(hxbit.PropTypeDesc.PArray((hxbit.PropTypeDesc.PObj([{ name: "k", opt: false, type: hxbit.PropTypeDesc.PString }, { name: "t", opt: false, type: hxbit.PropTypeDesc.PFloat }]) : Dynamic)));
         schema.fieldsNames.push("lastHitHero");
         schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("en.Hero"));
         schema.fieldsNames.push("lastStablePt");
@@ -13407,10 +13394,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     public function unserialize(__ctx: hxbit.Serializer): Void {
         this.cd = (cast __ctx.getRef(tool.Cooldown, tool.Cooldown.__clid) : tool.Cooldown);
         var input2: haxe.io.Bytes = __ctx.input;
-        var inPos4: Int = __ctx.inPos;
-        var var8: Int = inPos4;
-        __ctx.inPos = inPos4 + 1;
-        var var104: Int = input2.get(inPos4);
+        var var104: Int = input2.get(__ctx.inPos++);
         if (var104 == 128) {
             var104 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -13418,20 +13402,14 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         this.lastUniqId = var104;
         this._level = (cast __ctx.getRef(pr.Level, pr.Level.__clid) : pr.Level);
         var input3: haxe.io.Bytes = __ctx.input;
-        var inPos5: Int = __ctx.inPos;
-        var var115: Int = inPos5;
-        __ctx.inPos = inPos5 + 1;
-        var var117: Int = input3.get(inPos5);
+        var var117: Int = input3.get(__ctx.inPos++);
         if (var117 == 128) {
             var117 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.cx = var117;
         var input4: haxe.io.Bytes = __ctx.input;
-        var inPos6: Int = __ctx.inPos;
-        var var126: Int = inPos6;
-        __ctx.inPos = inPos6 + 1;
-        var var128: Int = input4.get(inPos6);
+        var var128: Int = input4.get(__ctx.inPos++);
         if (var128 == 128) {
             var128 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -13495,10 +13473,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         __ctx.inPos += 4;
         this.circularRepel = float15;
         var input5: haxe.io.Bytes = __ctx.input;
-        var inPos7: Int = __ctx.inPos;
-        var var237: Int = inPos7;
-        __ctx.inPos = inPos7 + 1;
-        var var239: Int = input5.get(inPos7);
+        var var239: Int = input5.get(__ctx.inPos++);
         if (var239 == 128) {
             var239 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -13515,34 +13490,23 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         __ctx.inPos += 4;
         this.radius = float28;
         var input6: haxe.io.Bytes = __ctx.input;
-        var inPos8: Int = __ctx.inPos;
-        __ctx.inPos = inPos8 + 1;
-        this.useRectHitbox = input6.get(inPos8) != 0;
+        this.useRectHitbox = input6.get(__ctx.inPos++) != 0;
         var input7: haxe.io.Bytes = __ctx.input;
-        var inPos9: Int = __ctx.inPos;
-        var var269: Int = inPos9;
-        __ctx.inPos = inPos9 + 1;
-        var var271: Int = input7.get(inPos9);
+        var var271: Int = input7.get(__ctx.inPos++);
         if (var271 == 128) {
             var271 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.life = var271;
         var input8: haxe.io.Bytes = __ctx.input;
-        var inPos10: Int = __ctx.inPos;
-        var var281: Int = inPos10;
-        __ctx.inPos = inPos10 + 1;
-        var var283: Int = input8.get(inPos10);
+        var var283: Int = input8.get(__ctx.inPos++);
         if (var283 == 128) {
             var283 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.maxLife = var283;
         var input9: haxe.io.Bytes = __ctx.input;
-        var inPos11: Int = __ctx.inPos;
-        var var292: Int = inPos11;
-        __ctx.inPos = inPos11 + 1;
-        var var294: Int = input9.get(inPos11);
+        var var294: Int = input9.get(__ctx.inPos++);
         if (var294 == 128) {
             var294 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -13555,69 +13519,46 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         __ctx.inPos += 4;
         this.dmgSoftCapMax = float17;
         var input10: haxe.io.Bytes = __ctx.input;
-        var inPos12: Int = __ctx.inPos;
-        __ctx.inPos = inPos12 + 1;
-        this.visible = input10.get(inPos12) != 0;
+        this.visible = input10.get(__ctx.inPos++) != 0;
         var input11: haxe.io.Bytes = __ctx.input;
-        var inPos13: Int = __ctx.inPos;
-        __ctx.inPos = inPos13 + 1;
-        this.detectsWater = input11.get(inPos13) != 0;
+        this.detectsWater = input11.get(__ctx.inPos++) != 0;
         var input12: haxe.io.Bytes = __ctx.input;
-        var inPos14: Int = __ctx.inPos;
-        __ctx.inPos = inPos14 + 1;
-        this.dontStopBullets = input12.get(inPos14) != 0;
+        this.dontStopBullets = input12.get(__ctx.inPos++) != 0;
         var float18: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.powerDistMul = float18;
         var input13: haxe.io.Bytes = __ctx.input;
-        var inPos15: Int = __ctx.inPos;
-        var var340: Int = inPos15;
-        __ctx.inPos = inPos15 + 1;
-        var var342: Int = input13.get(inPos15);
+        var var342: Int = input13.get(__ctx.inPos++);
         if (var342 == 128) {
             var342 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.tacticTier = var342;
         var input14: haxe.io.Bytes = __ctx.input;
-        var inPos16: Int = __ctx.inPos;
-        var var351: Int = inPos16;
-        __ctx.inPos = inPos16 + 1;
-        var var353: Int = input14.get(inPos16);
+        var var353: Int = input14.get(__ctx.inPos++);
         if (var353 == 128) {
             var353 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.brutalityTier = var353;
         var input15: haxe.io.Bytes = __ctx.input;
-        var inPos17: Int = __ctx.inPos;
-        var var362: Int = inPos17;
-        __ctx.inPos = inPos17 + 1;
-        var var364: Int = input15.get(inPos17);
+        var var364: Int = input15.get(__ctx.inPos++);
         if (var364 == 128) {
             var364 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.survivalTier = var364;
         var input16: haxe.io.Bytes = __ctx.input;
-        var inPos18: Int = __ctx.inPos;
-        var var373: Int = inPos18;
-        __ctx.inPos = inPos18 + 1;
-        var var375: Int = input16.get(inPos18);
+        var var375: Int = input16.get(__ctx.inPos++);
         if (var375 == 128) {
             var375 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.diffLayer = var375;
         var input17: haxe.io.Bytes = __ctx.input;
-        var inPos19: Int = __ctx.inPos;
-        __ctx.inPos = inPos19 + 1;
-        this.isAlwaysUpdated = input17.get(inPos19) != 0;
+        this.isAlwaysUpdated = input17.get(__ctx.inPos++) != 0;
         var input18: haxe.io.Bytes = __ctx.input;
-        var inPos20: Int = __ctx.inPos;
-        var var391: Int = inPos20;
-        __ctx.inPos = inPos20 + 1;
-        var var393: Int = input18.get(inPos20);
+        var var393: Int = input18.get(__ctx.inPos++);
         if (var393 == 128) {
             var393 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -13632,14 +13573,9 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         var __e: CollisionMode = hxbit.enumSer.Macros.CollisionMode.doUnserialize(__ctx);
         this.collisionMode = __e;
         var input19: haxe.io.Bytes = __ctx.input;
-        var inPos21: Int = __ctx.inPos;
-        __ctx.inPos = inPos21 + 1;
-        this.hasEntityTouchChecks = input19.get(inPos21) != 0;
+        this.hasEntityTouchChecks = input19.get(__ctx.inPos++) != 0;
         var input20: haxe.io.Bytes = __ctx.input;
-        var inPos22: Int = __ctx.inPos;
-        var var419: Int = inPos22;
-        __ctx.inPos = inPos22 + 1;
-        var var421: Int = input20.get(inPos22);
+        var var421: Int = input20.get(__ctx.inPos++);
         if (var421 == 128) {
             var421 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -13656,13 +13592,8 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             for (var59 in 0...var429) {
                 var input21: haxe.io.Bytes;
                 input21 = __ctx.input;
-                var inPos2: Int;
-                inPos2 = __ctx.inPos;
-                var var61: Int;
-                var61 = inPos2;
-                __ctx.inPos = inPos2 + 1;
                 var var442: Int;
-                var442 = input21.get(inPos2);
+                var442 = input21.get(__ctx.inPos++);
                 if (var442 == 128) {
                     var442 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -13677,13 +13608,8 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                     for (var65 in 0...var450) {
                         var input22: haxe.io.Bytes;
                         input22 = __ctx.input;
-                        var inPos3: Int;
-                        inPos3 = __ctx.inPos;
-                        var var67: Int;
-                        var67 = inPos3;
-                        __ctx.inPos = inPos3 + 1;
                         var var458: Int;
-                        var458 = input22.get(inPos3);
+                        var458 = input22.get(__ctx.inPos++);
                         if (var458 == 128) {
                             var458 = __ctx.input.getInt32(__ctx.inPos);
                             __ctx.inPos += 4;
@@ -13694,13 +13620,8 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                         } else {
                             var input23: haxe.io.Bytes;
                             input23 = __ctx.input;
-                            var inPos23: Int;
-                            inPos23 = __ctx.inPos;
-                            var var469: Int;
-                            var469 = inPos23;
-                            __ctx.inPos = inPos23 + 1;
                             var var471: Int;
-                            var471 = input23.get(inPos23);
+                            var471 = input23.get(__ctx.inPos++);
                             if (var471 == 128) {
                                 var471 = __ctx.input.getInt32(__ctx.inPos);
                                 __ctx.inPos += 4;
@@ -13712,13 +13633,8 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                             __ctx.inPos += 4;
                             var input24: haxe.io.Bytes;
                             input24 = __ctx.input;
-                            var inPos24: Int;
-                            inPos24 = __ctx.inPos;
-                            var var486: Int;
-                            var486 = inPos24;
-                            __ctx.inPos = inPos24 + 1;
                             var var488: Int;
-                            var488 = input24.get(inPos24);
+                            var488 = input24.get(__ctx.inPos++);
                             if (var488 == 128) {
                                 var488 = __ctx.input.getInt32(__ctx.inPos);
                                 __ctx.inPos += 4;
@@ -13737,10 +13653,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         }
         this.affects = var53;
         var input25: haxe.io.Bytes = __ctx.input;
-        var inPos25: Int = __ctx.inPos;
-        var var505: Int = inPos25;
-        __ctx.inPos = inPos25 + 1;
-        var var507: Int = input25.get(inPos25);
+        var var507: Int = input25.get(__ctx.inPos++);
         if (var507 == 128) {
             var507 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -13754,13 +13667,8 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             for (var524 in 0...var523) {
                 var input26: haxe.io.Bytes;
                 input26 = __ctx.input;
-                var inPos26: Int;
-                inPos26 = __ctx.inPos;
-                var var527: Int;
-                var527 = inPos26;
-                __ctx.inPos = inPos26 + 1;
                 var var529: Int;
-                var529 = input26.get(inPos26);
+                var529 = input26.get(__ctx.inPos++);
                 if (var529 == 128) {
                     var529 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -13777,10 +13685,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         }
         this.customStatuses = var517;
         var input27: haxe.io.Bytes = __ctx.input;
-        var inPos27: Int = __ctx.inPos;
-        var var548: Int = inPos27;
-        __ctx.inPos = inPos27 + 1;
-        var var550: Int = input27.get(inPos27);
+        var var550: Int = input27.get(__ctx.inPos++);
         if (var550 == 128) {
             var550 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -13804,24 +13709,16 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         }
         this.affectResists = var81;
         var input28: haxe.io.Bytes = __ctx.input;
-        var inPos28: Int = __ctx.inPos;
-        var var588: Int = inPos28;
-        __ctx.inPos = inPos28 + 1;
-        var var590: Int = input28.get(inPos28);
+        var var590: Int = input28.get(__ctx.inPos++);
         if (var590 == 128) {
             var590 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.ignoreCeilingUntil = var590;
         var input29: haxe.io.Bytes = __ctx.input;
-        var inPos29: Int = __ctx.inPos;
-        __ctx.inPos = inPos29 + 1;
-        this.ignoreOnTouchCeilYr = input29.get(inPos29) != 0;
+        this.ignoreOnTouchCeilYr = input29.get(__ctx.inPos++) != 0;
         var input30: haxe.io.Bytes = __ctx.input;
-        var inPos30: Int = __ctx.inPos;
-        var var607: Int = inPos30;
-        __ctx.inPos = inPos30 + 1;
-        var var609: Int = input30.get(inPos30);
+        var var609: Int = input30.get(__ctx.inPos++);
         if (var609 == 128) {
             var609 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -13832,19 +13729,13 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         } else {
             fbits--;
             var input31: haxe.io.Bytes = __ctx.input;
-            var inPos31: Int = __ctx.inPos;
-            var var620: Int = inPos31;
-            __ctx.inPos = inPos31 + 1;
-            var cx: Int = input31.get(inPos31);
+            var cx: Int = input31.get(__ctx.inPos++);
             if (cx == 128) {
                 cx = __ctx.input.getInt32(__ctx.inPos);
                 __ctx.inPos += 4;
             }
             var input32: haxe.io.Bytes = __ctx.input;
-            var inPos32: Int = __ctx.inPos;
-            var var631: Int = inPos32;
-            __ctx.inPos = inPos32 + 1;
-            var untilY: Int = input32.get(inPos32);
+            var untilY: Int = input32.get(__ctx.inPos++);
             if (untilY == 128) {
                 untilY = __ctx.input.getInt32(__ctx.inPos);
                 __ctx.inPos += 4;
@@ -13858,14 +13749,9 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         __ctx.inPos += 4;
         this.activationPriority = float22;
         var input33: haxe.io.Bytes = __ctx.input;
-        var inPos33: Int = __ctx.inPos;
-        __ctx.inPos = inPos33 + 1;
-        this.needsLongPress = input33.get(inPos33) != 0;
+        this.needsLongPress = input33.get(__ctx.inPos++) != 0;
         var input34: haxe.io.Bytes = __ctx.input;
-        var inPos34: Int = __ctx.inPos;
-        var var661: Int = inPos34;
-        __ctx.inPos = inPos34 + 1;
-        var var663: Int = input34.get(inPos34);
+        var var663: Int = input34.get(__ctx.inPos++);
         if (var663 == 128) {
             var663 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -13875,24 +13761,16 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         __ctx.inPos += 4;
         this.gravity = float31;
         var input35: haxe.io.Bytes = __ctx.input;
-        var inPos35: Int = __ctx.inPos;
-        __ctx.inPos = inPos35 + 1;
-        this.hasGravity = input35.get(inPos35) != 0;
+        this.hasGravity = input35.get(__ctx.inPos++) != 0;
         var input36: haxe.io.Bytes = __ctx.input;
-        var inPos36: Int = __ctx.inPos;
-        var var686: Int = inPos36;
-        __ctx.inPos = inPos36 + 1;
-        var var688: Int = input36.get(inPos36);
+        var var688: Int = input36.get(__ctx.inPos++);
         if (var688 == 128) {
             var688 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.lastRoomId = var688;
         var input37: haxe.io.Bytes = __ctx.input;
-        var inPos37: Int = __ctx.inPos;
-        var var698: Int = inPos37;
-        __ctx.inPos = inPos37 + 1;
-        var var700: Int = input37.get(inPos37);
+        var var700: Int = input37.get(__ctx.inPos++);
         if (var700 == 128) {
             var700 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -13909,13 +13787,8 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             for (var727 in 0...var710) {
                 var input38: haxe.io.Bytes;
                 input38 = __ctx.input;
-                var inPos38: Int;
-                inPos38 = __ctx.inPos;
-                var var730: Int;
-                var730 = inPos38;
-                __ctx.inPos = inPos38 + 1;
                 var e031: Int;
-                e031 = input38.get(inPos38);
+                e031 = input38.get(__ctx.inPos++);
                 if (e031 == 128) {
                     e031 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -13926,10 +13799,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         }
         this.diminishingReturns = var86;
         var input39: haxe.io.Bytes = __ctx.input;
-        var inPos39: Int = __ctx.inPos;
-        var var745: Int = inPos39;
-        __ctx.inPos = inPos39 + 1;
-        var var747: Int = input39.get(inPos39);
+        var var747: Int = input39.get(__ctx.inPos++);
         if (var747 == 128) {
             var747 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -13952,14 +13822,9 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         }
         this.diminishingReturnsTimers = var758;
         var input40: haxe.io.Bytes = __ctx.input;
-        var inPos40: Int = __ctx.inPos;
-        __ctx.inPos = inPos40 + 1;
-        this.isObstructingTrap = input40.get(inPos40) != 0;
+        this.isObstructingTrap = input40.get(__ctx.inPos++) != 0;
         var input41: haxe.io.Bytes = __ctx.input;
-        var inPos41: Int = __ctx.inPos;
-        var var795: Int = inPos41;
-        __ctx.inPos = inPos41 + 1;
-        var var797: Int = input41.get(inPos41);
+        var var797: Int = input41.get(__ctx.inPos++);
         if (var797 == 128) {
             var797 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -13973,13 +13838,8 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             for (var814 in 0...var813) {
                 var input42: haxe.io.Bytes;
                 input42 = __ctx.input;
-                var inPos42: Int;
-                inPos42 = __ctx.inPos;
-                var var817: Int;
-                var817 = inPos42;
-                __ctx.inPos = inPos42 + 1;
                 var var819: Int;
-                var819 = input42.get(inPos42);
+                var819 = input42.get(__ctx.inPos++);
                 if (var819 == 128) {
                     var819 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -13993,13 +13853,8 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                     if (var819 - 1 & 1 != 0) {
                         var input43: haxe.io.Bytes;
                         input43 = __ctx.input;
-                        var inPos43: Int;
-                        inPos43 = __ctx.inPos;
-                        var var835: Int;
-                        var835 = inPos43;
-                        __ctx.inPos = inPos43 + 1;
                         var var837: Int;
-                        var837 = input43.get(inPos43);
+                        var837 = input43.get(__ctx.inPos++);
                         if (var837 == 128) {
                             var837 = __ctx.input.getInt32(__ctx.inPos);
                             __ctx.inPos += 4;
@@ -14029,35 +13884,22 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         this.lastWaterY = float33;
         this._team = (cast __ctx.getRef(tool.Team, tool.Team.__clid) : tool.Team);
         var input44: haxe.io.Bytes = __ctx.input;
-        var inPos44: Int = __ctx.inPos;
-        __ctx.inPos = inPos44 + 1;
-        this._targetable = input44.get(inPos44) != 0;
+        this._targetable = input44.get(__ctx.inPos++) != 0;
         var input45: haxe.io.Bytes = __ctx.input;
-        var inPos45: Int = __ctx.inPos;
-        __ctx.inPos = inPos45 + 1;
-        this.ignoreDetection = input45.get(inPos45) != 0;
+        this.ignoreDetection = input45.get(__ctx.inPos++) != 0;
         var input46: haxe.io.Bytes = __ctx.input;
-        var inPos46: Int = __ctx.inPos;
-        __ctx.inPos = inPos46 + 1;
-        this.ignoreSlopes = input46.get(inPos46) != 0;
+        this.ignoreSlopes = input46.get(__ctx.inPos++) != 0;
         var input47: haxe.io.Bytes = __ctx.input;
-        var inPos47: Int = __ctx.inPos;
-        var var896: Int = inPos47;
-        __ctx.inPos = inPos47 + 1;
-        var v0: Int = input47.get(inPos47);
+        var v0: Int = input47.get(__ctx.inPos++);
         if (v0 == 128) {
             v0 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.colLayer = v0;
         var input48: haxe.io.Bytes = __ctx.input;
-        var inPos48: Int = __ctx.inPos;
-        __ctx.inPos = inPos48 + 1;
-        this.isFreeze = input48.get(inPos48) != 0;
+        this.isFreeze = input48.get(__ctx.inPos++) != 0;
         var input49: haxe.io.Bytes = __ctx.input;
-        var inPos49: Int = __ctx.inPos;
-        __ctx.inPos = inPos49 + 1;
-        this.hasRepelling = input49.get(inPos49) != 0;
+        this.hasRepelling = input49.get(__ctx.inPos++) != 0;
         this.parent = (cast __ctx.getRef(Entity, Entity.__clid) : Entity);
     }
 

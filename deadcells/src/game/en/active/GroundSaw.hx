@@ -948,11 +948,7 @@ class GroundSaw extends en.Active {
         var schema: hxbit.Schema = super.getSerializeSchema();
         schema.fieldsNames.push("saws");
         var schemaFieldsTypes: Array<hxbit.PropTypeDesc> = cast schema.fieldsTypes;
-        var var7: hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }> = new hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }>(3);
-        var7[0] = cast { name: "dr", opt: false, type: hxbit.PropTypeDesc.PFloat };
-        var7[1] = cast { name: "s", opt: false, type: hxbit.PropTypeDesc.PFloat };
-        var7[2] = cast { name: "x", opt: false, type: hxbit.PropTypeDesc.PFloat };
-        schemaFieldsTypes.push(hxbit.PropTypeDesc.PArray((hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc(var7)) : Dynamic)));
+        schemaFieldsTypes.push(hxbit.PropTypeDesc.PArray((hxbit.PropTypeDesc.PObj([{ name: "dr", opt: false, type: hxbit.PropTypeDesc.PFloat }, { name: "s", opt: false, type: hxbit.PropTypeDesc.PFloat }, { name: "x", opt: false, type: hxbit.PropTypeDesc.PFloat }]) : Dynamic)));
         schema.fieldsNames.push("hasSound");
         schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
         schema.fieldsNames.push("left");

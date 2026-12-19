@@ -67,18 +67,19 @@ class PrisonStart extends level.LevelStruct {
             var119 = false;
             tool.DLC.installMaskCacheDirty = false;
         }
-        var var131: Int = Type.enumIndex(tool.DLCId.Purple);
+        var var131: tool.DLCId = tool.DLCId.Purple;
         switch (var131) {
-            case 0:
+            case RiseOfTheGiant:
                 var119 = tool.DLC.installMask & 1 != 0;
-            case 1:
+            case BadSeed:
                 var119 = tool.DLC.installMask & 2 != 0;
-            case 2:
+            case FatalFalls:
                 var119 = tool.DLC.installMask & 4 != 0;
-            case 3:
+            case TheQueenAndTheSea:
                 var119 = tool.DLC.installMask & 8 != 0;
-            case 4:
+            case Purple:
                 var119 = tool.DLC.installMask & 16 != 0;
+        
         }
         if (var119 && cast(this.user.story.getNpcProgress(NpcId.Knight), Int) > 1) {
             var id3: RoomNode = super.getId("exitCross");
@@ -267,18 +268,19 @@ class PrisonStart extends level.LevelStruct {
             var12 = false;
             tool.DLC.installMaskCacheDirty = false;
         }
-        var var82: Int = Type.enumIndex(tool.DLCId.Purple);
+        var var82: tool.DLCId = tool.DLCId.Purple;
         switch (var82) {
-            case 0:
+            case RiseOfTheGiant:
                 var12 = tool.DLC.installMask & 1 != 0;
-            case 1:
+            case BadSeed:
                 var12 = tool.DLC.installMask & 2 != 0;
-            case 2:
+            case FatalFalls:
                 var12 = tool.DLC.installMask & 4 != 0;
-            case 3:
+            case TheQueenAndTheSea:
                 var12 = tool.DLC.installMask & 8 != 0;
-            case 4:
+            case Purple:
                 var12 = tool.DLC.installMask & 16 != 0;
+        
         }
         var var129: Bool;
         if (var12 && cast(this.user.story.getNpcProgress(NpcId.Knight), Int) > 1) {

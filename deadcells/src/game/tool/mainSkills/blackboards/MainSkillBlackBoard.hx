@@ -8,9 +8,7 @@ class MainSkillBlackBoard implements hxbit.Serializable {
 
     public function new() {
         var var5: Int = hxbit.Serializer.SEQ << 24;
-        var var8: Int = hxbit.Serializer.UID + 1;
-        hxbit.Serializer.UID = var8;
-        this.__uid = var5 | var8;
+        this.__uid = var5 | (++hxbit.Serializer.UID);
     }
 
     public function get_user(): User {

@@ -15097,10 +15097,7 @@ class Mob extends Entity {
         schema.fieldsTypes.push(hxbit.PropTypeDesc.PString);
         schema.fieldsNames.push("delayedVolte");
         var schemaFieldsTypes: Array<hxbit.PropTypeDesc> = cast schema.fieldsTypes;
-        var var7: hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }> = new hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }>(2);
-        var7[0] = cast { name: "dir", opt: false, type: hxbit.PropTypeDesc.PInt };
-        var7[1] = cast { name: "tf", opt: false, type: hxbit.PropTypeDesc.PInt };
-        schemaFieldsTypes.push(hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc(var7)));
+        schemaFieldsTypes.push(hxbit.PropTypeDesc.PObj([{ name: "dir", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "tf", opt: false, type: hxbit.PropTypeDesc.PInt }]));
         schema.fieldsNames.push("allowHitOverlapAnims");
         schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
         schema.fieldsNames.push("attackeds");
@@ -17638,9 +17635,7 @@ class MobThreat implements hxbit.Serializable {
 
     public function new(e: Entity, score: Float, max: Float) {
         var var8: Int = hxbit.Serializer.SEQ << 24;
-        var var11: Int = hxbit.Serializer.UID + 1;
-        hxbit.Serializer.UID = var11;
-        this.__uid = var8 | var11;
+        this.__uid = var8 | (++hxbit.Serializer.UID);
         this.e = e;
         this.score = score;
         this.max = max;

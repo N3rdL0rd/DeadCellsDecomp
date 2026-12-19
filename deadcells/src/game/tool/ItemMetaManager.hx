@@ -14,9 +14,7 @@ class ItemMetaManager implements hxbit.Serializable {
 
     public function new(user: User) {
         var var8: Int = hxbit.Serializer.SEQ << 24;
-        var var11: Int = hxbit.Serializer.UID + 1;
-        hxbit.Serializer.UID = var11;
-        this.__uid = var8 | var11;
+        this.__uid = var8 | (++hxbit.Serializer.UID);
         this._user = user;
         this.itemProgress = new Array();
         this.permanentItems = new Array();
@@ -1502,9 +1500,7 @@ class ItemProgress implements hxbit.Serializable {
 
     public function new(i: String) {
         var var7: Int = hxbit.Serializer.SEQ << 24;
-        var var10: Int = hxbit.Serializer.UID + 1;
-        hxbit.Serializer.UID = var10;
-        this.__uid = var7 | var10;
+        this.__uid = var7 | (++hxbit.Serializer.UID);
         this.itemId = i;
         this.investedCells = 0;
         this.unlocked = false;

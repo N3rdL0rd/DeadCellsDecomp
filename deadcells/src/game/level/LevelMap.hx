@@ -49,9 +49,7 @@ class LevelMap implements hxbit.Serializable {
 
     public function new(user: User, ldat: { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<DynElem>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<DynElem>; var name: String; var nextLevels: Array<DynElem>; var parallax: Array<DynElem>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<DynElem>; var specificSubBiome: Array<DynElem>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; }, wid: Int, hei: Int) {
         var var48: Int = hxbit.Serializer.SEQ << 24;
-        var var51: Int = hxbit.Serializer.UID + 1;
-        hxbit.Serializer.UID = var51;
-        this.__uid = var48 | var51;
+        this.__uid = var48 | (++hxbit.Serializer.UID);
         this.initDone = false;
         this.set_infos(ldat);
         var lootInf: { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<DynElem>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<DynElem>; var name: String; var nextLevels: Array<DynElem>; var parallax: Array<DynElem>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<DynElem>; var specificSubBiome: Array<DynElem>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; } = (cast this.infos);
@@ -5341,20 +5339,10 @@ class LevelMap implements hxbit.Serializable {
         schema.fieldsTypes.push(hxbit.PropTypeDesc.PString);
         schema.fieldsNames.push("viewportRect");
         var schemaFieldsTypes: Array<hxbit.PropTypeDesc> = cast schema.fieldsTypes;
-        var var8: hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }> = new hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }>(4);
-        var8[0] = cast { name: "xMax", opt: false, type: hxbit.PropTypeDesc.PInt };
-        var8[1] = cast { name: "xMin", opt: false, type: hxbit.PropTypeDesc.PInt };
-        var8[2] = cast { name: "yMax", opt: false, type: hxbit.PropTypeDesc.PInt };
-        var8[3] = cast { name: "yMin", opt: false, type: hxbit.PropTypeDesc.PInt };
-        schemaFieldsTypes.push(hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc(var8)));
+        schemaFieldsTypes.push(hxbit.PropTypeDesc.PObj([{ name: "xMax", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "xMin", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "yMax", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "yMin", opt: false, type: hxbit.PropTypeDesc.PInt }]));
         schema.fieldsNames.push("dynamicViewportRect");
         var schemaFieldsTypes2: Array<hxbit.PropTypeDesc> = cast schema.fieldsTypes;
-        var var88: hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }> = new hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }>(4);
-        var88[0] = cast { name: "xMax", opt: false, type: hxbit.PropTypeDesc.PInt };
-        var88[1] = cast { name: "xMin", opt: false, type: hxbit.PropTypeDesc.PInt };
-        var88[2] = cast { name: "yMax", opt: false, type: hxbit.PropTypeDesc.PInt };
-        var88[3] = cast { name: "yMin", opt: false, type: hxbit.PropTypeDesc.PInt };
-        schemaFieldsTypes2.push(hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc(var88)));
+        schemaFieldsTypes2.push(hxbit.PropTypeDesc.PObj([{ name: "xMax", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "xMin", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "yMax", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "yMin", opt: false, type: hxbit.PropTypeDesc.PInt }]));
         schema.fieldsNames.push("mobDmgTier");
         schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
         schema.fieldsNames.push("mobLifeTier");
@@ -5391,10 +5379,7 @@ class LevelMap implements hxbit.Serializable {
         var yMax: Int;
         var yMin: Int;
         var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var5: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var42: Int = input2.get(inPos2);
+        var var42: Int = input2.get(__ctx.inPos++);
         if (var42 == 128) {
             var42 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -5415,10 +5400,7 @@ class LevelMap implements hxbit.Serializable {
         }
         this.fastSpots = var8;
         var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        var var64: Int = inPos3;
-        __ctx.inPos = inPos3 + 1;
-        var var66: Int = input3.get(inPos3);
+        var var66: Int = input3.get(__ctx.inPos++);
         if (var66 == 128) {
             var66 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -5433,10 +5415,7 @@ class LevelMap implements hxbit.Serializable {
             }
             for (var92 in 0...var76) {
                 input4 = __ctx.input;
-                inPos4 = __ctx.inPos;
-                var95 = inPos4;
-                __ctx.inPos = inPos4 + 1;
-                var97 = input4.get(inPos4);
+                var97 = input4.get(__ctx.inPos++);
                 if (var97 == 128) {
                     var97 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -5447,10 +5426,7 @@ class LevelMap implements hxbit.Serializable {
         }
         this.collisions = var21;
         var input5: haxe.io.Bytes = __ctx.input;
-        var inPos5: Int = __ctx.inPos;
-        var var109: Int = inPos5;
-        __ctx.inPos = inPos5 + 1;
-        var var111: Int = input5.get(inPos5);
+        var var111: Int = input5.get(__ctx.inPos++);
         if (var111 == 128) {
             var111 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -5472,10 +5448,7 @@ class LevelMap implements hxbit.Serializable {
         }
         this.groundYr = var27;
         var input6: haxe.io.Bytes = __ctx.input;
-        var inPos6: Int = __ctx.inPos;
-        var var149: Int = inPos6;
-        __ctx.inPos = inPos6 + 1;
-        var var151: Int = input6.get(inPos6);
+        var var151: Int = input6.get(__ctx.inPos++);
         if (var151 == 128) {
             var151 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -5492,30 +5465,21 @@ class LevelMap implements hxbit.Serializable {
         }
         this.rooms = var161;
         var input7: haxe.io.Bytes = __ctx.input;
-        var inPos7: Int = __ctx.inPos;
-        var var175: Int = inPos7;
-        __ctx.inPos = inPos7 + 1;
-        var var177: Int = input7.get(inPos7);
+        var var177: Int = input7.get(__ctx.inPos++);
         if (var177 == 128) {
             var177 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.wid = var177;
         var input8: haxe.io.Bytes = __ctx.input;
-        var inPos8: Int = __ctx.inPos;
-        var var187: Int = inPos8;
-        __ctx.inPos = inPos8 + 1;
-        var var189: Int = input8.get(inPos8);
+        var var189: Int = input8.get(__ctx.inPos++);
         if (var189 == 128) {
             var189 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.hei = var189;
         var input9: haxe.io.Bytes = __ctx.input;
-        var inPos9: Int = __ctx.inPos;
-        var var199: Int = inPos9;
-        __ctx.inPos = inPos9 + 1;
-        var var201: Int = input9.get(inPos9);
+        var var201: Int = input9.get(__ctx.inPos++);
         if (var201 == 128) {
             var201 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -5528,10 +5492,7 @@ class LevelMap implements hxbit.Serializable {
         }
         this.id = v0;
         var input10: haxe.io.Bytes = __ctx.input;
-        var inPos10: Int = __ctx.inPos;
-        var var218: Int = inPos10;
-        __ctx.inPos = inPos10 + 1;
-        var var220: Int = input10.get(inPos10);
+        var var220: Int = input10.get(__ctx.inPos++);
         if (var220 == 128) {
             var220 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -5542,37 +5503,25 @@ class LevelMap implements hxbit.Serializable {
         } else {
             fbits--;
             var input11: haxe.io.Bytes = __ctx.input;
-            var inPos11: Int = __ctx.inPos;
-            var var231: Int = inPos11;
-            __ctx.inPos = inPos11 + 1;
-            xMax = input11.get(inPos11);
+            xMax = input11.get(__ctx.inPos++);
             if (xMax == 128) {
                 xMax = __ctx.input.getInt32(__ctx.inPos);
                 __ctx.inPos += 4;
             }
             var input12: haxe.io.Bytes = __ctx.input;
-            var inPos12: Int = __ctx.inPos;
-            var var242: Int = inPos12;
-            __ctx.inPos = inPos12 + 1;
-            xMin = input12.get(inPos12);
+            xMin = input12.get(__ctx.inPos++);
             if (xMin == 128) {
                 xMin = __ctx.input.getInt32(__ctx.inPos);
                 __ctx.inPos += 4;
             }
             var input13: haxe.io.Bytes = __ctx.input;
-            var inPos13: Int = __ctx.inPos;
-            var var37: Int = inPos13;
-            __ctx.inPos = inPos13 + 1;
-            yMax = input13.get(inPos13);
+            yMax = input13.get(__ctx.inPos++);
             if (yMax == 128) {
                 yMax = __ctx.input.getInt32(__ctx.inPos);
                 __ctx.inPos += 4;
             }
             var input14: haxe.io.Bytes = __ctx.input;
-            var inPos14: Int = __ctx.inPos;
-            var var39: Int = inPos14;
-            __ctx.inPos = inPos14 + 1;
-            yMin = input14.get(inPos14);
+            yMin = input14.get(__ctx.inPos++);
             if (yMin == 128) {
                 yMin = __ctx.input.getInt32(__ctx.inPos);
                 __ctx.inPos += 4;
@@ -5580,10 +5529,7 @@ class LevelMap implements hxbit.Serializable {
             this.viewportRect = { xMax: xMax, xMin: xMin, yMax: yMax, yMin: yMin };
         }
         var input15: haxe.io.Bytes = __ctx.input;
-        var inPos15: Int = __ctx.inPos;
-        var var272: Int = inPos15;
-        __ctx.inPos = inPos15 + 1;
-        var var274: Int = input15.get(inPos15);
+        var var274: Int = input15.get(__ctx.inPos++);
         if (var274 == 128) {
             var274 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -5594,37 +5540,25 @@ class LevelMap implements hxbit.Serializable {
         } else {
             fbits--;
             var input16: haxe.io.Bytes = __ctx.input;
-            var inPos16: Int = __ctx.inPos;
-            var var286: Int = inPos16;
-            __ctx.inPos = inPos16 + 1;
-            xMax = input16.get(inPos16);
+            xMax = input16.get(__ctx.inPos++);
             if (xMax == 128) {
                 xMax = __ctx.input.getInt32(__ctx.inPos);
                 __ctx.inPos += 4;
             }
             var input17: haxe.io.Bytes = __ctx.input;
-            var inPos17: Int = __ctx.inPos;
-            var var297: Int = inPos17;
-            __ctx.inPos = inPos17 + 1;
-            xMin = input17.get(inPos17);
+            xMin = input17.get(__ctx.inPos++);
             if (xMin == 128) {
                 xMin = __ctx.input.getInt32(__ctx.inPos);
                 __ctx.inPos += 4;
             }
             var input18: haxe.io.Bytes = __ctx.input;
-            var inPos18: Int = __ctx.inPos;
-            var var308: Int = inPos18;
-            __ctx.inPos = inPos18 + 1;
-            yMax = input18.get(inPos18);
+            yMax = input18.get(__ctx.inPos++);
             if (yMax == 128) {
                 yMax = __ctx.input.getInt32(__ctx.inPos);
                 __ctx.inPos += 4;
             }
             var input19: haxe.io.Bytes = __ctx.input;
-            var inPos19: Int = __ctx.inPos;
-            var var319: Int = inPos19;
-            __ctx.inPos = inPos19 + 1;
-            yMin = input19.get(inPos19);
+            yMin = input19.get(__ctx.inPos++);
             if (yMin == 128) {
                 yMin = __ctx.input.getInt32(__ctx.inPos);
                 __ctx.inPos += 4;
@@ -5632,40 +5566,28 @@ class LevelMap implements hxbit.Serializable {
             this.dynamicViewportRect = { xMax: xMax, xMin: xMin, yMax: yMax, yMin: yMin };
         }
         var input20: haxe.io.Bytes = __ctx.input;
-        var inPos20: Int = __ctx.inPos;
-        var var331: Int = inPos20;
-        __ctx.inPos = inPos20 + 1;
-        var var333: Int = input20.get(inPos20);
+        var var333: Int = input20.get(__ctx.inPos++);
         if (var333 == 128) {
             var333 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.mobDmgTier = var333;
         var input21: haxe.io.Bytes = __ctx.input;
-        var inPos21: Int = __ctx.inPos;
-        var var343: Int = inPos21;
-        __ctx.inPos = inPos21 + 1;
-        var var345: Int = input21.get(inPos21);
+        var var345: Int = input21.get(__ctx.inPos++);
         if (var345 == 128) {
             var345 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.mobLifeTier = var345;
         var input22: haxe.io.Bytes = __ctx.input;
-        var inPos22: Int = __ctx.inPos;
-        var var355: Int = inPos22;
-        __ctx.inPos = inPos22 + 1;
-        var var357: Int = input22.get(inPos22);
+        var var357: Int = input22.get(__ctx.inPos++);
         if (var357 == 128) {
             var357 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.lootLevel = var357;
         var input23: haxe.io.Bytes = __ctx.input;
-        var inPos23: Int = __ctx.inPos;
-        var var367: Int = inPos23;
-        __ctx.inPos = inPos23 + 1;
-        var var369: Int = input23.get(inPos23);
+        var var369: Int = input23.get(__ctx.inPos++);
         if (var369 == 128) {
             var369 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -5678,10 +5600,7 @@ class LevelMap implements hxbit.Serializable {
         }
         this.forcedBiome = v0;
         var input24: haxe.io.Bytes = __ctx.input;
-        var inPos24: Int = __ctx.inPos;
-        var var387: Int = inPos24;
-        __ctx.inPos = inPos24 + 1;
-        var var389: Int = input24.get(inPos24);
+        var var389: Int = input24.get(__ctx.inPos++);
         if (var389 == 128) {
             var389 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;

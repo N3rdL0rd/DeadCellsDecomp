@@ -9,9 +9,7 @@ class HeroManager implements hxbit.Serializable {
 
     public function new(h: en.Hero) {
         var var6: Int = hxbit.Serializer.SEQ << 24;
-        var var9: Int = hxbit.Serializer.UID + 1;
-        hxbit.Serializer.UID = var9;
-        this.__uid = var6 | var9;
+        this.__uid = var6 | (++hxbit.Serializer.UID);
         this.hero = h;
     }
 

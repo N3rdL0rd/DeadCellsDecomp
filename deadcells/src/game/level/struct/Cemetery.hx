@@ -92,18 +92,19 @@ class Cemetery extends level.LevelStruct {
             var39 = false;
             tool.DLC.installMaskCacheDirty = false;
         }
-        var var228: Int = Type.enumIndex(tool.DLCId.FatalFalls);
+        var var228: tool.DLCId = tool.DLCId.FatalFalls;
         switch (var228) {
-            case 0:
+            case RiseOfTheGiant:
                 var39 = tool.DLC.installMask & 1 != 0;
-            case 1:
+            case BadSeed:
                 var39 = tool.DLC.installMask & 2 != 0;
-            case 2:
+            case FatalFalls:
                 var39 = tool.DLC.installMask & 4 != 0;
-            case 3:
+            case TheQueenAndTheSea:
                 var39 = tool.DLC.installMask & 8 != 0;
-            case 4:
+            case Purple:
                 var39 = tool.DLC.installMask & 16 != 0;
+        
         }
         var canAccessCliff: Bool;
         if (var39) {

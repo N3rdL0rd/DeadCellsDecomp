@@ -12,9 +12,7 @@ class ChallengeManager extends Process implements hxbit.Serializable {
 
     public function new(lvl: pr.Level) {
         var var6: Int = hxbit.Serializer.SEQ << 24;
-        var var9: Int = hxbit.Serializer.UID + 1;
-        hxbit.Serializer.UID = var9;
-        this.__uid = var6 | var9;
+        this.__uid = var6 | (++hxbit.Serializer.UID);
         super(lvl);
         this.lvl = lvl;
     }

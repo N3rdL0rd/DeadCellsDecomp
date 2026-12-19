@@ -57,9 +57,7 @@ class RoomLink implements hxbit.Serializable {
 
     public function new(cx: Int, cy: Int, type: RoomLinkType, peer: Room, dir: Direction) {
         var var10: Int = hxbit.Serializer.SEQ << 24;
-        var var13: Int = hxbit.Serializer.UID + 1;
-        hxbit.Serializer.UID = var13;
-        this.__uid = var10 | var13;
+        this.__uid = var10 | (++hxbit.Serializer.UID);
         this.cx = cx;
         this.cy = cy;
         this.type = type;
@@ -192,9 +190,7 @@ class Mob implements hxbit.Serializable {
 
     public function new(kind: String, cx: Int, cy: Int, dmgTier: Int, lifeTier: Int, elite: Null<Bool> = false) {
         var var15: Int = hxbit.Serializer.SEQ << 24;
-        var var18: Int = hxbit.Serializer.UID + 1;
-        hxbit.Serializer.UID = var18;
-        this.__uid = var15 | var18;
+        this.__uid = var15 | (++hxbit.Serializer.UID);
         this.kind = kind;
         this.cx = cx;
         this.cy = cy;
@@ -654,30 +650,21 @@ class Mob implements hxbit.Serializable {
 
     public function unserialize(__ctx: hxbit.Serializer): Void {
         var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var4: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var25: Int = input2.get(inPos2);
+        var var25: Int = input2.get(__ctx.inPos++);
         if (var25 == 128) {
             var25 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.cx = var25;
         var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        var var34: Int = inPos3;
-        __ctx.inPos = inPos3 + 1;
-        var var36: Int = input3.get(inPos3);
+        var var36: Int = input3.get(__ctx.inPos++);
         if (var36 == 128) {
             var36 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.cy = var36;
         var input4: haxe.io.Bytes = __ctx.input;
-        var inPos4: Int = __ctx.inPos;
-        var var45: Int = inPos4;
-        __ctx.inPos = inPos4 + 1;
-        var var47: Int = input4.get(inPos4);
+        var var47: Int = input4.get(__ctx.inPos++);
         if (var47 == 128) {
             var47 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -691,18 +678,12 @@ class Mob implements hxbit.Serializable {
         }
         this.kind = v0;
         var input5: haxe.io.Bytes = __ctx.input;
-        var inPos5: Int = __ctx.inPos;
-        var var62: Int = inPos5;
-        __ctx.inPos = inPos5 + 1;
-        var get2: Int = input5.get(inPos5);
+        var get2: Int = input5.get(__ctx.inPos++);
         if (get2 == 0) {
             this.dir = null;
         } else {
             var input6: haxe.io.Bytes = __ctx.input;
-            var inPos6: Int = __ctx.inPos;
-            var var68: Int = inPos6;
-            __ctx.inPos = inPos6 + 1;
-            var var70: Int = input6.get(inPos6);
+            var var70: Int = input6.get(__ctx.inPos++);
             if (var70 == 128) {
                 var70 = __ctx.input.getInt32(__ctx.inPos);
                 __ctx.inPos += 4;
@@ -710,20 +691,14 @@ class Mob implements hxbit.Serializable {
             this.dir = var70;
         }
         var input7: haxe.io.Bytes = __ctx.input;
-        var inPos7: Int = __ctx.inPos;
-        var var81: Int = inPos7;
-        __ctx.inPos = inPos7 + 1;
-        var var83: Int = input7.get(inPos7);
+        var var83: Int = input7.get(__ctx.inPos++);
         if (var83 == 128) {
             var83 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.dmgTier = var83;
         var input8: haxe.io.Bytes = __ctx.input;
-        var inPos8: Int = __ctx.inPos;
-        var var93: Int = inPos8;
-        __ctx.inPos = inPos8 + 1;
-        var var95: Int = input8.get(inPos8);
+        var var95: Int = input8.get(__ctx.inPos++);
         if (var95 == 128) {
             var95 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -739,10 +714,7 @@ class Mob implements hxbit.Serializable {
         var inPos11: Int = __ctx.inPos++;
         this.boss = input11.get(inPos11) != 0;
         var input12: haxe.io.Bytes = __ctx.input;
-        var inPos12: Int = __ctx.inPos;
-        var var125: Int = inPos12;
-        __ctx.inPos = inPos12 + 1;
-        var var127: Int = input12.get(inPos12);
+        var var127: Int = input12.get(__ctx.inPos++);
         if (var127 == 128) {
             var127 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -773,20 +745,14 @@ class Mob implements hxbit.Serializable {
         var inPos16: Int = __ctx.inPos++;
         this.outOfStoneInstantly = input16.get(inPos16) != 0;
         var input17: haxe.io.Bytes = __ctx.input;
-        var inPos17: Int = __ctx.inPos;
-        var var170: Int = inPos17;
-        __ctx.inPos = inPos17 + 1;
-        var var172: Int = input17.get(inPos17);
+        var var172: Int = input17.get(__ctx.inPos++);
         if (var172 == 128) {
             var172 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.carriedInfection = var172;
         var input18: haxe.io.Bytes = __ctx.input;
-        var inPos18: Int = __ctx.inPos;
-        var var182: Int = inPos18;
-        __ctx.inPos = inPos18 + 1;
-        var var184: Int = input18.get(inPos18);
+        var var184: Int = input18.get(__ctx.inPos++);
         if (var184 == 128) {
             var184 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -839,9 +805,7 @@ class Marker implements hxbit.Serializable {
 
     public function new(kind: String, cx: Int, cy: Int, width: Int, height: Int, xr: Float, yr: Float, dir: Int, customId: String, itemId: String, lightId: String, mobId: String, levelId: String, layerId: String, offset: String, playMode: String, playSpeed: String, blendMode: String, color: String, color2: String, ignoreTwitch: Bool, rotation: String) {
         var var27: Int = hxbit.Serializer.SEQ << 24;
-        var var30: Int = hxbit.Serializer.UID + 1;
-        hxbit.Serializer.UID = var30;
-        this.__uid = var27 | var30;
+        this.__uid = var27 | (++hxbit.Serializer.UID);
         this.kind = kind;
         this.cx = cx;
         this.cy = cy;
@@ -1751,30 +1715,21 @@ class Marker implements hxbit.Serializable {
 
     public function unserialize(__ctx: hxbit.Serializer): Void {
         var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var4: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var40: Int = input2.get(inPos2);
+        var var40: Int = input2.get(__ctx.inPos++);
         if (var40 == 128) {
             var40 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.cx = var40;
         var input3: haxe.io.Bytes = __ctx.input;
-        var inPos3: Int = __ctx.inPos;
-        var var49: Int = inPos3;
-        __ctx.inPos = inPos3 + 1;
-        var var51: Int = input3.get(inPos3);
+        var var51: Int = input3.get(__ctx.inPos++);
         if (var51 == 128) {
             var51 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.cy = var51;
         var input4: haxe.io.Bytes = __ctx.input;
-        var inPos4: Int = __ctx.inPos;
-        var var60: Int = inPos4;
-        __ctx.inPos = inPos4 + 1;
-        var var62: Int = input4.get(inPos4);
+        var var62: Int = input4.get(__ctx.inPos++);
         if (var62 == 128) {
             var62 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -1788,20 +1743,14 @@ class Marker implements hxbit.Serializable {
         }
         this.kind = v0;
         var input5: haxe.io.Bytes = __ctx.input;
-        var inPos5: Int = __ctx.inPos;
-        var var77: Int = inPos5;
-        __ctx.inPos = inPos5 + 1;
-        var var79: Int = input5.get(inPos5);
+        var var79: Int = input5.get(__ctx.inPos++);
         if (var79 == 128) {
             var79 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.width = var79;
         var input6: haxe.io.Bytes = __ctx.input;
-        var inPos6: Int = __ctx.inPos;
-        var var89: Int = inPos6;
-        __ctx.inPos = inPos6 + 1;
-        var var91: Int = input6.get(inPos6);
+        var var91: Int = input6.get(__ctx.inPos++);
         if (var91 == 128) {
             var91 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -1814,20 +1763,14 @@ class Marker implements hxbit.Serializable {
         __ctx.inPos += 4;
         this.yr = float2;
         var input7: haxe.io.Bytes = __ctx.input;
-        var inPos7: Int = __ctx.inPos;
-        var var111: Int = inPos7;
-        __ctx.inPos = inPos7 + 1;
-        var var113: Int = input7.get(inPos7);
+        var var113: Int = input7.get(__ctx.inPos++);
         if (var113 == 128) {
             var113 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.dir = var113;
         var input8: haxe.io.Bytes = __ctx.input;
-        var inPos8: Int = __ctx.inPos;
-        var var122: Int = inPos8;
-        __ctx.inPos = inPos8 + 1;
-        var var124: Int = input8.get(inPos8);
+        var var124: Int = input8.get(__ctx.inPos++);
         if (var124 == 128) {
             var124 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -1841,10 +1784,7 @@ class Marker implements hxbit.Serializable {
         }
         this.customId = var10;
         var input9: haxe.io.Bytes = __ctx.input;
-        var inPos9: Int = __ctx.inPos;
-        var var140: Int = inPos9;
-        __ctx.inPos = inPos9 + 1;
-        var var142: Int = input9.get(inPos9);
+        var var142: Int = input9.get(__ctx.inPos++);
         if (var142 == 128) {
             var142 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -1857,10 +1797,7 @@ class Marker implements hxbit.Serializable {
         }
         this.mobId = v0;
         var input10: haxe.io.Bytes = __ctx.input;
-        var inPos10: Int = __ctx.inPos;
-        var var158: Int = inPos10;
-        __ctx.inPos = inPos10 + 1;
-        var var160: Int = input10.get(inPos10);
+        var var160: Int = input10.get(__ctx.inPos++);
         if (var160 == 128) {
             var160 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -1873,10 +1810,7 @@ class Marker implements hxbit.Serializable {
         }
         this.itemId = v0;
         var input11: haxe.io.Bytes = __ctx.input;
-        var inPos11: Int = __ctx.inPos;
-        var var178: Int = inPos11;
-        __ctx.inPos = inPos11 + 1;
-        var var180: Int = input11.get(inPos11);
+        var var180: Int = input11.get(__ctx.inPos++);
         if (var180 == 128) {
             var180 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -1889,10 +1823,7 @@ class Marker implements hxbit.Serializable {
         }
         this.lightId = v0;
         var input12: haxe.io.Bytes = __ctx.input;
-        var inPos12: Int = __ctx.inPos;
-        var var198: Int = inPos12;
-        __ctx.inPos = inPos12 + 1;
-        var var200: Int = input12.get(inPos12);
+        var var200: Int = input12.get(__ctx.inPos++);
         if (var200 == 128) {
             var200 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -1905,10 +1836,7 @@ class Marker implements hxbit.Serializable {
         }
         this.levelId = v0;
         var input13: haxe.io.Bytes = __ctx.input;
-        var inPos13: Int = __ctx.inPos;
-        var var218: Int = inPos13;
-        __ctx.inPos = inPos13 + 1;
-        var var220: Int = input13.get(inPos13);
+        var var220: Int = input13.get(__ctx.inPos++);
         if (var220 == 128) {
             var220 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -1921,10 +1849,7 @@ class Marker implements hxbit.Serializable {
         }
         this.layerId = v0;
         var input14: haxe.io.Bytes = __ctx.input;
-        var inPos14: Int = __ctx.inPos;
-        var var238: Int = inPos14;
-        __ctx.inPos = inPos14 + 1;
-        var var240: Int = input14.get(inPos14);
+        var var240: Int = input14.get(__ctx.inPos++);
         if (var240 == 128) {
             var240 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -1938,10 +1863,7 @@ class Marker implements hxbit.Serializable {
         }
         this.offset = var12;
         var input15: haxe.io.Bytes = __ctx.input;
-        var inPos15: Int = __ctx.inPos;
-        var var258: Int = inPos15;
-        __ctx.inPos = inPos15 + 1;
-        var var260: Int = input15.get(inPos15);
+        var var260: Int = input15.get(__ctx.inPos++);
         if (var260 == 128) {
             var260 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -1955,10 +1877,7 @@ class Marker implements hxbit.Serializable {
         }
         this.playMode = var20;
         var input16: haxe.io.Bytes = __ctx.input;
-        var inPos16: Int = __ctx.inPos;
-        var var276: Int = inPos16;
-        __ctx.inPos = inPos16 + 1;
-        var var278: Int = input16.get(inPos16);
+        var var278: Int = input16.get(__ctx.inPos++);
         if (var278 == 128) {
             var278 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -1972,10 +1891,7 @@ class Marker implements hxbit.Serializable {
         }
         this.playSpeed = var23;
         var input17: haxe.io.Bytes = __ctx.input;
-        var inPos17: Int = __ctx.inPos;
-        var var294: Int = inPos17;
-        __ctx.inPos = inPos17 + 1;
-        var var296: Int = input17.get(inPos17);
+        var var296: Int = input17.get(__ctx.inPos++);
         if (var296 == 128) {
             var296 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -1989,10 +1905,7 @@ class Marker implements hxbit.Serializable {
         }
         this.blendMode = var26;
         var input18: haxe.io.Bytes = __ctx.input;
-        var inPos18: Int = __ctx.inPos;
-        var var312: Int = inPos18;
-        __ctx.inPos = inPos18 + 1;
-        var var314: Int = input18.get(inPos18);
+        var var314: Int = input18.get(__ctx.inPos++);
         if (var314 == 128) {
             var314 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -2006,10 +1919,7 @@ class Marker implements hxbit.Serializable {
         }
         this.color = var29;
         var input19: haxe.io.Bytes = __ctx.input;
-        var inPos19: Int = __ctx.inPos;
-        var var330: Int = inPos19;
-        __ctx.inPos = inPos19 + 1;
-        var var332: Int = input19.get(inPos19);
+        var var332: Int = input19.get(__ctx.inPos++);
         if (var332 == 128) {
             var332 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -2026,10 +1936,7 @@ class Marker implements hxbit.Serializable {
         var inPos20: Int = __ctx.inPos++;
         this.ignoreTwitch = input20.get(inPos20) != 0;
         var input21: haxe.io.Bytes = __ctx.input;
-        var inPos21: Int = __ctx.inPos;
-        var var354: Int = inPos21;
-        __ctx.inPos = inPos21 + 1;
-        var var356: Int = input21.get(inPos21);
+        var var356: Int = input21.get(__ctx.inPos++);
         if (var356 == 128) {
             var356 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -2347,12 +2254,7 @@ class MerchantData implements hxbit.Serializable {
         schema.fieldsTypes.push(hxbit.PropTypeDesc.PEnum("level.MerchantType"));
         schema.fieldsNames.push("items");
         var schemaFieldsTypes: Array<hxbit.PropTypeDesc> = cast schema.fieldsTypes;
-        var var8: hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }> = new hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }>(4);
-        var8[0] = cast { name: "cat", opt: true, type: hxbit.PropTypeDesc.PString };
-        var8[1] = cast { name: "i", opt: false, type: hxbit.PropTypeDesc.PSerializable("tool.InventItem") };
-        var8[2] = cast { name: "oldCat", opt: true, type: hxbit.PropTypeDesc.PNull((hxbit.PropTypeDesc.PInt : Dynamic)) };
-        var8[3] = cast { name: "p", opt: false, type: hxbit.PropTypeDesc.PInt };
-        schemaFieldsTypes.push(hxbit.PropTypeDesc.PArray((hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc(var8)) : Dynamic)));
+        schemaFieldsTypes.push(hxbit.PropTypeDesc.PArray((hxbit.PropTypeDesc.PObj([{ name: "cat", opt: true, type: hxbit.PropTypeDesc.PString }, { name: "i", opt: false, type: hxbit.PropTypeDesc.PSerializable("tool.InventItem") }, { name: "oldCat", opt: true, type: hxbit.PropTypeDesc.PNull((hxbit.PropTypeDesc.PInt : Dynamic)) }, { name: "p", opt: false, type: hxbit.PropTypeDesc.PInt }]) : Dynamic)));
         schema.fieldsNames.push("isMimic");
         schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
         schema.isFinal = hxbit.Serializer.isClassFinal(MerchantData.__clid);
@@ -2366,10 +2268,7 @@ class MerchantData implements hxbit.Serializable {
         var __e: MerchantType = hxbit.enumSer.Macros.Level_MerchantType.doUnserialize(__ctx);
         this.type = __e;
         var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var6: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var32: Int = input2.get(inPos2);
+        var var32: Int = input2.get(__ctx.inPos++);
         if (var32 == 128) {
             var32 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -2383,13 +2282,8 @@ class MerchantData implements hxbit.Serializable {
             for (var12 in 0...var43) {
                 var input3: haxe.io.Bytes;
                 input3 = __ctx.input;
-                var inPos3: Int;
-                inPos3 = __ctx.inPos;
-                var var14: Int;
-                var14 = inPos3;
-                __ctx.inPos = inPos3 + 1;
                 var var46: Int;
-                var46 = input3.get(inPos3);
+                var46 = input3.get(__ctx.inPos++);
                 if (var46 == 128) {
                     var46 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -2409,13 +2303,8 @@ class MerchantData implements hxbit.Serializable {
                     if (var54 & 1 != 0) {
                         var input4: haxe.io.Bytes;
                         input4 = __ctx.input;
-                        var inPos4: Int;
-                        inPos4 = __ctx.inPos;
-                        var var60: Int;
-                        var60 = inPos4;
-                        __ctx.inPos = inPos4 + 1;
                         var var62: Int;
-                        var62 = input4.get(inPos4);
+                        var62 = input4.get(__ctx.inPos++);
                         if (var62 == 128) {
                             var62 = __ctx.input.getInt32(__ctx.inPos);
                             __ctx.inPos += 4;
@@ -2435,25 +2324,15 @@ class MerchantData implements hxbit.Serializable {
                     if (var54 & 4 != 0) {
                         var input5: haxe.io.Bytes;
                         input5 = __ctx.input;
-                        var inPos5: Int;
-                        inPos5 = __ctx.inPos;
-                        var var84: Int;
-                        var84 = inPos5;
-                        __ctx.inPos = inPos5 + 1;
                         var get2: Int;
-                        get2 = input5.get(inPos5);
+                        get2 = input5.get(__ctx.inPos++);
                         if (get2 == 0) {
                             var18 = null;
                         } else {
                             var input6: haxe.io.Bytes;
                             input6 = __ctx.input;
-                            var inPos6: Int;
-                            inPos6 = __ctx.inPos;
-                            var var90: Int;
-                            var90 = inPos6;
-                            __ctx.inPos = inPos6 + 1;
                             var var92: Int;
-                            var92 = input6.get(inPos6);
+                            var92 = input6.get(__ctx.inPos++);
                             if (var92 == 128) {
                                 var92 = __ctx.input.getInt32(__ctx.inPos);
                                 __ctx.inPos += 4;
@@ -2463,13 +2342,8 @@ class MerchantData implements hxbit.Serializable {
                     }
                     var input7: haxe.io.Bytes;
                     input7 = __ctx.input;
-                    var inPos7: Int;
-                    inPos7 = __ctx.inPos;
-                    var var103: Int;
-                    var103 = inPos7;
-                    __ctx.inPos = inPos7 + 1;
                     var var105: Int;
-                    var105 = input7.get(inPos7);
+                    var105 = input7.get(__ctx.inPos++);
                     if (var105 == 128) {
                         var105 = __ctx.input.getInt32(__ctx.inPos);
                         __ctx.inPos += 4;
@@ -2495,9 +2369,7 @@ class SpotFlags implements hxbit.Serializable {
 
     public function new(h: Int = 0, l: Int = 0) {
         var var9: Int = hxbit.Serializer.SEQ << 24;
-        var var12: Int = hxbit.Serializer.UID + 1;
-        hxbit.Serializer.UID = var12;
-        this.__uid = var9 | var12;
+        this.__uid = var9 | (++hxbit.Serializer.UID);
         this.high = h;
         this.low = l;
     }

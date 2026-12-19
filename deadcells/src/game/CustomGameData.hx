@@ -2448,28 +2448,16 @@ class CustomGameData implements hxbit.Serializable {
         schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
         schema.fieldsNames.push("forcedLeftWeapon");
         var schemaFieldsTypes: Array<hxbit.PropTypeDesc> = cast schema.fieldsTypes;
-        var var8: hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }> = new hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }>(2);
-        var8[0] = cast { name: "forgeLevel", opt: false, type: hxbit.PropTypeDesc.PInt };
-        var8[1] = cast { name: "id", opt: false, type: hxbit.PropTypeDesc.PString };
-        schemaFieldsTypes.push(hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc(var8)));
+        schemaFieldsTypes.push(hxbit.PropTypeDesc.PObj([{ name: "forgeLevel", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "id", opt: false, type: hxbit.PropTypeDesc.PString }]));
         schema.fieldsNames.push("forcedRightWeapon");
         var schemaFieldsTypes2: Array<hxbit.PropTypeDesc> = cast schema.fieldsTypes;
-        var var256: hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }> = new hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }>(2);
-        var256[0] = cast { name: "forgeLevel", opt: false, type: hxbit.PropTypeDesc.PInt };
-        var256[1] = cast { name: "id", opt: false, type: hxbit.PropTypeDesc.PString };
-        schemaFieldsTypes2.push(hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc(var256)));
+        schemaFieldsTypes2.push(hxbit.PropTypeDesc.PObj([{ name: "forgeLevel", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "id", opt: false, type: hxbit.PropTypeDesc.PString }]));
         schema.fieldsNames.push("forcedLeftSkill");
         var schemaFieldsTypes3: Array<hxbit.PropTypeDesc> = cast schema.fieldsTypes;
-        var var276: hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }> = new hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }>(2);
-        var276[0] = cast { name: "forgeLevel", opt: false, type: hxbit.PropTypeDesc.PInt };
-        var276[1] = cast { name: "id", opt: false, type: hxbit.PropTypeDesc.PString };
-        schemaFieldsTypes3.push(hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc(var276)));
+        schemaFieldsTypes3.push(hxbit.PropTypeDesc.PObj([{ name: "forgeLevel", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "id", opt: false, type: hxbit.PropTypeDesc.PString }]));
         schema.fieldsNames.push("forcedRightSkill");
         var schemaFieldsTypes4: Array<hxbit.PropTypeDesc> = cast schema.fieldsTypes;
-        var var296: hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }> = new hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }>(2);
-        var296[0] = cast { name: "forgeLevel", opt: false, type: hxbit.PropTypeDesc.PInt };
-        var296[1] = cast { name: "id", opt: false, type: hxbit.PropTypeDesc.PString };
-        schemaFieldsTypes4.push(hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc(var296)));
+        schemaFieldsTypes4.push(hxbit.PropTypeDesc.PObj([{ name: "forgeLevel", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "id", opt: false, type: hxbit.PropTypeDesc.PString }]));
         schema.fieldsNames.push("useCustomBindings");
         schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
         schema.fieldsNames.push("hasLockedTooManyItems");
@@ -2526,10 +2514,7 @@ class CustomGameData implements hxbit.Serializable {
 
     public function unserialize(__ctx: hxbit.Serializer): Void {
         var input2: haxe.io.Bytes = __ctx.input;
-        var inPos2: Int = __ctx.inPos;
-        var var4: Int = inPos2;
-        __ctx.inPos = inPos2 + 1;
-        var var41: Int = input2.get(inPos2);
+        var var41: Int = input2.get(__ctx.inPos++);
         if (var41 == 128) {
             var41 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -2543,146 +2528,91 @@ class CustomGameData implements hxbit.Serializable {
         }
         this.customName = var8;
         var input3: haxe.io.Bytes = __ctx.input;
-        var inPos4: Int = __ctx.inPos;
-        var var56: Int = inPos4;
-        __ctx.inPos = inPos4 + 1;
-        var var58: Int = input3.get(inPos4);
+        var var58: Int = input3.get(__ctx.inPos++);
         if (var58 == 128) {
             var58 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.numMaxPotions = var58;
         var input4: haxe.io.Bytes = __ctx.input;
-        var inPos5: Int = __ctx.inPos;
-        var var67: Int = inPos5;
-        __ctx.inPos = inPos5 + 1;
-        var var69: Int = input4.get(inPos5);
+        var var69: Int = input4.get(__ctx.inPos++);
         if (var69 == 128) {
             var69 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.numSaveMoney = var69;
         var input5: haxe.io.Bytes = __ctx.input;
-        var inPos6: Int = __ctx.inPos;
-        var var78: Int = inPos6;
-        __ctx.inPos = inPos6 + 1;
-        var var80: Int = input5.get(inPos6);
+        var var80: Int = input5.get(__ctx.inPos++);
         if (var80 == 128) {
             var80 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.numRecycling = var80;
         var input6: haxe.io.Bytes = __ctx.input;
-        var inPos7: Int = __ctx.inPos;
-        var var89: Int = inPos7;
-        __ctx.inPos = inPos7 + 1;
-        var var91: Int = input6.get(inPos7);
+        var var91: Int = input6.get(__ctx.inPos++);
         if (var91 == 128) {
             var91 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.numForgeRefine = var91;
         var input7: haxe.io.Bytes = __ctx.input;
-        var inPos8: Int = __ctx.inPos;
-        var var100: Int = inPos8;
-        __ctx.inPos = inPos8 + 1;
-        var var102: Int = input7.get(inPos8);
+        var var102: Int = input7.get(__ctx.inPos++);
         if (var102 == 128) {
             var102 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.cursedChestNumCurse = var102;
         var input8: haxe.io.Bytes = __ctx.input;
-        var inPos9: Int = __ctx.inPos;
-        var var111: Int = inPos9;
-        __ctx.inPos = inPos9 + 1;
-        var var113: Int = input8.get(inPos9);
+        var var113: Int = input8.get(__ctx.inPos++);
         if (var113 == 128) {
             var113 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.numBossCells = var113;
         var input9: haxe.io.Bytes = __ctx.input;
-        var inPos10: Int = __ctx.inPos;
-        var var122: Int = inPos10;
-        __ctx.inPos = inPos10 + 1;
-        var var124: Int = input9.get(inPos10);
+        var var124: Int = input9.get(__ctx.inPos++);
         if (var124 == 128) {
             var124 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.startingMoney = var124;
         var input10: haxe.io.Bytes = __ctx.input;
-        var inPos11: Int = __ctx.inPos;
-        var var133: Int = inPos11;
-        __ctx.inPos = inPos11 + 1;
-        var var135: Int = input10.get(inPos11);
+        var var135: Int = input10.get(__ctx.inPos++);
         if (var135 == 128) {
             var135 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.mutationLimit = var135;
         var input11: haxe.io.Bytes = __ctx.input;
-        var inPos12: Int = __ctx.inPos;
-        __ctx.inPos = inPos12 + 1;
-        this.colorless = input11.get(inPos12) != 0;
+        this.colorless = input11.get(__ctx.inPos++) != 0;
         var input12: haxe.io.Bytes = __ctx.input;
-        var inPos13: Int = __ctx.inPos;
-        __ctx.inPos = inPos13 + 1;
-        this.legendary = input12.get(inPos13) != 0;
+        this.legendary = input12.get(__ctx.inPos++) != 0;
         var input13: haxe.io.Bytes = __ctx.input;
-        var inPos14: Int = __ctx.inPos;
-        __ctx.inPos = inPos14 + 1;
-        this.unlimitedAmmo = input13.get(inPos14) != 0;
+        this.unlimitedAmmo = input13.get(__ctx.inPos++) != 0;
         var input14: haxe.io.Bytes = __ctx.input;
-        var inPos15: Int = __ctx.inPos;
-        __ctx.inPos = inPos15 + 1;
-        this.legendariesDisabled = input14.get(inPos15) != 0;
+        this.legendariesDisabled = input14.get(__ctx.inPos++) != 0;
         var input15: haxe.io.Bytes = __ctx.input;
-        var inPos16: Int = __ctx.inPos;
-        __ctx.inPos = inPos16 + 1;
-        this.forgeUndergroundDisabled = input15.get(inPos16) != 0;
+        this.forgeUndergroundDisabled = input15.get(__ctx.inPos++) != 0;
         var input16: haxe.io.Bytes = __ctx.input;
-        var inPos17: Int = __ctx.inPos;
-        __ctx.inPos = inPos17 + 1;
-        this.perkDisabled = input16.get(inPos17) != 0;
+        this.perkDisabled = input16.get(__ctx.inPos++) != 0;
         var input17: haxe.io.Bytes = __ctx.input;
-        var inPos18: Int = __ctx.inPos;
-        __ctx.inPos = inPos18 + 1;
-        this.chargedObjectDisabled = input17.get(inPos18) != 0;
+        this.chargedObjectDisabled = input17.get(__ctx.inPos++) != 0;
         var input18: haxe.io.Bytes = __ctx.input;
-        var inPos19: Int = __ctx.inPos;
-        __ctx.inPos = inPos19 + 1;
-        this.freeObjectDisabled = input18.get(inPos19) != 0;
+        this.freeObjectDisabled = input18.get(__ctx.inPos++) != 0;
         var input19: haxe.io.Bytes = __ctx.input;
-        var inPos20: Int = __ctx.inPos;
-        __ctx.inPos = inPos20 + 1;
-        this.oneShotProtectionDisabled = input19.get(inPos20) != 0;
+        this.oneShotProtectionDisabled = input19.get(__ctx.inPos++) != 0;
         var input20: haxe.io.Bytes = __ctx.input;
-        var inPos21: Int = __ctx.inPos;
-        __ctx.inPos = inPos21 + 1;
-        this.affixesDisabled = input20.get(inPos21) != 0;
+        this.affixesDisabled = input20.get(__ctx.inPos++) != 0;
         var input21: haxe.io.Bytes = __ctx.input;
-        var inPos22: Int = __ctx.inPos;
-        __ctx.inPos = inPos22 + 1;
-        this.authorizeDoublons = input21.get(inPos22) != 0;
+        this.authorizeDoublons = input21.get(__ctx.inPos++) != 0;
         var input22: haxe.io.Bytes = __ctx.input;
-        var inPos23: Int = __ctx.inPos;
-        __ctx.inPos = inPos23 + 1;
-        this.unlockFountain = input22.get(inPos23) != 0;
+        this.unlockFountain = input22.get(__ctx.inPos++) != 0;
         var input23: haxe.io.Bytes = __ctx.input;
-        var inPos24: Int = __ctx.inPos;
-        __ctx.inPos = inPos24 + 1;
-        this.oldShopCategories = input23.get(inPos24) != 0;
+        this.oldShopCategories = input23.get(__ctx.inPos++) != 0;
         var input24: haxe.io.Bytes = __ctx.input;
-        var inPos25: Int = __ctx.inPos;
-        __ctx.inPos = inPos25 + 1;
-        this.curseHitOnePercent = input24.get(inPos25) != 0;
+        this.curseHitOnePercent = input24.get(__ctx.inPos++) != 0;
         var input25: haxe.io.Bytes = __ctx.input;
-        var inPos26: Int = __ctx.inPos;
-        var var241: Int = inPos26;
-        __ctx.inPos = inPos26 + 1;
-        var var243: Int = input25.get(inPos26);
+        var var243: Int = input25.get(__ctx.inPos++);
         if (var243 == 128) {
             var243 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -2702,45 +2632,30 @@ class CustomGameData implements hxbit.Serializable {
         }
         this.prctForge = var22;
         var input26: haxe.io.Bytes = __ctx.input;
-        var inPos27: Int = __ctx.inPos;
-        var var266: Int = inPos27;
-        __ctx.inPos = inPos27 + 1;
-        var var268: Int = input26.get(inPos27);
+        var var268: Int = input26.get(__ctx.inPos++);
         if (var268 == 128) {
             var268 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.timerPermanent = var268;
         var input27: haxe.io.Bytes = __ctx.input;
-        var inPos28: Int = __ctx.inPos;
-        var var278: Int = inPos28;
-        __ctx.inPos = inPos28 + 1;
-        var var280: Int = input27.get(inPos28);
+        var var280: Int = input27.get(__ctx.inPos++);
         if (var280 == 128) {
             var280 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.carriedInfection = var280;
         var input28: haxe.io.Bytes = __ctx.input;
-        var inPos29: Int = __ctx.inPos;
-        __ctx.inPos = inPos29 + 1;
-        this.hasInfection = input28.get(inPos29) != 0;
+        this.hasInfection = input28.get(__ctx.inPos++) != 0;
         var input29: haxe.io.Bytes = __ctx.input;
-        var inPos30: Int = __ctx.inPos;
-        __ctx.inPos = inPos30 + 1;
-        this.hasInfectionForEasyDifficulties = input29.get(inPos30) != 0;
+        this.hasInfectionForEasyDifficulties = input29.get(__ctx.inPos++) != 0;
         var input30: haxe.io.Bytes = __ctx.input;
-        var inPos31: Int = __ctx.inPos;
-        __ctx.inPos = inPos31 + 1;
-        this.potionHealInfectionDisabled = input30.get(inPos31) != 0;
+        this.potionHealInfectionDisabled = input30.get(__ctx.inPos++) != 0;
         var float: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.prctOfInfectedFood = float;
         var input31: haxe.io.Bytes = __ctx.input;
-        var inPos32: Int = __ctx.inPos;
-        var var316: Int = inPos32;
-        __ctx.inPos = inPos32 + 1;
-        var var318: Int = input31.get(inPos32);
+        var var318: Int = input31.get(__ctx.inPos++);
         if (var318 == 128) {
             var318 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -2755,13 +2670,8 @@ class CustomGameData implements hxbit.Serializable {
             for (var332 in 0...var331) {
                 var input32: haxe.io.Bytes;
                 input32 = __ctx.input;
-                var inPos3: Int;
-                inPos3 = __ctx.inPos;
-                var var32: Int;
-                var32 = inPos3;
-                __ctx.inPos = inPos3 + 1;
                 var var335: Int;
-                var335 = input32.get(inPos3);
+                var335 = input32.get(__ctx.inPos++);
                 if (var335 == 128) {
                     var335 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -2777,10 +2687,7 @@ class CustomGameData implements hxbit.Serializable {
         }
         this.itemsLocked = var28;
         var input33: haxe.io.Bytes = __ctx.input;
-        var inPos33: Int = __ctx.inPos;
-        var var353: Int = inPos33;
-        __ctx.inPos = inPos33 + 1;
-        var var355: Int = input33.get(inPos33);
+        var var355: Int = input33.get(__ctx.inPos++);
         if (var355 == 128) {
             var355 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -2794,13 +2701,8 @@ class CustomGameData implements hxbit.Serializable {
             for (var372 in 0...var371) {
                 var input34: haxe.io.Bytes;
                 input34 = __ctx.input;
-                var inPos34: Int;
-                inPos34 = __ctx.inPos;
-                var var375: Int;
-                var375 = inPos34;
-                __ctx.inPos = inPos34 + 1;
                 var e01: Int;
-                e01 = input34.get(inPos34);
+                e01 = input34.get(__ctx.inPos++);
                 if (e01 == 128) {
                     e01 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -2810,18 +2712,11 @@ class CustomGameData implements hxbit.Serializable {
         }
         this.gpEnabled = var36;
         var input35: haxe.io.Bytes = __ctx.input;
-        var inPos35: Int = __ctx.inPos;
-        __ctx.inPos = inPos35 + 1;
-        this.randomSkin = input35.get(inPos35) != 0;
+        this.randomSkin = input35.get(__ctx.inPos++) != 0;
         var input36: haxe.io.Bytes = __ctx.input;
-        var inPos36: Int = __ctx.inPos;
-        __ctx.inPos = inPos36 + 1;
-        this.randomSkinEveryLevel = input36.get(inPos36) != 0;
+        this.randomSkinEveryLevel = input36.get(__ctx.inPos++) != 0;
         var input37: haxe.io.Bytes = __ctx.input;
-        var inPos37: Int = __ctx.inPos;
-        var var403: Int = inPos37;
-        __ctx.inPos = inPos37 + 1;
-        var var405: Int = input37.get(inPos37);
+        var var405: Int = input37.get(__ctx.inPos++);
         if (var405 == 128) {
             var405 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -2835,13 +2730,8 @@ class CustomGameData implements hxbit.Serializable {
             for (var422 in 0...var421) {
                 var input38: haxe.io.Bytes;
                 input38 = __ctx.input;
-                var inPos38: Int;
-                inPos38 = __ctx.inPos;
-                var var425: Int;
-                var425 = inPos38;
-                __ctx.inPos = inPos38 + 1;
                 var var427: Int;
-                var427 = input38.get(inPos38);
+                var427 = input38.get(__ctx.inPos++);
                 if (var427 == 128) {
                     var427 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -2857,30 +2747,21 @@ class CustomGameData implements hxbit.Serializable {
         }
         this.skinsLocked = var415;
         var input39: haxe.io.Bytes = __ctx.input;
-        var inPos39: Int = __ctx.inPos;
-        var var447: Int = inPos39;
-        __ctx.inPos = inPos39 + 1;
-        var var449: Int = input39.get(inPos39);
+        var var449: Int = input39.get(__ctx.inPos++);
         if (var449 == 128) {
             var449 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.preset = var449;
         var input40: haxe.io.Bytes = __ctx.input;
-        var inPos40: Int = __ctx.inPos;
-        var var459: Int = inPos40;
-        __ctx.inPos = inPos40 + 1;
-        var var461: Int = input40.get(inPos40);
+        var var461: Int = input40.get(__ctx.inPos++);
         if (var461 == 128) {
             var461 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.fixedSeed = var461;
         var input41: haxe.io.Bytes = __ctx.input;
-        var inPos41: Int = __ctx.inPos;
-        var var471: Int = inPos41;
-        __ctx.inPos = inPos41 + 1;
-        var var473: Int = input41.get(inPos41);
+        var var473: Int = input41.get(__ctx.inPos++);
         if (var473 == 128) {
             var473 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -2895,10 +2776,7 @@ class CustomGameData implements hxbit.Serializable {
             fbits--;
             id = null;
             var input42: haxe.io.Bytes = __ctx.input;
-            var inPos42: Int = __ctx.inPos;
-            var var484: Int = inPos42;
-            __ctx.inPos = inPos42 + 1;
-            forgeLevel = input42.get(inPos42);
+            forgeLevel = input42.get(__ctx.inPos++);
             if (forgeLevel == 128) {
                 forgeLevel = __ctx.input.getInt32(__ctx.inPos);
                 __ctx.inPos += 4;
@@ -2906,13 +2784,8 @@ class CustomGameData implements hxbit.Serializable {
             if (fbits & 1 != 0) {
                 var input43: haxe.io.Bytes;
                 input43 = __ctx.input;
-                var inPos43: Int;
-                inPos43 = __ctx.inPos;
-                var var498: Int;
-                var498 = inPos43;
-                __ctx.inPos = inPos43 + 1;
                 var var500: Int;
-                var500 = input43.get(inPos43);
+                var500 = input43.get(__ctx.inPos++);
                 if (var500 == 128) {
                     var500 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -2928,10 +2801,7 @@ class CustomGameData implements hxbit.Serializable {
             this.forcedLeftWeapon = { forgeLevel: forgeLevel, id: id };
         }
         var input44: haxe.io.Bytes = __ctx.input;
-        var inPos44: Int = __ctx.inPos;
-        var var519: Int = inPos44;
-        __ctx.inPos = inPos44 + 1;
-        var var521: Int = input44.get(inPos44);
+        var var521: Int = input44.get(__ctx.inPos++);
         if (var521 == 128) {
             var521 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -2943,10 +2813,7 @@ class CustomGameData implements hxbit.Serializable {
             fbits--;
             id = null;
             var input45: haxe.io.Bytes = __ctx.input;
-            var inPos45: Int = __ctx.inPos;
-            var var533: Int = inPos45;
-            __ctx.inPos = inPos45 + 1;
-            forgeLevel = input45.get(inPos45);
+            forgeLevel = input45.get(__ctx.inPos++);
             if (forgeLevel == 128) {
                 forgeLevel = __ctx.input.getInt32(__ctx.inPos);
                 __ctx.inPos += 4;
@@ -2954,13 +2821,8 @@ class CustomGameData implements hxbit.Serializable {
             if (fbits & 1 != 0) {
                 var input46: haxe.io.Bytes;
                 input46 = __ctx.input;
-                var inPos46: Int;
-                inPos46 = __ctx.inPos;
-                var var547: Int;
-                var547 = inPos46;
-                __ctx.inPos = inPos46 + 1;
                 var var549: Int;
-                var549 = input46.get(inPos46);
+                var549 = input46.get(__ctx.inPos++);
                 if (var549 == 128) {
                     var549 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -2976,10 +2838,7 @@ class CustomGameData implements hxbit.Serializable {
             this.forcedRightWeapon = { forgeLevel: forgeLevel, id: id };
         }
         var input47: haxe.io.Bytes = __ctx.input;
-        var inPos47: Int = __ctx.inPos;
-        var var568: Int = inPos47;
-        __ctx.inPos = inPos47 + 1;
-        var var570: Int = input47.get(inPos47);
+        var var570: Int = input47.get(__ctx.inPos++);
         if (var570 == 128) {
             var570 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -2991,10 +2850,7 @@ class CustomGameData implements hxbit.Serializable {
             fbits--;
             id = null;
             var input48: haxe.io.Bytes = __ctx.input;
-            var inPos48: Int = __ctx.inPos;
-            var var582: Int = inPos48;
-            __ctx.inPos = inPos48 + 1;
-            forgeLevel = input48.get(inPos48);
+            forgeLevel = input48.get(__ctx.inPos++);
             if (forgeLevel == 128) {
                 forgeLevel = __ctx.input.getInt32(__ctx.inPos);
                 __ctx.inPos += 4;
@@ -3002,13 +2858,8 @@ class CustomGameData implements hxbit.Serializable {
             if (fbits & 1 != 0) {
                 var input49: haxe.io.Bytes;
                 input49 = __ctx.input;
-                var inPos49: Int;
-                inPos49 = __ctx.inPos;
-                var var596: Int;
-                var596 = inPos49;
-                __ctx.inPos = inPos49 + 1;
                 var var598: Int;
-                var598 = input49.get(inPos49);
+                var598 = input49.get(__ctx.inPos++);
                 if (var598 == 128) {
                     var598 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -3024,10 +2875,7 @@ class CustomGameData implements hxbit.Serializable {
             this.forcedLeftSkill = { forgeLevel: forgeLevel, id: id };
         }
         var input50: haxe.io.Bytes = __ctx.input;
-        var inPos50: Int = __ctx.inPos;
-        var var617: Int = inPos50;
-        __ctx.inPos = inPos50 + 1;
-        var var619: Int = input50.get(inPos50);
+        var var619: Int = input50.get(__ctx.inPos++);
         if (var619 == 128) {
             var619 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -3039,10 +2887,7 @@ class CustomGameData implements hxbit.Serializable {
             fbits--;
             id = null;
             var input51: haxe.io.Bytes = __ctx.input;
-            var inPos51: Int = __ctx.inPos;
-            var var631: Int = inPos51;
-            __ctx.inPos = inPos51 + 1;
-            forgeLevel = input51.get(inPos51);
+            forgeLevel = input51.get(__ctx.inPos++);
             if (forgeLevel == 128) {
                 forgeLevel = __ctx.input.getInt32(__ctx.inPos);
                 __ctx.inPos += 4;
@@ -3050,13 +2895,8 @@ class CustomGameData implements hxbit.Serializable {
             if (fbits & 1 != 0) {
                 var input52: haxe.io.Bytes;
                 input52 = __ctx.input;
-                var inPos52: Int;
-                inPos52 = __ctx.inPos;
-                var var645: Int;
-                var645 = inPos52;
-                __ctx.inPos = inPos52 + 1;
                 var var647: Int;
-                var647 = input52.get(inPos52);
+                var647 = input52.get(__ctx.inPos++);
                 if (var647 == 128) {
                     var647 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -3072,26 +2912,15 @@ class CustomGameData implements hxbit.Serializable {
             this.forcedRightSkill = { forgeLevel: forgeLevel, id: id };
         }
         var input53: haxe.io.Bytes = __ctx.input;
-        var inPos53: Int = __ctx.inPos;
-        __ctx.inPos = inPos53 + 1;
-        this.useCustomBindings = input53.get(inPos53) != 0;
+        this.useCustomBindings = input53.get(__ctx.inPos++) != 0;
         var input54: haxe.io.Bytes = __ctx.input;
-        var inPos54: Int = __ctx.inPos;
-        __ctx.inPos = inPos54 + 1;
-        this.hasLockedTooManyItems = input54.get(inPos54) != 0;
+        this.hasLockedTooManyItems = input54.get(__ctx.inPos++) != 0;
         var input55: haxe.io.Bytes = __ctx.input;
-        var inPos55: Int = __ctx.inPos;
-        __ctx.inPos = inPos55 + 1;
-        this.randomHead = input55.get(inPos55) != 0;
+        this.randomHead = input55.get(__ctx.inPos++) != 0;
         var input56: haxe.io.Bytes = __ctx.input;
-        var inPos56: Int = __ctx.inPos;
-        __ctx.inPos = inPos56 + 1;
-        this.randomHeadEveryLevel = input56.get(inPos56) != 0;
+        this.randomHeadEveryLevel = input56.get(__ctx.inPos++) != 0;
         var input57: haxe.io.Bytes = __ctx.input;
-        var inPos57: Int = __ctx.inPos;
-        var var694: Int = inPos57;
-        __ctx.inPos = inPos57 + 1;
-        var var696: Int = input57.get(inPos57);
+        var var696: Int = input57.get(__ctx.inPos++);
         if (var696 == 128) {
             var696 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -3105,13 +2934,8 @@ class CustomGameData implements hxbit.Serializable {
             for (var713 in 0...var712) {
                 var input58: haxe.io.Bytes;
                 input58 = __ctx.input;
-                var inPos58: Int;
-                inPos58 = __ctx.inPos;
-                var var716: Int;
-                var716 = inPos58;
-                __ctx.inPos = inPos58 + 1;
                 var var718: Int;
-                var718 = input58.get(inPos58);
+                var718 = input58.get(__ctx.inPos++);
                 if (var718 == 128) {
                     var718 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;

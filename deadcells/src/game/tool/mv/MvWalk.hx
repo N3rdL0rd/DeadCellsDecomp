@@ -894,14 +894,7 @@ class MvWalk extends tool.AutoMove {
         schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
         schema.fieldsNames.push("curJump");
         var schemaFieldsTypes: Array<hxbit.PropTypeDesc> = cast schema.fieldsTypes;
-        var var8: hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }> = new hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }>(6);
-        var8[0] = cast { name: "fx", opt: false, type: hxbit.PropTypeDesc.PFloat };
-        var8[1] = cast { name: "hei", opt: false, type: hxbit.PropTypeDesc.PFloat };
-        var8[2] = cast { name: "ratio", opt: false, type: hxbit.PropTypeDesc.PFloat };
-        var8[3] = cast { name: "spd", opt: false, type: hxbit.PropTypeDesc.PFloat };
-        var8[4] = cast { name: "tx", opt: false, type: hxbit.PropTypeDesc.PFloat };
-        var8[5] = cast { name: "y", opt: false, type: hxbit.PropTypeDesc.PFloat };
-        schemaFieldsTypes.push(hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc(var8)));
+        schemaFieldsTypes.push(hxbit.PropTypeDesc.PObj([{ name: "fx", opt: false, type: hxbit.PropTypeDesc.PFloat }, { name: "hei", opt: false, type: hxbit.PropTypeDesc.PFloat }, { name: "ratio", opt: false, type: hxbit.PropTypeDesc.PFloat }, { name: "spd", opt: false, type: hxbit.PropTypeDesc.PFloat }, { name: "tx", opt: false, type: hxbit.PropTypeDesc.PFloat }, { name: "y", opt: false, type: hxbit.PropTypeDesc.PFloat }]));
         schema.isFinal = hxbit.Serializer.isClassFinal(tool.mv.MvWalk.__clid);
         return schema;
     }

@@ -29,18 +29,19 @@ class TopClockTower extends level.LevelStruct {
             var10 = false;
             tool.DLC.installMaskCacheDirty = false;
         }
-        var var46: Int = Type.enumIndex(tool.DLCId.Purple);
+        var var46: tool.DLCId = tool.DLCId.Purple;
         switch (var46) {
-            case 0:
+            case RiseOfTheGiant:
                 var10 = tool.DLC.installMask & 1 != 0;
-            case 1:
+            case BadSeed:
                 var10 = tool.DLC.installMask & 2 != 0;
-            case 2:
+            case FatalFalls:
                 var10 = tool.DLC.installMask & 4 != 0;
-            case 3:
+            case TheQueenAndTheSea:
                 var10 = tool.DLC.installMask & 8 != 0;
-            case 4:
+            case Purple:
                 var10 = tool.DLC.installMask & 16 != 0;
+        
         }
         if (var10 && cast(this.user.story.getNpcProgress(NpcId.AlucardNpc), Int) > 2) {
             if (!tool.utils.GameUtils.haveVisitedBiome("DookuCastle")) {
@@ -77,18 +78,19 @@ class TopClockTower extends level.LevelStruct {
             var2 = false;
             tool.DLC.installMaskCacheDirty = false;
         }
-        var var33: Int = Type.enumIndex(tool.DLCId.Purple);
+        var var33: tool.DLCId = tool.DLCId.Purple;
         switch (var33) {
-            case 0:
+            case RiseOfTheGiant:
                 var2 = tool.DLC.installMask & 1 != 0;
-            case 1:
+            case BadSeed:
                 var2 = tool.DLC.installMask & 2 != 0;
-            case 2:
+            case FatalFalls:
                 var2 = tool.DLC.installMask & 4 != 0;
-            case 3:
+            case TheQueenAndTheSea:
                 var2 = tool.DLC.installMask & 8 != 0;
-            case 4:
+            case Purple:
                 var2 = tool.DLC.installMask & 16 != 0;
+        
         }
         if (var2 && cast(this.user.story.getNpcProgress(NpcId.AlucardNpc), Int) >= 3) {
             var userStory: tool.StoryManager = this.user.story;

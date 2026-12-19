@@ -3029,11 +3029,7 @@ class BossRushChest extends en.Interactive {
         schema.fieldsTypes.push(hxbit.PropTypeDesc.PArray((hxbit.PropTypeDesc.PSerializable("tool.InventItem") : Dynamic)));
         schema.fieldsNames.push("blueprints");
         var schemaFieldsTypes: Array<hxbit.PropTypeDesc> = cast schema.fieldsTypes;
-        var var7: hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }> = new hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }>(3);
-        var7[0] = cast { name: "flawless", opt: false, type: hxbit.PropTypeDesc.PBool };
-        var7[1] = cast { name: "kind", opt: false, type: hxbit.PropTypeDesc.PString };
-        var7[2] = cast { name: "step", opt: false, type: hxbit.PropTypeDesc.PInt };
-        schemaFieldsTypes.push(hxbit.PropTypeDesc.PArray((hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc(var7)) : Dynamic)));
+        schemaFieldsTypes.push(hxbit.PropTypeDesc.PArray((hxbit.PropTypeDesc.PObj([{ name: "flawless", opt: false, type: hxbit.PropTypeDesc.PBool }, { name: "kind", opt: false, type: hxbit.PropTypeDesc.PString }, { name: "step", opt: false, type: hxbit.PropTypeDesc.PInt }]) : Dynamic)));
         schema.fieldsNames.push("contentPopIdx");
         schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
         schema.fieldsNames.push("bpPopIdx");
