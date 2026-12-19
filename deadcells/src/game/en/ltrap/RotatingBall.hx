@@ -156,6 +156,8 @@ class RotatingBall extends en.LevelTrap {
     }
 
     public function setBallSprite(): Void {
+        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNs: Null<Bool> = null;
         var var2: Null<Int> = 0;
         var var5: Null<Float> = 0.5;
         var var6: Null<Float> = 0.5;
@@ -169,16 +171,16 @@ class RotatingBall extends en.LevelTrap {
             var2 = 0;
         }
         var hSprite: HSprite = new HSprite(Assets.gameElements, (Main.ME != null && Main.ME.options.noBlood == false ? "spikeBall" : "spikeBall_noblood"), var2, null);
-        if (null != null) {
-            null.addChild(hSprite);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = cast(var5, Float);
         pivot2.centerFactorY = cast(var6, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        if (__dcNs != null) {
+            hSprite.smooth = __dcNs;
         }
         this.ball = hSprite;
         this._level.scroller.addChildAt(this.ball, this.curLayer);

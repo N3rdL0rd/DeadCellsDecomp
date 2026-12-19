@@ -25,6 +25,7 @@ class GiantDeath4 extends GameCinematic {
     public var bossGlobalFx: HSprite;
 
     public function new(hero: en.Hero) {
+        var __dcNs: Null<Bool> = null;
         super();
         this.hero = hero;
         var boss3: en.mob.Boss = hero._level.boss;
@@ -43,8 +44,8 @@ class GiantDeath4 extends GameCinematic {
         pivot3.centerFactorY = 0.0;
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        if (__dcNs != null) {
+            hSprite.smooth = __dcNs;
         }
         this.bossHeadFx = hSprite;
         this.bossHeadFx.blendMode = h2d.BlendMode.Add;
@@ -64,8 +65,8 @@ class GiantDeath4 extends GameCinematic {
         pivot4.centerFactorY = 0.0;
         pivot4.usingFactor = true;
         pivot4.isUndefined = false;
-        if (null != null) {
-            hSprite2.smooth = null;
+        if (__dcNs != null) {
+            hSprite2.smooth = __dcNs;
         }
         this.bossJawsFx = hSprite2;
         this.bossJawsFx.blendMode = h2d.BlendMode.Add;
@@ -84,8 +85,8 @@ class GiantDeath4 extends GameCinematic {
         pivot5.centerFactorY = 0.0;
         pivot5.usingFactor = true;
         pivot5.isUndefined = false;
-        if (null != null) {
-            hSprite3.smooth = null;
+        if (__dcNs != null) {
+            hSprite3.smooth = __dcNs;
         }
         this.bossGlobalFx = hSprite3;
         var bossGlobalFxPivot: SpritePivot = this.bossGlobalFx.pivot;

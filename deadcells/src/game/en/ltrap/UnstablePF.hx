@@ -137,71 +137,7 @@ class UnstablePF extends en.LevelTrap {
         var var54: FrameData;
         var arg0Spr: HSprite = this.spr;
         var arg0TIdle: String = this.tIdle;
-        if (null != null) {
-            if (null.pages == null || null.pages.length == 0) {
-                throw "sprite sheet has no backing texture, please generate one";
-            }
-            if (arg0TIdle == null) {
-                arg0Spr.groupName = null;
-                arg0Spr.group = null;
-                arg0Spr.frameData = null;
-            }
-            if (arg0Spr.allocated && arg0Spr.lib != null) {
-                arg0Spr.lib.removeChild(arg0Spr);
-            }
-            arg0Spr.lib = null;
-            if (arg0Spr.allocated) {
-                arg0Spr.lib.addChild(arg0Spr);
-            }
-            if (arg0Spr.pivot.isUndefined) {
-                pivot2 = arg0Spr.pivot;
-                pivot2.centerFactorX = arg0Spr.lib.defaultCenterX;
-                pivot2.centerFactorY = arg0Spr.lib.defaultCenterY;
-                pivot2.usingFactor = true;
-                pivot2.isUndefined = false;
-            }
-        }
-        if (arg0TIdle != null && arg0TIdle != arg0Spr.groupName) {
-            arg0Spr.groupName = arg0TIdle;
-        }
-        if (!arg0Spr.destroyed && arg0Spr.lib != null && arg0Spr.groupName != null) {
-            var lib3: SpriteLib = arg0Spr.lib;
-            var groupName2: String = arg0Spr.groupName;
-            if (groupName2 == null) {
-                var49 = lib3.currentGroup;
-            } else {
-                var49 = lib3.groups.get(groupName2);
-            }
-            arg0Spr.group = var49;
-            var lib2: SpriteLib = arg0Spr.lib;
-            var groupName3: String = arg0Spr.groupName;
-            if (groupName3 == null) {
-                var51 = lib2.currentGroup;
-            } else {
-                var51 = lib2.groups.get(groupName3);
-            }
-            if (var51 == null) {
-                var54 = null;
-            } else {
-                var54 = var51.frames[0];
-            }
-            arg0Spr.frameData = var54;
-            if (arg0Spr.frameData == null) {
-                throw 'Unknown frame: ${arg0Spr.groupName}(${0})';
-            }
-            if (arg0Spr.rawTile == null) {
-                arg0Spr.rawTile = arg0Spr.lib.pages[arg0Spr.frameData.page].clone();
-            } else {
-                arg0Spr.rawTile.setTexture(arg0Spr.lib.pages[arg0Spr.frameData.page].innerTex);
-            }
-            if (arg0Spr.lastPage != arg0Spr.frameData.page && arg0Spr.onPageChange != null) {
-                arg0Spr.onPageChange();
-            }
-            arg0Spr.lastPage = arg0Spr.frameData.page;
-            arg0Spr.setFrame(0);
-        } else {
-            arg0Spr.setEmptyTexture();
-        }
+                arg0Spr.set(null, arg0TIdle, 0);
     });
             case 1:
                 this.sprOffsetY = (8 + Std.random(17)) * (Std.random(2) * 2 - 1);

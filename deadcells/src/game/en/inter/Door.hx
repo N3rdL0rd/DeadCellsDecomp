@@ -2308,128 +2308,14 @@ class Door extends en.Interactive {
                 side8 = this.side;
                 var openSideId2: String;
                 openSideId2 = this.openSideId;
-                if (null != null) {
-                    if (null.pages == null || null.pages.length == 0) {
-                        throw "sprite sheet has no backing texture, please generate one";
-                    }
-                    if (openSideId2 == null) {
-                        side8.groupName = null;
-                        side8.group = null;
-                        side8.frameData = null;
-                    }
-                    if (side8.allocated && side8.lib != null) {
-                        side8.lib.removeChild(side8);
-                    }
-                    side8.lib = null;
-                    if (side8.allocated) {
-                        side8.lib.addChild(side8);
-                    }
-                    if (side8.pivot.isUndefined) {
-                        var pivot2: SpritePivot;
-                        pivot2 = side8.pivot;
-                        pivot2.centerFactorX = side8.lib.defaultCenterX;
-                        pivot2.centerFactorY = side8.lib.defaultCenterY;
-                        pivot2.usingFactor = true;
-                        pivot2.isUndefined = false;
-                    }
-                }
-                if (openSideId2 != null && openSideId2 != side8.groupName) {
-                    side8.groupName = openSideId2;
-                }
-                if (!side8.destroyed && side8.lib != null && side8.groupName != null) {
-                    var lib3: SpriteLib;
-                    lib3 = side8.lib;
-                    var groupName2: String;
-                    groupName2 = side8.groupName;
-                    var var433: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
-                    side8.group = var433;
-                    var lib2: SpriteLib;
-                    lib2 = side8.lib;
-                    var groupName3: String;
-                    groupName3 = side8.groupName;
-                    var var435: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
-                    var var438: FrameData = (var435 == null ? null : var435.frames[0]);
-                    side8.frameData = var438;
-                    if (side8.frameData == null) {
-                        throw 'Unknown frame: ${side8.groupName}(${0})';
-                    }
-                    if (side8.rawTile == null) {
-                        side8.rawTile = side8.lib.pages[side8.frameData.page].clone();
-                    } else {
-                        side8.rawTile.setTexture(side8.lib.pages[side8.frameData.page].innerTex);
-                    }
-                    if (side8.lastPage != side8.frameData.page && side8.onPageChange != null) {
-                        side8.onPageChange();
-                    }
-                    side8.lastPage = side8.frameData.page;
-                    side8.setFrame(0);
-                } else {
-                    side8.setEmptyTexture();
-                }
+                                side8.set(null, openSideId2, 0);
             }
             if (this.fxOpenFactor < r && this.side.groupName != this.closedSideId) {
                 var side9: HSprite;
                 side9 = this.side;
                 var closedSideId2: String;
                 closedSideId2 = this.closedSideId;
-                if (null != null) {
-                    if (null.pages == null || null.pages.length == 0) {
-                        throw "sprite sheet has no backing texture, please generate one";
-                    }
-                    if (closedSideId2 == null) {
-                        side9.groupName = null;
-                        side9.group = null;
-                        side9.frameData = null;
-                    }
-                    if (side9.allocated && side9.lib != null) {
-                        side9.lib.removeChild(side9);
-                    }
-                    side9.lib = null;
-                    if (side9.allocated) {
-                        side9.lib.addChild(side9);
-                    }
-                    if (side9.pivot.isUndefined) {
-                        var pivot3: SpritePivot;
-                        pivot3 = side9.pivot;
-                        pivot3.centerFactorX = side9.lib.defaultCenterX;
-                        pivot3.centerFactorY = side9.lib.defaultCenterY;
-                        pivot3.usingFactor = true;
-                        pivot3.isUndefined = false;
-                    }
-                }
-                if (closedSideId2 != null && closedSideId2 != side9.groupName) {
-                    side9.groupName = closedSideId2;
-                }
-                if (!side9.destroyed && side9.lib != null && side9.groupName != null) {
-                    var lib4: SpriteLib;
-                    lib4 = side9.lib;
-                    var groupName4: String;
-                    groupName4 = side9.groupName;
-                    var var507: LibGroup = (groupName4 == null ? lib4.currentGroup : lib4.groups.get(groupName4));
-                    side9.group = var507;
-                    var lib5: SpriteLib;
-                    lib5 = side9.lib;
-                    var groupName5: String;
-                    groupName5 = side9.groupName;
-                    var var512: LibGroup = (groupName5 == null ? lib5.currentGroup : lib5.groups.get(groupName5));
-                    var var515: FrameData = (var512 == null ? null : var512.frames[0]);
-                    side9.frameData = var515;
-                    if (side9.frameData == null) {
-                        throw 'Unknown frame: ${side9.groupName}(${0})';
-                    }
-                    if (side9.rawTile == null) {
-                        side9.rawTile = side9.lib.pages[side9.frameData.page].clone();
-                    } else {
-                        side9.rawTile.setTexture(side9.lib.pages[side9.frameData.page].innerTex);
-                    }
-                    if (side9.lastPage != side9.frameData.page && side9.onPageChange != null) {
-                        side9.onPageChange();
-                    }
-                    side9.lastPage = side9.frameData.page;
-                    side9.setFrame(0);
-                } else {
-                    side9.setEmptyTexture();
-                }
+                                side9.set(null, closedSideId2, 0);
             }
         }
         var gradient2: HSprite = this.gradient;

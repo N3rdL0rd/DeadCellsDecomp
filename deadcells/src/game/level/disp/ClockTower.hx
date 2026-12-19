@@ -327,6 +327,8 @@ class ClockTower extends BiomeDisp {
     }
 
     public override function decorateRoom(r: Room): Void {
+        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNs: Null<Bool> = null;
         var mcx: Int;
         var mcy: Int;
         var var19: Null<Float>;
@@ -348,16 +350,16 @@ class ClockTower extends BiomeDisp {
                     var19 = 0.0;
                 }
                 e = new HSprite(this.level.slib, "bridgeArch", 0, null);
-                if (null != null) {
-                    null.addChild(e);
+                if (__dcNp != null) {
+                    __dcNp.addChild(e);
                 }
                 ePivot = e.pivot;
                 ePivot.centerFactorX = cast(var19, Float);
                 ePivot.centerFactorY = cast(var20, Float);
                 ePivot.usingFactor = true;
                 ePivot.isUndefined = false;
-                if (null != null) {
-                    e.smooth = null;
+                if (__dcNs != null) {
+                    e.smooth = __dcNs;
                 }
                 e.blendMode = h2d.BlendMode.None;
                 e.posChanged = true;

@@ -59,6 +59,8 @@ class TwitchChest extends en.Interactive {
     }
 
     public override function initGfx(): Void {
+        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNs: Null<Bool> = null;
         super.initGfx();
         super.enableBar(16776960, false);
         var var4: Null<Int> = 0;
@@ -74,16 +76,16 @@ class TwitchChest extends en.Interactive {
             var4 = 0;
         }
         var hSprite: HSprite = new HSprite(Assets.common, "chestTwRockBack", var4, null);
-        if (null != null) {
-            null.addChild(hSprite);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = cast(var6, Float);
         pivot2.centerFactorY = cast(var7, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        if (__dcNs != null) {
+            hSprite.smooth = __dcNs;
         }
         this.rockBack = hSprite;
         this._level.scroller.addChildAt(this.rockBack, Const.DP_ROOM_BACK);
@@ -105,16 +107,16 @@ class TwitchChest extends en.Interactive {
             var98 = 0;
         }
         var hSprite2: HSprite = new HSprite(Assets.common, "chestTwRockFront", var98, null);
-        if (null != null) {
-            null.addChild(hSprite2);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite2);
         }
         var pivot3: SpritePivot = hSprite2.pivot;
         pivot3.centerFactorX = cast(var100, Float);
         pivot3.centerFactorY = cast(var102, Float);
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
-        if (null != null) {
-            hSprite2.smooth = null;
+        if (__dcNs != null) {
+            hSprite2.smooth = __dcNs;
         }
         this.rockFront = hSprite2;
         this._level.scroller.addChildAt(this.rockFront, Const.DP_ROOM_BACK);
@@ -144,16 +146,16 @@ class TwitchChest extends en.Interactive {
             var163 = 0;
         }
         var hSprite3: HSprite = new HSprite(Assets.common, "chestTwRune", var163, null);
-        if (null != null) {
-            null.addChild(hSprite3);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite3);
         }
         var pivot4: SpritePivot = hSprite3.pivot;
         pivot4.centerFactorX = cast(var165, Float);
         pivot4.centerFactorY = cast(var41, Float);
         pivot4.usingFactor = true;
         pivot4.isUndefined = false;
-        if (null != null) {
-            hSprite3.smooth = null;
+        if (__dcNs != null) {
+            hSprite3.smooth = __dcNs;
         }
         this.rune = hSprite3;
         this._level.scroller.addChildAt(this.rune, Const.DP_ROOM_BACK);
@@ -170,16 +172,16 @@ class TwitchChest extends en.Interactive {
             var185 = 0;
         }
         var hSprite4: HSprite = new HSprite(Assets.common, "chestTwRuneGlow", var185, null);
-        if (null != null) {
-            null.addChild(hSprite4);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite4);
         }
         var pivot5: SpritePivot = hSprite4.pivot;
         pivot5.centerFactorX = cast(var187, Float);
         pivot5.centerFactorY = cast(var47, Float);
         pivot5.usingFactor = true;
         pivot5.isUndefined = false;
-        if (null != null) {
-            hSprite4.smooth = null;
+        if (__dcNs != null) {
+            hSprite4.smooth = __dcNs;
         }
         this.runeGlow = hSprite4;
         this.runeGlow.blendMode = h2d.BlendMode.Add;

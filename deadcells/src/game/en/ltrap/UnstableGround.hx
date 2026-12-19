@@ -30,6 +30,7 @@ class UnstableGround extends en.LevelTrap {
     }
 
     public override function initGfx(): Void {
+        var __dcNs: Null<Bool> = null;
         var leftEdge: Bool;
         var rightEdge: Bool;
         var tname: String;
@@ -74,8 +75,8 @@ class UnstableGround extends en.LevelTrap {
             sprPivot.centerFactorY = cast(var36, Float);
             sprPivot.usingFactor = true;
             sprPivot.isUndefined = false;
-            if (null != null) {
-                spr.smooth = null;
+            if (__dcNs != null) {
+                spr.smooth = __dcNs;
             }
             spr.posChanged = true;
             spr.x = i * 24;

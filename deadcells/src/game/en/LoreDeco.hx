@@ -26,6 +26,8 @@ class LoreDeco {
     public var atlas: SpriteLib;
 
     public function new(lDisp: LevelDisp, m: Marker, casePosX: Int, casePosY: Int, xr: Float, yr: Float, setFlags: Null<Int>, abortFlags: Null<Int>, onBounds: ((Int, Int, Int, Int, Float, Float, Float, Float) -> Void), _templateFlip: Null<Bool>, dir: Null<Int>, ratio: Float = 0.5, reload: Bool = true) {
+        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNs: Null<Bool> = null;
         if (_templateFlip == null) {
             false;
         }
@@ -86,8 +88,8 @@ class LoreDeco {
                 }
                 var hSprite: HSprite;
                 hSprite = new HSprite(this.atlas, noBloodSpriteName, var46, null);
-                if (null != null) {
-                    null.addChild(hSprite);
+                if (__dcNp != null) {
+                    __dcNp.addChild(hSprite);
                 }
                 var pivot2: SpritePivot;
                 pivot2 = hSprite.pivot;
@@ -95,8 +97,8 @@ class LoreDeco {
                 pivot2.centerFactorY = 0.0;
                 pivot2.usingFactor = true;
                 pivot2.isUndefined = false;
-                if (null != null) {
-                    hSprite.smooth = null;
+                if (__dcNs != null) {
+                    hSprite.smooth = __dcNs;
                 }
                 this.sprite = hSprite;
             } else {
@@ -107,8 +109,8 @@ class LoreDeco {
                 }
                 var hSprite2: HSprite;
                 hSprite2 = new HSprite(this.atlas, this.spriteName, var139, null);
-                if (null != null) {
-                    null.addChild(hSprite2);
+                if (__dcNp != null) {
+                    __dcNp.addChild(hSprite2);
                 }
                 var pivot3: SpritePivot;
                 pivot3 = hSprite2.pivot;
@@ -116,8 +118,8 @@ class LoreDeco {
                 pivot3.centerFactorY = 0.0;
                 pivot3.usingFactor = true;
                 pivot3.isUndefined = false;
-                if (null != null) {
-                    hSprite2.smooth = null;
+                if (__dcNs != null) {
+                    hSprite2.smooth = __dcNs;
                 }
                 this.sprite = hSprite2;
             }
@@ -222,8 +224,8 @@ class LoreDeco {
                         }
                         var hSprite5: HSprite;
                         hSprite5 = new HSprite(this.atlas, noBloodSpriteName, var280, null);
-                        if (null != null) {
-                            null.addChild(hSprite5);
+                        if (__dcNp != null) {
+                            __dcNp.addChild(hSprite5);
                         }
                         var pivot6: SpritePivot;
                         pivot6 = hSprite5.pivot;
@@ -231,8 +233,8 @@ class LoreDeco {
                         pivot6.centerFactorY = 0.0;
                         pivot6.usingFactor = true;
                         pivot6.isUndefined = false;
-                        if (null != null) {
-                            hSprite5.smooth = null;
+                        if (__dcNs != null) {
+                            hSprite5.smooth = __dcNs;
                         }
                         this.sprite = hSprite5;
                     } else {
@@ -243,8 +245,8 @@ class LoreDeco {
                         }
                         var hSprite6: HSprite;
                         hSprite6 = new HSprite(this.atlas, this.spriteName, var293, null);
-                        if (null != null) {
-                            null.addChild(hSprite6);
+                        if (__dcNp != null) {
+                            __dcNp.addChild(hSprite6);
                         }
                         var pivot7: SpritePivot;
                         pivot7 = hSprite6.pivot;
@@ -252,8 +254,8 @@ class LoreDeco {
                         pivot7.centerFactorY = 0.0;
                         pivot7.usingFactor = true;
                         pivot7.isUndefined = false;
-                        if (null != null) {
-                            hSprite6.smooth = null;
+                        if (__dcNs != null) {
+                            hSprite6.smooth = __dcNs;
                         }
                         this.sprite = hSprite6;
                     }
@@ -274,8 +276,8 @@ class LoreDeco {
                     if (var44) {
                         var hSprite7: HSprite;
                         hSprite7 = new HSprite(this.atlas, noBloodSpriteName, 0, null);
-                        if (null != null) {
-                            null.addChild(hSprite7);
+                        if (__dcNp != null) {
+                            __dcNp.addChild(hSprite7);
                         }
                         var pivot8: SpritePivot;
                         pivot8 = hSprite7.pivot;
@@ -283,8 +285,8 @@ class LoreDeco {
                         pivot8.centerFactorY = 0.0;
                         pivot8.usingFactor = true;
                         pivot8.isUndefined = false;
-                        if (null != null) {
-                            hSprite7.smooth = null;
+                        if (__dcNs != null) {
+                            hSprite7.smooth = __dcNs;
                         }
                         hSprite7.get_anim().play(noBloodSpriteName, 99999, null);
                         this.sprite = hSprite7;
@@ -293,8 +295,8 @@ class LoreDeco {
                         spriteName4 = this.spriteName;
                         var hSprite8: HSprite;
                         hSprite8 = new HSprite(this.atlas, spriteName4, 0, null);
-                        if (null != null) {
-                            null.addChild(hSprite8);
+                        if (__dcNp != null) {
+                            __dcNp.addChild(hSprite8);
                         }
                         var pivot9: SpritePivot;
                         pivot9 = hSprite8.pivot;
@@ -302,8 +304,8 @@ class LoreDeco {
                         pivot9.centerFactorY = 0.0;
                         pivot9.usingFactor = true;
                         pivot9.isUndefined = false;
-                        if (null != null) {
-                            hSprite8.smooth = null;
+                        if (__dcNs != null) {
+                            hSprite8.smooth = __dcNs;
                         }
                         hSprite8.get_anim().play(spriteName4, 99999, null);
                         this.sprite = hSprite8;
@@ -414,8 +416,8 @@ class LoreDeco {
                         }
                         var hSprite9: HSprite;
                         hSprite9 = new HSprite(this.atlas, noBloodSpriteName, var526, null);
-                        if (null != null) {
-                            null.addChild(hSprite9);
+                        if (__dcNp != null) {
+                            __dcNp.addChild(hSprite9);
                         }
                         var pivot10: SpritePivot;
                         pivot10 = hSprite9.pivot;
@@ -423,8 +425,8 @@ class LoreDeco {
                         pivot10.centerFactorY = 0.0;
                         pivot10.usingFactor = true;
                         pivot10.isUndefined = false;
-                        if (null != null) {
-                            hSprite9.smooth = null;
+                        if (__dcNs != null) {
+                            hSprite9.smooth = __dcNs;
                         }
                         this.sprite = hSprite9;
                     } else {
@@ -435,8 +437,8 @@ class LoreDeco {
                         }
                         var hSprite10: HSprite;
                         hSprite10 = new HSprite(this.atlas, this.spriteName, var535, null);
-                        if (null != null) {
-                            null.addChild(hSprite10);
+                        if (__dcNp != null) {
+                            __dcNp.addChild(hSprite10);
                         }
                         var pivot11: SpritePivot;
                         pivot11 = hSprite10.pivot;
@@ -444,8 +446,8 @@ class LoreDeco {
                         pivot11.centerFactorY = 0.0;
                         pivot11.usingFactor = true;
                         pivot11.isUndefined = false;
-                        if (null != null) {
-                            hSprite10.smooth = null;
+                        if (__dcNs != null) {
+                            hSprite10.smooth = __dcNs;
                         }
                         this.sprite = hSprite10;
                     }
@@ -483,8 +485,8 @@ class LoreDeco {
                         }
                         var hSprite3: HSprite;
                         hSprite3 = new HSprite(this.atlas, noBloodSpriteName, var180, null);
-                        if (null != null) {
-                            null.addChild(hSprite3);
+                        if (__dcNp != null) {
+                            __dcNp.addChild(hSprite3);
                         }
                         var pivot4: SpritePivot;
                         pivot4 = hSprite3.pivot;
@@ -492,8 +494,8 @@ class LoreDeco {
                         pivot4.centerFactorY = 0.0;
                         pivot4.usingFactor = true;
                         pivot4.isUndefined = false;
-                        if (null != null) {
-                            hSprite3.smooth = null;
+                        if (__dcNs != null) {
+                            hSprite3.smooth = __dcNs;
                         }
                         this.sprite = hSprite3;
                     } else {
@@ -504,8 +506,8 @@ class LoreDeco {
                         }
                         var hSprite4: HSprite;
                         hSprite4 = new HSprite(this.atlas, this.spriteName, var189, null);
-                        if (null != null) {
-                            null.addChild(hSprite4);
+                        if (__dcNp != null) {
+                            __dcNp.addChild(hSprite4);
                         }
                         var pivot5: SpritePivot;
                         pivot5 = hSprite4.pivot;
@@ -513,8 +515,8 @@ class LoreDeco {
                         pivot5.centerFactorY = 0.0;
                         pivot5.usingFactor = true;
                         pivot5.isUndefined = false;
-                        if (null != null) {
-                            hSprite4.smooth = null;
+                        if (__dcNs != null) {
+                            hSprite4.smooth = __dcNs;
                         }
                         this.sprite = hSprite4;
                     }

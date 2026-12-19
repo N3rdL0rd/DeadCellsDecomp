@@ -30,6 +30,8 @@ class DoubleHero extends GameCinematic {
     public var fxPool: ParticlePool;
 
     public function new() {
+        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNs: Null<Bool> = null;
         super();
         this.root = new h2d.Layers(null);
         pr.Game.ME.root.addChildAt(this.root, Const.ROOT_DP_MENU);
@@ -299,16 +301,16 @@ class DoubleHero extends GameCinematic {
             var2 = 99999;
         }
         var hSprite: HSprite = new HSprite(Assets.fx, "spit", 0, null);
-        if (null != null) {
-            null.addChild(hSprite);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = 0.0;
         pivot2.centerFactorY = 0.0;
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        if (__dcNs != null) {
+            hSprite.smooth = __dcNs;
         }
         hSprite.get_anim().play("spit", var2, null);
         if (cast(var5, Bool)) {

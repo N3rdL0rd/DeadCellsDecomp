@@ -10858,60 +10858,7 @@ this.applyHudLockFade();
         to.y = from.y;
         var fromGroupName: String = from.groupName;
         var fromFrame: Int = from.frame;
-        if (null != null) {
-            if (null.pages == null || null.pages.length == 0) {
-                throw "sprite sheet has no backing texture, please generate one";
-            }
-            if (fromGroupName == null) {
-                to.groupName = null;
-                to.group = null;
-                to.frameData = null;
-            }
-            if (to.allocated && to.lib != null) {
-                to.lib.removeChild(to);
-            }
-            to.lib = null;
-            if (to.allocated) {
-                to.lib.addChild(to);
-            }
-            if (to.pivot.isUndefined) {
-                var toPivot: SpritePivot;
-                toPivot = to.pivot;
-                toPivot.centerFactorX = to.lib.defaultCenterX;
-                toPivot.centerFactorY = to.lib.defaultCenterY;
-                toPivot.usingFactor = true;
-                toPivot.isUndefined = false;
-            }
-        }
-        if (fromGroupName != null && fromGroupName != to.groupName) {
-            to.groupName = fromGroupName;
-        }
-        if (!to.destroyed && to.lib != null && to.groupName != null) {
-            var toLib2: SpriteLib = to.lib;
-            var toGroupName: String = to.groupName;
-            var var60: LibGroup = (toGroupName == null ? toLib2.currentGroup : toLib2.groups.get(toGroupName));
-            to.group = var60;
-            var toLib: SpriteLib = to.lib;
-            var toGroupName2: String = to.groupName;
-            var var62: LibGroup = (toGroupName2 == null ? toLib.currentGroup : toLib.groups.get(toGroupName2));
-            var var65: FrameData = (var62 == null ? null : var62.frames[fromFrame]);
-            to.frameData = var65;
-            if (to.frameData == null) {
-                throw 'Unknown frame: ${to.groupName}($fromFrame)';
-            }
-            if (to.rawTile == null) {
-                to.rawTile = to.lib.pages[to.frameData.page].clone();
-            } else {
-                to.rawTile.setTexture(to.lib.pages[to.frameData.page].innerTex);
-            }
-            if (to.lastPage != to.frameData.page && to.onPageChange != null) {
-                to.onPageChange();
-            }
-            to.lastPage = to.frameData.page;
-            to.setFrame(fromFrame);
-        } else {
-            to.setEmptyTexture();
-        }
+                to.set(null, fromGroupName, fromFrame);
         to.posChanged = true;
         to.scaleX = from.scaleX;
         to.posChanged = true;
@@ -21049,64 +20996,7 @@ this.applyHudLockFade();
                 sprGroupName = this.spr.groupName;
                 var sprFrame: Int;
                 sprFrame = this.spr.frame;
-                if (null != null) {
-                    if (null.pages == null || null.pages.length == 0) {
-                        throw "sprite sheet has no backing texture, please generate one";
-                    }
-                    if (sprGroupName == null) {
-                        cE.groupName = null;
-                        cE.group = null;
-                        cE.frameData = null;
-                    }
-                    if (cE.allocated && cE.lib != null) {
-                        cE.lib.removeChild(cE);
-                    }
-                    cE.lib = null;
-                    if (cE.allocated) {
-                        cE.lib.addChild(cE);
-                    }
-                    if (cE.pivot.isUndefined) {
-                        var pivot2: SpritePivot;
-                        pivot2 = cE.pivot;
-                        pivot2.centerFactorX = cE.lib.defaultCenterX;
-                        pivot2.centerFactorY = cE.lib.defaultCenterY;
-                        pivot2.usingFactor = true;
-                        pivot2.isUndefined = false;
-                    }
-                }
-                if (sprGroupName != null && sprGroupName != cE.groupName) {
-                    cE.groupName = sprGroupName;
-                }
-                if (!cE.destroyed && cE.lib != null && cE.groupName != null) {
-                    var lib3: SpriteLib;
-                    lib3 = cE.lib;
-                    var groupName2: String;
-                    groupName2 = cE.groupName;
-                    var var76: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
-                    cE.group = var76;
-                    var lib2: SpriteLib;
-                    lib2 = cE.lib;
-                    var groupName3: String;
-                    groupName3 = cE.groupName;
-                    var var79: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
-                    var var82: FrameData = (var79 == null ? null : var79.frames[sprFrame]);
-                    cE.frameData = var82;
-                    if (cE.frameData == null) {
-                        throw 'Unknown frame: ${cE.groupName}($sprFrame)';
-                    }
-                    if (cE.rawTile == null) {
-                        cE.rawTile = cE.lib.pages[cE.frameData.page].clone();
-                    } else {
-                        cE.rawTile.setTexture(cE.lib.pages[cE.frameData.page].innerTex);
-                    }
-                    if (cE.lastPage != cE.frameData.page && cE.onPageChange != null) {
-                        cE.onPageChange();
-                    }
-                    cE.lastPage = cE.frameData.page;
-                    cE.setFrame(sprFrame);
-                } else {
-                    cE.setEmptyTexture();
-                }
+                                cE.set(null, sprGroupName, sprFrame);
                 var cE2: HSprite;
                 cE2 = c.e;
                 var sprScaleX2: Float;

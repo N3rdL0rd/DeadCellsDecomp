@@ -57,6 +57,8 @@ class HookChainTimeKeeper extends Process {
     }
 
     public function new(e: en.Mob, k: String, idProjectile: String, len: Float, targetGetter: (Void -> Array<Dynamic>), color: Null<Int>) {
+        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNs: Null<Bool> = null;
         this.lastWy = 0.0;
         this.lastWx = 0.0;
         this.wy = 0.0;
@@ -87,16 +89,16 @@ class HookChainTimeKeeper extends Process {
             var25 = 0;
         }
         var hSprite: HSprite = new HSprite(Assets.gameElements, idProjectile, var25, null);
-        if (null != null) {
-            null.addChild(hSprite);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = cast(var26, Float);
         pivot2.centerFactorY = cast(var27, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        if (__dcNs != null) {
+            hSprite.smooth = __dcNs;
         }
         this.grappling = hSprite;
         var grappling2: HSprite = this.grappling;
@@ -152,16 +154,16 @@ class HookChainTimeKeeper extends Process {
                 var158 = 0;
             }
             var e1: HSprite = new HSprite(assetsGameElements, k, var158, null);
-            if (null != null) {
-                null.addChild(e1);
+            if (__dcNp != null) {
+                __dcNp.addChild(e1);
             }
             var e1Pivot: SpritePivot = e1.pivot;
             e1Pivot.centerFactorX = 0.0;
             e1Pivot.centerFactorY = 0.0;
             e1Pivot.usingFactor = true;
             e1Pivot.isUndefined = false;
-            if (null != null) {
-                e1.smooth = null;
+            if (__dcNs != null) {
+                e1.smooth = __dcNs;
             }
             this.owner._level.scroller.addChildAt(e1, Const.DP_ROOM_BACK);
             var var55: Int;

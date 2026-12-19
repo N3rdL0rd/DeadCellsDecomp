@@ -1048,71 +1048,7 @@ class Pitcher extends en.Mob {
         b.setPosPixel((this.cx + this.xr) * 24.0 + this.dir * 24, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
         var bSpr: HSprite = b.spr;
         var groupId: String = this.rockSprite.group.id;
-        if (null != null) {
-            if (null.pages == null || null.pages.length == 0) {
-                throw "sprite sheet has no backing texture, please generate one";
-            }
-            if (groupId == null) {
-                bSpr.groupName = null;
-                bSpr.group = null;
-                bSpr.frameData = null;
-            }
-            if (bSpr.allocated && bSpr.lib != null) {
-                bSpr.lib.removeChild(bSpr);
-            }
-            bSpr.lib = null;
-            if (bSpr.allocated) {
-                bSpr.lib.addChild(bSpr);
-            }
-            if (bSpr.pivot.isUndefined) {
-                pivot2 = bSpr.pivot;
-                pivot2.centerFactorX = bSpr.lib.defaultCenterX;
-                pivot2.centerFactorY = bSpr.lib.defaultCenterY;
-                pivot2.usingFactor = true;
-                pivot2.isUndefined = false;
-            }
-        }
-        if (groupId != null && groupId != bSpr.groupName) {
-            bSpr.groupName = groupId;
-        }
-        if (!bSpr.destroyed && bSpr.lib != null && bSpr.groupName != null) {
-            var lib3: SpriteLib = bSpr.lib;
-            var groupName2: String = bSpr.groupName;
-            if (groupName2 == null) {
-                var108 = lib3.currentGroup;
-            } else {
-                var108 = lib3.groups.get(groupName2);
-            }
-            bSpr.group = var108;
-            var lib2: SpriteLib = bSpr.lib;
-            var groupName3: String = bSpr.groupName;
-            if (groupName3 == null) {
-                var111 = lib2.currentGroup;
-            } else {
-                var111 = lib2.groups.get(groupName3);
-            }
-            if (var111 == null) {
-                var114 = null;
-            } else {
-                var114 = var111.frames[0];
-            }
-            bSpr.frameData = var114;
-            if (bSpr.frameData == null) {
-                throw 'Unknown frame: ${bSpr.groupName}(${0})';
-            }
-            if (bSpr.rawTile == null) {
-                bSpr.rawTile = bSpr.lib.pages[bSpr.frameData.page].clone();
-            } else {
-                bSpr.rawTile.setTexture(bSpr.lib.pages[bSpr.frameData.page].innerTex);
-            }
-            if (bSpr.lastPage != bSpr.frameData.page && bSpr.onPageChange != null) {
-                bSpr.onPageChange();
-            }
-            bSpr.lastPage = bSpr.frameData.page;
-            bSpr.setFrame(0);
-        } else {
-            bSpr.setEmptyTexture();
-        }
+                bSpr.set(null, groupId, 0);
         var var150: Null<Float> = 2.0;
         if (var150 == null) {
             var150 = 1.0;

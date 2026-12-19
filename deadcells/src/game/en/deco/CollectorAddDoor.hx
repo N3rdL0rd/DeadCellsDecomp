@@ -21,6 +21,8 @@ class CollectorAddDoor extends en.Deco {
     }
 
     public override function initGfx(): Void {
+        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNs: Null<Bool> = null;
         super.initGfx();
         super.removeAllLights(true);
         super.initSprite(Assets.common, "smallDoorMetaBack", 0.5, cast 1, Const.DP_ROOM_WALLS, true, 0.85, Assets.common.getNormalMapFromGroup("smallDoorMetaBack"));
@@ -39,16 +41,16 @@ class CollectorAddDoor extends en.Deco {
             var48 = 0;
         }
         var hSprite: HSprite = new HSprite(Assets.common, "smallDoorMetaGradient", var48, null);
-        if (null != null) {
-            null.addChild(hSprite);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = cast(var50, Float);
         pivot2.centerFactorY = cast(var52, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        if (__dcNs != null) {
+            hSprite.smooth = __dcNs;
         }
         this.hsDarkDoor = hSprite;
         this.hsDarkDoor.blendMode = h2d.BlendMode.None;
@@ -67,16 +69,16 @@ class CollectorAddDoor extends en.Deco {
             var75 = 0;
         }
         var hSprite2: HSprite = new HSprite(this._level.slib, "smallDoorMetaFront", var75, null);
-        if (null != null) {
-            null.addChild(hSprite2);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite2);
         }
         var pivot3: SpritePivot = hSprite2.pivot;
         pivot3.centerFactorX = cast(var77, Float);
         pivot3.centerFactorY = cast(var32, Float);
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
-        if (null != null) {
-            hSprite2.smooth = null;
+        if (__dcNs != null) {
+            hSprite2.smooth = __dcNs;
         }
         this.hsFront = hSprite2;
         this.hsFront.blendMode = h2d.BlendMode.None;

@@ -138,6 +138,8 @@ class ZDoor extends en.Interactive {
     }
 
     public override function initGfx(): Void {
+        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNs: Null<Bool> = null;
         super.initGfx();
         if (Main.ME.options.backgroundDarkenerShow && Main.ME.options.backgroundDarkenerAlpha > 0.0) {
             this.backLayer = Const.DP_ROOM_BACK;
@@ -173,16 +175,16 @@ class ZDoor extends en.Interactive {
             var117 = 0;
         }
         var hSprite: HSprite = new HSprite(Assets.gameElements, "uiPointer", var117, null);
-        if (null != null) {
-            null.addChild(hSprite);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = cast(var119, Float);
         pivot2.centerFactorY = cast(var121, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        if (__dcNs != null) {
+            hSprite.smooth = __dcNs;
         }
         this.arrow = hSprite;
         this._level.scroller.addChildAt(this.arrow, Const.DP_ROOM_FRONT);
@@ -201,16 +203,16 @@ class ZDoor extends en.Interactive {
                 var137 = 0;
             }
             var hSprite2: HSprite = new HSprite(Assets.gameElements, cid, var137, null);
-            if (null != null) {
-                null.addChild(hSprite2);
+            if (__dcNp != null) {
+                __dcNp.addChild(hSprite2);
             }
             var pivot3: SpritePivot = hSprite2.pivot;
             pivot3.centerFactorX = cast(var139, Float);
             pivot3.centerFactorY = cast(var46, Float);
             pivot3.usingFactor = true;
             pivot3.isUndefined = false;
-            if (null != null) {
-                hSprite2.smooth = null;
+            if (__dcNs != null) {
+                hSprite2.smooth = __dcNs;
             }
             this.clueIcon = hSprite2;
             this._level.scroller.addChildAt(this.clueIcon, Const.DP_ROOM_BACK);

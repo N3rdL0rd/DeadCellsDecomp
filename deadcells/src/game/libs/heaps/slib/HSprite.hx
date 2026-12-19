@@ -116,7 +116,7 @@ class HSprite extends h2d.Drawable implements SpriteInterface {
         this.rawTile = h2d.Tile.fromColor(8453888, 4, 4, null, null);
     }
 
-    public function set(l: SpriteLib, g: String, frame: Int = 0, stopAllAnims: Bool = false): Void {
+    public inline function set(l: SpriteLib, g: String, frame: Int = 0, stopAllAnims: Bool = false): Void {
         if (l != null) {
             if (l.pages == null || l.pages.length == 0) {
                 throw "sprite sheet has no backing texture, please generate one";

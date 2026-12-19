@@ -37,6 +37,7 @@ class TeleportZDoor extends en.inter.ZDoor {
     }
 
     public override function initGfx(): Void {
+        var __dcNs: Null<Bool> = null;
         super.initGfx();
         super.initSprite(Assets.gameElements, "empty", 0.5, cast 1, this.backLayer, true, 0.85, Assets.gameElements.getNormalMapFromGroup("empty"));
         this.arrow = null;
@@ -65,8 +66,8 @@ class TeleportZDoor extends en.inter.ZDoor {
         pivot2.centerFactorY = cast(var85, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite2.smooth = null;
+        if (__dcNs != null) {
+            hSprite2.smooth = __dcNs;
         }
         this.bg = hSprite2;
         var assetsFx4: SpriteLib = Assets.fx;
@@ -101,8 +102,8 @@ class TeleportZDoor extends en.inter.ZDoor {
         pivot3.centerFactorY = cast(var39, Float);
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
-        if (null != null) {
-            hSprite3.smooth = null;
+        if (__dcNs != null) {
+            hSprite3.smooth = __dcNs;
         }
         this.ring = hSprite3;
         var var137: Null<Float> = 0.5;
@@ -122,8 +123,8 @@ class TeleportZDoor extends en.inter.ZDoor {
         pivot4.centerFactorY = cast(var43, Float);
         pivot4.usingFactor = true;
         pivot4.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        if (__dcNs != null) {
+            hSprite.smooth = __dcNs;
         }
         this.add = hSprite;
         this.add.blendMode = h2d.BlendMode.Add;
@@ -144,8 +145,8 @@ class TeleportZDoor extends en.inter.ZDoor {
         pivot5.centerFactorY = cast(var48, Float);
         pivot5.usingFactor = true;
         pivot5.isUndefined = false;
-        if (null != null) {
-            hSprite4.smooth = null;
+        if (__dcNs != null) {
+            hSprite4.smooth = __dcNs;
         }
         this.displace1 = hSprite4;
         this.displace1.smooth = true;
@@ -167,8 +168,8 @@ class TeleportZDoor extends en.inter.ZDoor {
         pivot6.centerFactorY = cast(var54, Float);
         pivot6.usingFactor = true;
         pivot6.isUndefined = false;
-        if (null != null) {
-            hSprite5.smooth = null;
+        if (__dcNs != null) {
+            hSprite5.smooth = __dcNs;
         }
         this.displace2 = hSprite5;
         this.displace2.smooth = true;

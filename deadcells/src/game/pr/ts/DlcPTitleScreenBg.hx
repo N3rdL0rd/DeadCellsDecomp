@@ -39,203 +39,205 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
     public var grass: Array<{ var alpha: Float; var dr: Float; var e: HSpriteBE; var ox: Float; var oy: Float; var r: Float; var s: Float; }>;
 
     public function new(wrapper: h2d.Object<Dynamic>, titleLib: SpriteLib, gameOverVersion: Bool = false) {
+        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNs: Null<Bool> = null;
         this.gameOverVersion = false;
         super(wrapper, titleLib);
         this.gameOverVersion = gameOverVersion;
         this.layer = new h2d.Layers(wrapper);
         var hSprite: HSprite = new HSprite(titleLib, "tilteFrontPineTree_DLCP", 0, null);
-        if (null != null) {
-            null.addChild(hSprite);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = 0.0;
         pivot2.centerFactorY = 0.0;
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        if (__dcNs != null) {
+            hSprite.smooth = __dcNs;
         }
         this.front = hSprite;
         var hSprite2: HSprite = new HSprite(titleLib, "tilteFrontRock_DLCP", 0, null);
-        if (null != null) {
-            null.addChild(hSprite2);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite2);
         }
         var pivot3: SpritePivot = hSprite2.pivot;
         pivot3.centerFactorX = 0.0;
         pivot3.centerFactorY = 0.0;
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
-        if (null != null) {
-            hSprite2.smooth = null;
+        if (__dcNs != null) {
+            hSprite2.smooth = __dcNs;
         }
         this.frontRock = hSprite2;
         var hSprite3: HSprite = new HSprite(titleLib, "PineTree1", 0, null);
-        if (null != null) {
-            null.addChild(hSprite3);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite3);
         }
         var pivot4: SpritePivot = hSprite3.pivot;
         pivot4.centerFactorX = 0.0;
         pivot4.centerFactorY = 0.0;
         pivot4.usingFactor = true;
         pivot4.isUndefined = false;
-        if (null != null) {
-            hSprite3.smooth = null;
+        if (__dcNs != null) {
+            hSprite3.smooth = __dcNs;
         }
         this.pineTreeFront1 = hSprite3;
         var hSprite4: HSprite = new HSprite(titleLib, "PineTree2", 0, null);
-        if (null != null) {
-            null.addChild(hSprite4);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite4);
         }
         var pivot5: SpritePivot = hSprite4.pivot;
         pivot5.centerFactorX = 0.0;
         pivot5.centerFactorY = 0.0;
         pivot5.usingFactor = true;
         pivot5.isUndefined = false;
-        if (null != null) {
-            hSprite4.smooth = null;
+        if (__dcNs != null) {
+            hSprite4.smooth = __dcNs;
         }
         this.pineTreeFront2 = hSprite4;
         var hSprite5: HSprite = new HSprite(titleLib, "PineTree3", 0, null);
-        if (null != null) {
-            null.addChild(hSprite5);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite5);
         }
         var pivot6: SpritePivot = hSprite5.pivot;
         pivot6.centerFactorX = 0.0;
         pivot6.centerFactorY = 0.0;
         pivot6.usingFactor = true;
         pivot6.isUndefined = false;
-        if (null != null) {
-            hSprite5.smooth = null;
+        if (__dcNs != null) {
+            hSprite5.smooth = __dcNs;
         }
         this.pineTreeFront3 = hSprite5;
         var hSprite6: HSprite = new HSprite(titleLib, "PineTree4", 0, null);
-        if (null != null) {
-            null.addChild(hSprite6);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite6);
         }
         var pivot7: SpritePivot = hSprite6.pivot;
         pivot7.centerFactorX = 0.0;
         pivot7.centerFactorY = 0.0;
         pivot7.usingFactor = true;
         pivot7.isUndefined = false;
-        if (null != null) {
-            hSprite6.smooth = null;
+        if (__dcNs != null) {
+            hSprite6.smooth = __dcNs;
         }
         this.pineTreeMid1 = hSprite6;
         var hSprite7: HSprite = new HSprite(titleLib, "PineTree5", 0, null);
-        if (null != null) {
-            null.addChild(hSprite7);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite7);
         }
         var pivot8: SpritePivot = hSprite7.pivot;
         pivot8.centerFactorX = 0.0;
         pivot8.centerFactorY = 0.0;
         pivot8.usingFactor = true;
         pivot8.isUndefined = false;
-        if (null != null) {
-            hSprite7.smooth = null;
+        if (__dcNs != null) {
+            hSprite7.smooth = __dcNs;
         }
         this.pineTreeMid2 = hSprite7;
         var hSprite8: HSprite = new HSprite(titleLib, "tilteBGPineTree3_DLCP", 0, null);
-        if (null != null) {
-            null.addChild(hSprite8);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite8);
         }
         var pivot9: SpritePivot = hSprite8.pivot;
         pivot9.centerFactorX = 0.0;
         pivot9.centerFactorY = 0.0;
         pivot9.usingFactor = true;
         pivot9.isUndefined = false;
-        if (null != null) {
-            hSprite8.smooth = null;
+        if (__dcNs != null) {
+            hSprite8.smooth = __dcNs;
         }
         this.pineTreeBack1 = hSprite8;
         var hSprite9: HSprite = new HSprite(titleLib, "lightPixel", 0, null);
-        if (null != null) {
-            null.addChild(hSprite9);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite9);
         }
         var pivot10: SpritePivot = hSprite9.pivot;
         pivot10.centerFactorX = 0.0;
         pivot10.centerFactorY = 0.0;
         pivot10.usingFactor = true;
         pivot10.isUndefined = false;
-        if (null != null) {
-            hSprite9.smooth = null;
+        if (__dcNs != null) {
+            hSprite9.smooth = __dcNs;
         }
         this.lightWindow = hSprite9;
         var hSprite10: HSprite = new HSprite(titleLib, "castle_DLCP", 0, null);
-        if (null != null) {
-            null.addChild(hSprite10);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite10);
         }
         var pivot11: SpritePivot = hSprite10.pivot;
         pivot11.centerFactorX = 0.0;
         pivot11.centerFactorY = 0.0;
         pivot11.usingFactor = true;
         pivot11.isUndefined = false;
-        if (null != null) {
-            hSprite10.smooth = null;
+        if (__dcNs != null) {
+            hSprite10.smooth = __dcNs;
         }
         this.castle = hSprite10;
         var hSprite11: HSprite = new HSprite(titleLib, "mountainBG_DLCP", 0, null);
-        if (null != null) {
-            null.addChild(hSprite11);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite11);
         }
         var pivot12: SpritePivot = hSprite11.pivot;
         pivot12.centerFactorX = 0.0;
         pivot12.centerFactorY = 0.0;
         pivot12.usingFactor = true;
         pivot12.isUndefined = false;
-        if (null != null) {
-            hSprite11.smooth = null;
+        if (__dcNs != null) {
+            hSprite11.smooth = __dcNs;
         }
         this.mountainBG = hSprite11;
         var hSprite12: HSprite = new HSprite(titleLib, "clouds002_DLCP", 0, null);
-        if (null != null) {
-            null.addChild(hSprite12);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite12);
         }
         var pivot13: SpritePivot = hSprite12.pivot;
         pivot13.centerFactorX = 0.0;
         pivot13.centerFactorY = 0.0;
         pivot13.usingFactor = true;
         pivot13.isUndefined = false;
-        if (null != null) {
-            hSprite12.smooth = null;
+        if (__dcNs != null) {
+            hSprite12.smooth = __dcNs;
         }
         this.lowCloudsFront = hSprite12;
         var hSprite13: HSprite = new HSprite(titleLib, "clouds001_DLCP", 0, null);
-        if (null != null) {
-            null.addChild(hSprite13);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite13);
         }
         var pivot14: SpritePivot = hSprite13.pivot;
         pivot14.centerFactorX = 0.0;
         pivot14.centerFactorY = 0.0;
         pivot14.usingFactor = true;
         pivot14.isUndefined = false;
-        if (null != null) {
-            hSprite13.smooth = null;
+        if (__dcNs != null) {
+            hSprite13.smooth = __dcNs;
         }
         this.lowCloudsBack = hSprite13;
         var hSprite14: HSprite = new HSprite(titleLib, "clouds003_DLCP", 0, null);
-        if (null != null) {
-            null.addChild(hSprite14);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite14);
         }
         var pivot15: SpritePivot = hSprite14.pivot;
         pivot15.centerFactorX = 0.0;
         pivot15.centerFactorY = 0.0;
         pivot15.usingFactor = true;
         pivot15.isUndefined = false;
-        if (null != null) {
-            hSprite14.smooth = null;
+        if (__dcNs != null) {
+            hSprite14.smooth = __dcNs;
         }
         this.topClouds = hSprite14;
         var hSprite15: HSprite = new HSprite(titleLib, "titleScreen_DLCP", 0, null);
-        if (null != null) {
-            null.addChild(hSprite15);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite15);
         }
         var pivot16: SpritePivot = hSprite15.pivot;
         pivot16.centerFactorX = 0.0;
         pivot16.centerFactorY = 0.0;
         pivot16.usingFactor = true;
         pivot16.isUndefined = false;
-        if (null != null) {
-            hSprite15.smooth = null;
+        if (__dcNs != null) {
+            hSprite15.smooth = __dcNs;
         }
         this.bg = hSprite15;
         this.initTitleScreen();
@@ -595,6 +597,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
     }
 
     public function makeBird(id: String, c: Int): HSprite {
+        var __dcNs: Null<Bool> = null;
         var wrapper2: h2d.Object<Dynamic> = this.wrapper;
         var e: HSprite = new HSprite(this.titleLib, id, 0, null);
         if (wrapper2 != null) {
@@ -605,8 +608,8 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         ePivot.centerFactorY = 0.0;
         ePivot.usingFactor = true;
         ePivot.isUndefined = false;
-        if (null != null) {
-            e.smooth = null;
+        if (__dcNs != null) {
+            e.smooth = __dcNs;
         }
         e.get_anim().play(id, 99999, null);
         var ePivot2: SpritePivot = e.pivot;

@@ -28,6 +28,8 @@ class MeetCollectorEnd extends GameCinematic {
     public var boss: en.mob.boss.Collector;
 
     public function new(onEnd: (Void -> Void)) {
+        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNs: Null<Bool> = null;
         super();
         this.hero = pr.Game.ME.hero;
         this.collector = (pr.Level.inlineL41(pr.Game.ME.curLevel.entitiesByClass, 54831) : Array<en.inter.npc.Collector>)[0];
@@ -65,16 +67,16 @@ class MeetCollectorEnd extends GameCinematic {
                 var118 = 0;
             }
             var blueGlow: HSprite = new HSprite(Assets.fx, "fxGlowBlue", var118, null);
-            if (null != null) {
-                null.addChild(blueGlow);
+            if (__dcNp != null) {
+                __dcNp.addChild(blueGlow);
             }
             var blueGlowPivot: SpritePivot = blueGlow.pivot;
             blueGlowPivot.centerFactorX = cast(var120, Float);
             blueGlowPivot.centerFactorY = cast(var35, Float);
             blueGlowPivot.usingFactor = true;
             blueGlowPivot.isUndefined = false;
-            if (null != null) {
-                blueGlow.smooth = null;
+            if (__dcNs != null) {
+                blueGlow.smooth = __dcNs;
             }
             blueGlow.alpha = 0.5;
             blueGlow.blendMode = h2d.BlendMode.Add;

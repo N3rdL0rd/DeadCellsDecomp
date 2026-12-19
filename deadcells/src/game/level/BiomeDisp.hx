@@ -4707,6 +4707,8 @@ class BiomeDisp extends LevelDisp {
     }
 
     public override function decorateRoom(r: Room): Void {
+        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNs: Null<Bool> = null;
         super.decorateRoom(r);
         var m: Marker;
         var px: Int;
@@ -4785,8 +4787,8 @@ class BiomeDisp extends LevelDisp {
                                     }
                                     var junk: HSprite;
                                     junk = new HSprite(assetsCommon, "foundryJunk", var322, null);
-                                    if (null != null) {
-                                        null.addChild(junk);
+                                    if (__dcNp != null) {
+                                        __dcNp.addChild(junk);
                                     }
                                     var junkPivot: SpritePivot;
                                     junkPivot = junk.pivot;
@@ -4794,8 +4796,8 @@ class BiomeDisp extends LevelDisp {
                                     junkPivot.centerFactorY = 0.0;
                                     junkPivot.usingFactor = true;
                                     junkPivot.isUndefined = false;
-                                    if (null != null) {
-                                        junk.smooth = null;
+                                    if (__dcNs != null) {
+                                        junk.smooth = __dcNs;
                                     }
                                     var junkPivot2: SpritePivot;
                                     junkPivot2 = junk.pivot;
@@ -4907,8 +4909,8 @@ class BiomeDisp extends LevelDisp {
                                         }
                                         var junk1: HSprite;
                                         junk1 = new HSprite(assetsCommon2, var356, var372, null);
-                                        if (null != null) {
-                                            null.addChild(junk1);
+                                        if (__dcNp != null) {
+                                            __dcNp.addChild(junk1);
                                         }
                                         var junk1Pivot: SpritePivot;
                                         junk1Pivot = junk1.pivot;
@@ -4916,8 +4918,8 @@ class BiomeDisp extends LevelDisp {
                                         junk1Pivot.centerFactorY = 0.0;
                                         junk1Pivot.usingFactor = true;
                                         junk1Pivot.isUndefined = false;
-                                        if (null != null) {
-                                            junk1.smooth = null;
+                                        if (__dcNs != null) {
+                                            junk1.smooth = __dcNs;
                                         }
                                         var junk1Pivot2: SpritePivot;
                                         junk1Pivot2 = junk1.pivot;
@@ -5009,8 +5011,8 @@ class BiomeDisp extends LevelDisp {
                                 }
                                 var hammerBot: HSprite;
                                 hammerBot = new HSprite(Assets.common, "foundryHammerBot", var416, null);
-                                if (null != null) {
-                                    null.addChild(hammerBot);
+                                if (__dcNp != null) {
+                                    __dcNp.addChild(hammerBot);
                                 }
                                 var hammerBotPivot: SpritePivot;
                                 hammerBotPivot = hammerBot.pivot;
@@ -5018,8 +5020,8 @@ class BiomeDisp extends LevelDisp {
                                 hammerBotPivot.centerFactorY = cast(var96, Float);
                                 hammerBotPivot.usingFactor = true;
                                 hammerBotPivot.isUndefined = false;
-                                if (null != null) {
-                                    hammerBot.smooth = null;
+                                if (__dcNs != null) {
+                                    hammerBot.smooth = __dcNs;
                                 }
                                 hammerBot.blendMode = h2d.BlendMode.None;
                                 (cast hammerBot.addShader(new NormalMap(hammerBot.lib.getNormalMapFromSprite(hammerBot))) : NormalMap);
@@ -5049,8 +5051,8 @@ class BiomeDisp extends LevelDisp {
                                 }
                                 var hammerTop: HSprite;
                                 hammerTop = new HSprite(Assets.common, "foundryHammerTop", var446, null);
-                                if (null != null) {
-                                    null.addChild(hammerTop);
+                                if (__dcNp != null) {
+                                    __dcNp.addChild(hammerTop);
                                 }
                                 var hammerTopPivot: SpritePivot;
                                 hammerTopPivot = hammerTop.pivot;
@@ -5058,8 +5060,8 @@ class BiomeDisp extends LevelDisp {
                                 hammerTopPivot.centerFactorY = cast(var99, Float);
                                 hammerTopPivot.usingFactor = true;
                                 hammerTopPivot.isUndefined = false;
-                                if (null != null) {
-                                    hammerTop.smooth = null;
+                                if (__dcNs != null) {
+                                    hammerTop.smooth = __dcNs;
                                 }
                                 hammerTop.blendMode = h2d.BlendMode.None;
                                 (cast hammerTop.addShader(new NormalMap(hammerTop.lib.getNormalMapFromSprite(hammerTop))) : NormalMap);
@@ -5085,8 +5087,8 @@ class BiomeDisp extends LevelDisp {
                                 }
                                 var light2: HSprite;
                                 light2 = new HSprite(Assets.common, "foundryLight2", 0, null);
-                                if (null != null) {
-                                    null.addChild(light2);
+                                if (__dcNp != null) {
+                                    __dcNp.addChild(light2);
                                 }
                                 var light2Pivot: SpritePivot;
                                 light2Pivot = light2.pivot;
@@ -5094,8 +5096,8 @@ class BiomeDisp extends LevelDisp {
                                 light2Pivot.centerFactorY = cast(var104, Float);
                                 light2Pivot.usingFactor = true;
                                 light2Pivot.isUndefined = false;
-                                if (null != null) {
-                                    light2.smooth = null;
+                                if (__dcNs != null) {
+                                    light2.smooth = __dcNs;
                                 }
                                 light2.posChanged = true;
                                 light2.x = px;
@@ -5240,8 +5242,8 @@ class BiomeDisp extends LevelDisp {
                                 }
                                 var hSprite: HSprite;
                                 hSprite = new HSprite(Assets.common, "foundryLight1", 0, null);
-                                if (null != null) {
-                                    null.addChild(hSprite);
+                                if (__dcNp != null) {
+                                    __dcNp.addChild(hSprite);
                                 }
                                 var pivot2: SpritePivot;
                                 pivot2 = hSprite.pivot;
@@ -5249,8 +5251,8 @@ class BiomeDisp extends LevelDisp {
                                 pivot2.centerFactorY = cast(var629, Float);
                                 pivot2.usingFactor = true;
                                 pivot2.isUndefined = false;
-                                if (null != null) {
-                                    hSprite.smooth = null;
+                                if (__dcNs != null) {
+                                    hSprite.smooth = __dcNs;
                                 }
                                 var sprLight: HSprite;
                                 sprLight = hSprite;
@@ -5281,8 +5283,8 @@ class BiomeDisp extends LevelDisp {
                                 }
                                 var bellow: HSprite;
                                 bellow = new HSprite(Assets.common, "foundryBellows", var658, null);
-                                if (null != null) {
-                                    null.addChild(bellow);
+                                if (__dcNp != null) {
+                                    __dcNp.addChild(bellow);
                                 }
                                 var bellowPivot: SpritePivot;
                                 bellowPivot = bellow.pivot;
@@ -5290,8 +5292,8 @@ class BiomeDisp extends LevelDisp {
                                 bellowPivot.centerFactorY = cast(var660, Float);
                                 bellowPivot.usingFactor = true;
                                 bellowPivot.isUndefined = false;
-                                if (null != null) {
-                                    bellow.smooth = null;
+                                if (__dcNs != null) {
+                                    bellow.smooth = __dcNs;
                                 }
                                 bellow.blendMode = h2d.BlendMode.None;
                                 (cast bellow.addShader(new NormalMap(bellow.lib.getNormalMapFromSprite(bellow))) : NormalMap);
@@ -5363,8 +5365,8 @@ class BiomeDisp extends LevelDisp {
                                 }
                                 var topBellow: HSprite;
                                 topBellow = new HSprite(Assets.common, "foundryBellowsTop", var749, null);
-                                if (null != null) {
-                                    null.addChild(topBellow);
+                                if (__dcNp != null) {
+                                    __dcNp.addChild(topBellow);
                                 }
                                 var topBellowPivot: SpritePivot;
                                 topBellowPivot = topBellow.pivot;
@@ -5372,8 +5374,8 @@ class BiomeDisp extends LevelDisp {
                                 topBellowPivot.centerFactorY = cast(var751, Float);
                                 topBellowPivot.usingFactor = true;
                                 topBellowPivot.isUndefined = false;
-                                if (null != null) {
-                                    topBellow.smooth = null;
+                                if (__dcNs != null) {
+                                    topBellow.smooth = __dcNs;
                                 }
                                 topBellow.blendMode = h2d.BlendMode.None;
                                 (cast topBellow.addShader(new NormalMap(topBellow.lib.getNormalMapFromSprite(topBellow))) : NormalMap);
@@ -5411,8 +5413,8 @@ class BiomeDisp extends LevelDisp {
                                 }
                                 var foundry: HSprite;
                                 foundry = new HSprite(Assets.common, "foundry", 0, null);
-                                if (null != null) {
-                                    null.addChild(foundry);
+                                if (__dcNp != null) {
+                                    __dcNp.addChild(foundry);
                                 }
                                 var foundryPivot: SpritePivot;
                                 foundryPivot = foundry.pivot;
@@ -5420,8 +5422,8 @@ class BiomeDisp extends LevelDisp {
                                 foundryPivot.centerFactorY = cast(var801, Float);
                                 foundryPivot.usingFactor = true;
                                 foundryPivot.isUndefined = false;
-                                if (null != null) {
-                                    foundry.smooth = null;
+                                if (__dcNs != null) {
+                                    foundry.smooth = __dcNs;
                                 }
                                 foundry.blendMode = h2d.BlendMode.None;
                                 foundry.posChanged = true;
@@ -5434,8 +5436,8 @@ class BiomeDisp extends LevelDisp {
                                 this.level.scroller.addChildAt(foundry, Const.DP_ROOM_BACK_DECO);
                                 var hSprite2: HSprite;
                                 hSprite2 = new HSprite(Assets.common, "foundryCellsContainer", 0, null);
-                                if (null != null) {
-                                    null.addChild(hSprite2);
+                                if (__dcNp != null) {
+                                    __dcNp.addChild(hSprite2);
                                 }
                                 var pivot3: SpritePivot;
                                 pivot3 = hSprite2.pivot;
@@ -5443,8 +5445,8 @@ class BiomeDisp extends LevelDisp {
                                 pivot3.centerFactorY = 0.0;
                                 pivot3.usingFactor = true;
                                 pivot3.isUndefined = false;
-                                if (null != null) {
-                                    hSprite2.smooth = null;
+                                if (__dcNs != null) {
+                                    hSprite2.smooth = __dcNs;
                                 }
                                 var cellsContainer: HSprite;
                                 cellsContainer = hSprite2;
@@ -5477,8 +5479,8 @@ class BiomeDisp extends LevelDisp {
                                     assetsGameElements = Assets.gameElements;
                                     var cell1: HSprite;
                                     cell1 = new HSprite(assetsGameElements, "cell", var854, null);
-                                    if (null != null) {
-                                        null.addChild(cell1);
+                                    if (__dcNp != null) {
+                                        __dcNp.addChild(cell1);
                                     }
                                     var cell1Pivot: SpritePivot;
                                     cell1Pivot = cell1.pivot;
@@ -5488,8 +5490,8 @@ class BiomeDisp extends LevelDisp {
                                     cell1Pivot.centerFactorY = var57;
                                     cell1Pivot.usingFactor = true;
                                     cell1Pivot.isUndefined = false;
-                                    if (null != null) {
-                                        cell1.smooth = null;
+                                    if (__dcNs != null) {
+                                        cell1.smooth = __dcNs;
                                     }
                                     var random4: Float;
                                     random4 = Math.random();

@@ -106,6 +106,8 @@ class Eye extends en.Mob {
     }
 
     public override function initGfx(): Void {
+        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNs: Null<Bool> = null;
         super.initGfx();
         super.initSprite(Assets.lib.get("atlas/giant.atlas"), "eye", 0.5, 0.5, null, null, null, null);
         this.spr.get_anim().play("eyePulse", 99999, null);
@@ -123,16 +125,16 @@ class Eye extends en.Mob {
             var32 = 0;
         }
         var hSprite: HSprite = new HSprite(get2, "eyeNerve", var32, null);
-        if (null != null) {
-            null.addChild(hSprite);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = cast(var34, Float);
         pivot2.centerFactorY = cast(var36, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        if (__dcNs != null) {
+            hSprite.smooth = __dcNs;
         }
         this.nerve = hSprite;
         this.updateScale();

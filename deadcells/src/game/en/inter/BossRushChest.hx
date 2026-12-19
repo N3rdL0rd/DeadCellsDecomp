@@ -73,6 +73,8 @@ class BossRushChest extends en.Interactive {
     }
 
     public override function initGfx(): Void {
+        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNs: Null<Bool> = null;
         super.initGfx();
         var get2: SpriteLib = Assets.lib.get("atlas/bossRushZone.atlas");
         var var7: Null<Int> = 0;
@@ -88,16 +90,16 @@ class BossRushChest extends en.Interactive {
             var7 = 0;
         }
         var hSprite: HSprite = new HSprite(get2, "chestBossRushRockBack", var7, null);
-        if (null != null) {
-            null.addChild(hSprite);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = cast(var9, Float);
         pivot2.centerFactorY = cast(var10, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        if (__dcNs != null) {
+            hSprite.smooth = __dcNs;
         }
         this.rockBack = hSprite;
         this._level.scroller.addChildAt(this.rockBack, Const.DP_ROOM_BACK);
@@ -120,16 +122,16 @@ class BossRushChest extends en.Interactive {
             var145 = 0;
         }
         var hSprite2: HSprite = new HSprite(get6, "chestBossRushRockFront", var145, null);
-        if (null != null) {
-            null.addChild(hSprite2);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite2);
         }
         var pivot3: SpritePivot = hSprite2.pivot;
         pivot3.centerFactorX = cast(var147, Float);
         pivot3.centerFactorY = cast(var149, Float);
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
-        if (null != null) {
-            hSprite2.smooth = null;
+        if (__dcNs != null) {
+            hSprite2.smooth = __dcNs;
         }
         this.rockFront = hSprite2;
         this._level.scroller.addChildAt(this.rockFront, Const.DP_ROOM_BACK);
@@ -160,16 +162,16 @@ class BossRushChest extends en.Interactive {
             var211 = 0;
         }
         var hSprite3: HSprite = new HSprite(get7, "chestBossRushRune", var211, null);
-        if (null != null) {
-            null.addChild(hSprite3);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite3);
         }
         var pivot4: SpritePivot = hSprite3.pivot;
         pivot4.centerFactorX = cast(var213, Float);
         pivot4.centerFactorY = cast(var44, Float);
         pivot4.usingFactor = true;
         pivot4.isUndefined = false;
-        if (null != null) {
-            hSprite3.smooth = null;
+        if (__dcNs != null) {
+            hSprite3.smooth = __dcNs;
         }
         this.rune = hSprite3;
         this._level.scroller.addChildAt(this.rune, Const.DP_ROOM_BACK);
@@ -187,16 +189,16 @@ class BossRushChest extends en.Interactive {
             var234 = 0;
         }
         var hSprite4: HSprite = new HSprite(get3, "chestBossRushRuneGlow", var234, null);
-        if (null != null) {
-            null.addChild(hSprite4);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite4);
         }
         var pivot5: SpritePivot = hSprite4.pivot;
         pivot5.centerFactorX = cast(var236, Float);
         pivot5.centerFactorY = cast(var51, Float);
         pivot5.usingFactor = true;
         pivot5.isUndefined = false;
-        if (null != null) {
-            hSprite4.smooth = null;
+        if (__dcNs != null) {
+            hSprite4.smooth = __dcNs;
         }
         this.runeGlow = hSprite4;
         this.runeGlow.blendMode = h2d.BlendMode.Add;
@@ -215,16 +217,16 @@ class BossRushChest extends en.Interactive {
             var258 = 0;
         }
         var hSprite5: HSprite = new HSprite(get4, "ramSkull", var258, null);
-        if (null != null) {
-            null.addChild(hSprite5);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite5);
         }
         var pivot6: SpritePivot = hSprite5.pivot;
         pivot6.centerFactorX = cast(var260, Float);
         pivot6.centerFactorY = cast(var59, Float);
         pivot6.usingFactor = true;
         pivot6.isUndefined = false;
-        if (null != null) {
-            hSprite5.smooth = null;
+        if (__dcNs != null) {
+            hSprite5.smooth = __dcNs;
         }
         this.ramSkull = hSprite5;
         this._level.scroller.addChildAt(this.ramSkull, Const.DP_ROOM_BACK);
@@ -243,16 +245,16 @@ class BossRushChest extends en.Interactive {
             var286 = 0;
         }
         var hSprite6: HSprite = new HSprite(get5, "ramSkull_glow", var286, null);
-        if (null != null) {
-            null.addChild(hSprite6);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite6);
         }
         var pivot7: SpritePivot = hSprite6.pivot;
         pivot7.centerFactorX = cast(var288, Float);
         pivot7.centerFactorY = cast(var67, Float);
         pivot7.usingFactor = true;
         pivot7.isUndefined = false;
-        if (null != null) {
-            hSprite6.smooth = null;
+        if (__dcNs != null) {
+            hSprite6.smooth = __dcNs;
         }
         this.ramSkullGlow = hSprite6;
         this.ramSkullGlow.blendMode = h2d.BlendMode.Add;

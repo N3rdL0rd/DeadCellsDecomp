@@ -294,6 +294,8 @@ class BgDoor extends en.inter.Exit {
     }
 
     public function initBackgroundGfx(tname: String): Void {
+        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNs: Null<Bool> = null;
         var var3: Null<Float> = 0.5;
         var var6: Null<Float> = cast 1;
         if (var6 == null) {
@@ -303,16 +305,16 @@ class BgDoor extends en.inter.Exit {
             var3 = 0.0;
         }
         var hSprite: HSprite = new HSprite(this.slib, tname + "Background", 0, null);
-        if (null != null) {
-            null.addChild(hSprite);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = cast(var3, Float);
         pivot2.centerFactorY = cast(var6, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        if (__dcNs != null) {
+            hSprite.smooth = __dcNs;
         }
         this.sprBg = hSprite;
         this._level.scroller.addChildAt(this.sprBg, Const.DP_ROOM_WALLS);

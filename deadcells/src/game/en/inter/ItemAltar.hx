@@ -370,6 +370,8 @@ class ItemAltar extends en.Interactive {
     }
 
     public function drawLink(a: en.inter.ItemAltar, b: en.inter.ItemAltar): Void {
+        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNs: Null<Bool> = null;
         a.linked = true;
         b.linked = true;
         var var5: Null<Int> = 0;
@@ -385,16 +387,16 @@ class ItemAltar extends en.Interactive {
             var5 = 0;
         }
         var hSprite: HSprite = new HSprite(Assets.gameElements, "steleWeaponLink", var5, null);
-        if (null != null) {
-            null.addChild(hSprite);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = cast(var8, Float);
         pivot2.centerFactorY = cast(var9, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        if (__dcNs != null) {
+            hSprite.smooth = __dcNs;
         }
         a.link = hSprite;
         a.link.blendMode = h2d.BlendMode.Add;
@@ -412,16 +414,16 @@ class ItemAltar extends en.Interactive {
             var63 = 0;
         }
         var hSprite2: HSprite = new HSprite(Assets.gameElements, "steleWeaponLinkGlow", var63, null);
-        if (null != null) {
-            null.addChild(hSprite2);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite2);
         }
         var pivot3: SpritePivot = hSprite2.pivot;
         pivot3.centerFactorX = cast(var65, Float);
         pivot3.centerFactorY = cast(var27, Float);
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
-        if (null != null) {
-            hSprite2.smooth = null;
+        if (__dcNs != null) {
+            hSprite2.smooth = __dcNs;
         }
         a.linkGlow = hSprite2;
         this._level.scroller.addChildAt(a.linkGlow, a.curLayer);

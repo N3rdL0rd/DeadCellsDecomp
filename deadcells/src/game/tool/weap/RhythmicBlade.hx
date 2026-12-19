@@ -27,6 +27,8 @@ class RhythmicBlade extends tool.Cooldown.Weapon {
     public var beatFxAlpha: Float;
 
     public function new(o: en.Hero, i: tool.InventItem) {
+        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNs: Null<Bool> = null;
         this.beatFxAlpha = 1.0;
         this.beatFxY = 0.0;
         this.beatFxActivated = false;
@@ -41,16 +43,16 @@ class RhythmicBlade extends tool.Cooldown.Weapon {
             var8 = 0.0;
         }
         var hSprite: HSprite = new HSprite(Assets.fx, "fxOudeNoteWhite", 0, null);
-        if (null != null) {
-            null.addChild(hSprite);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = cast(var8, Float);
         pivot2.centerFactorY = cast(var9, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        if (__dcNs != null) {
+            hSprite.smooth = __dcNs;
         }
         this.beatFx = hSprite;
         this.currentFxScroller = this.owner._level.scroller;
@@ -246,60 +248,7 @@ class RhythmicBlade extends tool.Cooldown.Weapon {
         this.beatFx.set_visible(true);
         var beatFx2: HSprite = this.beatFx;
         var var55: String = (correct ? "fxOudeNoteGreen" : "fxOudeNoteRed");
-        if (null != null) {
-            if (null.pages == null || null.pages.length == 0) {
-                throw "sprite sheet has no backing texture, please generate one";
-            }
-            if (var55 == null) {
-                beatFx2.groupName = null;
-                beatFx2.group = null;
-                beatFx2.frameData = null;
-            }
-            if (beatFx2.allocated && beatFx2.lib != null) {
-                beatFx2.lib.removeChild(beatFx2);
-            }
-            beatFx2.lib = null;
-            if (beatFx2.allocated) {
-                beatFx2.lib.addChild(beatFx2);
-            }
-            if (beatFx2.pivot.isUndefined) {
-                var pivot2: SpritePivot;
-                pivot2 = beatFx2.pivot;
-                pivot2.centerFactorX = beatFx2.lib.defaultCenterX;
-                pivot2.centerFactorY = beatFx2.lib.defaultCenterY;
-                pivot2.usingFactor = true;
-                pivot2.isUndefined = false;
-            }
-        }
-        if (var55 != null && var55 != beatFx2.groupName) {
-            beatFx2.groupName = var55;
-        }
-        if (!beatFx2.destroyed && beatFx2.lib != null && beatFx2.groupName != null) {
-            var lib3: SpriteLib = beatFx2.lib;
-            var groupName2: String = beatFx2.groupName;
-            var var76: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
-            beatFx2.group = var76;
-            var lib2: SpriteLib = beatFx2.lib;
-            var groupName3: String = beatFx2.groupName;
-            var var78: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
-            var var81: FrameData = (var78 == null ? null : var78.frames[0]);
-            beatFx2.frameData = var81;
-            if (beatFx2.frameData == null) {
-                throw 'Unknown frame: ${beatFx2.groupName}(${0})';
-            }
-            if (beatFx2.rawTile == null) {
-                beatFx2.rawTile = beatFx2.lib.pages[beatFx2.frameData.page].clone();
-            } else {
-                beatFx2.rawTile.setTexture(beatFx2.lib.pages[beatFx2.frameData.page].innerTex);
-            }
-            if (beatFx2.lastPage != beatFx2.frameData.page && beatFx2.onPageChange != null) {
-                beatFx2.onPageChange();
-            }
-            beatFx2.lastPage = beatFx2.frameData.page;
-            beatFx2.setFrame(0);
-        } else {
-            beatFx2.setEmptyTexture();
-        }
+                beatFx2.set(null, var55, 0);
         if (correct) {
             this.owner._level.fx.wakeUpFree(this.beatFx.x, this.beatFx.y, 7864216, 2.0);
         }

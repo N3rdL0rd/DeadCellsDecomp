@@ -312,6 +312,8 @@ class HandBase extends en.Mob {
     }
 
     public override function initGfx(): Void {
+        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNs: Null<Bool> = null;
         super.initGfx();
         this.time = 0.0;
         super.initSprite(Assets.lib.get("atlas/giant.atlas"), (this.right ? "rightHandClosed" : "leftHandClosed"), 0.5, 0.5, null, null, null, null);
@@ -328,16 +330,16 @@ class HandBase extends en.Mob {
             var80 = 0.0;
         }
         var hSprite: HSprite = new HSprite(get3, (this.right ? "rightHandSpellFront" : "leftHandSpellFront"), 0, null);
-        if (null != null) {
-            null.addChild(hSprite);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = cast(var80, Float);
         pivot2.centerFactorY = cast(var82, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        if (__dcNs != null) {
+            hSprite.smooth = __dcNs;
         }
         this.overFx = hSprite;
         var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = [{ inner: 15554833, outer: 15026451 }];
@@ -352,16 +354,16 @@ class HandBase extends en.Mob {
             var99 = 0.0;
         }
         var hSprite2: HSprite = new HSprite(get2, (this.right ? "rightHandGlow" : "leftHandGlow"), 0, null);
-        if (null != null) {
-            null.addChild(hSprite2);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite2);
         }
         var pivot3: SpritePivot = hSprite2.pivot;
         pivot3.centerFactorX = cast(var99, Float);
         pivot3.centerFactorY = cast(var31, Float);
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
-        if (null != null) {
-            hSprite2.smooth = null;
+        if (__dcNs != null) {
+            hSprite2.smooth = __dcNs;
         }
         this.glowFx = hSprite2;
         (cast this.glowFx.addShader(glowShader) : GlowKey);

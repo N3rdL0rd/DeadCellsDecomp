@@ -30,6 +30,8 @@ class Arm {
     public var impulseDir: Int;
 
     public function new(giant: en.mob.boss.Giant, hand: en.mob.boss.giant.HandBase) {
+        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNs: Null<Bool> = null;
         this.giant = giant;
         this.hand = hand;
         var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = [{ inner: 15554833, outer: 15026451 }];
@@ -44,16 +46,16 @@ class Arm {
             var17 = 0.0;
         }
         var hSprite: HSprite = new HSprite(get2, (hand.right ? "rightArm" : "leftArm"), 0, null);
-        if (null != null) {
-            null.addChild(hSprite);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = cast(var17, Float);
         pivot2.centerFactorY = cast(var18, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        if (__dcNs != null) {
+            hSprite.smooth = __dcNs;
         }
         this.upper = hSprite;
         var get3: SpriteLib = Assets.lib.get("atlas/giant.atlas");
@@ -66,16 +68,16 @@ class Arm {
             var101 = 0.0;
         }
         var hSprite2: HSprite = new HSprite(get3, (hand.right ? "rightForeArm" : "leftForeArm"), 0, null);
-        if (null != null) {
-            null.addChild(hSprite2);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite2);
         }
         var pivot3: SpritePivot = hSprite2.pivot;
         pivot3.centerFactorX = cast(var101, Float);
         pivot3.centerFactorY = cast(var31, Float);
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
-        if (null != null) {
-            hSprite2.smooth = null;
+        if (__dcNs != null) {
+            hSprite2.smooth = __dcNs;
         }
         this.lower = hSprite2;
         var get4: SpriteLib = Assets.lib.get("atlas/giant.atlas");
@@ -88,16 +90,16 @@ class Arm {
             var119 = 0.0;
         }
         var hSprite3: HSprite = new HSprite(get4, (hand.right ? "rightHandBracelet" : "leftHandBracelet"), 0, null);
-        if (null != null) {
-            null.addChild(hSprite3);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite3);
         }
         var pivot4: SpritePivot = hSprite3.pivot;
         pivot4.centerFactorX = cast(var119, Float);
         pivot4.centerFactorY = cast(var38, Float);
         pivot4.usingFactor = true;
         pivot4.isUndefined = false;
-        if (null != null) {
-            hSprite3.smooth = null;
+        if (__dcNs != null) {
+            hSprite3.smooth = __dcNs;
         }
         this.bracelet = hSprite3;
         var get5: SpriteLib = Assets.lib.get("atlas/giant.atlas");
@@ -110,16 +112,16 @@ class Arm {
             var137 = 0.0;
         }
         var hSprite4: HSprite = new HSprite(get5, (hand.right ? "rightArmGlow" : "leftArmGlow"), 0, null);
-        if (null != null) {
-            null.addChild(hSprite4);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite4);
         }
         var pivot5: SpritePivot = hSprite4.pivot;
         pivot5.centerFactorX = cast(var137, Float);
         pivot5.centerFactorY = cast(var45, Float);
         pivot5.usingFactor = true;
         pivot5.isUndefined = false;
-        if (null != null) {
-            hSprite4.smooth = null;
+        if (__dcNs != null) {
+            hSprite4.smooth = __dcNs;
         }
         this.upperGlow = hSprite4;
         var get6: SpriteLib = Assets.lib.get("atlas/giant.atlas");
@@ -132,16 +134,16 @@ class Arm {
             var155 = 0.0;
         }
         var hSprite5: HSprite = new HSprite(get6, (hand.right ? "rightForeArmGlow" : "leftForeArmGlow"), 0, null);
-        if (null != null) {
-            null.addChild(hSprite5);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite5);
         }
         var pivot6: SpritePivot = hSprite5.pivot;
         pivot6.centerFactorX = cast(var155, Float);
         pivot6.centerFactorY = cast(var52, Float);
         pivot6.usingFactor = true;
         pivot6.isUndefined = false;
-        if (null != null) {
-            hSprite5.smooth = null;
+        if (__dcNs != null) {
+            hSprite5.smooth = __dcNs;
         }
         this.lowerGlow = hSprite5;
         var get7: SpriteLib = Assets.lib.get("atlas/giant.atlas");
@@ -154,16 +156,16 @@ class Arm {
             var173 = 0.0;
         }
         var hSprite6: HSprite = new HSprite(get7, (hand.right ? "rightHandBraceletGlow" : "leftHandBraceletGlow"), 0, null);
-        if (null != null) {
-            null.addChild(hSprite6);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite6);
         }
         var pivot7: SpritePivot = hSprite6.pivot;
         pivot7.centerFactorX = cast(var173, Float);
         pivot7.centerFactorY = cast(var59, Float);
         pivot7.usingFactor = true;
         pivot7.isUndefined = false;
-        if (null != null) {
-            hSprite6.smooth = null;
+        if (__dcNs != null) {
+            hSprite6.smooth = __dcNs;
         }
         this.braceletGlow = hSprite6;
         (cast this.upperGlow.addShader(this.glowShader) : GlowKey);

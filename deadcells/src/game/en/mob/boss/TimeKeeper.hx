@@ -4907,6 +4907,8 @@ private class RadiusSword {
     public var speedAng: Float;
 
     public function new(be: en.mob.boss.TimeKeeper, idx: Int, max: Int) {
+        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNs: Null<Bool> = null;
         this.speedAng = 0.0;
         this.defaultSpeedAng = 0.03;
         this.max = max;
@@ -4922,16 +4924,16 @@ private class RadiusSword {
             var7 = 0.0;
         }
         var hSprite: HSprite = new HSprite(Assets.gameElements, "shuriken", 0, null);
-        if (null != null) {
-            null.addChild(hSprite);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = cast(var7, Float);
         pivot2.centerFactorY = cast(var9, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        if (__dcNs != null) {
+            hSprite.smooth = __dcNs;
         }
         this.spr = hSprite;
         this.level.scroller.addChildAt(this.spr, Const.DP_ROOM_FRONT);

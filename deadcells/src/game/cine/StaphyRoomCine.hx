@@ -15,21 +15,23 @@ class StaphyRoomCine extends GameCinematic {
     public var lilStaphy: en.mob.S_LilStaphy;
 
     public function new(h: en.Hero, manager: en.StaphyRoomManager) {
+        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNs: Null<Bool> = null;
         super();
         this.hero = h;
         var x: Float = (manager.cx + manager.xr) * 24.0;
         var y: Float = (manager.cy + manager.yr) * 24.0 - manager.hei * 0.5;
         var heart: HSprite = new HSprite(Assets.gameElements, "littleheart", 0, null);
-        if (null != null) {
-            null.addChild(heart);
+        if (__dcNp != null) {
+            __dcNp.addChild(heart);
         }
         var heartPivot: SpritePivot = heart.pivot;
         heartPivot.centerFactorX = 0.0;
         heartPivot.centerFactorY = 0.0;
         heartPivot.usingFactor = true;
         heartPivot.isUndefined = false;
-        if (null != null) {
-            heart.smooth = null;
+        if (__dcNs != null) {
+            heart.smooth = __dcNs;
         }
         this.hero._level.scroller.addChildAt(heart, Const.DP_FOREGROUND_FX);
         heart.alpha = 0.0;

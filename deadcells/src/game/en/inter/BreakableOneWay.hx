@@ -97,6 +97,8 @@ class BreakableOneWay extends en.Interactive {
     }
 
     public function chooseSprite(cx: Int, cy: Int): Void {
+        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNs: Null<Bool> = null;
         var var81: Bool;
         var var17: Bool;
         var var19: Bool;
@@ -194,16 +196,16 @@ class BreakableOneWay extends en.Interactive {
             var34 = 0;
         }
         var hSprite: HSprite = new HSprite(slib2, t, var34, null);
-        if (null != null) {
-            null.addChild(hSprite);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = cast(var36, Float);
         pivot2.centerFactorY = cast(var37, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        if (__dcNs != null) {
+            hSprite.smooth = __dcNs;
         }
         this.spr = hSprite;
         var spr2: HSprite = this.spr;

@@ -1142,64 +1142,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             var outlineDummy2: HSprite = this.outlineDummy;
             var sprGroupName: String = this.spr.groupName;
             var sprFrame: Int = this.spr.frame;
-            if (null != null) {
-                if (null.pages == null || null.pages.length == 0) {
-                    throw "sprite sheet has no backing texture, please generate one";
-                }
-                if (sprGroupName == null) {
-                    outlineDummy2.groupName = null;
-                    outlineDummy2.group = null;
-                    outlineDummy2.frameData = null;
-                }
-                if (outlineDummy2.allocated && outlineDummy2.lib != null) {
-                    outlineDummy2.lib.removeChild(outlineDummy2);
-                }
-                outlineDummy2.lib = null;
-                if (outlineDummy2.allocated) {
-                    outlineDummy2.lib.addChild(outlineDummy2);
-                }
-                if (outlineDummy2.pivot.isUndefined) {
-                    var pivot2: SpritePivot;
-                    pivot2 = outlineDummy2.pivot;
-                    pivot2.centerFactorX = outlineDummy2.lib.defaultCenterX;
-                    pivot2.centerFactorY = outlineDummy2.lib.defaultCenterY;
-                    pivot2.usingFactor = true;
-                    pivot2.isUndefined = false;
-                }
-            }
-            if (sprGroupName != null && sprGroupName != outlineDummy2.groupName) {
-                outlineDummy2.groupName = sprGroupName;
-            }
-            if (!outlineDummy2.destroyed && outlineDummy2.lib != null && outlineDummy2.groupName != null) {
-                var lib3: SpriteLib;
-                lib3 = outlineDummy2.lib;
-                var groupName2: String;
-                groupName2 = outlineDummy2.groupName;
-                var var53: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
-                outlineDummy2.group = var53;
-                var lib2: SpriteLib;
-                lib2 = outlineDummy2.lib;
-                var groupName3: String;
-                groupName3 = outlineDummy2.groupName;
-                var var55: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
-                var var58: FrameData = (var55 == null ? null : var55.frames[sprFrame]);
-                outlineDummy2.frameData = var58;
-                if (outlineDummy2.frameData == null) {
-                    throw 'Unknown frame: ${outlineDummy2.groupName}($sprFrame)';
-                }
-                if (outlineDummy2.rawTile == null) {
-                    outlineDummy2.rawTile = outlineDummy2.lib.pages[outlineDummy2.frameData.page].clone();
-                } else {
-                    outlineDummy2.rawTile.setTexture(outlineDummy2.lib.pages[outlineDummy2.frameData.page].innerTex);
-                }
-                if (outlineDummy2.lastPage != outlineDummy2.frameData.page && outlineDummy2.onPageChange != null) {
-                    outlineDummy2.onPageChange();
-                }
-                outlineDummy2.lastPage = outlineDummy2.frameData.page;
-                outlineDummy2.setFrame(sprFrame);
-            } else {
-                outlineDummy2.setEmptyTexture();
-            }
+                        outlineDummy2.set(null, sprGroupName, sprFrame);
         }
     }
 

@@ -194,6 +194,8 @@ class AmazonManager extends Entity {
     }
 
     public override function initGfx(): Void {
+        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNs: Null<Bool> = null;
         super.initGfx();
         var var3: Null<Int> = 0;
         var var5: Null<Float> = 0.5;
@@ -208,16 +210,16 @@ class AmazonManager extends Entity {
             var3 = 0;
         }
         var hSprite: HSprite = new HSprite(this._level.slib, "afterImage_amazon", var3, null);
-        if (null != null) {
-            null.addChild(hSprite);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = cast(var5, Float);
         pivot2.centerFactorY = cast(var6, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        if (__dcNs != null) {
+            hSprite.smooth = __dcNs;
         }
         this.afterImageAmazon = hSprite;
         this.afterImageAmazon.alpha = 0.0;

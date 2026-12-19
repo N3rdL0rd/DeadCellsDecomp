@@ -407,6 +407,7 @@ class Elevator extends en.Interactive {
     }
 
     public function renderPlatform(): Void {
+        var __dcNs: Null<Bool> = null;
         var off: Float = this.cWid * 0.5 * 24.0;
         var var5: Null<Int> = 0;
         var var6: Null<Float> = cast 0;
@@ -430,8 +431,8 @@ class Elevator extends en.Interactive {
         leftPivot.centerFactorY = cast(var7, Float);
         leftPivot.usingFactor = true;
         leftPivot.isUndefined = false;
-        if (null != null) {
-            left.smooth = null;
+        if (__dcNs != null) {
+            left.smooth = __dcNs;
         }
         left.posChanged = true;
         left.x = -off;
@@ -465,8 +466,8 @@ class Elevator extends en.Interactive {
             ePivot.centerFactorY = cast(var26, Float);
             ePivot.usingFactor = true;
             ePivot.isUndefined = false;
-            if (null != null) {
-                e.smooth = null;
+            if (__dcNs != null) {
+                e.smooth = __dcNs;
             }
             e.posChanged = true;
             e.x = (i + 1) * 24 - off;
@@ -493,8 +494,8 @@ class Elevator extends en.Interactive {
         rightPivot.centerFactorY = cast(var71, Float);
         rightPivot.usingFactor = true;
         rightPivot.isUndefined = false;
-        if (null != null) {
-            right.smooth = null;
+        if (__dcNs != null) {
+            right.smooth = __dcNs;
         }
         right.posChanged = true;
         right.scaleX = -1.0;

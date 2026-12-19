@@ -1250,6 +1250,8 @@ class Shipwreck extends DynamicBiomeDisp {
     }
 
     public function placeBlorg(frame: Int, cx: Int, cy: Int, withGlow: Bool): Void {
+        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNs: Null<Bool> = null;
         var var86: Int;
         var decoGrid2: Array<Int>;
         var var89: Int;
@@ -1262,16 +1264,16 @@ class Shipwreck extends DynamicBiomeDisp {
             var11 = 0;
         }
         var hSprite: HSprite = new HSprite(this.level.slib, spriteName, var11, null);
-        if (null != null) {
-            null.addChild(hSprite);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = 0.0;
         pivot2.centerFactorY = 0.0;
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        if (__dcNs != null) {
+            hSprite.smooth = __dcNs;
         }
         var blorg: HSprite = hSprite;
         this.blorgSprites.push(blorg);

@@ -45,6 +45,8 @@ class Shielder extends en.Mob {
     }
 
     public override function initGfx(): Void {
+        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNs: Null<Bool> = null;
         super.initGfx();
         super.initSprite(Assets.gameElements, "shielder", 0.5, 0.95, null, true, null, null);
         this.spr.get_anim().registerStateAnim("shielder", 0, null, null);
@@ -57,16 +59,16 @@ class Shielder extends en.Mob {
             var32 = 0.0;
         }
         var hSprite: HSprite = new HSprite(Assets.gameElements, "shielderAdd", 0, null);
-        if (null != null) {
-            null.addChild(hSprite);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = cast(var32, Float);
         pivot2.centerFactorY = cast(var34, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        if (__dcNs != null) {
+            hSprite.smooth = __dcNs;
         }
         this.addHS = hSprite;
         this.addHS.blendMode = h2d.BlendMode.Add;

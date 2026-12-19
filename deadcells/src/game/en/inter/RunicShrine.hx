@@ -42,6 +42,8 @@ class RunicShrine extends en.Interactive {
     }
 
     public override function initGfx(): Void {
+        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNs: Null<Bool> = null;
         var var24: String;
         super.initGfx();
         var k: String = (this.neededRunes > 3 ? "altarScroll4" : "altarScroll3");
@@ -102,16 +104,16 @@ class RunicShrine extends en.Interactive {
             var74 = 0;
         }
         var hSprite: HSprite = new HSprite(Assets.gameElements, (this.neededRunes > 3 ? "altarScrollCells4" : "altarScrollCells3"), var74, null);
-        if (null != null) {
-            null.addChild(hSprite);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = cast(var76, Float);
         pivot2.centerFactorY = cast(var78, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        if (__dcNs != null) {
+            hSprite.smooth = __dcNs;
         }
         this.glowingCells = hSprite;
         this._level.scroller.addChildAt(this.glowingCells, this.curLayer);

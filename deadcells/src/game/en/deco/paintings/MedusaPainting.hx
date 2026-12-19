@@ -110,71 +110,7 @@ class MedusaPainting extends en.deco.paintings.AnimatedPaintingBase {
         var var55: FrameData;
         var arg0Spr: HSprite = this.spr;
         var medusaPaintingBaseSpriteName: String = en.deco.paintings.MedusaPainting.baseSpriteName;
-        if (null != null) {
-            if (null.pages == null || null.pages.length == 0) {
-                throw "sprite sheet has no backing texture, please generate one";
-            }
-            if (medusaPaintingBaseSpriteName == null) {
-                arg0Spr.groupName = null;
-                arg0Spr.group = null;
-                arg0Spr.frameData = null;
-            }
-            if (arg0Spr.allocated && arg0Spr.lib != null) {
-                arg0Spr.lib.removeChild(arg0Spr);
-            }
-            arg0Spr.lib = null;
-            if (arg0Spr.allocated) {
-                arg0Spr.lib.addChild(arg0Spr);
-            }
-            if (arg0Spr.pivot.isUndefined) {
-                pivot2 = arg0Spr.pivot;
-                pivot2.centerFactorX = arg0Spr.lib.defaultCenterX;
-                pivot2.centerFactorY = arg0Spr.lib.defaultCenterY;
-                pivot2.usingFactor = true;
-                pivot2.isUndefined = false;
-            }
-        }
-        if (medusaPaintingBaseSpriteName != null && medusaPaintingBaseSpriteName != arg0Spr.groupName) {
-            arg0Spr.groupName = medusaPaintingBaseSpriteName;
-        }
-        if (!arg0Spr.destroyed && arg0Spr.lib != null && arg0Spr.groupName != null) {
-            var lib3: SpriteLib = arg0Spr.lib;
-            var groupName2: String = arg0Spr.groupName;
-            if (groupName2 == null) {
-                var50 = lib3.currentGroup;
-            } else {
-                var50 = lib3.groups.get(groupName2);
-            }
-            arg0Spr.group = var50;
-            var lib2: SpriteLib = arg0Spr.lib;
-            var groupName3: String = arg0Spr.groupName;
-            if (groupName3 == null) {
-                var52 = lib2.currentGroup;
-            } else {
-                var52 = lib2.groups.get(groupName3);
-            }
-            if (var52 == null) {
-                var55 = null;
-            } else {
-                var55 = var52.frames[0];
-            }
-            arg0Spr.frameData = var55;
-            if (arg0Spr.frameData == null) {
-                throw 'Unknown frame: ${arg0Spr.groupName}(${0})';
-            }
-            if (arg0Spr.rawTile == null) {
-                arg0Spr.rawTile = arg0Spr.lib.pages[arg0Spr.frameData.page].clone();
-            } else {
-                arg0Spr.rawTile.setTexture(arg0Spr.lib.pages[arg0Spr.frameData.page].innerTex);
-            }
-            if (arg0Spr.lastPage != arg0Spr.frameData.page && arg0Spr.onPageChange != null) {
-                arg0Spr.onPageChange();
-            }
-            arg0Spr.lastPage = arg0Spr.frameData.page;
-            arg0Spr.setFrame(0);
-        } else {
-            arg0Spr.setEmptyTexture();
-        }
+                arg0Spr.set(null, medusaPaintingBaseSpriteName, 0);
         this.playedAnim = false;
     });
         var anim: AnimManager = this.spr.get_anim();

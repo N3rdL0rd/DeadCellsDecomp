@@ -31,6 +31,8 @@ class ExitToDookuTrigger extends en.Interactive {
     }
 
     public override function initGfx(): Void {
+        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNs: Null<Bool> = null;
         super.initGfx();
         this.sprites = ([] : Array<HSprite>);
         var var7: Null<Float> = 1.0;
@@ -42,16 +44,16 @@ class ExitToDookuTrigger extends en.Interactive {
             var7 = 0.0;
         }
         var exitLight: HSprite = new HSprite(this._level.slib, "transitionLight", 0, null);
-        if (null != null) {
-            null.addChild(exitLight);
+        if (__dcNp != null) {
+            __dcNp.addChild(exitLight);
         }
         var exitLightPivot: SpritePivot = exitLight.pivot;
         exitLightPivot.centerFactorX = cast(var7, Float);
         exitLightPivot.centerFactorY = cast(var8, Float);
         exitLightPivot.usingFactor = true;
         exitLightPivot.isUndefined = false;
-        if (null != null) {
-            exitLight.smooth = null;
+        if (__dcNs != null) {
+            exitLight.smooth = __dcNs;
         }
         var var65: Null<Float> = 0.0;
         var var22: Null<Float> = 1.0;
@@ -62,16 +64,16 @@ class ExitToDookuTrigger extends en.Interactive {
             var65 = 0.0;
         }
         var hSprite: HSprite = new HSprite(this._level.slib, "transitionColumnsRight", 0, null);
-        if (null != null) {
-            null.addChild(hSprite);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = cast(var65, Float);
         pivot2.centerFactorY = cast(var22, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        if (__dcNs != null) {
+            hSprite.smooth = __dcNs;
         }
         var rightColumns: HSprite = hSprite;
         this._level.scroller.addChildAt(exitLight, Const.DP_ROOM_BACK_DECO);
@@ -137,16 +139,16 @@ class ExitToDookuTrigger extends en.Interactive {
                     var177 = 0.0;
                 }
                 leftColumns = new HSprite(this._level.slib, "transitionColumnsLeft", 0, null);
-                if (null != null) {
-                    null.addChild(leftColumns);
+                if (__dcNp != null) {
+                    __dcNp.addChild(leftColumns);
                 }
                 var leftColumnsPivot: SpritePivot = leftColumns.pivot;
                 leftColumnsPivot.centerFactorX = cast(var177, Float);
                 leftColumnsPivot.centerFactorY = cast(var51, Float);
                 leftColumnsPivot.usingFactor = true;
                 leftColumnsPivot.isUndefined = false;
-                if (null != null) {
-                    leftColumns.smooth = null;
+                if (__dcNs != null) {
+                    leftColumns.smooth = __dcNs;
                 }
             } else {
                 var var193: Null<Float> = 0.0;
@@ -158,16 +160,16 @@ class ExitToDookuTrigger extends en.Interactive {
                     var193 = 0.0;
                 }
                 leftColumns = new HSprite(this._level.slib, "transitionColumnsLeftBis", 0, null);
-                if (null != null) {
-                    null.addChild(leftColumns);
+                if (__dcNp != null) {
+                    __dcNp.addChild(leftColumns);
                 }
                 var leftColumnsPivot2: SpritePivot = leftColumns.pivot;
                 leftColumnsPivot2.centerFactorX = cast(var193, Float);
                 leftColumnsPivot2.centerFactorY = cast(var195, Float);
                 leftColumnsPivot2.usingFactor = true;
                 leftColumnsPivot2.isUndefined = false;
-                if (null != null) {
-                    leftColumns.smooth = null;
+                if (__dcNs != null) {
+                    leftColumns.smooth = __dcNs;
                 }
             }
             leftColumns.posChanged = true;

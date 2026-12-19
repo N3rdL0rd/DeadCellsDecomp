@@ -30,60 +30,7 @@ class InfiniteBow extends tool.weap.BaseBow {
         b.tail = en.BulletTail.Line(cast(super.get_curSkillInf().glowColor, Int), (atk.hasTag(2) ? 1.5 : 0.7), null);
         var bSpr: HSprite = b.spr;
         var var71: String = (atk.hasTag(2) ? "markArrow" : "smallArrow");
-        if (null != null) {
-            if (null.pages == null || null.pages.length == 0) {
-                throw "sprite sheet has no backing texture, please generate one";
-            }
-            if (var71 == null) {
-                bSpr.groupName = null;
-                bSpr.group = null;
-                bSpr.frameData = null;
-            }
-            if (bSpr.allocated && bSpr.lib != null) {
-                bSpr.lib.removeChild(bSpr);
-            }
-            bSpr.lib = null;
-            if (bSpr.allocated) {
-                bSpr.lib.addChild(bSpr);
-            }
-            if (bSpr.pivot.isUndefined) {
-                var pivot2: SpritePivot;
-                pivot2 = bSpr.pivot;
-                pivot2.centerFactorX = bSpr.lib.defaultCenterX;
-                pivot2.centerFactorY = bSpr.lib.defaultCenterY;
-                pivot2.usingFactor = true;
-                pivot2.isUndefined = false;
-            }
-        }
-        if (var71 != null && var71 != bSpr.groupName) {
-            bSpr.groupName = var71;
-        }
-        if (!bSpr.destroyed && bSpr.lib != null && bSpr.groupName != null) {
-            var lib3: SpriteLib = bSpr.lib;
-            var groupName2: String = bSpr.groupName;
-            var var94: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
-            bSpr.group = var94;
-            var lib2: SpriteLib = bSpr.lib;
-            var groupName3: String = bSpr.groupName;
-            var var96: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
-            var var99: FrameData = (var96 == null ? null : var96.frames[0]);
-            bSpr.frameData = var99;
-            if (bSpr.frameData == null) {
-                throw 'Unknown frame: ${bSpr.groupName}(${0})';
-            }
-            if (bSpr.rawTile == null) {
-                bSpr.rawTile = bSpr.lib.pages[bSpr.frameData.page].clone();
-            } else {
-                bSpr.rawTile.setTexture(bSpr.lib.pages[bSpr.frameData.page].innerTex);
-            }
-            if (bSpr.lastPage != bSpr.frameData.page && bSpr.onPageChange != null) {
-                bSpr.onPageChange();
-            }
-            bSpr.lastPage = bSpr.frameData.page;
-            bSpr.setFrame(0);
-        } else {
-            bSpr.setEmptyTexture();
-        }
+                bSpr.set(null, var71, 0);
         var bSpr2: HSprite = b.spr;
         var var137: Float = (atk.hasTag(2) ? 0.8 : 0.5);
         bSpr2.posChanged = true;

@@ -25,6 +25,8 @@ class TimeKeeperShuriken extends en.Bullet {
     }
 
     public override function initGfx(): Void {
+        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNs: Null<Bool> = null;
         super.initGfx();
         super.initSprite(Assets.gameElements, "shuriken", 0.5, 0.5, null, null, null, null);
         var var26: Null<Float> = 0.5;
@@ -36,16 +38,16 @@ class TimeKeeperShuriken extends en.Bullet {
             var26 = 0.0;
         }
         var hSprite: HSprite = new HSprite(Assets.fx, "fxGlowYellow", 0, null);
-        if (null != null) {
-            null.addChild(hSprite);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = cast(var26, Float);
         pivot2.centerFactorY = cast(var28, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        if (__dcNs != null) {
+            hSprite.smooth = __dcNs;
         }
         this.glow = hSprite;
         this.glow.blendMode = h2d.BlendMode.Add;

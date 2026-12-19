@@ -81,6 +81,8 @@ class WeakHomunculusHead extends Entity {
     }
 
     public override function initGfx(): Void {
+        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNs: Null<Bool> = null;
         var n: Int = 0;
         var e: tool.HomunculusLigament;
         super.initGfx();
@@ -119,8 +121,8 @@ class WeakHomunculusHead extends Entity {
             }
             var e1: HSprite;
             e1 = new HSprite(Assets.gameElements, "bodyPart", var28, null);
-            if (null != null) {
-                null.addChild(e1);
+            if (__dcNp != null) {
+                __dcNp.addChild(e1);
             }
             var e1Pivot: SpritePivot;
             e1Pivot = e1.pivot;
@@ -128,8 +130,8 @@ class WeakHomunculusHead extends Entity {
             e1Pivot.centerFactorY = cast(var30, Float);
             e1Pivot.usingFactor = true;
             e1Pivot.isUndefined = false;
-            if (null != null) {
-                e1.smooth = null;
+            if (__dcNs != null) {
+                e1.smooth = __dcNs;
             }
             var body2: en.mob.BootlegHomunculus;
             body2 = this.body;
@@ -174,8 +176,8 @@ class WeakHomunculusHead extends Entity {
             }
             var e11: HSprite;
             e11 = new HSprite(Assets.gameElements, "bodyPart", var145, null);
-            if (null != null) {
-                null.addChild(e11);
+            if (__dcNp != null) {
+                __dcNp.addChild(e11);
             }
             var e11Pivot: SpritePivot;
             e11Pivot = e11.pivot;
@@ -183,8 +185,8 @@ class WeakHomunculusHead extends Entity {
             e11Pivot.centerFactorY = cast(var149, Float);
             e11Pivot.usingFactor = true;
             e11Pivot.isUndefined = false;
-            if (null != null) {
-                e11.smooth = null;
+            if (__dcNs != null) {
+                e11.smooth = __dcNs;
             }
             var var181: Int;
             if (i % 3 == 0) {
@@ -226,16 +228,16 @@ class WeakHomunculusHead extends Entity {
             var223 = 0;
         }
         var hSprite: HSprite = new HSprite(Assets.fx, "fxSmallStar", var223, null);
-        if (null != null) {
-            null.addChild(hSprite);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = cast(var225, Float);
         pivot2.centerFactorY = cast(var227, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        if (__dcNs != null) {
+            hSprite.smooth = __dcNs;
         }
         this.eye = hSprite;
         var eye2: HSprite = this.eye;

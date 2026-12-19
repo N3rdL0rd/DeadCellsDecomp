@@ -21,6 +21,8 @@ import ui.Text;
 
 class EnterRoomDeathBoss extends GameCinematic {
     public function new(hero: en.Hero) {
+        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNs: Null<Bool> = null;
         super();
         var game: pr.Game = pr.Game.ME;
         var boss: en.mob.boss.death.Death = (cast hero._level.boss : en.mob.boss.death.Death);
@@ -44,16 +46,16 @@ class EnterRoomDeathBoss extends GameCinematic {
                 var23 = 0.0;
             }
             var hSprite: HSprite = new HSprite(fxDeath, "AdeleShadow_background", 0, null);
-            if (null != null) {
-                null.addChild(hSprite);
+            if (__dcNp != null) {
+                __dcNp.addChild(hSprite);
             }
             var pivot2: SpritePivot = hSprite.pivot;
             pivot2.centerFactorX = cast(var23, Float);
             pivot2.centerFactorY = cast(var24, Float);
             pivot2.usingFactor = true;
             pivot2.isUndefined = false;
-            if (null != null) {
-                hSprite.smooth = null;
+            if (__dcNs != null) {
+                hSprite.smooth = __dcNs;
             }
             var shadowSprBack: HSprite = hSprite;
             var var103: Null<Float> = 0.5;
@@ -65,16 +67,16 @@ class EnterRoomDeathBoss extends GameCinematic {
                 var103 = 0.0;
             }
             var hSprite2: HSprite = new HSprite(fxDeath, "AdeleShadow_foreground", 0, null);
-            if (null != null) {
-                null.addChild(hSprite2);
+            if (__dcNp != null) {
+                __dcNp.addChild(hSprite2);
             }
             var pivot3: SpritePivot = hSprite2.pivot;
             pivot3.centerFactorX = cast(var103, Float);
             pivot3.centerFactorY = cast(var36, Float);
             pivot3.usingFactor = true;
             pivot3.isUndefined = false;
-            if (null != null) {
-                hSprite2.smooth = null;
+            if (__dcNs != null) {
+                hSprite2.smooth = __dcNs;
             }
             var shadowSprFront: HSprite = hSprite2;
             pr.Game.ME.curLevel.scroller.addChildAt(shadowSprBack, Const.DP_BACKGROUND);

@@ -23,6 +23,7 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
     public var crowWrapper: h2d.Object<Dynamic>;
 
     public function new(wrapper: h2d.Object<Dynamic>, titleLib: SpriteLib) {
+        var __dcNs: Null<Bool> = null;
         super(wrapper, titleLib);
         var hSprite: HSprite = new HSprite(titleLib, "titleScreen", 0, null);
         if (wrapper != null) {
@@ -33,8 +34,8 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
         pivot2.centerFactorY = 0.0;
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        if (__dcNs != null) {
+            hSprite.smooth = __dcNs;
         }
         this.bg = hSprite;
         var hSprite2: HSprite = new HSprite(titleLib, "titleFrontLand", 0, null);
@@ -46,8 +47,8 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
         pivot3.centerFactorY = 0.0;
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
-        if (null != null) {
-            hSprite2.smooth = null;
+        if (__dcNs != null) {
+            hSprite2.smooth = __dcNs;
         }
         this.front = hSprite2;
         var frontPivot: SpritePivot = this.front.pivot;
@@ -657,6 +658,7 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
     }
 
     public function addCrow(col: Int, x: Float, y: Float, dir: Int, vy: Float, z: Float, progressive: Bool): Void {
+        var __dcNs: Null<Bool> = null;
         var var10: hl.Bytes = new hl.Bytes(8);
         var10.setF64(0 << 3, (progressive ? 0.35 : 1.0));
         var spdMul: Array<Float> = cast hl.types.ArrayBase.allocF64(var10, 1);
@@ -671,8 +673,8 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
         ePivot.centerFactorY = 0.0;
         ePivot.usingFactor = true;
         ePivot.isUndefined = false;
-        if (null != null) {
-            e.smooth = null;
+        if (__dcNs != null) {
+            e.smooth = __dcNs;
         }
         e.get_anim().play("critterCrowFly", 99999, null);
         var anim: AnimManager = e.get_anim();

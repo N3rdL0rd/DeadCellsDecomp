@@ -51,6 +51,8 @@ class BeholderPit extends BiomeDisp {
     }
 
     public override function decorateRoom(r: Room): Void {
+        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNs: Null<Bool> = null;
         super.decorateRoom(r);
         var var5: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
         var5[0] = cast { inner: 1160175, outer: 63231, animationTextureMask: (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("rgbCloud.png", hxd.res.Image); }) : hxd.res.Image).toTexture(), animationSpeed: 0.049999999999999996 };
@@ -150,16 +152,16 @@ class BeholderPit extends BiomeDisp {
                             var120 = 0.0;
                         }
                         hSprite = new HSprite(this.level.slib, "buildingTop", 0, null);
-                        if (null != null) {
-                            null.addChild(hSprite);
+                        if (__dcNp != null) {
+                            __dcNp.addChild(hSprite);
                         }
                         pivot2 = hSprite.pivot;
                         pivot2.centerFactorX = cast(var120, Float);
                         pivot2.centerFactorY = cast(var34, Float);
                         pivot2.usingFactor = true;
                         pivot2.isUndefined = false;
-                        if (null != null) {
-                            hSprite.smooth = null;
+                        if (__dcNs != null) {
+                            hSprite.smooth = __dcNs;
                         }
                         hSprite.blendMode = h2d.BlendMode.None;
                         hSprite.posChanged = true;
@@ -183,16 +185,16 @@ class BeholderPit extends BiomeDisp {
                             var140 = 0.0;
                         }
                         hSprite2 = new HSprite(this.level.slib, "buildingBot", 0, null);
-                        if (null != null) {
-                            null.addChild(hSprite2);
+                        if (__dcNp != null) {
+                            __dcNp.addChild(hSprite2);
                         }
                         pivot3 = hSprite2.pivot;
                         pivot3.centerFactorX = cast(var140, Float);
                         pivot3.centerFactorY = cast(var142, Float);
                         pivot3.usingFactor = true;
                         pivot3.isUndefined = false;
-                        if (null != null) {
-                            hSprite2.smooth = null;
+                        if (__dcNs != null) {
+                            hSprite2.smooth = __dcNs;
                         }
                         hSprite2.blendMode = h2d.BlendMode.None;
                         hSprite2.posChanged = true;
@@ -217,16 +219,16 @@ class BeholderPit extends BiomeDisp {
                             var185 = 0.0;
                         }
                         e = new HSprite(this.level.slib, "buildingTop", 0, null);
-                        if (null != null) {
-                            null.addChild(e);
+                        if (__dcNp != null) {
+                            __dcNp.addChild(e);
                         }
                         ePivot = e.pivot;
                         ePivot.centerFactorX = cast(var185, Float);
                         ePivot.centerFactorY = cast(var187, Float);
                         ePivot.usingFactor = true;
                         ePivot.isUndefined = false;
-                        if (null != null) {
-                            e.smooth = null;
+                        if (__dcNs != null) {
+                            e.smooth = __dcNs;
                         }
                         e.blendMode = h2d.BlendMode.None;
                         e.posChanged = true;
@@ -261,16 +263,16 @@ class BeholderPit extends BiomeDisp {
                             var228 = 0.0;
                         }
                         e = new HSprite(this.level.slib, "buildingBot", 0, null);
-                        if (null != null) {
-                            null.addChild(e);
+                        if (__dcNp != null) {
+                            __dcNp.addChild(e);
                         }
                         ePivot2 = e.pivot;
                         ePivot2.centerFactorX = cast(var228, Float);
                         ePivot2.centerFactorY = cast(var63, Float);
                         ePivot2.usingFactor = true;
                         ePivot2.isUndefined = false;
-                        if (null != null) {
-                            e.smooth = null;
+                        if (__dcNs != null) {
+                            e.smooth = __dcNs;
                         }
                         e.blendMode = h2d.BlendMode.None;
                         e.posChanged = true;
@@ -299,16 +301,16 @@ class BeholderPit extends BiomeDisp {
                             var268 = 0.0;
                         }
                         e = new HSprite(this.level.slib, "buildingInterior", 0, null);
-                        if (null != null) {
-                            null.addChild(e);
+                        if (__dcNp != null) {
+                            __dcNp.addChild(e);
                         }
                         ePivot3 = e.pivot;
                         ePivot3.centerFactorX = cast(var268, Float);
                         ePivot3.centerFactorY = cast(var71, Float);
                         ePivot3.usingFactor = true;
                         ePivot3.isUndefined = false;
-                        if (null != null) {
-                            e.smooth = null;
+                        if (__dcNs != null) {
+                            e.smooth = __dcNs;
                         }
                         e.blendMode = h2d.BlendMode.None;
                         var289 = Std.int((mcx + m.width * 0.5) * 24.0);
@@ -342,16 +344,16 @@ class BeholderPit extends BiomeDisp {
                             var331 = 0.0;
                         }
                         hSprite3 = new HSprite(this.level.slib, "botLeft", 0, null);
-                        if (null != null) {
-                            null.addChild(hSprite3);
+                        if (__dcNp != null) {
+                            __dcNp.addChild(hSprite3);
                         }
                         pivot4 = hSprite3.pivot;
                         pivot4.centerFactorX = cast(var331, Float);
                         pivot4.centerFactorY = cast(var333, Float);
                         pivot4.usingFactor = true;
                         pivot4.isUndefined = false;
-                        if (null != null) {
-                            hSprite3.smooth = null;
+                        if (__dcNs != null) {
+                            hSprite3.smooth = __dcNs;
                         }
                         hSprite3.blendMode = h2d.BlendMode.None;
                         hSprite3.posChanged = true;
@@ -374,16 +376,16 @@ class BeholderPit extends BiomeDisp {
                             var371 = 0.0;
                         }
                         hSprite4 = new HSprite(this.level.slib, "botRight", 0, null);
-                        if (null != null) {
-                            null.addChild(hSprite4);
+                        if (__dcNp != null) {
+                            __dcNp.addChild(hSprite4);
                         }
                         pivot5 = hSprite4.pivot;
                         pivot5.centerFactorX = cast(var371, Float);
                         pivot5.centerFactorY = cast(var373, Float);
                         pivot5.usingFactor = true;
                         pivot5.isUndefined = false;
-                        if (null != null) {
-                            hSprite4.smooth = null;
+                        if (__dcNs != null) {
+                            hSprite4.smooth = __dcNs;
                         }
                         hSprite4.blendMode = h2d.BlendMode.None;
                         hSprite4.posChanged = true;
@@ -406,16 +408,16 @@ class BeholderPit extends BiomeDisp {
                             var411 = 0.0;
                         }
                         hSprite5 = new HSprite(this.level.slib, "fluid", 0, null);
-                        if (null != null) {
-                            null.addChild(hSprite5);
+                        if (__dcNp != null) {
+                            __dcNp.addChild(hSprite5);
                         }
                         pivot6 = hSprite5.pivot;
                         pivot6.centerFactorX = cast(var411, Float);
                         pivot6.centerFactorY = cast(var413, Float);
                         pivot6.usingFactor = true;
                         pivot6.isUndefined = false;
-                        if (null != null) {
-                            hSprite5.smooth = null;
+                        if (__dcNs != null) {
+                            hSprite5.smooth = __dcNs;
                         }
                         hSprite5.blendMode = h2d.BlendMode.None;
                         hSprite5.posChanged = true;
@@ -438,16 +440,16 @@ class BeholderPit extends BiomeDisp {
                             var451 = 0.0;
                         }
                         hSprite6 = new HSprite(this.level.slib, "mid", 0, null);
-                        if (null != null) {
-                            null.addChild(hSprite6);
+                        if (__dcNp != null) {
+                            __dcNp.addChild(hSprite6);
                         }
                         pivot7 = hSprite6.pivot;
                         pivot7.centerFactorX = cast(var451, Float);
                         pivot7.centerFactorY = cast(var453, Float);
                         pivot7.usingFactor = true;
                         pivot7.isUndefined = false;
-                        if (null != null) {
-                            hSprite6.smooth = null;
+                        if (__dcNs != null) {
+                            hSprite6.smooth = __dcNs;
                         }
                         hSprite6.blendMode = h2d.BlendMode.None;
                         hSprite6.posChanged = true;
@@ -470,16 +472,16 @@ class BeholderPit extends BiomeDisp {
                             var491 = 0.0;
                         }
                         hSprite7 = new HSprite(this.level.slib, "topLeft", 0, null);
-                        if (null != null) {
-                            null.addChild(hSprite7);
+                        if (__dcNp != null) {
+                            __dcNp.addChild(hSprite7);
                         }
                         pivot8 = hSprite7.pivot;
                         pivot8.centerFactorX = cast(var491, Float);
                         pivot8.centerFactorY = cast(var493, Float);
                         pivot8.usingFactor = true;
                         pivot8.isUndefined = false;
-                        if (null != null) {
-                            hSprite7.smooth = null;
+                        if (__dcNs != null) {
+                            hSprite7.smooth = __dcNs;
                         }
                         hSprite7.blendMode = h2d.BlendMode.None;
                         hSprite7.posChanged = true;
@@ -502,16 +504,16 @@ class BeholderPit extends BiomeDisp {
                             var532 = 0.0;
                         }
                         hSprite8 = new HSprite(this.level.slib, "topRight", 0, null);
-                        if (null != null) {
-                            null.addChild(hSprite8);
+                        if (__dcNp != null) {
+                            __dcNp.addChild(hSprite8);
                         }
                         pivot9 = hSprite8.pivot;
                         pivot9.centerFactorX = cast(var532, Float);
                         pivot9.centerFactorY = cast(var534, Float);
                         pivot9.usingFactor = true;
                         pivot9.isUndefined = false;
-                        if (null != null) {
-                            hSprite8.smooth = null;
+                        if (__dcNs != null) {
+                            hSprite8.smooth = __dcNs;
                         }
                         hSprite8.blendMode = h2d.BlendMode.None;
                         hSprite8.posChanged = true;

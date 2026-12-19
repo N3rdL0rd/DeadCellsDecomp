@@ -61,6 +61,7 @@ class TitleScreen extends Pkg_ui_Process {
     public var newsSelected: Bool;
 
     public function new(playMusic: Null<Bool>) {
+        var __dcNs: Null<Bool> = null;
         if (playMusic == null) {
             true;
         }
@@ -93,8 +94,8 @@ class TitleScreen extends Pkg_ui_Process {
         pivot2.centerFactorY = 0.0;
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        if (__dcNs != null) {
+            hSprite.smooth = __dcNs;
         }
         this.logo = hSprite;
         this.logo.smooth = true;
@@ -108,8 +109,8 @@ class TitleScreen extends Pkg_ui_Process {
         pivot3.centerFactorY = 0.0;
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
-        if (null != null) {
-            hSprite2.smooth = null;
+        if (__dcNs != null) {
+            hSprite2.smooth = __dcNs;
         }
         this.updateBtn = hSprite2;
         if (this.updateBtn != null) {
@@ -137,8 +138,8 @@ class TitleScreen extends Pkg_ui_Process {
         pivot4.centerFactorY = cast(var41, Float);
         pivot4.usingFactor = true;
         pivot4.isUndefined = false;
-        if (null != null) {
-            hSprite3.smooth = null;
+        if (__dcNs != null) {
+            hSprite3.smooth = __dcNs;
         }
         this.selection = hSprite3;
         this.mainFlow.getProperties(this.selection).set_isAbsolute(true);

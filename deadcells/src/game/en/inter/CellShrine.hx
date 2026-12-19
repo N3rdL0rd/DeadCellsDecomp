@@ -108,6 +108,8 @@ class CellShrine extends en.Interactive {
     }
 
     public override function initGfx(): Void {
+        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNs: Null<Bool> = null;
         super.initGfx();
         this.initCellIcons();
         super.initSprite(Assets.gameElements, "steleCell", 0.5, cast 1, Const.DP_ROOM_MAIN, null, null, null);
@@ -125,16 +127,16 @@ class CellShrine extends en.Interactive {
             var45 = 0;
         }
         var e: HSprite = new HSprite(Assets.gameElements, "steleGlow", var45, null);
-        if (null != null) {
-            null.addChild(e);
+        if (__dcNp != null) {
+            __dcNp.addChild(e);
         }
         var ePivot: SpritePivot = e.pivot;
         ePivot.centerFactorX = cast(var47, Float);
         ePivot.centerFactorY = cast(var49, Float);
         ePivot.usingFactor = true;
         ePivot.isUndefined = false;
-        if (null != null) {
-            e.smooth = null;
+        if (__dcNs != null) {
+            e.smooth = __dcNs;
         }
         this._level.scroller.addChildAt(e, Const.DP_ROOM_MAIN);
         e.blendMode = h2d.BlendMode.Add;
@@ -167,16 +169,16 @@ class CellShrine extends en.Interactive {
             var95 = 0;
         }
         var e1: HSprite = new HSprite(Assets.gameElements, "steleGlow", var95, null);
-        if (null != null) {
-            null.addChild(e1);
+        if (__dcNp != null) {
+            __dcNp.addChild(e1);
         }
         var e1Pivot: SpritePivot = e1.pivot;
         e1Pivot.centerFactorX = cast(var97, Float);
         e1Pivot.centerFactorY = cast(var99, Float);
         e1Pivot.usingFactor = true;
         e1Pivot.isUndefined = false;
-        if (null != null) {
-            e1.smooth = null;
+        if (__dcNs != null) {
+            e1.smooth = __dcNs;
         }
         this._level.scroller.addChildAt(e1, Const.DP_ROOM_MAIN);
         e1.blendMode = h2d.BlendMode.Add;
@@ -209,16 +211,16 @@ class CellShrine extends en.Interactive {
             var162 = 0;
         }
         var e11: HSprite = new HSprite(Assets.gameElements, "steleGlow", var162, null);
-        if (null != null) {
-            null.addChild(e11);
+        if (__dcNp != null) {
+            __dcNp.addChild(e11);
         }
         var e11Pivot: SpritePivot = e11.pivot;
         e11Pivot.centerFactorX = cast(var164, Float);
         e11Pivot.centerFactorY = cast(var166, Float);
         e11Pivot.usingFactor = true;
         e11Pivot.isUndefined = false;
-        if (null != null) {
-            e11.smooth = null;
+        if (__dcNs != null) {
+            e11.smooth = __dcNs;
         }
         this._level.scroller.addChildAt(e11, Const.DP_ROOM_MAIN);
         e11.blendMode = h2d.BlendMode.Add;
@@ -251,16 +253,16 @@ class CellShrine extends en.Interactive {
             var237 = 0;
         }
         e = new HSprite(Assets.gameElements, "steleGlow", var237, null);
-        if (null != null) {
-            null.addChild(e);
+        if (__dcNp != null) {
+            __dcNp.addChild(e);
         }
         var ePivot2: SpritePivot = e.pivot;
         ePivot2.centerFactorX = cast(var239, Float);
         ePivot2.centerFactorY = cast(var241, Float);
         ePivot2.usingFactor = true;
         ePivot2.isUndefined = false;
-        if (null != null) {
-            e.smooth = null;
+        if (__dcNs != null) {
+            e.smooth = __dcNs;
         }
         this._level.scroller.addChildAt(e, Const.DP_ROOM_MAIN);
         e.blendMode = h2d.BlendMode.Add;

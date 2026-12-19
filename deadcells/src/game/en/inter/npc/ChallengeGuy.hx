@@ -810,60 +810,7 @@ class ChallengeGuy extends en.inter.Npc {
         this.glowSpr.alpha = this.sprAlpha;
         var glowSpr4: HSprite = this.glowSpr;
         var sprFrame: Int = this.spr.frame;
-        if (null != null) {
-            if (null.pages == null || null.pages.length == 0) {
-                throw "sprite sheet has no backing texture, please generate one";
-            }
-            if (null == null) {
-                glowSpr4.groupName = null;
-                glowSpr4.group = null;
-                glowSpr4.frameData = null;
-            }
-            if (glowSpr4.allocated && glowSpr4.lib != null) {
-                glowSpr4.lib.removeChild(glowSpr4);
-            }
-            glowSpr4.lib = null;
-            if (glowSpr4.allocated) {
-                glowSpr4.lib.addChild(glowSpr4);
-            }
-            if (glowSpr4.pivot.isUndefined) {
-                var pivot2: SpritePivot;
-                pivot2 = glowSpr4.pivot;
-                pivot2.centerFactorX = glowSpr4.lib.defaultCenterX;
-                pivot2.centerFactorY = glowSpr4.lib.defaultCenterY;
-                pivot2.usingFactor = true;
-                pivot2.isUndefined = false;
-            }
-        }
-        if (null != null && glowSpr4.groupName != null) {
-            glowSpr4.groupName = null;
-        }
-        if (!glowSpr4.destroyed && glowSpr4.lib != null && glowSpr4.groupName != null) {
-            var lib3: SpriteLib = glowSpr4.lib;
-            var groupName2: String = glowSpr4.groupName;
-            var var64: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
-            glowSpr4.group = var64;
-            var lib2: SpriteLib = glowSpr4.lib;
-            var groupName3: String = glowSpr4.groupName;
-            var var66: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
-            var var69: FrameData = (var66 == null ? null : var66.frames[sprFrame]);
-            glowSpr4.frameData = var69;
-            if (glowSpr4.frameData == null) {
-                throw 'Unknown frame: ${glowSpr4.groupName}($sprFrame)';
-            }
-            if (glowSpr4.rawTile == null) {
-                glowSpr4.rawTile = glowSpr4.lib.pages[glowSpr4.frameData.page].clone();
-            } else {
-                glowSpr4.rawTile.setTexture(glowSpr4.lib.pages[glowSpr4.frameData.page].innerTex);
-            }
-            if (glowSpr4.lastPage != glowSpr4.frameData.page && glowSpr4.onPageChange != null) {
-                glowSpr4.onPageChange();
-            }
-            glowSpr4.lastPage = glowSpr4.frameData.page;
-            glowSpr4.setFrame(sprFrame);
-        } else {
-            glowSpr4.setEmptyTexture();
-        }
+                glowSpr4.set(null, null, sprFrame);
         this.light.globalAlpha = this.sprAlpha;
     }
 

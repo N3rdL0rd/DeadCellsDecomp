@@ -82,6 +82,8 @@ class CarmillaEye {
     public var lastSprPosY: Float;
 
     public function new(level_: pr.Level) {
+        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNs: Null<Bool> = null;
         var var3: Null<Int> = 0;
         var var6: Null<Float> = 0.5;
         var var7: Null<Float> = 0.5;
@@ -95,16 +97,16 @@ class CarmillaEye {
             var3 = 0;
         }
         var hSprite: HSprite = new HSprite(Assets.common, "chestHeadEye", var3, null);
-        if (null != null) {
-            null.addChild(hSprite);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = cast(var6, Float);
         pivot2.centerFactorY = cast(var7, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        if (__dcNs != null) {
+            hSprite.smooth = __dcNs;
         }
         this.spr = hSprite;
         this.spr.set_colorAdd(new h3d.Vector(153.0 * 0.00392156862745098, 153.0 * 0.00392156862745098, 153.0 * 0.00392156862745098, 255.0 * 0.00392156862745098));

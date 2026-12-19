@@ -20,6 +20,7 @@ class BeheadedHead extends tool.HeroHead {
     }
 
     public override function init(level_: pr.Level, parent: h2d.Object<Dynamic>, fromUI: Bool = false): Void {
+        var __dcNs: Null<Bool> = null;
         super.init(level_, parent, fromUI);
         var dealWithIt: Bool = false;
         if (dealWithIt) {
@@ -44,8 +45,8 @@ class BeheadedHead extends tool.HeroHead {
             pivot2.centerFactorY = cast(var14, Float);
             pivot2.usingFactor = true;
             pivot2.isUndefined = false;
-            if (null != null) {
-                hSprite.smooth = null;
+            if (__dcNs != null) {
+                hSprite.smooth = __dcNs;
             }
             this.deal = hSprite;
             if (parent == null) {
@@ -55,6 +56,7 @@ class BeheadedHead extends tool.HeroHead {
     }
 
     public override function initHead(level_: pr.Level, layer: Int): Void {
+        var __dcNs: Null<Bool> = null;
         super.initHead(level_, layer);
         var dealWithIt: Bool = false;
         if (dealWithIt) {
@@ -80,8 +82,8 @@ class BeheadedHead extends tool.HeroHead {
             pivot2.centerFactorY = cast(var10, Float);
             pivot2.usingFactor = true;
             pivot2.isUndefined = false;
-            if (null != null) {
-                hSprite.smooth = null;
+            if (__dcNs != null) {
+                hSprite.smooth = __dcNs;
             }
             this.deal = hSprite;
             if (this.parent == null) {

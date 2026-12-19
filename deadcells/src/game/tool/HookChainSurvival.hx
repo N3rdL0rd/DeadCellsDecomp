@@ -56,6 +56,8 @@ class HookChainSurvival extends Process {
     public var lastCheck: tool.FPoint;
 
     public function new(e: en.mob.AmazonSurvival, k: String, idProjectile: String, len: Float, targetGetter: (Void -> Array<Dynamic>), _hand: String) {
+        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNs: Null<Bool> = null;
         this.hand = "";
         this.lastWy = 0.0;
         this.lastWx = 0.0;
@@ -96,16 +98,16 @@ class HookChainSurvival extends Process {
                 var36 = 0;
             }
             var e1: HSprite = new HSprite(assetsGameElements, k, var36, null);
-            if (null != null) {
-                null.addChild(e1);
+            if (__dcNp != null) {
+                __dcNp.addChild(e1);
             }
             var e1Pivot: SpritePivot = e1.pivot;
             e1Pivot.centerFactorX = 0.0;
             e1Pivot.centerFactorY = 0.0;
             e1Pivot.usingFactor = true;
             e1Pivot.isUndefined = false;
-            if (null != null) {
-                e1.smooth = null;
+            if (__dcNs != null) {
+                e1.smooth = __dcNs;
             }
             this.owner._level.scroller.addChildAt(e1, Const.DP_ROOM_FRONT_HERO);
             var e1Pivot2: SpritePivot = e1.pivot;
@@ -173,8 +175,8 @@ class HookChainSurvival extends Process {
         pivot2.centerFactorY = cast(var56, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        if (__dcNs != null) {
+            hSprite.smooth = __dcNs;
         }
         this.grappling = hSprite;
         var glowShader: GlowKey = (cast this.grappling.getShader(GlowKey) : GlowKey);

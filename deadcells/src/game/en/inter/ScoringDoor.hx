@@ -46,6 +46,8 @@ class ScoringDoor extends en.Interactive {
     }
 
     public function drawDoor(): Void {
+        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNs: Null<Bool> = null;
         var var2: Null<Float> = 0.5;
         var var5: Null<Float> = cast 1;
         if (var5 == null) {
@@ -55,16 +57,16 @@ class ScoringDoor extends en.Interactive {
             var2 = 0.0;
         }
         var hSprite: HSprite = new HSprite(Assets.common, "dailyRunDoorGlow", 0, null);
-        if (null != null) {
-            null.addChild(hSprite);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = cast(var2, Float);
         pivot2.centerFactorY = cast(var5, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        if (__dcNs != null) {
+            hSprite.smooth = __dcNs;
         }
         this.glowDoor = hSprite;
         this._level.scroller.addChildAt(this.glowDoor, this.curLayer);
@@ -77,16 +79,16 @@ class ScoringDoor extends en.Interactive {
             var22 = 0;
         }
         var hSprite2: HSprite = new HSprite(Assets.common, "dailyRunDoorBack", var22, null);
-        if (null != null) {
-            null.addChild(hSprite2);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite2);
         }
         var pivot3: SpritePivot = hSprite2.pivot;
         pivot3.centerFactorX = cast(var83, Float);
         pivot3.centerFactorY = 0.0;
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
-        if (null != null) {
-            hSprite2.smooth = null;
+        if (__dcNs != null) {
+            hSprite2.smooth = __dcNs;
         }
         this.bg = hSprite2;
         super.setGlowColor(296110, null, null, this.bg);
@@ -110,16 +112,16 @@ class ScoringDoor extends en.Interactive {
             var107 = 0;
         }
         var hSprite3: HSprite = new HSprite(Assets.common, "dailyRunDoorLeft", var107, null);
-        if (null != null) {
-            null.addChild(hSprite3);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite3);
         }
         var pivot4: SpritePivot = hSprite3.pivot;
         pivot4.centerFactorX = cast(var109, Float);
         pivot4.centerFactorY = cast(var31, Float);
         pivot4.usingFactor = true;
         pivot4.isUndefined = false;
-        if (null != null) {
-            hSprite3.smooth = null;
+        if (__dcNs != null) {
+            hSprite3.smooth = __dcNs;
         }
         this.leftDoor = hSprite3;
         this._level.scroller.addChildAt(this.leftDoor, this.curLayer - 1);
@@ -136,16 +138,16 @@ class ScoringDoor extends en.Interactive {
             var127 = 0;
         }
         var hSprite4: HSprite = new HSprite(Assets.common, "dailyRunDoorRight", var127, null);
-        if (null != null) {
-            null.addChild(hSprite4);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite4);
         }
         var pivot5: SpritePivot = hSprite4.pivot;
         pivot5.centerFactorX = cast(var129, Float);
         pivot5.centerFactorY = cast(var37, Float);
         pivot5.usingFactor = true;
         pivot5.isUndefined = false;
-        if (null != null) {
-            hSprite4.smooth = null;
+        if (__dcNs != null) {
+            hSprite4.smooth = __dcNs;
         }
         this.rightDoor = hSprite4;
         this._level.scroller.addChildAt(this.rightDoor, this.curLayer - 1);
@@ -162,16 +164,16 @@ class ScoringDoor extends en.Interactive {
             var147 = 0;
         }
         var hSprite5: HSprite = new HSprite(Assets.common, "dailyRunDoorBackTriangle", var147, null);
-        if (null != null) {
-            null.addChild(hSprite5);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite5);
         }
         var pivot6: SpritePivot = hSprite5.pivot;
         pivot6.centerFactorX = cast(var149, Float);
         pivot6.centerFactorY = cast(var44, Float);
         pivot6.usingFactor = true;
         pivot6.isUndefined = false;
-        if (null != null) {
-            hSprite5.smooth = null;
+        if (__dcNs != null) {
+            hSprite5.smooth = __dcNs;
         }
         this.leftTriangle = hSprite5;
         var leftTriangle2: HSprite = this.leftTriangle;
@@ -195,16 +197,16 @@ class ScoringDoor extends en.Interactive {
             var174 = 0;
         }
         var hSprite6: HSprite = new HSprite(Assets.common, "dailyRunDoorBackTriangle", var174, null);
-        if (null != null) {
-            null.addChild(hSprite6);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite6);
         }
         var pivot7: SpritePivot = hSprite6.pivot;
         pivot7.centerFactorX = cast(var176, Float);
         pivot7.centerFactorY = cast(var51, Float);
         pivot7.usingFactor = true;
         pivot7.isUndefined = false;
-        if (null != null) {
-            hSprite6.smooth = null;
+        if (__dcNs != null) {
+            hSprite6.smooth = __dcNs;
         }
         this.rightTriangle = hSprite6;
         var rightTriangle2: HSprite = this.rightTriangle;
@@ -224,16 +226,16 @@ class ScoringDoor extends en.Interactive {
             var203 = 0.0;
         }
         var hSprite7: HSprite = new HSprite(Assets.common, "dailyRunDoorClock", 0, null);
-        if (null != null) {
-            null.addChild(hSprite7);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite7);
         }
         var pivot8: SpritePivot = hSprite7.pivot;
         pivot8.centerFactorX = cast(var203, Float);
         pivot8.centerFactorY = cast(var58, Float);
         pivot8.usingFactor = true;
         pivot8.isUndefined = false;
-        if (null != null) {
-            hSprite7.smooth = null;
+        if (__dcNs != null) {
+            hSprite7.smooth = __dcNs;
         }
         this.circleClock = hSprite7;
         this._level.scroller.addChildAt(this.circleClock, this.curLayer - 1);
@@ -246,16 +248,16 @@ class ScoringDoor extends en.Interactive {
             var223 = 0.0;
         }
         var hSprite8: HSprite = new HSprite(Assets.common, "dailyRunDoorHandSmall", 0, null);
-        if (null != null) {
-            null.addChild(hSprite8);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite8);
         }
         var pivot9: SpritePivot = hSprite8.pivot;
         pivot9.centerFactorX = cast(var223, Float);
         pivot9.centerFactorY = cast(var64, Float);
         pivot9.usingFactor = true;
         pivot9.isUndefined = false;
-        if (null != null) {
-            hSprite8.smooth = null;
+        if (__dcNs != null) {
+            hSprite8.smooth = __dcNs;
         }
         this.minutesClock = hSprite8;
         this._level.scroller.addChildAt(this.minutesClock, this.curLayer - 1);
@@ -268,16 +270,16 @@ class ScoringDoor extends en.Interactive {
             var242 = 0.0;
         }
         var hSprite9: HSprite = new HSprite(Assets.common, "dailyRunDoorHandBig", 0, null);
-        if (null != null) {
-            null.addChild(hSprite9);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite9);
         }
         var pivot10: SpritePivot = hSprite9.pivot;
         pivot10.centerFactorX = cast(var242, Float);
         pivot10.centerFactorY = cast(var70, Float);
         pivot10.usingFactor = true;
         pivot10.isUndefined = false;
-        if (null != null) {
-            hSprite9.smooth = null;
+        if (__dcNs != null) {
+            hSprite9.smooth = __dcNs;
         }
         this.hourClock = hSprite9;
         this._level.scroller.addChildAt(this.hourClock, this.curLayer - 1);

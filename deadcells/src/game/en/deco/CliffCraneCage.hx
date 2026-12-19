@@ -28,6 +28,8 @@ class CliffCraneCage extends en.deco.Pendulum {
     }
 
     public override function initGfx(): Void {
+        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNs: Null<Bool> = null;
         this.sbChain = this._level.sbPendulum_ChainBack;
         var var6: String;
         var dcName: String;
@@ -65,16 +67,16 @@ class CliffCraneCage extends en.deco.Pendulum {
                 var28 = 0;
             }
             var hSprite: HSprite = new HSprite(this._level.slib, dcName + "_noblood", var28, null);
-            if (null != null) {
-                null.addChild(hSprite);
+            if (__dcNp != null) {
+                __dcNp.addChild(hSprite);
             }
             var pivot2: SpritePivot = hSprite.pivot;
             pivot2.centerFactorX = 0.0;
             pivot2.centerFactorY = 0.0;
             pivot2.usingFactor = true;
             pivot2.isUndefined = false;
-            if (null != null) {
-                hSprite.smooth = null;
+            if (__dcNs != null) {
+                hSprite.smooth = __dcNs;
             }
             this.dc = hSprite;
         } else {
@@ -83,16 +85,16 @@ class CliffCraneCage extends en.deco.Pendulum {
                 var74 = 0;
             }
             var hSprite2: HSprite = new HSprite(this._level.slib, dcName, var74, null);
-            if (null != null) {
-                null.addChild(hSprite2);
+            if (__dcNp != null) {
+                __dcNp.addChild(hSprite2);
             }
             var pivot3: SpritePivot = hSprite2.pivot;
             pivot3.centerFactorX = 0.0;
             pivot3.centerFactorY = 0.0;
             pivot3.usingFactor = true;
             pivot3.isUndefined = false;
-            if (null != null) {
-                hSprite2.smooth = null;
+            if (__dcNs != null) {
+                hSprite2.smooth = __dcNs;
             }
             this.dc = hSprite2;
         }

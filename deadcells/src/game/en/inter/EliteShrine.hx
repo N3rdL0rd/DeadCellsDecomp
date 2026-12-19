@@ -61,6 +61,7 @@ class EliteShrine extends en.Interactive {
     }
 
     public override function initGfx(): Void {
+        var __dcNs: Null<Bool> = null;
         super.initGfx();
         super.initSprite(Assets.common, "EliteTombstone", 0.5, cast 1, Const.DP_ROOM_BACK, null, null, null);
         var var34: Null<Int> = 0;
@@ -85,8 +86,8 @@ class EliteShrine extends en.Interactive {
         pivot2.centerFactorY = cast(var38, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        if (__dcNs != null) {
+            hSprite.smooth = __dcNs;
         }
         this.sprAdd = hSprite;
         var var51: Null<Int> = 0;
@@ -111,8 +112,8 @@ class EliteShrine extends en.Interactive {
         pivot3.centerFactorY = cast(var24, Float);
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
-        if (null != null) {
-            hSprite2.smooth = null;
+        if (__dcNs != null) {
+            hSprite2.smooth = __dcNs;
         }
         this.glowAdd = hSprite2;
         var glowAdd2: HSprite = this.glowAdd;

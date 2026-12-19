@@ -92,6 +92,7 @@ class CollectorIntern extends en.inter.npc.CollectorPanelNpc {
     }
 
     public override function getIdleAnimForPanel(listMask: h2d.Mask): HSprite {
+        var __dcNs: Null<Bool> = null;
         var var3: Null<Int> = 0;
         var var6: Null<Float> = cast 0;
         var var7: Null<Float> = 0.5;
@@ -113,8 +114,8 @@ class CollectorIntern extends en.inter.npc.CollectorPanelNpc {
         pivot2.centerFactorY = cast(var7, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        if (__dcNs != null) {
+            hSprite.smooth = __dcNs;
         }
         return hSprite;
     }

@@ -58,6 +58,8 @@ class BankEntrance extends en.Interactive {
     }
 
     public override function initGfx(): Void {
+        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNs: Null<Bool> = null;
         super.initGfx();
         var var3: Null<Int> = 0;
         var var5: Null<Float> = 0.5;
@@ -72,16 +74,16 @@ class BankEntrance extends en.Interactive {
             var3 = 0;
         }
         var hSprite: HSprite = new HSprite(Assets.common, "chestBasicRockBack", var3, null);
-        if (null != null) {
-            null.addChild(hSprite);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = cast(var5, Float);
         pivot2.centerFactorY = cast(var6, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        if (__dcNs != null) {
+            hSprite.smooth = __dcNs;
         }
         this.rockBack = hSprite;
         this._level.scroller.addChildAt(this.rockBack, Const.DP_ROOM_BACK);
@@ -103,16 +105,16 @@ class BankEntrance extends en.Interactive {
             var118 = 0;
         }
         var hSprite2: HSprite = new HSprite(Assets.gameElements, "chestBankOpenTop", var118, null);
-        if (null != null) {
-            null.addChild(hSprite2);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite2);
         }
         var pivot3: SpritePivot = hSprite2.pivot;
         pivot3.centerFactorX = cast(var120, Float);
         pivot3.centerFactorY = cast(var122, Float);
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
-        if (null != null) {
-            hSprite2.smooth = null;
+        if (__dcNs != null) {
+            hSprite2.smooth = __dcNs;
         }
         this.chestOpenTop = hSprite2;
         this._level.scroller.addChildAt(this.chestOpenTop, Const.DP_ROOM_BACK);
@@ -135,16 +137,16 @@ class BankEntrance extends en.Interactive {
             var150 = 0;
         }
         var hSprite3: HSprite = new HSprite(Assets.common, "chestBasicRockFront", var150, null);
-        if (null != null) {
-            null.addChild(hSprite3);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite3);
         }
         var pivot4: SpritePivot = hSprite3.pivot;
         pivot4.centerFactorX = cast(var152, Float);
         pivot4.centerFactorY = cast(var41, Float);
         pivot4.usingFactor = true;
         pivot4.isUndefined = false;
-        if (null != null) {
-            hSprite3.smooth = null;
+        if (__dcNs != null) {
+            hSprite3.smooth = __dcNs;
         }
         this.rockFront = hSprite3;
         this._level.scroller.addChildAt(this.rockFront, Const.DP_ROOM_BACK);
@@ -174,16 +176,16 @@ class BankEntrance extends en.Interactive {
             var211 = 0;
         }
         var hSprite4: HSprite = new HSprite(Assets.gameElements, "U28Bank/chestBankRune", var211, null);
-        if (null != null) {
-            null.addChild(hSprite4);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite4);
         }
         var pivot5: SpritePivot = hSprite4.pivot;
         pivot5.centerFactorX = cast(var213, Float);
         pivot5.centerFactorY = cast(var48, Float);
         pivot5.usingFactor = true;
         pivot5.isUndefined = false;
-        if (null != null) {
-            hSprite4.smooth = null;
+        if (__dcNs != null) {
+            hSprite4.smooth = __dcNs;
         }
         this.rune = hSprite4;
         this._level.scroller.addChildAt(this.rune, Const.DP_ROOM_BACK);
@@ -200,16 +202,16 @@ class BankEntrance extends en.Interactive {
             var233 = 0;
         }
         var hSprite5: HSprite = new HSprite(Assets.gameElements, "U28Bank/chestBankRuneGlow", var233, null);
-        if (null != null) {
-            null.addChild(hSprite5);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite5);
         }
         var pivot6: SpritePivot = hSprite5.pivot;
         pivot6.centerFactorX = cast(var235, Float);
         pivot6.centerFactorY = cast(var54, Float);
         pivot6.usingFactor = true;
         pivot6.isUndefined = false;
-        if (null != null) {
-            hSprite5.smooth = null;
+        if (__dcNs != null) {
+            hSprite5.smooth = __dcNs;
         }
         this.runeGlow = hSprite5;
         this.runeGlow.blendMode = h2d.BlendMode.Add;

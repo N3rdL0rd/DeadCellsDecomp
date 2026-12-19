@@ -27,6 +27,8 @@ class StartCollectorFightAlt extends GameCinematic {
     public var boss: en.mob.boss.Collector;
 
     public function new(hero: en.Hero) {
+        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNs: Null<Bool> = null;
         super();
         this.hero = hero;
         this.boss = (pr.Level.inlineL41(pr.Game.ME.curLevel.entitiesByClass, 24919) : Array<en.mob.boss.Collector>)[0];
@@ -55,16 +57,16 @@ class StartCollectorFightAlt extends GameCinematic {
                 var73 = 0;
             }
             var blueGlow: HSprite = new HSprite(Assets.fx, "fxGlowBlue", var73, null);
-            if (null != null) {
-                null.addChild(blueGlow);
+            if (__dcNp != null) {
+                __dcNp.addChild(blueGlow);
             }
             var blueGlowPivot: SpritePivot = blueGlow.pivot;
             blueGlowPivot.centerFactorX = cast(var75, Float);
             blueGlowPivot.centerFactorY = cast(var25, Float);
             blueGlowPivot.usingFactor = true;
             blueGlowPivot.isUndefined = false;
-            if (null != null) {
-                blueGlow.smooth = null;
+            if (__dcNs != null) {
+                blueGlow.smooth = __dcNs;
             }
             blueGlow.alpha = 0.5;
             blueGlow.blendMode = h2d.BlendMode.Add;

@@ -2924,71 +2924,7 @@ class ShopMimic extends en.Mob {
             var92 = lib2.groups.get(sprGroup);
         }
         var var97: Int = (Std.random == null ? Std.random : Std.random)(var92.frames.length);
-        if (null != null) {
-            if (null.pages == null || null.pages.length == 0) {
-                throw "sprite sheet has no backing texture, please generate one";
-            }
-            if (sprGroup == null) {
-                bSpr.groupName = null;
-                bSpr.group = null;
-                bSpr.frameData = null;
-            }
-            if (bSpr.allocated && bSpr.lib != null) {
-                bSpr.lib.removeChild(bSpr);
-            }
-            bSpr.lib = null;
-            if (bSpr.allocated) {
-                bSpr.lib.addChild(bSpr);
-            }
-            if (bSpr.pivot.isUndefined) {
-                pivot2 = bSpr.pivot;
-                pivot2.centerFactorX = bSpr.lib.defaultCenterX;
-                pivot2.centerFactorY = bSpr.lib.defaultCenterY;
-                pivot2.usingFactor = true;
-                pivot2.isUndefined = false;
-            }
-        }
-        if (sprGroup != null && sprGroup != bSpr.groupName) {
-            bSpr.groupName = sprGroup;
-        }
-        if (!bSpr.destroyed && bSpr.lib != null && bSpr.groupName != null) {
-            var lib4: SpriteLib = bSpr.lib;
-            var groupName2: String = bSpr.groupName;
-            if (groupName2 == null) {
-                var121 = lib4.currentGroup;
-            } else {
-                var121 = lib4.groups.get(groupName2);
-            }
-            bSpr.group = var121;
-            var lib3: SpriteLib = bSpr.lib;
-            var groupName3: String = bSpr.groupName;
-            if (groupName3 == null) {
-                var125 = lib3.currentGroup;
-            } else {
-                var125 = lib3.groups.get(groupName3);
-            }
-            if (var125 == null) {
-                var128 = null;
-            } else {
-                var128 = var125.frames[var97];
-            }
-            bSpr.frameData = var128;
-            if (bSpr.frameData == null) {
-                throw 'Unknown frame: ${bSpr.groupName}($var97)';
-            }
-            if (bSpr.rawTile == null) {
-                bSpr.rawTile = bSpr.lib.pages[bSpr.frameData.page].clone();
-            } else {
-                bSpr.rawTile.setTexture(bSpr.lib.pages[bSpr.frameData.page].innerTex);
-            }
-            if (bSpr.lastPage != bSpr.frameData.page && bSpr.onPageChange != null) {
-                bSpr.onPageChange();
-            }
-            bSpr.lastPage = bSpr.frameData.page;
-            bSpr.setFrame(var97);
-        } else {
-            bSpr.setEmptyTexture();
-        }
+                bSpr.set(null, sprGroup, var97);
         var newX: Float = (b.cx + b.xr) * 24.0 + Math.cos(trueAng) * cast((switch (arg0) { case __ClosureCtx_14062.Ctx(__param, _): __param; }).bAtkRangedInf.props.distance, Float);
         var newY: Float = (b.cy + b.yr) * 24.0 - b.hei * 0.5 + Math.sin(trueAng) * cast((switch (arg0) { case __ClosureCtx_14062.Ctx(__param, _): __param; }).bAtkRangedInf.props.distance, Float);
         b.setPosPixel(newX, newY);

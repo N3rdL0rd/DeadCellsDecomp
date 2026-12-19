@@ -50,6 +50,8 @@ class LighthouseExitDoor extends en.inter.exit.RockDoor {
     }
 
     public function initRockGfx(): Void {
+        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNs: Null<Bool> = null;
         var var2: Null<Float> = 0.5;
         var var5: Null<Float> = cast 1;
         if (var5 == null) {
@@ -59,16 +61,16 @@ class LighthouseExitDoor extends en.inter.exit.RockDoor {
             var2 = 0.0;
         }
         var hSprite: HSprite = new HSprite(this._level.slib, "lighthouseDoorFx", 0, null);
-        if (null != null) {
-            null.addChild(hSprite);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = cast(var2, Float);
         pivot2.centerFactorY = cast(var5, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        if (__dcNs != null) {
+            hSprite.smooth = __dcNs;
         }
         this.grid = hSprite;
         this._level.scroller.addChildAt(this.grid, Const.DP_ROOM_WALLS);

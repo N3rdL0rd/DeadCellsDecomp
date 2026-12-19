@@ -25,6 +25,8 @@ class EnemyFloatingGrenade extends en.Grenade {
     }
 
     public override function initGfx(): Void {
+        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNs: Null<Bool> = null;
         super.initGfx();
         var spr2: HSprite = this.spr;
         if (null != null) {
@@ -77,16 +79,16 @@ class EnemyFloatingGrenade extends en.Grenade {
             spr2.setEmptyTexture();
         }
         var hSprite: HSprite = new HSprite(Assets.gameElements, "ennemyGrenadeGlow", 0, null);
-        if (null != null) {
-            null.addChild(hSprite);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite);
         }
         var pivot3: SpritePivot = hSprite.pivot;
         pivot3.centerFactorX = 0.0;
         pivot3.centerFactorY = 0.0;
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        if (__dcNs != null) {
+            hSprite.smooth = __dcNs;
         }
         this.glow = hSprite;
         this._level.scroller.addChildAt(this.glow, Const.DP_ROOM_MAIN_FX);

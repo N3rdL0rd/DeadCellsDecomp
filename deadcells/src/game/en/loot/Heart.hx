@@ -41,6 +41,7 @@ class Heart extends en.Loot {
     public static var __clid: Int = hxbit.Serializer.registerClass(en.loot.Heart);
 
     public override function initGfx(): Void {
+        var __dcNs: Null<Bool> = null;
         super.initGfx();
         super.initSprite(Assets.gameElements, "RichterHeart", null, null, null, null, null, null);
         var var11: Float = (this.big ? 1.25 : 0.75);
@@ -57,8 +58,8 @@ class Heart extends en.Loot {
         pivot2.centerFactorY = 0.0;
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        if (__dcNs != null) {
+            hSprite.smooth = __dcNs;
         }
         this.forbiddenFx = hSprite;
         var forbiddenFxPivot: SpritePivot = this.forbiddenFx.pivot;

@@ -146,6 +146,8 @@ class LightningWall extends en.LevelTrap {
     }
 
     public override function initGfx(): Void {
+        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNs: Null<Bool> = null;
         super.initGfx();
         var invert: Bool = this.rot == 0 || this.rot == 3;
         var rot2: Int = this.rot;
@@ -173,16 +175,16 @@ class LightningWall extends en.LevelTrap {
             var43 = 0;
         }
         var hSprite: HSprite = new HSprite(Assets.gameElements, (invert ? "trapWall_Left" : "trapWall_Right"), var43, null);
-        if (null != null) {
-            null.addChild(hSprite);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = cast(var45, Float);
         pivot2.centerFactorY = cast(var48, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        if (__dcNs != null) {
+            hSprite.smooth = __dcNs;
         }
         this.endBall = hSprite;
         var endBall2: HSprite = this.endBall;

@@ -30,6 +30,8 @@ class EndCollectorPostSmash extends GameCinematic {
     public var dissolutionLevel: Int;
 
     public function new() {
+        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNs: Null<Bool> = null;
         this.dissolutionLevel = 0;
         super();
         this.hero = pr.Game.ME.hero;
@@ -49,16 +51,16 @@ class EndCollectorPostSmash extends GameCinematic {
             var13 = 0.0;
         }
         var hSprite: HSprite = new HSprite(spriteLib, animGroup, 0, null);
-        if (null != null) {
-            null.addChild(hSprite);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = cast(var13, Float);
         pivot2.centerFactorY = cast(var14, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        if (__dcNs != null) {
+            hSprite.smooth = __dcNs;
         }
         this.deadHero = hSprite;
         this.deadHero.set_visible(false);
@@ -76,16 +78,16 @@ class EndCollectorPostSmash extends GameCinematic {
         }
         pr.Game.ME.curLevel.scroller.addChildAt(this.deadHero, Const.DP_ROOM_FRONT_HERO + 1);
         var hSprite2: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
-        if (null != null) {
-            null.addChild(hSprite2);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite2);
         }
         var pivot3: SpritePivot = hSprite2.pivot;
         pivot3.centerFactorX = 0.0;
         pivot3.centerFactorY = 0.0;
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
-        if (null != null) {
-            hSprite2.smooth = null;
+        if (__dcNs != null) {
+            hSprite2.smooth = __dcNs;
         }
         this.blackBg = hSprite2;
         var blackBgColor: h3d.Vector = this.blackBg.color;
@@ -109,16 +111,16 @@ class EndCollectorPostSmash extends GameCinematic {
             var138 = 0.0;
         }
         var hSprite3: HSprite = new HSprite(pr.Game.ME.curLevel.slib, "endingLight", 0, null);
-        if (null != null) {
-            null.addChild(hSprite3);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite3);
         }
         var pivot4: SpritePivot = hSprite3.pivot;
         pivot4.centerFactorX = cast(var138, Float);
         pivot4.centerFactorY = cast(var140, Float);
         pivot4.usingFactor = true;
         pivot4.isUndefined = false;
-        if (null != null) {
-            hSprite3.smooth = null;
+        if (__dcNs != null) {
+            hSprite3.smooth = __dcNs;
         }
         this.rayOfLight = hSprite3;
         var rayOfLight2: HSprite = this.rayOfLight;

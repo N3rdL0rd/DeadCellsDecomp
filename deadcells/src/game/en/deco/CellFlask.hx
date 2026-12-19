@@ -171,6 +171,8 @@ class CellFlask extends en.deco.Pendulum {
     }
 
     public function setItem(ii: tool.InventItem, immediate: Bool = true): Void {
+        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNs: Null<Bool> = null;
         var t: h2d.Tile = cast null;
         var var24: String;
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
@@ -868,16 +870,16 @@ class CellFlask extends en.deco.Pendulum {
             var30 = 0.0;
         }
         var hSprite: HSprite = new HSprite(this._level.slib, this.nameFlask + "liquid" + colorLiquid, 0, null);
-        if (null != null) {
-            null.addChild(hSprite);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = cast(var30, Float);
         pivot2.centerFactorY = cast(var31, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        if (__dcNs != null) {
+            hSprite.smooth = __dcNs;
         }
         this.liquid = hSprite;
         if (flip) {
@@ -895,16 +897,16 @@ class CellFlask extends en.deco.Pendulum {
             var478 = 0.0;
         }
         var hSprite2: HSprite = new HSprite(Assets.fx, "fioleGlow" + colorLiquid, 0, null);
-        if (null != null) {
-            null.addChild(hSprite2);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite2);
         }
         var pivot3: SpritePivot = hSprite2.pivot;
         pivot3.centerFactorX = cast(var478, Float);
         pivot3.centerFactorY = cast(var43, Float);
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
-        if (null != null) {
-            hSprite2.smooth = null;
+        if (__dcNs != null) {
+            hSprite2.smooth = __dcNs;
         }
         this.glow = hSprite2;
         this.glow.blendMode = h2d.BlendMode.Add;

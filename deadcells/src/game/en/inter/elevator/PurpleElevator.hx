@@ -25,6 +25,7 @@ class PurpleElevator extends SimpleElevator {
     }
 
     public override function renderPlatform(): Void {
+        var __dcNs: Null<Bool> = null;
         var var2: Null<Int> = 0;
         var var5: Null<Float> = 0.5;
         var var6: Null<Float> = 0.6;
@@ -47,8 +48,8 @@ class PurpleElevator extends SimpleElevator {
         pivot2.centerFactorY = cast(var6, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        if (__dcNs != null) {
+            hSprite.smooth = __dcNs;
         }
     }
 

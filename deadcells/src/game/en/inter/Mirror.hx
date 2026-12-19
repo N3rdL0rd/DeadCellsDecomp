@@ -38,6 +38,8 @@ class Mirror extends en.Interactive {
     }
 
     public override function initGfx(): Void {
+        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNs: Null<Bool> = null;
         super.initGfx();
         this.libMonsters = Assets.lib.get("atlas/monsters.atlas");
         var assetsGameElements: SpriteLib = Assets.gameElements;
@@ -53,16 +55,16 @@ class Mirror extends en.Interactive {
             var40 = 0.0;
         }
         var hSprite: HSprite = new HSprite(Assets.gameElements, "miroir_off", 0, null);
-        if (null != null) {
-            null.addChild(hSprite);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = cast(var40, Float);
         pivot2.centerFactorY = cast(var42, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        if (__dcNs != null) {
+            hSprite.smooth = __dcNs;
         }
         this.mirrorOff = hSprite;
         this._level.scroller.addChildAt(this.mirrorOff, this.curLayer - 1);

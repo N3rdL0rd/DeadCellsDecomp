@@ -29,6 +29,8 @@ class Cannon extends en.active.Turret {
     public static var __eclids: Array<Int> = [49183, 41031, 30318, 38538];
 
     public override function initGfx(): Void {
+        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNs: Null<Bool> = null;
         super.initGfx();
         super.initSprite(Assets.gameElements, "CannonSocle", 0.5, cast 1, null, null, null, null);
         var var35: Null<Int> = 0;
@@ -44,16 +46,16 @@ class Cannon extends en.active.Turret {
             var35 = 0;
         }
         var hSprite: HSprite = new HSprite(Assets.gameElements, "CannonBody", var35, null);
-        if (null != null) {
-            null.addChild(hSprite);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = cast(var37, Float);
         pivot2.centerFactorY = cast(var39, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        if (__dcNs != null) {
+            hSprite.smooth = __dcNs;
         }
         this.rightCannon = hSprite;
         var var51: Null<Int> = 0;
@@ -69,16 +71,16 @@ class Cannon extends en.active.Turret {
             var51 = 0;
         }
         var hSprite2: HSprite = new HSprite(Assets.gameElements, "CannonBody", var51, null);
-        if (null != null) {
-            null.addChild(hSprite2);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite2);
         }
         var pivot3: SpritePivot = hSprite2.pivot;
         pivot3.centerFactorX = cast(var53, Float);
         pivot3.centerFactorY = cast(var23, Float);
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
-        if (null != null) {
-            hSprite2.smooth = null;
+        if (__dcNs != null) {
+            hSprite2.smooth = __dcNs;
         }
         this.leftCannon = hSprite2;
         this._level.scroller.addChildAt(this.rightCannon, Const.DP_ROOM_MAIN_BACK);

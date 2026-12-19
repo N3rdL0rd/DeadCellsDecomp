@@ -268,75 +268,7 @@ class EtheralDoor extends en.inter.Door {
         this.side.set_visible(this.spr.visible && this.life > 0);
         var face2: HSprite = this.face;
         var var8: String = (this.life <= 0 ? "grenadeDoorBroken" : "grenadeDoor");
-        if (null != null) {
-            if (null.pages == null || null.pages.length == 0) {
-                throw "sprite sheet has no backing texture, please generate one";
-            }
-            if (var8 == null) {
-                face2.groupName = null;
-                face2.group = null;
-                face2.frameData = null;
-            }
-            if (face2.allocated && face2.lib != null) {
-                face2.lib.removeChild(face2);
-            }
-            face2.lib = null;
-            if (face2.allocated) {
-                face2.lib.addChild(face2);
-            }
-            if (face2.pivot.isUndefined) {
-                var pivot2: SpritePivot;
-                pivot2 = face2.pivot;
-                pivot2.centerFactorX = face2.lib.defaultCenterX;
-                pivot2.centerFactorY = face2.lib.defaultCenterY;
-                pivot2.usingFactor = true;
-                pivot2.isUndefined = false;
-            }
-        }
-        if (var8 != null && var8 != face2.groupName) {
-            face2.groupName = var8;
-        }
-        if (!face2.destroyed && face2.lib != null && face2.groupName != null) {
-            var lib3: SpriteLib = face2.lib;
-            var groupName2: String = face2.groupName;
-            var var58: LibGroup;
-            if (groupName2 == null) {
-                var58 = lib3.currentGroup;
-            } else {
-                var58 = lib3.groups.get(groupName2);
-            }
-            face2.group = var58;
-            var lib2: SpriteLib = face2.lib;
-            var groupName3: String = face2.groupName;
-            var var60: LibGroup;
-            if (groupName3 == null) {
-                var60 = lib2.currentGroup;
-            } else {
-                var60 = lib2.groups.get(groupName3);
-            }
-            var var63: FrameData;
-            if (var60 == null) {
-                var63 = null;
-            } else {
-                var63 = var60.frames[0];
-            }
-            face2.frameData = var63;
-            if (face2.frameData == null) {
-                throw 'Unknown frame: ${face2.groupName}(${0})';
-            }
-            if (face2.rawTile == null) {
-                face2.rawTile = face2.lib.pages[face2.frameData.page].clone();
-            } else {
-                face2.rawTile.setTexture(face2.lib.pages[face2.frameData.page].innerTex);
-            }
-            if (face2.lastPage != face2.frameData.page && face2.onPageChange != null) {
-                face2.onPageChange();
-            }
-            face2.lastPage = face2.frameData.page;
-            face2.setFrame(0);
-        } else {
-            face2.setEmptyTexture();
-        }
+                face2.set(null, var8, 0);
     }
 
     public override function initGfx(): Void {

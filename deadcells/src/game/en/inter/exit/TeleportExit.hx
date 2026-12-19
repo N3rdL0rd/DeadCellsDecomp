@@ -35,6 +35,7 @@ class TeleportExit extends en.inter.Exit {
     }
 
     public override function initGfx(): Void {
+        var __dcNs: Null<Bool> = null;
         super.initGfx();
         super.initSprite(Assets.gameElements, "empty", 0.5, cast 1, Const.DP_ROOM_WALLS, true, 0.85, Assets.common.getNormalMapFromGroup("empty"));
         this.lightTip = null;
@@ -57,8 +58,8 @@ class TeleportExit extends en.inter.Exit {
         pivot2.centerFactorY = cast(var82, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        if (__dcNs != null) {
+            hSprite.smooth = __dcNs;
         }
         this.bg = hSprite;
         var assetsFx4: SpriteLib = Assets.fx;
@@ -93,8 +94,8 @@ class TeleportExit extends en.inter.Exit {
         pivot3.centerFactorY = cast(var40, Float);
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
-        if (null != null) {
-            hSprite3.smooth = null;
+        if (__dcNs != null) {
+            hSprite3.smooth = __dcNs;
         }
         this.ring = hSprite3;
         var var131: Null<Float> = 0.5;
@@ -114,8 +115,8 @@ class TeleportExit extends en.inter.Exit {
         pivot4.centerFactorY = cast(var44, Float);
         pivot4.usingFactor = true;
         pivot4.isUndefined = false;
-        if (null != null) {
-            hSprite2.smooth = null;
+        if (__dcNs != null) {
+            hSprite2.smooth = __dcNs;
         }
         this.add = hSprite2;
         this.add.blendMode = h2d.BlendMode.Add;
@@ -136,8 +137,8 @@ class TeleportExit extends en.inter.Exit {
         pivot5.centerFactorY = cast(var49, Float);
         pivot5.usingFactor = true;
         pivot5.isUndefined = false;
-        if (null != null) {
-            hSprite4.smooth = null;
+        if (__dcNs != null) {
+            hSprite4.smooth = __dcNs;
         }
         this.displace1 = hSprite4;
         this.displace1.smooth = true;
@@ -159,8 +160,8 @@ class TeleportExit extends en.inter.Exit {
         pivot6.centerFactorY = cast(var55, Float);
         pivot6.usingFactor = true;
         pivot6.isUndefined = false;
-        if (null != null) {
-            hSprite5.smooth = null;
+        if (__dcNs != null) {
+            hSprite5.smooth = __dcNs;
         }
         this.displace2 = hSprite5;
         this.displace2.smooth = true;

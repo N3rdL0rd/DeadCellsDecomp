@@ -722,64 +722,7 @@ class DeathMage extends en.Mob {
             var book2: HSprite = this.book;
             var sprGroupName2: String = this.spr.groupName;
             var sprFrame: Int = this.spr.frame;
-            if (null != null) {
-                if (null.pages == null || null.pages.length == 0) {
-                    throw "sprite sheet has no backing texture, please generate one";
-                }
-                if (sprGroupName2 == null) {
-                    book2.groupName = null;
-                    book2.group = null;
-                    book2.frameData = null;
-                }
-                if (book2.allocated && book2.lib != null) {
-                    book2.lib.removeChild(book2);
-                }
-                book2.lib = null;
-                if (book2.allocated) {
-                    book2.lib.addChild(book2);
-                }
-                if (book2.pivot.isUndefined) {
-                    var pivot2: SpritePivot;
-                    pivot2 = book2.pivot;
-                    pivot2.centerFactorX = book2.lib.defaultCenterX;
-                    pivot2.centerFactorY = book2.lib.defaultCenterY;
-                    pivot2.usingFactor = true;
-                    pivot2.isUndefined = false;
-                }
-            }
-            if (sprGroupName2 != null && sprGroupName2 != book2.groupName) {
-                book2.groupName = sprGroupName2;
-            }
-            if (!book2.destroyed && book2.lib != null && book2.groupName != null) {
-                var lib3: SpriteLib;
-                lib3 = book2.lib;
-                var groupName2: String;
-                groupName2 = book2.groupName;
-                var var216: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
-                book2.group = var216;
-                var lib2: SpriteLib;
-                lib2 = book2.lib;
-                var groupName3: String;
-                groupName3 = book2.groupName;
-                var var220: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
-                var var223: FrameData = (var220 == null ? null : var220.frames[sprFrame]);
-                book2.frameData = var223;
-                if (book2.frameData == null) {
-                    throw 'Unknown frame: ${book2.groupName}($sprFrame)';
-                }
-                if (book2.rawTile == null) {
-                    book2.rawTile = book2.lib.pages[book2.frameData.page].clone();
-                } else {
-                    book2.rawTile.setTexture(book2.lib.pages[book2.frameData.page].innerTex);
-                }
-                if (book2.lastPage != book2.frameData.page && book2.onPageChange != null) {
-                    book2.onPageChange();
-                }
-                book2.lastPage = book2.frameData.page;
-                book2.setFrame(sprFrame);
-            } else {
-                book2.setEmptyTexture();
-            }
+                        book2.set(null, sprGroupName2, sprFrame);
         } else {
             ui.Console.ME.logError('DeathMage book has no frame ${this.spr.groupName}#${this.spr.frame}');
         }

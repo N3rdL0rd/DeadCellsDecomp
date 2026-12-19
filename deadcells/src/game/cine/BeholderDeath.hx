@@ -335,60 +335,7 @@ class BeholderDeath extends GameCinematic {
     public function eyeRolling(i: Int): Void {
         var bEye: HSprite = this.b.eye;
         var var7: Int = i % 3;
-        if (null != null) {
-            if (null.pages == null || null.pages.length == 0) {
-                throw "sprite sheet has no backing texture, please generate one";
-            }
-            if (null == null) {
-                bEye.groupName = null;
-                bEye.group = null;
-                bEye.frameData = null;
-            }
-            if (bEye.allocated && bEye.lib != null) {
-                bEye.lib.removeChild(bEye);
-            }
-            bEye.lib = null;
-            if (bEye.allocated) {
-                bEye.lib.addChild(bEye);
-            }
-            if (bEye.pivot.isUndefined) {
-                var pivot2: SpritePivot;
-                pivot2 = bEye.pivot;
-                pivot2.centerFactorX = bEye.lib.defaultCenterX;
-                pivot2.centerFactorY = bEye.lib.defaultCenterY;
-                pivot2.usingFactor = true;
-                pivot2.isUndefined = false;
-            }
-        }
-        if (null != null && bEye.groupName != null) {
-            bEye.groupName = null;
-        }
-        if (!bEye.destroyed && bEye.lib != null && bEye.groupName != null) {
-            var lib3: SpriteLib = bEye.lib;
-            var groupName2: String = bEye.groupName;
-            var var55: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
-            bEye.group = var55;
-            var lib2: SpriteLib = bEye.lib;
-            var groupName3: String = bEye.groupName;
-            var var57: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
-            var var60: FrameData = (var57 == null ? null : var57.frames[var7]);
-            bEye.frameData = var60;
-            if (bEye.frameData == null) {
-                throw 'Unknown frame: ${bEye.groupName}($var7)';
-            }
-            if (bEye.rawTile == null) {
-                bEye.rawTile = bEye.lib.pages[bEye.frameData.page].clone();
-            } else {
-                bEye.rawTile.setTexture(bEye.lib.pages[bEye.frameData.page].innerTex);
-            }
-            if (bEye.lastPage != bEye.frameData.page && bEye.onPageChange != null) {
-                bEye.onPageChange();
-            }
-            bEye.lastPage = bEye.frameData.page;
-            bEye.setFrame(var7);
-        } else {
-            bEye.setEmptyTexture();
-        }
+                bEye.set(null, null, var7);
         var ang: Float = Math.random() * 6.28;
         var bEye2: HSprite = this.b.eye;
         var var99: Float = Math.cos(ang) * 10.0;

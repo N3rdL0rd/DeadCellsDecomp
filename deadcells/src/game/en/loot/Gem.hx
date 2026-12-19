@@ -79,71 +79,7 @@ class Gem extends en.Loot {
                 var53 = lib2.groups.get(groupName2);
             }
             var var58: Int = (var16 == null ? Std.random : var16)(var53.frames.length);
-            if (null != null) {
-                if (null.pages == null || null.pages.length == 0) {
-                    throw "sprite sheet has no backing texture, please generate one";
-                }
-                if (groupName2 == null) {
-                    spr2.groupName = null;
-                    spr2.group = null;
-                    spr2.frameData = null;
-                }
-                if (spr2.allocated && spr2.lib != null) {
-                    spr2.lib.removeChild(spr2);
-                }
-                spr2.lib = null;
-                if (spr2.allocated) {
-                    spr2.lib.addChild(spr2);
-                }
-                if (spr2.pivot.isUndefined) {
-                    pivot2 = spr2.pivot;
-                    pivot2.centerFactorX = spr2.lib.defaultCenterX;
-                    pivot2.centerFactorY = spr2.lib.defaultCenterY;
-                    pivot2.usingFactor = true;
-                    pivot2.isUndefined = false;
-                }
-            }
-            if (groupName2 != null && groupName2 != spr2.groupName) {
-                spr2.groupName = groupName2;
-            }
-            if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
-                lib4 = spr2.lib;
-                groupName3 = spr2.groupName;
-                if (groupName3 == null) {
-                    var81 = lib4.currentGroup;
-                } else {
-                    var81 = lib4.groups.get(groupName3);
-                }
-                spr2.group = var81;
-                lib3 = spr2.lib;
-                groupName4 = spr2.groupName;
-                if (groupName4 == null) {
-                    var85 = lib3.currentGroup;
-                } else {
-                    var85 = lib3.groups.get(groupName4);
-                }
-                if (var85 == null) {
-                    var88 = null;
-                } else {
-                    var88 = var85.frames[var58];
-                }
-                spr2.frameData = var88;
-                if (spr2.frameData == null) {
-                    throw 'Unknown frame: ${spr2.groupName}($var58)';
-                }
-                if (spr2.rawTile == null) {
-                    spr2.rawTile = spr2.lib.pages[spr2.frameData.page].clone();
-                } else {
-                    spr2.rawTile.setTexture(spr2.lib.pages[spr2.frameData.page].innerTex);
-                }
-                if (spr2.lastPage != spr2.frameData.page && spr2.onPageChange != null) {
-                    spr2.onPageChange();
-                }
-                spr2.lastPage = spr2.frameData.page;
-                spr2.setFrame(var58);
-            } else {
-                spr2.setEmptyTexture();
-            }
+                        spr2.set(null, groupName2, var58);
         }
         var spr3: HSprite = this.spr;
         var var134: Float = Math.random() * 0.4 * (Std.random(2) * 2 - 1);

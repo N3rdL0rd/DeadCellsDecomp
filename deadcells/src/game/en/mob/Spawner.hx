@@ -48,22 +48,24 @@ class Spawner extends en.Mob {
     }
 
     public override function initGfx(): Void {
+        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNs: Null<Bool> = null;
         super.initGfx();
         super.initSprite(Assets.gameElements, "spawnerCenter", 0.5, cast 1, Const.DP_ROOM_BACK, null, null, null);
         super.disableBar();
         this.spr.get_anim().registerStateAnim("spawnerCenter", 0, null, null);
         this.spr.blendMode = h2d.BlendMode.Alpha;
         var hSprite: HSprite = new HSprite(Assets.gameElements, "meatPile", 0, null);
-        if (null != null) {
-            null.addChild(hSprite);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = 0.0;
         pivot2.centerFactorY = 0.0;
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        if (__dcNs != null) {
+            hSprite.smooth = __dcNs;
         }
         this.meat = hSprite;
         this._level.scroller.addChildAt(this.meat, Const.DP_ROOM_BACK);
@@ -73,16 +75,16 @@ class Spawner extends en.Mob {
         meatPivot.usingFactor = true;
         meatPivot.isUndefined = false;
         var hSprite2: HSprite = new HSprite(Assets.gameElements, "meatPipe", 0, null);
-        if (null != null) {
-            null.addChild(hSprite2);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite2);
         }
         var pivot3: SpritePivot = hSprite2.pivot;
         pivot3.centerFactorX = 0.0;
         pivot3.centerFactorY = 0.0;
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
-        if (null != null) {
-            hSprite2.smooth = null;
+        if (__dcNs != null) {
+            hSprite2.smooth = __dcNs;
         }
         this.pipe = hSprite2;
         this._level.scroller.addChildAt(this.pipe, Const.DP_ROOM_BACK);
@@ -92,16 +94,16 @@ class Spawner extends en.Mob {
         pipePivot.usingFactor = true;
         pipePivot.isUndefined = false;
         var hSprite3: HSprite = new HSprite(Assets.gameElements, "spawnerGauge", 0, null);
-        if (null != null) {
-            null.addChild(hSprite3);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite3);
         }
         var pivot4: SpritePivot = hSprite3.pivot;
         pivot4.centerFactorX = 0.0;
         pivot4.centerFactorY = 0.0;
         pivot4.usingFactor = true;
         pivot4.isUndefined = false;
-        if (null != null) {
-            hSprite3.smooth = null;
+        if (__dcNs != null) {
+            hSprite3.smooth = __dcNs;
         }
         this.bar = hSprite3;
         this._level.scroller.addChildAt(this.bar, Const.DP_ROOM_BACK);
@@ -111,16 +113,16 @@ class Spawner extends en.Mob {
         barPivot.usingFactor = true;
         barPivot.isUndefined = false;
         var hSprite4: HSprite = new HSprite(Assets.gameElements, "spawnerGaugeBottom", 0, null);
-        if (null != null) {
-            null.addChild(hSprite4);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite4);
         }
         var pivot5: SpritePivot = hSprite4.pivot;
         pivot5.centerFactorX = 0.0;
         pivot5.centerFactorY = 0.0;
         pivot5.usingFactor = true;
         pivot5.isUndefined = false;
-        if (null != null) {
-            hSprite4.smooth = null;
+        if (__dcNs != null) {
+            hSprite4.smooth = __dcNs;
         }
         this.barBottom = hSprite4;
         this._level.scroller.addChildAt(this.barBottom, Const.DP_ROOM_BACK);
@@ -130,16 +132,16 @@ class Spawner extends en.Mob {
         barBottomPivot.usingFactor = true;
         barBottomPivot.isUndefined = false;
         var hSprite5: HSprite = new HSprite(Assets.gameElements, "spawnerGaugeTop", 0, null);
-        if (null != null) {
-            null.addChild(hSprite5);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite5);
         }
         var pivot6: SpritePivot = hSprite5.pivot;
         pivot6.centerFactorX = 0.0;
         pivot6.centerFactorY = 0.0;
         pivot6.usingFactor = true;
         pivot6.isUndefined = false;
-        if (null != null) {
-            hSprite5.smooth = null;
+        if (__dcNs != null) {
+            hSprite5.smooth = __dcNs;
         }
         this.barTop = hSprite5;
         this._level.scroller.addChildAt(this.barTop, Const.DP_ROOM_BACK);

@@ -107,71 +107,7 @@ class ThrowingAxeEntity extends Entity {
         if (v != this.canTouch && this.spr != null) {
             var spr2: HSprite = this.spr;
             var var7: String = (v ? "throwingAxe" : "throwingAxeOff");
-            if (null != null) {
-                if (null.pages == null || null.pages.length == 0) {
-                    throw "sprite sheet has no backing texture, please generate one";
-                }
-                if (var7 == null) {
-                    spr2.groupName = null;
-                    spr2.group = null;
-                    spr2.frameData = null;
-                }
-                if (spr2.allocated && spr2.lib != null) {
-                    spr2.lib.removeChild(spr2);
-                }
-                spr2.lib = null;
-                if (spr2.allocated) {
-                    spr2.lib.addChild(spr2);
-                }
-                if (spr2.pivot.isUndefined) {
-                    pivot2 = spr2.pivot;
-                    pivot2.centerFactorX = spr2.lib.defaultCenterX;
-                    pivot2.centerFactorY = spr2.lib.defaultCenterY;
-                    pivot2.usingFactor = true;
-                    pivot2.isUndefined = false;
-                }
-            }
-            if (var7 != null && var7 != spr2.groupName) {
-                spr2.groupName = var7;
-            }
-            if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
-                lib3 = spr2.lib;
-                groupName2 = spr2.groupName;
-                if (groupName2 == null) {
-                    var53 = lib3.currentGroup;
-                } else {
-                    var53 = lib3.groups.get(groupName2);
-                }
-                spr2.group = var53;
-                lib2 = spr2.lib;
-                groupName3 = spr2.groupName;
-                if (groupName3 == null) {
-                    var55 = lib2.currentGroup;
-                } else {
-                    var55 = lib2.groups.get(groupName3);
-                }
-                if (var55 == null) {
-                    var58 = null;
-                } else {
-                    var58 = var55.frames[0];
-                }
-                spr2.frameData = var58;
-                if (spr2.frameData == null) {
-                    throw 'Unknown frame: ${spr2.groupName}(${0})';
-                }
-                if (spr2.rawTile == null) {
-                    spr2.rawTile = spr2.lib.pages[spr2.frameData.page].clone();
-                } else {
-                    spr2.rawTile.setTexture(spr2.lib.pages[spr2.frameData.page].innerTex);
-                }
-                if (spr2.lastPage != spr2.frameData.page && spr2.onPageChange != null) {
-                    spr2.onPageChange();
-                }
-                spr2.lastPage = spr2.frameData.page;
-                spr2.setFrame(0);
-            } else {
-                spr2.setEmptyTexture();
-            }
+                        spr2.set(null, var7, 0);
             var spr3: HSprite = this.spr;
             if (v) {
                 var33 = h2d.BlendMode.None;

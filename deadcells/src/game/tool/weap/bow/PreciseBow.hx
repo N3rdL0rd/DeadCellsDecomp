@@ -161,60 +161,7 @@ class PreciseBow extends tool.weap.BaseBow {
         }
         var var168: LibGroup = (var162 == null ? lib2.currentGroup : lib2.groups.get(var162));
         var var173: Int = (Std.random == null ? Std.random : Std.random)(var168.frames.length);
-        if (null != null) {
-            if (null.pages == null || null.pages.length == 0) {
-                throw "sprite sheet has no backing texture, please generate one";
-            }
-            if (var162 == null) {
-                bSpr.groupName = null;
-                bSpr.group = null;
-                bSpr.frameData = null;
-            }
-            if (bSpr.allocated && bSpr.lib != null) {
-                bSpr.lib.removeChild(bSpr);
-            }
-            bSpr.lib = null;
-            if (bSpr.allocated) {
-                bSpr.lib.addChild(bSpr);
-            }
-            if (bSpr.pivot.isUndefined) {
-                var pivot2: SpritePivot;
-                pivot2 = bSpr.pivot;
-                pivot2.centerFactorX = bSpr.lib.defaultCenterX;
-                pivot2.centerFactorY = bSpr.lib.defaultCenterY;
-                pivot2.usingFactor = true;
-                pivot2.isUndefined = false;
-            }
-        }
-        if (var162 != null && var162 != bSpr.groupName) {
-            bSpr.groupName = var162;
-        }
-        if (!bSpr.destroyed && bSpr.lib != null && bSpr.groupName != null) {
-            var lib4: SpriteLib = bSpr.lib;
-            var groupName2: String = bSpr.groupName;
-            var var197: LibGroup = (groupName2 == null ? lib4.currentGroup : lib4.groups.get(groupName2));
-            bSpr.group = var197;
-            var lib3: SpriteLib = bSpr.lib;
-            var groupName3: String = bSpr.groupName;
-            var var201: LibGroup = (groupName3 == null ? lib3.currentGroup : lib3.groups.get(groupName3));
-            var var204: FrameData = (var201 == null ? null : var201.frames[var173]);
-            bSpr.frameData = var204;
-            if (bSpr.frameData == null) {
-                throw 'Unknown frame: ${bSpr.groupName}($var173)';
-            }
-            if (bSpr.rawTile == null) {
-                bSpr.rawTile = bSpr.lib.pages[bSpr.frameData.page].clone();
-            } else {
-                bSpr.rawTile.setTexture(bSpr.lib.pages[bSpr.frameData.page].innerTex);
-            }
-            if (bSpr.lastPage != bSpr.frameData.page && bSpr.onPageChange != null) {
-                bSpr.onPageChange();
-            }
-            bSpr.lastPage = bSpr.frameData.page;
-            bSpr.setFrame(var173);
-        } else {
-            bSpr.setEmptyTexture();
-        }
+                bSpr.set(null, var162, var173);
         var fullChargeRatio9: Float = super.getFullChargeRatio();
         var propsScale7: Float = cast(super.get_curSkillInf().props.scale, Float);
         var propsRange7: Float = cast(super.get_curSkillInf().props.range, Float);

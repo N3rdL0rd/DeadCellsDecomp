@@ -40,6 +40,8 @@ class GreenhouseDoubleFountain extends en.Deco {
     }
 
     public function initWaterfall(xmin: Float, xmax: Float, ymin: Float, ymax: Float, speed: Float): Void {
+        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNs: Null<Bool> = null;
         var tileWater: h2d.Tile = (cast hxd.Res.get_loader().loadCache("pipeFrontWater.png", hxd.res.Image) : hxd.res.Image).toTile().clone();
         var wid: Float = xmax - xmin;
         var cont: h2d.Object<Dynamic> = new h2d.Object<Dynamic>(null);
@@ -53,16 +55,16 @@ class GreenhouseDoubleFountain extends en.Deco {
             var19 = 0.0;
         }
         var hSprite: HSprite = new HSprite(Assets.fx, "flatWaterSpec", 0, null);
-        if (null != null) {
-            null.addChild(hSprite);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = cast(var19, Float);
         pivot2.centerFactorY = cast(var20, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        if (__dcNs != null) {
+            hSprite.smooth = __dcNs;
         }
         var w: { var cont: h2d.Object<Dynamic>; var hei: Float; var spec: HSprite; var speed: Float; var water: h2d.Bitmap; var wid: Float; var x: Float; var y: Float; } = { wid: wid, hei: ymax - ymin, x: xmin, y: ymin, speed: speed, cont: cont, water: bitmap, spec: hSprite };
         var var87: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);

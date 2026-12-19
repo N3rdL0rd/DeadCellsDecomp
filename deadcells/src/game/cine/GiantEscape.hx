@@ -20,6 +20,8 @@ class GiantEscape extends GameCinematic {
     public var rng: Rand;
 
     public function new(h: en.Hero) {
+        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNs: Null<Bool> = null;
         super();
         this.hero = h;
         this.rng = new Rand(0);
@@ -33,16 +35,16 @@ class GiantEscape extends GameCinematic {
             var8 = 0.0;
         }
         var hSprite: HSprite = new HSprite(this.hero._level.slib, "rightHeadSide", 0, null);
-        if (null != null) {
-            null.addChild(hSprite);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = cast(var8, Float);
         pivot2.centerFactorY = cast(var9, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        if (__dcNs != null) {
+            hSprite.smooth = __dcNs;
         }
         this.head = hSprite;
         var hero4: en.Hero = this.hero;

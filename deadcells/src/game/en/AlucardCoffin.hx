@@ -114,18 +114,20 @@ class AlucardCoffin extends Entity {
     }
 
     public function flash(): Void {
+        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNs: Null<Bool> = null;
         var atlas: SpriteLib = this._level.lDisp.level.slib;
         var hSprite: HSprite = new HSprite(atlas, "ukood_coffin_glow", 0, null);
-        if (null != null) {
-            null.addChild(hSprite);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = 0.0;
         pivot2.centerFactorY = 0.0;
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        if (__dcNs != null) {
+            hSprite.smooth = __dcNs;
         }
         this.glow = hSprite;
         var glowPivot: SpritePivot = this.glow.pivot;

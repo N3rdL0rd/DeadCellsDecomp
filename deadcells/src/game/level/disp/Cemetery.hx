@@ -986,6 +986,7 @@ class Cemetery extends BiomeDisp {
     }
 
     public static function __anon_32797(outPlats: Array<Dynamic>, __cx1: Int, __cx2: Cemetery, horizonY: Float, this_: Float, fromDepth: Float): Void {
+        var __dcNs: Null<Bool> = null;
         var highest: Int = __cx1 - 192;
         var fxLevelFire: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.LevelFire);
         var var50: Int = 0;
@@ -1046,8 +1047,8 @@ class Cemetery extends BiomeDisp {
                 ePivot.centerFactorY = 0.0;
                 ePivot.usingFactor = true;
                 ePivot.isUndefined = false;
-                if (null != null) {
-                    e.smooth = null;
+                if (__dcNs != null) {
+                    e.smooth = __dcNs;
                 }
                 e.get_anim().play("fxWillo/fxWillo", 99999, null);
                 var ePivot2: SpritePivot = e.pivot;

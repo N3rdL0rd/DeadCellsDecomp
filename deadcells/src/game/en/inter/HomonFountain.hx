@@ -28,6 +28,8 @@ class HomonFountain extends en.Interactive {
     }
 
     public override function initGfx(): Void {
+        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNs: Null<Bool> = null;
         super.initGfx();
         super.initSprite(this._level.slib, "fountain", 0.5, 1.0, Const.DP_ROOM_FRONT, null, null, null);
         var var33: Null<Int> = 0;
@@ -43,16 +45,16 @@ class HomonFountain extends en.Interactive {
             var33 = 0;
         }
         var hSprite: HSprite = new HSprite(this._level.slib, "fountain_add", var33, null);
-        if (null != null) {
-            null.addChild(hSprite);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = cast(var35, Float);
         pivot2.centerFactorY = cast(var37, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        if (__dcNs != null) {
+            hSprite.smooth = __dcNs;
         }
         this.glow = hSprite;
         this.glow.blendMode = h2d.BlendMode.Add;
@@ -70,16 +72,16 @@ class HomonFountain extends en.Interactive {
             var52 = 0;
         }
         var hSprite2: HSprite = new HSprite(this._level.slib, "fountainFlowers", var52, null);
-        if (null != null) {
-            null.addChild(hSprite2);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite2);
         }
         var pivot3: SpritePivot = hSprite2.pivot;
         pivot3.centerFactorX = cast(var54, Float);
         pivot3.centerFactorY = cast(var26, Float);
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
-        if (null != null) {
-            hSprite2.smooth = null;
+        if (__dcNs != null) {
+            hSprite2.smooth = __dcNs;
         }
         this.flowers = hSprite2;
         this.flowers.blendMode = h2d.BlendMode.Add;

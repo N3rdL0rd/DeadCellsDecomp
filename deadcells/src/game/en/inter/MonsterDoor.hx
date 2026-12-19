@@ -50,6 +50,8 @@ class MonsterDoor extends en.inter.ZDoor {
     }
 
     public override function initGfx(): Void {
+        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNs: Null<Bool> = null;
         super.initGfx();
         this.defLight.killed = true;
         var var5: Null<Int> = 0;
@@ -65,16 +67,16 @@ class MonsterDoor extends en.inter.ZDoor {
             var5 = 0;
         }
         var hSprite: HSprite = new HSprite(this._level.slib, "monsterDoorBack", var5, null);
-        if (null != null) {
-            null.addChild(hSprite);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = cast(var7, Float);
         pivot2.centerFactorY = cast(var8, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        if (__dcNs != null) {
+            hSprite.smooth = __dcNs;
         }
         this.doorBack = hSprite;
         this.doorBack.blendMode = h2d.BlendMode.None;
@@ -97,16 +99,16 @@ class MonsterDoor extends en.inter.ZDoor {
             var118 = 0;
         }
         var hSprite2: HSprite = new HSprite(this._level.slib, "monsterDoorCircleShadow", var118, null);
-        if (null != null) {
-            null.addChild(hSprite2);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite2);
         }
         var pivot3: SpritePivot = hSprite2.pivot;
         pivot3.centerFactorX = cast(var120, Float);
         pivot3.centerFactorY = cast(var122, Float);
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
-        if (null != null) {
-            hSprite2.smooth = null;
+        if (__dcNs != null) {
+            hSprite2.smooth = __dcNs;
         }
         this.shadow = hSprite2;
         this._level.scroller.addChildAt(this.shadow, Const.DP_ROOM_WALLS);
@@ -124,16 +126,16 @@ class MonsterDoor extends en.inter.ZDoor {
             var144 = 0;
         }
         var hSprite3: HSprite = new HSprite(this._level.slib, "monsterDoorCircle", var144, null);
-        if (null != null) {
-            null.addChild(hSprite3);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite3);
         }
         var pivot4: SpritePivot = hSprite3.pivot;
         pivot4.centerFactorX = cast(var146, Float);
         pivot4.centerFactorY = cast(var40, Float);
         pivot4.usingFactor = true;
         pivot4.isUndefined = false;
-        if (null != null) {
-            hSprite3.smooth = null;
+        if (__dcNs != null) {
+            hSprite3.smooth = __dcNs;
         }
         this.circle = hSprite3;
         this._level.scroller.addChildAt(this.circle, Const.DP_ROOM_WALLS);
@@ -161,16 +163,16 @@ class MonsterDoor extends en.inter.ZDoor {
                 var181 = 0;
             }
             var w1: HSprite = new HSprite(loreAtlas, "woodJunk1", var181, null);
-            if (null != null) {
-                null.addChild(w1);
+            if (__dcNp != null) {
+                __dcNp.addChild(w1);
             }
             var w1Pivot: SpritePivot = w1.pivot;
             w1Pivot.centerFactorX = cast(var183, Float);
             w1Pivot.centerFactorY = cast(var49, Float);
             w1Pivot.usingFactor = true;
             w1Pivot.isUndefined = false;
-            if (null != null) {
-                w1.smooth = null;
+            if (__dcNs != null) {
+                w1.smooth = __dcNs;
             }
             var var196: Null<Int> = 0;
             var var198: Null<Float> = 0.0;
@@ -185,16 +187,16 @@ class MonsterDoor extends en.inter.ZDoor {
                 var196 = 0;
             }
             var w2: HSprite = new HSprite(loreAtlas, "woodJunk2", var196, null);
-            if (null != null) {
-                null.addChild(w2);
+            if (__dcNp != null) {
+                __dcNp.addChild(w2);
             }
             var w2Pivot: SpritePivot = w2.pivot;
             w2Pivot.centerFactorX = cast(var198, Float);
             w2Pivot.centerFactorY = cast(var55, Float);
             w2Pivot.usingFactor = true;
             w2Pivot.isUndefined = false;
-            if (null != null) {
-                w2.smooth = null;
+            if (__dcNs != null) {
+                w2.smooth = __dcNs;
             }
             var var211: Null<Int> = 0;
             var var213: Null<Float> = 0.0;
@@ -209,16 +211,16 @@ class MonsterDoor extends en.inter.ZDoor {
                 var211 = 0;
             }
             var w3: HSprite = new HSprite(loreAtlas, "woodJunk3", var211, null);
-            if (null != null) {
-                null.addChild(w3);
+            if (__dcNp != null) {
+                __dcNp.addChild(w3);
             }
             var w3Pivot: SpritePivot = w3.pivot;
             w3Pivot.centerFactorX = cast(var213, Float);
             w3Pivot.centerFactorY = cast(var61, Float);
             w3Pivot.usingFactor = true;
             w3Pivot.isUndefined = false;
-            if (null != null) {
-                w3.smooth = null;
+            if (__dcNs != null) {
+                w3.smooth = __dcNs;
             }
             this._level.scroller.addChildAt(w1, Const.DP_FOREGROUND);
             this._level.scroller.addChildAt(w2, Const.DP_FOREGROUND);

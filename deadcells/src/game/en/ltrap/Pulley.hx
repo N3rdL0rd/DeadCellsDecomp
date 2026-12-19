@@ -336,6 +336,8 @@ class Pulley extends en.LevelTrap {
     }
 
     public override function initGfx(): Void {
+        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNs: Null<Bool> = null;
         super.initGfx();
         super.initSprite(Assets.gameElements, "fixation", 0.5, 1.25, Const.DP_FOREGROUND, null, null, null);
         this.chainLeft = new en.ltrap.Pulley.PulleyChain();
@@ -363,16 +365,16 @@ class Pulley extends en.LevelTrap {
             var82 = 0;
         }
         var hSprite: HSprite = new HSprite(Assets.gameElements, "gear", var82, null);
-        if (null != null) {
-            null.addChild(hSprite);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = cast(var84, Float);
         pivot2.centerFactorY = cast(var86, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        if (__dcNs != null) {
+            hSprite.smooth = __dcNs;
         }
         this.gearLeft = hSprite;
         var var99: Null<Int> = 0;
@@ -388,16 +390,16 @@ class Pulley extends en.LevelTrap {
             var99 = 0;
         }
         var hSprite2: HSprite = new HSprite(Assets.gameElements, "gear", var99, null);
-        if (null != null) {
-            null.addChild(hSprite2);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite2);
         }
         var pivot3: SpritePivot = hSprite2.pivot;
         pivot3.centerFactorX = cast(var101, Float);
         pivot3.centerFactorY = cast(var30, Float);
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
-        if (null != null) {
-            hSprite2.smooth = null;
+        if (__dcNs != null) {
+            hSprite2.smooth = __dcNs;
         }
         this.gearRight = hSprite2;
         var room: Room = this._level.map.getRoomAt(this.cx, this.cy);
@@ -431,8 +433,8 @@ class Pulley extends en.LevelTrap {
                 }
                 var hSprite3: HSprite;
                 hSprite3 = new HSprite(Assets.gameElements, "pulleyInteriorLeft", var134, null);
-                if (null != null) {
-                    null.addChild(hSprite3);
+                if (__dcNp != null) {
+                    __dcNp.addChild(hSprite3);
                 }
                 var pivot4: SpritePivot;
                 pivot4 = hSprite3.pivot;
@@ -440,8 +442,8 @@ class Pulley extends en.LevelTrap {
                 pivot4.centerFactorY = cast(var49, Float);
                 pivot4.usingFactor = true;
                 pivot4.isUndefined = false;
-                if (null != null) {
-                    hSprite3.smooth = null;
+                if (__dcNs != null) {
+                    hSprite3.smooth = __dcNs;
                 }
                 this.wood = hSprite3;
             } else {
@@ -462,8 +464,8 @@ class Pulley extends en.LevelTrap {
                 }
                 var hSprite4: HSprite;
                 hSprite4 = new HSprite(Assets.gameElements, "pulleyInteriorRight", var151, null);
-                if (null != null) {
-                    null.addChild(hSprite4);
+                if (__dcNp != null) {
+                    __dcNp.addChild(hSprite4);
                 }
                 var pivot5: SpritePivot;
                 pivot5 = hSprite4.pivot;
@@ -471,8 +473,8 @@ class Pulley extends en.LevelTrap {
                 pivot5.centerFactorY = cast(var155, Float);
                 pivot5.usingFactor = true;
                 pivot5.isUndefined = false;
-                if (null != null) {
-                    hSprite4.smooth = null;
+                if (__dcNs != null) {
+                    hSprite4.smooth = __dcNs;
                 }
                 this.wood = hSprite4;
             }

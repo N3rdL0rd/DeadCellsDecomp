@@ -19145,18 +19145,20 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public static function __anon_29320(arg0: __ClosureCtx_14716, fogShader: Int, index: Int): Void {
+        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNs: Null<Bool> = null;
         var fxDooku: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.FxDooku);
         var alertSmoke: HSprite = new HSprite(fxDooku, "dookuBigSmokeFx", 0, null);
-        if (null != null) {
-            null.addChild(alertSmoke);
+        if (__dcNp != null) {
+            __dcNp.addChild(alertSmoke);
         }
         var alertSmokePivot: SpritePivot = alertSmoke.pivot;
         alertSmokePivot.centerFactorX = 0.0;
         alertSmokePivot.centerFactorY = 0.0;
         alertSmokePivot.usingFactor = true;
         alertSmokePivot.isUndefined = false;
-        if (null != null) {
-            alertSmoke.smooth = null;
+        if (__dcNs != null) {
+            alertSmoke.smooth = __dcNs;
         }
         alertSmoke.get_anim().play("dookuBigSmokeFx", 99999, null);
         var alertSmokePivot2: SpritePivot = alertSmoke.pivot;
@@ -19535,6 +19537,8 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public static function __anon_29343(arg0: __ClosureCtx_14692, atk: Float): Void {
+        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNs: Null<Bool> = null;
         (switch (arg0) { case __ClosureCtx_14692.Ctx(__param, _): __param; }).targetGrabPf = (switch (arg0) { case __ClosureCtx_14692.Ctx(__param, _): __param; }).getPfOnXPos((switch (arg0) { case __ClosureCtx_14692.Ctx(__param, _): __param; })._level.game.hero.cx);
         if (!(switch (arg0) { case __ClosureCtx_14692.Ctx(__param, _): __param; })._level.game.hero.cd.fastCheck.exists(264241152) && (switch (arg0) { case __ClosureCtx_14692.Ctx(__param, _): __param; }).targetGrabPf != null) {
             var sprite5: en.mob.boss.DookuBeastSpr = (switch (arg0) { case __ClosureCtx_14692.Ctx(__param, _): __param; }).sprite;
@@ -20433,16 +20437,16 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         var942 = 0.0;
                     }
                     hSprite = new HSprite(tryGetAtlas2, "dookuFist", 0, null);
-                    if (null != null) {
-                        null.addChild(hSprite);
+                    if (__dcNp != null) {
+                        __dcNp.addChild(hSprite);
                     }
                     pivot2 = hSprite.pivot;
                     pivot2.centerFactorX = cast(var942, Float);
                     pivot2.centerFactorY = cast(var75, Float);
                     pivot2.usingFactor = true;
                     pivot2.isUndefined = false;
-                    if (null != null) {
-                        hSprite.smooth = null;
+                    if (__dcNs != null) {
+                        hSprite.smooth = __dcNs;
                     }
                     (switch (arg0) { case __ClosureCtx_14692.Ctx(__param, _): __param; }).dookuFist = hSprite;
                     dookuFist3 = (switch (arg0) { case __ClosureCtx_14692.Ctx(__param, _): __param; }).dookuFist;

@@ -54,6 +54,7 @@ class HookChain extends Process {
     }
 
     public function new(e: Entity, k: String, idProjectile: String, len: Float, targetGetter: (Void -> Array<Dynamic>)) {
+        var __dcNs: Null<Bool> = null;
         this.oscil = 0.0;
         this.ratio = 0.0;
         this.audible = true;
@@ -94,8 +95,8 @@ class HookChain extends Process {
             e1Pivot.centerFactorY = 0.0;
             e1Pivot.usingFactor = true;
             e1Pivot.isUndefined = false;
-            if (null != null) {
-                e1.smooth = null;
+            if (__dcNs != null) {
+                e1.smooth = __dcNs;
             }
             var e1Pivot2: SpritePivot = e1.pivot;
             e1Pivot2.centerFactorX = 1.0;
@@ -162,8 +163,8 @@ class HookChain extends Process {
         pivot2.centerFactorY = cast(var56, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        if (__dcNs != null) {
+            hSprite.smooth = __dcNs;
         }
         this.grappling = hSprite;
     }
