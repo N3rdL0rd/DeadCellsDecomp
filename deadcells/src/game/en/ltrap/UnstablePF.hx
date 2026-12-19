@@ -124,9 +124,9 @@ class UnstablePF extends en.LevelTrap {
 
     public function closeGfx(): Void {
         var var2: Int = Type.enumIndex(this.mode);
-        var var16: (Void -> Float);
+        
         var var18: ((Float) -> Void);
-        var var49: (Void -> Float);
+        
         var var51: ((Float) -> Void);
         switch (var2) {
             case 0:
@@ -142,25 +142,17 @@ class UnstablePF extends en.LevelTrap {
             case 1:
                 this.sprOffsetY = (8 + Std.random(17)) * (Std.random(2) * 2 - 1);
                 var tw2: Tweenie = this.tw;
-                var var15: (Void -> Dynamic) = () -> this.sprOffsetY;
-                if (var15 == null) {
-                    var16 = null;
-                } else {
-                    var16 = () -> cast(var15(), Float);
-                }
-                var var17: ((Dynamic) -> Void) = (_setV) -> this.sprOffsetY = cast(_setV, Float);
-                var18 = var17;
-                var _tween: Tween = tw2.create_(var16, var18, null, 0.0, TType.TElasticEnd, 300.0);
+                
+                
+                
+
+                var _tween: Tween = tw2.create_(function(): Dynamic { return this.sprOffsetY; }, function(_setV: Dynamic): Void { this.sprOffsetY = cast(_setV, Float); }, null, 0.0, TType.TElasticEnd, 300.0);
                 var tw3: Tweenie = this.tw;
-                var var48: (Void -> Dynamic) = () -> this.spr.alpha;
-                if (var48 == null) {
-                    var49 = null;
-                } else {
-                    var49 = () -> cast(var48(), Float);
-                }
-                var var50: ((Dynamic) -> Void) = (_setV) -> this.spr.alpha = cast(_setV, Float);
-                var51 = var50;
-                _tween = Tweenie.inlineL357(tw3, var49, var51, cast 0, 1.0, 200.0);
+                
+                
+                
+
+                _tween = Tweenie.inlineL357(tw3, function(): Dynamic { return this.spr.alpha; }, function(_setV: Dynamic): Void { this.spr.alpha = cast(_setV, Float); }, cast 0, 1.0, 200.0);
                 this.visible = true;
                 var audioRecv = this._level.lAudio;
                 var loader: hxd.res.Loader = hxd.Res.get_loader();

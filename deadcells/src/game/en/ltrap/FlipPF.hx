@@ -102,16 +102,16 @@ class FlipPF extends en.LevelTrap {
         this.closed = false;
         this.setCollisionState(false);
         var tw2: Tweenie = this.tw;
-        var var5: (Void -> Dynamic) = () -> this.spr.rotation;
-        var var6: (Void -> Float) = (var5 == null ? null : () -> cast(var5(), Float));
-        var var7: ((Dynamic) -> Void) = function(_setV: Dynamic) {
+        
+        
+        
+        
+
+        var _tween: Tween = tw2.create_(function(): Dynamic { return this.spr.rotation; }, function(_setV: Dynamic) {
         var arg0Spr: HSprite = this.spr;
         arg0Spr.posChanged = true;
         arg0Spr.rotation = cast(_setV, Float);
-    };
-        var var8: ((Float) -> Void);
-        var8 = var7;
-        var _tween: Tween = tw2.create_(var6, var8, null, this.spr.rotation + Math.PI, TType.TElasticStart, 900.0);
+    }, null, this.spr.rotation + Math.PI, TType.TElasticStart, 900.0);
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(937426944, this.cd.baseFps, false);
         var audioRecv = this._level.lAudio;

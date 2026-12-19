@@ -6829,15 +6829,15 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 hoverRatio = [0.0];
                 var tw2: Tweenie;
                 tw2 = this.tw;
-                var var28: (Void -> Dynamic);
-                var28 = () -> hoverRatio[0];
-                var var29: (Void -> Float) = (var28 == null ? null : () -> cast(var28(), Float));
-                var var30: ((Dynamic) -> Void);
-                var30 = (_setV) -> hoverRatio[0] = cast(_setV, Float);
-                var var31: ((Float) -> Void);
-                var31 = var30;
+                
+
+                
+                
+
+                
+
                 var _tween: Tween;
-                _tween = tw2.create_(var29, var31, null, 1.0, TType.TEaseOut, loadDuration * 1000.0);
+                _tween = tw2.create_(function(): Dynamic { return hoverRatio[0]; }, function(_setV: Dynamic): Void { hoverRatio[0] = cast(_setV, Float); }, null, 1.0, TType.TEaseOut, loadDuration * 1000.0);
                 _tween.onUpdate = () -> __anon_29929(__ClosureCtx_15065.Ctx(hoverRatio, this));
                 var audioTmp2 = this._level.lAudio;
                 var loaderTmp2 = hxd.Res.get_loader();

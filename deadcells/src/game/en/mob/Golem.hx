@@ -963,14 +963,14 @@ class Golem extends en.Mob {
                             cd3._unsetK(1170210816);
                             var tw2: Tweenie;
                             tw2 = this.tw;
-                            var var43: (Void -> Dynamic);
-                            var43 = () -> this.fxPunch.alpha;
-                            var var44: (Void -> Float) = (var43 == null ? null : () -> cast(var43(), Float));
-                            var var45: ((Dynamic) -> Void);
-                            var45 = (var1) -> this.fxPunch.alpha = cast(var1, Float);
-                            var var46: ((Float) -> Void);
-                            var46 = var45;
-                            tw2.create_(var44, var46, null, 0.0, null, 100.0);
+                            
+
+                            
+                            
+
+                            
+
+                            tw2.create_(function(): Dynamic { return this.fxPunch.alpha; }, function(var1: Dynamic): Void { this.fxPunch.alpha = cast(var1, Float); }, null, 0.0, null, 100.0);
                         }
                     }
                 }
@@ -1372,8 +1372,8 @@ class Golem extends en.Mob {
         cd3._setF(1170210816, 0.5 * (switch (inf) { case __ClosureCtx_13081.Ctx(_, _, __param): __param; }).cd.baseFps, false);
         (switch (inf) { case __ClosureCtx_13081.Ctx(_, _, __param): __param; }).get_mvWalk().hJump((switch (inf) { case __ClosureCtx_13081.Ctx(_, _, __param): __param; }).dir * cast((switch (inf) { case __ClosureCtx_13081.Ctx(__param, _, _): __param; }).props.distance, Float) * 1.5, 0.0, 3.0, false);
         (switch (inf) { case __ClosureCtx_13081.Ctx(_, _, __param): __param; }).get_mvWalk().onEndJump = function() {
-        var var20: (Void -> Float);
-        var var22: ((Float) -> Void);
+        
+        
         var var1: en.mob.Golem = (switch (inf) { case __ClosureCtx_13081.Ctx(_, _, __param): __param; });
         (switch (inf) { case __ClosureCtx_13081.Ctx(_, _, __param): __param; }).spr.get_anim().stopWithStateAnims();
         var lockAiAfter2: Float = (switch (inf) { case __ClosureCtx_13081.Ctx(_, _, __param): __param; }).getOldSkillInfos("megaPunch").lockAiAfter;
@@ -1382,15 +1382,11 @@ class Golem extends en.Mob {
         cd2._unsetK(1170210816);
         var tw2: Tweenie = (switch (inf) { case __ClosureCtx_13081.Ctx(_, _, __param): __param; }).tw;
         var cdInst: tool.Cooldown.CdInst;
-        var cdInst: (Void -> Dynamic) = () -> var1.fxPunch.alpha;
-        if (cdInst == null) {
-            var20 = null;
-        } else {
-            var20 = () -> cast(cdInst(), Float);
-        }
-        var var21: ((Dynamic) -> Void) = (__anon_27979).bind(var1, _);
-        var22 = var21;
-        tw2.create_(var20, var22, null, 0.0, null, 100.0);
+        
+        
+        
+
+        tw2.create_(function(): Dynamic { return var1.fxPunch.alpha; }, (__anon_27979).bind(var1, _), null, 0.0, null, 100.0);
         (switch (inf) { case __ClosureCtx_13081.Ctx(_, _, __param): __param; }).cancelVelocities();
     };
         var get4: tool.Cooldown.CdInst = (switch (inf) { case __ClosureCtx_13081.Ctx(_, _, __param): __param; }).cd.fastCheck.get(1170210816);
@@ -1677,14 +1673,14 @@ class Golem extends en.Mob {
                             cd5._unsetK(1170210816);
                             var tw4: Tweenie;
                             tw4 = (switch (inf) { case __ClosureCtx_13081.Ctx(_, _, __param): __param; }).tw;
-                            var var870: (Void -> Dynamic);
-                            var870 = () -> var847.fxPunch.alpha;
-                            var var871: (Void -> Float) = (var870 == null ? null : () -> cast(var870(), Float));
-                            var var872: ((Dynamic) -> Void);
-                            var872 = (var1) -> var847.fxPunch.alpha = cast(var1, Float);
-                            var var873: ((Float) -> Void);
-                            var873 = var872;
-                            tw4.create_(var871, var873, null, 0.0, null, 100.0);
+                            
+
+                            
+                            
+
+                            
+
+                            tw4.create_(function(): Dynamic { return var847.fxPunch.alpha; }, function(var1: Dynamic): Void { var847.fxPunch.alpha = cast(var1, Float); }, null, 0.0, null, 100.0);
                         }
                     }
                 }

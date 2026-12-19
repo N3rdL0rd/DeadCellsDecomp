@@ -328,49 +328,49 @@ class TierSelectFree extends TierSelect {
             if (v02 == null) {
                 throw "Castle - GUI : there is no float value for " + "ts_speedCursor";
             }
-            var var23: (Void -> Dynamic) = () -> this.arrowUp.x;
-            var var24: (Void -> Float) = (var23 == null ? null : () -> cast(var23(), Float));
-            var var25: ((Dynamic) -> Void) = function(_setV: Dynamic) {
+            
+            
+            
+            
+
+            var _tween: Tween = tw2.create_(function(): Dynamic { return this.arrowUp.x; }, function(_setV: Dynamic) {
         var arg0ArrowUp: HSprite = this.arrowUp;
         arg0ArrowUp.posChanged = true;
         arg0ArrowUp.x = cast(_setV, Float);
-    };
-            var var26: ((Float) -> Void);
-            var26 = var25;
-            var _tween: Tween = tw2.create_(var24, var26, null, var48, TType.TEaseOut, cast(v02, Float) * 1000.0);
+    }, null, var48, TType.TEaseOut, cast(v02, Float) * 1000.0);
             var tw3: Tweenie = this.tw;
             var var56: Float = this.selection.width / 2.0;
             var v03: Null<Float> = (cast Data.gui.byId.get("ts_speedCursor") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
             if (v03 == null) {
                 throw "Castle - GUI : there is no float value for " + "ts_speedCursor";
             }
-            var var66: (Void -> Dynamic) = () -> this.arrowDown.x;
-            var var67: (Void -> Float) = (var66 == null ? null : () -> cast(var66(), Float));
-            var var68: ((Dynamic) -> Void) = function(_setV: Dynamic) {
+            
+            
+            
+            
+
+            _tween = tw3.create_(function(): Dynamic { return this.arrowDown.x; }, function(_setV: Dynamic) {
         var arg0ArrowDown: HSprite = this.arrowDown;
         arg0ArrowDown.posChanged = true;
         arg0ArrowDown.x = cast(_setV, Float);
-    };
-            var var69: ((Float) -> Void);
-            var69 = var68;
-            _tween = tw3.create_(var67, var69, null, var56, TType.TEaseOut, cast(v03, Float) * 1000.0);
+    }, null, var56, TType.TEaseOut, cast(v03, Float) * 1000.0);
             var tw4: Tweenie = this.tw;
             var selectionHeight: Int = this.selection.height;
             var v04: Null<Float> = (cast Data.gui.byId.get("ts_speedCursor") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
             if (v04 == null) {
                 throw "Castle - GUI : there is no float value for " + "ts_speedCursor";
             }
-            var var88: (Void -> Dynamic) = () -> this.arrowDown.y;
-            var var89: (Void -> Float) = (var88 == null ? null : () -> cast(var88(), Float));
-            var var90: ((Dynamic) -> Void) = function(_setV: Dynamic) {
+            
+            
+            
+            
+
+            var var94: TType = TType.TEaseOut;
+            _tween = tw4.create_(function(): Dynamic { return this.arrowDown.y; }, function(_setV: Dynamic) {
         var arg0ArrowDown: HSprite = this.arrowDown;
         arg0ArrowDown.posChanged = true;
         arg0ArrowDown.y = cast(_setV, Float);
-    };
-            var var91: ((Float) -> Void);
-            var91 = var90;
-            var var94: TType = TType.TEaseOut;
-            _tween = tw4.create_(var89, var91, null, selectionHeight, var94, cast(v04, Float) * 1000.0);
+    }, null, selectionHeight, var94, cast(v04, Float) * 1000.0);
         }
         this.updateArrowsVisuals();
     }
@@ -387,21 +387,17 @@ class TierSelectFree extends TierSelect {
         selection2.posChanged = true;
         selection2.y += offset;
         var tw2: Tweenie = this.tw;
-        var var24: (Void -> Dynamic) = () -> this.selection.y;
-        var var47: (Void -> Float);
-        if (var24 == null) {
-            var47 = null;
-        } else {
-            var47 = () -> cast(var24(), Float);
-        }
-        var var25: ((Dynamic) -> Void) = function(_setV: Dynamic) {
+        
+        
+        
+        
+        
+
+        var _tween: Tween = tw2.create_(function(): Dynamic { return this.selection.y; }, function(_setV: Dynamic) {
         var arg0Selection: h2d.TileGroup.ScaleGrid = this.selection;
         arg0Selection.posChanged = true;
         arg0Selection.y = cast(_setV, Float);
-    };
-        var var26: ((Float) -> Void);
-        var26 = var25;
-        var _tween: Tween = tw2.create_(var47, var26, null, curSelectionY, TType.TEaseOut, movementTime * 1000.0);
+    }, null, curSelectionY, TType.TEaseOut, movementTime * 1000.0);
         var arrowToChange: HSprite = this.arrowUpOn;
         if (delta < 0) {
             arrowToChange = this.arrowDownOn;
@@ -409,17 +405,13 @@ class TierSelectFree extends TierSelect {
         arrowToChange.alpha = 1.0;
         this.selectionAlphaOverride = cast 1;
         var tw3: Tweenie = this.tw;
-        var var54: (Void -> Dynamic) = () -> arrowToChange.alpha;
-        var var55: (Void -> Float);
-        if (var54 == null) {
-            var55 = null;
-        } else {
-            var55 = () -> cast(var54(), Float);
-        }
-        var var56: ((Dynamic) -> Void) = (_setV) -> arrowToChange.alpha = cast(_setV, Float);
-        var var57: ((Float) -> Void);
-        var57 = var56;
-        _tween = tw3.create_(var55, var57, null, 0.0, TType.TEaseIn, movementTime * 1.5 * 1000.0);
+        
+        
+        
+        
+        
+
+        _tween = tw3.create_(function(): Dynamic { return arrowToChange.alpha; }, function(_setV: Dynamic): Void { arrowToChange.alpha = cast(_setV, Float); }, null, 0.0, TType.TEaseIn, movementTime * 1.5 * 1000.0);
         _tween.onEnd = function() {
         this.selectionAlphaOverride = null;
         this.selectionBlinkTime = 0.0;
@@ -908,18 +900,18 @@ class TierSelectFree extends TierSelect {
         var tw2: Tweenie = this.tw;
         tw2.create_(function(): Dynamic { return this.fControlLabel.alpha; }, function(var1: Dynamic): Void { this.fControlLabel.alpha = cast(var1, Float); }, null, 0.0, null, 100.0);
         var tw3: Tweenie = this.tw;
-        var var81: (Void -> Dynamic) = () -> this.fb.y;
-        var var82: (Void -> Float) = (var81 == null ? null : () -> cast(var81(), Float));
-        var var83: ((Dynamic) -> Void) = function(var1: Dynamic) {
+        
+        
+        
+        
+
+        var fbY: Float = this.fb.y;
+        var var89: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        tw3.create_(function(): Dynamic { return this.fb.y; }, function(var1: Dynamic) {
         var arg0Fb: FlowBox = this.fb;
         arg0Fb.posChanged = true;
         arg0Fb.y = cast(var1, Float);
-    };
-        var var84: ((Float) -> Void);
-        var84 = var83;
-        var fbY: Float = this.fb.y;
-        var var89: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        tw3.create_(var82, var84, null, fbY - var89, TType.TBurnIn, 150.0).onEnd = () -> this.destroyed = true;
+    }, null, fbY - var89, TType.TBurnIn, 150.0).onEnd = () -> this.destroyed = true;
         if (this.controller != null) {
             this.controller.dispose();
         }

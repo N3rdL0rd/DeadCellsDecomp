@@ -1342,7 +1342,7 @@ class LoreManager implements hxbit.Serializable {
     public function onCustomEvent(id: String, e: en.inter.Examinable): Void {
         var h: en.Hero = pr.Game.ME.hero;
         var var59: Int;
-        var var75: (Void -> Float);
+        
         var var77: ((Float) -> Void);
         var _tween: Tween;
         var bp: en.loot.Blueprint;
@@ -1464,15 +1464,11 @@ class LoreManager implements hxbit.Serializable {
                 this.get_fx().customMask(15715583, cast(var363, Float), 0.04, cast(var365, Float), cast(var365, Float) * 1.5, null);
                 FlashLight.create(h._level, e.cx * 24, ((e.cy + e.yr) * 24.0 - e.hei * 0.5) * 24.0, 11403519, 288.0, cast 2, 0.5, null);
                 var gcTw: Tweenie = this.gc.tw;
-                var var74: (Void -> Dynamic) = () -> glows[1].alpha;
-                if (var74 == null) {
-                    var75 = null;
-                } else {
-                    var75 = () -> cast(var74(), Float);
-                }
-                var var76: ((Dynamic) -> Void) = (_setV) -> glows[1].alpha = cast(_setV, Float);
-                var77 = var76;
-                _tween = Tweenie.inlineL357(gcTw, var75, var77, null, 0.0, cast 1000);
+                
+                
+                
+
+                _tween = Tweenie.inlineL357(gcTw, function(): Dynamic { return glows[1].alpha; }, function(_setV: Dynamic): Void { glows[1].alpha = cast(_setV, Float); }, null, 0.0, cast 1000);
                 this.level.lDisp.addDecoLight(e.cx * 24 + 1, e.cy * 24 - 2.5, "SkulLightPurple");
                 this.level.lDisp.addDecoLight(e.cx * 24 + 1, e.cy * 24 - 3.5, "SkulLightPurple");
                 h.curse(1, null, true);
@@ -1597,14 +1593,14 @@ class LoreManager implements hxbit.Serializable {
                     gc2 = this.gc;
                     var gcTw2: Tweenie;
                     gcTw2 = this.gc.tw;
-                    var var844: (Void -> Dynamic);
-                    var844 = () -> this.level.scroller.glitchAmount;
-                    var var845: (Void -> Float) = (var844 == null ? null : () -> cast(var844(), Float));
-                    var var846: ((Dynamic) -> Void);
-                    var846 = (_setV) -> this.level.scroller.glitchAmount = cast(_setV, Float);
-                    var var847: ((Float) -> Void);
-                    var847 = var846;
-                    _tween = gcTw2.create_(var845, var847, cast 0, 1.0, TType.TLoop, 1500.0);
+                    
+
+                    
+                    
+
+                    
+
+                    _tween = gcTw2.create_(function(): Dynamic { return this.level.scroller.glitchAmount; }, function(_setV: Dynamic): Void { this.level.scroller.glitchAmount = cast(_setV, Float); }, cast 0, 1.0, TType.TLoop, 1500.0);
                     var var857: Null<Float>;
                     var857 = 0.4;
                     var var859: Null<Float>;

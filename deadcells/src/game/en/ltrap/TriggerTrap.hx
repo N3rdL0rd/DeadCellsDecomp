@@ -451,12 +451,12 @@ class TriggerTrap extends en.LevelTrap {
         if (!this.hit) {
             var dir: Int = (this.isFromRightSide() ? -1 : 1);
             var tw2: Tweenie = this.tw;
-            var var6: (Void -> Dynamic) = () -> this.globalAlpha;
-            var var7: (Void -> Float) = (var6 == null ? null : () -> cast(var6(), Float));
-            var var8: ((Dynamic) -> Void) = (_setV) -> this.globalAlpha = cast(_setV, Float);
-            var var9: ((Float) -> Void);
-            var9 = var8;
-            var _tween: Tween = tw2.create_(var7, var9, null, 0.0, TType.TBurn, 0.5 * 1000.0);
+            
+            
+            
+            
+
+            var _tween: Tween = tw2.create_(function(): Dynamic { return this.globalAlpha; }, function(_setV: Dynamic): Void { this.globalAlpha = cast(_setV, Float); }, null, 0.0, TType.TBurn, 0.5 * 1000.0);
             var twAlpha: Tween = _tween;
             _tween.onEnd = () -> this.destroy();
             this.hit = true;

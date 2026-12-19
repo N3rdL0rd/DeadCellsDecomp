@@ -744,15 +744,15 @@ class Demon extends en.Mob {
                 if (this._infos == null) {
                     this._infos = Data.mob.byId.get(this.type);
                 }
-                var var50: (Void -> Dynamic);
-                var50 = () -> this.hoverSprYOffset;
-                var var51: (Void -> Float) = (var50 == null ? null : () -> cast(var50(), Float));
-                var var52: ((Dynamic) -> Void);
-                var52 = (_setV) -> this.hoverSprYOffset = cast(_setV, Float);
-                var var53: ((Float) -> Void);
-                var53 = var52;
+                
+
+                
+                
+
+                
+
                 var _tween: Tween;
-                _tween = gameTw2.create_(var51, var53, null, 5.0, TType.TEase, cast(this._infos.props.speed, Float) * 1000.0);
+                _tween = gameTw2.create_(function(): Dynamic { return this.hoverSprYOffset; }, function(_setV: Dynamic): Void { this.hoverSprYOffset = cast(_setV, Float); }, null, 5.0, TType.TEase, cast(this._infos.props.speed, Float) * 1000.0);
                 _tween.onEnd = function() {
         var var13: (Void -> Float);
         var var15: ((Float) -> Void);

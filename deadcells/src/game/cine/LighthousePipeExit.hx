@@ -32,14 +32,14 @@ class LighthousePipeExit extends GameCinematic {
         this.cm.__beginNewQueue();
         this.cm.__add(function(): Void {
 
-        var var10: ((Float) -> Void);
+        
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var tw2: Tweenie = curLevelViewport.tw;
-        var var7: (Void -> Dynamic) = () -> curLevelViewport.zoom;
-        var var8: (Void -> Float) = (var7 == null ? null : () -> cast(var7(), Float));
-        var var9: ((Dynamic) -> Void) = (var1) -> curLevelViewport.set_zoom(cast(var1, Float));
-        var10 = var9;
-        tw2.create_(var8, var10, null, 1.3, null, 1500.0).update(curLevelViewport.updateSizes);
+        
+        
+        
+
+        tw2.create_(function(): Dynamic { return curLevelViewport.zoom; }, function(var1: Dynamic): Void { curLevelViewport.set_zoom(cast(var1, Float)); }, null, 1.3, null, 1500.0).update(curLevelViewport.updateSizes);
     
         }, 0, null);
         this.cm.__add(function(): Void {
@@ -84,13 +84,13 @@ class LighthousePipeExit extends GameCinematic {
     
         }, 800, null);
         this.cm.__add(function() {
-        var var6: ((Float) -> Void);
+        
         var arg0Tw: Tweenie = this.tw;
-        var var3: (Void -> Dynamic) = () -> this.hom.bodyScale;
-        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
-        var var5: ((Dynamic) -> Void) = (_setV) -> this.hom.bodyScale = cast(_setV, Float);
-        var6 = var5;
-        var _tween: Tween = arg0Tw.create_(var4, var6, null, 0.15, null, cast 2000);
+        
+        
+        
+
+        var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.hom.bodyScale; }, function(_setV: Dynamic): Void { this.hom.bodyScale = cast(_setV, Float); }, null, 0.15, null, cast 2000);
     }, 0, null);
         this.cm.__add(function(): Void {
         this.homMoveY(baseY, 2000.0);
@@ -311,10 +311,10 @@ class LighthousePipeExit extends GameCinematic {
         var tw2: Tweenie = this.tw;
         var var25: (Void -> Float);
         var25 = () -> e.volume;
-        var var26: ((Dynamic) -> Void) = (_setV) -> e.volume = cast(_setV, Float);
-        var var27: ((Float) -> Void);
-        var27 = var26;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var25, var27, null, 0.0, fadeOutS * 1000.0);
+        
+        
+
+        var _tween: Tween = Tweenie.inlineL357(tw2, var25, function(_setV: Dynamic): Void { e.volume = cast(_setV, Float); }, null, 0.0, fadeOutS * 1000.0);
     }
 
     public function homMoveY(y: Float, ms: Float): Void {

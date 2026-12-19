@@ -382,10 +382,10 @@ class EtheralDoor extends en.inter.Door {
         var item2: tool.InventItem;
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind3: tool.InventItemKind;
-        var var49: (Void -> Float);
-        var var51: ((Float) -> Void);
-        var var241: (Void -> Float);
-        var var243: ((Float) -> Void);
+        
+        
+        
+        
         this.broken = true;
         super.set_closed(false);
         this._level.viewport.bumpAng((this.dir == 1 ? 0.0 : 3.14), null);
@@ -530,15 +530,11 @@ class EtheralDoor extends en.inter.Door {
         }
         this.openFactor = 1.0;
         var tw2: Tweenie = this.tw;
-        var var48: (Void -> Dynamic) = () -> this.fxOpenFactor;
-        if (var48 == null) {
-            var49 = null;
-        } else {
-            var49 = () -> cast(var48(), Float);
-        }
-        var var50: ((Dynamic) -> Void) = (_setV) -> this.fxOpenFactor = cast(_setV, Float);
-        var51 = var50;
-        var _tween: Tween = tw2.create_(var49, var51, cast 0, 1.0, TType.TBurnIn, cast 150);
+        
+        
+        
+
+        var _tween: Tween = tw2.create_(function(): Dynamic { return this.fxOpenFactor; }, function(_setV: Dynamic): Void { this.fxOpenFactor = cast(_setV, Float); }, cast 0, 1.0, TType.TBurnIn, cast 150);
         _tween.end(() -> this._level.viewport.shakeS(0.7, 0.4, 1.5)).chainMs(0.7, TType.TEaseOut, cast 1500);
         super.applyPermanentlyOpen();
         var audioRecv = this._level.lAudio;
@@ -551,15 +547,11 @@ class EtheralDoor extends en.inter.Door {
         }
         this.dir = var236;
         var tw3: Tweenie = this.tw;
-        var var240: (Void -> Dynamic) = () -> this.opacity;
-        if (var240 == null) {
-            var241 = null;
-        } else {
-            var241 = () -> cast(var240(), Float);
-        }
-        var var242: ((Dynamic) -> Void) = (_setV) -> this.opacity = cast(_setV, Float);
-        var243 = var242;
-        _tween = tw3.create_(var241, var243, null, 0.0, TType.TEase, 250.0);
+        
+        
+        
+
+        _tween = tw3.create_(function(): Dynamic { return this.opacity; }, function(_setV: Dynamic): Void { this.opacity = cast(_setV, Float); }, null, 0.0, TType.TEase, 250.0);
         this.delayer.addS(null, this.destroy, 0.3);
         active.onDie();
         for (queen in (cast pr.Level.inlineL41(this._level.entitiesByClass, 53828) : Array<en.mob.boss.Queen>)) {

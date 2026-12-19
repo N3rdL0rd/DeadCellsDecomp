@@ -2580,14 +2580,14 @@ class BossRushChest extends en.Interactive {
                 viewport3 = this._level.viewport;
                 var tw3: Tweenie;
                 tw3 = viewport3.tw;
-                var var2114: (Void -> Dynamic);
-                var2114 = () -> viewport3.zoom;
-                var var2115: (Void -> Float) = (var2114 == null ? null : () -> cast(var2114(), Float));
-                var var2116: ((Dynamic) -> Void);
-                var2116 = (var1) -> viewport3.set_zoom(cast(var1, Float));
-                var var2117: ((Float) -> Void);
-                var2117 = var2116;
-                tw3.create_(var2115, var2117, null, 1.0, null, 500.0).update(viewport3.updateSizes);
+                
+
+                
+                
+
+                
+
+                tw3.create_(function(): Dynamic { return viewport3.zoom; }, function(var1: Dynamic): Void { viewport3.set_zoom(cast(var1, Float)); }, null, 1.0, null, 500.0).update(viewport3.updateSizes);
                 this.isFocused = false;
             }
         }
@@ -2615,12 +2615,12 @@ class BossRushChest extends en.Interactive {
         this.delayer.addS(null, () -> FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 49151, 240.0, cast 1, cast 2, null), 0.2);
         var viewport2: Viewport = this._level.viewport;
         var tw2: Tweenie = viewport2.tw;
-        var var30: (Void -> Dynamic) = () -> viewport2.zoom;
-        var var31: (Void -> Float) = (var30 == null ? null : () -> cast(var30(), Float));
-        var var32: ((Dynamic) -> Void) = (var1) -> viewport2.set_zoom(cast(var1, Float));
-        var var33: ((Float) -> Void);
-        var33 = var32;
-        tw2.create_(var31, var33, null, 1.0, null, 500.0).update(viewport2.updateSizes);
+        
+        
+        
+        
+
+        tw2.create_(function(): Dynamic { return viewport2.zoom; }, function(var1: Dynamic): Void { viewport2.set_zoom(cast(var1, Float)); }, null, 1.0, null, 500.0).update(viewport2.updateSizes);
         this.isFocused = false;
         var spr2: HSprite = this.spr;
         if (null != null) {

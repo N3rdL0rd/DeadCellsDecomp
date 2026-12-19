@@ -2305,19 +2305,15 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     viewport2 = this._level.viewport;
                     var tw2: Tweenie;
                     tw2 = viewport2.tw;
-                    var var23: (Void -> Dynamic);
-                    var23 = () -> viewport2.zoom;
-                    var var24: (Void -> Float);
-                    if (var23 == null) {
-                        var24 = null;
-                    } else {
-                        var24 = () -> cast(var23(), Float);
-                    }
-                    var var25: ((Dynamic) -> Void);
-                    var25 = (var1) -> viewport2.set_zoom(cast(var1, Float));
-                    var var26: ((Float) -> Void);
-                    var26 = var25;
-                    tw2.create_(var24, var26, null, 1.0, null, 500.0).update(viewport2.updateSizes);
+                    
+
+                    
+                    
+                    
+
+                    
+
+                    tw2.create_(function(): Dynamic { return viewport2.zoom; }, function(var1: Dynamic): Void { viewport2.set_zoom(cast(var1, Float)); }, null, 1.0, null, 500.0).update(viewport2.updateSizes);
                 }
         }
     }

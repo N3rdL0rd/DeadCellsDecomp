@@ -89,13 +89,13 @@ class DancingGhosts extends en.Interactive {
         gc.cm.__add(function() { by.spr.get_anim().play("sit", null, null).stopOnLastFrame(); }, 0, null);
         gc.cm.__add(function() {}, 2000, null);
         gc.cm.__add(function() {
-        var var6: ((Float) -> Void);
+        
         var arg0Tw: Tweenie = this.tw;
-        var var3: (Void -> Dynamic) = () -> (this.cy + this.yr) * 24.0;
-        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
-        var var5: ((Dynamic) -> Void) = (_setV) -> this.setPosPixel((this.cx + this.xr) * 24.0, cast(_setV, Float));
-        var6 = var5;
-        var _tween: Tween = arg0Tw.create_(var4, var6, null, this.baseY - this.yOffsetToRoomCenter, TType.TEase, cast 3000);
+        
+        
+        
+
+        var _tween: Tween = arg0Tw.create_(function(): Dynamic { return (this.cy + this.yr) * 24.0; }, function(_setV: Dynamic): Void { this.setPosPixel((this.cx + this.xr) * 24.0, cast(_setV, Float)); }, null, this.baseY - this.yOffsetToRoomCenter, TType.TEase, cast 3000);
     }, 0, null);
         gc.cm.__add(() -> this._level.fx.surprise(by, null), 0, null);
         gc.cm.__add(function() {}, 4000, null);

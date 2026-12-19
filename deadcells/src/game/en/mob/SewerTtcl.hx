@@ -605,38 +605,30 @@ class SewerTtcl extends en.Mob {
                     this.fxSweepVisible = true;
                     var tw2: Tweenie;
                     tw2 = this.tw;
-                    var var31: (Void -> Dynamic);
-                    var31 = () -> this.fxSweep.alpha;
-                    var var32: (Void -> Float);
-                    if (var31 == null) {
-                        var32 = null;
-                    } else {
-                        var32 = () -> cast(var31(), Float);
-                    }
-                    var var33: ((Dynamic) -> Void);
-                    var33 = (var1) -> this.fxSweep.alpha = cast(var1, Float);
-                    var var34: ((Float) -> Void);
-                    var34 = var33;
-                    tw2.create_(var32, var34, null, 0.5, null, 200.0);
+                    
+
+                    
+                    
+                    
+
+                    
+
+                    tw2.create_(function(): Dynamic { return this.fxSweep.alpha; }, function(var1: Dynamic): Void { this.fxSweep.alpha = cast(var1, Float); }, null, 0.5, null, 200.0);
                 }
             } else {
                 if (this.fxSweepVisible) {
                     this.fxSweepVisible = false;
                     var tw3: Tweenie;
                     tw3 = this.tw;
-                    var var109: (Void -> Dynamic);
-                    var109 = () -> this.fxSweep.alpha;
-                    var var110: (Void -> Float);
-                    if (var109 == null) {
-                        var110 = null;
-                    } else {
-                        var110 = () -> cast(var109(), Float);
-                    }
-                    var var111: ((Dynamic) -> Void);
-                    var111 = (var1) -> this.fxSweep.alpha = cast(var1, Float);
-                    var var112: ((Float) -> Void);
-                    var112 = var111;
-                    tw3.create_(var110, var112, null, 0.0, null, 200.0);
+                    
+
+                    
+                    
+                    
+
+                    
+
+                    tw3.create_(function(): Dynamic { return this.fxSweep.alpha; }, function(var1: Dynamic): Void { this.fxSweep.alpha = cast(var1, Float); }, null, 0.0, null, 200.0);
                 }
             }
         }

@@ -785,15 +785,15 @@ class GardenerStage extends Cliff {
                 if (e.rotation == 0.0) {
                     var levelTw: Tweenie;
                     levelTw = this.level.tw;
-                    var var44: (Void -> Dynamic);
-                    var44 = () -> e.rotation;
-                    var var45: (Void -> Float) = (var44 == null ? null : () -> cast(var44(), Float));
-                    var var46: ((Dynamic) -> Void);
-                    var46 = (_setV) -> e.rotation = cast(_setV, Float);
-                    var var47: ((Float) -> Void);
-                    var47 = var46;
+                    
+
+                    
+                    
+
+                    
+
                     var _tween: Tween;
-                    _tween = levelTw.create_(var45, var47, null, Math.PI / 2.75 * (-1 + Std.random(3)), TType.TElasticEnd, 400.0);
+                    _tween = levelTw.create_(function(): Dynamic { return e.rotation; }, function(_setV: Dynamic): Void { e.rotation = cast(_setV, Float); }, null, Math.PI / 2.75 * (-1 + Std.random(3)), TType.TElasticEnd, 400.0);
                 }
                 i = 0;
                 var random2: Int;

@@ -1508,7 +1508,7 @@ class Options extends OptionsBase {
         var arg0CreditsFlow4: h2d.Flow;
         var outerHeight2: Int;
         var cbmpScrollerHeight: Int;
-        var var75: (Void -> Float);
+        
         var var19: ((Float) -> Void);
         var outerHeight: Int = this.creditsFlow.get_outerHeight();
         if (this.cbmpScroller.height < outerHeight) {
@@ -1544,19 +1544,15 @@ class Options extends OptionsBase {
             var arg0BoxScroller: UIBox = this.boxScroller;
             var hei2: Int = arg0BoxScroller.hei;
             var var74: Float = arg0BoxScroller.padV * arg0BoxScroller.get_pixelScale();
-            var var17: (Void -> Dynamic) = () -> this.sliderScroller.y;
-            if (var17 == null) {
-                var75 = null;
-            } else {
-                var75 = () -> cast(var17(), Float);
-            }
-            var process2: ((Dynamic) -> Void) = function(_setV: Dynamic) {
+            
+            
+            
+
+            var _tween: Tween = Tweenie.inlineL357(arg0Tw, function(): Dynamic { return this.sliderScroller.y; }, function(_setV: Dynamic) {
         var arg0SliderScroller: HSprite = this.sliderScroller;
         arg0SliderScroller.posChanged = true;
         arg0SliderScroller.y = cast(_setV, Float);
-        };
-            var19 = process2;
-            var _tween: Tween = Tweenie.inlineL357(arg0Tw, var75, var19, null, boxScrollerY + (hei2 + Std.int(var74) * 2) * -(this.creditsFlow.y / (this.creditsFlow.get_outerHeight() - this.cbmpScroller.height)), 200.0);
+        }, null, boxScrollerY + (hei2 + Std.int(var74) * 2) * -(this.creditsFlow.y / (this.creditsFlow.get_outerHeight() - this.cbmpScroller.height)), 200.0);
             this.sliderScroller.set_visible(this.boxScroller.set_visible(true));
         } else {
             this.sliderScroller.set_visible(this.boxScroller.set_visible(true));

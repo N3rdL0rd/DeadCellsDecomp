@@ -24,13 +24,13 @@ class CollectorTransform extends KeyframesCinematic {
         this.onResize();
         Audio.ME.stopMusic(1.0);
         this.delayer.addS(null, function() {
-        var var6: ((Float) -> Void);
+        
         var arg0Tw: Tweenie = this.tw;
-        var var3: (Void -> Dynamic) = () -> this.startMask.alpha;
-        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
-        var var5: ((Dynamic) -> Void) = (_setV) -> this.startMask.alpha = cast(_setV, Float);
-        var6 = var5;
-        var _tween: Tween = Tweenie.inlineL357(arg0Tw, var4, var6, cast 1, 0.0, 200.0);
+        
+        
+        
+
+        var _tween: Tween = Tweenie.inlineL357(arg0Tw, function(): Dynamic { return this.startMask.alpha; }, function(_setV: Dynamic): Void { this.startMask.alpha = cast(_setV, Float); }, cast 1, 0.0, 200.0);
         this.music = Audio.ME.playUIEvent(tool.MusicManager.get("cutscene_collector_transform", null), null);
         this.next();
     }, 1.0);

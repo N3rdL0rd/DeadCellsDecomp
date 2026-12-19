@@ -221,8 +221,8 @@ class StartCollectorFightAlt extends GameCinematic {
         _tween.end(function() {
         var var22: (Void -> Float);
         var var24: ((Float) -> Void);
-        var var60: (Void -> Float);
-        var var62: ((Float) -> Void);
+        
+        
         var var89: (Void -> Float);
         var var91: ((Float) -> Void);
         var audioTmp2 = pr.Game.ME.curLevel.lAudio;
@@ -244,18 +244,14 @@ class StartCollectorFightAlt extends GameCinematic {
         var _tween: Tween = Tweenie.inlineL357(tw2, var22, var24, null, (boss2.cx + boss2.xr) * 24.0 + 25 * this.boss.dir, (0.1 + Math.random() * 0.1) * 1000.0);
         var boss3: en.mob.boss.Collector = this.boss;
         var tw3: Tweenie = this.tw;
-        var var59: (Void -> Dynamic) = () -> c.y;
-        if (var59 == null) {
-            var60 = null;
-        } else {
-            var60 = () -> cast(var59(), Float);
-        }
-        var var61: ((Dynamic) -> Void) = function(c_cap: Dynamic) {
+        
+        
+        
+
+        _tween = Tweenie.inlineL357(tw3, function(): Dynamic { return c.y; }, function(c_cap: Dynamic) {
         c.posChanged = true;
         c.y = cast(c_cap, Float);
-        };
-        var62 = var61;
-        _tween = Tweenie.inlineL357(tw3, var60, var62, null, (boss3.cy + boss3.yr) * 24.0 - boss3.hei * 0.5 - 25.0, (0.1 + Math.random() * 0.1) * 1000.0);
+        }, null, (boss3.cy + boss3.yr) * 24.0 - boss3.hei * 0.5 - 25.0, (0.1 + Math.random() * 0.1) * 1000.0);
         _tween.end(function(): Void {
 
     

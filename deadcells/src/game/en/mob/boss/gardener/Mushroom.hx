@@ -369,25 +369,25 @@ class Mushroom extends en.Interactive {
                 this.sprScaleY = 1.3;
                 var tw2: Tweenie;
                 tw2 = this.tw;
-                var var27: (Void -> Dynamic);
-                var27 = () -> this.sprScaleX;
-                var var28: (Void -> Float) = (var27 == null ? null : () -> cast(var27(), Float));
-                var var29: ((Dynamic) -> Void);
-                var29 = (_setV) -> this.sprScaleX = cast(_setV, Float);
-                var var30: ((Float) -> Void);
-                var30 = var29;
+                
+
+                
+                
+
+                
+
                 var _tween: Tween;
-                _tween = tw2.create_(var28, var30, null, 1.0 * this.sideOfTheRoom, TType.TElasticEnd, 400.0);
+                _tween = tw2.create_(function(): Dynamic { return this.sprScaleX; }, function(_setV: Dynamic): Void { this.sprScaleX = cast(_setV, Float); }, null, 1.0 * this.sideOfTheRoom, TType.TElasticEnd, 400.0);
                 var tw3: Tweenie;
                 tw3 = this.tw;
-                var var128: (Void -> Dynamic);
-                var128 = () -> this.sprScaleY;
-                var var129: (Void -> Float) = (var128 == null ? null : () -> cast(var128(), Float));
-                var var130: ((Dynamic) -> Void);
-                var130 = (_setV) -> this.sprScaleY = cast(_setV, Float);
-                var var131: ((Float) -> Void);
-                var131 = var130;
-                _tween = tw3.create_(var129, var131, null, 1.0, TType.TElasticEnd, 400.0);
+                
+
+                
+                
+
+                
+
+                _tween = tw3.create_(function(): Dynamic { return this.sprScaleY; }, function(_setV: Dynamic): Void { this.sprScaleY = cast(_setV, Float); }, null, 1.0, TType.TElasticEnd, 400.0);
             }
             this._level.game.hero.setAffectS(80, 1.0);
             var heroCd: tool.Cooldown = this._level.game.hero.cd;

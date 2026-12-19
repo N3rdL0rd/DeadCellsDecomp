@@ -3197,37 +3197,29 @@ class Collector extends en.mob.Boss {
         this.ringPortal.set_visible(true);
         this._level.fx.collectorPortalStart(this.ringPortal.x, this.ringPortal.y, 8450041, 16301458);
         var tw2: Tweenie = this.tw;
-        var var31: (Void -> Dynamic) = () -> this.ringPortal.scaleX;
-        var var32: (Void -> Float);
-        if (var31 == null) {
-            var32 = null;
-        } else {
-            var32 = () -> cast(var31(), Float);
-        }
-        var var33: ((Dynamic) -> Void) = function(_setV: Dynamic) {
+        
+        
+        
+        
+        
+
+        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.ringPortal.scaleX; }, function(_setV: Dynamic) {
         var arg0RingPortal: HSprite = this.ringPortal;
         arg0RingPortal.posChanged = true;
         arg0RingPortal.scaleX = cast(_setV, Float);
-    };
-        var var34: ((Float) -> Void);
-        var34 = var33;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var32, var34, cast 0, 1.0, 200.0);
+    }, cast 0, 1.0, 200.0);
         var tw3: Tweenie = this.tw;
-        var var104: (Void -> Dynamic) = () -> this.ringPortal.scaleY;
-        var var105: (Void -> Float);
-        if (var104 == null) {
-            var105 = null;
-        } else {
-            var105 = () -> cast(var104(), Float);
-        }
-        var var106: ((Dynamic) -> Void) = function(_setV: Dynamic) {
+        
+        
+        
+        
+        
+
+        _tween = Tweenie.inlineL357(tw3, function(): Dynamic { return this.ringPortal.scaleY; }, function(_setV: Dynamic) {
         var arg0RingPortal: HSprite = this.ringPortal;
         arg0RingPortal.posChanged = true;
         arg0RingPortal.scaleY = cast(_setV, Float);
-    };
-        var var107: ((Float) -> Void);
-        var107 = var106;
-        _tween = Tweenie.inlineL357(tw3, var105, var107, cast 0, 1.0, 200.0);
+    }, cast 0, 1.0, 200.0);
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(-1587544064, 0.2 * this.cd.baseFps, false);
     }

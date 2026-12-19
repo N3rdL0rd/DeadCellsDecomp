@@ -105,59 +105,47 @@ class PopDamage extends Process {
         var random2: Int = Std.random(5);
         var var34: Int = Std.random(2) * 2 - 1;
         var var38: Float = this.get_pixelScale() * random2 * var34;
-        var var17: (Void -> Dynamic) = () -> this.flow.x;
-        var var39: (Void -> Float);
-        if (var17 == null) {
-            var39 = null;
-        } else {
-            var39 = () -> cast(var17(), Float);
-        }
-        var var18: ((Dynamic) -> Void) = function(_setV: Dynamic) {
+        
+        
+        
+        
+        
+
+        var var40: Int = Std.int(var38);
+        var var21: TType = TType.TEaseOut;
+        var _tween: Tween = tw2.create_(function(): Dynamic { return this.flow.x; }, function(_setV: Dynamic) {
         var arg0Flow: h2d.Flow = this.flow;
         arg0Flow.posChanged = true;
         arg0Flow.x = cast(_setV, Float);
-    };
-        var var19: ((Float) -> Void);
-        var19 = var18;
-        var var40: Int = Std.int(var38);
-        var var21: TType = TType.TEaseOut;
-        var _tween: Tween = tw2.create_(var39, var19, null, var9 + var40, var21, cast 120);
+    }, null, var9 + var40, var21, cast 120);
         var tw4: Tweenie = this.tw;
         var var47: Float = this.get_pixelScale() * 5.0;
-        var var48: (Void -> Dynamic) = () -> this.flow.y;
-        var var49: (Void -> Float);
-        if (var48 == null) {
-            var49 = null;
-        } else {
-            var49 = () -> cast(var48(), Float);
-        }
-        var var50: ((Dynamic) -> Void) = function(_setV: Dynamic) {
+        
+        
+        
+        
+        
+
+        var var53: Int = Std.int(var47);
+        var var56: TType = TType.TEaseOut;
+        _tween = tw4.create_(function(): Dynamic { return this.flow.y; }, function(_setV: Dynamic) {
         var arg0Flow: h2d.Flow = this.flow;
         arg0Flow.posChanged = true;
         arg0Flow.y = cast(_setV, Float);
-    };
-        var var51: ((Float) -> Void);
-        var51 = var50;
-        var var53: Int = Std.int(var47);
-        var var56: TType = TType.TEaseOut;
-        _tween = tw4.create_(var49, var51, null, -var53, var56, cast 100);
+    }, null, -var53, var56, cast 100);
         _tween.chainMs(this.flow.y - Std.int(this.get_pixelScale() * 4.0), null, cast 200);
         var tw3: Tweenie = this.tw;
-        var var73: (Void -> Dynamic) = () -> this.flow.scaleY;
-        var var74: (Void -> Float);
-        if (var73 == null) {
-            var74 = null;
-        } else {
-            var74 = () -> cast(var73(), Float);
-        }
-        var var75: ((Dynamic) -> Void) = function(_setV: Dynamic) {
+        
+        
+        
+        
+        
+
+        _tween = tw3.create_(function(): Dynamic { return this.flow.scaleY; }, function(_setV: Dynamic) {
         var arg0Flow: h2d.Flow = this.flow;
         arg0Flow.posChanged = true;
         arg0Flow.scaleY = cast(_setV, Float);
-    };
-        var var76: ((Float) -> Void);
-        var76 = var75;
-        _tween = tw3.create_(var74, var76, cast 1, 1.5, TType.TLinear, cast 50);
+    }, cast 1, 1.5, TType.TLinear, cast 50);
         _tween.chainMs(1.0, null, cast 100);
     }
 

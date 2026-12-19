@@ -204,19 +204,12 @@ class OptionsBase extends Process {
                 }
             }
             var tw2: Tweenie = this.tw;
-            var var23: (Void -> Dynamic) = () -> oldFlow.x;
-            var var24: (Void -> Float);
-            if (var23 == null) {
-                var24 = null;
-            } else {
-                var24 = () -> cast(var23(), Float);
-            }
-            var var25: ((Dynamic) -> Void) = function(_setV: Dynamic) {
-        oldFlow.posChanged = true;
-        oldFlow.x = cast(_setV, Float);
-    };
-            var var26: ((Float) -> Void);
-            var26 = var25;
+            
+            
+            
+            
+            
+
             var oldFlowX: Float = oldFlow.x;
             var var95: Int;
             if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
@@ -224,7 +217,10 @@ class OptionsBase extends Process {
             } else {
                 var95 = hxd.Window.getInstance().get_width();
             }
-            _tween = tw2.create_(var24, var26, null, oldFlowX + var95 * (comingFromChild ? 1 : -1), TType.TBurnIn, 200.0);
+            _tween = tw2.create_(function(): Dynamic { return oldFlow.x; }, function(_setV: Dynamic) {
+        oldFlow.posChanged = true;
+        oldFlow.x = cast(_setV, Float);
+    }, null, oldFlowX + var95 * (comingFromChild ? 1 : -1), TType.TBurnIn, 200.0);
             _tween.onEnd = () -> {
         var ow: Pkg_ui_OptionsBase_OptionWidget;
         var var32: Int;
@@ -282,20 +278,12 @@ class OptionsBase extends Process {
             mainFlow3.posChanged = true;
             mainFlow3.x = var116 * (comingFromChild ? -1 : 1);
             var tw3: Tweenie = this.tw;
-            var var122: (Void -> Dynamic) = () -> this.mainFlow.x;
-            var var123: (Void -> Float);
-            if (var122 == null) {
-                var123 = null;
-            } else {
-                var123 = () -> cast(var122(), Float);
-            }
-            var var124: ((Dynamic) -> Void) = function(_setV: Dynamic) {
-        var arg0MainFlow: h2d.Flow = this.mainFlow;
-        arg0MainFlow.posChanged = true;
-        arg0MainFlow.x = cast(_setV, Float);
-    };
-            var var125: ((Float) -> Void);
-            var125 = var124;
+            
+            
+            
+            
+            
+
             var mainFlowX: Float = this.mainFlow.x;
             var var133: Int;
             if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
@@ -303,7 +291,11 @@ class OptionsBase extends Process {
             } else {
                 var133 = hxd.Window.getInstance().get_width();
             }
-            _tween = tw3.create_(var123, var125, null, mainFlowX + var133 * (comingFromChild ? 1 : -1), TType.TBurnIn, 200.0);
+            _tween = tw3.create_(function(): Dynamic { return this.mainFlow.x; }, function(_setV: Dynamic) {
+        var arg0MainFlow: h2d.Flow = this.mainFlow;
+        arg0MainFlow.posChanged = true;
+        arg0MainFlow.x = cast(_setV, Float);
+    }, null, mainFlowX + var133 * (comingFromChild ? 1 : -1), TType.TBurnIn, 200.0);
         }
         this.mainFlow.set_horizontalAlign(h2d.FlowAlign.Left);
         this.mainFlow.set_isVertical(true);
@@ -554,17 +546,17 @@ class OptionsBase extends Process {
                 }
                 var tw2: Tweenie;
                 tw2 = this.tw;
-                var var34: (Void -> Dynamic);
-                var34 = () -> f.y;
-                var var35: (Void -> Float) = (var34 == null ? null : () -> cast(var34(), Float));
-                var var36: ((Dynamic) -> Void);
-                var36 = function(_setV: Dynamic) {
+                
+
+                
+                
+
+                
+
+                _tween = Tweenie.inlineL357(tw2, function(): Dynamic { return f.y; }, function(_setV: Dynamic) {
         f.posChanged = true;
         f.y = cast(_setV, Float);
-    };
-                var var37: ((Float) -> Void);
-                var37 = var36;
-                _tween = Tweenie.inlineL357(tw2, var35, var37, null, var123, 200.0);
+    }, null, var123, 200.0);
                 this.updateSelectionPos(true, prevWid);
             } else {
                 if (newY + this.widgets[this.curWidgetId].y < this.cbmpScroller.height * 0.25 && newY < 0.0) {
@@ -577,17 +569,17 @@ class OptionsBase extends Process {
                     }
                     var tw3: Tweenie;
                     tw3 = this.tw;
-                    var var168: (Void -> Dynamic);
-                    var168 = () -> f.y;
-                    var var169: (Void -> Float) = (var168 == null ? null : () -> cast(var168(), Float));
-                    var var170: ((Dynamic) -> Void);
-                    var170 = function(_setV: Dynamic) {
+                    
+
+                    
+                    
+
+                    
+
+                    _tween = Tweenie.inlineL357(tw3, function(): Dynamic { return f.y; }, function(_setV: Dynamic) {
         f.posChanged = true;
         f.y = cast(_setV, Float);
-    };
-                    var var171: ((Float) -> Void);
-                    var171 = var170;
-                    _tween = Tweenie.inlineL357(tw3, var169, var171, null, var165, 200.0);
+    }, null, var165, 200.0);
                     this.updateSelectionPos(true, prevWid);
                 } else {
                     this.updateSelectionPos(true, prevWid);
@@ -598,16 +590,16 @@ class OptionsBase extends Process {
             var boxScroller2: UIBox = this.boxScroller;
             var hei2: Int = boxScroller2.hei;
             var var186: Float = boxScroller2.padV * boxScroller2.get_pixelScale();
-            var var187: (Void -> Dynamic) = () -> this.sliderScroller.y;
-            var var188: (Void -> Float) = (var187 == null ? null : () -> cast(var187(), Float));
-            var var189: ((Dynamic) -> Void) = function(_setV: Dynamic) {
+            
+            
+            
+            
+
+            _tween = Tweenie.inlineL357(tw4, function(): Dynamic { return this.sliderScroller.y; }, function(_setV: Dynamic) {
         var arg0SliderScroller: HSprite = this.sliderScroller;
         arg0SliderScroller.posChanged = true;
         arg0SliderScroller.y = cast(_setV, Float);
-    };
-            var var190: ((Float) -> Void);
-            var190 = var189;
-            _tween = Tweenie.inlineL357(tw4, var188, var190, null, boxScrollerY + (hei2 + Std.int(var186) * 2) * -(newY / (f.get_outerHeight() - this.cbmpScroller.height)), 200.0);
+    }, null, boxScrollerY + (hei2 + Std.int(var186) * 2) * -(newY / (f.get_outerHeight() - this.cbmpScroller.height)), 200.0);
             this.sliderScroller.set_visible(this.boxScroller.set_visible(f.get_outerHeight() > this.cbmpScroller.height));
         } else {
             this.updateSelectionPos(true, prevWid);
@@ -1011,7 +1003,7 @@ class OptionsBase extends Process {
         var arg0ScrollerFlow4: h2d.Flow;
         var outerHeight2: Int;
         var cbmpScrollerHeight: Int;
-        var var75: (Void -> Float);
+        
         var var19: ((Float) -> Void);
         var outerHeight: Int = this.scrollerFlow.get_outerHeight();
         if (this.cbmpScroller.height < outerHeight) {
@@ -1047,19 +1039,15 @@ class OptionsBase extends Process {
             var arg0BoxScroller: UIBox = this.boxScroller;
             var hei2: Int = arg0BoxScroller.hei;
             var var74: Float = arg0BoxScroller.padV * arg0BoxScroller.get_pixelScale();
-            var var17: (Void -> Dynamic) = () -> this.sliderScroller.y;
-            if (var17 == null) {
-                var75 = null;
-            } else {
-                var75 = () -> cast(var17(), Float);
-            }
-            var var18: ((Dynamic) -> Void) = function(_setV: Dynamic) {
+            
+            
+            
+
+            var _tween: Tween = Tweenie.inlineL357(arg0Tw, function(): Dynamic { return this.sliderScroller.y; }, function(_setV: Dynamic) {
         var arg0SliderScroller: HSprite = this.sliderScroller;
         arg0SliderScroller.posChanged = true;
         arg0SliderScroller.y = cast(_setV, Float);
-        };
-            var19 = var18;
-            var _tween: Tween = Tweenie.inlineL357(arg0Tw, var75, var19, null, boxScrollerY + (hei2 + Std.int(var74) * 2) * -(this.scrollerFlow.y / (this.scrollerFlow.get_outerHeight() - this.cbmpScroller.height)), 200.0);
+        }, null, boxScrollerY + (hei2 + Std.int(var74) * 2) * -(this.scrollerFlow.y / (this.scrollerFlow.get_outerHeight() - this.cbmpScroller.height)), 200.0);
             this.sliderScroller.set_visible(this.boxScroller.set_visible(false));
         } else {
             this.sliderScroller.set_visible(this.boxScroller.set_visible(false));

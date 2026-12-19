@@ -121,62 +121,62 @@ class EndScoreMode extends Process {
         arg0Fb.y = y2 - var12;
     }, 0, null);
         this.cm.__add(function() {
-        var var6: ((Float) -> Void);
+        
         var var22: Int;
         var arg0Tw: Tweenie = this.tw;
-        var var3: (Void -> Dynamic) = () -> this.fb.y;
-        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
-        var var5: ((Dynamic) -> Void) = function(_setV: Dynamic) {
-        var arg0Fb: FlowBox = this.fb;
-        arg0Fb.posChanged = true;
-        arg0Fb.y = cast(_setV, Float);
-        };
-        var6 = var5;
+        
+        
+        
+
         var fbY: Float = this.fb.y;
         if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
             var22 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
         } else {
             var22 = hxd.Window.getInstance().get_height();
         }
-        var _tween: Tween = arg0Tw.create_(var4, var6, null, fbY + var22, null, 300.0);
+        var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.fb.y; }, function(_setV: Dynamic) {
+        var arg0Fb: FlowBox = this.fb;
+        arg0Fb.posChanged = true;
+        arg0Fb.y = cast(_setV, Float);
+        }, null, fbY + var22, null, 300.0);
         _tween.end(() -> this.cm.signal(null));
     }, 0, null);
         this.cm.__add(__anon_36832, 0, "");
         this.cm.__add(__anon_36833, 1000, null);
         if (this.stepBonus != null) {
             this.cm.__add(function() {
-        var var6: ((Float) -> Void);
+        
         var arg0Tw: Tweenie = this.tw;
-        var var3: (Void -> Dynamic) = () -> this.stepBonus.flow.alpha;
-        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
-        var var5: ((Dynamic) -> Void) = (_setV) -> this.stepBonus.flow.alpha = cast(_setV, Float);
-        var6 = var5;
-        var _tween: Tween = arg0Tw.create_(var4, var6, null, 1.0, null, 300.0);
+        
+        
+        
+
+        var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.stepBonus.flow.alpha; }, function(_setV: Dynamic): Void { this.stepBonus.flow.alpha = cast(_setV, Float); }, null, 1.0, null, 300.0);
         _tween.end(() -> this.cm.signal(null));
     }, 0, null);
             this.cm.__add(__anon_36838, 0, "");
             this.cm.__add(__anon_36839, 300, null);
         }
         this.cm.__add(function() {
-        var var6: ((Float) -> Void);
+        
         var arg0Tw: Tweenie = this.tw;
-        var var3: (Void -> Dynamic) = () -> this.stepChrono.flow.alpha;
-        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
-        var var5: ((Dynamic) -> Void) = (_setV) -> this.stepChrono.flow.alpha = cast(_setV, Float);
-        var6 = var5;
-        var _tween: Tween = arg0Tw.create_(var4, var6, null, 1.0, null, 300.0);
+        
+        
+        
+
+        var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.stepChrono.flow.alpha; }, function(_setV: Dynamic): Void { this.stepChrono.flow.alpha = cast(_setV, Float); }, null, 1.0, null, 300.0);
         _tween.end(() -> this.cm.signal(null));
     }, 0, null);
         this.cm.__add(__anon_36844, 0, "");
         this.cm.__add(__anon_36845, 300, null);
         this.cm.__add(function() {
-        var var6: ((Float) -> Void);
+        
         var arg0Tw: Tweenie = this.tw;
-        var var3: (Void -> Dynamic) = () -> this.stepTotal.flow.alpha;
-        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
-        var var5: ((Dynamic) -> Void) = (_setV) -> this.stepTotal.flow.alpha = cast(_setV, Float);
-        var6 = var5;
-        var _tween: Tween = arg0Tw.create_(var4, var6, null, 1.0, null, 300.0);
+        
+        
+        
+
+        var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.stepTotal.flow.alpha; }, function(_setV: Dynamic): Void { this.stepTotal.flow.alpha = cast(_setV, Float); }, null, 1.0, null, 300.0);
         _tween.end(() -> this.cm.signal(null));
     }, 0, null);
         this.cm.__add(__anon_36850, 0, "");
@@ -185,13 +185,13 @@ class EndScoreMode extends Process {
         this.cm.__add(__anon_36853, 0, "growScore");
         this.cm.__add(__anon_36854, 300, null);
         this.cm.__add(function() {
-        var var6: ((Float) -> Void);
+        
         var arg0Tw: Tweenie = this.tw;
-        var var3: (Void -> Dynamic) = () -> this.sendText.alpha;
-        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
-        var var5: ((Dynamic) -> Void) = (_setV) -> this.sendText.alpha = cast(_setV, Float);
-        var6 = var5;
-        var _tween: Tween = arg0Tw.create_(var4, var6, null, 1.0, null, 200.0);
+        
+        
+        
+
+        var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.sendText.alpha; }, function(_setV: Dynamic): Void { this.sendText.alpha = cast(_setV, Float); }, null, 1.0, null, 200.0);
         _tween.end(() -> this.cm.signal(null));
     }, 0, null);
         this.cm.__add(__anon_36859, 0, "");
@@ -220,22 +220,18 @@ class EndScoreMode extends Process {
         var var48: (Void -> Float);
         var var50: ((Float) -> Void);
         var var62: (Void -> Float);
-        var var64: ((Float) -> Void);
+        
         switch (r) {
         case Error(s):
             this.saveScoreSuccess = false;
             this.sendText.set_text(GetText.inlineL113(Lang.t, "Échec de l'envoi du score : ::reason::", { _reason: s }));
             this.sendText.set_textColor(15081242);
             var arg0Tw: Tweenie = this.tw;
-            var var14: (Void -> Dynamic) = () -> this.sendText.alpha;
-            if (var14 == null) {
-                var15 = null;
-            } else {
-                var15 = () -> cast(var14(), Float);
-            }
+            
+            
             var var16: ((Dynamic) -> Void) = (_setV) -> this.sendText.alpha = cast(_setV, Float);
             var17 = var16;
-            _tween = Tweenie.inlineL357(arg0Tw, var15, var17, cast 0, 1.0, 200.0);
+            _tween = Tweenie.inlineL357(arg0Tw, function(): Dynamic { return this.sendText.alpha; }, var17, cast 0, 1.0, 200.0);
         case Data(enumParam73):
             var sr: { var newRank: { var pos: Int; var run: Int; var score: Int; var state: Int; var time: Int; }; var oldRank: { var pos: Int; var run: Int; var score: Int; var state: Int; var time: Int; }; var saved: Bool; var valid: Bool; } = enumParam73;
             this.saveScoreSuccess = true;
@@ -243,29 +239,21 @@ class EndScoreMode extends Process {
             this.sendText.set_textColor(1632035);
             this.setControlLabel(false);
             var arg0Tw2: Tweenie = this.tw;
-            var var47: (Void -> Dynamic) = () -> this.sendText.alpha;
-            if (var47 == null) {
-                var48 = null;
-            } else {
-                var48 = () -> cast(var47(), Float);
-            }
+            
+            
             var var49: ((Dynamic) -> Void) = (_setV) -> this.sendText.alpha = cast(_setV, Float);
             var50 = var49;
-            _tween = Tweenie.inlineL357(arg0Tw2, var48, var50, cast 0, 1.0, 200.0);
+            _tween = Tweenie.inlineL357(arg0Tw2, function(): Dynamic { return this.sendText.alpha; }, var50, cast 0, 1.0, 200.0);
             this.showRank(sr);
         }
         this.onResize();
         this.controller.manualLock = false;
         var arg0Tw3: Tweenie = this.tw;
-        var var61: (Void -> Dynamic) = () -> this.fControlLabel.alpha;
-        if (var61 == null) {
-        var62 = null;
-        } else {
-        var62 = () -> cast(var61(), Float);
-        }
-        var var63: ((Dynamic) -> Void) = (_setV) -> this.fControlLabel.alpha = cast(_setV, Float);
-        var64 = var63;
-        _tween = Tweenie.inlineL357(arg0Tw3, var62, var64, null, 1.0, 200.0);
+        
+        
+        
+
+        _tween = Tweenie.inlineL357(arg0Tw3, function(): Dynamic { return this.fControlLabel.alpha; }, function(_setV: Dynamic): Void { this.fControlLabel.alpha = cast(_setV, Float); }, null, 1.0, 200.0);
     });
     }
 
@@ -359,38 +347,30 @@ class EndScoreMode extends Process {
                 rankText1 = Assets.makeText(t1, null, false, this.fb);
                 var tw2: Tweenie;
                 tw2 = this.tw;
-                var var21: (Void -> Dynamic);
-                var21 = () -> rankText1.alpha;
-                var var22: (Void -> Float);
-                if (var21 == null) {
-                    var22 = null;
-                } else {
-                    var22 = () -> cast(var21(), Float);
-                }
-                var var23: ((Dynamic) -> Void);
-                var23 = (_setV) -> rankText1.alpha = cast(_setV, Float);
-                var var24: ((Float) -> Void);
-                var24 = var23;
-                _tween = Tweenie.inlineL357(tw2, var22, var24, cast 0, 1.0, 200.0);
+                
+
+                
+                
+                
+
+                
+
+                _tween = Tweenie.inlineL357(tw2, function(): Dynamic { return rankText1.alpha; }, function(_setV: Dynamic): Void { rankText1.alpha = cast(_setV, Float); }, cast 0, 1.0, 200.0);
             }
             if (t2 != null) {
                 var rankText11: Text;
                 rankText11 = Assets.makeText(t2, null, true, this.fb);
                 var tw3: Tweenie;
                 tw3 = this.tw;
-                var var83: (Void -> Dynamic);
-                var83 = () -> rankText11.alpha;
-                var var84: (Void -> Float);
-                if (var83 == null) {
-                    var84 = null;
-                } else {
-                    var84 = () -> cast(var83(), Float);
-                }
-                var var85: ((Dynamic) -> Void);
-                var85 = (_setV) -> rankText11.alpha = cast(_setV, Float);
-                var var86: ((Float) -> Void);
-                var86 = var85;
-                _tween = Tweenie.inlineL357(tw3, var84, var86, cast 0, 1.0, 200.0);
+                
+
+                
+                
+                
+
+                
+
+                _tween = Tweenie.inlineL357(tw3, function(): Dynamic { return rankText11.alpha; }, function(_setV: Dynamic): Void { rankText11.alpha = cast(_setV, Float); }, cast 0, 1.0, 200.0);
             }
         }
     }

@@ -640,26 +640,26 @@ class StatsPanel extends Process {
         fb3.y = y2 - var345;
         this.fControlLabel.alpha = 0.0;
         var tw2: Tweenie = this.tw;
-        var var106: (Void -> Dynamic) = () -> this.fb.y;
-        var var107: (Void -> Float) = (var106 == null ? null : () -> cast(var106(), Float));
-        var var108: ((Dynamic) -> Void) = function(_setV: Dynamic) {
+        
+        
+        
+        
+
+        var fbY: Float = this.fb.y;
+        var var357: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        var _tween: Tween = tw2.create_(function(): Dynamic { return this.fb.y; }, function(_setV: Dynamic) {
         var arg0Fb: FlowBox = this.fb;
         arg0Fb.posChanged = true;
         arg0Fb.y = cast(_setV, Float);
-    };
-        var var109: ((Float) -> Void);
-        var109 = var108;
-        var fbY: Float = this.fb.y;
-        var var357: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        var _tween: Tween = tw2.create_(var107, var109, null, fbY + var357, TType.TBurnIn, 150.0);
+    }, null, fbY + var357, TType.TBurnIn, 150.0);
         _tween.onEnd = function() {
-        var var6: ((Float) -> Void);
+        
         var arg0Tw: Tweenie = this.tw;
-        var var3: (Void -> Dynamic) = () -> this.fControlLabel.alpha;
-        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
-        var var5: ((Dynamic) -> Void) = (_setV) -> this.fControlLabel.alpha = cast(_setV, Float);
-        var6 = var5;
-        var _tween: Tween = Tweenie.inlineL357(arg0Tw, var4, var6, null, 1.0, 100.0);
+        
+        
+        
+
+        var _tween: Tween = Tweenie.inlineL357(arg0Tw, function(): Dynamic { return this.fControlLabel.alpha; }, function(_setV: Dynamic): Void { this.fControlLabel.alpha = cast(_setV, Float); }, null, 1.0, 100.0);
     };
     }
 
@@ -8877,16 +8877,16 @@ class StatsPanel extends Process {
         var boxScroller3: UIBox = this.boxScroller;
         var hei2: Int = boxScroller3.hei;
         var var971: Float = boxScroller3.padV * boxScroller3.get_pixelScale();
-        var var63: (Void -> Dynamic) = () -> this.sliderScroller.y;
-        var var972: (Void -> Float) = (var63 == null ? null : () -> cast(var63(), Float));
-        var var64: ((Dynamic) -> Void) = function(_setV: Dynamic) {
+        
+        
+        
+        
+
+        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.sliderScroller.y; }, function(_setV: Dynamic) {
         var arg0SliderScroller: HSprite = this.sliderScroller;
         arg0SliderScroller.posChanged = true;
         arg0SliderScroller.y = cast(_setV, Float);
-    };
-        var var65: ((Float) -> Void);
-        var65 = var64;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var972, var65, null, boxScrollerY2 + (hei2 + Std.int(var971) * 2) * -(this.fContent.y / (this.fContent.get_outerHeight() - this.contentMask.height)), 200.0);
+    }, null, boxScrollerY2 + (hei2 + Std.int(var971) * 2) * -(this.fContent.y / (this.fContent.get_outerHeight() - this.contentMask.height)), 200.0);
     }
 
     public override function onResize(): Void {
@@ -9644,31 +9644,31 @@ class StatsPanel extends Process {
                 Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_back.wav", hxd.res.Sound); }) : hxd.res.Sound), cast 1);
                 var tw2: Tweenie;
                 tw2 = this.tw;
-                var var82: (Void -> Dynamic);
-                var82 = () -> this.fControlLabel.alpha;
-                var var83: (Void -> Float) = (var82 == null ? null : () -> cast(var82(), Float));
-                var var84: ((Dynamic) -> Void);
-                var84 = (var1) -> this.fControlLabel.alpha = cast(var1, Float);
-                var var85: ((Float) -> Void);
-                var85 = var84;
-                tw2.create_(var83, var85, null, 0.0, null, 100.0);
+                
+
+                
+                
+
+                
+
+                tw2.create_(function(): Dynamic { return this.fControlLabel.alpha; }, function(var1: Dynamic): Void { this.fControlLabel.alpha = cast(var1, Float); }, null, 0.0, null, 100.0);
                 var tw3: Tweenie;
                 tw3 = this.tw;
-                var var1579: (Void -> Dynamic);
-                var1579 = () -> this.fb.y;
-                var var1580: (Void -> Float) = (var1579 == null ? null : () -> cast(var1579(), Float));
-                var var1581: ((Dynamic) -> Void);
-                var1581 = function(var1: Dynamic) {
-        var arg0Fb: FlowBox = this.fb;
-        arg0Fb.posChanged = true;
-        arg0Fb.y = cast(var1, Float);
-    };
-                var var1582: ((Float) -> Void);
-                var1582 = var1581;
+                
+
+                
+                
+
+                
+
                 var fbY: Float;
                 fbY = this.fb.y;
                 var var1588: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-                tw3.create_(var1580, var1582, null, fbY - var1588, TType.TBurnIn, 150.0).onEnd = () -> this.destroyed = true;
+                tw3.create_(function(): Dynamic { return this.fb.y; }, function(var1: Dynamic) {
+        var arg0Fb: FlowBox = this.fb;
+        arg0Fb.posChanged = true;
+        arg0Fb.y = cast(var1, Float);
+    }, null, fbY - var1588, TType.TBurnIn, 150.0).onEnd = () -> this.destroyed = true;
                 if (pr.Game.ME != null) {
                     pr.Game.ME.resume();
                 }

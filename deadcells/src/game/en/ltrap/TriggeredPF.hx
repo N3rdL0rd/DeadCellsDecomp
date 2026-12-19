@@ -111,19 +111,19 @@ class TriggeredPF extends en.LevelTrap {
         } else {
             this.sprOffsetY = (6 + Std.random(7)) * (Std.random(2) * 2 - 1);
             var tw2: Tweenie = this.tw;
-            var var18: (Void -> Dynamic) = () -> this.sprOffsetY;
-            var var19: (Void -> Float) = (var18 == null ? null : () -> cast(var18(), Float));
-            var var20: ((Dynamic) -> Void) = (_setV) -> this.sprOffsetY = cast(_setV, Float);
-            var var21: ((Float) -> Void);
-            var21 = var20;
-            var _tween: Tween = tw2.create_(var19, var21, null, 0.0, TType.TElasticEnd, 250.0);
+            
+            
+            
+            
+
+            var _tween: Tween = tw2.create_(function(): Dynamic { return this.sprOffsetY; }, function(_setV: Dynamic): Void { this.sprOffsetY = cast(_setV, Float); }, null, 0.0, TType.TElasticEnd, 250.0);
             var tw3: Tweenie = this.tw;
-            var var47: (Void -> Dynamic) = () -> this.spr.alpha;
-            var var48: (Void -> Float) = (var47 == null ? null : () -> cast(var47(), Float));
-            var var49: ((Dynamic) -> Void) = (_setV) -> this.spr.alpha = cast(_setV, Float);
-            var var50: ((Float) -> Void);
-            var50 = var49;
-            _tween = Tweenie.inlineL357(tw3, var48, var50, cast 0, 1.0, 200.0);
+            
+            
+            
+            
+
+            _tween = Tweenie.inlineL357(tw3, function(): Dynamic { return this.spr.alpha; }, function(_setV: Dynamic): Void { this.spr.alpha = cast(_setV, Float); }, cast 0, 1.0, 200.0);
             this.visible = true;
         }
     }

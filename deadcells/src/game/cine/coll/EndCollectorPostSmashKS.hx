@@ -163,13 +163,13 @@ class EndCollectorPostSmashKS extends GameCinematic {
         this.cm.__add(function(): Void {
         this.cm.__addParallel(function(): Void {
 
-        var var6: ((Float) -> Void);
+        
         var arg0Tw: Tweenie = (this).tw;
-        var var3: (Void -> Dynamic) = () -> (this).endMask.alpha;
-        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
-        var var5: ((Dynamic) -> Void) = (_setV) -> (this).endMask.alpha = cast(_setV, Float);
-        var6 = var5;
-        var _tween: Tween = arg0Tw.create_(var4, var6, null, 1.0, null, cast 2000);
+        
+        
+        
+
+        var _tween: Tween = arg0Tw.create_(function(): Dynamic { return (this).endMask.alpha; }, function(_setV: Dynamic): Void { (this).endMask.alpha = cast(_setV, Float); }, null, 1.0, null, cast 2000);
     
         }, 500, null);
     }, 0, null);

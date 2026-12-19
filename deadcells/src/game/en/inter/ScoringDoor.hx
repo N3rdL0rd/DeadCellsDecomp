@@ -920,16 +920,16 @@ class ScoringDoor extends en.Interactive {
 
     public static function __anon_24482(gc: __ClosureCtx_10467): Void {
         var tw2: Tweenie = (switch (gc) { case __ClosureCtx_10467.Ctx(_, __param): __param; }).tw;
-        var var4: (Void -> Dynamic) = () -> (switch (gc) { case __ClosureCtx_10467.Ctx(_, __param): __param; }).leftDoor.scaleX;
-        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
-        var var6: ((Dynamic) -> Void) = function(this_: Dynamic) {
+        
+        
+        
+        
+
+        var _tween: Tween = tw2.create_(function(): Dynamic { return (switch (gc) { case __ClosureCtx_10467.Ctx(_, __param): __param; }).leftDoor.scaleX; }, function(this_: Dynamic) {
         var leftDoor2: HSprite = (switch (gc) { case __ClosureCtx_10467.Ctx(_, __param): __param; }).leftDoor;
         leftDoor2.posChanged = true;
         leftDoor2.scaleX = cast(this_, Float);
-    };
-        var var7: ((Float) -> Void);
-        var7 = var6;
-        var _tween: Tween = tw2.create_(var5, var7, null, 0.5, TType.TBurnOut, 500.0);
+    }, null, 0.5, TType.TBurnOut, 500.0);
         _tween.end(() -> (switch (gc) { case __ClosureCtx_10467.Ctx(__param, _): __param; }).cm.signal("endOpening"));
     }
 
@@ -955,14 +955,14 @@ class ScoringDoor extends en.Interactive {
         var tw2: Tweenie = (switch (gc) { case __ClosureCtx_10467.Ctx(_, __param): __param; }).tw;
         var var4: (Void -> Dynamic) = () -> (switch (gc) { case __ClosureCtx_10467.Ctx(_, __param): __param; }).leftDoor.scaleX;
         var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
-        var var6: ((Dynamic) -> Void) = function(this_: Dynamic) {
+        
+        
+
+        var _tween: Tween = tw2.create_(var5, function(this_: Dynamic) {
         var leftDoor2: HSprite = (switch (gc) { case __ClosureCtx_10467.Ctx(_, __param): __param; }).leftDoor;
         leftDoor2.posChanged = true;
         leftDoor2.scaleX = cast(this_, Float);
-    };
-        var var7: ((Float) -> Void);
-        var7 = var6;
-        var _tween: Tween = tw2.create_(var5, var7, null, 1.0, TType.TBurnOut, 500.0);
+    }, null, 1.0, TType.TBurnOut, 500.0);
         _tween.end(() -> (switch (gc) { case __ClosureCtx_10467.Ctx(__param, _): __param; }).cm.signal("endOpening"));
     }
 

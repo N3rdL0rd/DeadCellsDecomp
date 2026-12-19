@@ -71,18 +71,14 @@ class PurpleLevelIntro extends GameCinematic {
     }, 0, null);
         if (this.finalStageTxt != null) {
             this.cm.__add(function() {
-        var var6: ((Float) -> Void);
+        
         var var22: Int;
         var var29: Int;
         var arg0Tw: Tweenie = this.tw;
-        var var3: (Void -> Dynamic) = () -> this.finalStageTxt.x;
-        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
-        var var5: ((Dynamic) -> Void) = function(_setV: Dynamic) {
-        var arg0FinalStageTxt: Text = this.finalStageTxt;
-        arg0FinalStageTxt.posChanged = true;
-        arg0FinalStageTxt.x = cast(_setV, Float);
-        };
-        var6 = var5;
+        
+        
+        
+
         if (Process.CUSTOM_STAGE_WIDTH > 0) {
             var22 = Process.CUSTOM_STAGE_WIDTH;
         } else {
@@ -95,22 +91,22 @@ class PurpleLevelIntro extends GameCinematic {
         } else {
             var29 = hxd.Window.getInstance().get_width();
         }
-        var _tween: Tween = arg0Tw.create_(var4, var6, var13, triangleX + var29 * 0.07, TType.TEaseOut, cast 1100);
+        var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.finalStageTxt.x; }, function(_setV: Dynamic) {
+        var arg0FinalStageTxt: Text = this.finalStageTxt;
+        arg0FinalStageTxt.posChanged = true;
+        arg0FinalStageTxt.x = cast(_setV, Float);
+        }, var13, triangleX + var29 * 0.07, TType.TEaseOut, cast 1100);
     }, 0, null);
         }
         this.cm.__add(function() {
-        var var6: ((Float) -> Void);
+        
         var var21: Int;
         var var29: Int;
         var arg0Tw: Tweenie = this.tw;
-        var var3: (Void -> Dynamic) = () -> this.lvlNameTxt.x;
-        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
-        var var5: ((Dynamic) -> Void) = function(_setV: Dynamic) {
-        var arg0LvlNameTxt: Text = this.lvlNameTxt;
-        arg0LvlNameTxt.posChanged = true;
-        arg0LvlNameTxt.x = cast(_setV, Float);
-        };
-        var6 = var5;
+        
+        
+        
+
         if (Process.CUSTOM_STAGE_WIDTH > 0) {
             var21 = Process.CUSTOM_STAGE_WIDTH;
         } else {
@@ -123,21 +119,21 @@ class PurpleLevelIntro extends GameCinematic {
         } else {
             var29 = hxd.Window.getInstance().get_width();
         }
-        var _tween: Tween = arg0Tw.create_(var4, var6, var12, triangleX + var29 * 0.08, TType.TEaseOut, cast 1400);
+        var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.lvlNameTxt.x; }, function(_setV: Dynamic) {
+        var arg0LvlNameTxt: Text = this.lvlNameTxt;
+        arg0LvlNameTxt.posChanged = true;
+        arg0LvlNameTxt.x = cast(_setV, Float);
+        }, var12, triangleX + var29 * 0.08, TType.TEaseOut, cast 1400);
     }, 0, null);
         this.cm.__add(function() {
-        var var6: ((Float) -> Void);
+        
         var var20: Int;
         var var27: Int;
         var arg0Tw: Tweenie = this.tw;
-        var var3: (Void -> Dynamic) = () -> this.triangle.y;
-        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
-        var var5: ((Dynamic) -> Void) = function(_setV: Dynamic) {
-        var arg0Triangle: h2d.Bitmap = this.triangle;
-        arg0Triangle.posChanged = true;
-        arg0Triangle.y = cast(_setV, Float);
-        };
-        var6 = var5;
+        
+        
+        
+
         if (Process.CUSTOM_STAGE_HEIGHT > 0) {
             var20 = Process.CUSTOM_STAGE_HEIGHT;
         } else {
@@ -149,41 +145,45 @@ class PurpleLevelIntro extends GameCinematic {
         } else {
             var27 = hxd.Window.getInstance().get_height();
         }
-        var _tween: Tween = arg0Tw.create_(var4, var6, var14, var27 * 0.19, TType.TEaseOut, cast 1600);
+        var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.triangle.y; }, function(_setV: Dynamic) {
+        var arg0Triangle: h2d.Bitmap = this.triangle;
+        arg0Triangle.posChanged = true;
+        arg0Triangle.y = cast(_setV, Float);
+        }, var14, var27 * 0.19, TType.TEaseOut, cast 1600);
     }, 0, null);
         if (this.finalStageTxt != null) {
             this.cm.__add(function(): Void {
 
-        var var7: ((Float) -> Void);
+        
         var tw2: Tweenie = game.tw;
-        var var4: (Void -> Dynamic) = () -> this.finalStageTxt.alpha;
-        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
-        var var6: ((Dynamic) -> Void) = (this_) -> this.finalStageTxt.alpha = cast(this_, Float);
-        var7 = var6;
-        var _tween: Tween = tw2.create_(var5, var7, cast 0, 1.0, TType.TEaseIn, cast 1000);
+        
+        
+        
+
+        var _tween: Tween = tw2.create_(function(): Dynamic { return this.finalStageTxt.alpha; }, function(this_: Dynamic): Void { this.finalStageTxt.alpha = cast(this_, Float); }, cast 0, 1.0, TType.TEaseIn, cast 1000);
     
         }, 0, null);
         }
         this.cm.__add(function(): Void {
 
-        var var7: ((Float) -> Void);
+        
         var tw2: Tweenie = game.tw;
-        var var4: (Void -> Dynamic) = () -> this.lvlNameTxt.alpha;
-        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
-        var var6: ((Dynamic) -> Void) = (this_) -> this.lvlNameTxt.alpha = cast(this_, Float);
-        var7 = var6;
-        var _tween: Tween = tw2.create_(var5, var7, cast 0, 1.0, TType.TEaseIn, cast 1000);
+        
+        
+        
+
+        var _tween: Tween = tw2.create_(function(): Dynamic { return this.lvlNameTxt.alpha; }, function(this_: Dynamic): Void { this.lvlNameTxt.alpha = cast(this_, Float); }, cast 0, 1.0, TType.TEaseIn, cast 1000);
     
         }, 0, null);
         this.cm.__add(function(): Void {
 
-        var var7: ((Float) -> Void);
+        
         var tw2: Tweenie = game.tw;
-        var var4: (Void -> Dynamic) = () -> this.triangle.alpha;
-        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
-        var var6: ((Dynamic) -> Void) = (this_) -> this.triangle.alpha = cast(this_, Float);
-        var7 = var6;
-        var _tween: Tween = tw2.create_(var5, var7, cast 0, 1.0, TType.TEaseIn, cast 1000);
+        
+        
+        
+
+        var _tween: Tween = tw2.create_(function(): Dynamic { return this.triangle.alpha; }, function(this_: Dynamic): Void { this.triangle.alpha = cast(this_, Float); }, cast 0, 1.0, TType.TEaseIn, cast 1000);
     
         }, 0, null);
         this.cm.__add(function(): Void {
@@ -193,38 +193,38 @@ class PurpleLevelIntro extends GameCinematic {
         if (this.finalStageTxt != null) {
             this.cm.__add(function(): Void {
 
-        var var7: ((Float) -> Void);
+        
         var tw2: Tweenie = game.tw;
-        var var4: (Void -> Dynamic) = () -> this.finalStageTxt.alpha;
-        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
-        var var6: ((Dynamic) -> Void) = (this_) -> this.finalStageTxt.alpha = cast(this_, Float);
-        var7 = var6;
-        var _tween: Tween = tw2.create_(var5, var7, cast 1, 0.0, null, cast 500);
+        
+        
+        
+
+        var _tween: Tween = tw2.create_(function(): Dynamic { return this.finalStageTxt.alpha; }, function(this_: Dynamic): Void { this.finalStageTxt.alpha = cast(this_, Float); }, cast 1, 0.0, null, cast 500);
         _tween.end(this.finalStageTxt.remove);
     
         }, 0, null);
         }
         this.cm.__add(function(): Void {
 
-        var var7: ((Float) -> Void);
+        
         var tw2: Tweenie = game.tw;
-        var var4: (Void -> Dynamic) = () -> this.lvlNameTxt.alpha;
-        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
-        var var6: ((Dynamic) -> Void) = (this_) -> this.lvlNameTxt.alpha = cast(this_, Float);
-        var7 = var6;
-        var _tween: Tween = tw2.create_(var5, var7, cast 1, 0.0, null, cast 500);
+        
+        
+        
+
+        var _tween: Tween = tw2.create_(function(): Dynamic { return this.lvlNameTxt.alpha; }, function(this_: Dynamic): Void { this.lvlNameTxt.alpha = cast(this_, Float); }, cast 1, 0.0, null, cast 500);
         _tween.end(this.lvlNameTxt.remove);
     
         }, 0, null);
         this.cm.__add(function(): Void {
 
-        var var7: ((Float) -> Void);
+        
         var tw2: Tweenie = game.tw;
-        var var4: (Void -> Dynamic) = () -> this.triangle.alpha;
-        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
-        var var6: ((Dynamic) -> Void) = (this_) -> this.triangle.alpha = cast(this_, Float);
-        var7 = var6;
-        var _tween: Tween = tw2.create_(var5, var7, cast 1, 0.0, null, cast 500);
+        
+        
+        
+
+        var _tween: Tween = tw2.create_(function(): Dynamic { return this.triangle.alpha; }, function(this_: Dynamic): Void { this.triangle.alpha = cast(this_, Float); }, cast 1, 0.0, null, cast 500);
         _tween.end(this.triangle.remove);
     
         }, 0, null);

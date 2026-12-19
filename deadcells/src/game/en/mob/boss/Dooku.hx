@@ -3288,13 +3288,13 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 baseDx = b.dx;
                 var tw2: Tweenie;
                 tw2 = (switch (arg0) { case __ClosureCtx_14616.Ctx(__param, _, _, _, _, _): __param; }).tw;
-                var var49: (Void -> Dynamic);
-                var49 = () -> b.dx;
-                var var50: (Void -> Float) = (var49 == null ? null : () -> cast(var49(), Float));
-                var var51: ((Dynamic) -> Void);
-                var51 = (_setV) -> b.dx = cast(_setV, Float);
-                var var52: ((Float) -> Void);
-                var52 = var51;
+                
+
+                
+                
+
+                
+
                 var var158: Null<Float>;
                 var158 = baseDx;
                 var bossRushModifiers3: { var batSpeedMul: Float; var enabled: Bool; var fireBallAdditionalDelay: Float; var lockMul: Float; var magmaBallCd: Float; var magmaBallDelay: Float; var magmaBallSpeed: Float; var projectileTags: Array<Int>; };
@@ -3312,7 +3312,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     }
                 }
                 var _tween: Tween;
-                _tween = Tweenie.inlineL357(tw2, var50, var52, var158, cast(var165, Float) * (baseDx > 0.0 ? 1 : (baseDx < 0.0 ? -1 : 0)), cast((switch (arg0) { case __ClosureCtx_14616.Ctx(_, __param, _, _, _, _): __param; }).props.duration, Float) * 1000.0);
+                _tween = Tweenie.inlineL357(tw2, function(): Dynamic { return b.dx; }, function(_setV: Dynamic): Void { b.dx = cast(_setV, Float); }, var158, cast(var165, Float) * (baseDx > 0.0 ? 1 : (baseDx < 0.0 ? -1 : 0)), cast((switch (arg0) { case __ClosureCtx_14616.Ctx(_, __param, _, _, _, _): __param; }).props.duration, Float) * 1000.0);
                 b.speedTween = _tween;
             }
         }
@@ -3411,10 +3411,10 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var tw2: Tweenie = (switch (arg0) { case __ClosureCtx_14621.Ctx(__param, _, _): __param; }).tw;
         var var5: (Void -> Dynamic) = () -> (switch (arg0) { case __ClosureCtx_14621.Ctx(__param, _, _): __param; }).spr.alpha;
         var var6: (Void -> Float) = (var5 == null ? null : () -> cast(var5(), Float));
-        var var7: ((Dynamic) -> Void) = (inf) -> (switch (arg0) { case __ClosureCtx_14621.Ctx(__param, _, _): __param; }).spr.alpha = cast(inf, Float);
-        var var8: ((Float) -> Void);
-        var8 = var7;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var6, var8, cast 0, 1.0, cast((switch (arg0) { case __ClosureCtx_14621.Ctx(_, __param, _): __param; }).props.duration, Float) * (switch (arg0) { case __ClosureCtx_14621.Ctx(_, _, __param): __param; }).chargeMul * 1000.0);
+        
+        
+
+        var _tween: Tween = Tweenie.inlineL357(tw2, var6, function(inf: Dynamic): Void { (switch (arg0) { case __ClosureCtx_14621.Ctx(__param, _, _): __param; }).spr.alpha = cast(inf, Float); }, cast 0, 1.0, cast((switch (arg0) { case __ClosureCtx_14621.Ctx(_, __param, _): __param; }).props.duration, Float) * (switch (arg0) { case __ClosureCtx_14621.Ctx(_, _, __param): __param; }).chargeMul * 1000.0);
         (switch (arg0) { case __ClosureCtx_14621.Ctx(__param, _, _): __param; }).spr.get_anim().stopWithStateAnims();
         (switch (arg0) { case __ClosureCtx_14621.Ctx(__param, _, _): __param; }).setPosCase((switch (arg0) { case __ClosureCtx_14621.Ctx(__param, _, _): __param; }).tcx, (switch (arg0) { case __ClosureCtx_14621.Ctx(__param, _, _): __param; }).tcy, null, null);
         (switch (arg0) { case __ClosureCtx_14621.Ctx(_, _, __param): __param; }).playReleaseSfx(null, null, false, 0.0, null);
@@ -3573,12 +3573,12 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
             return;
         }
         var tw2: Tweenie = (switch (arg0) { case __ClosureCtx_14621.Ctx(__param, _, _): __param; }).tw;
-        var var7: (Void -> Dynamic) = () -> (switch (arg0) { case __ClosureCtx_14621.Ctx(__param, _, _): __param; }).grabAtkFx.a;
-        var var8: (Void -> Float) = (var7 == null ? null : () -> cast(var7(), Float));
-        var var9: ((Dynamic) -> Void) = (inf) -> (switch (arg0) { case __ClosureCtx_14621.Ctx(__param, _, _): __param; }).grabAtkFx.a = cast(inf, Float);
-        var var10: ((Float) -> Void);
-        var10 = var9;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var8, var10, cast 1, 0.0, 300.0);
+        
+        
+        
+        
+
+        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return (switch (arg0) { case __ClosureCtx_14621.Ctx(__param, _, _): __param; }).grabAtkFx.a; }, function(inf: Dynamic): Void { (switch (arg0) { case __ClosureCtx_14621.Ctx(__param, _, _): __param; }).grabAtkFx.a = cast(inf, Float); }, cast 1, 0.0, 300.0);
         (switch (arg0) { case __ClosureCtx_14621.Ctx(__param, _, _): __param; }).grabFxAlpha = _tween;
         (switch (arg0) { case __ClosureCtx_14621.Ctx(__param, _, _): __param; }).grabFxAlpha.onEnd = () -> (switch (arg0) { case __ClosureCtx_14621.Ctx(__param, _, _): __param; }).grabAtkFx.kill();
         (switch (arg0) { case __ClosureCtx_14621.Ctx(_, _, __param): __param; }).playReleaseSfx(null, null, false, 0.0, null);

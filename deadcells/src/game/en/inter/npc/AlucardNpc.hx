@@ -727,35 +727,27 @@ class AlucardNpc extends en.inter.Npc {
                 play2.stack[play2.stack.length - 1].speed = 0.4;
             }
             var onEnd2: AnimManager = play2.onEnd(function() {
-        var var18: (Void -> Float);
-        var var20: ((Float) -> Void);
-        var var50: (Void -> Float);
-        var var52: ((Float) -> Void);
+        
+        
+        
+        
         if (!this._level.game.user.itemMeta.hasRevealedItem("TPSword") && !this._level.game.hero.hasBlueprint("TPSword")) {
             (new en.loot.Blueprint(this._level, this.cx, this.cy, "TPSword")).init();
         }
         var basePosX: Float = (this.cx + this.xr) * 24.0;
         var basePosY: Float = (this.cy + this.yr) * 24.0;
         var arg0Tw: Tweenie = this.tw;
-        var var17: (Void -> Dynamic) = () -> (this.cx + this.xr) * 24.0;
-        if (var17 == null) {
-            var18 = null;
-        } else {
-            var18 = () -> cast(var17(), Float);
-        }
-        var var19: ((Dynamic) -> Void) = (_setV) -> this.setPosPixel(cast(_setV, Float), (this.cy + this.yr) * 24.0);
-        var20 = var19;
-        var _tween: Tween = arg0Tw.create_(var18, var20, basePosX, (this.cx + this.xr) * 24.0 + 700.0, TType.TBurnIn, 6500.0);
+        
+        
+        
+
+        var _tween: Tween = arg0Tw.create_(function(): Dynamic { return (this.cx + this.xr) * 24.0; }, function(_setV: Dynamic): Void { this.setPosPixel(cast(_setV, Float), (this.cy + this.yr) * 24.0); }, basePosX, (this.cx + this.xr) * 24.0 + 700.0, TType.TBurnIn, 6500.0);
         var arg0Tw2: Tweenie = this.tw;
-        var var49: (Void -> Dynamic) = () -> (this.cy + this.yr) * 24.0;
-        if (var49 == null) {
-            var50 = null;
-        } else {
-            var50 = () -> cast(var49(), Float);
-        }
-        var var51: ((Dynamic) -> Void) = (_setV) -> this.setPosPixel((this.cx + this.xr) * 24.0, cast(_setV, Float));
-        var52 = var51;
-        _tween = arg0Tw2.create_(var50, var52, basePosY, (this.cy + this.yr) * 24.0 - 500.0, TType.TBurnIn, 6500.0);
+        
+        
+        
+
+        _tween = arg0Tw2.create_(function(): Dynamic { return (this.cy + this.yr) * 24.0; }, function(_setV: Dynamic): Void { this.setPosPixel((this.cx + this.xr) * 24.0, cast(_setV, Float)); }, basePosY, (this.cy + this.yr) * 24.0 - 500.0, TType.TBurnIn, 6500.0);
     });
             onEnd2.play("alucardBatFly", 99999, true);
             if (!onEnd2.destroyed && onEnd2.stack.length > 0) {

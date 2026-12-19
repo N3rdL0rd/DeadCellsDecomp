@@ -2462,14 +2462,14 @@ class AmazonSurvival extends en.mob.AmazonBase {
             }
             gc.cm.__add(() -> this._level.viewport.track(this._level.game.hero, null), 0, null);
             gc.cm.__add(function() {
-        var var9: ((Float) -> Void);
+        
         var viewport2: Viewport = this._level.viewport;
         var tw2: Tweenie = viewport2.tw;
-        var var6: (Void -> Dynamic) = () -> viewport2.zoom;
-        var var7: (Void -> Float) = (var6 == null ? null : () -> cast(var6(), Float));
-        var var8: ((Dynamic) -> Void) = (__anon_27172).bind(viewport2, _);
-        var9 = var8;
-        tw2.create_(var7, var9, null, 1.0, null, 500.0).update(viewport2.updateSizes);
+        
+        
+        
+
+        tw2.create_(function(): Dynamic { return viewport2.zoom; }, (__anon_27172).bind(viewport2, _), null, 1.0, null, 500.0).update(viewport2.updateSizes);
     }, 0, null);
             gc.cm.__add(() -> this.tryToPreventDeathBool = false, 0, null);
             gc.cm.__add(() -> this.unlockAi(), 0, null);

@@ -723,27 +723,27 @@ class TopClockTower extends BiomeDisp {
         var _tween: Tween;
         if (var106) {
             var tw2: Tweenie = this.tw;
-            var var28: (Void -> Dynamic) = () -> this.minutePointer.rotation;
-            var var29: (Void -> Float) = (var28 == null ? null : () -> cast(var28(), Float));
-            var var30: ((Dynamic) -> Void) = function(_setV: Dynamic) {
+            
+            
+            
+            
+
+            _tween = tw2.create_(function(): Dynamic { return this.minutePointer.rotation; }, function(_setV: Dynamic) {
         var arg0MinutePointer: HSprite = this.minutePointer;
         arg0MinutePointer.posChanged = true;
         arg0MinutePointer.rotation = cast(_setV, Float);
-    };
-            var var31: ((Float) -> Void);
-            var31 = var30;
-            _tween = tw2.create_(var29, var31, null, this.minutePointer.rotation + step / 60.0 * ratio, TType.TElasticEnd, 0.2 / absSpeedMult * 1000.0);
+    }, null, this.minutePointer.rotation + step / 60.0 * ratio, TType.TElasticEnd, 0.2 / absSpeedMult * 1000.0);
             var tw3: Tweenie = this.tw;
-            var var118: (Void -> Dynamic) = () -> this.hourPointer.rotation;
-            var var119: (Void -> Float) = (var118 == null ? null : () -> cast(var118(), Float));
-            var var120: ((Dynamic) -> Void) = function(_setV: Dynamic) {
+            
+            
+            
+            
+
+            _tween = tw3.create_(function(): Dynamic { return this.hourPointer.rotation; }, function(_setV: Dynamic) {
         var arg0HourPointer: HSprite = this.hourPointer;
         arg0HourPointer.posChanged = true;
         arg0HourPointer.rotation = cast(_setV, Float);
-    };
-            var var121: ((Float) -> Void);
-            var121 = var120;
-            _tween = tw3.create_(var119, var121, null, this.hourPointer.rotation + step / 720.0 * ratio, TType.TBurnOut, 0.2 / absSpeedMult * 1000.0);
+    }, null, this.hourPointer.rotation + step / 720.0 * ratio, TType.TBurnOut, 0.2 / absSpeedMult * 1000.0);
         }
         this.oldSpeedMult = this.speedMult;
         this.angccFixed += this.tmod * 0.01 * this.speedMult;
@@ -970,14 +970,14 @@ class TopClockTower extends BiomeDisp {
             if (var479) {
                 var tw4: Tweenie;
                 tw4 = this.tw;
-                var var481: (Void -> Dynamic);
-                var481 = () -> g.hbe.rotation;
-                var var482: (Void -> Float) = (var481 == null ? null : () -> cast(var481(), Float));
-                var var483: ((Dynamic) -> Void);
-                var483 = (_setV) -> g.hbe.rotation = cast(_setV, Float);
-                var var484: ((Float) -> Void);
-                var484 = var483;
-                _tween = tw4.create_(var482, var484, null, g.hbe.rotation + 0.10466666666666667 * ratio, TType.TElasticEnd, 200.0);
+                
+
+                
+                
+
+                
+
+                _tween = tw4.create_(function(): Dynamic { return g.hbe.rotation; }, function(_setV: Dynamic): Void { g.hbe.rotation = cast(_setV, Float); }, null, g.hbe.rotation + 0.10466666666666667 * ratio, TType.TElasticEnd, 200.0);
             }
         }
     }

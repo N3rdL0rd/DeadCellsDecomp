@@ -53,8 +53,8 @@ class ReplaceItemWithDual extends Process {
         var var48: tool.InventItem;
         var var55: tool.InventItem;
         var var516: Int;
-        var var132: (Void -> Float);
-        var var134: ((Float) -> Void);
+        
+        
         var var529: Int;
         this.showUIonDispose = true;
         super(Main.ME);
@@ -443,33 +443,29 @@ class ReplaceItemWithDual extends Process {
         fb2.y -= var516;
         this.fControlLabel.alpha = 0.0;
         var tw2: Tweenie = this.tw;
-        var var131: (Void -> Dynamic) = () -> this.fb.y;
-        if (var131 == null) {
-            var132 = null;
-        } else {
-            var132 = () -> cast(var131(), Float);
-        }
-        var var133: ((Dynamic) -> Void) = function(_setV: Dynamic) {
-        var arg0Fb: FlowBox = this.fb;
-        arg0Fb.posChanged = true;
-        arg0Fb.y = cast(_setV, Float);
-    };
-        var134 = var133;
+        
+        
+        
+
         var fbY: Float = this.fb.y;
         if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
             var529 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
         } else {
             var529 = hxd.Window.getInstance().get_height();
         }
-        var _tween: Tween = tw2.create_(var132, var134, null, fbY + var529, TType.TBurnIn, 150.0);
+        var _tween: Tween = tw2.create_(function(): Dynamic { return this.fb.y; }, function(_setV: Dynamic) {
+        var arg0Fb: FlowBox = this.fb;
+        arg0Fb.posChanged = true;
+        arg0Fb.y = cast(_setV, Float);
+    }, null, fbY + var529, TType.TBurnIn, 150.0);
         _tween.onEnd = function() {
-        var var6: ((Float) -> Void);
+        
         var arg0Tw: Tweenie = this.tw;
-        var var3: (Void -> Dynamic) = () -> this.fControlLabel.alpha;
-        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
-        var var5: ((Dynamic) -> Void) = (_setV) -> this.fControlLabel.alpha = cast(_setV, Float);
-        var6 = var5;
-        var _tween: Tween = Tweenie.inlineL357(arg0Tw, var4, var6, null, 1.0, 100.0);
+        
+        
+        
+
+        var _tween: Tween = Tweenie.inlineL357(arg0Tw, function(): Dynamic { return this.fControlLabel.alpha; }, function(_setV: Dynamic): Void { this.fControlLabel.alpha = cast(_setV, Float); }, null, 1.0, 100.0);
     };
     }
 
@@ -482,10 +478,10 @@ class ReplaceItemWithDual extends Process {
         var kind2: tool.InventItemKind;
         var var180: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<DynElem>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<DynElem>; var tier1: String; var tier2: String; };
         var var191: Bool;
-        var var53: (Void -> Float);
-        var var55: ((Float) -> Void);
-        var var215: (Void -> Float);
-        var var217: ((Float) -> Void);
+        
+        
+        
+        
         var var223: Int;
         var cd2: Cooldown = this.cd;
         cd2._setCd(33554432, 0.3 * this.cd.baseFps, false, null);
@@ -608,35 +604,27 @@ class ReplaceItemWithDual extends Process {
         SynergyUIHandler.resetIncludedAndExcluded();
         this.closing = true;
         var tw2: Tweenie = this.tw;
-        var var52: (Void -> Dynamic) = () -> this.fControlLabel.alpha;
-        if (var52 == null) {
-            var53 = null;
-        } else {
-            var53 = () -> cast(var52(), Float);
-        }
-        var var54: ((Dynamic) -> Void) = (cd2) -> this.fControlLabel.alpha = cast(cd2, Float);
-        var55 = var54;
-        tw2.create_(var53, var55, null, 0.0, null, 100.0);
+        
+        
+        
+
+        tw2.create_(function(): Dynamic { return this.fControlLabel.alpha; }, function(cd2: Dynamic): Void { this.fControlLabel.alpha = cast(cd2, Float); }, null, 0.0, null, 100.0);
         var tw3: Tweenie = this.tw;
-        var var214: (Void -> Dynamic) = () -> this.fb.y;
-        if (var214 == null) {
-            var215 = null;
-        } else {
-            var215 = () -> cast(var214(), Float);
-        }
-        var var216: ((Dynamic) -> Void) = function(cd2: Dynamic) {
-        var arg0Fb: FlowBox = this.fb;
-        arg0Fb.posChanged = true;
-        arg0Fb.y = cast(cd2, Float);
-    };
-        var217 = var216;
+        
+        
+        
+
         var fbY: Float = this.fb.y;
         if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
             var223 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
         } else {
             var223 = hxd.Window.getInstance().get_height();
         }
-        tw3.create_(var215, var217, null, fbY - var223, TType.TBurnIn, 150.0).onEnd = () -> this.destroyed = true;
+        tw3.create_(function(): Dynamic { return this.fb.y; }, function(cd2: Dynamic) {
+        var arg0Fb: FlowBox = this.fb;
+        arg0Fb.posChanged = true;
+        arg0Fb.y = cast(cd2, Float);
+    }, null, fbY - var223, TType.TBurnIn, 150.0).onEnd = () -> this.destroyed = true;
         if (pr.Game.ME != null) {
             pr.Game.ME.resume();
         }
@@ -676,16 +664,16 @@ class ReplaceItemWithDual extends Process {
         var27 = var26;
         var _tween: Tween = Tweenie.inlineL357(tw2, var25, var27, null, xLeft, 200.0);
         var tw3: Tweenie = this.tw;
-        var var101: (Void -> Dynamic) = () -> this.riDesc.x;
-        var var102: (Void -> Float) = (var101 == null ? null : () -> cast(var101(), Float));
-        var var103: ((Dynamic) -> Void) = function(_setV: Dynamic) {
+        
+        
+        
+        
+
+        _tween = Tweenie.inlineL357(tw3, function(): Dynamic { return this.riDesc.x; }, function(_setV: Dynamic) {
         var arg0RiDesc: NewItemDesc = this.riDesc;
         arg0RiDesc.posChanged = true;
         arg0RiDesc.x = cast(_setV, Float);
-    };
-        var var104: ((Float) -> Void);
-        var104 = var103;
-        _tween = Tweenie.inlineL357(tw3, var102, var104, null, xRight, 200.0);
+    }, null, xRight, 200.0);
         var item3: tool.InventItem = this.item;
         if (item3._itemData == null) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
@@ -787,30 +775,22 @@ class ReplaceItemWithDual extends Process {
             if (v02 == null) {
                 throw "Castle - GUI : there is no float value for " + "ts_speedCursor";
             }
-            var var196: (Void -> Dynamic) = () -> this.liDesc.alpha;
-            if (var196 == null) {
-                var197 = null;
-            } else {
-                var197 = () -> cast(var196(), Float);
-            }
+            
+            
             var var198: ((Dynamic) -> Void) = (_setV) -> this.liDesc.alpha = cast(_setV, Float);
             var199 = var198;
-            _tween = Tweenie.inlineL357(tw4, var197, var199, null, var187, cast(v02, Float) * 1000.0);
+            _tween = Tweenie.inlineL357(tw4, function(): Dynamic { return this.liDesc.alpha; }, var199, null, var187, cast(v02, Float) * 1000.0);
             var tw5: Tweenie = this.tw;
             var var207: Float = (this.riDesc == this.curDesc ? 0.5 : 1.0);
             var v03: Null<Float> = (cast Data.gui.byId.get("ts_speedCursor") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
             if (v03 == null) {
                 throw "Castle - GUI : there is no float value for " + "ts_speedCursor";
             }
-            var var217: (Void -> Dynamic) = () -> this.riDesc.alpha;
-            if (var217 == null) {
-                var218 = null;
-            } else {
-                var218 = () -> cast(var217(), Float);
-            }
+            
+            
             var var219: ((Dynamic) -> Void) = (_setV) -> this.riDesc.alpha = cast(_setV, Float);
             var220 = var219;
-            _tween = Tweenie.inlineL357(tw5, var218, var220, null, var207, cast(v03, Float) * 1000.0);
+            _tween = Tweenie.inlineL357(tw5, function(): Dynamic { return this.riDesc.alpha; }, var220, null, var207, cast(v03, Float) * 1000.0);
         }
     }
 
@@ -899,56 +879,56 @@ class ReplaceItemWithDual extends Process {
             if (v02 == null) {
                 throw "Castle - GUI : there is no float value for " + "ts_speedCursor";
             }
-            var var47: (Void -> Dynamic) = () -> this.niDesc.x;
-            var var220: (Void -> Float) = (var47 == null ? null : () -> cast(var47(), Float));
-            var var48: ((Dynamic) -> Void) = function(_setV: Dynamic) {
+            
+            
+            
+            
+
+            var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.niDesc.x; }, function(_setV: Dynamic) {
         var arg0NiDesc: NewItemDesc = this.niDesc;
         arg0NiDesc.posChanged = true;
         arg0NiDesc.x = cast(_setV, Float);
-    };
-            var var49: ((Float) -> Void);
-            var49 = var48;
-            var _tween: Tween = Tweenie.inlineL357(tw2, var220, var49, null, curDescX, cast(v02, Float) * 1000.0);
+    }, null, curDescX, cast(v02, Float) * 1000.0);
             var tw3: Tweenie = this.tw;
             var offDescX: Float = offDesc.x;
             var v03: Null<Float> = (cast Data.gui.byId.get("ts_speedCursor") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
             if (v03 == null) {
                 throw "Castle - GUI : there is no float value for " + "ts_speedCursor";
             }
-            var var233: (Void -> Dynamic) = () -> this.niBisDesc.x;
-            var var234: (Void -> Float) = (var233 == null ? null : () -> cast(var233(), Float));
-            var var235: ((Dynamic) -> Void) = function(_setV: Dynamic) {
+            
+            
+            
+            
+
+            _tween = Tweenie.inlineL357(tw3, function(): Dynamic { return this.niBisDesc.x; }, function(_setV: Dynamic) {
         var arg0NiBisDesc: NewItemDesc = this.niBisDesc;
         arg0NiBisDesc.posChanged = true;
         arg0NiBisDesc.x = cast(_setV, Float);
-    };
-            var var236: ((Float) -> Void);
-            var236 = var235;
-            _tween = Tweenie.inlineL357(tw3, var234, var236, null, offDescX, cast(v03, Float) * 1000.0);
+    }, null, offDescX, cast(v03, Float) * 1000.0);
             var tw4: Tweenie = this.tw;
             var var247: Float = (this.liDesc == this.curDesc ? 0.5 : 1.0);
             var v04: Null<Float> = (cast Data.gui.byId.get("ts_speedCursor") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
             if (v04 == null) {
                 throw "Castle - GUI : there is no float value for " + "ts_speedCursor";
             }
-            var var257: (Void -> Dynamic) = () -> this.liDesc.alpha;
-            var var258: (Void -> Float) = (var257 == null ? null : () -> cast(var257(), Float));
-            var var259: ((Dynamic) -> Void) = (_setV) -> this.liDesc.alpha = cast(_setV, Float);
-            var var260: ((Float) -> Void);
-            var260 = var259;
-            _tween = Tweenie.inlineL357(tw4, var258, var260, null, var247, cast(v04, Float) * 1000.0);
+            
+            
+            
+            
+
+            _tween = Tweenie.inlineL357(tw4, function(): Dynamic { return this.liDesc.alpha; }, function(_setV: Dynamic): Void { this.liDesc.alpha = cast(_setV, Float); }, null, var247, cast(v04, Float) * 1000.0);
             var tw5: Tweenie = this.tw;
             var var271: Float = (this.riDesc == this.curDesc ? 0.5 : 1.0);
             var v05: Null<Float> = (cast Data.gui.byId.get("ts_speedCursor") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
             if (v05 == null) {
                 throw "Castle - GUI : there is no float value for " + "ts_speedCursor";
             }
-            var var281: (Void -> Dynamic) = () -> this.riDesc.alpha;
-            var var282: (Void -> Float) = (var281 == null ? null : () -> cast(var281(), Float));
-            var var283: ((Dynamic) -> Void) = (_setV) -> this.riDesc.alpha = cast(_setV, Float);
-            var var284: ((Float) -> Void);
-            var284 = var283;
-            _tween = Tweenie.inlineL357(tw5, var282, var284, null, var271, cast(v05, Float) * 1000.0);
+            
+            
+            
+            
+
+            _tween = Tweenie.inlineL357(tw5, function(): Dynamic { return this.riDesc.alpha; }, function(_setV: Dynamic): Void { this.riDesc.alpha = cast(_setV, Float); }, null, var271, cast(v05, Float) * 1000.0);
         }
         var redCross2: HSprite = this.redCross;
         redCross2.posChanged = true;
@@ -1005,26 +985,26 @@ class ReplaceItemWithDual extends Process {
         var var137: Int = (this.fb.get_innerHeight() >> 1) - Std.int(this.get_pixelScale() * m);
         var var141: Int = this.fb.get_innerHeight() >> 1;
         var var145: Float = this.get_pixelScale() * m;
-        var var146: (Void -> Dynamic) = () -> this.arrowDownBis.y;
-        var var147: (Void -> Float) = (var146 == null ? null : () -> cast(var146(), Float));
-        var var148: ((Dynamic) -> Void) = function(_setV: Dynamic) {
-        var arg0ArrowDownBis: HSprite = this.arrowDownBis;
-        arg0ArrowDownBis.posChanged = true;
-        arg0ArrowDownBis.y = cast(_setV, Float);
-    };
-        var var149: ((Float) -> Void);
-        var149 = var148;
+        
+        
+        
+        
+
         var var151: Null<Float> = (var137 : Float);
         var var152: Int = Std.int(var145);
         var var155: TType = TType.TLinear;
-        _tween = tw4.create_(var147, var149, var151, var141 + var152, var155, ReplaceItemWithDual.tArrow * 1000.0);
+        _tween = tw4.create_(function(): Dynamic { return this.arrowDownBis.y; }, function(_setV: Dynamic) {
+        var arg0ArrowDownBis: HSprite = this.arrowDownBis;
+        arg0ArrowDownBis.posChanged = true;
+        arg0ArrowDownBis.y = cast(_setV, Float);
+    }, var151, var141 + var152, var155, ReplaceItemWithDual.tArrow * 1000.0);
         var tw5: Tweenie = this.tw;
-        var var163: (Void -> Dynamic) = () -> this.arrowDownBis.alpha;
-        var var164: (Void -> Float) = (var163 == null ? null : () -> cast(var163(), Float));
-        var var165: ((Dynamic) -> Void) = (_setV) -> this.arrowDownBis.alpha = cast(_setV, Float);
-        var var166: ((Float) -> Void);
-        var166 = var165;
-        _tween = tw5.create_(var164, var166, cast 0, 1.0, TType.TLinear, ReplaceItemWithDual.tArrow * 1000.0);
+        
+        
+        
+        
+
+        _tween = tw5.create_(function(): Dynamic { return this.arrowDownBis.alpha; }, function(_setV: Dynamic): Void { this.arrowDownBis.alpha = cast(_setV, Float); }, cast 0, 1.0, TType.TLinear, ReplaceItemWithDual.tArrow * 1000.0);
     }
 
     public function noValidationFeedback(): Void {
@@ -2776,21 +2756,21 @@ class ReplaceItemWithDual extends Process {
                                 tw2.create_(var80, var82, null, 0.0, null, 100.0);
                                 var tw3: Tweenie;
                                 tw3 = this.tw;
-                                var var1614: (Void -> Dynamic);
-                                var1614 = () -> this.fb.y;
-                                var var1615: (Void -> Float) = (var1614 == null ? null : () -> cast(var1614(), Float));
-                                var var1616: ((Dynamic) -> Void);
-                                var1616 = function(var1: Dynamic) {
-        var arg0Fb: FlowBox = this.fb;
-        arg0Fb.posChanged = true;
-        arg0Fb.y = cast(var1, Float);
-    };
-                                var var1617: ((Float) -> Void);
-                                var1617 = var1616;
+                                
+
+                                
+                                
+
+                                
+
                                 var fbY: Float;
                                 fbY = this.fb.y;
                                 var var1623: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-                                tw3.create_(var1615, var1617, null, fbY - var1623, TType.TBurnIn, 150.0).onEnd = () -> this.destroyed = true;
+                                tw3.create_(function(): Dynamic { return this.fb.y; }, function(var1: Dynamic) {
+        var arg0Fb: FlowBox = this.fb;
+        arg0Fb.posChanged = true;
+        arg0Fb.y = cast(var1, Float);
+    }, null, fbY - var1623, TType.TBurnIn, 150.0).onEnd = () -> this.destroyed = true;
                                 if (pr.Game.ME != null) {
                                     pr.Game.ME.resume();
                                 }

@@ -673,7 +673,7 @@ class Main extends Process {
         (switch (next) { case __ClosureCtx_5554.Ctx(_, __param): __param; }).curProcess.destroyed = true;
         (switch (next) { case __ClosureCtx_5554.Ctx(_, __param): __param; }).curProcess = null;
         (switch (next) { case __ClosureCtx_5554.Ctx(_, __param): __param; }).delayer.addF(null, function() {
-        var var11: (Void -> Float);
+        
         var var13: ((Float) -> Void);
         if ((switch (next) { case __ClosureCtx_5554.Ctx(_, __param): __param; }).prepareAssets) {
             Assets.init();
@@ -684,15 +684,11 @@ class Main extends Process {
             (switch (next) { case __ClosureCtx_5554.Ctx(_, __param): __param; }).hideLoading();
             var delay: Float = cast 1;
             var tw2: Tweenie = (switch (next) { case __ClosureCtx_5554.Ctx(_, __param): __param; }).tw;
-            var var10: (Void -> Dynamic) = () -> (switch (next) { case __ClosureCtx_5554.Ctx(_, __param): __param; }).mask.alpha;
-            if (var10 == null) {
-                var11 = null;
-            } else {
-                var11 = () -> cast(var10(), Float);
-            }
-            var var12: ((Dynamic) -> Void) = (this_) -> (switch (next) { case __ClosureCtx_5554.Ctx(_, __param): __param; }).mask.alpha = cast(this_, Float);
-            var13 = var12;
-            var _tween: Tween = tw2.create_(var11, var13, null, 0.0, TType.TEaseOut, delay * 1000.0);
+            
+            
+            
+
+            var _tween: Tween = tw2.create_(function(): Dynamic { return (switch (next) { case __ClosureCtx_5554.Ctx(_, __param): __param; }).mask.alpha; }, function(this_: Dynamic): Void { (switch (next) { case __ClosureCtx_5554.Ctx(_, __param): __param; }).mask.alpha = cast(this_, Float); }, null, 0.0, TType.TEaseOut, delay * 1000.0);
             _tween.end(() -> (switch (next) { case __ClosureCtx_5554.Ctx(_, __param): __param; }).mask.set_visible(false));
         }
     }, 1.0);

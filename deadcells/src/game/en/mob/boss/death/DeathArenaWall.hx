@@ -229,15 +229,15 @@ class DeathArenaWall extends en.inter.ForceField {
             spr1.y -= 480 - pixelOffset;
             var tw2: Tweenie;
             tw2 = this.tw;
-            var var56: (Void -> Dynamic);
-            var56 = () -> spr1.y;
-            var var57: (Void -> Float) = (var56 == null ? null : () -> cast(var56(), Float));
-            var var58: ((Dynamic) -> Void);
-            var58 = (__anon_30232).bind(spr1, _);
-            var var59: ((Float) -> Void);
-            var59 = var58;
+            
+
+            
+            
+
+            
+
             var _tween: Tween;
-            _tween = tw2.create_(var57, var59, null, destY, TType.TLinear, 800.0);
+            _tween = tw2.create_(function(): Dynamic { return spr1.y; }, (__anon_30232).bind(spr1, _), null, destY, TType.TLinear, 800.0);
             pixelOffset += 4;
             super.setGlowColor(2442752, null, null, spr1);
         }

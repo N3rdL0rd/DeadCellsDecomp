@@ -1043,22 +1043,22 @@ class Lighthouse extends DynamicBiomeDisp {
         this.smogGradientStarted = true;
         this.smogGradientSB.alpha = 0.0;
         var tw2: Tweenie = this.tw;
-        var var10: (Void -> Dynamic) = () -> this.smogGradientSB.alpha;
-        var var11: (Void -> Float) = (var10 == null ? null : () -> cast(var10(), Float));
-        var var12: ((Dynamic) -> Void) = (_setV) -> this.smogGradientSB.alpha = cast(_setV, Float);
-        var var13: ((Float) -> Void);
-        var13 = var12;
+        
+        
+        
+        
+
         var smogGradientMaxAlpha2: Float = this.smogGradientMaxAlpha;
         var var15: Float = (this.manager.smogGradientInBossFightMode ? this.smogGradiengBossRoomAlpha : 1.0);
-        var _tween: Tween = tw2.create_(var11, var13, null, smogGradientMaxAlpha2 * var15, TType.TEaseIn, 1500.0);
+        var _tween: Tween = tw2.create_(function(): Dynamic { return this.smogGradientSB.alpha; }, function(_setV: Dynamic): Void { this.smogGradientSB.alpha = cast(_setV, Float); }, null, smogGradientMaxAlpha2 * var15, TType.TEaseIn, 1500.0);
         this.smogGradientFrontSB.alpha = 0.0;
         var tw3: Tweenie = this.tw;
-        var var29: (Void -> Dynamic) = () -> this.smogGradientFrontSB.alpha;
-        var var30: (Void -> Float) = (var29 == null ? null : () -> cast(var29(), Float));
-        var var31: ((Dynamic) -> Void) = (_setV) -> this.smogGradientFrontSB.alpha = cast(_setV, Float);
-        var var32: ((Float) -> Void);
-        var32 = var31;
-        _tween = tw3.create_(var30, var32, null, this.smogGradientFrontMaxAlpha, TType.TEaseIn, 1500.0);
+        
+        
+        
+        
+
+        _tween = tw3.create_(function(): Dynamic { return this.smogGradientFrontSB.alpha; }, function(_setV: Dynamic): Void { this.smogGradientFrontSB.alpha = cast(_setV, Float); }, null, this.smogGradientFrontMaxAlpha, TType.TEaseIn, 1500.0);
     }
 
     public function setSmogGradientBossFightMode(inBossFight: Bool): Void {
@@ -1071,32 +1071,32 @@ class Lighthouse extends DynamicBiomeDisp {
             var tw2: Tweenie = this.tw;
             var var9: (Void -> Dynamic) = () -> this.smogGradientSB.alpha;
             var var10: (Void -> Float) = (var9 == null ? null : () -> cast(var9(), Float));
-            var var11: ((Dynamic) -> Void) = (_setV) -> this.smogGradientSB.alpha = cast(_setV, Float);
-            var var12: ((Float) -> Void);
-            var12 = var11;
-            _tween = tw2.create_(var10, var12, null, this.smogGradientMaxAlpha * this.smogGradiengBossRoomAlpha, TType.TEaseIn, 1500.0);
+            
+            
+
+            _tween = tw2.create_(var10, function(_setV: Dynamic): Void { this.smogGradientSB.alpha = cast(_setV, Float); }, null, this.smogGradientMaxAlpha * this.smogGradiengBossRoomAlpha, TType.TEaseIn, 1500.0);
             var tw3: Tweenie = this.tw;
-            var var27: (Void -> Dynamic) = () -> this.smogGradient.scaleX;
-            var var28: (Void -> Float) = (var27 == null ? null : () -> cast(var27(), Float));
-            var var29: ((Dynamic) -> Void) = (_setV) -> this.smogGradient.scaleX = cast(_setV, Float);
-            var var30: ((Float) -> Void);
-            var30 = var29;
-            _tween = tw3.create_(var28, var30, null, this.smogGradientHeight / this.smogGradientImageWidth * this.smogGradiengBossRoomScale, TType.TEaseIn, 1500.0);
+            
+            
+            
+            
+
+            _tween = tw3.create_(function(): Dynamic { return this.smogGradient.scaleX; }, function(_setV: Dynamic): Void { this.smogGradient.scaleX = cast(_setV, Float); }, null, this.smogGradientHeight / this.smogGradientImageWidth * this.smogGradiengBossRoomScale, TType.TEaseIn, 1500.0);
         } else {
             var tw4: Tweenie = this.tw;
-            var var42: (Void -> Dynamic) = () -> this.smogGradientSB.alpha;
-            var var43: (Void -> Float) = (var42 == null ? null : () -> cast(var42(), Float));
-            var var44: ((Dynamic) -> Void) = (_setV) -> this.smogGradientSB.alpha = cast(_setV, Float);
-            var var45: ((Float) -> Void);
-            var45 = var44;
-            _tween = tw4.create_(var43, var45, null, this.smogGradientMaxAlpha, TType.TEaseIn, 1500.0);
+            
+            
+            
+            
+
+            _tween = tw4.create_(function(): Dynamic { return this.smogGradientSB.alpha; }, function(_setV: Dynamic): Void { this.smogGradientSB.alpha = cast(_setV, Float); }, null, this.smogGradientMaxAlpha, TType.TEaseIn, 1500.0);
             var tw5: Tweenie = this.tw;
-            var var53: (Void -> Dynamic) = () -> this.smogGradient.scaleX;
-            var var54: (Void -> Float) = (var53 == null ? null : () -> cast(var53(), Float));
-            var var55: ((Dynamic) -> Void) = (_setV) -> this.smogGradient.scaleX = cast(_setV, Float);
-            var var56: ((Float) -> Void);
-            var56 = var55;
-            _tween = tw5.create_(var54, var56, null, this.smogGradientHeight / this.smogGradientImageWidth, TType.TEaseIn, 1500.0);
+            
+            
+            
+            
+
+            _tween = tw5.create_(function(): Dynamic { return this.smogGradient.scaleX; }, function(_setV: Dynamic): Void { this.smogGradient.scaleX = cast(_setV, Float); }, null, this.smogGradientHeight / this.smogGradientImageWidth, TType.TEaseIn, 1500.0);
         }
     }
 
@@ -2561,15 +2561,15 @@ class Lighthouse extends DynamicBiomeDisp {
                 if (e.rotation == 0.0) {
                     var levelTw: Tweenie;
                     levelTw = this.level.tw;
-                    var var39: (Void -> Dynamic);
-                    var39 = () -> e.rotation;
-                    var var40: (Void -> Float) = (var39 == null ? null : () -> cast(var39(), Float));
-                    var var41: ((Dynamic) -> Void);
-                    var41 = (_setV) -> e.rotation = cast(_setV, Float);
-                    var var42: ((Float) -> Void);
-                    var42 = var41;
+                    
+
+                    
+                    
+
+                    
+
                     var _tween: Tween;
-                    _tween = levelTw.create_(var40, var42, null, Math.PI / 2.75 * (-1 + Std.random(3)), TType.TElasticEnd, 400.0);
+                    _tween = levelTw.create_(function(): Dynamic { return e.rotation; }, function(_setV: Dynamic): Void { e.rotation = cast(_setV, Float); }, null, Math.PI / 2.75 * (-1 + Std.random(3)), TType.TElasticEnd, 400.0);
                 }
                 var i: Int;
                 i = 0;

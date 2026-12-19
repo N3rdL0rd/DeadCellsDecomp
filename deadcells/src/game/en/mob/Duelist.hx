@@ -240,7 +240,7 @@ class Duelist extends en.Mob {
         var var102: Int;
         var var105: Int;
         var var120: Bool;
-        var var30: (Void -> Float);
+        
         var var32: ((Float) -> Void);
         this.stopEverything();
         this._level.fx.chargeStarFree((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.5, 2654423);
@@ -277,15 +277,11 @@ class Duelist extends en.Mob {
             this.cancelVelocities();
             this.backDashX = (this.cx + this.xr) * 24.0;
             var arg0Tw: Tweenie = this.tw;
-            var var29: (Void -> Dynamic) = () -> this.backDashX;
-            if (var29 == null) {
-                var30 = null;
-            } else {
-                var30 = () -> cast(var29(), Float);
-            }
-            var var31: ((Dynamic) -> Void) = (_setV) -> this.backDashX = cast(_setV, Float);
-            var32 = var31;
-            var _tween: Tween = arg0Tw.create_(var30, var32, null, this.backDashX + dx, TType.TBurnIn, cast(this.backDashInf.props.duration, Float) * 1000.0);
+            
+            
+            
+
+            var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.backDashX; }, function(_setV: Dynamic): Void { this.backDashX = cast(_setV, Float); }, null, this.backDashX + dx, TType.TBurnIn, cast(this.backDashInf.props.duration, Float) * 1000.0);
             this.disableRepellingForS(cast(this.backDashInf.props.duration, Float), true);
             this.setAffectS(5, cast(this.backDashInf.props.duration, Float));
             this._level.fx.entityHorizontalTeleport(this, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (this.cx + this.xr) * 24.0 + dx, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 2654423);

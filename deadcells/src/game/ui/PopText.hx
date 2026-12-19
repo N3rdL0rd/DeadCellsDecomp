@@ -35,37 +35,37 @@ class PopText extends Process {
             case 1: -15.0;
             default: 15.0;
         }
-        var var29: (Void -> Dynamic) = () -> this.text.x;
-        var var58: (Void -> Float) = (var29 == null ? null : () -> cast(var29(), Float));
-        var var30: ((Dynamic) -> Void) = function(_setV: Dynamic) {
+        
+        
+        
+        
+
+        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.text.x; }, function(_setV: Dynamic) {
         var arg0Text: Text = this.text;
         arg0Text.posChanged = true;
         arg0Text.x = cast(_setV, Float);
-    };
-        var var31: ((Float) -> Void);
-        var31 = var30;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var58, var31, null, textX + Std.int(pixelScale * var26), 200.0);
+    }, null, textX + Std.int(pixelScale * var26), 200.0);
         var tw3: Tweenie = this.tw;
         var textY: Float = this.text.y;
         var random2: Int = Std.random(11);
         var var72: Float = this.get_pixelScale() * (25 + random2);
-        var var73: (Void -> Dynamic) = () -> this.text.y;
-        var var74: (Void -> Float) = (var73 == null ? null : () -> cast(var73(), Float));
-        var var75: ((Dynamic) -> Void) = function(_setV: Dynamic) {
+        
+        
+        
+        
+
+        _tween = Tweenie.inlineL357(tw3, function(): Dynamic { return this.text.y; }, function(_setV: Dynamic) {
         var arg0Text: Text = this.text;
         arg0Text.posChanged = true;
         arg0Text.y = cast(_setV, Float);
-    };
-        var var76: ((Float) -> Void);
-        var76 = var75;
-        _tween = Tweenie.inlineL357(tw3, var74, var76, null, textY - Std.int(var72), 200.0);
+    }, null, textY - Std.int(var72), 200.0);
         var tw4: Tweenie = this.tw;
-        var var85: (Void -> Dynamic) = () -> this.text.alpha;
-        var var86: (Void -> Float) = (var85 == null ? null : () -> cast(var85(), Float));
-        var var87: ((Dynamic) -> Void) = (_setV) -> this.text.alpha = cast(_setV, Float);
-        var var88: ((Float) -> Void);
-        var88 = var87;
-        _tween = tw4.create_(var86, var88, cast 1, 0.0, null, cast 500);
+        
+        
+        
+        
+
+        _tween = tw4.create_(function(): Dynamic { return this.text.alpha; }, function(_setV: Dynamic): Void { this.text.alpha = cast(_setV, Float); }, cast 1, 0.0, null, cast 500);
         _tween.delayMs(1200 + str.length * 50);
         _tween.end(this.destroy);
         if (this.level.isBlur) {

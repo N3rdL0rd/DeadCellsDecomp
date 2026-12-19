@@ -105,17 +105,13 @@ class GameCinematic extends Process {
 
     public function disableBars(): Void {
         var tw2: Tweenie = this.tw;
-        var var3: (Void -> Dynamic) = () -> this.bars;
-        var var4: (Void -> Float);
-        if (var3 == null) {
-            var4 = null;
-        } else {
-            var4 = () -> cast(var3(), Float);
-        }
-        var var5: ((Dynamic) -> Void) = (_setV) -> this.bars = cast(_setV, Float);
-        var var6: ((Float) -> Void);
-        var6 = var5;
-        tw2.terminate_(var4, var6, false);
+        
+        
+        
+        
+        
+
+        tw2.terminate_(function(): Dynamic { return this.bars; }, function(_setV: Dynamic): Void { this.bars = cast(_setV, Float); }, false);
         this.topBar.set_visible(this.bottomBar.set_visible(false));
         if (this.timeText != null) {
             var tw3: Tweenie = this.tw;
@@ -132,12 +128,12 @@ class GameCinematic extends Process {
             var var10: (Void -> Dynamic);
             var10 = function(): Dynamic { return this.bars; };
             var var11: (Void -> Float) = (var10 == null ? null : function(): Float { return cast(var10(), Float); });
-            var var12: ((Dynamic) -> Void);
-            var12 = function(_setV): Void { this.bars = cast(_setV, Float); };
-            var var13: ((Float) -> Void);
-            var13 = var12;
+            
+
+            
+
             var tw: Tween;
-            tw = Main.ME.tw.create_(var11, var13, null, 0.0, TType.TEaseIn, 600.0);
+            tw = Main.ME.tw.create_(var11, function(_setV): Void { this.bars = cast(_setV, Float); }, null, 0.0, TType.TEaseIn, 600.0);
             var t: Tween;
             t = tw.update(this.updateBars);
             if (cb != null) {
@@ -180,15 +176,11 @@ class GameCinematic extends Process {
         this.timeText.set_textAlign(h2d.Align.Center);
         Main.ME.root.addChildAt(this.timeText, Const.ROOT_DP_MAX);
         var arg0Tw: Tweenie = this.tw;
-        var var32: (Void -> Dynamic) = () -> this.timeText.alpha;
-        if (var32 == null) {
-            var33 = null;
-        } else {
-            var33 = () -> cast(var32(), Float);
-        }
+        
+        
         var var34: ((Dynamic) -> Void) = (_setV) -> this.timeText.alpha = cast(_setV, Float);
         var35 = var34;
-        var _tween: Tween = Tweenie.inlineL357(arg0Tw, var33, var35, cast 0, 1.0, 200.0);
+        var _tween: Tween = Tweenie.inlineL357(arg0Tw, function(): Dynamic { return this.timeText.alpha; }, var35, cast 0, 1.0, 200.0);
     }, 0.5);
     }
 
@@ -288,10 +280,10 @@ class GameCinematic extends Process {
         var tw2: Tweenie = this.tw;
         var var16: (Void -> Dynamic) = () -> v;
         var var17: (Void -> Float) = (var16 == null ? null : () -> cast(var16(), Float));
-        var var18: ((Dynamic) -> Void) = (_setV) -> v = cast(_setV, Float);
-        var var19: ((Float) -> Void);
-        var19 = var18;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var17, var19, cast 0, 1.0, totalDurationS * 1000.0);
+        
+        
+
+        var _tween: Tween = Tweenie.inlineL357(tw2, var17, function(_setV: Dynamic): Void { v = cast(_setV, Float); }, cast 0, 1.0, totalDurationS * 1000.0);
         var var26: (Void -> Void) = () -> cb(0.0);
         var var27: (Void -> Void) = () -> cb(1.0);
         _tween.start(var26).updateT((__lam0: Float) -> __anon_8282(__ClosureCtx_5491.Ctx(cb, freqS, last), __lam0)).end(var27);

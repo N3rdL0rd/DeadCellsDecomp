@@ -215,17 +215,17 @@ class DebugPopUp extends Window {
         win2.posChanged = true;
         win2.x = var54;
         var tw2: Tweenie = this.tw;
-        var var17: (Void -> Dynamic) = () -> this.win.y;
-        var var18: (Void -> Float) = (var17 == null ? null : () -> cast(var17(), Float));
-        var var19: ((Dynamic) -> Void) = function(_setV: Dynamic) {
+        
+        
+        
+        
+
+        var var61: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.win.y; }, function(_setV: Dynamic) {
         var arg0Win: Wrapper = this.win;
         arg0Win.posChanged = true;
         arg0Win.y = cast(_setV, Float);
-    };
-        var var20: ((Float) -> Void);
-        var20 = var19;
-        var var61: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        var _tween: Tween = Tweenie.inlineL357(tw2, var18, var20, null, var61 * 0.5 - (b.yMax - b.yMin) * 0.5, cast 150);
+    }, null, var61 * 0.5 - (b.yMax - b.yMin) * 0.5, cast 150);
     }
 
     public function getFirstInteractive(): WindowElement {

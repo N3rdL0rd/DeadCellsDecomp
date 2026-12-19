@@ -451,13 +451,13 @@ class AspectSelect extends Process {
         var var375: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var _tween: Tween = tw2.create_(var120, var122, null, fbMainY + var375, TType.TBurnIn, 150.0);
         _tween.onEnd = function() {
-        var var6: ((Float) -> Void);
+        
         var arg0Tw: Tweenie = this.tw;
-        var var3: (Void -> Dynamic) = () -> this.fControlLabel.alpha;
-        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
-        var var5: ((Dynamic) -> Void) = (_setV) -> this.fControlLabel.alpha = cast(_setV, Float);
-        var6 = var5;
-        var _tween: Tween = Tweenie.inlineL357(arg0Tw, var4, var6, null, 1.0, 100.0);
+        
+        
+        
+
+        var _tween: Tween = Tweenie.inlineL357(arg0Tw, function(): Dynamic { return this.fControlLabel.alpha; }, function(_setV: Dynamic): Void { this.fControlLabel.alpha = cast(_setV, Float); }, null, 1.0, 100.0);
     };
     }
 
@@ -2534,18 +2534,18 @@ class AspectSelect extends Process {
                 if (v02 == null) {
                     throw "Castle - GUI : there is no float value for " + "ts_speedCursor";
                 }
-                var var70: (Void -> Dynamic);
-                var70 = () -> this.aspectFlow.y;
-                var var273: (Void -> Float) = (var70 == null ? null : () -> cast(var70(), Float));
-                var var71: ((Dynamic) -> Void);
-                var71 = function(_setV: Dynamic) {
+                
+
+                
+                
+
+                
+
+                _tween = tw2.create_(function(): Dynamic { return this.aspectFlow.y; }, function(_setV: Dynamic) {
         var arg0AspectFlow: h2d.Flow = this.aspectFlow;
         arg0AspectFlow.posChanged = true;
         arg0AspectFlow.y = cast(_setV, Float);
-    };
-                var var72: ((Float) -> Void);
-                var72 = var71;
-                _tween = tw2.create_(var273, var72, null, newY, TType.TEaseOut, cast(v02, Float) * 1000.0);
+    }, null, newY, TType.TEaseOut, cast(v02, Float) * 1000.0);
             }
             var tw3: Tweenie = this.tw;
             var var287: Null<Float>;
@@ -2559,13 +2559,13 @@ class AspectSelect extends Process {
             } else {
                 var287 = cast 0;
             }
-            var var291: (Void -> Dynamic) = () -> this.gt.alpha;
-            var var292: (Void -> Float) = (var291 == null ? null : () -> cast(var291(), Float));
-            var var293: ((Dynamic) -> Void) = (_setV) -> this.gt.alpha = cast(_setV, Float);
-            var var294: ((Float) -> Void);
-            var294 = var293;
+            
+            
+            
+            
+
             var var297: Float = (newY < 0.0 ? 1.0 : 0.0);
-            _tween = Tweenie.inlineL357(tw3, var292, var294, null, var297, cast(var287, Float) * 1000.0);
+            _tween = Tweenie.inlineL357(tw3, function(): Dynamic { return this.gt.alpha; }, function(_setV: Dynamic): Void { this.gt.alpha = cast(_setV, Float); }, null, var297, cast(var287, Float) * 1000.0);
             var tw4: Tweenie = this.tw;
             var var307: Float = newY + this.aspectFlow.get_outerHeight();
             var var311: Float = (this.aspectMask.height < var307 ? 1.0 : 0.0);
@@ -2580,12 +2580,12 @@ class AspectSelect extends Process {
             } else {
                 var321 = cast 0;
             }
-            var var325: (Void -> Dynamic) = () -> this.gb.alpha;
-            var var326: (Void -> Float) = (var325 == null ? null : () -> cast(var325(), Float));
-            var var327: ((Dynamic) -> Void) = (_setV) -> this.gb.alpha = cast(_setV, Float);
-            var var328: ((Float) -> Void);
-            var328 = var327;
-            _tween = Tweenie.inlineL357(tw4, var326, var328, null, var311, cast(var321, Float) * 1000.0);
+            
+            
+            
+            
+
+            _tween = Tweenie.inlineL357(tw4, function(): Dynamic { return this.gb.alpha; }, function(_setV: Dynamic): Void { this.gb.alpha = cast(_setV, Float); }, null, var311, cast(var321, Float) * 1000.0);
         } else {
             var var343: Float = newY + this.aspects[this.curAspectId].fb.y;
             var fbBox5: UIBox = this.aspects[this.curAspectId].fb.box;
@@ -2603,18 +2603,18 @@ class AspectSelect extends Process {
                 if (v05 == null) {
                     throw "Castle - GUI : there is no float value for " + "ts_speedCursor";
                 }
-                var var417: (Void -> Dynamic);
-                var417 = () -> this.aspectFlow.y;
-                var var418: (Void -> Float) = (var417 == null ? null : () -> cast(var417(), Float));
-                var var419: ((Dynamic) -> Void);
-                var419 = function(_setV: Dynamic) {
+                
+
+                
+                
+
+                
+
+                _tween = tw5.create_(function(): Dynamic { return this.aspectFlow.y; }, function(_setV: Dynamic) {
         var arg0AspectFlow: h2d.Flow = this.aspectFlow;
         arg0AspectFlow.posChanged = true;
         arg0AspectFlow.y = cast(_setV, Float);
-    };
-                var var420: ((Float) -> Void);
-                var420 = var419;
-                _tween = tw5.create_(var418, var420, null, newY, TType.TEaseOut, cast(v05, Float) * 1000.0);
+    }, null, newY, TType.TEaseOut, cast(v05, Float) * 1000.0);
             } else {
                 var var435: Float;
                 var435 = newY + this.aspects[this.curAspectId].fb.y;
@@ -2627,18 +2627,18 @@ class AspectSelect extends Process {
                     if (v06 == null) {
                         throw "Castle - GUI : there is no float value for " + "ts_speedCursor";
                     }
-                    var var457: (Void -> Dynamic);
-                    var457 = () -> this.aspectFlow.y;
-                    var var458: (Void -> Float) = (var457 == null ? null : () -> cast(var457(), Float));
-                    var var459: ((Dynamic) -> Void);
-                    var459 = function(_setV: Dynamic) {
+                    
+
+                    
+                    
+
+                    
+
+                    _tween = tw6.create_(function(): Dynamic { return this.aspectFlow.y; }, function(_setV: Dynamic) {
         var arg0AspectFlow: h2d.Flow = this.aspectFlow;
         arg0AspectFlow.posChanged = true;
         arg0AspectFlow.y = cast(_setV, Float);
-    };
-                    var var460: ((Float) -> Void);
-                    var460 = var459;
-                    _tween = tw6.create_(var458, var460, null, newY, TType.TEaseOut, cast(v06, Float) * 1000.0);
+    }, null, newY, TType.TEaseOut, cast(v06, Float) * 1000.0);
                 }
             }
         }
@@ -2647,16 +2647,16 @@ class AspectSelect extends Process {
         var boxScroller2: UIBox = this.boxScroller;
         var hei2: Int = boxScroller2.hei;
         var var476: Float = boxScroller2.padV * boxScroller2.get_pixelScale();
-        var var477: (Void -> Dynamic) = () -> this.sliderScroller.y;
-        var var478: (Void -> Float) = (var477 == null ? null : () -> cast(var477(), Float));
-        var var479: ((Dynamic) -> Void) = function(_setV: Dynamic) {
+        
+        
+        
+        
+
+        _tween = Tweenie.inlineL357(tw7, function(): Dynamic { return this.sliderScroller.y; }, function(_setV: Dynamic) {
         var arg0SliderScroller: HSprite = this.sliderScroller;
         arg0SliderScroller.posChanged = true;
         arg0SliderScroller.y = cast(_setV, Float);
-    };
-        var var480: ((Float) -> Void);
-        var480 = var479;
-        _tween = Tweenie.inlineL357(tw7, var478, var480, null, boxScrollerY + (hei2 + Std.int(var476) * 2) * -(newY / (this.aspectFlow.get_outerHeight() - this.aspectMask.height)), 200.0);
+    }, null, boxScrollerY + (hei2 + Std.int(var476) * 2) * -(newY / (this.aspectFlow.get_outerHeight() - this.aspectMask.height)), 200.0);
     }
 
     public function onValidate(): Void {
@@ -3390,31 +3390,31 @@ class AspectSelect extends Process {
                     }
                     var tw2: Tweenie;
                     tw2 = this.tw;
-                    var var62: (Void -> Dynamic);
-                    var62 = () -> this.fControlLabel.alpha;
-                    var var63: (Void -> Float) = (var62 == null ? null : () -> cast(var62(), Float));
-                    var var64: ((Dynamic) -> Void);
-                    var64 = (var1) -> this.fControlLabel.alpha = cast(var1, Float);
-                    var var65: ((Float) -> Void);
-                    var65 = var64;
-                    tw2.create_(var63, var65, null, 0.0, null, 100.0);
+                    
+
+                    
+                    
+
+                    
+
+                    tw2.create_(function(): Dynamic { return this.fControlLabel.alpha; }, function(var1: Dynamic): Void { this.fControlLabel.alpha = cast(var1, Float); }, null, 0.0, null, 100.0);
                     var tw3: Tweenie;
                     tw3 = this.tw;
-                    var var1098: (Void -> Dynamic);
-                    var1098 = () -> this.fbMain.y;
-                    var var1099: (Void -> Float) = (var1098 == null ? null : () -> cast(var1098(), Float));
-                    var var1100: ((Dynamic) -> Void);
-                    var1100 = function(var1: Dynamic) {
-        var arg0FbMain: FlowBox = this.fbMain;
-        arg0FbMain.posChanged = true;
-        arg0FbMain.y = cast(var1, Float);
-    };
-                    var var1101: ((Float) -> Void);
-                    var1101 = var1100;
+                    
+
+                    
+                    
+
+                    
+
                     var fbMainY: Float;
                     fbMainY = this.fbMain.y;
                     var var1108: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-                    tw3.create_(var1099, var1101, null, fbMainY - var1108, TType.TBurnIn, 150.0).onEnd = () -> this.destroyed = true;
+                    tw3.create_(function(): Dynamic { return this.fbMain.y; }, function(var1: Dynamic) {
+        var arg0FbMain: FlowBox = this.fbMain;
+        arg0FbMain.posChanged = true;
+        arg0FbMain.y = cast(var1, Float);
+    }, null, fbMainY - var1108, TType.TBurnIn, 150.0).onEnd = () -> this.destroyed = true;
                     if (pr.Game.ME != null) {
                         pr.Game.ME.resume();
                     }

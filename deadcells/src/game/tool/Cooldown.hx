@@ -4070,14 +4070,14 @@ class TwitchVote implements hxbit.Serializable {
         }
         this.isClosing = true;
         var tw2: Tweenie = pr.Game.ME.tw;
-        var var7: (Void -> Dynamic) = () -> this.window.alpha;
-        var var8: (Void -> Float) = (var7 == null ? null : () -> cast(var7(), Float));
-        var var9: ((Dynamic) -> Void) = function(_setV):Void {
+        
+        
+        
+        
+
+        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.window.alpha; }, function(_setV):Void {
             this.window.alpha = cast(_setV, Float);
-        };
-        var var10: ((Float) -> Void);
-        var10 = var9;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var8, var10, null, 0.0, 300.0);
+        }, null, 0.0, 300.0);
         _tween.onEnd = this.destroy;
     }
 

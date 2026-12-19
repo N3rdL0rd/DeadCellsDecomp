@@ -42,16 +42,16 @@ class ToolTipBossRune extends Pkg_ui_Process {
         var tw3: Tweenie = this.tw;
         var fbY: Float = this.fb.y;
         var var71: Float = this.get_pixelScale() * 20.0;
-        var var72: (Void -> Dynamic) = () -> this.fb.y;
-        var var73: (Void -> Float) = (var72 == null ? null : () -> cast(var72(), Float));
-        var var74: ((Dynamic) -> Void) = function(_setV: Dynamic) {
+        
+        
+        
+        
+
+        _tween = Tweenie.inlineL357(tw3, function(): Dynamic { return this.fb.y; }, function(_setV: Dynamic) {
         var arg0Fb: FlowBox = this.fb;
         arg0Fb.posChanged = true;
         arg0Fb.y = cast(_setV, Float);
-    };
-        var var75: ((Float) -> Void);
-        var75 = var74;
-        _tween = Tweenie.inlineL357(tw3, var73, var75, fbY + Std.int(var71), this.fb.y, 150.0);
+    }, fbY + Std.int(var71), this.fb.y, 150.0);
     }
 
     public override function onDispose(): Void {
@@ -96,17 +96,13 @@ class ToolTipBossRune extends Pkg_ui_Process {
             if (add != null) {
                 var sbrTw: Tweenie;
                 sbrTw = this.sbr.tw;
-                var var10: (Void -> Dynamic);
-                var10 = () -> this.oldFb.x;
-                var var11: (Void -> Float) = (var10 == null ? null : () -> cast(var10(), Float));
-                var var12: ((Dynamic) -> Void);
-                var12 = function(_setV: Dynamic) {
-        var arg0OldFb: FlowBox = this.oldFb;
-        arg0OldFb.posChanged = true;
-        arg0OldFb.x = cast(_setV, Float);
-    };
-                var var13: ((Float) -> Void);
-                var13 = var12;
+                
+
+                
+                
+
+                
+
                 var var15: Float;
                 var15 = this.oldFb.x;
                 var var16: Int;
@@ -118,7 +114,11 @@ class ToolTipBossRune extends Pkg_ui_Process {
                 }
                 var16 *= (cast(add, Bool) ? 1 : -1);
                 var15 += var16;
-                _tween = Tweenie.inlineL357(sbrTw, var11, var13, null, var15, 200.0);
+                _tween = Tweenie.inlineL357(sbrTw, function(): Dynamic { return this.oldFb.x; }, function(_setV: Dynamic) {
+        var arg0OldFb: FlowBox = this.oldFb;
+        arg0OldFb.posChanged = true;
+        arg0OldFb.x = cast(_setV, Float);
+    }, null, var15, 200.0);
                 _tween.onEnd = this.oldFb.remove;
             } else {
                 var oldFb3: FlowBox;
@@ -459,18 +459,18 @@ class ToolTipBossRune extends Pkg_ui_Process {
             fb5.posChanged = true;
             fb5.x = x2 - var907 * (cast(add, Bool) ? 1 : -1);
             var sbrTw2: Tweenie = this.sbr.tw;
-            var var917: (Void -> Dynamic) = () -> this.fb.x;
-            var var918: (Void -> Float) = (var917 == null ? null : () -> cast(var917(), Float));
-            var var919: ((Dynamic) -> Void) = function(_setV: Dynamic) {
+            
+            
+            
+            
+
+            var fbX: Float = this.fb.x;
+            var var927: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+            _tween = Tweenie.inlineL357(sbrTw2, function(): Dynamic { return this.fb.x; }, function(_setV: Dynamic) {
         var arg0Fb: FlowBox = this.fb;
         arg0Fb.posChanged = true;
         arg0Fb.x = cast(_setV, Float);
-    };
-            var var920: ((Float) -> Void);
-            var920 = var919;
-            var fbX: Float = this.fb.x;
-            var var927: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-            _tween = Tweenie.inlineL357(sbrTw2, var918, var920, null, fbX + var927 * (cast(add, Bool) ? 1 : -1), 200.0);
+    }, null, fbX + var927 * (cast(add, Bool) ? 1 : -1), 200.0);
         }
     }
 
@@ -658,12 +658,12 @@ class SwitchBossRune extends en.Interactive {
         this.isActivated = false;
         var viewport2: Viewport = this._level.viewport;
         var tw2: Tweenie = viewport2.tw;
-        var var7: (Void -> Dynamic) = () -> viewport2.zoom;
-        var var8: (Void -> Float) = (var7 == null ? null : () -> cast(var7(), Float));
-        var var9: ((Dynamic) -> Void) = (var1) -> viewport2.set_zoom(cast(var1, Float));
-        var var10: ((Float) -> Void);
-        var10 = var9;
-        tw2.create_(var8, var10, null, 1.0, null, 500.0).update(viewport2.updateSizes);
+        
+        
+        
+        
+
+        tw2.create_(function(): Dynamic { return viewport2.zoom; }, function(var1: Dynamic): Void { viewport2.set_zoom(cast(var1, Float)); }, null, 1.0, null, 500.0).update(viewport2.updateSizes);
         this._level.viewport.closeFocus();
         this._level.viewport.track(pr.Game.ME.hero, null);
         this._level.game.hero.spr.get_anim().stopWithStateAnims();
@@ -785,24 +785,24 @@ class SwitchBossRune extends en.Interactive {
                     data = this.dataCells[i];
                     var cTw2: Tweenie;
                     cTw2 = c.tw;
-                    var var68: (Void -> Dynamic);
-                    var68 = () -> data.speedY;
-                    var var69: (Void -> Float) = (var68 == null ? null : () -> cast(var68(), Float));
-                    var var70: ((Dynamic) -> Void);
-                    var70 = (_setV) -> data.speedY = cast(_setV, Float);
-                    var var71: ((Float) -> Void);
-                    var71 = var70;
-                    _tween = cTw2.create_(var69, var71, cast 6, 10.0, TType.TBurnIn, (duration * 1000 : Float));
+                    
+
+                    
+                    
+
+                    
+
+                    _tween = cTw2.create_(function(): Dynamic { return data.speedY; }, function(_setV: Dynamic): Void { data.speedY = cast(_setV, Float); }, cast 6, 10.0, TType.TBurnIn, (duration * 1000 : Float));
                     var cTw3: Tweenie;
                     cTw3 = c.tw;
-                    var var83: (Void -> Dynamic);
-                    var83 = () -> data.varY;
-                    var var84: (Void -> Float) = (var83 == null ? null : () -> cast(var83(), Float));
-                    var var85: ((Dynamic) -> Void);
-                    var85 = (_setV) -> data.varY = cast(_setV, Float);
-                    var var86: ((Float) -> Void);
-                    var86 = var85;
-                    _tween = Tweenie.inlineL357(cTw3, var84, var86, cast 5, 1.0, (duration * 1000 : Float));
+                    
+
+                    
+                    
+
+                    
+
+                    _tween = Tweenie.inlineL357(cTw3, function(): Dynamic { return data.varY; }, function(_setV: Dynamic): Void { data.varY = cast(_setV, Float); }, cast 5, 1.0, (duration * 1000 : Float));
                 }
                 this.tweensBack[i] = _tween;
             } else {
@@ -815,18 +815,18 @@ class SwitchBossRune extends en.Interactive {
                 }
                 var cTw4: Tweenie;
                 cTw4 = c.tw;
-                var var118: (Void -> Dynamic);
-                var118 = () -> c.root.x;
-                var var119: (Void -> Float) = (var118 == null ? null : () -> cast(var118(), Float));
-                var var120: ((Dynamic) -> Void);
-                var120 = function(_setV: Dynamic) {
+                
+
+                
+                
+
+                
+
+                _tween = cTw4.create_(function(): Dynamic { return c.root.x; }, function(_setV: Dynamic) {
         var cRoot: h2d.Layers = c.root;
         cRoot.posChanged = true;
         cRoot.x = cast(_setV, Float);
-    };
-                var var121: ((Float) -> Void);
-                var121 = var120;
-                _tween = cTw4.create_(var119, var121, null, this.backX, TType.TBurnOut, 200.0);
+    }, null, this.backX, TType.TBurnOut, 200.0);
                 t = _tween;
                 if (!add && i == max) {
                     _tween.onUpdate = () -> this._level.fx.spoutCellBoss(this.cellsContainer.x + c.root.x, this.cellsContainer.y + c.root.y, c.wid >> 1, 1);
@@ -841,14 +841,14 @@ class SwitchBossRune extends en.Interactive {
 
     public function updateLight(): Void {
         var tw2: Tweenie = this.tw;
-        var var4: (Void -> Dynamic) = () -> this.lightOn.globalAlpha;
-        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
-        var var6: ((Dynamic) -> Void) = (_setV) -> this.lightOn.globalAlpha = cast(_setV, Float);
-        var var7: ((Float) -> Void);
-        var7 = var6;
+        
+        
+        
+        
+
         var var11: User = (this._level == null ? null : this._level.game.user);
         var var9: Float = (var11.br_numActivated() > 0 ? 1.0 : 0.0);
-        var _tween: Tween = Tweenie.inlineL357(tw2, var5, var7, null, var9, 300.0);
+        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.lightOn.globalAlpha; }, function(_setV: Dynamic): Void { this.lightOn.globalAlpha = cast(_setV, Float); }, null, var9, 300.0);
         var tw3: Tweenie = this.tw;
         var var22: (Void -> Dynamic) = () -> this.lightOff.globalAlpha;
         var var23: (Void -> Float) = (var22 == null ? null : () -> cast(var22(), Float));
@@ -2076,12 +2076,12 @@ class SwitchBossRune extends en.Interactive {
         if (var59) {
             var summary2: SummaryBossRuneEffect = this.summary;
             var parentProcessTw: Tweenie = summary2.parentProcess.tw;
-            var var13: (Void -> Dynamic) = () -> summary2.alpha;
-            var var14: (Void -> Float) = (var13 == null ? null : () -> cast(var13(), Float));
-            var var15: ((Dynamic) -> Void) = (var1) -> summary2.alpha = cast(var1, Float);
-            var var16: ((Float) -> Void);
-            var16 = var15;
-            parentProcessTw.create_(var14, var16, null, 0.0, null, 200.0).onEnd = summary2.destroy;
+            
+            
+            
+            
+
+            parentProcessTw.create_(function(): Dynamic { return summary2.alpha; }, function(var1: Dynamic): Void { summary2.alpha = cast(var1, Float); }, null, 0.0, null, 200.0).onEnd = summary2.destroy;
             this.summary = null;
         }
         if (this.summary != null) {

@@ -381,17 +381,17 @@ class ChallengeZDoor extends en.inter.ZDoor {
         arg0HsDoor.scaleX = cast(_setV, Float);
     }, null, 0.2 * (this.isArrival ? -1 : 1), TType.TEaseIn, 400.0);
         _tween.end(function() {
-        var var6: ((Float) -> Void);
+        
         var arg0Tw: Tweenie = this.tw;
-        var var3: (Void -> Dynamic) = () -> this.hsDoor.scaleX;
-        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
-        var var5: ((Dynamic) -> Void) = function(_setV: Dynamic) {
+        
+        
+        
+
+        var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.hsDoor.scaleX; }, function(_setV: Dynamic) {
         var arg0HsDoor: HSprite = this.hsDoor;
         arg0HsDoor.posChanged = true;
         arg0HsDoor.scaleX = cast(_setV, Float);
-        };
-        var6 = var5;
-        var _tween: Tween = arg0Tw.create_(var4, var6, null, 0.3 * (this.isArrival ? -1 : 1), TType.TEaseOut, 1700.0);
+        }, null, 0.3 * (this.isArrival ? -1 : 1), TType.TEaseOut, 1700.0);
     });
     }
 

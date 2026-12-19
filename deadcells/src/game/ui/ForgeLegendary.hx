@@ -172,38 +172,34 @@ class ForgeLegendary extends Process {
         fb3.y -= var307;
         this.fCount.alpha = this.fControlLabel.alpha = 0.0;
         var tw2: Tweenie = this.tw;
-        var var97: (Void -> Dynamic) = () -> this.fb.y;
-        var var98: (Void -> Float) = (var97 == null ? null : () -> cast(var97(), Float));
-        var var99: ((Dynamic) -> Void) = function(_setV: Dynamic) {
+        
+        
+        
+        
+
+        var fbY: Float = this.fb.y;
+        var var320: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        var _tween: Tween = tw2.create_(function(): Dynamic { return this.fb.y; }, function(_setV: Dynamic) {
         var arg0Fb: FlowBox = this.fb;
         arg0Fb.posChanged = true;
         arg0Fb.y = cast(_setV, Float);
-    };
-        var var100: ((Float) -> Void);
-        var100 = var99;
-        var fbY: Float = this.fb.y;
-        var var320: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        var _tween: Tween = tw2.create_(var98, var100, null, fbY + var320, TType.TBurnIn, 150.0);
+    }, null, fbY + var320, TType.TBurnIn, 150.0);
         _tween.onEnd = function() {
-        var var6: ((Float) -> Void);
-        var var17: (Void -> Float);
-        var var19: ((Float) -> Void);
+        
+        
+        
         var arg0Tw: Tweenie = this.tw;
-        var var3: (Void -> Dynamic) = () -> this.fCount.alpha;
-        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
-        var var5: ((Dynamic) -> Void) = (_setV) -> this.fCount.alpha = cast(_setV, Float);
-        var6 = var5;
-        var _tween: Tween = Tweenie.inlineL357(arg0Tw, var4, var6, null, 1.0, 100.0);
+        
+        
+        
+
+        var _tween: Tween = Tweenie.inlineL357(arg0Tw, function(): Dynamic { return this.fCount.alpha; }, function(_setV: Dynamic): Void { this.fCount.alpha = cast(_setV, Float); }, null, 1.0, 100.0);
         var arg0Tw2: Tweenie = this.tw;
-        var var16: (Void -> Dynamic) = () -> this.fControlLabel.alpha;
-        if (var16 == null) {
-            var17 = null;
-        } else {
-            var17 = () -> cast(var16(), Float);
-        }
-        var var18: ((Dynamic) -> Void) = (_setV) -> this.fControlLabel.alpha = cast(_setV, Float);
-        var19 = var18;
-        _tween = Tweenie.inlineL357(arg0Tw2, var17, var19, null, 1.0, 100.0);
+        
+        
+        
+
+        _tween = Tweenie.inlineL357(arg0Tw2, function(): Dynamic { return this.fControlLabel.alpha; }, function(_setV: Dynamic): Void { this.fControlLabel.alpha = cast(_setV, Float); }, null, 1.0, 100.0);
     };
     }
 
@@ -1096,35 +1092,35 @@ class ForgeLegendary extends Process {
             icon.posChanged = true;
             icon.y = from.y;
             var tw2: Tweenie = this.tw;
-            var var56: (Void -> Dynamic) = () -> icon.scaleX;
-            var var127: (Void -> Float) = (var56 == null ? null : () -> cast(var56(), Float));
-            var var57: ((Dynamic) -> Void) = function(_setV: Dynamic) {
+            
+            
+            
+            
+
+            var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return icon.scaleX; }, function(_setV: Dynamic) {
         icon.posChanged = true;
         icon.scaleX = cast(_setV, Float);
-    };
-            var var58: ((Float) -> Void);
-            var58 = var57;
-            var _tween: Tween = Tweenie.inlineL357(tw2, var127, var58, null, icon.scaleX * 0.75, 100.0);
+    }, null, icon.scaleX * 0.75, 100.0);
             var tw3: Tweenie = this.tw;
-            var var133: (Void -> Dynamic) = () -> icon.scaleY;
-            var var134: (Void -> Float) = (var133 == null ? null : () -> cast(var133(), Float));
-            var var135: ((Dynamic) -> Void) = function(_setV: Dynamic) {
+            
+            
+            
+            
+
+            _tween = Tweenie.inlineL357(tw3, function(): Dynamic { return icon.scaleY; }, function(_setV: Dynamic) {
         icon.posChanged = true;
         icon.scaleY = cast(_setV, Float);
-    };
-            var var136: ((Float) -> Void);
-            var136 = var135;
-            _tween = Tweenie.inlineL357(tw3, var134, var136, null, icon.scaleY * 0.75, 100.0);
+    }, null, icon.scaleY * 0.75, 100.0);
             var tw4: Tweenie = this.tw;
-            var var146: (Void -> Dynamic) = () -> icon.x;
-            var var147: (Void -> Float) = (var146 == null ? null : () -> cast(var146(), Float));
-            var var148: ((Dynamic) -> Void) = function(_setV: Dynamic) {
+            
+            
+            
+            
+
+            _tween = Tweenie.inlineL357(tw4, function(): Dynamic { return icon.x; }, function(_setV: Dynamic) {
         icon.posChanged = true;
         icon.x = cast(_setV, Float);
-    };
-            var var149: ((Float) -> Void);
-            var149 = var148;
-            _tween = Tweenie.inlineL357(tw4, var147, var149, null, tx, 100.0);
+    }, null, tx, 100.0);
             var tw5: Tweenie = this.tw;
             var var156: (Void -> Dynamic) = () -> icon.y;
             var var157: (Void -> Float) = (var156 == null ? null : () -> cast(var156(), Float));
@@ -1920,41 +1916,41 @@ class ForgeLegendary extends Process {
                 Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_back.wav", hxd.res.Sound); }) : hxd.res.Sound), cast 1);
                 var tw2: Tweenie;
                 tw2 = this.tw;
-                var var62: (Void -> Dynamic);
-                var62 = () -> this.fCount.alpha;
-                var var63: (Void -> Float) = (var62 == null ? null : () -> cast(var62(), Float));
-                var var64: ((Dynamic) -> Void);
-                var64 = (var1) -> this.fCount.alpha = cast(var1, Float);
-                var var65: ((Float) -> Void);
-                var65 = var64;
-                tw2.create_(var63, var65, null, 0.0, null, 100.0);
+                
+
+                
+                
+
+                
+
+                tw2.create_(function(): Dynamic { return this.fCount.alpha; }, function(var1: Dynamic): Void { this.fCount.alpha = cast(var1, Float); }, null, 0.0, null, 100.0);
                 var tw3: Tweenie;
                 tw3 = this.tw;
-                var var1261: (Void -> Dynamic);
-                var1261 = () -> this.fControlLabel.alpha;
-                var var1262: (Void -> Float) = (var1261 == null ? null : () -> cast(var1261(), Float));
-                var var1263: ((Dynamic) -> Void);
-                var1263 = (var1) -> this.fControlLabel.alpha = cast(var1, Float);
-                var var1264: ((Float) -> Void);
-                var1264 = var1263;
-                tw3.create_(var1262, var1264, null, 0.0, null, 100.0);
+                
+
+                
+                
+
+                
+
+                tw3.create_(function(): Dynamic { return this.fControlLabel.alpha; }, function(var1: Dynamic): Void { this.fControlLabel.alpha = cast(var1, Float); }, null, 0.0, null, 100.0);
                 var tw4: Tweenie;
                 tw4 = this.tw;
-                var var1272: (Void -> Dynamic);
-                var1272 = () -> this.fb.y;
-                var var1273: (Void -> Float) = (var1272 == null ? null : () -> cast(var1272(), Float));
-                var var1274: ((Dynamic) -> Void);
-                var1274 = function(var1: Dynamic) {
-        var arg0Fb: FlowBox = this.fb;
-        arg0Fb.posChanged = true;
-        arg0Fb.y = cast(var1, Float);
-    };
-                var var1275: ((Float) -> Void);
-                var1275 = var1274;
+                
+
+                
+                
+
+                
+
                 var fbY: Float;
                 fbY = this.fb.y;
                 var var1282: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-                tw4.create_(var1273, var1275, null, fbY - var1282, TType.TBurnIn, 150.0).onEnd = () -> this.destroyed = true;
+                tw4.create_(function(): Dynamic { return this.fb.y; }, function(var1: Dynamic) {
+        var arg0Fb: FlowBox = this.fb;
+        arg0Fb.posChanged = true;
+        arg0Fb.y = cast(var1, Float);
+    }, null, fbY - var1282, TType.TBurnIn, 150.0).onEnd = () -> this.destroyed = true;
                 if (pr.Game.ME != null) {
                     pr.Game.ME.resume();
                 }

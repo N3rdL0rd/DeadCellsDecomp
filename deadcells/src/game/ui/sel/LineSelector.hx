@@ -197,47 +197,47 @@ class LineSelector extends Process {
 
     public function showContent(): Void {
         var tw2: Tweenie = this.tw;
-        var var4: (Void -> Dynamic) = () -> this.leftArrow.alpha;
-        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
-        var var6: ((Dynamic) -> Void) = (_setV) -> this.leftArrow.alpha = cast(_setV, Float);
-        var var7: ((Float) -> Void);
-        var7 = var6;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var5, var7, cast 0, 1.0, 200.0);
+        
+        
+        
+        
+
+        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.leftArrow.alpha; }, function(_setV: Dynamic): Void { this.leftArrow.alpha = cast(_setV, Float); }, cast 0, 1.0, 200.0);
         var tw3: Tweenie = this.tw;
-        var var22: (Void -> Dynamic) = () -> this.rightArrow.alpha;
-        var var23: (Void -> Float) = (var22 == null ? null : () -> cast(var22(), Float));
-        var var24: ((Dynamic) -> Void) = (_setV) -> this.rightArrow.alpha = cast(_setV, Float);
-        var var25: ((Float) -> Void);
-        var25 = var24;
-        _tween = Tweenie.inlineL357(tw3, var23, var25, cast 0, 1.0, 200.0);
+        
+        
+        
+        
+
+        _tween = Tweenie.inlineL357(tw3, function(): Dynamic { return this.rightArrow.alpha; }, function(_setV: Dynamic): Void { this.rightArrow.alpha = cast(_setV, Float); }, cast 0, 1.0, 200.0);
         var tw4: Tweenie = this.tw;
-        var var35: (Void -> Dynamic) = () -> this.currentText.alpha;
-        var var36: (Void -> Float) = (var35 == null ? null : () -> cast(var35(), Float));
-        var var37: ((Dynamic) -> Void) = (_setV) -> this.currentText.alpha = cast(_setV, Float);
-        var var38: ((Float) -> Void);
-        var38 = var37;
-        _tween = Tweenie.inlineL357(tw4, var36, var38, cast 0, 1.0, 200.0);
+        
+        
+        
+        
+
+        _tween = Tweenie.inlineL357(tw4, function(): Dynamic { return this.currentText.alpha; }, function(_setV: Dynamic): Void { this.currentText.alpha = cast(_setV, Float); }, cast 0, 1.0, 200.0);
         var tw5: Tweenie = this.tw;
-        var var48: (Void -> Dynamic) = () -> this.nameText.alpha;
-        var var49: (Void -> Float) = (var48 == null ? null : () -> cast(var48(), Float));
-        var var50: ((Dynamic) -> Void) = (_setV) -> this.nameText.alpha = cast(_setV, Float);
-        var var51: ((Float) -> Void);
-        var51 = var50;
-        _tween = Tweenie.inlineL357(tw5, var49, var51, cast 0, 1.0, 200.0);
+        
+        
+        
+        
+
+        _tween = Tweenie.inlineL357(tw5, function(): Dynamic { return this.nameText.alpha; }, function(_setV: Dynamic): Void { this.nameText.alpha = cast(_setV, Float); }, cast 0, 1.0, 200.0);
         var tw6: Tweenie = this.tw;
-        var var61: (Void -> Dynamic) = () -> this.descText.alpha;
-        var var62: (Void -> Float) = (var61 == null ? null : () -> cast(var61(), Float));
-        var var63: ((Dynamic) -> Void) = (_setV) -> this.descText.alpha = cast(_setV, Float);
-        var var64: ((Float) -> Void);
-        var64 = var63;
-        _tween = Tweenie.inlineL357(tw6, var62, var64, cast 0, 1.0, 200.0);
+        
+        
+        
+        
+
+        _tween = Tweenie.inlineL357(tw6, function(): Dynamic { return this.descText.alpha; }, function(_setV: Dynamic): Void { this.descText.alpha = cast(_setV, Float); }, cast 0, 1.0, 200.0);
         var tw7: Tweenie = this.tw;
-        var var74: (Void -> Dynamic) = () -> this.wrapperSkin.alpha;
-        var var75: (Void -> Float) = (var74 == null ? null : () -> cast(var74(), Float));
-        var var76: ((Dynamic) -> Void) = (_setV) -> this.wrapperSkin.alpha = cast(_setV, Float);
-        var var77: ((Float) -> Void);
-        var77 = var76;
-        _tween = Tweenie.inlineL357(tw7, var75, var77, cast 0, 1.0, 200.0);
+        
+        
+        
+        
+
+        _tween = Tweenie.inlineL357(tw7, function(): Dynamic { return this.wrapperSkin.alpha; }, function(_setV: Dynamic): Void { this.wrapperSkin.alpha = cast(_setV, Float); }, cast 0, 1.0, 200.0);
         this.onResize();
     }
 
@@ -268,12 +268,12 @@ class LineSelector extends Process {
         nameText3.y = var55;
         if (desc != null) {
             var tw4: Tweenie = this.tw;
-            var var58: (Void -> Dynamic) = () -> this.descText.alpha;
-            var var59: (Void -> Float) = (var58 == null ? null : () -> cast(var58(), Float));
-            var var60: ((Dynamic) -> Void) = (_setV) -> this.descText.alpha = cast(_setV, Float);
-            var var61: ((Float) -> Void);
-            var61 = var60;
-            _tween = Tweenie.inlineL357(tw4, var59, var61, cast 0, 1.0, 200.0);
+            
+            
+            
+            
+
+            _tween = Tweenie.inlineL357(tw4, function(): Dynamic { return this.descText.alpha; }, function(_setV: Dynamic): Void { this.descText.alpha = cast(_setV, Float); }, cast 0, 1.0, 200.0);
             this.descText.set_text(desc);
             var descText2: Text = this.descText;
             var descText3: Text = this.descText;

@@ -762,27 +762,27 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
             this.manager.afterImageAmazon.alpha = cast(_setV, Float);
         }, null, 0.0, TType.TLinear, 200.0);
         var managerTw2: Tweenie = this.manager.tw;
-        var var32: (Void -> Dynamic) = () -> this.manager.afterImageAmazon.x;
-        var var33: (Void -> Float) = (var32 == null ? null : () -> cast(var32(), Float));
-        var var34: ((Dynamic) -> Void) = function(_setV: Dynamic) {
+        
+        
+        
+        
+
+        _tween = managerTw2.create_(function(): Dynamic { return this.manager.afterImageAmazon.x; }, function(_setV: Dynamic) {
         var managerAfterImageAmazon: HSprite = this.manager.afterImageAmazon;
         managerAfterImageAmazon.posChanged = true;
         managerAfterImageAmazon.x = cast(_setV, Float);
-    };
-        var var35: ((Float) -> Void);
-        var35 = var34;
-        _tween = managerTw2.create_(var33, var35, null, this.manager.afterImageAmazon.x + 60.0 * dir, TType.TEaseOut, 200.0);
+    }, null, this.manager.afterImageAmazon.x + 60.0 * dir, TType.TEaseOut, 200.0);
         var managerTw3: Tweenie = this.manager.tw;
-        var var49: (Void -> Dynamic) = () -> this.manager.afterImageAmazon.y;
-        var var50: (Void -> Float) = (var49 == null ? null : () -> cast(var49(), Float));
-        var var51: ((Dynamic) -> Void) = function(_setV: Dynamic) {
+        
+        
+        
+        
+
+        _tween = managerTw3.create_(function(): Dynamic { return this.manager.afterImageAmazon.y; }, function(_setV: Dynamic) {
         var managerAfterImageAmazon: HSprite = this.manager.afterImageAmazon;
         managerAfterImageAmazon.posChanged = true;
         managerAfterImageAmazon.y = cast(_setV, Float);
-    };
-        var var52: ((Float) -> Void);
-        var52 = var51;
-        _tween = managerTw3.create_(var50, var52, null, this.manager.afterImageAmazon.y + 60.0, TType.TEaseOut, 200.0);
+    }, null, this.manager.afterImageAmazon.y + 60.0, TType.TEaseOut, 200.0);
     }
 
     public function findTPSpotBehindHero(closeCombatServant: Bool = false): Bool {

@@ -7572,25 +7572,25 @@ class BiomeDisp extends LevelDisp {
                         dur = 1.0 + Math.random();
                         var pxTw: Tweenie;
                         pxTw = px.tw;
-                        var var55: (Void -> Dynamic);
-                        var55 = () -> __cx7.alpha;
-                        var var56: (Void -> Float) = (var55 == null ? null : () -> cast(var55(), Float));
-                        var var57: ((Dynamic) -> Void);
-                        var57 = (px) -> __cx7.alpha = cast(px, Float);
-                        var var58: ((Float) -> Void);
-                        var58 = var57;
+                        
+
+                        
+                        
+
+                        
+
                         var _tween: Tween;
-                        _tween = Tweenie.inlineL357(pxTw, var56, var58, cast 1, 0.0, dur * 1000.0);
+                        _tween = Tweenie.inlineL357(pxTw, function(): Dynamic { return __cx7.alpha; }, function(px: Dynamic): Void { __cx7.alpha = cast(px, Float); }, cast 1, 0.0, dur * 1000.0);
                         var pxTw2: Tweenie;
                         pxTw2 = px.tw;
-                        var var1175: (Void -> Dynamic);
-                        var1175 = () -> __cx13.shader.intensity__;
-                        var var1176: (Void -> Float) = (var1175 == null ? null : () -> cast(var1175(), Float));
-                        var var1177: ((Dynamic) -> Void);
-                        var1177 = (px) -> __cx13.shader.intensity__ = cast(px, Float);
-                        var var1178: ((Float) -> Void);
-                        var1178 = var1177;
-                        _tween = Tweenie.inlineL357(pxTw2, var1176, var1178, 1.5, 0.0, dur * 1000.0);
+                        
+
+                        
+                        
+
+                        
+
+                        _tween = Tweenie.inlineL357(pxTw2, function(): Dynamic { return __cx13.shader.intensity__; }, function(px: Dynamic): Void { __cx13.shader.intensity__ = cast(px, Float); }, 1.5, 0.0, dur * 1000.0);
                         var levelViewport: Viewport;
                         levelViewport = __cx19.level.viewport;
                         var var1191: Float;

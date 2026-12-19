@@ -52,18 +52,18 @@ class EnterRoomMedusa extends GameCinematic {
     
         }, 500, null);
         this.cm.__add(function() {
-        var var9: ((Float) -> Void);
+        
         var viewport2: Viewport = medusa._level.viewport;
         var tw2: Tweenie = viewport2.tw;
-        var var6: (Void -> Dynamic) = () -> viewport2.zoom;
-        var var7: (Void -> Float) = (var6 == null ? null : () -> cast(var6(), Float));
-        var var8: ((Dynamic) -> Void) = function(var1: Dynamic): Void {
+        
+        
+        
+
+        tw2.create_(function(): Dynamic { return viewport2.zoom; }, function(var1: Dynamic): Void {
 
         (viewport2).set_zoom(cast(var1, Float));
     
-        };
-        var9 = var8;
-        tw2.create_(var7, var9, null, 1.3, null, 300.0).update(viewport2.updateSizes);
+        }, null, 1.3, null, 300.0).update(viewport2.updateSizes);
     }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.track(medusa, false);
@@ -98,18 +98,18 @@ class EnterRoomMedusa extends GameCinematic {
         medusa.setNemesisTarget(hero);
     }, 0, null);
         this.cm.__add(function() {
-        var var9: ((Float) -> Void);
+        
         var viewport2: Viewport = medusa._level.viewport;
         var tw2: Tweenie = viewport2.tw;
-        var var6: (Void -> Dynamic) = () -> viewport2.zoom;
-        var var7: (Void -> Float) = (var6 == null ? null : () -> cast(var6(), Float));
-        var var8: ((Dynamic) -> Void) = function(var1: Dynamic): Void {
+        
+        
+        
+
+        tw2.create_(function(): Dynamic { return viewport2.zoom; }, function(var1: Dynamic): Void {
 
         (viewport2).set_zoom(cast(var1, Float));
     
-        };
-        var9 = var8;
-        tw2.create_(var7, var9, null, 1.0, null, 500.0).update(viewport2.updateSizes);
+        }, null, 1.0, null, 500.0).update(viewport2.updateSizes);
     }, 0, null);
         this.cm.__add(function(): Void {
         medusa.unlockAi();

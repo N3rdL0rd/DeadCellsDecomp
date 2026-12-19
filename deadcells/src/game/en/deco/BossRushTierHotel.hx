@@ -317,35 +317,35 @@ class BossRushTierHotel extends Entity {
                 glow = this.brutalityGlow;
         }
         var tw2: Tweenie = this.tw;
-        var var27: (Void -> Dynamic) = () -> spr.alpha;
-        var var28: (Void -> Float) = (var27 == null ? null : () -> cast(var27(), Float));
-        var var29: ((Dynamic) -> Void) = (_setV) -> spr.alpha = cast(_setV, Float);
-        var var30: ((Float) -> Void);
-        var30 = var29;
-        var _tween: Tween = tw2.create_(var28, var30, null, 0.0, TType.TEaseIn, cast 1000);
+        
+        
+        
+        
+
+        var _tween: Tween = tw2.create_(function(): Dynamic { return spr.alpha; }, function(_setV: Dynamic): Void { spr.alpha = cast(_setV, Float); }, null, 0.0, TType.TEaseIn, cast 1000);
         var ts: Tween = _tween;
         _tween.onEnd = () -> spr.set_visible(false);
         var tw3: Tweenie = this.tw;
-        var var52: (Void -> Dynamic) = () -> glow.loColor__.x;
-        var var53: (Void -> Float) = (var52 == null ? null : () -> cast(var52(), Float));
-        var var54: ((Dynamic) -> Void) = (_setV) -> glow.loColor__.x = cast(_setV, Float);
-        var var55: ((Float) -> Void);
-        var55 = var54;
-        _tween = tw3.create_(var53, var55, null, 1.0, TType.TBurnIn, 500.0);
+        
+        
+        
+        
+
+        _tween = tw3.create_(function(): Dynamic { return glow.loColor__.x; }, function(_setV: Dynamic): Void { glow.loColor__.x = cast(_setV, Float); }, null, 1.0, TType.TBurnIn, 500.0);
         var tw4: Tweenie = this.tw;
-        var var63: (Void -> Dynamic) = () -> glow.loColor__.y;
-        var var64: (Void -> Float) = (var63 == null ? null : () -> cast(var63(), Float));
-        var var65: ((Dynamic) -> Void) = (_setV) -> glow.loColor__.y = cast(_setV, Float);
-        var var66: ((Float) -> Void);
-        var66 = var65;
-        _tween = tw4.create_(var64, var66, null, 1.0, TType.TBurnIn, 500.0);
+        
+        
+        
+        
+
+        _tween = tw4.create_(function(): Dynamic { return glow.loColor__.y; }, function(_setV: Dynamic): Void { glow.loColor__.y = cast(_setV, Float); }, null, 1.0, TType.TBurnIn, 500.0);
         var tw5: Tweenie = this.tw;
-        var var74: (Void -> Dynamic) = () -> glow.loColor__.z;
-        var var75: (Void -> Float) = (var74 == null ? null : () -> cast(var74(), Float));
-        var var76: ((Dynamic) -> Void) = (_setV) -> glow.loColor__.z = cast(_setV, Float);
-        var var77: ((Float) -> Void);
-        var77 = var76;
-        _tween = tw5.create_(var75, var77, null, 1.0, TType.TBurnIn, 500.0);
+        
+        
+        
+        
+
+        _tween = tw5.create_(function(): Dynamic { return glow.loColor__.z; }, function(_setV: Dynamic): Void { glow.loColor__.z = cast(_setV, Float); }, null, 1.0, TType.TBurnIn, 500.0);
     }
 
     public override function getCLID(): Int {

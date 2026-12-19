@@ -447,18 +447,18 @@ class SpeedrunPopUp extends Process {
         fb3.posChanged = true;
         fb3.y += var595;
         var tw2: Tweenie = this.tw;
-        var var137: (Void -> Dynamic) = () -> this.fb.y;
-        var var600: (Void -> Float) = (var137 == null ? null : () -> cast(var137(), Float));
-        var var138: ((Dynamic) -> Void) = function(_setV: Dynamic) {
+        
+        
+        
+        
+
+        var fbY: Float = this.fb.y;
+        var var608: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.fb.y; }, function(_setV: Dynamic) {
         var arg0Fb: FlowBox = this.fb;
         arg0Fb.posChanged = true;
         arg0Fb.y = cast(_setV, Float);
-    };
-        var var139: ((Float) -> Void);
-        var139 = var138;
-        var fbY: Float = this.fb.y;
-        var var608: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        var _tween: Tween = Tweenie.inlineL357(tw2, var600, var139, null, fbY - var608, 200.0);
+    }, null, fbY - var608, 200.0);
     }
 
     public function needScroll(): Bool {
@@ -566,32 +566,20 @@ class SpeedrunPopUp extends Process {
         }
         this.controller = null;
         var tw2: Tweenie = this.tw;
-        var var9: (Void -> Dynamic) = () -> this.blackBG.alpha;
-        var var10: (Void -> Float);
-        if (var9 == null) {
-            var10 = null;
-        } else {
-            var10 = () -> cast(var9(), Float);
-        }
-        var var11: ((Dynamic) -> Void) = (_setV) -> this.blackBG.alpha = cast(_setV, Float);
-        var var12: ((Float) -> Void);
-        var12 = var11;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var10, var12, null, 0.0, 200.0);
+        
+        
+        
+        
+        
+
+        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.blackBG.alpha; }, function(_setV: Dynamic): Void { this.blackBG.alpha = cast(_setV, Float); }, null, 0.0, 200.0);
         var tw3: Tweenie = this.tw;
-        var var49: (Void -> Dynamic) = () -> this.fb.y;
-        var var50: (Void -> Float);
-        if (var49 == null) {
-            var50 = null;
-        } else {
-            var50 = () -> cast(var49(), Float);
-        }
-        var var51: ((Dynamic) -> Void) = function(_setV: Dynamic) {
-        var arg0Fb: FlowBox = this.fb;
-        arg0Fb.posChanged = true;
-        arg0Fb.y = cast(_setV, Float);
-    };
-        var var52: ((Float) -> Void);
-        var52 = var51;
+        
+        
+        
+        
+        
+
         var fbY: Float = this.fb.y;
         var var56: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
@@ -599,7 +587,11 @@ class SpeedrunPopUp extends Process {
         } else {
             var56 = hxd.Window.getInstance().get_height();
         }
-        _tween = Tweenie.inlineL357(tw3, var50, var52, null, fbY + var56, 200.0);
+        _tween = Tweenie.inlineL357(tw3, function(): Dynamic { return this.fb.y; }, function(_setV: Dynamic) {
+        var arg0Fb: FlowBox = this.fb;
+        arg0Fb.posChanged = true;
+        arg0Fb.y = cast(_setV, Float);
+    }, null, fbY + var56, 200.0);
         var cd2: Cooldown = this.cd;
         var var65: Float = 0.2 * this.cd.baseFps;
         var destroy2: (Void -> Void) = this.destroy;

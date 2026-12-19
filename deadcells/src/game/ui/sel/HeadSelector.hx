@@ -3983,8 +3983,8 @@ class HeadSelector extends GridSelector {
 
     public override function close(): Void {
         var get2: Dynamic;
-        var var30: (Void -> Float);
-        var var32: ((Float) -> Void);
+        
+        
         if (this.userHead != pr.Game.ME.user.heroHeadSkin) {
             pr.Game.ME.hero.heroHead.dispose();
             var user2: User = Main.ME.user;
@@ -4012,15 +4012,11 @@ class HeadSelector extends GridSelector {
         }
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var tw2: Tweenie = curLevelViewport.tw;
-        var var29: (Void -> Dynamic) = () -> curLevelViewport.zoom;
-        if (var29 == null) {
-            var30 = null;
-        } else {
-            var30 = () -> cast(var29(), Float);
-        }
-        var var31: ((Dynamic) -> Void) = (var1) -> curLevelViewport.set_zoom(cast(var1, Float));
-        var32 = var31;
-        tw2.create_(var30, var32, null, 1.0, null, 500.0).update(curLevelViewport.updateSizes);
+        
+        
+        
+
+        tw2.create_(function(): Dynamic { return curLevelViewport.zoom; }, function(var1: Dynamic): Void { curLevelViewport.set_zoom(cast(var1, Float)); }, null, 1.0, null, 500.0).update(curLevelViewport.updateSizes);
         pr.Game.ME.curLevel.viewport.closeFocus();
         pr.Game.ME.curLevel.viewport.track(pr.Game.ME.hero, null);
         pr.Game.ME.hud.show(null);

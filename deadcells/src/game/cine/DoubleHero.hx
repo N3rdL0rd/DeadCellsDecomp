@@ -660,12 +660,12 @@ class DoubleHero extends GameCinematic {
         super.disableBars();
         this.hero.applySkin(this.previousSkin);
         var tw2: Tweenie = Main.ME.tw;
-        var var8: (Void -> Dynamic) = () -> this.whiteFlash.alpha;
-        var var9: (Void -> Float) = (var8 == null ? null : () -> cast(var8(), Float));
-        var var10: ((Dynamic) -> Void) = (_setV) -> this.whiteFlash.alpha = cast(_setV, Float);
-        var var11: ((Float) -> Void);
-        var11 = var10;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var9, var11, null, 0.0, 200.0);
+        
+        
+        
+        
+
+        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.whiteFlash.alpha; }, function(_setV: Dynamic): Void { this.whiteFlash.alpha = cast(_setV, Float); }, null, 0.0, 200.0);
         this.blackMask.alpha = 1.0;
         var get2: SpriteLib = Assets.lib.get("atlas/titleScreen.atlas");
         var var23: Null<Int> = 0;
@@ -697,48 +697,48 @@ class DoubleHero extends GameCinematic {
         this.root.addChildAt(this.logo, 1);
         this.onResize();
         var tw3: Tweenie = this.tw;
-        var var59: (Void -> Dynamic) = () -> this.logo.alpha;
-        var var60: (Void -> Float) = (var59 == null ? null : () -> cast(var59(), Float));
-        var var61: ((Dynamic) -> Void) = (_setV) -> this.logo.alpha = cast(_setV, Float);
-        var var62: ((Float) -> Void);
-        var62 = var61;
-        _tween = Tweenie.inlineL357(tw3, var60, var62, cast 0, 1.0, 200.0);
+        
+        
+        
+        
+
+        _tween = Tweenie.inlineL357(tw3, function(): Dynamic { return this.logo.alpha; }, function(_setV: Dynamic): Void { this.logo.alpha = cast(_setV, Float); }, cast 0, 1.0, 200.0);
         var tw4: Tweenie = this.tw;
-        var var71: (Void -> Dynamic) = () -> this.logo.scaleX;
-        var var72: (Void -> Float) = (var71 == null ? null : () -> cast(var71(), Float));
-        var var73: ((Dynamic) -> Void) = function(_setV: Dynamic) {
+        
+        
+        
+        
+
+        _tween = tw4.create_(function(): Dynamic { return this.logo.scaleX; }, function(_setV: Dynamic) {
         var arg0Logo: HSprite = this.logo;
         arg0Logo.posChanged = true;
         arg0Logo.scaleX = cast(_setV, Float);
-    };
-        var var74: ((Float) -> Void);
-        var74 = var73;
-        _tween = tw4.create_(var72, var74, Main.ME.pixelScale * 1.5 * 0.5, Main.ME.pixelScale * 0.98 * 0.5, TType.TBurnOut, 200.0);
+    }, Main.ME.pixelScale * 1.5 * 0.5, Main.ME.pixelScale * 0.98 * 0.5, TType.TBurnOut, 200.0);
         var tw5: Tweenie = this.tw;
-        var var95: (Void -> Dynamic) = () -> this.logo.scaleY;
-        var var96: (Void -> Float) = (var95 == null ? null : () -> cast(var95(), Float));
-        var var97: ((Dynamic) -> Void) = function(_setV: Dynamic) {
+        
+        
+        
+        
+
+        _tween = tw5.create_(function(): Dynamic { return this.logo.scaleY; }, function(_setV: Dynamic) {
         var arg0Logo: HSprite = this.logo;
         arg0Logo.posChanged = true;
         arg0Logo.scaleY = cast(_setV, Float);
-    };
-        var var98: ((Float) -> Void);
-        var98 = var97;
-        _tween = tw5.create_(var96, var98, Main.ME.pixelScale * 1.5 * 0.5, Main.ME.pixelScale * 0.98 * 0.5, TType.TBurnOut, 200.0);
+    }, Main.ME.pixelScale * 1.5 * 0.5, Main.ME.pixelScale * 0.98 * 0.5, TType.TBurnOut, 200.0);
         this.delayer.addS(null, function() {
-        var var6: ((Float) -> Void);
+        
         var var21: (Void -> Float);
         var var23: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
-        var var3: (Void -> Dynamic) = () -> this.logo.scaleX;
-        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
-        var tw2: ((Dynamic) -> Void) = function(_setV: Dynamic) {
+        
+        
+        
+
+        var _tween: Tween = Tweenie.inlineL357(arg0Tw, function(): Dynamic { return this.logo.scaleX; }, function(_setV: Dynamic) {
         var arg0Logo: HSprite = this.logo;
         arg0Logo.posChanged = true;
         arg0Logo.scaleX = cast(_setV, Float);
-        };
-        var6 = tw2;
-        var _tween: Tween = Tweenie.inlineL357(arg0Tw, var4, var6, null, Main.ME.pixelScale * 0.5, 50.0);
+        }, null, Main.ME.pixelScale * 0.5, 50.0);
         var arg0Tw2: Tweenie = this.tw;
         var var20: (Void -> Dynamic) = () -> this.logo.scaleY;
         if (var20 == null) {
@@ -755,13 +755,13 @@ class DoubleHero extends GameCinematic {
         _tween = Tweenie.inlineL357(arg0Tw2, var21, var23, null, Main.ME.pixelScale * 0.5, 50.0);
     }, 0.21);
         this.delayer.addS(null, function() {
-        var var6: ((Float) -> Void);
+        
         var arg0Tw: Tweenie = this.tw;
-        var var3: (Void -> Dynamic) = () -> this.logo.alpha;
-        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
-        var tw2: ((Dynamic) -> Void) = (_setV) -> this.logo.alpha = cast(_setV, Float);
-        var6 = tw2;
-        var _tween: Tween = Tweenie.inlineL357(arg0Tw, var4, var6, null, 0.0, 1300.0);
+        
+        
+        
+
+        var _tween: Tween = Tweenie.inlineL357(arg0Tw, function(): Dynamic { return this.logo.alpha; }, function(_setV: Dynamic): Void { this.logo.alpha = cast(_setV, Float); }, null, 0.0, 1300.0);
         _tween.onEnd = function() {
         var cr: Credits = new Credits(EndRunKind.CollectorKilledByKing);
         cr.onDisposeCb = () -> this.checkForSpeedrun(function(): Void {

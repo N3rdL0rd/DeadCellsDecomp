@@ -97,33 +97,25 @@ class ModalPopUp extends Process {
 
     public function close(): Void {
         var tw2: Tweenie = this.tw;
-        var var4: (Void -> Dynamic) = () -> this.root.y;
-        var var5: (Void -> Float);
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
-        var var6: ((Dynamic) -> Void) = function(_setV: Dynamic) {
+        
+        
+        
+        
+        
+
+        var _tween: Tween = tw2.create_(function(): Dynamic { return this.root.y; }, function(_setV: Dynamic) {
         var arg0Root: h2d.Layers = this.root;
         arg0Root.posChanged = true;
         arg0Root.y = cast(_setV, Float);
-    };
-        var var7: ((Float) -> Void);
-        var7 = var6;
-        var _tween: Tween = tw2.create_(var5, var7, null, this.root.y + 50.0, TType.TEaseIn, 300.0);
+    }, null, this.root.y + 50.0, TType.TEaseIn, 300.0);
         var tw3: Tweenie = this.tw;
-        var var28: (Void -> Dynamic) = () -> this.root.alpha;
-        var var29: (Void -> Float);
-        if (var28 == null) {
-            var29 = null;
-        } else {
-            var29 = () -> cast(var28(), Float);
-        }
-        var var30: ((Dynamic) -> Void) = (_setV) -> this.root.alpha = cast(_setV, Float);
-        var var31: ((Float) -> Void);
-        var31 = var30;
-        _tween = Tweenie.inlineL357(tw3, var29, var31, null, 0.0, 300.0);
+        
+        
+        
+        
+        
+
+        _tween = Tweenie.inlineL357(tw3, function(): Dynamic { return this.root.alpha; }, function(_setV: Dynamic): Void { this.root.alpha = cast(_setV, Float); }, null, 0.0, 300.0);
         _tween.end(function() {
         this.onClose();
         this.destroyed = true;

@@ -62,18 +62,18 @@ class IntroduceAmazonBrutal extends GameCinematic {
         pr.Game.ME.curLevel.viewport.track(this.servante, false);
     }, 0, null);
             this.cm.__add(function() {
-        var var10: ((Float) -> Void);
+        
         var viewport2: Viewport = this.servante._level.viewport;
         var tw2: Tweenie = viewport2.tw;
-        var var7: (Void -> Dynamic) = () -> viewport2.zoom;
-        var var8: (Void -> Float) = (var7 == null ? null : () -> cast(var7(), Float));
-        var var9: ((Dynamic) -> Void) = function(var1: Dynamic): Void {
+        
+        
+        
+
+        tw2.create_(function(): Dynamic { return viewport2.zoom; }, function(var1: Dynamic): Void {
 
         (viewport2).set_zoom(cast(var1, Float));
     
-        };
-        var10 = var9;
-        tw2.create_(var8, var10, null, 1.3, null, 300.0).update(viewport2.updateSizes);
+        }, null, 1.3, null, 300.0).update(viewport2.updateSizes);
     }, 0, null);
             this.cm.__add(function(): Void {
         this.hero.lookAt(this.servante);
@@ -83,13 +83,13 @@ class IntroduceAmazonBrutal extends GameCinematic {
     }, 0, null);
             this.cm.__add(function(): Void {
 
-        var var7: ((Float) -> Void);
+        
         var tw2: Tweenie = this.tw;
-        var var4: (Void -> Dynamic) = () -> nameBossTxt.alpha;
-        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
-        var var6: ((Dynamic) -> Void) = (this_) -> nameBossTxt.alpha = cast(this_, Float);
-        var7 = var6;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var5, var7, null, 1.0, 400.0);
+        
+        
+        
+
+        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return nameBossTxt.alpha; }, function(this_: Dynamic): Void { nameBossTxt.alpha = cast(this_, Float); }, null, 1.0, 400.0);
     
         }, 0, null);
             this.cm.__add(function(): Void {
@@ -116,13 +116,13 @@ class IntroduceAmazonBrutal extends GameCinematic {
         pr.Game.ME.curLevel.viewport.track(this.hero, false);
     }, 0, null);
             this.cm.__add(function() {
-        var var8: ((Float) -> Void);
+        
         var tw2: Tweenie = pr.Game.ME.tw;
-        var var5: (Void -> Dynamic) = () -> nameBossTxt.alpha;
-        var var6: (Void -> Float) = (var5 == null ? null : () -> cast(var5(), Float));
-        var var7: ((Dynamic) -> Void) = (_setV) -> nameBossTxt.alpha = cast(_setV, Float);
-        var8 = var7;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var6, var8, null, 0.0, 600.0);
+        
+        
+        
+
+        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return nameBossTxt.alpha; }, function(_setV: Dynamic): Void { nameBossTxt.alpha = cast(_setV, Float); }, null, 0.0, 600.0);
         _tween.end(nameBossTxt.remove);
     }, 0, null);
             this.cm.__add(function(): Void {
@@ -158,18 +158,18 @@ class IntroduceAmazonBrutal extends GameCinematic {
         this.servante.unlockAi();
     }, 0, null);
             this.cm.__add(function() {
-        var var10: ((Float) -> Void);
+        
         var viewport2: Viewport = this.hero._level.viewport;
         var tw2: Tweenie = viewport2.tw;
-        var var7: (Void -> Dynamic) = () -> viewport2.zoom;
-        var var8: (Void -> Float) = (var7 == null ? null : () -> cast(var7(), Float));
-        var var9: ((Dynamic) -> Void) = function(var1: Dynamic): Void {
+        
+        
+        
+
+        tw2.create_(function(): Dynamic { return viewport2.zoom; }, function(var1: Dynamic): Void {
 
         (viewport2).set_zoom(cast(var1, Float));
     
-        };
-        var10 = var9;
-        tw2.create_(var8, var10, null, 1.0, null, 500.0).update(viewport2.updateSizes);
+        }, null, 1.0, null, 500.0).update(viewport2.updateSizes);
     }, 0, null);
             this.cm.__add(function(): Void {
         this.hero.hasGravity = true;

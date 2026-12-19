@@ -127,15 +127,15 @@ class Mirror extends en.Interactive {
             } else {
                 var tw2: Tweenie;
                 tw2 = this.tw;
-                var var39: (Void -> Dynamic);
-                var39 = () -> this.mobSprite.alpha;
-                var var40: (Void -> Float) = (var39 == null ? null : () -> cast(var39(), Float));
-                var var41: ((Dynamic) -> Void);
-                var41 = (_setV) -> this.mobSprite.alpha = cast(_setV, Float);
-                var var42: ((Float) -> Void);
-                var42 = var41;
+                
+
+                
+                
+
+                
+
                 var _tween: Tween;
-                _tween = Tweenie.inlineL357(tw2, var40, var42, cast 0, 1.0, cast 1000);
+                _tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.mobSprite.alpha; }, function(_setV: Dynamic): Void { this.mobSprite.alpha = cast(_setV, Float); }, cast 0, 1.0, cast 1000);
                 _tween.onEnd = function() {
         var cd2: tool.Cooldown;
         var cd3: tool.Cooldown;

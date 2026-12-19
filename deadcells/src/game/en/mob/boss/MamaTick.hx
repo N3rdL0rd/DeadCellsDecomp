@@ -2600,15 +2600,15 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this.breathTween.endWithoutCallbacks();
                 var tw2: Tweenie;
                 tw2 = this.tw;
-                var var35: (Void -> Dynamic);
-                var35 = () -> this.breathRatio;
-                var var36: (Void -> Float) = (var35 == null ? null : () -> cast(var35(), Float));
-                var var37: ((Dynamic) -> Void);
-                var37 = (_setV) -> this.breathRatio = cast(_setV, Float);
-                var var38: ((Float) -> Void);
-                var38 = var37;
+                
+
+                
+                
+
+                
+
                 var _tween: Tween;
-                _tween = tw2.create_(var36, var38, null, 1.0, TType.TEaseIn, 200.0);
+                _tween = tw2.create_(function(): Dynamic { return this.breathRatio; }, function(_setV: Dynamic): Void { this.breathRatio = cast(_setV, Float); }, null, 1.0, TType.TEaseIn, 200.0);
             }
         }
     }
@@ -2656,15 +2656,15 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             blinkPow = [pow_];
             var tw2: Tweenie;
             tw2 = this.tw;
-            var var24: (Void -> Dynamic);
-            var24 = () -> blinkPow[0];
-            var var25: (Void -> Float) = (var24 == null ? null : () -> cast(var24(), Float));
-            var var26: ((Dynamic) -> Void);
-            var26 = (_setV) -> blinkPow[0] = _setV;
-            var var27: ((Float) -> Void);
-            var27 = var26;
+            
+
+            
+            
+
+            
+
             var _tween: Tween;
-            _tween = Tweenie.inlineL357(tw2, var25, var27, null, 0.0, cast(t, Float) * 1000.0);
+            _tween = Tweenie.inlineL357(tw2, function(): Dynamic { return blinkPow[0]; }, function(_setV: Dynamic): Void { blinkPow[0] = _setV; }, null, 0.0, cast(t, Float) * 1000.0);
             var tween: Tween;
             tween = _tween;
             _tween.onUpdate = () -> {
@@ -8328,16 +8328,16 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         mouthSpr4.posChanged = true;
         mouthSpr4.y = 200.0;
         var tw2: Tweenie = (switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).tw;
-        var var8: (Void -> Dynamic) = () -> (switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).mouthSpr.y;
-        var var9: (Void -> Float) = (var8 == null ? null : () -> cast(var8(), Float));
-        var var10: ((Dynamic) -> Void) = function(this_: Dynamic) {
+        
+        
+        
+        
+
+        var _tween: Tween = tw2.create_(function(): Dynamic { return (switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).mouthSpr.y; }, function(this_: Dynamic) {
         var mouthSpr2: HSprite = (switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).mouthSpr;
         mouthSpr2.posChanged = true;
         mouthSpr2.y = cast(this_, Float);
-    };
-        var var11: ((Float) -> Void);
-        var11 = var10;
-        var _tween: Tween = tw2.create_(var9, var11, null, 24.0, TType.TElasticEnd, (switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).spitInf.charge * 1000.0);
+    }, null, 24.0, TType.TElasticEnd, (switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).spitInf.charge * 1000.0);
         (switch (atk) { case __ClosureCtx_15003.Ctx(__param, _): __param; }).playChargeSfx(null, null, false, 0.0, null);
     }
 
@@ -8373,23 +8373,19 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         (switch (wid) { case __ClosureCtx_15040.Ctx(_, __param): __param; }).mouthSpr.setFrame(1);
         (switch (wid) { case __ClosureCtx_15040.Ctx(_, __param): __param; }).delayer.addS(null, function() {
-        var var8: (Void -> Float);
-        var var10: ((Float) -> Void);
+        
+        
         (switch (wid) { case __ClosureCtx_15040.Ctx(_, __param): __param; }).mouthSpr.setFrame(0);
         var tw2: Tweenie = (switch (wid) { case __ClosureCtx_15040.Ctx(_, __param): __param; }).tw;
-        var bossLevel2: (Void -> Dynamic) = () -> (switch (wid) { case __ClosureCtx_15040.Ctx(_, __param): __param; }).mouthSpr.y;
-        if (bossLevel2 == null) {
-            var8 = null;
-        } else {
-            var8 = () -> cast(bossLevel2(), Float);
-        }
-        var var9: ((Dynamic) -> Void) = function(this_: Dynamic) {
+        
+        
+        
+
+        var _tween: Tween = tw2.create_(function(): Dynamic { return (switch (wid) { case __ClosureCtx_15040.Ctx(_, __param): __param; }).mouthSpr.y; }, function(this_: Dynamic) {
         var mouthSpr2: HSprite = (switch (wid) { case __ClosureCtx_15040.Ctx(_, __param): __param; }).mouthSpr;
         mouthSpr2.posChanged = true;
         mouthSpr2.y = cast(this_, Float);
-        };
-        var10 = var9;
-        var _tween: Tween = tw2.create_(var8, var10, null, 200.0, TType.TElasticStart, (switch (wid) { case __ClosureCtx_15040.Ctx(_, __param): __param; }).spitInf.charge * 1000.0);
+        }, null, 200.0, TType.TElasticStart, (switch (wid) { case __ClosureCtx_15040.Ctx(_, __param): __param; }).spitInf.charge * 1000.0);
         _tween.end(() -> (switch (wid) { case __ClosureCtx_15040.Ctx(_, __param): __param; }).mouthSpr.set_visible(false));
     }, cast((switch (wid) { case __ClosureCtx_15040.Ctx(_, __param): __param; }).spitInf.props.delay, Float) * (cast(var210, Int) + 1));
     }
@@ -8426,21 +8422,17 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var63: spine.Event;
         var var324: Int;
         var tw2: Tweenie = (switch (originalX) { case __ClosureCtx_15050.Ctx(_, _, __param): __param; }).tw;
-        var var4: (Void -> Dynamic) = () -> (switch (originalX) { case __ClosureCtx_15050.Ctx(_, _, __param): __param; }).leftArm.rx;
-        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
+        
+        
         var var6: ((Dynamic) -> Void) = (originalY) -> (switch (originalX) { case __ClosureCtx_15050.Ctx(_, _, __param): __param; }).leftArm.rx = cast(originalY, Float);
         var7 = var6;
-        var _tween: Tween = tw2.create_(var5, var7, null, (switch (originalX) { case __ClosureCtx_15050.Ctx(__param, _, _): __param; })[0], TType.TEaseOut, (switch (originalX) { case __ClosureCtx_15050.Ctx(_, _, __param): __param; }).diagoSlashInf.lockAiAfter * 0.5 * 1000.0);
+        var _tween: Tween = tw2.create_(function(): Dynamic { return (switch (originalX) { case __ClosureCtx_15050.Ctx(_, _, __param): __param; }).leftArm.rx; }, var7, null, (switch (originalX) { case __ClosureCtx_15050.Ctx(__param, _, _): __param; })[0], TType.TEaseOut, (switch (originalX) { case __ClosureCtx_15050.Ctx(_, _, __param): __param; }).diagoSlashInf.lockAiAfter * 0.5 * 1000.0);
         var tw3: Tweenie = (switch (originalX) { case __ClosureCtx_15050.Ctx(_, _, __param): __param; }).tw;
-        var var73: (Void -> Dynamic) = () -> (switch (originalX) { case __ClosureCtx_15050.Ctx(_, _, __param): __param; }).leftArm.ry;
-        if (var73 == null) {
-            var74 = null;
-        } else {
-            var74 = () -> cast(var73(), Float);
-        }
+        
+        
         var var75: ((Dynamic) -> Void) = (originalY) -> (switch (originalX) { case __ClosureCtx_15050.Ctx(_, _, __param): __param; }).leftArm.ry = cast(originalY, Float);
         var76 = var75;
-        _tween = tw3.create_(var74, var76, null, (switch (originalX) { case __ClosureCtx_15050.Ctx(_, __param, _): __param; })[0], TType.TEaseOut, (switch (originalX) { case __ClosureCtx_15050.Ctx(_, _, __param): __param; }).diagoSlashInf.lockAiAfter * 0.5 * 1000.0);
+        _tween = tw3.create_(function(): Dynamic { return (switch (originalX) { case __ClosureCtx_15050.Ctx(_, _, __param): __param; }).leftArm.ry; }, var76, null, (switch (originalX) { case __ClosureCtx_15050.Ctx(_, __param, _): __param; })[0], TType.TEaseOut, (switch (originalX) { case __ClosureCtx_15050.Ctx(_, _, __param): __param; }).diagoSlashInf.lockAiAfter * 0.5 * 1000.0);
         var animState: spine.AnimationState = (switch (originalX) { case __ClosureCtx_15050.Ctx(_, _, __param): __param; }).leftArm.anim.state;
         var findAnimation2: spine.Animation = animState.data.skeletonData.findAnimation("idle");
         if (findAnimation2 == null) {

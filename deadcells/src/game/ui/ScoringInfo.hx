@@ -174,23 +174,23 @@ class ScoringInfo extends Process {
             this.destroyed = true;
         } else {
             var tw2: Tweenie = this.tw;
-            var var9: (Void -> Dynamic) = () -> this.root.y;
-            var var10: (Void -> Float) = (var9 == null ? null : () -> cast(var9(), Float));
-            var var11: ((Dynamic) -> Void) = function(_setV: Dynamic) {
+            
+            
+            
+            
+
+            var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.root.y; }, function(_setV: Dynamic) {
         var arg0Root: h2d.Layers = this.root;
         arg0Root.posChanged = true;
         arg0Root.y = cast(_setV, Float);
-    };
-            var var12: ((Float) -> Void);
-            var12 = var11;
-            var _tween: Tween = Tweenie.inlineL357(tw2, var10, var12, null, this.root.y - 20.0, cast 1000);
+    }, null, this.root.y - 20.0, cast 1000);
             var tw3: Tweenie = this.tw;
-            var var28: (Void -> Dynamic) = () -> this.root.alpha;
-            var var29: (Void -> Float) = (var28 == null ? null : () -> cast(var28(), Float));
-            var var30: ((Dynamic) -> Void) = (_setV) -> this.root.alpha = cast(_setV, Float);
-            var var31: ((Float) -> Void);
-            var31 = var30;
-            _tween = Tweenie.inlineL357(tw3, var29, var31, null, 0.0, cast 1000);
+            
+            
+            
+            
+
+            _tween = Tweenie.inlineL357(tw3, function(): Dynamic { return this.root.alpha; }, function(_setV: Dynamic): Void { this.root.alpha = cast(_setV, Float); }, null, 0.0, cast 1000);
             _tween.end(this.destroy);
         }
     }
@@ -213,23 +213,19 @@ class ScoringInfo extends Process {
                 wrapperX = this.wrapper.x;
                 var bounds: h2d.col.Bounds;
                 bounds = this.leftPart.getBounds(null, null);
-                var var12: (Void -> Dynamic);
-                var12 = () -> this.wrapper.x;
-                var var13: (Void -> Float);
-                if (var12 == null) {
-                    var13 = null;
-                } else {
-                    var13 = () -> cast(var12(), Float);
-                }
-                var var14: ((Dynamic) -> Void);
-                var14 = function(_setV: Dynamic) {
+                
+
+                
+                
+                
+
+                
+
+                _tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.wrapper.x; }, function(_setV: Dynamic) {
         var arg0Wrapper: h2d.Object<Dynamic> = this.wrapper;
         arg0Wrapper.posChanged = true;
         arg0Wrapper.x = cast(_setV, Float);
-    };
-                var var15: ((Float) -> Void);
-                var15 = var14;
-                _tween = Tweenie.inlineL357(tw2, var13, var15, null, wrapperX + (bounds.xMax - bounds.xMin), 200.0);
+    }, null, wrapperX + (bounds.xMax - bounds.xMin), 200.0);
                 _tween.end(() -> this.fxCombo());
                 this.previousMultCombo = pr.Game.ME.scoring.getBonusPoints();
             } else {
@@ -249,23 +245,19 @@ class ScoringInfo extends Process {
                 wrapperX2 = this.wrapper.x;
                 var bounds2: h2d.col.Bounds;
                 bounds2 = this.leftPart.getBounds(null, null);
-                var var57: (Void -> Dynamic);
-                var57 = () -> this.wrapper.x;
-                var var58: (Void -> Float);
-                if (var57 == null) {
-                    var58 = null;
-                } else {
-                    var58 = () -> cast(var57(), Float);
-                }
-                var var59: ((Dynamic) -> Void);
-                var59 = function(_setV: Dynamic) {
+                
+
+                
+                
+                
+
+                
+
+                _tween = Tweenie.inlineL357(tw3, function(): Dynamic { return this.wrapper.x; }, function(_setV: Dynamic) {
         var arg0Wrapper: h2d.Object<Dynamic> = this.wrapper;
         arg0Wrapper.posChanged = true;
         arg0Wrapper.x = cast(_setV, Float);
-    };
-                var var60: ((Float) -> Void);
-                var60 = var59;
-                _tween = Tweenie.inlineL357(tw3, var58, var60, null, wrapperX2 - (bounds2.xMax - bounds2.xMin), 200.0);
+    }, null, wrapperX2 - (bounds2.xMax - bounds2.xMin), 200.0);
             }
         }
     }
@@ -295,12 +287,12 @@ class ScoringInfo extends Process {
         var48 = var47;
         _tween = Tweenie.inlineL357(tw3, var46, var48, this.get_pixelScale(), 2.0 * this.get_pixelScale(), t * 1000.0);
         var tw4: Tweenie = this.tw;
-        var var62: (Void -> Dynamic) = () -> this.fxNovaCombo.alpha;
-        var var63: (Void -> Float) = (var62 == null ? null : () -> cast(var62(), Float));
-        var var64: ((Dynamic) -> Void) = (_setV) -> this.fxNovaCombo.alpha = cast(_setV, Float);
-        var var65: ((Float) -> Void);
-        var65 = var64;
-        _tween = Tweenie.inlineL357(tw4, var63, var65, 0.75, 0.0, t * 1000.0);
+        
+        
+        
+        
+
+        _tween = Tweenie.inlineL357(tw4, function(): Dynamic { return this.fxNovaCombo.alpha; }, function(_setV: Dynamic): Void { this.fxNovaCombo.alpha = cast(_setV, Float); }, 0.75, 0.0, t * 1000.0);
         var spr: h2d.Object<Dynamic> = new h2d.Object<Dynamic>(this.leftPart);
         var var77: Float = 22.0 * this.get_pixelScale();
         var var81: Float = 20.0 * this.get_pixelScale();
@@ -324,32 +316,32 @@ class ScoringInfo extends Process {
         text.y = var104;
         t = 0.3;
         var tw5: Tweenie = this.tw;
-        var var108: (Void -> Dynamic) = () -> spr.scaleX;
-        var var109: (Void -> Float) = (var108 == null ? null : () -> cast(var108(), Float));
-        var var110: ((Dynamic) -> Void) = function(_setV: Dynamic) {
+        
+        
+        
+        
+
+        _tween = Tweenie.inlineL357(tw5, function(): Dynamic { return spr.scaleX; }, function(_setV: Dynamic) {
         spr.posChanged = true;
         spr.scaleX = cast(_setV, Float);
-    };
-        var var111: ((Float) -> Void);
-        var111 = var110;
-        _tween = Tweenie.inlineL357(tw5, var109, var111, null, 2.0, t * 1000.0);
+    }, null, 2.0, t * 1000.0);
         var tw6: Tweenie = this.tw;
-        var var119: (Void -> Dynamic) = () -> spr.scaleY;
-        var var120: (Void -> Float) = (var119 == null ? null : () -> cast(var119(), Float));
-        var var121: ((Dynamic) -> Void) = function(_setV: Dynamic) {
+        
+        
+        
+        
+
+        _tween = Tweenie.inlineL357(tw6, function(): Dynamic { return spr.scaleY; }, function(_setV: Dynamic) {
         spr.posChanged = true;
         spr.scaleY = cast(_setV, Float);
-    };
-        var var122: ((Float) -> Void);
-        var122 = var121;
-        _tween = Tweenie.inlineL357(tw6, var120, var122, null, 2.0, t * 1000.0);
+    }, null, 2.0, t * 1000.0);
         var tw7: Tweenie = this.tw;
-        var var131: (Void -> Dynamic) = () -> spr.alpha;
-        var var132: (Void -> Float) = (var131 == null ? null : () -> cast(var131(), Float));
-        var var133: ((Dynamic) -> Void) = (_setV) -> spr.alpha = cast(_setV, Float);
-        var var134: ((Float) -> Void);
-        var134 = var133;
-        _tween = Tweenie.inlineL357(tw7, var132, var134, cast 1, 0.0, t * 1000.0);
+        
+        
+        
+        
+
+        _tween = Tweenie.inlineL357(tw7, function(): Dynamic { return spr.alpha; }, function(_setV: Dynamic): Void { spr.alpha = cast(_setV, Float); }, cast 1, 0.0, t * 1000.0);
         _tween.end(() -> {
         if (spr != null && spr.parent != null) {
             spr.parent.removeChild(spr);
@@ -365,16 +357,16 @@ class ScoringInfo extends Process {
         this.previousTime = Std.int(pr.Game.ME.scoring.getTimeLeftS());
         var t: Float = 0.3;
         var tw2: Tweenie = this.tw;
-        var var10: (Void -> Dynamic) = () -> this.fxNovaTime.scaleX;
-        var var11: (Void -> Float) = (var10 == null ? null : () -> cast(var10(), Float));
-        var var12: ((Dynamic) -> Void) = function(_setV: Dynamic) {
+        
+        
+        
+        
+
+        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.fxNovaTime.scaleX; }, function(_setV: Dynamic) {
         var arg0FxNovaTime: HSprite = this.fxNovaTime;
         arg0FxNovaTime.posChanged = true;
         arg0FxNovaTime.scaleX = cast(_setV, Float);
-    };
-        var var13: ((Float) -> Void);
-        var13 = var12;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var11, var13, this.get_pixelScale() * 0.5, this.get_pixelScale(), t * 1000.0);
+    }, this.get_pixelScale() * 0.5, this.get_pixelScale(), t * 1000.0);
         var tw3: Tweenie = this.tw;
         var var44: (Void -> Dynamic) = () -> this.fxNovaTime.scaleY;
         var var45: (Void -> Float) = (var44 == null ? null : () -> cast(var44(), Float));
@@ -416,32 +408,32 @@ class ScoringInfo extends Process {
         text.y = var105;
         t = 0.3;
         var tw5: Tweenie = this.tw;
-        var var109: (Void -> Dynamic) = () -> spr.scaleX;
-        var var110: (Void -> Float) = (var109 == null ? null : () -> cast(var109(), Float));
-        var var111: ((Dynamic) -> Void) = function(_setV: Dynamic) {
+        
+        
+        
+        
+
+        _tween = Tweenie.inlineL357(tw5, function(): Dynamic { return spr.scaleX; }, function(_setV: Dynamic) {
         spr.posChanged = true;
         spr.scaleX = cast(_setV, Float);
-    };
-        var var112: ((Float) -> Void);
-        var112 = var111;
-        _tween = Tweenie.inlineL357(tw5, var110, var112, null, 2.0, t * 1000.0);
+    }, null, 2.0, t * 1000.0);
         var tw6: Tweenie = this.tw;
-        var var120: (Void -> Dynamic) = () -> spr.scaleY;
-        var var121: (Void -> Float) = (var120 == null ? null : () -> cast(var120(), Float));
-        var var122: ((Dynamic) -> Void) = function(_setV: Dynamic) {
+        
+        
+        
+        
+
+        _tween = Tweenie.inlineL357(tw6, function(): Dynamic { return spr.scaleY; }, function(_setV: Dynamic) {
         spr.posChanged = true;
         spr.scaleY = cast(_setV, Float);
-    };
-        var var123: ((Float) -> Void);
-        var123 = var122;
-        _tween = Tweenie.inlineL357(tw6, var121, var123, null, 2.0, t * 1000.0);
+    }, null, 2.0, t * 1000.0);
         var tw7: Tweenie = this.tw;
-        var var132: (Void -> Dynamic) = () -> spr.alpha;
-        var var133: (Void -> Float) = (var132 == null ? null : () -> cast(var132(), Float));
-        var var134: ((Dynamic) -> Void) = (_setV) -> spr.alpha = cast(_setV, Float);
-        var var135: ((Float) -> Void);
-        var135 = var134;
-        _tween = Tweenie.inlineL357(tw7, var133, var135, cast 1, 0.0, t * 1000.0);
+        
+        
+        
+        
+
+        _tween = Tweenie.inlineL357(tw7, function(): Dynamic { return spr.alpha; }, function(_setV: Dynamic): Void { spr.alpha = cast(_setV, Float); }, cast 1, 0.0, t * 1000.0);
         _tween.end(() -> {
         if (spr != null && spr.parent != null) {
             spr.parent.removeChild(spr);

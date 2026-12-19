@@ -160,12 +160,12 @@ class Window extends Process {
             var var81: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
             new h2d.Interactive(var76, var81, this.win, null);
             var tw2: Tweenie = this.tw;
-            var var30: (Void -> Dynamic) = () -> this.root.alpha;
-            var var31: (Void -> Float) = (var30 == null ? null : () -> cast(var30(), Float));
-            var var32: ((Dynamic) -> Void) = (_setV) -> this.root.alpha = cast(_setV, Float);
-            var var33: ((Float) -> Void);
-            var33 = var32;
-            var _tween: Tween = Tweenie.inlineL357(tw2, var31, var33, null, 0.0, cast 300);
+            
+            
+            
+            
+
+            var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.root.alpha; }, function(_setV: Dynamic): Void { this.root.alpha = cast(_setV, Float); }, null, 0.0, cast 300);
             _tween.end(this.destroy);
         }
     }

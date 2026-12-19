@@ -146,14 +146,14 @@ class Teleportation extends GameCinematic {
                     curLevelViewport3 = pr.Game.ME.curLevel.viewport;
                     var tw4: Tweenie;
                     tw4 = curLevelViewport3.tw;
-                    var var152: (Void -> Dynamic);
-                    var152 = () -> curLevelViewport3.zoom;
-                    var var153: (Void -> Float) = (var152 == null ? null : () -> cast(var152(), Float));
-                    var var154: ((Dynamic) -> Void);
-                    var154 = (var1) -> curLevelViewport3.set_zoom(cast(var1, Float));
-                    var var155: ((Float) -> Void);
-                    var155 = var154;
-                    tw4.create_(var153, var155, null, 1.7, null, 400.0).update(curLevelViewport3.updateSizes);
+                    
+
+                    
+                    
+
+                    
+
+                    tw4.create_(function(): Dynamic { return curLevelViewport3.zoom; }, function(var1: Dynamic): Void { curLevelViewport3.set_zoom(cast(var1, Float)); }, null, 1.7, null, 400.0).update(curLevelViewport3.updateSizes);
                     pr.Game.ME.curLevel.fx.teleportLightBeam((from.cx + from.xr) * 24.0, 200, 0.4);
                     pr.Game.ME.curLevel.fx.customMask(16776658, 1.0, 0.2, 0.2, 0.2, false);
                     var cd4: Cooldown;

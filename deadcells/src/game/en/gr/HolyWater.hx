@@ -86,7 +86,7 @@ class HolyRain extends Entity {
 
     public override function init(): Void {
         var var9: String;
-        var var36: (Void -> Float);
+        
         var var38: ((Float) -> Void);
         super.init();
         var item3: tool.InventItem = this.item;
@@ -131,15 +131,11 @@ class HolyRain extends Entity {
             var parent3: Entity = this.parent;
             this._level.scroller.lightningPos = this._level.viewport.getNormalizeScreenPos((parent2.cx + parent2.xr) * 24.0, (parent3.cy + parent3.yr) * 24.0 - parent3.hei * 0.5 - 192.0);
             var tw2: Tweenie = this._level.tw;
-            var var35: (Void -> Dynamic) = () -> this._level.scroller.lightningAmount;
-            if (var35 == null) {
-                var36 = null;
-            } else {
-                var36 = () -> cast(var35(), Float);
-            }
-            var var37: ((Dynamic) -> Void) = (_setV) -> { this._level.scroller.lightningAmount = cast(_setV, Float); };
-            var38 = var37;
-            var _tween: Tween = tw2.create_(var36, var38, cast 1, 0.0, TType.TEaseIn, 1000.0);
+            
+            
+            
+
+            var _tween: Tween = tw2.create_(function(): Dynamic { return this._level.scroller.lightningAmount; }, function(_setV: Dynamic): Void { this._level.scroller.lightningAmount = cast(_setV, Float); }, cast 1, 0.0, TType.TEaseIn, 1000.0);
         }
         var thunderSoundsDeck: Array<hxd.res.Sound> = [(cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/cliff_thunder1.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/cliff_thunder2.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/cliff_thunder3.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/cliff_thunder4.wav", hxd.res.Sound); }) : hxd.res.Sound)];
         var sound: hxd.res.Sound = thunderSoundsDeck[Std.random(thunderSoundsDeck.length - 1 + 1)];

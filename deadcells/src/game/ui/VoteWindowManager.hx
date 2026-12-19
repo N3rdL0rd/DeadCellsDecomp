@@ -222,13 +222,13 @@ class VoteWindowManager extends Process {
         } else {
             var44 = Std.int(this.get_pixelScale());
         }
-        var getter1: (Void -> Dynamic) = () -> cast this.root.y;
-        var setter1: ((Dynamic) -> Void) = function(_setV: Dynamic) {
+        
+        
+        var _tween: Tween = tw2.create_(function(): Dynamic { return cast this.root.y; }, function(_setV: Dynamic) {
             var arg0Root: h2d.Layers = this.root;
             arg0Root.posChanged = true;
             arg0Root.y = cast(_setV, Float);
-        };
-        var _tween: Tween = tw2.create_(getter1, setter1, null, var44, TType.TEaseIn, 300.0);
+        }, null, var44, TType.TEaseIn, 300.0);
         this.onVoteChange();
     }
 }

@@ -65,13 +65,13 @@ class PurpleTeleport extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
 
-        var var7: ((Float) -> Void);
+        
         var tw2: Tweenie = this.tw;
-        var var4: (Void -> Dynamic) = () -> hero.sprAlpha;
-        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
-        var var6: ((Dynamic) -> Void) = (this_) -> hero.set_sprAlpha(cast(this_, Float));
-        var7 = var6;
-        var _tween: Tween = tw2.create_(var5, var7, null, 0.0, null, 1000.0);
+        
+        
+        
+
+        var _tween: Tween = tw2.create_(function(): Dynamic { return hero.sprAlpha; }, function(this_: Dynamic): Void { hero.set_sprAlpha(cast(this_, Float)); }, null, 0.0, null, 1000.0);
     
         }, 0, null);
         this.cm.__add(function(): Void {
@@ -79,13 +79,13 @@ class PurpleTeleport extends GameCinematic {
     
         }, 1300, null);
         this.cm.__add(function() {
-        var var6: ((Float) -> Void);
+        
         var arg0Tw: Tweenie = this.tw;
-        var var3: (Void -> Dynamic) = () -> this.mask.alpha;
-        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
-        var var5: ((Dynamic) -> Void) = (_setV) -> this.mask.alpha = cast(_setV, Float);
-        var6 = var5;
-        var _tween: Tween = arg0Tw.create_(var4, var6, cast 0, 1.0, null, cast 1000);
+        
+        
+        
+
+        var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.mask.alpha; }, function(_setV: Dynamic): Void { this.mask.alpha = cast(_setV, Float); }, cast 0, 1.0, null, cast 1000);
     }, 0, null);
         this.cm.__add(function(): Void {
 

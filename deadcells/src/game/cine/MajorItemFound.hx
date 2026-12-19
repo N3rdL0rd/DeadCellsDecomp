@@ -83,17 +83,17 @@ class MajorItemFound extends GameCinematic {
         }, 200, null);
         this.cm.__add(function(): Void {
 
-        var var7: ((Float) -> Void);
+        
         var tw2: Tweenie = this.tw;
-        var var4: (Void -> Dynamic) = () -> this.icon.x;
-        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
-        var var6: ((Dynamic) -> Void) = function(this_: Dynamic) {
+        
+        
+        
+
+        var _tween: Tween = tw2.create_(function(): Dynamic { return this.icon.x; }, function(this_: Dynamic) {
         var icon2: Icon = this.icon;
         icon2.posChanged = true;
         icon2.x = cast(this_, Float);
-    };
-        var7 = var6;
-        var _tween: Tween = tw2.create_(var5, var7, null, (hero.cx + hero.xr) * 24.0 + hero.dir * 35, null, 1200.0);
+    }, null, (hero.cx + hero.xr) * 24.0 + hero.dir * 35, null, 1200.0);
         _tween.end(function(): Void {
 
         var var3: String = (null == null ? null : Std.string(null));
@@ -104,17 +104,17 @@ class MajorItemFound extends GameCinematic {
         }, 0, null);
         this.cm.__add(function(): Void {
 
-        var var7: ((Float) -> Void);
+        
         var tw2: Tweenie = this.tw;
-        var var4: (Void -> Dynamic) = () -> this.icon.y;
-        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
-        var var6: ((Dynamic) -> Void) = function(this_: Dynamic) {
+        
+        
+        
+
+        var _tween: Tween = tw2.create_(function(): Dynamic { return this.icon.y; }, function(this_: Dynamic) {
         var icon2: Icon = this.icon;
         icon2.posChanged = true;
         icon2.y = cast(this_, Float);
-    };
-        var7 = var6;
-        var _tween: Tween = tw2.create_(var5, var7, null, (hero.cy + hero.yr) * 24.0 - hero.hei * 0.5, null, 800.0);
+    }, null, (hero.cy + hero.yr) * 24.0 - hero.hei * 0.5, null, 800.0);
     
         }, 0, null);
         this.cm.__add(function() {
@@ -162,17 +162,17 @@ class MajorItemFound extends GameCinematic {
         }, 300, null);
         this.cm.__add(function(): Void {
 
-        var var7: ((Float) -> Void);
+        
         var tw2: Tweenie = this.tw;
-        var var4: (Void -> Dynamic) = () -> this.icon.x;
-        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
-        var var6: ((Dynamic) -> Void) = function(this_: Dynamic) {
+        
+        
+        
+
+        var _tween: Tween = tw2.create_(function(): Dynamic { return this.icon.x; }, function(this_: Dynamic) {
         var icon2: Icon = this.icon;
         icon2.posChanged = true;
         icon2.x = cast(this_, Float);
-    };
-        var7 = var6;
-        var _tween: Tween = tw2.create_(var5, var7, null, (hero.cx + hero.xr) * 24.0 + hero.dir * 20, TType.TEaseOut, 200.0);
+    }, null, (hero.cx + hero.xr) * 24.0 + hero.dir * 20, TType.TEaseOut, 200.0);
         _tween.end(function(): Void {
 
         var var3: String = (null == null ? null : Std.string(null));
@@ -208,32 +208,32 @@ class MajorItemFound extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
 
-        var var7: ((Float) -> Void);
+        
         var tw2: Tweenie = this.tw;
-        var var4: (Void -> Dynamic) = () -> this.icon.x;
-        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
-        var var6: ((Dynamic) -> Void) = function(this_: Dynamic) {
+        
+        
+        
+
+        var _tween: Tween = tw2.create_(function(): Dynamic { return this.icon.x; }, function(this_: Dynamic) {
         var icon2: Icon = this.icon;
         icon2.posChanged = true;
         icon2.x = cast(this_, Float);
-    };
-        var7 = var6;
-        var _tween: Tween = tw2.create_(var5, var7, (hero.cx + hero.xr) * 24.0 + hero.dir * 20, (hero.cx + hero.xr) * 24.0, null, 300.0);
+    }, (hero.cx + hero.xr) * 24.0 + hero.dir * 20, (hero.cx + hero.xr) * 24.0, null, 300.0);
     
         }, 0, null);
         this.cm.__add(function(): Void {
 
-        var var7: ((Float) -> Void);
+        
         var tw2: Tweenie = this.tw;
-        var var4: (Void -> Dynamic) = () -> this.icon.y;
-        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
-        var var6: ((Dynamic) -> Void) = function(this_: Dynamic) {
+        
+        
+        
+
+        var _tween: Tween = tw2.create_(function(): Dynamic { return this.icon.y; }, function(this_: Dynamic) {
         var icon2: Icon = this.icon;
         icon2.posChanged = true;
         icon2.y = cast(this_, Float);
-    };
-        var7 = var6;
-        var _tween: Tween = tw2.create_(var5, var7, null, hero.get_headY() - 20.0, null, 450.0);
+    }, null, hero.get_headY() - 20.0, null, 450.0);
     
         }, 0, null);
         this.cm.__add(function(): Void {

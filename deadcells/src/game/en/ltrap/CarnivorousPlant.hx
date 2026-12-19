@@ -700,8 +700,8 @@ class CarnivorousPlant extends en.LevelTrap {
         var var1584: Float;
         var heroCd: tool.Cooldown;
         var var1634: Int;
-        var var65: (Void -> Float);
-        var var67: ((Float) -> Void);
+        
+        
         var var72: (Void -> Void);
         var cd2: tool.Cooldown = this.cd;
         cd2._unsetK(796917760);
@@ -1428,15 +1428,11 @@ class CarnivorousPlant extends en.LevelTrap {
         var p: HParticle = this._level.fx.playEnmAnim("fxPlanteCarnivore", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir, 0.33, null, null);
         this.plantStretch = 1.5;
         var tw2: Tweenie = this.tw;
-        var var64: (Void -> Dynamic) = () -> this.plantStretch;
-        if (var64 == null) {
-            var65 = null;
-        } else {
-            var65 = () -> cast(var64(), Float);
-        }
-        var var66: ((Dynamic) -> Void) = (_setV) -> this.plantStretch = cast(_setV, Float);
-        var67 = var66;
-        var _tween: Tween = tw2.create_(var65, var67, null, 1.0, TType.TElasticEnd, 100.0);
+        
+        
+        
+
+        var _tween: Tween = tw2.create_(function(): Dynamic { return this.plantStretch; }, function(_setV: Dynamic): Void { this.plantStretch = cast(_setV, Float); }, null, 1.0, TType.TElasticEnd, 100.0);
         var var71: (Void -> Tween) = function(): Tween {
         var var11: ((Float) -> Void);
         var var15: Float;

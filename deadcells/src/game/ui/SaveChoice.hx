@@ -237,26 +237,26 @@ class SaveChoice extends Process {
         fb3.y = y2 - var196;
         this.fControlLabel.alpha = 0.0;
         var tw2: Tweenie = this.tw;
-        var var72: (Void -> Dynamic) = () -> this.fb.y;
-        var var202: (Void -> Float) = (var72 == null ? null : () -> cast(var72(), Float));
-        var var73: ((Dynamic) -> Void) = function(_setV: Dynamic) {
+        
+        
+        
+        
+
+        var fbY: Float = this.fb.y;
+        var var210: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        var _tween: Tween = tw2.create_(function(): Dynamic { return this.fb.y; }, function(_setV: Dynamic) {
         var arg0Fb: FlowBox = this.fb;
         arg0Fb.posChanged = true;
         arg0Fb.y = cast(_setV, Float);
-    };
-        var var74: ((Float) -> Void);
-        var74 = var73;
-        var fbY: Float = this.fb.y;
-        var var210: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        var _tween: Tween = tw2.create_(var202, var74, null, fbY + var210, TType.TBurnIn, 150.0);
+    }, null, fbY + var210, TType.TBurnIn, 150.0);
         _tween.onEnd = function() {
-        var var6: ((Float) -> Void);
+        
         var arg0Tw: Tweenie = this.tw;
-        var var3: (Void -> Dynamic) = () -> this.fControlLabel.alpha;
-        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
-        var var5: ((Dynamic) -> Void) = (_setV) -> this.fControlLabel.alpha = cast(_setV, Float);
-        var6 = var5;
-        var _tween: Tween = Tweenie.inlineL357(arg0Tw, var4, var6, null, 1.0, 100.0);
+        
+        
+        
+
+        var _tween: Tween = Tweenie.inlineL357(arg0Tw, function(): Dynamic { return this.fControlLabel.alpha; }, function(_setV: Dynamic): Void { this.fControlLabel.alpha = cast(_setV, Float); }, null, 1.0, 100.0);
     };
     }
 
@@ -321,19 +321,19 @@ class SaveChoice extends Process {
                 if (v02 == null) {
                     throw "Castle - GUI : there is no float value for " + "ts_speedCursor";
                 }
-                var var53: (Void -> Dynamic);
-                var53 = () -> this.sliderScroller.x;
-                var var218: (Void -> Float) = (var53 == null ? null : () -> cast(var53(), Float));
-                var var54: ((Dynamic) -> Void);
-                var54 = function(_setV: Dynamic) {
+                
+
+                
+                
+
+                
+
+                var _tween: Tween;
+                _tween = tw2.create_(function(): Dynamic { return this.sliderScroller.x; }, function(_setV: Dynamic) {
         var arg0SliderScroller: HSprite = this.sliderScroller;
         arg0SliderScroller.posChanged = true;
         arg0SliderScroller.x = cast(_setV, Float);
-    };
-                var var55: ((Float) -> Void);
-                var55 = var54;
-                var _tween: Tween;
-                _tween = tw2.create_(var218, var55, null, boxScrollerX2 + var205 * (var213 < 0.0 ? 0.0 : (var213 > 1.0 ? 1.0 : var213)), TType.TEaseOut, cast(v02, Float) * 1000.0);
+    }, null, boxScrollerX2 + var205 * (var213 < 0.0 ? 0.0 : (var213 > 1.0 ? 1.0 : var213)), TType.TEaseOut, cast(v02, Float) * 1000.0);
                 var tw3: Tweenie;
                 tw3 = this.tw;
                 var v03: Null<Float>;
@@ -341,18 +341,18 @@ class SaveChoice extends Process {
                 if (v03 == null) {
                     throw "Castle - GUI : there is no float value for " + "ts_speedCursor";
                 }
-                var var238: (Void -> Dynamic);
-                var238 = () -> this.fSave.x;
-                var var239: (Void -> Float) = (var238 == null ? null : () -> cast(var238(), Float));
-                var var240: ((Dynamic) -> Void);
-                var240 = function(_setV: Dynamic) {
+                
+
+                
+                
+
+                
+
+                _tween = tw3.create_(function(): Dynamic { return this.fSave.x; }, function(_setV: Dynamic) {
         var arg0FSave: h2d.Flow = this.fSave;
         arg0FSave.posChanged = true;
         arg0FSave.x = cast(_setV, Float);
-    };
-                var var241: ((Float) -> Void);
-                var241 = var240;
-                _tween = tw3.create_(var239, var241, null, newX, TType.TEaseOut, cast(v03, Float) * 1000.0);
+    }, null, newX, TType.TEaseOut, cast(v03, Float) * 1000.0);
             }
         } else {
             var fSave3: h2d.Flow = this.fSave;
@@ -492,18 +492,18 @@ class SaveChoice extends Process {
             var tw2: Tweenie = this.tw;
             tw2.create_(function(): Dynamic { return this.fControlLabel.alpha; }, function(var1: Dynamic): Void { this.fControlLabel.alpha = cast(var1, Float); }, null, 0.0, null, 100.0);
             var tw3: Tweenie = this.tw;
-            var var60: (Void -> Dynamic) = () -> this.fb.y;
-            var var61: (Void -> Float) = (var60 == null ? null : () -> cast(var60(), Float));
-            var var62: ((Dynamic) -> Void) = function(var1: Dynamic) {
+            
+            
+            
+            
+
+            var fbY: Float = this.fb.y;
+            var var69: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+            tw3.create_(function(): Dynamic { return this.fb.y; }, function(var1: Dynamic) {
         var arg0Fb: FlowBox = this.fb;
         arg0Fb.posChanged = true;
         arg0Fb.y = cast(var1, Float);
-    };
-            var var63: ((Float) -> Void);
-            var63 = var62;
-            var fbY: Float = this.fb.y;
-            var var69: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-            tw3.create_(var61, var63, null, fbY - var69, TType.TBurnIn, 150.0).onEnd = () -> this.destroyed = true;
+    }, null, fbY - var69, TType.TBurnIn, 150.0).onEnd = () -> this.destroyed = true;
             if (this.controller != null) {
                 this.controller.dispose();
             }

@@ -19146,15 +19146,15 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public static function __anon_29323(arg0: __ClosureCtx_14712): Tween {
         var tw2: Tweenie = (switch (arg0) { case __ClosureCtx_14712.Ctx(__param, _, _): __param; }).tw;
-        var var4: (Void -> Dynamic) = () -> (switch (arg0) { case __ClosureCtx_14712.Ctx(_, _, __param): __param; }).y;
-        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
-        var var6: ((Dynamic) -> Void) = function(offsetY: Dynamic) {
+        
+        
+        
+        
+
+        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return (switch (arg0) { case __ClosureCtx_14712.Ctx(_, _, __param): __param; }).y; }, function(offsetY: Dynamic) {
         (switch (arg0) { case __ClosureCtx_14712.Ctx(_, _, __param): __param; }).posChanged = true;
         (switch (arg0) { case __ClosureCtx_14712.Ctx(_, _, __param): __param; }).y = cast(offsetY, Float);
-    };
-        var var7: ((Float) -> Void);
-        var7 = var6;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var5, var7, (switch (arg0) { case __ClosureCtx_14712.Ctx(__param, _, _): __param; }).lvlDisp.emitterSpot.y, (switch (arg0) { case __ClosureCtx_14712.Ctx(__param, _, _): __param; }).lvlDisp.emitterSpot.y - (10 + (switch (arg0) { case __ClosureCtx_14712.Ctx(_, __param, _): __param; })) * 24, cast 5000);
+    }, (switch (arg0) { case __ClosureCtx_14712.Ctx(__param, _, _): __param; }).lvlDisp.emitterSpot.y, (switch (arg0) { case __ClosureCtx_14712.Ctx(__param, _, _): __param; }).lvlDisp.emitterSpot.y - (10 + (switch (arg0) { case __ClosureCtx_14712.Ctx(_, __param, _): __param; })) * 24, cast 5000);
         return _tween;
     }
 

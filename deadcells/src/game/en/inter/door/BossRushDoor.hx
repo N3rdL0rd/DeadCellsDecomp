@@ -332,10 +332,10 @@ class BossRushDoor extends en.Interactive {
     };
             return;
         }
-        var var14: ((Dynamic) -> Void) = (var1) -> viewport2.set_zoom(cast(var1, Float));
-        var var15: ((Float) -> Void);
-        var15 = var14;
-        tw2.create_(var13, var15, null, 1.25, null, 250.0).update(viewport2.updateSizes);
+        
+        
+
+        tw2.create_(var13, function(var1: Dynamic): Void { viewport2.set_zoom(cast(var1, Float)); }, null, 1.25, null, 250.0).update(viewport2.updateSizes);
         this._level.viewport.showFocus((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 120.0);
         var viewport3: Viewport = this._level.viewport;
         var var68: Float = (this.cx + this.xr) * 24.0;

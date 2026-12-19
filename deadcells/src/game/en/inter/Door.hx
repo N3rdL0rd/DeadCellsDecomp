@@ -696,29 +696,29 @@ class Door extends en.Interactive {
         var _tween: Tween;
         if (cast(finalRatio, Float) < 1.0) {
             var tw2: Tweenie = this.tw;
-            var var15: (Void -> Dynamic) = () -> this.fxOpenFactor;
-            var var16: (Void -> Float) = (var15 == null ? null : () -> cast(var15(), Float));
-            var var17: ((Dynamic) -> Void) = (_setV) -> this.fxOpenFactor = cast(_setV, Float);
-            var var18: ((Float) -> Void);
-            var18 = var17;
+            
+            
+            
+            
+
             var var11: Null<Float> = cast 0;
             var var49: Float = this.openFactor + 0.09;
             var var19: TType = TType.TLinear;
             var var20: Null<Float> = (durationMs != null ? (cast(durationMs, Int) : Float) : null);
-            _tween = tw2.create_(var16, var18, var11, var49, var19, var20);
+            _tween = tw2.create_(function(): Dynamic { return this.fxOpenFactor; }, function(_setV: Dynamic): Void { this.fxOpenFactor = cast(_setV, Float); }, var11, var49, var19, var20);
             _tween.chainMs(this.openFactor, TType.TEaseOut, cast(durationMs, Int) * 1.5);
         } else {
             var tw3: Tweenie = this.tw;
-            var var59: (Void -> Dynamic) = () -> this.fxOpenFactor;
-            var var60: (Void -> Float) = (var59 == null ? null : () -> cast(var59(), Float));
-            var var61: ((Dynamic) -> Void) = (_setV) -> this.fxOpenFactor = cast(_setV, Float);
-            var var62: ((Float) -> Void);
-            var62 = var61;
+            
+            
+            
+            
+
             var var65: Null<Float> = cast 0;
             var openFactor2: Float = this.openFactor;
             var var67: TType = TType.TEaseOut;
             var var70: Null<Float> = (durationMs != null ? (cast(durationMs, Int) : Float) : null);
-            _tween = tw3.create_(var60, var62, var65, openFactor2, var67, var70);
+            _tween = tw3.create_(function(): Dynamic { return this.fxOpenFactor; }, function(_setV: Dynamic): Void { this.fxOpenFactor = cast(_setV, Float); }, var65, openFactor2, var67, var70);
         }
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(50331648, 2.0 * this.cd.baseFps, false);
@@ -784,12 +784,12 @@ class Door extends en.Interactive {
         this._level.viewport.bumpDir(this.dir, null);
         this.openFactor = 1.0;
         var tw2: Tweenie = this.tw;
-        var var38: (Void -> Dynamic) = () -> this.fxOpenFactor;
-        var var39: (Void -> Float) = (var38 == null ? null : () -> cast(var38(), Float));
-        var var40: ((Dynamic) -> Void) = (_setV) -> this.fxOpenFactor = cast(_setV, Float);
-        var var41: ((Float) -> Void);
-        var41 = var40;
-        var _tween: Tween = tw2.create_(var39, var41, cast 0, 1.0, TType.TLinear, cast 200);
+        
+        
+        
+        
+
+        var _tween: Tween = tw2.create_(function(): Dynamic { return this.fxOpenFactor; }, function(_setV: Dynamic): Void { this.fxOpenFactor = cast(_setV, Float); }, cast 0, 1.0, TType.TLinear, cast 200);
         _tween.delayMs(50.0);
         _tween.end(() -> this._level.viewport.shakeS(0.7, 0.4, 1.5)).chainMs(0.7, TType.TEaseOut, cast 1500);
         this._level.lAudio.playEventAt(this.openSfx, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
@@ -837,17 +837,13 @@ class Door extends en.Interactive {
         this._level.viewport.bumpAng((this.dir == 1 ? 0.0 : 3.14), null);
         this.openFactor = 0.0;
         var tw2: Tweenie = this.tw;
-        var var20: (Void -> Dynamic) = () -> this.fxOpenFactor;
-        var var21: (Void -> Float);
-        if (var20 == null) {
-            var21 = null;
-        } else {
-            var21 = () -> cast(var20(), Float);
-        }
-        var var22: ((Dynamic) -> Void) = (_setV) -> this.fxOpenFactor = cast(_setV, Float);
-        var var23: ((Float) -> Void);
-        var23 = var22;
-        var _tween: Tween = tw2.create_(var21, var23, null, 0.0, TType.TEaseIn, cast 230);
+        
+        
+        
+        
+        
+
+        var _tween: Tween = tw2.create_(function(): Dynamic { return this.fxOpenFactor; }, function(_setV: Dynamic): Void { this.fxOpenFactor = cast(_setV, Float); }, null, 0.0, TType.TEaseIn, cast 230);
         _tween.end(() -> {
         var audioRecv = this._level.lAudio;
         var loader: hxd.res.Loader = hxd.Res.get_loader();
@@ -901,15 +897,11 @@ class Door extends en.Interactive {
         this._level.fx.hitLines((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.lastHitDir, 8933662, null);
         this._level.fx.wood((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 25, this.lastHitDir);
         var tw2: Tweenie = this.tw;
-        var var20: (Void -> Dynamic) = () -> this.fxOpenFactor;
-        if (var20 == null) {
-            var21 = null;
-        } else {
-            var21 = () -> cast(var20(), Float);
-        }
+        
+        
         var var22: ((Dynamic) -> Void) = (_setV) -> this.fxOpenFactor = cast(_setV, Float);
         var23 = var22;
-        var _tween: Tween = tw2.create_(var21, var23, 0.08 + Math.random() * 0.039999999999999994, 0.0, TType.TLinear, 150.0);
+        var _tween: Tween = tw2.create_(function(): Dynamic { return this.fxOpenFactor; }, var23, 0.08 + Math.random() * 0.039999999999999994, 0.0, TType.TLinear, 150.0);
         if (a.carrier != null) {
             var96 = a.carrier;
         } else {

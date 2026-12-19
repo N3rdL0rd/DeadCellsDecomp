@@ -518,17 +518,13 @@ class TreasureChest extends en.Interactive {
         Lib.shuffleArray((cast this.mobContent : Array<Dynamic>), Std.random);
         var viewport2: Viewport = this._level.viewport;
         var tw2: Tweenie = viewport2.tw;
-        var var32: (Void -> Dynamic) = () -> viewport2.zoom;
-        var var33: (Void -> Float);
-        if (var32 == null) {
-            var33 = null;
-        } else {
-            var33 = () -> cast(var32(), Float);
-        }
-        var var34: ((Dynamic) -> Void) = (var1) -> viewport2.set_zoom(cast(var1, Float));
-        var var35: ((Float) -> Void);
-        var35 = var34;
-        tw2.create_(var33, var35, null, 1.0, null, 500.0).update(viewport2.updateSizes);
+        
+        
+        
+        
+        
+
+        tw2.create_(function(): Dynamic { return viewport2.zoom; }, function(var1: Dynamic): Void { viewport2.set_zoom(cast(var1, Float)); }, null, 1.0, null, 500.0).update(viewport2.updateSizes);
         this.isFocused = false;
         var userUserStats: UserStats = this._level.game.user.userStats;
         userUserStats.normalChestOpened++;
@@ -2643,14 +2639,14 @@ class TreasureChest extends en.Interactive {
                 viewport3 = this._level.viewport;
                 var tw3: Tweenie;
                 tw3 = viewport3.tw;
-                var var2114: (Void -> Dynamic);
-                var2114 = () -> viewport3.zoom;
-                var var2115: (Void -> Float) = (var2114 == null ? null : () -> cast(var2114(), Float));
-                var var2116: ((Dynamic) -> Void);
-                var2116 = (var1) -> viewport3.set_zoom(cast(var1, Float));
-                var var2117: ((Float) -> Void);
-                var2117 = var2116;
-                tw3.create_(var2115, var2117, null, 1.0, null, 500.0).update(viewport3.updateSizes);
+                
+
+                
+                
+
+                
+
+                tw3.create_(function(): Dynamic { return viewport3.zoom; }, function(var1: Dynamic): Void { viewport3.set_zoom(cast(var1, Float)); }, null, 1.0, null, 500.0).update(viewport3.updateSizes);
                 this.isFocused = false;
             }
         }

@@ -216,9 +216,9 @@ class CellFlask extends en.deco.Pendulum {
         var iiKind16: tool.InventItemKind;
         var dataItem16: cdb.Types.IndexId<Dynamic, Dynamic>;
         var iiKind17: tool.InventItemKind;
-        var var55: (Void -> Float);
+        
         var var57: ((Float) -> Void);
-        var var539: (Void -> Float);
+        
         var var541: ((Float) -> Void);
         this.invItem = ii.clone(false, null);
         var iiKind: tool.InventItemKind = ii.kind;
@@ -924,25 +924,17 @@ class CellFlask extends en.deco.Pendulum {
         if (!immediate) {
             this.liquid.alpha = this.glow.alpha = 0.0;
             var tw2: Tweenie = this.tw;
-            var var54: (Void -> Dynamic) = () -> this.glow.alpha;
-            if (var54 == null) {
-                var55 = null;
-            } else {
-                var55 = () -> cast(var54(), Float);
-            }
-            var var56: ((Dynamic) -> Void) = (_setV) -> this.glow.alpha = cast(_setV, Float);
-            var57 = var56;
-            var _tween: Tween = Tweenie.inlineL357(tw2, var55, var57, null, 0.5 + Math.random() * 0.5, 300.0);
+            
+            
+            
+
+            var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.glow.alpha; }, function(_setV: Dynamic): Void { this.glow.alpha = cast(_setV, Float); }, null, 0.5 + Math.random() * 0.5, 300.0);
             var tw3: Tweenie = this.tw;
-            var var538: (Void -> Dynamic) = () -> this.liquid.alpha;
-            if (var538 == null) {
-                var539 = null;
-            } else {
-                var539 = () -> cast(var538(), Float);
-            }
-            var var540: ((Dynamic) -> Void) = (_setV) -> this.liquid.alpha = cast(_setV, Float);
-            var541 = var540;
-            _tween = Tweenie.inlineL357(tw3, var539, var541, null, 1.0, 300.0);
+            
+            
+            
+
+            _tween = Tweenie.inlineL357(tw3, function(): Dynamic { return this.liquid.alpha; }, function(_setV: Dynamic): Void { this.liquid.alpha = cast(_setV, Float); }, null, 1.0, 300.0);
             this._level.fx.flaskUnlocked(this, (StringTools.startsWith(colorLiquid, "Red") ? 16711680 : (StringTools.startsWith(colorLiquid, "Green") ? 244227 : (StringTools.startsWith(colorLiquid, "Purple") ? 15218410 : 16777215))));
         }
     }

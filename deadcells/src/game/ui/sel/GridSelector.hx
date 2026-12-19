@@ -345,16 +345,16 @@ class GridSelector extends Process {
         }
         var tweenTime: Float = (this.disableNextScrollTween ? 0.0 : this.scrollTweenTime);
         var tw2: Tweenie = this.tw;
-        var var25: (Void -> Dynamic) = () -> this.wrapperItem.y;
-        var var63: (Void -> Float) = (var25 == null ? null : () -> cast(var25(), Float));
-        var var26: ((Dynamic) -> Void) = function(_setV: Dynamic) {
+        
+        
+        
+        
+
+        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.wrapperItem.y; }, function(_setV: Dynamic) {
         var arg0WrapperItem: h2d.Object<Dynamic> = this.wrapperItem;
         arg0WrapperItem.posChanged = true;
         arg0WrapperItem.y = cast(_setV, Float);
-    };
-        var var27: ((Float) -> Void);
-        var27 = var26;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var63, var27, null, finalY, tweenTime * 1000.0);
+    }, null, finalY, tweenTime * 1000.0);
         var scrollerRatio: Float = (finalY - upperMargin) / (minY - upperMargin);
         var sliderScroller2: HSprite = this.sliderScroller;
         var boxScrollerX: Float = this.boxScroller.x;
@@ -366,16 +366,16 @@ class GridSelector extends Process {
         var boxScrollerY: Float = this.boxScroller.y;
         var boxScroller3: UIBox = this.boxScroller;
         var var93: Float = (boxScroller3.hei + Std.int(boxScroller3.padV * boxScroller3.get_pixelScale()) * 2) * scrollerRatio;
-        var var94: (Void -> Dynamic) = () -> this.sliderScroller.y;
-        var var95: (Void -> Float) = (var94 == null ? null : () -> cast(var94(), Float));
-        var var96: ((Dynamic) -> Void) = function(_setV: Dynamic) {
+        
+        
+        
+        
+
+        _tween = Tweenie.inlineL357(tw3, function(): Dynamic { return this.sliderScroller.y; }, function(_setV: Dynamic) {
         var arg0SliderScroller: HSprite = this.sliderScroller;
         arg0SliderScroller.posChanged = true;
         arg0SliderScroller.y = cast(_setV, Float);
-    };
-        var var97: ((Float) -> Void);
-        var97 = var96;
-        _tween = Tweenie.inlineL357(tw3, var95, var97, null, boxScrollerY + Std.int(var93), tweenTime * 1000.0);
+    }, null, boxScrollerY + Std.int(var93), tweenTime * 1000.0);
         if (this.disableNextScrollTween) {
             this.disableNextScrollTween = false;
         }

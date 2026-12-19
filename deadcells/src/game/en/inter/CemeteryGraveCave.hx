@@ -401,28 +401,28 @@ class CemeteryGraveCave extends en.Interactive {
 
     public static function __anon_23494(by: __ClosureCtx_9693): Void {
         var tw2: Tweenie = (switch (by) { case __ClosureCtx_9693.Ctx(_, _, __param): __param; }).tw;
-        var var4: (Void -> Dynamic) = () -> (switch (by) { case __ClosureCtx_9693.Ctx(_, __param, _): __param; }).x;
-        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
-        var var6: ((Dynamic) -> Void) = function(keySpr: Dynamic) {
+        
+        
+        
+        
+
+        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return (switch (by) { case __ClosureCtx_9693.Ctx(_, __param, _): __param; }).x; }, function(keySpr: Dynamic) {
         (switch (by) { case __ClosureCtx_9693.Ctx(_, __param, _): __param; }).posChanged = true;
         (switch (by) { case __ClosureCtx_9693.Ctx(_, __param, _): __param; }).x = cast(keySpr, Float);
-    };
-        var var7: ((Float) -> Void);
-        var7 = var6;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var5, var7, ((switch (by) { case __ClosureCtx_9693.Ctx(__param, _, _): __param; }).cx + (switch (by) { case __ClosureCtx_9693.Ctx(__param, _, _): __param; }).xr) * 24.0 + (switch (by) { case __ClosureCtx_9693.Ctx(__param, _, _): __param; }).dir * 20, ((switch (by) { case __ClosureCtx_9693.Ctx(__param, _, _): __param; }).cx + (switch (by) { case __ClosureCtx_9693.Ctx(__param, _, _): __param; }).xr) * 24.0, 300.0);
+    }, ((switch (by) { case __ClosureCtx_9693.Ctx(__param, _, _): __param; }).cx + (switch (by) { case __ClosureCtx_9693.Ctx(__param, _, _): __param; }).xr) * 24.0 + (switch (by) { case __ClosureCtx_9693.Ctx(__param, _, _): __param; }).dir * 20, ((switch (by) { case __ClosureCtx_9693.Ctx(__param, _, _): __param; }).cx + (switch (by) { case __ClosureCtx_9693.Ctx(__param, _, _): __param; }).xr) * 24.0, 300.0);
     }
 
     public static function __anon_23497(by: __ClosureCtx_9693): Void {
         var tw2: Tweenie = (switch (by) { case __ClosureCtx_9693.Ctx(_, _, __param): __param; }).tw;
         var var4: (Void -> Dynamic) = () -> (switch (by) { case __ClosureCtx_9693.Ctx(_, __param, _): __param; }).y;
         var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
-        var var6: ((Dynamic) -> Void) = function(keySpr: Dynamic) {
+        
+        
+
+        var _tween: Tween = Tweenie.inlineL357(tw2, var5, function(keySpr: Dynamic) {
         (switch (by) { case __ClosureCtx_9693.Ctx(_, __param, _): __param; }).posChanged = true;
         (switch (by) { case __ClosureCtx_9693.Ctx(_, __param, _): __param; }).y = cast(keySpr, Float);
-    };
-        var var7: ((Float) -> Void);
-        var7 = var6;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var5, var7, ((switch (by) { case __ClosureCtx_9693.Ctx(__param, _, _): __param; }).cy + (switch (by) { case __ClosureCtx_9693.Ctx(__param, _, _): __param; }).yr) * 24.0 - (switch (by) { case __ClosureCtx_9693.Ctx(__param, _, _): __param; }).hei * 0.5, (switch (by) { case __ClosureCtx_9693.Ctx(__param, _, _): __param; }).get_headY() - 30.0, 450.0);
+    }, ((switch (by) { case __ClosureCtx_9693.Ctx(__param, _, _): __param; }).cy + (switch (by) { case __ClosureCtx_9693.Ctx(__param, _, _): __param; }).yr) * 24.0 - (switch (by) { case __ClosureCtx_9693.Ctx(__param, _, _): __param; }).hei * 0.5, (switch (by) { case __ClosureCtx_9693.Ctx(__param, _, _): __param; }).get_headY() - 30.0, 450.0);
     }
 
     public static function __anon_23500(): Void {
@@ -435,13 +435,13 @@ class CemeteryGraveCave extends en.Interactive {
         var tw2: Tweenie = (switch (keySpr) { case __ClosureCtx_9691.Ctx(_, __param): __param; }).tw;
         var var4: (Void -> Dynamic) = () -> (switch (keySpr) { case __ClosureCtx_9691.Ctx(__param, _): __param; }).x;
         var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
-        var var6: ((Dynamic) -> Void) = function(this_: Dynamic) {
+        
+        
+
+        var _tween: Tween = tw2.create_(var5, function(this_: Dynamic) {
         (switch (keySpr) { case __ClosureCtx_9691.Ctx(__param, _): __param; }).posChanged = true;
         (switch (keySpr) { case __ClosureCtx_9691.Ctx(__param, _): __param; }).x = cast(this_, Float);
-    };
-        var var7: ((Float) -> Void);
-        var7 = var6;
-        var _tween: Tween = tw2.create_(var5, var7, null, ((switch (keySpr) { case __ClosureCtx_9691.Ctx(_, __param): __param; }).cx + (switch (keySpr) { case __ClosureCtx_9691.Ctx(_, __param): __param; }).xr) * 24.0 + 7.0, TType.TEase, 800.0);
+    }, null, ((switch (keySpr) { case __ClosureCtx_9691.Ctx(_, __param): __param; }).cx + (switch (keySpr) { case __ClosureCtx_9691.Ctx(_, __param): __param; }).xr) * 24.0 + 7.0, TType.TEase, 800.0);
     }
 
     public static function __anon_23507(keySpr: __ClosureCtx_9691): Void {

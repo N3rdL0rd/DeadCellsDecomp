@@ -86,19 +86,15 @@ class HLDAltar extends en.Deco {
             if (k == "startOnToOff") {
                 var tw3: Tweenie;
                 tw3 = this.tw;
-                var var52: (Void -> Dynamic);
-                var52 = () -> this.glow.alpha;
-                var var53: (Void -> Float);
-                if (var52 == null) {
-                    var53 = null;
-                } else {
-                    var53 = () -> cast(var52(), Float);
-                }
-                var var54: ((Dynamic) -> Void);
-                var54 = (_setV) -> this.glow.alpha = cast(_setV, Float);
-                var var55: ((Float) -> Void);
-                var55 = var54;
-                _tween = tw3.create_(var53, var55, null, 0.0, TType.TEaseIn, this.transitionTime * 1000.0);
+                
+
+                
+                
+                
+
+                
+
+                _tween = tw3.create_(function(): Dynamic { return this.glow.alpha; }, function(_setV: Dynamic): Void { this.glow.alpha = cast(_setV, Float); }, null, 0.0, TType.TEaseIn, this.transitionTime * 1000.0);
                 var cd3: tool.Cooldown;
                 cd3 = this.cd;
                 var var75: Float;
@@ -127,19 +123,15 @@ class HLDAltar extends en.Deco {
                 if (k == "fadePulse") {
                     var tw4: Tweenie;
                     tw4 = this.tw;
-                    var var97: (Void -> Dynamic);
-                    var97 = () -> this.force;
-                    var var98: (Void -> Float);
-                    if (var97 == null) {
-                        var98 = null;
-                    } else {
-                        var98 = () -> cast(var97(), Float);
-                    }
-                    var var99: ((Dynamic) -> Void);
-                    var99 = (_setV) -> this.force = cast(_setV, Float);
-                    var var100: ((Float) -> Void);
-                    var100 = var99;
-                    _tween = tw4.create_(var98, var100, null, 0.0, TType.TEaseIn, cast 15000);
+                    
+
+                    
+                    
+                    
+
+                    
+
+                    _tween = tw4.create_(function(): Dynamic { return this.force; }, function(_setV: Dynamic): Void { this.force = cast(_setV, Float); }, null, 0.0, TType.TEaseIn, cast 15000);
                     this.playSound = false;
                 }
             }

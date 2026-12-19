@@ -783,14 +783,14 @@ class FakeKillDooku extends GameCinematic {
             if (instant) {
                 HUD.ME.hide(null);
                 tw2 = this.tw;
-                var var29: (Void -> Dynamic);
-                var29 = () -> spawnCine.mask.alpha;
-                var var30: (Void -> Float) = (var29 == null ? null : () -> cast(var29(), Float));
-                var var31: ((Dynamic) -> Void);
-                var31 = (_setV) -> spawnCine.mask.alpha = cast(_setV, Float);
-                var var32: ((Float) -> Void);
-                var32 = var31;
-                _tween = Tweenie.inlineL357(tw2, var30, var32, cast 0, 1.0, cast 0);
+                
+
+                
+                
+
+                
+
+                _tween = Tweenie.inlineL357(tw2, function(): Dynamic { return spawnCine.mask.alpha; }, function(_setV: Dynamic): Void { spawnCine.mask.alpha = cast(_setV, Float); }, cast 0, 1.0, cast 0);
                 spawnCine.spawn(hero, this);
             } else {
                 this.cm.__beginNewQueue();
@@ -843,13 +843,13 @@ class FakeKillDooku extends GameCinematic {
         }, 1500, null);
                 this.cm.__add(function(): Void {
 
-        var var7: ((Float) -> Void);
+        
         var tw2: Tweenie = this.tw;
-        var var4: (Void -> Dynamic) = () -> spawnCine.mask.alpha;
-        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
-        var var6: ((Dynamic) -> Void) = (this_) -> spawnCine.mask.alpha = cast(this_, Float);
-        var7 = var6;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var5, var7, cast 0, 1.0, cast 1000);
+        
+        
+        
+
+        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return spawnCine.mask.alpha; }, function(this_: Dynamic): Void { spawnCine.mask.alpha = cast(this_, Float); }, cast 0, 1.0, cast 1000);
     
         }, 0, null);
                 this.cm.__add(function(): Void {

@@ -2998,14 +2998,14 @@ class CursedChest extends en.Interactive {
                 viewport3 = this._level.viewport;
                 var tw3: Tweenie;
                 tw3 = viewport3.tw;
-                var var2158: (Void -> Dynamic);
-                var2158 = () -> viewport3.zoom;
-                var var2159: (Void -> Float) = (var2158 == null ? null : () -> cast(var2158(), Float));
-                var var2160: ((Dynamic) -> Void);
-                var2160 = (var1) -> viewport3.set_zoom(cast(var1, Float));
-                var var2161: ((Float) -> Void);
-                var2161 = var2160;
-                tw3.create_(var2159, var2161, null, 1.0, null, 500.0).update(viewport3.updateSizes);
+                
+
+                
+                
+
+                
+
+                tw3.create_(function(): Dynamic { return viewport3.zoom; }, function(var1: Dynamic): Void { viewport3.set_zoom(cast(var1, Float)); }, null, 1.0, null, 500.0).update(viewport3.updateSizes);
                 this.isFocused = false;
             }
         }

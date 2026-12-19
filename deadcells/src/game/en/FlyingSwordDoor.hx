@@ -90,21 +90,21 @@ class FlyingSwordDoor extends Entity {
             offset = -var136;
         }
         var tw2: Tweenie = this.tw;
-        var var28: (Void -> Dynamic) = () -> this.cachedPosition;
-        var var29: (Void -> Float) = (var28 == null ? null : () -> cast(var28(), Float));
-        var var30: ((Dynamic) -> Void) = (_setV) -> this.cachedPosition = cast(_setV, Float);
-        var var31: ((Float) -> Void);
-        var31 = var30;
-        var _tween: Tween = tw2.create_(var29, var31, null, this.cachedPosition + cast(offset, Float), TType.TLinear, cast 3000);
+        
+        
+        
+        
+
+        var _tween: Tween = tw2.create_(function(): Dynamic { return this.cachedPosition; }, function(_setV: Dynamic): Void { this.cachedPosition = cast(_setV, Float); }, null, this.cachedPosition + cast(offset, Float), TType.TLinear, cast 3000);
         var tweenie: Tween = _tween;
         var targetAng: Float = (this.animDir == -1 ? -2.8 : 2.8);
         var tw3: Tweenie = this.tw;
-        var var147: (Void -> Dynamic) = () -> this.ang;
-        var var148: (Void -> Float) = (var147 == null ? null : () -> cast(var147(), Float));
-        var var149: ((Dynamic) -> Void) = (_setV) -> this.ang = cast(_setV, Float);
-        var var150: ((Float) -> Void);
-        var150 = var149;
-        var _tween1: Tween = tw3.create_(var148, var150, null, targetAng, TType.TLinear, cast 3000);
+        
+        
+        
+        
+
+        var _tween1: Tween = tw3.create_(function(): Dynamic { return this.ang; }, function(_setV: Dynamic): Void { this.ang = cast(_setV, Float); }, null, targetAng, TType.TLinear, cast 3000);
         _tween.onEnd = () -> this.moveState = false;
     }
 

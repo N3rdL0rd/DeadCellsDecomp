@@ -116,13 +116,13 @@ class HeroDeathRespawn extends GameCinematic {
         Audio.ME.stopMusic(cast 2);
         this.cm.__beginNewQueue();
         this.cm.__add(function() {
-        var var6: ((Float) -> Void);
+        
         var arg0Tw: Tweenie = this.tw;
-        var var3: (Void -> Dynamic) = () -> this.maskBack.alpha;
-        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
-        var var5: ((Dynamic) -> Void) = (_setV) -> this.maskBack.alpha = cast(_setV, Float);
-        var6 = var5;
-        var _tween: Tween = arg0Tw.create_(var4, var6, cast 0, 0.6, null, 500.0);
+        
+        
+        
+
+        var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.maskBack.alpha; }, function(_setV: Dynamic): Void { this.maskBack.alpha = cast(_setV, Float); }, cast 0, 0.6, null, 500.0);
     }, 0, null);
         this.cm.__add(function(): Void {
         Boot.ME.slowMo(0.8, 0.25, true, false);
@@ -155,13 +155,13 @@ class HeroDeathRespawn extends GameCinematic {
     
         }, 100, null);
         this.cm.__add(function() {
-        var var6: ((Float) -> Void);
+        
         var arg0Tw: Tweenie = this.tw;
-        var var3: (Void -> Dynamic) = () -> this.maskFront.alpha;
-        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
-        var var5: ((Dynamic) -> Void) = (_setV) -> this.maskFront.alpha = cast(_setV, Float);
-        var6 = var5;
-        var _tween: Tween = arg0Tw.create_(var4, var6, cast 0, 1.0, null, 300.0);
+        
+        
+        
+
+        var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.maskFront.alpha; }, function(_setV: Dynamic): Void { this.maskFront.alpha = cast(_setV, Float); }, cast 0, 1.0, null, 300.0);
         _tween.end(this.respawn);
     }, 0, null);
         this.cm.__add(function(): Void {
@@ -169,13 +169,13 @@ class HeroDeathRespawn extends GameCinematic {
     
         }, 600, null);
         this.cm.__add(function() {
-        var var6: ((Float) -> Void);
+        
         var arg0Tw: Tweenie = this.tw;
-        var var3: (Void -> Dynamic) = () -> this.maskFront.alpha;
-        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
-        var var5: ((Dynamic) -> Void) = (_setV) -> this.maskFront.alpha = cast(_setV, Float);
-        var6 = var5;
-        var _tween: Tween = arg0Tw.create_(var4, var6, cast 1, 0.0, null, 300.0);
+        
+        
+        
+
+        var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.maskFront.alpha; }, function(_setV: Dynamic): Void { this.maskFront.alpha = cast(_setV, Float); }, cast 1, 0.0, null, 300.0);
         _tween.end(this.destroy);
     }, 0, null);
         this.onDisposeCb = this.onDispose;

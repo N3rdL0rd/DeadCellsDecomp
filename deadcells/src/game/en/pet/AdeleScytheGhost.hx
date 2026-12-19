@@ -488,7 +488,7 @@ class AdeleScytheGhost extends en.Mob {
     };
         this.charge.dynOnChargeComplete = function(): Void { this.explosion.prepare(null); };
         this.charge.dynOnInterrupt = function(r: Float) {
-        var var20: (Void -> Float);
+        
         var var22: ((Float) -> Void);
         if (this.destroyed) {
             return;
@@ -507,15 +507,11 @@ class AdeleScytheGhost extends en.Mob {
         this.hasGravity = false;
         if (this.tw != null && this.spr != null && this.teleportInf != null) {
             var arg0Tw: Tweenie = this.tw;
-            var var19: (Void -> Dynamic) = () -> this.spr.alpha;
-            if (var19 == null) {
-                var20 = null;
-            } else {
-                var20 = () -> cast(var19(), Float);
-            }
-            var var21: ((Dynamic) -> Void) = (_setV) -> this.spr.alpha = cast(_setV, Float);
-            var22 = var21;
-            var _tween: Tween = Tweenie.inlineL357(arg0Tw, var20, var22, null, 0.0, this.teleportInf.charge * 1000.0);
+            
+            
+            
+
+            var _tween: Tween = Tweenie.inlineL357(arg0Tw, function(): Dynamic { return this.spr.alpha; }, function(_setV: Dynamic): Void { this.spr.alpha = cast(_setV, Float); }, null, 0.0, this.teleportInf.charge * 1000.0);
         }
         this.interruptSkills();
         this.teleport.prepare(null);

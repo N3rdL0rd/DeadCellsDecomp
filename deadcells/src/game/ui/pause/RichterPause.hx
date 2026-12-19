@@ -2025,14 +2025,14 @@ class RichterPause extends Pause {
                     Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_back.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
                     var tw2: Tweenie;
                     tw2 = this.tw;
-                    var var99: (Void -> Dynamic);
-                    var99 = () -> this.root.alpha;
-                    var var2483: (Void -> Float) = (var99 == null ? null : () -> cast(var99(), Float));
-                    var var100: ((Dynamic) -> Void);
-                    var100 = (var1) -> this.root.alpha = cast(var1, Float);
-                    var var101: ((Float) -> Void);
-                    var101 = var100;
-                    tw2.create_(var2483, var101, cast 1, 0.0, null, 100.0).onEnd = () -> this.destroyed = true;
+                    
+
+                    
+                    
+
+                    
+
+                    tw2.create_(function(): Dynamic { return this.root.alpha; }, function(var1: Dynamic): Void { this.root.alpha = cast(var1, Float); }, cast 1, 0.0, null, 100.0).onEnd = () -> this.destroyed = true;
                     if (this.controller != null) {
                         this.controller.dispose();
                     }

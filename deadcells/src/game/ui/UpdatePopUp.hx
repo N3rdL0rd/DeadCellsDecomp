@@ -184,72 +184,72 @@ class UpdatePopUp extends Process {
         fb3.posChanged = true;
         fb3.y = y2 + var239;
         var tw2: Tweenie = this.tw;
-        var var101: (Void -> Dynamic) = () -> this.fb.y;
-        var var241: (Void -> Float) = (var101 == null ? null : () -> cast(var101(), Float));
-        var var102: ((Dynamic) -> Void) = function(_setV: Dynamic) {
+        
+        
+        
+        
+
+        var fbY: Float = this.fb.y;
+        var var249: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.fb.y; }, function(_setV: Dynamic) {
         var arg0Fb: FlowBox = this.fb;
         arg0Fb.posChanged = true;
         arg0Fb.y = cast(_setV, Float);
-    };
-        var var103: ((Float) -> Void);
-        var103 = var102;
-        var fbY: Float = this.fb.y;
-        var var249: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        var _tween: Tween = Tweenie.inlineL357(tw2, var241, var103, null, fbY - var249, 200.0);
+    }, null, fbY - var249, 200.0);
         var leftCorner2: HSprite = this.leftCorner;
         var y3: Float = leftCorner2.y;
         var var262: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         leftCorner2.posChanged = true;
         leftCorner2.y = y3 + var262;
         var tw3: Tweenie = this.tw;
-        var var268: (Void -> Dynamic) = () -> this.leftCorner.y;
-        var var269: (Void -> Float) = (var268 == null ? null : () -> cast(var268(), Float));
-        var var270: ((Dynamic) -> Void) = function(_setV: Dynamic) {
+        
+        
+        
+        
+
+        var leftCornerY: Float = this.leftCorner.y;
+        var var279: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        _tween = Tweenie.inlineL357(tw3, function(): Dynamic { return this.leftCorner.y; }, function(_setV: Dynamic) {
         var arg0LeftCorner: HSprite = this.leftCorner;
         arg0LeftCorner.posChanged = true;
         arg0LeftCorner.y = cast(_setV, Float);
-    };
-        var var271: ((Float) -> Void);
-        var271 = var270;
-        var leftCornerY: Float = this.leftCorner.y;
-        var var279: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        _tween = Tweenie.inlineL357(tw3, var269, var271, null, leftCornerY - var279, 200.0);
+    }, null, leftCornerY - var279, 200.0);
         var rightCornerTop2: HSprite = this.rightCornerTop;
         var y4: Float = rightCornerTop2.y;
         var var293: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         rightCornerTop2.posChanged = true;
         rightCornerTop2.y = y4 + var293;
         var tw4: Tweenie = this.tw;
-        var var299: (Void -> Dynamic) = () -> this.rightCornerTop.y;
-        var var300: (Void -> Float) = (var299 == null ? null : () -> cast(var299(), Float));
-        var var301: ((Dynamic) -> Void) = function(_setV: Dynamic) {
+        
+        
+        
+        
+
+        var rightCornerTopY: Float = this.rightCornerTop.y;
+        var var310: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        _tween = Tweenie.inlineL357(tw4, function(): Dynamic { return this.rightCornerTop.y; }, function(_setV: Dynamic) {
         var arg0RightCornerTop: HSprite = this.rightCornerTop;
         arg0RightCornerTop.posChanged = true;
         arg0RightCornerTop.y = cast(_setV, Float);
-    };
-        var var302: ((Float) -> Void);
-        var302 = var301;
-        var rightCornerTopY: Float = this.rightCornerTop.y;
-        var var310: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        _tween = Tweenie.inlineL357(tw4, var300, var302, null, rightCornerTopY - var310, 200.0);
+    }, null, rightCornerTopY - var310, 200.0);
         var rightCornerBot2: HSprite = this.rightCornerBot;
         var y5: Float = rightCornerBot2.y;
         var var324: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         rightCornerBot2.posChanged = true;
         rightCornerBot2.y = y5 + var324;
         var tw5: Tweenie = this.tw;
-        var var330: (Void -> Dynamic) = () -> this.rightCornerBot.y;
-        var var331: (Void -> Float) = (var330 == null ? null : () -> cast(var330(), Float));
-        var var332: ((Dynamic) -> Void) = function(_setV: Dynamic) {
+        
+        
+        
+        
+
+        var rightCornerBotY: Float = this.rightCornerBot.y;
+        var var341: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        _tween = Tweenie.inlineL357(tw5, function(): Dynamic { return this.rightCornerBot.y; }, function(_setV: Dynamic) {
         var arg0RightCornerBot: HSprite = this.rightCornerBot;
         arg0RightCornerBot.posChanged = true;
         arg0RightCornerBot.y = cast(_setV, Float);
-    };
-        var var333: ((Float) -> Void);
-        var333 = var332;
-        var rightCornerBotY: Float = this.rightCornerBot.y;
-        var var341: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        _tween = Tweenie.inlineL357(tw5, var331, var333, null, rightCornerBotY - var341, 200.0);
+    }, null, rightCornerBotY - var341, 200.0);
         for (spr in this.rightMidSprites) {
             var sprY: Float;
             sprY = spr.y;
@@ -258,20 +258,20 @@ class UpdatePopUp extends Process {
             spr.y = sprY + var359;
             var tw6: Tweenie;
             tw6 = this.tw;
-            var var365: (Void -> Dynamic);
-            var365 = () -> spr.y;
-            var var366: (Void -> Float) = (var365 == null ? null : () -> cast(var365(), Float));
-            var var367: ((Dynamic) -> Void);
-            var367 = function(_setV: Dynamic) {
-        spr.posChanged = true;
-        spr.y = cast(_setV, Float);
-    };
-            var var368: ((Float) -> Void);
-            var368 = var367;
+            
+
+            
+            
+
+            
+
             var sprY2: Float;
             sprY2 = spr.y;
             var var375: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-            _tween = Tweenie.inlineL357(tw6, var366, var368, null, sprY2 - var375, 200.0);
+            _tween = Tweenie.inlineL357(tw6, function(): Dynamic { return spr.y; }, function(_setV: Dynamic) {
+        spr.posChanged = true;
+        spr.y = cast(_setV, Float);
+    }, null, sprY2 - var375, 200.0);
         }
     }
 
@@ -913,12 +913,12 @@ class UpdatePopUp extends Process {
         }
         this.controller = null;
         var tw2: Tweenie = this.tw;
-        var var8: (Void -> Dynamic) = () -> this.blackBG.alpha;
-        var var9: (Void -> Float) = (var8 == null ? null : () -> cast(var8(), Float));
-        var var10: ((Dynamic) -> Void) = (_setV) -> this.blackBG.alpha = cast(_setV, Float);
-        var var11: ((Float) -> Void);
-        var11 = var10;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var9, var11, null, 0.0, 200.0);
+        
+        
+        
+        
+
+        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.blackBG.alpha; }, function(_setV: Dynamic): Void { this.blackBG.alpha = cast(_setV, Float); }, null, 0.0, 200.0);
         var tw3: Tweenie = this.tw;
         var var50: (Void -> Dynamic) = () -> this.fb.y;
         var var51: (Void -> Float) = (var50 == null ? null : () -> cast(var50(), Float));
@@ -933,61 +933,61 @@ class UpdatePopUp extends Process {
         var var57: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         _tween = Tweenie.inlineL357(tw3, var51, var53, null, fbY + var57, 200.0);
         var tw4: Tweenie = this.tw;
-        var var65: (Void -> Dynamic) = () -> this.leftCorner.y;
-        var var66: (Void -> Float) = (var65 == null ? null : () -> cast(var65(), Float));
-        var var67: ((Dynamic) -> Void) = function(_setV: Dynamic) {
+        
+        
+        
+        
+
+        var leftCornerY: Float = this.leftCorner.y;
+        var var75: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        _tween = Tweenie.inlineL357(tw4, function(): Dynamic { return this.leftCorner.y; }, function(_setV: Dynamic) {
         var arg0LeftCorner: HSprite = this.leftCorner;
         arg0LeftCorner.posChanged = true;
         arg0LeftCorner.y = cast(_setV, Float);
-    };
-        var var68: ((Float) -> Void);
-        var68 = var67;
-        var leftCornerY: Float = this.leftCorner.y;
-        var var75: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        _tween = Tweenie.inlineL357(tw4, var66, var68, null, leftCornerY + var75, 200.0);
+    }, null, leftCornerY + var75, 200.0);
         var tw5: Tweenie = this.tw;
-        var var84: (Void -> Dynamic) = () -> this.rightCornerTop.y;
-        var var85: (Void -> Float) = (var84 == null ? null : () -> cast(var84(), Float));
-        var var86: ((Dynamic) -> Void) = function(_setV: Dynamic) {
+        
+        
+        
+        
+
+        var rightCornerTopY: Float = this.rightCornerTop.y;
+        var var95: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        _tween = Tweenie.inlineL357(tw5, function(): Dynamic { return this.rightCornerTop.y; }, function(_setV: Dynamic) {
         var arg0RightCornerTop: HSprite = this.rightCornerTop;
         arg0RightCornerTop.posChanged = true;
         arg0RightCornerTop.y = cast(_setV, Float);
-    };
-        var var87: ((Float) -> Void);
-        var87 = var86;
-        var rightCornerTopY: Float = this.rightCornerTop.y;
-        var var95: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        _tween = Tweenie.inlineL357(tw5, var85, var87, null, rightCornerTopY + var95, 200.0);
+    }, null, rightCornerTopY + var95, 200.0);
         var tw6: Tweenie = this.tw;
-        var var104: (Void -> Dynamic) = () -> this.rightCornerBot.y;
-        var var105: (Void -> Float) = (var104 == null ? null : () -> cast(var104(), Float));
-        var var106: ((Dynamic) -> Void) = function(_setV: Dynamic) {
+        
+        
+        
+        
+
+        var rightCornerBotY: Float = this.rightCornerBot.y;
+        var var115: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        _tween = Tweenie.inlineL357(tw6, function(): Dynamic { return this.rightCornerBot.y; }, function(_setV: Dynamic) {
         var arg0RightCornerBot: HSprite = this.rightCornerBot;
         arg0RightCornerBot.posChanged = true;
         arg0RightCornerBot.y = cast(_setV, Float);
-    };
-        var var107: ((Float) -> Void);
-        var107 = var106;
-        var rightCornerBotY: Float = this.rightCornerBot.y;
-        var var115: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        _tween = Tweenie.inlineL357(tw6, var105, var107, null, rightCornerBotY + var115, 200.0);
+    }, null, rightCornerBotY + var115, 200.0);
         for (spr in this.rightMidSprites) {
             var tw7: Tweenie;
             tw7 = this.tw;
-            var var126: (Void -> Dynamic);
-            var126 = () -> spr.y;
-            var var127: (Void -> Float) = (var126 == null ? null : () -> cast(var126(), Float));
-            var var128: ((Dynamic) -> Void);
-            var128 = function(_setV: Dynamic) {
-        spr.posChanged = true;
-        spr.y = cast(_setV, Float);
-    };
-            var var129: ((Float) -> Void);
-            var129 = var128;
+            
+
+            
+            
+
+            
+
             var sprY: Float;
             sprY = spr.y;
             var var136: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-            _tween = Tweenie.inlineL357(tw7, var127, var129, null, sprY + var136, 200.0);
+            _tween = Tweenie.inlineL357(tw7, function(): Dynamic { return spr.y; }, function(_setV: Dynamic) {
+        spr.posChanged = true;
+        spr.y = cast(_setV, Float);
+    }, null, sprY + var136, 200.0);
         }
         var cd2: Cooldown = this.cd;
         var var146: Float = 0.2 * this.cd.baseFps;

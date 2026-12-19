@@ -481,23 +481,19 @@ class PurpleBridge extends en.Interactive {
             rotFactor = var13 * var39 * (this.isBridgeUp ? -1.0 : 1.0);
             var tw2: Tweenie;
             tw2 = this.tw;
-            var var19: (Void -> Dynamic);
-            var19 = () -> spr.rotation;
-            var var20: (Void -> Float);
-            if (var19 == null) {
-                var20 = null;
-            } else {
-                var20 = () -> cast(var19(), Float);
-            }
-            var var21: ((Dynamic) -> Void);
-            var21 = function(_setV: Dynamic) {
+            
+
+            
+            
+            
+
+            
+
+            var _tween: Tween;
+            _tween = tw2.create_(function(): Dynamic { return spr.rotation; }, function(_setV: Dynamic) {
         spr.posChanged = true;
         spr.rotation = cast(_setV, Float);
-    };
-            var var22: ((Float) -> Void);
-            var22 = var21;
-            var _tween: Tween;
-            _tween = tw2.create_(var20, var22, null, spr.rotation + rotFactor, TType.TBurnOut, 3000.0);
+    }, null, spr.rotation + rotFactor, TType.TBurnOut, 3000.0);
             i++;
         }
         var cd2: tool.Cooldown = this.cd;

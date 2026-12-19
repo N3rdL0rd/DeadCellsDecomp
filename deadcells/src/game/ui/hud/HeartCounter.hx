@@ -83,19 +83,15 @@ class HeartCounter extends h2d.Layers {
         this.cptTxt.onResize();
     };
         _tween.onEnd = function() {
-        var var12: (Void -> Float);
-        var var14: ((Float) -> Void);
+        
+        
         this.cptTxt.set_text("" + this.value);
         var tw2: Tweenie = HUD.ME.tw;
-        var var11: (Void -> Dynamic) = () -> this.cptTxt.customScale;
-        if (var11 == null) {
-            var12 = null;
-        } else {
-            var12 = () -> cast(var11(), Float);
-        }
-        var var13: ((Dynamic) -> Void) = (_setV) -> this.cptTxt.customScale = cast(_setV, Float);
-        var14 = var13;
-        var _tween: Tween = tw2.create_(var12, var14, 1.5, 1.0, TType.TEaseIn, 200.0);
+        
+        
+        
+
+        var _tween: Tween = tw2.create_(function(): Dynamic { return this.cptTxt.customScale; }, function(_setV: Dynamic): Void { this.cptTxt.customScale = cast(_setV, Float); }, 1.5, 1.0, TType.TEaseIn, 200.0);
         var txtReduce: Tween = _tween;
         _tween.onUpdate = function() {
         var arg0CptTxt: Text = this.cptTxt;

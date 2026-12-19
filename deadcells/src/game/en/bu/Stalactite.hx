@@ -107,17 +107,13 @@ class Stalactite extends en.Bullet {
         super.removeAllLights(true);
         super.createLight(9237234, 1.2 * cast(var34, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
         var tw2: Tweenie = this.tw;
-        var var44: (Void -> Dynamic) = () -> this.sprAlpha;
-        var var45: (Void -> Float);
-        if (var44 == null) {
-            var45 = null;
-        } else {
-            var45 = () -> cast(var44(), Float);
-        }
-        var var46: ((Dynamic) -> Void) = (_setV) -> this.set_sprAlpha(cast(_setV, Float));
-        var var47: ((Float) -> Void);
-        var47 = var46;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var45, var47, cast 0, 1.0, 250.0);
+        
+        
+        
+        
+        
+
+        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.sprAlpha; }, function(_setV: Dynamic): Void { this.set_sprAlpha(cast(_setV, Float)); }, cast 0, 1.0, 250.0);
     }
 
     public override function setAffectS(x: Int, sec: Float, val: Float = 0.0, ignoreResist: Null<Bool> = false): Void {

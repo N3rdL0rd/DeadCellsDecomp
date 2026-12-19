@@ -3172,14 +3172,14 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     defaultZoom2 = this.defaultZoom;
                     var tw2: Tweenie;
                     tw2 = viewport2.tw;
-                    var var88: (Void -> Dynamic);
-                    var88 = () -> viewport2.zoom;
-                    var var89: (Void -> Float) = (var88 == null ? null : () -> cast(var88(), Float));
-                    var var90: ((Dynamic) -> Void);
-                    var90 = (var1) -> viewport2.set_zoom(cast(var1, Float));
-                    var var91: ((Float) -> Void);
-                    var91 = var90;
-                    tw2.create_(var89, var91, null, defaultZoom2, null, cast 2000).update(viewport2.updateSizes);
+                    
+
+                    
+                    
+
+                    
+
+                    tw2.create_(function(): Dynamic { return viewport2.zoom; }, function(var1: Dynamic): Void { viewport2.set_zoom(cast(var1, Float)); }, null, defaultZoom2, null, cast 2000).update(viewport2.updateSizes);
                 }
             } else {
                 var gameHero2: en.Hero;
@@ -3206,14 +3206,14 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     viewport3 = this._level.viewport;
                     var tw3: Tweenie;
                     tw3 = viewport3.tw;
-                    var var1233: (Void -> Dynamic);
-                    var1233 = () -> viewport3.zoom;
-                    var var1234: (Void -> Float) = (var1233 == null ? null : () -> cast(var1233(), Float));
-                    var var1235: ((Dynamic) -> Void);
-                    var1235 = (var1) -> viewport3.set_zoom(cast(var1, Float));
-                    var var1236: ((Float) -> Void);
-                    var1236 = var1235;
-                    tw3.create_(var1234, var1236, null, 0.5, null, cast 2000).update(viewport3.updateSizes);
+                    
+
+                    
+                    
+
+                    
+
+                    tw3.create_(function(): Dynamic { return viewport3.zoom; }, function(var1: Dynamic): Void { viewport3.set_zoom(cast(var1, Float)); }, null, 0.5, null, cast 2000).update(viewport3.updateSizes);
                 }
             }
         }

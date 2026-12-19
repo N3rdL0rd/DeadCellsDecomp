@@ -315,28 +315,28 @@ class RunicZDoor extends en.inter.ZDoor {
         this.isOpen = true;
         this.hsDarkDoor.set_visible(true);
         var tw2: Tweenie = this.tw;
-        var var6: (Void -> Dynamic) = () -> this.hsDoor.scaleX;
-        var var7: (Void -> Float) = (var6 == null ? null : () -> cast(var6(), Float));
-        var var8: ((Dynamic) -> Void) = function(_setV: Dynamic) {
+        
+        
+        
+        
+
+        var _tween: Tween = tw2.create_(function(): Dynamic { return this.hsDoor.scaleX; }, function(_setV: Dynamic) {
         var arg0HsDoor: HSprite = this.hsDoor;
         arg0HsDoor.posChanged = true;
         arg0HsDoor.scaleX = cast(_setV, Float);
-    };
-        var var9: ((Float) -> Void);
-        var9 = var8;
-        var _tween: Tween = tw2.create_(var7, var9, null, 0.08 * (this.isArrival ? -1 : 1), TType.TLinear, 100.0);
+    }, null, 0.08 * (this.isArrival ? -1 : 1), TType.TLinear, 100.0);
         _tween.end(function() {
-        var var6: ((Float) -> Void);
+        
         var arg0Tw: Tweenie = this.tw;
-        var var3: (Void -> Dynamic) = () -> this.hsDoor.scaleX;
-        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
-        var tw2: ((Dynamic) -> Void) = function(_setV: Dynamic) {
+        
+        
+        
+
+        var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.hsDoor.scaleX; }, function(_setV: Dynamic) {
         var arg0HsDoor: HSprite = this.hsDoor;
         arg0HsDoor.posChanged = true;
         arg0HsDoor.scaleX = cast(_setV, Float);
-        };
-        var6 = tw2;
-        var _tween: Tween = arg0Tw.create_(var4, var6, null, 0.25 * (this.isArrival ? -1 : 1), TType.TEaseOut, 1050.0);
+        }, null, 0.25 * (this.isArrival ? -1 : 1), TType.TEaseOut, 1050.0);
     });
     }
 

@@ -104,13 +104,13 @@ class ShovelSleep extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
 
-        var var7: ((Float) -> Void);
+        
         var tw2: Tweenie = this.tw;
-        var var4: (Void -> Dynamic) = () -> hero._level.scroller.croppingRatio;
-        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
-        var var6: ((Dynamic) -> Void) = (this_) -> hero._level.scroller.croppingRatio = cast(this_, Float);
-        var7 = var6;
-        var _tween: Tween = tw2.create_(var5, var7, 0.2, 1.0, TType.TEaseOut, 3500.0);
+        
+        
+        
+
+        var _tween: Tween = tw2.create_(function(): Dynamic { return hero._level.scroller.croppingRatio; }, function(this_: Dynamic): Void { hero._level.scroller.croppingRatio = cast(this_, Float); }, 0.2, 1.0, TType.TEaseOut, 3500.0);
     
         }, 0, null);
         this.cm.__add(function(): Void {
@@ -215,13 +215,13 @@ class ShovelSleep extends GameCinematic {
         }, 900, null);
         this.cm.__add(function(): Void {
 
-        var var7: ((Float) -> Void);
+        
         var tw2: Tweenie = this.tw;
-        var var4: (Void -> Dynamic) = () -> hero._level.scroller.croppingRatio;
-        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
-        var var6: ((Dynamic) -> Void) = (this_) -> hero._level.scroller.croppingRatio = cast(this_, Float);
-        var7 = var6;
-        var _tween: Tween = tw2.create_(var5, var7, null, 0.0, null, cast 2000);
+        
+        
+        
+
+        var _tween: Tween = tw2.create_(function(): Dynamic { return hero._level.scroller.croppingRatio; }, function(this_: Dynamic): Void { hero._level.scroller.croppingRatio = cast(this_, Float); }, null, 0.0, null, cast 2000);
     
         }, 0, null);
         this.cm.__add(function(): Void {

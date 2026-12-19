@@ -127,18 +127,18 @@ class Confirmation extends Process {
         fb2.posChanged = true;
         fb2.y = y2 + var191;
         var tw2: Tweenie = this.tw;
-        var var74: (Void -> Dynamic) = () -> this.fb.y;
-        var var75: (Void -> Float) = (var74 == null ? null : () -> cast(var74(), Float));
-        var var76: ((Dynamic) -> Void) = function(_setV: Dynamic) {
+        
+        
+        
+        
+
+        var fbY: Float = this.fb.y;
+        var var200: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.fb.y; }, function(_setV: Dynamic) {
         var arg0Fb: FlowBox = this.fb;
         arg0Fb.posChanged = true;
         arg0Fb.y = cast(_setV, Float);
-    };
-        var var77: ((Float) -> Void);
-        var77 = var76;
-        var fbY: Float = this.fb.y;
-        var var200: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        var _tween: Tween = Tweenie.inlineL357(tw2, var75, var77, null, fbY - var200, 200.0);
+    }, null, fbY - var200, 200.0);
     }
 
     public override function onResize(): Void {
@@ -185,18 +185,18 @@ class Confirmation extends Process {
         var tw2: Tweenie = this.tw;
         var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.blackBG.alpha; }, function(_setV: Dynamic): Void { this.blackBG.alpha = cast(_setV, Float); }, null, 0.0, 200.0);
         var tw3: Tweenie = this.tw;
-        var var43: (Void -> Dynamic) = () -> this.fb.y;
-        var var44: (Void -> Float) = (var43 == null ? null : () -> cast(var43(), Float));
-        var var45: ((Dynamic) -> Void) = function(_setV: Dynamic) {
+        
+        
+        
+        
+
+        var fbY: Float = this.fb.y;
+        var var50: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        _tween = Tweenie.inlineL357(tw3, function(): Dynamic { return this.fb.y; }, function(_setV: Dynamic) {
         var arg0Fb: FlowBox = this.fb;
         arg0Fb.posChanged = true;
         arg0Fb.y = cast(_setV, Float);
-    };
-        var var46: ((Float) -> Void);
-        var46 = var45;
-        var fbY: Float = this.fb.y;
-        var var50: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        _tween = Tweenie.inlineL357(tw3, var44, var46, null, fbY + var50, 200.0);
+    }, null, fbY + var50, 200.0);
         var cd2: Cooldown = this.cd;
         var var59: Float = 0.2 * this.cd.baseFps;
         var destroy2: (Void -> Void) = this.destroy;

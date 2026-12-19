@@ -77,13 +77,13 @@ class UseRunicZDoor extends GameCinematic {
         }, 100, null);
         this.cm.__add(function(): Void {
 
-        var var7: ((Float) -> Void);
+        
         var tw2: Tweenie = this.tw;
-        var var4: (Void -> Dynamic) = () -> hero.sprAlpha;
-        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
-        var var6: ((Dynamic) -> Void) = (this_) -> hero.set_sprAlpha(cast(this_, Float));
-        var7 = var6;
-        var _tween: Tween = tw2.create_(var5, var7, cast 1, 0.0, null, cast 250);
+        
+        
+        
+
+        var _tween: Tween = tw2.create_(function(): Dynamic { return hero.sprAlpha; }, function(this_: Dynamic): Void { hero.set_sprAlpha(cast(this_, Float)); }, cast 1, 0.0, null, cast 250);
     
         }, 0, null);
         this.cm.__add(function(): Void {

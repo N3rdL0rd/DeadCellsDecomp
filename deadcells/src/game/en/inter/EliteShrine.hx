@@ -169,8 +169,8 @@ class EliteShrine extends en.Interactive {
         var r: Room;
         var var66: String;
         var overrideMusic: Bool;
-        var var51: (Void -> Float);
-        var var53: ((Float) -> Void);
+        
+        
         this.used = true;
         if (this._level.game.isScoring()) {
             if (this._level == null) {
@@ -224,15 +224,11 @@ class EliteShrine extends en.Interactive {
         this._level.viewport.shakeS(0.3, 0.3, 1.6);
         FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 16711680, 360.0, cast 4, cast 3, null);
         var tw2: Tweenie = this.tw;
-        var var50: (Void -> Dynamic) = () -> this.sprAdd.alpha;
-        if (var50 == null) {
-            var51 = null;
-        } else {
-            var51 = () -> cast(var50(), Float);
-        }
-        var var52: ((Dynamic) -> Void) = (_setV) -> this.sprAdd.alpha = cast(_setV, Float);
-        var53 = var52;
-        var _tween: Tween = tw2.create_(var51, var53, null, 0.0, TType.TZigZag, 1600.0);
+        
+        
+        
+
+        var _tween: Tween = tw2.create_(function(): Dynamic { return this.sprAdd.alpha; }, function(_setV: Dynamic): Void { this.sprAdd.alpha = cast(_setV, Float); }, null, 0.0, TType.TZigZag, 1600.0);
         var t: Tween = _tween;
         _tween.onEnd = function() {
         if (this.sprAdd != null) {

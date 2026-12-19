@@ -63,16 +63,12 @@ class TumulusAntichamberZDoor extends en.inter.ZDoor {
         this.state = 2;
         this.lockFactor = 1.0;
         var tw2: Tweenie = this.tw;
-        var var7: (Void -> Dynamic) = () -> this.fxLockFactor;
-        var var8: (Void -> Float);
-        if (var7 == null) {
-            var8 = null;
-        } else {
-            var8 = () -> cast(var7(), Float);
-        }
-        var var9: ((Dynamic) -> Void) = (_setV) -> this.fxLockFactor = cast(_setV, Float);
-        var var10: ((Float) -> Void);
-        var10 = var9;
+        
+        
+        
+        
+        
+
         var lockFactor2: Float = this.lockFactor;
         var var12: TType = TType.TLinear;
         var var14: Null<Float>;
@@ -81,7 +77,7 @@ class TumulusAntichamberZDoor extends en.inter.ZDoor {
         } else {
             var14 = null;
         }
-        var _tween: Tween = tw2.create_(var8, var10, null, lockFactor2, var12, var14);
+        var _tween: Tween = tw2.create_(function(): Dynamic { return this.fxLockFactor; }, function(_setV: Dynamic): Void { this.fxLockFactor = cast(_setV, Float); }, null, lockFactor2, var12, var14);
         var openTw: Tween = _tween;
         if (cast(delayMs, Int) > 0) {
             var audioRecv = this._level.lAudio;

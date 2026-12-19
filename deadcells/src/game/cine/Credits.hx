@@ -765,21 +765,21 @@ class Credits extends GameCinematic {
         this.cont.addChild(s);
         this.activeSections.push(s);
         var tw2: Tweenie = this.tw;
-        var var11: (Void -> Dynamic) = () -> s.alpha;
-        var var12: (Void -> Float) = (var11 == null ? null : () -> cast(var11(), Float));
-        var var13: ((Dynamic) -> Void) = (_setV) -> s.alpha = cast(_setV, Float);
-        var var14: ((Float) -> Void);
-        var14 = var13;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var12, var14, cast 0, 1.0, Credits.FADE_TIME * 1000.0);
+        
+        
+        
+        
+
+        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return s.alpha; }, function(_setV: Dynamic): Void { s.alpha = cast(_setV, Float); }, cast 0, 1.0, Credits.FADE_TIME * 1000.0);
         this.delayer.addS(null, function(): Void {
 
-        var var7: ((Float) -> Void);
+        
         var tw2: Tweenie = this.tw;
-        var var4: (Void -> Dynamic) = () -> s.alpha;
-        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
-        var var6: ((Dynamic) -> Void) = (this_) -> s.alpha = cast(this_, Float);
-        var7 = var6;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var5, var7, cast 1, 0.0, Credits.FADE_TIME * 1000.0);
+        
+        
+        
+
+        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return s.alpha; }, function(this_: Dynamic): Void { s.alpha = cast(this_, Float); }, cast 1, 0.0, Credits.FADE_TIME * 1000.0);
         _tween.end(function() {
         if (!this.nextFadeSection()) {
             var kind2: EndRunKind = this.kind;

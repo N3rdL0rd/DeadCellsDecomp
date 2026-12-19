@@ -174,17 +174,17 @@ class EnterRoomDeathBoss extends GameCinematic {
     }, 0, null);
             this.cm.__add(function(): Void {
 
-        var var12: ((Float) -> Void);
+        
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var tw2: Tweenie = this.tw;
-        var var9: (Void -> Dynamic) = () -> shadowSprBack.x;
-        var var10: (Void -> Float) = (var9 == null ? null : () -> cast(var9(), Float));
-        var var11: ((Dynamic) -> Void) = function(this_: Dynamic) {
+        
+        
+        
+
+        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return shadowSprBack.x; }, function(this_: Dynamic) {
         shadowSprBack.posChanged = true;
         shadowSprBack.x = cast(this_, Float);
-    };
-        var12 = var11;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var10, var12, null, curLevelViewport.realX - curLevelViewport.wid * 0.5 - 240.0, 600.0);
+    }, null, curLevelViewport.realX - curLevelViewport.wid * 0.5 - 240.0, 600.0);
     
         }, 0, null);
             this.cm.__add(function(): Void {
@@ -216,17 +216,17 @@ class EnterRoomDeathBoss extends GameCinematic {
     }, 0, null);
             this.cm.__add(function(): Void {
 
-        var var12: ((Float) -> Void);
+        
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var tw2: Tweenie = this.tw;
-        var var9: (Void -> Dynamic) = () -> shadowSprFront.x;
-        var var10: (Void -> Float) = (var9 == null ? null : () -> cast(var9(), Float));
-        var var11: ((Dynamic) -> Void) = function(this_: Dynamic) {
+        
+        
+        
+
+        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return shadowSprFront.x; }, function(this_: Dynamic) {
         shadowSprFront.posChanged = true;
         shadowSprFront.x = cast(this_, Float);
-    };
-        var12 = var11;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var10, var12, null, curLevelViewport.realX + curLevelViewport.wid * 0.5 + 240.0, 750.0);
+    }, null, curLevelViewport.realX + curLevelViewport.wid * 0.5 + 240.0, 750.0);
     
         }, 0, null);
             this.cm.__add(function(): Void {
@@ -276,13 +276,13 @@ class EnterRoomDeathBoss extends GameCinematic {
     }, 0, null);
             this.cm.__add(function(): Void {
 
-        var var7: ((Float) -> Void);
+        
         var tw2: Tweenie = this.tw;
-        var var4: (Void -> Dynamic) = () -> nameBossTxt.alpha;
-        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
-        var var6: ((Dynamic) -> Void) = (this_) -> nameBossTxt.alpha = cast(this_, Float);
-        var7 = var6;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var5, var7, null, 1.0, 400.0);
+        
+        
+        
+
+        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return nameBossTxt.alpha; }, function(this_: Dynamic): Void { nameBossTxt.alpha = cast(this_, Float); }, null, 1.0, 400.0);
     
         }, 0, null);
             if (boss._infos == null) {
@@ -335,13 +335,13 @@ class EnterRoomDeathBoss extends GameCinematic {
     }, 0, null);
             this.cm.__add(function(): Void {
 
-        var var7: ((Float) -> Void);
+        
         var tw2: Tweenie = game.tw;
-        var var4: (Void -> Dynamic) = () -> nameBossTxt.alpha;
-        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
-        var var6: ((Dynamic) -> Void) = (nameBossTxt_cap) -> nameBossTxt.alpha = cast(nameBossTxt_cap, Float);
-        var7 = var6;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var5, var7, null, 0.0, 600.0);
+        
+        
+        
+
+        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return nameBossTxt.alpha; }, function(nameBossTxt_cap: Dynamic): Void { nameBossTxt.alpha = cast(nameBossTxt_cap, Float); }, null, 0.0, 600.0);
         _tween.end(nameBossTxt.remove);
     
         }, 0, null);
@@ -358,18 +358,18 @@ class EnterRoomDeathBoss extends GameCinematic {
         boss.unlockAi();
     }, 0, null);
             this.cm.__add(function() {
-        var var9: ((Float) -> Void);
+        
         var viewport2: Viewport = boss._level.viewport;
         var tw2: Tweenie = viewport2.tw;
-        var var6: (Void -> Dynamic) = () -> viewport2.zoom;
-        var var7: (Void -> Float) = (var6 == null ? null : () -> cast(var6(), Float));
-        var var8: ((Dynamic) -> Void) = function(var1: Dynamic): Void {
+        
+        
+        
+
+        tw2.create_(function(): Dynamic { return viewport2.zoom; }, function(var1: Dynamic): Void {
 
         (viewport2).set_zoom(cast(var1, Float));
     
-        };
-        var9 = var8;
-        tw2.create_(var7, var9, null, 1.0, null, 500.0).update(viewport2.updateSizes);
+        }, null, 1.0, null, 500.0).update(viewport2.updateSizes);
     }, 0, null);
             this.cm.__add(function(): Void {
         boss.setReady();

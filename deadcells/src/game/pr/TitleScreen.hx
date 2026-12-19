@@ -805,17 +805,13 @@ class TitleScreen extends Pkg_ui_Process {
         var scale: Float = this.sizeFactorX;
         var d: Int = 2000;
         var tw2: Tweenie = this.tw;
-        var var9: (Void -> Dynamic) = () -> this.sizeFactorX;
-        var var10: (Void -> Float);
-        if (var9 == null) {
-            var10 = null;
-        } else {
-            var10 = () -> cast(var9(), Float);
-        }
-        var var11: ((Dynamic) -> Void) = (_setV) -> this.sizeFactorX = cast(_setV, Float);
-        var var12: ((Float) -> Void);
-        var12 = var11;
-        var _tween: Tween = tw2.create_(var10, var12, scale, scale * 1.1, TType.TEaseOut, (d : Float));
+        
+        
+        
+        
+        
+
+        var _tween: Tween = tw2.create_(function(): Dynamic { return this.sizeFactorX; }, function(_setV: Dynamic): Void { this.sizeFactorX = cast(_setV, Float); }, scale, scale * 1.1, TType.TEaseOut, (d : Float));
         _tween.update(function() {
         var var41: Int;
         var var14: HSprite;
@@ -931,39 +927,31 @@ class TitleScreen extends Pkg_ui_Process {
         var tw3: Tweenie = this.tw;
         var wrapperX: Float = this.wrapper.x;
         var var71: Float = this.get_pixelScale() * 45.0;
-        var var72: (Void -> Dynamic) = () -> this.wrapper.x;
-        var var73: (Void -> Float);
-        if (var72 == null) {
-            var73 = null;
-        } else {
-            var73 = () -> cast(var72(), Float);
-        }
-        var var74: ((Dynamic) -> Void) = function(_setV: Dynamic) {
+        
+        
+        
+        
+        
+
+        _tween = tw3.create_(function(): Dynamic { return this.wrapper.x; }, function(_setV: Dynamic) {
         var arg0Wrapper: h2d.Object<Dynamic> = this.wrapper;
         arg0Wrapper.posChanged = true;
         arg0Wrapper.x = cast(_setV, Float);
-    };
-        var var75: ((Float) -> Void);
-        var75 = var74;
-        _tween = tw3.create_(var73, var75, null, wrapperX - Std.int(var71), TType.TEaseOut, (d : Float));
+    }, null, wrapperX - Std.int(var71), TType.TEaseOut, (d : Float));
         var tw4: Tweenie = this.tw;
         var wrapperY: Float = this.wrapper.y;
         var var88: Float = this.get_pixelScale() * 25.0;
-        var var89: (Void -> Dynamic) = () -> this.wrapper.y;
-        var var90: (Void -> Float);
-        if (var89 == null) {
-            var90 = null;
-        } else {
-            var90 = () -> cast(var89(), Float);
-        }
-        var var91: ((Dynamic) -> Void) = function(_setV: Dynamic) {
+        
+        
+        
+        
+        
+
+        _tween = tw4.create_(function(): Dynamic { return this.wrapper.y; }, function(_setV: Dynamic) {
         var arg0Wrapper: h2d.Object<Dynamic> = this.wrapper;
         arg0Wrapper.posChanged = true;
         arg0Wrapper.y = cast(_setV, Float);
-    };
-        var var92: ((Float) -> Void);
-        var92 = var91;
-        _tween = tw4.create_(var90, var92, null, wrapperY - Std.int(var88), TType.TEaseOut, (d : Float));
+    }, null, wrapperY - Std.int(var88), TType.TEaseOut, (d : Float));
         d = 600;
         var var25: HSprite;
         if (this.titleScreenBg != null) {
@@ -1018,125 +1006,93 @@ class TitleScreen extends Pkg_ui_Process {
         mask.y = this.wrapper.y;
         mask.blendMode = h2d.BlendMode.Add;
         var tw5: Tweenie = this.tw;
-        var var186: (Void -> Dynamic) = () -> mask.alpha;
-        var var187: (Void -> Float);
-        if (var186 == null) {
-            var187 = null;
-        } else {
-            var187 = () -> cast(var186(), Float);
-        }
-        var var188: ((Dynamic) -> Void) = (_setV) -> mask.alpha = cast(_setV, Float);
-        var var189: ((Float) -> Void);
-        var189 = var188;
-        _tween = Tweenie.inlineL357(tw5, var187, var189, 0.7, 0.0, (d : Float));
+        
+        
+        
+        
+        
+
+        _tween = Tweenie.inlineL357(tw5, function(): Dynamic { return mask.alpha; }, function(_setV: Dynamic): Void { mask.alpha = cast(_setV, Float); }, 0.7, 0.0, (d : Float));
         d = 600;
         var tw6: Tweenie = this.tw;
-        var var198: (Void -> Dynamic) = () -> this.logo.alpha;
-        var var199: (Void -> Float);
-        if (var198 == null) {
-            var199 = null;
-        } else {
-            var199 = () -> cast(var198(), Float);
-        }
-        var var200: ((Dynamic) -> Void) = (_setV) -> this.logo.alpha = cast(_setV, Float);
-        var var201: ((Float) -> Void);
-        var201 = var200;
-        _tween = Tweenie.inlineL357(tw6, var199, var201, null, 0.0, (d : Float));
+        
+        
+        
+        
+        
+
+        _tween = Tweenie.inlineL357(tw6, function(): Dynamic { return this.logo.alpha; }, function(_setV: Dynamic): Void { this.logo.alpha = cast(_setV, Float); }, null, 0.0, (d : Float));
         if (this.news != null) {
             var tw7: Tweenie = this.tw;
-            var var209: (Void -> Dynamic) = function(): Dynamic {
+            
+            
+            
+            
+            
+
+            _tween = Tweenie.inlineL357(tw7, function(): Dynamic {
         var arg0News: NewsPanel = this.news;
         if (arg0News.root == null) {
             return 0;
         }
         return arg0News.root.alpha;
-    };
-            var var210: (Void -> Float);
-            if (var209 == null) {
-                var210 = null;
-            } else {
-                var210 = () -> cast(var209(), Float);
-            }
-            var var211: ((Dynamic) -> Void) = function(_setV: Dynamic) {
+    }, function(_setV: Dynamic) {
         var arg0News: NewsPanel = this.news;
         if (arg0News.root != null) {
             arg0News.root.alpha = cast(_setV, Float);
         }
-    };
-            var var212: ((Float) -> Void);
-            var212 = var211;
-            _tween = Tweenie.inlineL357(tw7, var210, var212, null, 0.0, (d : Float));
+    }, null, 0.0, (d : Float));
         }
         if (this.updateBtn != null) {
             var tw8: Tweenie = this.tw;
-            var var220: (Void -> Dynamic) = () -> this.updateBtn.alpha;
-            var var221: (Void -> Float);
-            if (var220 == null) {
-                var221 = null;
-            } else {
-                var221 = () -> cast(var220(), Float);
-            }
-            var var222: ((Dynamic) -> Void) = (_setV) -> this.updateBtn.alpha = cast(_setV, Float);
-            var var223: ((Float) -> Void);
-            var223 = var222;
-            _tween = Tweenie.inlineL357(tw8, var221, var223, null, 0.0, (d : Float));
+            
+            
+            
+            
+            
+
+            _tween = Tweenie.inlineL357(tw8, function(): Dynamic { return this.updateBtn.alpha; }, function(_setV: Dynamic): Void { this.updateBtn.alpha = cast(_setV, Float); }, null, 0.0, (d : Float));
         }
         var tw9: Tweenie = this.tw;
-        var var231: (Void -> Dynamic) = () -> this.selection.alpha;
-        var var232: (Void -> Float);
-        if (var231 == null) {
-            var232 = null;
-        } else {
-            var232 = () -> cast(var231(), Float);
-        }
-        var var233: ((Dynamic) -> Void) = (_setV) -> this.selection.alpha = cast(_setV, Float);
-        var var234: ((Float) -> Void);
-        var234 = var233;
-        _tween = Tweenie.inlineL357(tw9, var232, var234, null, 0.0, d * 0.5);
+        
+        
+        
+        
+        
+
+        _tween = Tweenie.inlineL357(tw9, function(): Dynamic { return this.selection.alpha; }, function(_setV: Dynamic): Void { this.selection.alpha = cast(_setV, Float); }, null, 0.0, d * 0.5);
         for (e in this.menuItems) {
             var tw10: Tweenie;
             tw10 = this.tw;
-            var var246: (Void -> Dynamic);
-            var246 = () -> e.t.alpha;
-            var var247: (Void -> Float);
-            if (var246 == null) {
-                var247 = null;
-            } else {
-                var247 = () -> cast(var246(), Float);
-            }
-            var var248: ((Dynamic) -> Void);
-            var248 = (_setV) -> e.t.alpha = cast(_setV, Float);
-            var var249: ((Float) -> Void);
-            var249 = var248;
-            _tween = Tweenie.inlineL357(tw10, var247, var249, null, 0.0, (d : Float));
+            
+
+            
+            
+            
+
+            
+
+            _tween = Tweenie.inlineL357(tw10, function(): Dynamic { return e.t.alpha; }, function(_setV: Dynamic): Void { e.t.alpha = cast(_setV, Float); }, null, 0.0, (d : Float));
         }
         if (this.leaderboard != null) {
             this.leaderboard.set_visible(false);
         }
         var tw11: Tweenie = this.tw;
-        var var260: (Void -> Dynamic) = () -> this.fControlLabel.alpha;
-        var var261: (Void -> Float);
-        if (var260 == null) {
-            var261 = null;
-        } else {
-            var261 = () -> cast(var260(), Float);
-        }
-        var var262: ((Dynamic) -> Void) = (_setV) -> this.fControlLabel.alpha = cast(_setV, Float);
-        var var263: ((Float) -> Void);
-        var263 = var262;
-        _tween = Tweenie.inlineL357(tw11, var261, var263, null, 0.0, (d : Float));
+        
+        
+        
+        
+        
+
+        _tween = Tweenie.inlineL357(tw11, function(): Dynamic { return this.fControlLabel.alpha; }, function(_setV: Dynamic): Void { this.fControlLabel.alpha = cast(_setV, Float); }, null, 0.0, (d : Float));
         var tw12: Tweenie = this.tw;
-        var var271: (Void -> Dynamic) = () -> this.help.alpha;
-        var var272: (Void -> Float);
-        if (var271 == null) {
-            var272 = null;
-        } else {
-            var272 = () -> cast(var271(), Float);
-        }
-        var var273: ((Dynamic) -> Void) = (_setV) -> this.help.alpha = cast(_setV, Float);
-        var var274: ((Float) -> Void);
-        var274 = var273;
-        _tween = Tweenie.inlineL357(tw12, var272, var274, null, 0.0, (d : Float));
+        
+        
+        
+        
+        
+
+        _tween = Tweenie.inlineL357(tw12, function(): Dynamic { return this.help.alpha; }, function(_setV: Dynamic): Void { this.help.alpha = cast(_setV, Float); }, null, 0.0, (d : Float));
         this.delayer.addS("end", cb, 0.3);
         this.controller.manualLock = true;
         Audio.ME.stopMusic(2.0);

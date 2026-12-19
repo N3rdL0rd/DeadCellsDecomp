@@ -78,34 +78,26 @@ class AlucardCoffin extends Entity {
         var tw2: Tweenie = this.tw;
         var _tween: Tween = tw2.create_(function(): Dynamic { return (this.cy + this.yr) * 24.0; }, function(_setV: Dynamic): Void { this.setPosPixel((this.cx + this.xr) * 24.0, cast(_setV, Float)); }, baseY, baseY - 40.0, TType.TEaseIn, 1200.0);
         _tween.onEnd = function() {
-        var var10: (Void -> Float);
-        var var12: ((Float) -> Void);
-        var var28: (Void -> Float);
-        var var30: ((Float) -> Void);
+        
+        
+        
+        
         var arg0Glow_wireframe: HSprite = this.glow_wireframe;
         var var19: Float = this.cy + this.yr;
         arg0Glow_wireframe.posChanged = true;
         arg0Glow_wireframe.y = var19 * 24.0;
         var arg0Tw: Tweenie = this.tw;
-        var var9: (Void -> Dynamic) = () -> this.glow_wireframe.alpha;
-        if (var9 == null) {
-            var10 = null;
-        } else {
-            var10 = () -> cast(var9(), Float);
-        }
-        var var11: ((Dynamic) -> Void) = (_setV) -> this.glow_wireframe.alpha = cast(_setV, Float);
-        var12 = var11;
-        var _tween: Tween = Tweenie.inlineL357(arg0Tw, var10, var12, cast 0, 1.0, 1500.0);
+        
+        
+        
+
+        var _tween: Tween = Tweenie.inlineL357(arg0Tw, function(): Dynamic { return this.glow_wireframe.alpha; }, function(_setV: Dynamic): Void { this.glow_wireframe.alpha = cast(_setV, Float); }, cast 0, 1.0, 1500.0);
         var arg0Tw2: Tweenie = this.tw;
-        var var27: (Void -> Dynamic) = () -> this.sprAlpha;
-        if (var27 == null) {
-            var28 = null;
-        } else {
-            var28 = () -> cast(var27(), Float);
-        }
-        var var29: ((Dynamic) -> Void) = (_setV) -> this.set_sprAlpha(cast(_setV, Float));
-        var30 = var29;
-        _tween = Tweenie.inlineL357(arg0Tw2, var28, var30, cast 1, 0.0, cast 1000);
+        
+        
+        
+
+        _tween = Tweenie.inlineL357(arg0Tw2, function(): Dynamic { return this.sprAlpha; }, function(_setV: Dynamic): Void { this.set_sprAlpha(cast(_setV, Float)); }, cast 1, 0.0, cast 1000);
         _tween.onEnd = function() {
         this.set_sprAlpha(0.0);
         this.flash();

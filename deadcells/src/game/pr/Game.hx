@@ -2044,7 +2044,7 @@ class Game extends Process implements hxbit.Serializable {
         var leftSkill: tool.InventItem;
         var var1166: Null<Int>;
         var var1168: Bool;
-        var var185: (Void -> Float);
+        
         var var187: ((Float) -> Void);
         var cd3: Cooldown;
         var var1186: Float;
@@ -3017,15 +3017,11 @@ class Game extends Process implements hxbit.Serializable {
         }
         if (var1168) {
             var tw2: Tweenie = this.tw;
-            var var184: (Void -> Dynamic) = () -> this.curLevel.scroller.glitchAmount;
-            if (var184 == null) {
-                var185 = null;
-            } else {
-                var185 = () -> cast(var184(), Float);
-            }
-            var var186: ((Dynamic) -> Void) = (_setV) -> this.curLevel.scroller.glitchAmount = cast(_setV, Float);
-            var187 = var186;
-            var _tween: Tween = tw2.create_(var185, var187, cast 0, 1.0, TType.TLoop, 1500.0);
+            
+            
+            
+
+            var _tween: Tween = tw2.create_(function(): Dynamic { return this.curLevel.scroller.glitchAmount; }, function(_setV: Dynamic): Void { this.curLevel.scroller.glitchAmount = cast(_setV, Float); }, cast 0, 1.0, TType.TLoop, 1500.0);
         }
         if (this.hero != null) {
             if (this.hero.hasSkin(null, "KatanaZero")) {
@@ -3036,13 +3032,13 @@ class Game extends Process implements hxbit.Serializable {
                     throw 'cannot bind onComplete(${247463936}): cooldown ${247463936} isn\'t running';
                 }
                 var192 = function(): Tween {
-        var var6: ((Float) -> Void);
+        
         var arg0Tw: Tweenie = this.tw;
-        var var3: (Void -> Dynamic) = () -> this.curLevel.scroller.vhsHShift;
-        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
-        var var5: ((Dynamic) -> Void) = (_setV) -> this.curLevel.scroller.vhsHShift = cast(_setV, Float);
-        var6 = var5;
-        var _tween: Tween = Tweenie.inlineL357(arg0Tw, var4, var6, 0.8, 0.0, 350.0);
+        
+        
+        
+
+        var _tween: Tween = Tweenie.inlineL357(arg0Tw, function(): Dynamic { return this.curLevel.scroller.vhsHShift; }, function(_setV: Dynamic): Void { this.curLevel.scroller.vhsHShift = cast(_setV, Float); }, 0.8, 0.0, 350.0);
         return _tween;
     };
                 var1230 = var192;

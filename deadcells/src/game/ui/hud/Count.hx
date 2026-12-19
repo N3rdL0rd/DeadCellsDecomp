@@ -71,38 +71,30 @@ class Count extends h2d.Flow {
                 if (this.value > 0 && v == 0) {
                     var tw2: Tweenie;
                     tw2 = HUD.ME.tw;
-                    var var17: (Void -> Dynamic);
-                    var17 = () -> this.alpha;
-                    var var18: (Void -> Float);
-                    if (var17 == null) {
-                        var18 = null;
-                    } else {
-                        var18 = () -> cast(var17(), Float);
-                    }
-                    var var19: ((Dynamic) -> Void);
-                    var19 = (_setV) -> this.alpha = cast(_setV, Float);
-                    var var20: ((Float) -> Void);
-                    var20 = var19;
-                    _tween = tw2.create_(var18, var20, cast 1, 0.0, TType.TEaseIn, 250.0);
+                    
+
+                    
+                    
+                    
+
+                    
+
+                    _tween = tw2.create_(function(): Dynamic { return this.alpha; }, function(_setV: Dynamic): Void { this.alpha = cast(_setV, Float); }, cast 1, 0.0, TType.TEaseIn, 250.0);
                     _tween.end(() -> this.set_visible(false));
                 }
                 if (this.value == 0 && v > 0) {
                     super.set_visible(true);
                     var tw3: Tweenie;
                     tw3 = HUD.ME.tw;
-                    var var45: (Void -> Dynamic);
-                    var45 = () -> this.alpha;
-                    var var46: (Void -> Float);
-                    if (var45 == null) {
-                        var46 = null;
-                    } else {
-                        var46 = () -> cast(var45(), Float);
-                    }
-                    var var47: ((Dynamic) -> Void);
-                    var47 = (_setV) -> this.alpha = cast(_setV, Float);
-                    var var48: ((Float) -> Void);
-                    var48 = var47;
-                    _tween = tw3.create_(var46, var48, cast 0, 1.0, TType.TEaseOut, 250.0);
+                    
+
+                    
+                    
+                    
+
+                    
+
+                    _tween = tw3.create_(function(): Dynamic { return this.alpha; }, function(_setV: Dynamic): Void { this.alpha = cast(_setV, Float); }, cast 0, 1.0, TType.TEaseOut, 250.0);
                 }
             } else {
                 this.alpha = (v == 0 ? 0.0 : 1.0);

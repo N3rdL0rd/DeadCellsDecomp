@@ -69,13 +69,13 @@ class EnterDeathArena extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
 
-        var var7: ((Float) -> Void);
+        
         var tw2: Tweenie = this.tw;
-        var var4: (Void -> Dynamic) = () -> deathChain.dy;
-        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
-        var var6: ((Dynamic) -> Void) = (this_) -> deathChain.dy = cast(this_, Float);
-        var7 = var6;
-        var _tween: Tween = tw2.create_(var5, var7, 0.5, 0.5, null, 500.0);
+        
+        
+        
+
+        var _tween: Tween = tw2.create_(function(): Dynamic { return deathChain.dy; }, function(this_: Dynamic): Void { deathChain.dy = cast(this_, Float); }, 0.5, 0.5, null, 500.0);
     
         }, 0, null);
         this.cm.__add(function(): Void {

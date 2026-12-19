@@ -95,8 +95,8 @@ class Eye extends en.Mob {
             spr2.scaleY = q;
         } else {
             var var3: Float = this.stableTime / 0.5;
-            var var31: Float = (var3 > 1.0 ? 1.0 : var3);
-            var var17: Float = 1.0 - var31 * var31;
+            if (var3 > 1.0) { var3 = 1.0; }
+            var var17: Float = 1.0 - var3 * var3;
             var spr3: HSprite = this.spr;
             spr3.posChanged = true;
             spr3.scaleX = var17;

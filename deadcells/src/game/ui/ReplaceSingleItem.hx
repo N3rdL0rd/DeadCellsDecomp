@@ -160,26 +160,26 @@ class ReplaceSingleItem extends Process {
         fb2.y -= var249;
         this.fControlLabel.alpha = 0.0;
         var tw2: Tweenie = this.tw;
-        var var91: (Void -> Dynamic) = () -> this.fb.y;
-        var var92: (Void -> Float) = (var91 == null ? null : () -> cast(var91(), Float));
-        var var93: ((Dynamic) -> Void) = function(_setV: Dynamic) {
+        
+        
+        
+        
+
+        var fbY: Float = this.fb.y;
+        var var262: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        var _tween: Tween = tw2.create_(function(): Dynamic { return this.fb.y; }, function(_setV: Dynamic) {
         var arg0Fb: FlowBox = this.fb;
         arg0Fb.posChanged = true;
         arg0Fb.y = cast(_setV, Float);
-    };
-        var var94: ((Float) -> Void);
-        var94 = var93;
-        var fbY: Float = this.fb.y;
-        var var262: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        var _tween: Tween = tw2.create_(var92, var94, null, fbY + var262, TType.TBurnIn, 150.0);
+    }, null, fbY + var262, TType.TBurnIn, 150.0);
         _tween.onEnd = function() {
-        var var6: ((Float) -> Void);
+        
         var arg0Tw: Tweenie = this.tw;
-        var var3: (Void -> Dynamic) = () -> this.fControlLabel.alpha;
-        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
-        var var5: ((Dynamic) -> Void) = (_setV) -> this.fControlLabel.alpha = cast(_setV, Float);
-        var6 = var5;
-        var _tween: Tween = Tweenie.inlineL357(arg0Tw, var4, var6, null, 1.0, 100.0);
+        
+        
+        
+
+        var _tween: Tween = Tweenie.inlineL357(arg0Tw, function(): Dynamic { return this.fControlLabel.alpha; }, function(_setV: Dynamic): Void { this.fControlLabel.alpha = cast(_setV, Float); }, null, 1.0, 100.0);
     };
     }
 
@@ -194,26 +194,26 @@ class ReplaceSingleItem extends Process {
         var var85: Int = (this.fb.get_innerHeight() >> 1) - Std.int(this.get_pixelScale() * m);
         var var88: Int = this.fb.get_innerHeight() >> 1;
         var var92: Float = this.get_pixelScale() * m;
-        var var31: (Void -> Dynamic) = () -> this.arrowLeft.y;
-        var var93: (Void -> Float) = (var31 == null ? null : () -> cast(var31(), Float));
-        var var32: ((Dynamic) -> Void) = function(_setV: Dynamic) {
-        var arg0ArrowLeft: HSprite = this.arrowLeft;
-        arg0ArrowLeft.posChanged = true;
-        arg0ArrowLeft.y = cast(_setV, Float);
-    };
-        var var33: ((Float) -> Void);
-        var33 = var32;
+        
+        
+        
+        
+
         var var34: Null<Float> = (var85 : Float);
         var var35: Int = Std.int(var92);
         var var36: TType = TType.TLinear;
-        var _tween: Tween = tw2.create_(var93, var33, var34, var88 + var35, var36, ReplaceSingleItem.tArrow * 1000.0);
+        var _tween: Tween = tw2.create_(function(): Dynamic { return this.arrowLeft.y; }, function(_setV: Dynamic) {
+        var arg0ArrowLeft: HSprite = this.arrowLeft;
+        arg0ArrowLeft.posChanged = true;
+        arg0ArrowLeft.y = cast(_setV, Float);
+    }, var34, var88 + var35, var36, ReplaceSingleItem.tArrow * 1000.0);
         var tw3: Tweenie = this.tw;
-        var var100: (Void -> Dynamic) = () -> this.arrowLeft.alpha;
-        var var101: (Void -> Float) = (var100 == null ? null : () -> cast(var100(), Float));
-        var var102: ((Dynamic) -> Void) = (_setV) -> this.arrowLeft.alpha = cast(_setV, Float);
-        var var103: ((Float) -> Void);
-        var103 = var102;
-        _tween = tw3.create_(var101, var103, cast 0, 1.0, TType.TLinear, ReplaceSingleItem.tArrow * 1000.0);
+        
+        
+        
+        
+
+        _tween = tw3.create_(function(): Dynamic { return this.arrowLeft.alpha; }, function(_setV: Dynamic): Void { this.arrowLeft.alpha = cast(_setV, Float); }, cast 0, 1.0, TType.TLinear, ReplaceSingleItem.tArrow * 1000.0);
     }
 
     public function onValidate(): Void {
@@ -240,18 +240,18 @@ class ReplaceSingleItem extends Process {
         var tw2: Tweenie = this.tw;
         tw2.create_(function(): Dynamic { return this.fControlLabel.alpha; }, function(cd2: Dynamic): Void { this.fControlLabel.alpha = cast(cd2, Float); }, null, 0.0, null, 100.0);
         var tw3: Tweenie = this.tw;
-        var var155: (Void -> Dynamic) = () -> this.fb.y;
-        var var156: (Void -> Float) = (var155 == null ? null : () -> cast(var155(), Float));
-        var var157: ((Dynamic) -> Void) = function(cd2: Dynamic) {
+        
+        
+        
+        
+
+        var fbY: Float = this.fb.y;
+        var var164: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        tw3.create_(function(): Dynamic { return this.fb.y; }, function(cd2: Dynamic) {
         var arg0Fb: FlowBox = this.fb;
         arg0Fb.posChanged = true;
         arg0Fb.y = cast(cd2, Float);
-    };
-        var var158: ((Float) -> Void);
-        var158 = var157;
-        var fbY: Float = this.fb.y;
-        var var164: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        tw3.create_(var156, var158, null, fbY - var164, TType.TBurnIn, 150.0).onEnd = () -> this.destroyed = true;
+    }, null, fbY - var164, TType.TBurnIn, 150.0).onEnd = () -> this.destroyed = true;
         if (pr.Game.ME != null) {
             pr.Game.ME.resume();
         }
@@ -1113,37 +1113,25 @@ class ReplaceSingleItem extends Process {
                     SynergyUIHandler.resetIncludedAndExcluded();
                     var tw2: Tweenie;
                     tw2 = this.tw;
-                    var var79: (Void -> Dynamic);
-                    var79 = () -> this.fControlLabel.alpha;
-                    var var80: (Void -> Float);
-                    if (var79 == null) {
-                        var80 = null;
-                    } else {
-                        var80 = () -> cast(var79(), Float);
-                    }
-                    var var81: ((Dynamic) -> Void);
-                    var81 = (var1) -> this.fControlLabel.alpha = cast(var1, Float);
-                    var var82: ((Float) -> Void);
-                    var82 = var81;
-                    tw2.create_(var80, var82, null, 0.0, null, 100.0);
+                    
+
+                    
+                    
+                    
+
+                    
+
+                    tw2.create_(function(): Dynamic { return this.fControlLabel.alpha; }, function(var1: Dynamic): Void { this.fControlLabel.alpha = cast(var1, Float); }, null, 0.0, null, 100.0);
                     var tw3: Tweenie;
                     tw3 = this.tw;
-                    var var1165: (Void -> Dynamic);
-                    var1165 = () -> this.fb.y;
-                    var var1166: (Void -> Float);
-                    if (var1165 == null) {
-                        var1166 = null;
-                    } else {
-                        var1166 = () -> cast(var1165(), Float);
-                    }
-                    var var1167: ((Dynamic) -> Void);
-                    var1167 = function(var1: Dynamic) {
-        var arg0Fb: FlowBox = this.fb;
-        arg0Fb.posChanged = true;
-        arg0Fb.y = cast(var1, Float);
-    };
-                    var var1168: ((Float) -> Void);
-                    var1168 = var1167;
+                    
+
+                    
+                    
+                    
+
+                    
+
                     var fbY: Float;
                     fbY = this.fb.y;
                     var var1174: Int;
@@ -1152,7 +1140,11 @@ class ReplaceSingleItem extends Process {
                     } else {
                         var1174 = hxd.Window.getInstance().get_height();
                     }
-                    tw3.create_(var1166, var1168, null, fbY - var1174, TType.TBurnIn, 150.0).onEnd = () -> this.destroyed = true;
+                    tw3.create_(function(): Dynamic { return this.fb.y; }, function(var1: Dynamic) {
+        var arg0Fb: FlowBox = this.fb;
+        arg0Fb.posChanged = true;
+        arg0Fb.y = cast(var1, Float);
+    }, null, fbY - var1174, TType.TBurnIn, 150.0).onEnd = () -> this.destroyed = true;
                     if (pr.Game.ME != null) {
                         pr.Game.ME.resume();
                     }

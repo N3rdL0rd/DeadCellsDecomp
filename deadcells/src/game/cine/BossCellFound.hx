@@ -40,28 +40,28 @@ class BossCellFound extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
 
-        var var7: ((Float) -> Void);
+        
         var tw2: Tweenie = (this).tw;
-        var var4: (Void -> Dynamic) = () -> ((c).sprScaleX + (c).sprScaleY) * 0.5;
-        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
-        var var6: ((Dynamic) -> Void) = (this_) -> (c).sprScaleX = (c).sprScaleY = cast(this_, Float);
-        var7 = var6;
-        var _tween: Tween = tw2.create_(var5, var7, null, 0.75, null, cast 3000);
+        
+        
+        
+
+        var _tween: Tween = tw2.create_(function(): Dynamic { return ((c).sprScaleX + (c).sprScaleY) * 0.5; }, function(this_: Dynamic): Void { (c).sprScaleX = (c).sprScaleY = cast(this_, Float); }, null, 0.75, null, cast 3000);
     
         }, 0, null);
         this.cm.__add(function(): Void {
 
-        var var7: ((Float) -> Void);
+        
         var tw2: Tweenie = (this).tw;
-        var var4: (Void -> Dynamic) = () -> ((c).cx + (c).xr) * 24.0;
-        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
-        var var6: ((Dynamic) -> Void) = function(c: Dynamic) {
+        
+        
+        
+
+        var _tween: Tween = tw2.create_(function(): Dynamic { return ((c).cx + (c).xr) * 24.0; }, function(c: Dynamic) {
         var tw2: Float = cast(c, Float);
         (c).cx = Std.int(tw2 / 24.0);
         (c).xr = (tw2 - (c).cx * 24) / 24.0;
-    };
-        var7 = var6;
-        var _tween: Tween = tw2.create_(var5, var7, null, ((hero).cx + (hero).xr) * 24.0 + (hero).dir * 35, null, 1200.0);
+    }, null, ((hero).cx + (hero).xr) * 24.0 + (hero).dir * 35, null, 1200.0);
         _tween.end(function(): Void {
 
         var var3: String = (null == null ? null : Std.string(null));
@@ -72,17 +72,17 @@ class BossCellFound extends GameCinematic {
         }, 0, null);
         this.cm.__add(function(): Void {
 
-        var var7: ((Float) -> Void);
+        
         var tw2: Tweenie = (this).tw;
-        var var4: (Void -> Dynamic) = () -> ((c).cy + (c).yr) * 24.0;
-        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
-        var var6: ((Dynamic) -> Void) = function(c: Dynamic) {
+        
+        
+        
+
+        var _tween: Tween = tw2.create_(function(): Dynamic { return ((c).cy + (c).yr) * 24.0; }, function(c: Dynamic) {
         var tw2: Float = cast(c, Float);
         (c).cy = Std.int(tw2 / 24.0);
         (c).yr = (tw2 - (c).cy * 24) / 24.0;
-    };
-        var7 = var6;
-        var _tween: Tween = tw2.create_(var5, var7, null, ((hero).cy + (hero).yr) * 24.0 - (hero).hei * 0.5, null, 800.0);
+    }, null, ((hero).cy + (hero).yr) * 24.0 - (hero).hei * 0.5, null, 800.0);
     
         }, 0, null);
         this.cm.__add(function(): Void {
@@ -103,17 +103,17 @@ class BossCellFound extends GameCinematic {
         }, 300, null);
         this.cm.__add(function(): Void {
 
-        var var7: ((Float) -> Void);
+        
         var tw2: Tweenie = (this).tw;
-        var var4: (Void -> Dynamic) = () -> ((c).cx + (c).xr) * 24.0;
-        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
-        var var6: ((Dynamic) -> Void) = function(c: Dynamic) {
+        
+        
+        
+
+        var _tween: Tween = tw2.create_(function(): Dynamic { return ((c).cx + (c).xr) * 24.0; }, function(c: Dynamic) {
         var tw2: Float = cast(c, Float);
         (c).cx = Std.int(tw2 / 24.0);
         (c).xr = (tw2 - (c).cx * 24) / 24.0;
-    };
-        var7 = var6;
-        var _tween: Tween = tw2.create_(var5, var7, null, ((hero).cx + (hero).xr) * 24.0 + (hero).dir * 20, TType.TEaseOut, 200.0);
+    }, null, ((hero).cx + (hero).xr) * 24.0 + (hero).dir * 20, TType.TEaseOut, 200.0);
         _tween.end(function(): Void {
 
         var var3: String = (null == null ? null : Std.string(null));
@@ -141,32 +141,32 @@ class BossCellFound extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
 
-        var var7: ((Float) -> Void);
+        
         var tw2: Tweenie = (this).tw;
-        var var4: (Void -> Dynamic) = () -> ((c).cx + (c).xr) * 24.0;
-        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
-        var var6: ((Dynamic) -> Void) = function(c: Dynamic) {
+        
+        
+        
+
+        var _tween: Tween = tw2.create_(function(): Dynamic { return ((c).cx + (c).xr) * 24.0; }, function(c: Dynamic) {
         var tw2: Float = cast(c, Float);
         (c).cx = Std.int(tw2 / 24.0);
         (c).xr = (tw2 - (c).cx * 24) / 24.0;
-    };
-        var7 = var6;
-        var _tween: Tween = tw2.create_(var5, var7, ((hero).cx + (hero).xr) * 24.0 + (hero).dir * 20, ((hero).cx + (hero).xr) * 24.0, null, 300.0);
+    }, ((hero).cx + (hero).xr) * 24.0 + (hero).dir * 20, ((hero).cx + (hero).xr) * 24.0, null, 300.0);
     
         }, 0, null);
         this.cm.__add(function(): Void {
 
-        var var7: ((Float) -> Void);
+        
         var tw2: Tweenie = (this).tw;
-        var var4: (Void -> Dynamic) = () -> ((c).cy + (c).yr) * 24.0;
-        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
-        var var6: ((Dynamic) -> Void) = function(c: Dynamic) {
+        
+        
+        
+
+        var _tween: Tween = tw2.create_(function(): Dynamic { return ((c).cy + (c).yr) * 24.0; }, function(c: Dynamic) {
         var tw2: Float = cast(c, Float);
         (c).cy = Std.int(tw2 / 24.0);
         (c).yr = (tw2 - (c).cy * 24) / 24.0;
-    };
-        var7 = var6;
-        var _tween: Tween = tw2.create_(var5, var7, null, (hero).get_headY() - 20.0, null, 450.0);
+    }, null, (hero).get_headY() - 20.0, null, 450.0);
     
         }, 0, null);
         this.cm.__add(function(): Void {

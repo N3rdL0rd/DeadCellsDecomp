@@ -282,14 +282,14 @@ class BeholderDeath extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
 
-        var var10: ((Float) -> Void);
+        
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var tw2: Tweenie = curLevelViewport.tw;
-        var var7: (Void -> Dynamic) = () -> curLevelViewport.zoom;
-        var var8: (Void -> Float) = (var7 == null ? null : () -> cast(var7(), Float));
-        var var9: ((Dynamic) -> Void) = (var1) -> curLevelViewport.set_zoom(cast(var1, Float));
-        var10 = var9;
-        tw2.create_(var8, var10, null, 1.0, null, 500.0).update(curLevelViewport.updateSizes);
+        
+        
+        
+
+        tw2.create_(function(): Dynamic { return curLevelViewport.zoom; }, function(var1: Dynamic): Void { curLevelViewport.set_zoom(cast(var1, Float)); }, null, 1.0, null, 500.0).update(curLevelViewport.updateSizes);
     
         }, 0, null);
         this.cm.__add(function(): Void {
@@ -354,101 +354,101 @@ class BeholderDeath extends GameCinematic {
         return (arg0B.sprScaleX + arg0B.sprScaleY) * 0.5;
     };
         var var7: (Void -> Float) = (var6 == null ? null : () -> cast(var6(), Float));
-        var var8: ((Dynamic) -> Void) = function(_setV: Dynamic) {
+        
+        
+
+        var _tween: Tween = tw2.create_(var7, function(_setV: Dynamic) {
         var arg0B: en.mob.boss.Beholder = this.b;
         arg0B.sprScaleX = arg0B.sprScaleY = cast(_setV, Float);
-    };
-        var var9: ((Float) -> Void);
-        var9 = var8;
-        var _tween: Tween = tw2.create_(var7, var9, null, 2.0, TType.TBurnOut, 200.0);
+    }, null, 2.0, TType.TBurnOut, 200.0);
         var tw3: Tweenie = this.tw;
-        var var26: (Void -> Dynamic) = () -> this.b.cont.scaleX;
-        var var27: (Void -> Float) = (var26 == null ? null : () -> cast(var26(), Float));
-        var var28: ((Dynamic) -> Void) = function(_setV: Dynamic) {
+        
+        
+        
+        
+
+        _tween = tw3.create_(function(): Dynamic { return this.b.cont.scaleX; }, function(_setV: Dynamic) {
         var bCont: h2d.Layers = this.b.cont;
         bCont.posChanged = true;
         bCont.scaleX = cast(_setV, Float);
-    };
-        var var29: ((Float) -> Void);
-        var29 = var28;
-        _tween = tw3.create_(var27, var29, null, 2.5, TType.TBurnOut, 200.0);
+    }, null, 2.5, TType.TBurnOut, 200.0);
         var tw4: Tweenie = this.tw;
-        var var37: (Void -> Dynamic) = () -> this.b.cont.scaleY;
-        var var38: (Void -> Float) = (var37 == null ? null : () -> cast(var37(), Float));
-        var var39: ((Dynamic) -> Void) = function(_setV: Dynamic) {
+        
+        
+        
+        
+
+        _tween = tw4.create_(function(): Dynamic { return this.b.cont.scaleY; }, function(_setV: Dynamic) {
         var bCont: h2d.Layers = this.b.cont;
         bCont.posChanged = true;
         bCont.scaleY = cast(_setV, Float);
-    };
-        var var40: ((Float) -> Void);
-        var40 = var39;
-        _tween = tw4.create_(var38, var40, null, 2.5, TType.TBurnOut, 200.0);
+    }, null, 2.5, TType.TBurnOut, 200.0);
         var tw5: Tweenie = this.tw;
-        var var48: (Void -> Dynamic) = () -> this.b.contEye.x;
-        var var49: (Void -> Float) = (var48 == null ? null : () -> cast(var48(), Float));
-        var var50: ((Dynamic) -> Void) = function(_setV: Dynamic) {
+        
+        
+        
+        
+
+        _tween = tw5.create_(function(): Dynamic { return this.b.contEye.x; }, function(_setV: Dynamic) {
         var bContEye: h2d.Object<Dynamic> = this.b.contEye;
         bContEye.posChanged = true;
         bContEye.x = cast(_setV, Float);
-    };
-        var var51: ((Float) -> Void);
-        var51 = var50;
-        _tween = tw5.create_(var49, var51, null, 20.0, TType.TBurnOut, 200.0);
+    }, null, 20.0, TType.TBurnOut, 200.0);
         var tw6: Tweenie = this.tw;
-        var var59: (Void -> Dynamic) = () -> this.b.contEye.y;
-        var var60: (Void -> Float) = (var59 == null ? null : () -> cast(var59(), Float));
-        var var61: ((Dynamic) -> Void) = function(_setV: Dynamic) {
+        
+        
+        
+        
+
+        _tween = tw6.create_(function(): Dynamic { return this.b.contEye.y; }, function(_setV: Dynamic) {
         var bContEye: h2d.Object<Dynamic> = this.b.contEye;
         bContEye.posChanged = true;
         bContEye.y = cast(_setV, Float);
-    };
-        var var62: ((Float) -> Void);
-        var62 = var61;
-        _tween = tw6.create_(var60, var62, null, -20.0, TType.TBurnOut, 200.0);
+    }, null, -20.0, TType.TBurnOut, 200.0);
         var tw7: Tweenie = this.tw;
-        var var70: (Void -> Dynamic) = () -> this.b.eye.x;
-        var var71: (Void -> Float) = (var70 == null ? null : () -> cast(var70(), Float));
-        var var72: ((Dynamic) -> Void) = function(_setV: Dynamic) {
+        
+        
+        
+        
+
+        _tween = tw7.create_(function(): Dynamic { return this.b.eye.x; }, function(_setV: Dynamic) {
         var bEye: HSprite = this.b.eye;
         bEye.posChanged = true;
         bEye.x = cast(_setV, Float);
-    };
-        var var73: ((Float) -> Void);
-        var73 = var72;
-        _tween = tw7.create_(var71, var73, null, 10.0, TType.TBurnOut, 200.0);
+    }, null, 10.0, TType.TBurnOut, 200.0);
         var tw8: Tweenie = this.tw;
-        var var81: (Void -> Dynamic) = () -> this.b.eye.y;
-        var var82: (Void -> Float) = (var81 == null ? null : () -> cast(var81(), Float));
-        var var83: ((Dynamic) -> Void) = function(_setV: Dynamic) {
+        
+        
+        
+        
+
+        _tween = tw8.create_(function(): Dynamic { return this.b.eye.y; }, function(_setV: Dynamic) {
         var bEye: HSprite = this.b.eye;
         bEye.posChanged = true;
         bEye.y = cast(_setV, Float);
-    };
-        var var84: ((Float) -> Void);
-        var84 = var83;
-        _tween = tw8.create_(var82, var84, null, -10.0, TType.TBurnOut, 200.0);
+    }, null, -10.0, TType.TBurnOut, 200.0);
         var tw9: Tweenie = this.tw;
-        var var92: (Void -> Dynamic) = () -> this.b.contMandible.scaleX;
-        var var93: (Void -> Float) = (var92 == null ? null : () -> cast(var92(), Float));
-        var var94: ((Dynamic) -> Void) = function(_setV: Dynamic) {
+        
+        
+        
+        
+
+        _tween = tw9.create_(function(): Dynamic { return this.b.contMandible.scaleX; }, function(_setV: Dynamic) {
         var bContMandible: h2d.Layers = this.b.contMandible;
         bContMandible.posChanged = true;
         bContMandible.scaleX = cast(_setV, Float);
-    };
-        var var95: ((Float) -> Void);
-        var95 = var94;
-        _tween = tw9.create_(var93, var95, null, 2.0, TType.TBurnOut, 200.0);
+    }, null, 2.0, TType.TBurnOut, 200.0);
         var tw10: Tweenie = this.tw;
-        var var103: (Void -> Dynamic) = () -> this.b.contMandible.scaleY;
-        var var104: (Void -> Float) = (var103 == null ? null : () -> cast(var103(), Float));
-        var var105: ((Dynamic) -> Void) = function(_setV: Dynamic) {
+        
+        
+        
+        
+
+        _tween = tw10.create_(function(): Dynamic { return this.b.contMandible.scaleY; }, function(_setV: Dynamic) {
         var bContMandible: h2d.Layers = this.b.contMandible;
         bContMandible.posChanged = true;
         bContMandible.scaleY = cast(_setV, Float);
-    };
-        var var106: ((Float) -> Void);
-        var106 = var105;
-        _tween = tw10.create_(var104, var106, null, 2.0, TType.TBurnOut, 200.0);
+    }, null, 2.0, TType.TBurnOut, 200.0);
         this.b.hei = this.b.radius * 2.0;
         Splatter.explosion(this.b);
         this.explode = true;
