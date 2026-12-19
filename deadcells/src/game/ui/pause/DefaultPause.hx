@@ -457,7 +457,7 @@ class DefaultPause extends Pause {
         var var54: { var cb: (Void -> Void); var inter: h2d.Interactive; var t: Text; } = { t: makeText5, inter: interactive, cb: function() {
         var controller2: (Void -> Float);
         var var16: ((Float) -> Void);
-        Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_back.wav", hxd.res.Sound) : hxd.res.Sound), null);
+        Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_back.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
         var arg0Tw: Tweenie = this.tw;
         var var13: (Void -> Dynamic) = () -> this.root.alpha;
         if (var13 == null) {
@@ -483,7 +483,7 @@ class DefaultPause extends Pause {
             return;
         }
         if (!this.locked) {
-            Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_select.wav", hxd.res.Sound) : hxd.res.Sound), null);
+            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
             this.options[this.curOptionId].cb();
         }
     };
@@ -506,7 +506,7 @@ class DefaultPause extends Pause {
             var6 = this.options.length - 1;
         }
         if (this.curOptionId != var6) {
-            Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound) : hxd.res.Sound), 0.5);
+            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
         }
         this.curOptionId = var6;
         var globalToLocal2: h2d.col.Point = this.selection.parent.globalToLocal(this.options[this.curOptionId].t.localToGlobal(null));
@@ -574,7 +574,7 @@ class DefaultPause extends Pause {
             return;
         }
         if (!this.locked) {
-            Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_select.wav", hxd.res.Sound) : hxd.res.Sound), null);
+            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
             this.options[this.curOptionId].cb();
         }
     };
@@ -597,7 +597,7 @@ class DefaultPause extends Pause {
             var6 = this.options.length - 1;
         }
         if (this.curOptionId != var6) {
-            Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound) : hxd.res.Sound), 0.5);
+            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
         }
         this.curOptionId = var6;
         var globalToLocal2: h2d.col.Point = this.selection.parent.globalToLocal(this.options[this.curOptionId].t.localToGlobal(null));
@@ -665,7 +665,7 @@ class DefaultPause extends Pause {
             return;
         }
         if (!this.locked) {
-            Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_select.wav", hxd.res.Sound) : hxd.res.Sound), null);
+            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
             this.options[this.curOptionId].cb();
         }
     };
@@ -688,7 +688,7 @@ class DefaultPause extends Pause {
             var6 = this.options.length - 1;
         }
         if (this.curOptionId != var6) {
-            Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound) : hxd.res.Sound), 0.5);
+            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
         }
         this.curOptionId = var6;
         var globalToLocal2: h2d.col.Point = this.selection.parent.globalToLocal(this.options[this.curOptionId].t.localToGlobal(null));
@@ -757,7 +757,7 @@ class DefaultPause extends Pause {
             return;
         }
         if (!this.locked) {
-            Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_select.wav", hxd.res.Sound) : hxd.res.Sound), null);
+            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
             this.options[this.curOptionId].cb();
         }
     };
@@ -780,7 +780,7 @@ class DefaultPause extends Pause {
             var6 = this.options.length - 1;
         }
         if (this.curOptionId != var6) {
-            Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound) : hxd.res.Sound), 0.5);
+            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
         }
         this.curOptionId = var6;
         var globalToLocal2: h2d.col.Point = this.selection.parent.globalToLocal(this.options[this.curOptionId].t.localToGlobal(null));
@@ -848,7 +848,7 @@ class DefaultPause extends Pause {
         if (!isScoring) {
             confirmText = (confirmText : LocaleString).add((Lang.t.untranslated("\n\n") : LocaleString).add(GetText.inlineL113(Lang.t, "(La progression auprès du Collecteur et les Runes seront conservés)", null)));
         }
-        var loadCache2: hxd.res.Sound = (cast hxd.Res.get_loader().loadCache("sfx/ui/menu_start.wav", hxd.res.Sound) : hxd.res.Sound);
+        var loadCache2: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_start.wav", hxd.res.Sound); }) : hxd.res.Sound);
         new Confirmation(this, confirmText, () -> {
         var cd2: LaunchMode;
         if (isScoring) {
@@ -875,7 +875,7 @@ class DefaultPause extends Pause {
             return;
         }
         if (!this.locked) {
-            Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_select.wav", hxd.res.Sound) : hxd.res.Sound), null);
+            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
             this.options[this.curOptionId].cb();
         }
     };
@@ -898,7 +898,7 @@ class DefaultPause extends Pause {
             var6 = this.options.length - 1;
         }
         if (this.curOptionId != var6) {
-            Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound) : hxd.res.Sound), 0.5);
+            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
         }
         this.curOptionId = var6;
         var globalToLocal2: h2d.col.Point = this.selection.parent.globalToLocal(this.options[this.curOptionId].t.localToGlobal(null));
@@ -974,7 +974,7 @@ class DefaultPause extends Pause {
             return;
         }
         if (!this.locked) {
-            Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_select.wav", hxd.res.Sound) : hxd.res.Sound), null);
+            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
             this.options[this.curOptionId].cb();
         }
     };
@@ -997,7 +997,7 @@ class DefaultPause extends Pause {
             var6 = this.options.length - 1;
         }
         if (this.curOptionId != var6) {
-            Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound) : hxd.res.Sound), 0.5);
+            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
         }
         this.curOptionId = var6;
         var globalToLocal2: h2d.col.Point = this.selection.parent.globalToLocal(this.options[this.curOptionId].t.localToGlobal(null));
@@ -2948,7 +2948,7 @@ class DefaultPause extends Pause {
         this.fbPerks = UIBox.drawBoxMain(0.0, 0.0, 0, 0, 0, null);
         this.fbPerks.alpha = 0.2;
         this.root.addChildAt(this.fbPerks, 1);
-        Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_character_sheet.wav", hxd.res.Sound) : hxd.res.Sound), null);
+        Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_character_sheet.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
         pr.Game.ME.hero.activeSkillsManager.saveItemCooldowns();
         this.locked = false;
         this.onResize();
@@ -3496,7 +3496,7 @@ class DefaultPause extends Pause {
             var681 = this.options.length - 1;
         }
         if (this.curOptionId != var681) {
-            Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound) : hxd.res.Sound), 0.5);
+            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
         }
         this.curOptionId = var681;
         var globalToLocal2: h2d.col.Point = this.selection.parent.globalToLocal(this.options[this.curOptionId].t.localToGlobal(null));
@@ -3676,7 +3676,7 @@ class DefaultPause extends Pause {
                     var334 = this.options.length - 1;
                 }
                 if (this.curOptionId != var334) {
-                    Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound) : hxd.res.Sound), 0.5);
+                    Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
                 }
                 this.curOptionId = var334;
                 var globalToLocal2: h2d.col.Point;
@@ -3835,7 +3835,7 @@ class DefaultPause extends Pause {
                     var798 = this.options.length - 1;
                 }
                 if (this.curOptionId != var798) {
-                    Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound) : hxd.res.Sound), 0.5);
+                    Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
                 }
                 this.curOptionId = var798;
                 var globalToLocal3: h2d.col.Point;
@@ -5294,7 +5294,7 @@ class DefaultPause extends Pause {
             }
             if (var3347) {
                 if (!this.locked) {
-                    Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_select.wav", hxd.res.Sound) : hxd.res.Sound), null);
+                    Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
                     this.options[this.curOptionId].cb();
                 }
             } else {
@@ -5397,7 +5397,7 @@ class DefaultPause extends Pause {
                         this.tw2 = tw4.create_(var3496, var3498, null, weaRightX, null, 200.0);
                         pr.Game.ME.hero.inventory.swapWeapons();
                         pr.Game.ME.hero.onEquipedItemsChange(true);
-                        Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_switch_weapon.wav", hxd.res.Sound) : hxd.res.Sound), null);
+                        Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_switch_weapon.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
                     }
                 } else {
                     var controller9: tool.Controller.ControllerAccess;
@@ -5494,7 +5494,7 @@ class DefaultPause extends Pause {
                         this.tw2 = tw6.create_(var3661, var3663, null, skillRightX, null, 200.0);
                         pr.Game.ME.hero.inventory.swapSkills();
                         pr.Game.ME.hero.onEquipedItemsChange(true);
-                        Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_switch_active.wav", hxd.res.Sound) : hxd.res.Sound), null);
+                        Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_switch_active.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
                     } else {
                         var controller10: tool.Controller.ControllerAccess;
                         controller10 = this.controller;
@@ -5579,7 +5579,7 @@ class DefaultPause extends Pause {
                 }
             }
             if (this.shouldClose) {
-                Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_back.wav", hxd.res.Sound) : hxd.res.Sound), null);
+                Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_back.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
                 var tw7: Tweenie;
                 tw7 = this.tw;
                 var var3864: (Void -> Dynamic);

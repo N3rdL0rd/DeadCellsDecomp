@@ -281,7 +281,7 @@ class TimeKeeperBot extends en.Mob {
     };
         this.smokebomb.dynOnExecute = function(_arg: Float) {
         this._level.fx.smokeBombOpaque((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 96.0, 15132390, null);
-        this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_tkb_smoke.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_tkb_smoke.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         this.hide(this.revealDurationS);
         en.loot.Ammo.dropFromEntity(this, null, null);
         this.setPosCase(this.smokebombDest.cx, this.smokebombDest.cy, null, null);

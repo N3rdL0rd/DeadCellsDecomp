@@ -268,7 +268,7 @@ class SaveChoice extends Process {
             id = this.saves.length - 1;
         }
         if (id != this.curSaveId) {
-            Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound) : hxd.res.Sound), 0.5);
+            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
         }
         this.curSaveId = id;
         this.tw.completeAll();
@@ -401,7 +401,7 @@ class SaveChoice extends Process {
         var fSave2: h2d.Flow;
         if (this.isCopying) {
             if (this.copyFromSlot != this.saves[this.curSaveId].si.index) {
-                Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_select.wav", hxd.res.Sound) : hxd.res.Sound), null);
+                Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
                 this.fControlLabel.set_visible(false);
                 add2 = ((GetText.inlineL113(Lang.t, "Êtes vous sûr de vouloir copier la sauvegarde de l'emplacement 0::from:: à l'emplacement 0::to:: ?", { _from: this.copyFromSlot + 1, _to: this.saves[this.curSaveId].si.index + 1 }) : LocaleString).add(Lang.t.untranslated("\n\n")) : LocaleString).add(GetText.inlineL113(Lang.t, "(L'actuelle sauvegarde sur l'emplacement 0::to:: sera écrasé !)", { _to: this.saves[this.curSaveId].si.index + 1 }));
                 var27 = function() {
@@ -423,7 +423,7 @@ class SaveChoice extends Process {
             }
         } else {
             if (this.saves[this.curSaveId].si.usable) {
-                Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_select.wav", hxd.res.Sound) : hxd.res.Sound), null);
+                Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
                 Main.ME.options.curSlot = this.saves[this.curSaveId].si.index;
                 Main.ME.options.save();
                 oldX = this.fSave.x;
@@ -433,7 +433,7 @@ class SaveChoice extends Process {
                 fSave2.x = oldX;
                 this.moveSelection();
             } else {
-                Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_error.wav", hxd.res.Sound) : hxd.res.Sound), null);
+                Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_error.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
             }
         }
     }
@@ -478,7 +478,7 @@ class SaveChoice extends Process {
     }
 
     public function onCancel(): Void {
-        Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_back.wav", hxd.res.Sound) : hxd.res.Sound), null);
+        Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_back.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
         if (this.isCopying) {
             this.isCopying = false;
             if (this.isCopying) {

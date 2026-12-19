@@ -33,7 +33,7 @@ class WaterFall extends Process {
         this.wid = (1.5 + Math.random() * 1.5) * 24.0;
         this.ymax = ymax * 24;
         var sY: Int = 2;
-        var tileWater: h2d.Tile = (cast hxd.Res.get_loader().loadCache("pipeFrontWater.png", hxd.res.Image) : hxd.res.Image).toTile().clone();
+        var tileWater: h2d.Tile = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("pipeFrontWater.png", hxd.res.Image); }) : hxd.res.Image).toTile().clone();
         this.color = this.lDisp.level.map.biome.water;
         tileWater.setSize(tileWater.width, Std.int(((ymax - ymin) * 24 : Int) / sY));
         this.water = new h2d.Bitmap(tileWater, null);
@@ -70,7 +70,7 @@ class WaterFall extends Process {
         this.speedDisp = 5.0 + Math.random() * 5.0;
         this.speedPara = 1.0 + Math.random() * 4.0;
         if (hasSound) {
-            this.lDisp.level.lAudio.addAmbientSegment((cast hxd.Res.get_loader().loadCache("sfx/env/oceanlap.wav", hxd.res.Sound) : hxd.res.Sound), true, this.x + this.wid * 0.5, 0.25, null, null);
+            this.lDisp.level.lAudio.addAmbientSegment((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/oceanlap.wav", hxd.res.Sound); }) : hxd.res.Sound), true, this.x + this.wid * 0.5, 0.25, null, null);
         }
         this.displaceSb = _displaceSb;
         this.addSb = _addSb;

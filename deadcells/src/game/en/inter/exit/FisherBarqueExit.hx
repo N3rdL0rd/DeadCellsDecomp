@@ -48,14 +48,14 @@ class FisherBarqueExit extends en.inter.Exit {
 
     public override function initSpeechDeck(): Void {
         this.speechSfxDeck = new RandDeck(null);
-        this.speechSfxDeck.push((cast hxd.Res.get_loader().loadCache("sfx/npc/npc_speech_fisherman1.wav", hxd.res.Sound) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast hxd.Res.get_loader().loadCache("sfx/npc/npc_speech_fisherman2.wav", hxd.res.Sound) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast hxd.Res.get_loader().loadCache("sfx/npc/npc_speech_fisherman3.wav", hxd.res.Sound) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast hxd.Res.get_loader().loadCache("sfx/npc/npc_speech_fisherman4.wav", hxd.res.Sound) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast hxd.Res.get_loader().loadCache("sfx/npc/npc_speech_fisherman5.wav", hxd.res.Sound) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast hxd.Res.get_loader().loadCache("sfx/npc/npc_speech_fisherman6.wav", hxd.res.Sound) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast hxd.Res.get_loader().loadCache("sfx/npc/npc_speech_fisherman7.wav", hxd.res.Sound) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast hxd.Res.get_loader().loadCache("sfx/npc/npc_speech_fisherman8.wav", hxd.res.Sound) : hxd.res.Sound));
+        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_fisherman1.wav", hxd.res.Sound); }) : hxd.res.Sound));
+        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_fisherman2.wav", hxd.res.Sound); }) : hxd.res.Sound));
+        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_fisherman3.wav", hxd.res.Sound); }) : hxd.res.Sound));
+        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_fisherman4.wav", hxd.res.Sound); }) : hxd.res.Sound));
+        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_fisherman5.wav", hxd.res.Sound); }) : hxd.res.Sound));
+        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_fisherman6.wav", hxd.res.Sound); }) : hxd.res.Sound));
+        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_fisherman7.wav", hxd.res.Sound); }) : hxd.res.Sound));
+        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_fisherman8.wav", hxd.res.Sound); }) : hxd.res.Sound));
         this.speechSfxDeck.shuffle();
     }
 

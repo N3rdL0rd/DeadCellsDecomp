@@ -221,7 +221,7 @@ class BridgeLever extends en.Interactive {
         gc.cm.__add(() -> by.lookAt(this), 0, null);
         gc.cm.__add(function() { by.spr.get_anim().play("activationLevier", null, null); }, 0, null);
         gc.cm.__add(function() {}, 865, null);
-        gc.cm.__add(function() { this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/env/purpleDLC_leverBridge.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null); }, 0, null);
+        gc.cm.__add(function() { this._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/purpleDLC_leverBridge.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null); }, 0, null);
         gc.cm.__add(function() {
         var play2: AnimManager = this.spr.get_anim().play("Activation", null, null);
         play2.play("End", 1, true);

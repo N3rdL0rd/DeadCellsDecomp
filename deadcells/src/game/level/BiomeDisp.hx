@@ -2220,7 +2220,7 @@ class BiomeDisp extends LevelDisp {
         this.waterPools = [];
         var padding: Int = 5;
         var rnd: ((Float, Float, ?Null<Bool>) -> Float) = Lib.rnd;
-        var waterTile: h2d.Tile = (cast hxd.Res.get_loader().loadCache("textures/waterSurface.png", hxd.res.Image) : hxd.res.Image).toTile();
+        var waterTile: h2d.Tile = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("textures/waterSurface.png", hxd.res.Image); }) : hxd.res.Image).toTile();
         for (room in this.lmap.rooms) {
             for (m in room.getMarkersOfType("Water")) {
                 var dh: Float;
@@ -3545,7 +3545,7 @@ class BiomeDisp extends LevelDisp {
                 decoGrid2[var212] = decoGrid2[var212] | var216;
             }
         }
-        this.level.lAudio.addAmbientPoint((cast hxd.Res.get_loader().loadCache("sfx/env/torch_loop1.wav", hxd.res.Sound) : hxd.res.Sound), px1, py1, 0.1);
+        this.level.lAudio.addAmbientPoint((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/torch_loop1.wav", hxd.res.Sound); }) : hxd.res.Sound), px1, py1, 0.1);
     }
 
     public function addLantern(px: Float, py: Float, fxOnly: Bool = false): Void {
@@ -6403,7 +6403,7 @@ class BiomeDisp extends LevelDisp {
                     var var80: Array<Dynamic>;
                     var80 = __cx18;
                     var80[0] = true;
-                    __cx19.level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/inter/forge_piston_up.wav", hxd.res.Sound) : hxd.res.Sound), __cx5.x, __cx5.y, 0.5, null, null);
+                    __cx19.level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/forge_piston_up.wav", hxd.res.Sound); }) : hxd.res.Sound), __cx5.x, __cx5.y, 0.5, null, null);
                 }
                 var var88: HSprite;
                 var88 = __cx6;
@@ -7649,7 +7649,7 @@ class BiomeDisp extends LevelDisp {
                             }
                             __cx19.level.viewport.shakeS(0.0, 0.2, 1.0);
                             __cx19.level.viewport.bumpAng(1.57, 0.66);
-                            __cx19.level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/inter/forge_piston_hit.wav", hxd.res.Sound) : hxd.res.Sound), __cx5.x, __cx5.y, 0.5, null, null);
+                            __cx19.level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/forge_piston_hit.wav", hxd.res.Sound); }) : hxd.res.Sound), __cx5.x, __cx5.y, 0.5, null, null);
                             __cx19.level.fx.blacksmithDrop();
                             var levelFx: Fx;
                             levelFx = __cx19.level.fx;
@@ -8015,7 +8015,7 @@ class BiomeDisp extends LevelDisp {
                     var var62: Array<Dynamic>;
                     var62 = __cx13;
                     var62[0] = true;
-                    __cx3.level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/inter/forge_bellows_in.wav", hxd.res.Sound) : hxd.res.Sound), __cx7.x, __cx7.y, 0.25, null, null);
+                    __cx3.level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/forge_bellows_in.wav", hxd.res.Sound); }) : hxd.res.Sound), __cx7.x, __cx7.y, 0.25, null, null);
                 }
                 var var70: HSprite;
                 var70 = __cx7;
@@ -8050,7 +8050,7 @@ class BiomeDisp extends LevelDisp {
                     var var120: Array<Dynamic>;
                     var120 = __cx14;
                     var120[0] = true;
-                    __cx3.level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/inter/forge_bellows_out.wav", hxd.res.Sound) : hxd.res.Sound), __cx7.x, __cx7.y, 0.25, null, null);
+                    __cx3.level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/forge_bellows_out.wav", hxd.res.Sound); }) : hxd.res.Sound), __cx7.x, __cx7.y, 0.25, null, null);
                 }
                 var var142: HSprite;
                 var142 = __cx7;

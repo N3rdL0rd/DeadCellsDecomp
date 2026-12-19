@@ -272,7 +272,7 @@ class NecromantForceField extends en.Interactive {
                 p.set_lifeS(rnd(0.25, 0.5));
             }
             var lAudio2: LevelAudio = this._level.lAudio;
-            var loadCache2: hxd.res.Sound = (cast hxd.Res.get_loader().loadCache("sfx/enm/enm_necromant_break_barrier.wav", hxd.res.Sound) : hxd.res.Sound);
+            var loadCache2: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_necromant_break_barrier.wav", hxd.res.Sound); }) : hxd.res.Sound);
             var hitbox4: en.inter.NecromantForceField.Hitbox = this.hitbox;
             var hitbox5: en.inter.NecromantForceField.Hitbox = this.hitbox;
             lAudio2.playEventAt(loadCache2, (hitbox4.cx + hitbox4.xr) * 24.0, (hitbox5.cy + hitbox5.yr) * 24.0 - hitbox5.hei * 0.5, null, null, null);

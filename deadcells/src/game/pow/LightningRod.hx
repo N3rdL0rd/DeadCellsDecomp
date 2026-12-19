@@ -190,7 +190,7 @@ class LightningRod extends Power {
         rod2.init();
         this.rod = rod2;
         var lAudio2: LevelAudio = this.owner._level.lAudio;
-        var loadCache2: hxd.res.Sound = (cast hxd.Res.get_loader().loadCache("sfx/active/active_lightning_use.wav", hxd.res.Sound) : hxd.res.Sound);
+        var loadCache2: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/active/active_lightning_use.wav", hxd.res.Sound); }) : hxd.res.Sound);
         var rod3: en.Rod = this.rod;
         var rod4: en.Rod = this.rod;
         lAudio2.playEventAt(loadCache2, (rod3.cx + rod3.xr) * 24.0, (rod4.cy + rod4.yr) * 24.0, null, null, null);
@@ -2497,7 +2497,7 @@ class LightningRod extends Power {
             (cast this.owner : en.Hero).startCooldownForItem(this.item, overrideTime);
         }
         var lAudio2: LevelAudio = this.owner._level.lAudio;
-        var loadCache2: hxd.res.Sound = (cast hxd.Res.get_loader().loadCache("sfx/active/active_lightning_rod.wav", hxd.res.Sound) : hxd.res.Sound);
+        var loadCache2: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/active/active_lightning_rod.wav", hxd.res.Sound); }) : hxd.res.Sound);
         var rod18: en.Rod = this.rod;
         var rod7: en.Rod = this.rod;
         lAudio2.playEventAt(loadCache2, (rod18.cx + rod18.xr) * 24.0, (rod7.cy + rod7.yr) * 24.0, null, null, null);

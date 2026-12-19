@@ -243,11 +243,11 @@ class S_Cat extends en.pet.PetMob {
     }
 
     public override function getDepopSound(): hxd.res.Sound {
-        return (cast hxd.Res.get_loader().loadCache("sfx/enm/enm_sidekick_worm_die.wav", hxd.res.Sound) : hxd.res.Sound);
+        return (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_sidekick_worm_die.wav", hxd.res.Sound); }) : hxd.res.Sound);
     }
 
     public override function getUseSound(): hxd.res.Sound {
-        return (cast hxd.Res.get_loader().loadCache("sfx/weapon/purpleDLC_cat_spawn.wav", hxd.res.Sound) : hxd.res.Sound);
+        return (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/weapon/purpleDLC_cat_spawn.wav", hxd.res.Sound); }) : hxd.res.Sound);
     }
 
     public function canHit(e: Entity, area: tool.Area): Bool {

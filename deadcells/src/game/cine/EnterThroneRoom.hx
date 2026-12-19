@@ -398,7 +398,7 @@ class EnterThroneRoom extends GameCinematic {
         }, 200, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-        this.cm.__addParallel(() -> pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/stomp_floorbreak.wav", hxd.res.Sound) : hxd.res.Sound), 0.7, null, null), 200, null);
+        this.cm.__addParallel(() -> pr.Game.ME.curLevel.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/stomp_floorbreak.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.7, null, null), 200, null);
     }, 0, null);
         this.cm.__add(function() {
         var arg0Boss: en.mob.boss.KingsHand = this.boss;

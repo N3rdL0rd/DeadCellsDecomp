@@ -171,7 +171,7 @@ class ForgeUnderground extends Process {
                 this.choices[this.currentIdx].onSelect();
             }
         }
-        Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_select.wav", hxd.res.Sound) : hxd.res.Sound), null);
+        Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
         this.currentIdx = 0;
         var var91: Bool;
         if (this.choices.length != 0) {
@@ -519,7 +519,7 @@ class ForgeUnderground extends Process {
         var cost: Int = i.getForgeRerollCost();
         this.reforge(i, null);
         rerollFlow.reflow();
-        Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/inter/pick_buy.wav", hxd.res.Sound) : hxd.res.Sound), null);
+        Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/pick_buy.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
         pr.Game.ME.hero.substractMoney(cost);
         this.count.setValue(pr.Game.ME.data.money, true);
         this.setItemDesc(i);
@@ -623,7 +623,7 @@ class ForgeUnderground extends Process {
         this.reforge(i, 1);
         i.removeAllAffixes("Rerolled");
         i.addAffix("ForgeRefined");
-        Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/inter/pick_buy.wav", hxd.res.Sound) : hxd.res.Sound), null);
+        Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/pick_buy.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
         pr.Game.ME.hero.substractMoney(cost);
         pr.Game.ME.hud.moneyCount.setValue(pr.Game.ME.data.money, true);
         this.count.setValue(pr.Game.ME.data.money, true);
@@ -1018,7 +1018,7 @@ class ForgeUnderground extends Process {
 
     public function onValidate(): Void {
         if (!this.choices[this.currentIdx].canBeUsed()) {
-            Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_error2.wav", hxd.res.Sound) : hxd.res.Sound), cast 1);
+            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_error2.wav", hxd.res.Sound); }) : hxd.res.Sound), cast 1);
             if (!this.cd.fastCheck.exists(75497472)) {
                 this.cBaseX = this.choices[this.currentIdx].f.x;
                 var cd2: Cooldown;
@@ -1383,7 +1383,7 @@ class ForgeUnderground extends Process {
                         f2.x = this.cBaseX;
                         this.cBaseX = Math.NaN;
                     }
-                    Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound) : hxd.res.Sound), 0.5);
+                    Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
                     while (true) {
                         var currentIdx2: Int;
                         currentIdx2 = this.currentIdx;
@@ -1507,7 +1507,7 @@ class ForgeUnderground extends Process {
                         f3.x = this.cBaseX;
                         this.cBaseX = Math.NaN;
                     }
-                    Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound) : hxd.res.Sound), 0.5);
+                    Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
                     while (true) {
                         var currentIdx4: Int;
                         currentIdx4 = this.currentIdx;
@@ -2083,7 +2083,7 @@ class ForgeUnderground extends Process {
                 var1835 = false;
             }
             if (var1835) {
-                Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_back.wav", hxd.res.Sound) : hxd.res.Sound), cast 1);
+                Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_back.wav", hxd.res.Sound); }) : hxd.res.Sound), cast 1);
                 var tw2: Tweenie;
                 tw2 = this.tw;
                 var var91: (Void -> Dynamic);
@@ -2155,7 +2155,7 @@ class ForgeUnderground extends Process {
     public static function __anon_36927(arg0: __ClosureCtx_23992, choiceReroll: hxd.Event): Void {
         var currentIdx2: Int = (switch (arg0) { case __ClosureCtx_23992.Ctx(__param, _): __param; }).currentIdx;
         if (currentIdx2 != (switch (arg0) { case __ClosureCtx_23992.Ctx(__param, _): __param; }).choices.indexOf((switch (arg0) { case __ClosureCtx_23992.Ctx(_, __param): __param; }), null)) {
-            Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound) : hxd.res.Sound), 0.5);
+            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
         }
         (switch (arg0) { case __ClosureCtx_23992.Ctx(__param, _): __param; }).currentIdx = (switch (arg0) { case __ClosureCtx_23992.Ctx(__param, _): __param; }).choices.indexOf((switch (arg0) { case __ClosureCtx_23992.Ctx(_, __param): __param; }), null);
         (switch (arg0) { case __ClosureCtx_23992.Ctx(__param, _): __param; }).select(true, false);
@@ -2164,7 +2164,7 @@ class ForgeUnderground extends Process {
     public static function __anon_36933(arg0: __ClosureCtx_23992, choiceRefine: hxd.Event): Void {
         var currentIdx2: Int = (switch (arg0) { case __ClosureCtx_23992.Ctx(__param, _): __param; }).currentIdx;
         if (currentIdx2 != (switch (arg0) { case __ClosureCtx_23992.Ctx(__param, _): __param; }).choices.indexOf((switch (arg0) { case __ClosureCtx_23992.Ctx(_, __param): __param; }), null)) {
-            Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound) : hxd.res.Sound), 0.5);
+            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
         }
         (switch (arg0) { case __ClosureCtx_23992.Ctx(__param, _): __param; }).currentIdx = (switch (arg0) { case __ClosureCtx_23992.Ctx(__param, _): __param; }).choices.indexOf((switch (arg0) { case __ClosureCtx_23992.Ctx(_, __param): __param; }), null);
         (switch (arg0) { case __ClosureCtx_23992.Ctx(__param, _): __param; }).select(true, false);

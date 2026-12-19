@@ -716,7 +716,7 @@ class StiltVillage extends BiomeDisp {
             var138.push(this.level.slib.getTile("bg/bgB", var144, 0.0, 1.0, null));
         }
         p2.hfill(var138, this.reflectY, null, null, 1.0, this.rng.random, null);
-        var tfog: h3d.mat.Texture = (cast hxd.Res.get_loader().loadCache("rgbCloud.png", hxd.res.Image) : hxd.res.Image).toTexture();
+        var tfog: h3d.mat.Texture = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("rgbCloud.png", hxd.res.Image); }) : hxd.res.Image).toTexture();
         tfog.set_wrap(h3d.mat.Wrap.Repeat);
         var cloudShader: Foggy = new Foggy(tfog);
         cloudShader.speed__ = 0.033;

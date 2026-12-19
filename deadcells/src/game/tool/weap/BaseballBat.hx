@@ -1464,7 +1464,7 @@ class BaseballBat extends tool.Cooldown.Weapon {
         if (var81 == super.get_cycle()) {
             var owner4: en.Hero = this.owner;
             var var93: tool.Area = (this.areas != null ? this.areas[super.get_cycle()] : null);
-            owner4.tryToKickGrenades(var93, this.item, (0.85 + Math.random() * 0.29999999999999993) * cast(this.itemInf.props.speed, Float), this.owner.getRelevantTierFor(this.item), null, () -> this.owner._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/weapon/weapon_bumphield_block.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null));
+            owner4.tryToKickGrenades(var93, this.item, (0.85 + Math.random() * 0.29999999999999993) * cast(this.itemInf.props.speed, Float), this.owner.getRelevantTierFor(this.item), null, () -> this.owner._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/weapon/weapon_bumphield_block.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null));
         }
         return anyHit;
     }

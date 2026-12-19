@@ -420,14 +420,14 @@ class FlyingSword extends en.Pet {
 
     public override function initSpeechDeck(): Void {
         this.speechSfxDeck = new RandDeck(null);
-        this.speechSfxDeck.push((cast hxd.Res.get_loader().loadCache("sfx/npc/npc_speech_sword1.wav", hxd.res.Sound) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast hxd.Res.get_loader().loadCache("sfx/npc/npc_speech_sword2.wav", hxd.res.Sound) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast hxd.Res.get_loader().loadCache("sfx/npc/npc_speech_sword3.wav", hxd.res.Sound) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast hxd.Res.get_loader().loadCache("sfx/npc/npc_speech_sword4.wav", hxd.res.Sound) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast hxd.Res.get_loader().loadCache("sfx/npc/npc_speech_sword5.wav", hxd.res.Sound) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast hxd.Res.get_loader().loadCache("sfx/npc/npc_speech_sword6.wav", hxd.res.Sound) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast hxd.Res.get_loader().loadCache("sfx/npc/npc_speech_sword7.wav", hxd.res.Sound) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast hxd.Res.get_loader().loadCache("sfx/npc/npc_speech_sword8.wav", hxd.res.Sound) : hxd.res.Sound));
+        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_sword1.wav", hxd.res.Sound); }) : hxd.res.Sound));
+        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_sword2.wav", hxd.res.Sound); }) : hxd.res.Sound));
+        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_sword3.wav", hxd.res.Sound); }) : hxd.res.Sound));
+        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_sword4.wav", hxd.res.Sound); }) : hxd.res.Sound));
+        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_sword5.wav", hxd.res.Sound); }) : hxd.res.Sound));
+        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_sword6.wav", hxd.res.Sound); }) : hxd.res.Sound));
+        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_sword7.wav", hxd.res.Sound); }) : hxd.res.Sound));
+        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_sword8.wav", hxd.res.Sound); }) : hxd.res.Sound));
         this.speechSfxDeck.shuffle();
     }
 
@@ -3008,7 +3008,7 @@ class FlyingSword extends en.Pet {
                             var lAudio2: LevelAudio;
                             lAudio2 = this._level.lAudio;
                             var loadCache2: hxd.res.Sound;
-                            loadCache2 = (cast hxd.Res.get_loader().loadCache("sfx/enm/enm_zmb_die.wav", hxd.res.Sound) : hxd.res.Sound);
+                            loadCache2 = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_zmb_die.wav", hxd.res.Sound); }) : hxd.res.Sound);
                             var currentPetToKill3: Entity;
                             currentPetToKill3 = this.currentPetToKill;
                             var currentPetToKill2: Entity;
@@ -4709,7 +4709,7 @@ class FlyingSword extends en.Pet {
         }
         this.visible = false;
         var lAudio2: LevelAudio = this._level.lAudio;
-        var loadCache2: hxd.res.Sound = (cast hxd.Res.get_loader().loadCache("sfx/active/active_sword_grab.wav", hxd.res.Sound) : hxd.res.Sound);
+        var loadCache2: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/active/active_sword_grab.wav", hxd.res.Sound); }) : hxd.res.Sound);
         var parent3: Entity = this.parent;
         var parent2: Entity = this.parent;
         lAudio2.playEventAt(loadCache2, (parent3.cx + parent3.xr) * 24.0, (parent2.cy + parent2.yr) * 24.0 - parent2.hei * 0.5, 0.5, null, null);

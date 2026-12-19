@@ -78,7 +78,7 @@ class ThunderShield extends tool.weap.BaseShield {
             var ownerCd: tool.Cooldown = this.owner.cd;
             ownerCd._setF(1470103552, cast(this.itemInf.props.duration, Float) * this.owner.cd.baseFps, false);
             super.setCritFeedback(this.itemInf.props.duration);
-            pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/weapon/weapon_electricshield_loop.wav", hxd.res.Sound) : hxd.res.Sound), 0.75, null, null).holdWhile(this.isBuffed, true, 0.15, null);
+            pr.Game.ME.curLevel.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/weapon/weapon_electricshield_loop.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.75, null, null).holdWhile(this.isBuffed, true, 0.15, null);
             if (sourceAtk != null && sourceAtk.source != null) {
                 var dotDmg: Float;
                 dotDmg = this.owner.getDoTValue(this.item, this.itemInf.props.dps, sourceAtk.source, this);
@@ -1225,7 +1225,7 @@ class ThunderShield extends tool.weap.BaseShield {
         }
         if (!this.isHoldingAndLightning) {
             this.isHoldingAndLightning = true;
-            pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/weapon/weapon_electricshield_loop.wav", hxd.res.Sound) : hxd.res.Sound), 0.75, null, null).holdWhile(() -> this.isHoldingAndLightning, true, 0.15, null);
+            pr.Game.ME.curLevel.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/weapon/weapon_electricshield_loop.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.75, null, null).holdWhile(() -> this.isHoldingAndLightning, true, 0.15, null);
         }
         var item3: tool.InventItem = this.item;
         if (item3._itemData == null) {

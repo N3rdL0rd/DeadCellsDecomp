@@ -228,7 +228,7 @@ class Swamp extends BiomeDisp {
         var watersLength: Int = this.waters.length;
         for (i in 0...watersLength) {
             var t: h2d.Tile;
-            t = (cast hxd.Res.get_loader().loadCache("pipeFrontWater.png", hxd.res.Image) : hxd.res.Image).toTile().clone();
+            t = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("pipeFrontWater.png", hxd.res.Image); }) : hxd.res.Image).toTile().clone();
             var tWidth: Int;
             tWidth = t.width;
             t.dx = -Std.int(0.5 * t.width);

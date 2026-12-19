@@ -35,7 +35,7 @@ class Confirmation extends Process {
         this.from = from;
         this.onValidate = onValidate;
         this.onCancel = onCancel;
-        var var13: hxd.res.Sound = (validSfx == null ? (cast hxd.Res.get_loader().loadCache("sfx/ui/menu_select.wav", hxd.res.Sound) : hxd.res.Sound) : validSfx);
+        var var13: hxd.res.Sound = (validSfx == null ? (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound); }) : hxd.res.Sound) : validSfx);
         this.validSfx = var13;
         super.createRootInLayers(this.parent.root, Const.ROOT_DP_MAX);
         this.controller = Boot.ME.controller.createAccess("confirmation", true);
@@ -94,7 +94,7 @@ class Confirmation extends Process {
             this.clNo.interactive.set_cursor(hxd.Cursor.Button);
             this.clNo.interactive.onClick = (this_) -> {
         if (!this.closing) {
-            Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_back.wav", hxd.res.Sound) : hxd.res.Sound), null);
+            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_back.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
             this.close();
             onCancel();
         }
@@ -372,7 +372,7 @@ class Confirmation extends Process {
                     var178 = false;
                 }
                 if (var178) {
-                    Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_back.wav", hxd.res.Sound) : hxd.res.Sound), null);
+                    Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_back.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
                     this.close();
                     this.onCancel();
                 }

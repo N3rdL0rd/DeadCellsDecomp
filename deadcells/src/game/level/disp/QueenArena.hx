@@ -316,7 +316,7 @@ class QueenArena extends BiomeDisp {
         } else {
             if (inf.name == "QA_rempart1") {
                 var nrmTex: h3d.mat.Texture;
-                nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/queenArena_n.png", hxd.res.Image) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/queenArena_n.png", hxd.res.Image); }) : hxd.res.Image));
                 var nrmShader: NormalMap;
                 nrmShader = new NormalMap(nrmTex);
                 (cast pg.addShader(nrmShader) : NormalMap);

@@ -130,11 +130,11 @@ class HomunculusFountainExit extends GameCinematic {
         audioTmp3.playEvent((cast loaderTmp3.loadCache("sfx/cine/intro_slime_move3.wav", hxd.res.Sound) : hxd.res.Sound), 0.8, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-        this.cm.__addParallel(() -> pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/intro_slime_move1.wav", hxd.res.Sound) : hxd.res.Sound), 0.5, null, null), 1000, null);
+        this.cm.__addParallel(() -> pr.Game.ME.curLevel.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/cine/intro_slime_move1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5, null, null), 1000, null);
     }, 0, null);
         this.cm.__add(function(): Void {
 
-        this.cm.__addParallel(() -> pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/intro_slime_move2.wav", hxd.res.Sound) : hxd.res.Sound), insideVol, null, null), 2000, null);
+        this.cm.__addParallel(() -> pr.Game.ME.curLevel.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/cine/intro_slime_move2.wav", hxd.res.Sound); }) : hxd.res.Sound), insideVol, null, null), 2000, null);
     
         }, 0, null);
         this.cm.__add(function(): Void {

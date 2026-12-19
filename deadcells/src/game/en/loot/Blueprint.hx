@@ -733,12 +733,12 @@ class Blueprint extends en.Loot {
         if (this.rarity != null) {
             var chance3: Float = (cast Data.blueprintDrop.byId.get(this.rarity) : { var chance: Float; var color: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; }).chance;
             if ((cast Data.blueprintDrop.byId.get("Rare") : { var chance: Float; var color: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; }).chance >= chance3) {
-                var20 = (cast hxd.Res.get_loader().loadCache("sfx/inter/drop_blueprint_rare.wav", hxd.res.Sound) : hxd.res.Sound);
+                var20 = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/drop_blueprint_rare.wav", hxd.res.Sound); }) : hxd.res.Sound);
             } else {
-                var20 = (cast hxd.Res.get_loader().loadCache("sfx/inter/drop_blueprint.wav", hxd.res.Sound) : hxd.res.Sound);
+                var20 = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/drop_blueprint.wav", hxd.res.Sound); }) : hxd.res.Sound);
             }
         } else {
-            var20 = (cast hxd.Res.get_loader().loadCache("sfx/inter/drop_blueprint.wav", hxd.res.Sound) : hxd.res.Sound);
+            var20 = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/drop_blueprint.wav", hxd.res.Sound); }) : hxd.res.Sound);
         }
         var15.playUIEvent(var20, null);
     }

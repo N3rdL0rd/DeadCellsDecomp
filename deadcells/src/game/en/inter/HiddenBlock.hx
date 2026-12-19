@@ -52,8 +52,8 @@ class HiddenBlock extends en.Interactive {
 
     public override function init(): Void {
         super.init();
-        this.dmgSounds = [(cast hxd.Res.get_loader().loadCache("sfx/env/rock_impact1.wav", hxd.res.Sound) : hxd.res.Sound), (cast hxd.Res.get_loader().loadCache("sfx/env/rock_impact2.wav", hxd.res.Sound) : hxd.res.Sound)];
-        this.dieSounds = [(cast hxd.Res.get_loader().loadCache("sfx/env/rock_impact3.wav", hxd.res.Sound) : hxd.res.Sound)];
+        this.dmgSounds = [(cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/rock_impact1.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/rock_impact2.wav", hxd.res.Sound); }) : hxd.res.Sound)];
+        this.dieSounds = [(cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/rock_impact3.wav", hxd.res.Sound); }) : hxd.res.Sound)];
         this.foodKind = Main.ME.options.get_foodKindEnum();
     }
 

@@ -3568,7 +3568,7 @@ class Bomber extends en.Mob {
         var47.bump(var48 * (cast((switch (arg0) { case __ClosureCtx_12482.Ctx(_, _, __param): __param; }).data, Int) : Int) / 100.0 * cast((switch (arg0) { case __ClosureCtx_12482.Ctx(_, __param, _): __param; }).props.bump, Float) * 0.4, -cast((switch (arg0) { case __ClosureCtx_12482.Ctx(_, __param, _): __param; }).props.bump, Float), null);
         (switch (arg0) { case __ClosureCtx_12482.Ctx(__param, _, _): __param; }).lockAiS((switch (arg0) { case __ClosureCtx_12482.Ctx(_, __param, _): __param; }).lockAiAfter);
         (switch (arg0) { case __ClosureCtx_12482.Ctx(_, _, __param): __param; }).playReleaseSfx(null, null, false, 0.0, null);
-        var e: Event = (switch (arg0) { case __ClosureCtx_12482.Ctx(__param, _, _): __param; })._level.lAudio.playEventOn((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_bomber_fly.wav", hxd.res.Sound) : hxd.res.Sound), (switch (arg0) { case __ClosureCtx_12482.Ctx(__param, _, _): __param; }), null, null, null);
+        var e: Event = (switch (arg0) { case __ClosureCtx_12482.Ctx(__param, _, _): __param; })._level.lAudio.playEventOn((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_bomber_fly.wav", hxd.res.Sound); }) : hxd.res.Sound), (switch (arg0) { case __ClosureCtx_12482.Ctx(__param, _, _): __param; }), null, null, null);
         e.holdWhile(function(): Bool {
         if ((switch (arg0) { case __ClosureCtx_12482.Ctx(__param, _, _): __param; }).isFlying) {
             var life2: Int = (switch (arg0) { case __ClosureCtx_12482.Ctx(__param, _, _): __param; }).life;

@@ -140,9 +140,9 @@ class SlayTheSpireNeow extends en.inter.Npc {
         }
         this.blinkEye();
         this.speechSfx = new RandDeck(null);
-        this.speechSfx.push((cast hxd.Res.get_loader().loadCache("sfx/inter/loreroom_slaythespire01.wav", hxd.res.Sound) : hxd.res.Sound));
-        this.speechSfx.push((cast hxd.Res.get_loader().loadCache("sfx/inter/loreroom_slaythespire02.wav", hxd.res.Sound) : hxd.res.Sound));
-        this.speechSfx.push((cast hxd.Res.get_loader().loadCache("sfx/inter/loreroom_slaythespire03.wav", hxd.res.Sound) : hxd.res.Sound));
+        this.speechSfx.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/loreroom_slaythespire01.wav", hxd.res.Sound); }) : hxd.res.Sound));
+        this.speechSfx.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/loreroom_slaythespire02.wav", hxd.res.Sound); }) : hxd.res.Sound));
+        this.speechSfx.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/loreroom_slaythespire03.wav", hxd.res.Sound); }) : hxd.res.Sound));
         this.speechSfx.shuffle();
     }
 

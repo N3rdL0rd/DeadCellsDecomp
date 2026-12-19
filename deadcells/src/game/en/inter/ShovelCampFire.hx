@@ -95,7 +95,7 @@ class ShovelCampFire extends en.Interactive {
             anim.stack[anim.stack.length - 1].speed = var88;
         }
         (cast this.fire.addShader(new GradientHiLo(16753152, 16769570, null)) : GradientHiLo);
-        this.fireSfx = this._level.lAudio.addAmbientPoint((cast hxd.Res.get_loader().loadCache("sfx/inter/loreroom_shovelknight_campfire.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null);
+        this.fireSfx = this._level.lAudio.addAmbientPoint((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/loreroom_shovelknight_campfire.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null);
     }
 
     public override function applyAttackResult(a: tool.atk.AttackData): Void {

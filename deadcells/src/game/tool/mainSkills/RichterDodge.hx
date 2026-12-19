@@ -581,7 +581,7 @@ class RichterDodge extends tool.mainSkills.Dodge {
             var hero4: en.Hero = this.hero;
             this.hero._level.fx.dodgeStart((hero12.cx + hero12.xr) * 24.0, (hero4.cy + hero4.yr) * 24.0, -this.hero.dir, 33023);
         }
-        this.hero._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/hero/purpleDLC_richterMode_dash.wav", hxd.res.Sound) : hxd.res.Sound), 0.66, null, null);
+        this.hero._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/purpleDLC_richterMode_dash.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.66, null, null);
         this.hero.removeAllAffects(100);
         this.hero.removeAllAffects(98);
         this.hero.removeAllAffects(96);

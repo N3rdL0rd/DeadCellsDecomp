@@ -756,10 +756,10 @@ class LanternRanged extends tool.weap.BaseBow {
         super.postUpdate();
         if (!this.critFeedback && super.isCharging() && nbSoulCast >= cast(this.itemInf.props.count, Int)) {
             super.setCritFeedback(super.get_curSkillInf().props.fullCharge);
-            this.owner._level.lAudio.playEventOn((cast hxd.Res.get_loader().loadCache("sfx/weapon/hit_crit.wav", hxd.res.Sound) : hxd.res.Sound), this.owner, 1.0, 1.0, "soulLoad");
+            this.owner._level.lAudio.playEventOn((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/weapon/hit_crit.wav", hxd.res.Sound); }) : hxd.res.Sound), this.owner, 1.0, 1.0, "soulLoad");
         }
         if (super.isCharging() && this.lastNbSoulCast < nbSoulCast) {
-            this.owner._level.lAudio.playEventOn((cast hxd.Res.get_loader().loadCache("sfx/weapon/weapon_lantern_soul_charge.wav", hxd.res.Sound) : hxd.res.Sound), this.owner, 1.0, 1.0, "soulLoad");
+            this.owner._level.lAudio.playEventOn((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/weapon/weapon_lantern_soul_charge.wav", hxd.res.Sound); }) : hxd.res.Sound), this.owner, 1.0, 1.0, "soulLoad");
         }
         var soulsLength: Int = this.souls.length;
         for (i in 0...soulsLength) {

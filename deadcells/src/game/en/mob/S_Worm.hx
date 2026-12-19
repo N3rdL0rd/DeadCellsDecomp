@@ -184,7 +184,7 @@ class S_Worm extends en.Mob {
         }
         this.dir = var54;
         this.setPosCase(this.teleportTo.cx, this.teleportTo.cy, null, null);
-        this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_tp.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_tp.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
     });
         s1.setTimers(inf3.charge, inf3.coolDown, null);
         s1.dynOnCharging = function(r): Void { this._level.fx.chargeCaster(this, r, 9711313); };
@@ -200,7 +200,7 @@ class S_Worm extends en.Mob {
         var cdInst: tool.Cooldown.CdInst;
         var var1: en.mob.S_Worm = this;
         var1.dx *= 0.25;
-        this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_tp_charge.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_tp_charge.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 29468) : Array<en.mob.S_Worm>)) {
             if (e != this) {
                 if (e == null) {

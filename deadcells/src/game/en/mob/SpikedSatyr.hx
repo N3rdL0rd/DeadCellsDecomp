@@ -1040,7 +1040,7 @@ class SpikedSatyr extends en.Mob {
         (switch (arg0) { case __ClosureCtx_14137.Ctx(__param, _, _): __param; }).spr.get_anim().stopWithStateAnims();
         var cd2: tool.Cooldown = (switch (arg0) { case __ClosureCtx_14137.Ctx(__param, _, _): __param; }).cd;
         cd2._setF(595591168, cast((switch (arg0) { case __ClosureCtx_14137.Ctx(_, __param, _): __param; }).props.duration, Float) * (switch (arg0) { case __ClosureCtx_14137.Ctx(__param, _, _): __param; }).cd.baseFps, false);
-        (switch (arg0) { case __ClosureCtx_14137.Ctx(__param, _, _): __param; })._level.lAudio.playEventOn((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_satyr_roll_loop.wav", hxd.res.Sound) : hxd.res.Sound), (switch (arg0) { case __ClosureCtx_14137.Ctx(__param, _, _): __param; }), 0.5, null, null).holdWhile(function(): Bool {
+        (switch (arg0) { case __ClosureCtx_14137.Ctx(__param, _, _): __param; })._level.lAudio.playEventOn((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_satyr_roll_loop.wav", hxd.res.Sound); }) : hxd.res.Sound), (switch (arg0) { case __ClosureCtx_14137.Ctx(__param, _, _): __param; }), 0.5, null, null).holdWhile(function(): Bool {
         if (!(switch (arg0) { case __ClosureCtx_14137.Ctx(__param, _, _): __param; }).destroyed) {
             return (switch (arg0) { case __ClosureCtx_14137.Ctx(__param, _, _): __param; }).cd.fastCheck.exists(595591168);
         }

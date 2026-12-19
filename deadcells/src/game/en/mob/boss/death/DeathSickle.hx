@@ -42,7 +42,7 @@ class DeathSickle extends Entity {
         cd2._setF(750780416, this.cd.baseFps, false);
         var cd3: tool.Cooldown = this.cd;
         cd3._setF(748683264, (1.1 + Math.random() * 0.19999999999999996) * this.cd.baseFps, false);
-        this._level.lAudio.playEventOn((cast hxd.Res.get_loader().loadCache("sfx/enm/purpleDLC_Death_scytheSmall_spawn.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
+        this._level.lAudio.playEventOn((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/purpleDLC_Death_scytheSmall_spawn.wav", hxd.res.Sound); }) : hxd.res.Sound), this, null, null, null);
     }
 
     public override function init(): Void {

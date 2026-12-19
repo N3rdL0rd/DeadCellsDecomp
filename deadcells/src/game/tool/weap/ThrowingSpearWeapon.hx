@@ -186,7 +186,7 @@ class ThrowingSpearWeapon extends tool.Cooldown.Weapon {
         var owner5: en.Hero = this.owner;
         var owner6: en.Hero = this.owner;
         this.owner._level.fx.entityTeleport((owner5.cx + owner5.xr) * 24.0, (owner6.cy + owner6.yr) * 24.0 - owner6.hei * 0.5, (tcx + txr) * 24.0, (tcy + 1) * 24 - this.owner.hei * 0.5, cast(this.itemInf.props.color, Int), false, true, true);
-        this.owner._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/weapon/weapon_throwingspear_tp.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        this.owner._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/weapon/weapon_throwingspear_tp.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null);
         var viewport2: Viewport = this.owner._level.viewport;
         var cd2: Pkg_libs_Cooldown = viewport2.cd;
         cd2._setCd(226492416, 0.5 * viewport2.cd.baseFps, null);

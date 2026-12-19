@@ -1009,7 +1009,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         } else {
             if (this.intengibleShader == null) {
                 var noiseTex: h3d.mat.Texture;
-                noiseTex = (cast hxd.Res.get_loader().loadCache("shaderBlackWhitex1000.png", hxd.res.Image) : hxd.res.Image).toTexture();
+                noiseTex = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("shaderBlackWhitex1000.png", hxd.res.Image); }) : hxd.res.Image).toTexture();
                 noiseTex.set_wrap(h3d.mat.Wrap.Repeat);
                 noiseTex.set_filter(h3d.mat.Filter.Nearest);
                 if (forS != null) {

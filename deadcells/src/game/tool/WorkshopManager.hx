@@ -374,7 +374,7 @@ class WorkshopManager {
                 warn = [false];
                 tool.mod.ModManager.instance.loadModPak((switch (r) { case __ClosureCtx_21836.Ctx(_, __param, _, _, _): __param; }) + "/res.pak");
                 var jsonStr: String;
-                jsonStr = hxd.Res.get_loader().loadCache("data.cdb", hxd.res.Resource).entry.getBytes().toString();
+                jsonStr = ({ var loader = hxd.Res.get_loader(); loader.loadCache("data.cdb", hxd.res.Resource); }).entry.getBytes().toString();
                 var filesContent: haxe.ds.StringMap<Dynamic>;
                 filesContent = new haxe.ds.StringMap<Dynamic>();
                 var fileTree: haxe.ds.StringMap<Array<Dynamic>>;

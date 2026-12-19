@@ -37,7 +37,7 @@ class QueenDefeated extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
 
-        this.cm.__addParallel(() -> pr.Game.ME.curLevel.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/enm/stomp_floorbreak.wav", hxd.res.Sound) : hxd.res.Sound), (queen.cx + queen.xr) * 24.0, (queen.cy + queen.yr) * 24.0 - queen.hei * 0.5, null, null, null), 1600, null);
+        this.cm.__addParallel(() -> pr.Game.ME.curLevel.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/stomp_floorbreak.wav", hxd.res.Sound); }) : hxd.res.Sound), (queen.cx + queen.xr) * 24.0, (queen.cy + queen.yr) * 24.0 - queen.hei * 0.5, null, null, null), 1600, null);
     
         }, 0, null);
         this.cm.__add(function(): Void {

@@ -493,7 +493,7 @@ class LineSelector extends Process {
             }
         }
         if (var143) {
-            Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound) : hxd.res.Sound), 0.5);
+            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
             this.updatePos(this.curId + 1);
             var cd2: Cooldown = this.cd;
             cd2._setCd(25165824, 0.2 * this.cd.baseFps, null);
@@ -581,7 +581,7 @@ class LineSelector extends Process {
             }
         }
         if (var502) {
-            Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound) : hxd.res.Sound), 0.5);
+            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
             this.updatePos(this.curId - 1);
             var cd5: Cooldown = this.cd;
             cd5._setCd(25165824, 0.2 * this.cd.baseFps, null);

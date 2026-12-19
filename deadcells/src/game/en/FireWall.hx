@@ -464,7 +464,7 @@ class FireWall extends Entity {
     }
 
     public dynamic function getSfxLoop(): hxd.res.Sound {
-        return (cast hxd.Res.get_loader().loadCache("sfx/enm/enm_collector_flame_loop.wav", hxd.res.Sound) : hxd.res.Sound);
+        return (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_collector_flame_loop.wav", hxd.res.Sound); }) : hxd.res.Sound);
     }
 
     public dynamic function onFixedUpdate(): Void {

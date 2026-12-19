@@ -201,10 +201,10 @@ class Revealed extends GameCinematic {
         this.hero.spr.get_anim().play("snif", null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-        this.cm.__addParallel(() -> pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_giant_sniff.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null), 300, null);
+        this.cm.__addParallel(() -> pr.Game.ME.curLevel.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/cine/rtc_giant_sniff.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null), 300, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-        this.cm.__addParallel(() -> pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_giant_sniff.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null), 600, null);
+        this.cm.__addParallel(() -> pr.Game.ME.curLevel.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/cine/rtc_giant_sniff.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null), 600, null);
     }, 0, null);
         this.cm.__add(function(): Void {
 

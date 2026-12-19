@@ -978,7 +978,7 @@ class CellFlask extends en.deco.Pendulum {
     public override function initTingle(dir: Int, fromHero: Bool): Void {
         super.initTingle(dir, fromHero);
         if (en.deco.CellFlask.tingleSounds == null) {
-            en.deco.CellFlask.tingleSounds = [(cast hxd.Res.get_loader().loadCache("sfx/env/chain_bottle1.wav", hxd.res.Sound) : hxd.res.Sound), (cast hxd.Res.get_loader().loadCache("sfx/env/chain_bottle2.wav", hxd.res.Sound) : hxd.res.Sound), (cast hxd.Res.get_loader().loadCache("sfx/env/chain_bottle3.wav", hxd.res.Sound) : hxd.res.Sound), (cast hxd.Res.get_loader().loadCache("sfx/env/chain_bottle4.wav", hxd.res.Sound) : hxd.res.Sound)];
+            en.deco.CellFlask.tingleSounds = [(cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/chain_bottle1.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/chain_bottle2.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/chain_bottle3.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/chain_bottle4.wav", hxd.res.Sound); }) : hxd.res.Sound)];
         }
         if (fromHero) {
             var lAudio2: LevelAudio = this._level.lAudio;

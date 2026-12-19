@@ -715,7 +715,7 @@ class JumpDown extends tool.Cooldown.HeroMainSkill {
             cd2._setF(1174405120, this.holdNormalJumpLock * this.cd.baseFps, false);
         }
         this.hero.dy = -0.1;
-        this.hero._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/hero/jump_down.wav", hxd.res.Sound) : hxd.res.Sound), 0.5, null, null);
+        this.hero._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/jump_down.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5, null, null);
         this.hero.ignoreGround = { cx: this.hero.cx, untilY: this.hero.cy + 2 };
     }
 

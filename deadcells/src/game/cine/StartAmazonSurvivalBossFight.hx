@@ -22,8 +22,8 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
     public var tpSpellSound: hxd.res.Sound;
 
     public function new(hero: en.Hero) {
-        this.tpSpellSound = (cast hxd.Res.get_loader().loadCache("sfx/weapon/weapon_throwingspear_tp.wav", hxd.res.Sound) : hxd.res.Sound);
-        this.spellSound = (cast hxd.Res.get_loader().loadCache("sfx/enm/enm_amazon_s_release1.wav", hxd.res.Sound) : hxd.res.Sound);
+        this.tpSpellSound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/weapon/weapon_throwingspear_tp.wav", hxd.res.Sound); }) : hxd.res.Sound);
+        this.spellSound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_amazon_s_release1.wav", hxd.res.Sound); }) : hxd.res.Sound);
         super();
         tool.log.LogUtils.logInformation("Begin Lighthouse Survival Boss Fight", cast { fileName: "src/cine/StartAmazonSurvivalBossFight.hx", lineNumber: 13, className: "cine.StartAmazonSurvivalBossFight", methodName: "new" });
         this.manager = (pr.Level.inlineL41(hero._level.entitiesByClass, 26020) : Array<en.AmazonManager>)[0];

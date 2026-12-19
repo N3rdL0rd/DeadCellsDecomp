@@ -238,7 +238,7 @@ class UIDlc extends Process {
             id = this.dlcs.length - 1;
         }
         if (id != this.curDLCId) {
-            Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound) : hxd.res.Sound), 0.5);
+            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
         }
         this.curDLCId = id;
         this.tw.completeAll();
@@ -824,7 +824,7 @@ class UIDlc extends Process {
     }
 
     public function onCancel(): Void {
-        Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_back.wav", hxd.res.Sound) : hxd.res.Sound), null);
+        Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_back.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
         var tw2: Tweenie = this.tw;
         var var13: (Void -> Dynamic) = () -> this.fControlLabel.alpha;
         var var14: (Void -> Float) = (var13 == null ? null : () -> cast(var13(), Float));

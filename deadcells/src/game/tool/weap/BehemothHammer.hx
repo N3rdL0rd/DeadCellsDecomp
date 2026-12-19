@@ -394,9 +394,9 @@ class BehemothHammer extends tool.Cooldown.Weapon {
                 var119 = (switch (wasDeclaredReady) { case __ClosureCtx_22721.Ctx(__param, _, _): __param; })[0];
                 if (!var119) {
                     if (!(switch (wasDeclaredReady) { case __ClosureCtx_22721.Ctx(_, _, __param): __param; }).item.hasAffix("InstantCharge")) {
-                        Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/weapon/hit_crit.wav", hxd.res.Sound) : hxd.res.Sound), 0.3);
+                        Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/weapon/hit_crit.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.3);
                     }
-                    Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_behemoth_cc_charge2.wav", hxd.res.Sound) : hxd.res.Sound), 0.3);
+                    Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_behemoth_cc_charge2.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.3);
                     var139 = (switch (wasDeclaredReady) { case __ClosureCtx_22721.Ctx(__param, _, _): __param; });
                     var139[0] = true;
                     var159 = (switch (wasDeclaredReady) { case __ClosureCtx_22721.Ctx(_, _, __param): __param; }).owner._level.fx.playWeaponFx((switch (wasDeclaredReady) { case __ClosureCtx_22721.Ctx(_, _, __param): __param; }).owner, (switch (wasDeclaredReady) { case __ClosureCtx_22721.Ctx(_, _, __param): __param; }).animations[(switch (wasDeclaredReady) { case __ClosureCtx_22721.Ctx(_, _, __param): __param; }).animIndex].loadFx, 1.0, null, null, null);
@@ -410,9 +410,9 @@ class BehemothHammer extends tool.Cooldown.Weapon {
             var119 = (switch (wasDeclaredReady) { case __ClosureCtx_22721.Ctx(__param, _, _): __param; })[0];
             if (!var119) {
                 if (!(switch (wasDeclaredReady) { case __ClosureCtx_22721.Ctx(_, _, __param): __param; }).item.hasAffix("InstantCharge")) {
-                    Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/weapon/hit_crit.wav", hxd.res.Sound) : hxd.res.Sound), 0.3);
+                    Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/weapon/hit_crit.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.3);
                 }
-                Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_behemoth_cc_charge2.wav", hxd.res.Sound) : hxd.res.Sound), 0.3);
+                Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_behemoth_cc_charge2.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.3);
                 var139 = (switch (wasDeclaredReady) { case __ClosureCtx_22721.Ctx(__param, _, _): __param; });
                 var139[0] = true;
                 var159 = (switch (wasDeclaredReady) { case __ClosureCtx_22721.Ctx(_, _, __param): __param; }).owner._level.fx.playWeaponFx((switch (wasDeclaredReady) { case __ClosureCtx_22721.Ctx(_, _, __param): __param; }).owner, (switch (wasDeclaredReady) { case __ClosureCtx_22721.Ctx(_, _, __param): __param; }).animations[(switch (wasDeclaredReady) { case __ClosureCtx_22721.Ctx(_, _, __param): __param; }).animIndex].loadFx, 1.0, null, null, null);

@@ -374,13 +374,13 @@ class DookuBeastSpr implements hxbit.Serializable implements spine.AnimationStat
         this.dooku = dooku;
         this.rx = rx;
         this.ry = ry;
-        var img: hxd.res.Image = (cast hxd.Res.get_loader().loadCache("anims/dookuBeast/dookuBeast.png", hxd.res.Image) : hxd.res.Image);
-        var satlas: hxd.res.Resource = hxd.Res.get_loader().loadCache("anims/dookuBeast/dookuBeast.satlas", hxd.res.Resource);
+        var img: hxd.res.Image = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("anims/dookuBeast/dookuBeast.png", hxd.res.Image); }) : hxd.res.Image);
+        var satlas: hxd.res.Resource = ({ var loader = hxd.Res.get_loader(); loader.loadCache("anims/dookuBeast/dookuBeast.satlas", hxd.res.Resource); });
         var animLoader: spine.HeapsTextureLoader = new spine.HeapsTextureLoader(null, img.toTile());
         var animAtlasData: String = satlas.entry.getText();
         var skeletonJson: spine.SkeletonJson = new spine.SkeletonJson(new spine.attachments.AtlasAttachmentLoader(new spine.support.graphics.TextureAtlas(animAtlasData, animLoader)));
         skeletonJson.scale = 1.2;
-        var jsonFile: hxd.res.Resource = hxd.Res.get_loader().loadCache("anims/dookuBeast/dookuBeast.json", hxd.res.Resource);
+        var jsonFile: hxd.res.Resource = ({ var loader = hxd.Res.get_loader(); loader.loadCache("anims/dookuBeast/dookuBeast.json", hxd.res.Resource); });
         var handle: spine.HeapsSkeletonFileHandle = new spine.HeapsSkeletonFileHandle(null, jsonFile);
         if (handle == null) {
             throw new spine.support.error.IllegalArgumentException("file cannot be null.");
@@ -2197,7 +2197,7 @@ class DookuBeastSpr implements hxbit.Serializable implements spine.AnimationStat
         var anim3: spine.SpineAnimation = this.anim;
         anim3.posChanged = true;
         anim3.y = ry;
-        var glowAnimationMask: h3d.mat.Texture = (cast hxd.Res.get_loader().loadCache("rgbCloud.png", hxd.res.Image) : hxd.res.Image).toTexture();
+        var glowAnimationMask: h3d.mat.Texture = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("rgbCloud.png", hxd.res.Image); }) : hxd.res.Image).toTexture();
         var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = [{ inner: this.baseColor, animationTextureMask: glowAnimationMask, animationSpeed: 0.25, animationScale: new h3d.Vector(1.0 / glowAnimationMask.width, 1.0 / glowAnimationMask.height) }];
         this.glowShader = new GlowKey(colorsData);
         (cast this.anim.addShader(this.glowShader) : GlowKey);

@@ -37,8 +37,8 @@ class LogoSplashscreen extends Process {
         this.controller = Boot.ME.controller.createAccess("titleScreen", null);
         this.bg = new h2d.Bitmap(h2d.Tile.fromColor(pr.LogoSplashscreen.BG, null, null, null, null), this.root);
         this.bg.smooth = true;
-        this.logoMT = new h2d.Bitmap((cast hxd.Res.get_loader().loadCache("mtwin.png", hxd.res.Image) : hxd.res.Image).toTile(), this.root);
-        this.logoEvilEmpire = new h2d.Bitmap((cast hxd.Res.get_loader().loadCache("eeLogo.png", hxd.res.Image) : hxd.res.Image).toTile(), this.root);
+        this.logoMT = new h2d.Bitmap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("mtwin.png", hxd.res.Image); }) : hxd.res.Image).toTile(), this.root);
+        this.logoEvilEmpire = new h2d.Bitmap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("eeLogo.png", hxd.res.Image); }) : hxd.res.Image).toTile(), this.root);
         this.logoEvilEmpire.alpha = 0.0;
         this.delayer.addS(null, function() {
         if (this.ready) {

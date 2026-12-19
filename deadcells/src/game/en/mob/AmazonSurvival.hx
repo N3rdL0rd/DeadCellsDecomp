@@ -75,7 +75,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
         this.atkType = en.mob.BallAtkType.Front;
         this.teleportPhase = false;
         super(lvl, x, y, "AmazonSurvival", dmgTier, lifeTier, reveal);
-        this.animTracks = Assets.getAnimationTracks(hxd.Res.get_loader().loadCache("atlas/Servante_tracks.json", hxd.res.Resource));
+        this.animTracks = Assets.getAnimationTracks(({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/Servante_tracks.json", hxd.res.Resource); }));
         super.setAffectS(27, 99999.0);
         super.setAffectS(25, 99999.0);
         super.setAffectS(5, 99999.0);
@@ -2355,7 +2355,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
         }
         var gc: GameCinematic = new GameCinematic();
         gc.cm.__beginNewQueue();
-        gc.cm.__add(() -> this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_amazon_defeat.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null), 0, null);
+        gc.cm.__add(() -> this._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_amazon_defeat.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null), 0, null);
         if (!this.inFirstBossFight && !this.inSecondBossFight) {
             gc.cm.__add(() -> this.startDeathAnim(), 0, null);
             if (this.manager.activeAmazon.length == 1) {
@@ -2371,7 +2371,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
                 gc.cm.__add(() -> __anon_27190(__ClosureCtx_12091.Ctx(gc, this)), 0, null);
             }
             gc.cm.__add(__anon_27192, 350, null);
-            gc.cm.__add(() -> this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_amazon_die.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null), 0, null);
+            gc.cm.__add(() -> this._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_amazon_die.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null), 0, null);
             gc.cm.__add(() -> this.kill(), 0, null);
             gc.cm.__add(() -> this._level.viewport.track(this._level.game.hero, null), 0, null);
             gc.cm.__add(() -> this.tryToPreventDeathBool = false, 0, null);
@@ -3239,7 +3239,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
     }
 
     public static function __anon_27183(gc: __ClosureCtx_12091): Void {
-        (switch (gc) { case __ClosureCtx_12091.Ctx(__param, _): __param; }).cm.__addParallel(() -> (switch (gc) { case __ClosureCtx_12091.Ctx(_, __param): __param; })._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/enm/stomp_floorbreak.wav", hxd.res.Sound) : hxd.res.Sound), ((switch (gc) { case __ClosureCtx_12091.Ctx(_, __param): __param; }).cx + (switch (gc) { case __ClosureCtx_12091.Ctx(_, __param): __param; }).xr) * 24.0, ((switch (gc) { case __ClosureCtx_12091.Ctx(_, __param): __param; }).cy + (switch (gc) { case __ClosureCtx_12091.Ctx(_, __param): __param; }).yr) * 24.0 - (switch (gc) { case __ClosureCtx_12091.Ctx(_, __param): __param; }).hei * 0.5, null, null, null), 1600, null);
+        (switch (gc) { case __ClosureCtx_12091.Ctx(__param, _): __param; }).cm.__addParallel(() -> (switch (gc) { case __ClosureCtx_12091.Ctx(_, __param): __param; })._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/stomp_floorbreak.wav", hxd.res.Sound); }) : hxd.res.Sound), ((switch (gc) { case __ClosureCtx_12091.Ctx(_, __param): __param; }).cx + (switch (gc) { case __ClosureCtx_12091.Ctx(_, __param): __param; }).xr) * 24.0, ((switch (gc) { case __ClosureCtx_12091.Ctx(_, __param): __param; }).cy + (switch (gc) { case __ClosureCtx_12091.Ctx(_, __param): __param; }).yr) * 24.0 - (switch (gc) { case __ClosureCtx_12091.Ctx(_, __param): __param; }).hei * 0.5, null, null, null), 1600, null);
     }
 
     public static function __anon_27187(): Void {
@@ -3250,7 +3250,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
     }
 
     public static function __anon_27190(gc: __ClosureCtx_12091): Void {
-        (switch (gc) { case __ClosureCtx_12091.Ctx(__param, _): __param; }).cm.__addParallel(() -> (switch (gc) { case __ClosureCtx_12091.Ctx(_, __param): __param; })._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/enm/stomp_floorbreak.wav", hxd.res.Sound) : hxd.res.Sound), ((switch (gc) { case __ClosureCtx_12091.Ctx(_, __param): __param; }).cx + (switch (gc) { case __ClosureCtx_12091.Ctx(_, __param): __param; }).xr) * 24.0, ((switch (gc) { case __ClosureCtx_12091.Ctx(_, __param): __param; }).cy + (switch (gc) { case __ClosureCtx_12091.Ctx(_, __param): __param; }).yr) * 24.0 - (switch (gc) { case __ClosureCtx_12091.Ctx(_, __param): __param; }).hei * 0.5, null, null, null), 1600, null);
+        (switch (gc) { case __ClosureCtx_12091.Ctx(__param, _): __param; }).cm.__addParallel(() -> (switch (gc) { case __ClosureCtx_12091.Ctx(_, __param): __param; })._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/stomp_floorbreak.wav", hxd.res.Sound); }) : hxd.res.Sound), ((switch (gc) { case __ClosureCtx_12091.Ctx(_, __param): __param; }).cx + (switch (gc) { case __ClosureCtx_12091.Ctx(_, __param): __param; }).xr) * 24.0, ((switch (gc) { case __ClosureCtx_12091.Ctx(_, __param): __param; }).cy + (switch (gc) { case __ClosureCtx_12091.Ctx(_, __param): __param; }).yr) * 24.0 - (switch (gc) { case __ClosureCtx_12091.Ctx(_, __param): __param; }).hei * 0.5, null, null, null), 1600, null);
     }
 
     public static function __anon_27192(): Void {

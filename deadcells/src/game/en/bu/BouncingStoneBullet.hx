@@ -439,7 +439,7 @@ class BouncingStoneBullet extends en.Bullet {
             FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 16777215, 150.0, 0.2, 0.5, null);
         }
         var lAudio2: LevelAudio = this._level.lAudio;
-        var loadCache2: hxd.res.Sound = (cast hxd.Res.get_loader().loadCache("sfx/weapon/purpleDLC_boucingStone_hit.wav", hxd.res.Sound) : hxd.res.Sound);
+        var loadCache2: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/weapon/purpleDLC_boucingStone_hit.wav", hxd.res.Sound); }) : hxd.res.Sound);
         var var56: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
         var var64: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         lAudio2.playEventAt(loadCache2, var56, var64, null, null, null);

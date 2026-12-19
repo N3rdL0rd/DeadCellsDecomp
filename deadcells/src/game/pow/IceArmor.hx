@@ -115,7 +115,7 @@ class IceArmor extends Power {
                 var lAudio2: LevelAudio;
                 lAudio2 = this.owner._level.lAudio;
                 var loadCache2: hxd.res.Sound;
-                loadCache2 = (cast hxd.Res.get_loader().loadCache("sfx/active/magic_cast1.wav", hxd.res.Sound) : hxd.res.Sound);
+                loadCache2 = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/active/magic_cast1.wav", hxd.res.Sound); }) : hxd.res.Sound);
                 var owner3: Entity;
                 owner3 = this.owner;
                 var owner2: Entity;
@@ -195,12 +195,12 @@ class IceArmor extends Power {
         var owner2: Entity = this.owner;
         this.owner._level.fx.frostExplosionVertical((owner6.cx + owner6.xr) * 24.0, (owner2.cy + owner2.yr) * 24.0, 24.0, 14540287, true);
         var lAudio2: LevelAudio = this.owner._level.lAudio;
-        var loadCache2: hxd.res.Sound = (cast hxd.Res.get_loader().loadCache("sfx/active/spell_ice_release.wav", hxd.res.Sound) : hxd.res.Sound);
+        var loadCache2: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/active/spell_ice_release.wav", hxd.res.Sound); }) : hxd.res.Sound);
         var owner7: Entity = this.owner;
         var owner3: Entity = this.owner;
         lAudio2.playEventAt(loadCache2, (owner7.cx + owner7.xr) * 24.0, (owner3.cy + owner3.yr) * 24.0, null, null, null);
         var lAudio3: LevelAudio = this.owner._level.lAudio;
-        var loadCache3: hxd.res.Sound = (cast hxd.Res.get_loader().loadCache("sfx/active/spell_ice_hit.wav", hxd.res.Sound) : hxd.res.Sound);
+        var loadCache3: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/active/spell_ice_hit.wav", hxd.res.Sound); }) : hxd.res.Sound);
         var owner8: Entity = this.owner;
         var owner4: Entity = this.owner;
         lAudio3.playEventAt(loadCache3, (owner8.cx + owner8.xr) * 24.0, (owner4.cy + owner4.yr) * 24.0, null, null, null);

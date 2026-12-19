@@ -264,7 +264,7 @@ class Decoy extends en.Mob {
             item3._itemData = dataItem2.byId.get(var31);
         }
         owner.setAffectS(48, cast(item3._itemData.props.duration, Float));
-        this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/active/active_dummy_pop.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        this._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/active/active_dummy_pop.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null);
         for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 7928) : Array<en.mob.Decoy>)) {
             if (e != this) {
                 e.destroy();

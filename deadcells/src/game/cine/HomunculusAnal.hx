@@ -596,7 +596,7 @@ class HomunculusAnal extends GameCinematic {
         });
     }, 0, null);
         this.cm.__add(function(): Void {
-        this.cm.__addParallel(() -> pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/intro_alive.wav", hxd.res.Sound) : hxd.res.Sound), 1.0, 1.0, null), 400, null);
+        this.cm.__addParallel(() -> pr.Game.ME.curLevel.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/cine/intro_alive.wav", hxd.res.Sound); }) : hxd.res.Sound), 1.0, 1.0, null), 400, null);
     }, 0, null);
         this.cm.__add(function(): Void {
 

@@ -152,7 +152,7 @@ class ReplaceSingleItem extends Process {
         var184[1] = cast { acts: [14], label: Lang.t.get("Valider", null), cond: null };
         var184[2] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: null };
         super.createControlLabel(cast hl.types.ArrayObj.alloc(var184));
-        Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_select.wav", hxd.res.Sound) : hxd.res.Sound), null);
+        Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
         this.onResize();
         var fb2: FlowBox = this.fb;
         var var249: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
@@ -1111,7 +1111,7 @@ class ReplaceSingleItem extends Process {
                     var1113 = false;
                 }
                 if (var1113) {
-                    Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_back.wav", hxd.res.Sound) : hxd.res.Sound), null);
+                    Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_back.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
                     var cd2: Cooldown;
                     cd2 = this.cd;
                     cd2._setCd(33554432, 0.3 * this.cd.baseFps, null);

@@ -141,7 +141,7 @@ class HolyRain extends Entity {
             var38 = var37;
             var _tween: Tween = tw2.create_(var36, var38, cast 1, 0.0, TType.TEaseIn, 1000.0);
         }
-        var thunderSoundsDeck: Array<hxd.res.Sound> = [(cast hxd.Res.get_loader().loadCache("sfx/env/cliff_thunder1.wav", hxd.res.Sound) : hxd.res.Sound), (cast hxd.Res.get_loader().loadCache("sfx/env/cliff_thunder2.wav", hxd.res.Sound) : hxd.res.Sound), (cast hxd.Res.get_loader().loadCache("sfx/env/cliff_thunder3.wav", hxd.res.Sound) : hxd.res.Sound), (cast hxd.Res.get_loader().loadCache("sfx/env/cliff_thunder4.wav", hxd.res.Sound) : hxd.res.Sound)];
+        var thunderSoundsDeck: Array<hxd.res.Sound> = [(cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/cliff_thunder1.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/cliff_thunder2.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/cliff_thunder3.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/cliff_thunder4.wav", hxd.res.Sound); }) : hxd.res.Sound)];
         var sound: hxd.res.Sound = thunderSoundsDeck[Std.random(thunderSoundsDeck.length - 1 + 1)];
         var event: Event = this._level.lAudio.playEvent(sound, cast 1, null, null);
         var lowPassGain: Float = 0.4;
@@ -331,7 +331,7 @@ class HolyWater extends en.gr.GrenadeSkill {
     public override function init(): Void {
         super.init();
         if (this.item.hasAffix("ItemCrash")) {
-            this.explodeSound = (cast hxd.Res.get_loader().loadCache("sfx/weapon/purpleDLC_HolyWater_legendary.wav", hxd.res.Sound) : hxd.res.Sound);
+            this.explodeSound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/weapon/purpleDLC_HolyWater_legendary.wav", hxd.res.Sound); }) : hxd.res.Sound);
             this.throwOnCreate = false;
             this.visible = false;
             (cast this.parent : en.Hero).lockControlsS(0.8);
@@ -362,7 +362,7 @@ class HolyWater extends en.gr.GrenadeSkill {
                 }
             }
         } else {
-            this.explodeSound = (cast hxd.Res.get_loader().loadCache("sfx/weapon/purpleDLC_HolyWater.wav", hxd.res.Sound) : hxd.res.Sound);
+            this.explodeSound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/weapon/purpleDLC_HolyWater.wav", hxd.res.Sound); }) : hxd.res.Sound);
             (cast this.parent : en.Hero).tryToPlayAtkSound();
         }
     }

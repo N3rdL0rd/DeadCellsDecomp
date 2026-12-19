@@ -1151,24 +1151,24 @@ class AxeStatue extends en.Mob {
             switch (var44) {
                 case 2, 11:
                     if (!this.cd._hasSetF(583008256, dotCd * this.cd.baseFps, false)) {
-                        snd = (cast hxd.Res.get_loader().loadCache("sfx/weapon/hit_blood.wav", hxd.res.Sound) : hxd.res.Sound);
+                        snd = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/weapon/hit_blood.wav", hxd.res.Sound); }) : hxd.res.Sound);
                     } else {
                         snd = null;
                     }
                 case 3:
                     if (!this.cd._hasSetF(585105408, dotCd * this.cd.baseFps, false)) {
-                        snd = (cast hxd.Res.get_loader().loadCache("sfx/weapon/hit_poison.wav", hxd.res.Sound) : hxd.res.Sound);
+                        snd = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/weapon/hit_poison.wav", hxd.res.Sound); }) : hxd.res.Sound);
                     } else {
                         snd = null;
                     }
                 case 5:
                     if (!this.cd._hasSetF(587202560, dotCd * this.cd.baseFps, false)) {
-                        snd = (cast hxd.Res.get_loader().loadCache("sfx/weapon/hit_fire.wav", hxd.res.Sound) : hxd.res.Sound);
+                        snd = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/weapon/hit_fire.wav", hxd.res.Sound); }) : hxd.res.Sound);
                     } else {
                         snd = null;
                     }
                 default:
-                    snd = (cast hxd.Res.get_loader().loadCache("sfx/enm/enm_zmb_dmg.wav", hxd.res.Sound) : hxd.res.Sound);
+                    snd = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_zmb_dmg.wav", hxd.res.Sound); }) : hxd.res.Sound);
             }
             if (snd != null) {
                 this._level.lAudio.playEventAt(snd, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.75, null, null);
@@ -1234,7 +1234,7 @@ class AxeStatue extends en.Mob {
         }
         this.isRevealed = true;
         this._level.cm.__beginNewQueue();
-        this._level.cm.__add(() -> this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_statue_wake.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null), 0, null);
+        this._level.cm.__add(() -> this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_statue_wake.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null), 0, null);
         this._level.cm.__add(function() {
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);

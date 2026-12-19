@@ -1934,7 +1934,7 @@ class CollectorPanel extends Process {
     }
 
     public function unlockedFx(e: ListEntry): Float {
-        Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/upgrade_new_blueprint.wav", hxd.res.Sound) : hxd.res.Sound), null);
+        Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/upgrade_new_blueprint.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
         var r: { var hei: Int; var wid: Int; var x: Float; var y: Float; } = this.getEntryRect(e);
         var d: Float = 0.25;
         var c0: Int = 5663480;
@@ -2424,7 +2424,7 @@ class CollectorPanel extends Process {
         this.mainFlowTween = null;
         this.destroyed = true;
     };
-        Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_back.wav", hxd.res.Sound) : hxd.res.Sound), null);
+        Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_back.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
         if (pr.Game.ME != null && !pr.Game.ME.destroyed) {
             pr.Game.ME.resume();
         }
@@ -2455,7 +2455,7 @@ class CollectorPanel extends Process {
                         var15 = false;
                     }
                     if (!var15) {
-                        Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/upgrade_invest.wav", hxd.res.Sound) : hxd.res.Sound), null);
+                        Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/upgrade_invest.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
                     }
                     if (r >= 2) {
                         break;
@@ -2608,7 +2608,7 @@ class CollectorPanel extends Process {
                         var201 = false;
                     }
                     if (!var201) {
-                        Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_error2.wav", hxd.res.Sound) : hxd.res.Sound), cast 1);
+                        Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_error2.wav", hxd.res.Sound); }) : hxd.res.Sound), cast 1);
                     }
                     break;
                 }
@@ -3504,7 +3504,7 @@ class CollectorPanel extends Process {
         if ((switch (entry) { case __ClosureCtx_23733.Ctx(_, _, __param, _, _, _): __param; })) {
             (switch (entry) { case __ClosureCtx_23733.Ctx(_, _, _, _, _, __param): __param; }).updateEntry((switch (entry) { case __ClosureCtx_23733.Ctx(_, __param, _, _, _, _): __param; }), (switch (entry) { case __ClosureCtx_23733.Ctx(__param, _, _, _, _, _): __param; }), true);
             (switch (entry) { case __ClosureCtx_23733.Ctx(_, _, _, _, _, __param): __param; }).onComplete((switch (entry) { case __ClosureCtx_23733.Ctx(_, __param, _, _, _, _): __param; }));
-            Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/jingle_unlock_collector1.wav", hxd.res.Sound) : hxd.res.Sound), null);
+            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/jingle_unlock_collector1.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
         } else {
             (switch (entry) { case __ClosureCtx_23733.Ctx(_, _, _, _, _, __param): __param; }).updateEntry((switch (entry) { case __ClosureCtx_23733.Ctx(_, __param, _, _, _, _): __param; }), (switch (entry) { case __ClosureCtx_23733.Ctx(__param, _, _, _, _, _): __param; }), false);
         }
@@ -3816,7 +3816,7 @@ class MetaList extends h2d.Flow {
             return;
         }
         if (prevIndex != this.selIndex) {
-            Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound) : hxd.res.Sound), 0.5);
+            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
         }
         var var95: ListEntry;
         if (this.entries.length == 0) {

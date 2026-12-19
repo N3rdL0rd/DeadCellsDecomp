@@ -39,10 +39,10 @@ class BankMoneyCheckDoor extends en.inter.Door {
 
     public override function init(): Void {
         super.init();
-        this.openSfx = (cast hxd.Res.get_loader().loadCache("sfx/inter/door_gold.wav", hxd.res.Sound) : hxd.res.Sound);
-        this.repaymentSound = (cast hxd.Res.get_loader().loadCache("sfx/inter/pick_buy.wav", hxd.res.Sound) : hxd.res.Sound);
-        this.fullyRepayedSound = (cast hxd.Res.get_loader().loadCache("sfx/weapon/weapon_shield_block2.wav", hxd.res.Sound) : hxd.res.Sound);
-        this.cantRepayedSound = (cast hxd.Res.get_loader().loadCache("sfx/env/arrow_block.wav", hxd.res.Sound) : hxd.res.Sound);
+        this.openSfx = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/door_gold.wav", hxd.res.Sound); }) : hxd.res.Sound);
+        this.repaymentSound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/pick_buy.wav", hxd.res.Sound); }) : hxd.res.Sound);
+        this.fullyRepayedSound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/weapon/weapon_shield_block2.wav", hxd.res.Sound); }) : hxd.res.Sound);
+        this.cantRepayedSound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/arrow_block.wav", hxd.res.Sound); }) : hxd.res.Sound);
     }
 
     public override function initGfx(): Void {

@@ -33,7 +33,7 @@ class MerchantPan extends en.Interactive {
         var i: tool.InventItem = tool.InventItem.fromItem(en.inter.MerchantPan.k, null).clone(false, null);
         this._level.game.user.itemMeta.unlockItem(en.inter.MerchantPan.k);
         (new en.inter.ItemDrop(this._level, this.cx, this.cy, i, false, false)).init();
-        this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/inter/chest_open1.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
+        this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/chest_open1.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
     }, 1000);
     }
 

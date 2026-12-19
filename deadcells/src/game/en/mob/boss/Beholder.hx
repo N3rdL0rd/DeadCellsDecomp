@@ -577,7 +577,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
             hSprite.smooth = null;
         }
         (cast hSprite.addShader(new DirLighted()) : DirLighted);
-        (cast hSprite.addShader(new NormalMap(ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/beholder_n.png", hxd.res.Image) : hxd.res.Image)))) : NormalMap);
+        (cast hSprite.addShader(new NormalMap(ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/beholder_n.png", hxd.res.Image); }) : hxd.res.Image)))) : NormalMap);
         hSprite.get_anim().unsync();
         hSprite.posChanged = true;
         hSprite.scaleX = 0.8;
@@ -625,7 +625,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
             hSprite2.smooth = null;
         }
         (cast hSprite2.addShader(new DirLighted()) : DirLighted);
-        (cast hSprite2.addShader(new NormalMap(ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/beholder_n.png", hxd.res.Image) : hxd.res.Image)))) : NormalMap);
+        (cast hSprite2.addShader(new NormalMap(ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/beholder_n.png", hxd.res.Image); }) : hxd.res.Image)))) : NormalMap);
         hSprite2.get_anim().unsync();
         hSprite2.posChanged = true;
         hSprite2.scaleX = 1.0;
@@ -673,7 +673,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
             hSprite3.smooth = null;
         }
         (cast hSprite3.addShader(new DirLighted()) : DirLighted);
-        (cast hSprite3.addShader(new NormalMap(ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/beholder_n.png", hxd.res.Image) : hxd.res.Image)))) : NormalMap);
+        (cast hSprite3.addShader(new NormalMap(ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/beholder_n.png", hxd.res.Image); }) : hxd.res.Image)))) : NormalMap);
         hSprite3.get_anim().unsync();
         hSprite3.posChanged = true;
         hSprite3.scaleX = 0.6;
@@ -721,7 +721,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
             hSprite4.smooth = null;
         }
         (cast hSprite4.addShader(new DirLighted()) : DirLighted);
-        var normalMap: NormalMap = new NormalMap(ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/beholder_n.png", hxd.res.Image) : hxd.res.Image)));
+        var normalMap: NormalMap = new NormalMap(ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/beholder_n.png", hxd.res.Image); }) : hxd.res.Image)));
         (cast hSprite4.addShader(normalMap) : NormalMap);
         hSprite4.get_anim().unsync();
         hSprite4.posChanged = true;
@@ -778,7 +778,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
             hSprite5.smooth = null;
         }
         (cast hSprite5.addShader(new DirLighted()) : DirLighted);
-        var normalMap2: NormalMap = new NormalMap(ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/beholder_n.png", hxd.res.Image) : hxd.res.Image)));
+        var normalMap2: NormalMap = new NormalMap(ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/beholder_n.png", hxd.res.Image); }) : hxd.res.Image)));
         (cast hSprite5.addShader(normalMap2) : NormalMap);
         hSprite5.get_anim().unsync();
         hSprite5.posChanged = true;
@@ -835,7 +835,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
             hSprite6.smooth = null;
         }
         (cast hSprite6.addShader(new DirLighted()) : DirLighted);
-        var normalMap3: NormalMap = new NormalMap(ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/beholder_n.png", hxd.res.Image) : hxd.res.Image)));
+        var normalMap3: NormalMap = new NormalMap(ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/beholder_n.png", hxd.res.Image); }) : hxd.res.Image)));
         (cast hSprite6.addShader(normalMap3) : NormalMap);
         hSprite6.get_anim().unsync();
         hSprite6.posChanged = true;
@@ -1011,11 +1011,11 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var mouth2: HSprite = this.mouth;
         mouth2.posChanged = true;
         mouth2.y = 65.0;
-        (cast this.shell.addShader(new NormalMap(ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/beholder_n.png", hxd.res.Image) : hxd.res.Image)))) : NormalMap);
-        (cast this.orbit.addShader(new NormalMap(ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/beholder_n.png", hxd.res.Image) : hxd.res.Image)))) : NormalMap);
-        (cast this.eye.addShader(new NormalMap(ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/beholder_n.png", hxd.res.Image) : hxd.res.Image)))) : NormalMap);
-        (cast this.eyelid.addShader(new NormalMap(ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/beholder_n.png", hxd.res.Image) : hxd.res.Image)))) : NormalMap);
-        (cast this.mouth.addShader(new NormalMap(ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/beholder_n.png", hxd.res.Image) : hxd.res.Image)))) : NormalMap);
+        (cast this.shell.addShader(new NormalMap(ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/beholder_n.png", hxd.res.Image); }) : hxd.res.Image)))) : NormalMap);
+        (cast this.orbit.addShader(new NormalMap(ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/beholder_n.png", hxd.res.Image); }) : hxd.res.Image)))) : NormalMap);
+        (cast this.eye.addShader(new NormalMap(ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/beholder_n.png", hxd.res.Image); }) : hxd.res.Image)))) : NormalMap);
+        (cast this.eyelid.addShader(new NormalMap(ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/beholder_n.png", hxd.res.Image); }) : hxd.res.Image)))) : NormalMap);
+        (cast this.mouth.addShader(new NormalMap(ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/beholder_n.png", hxd.res.Image); }) : hxd.res.Image)))) : NormalMap);
         (cast this.shell.addShader(new DirLighted()) : DirLighted);
         (cast this.orbit.addShader(new DirLighted()) : DirLighted);
         (cast this.eye.addShader(new DirLighted()) : DirLighted);
@@ -2905,7 +2905,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var mCy: Int = m.cy;
         lastStablePt2.cy = bossRoomY + mCy;
         super.onDie();
-        Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/gpfeedback/jingle_boss_win.wav", hxd.res.Sound) : hxd.res.Sound), null);
+        Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/gpfeedback/jingle_boss_win.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
         if (!this._level.game.isTraining()) {
             for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 30847) : Array<en.inter.door.BossDoor>)) {
                 e.openAndUnlock();
@@ -3100,7 +3100,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     }
                     (cast hSprite.addShader(new DirLighted()) : DirLighted);
                     var normalMap: NormalMap;
-                    normalMap = new NormalMap(ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/beholder_n.png", hxd.res.Image) : hxd.res.Image)));
+                    normalMap = new NormalMap(ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/beholder_n.png", hxd.res.Image); }) : hxd.res.Image)));
                     var scale__2: h3d.Vector;
                     scale__2 = normalMap.scale__;
                     scale__2.x = -1.0;
@@ -3221,7 +3221,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     }
                     (cast hSprite2.addShader(new DirLighted()) : DirLighted);
                     var normalMap2: NormalMap;
-                    normalMap2 = new NormalMap(ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/beholder_n.png", hxd.res.Image) : hxd.res.Image)));
+                    normalMap2 = new NormalMap(ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/beholder_n.png", hxd.res.Image); }) : hxd.res.Image)));
                     var scale__3: h3d.Vector;
                     scale__3 = normalMap2.scale__;
                     scale__3.x = 1.0;
@@ -3337,7 +3337,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     }
                     (cast hSprite3.addShader(new DirLighted()) : DirLighted);
                     var normalMap3: NormalMap;
-                    normalMap3 = new NormalMap(ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/beholder_n.png", hxd.res.Image) : hxd.res.Image)));
+                    normalMap3 = new NormalMap(ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/beholder_n.png", hxd.res.Image); }) : hxd.res.Image)));
                     var scale__4: h3d.Vector;
                     scale__4 = normalMap3.scale__;
                     scale__4.x = -1.0;
@@ -4515,7 +4515,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         (switch (destX) { case __ClosureCtx_14474.Ctx(_, _, _, __param): __param; }).lockAiS((switch (destX) { case __ClosureCtx_14474.Ctx(_, _, __param, _): __param; }).lockAiAfter);
         (switch (destX) { case __ClosureCtx_14474.Ctx(_, _, _, __param): __param; }).setGlobalCD();
     });
-        (switch (destX) { case __ClosureCtx_14474.Ctx(_, _, _, __param): __param; })._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_beholder_charge1.wav", hxd.res.Sound) : hxd.res.Sound), 0.5, null, null);
+        (switch (destX) { case __ClosureCtx_14474.Ctx(_, _, _, __param): __param; })._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_beholder_charge1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5, null, null);
     }
 
     public static function __anon_29013(arg0: __ClosureCtx_14478, numTime: Float): Void {

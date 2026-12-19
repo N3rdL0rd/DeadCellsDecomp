@@ -167,7 +167,7 @@ class RewardPopup extends Process {
         this.clYes.set_enableInteractive(true);
         this.clYes.interactive.set_cursor(hxd.Cursor.Button);
         this.clYes.interactive.onClick = (this_) -> {
-        Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_select.wav", hxd.res.Sound) : hxd.res.Sound), null);
+        Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
         onValidate();
         this.destroyed = true;
         return;
@@ -187,7 +187,7 @@ class RewardPopup extends Process {
             throw "Cannot access tile when there is multiple pages";
         }
         this.fxPool = new ParticlePool(assetsFx.pages[0], 2048, 30);
-        Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/jingle_unlock_collector2.wav", hxd.res.Sound) : hxd.res.Sound), null);
+        Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/jingle_unlock_collector2.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
         this.onResize();
         this.delayer.addS(null, () -> {
         var x2: Float = this.root.globalToLocal(icon.localToGlobal(null)).x;

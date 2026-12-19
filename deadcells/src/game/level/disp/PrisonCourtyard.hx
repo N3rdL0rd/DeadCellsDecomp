@@ -257,11 +257,11 @@ class PrisonCourtyard extends BiomeDisp {
         var cy: Int = z.ymax - 1;
         super.addTile(this.groupBackWallProps, "archeParallax", cx, cy, 0.5, 1.0, 0.5, 1.0, 262160, null, (this_, xmin, xmax, ymin, ymax, pxmin, pxmax, pymin) -> {
         if (withParallax) {
-            var toTile2: h2d.Tile = (cast hxd.Res.get_loader().loadCache("scroller/courtyard/archeSmallBg_0.png", hxd.res.Image) : hxd.res.Image).toTile();
+            var toTile2: h2d.Tile = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/courtyard/archeSmallBg_0.png", hxd.res.Image); }) : hxd.res.Image).toTile();
             this.addBgScroller(this_, xmin, xmax, ymin, toTile2, 0.75, 1.0, true, null, null);
-            var toTile3: h2d.Tile = (cast hxd.Res.get_loader().loadCache("scroller/courtyard/archeSmallFg_0.png", hxd.res.Image) : hxd.res.Image).toTile();
+            var toTile3: h2d.Tile = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/courtyard/archeSmallFg_0.png", hxd.res.Image); }) : hxd.res.Image).toTile();
             this.addBgScroller(this_, xmin, xmax, ymin, toTile3, 0.85, 1.0, true, null, null);
-            var toTile4: h2d.Tile = (cast hxd.Res.get_loader().loadCache("scroller/courtyard/fog.png", hxd.res.Image) : hxd.res.Image).toTile();
+            var toTile4: h2d.Tile = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/courtyard/fog.png", hxd.res.Image); }) : hxd.res.Image).toTile();
             var fo: h2d.Bitmap = this.addBgScroller(this_, xmin, xmax, ymin, toTile4, 0.9, 1.0, true, null, null);
             fo.blendMode = h2d.BlendMode.Add;
             fo.alpha = 0.25;

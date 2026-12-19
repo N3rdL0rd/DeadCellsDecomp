@@ -98,7 +98,7 @@ class RichterPause extends Pause {
         var var61: { var cb: (Void -> Void); var inter: h2d.Interactive; var t: Text; } = { t: makeText5, inter: interactive, cb: function() {
         var var14: (Void -> Float);
         var cd2: ((Float) -> Void);
-        Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_back.wav", hxd.res.Sound) : hxd.res.Sound), null);
+        Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_back.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
         var arg0Tw: Tweenie = this.tw;
         var var13: (Void -> Dynamic) = () -> this.root.alpha;
         if (var13 == null) {
@@ -120,7 +120,7 @@ class RichterPause extends Pause {
     } };
         this.options.push(var61);
         interactive.onClick = function(var1: hxd.Event) {
-        Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_select.wav", hxd.res.Sound) : hxd.res.Sound), null);
+        Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
         this.options[this.curOptionId].cb();
     };
         interactive.onOver = (op) -> {
@@ -139,7 +139,7 @@ class RichterPause extends Pause {
             var2 = this.options.length - 1;
         }
         if (this.curOptionId != var2) {
-            Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound) : hxd.res.Sound), 0.5);
+            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
         }
         this.curOptionId = var2;
         var globalToLocal2: h2d.col.Point = this.selection.parent.globalToLocal(this.options[this.curOptionId].t.localToGlobal(null));
@@ -203,7 +203,7 @@ class RichterPause extends Pause {
     } };
         this.options.push(var63);
         interactive2.onClick = function(var1: hxd.Event) {
-        Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_select.wav", hxd.res.Sound) : hxd.res.Sound), null);
+        Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
         this.options[this.curOptionId].cb();
     };
         interactive2.onOver = (op) -> {
@@ -222,7 +222,7 @@ class RichterPause extends Pause {
             var2 = this.options.length - 1;
         }
         if (this.curOptionId != var2) {
-            Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound) : hxd.res.Sound), 0.5);
+            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
         }
         this.curOptionId = var2;
         var globalToLocal2: h2d.col.Point = this.selection.parent.globalToLocal(this.options[this.curOptionId].t.localToGlobal(null));
@@ -286,7 +286,7 @@ class RichterPause extends Pause {
     } };
         this.options.push(var68);
         interactive3.onClick = function(var1: hxd.Event) {
-        Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_select.wav", hxd.res.Sound) : hxd.res.Sound), null);
+        Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
         this.options[this.curOptionId].cb();
     };
         interactive3.onOver = (op) -> {
@@ -305,7 +305,7 @@ class RichterPause extends Pause {
             var2 = this.options.length - 1;
         }
         if (this.curOptionId != var2) {
-            Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound) : hxd.res.Sound), 0.5);
+            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
         }
         this.curOptionId = var2;
         var globalToLocal2: h2d.col.Point = this.selection.parent.globalToLocal(this.options[this.curOptionId].t.localToGlobal(null));
@@ -370,7 +370,7 @@ class RichterPause extends Pause {
     } };
             this.options.push(var71);
             interactive4.onClick = function(var1: hxd.Event) {
-        Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_select.wav", hxd.res.Sound) : hxd.res.Sound), null);
+        Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
         this.options[this.curOptionId].cb();
     };
             interactive4.onOver = (op) -> {
@@ -389,7 +389,7 @@ class RichterPause extends Pause {
             var2 = this.options.length - 1;
         }
         if (this.curOptionId != var2) {
-            Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound) : hxd.res.Sound), 0.5);
+            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
         }
         this.curOptionId = var2;
         var globalToLocal2: h2d.col.Point = this.selection.parent.globalToLocal(this.options[this.curOptionId].t.localToGlobal(null));
@@ -457,7 +457,7 @@ class RichterPause extends Pause {
         if (!isScoring) {
             confirmText = (confirmText : LocaleString).add((Lang.t.untranslated("\n\n") : LocaleString).add(GetText.inlineL113(Lang.t, "(La progression auprès du Collecteur et les Runes seront conservés)", null)));
         }
-        var loadCache2: hxd.res.Sound = (cast hxd.Res.get_loader().loadCache("sfx/ui/menu_start.wav", hxd.res.Sound) : hxd.res.Sound);
+        var loadCache2: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_start.wav", hxd.res.Sound); }) : hxd.res.Sound);
         new Confirmation(this, confirmText, () -> {
         var var19: LaunchMode;
         if (isScoring) {
@@ -479,7 +479,7 @@ class RichterPause extends Pause {
     } };
         this.options.push(var288);
         interactive6.onClick = function(var1: hxd.Event) {
-        Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_select.wav", hxd.res.Sound) : hxd.res.Sound), null);
+        Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
         this.options[this.curOptionId].cb();
     };
         interactive6.onOver = (op) -> {
@@ -498,7 +498,7 @@ class RichterPause extends Pause {
             var2 = this.options.length - 1;
         }
         if (this.curOptionId != var2) {
-            Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound) : hxd.res.Sound), 0.5);
+            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
         }
         this.curOptionId = var2;
         var globalToLocal2: h2d.col.Point = this.selection.parent.globalToLocal(this.options[this.curOptionId].t.localToGlobal(null));
@@ -559,7 +559,7 @@ class RichterPause extends Pause {
         var var76: { var cb: (Void -> Void); var inter: h2d.Interactive; var t: Text; } = { t: makeText7, inter: interactive5, cb: () -> new Confirmation(this, GetText.inlineL113(Lang.t, "Voulez vous retourner à l'écran titre ?", null), (__anon_37831).bind(this), __anon_37834, null, null, null) };
         this.options.push(var76);
         interactive5.onClick = function(var1: hxd.Event) {
-        Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_select.wav", hxd.res.Sound) : hxd.res.Sound), null);
+        Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
         this.options[this.curOptionId].cb();
     };
         interactive5.onOver = (op) -> {
@@ -578,7 +578,7 @@ class RichterPause extends Pause {
             var2 = this.options.length - 1;
         }
         if (this.curOptionId != var2) {
-            Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound) : hxd.res.Sound), 0.5);
+            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
         }
         this.curOptionId = var2;
         var globalToLocal2: h2d.col.Point = this.selection.parent.globalToLocal(this.options[this.curOptionId].t.localToGlobal(null));
@@ -667,7 +667,7 @@ class RichterPause extends Pause {
         this.root.addChildAt(this.weapon, 2);
         this.skill = new NewItemDesc(this, this.iiSkill, -1.0, null);
         this.root.addChildAt(this.skill, 2);
-        Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_character_sheet.wav", hxd.res.Sound) : hxd.res.Sound), null);
+        Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_character_sheet.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
         pr.Game.ME.hero.activeSkillsManager.saveItemCooldowns();
         this.onResize();
         var tw2: Tweenie = this.tw;
@@ -872,7 +872,7 @@ class RichterPause extends Pause {
             var373 = this.options.length - 1;
         }
         if (this.curOptionId != var373) {
-            Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound) : hxd.res.Sound), 0.5);
+            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
         }
         this.curOptionId = var373;
         var globalToLocal2: h2d.col.Point = this.selection.parent.globalToLocal(this.options[this.curOptionId].t.localToGlobal(null));
@@ -1036,7 +1036,7 @@ class RichterPause extends Pause {
                     var309 = this.options.length - 1;
                 }
                 if (this.curOptionId != var309) {
-                    Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound) : hxd.res.Sound), 0.5);
+                    Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
                 }
                 this.curOptionId = var309;
                 var globalToLocal2: h2d.col.Point;
@@ -1195,7 +1195,7 @@ class RichterPause extends Pause {
                     var773 = this.options.length - 1;
                 }
                 if (this.curOptionId != var773) {
-                    Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound) : hxd.res.Sound), 0.5);
+                    Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
                 }
                 this.curOptionId = var773;
                 var globalToLocal3: h2d.col.Point;
@@ -1943,7 +1943,7 @@ class RichterPause extends Pause {
                 var2284 = false;
             }
             if (var2284) {
-                Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_select.wav", hxd.res.Sound) : hxd.res.Sound), null);
+                Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
                 this.options[this.curOptionId].cb();
             } else {
                 var var2384: Bool;
@@ -2027,7 +2027,7 @@ class RichterPause extends Pause {
                     var2469 = true;
                 }
                 if (var2469) {
-                    Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_back.wav", hxd.res.Sound) : hxd.res.Sound), null);
+                    Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_back.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
                     var tw2: Tweenie;
                     tw2 = this.tw;
                     var var99: (Void -> Dynamic);

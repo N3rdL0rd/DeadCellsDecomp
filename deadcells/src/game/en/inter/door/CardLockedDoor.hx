@@ -15,7 +15,7 @@ class CardLockedDoor extends en.inter.door.LockedDoor {
 
     public override function init(): Void {
         super.init();
-        this.openSfx = (cast hxd.Res.get_loader().loadCache("sfx/inter/door_iron1.wav", hxd.res.Sound) : hxd.res.Sound);
+        this.openSfx = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/door_iron1.wav", hxd.res.Sound); }) : hxd.res.Sound);
     }
 
     public override function initGfx(): Void {

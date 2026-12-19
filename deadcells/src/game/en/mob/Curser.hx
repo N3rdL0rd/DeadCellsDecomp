@@ -40,7 +40,7 @@ class Curser extends en.Mob {
         var get2: SpriteLib = Assets.lib.get("atlas/Curser.atlas");
         var loader: hxd.res.Loader = hxd.Res.get_loader();
         super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/Curser0_n.png", hxd.res.Image) : hxd.res.Image)));
-        this.animationTracks = Assets.getAnimationTracks(hxd.Res.get_loader().loadCache("atlas/Curser_tracks.json", hxd.res.Resource));
+        this.animationTracks = Assets.getAnimationTracks(({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/Curser_tracks.json", hxd.res.Resource); }));
         this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
         var get2: LevelMap;
         var var26: LevelMap;

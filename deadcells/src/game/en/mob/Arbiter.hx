@@ -33,7 +33,7 @@ class Arbiter extends en.Mob {
     }
 
     public override function init(): Void {
-        this.animationTracks = Assets.getAnimationTracks(hxd.Res.get_loader().loadCache("atlas/arbiter_tracks.json", hxd.res.Resource));
+        this.animationTracks = Assets.getAnimationTracks(({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/arbiter_tracks.json", hxd.res.Resource); }));
         super.init();
     }
 

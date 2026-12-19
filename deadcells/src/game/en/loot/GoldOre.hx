@@ -124,7 +124,7 @@ class GoldOre extends en.Loot {
     public override function onDropAsLoot(): Void {
         super.onDropAsLoot();
         var lAudio2: LevelAudio = this._level.lAudio;
-        var var10: hxd.res.Sound = (Std.random(2) == 0 ? (cast hxd.Res.get_loader().loadCache("sfx/inter/drop_gold_1.wav", hxd.res.Sound) : hxd.res.Sound) : (cast hxd.Res.get_loader().loadCache("sfx/inter/drop_gold_2.wav", hxd.res.Sound) : hxd.res.Sound));
+        var var10: hxd.res.Sound = (Std.random(2) == 0 ? (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/drop_gold_1.wav", hxd.res.Sound); }) : hxd.res.Sound) : (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/drop_gold_2.wav", hxd.res.Sound); }) : hxd.res.Sound));
         lAudio2.playEventAt(var10, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
     }
 

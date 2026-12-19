@@ -630,7 +630,7 @@ class StatsPanel extends Process {
         this.fContent.reflow();
         return;
     };
-        Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_select.wav", hxd.res.Sound) : hxd.res.Sound), null);
+        Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
         this.curStatId = 0;
         this.onResize();
         var fb3: FlowBox = this.fb;
@@ -8322,7 +8322,7 @@ class StatsPanel extends Process {
             id = this.stats.length - 1;
         }
         if (id != this.curStatId) {
-            Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound) : hxd.res.Sound), 0.5);
+            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
         }
         this.curStatId = id;
         var fContent2: h2d.Flow = this.fContent;
@@ -9641,7 +9641,7 @@ class StatsPanel extends Process {
                 var1567 = false;
             }
             if (var1567) {
-                Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_back.wav", hxd.res.Sound) : hxd.res.Sound), cast 1);
+                Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_back.wav", hxd.res.Sound); }) : hxd.res.Sound), cast 1);
                 var tw2: Tweenie;
                 tw2 = this.tw;
                 var var82: (Void -> Dynamic);

@@ -113,7 +113,7 @@ class Grenade extends Entity {
 
     public override function init(): Void {
         super.init();
-        this.explodeSound = (cast hxd.Res.get_loader().loadCache("sfx/env/explode.wav", hxd.res.Sound) : hxd.res.Sound);
+        this.explodeSound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/explode.wav", hxd.res.Sound); }) : hxd.res.Sound);
     }
 
     public override function shouldSave(): Bool {

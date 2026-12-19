@@ -68,7 +68,7 @@ class TumulusTimedShooter extends en.LevelTrap {
         super.init();
         this.shoot = new OldSkill("shoot", this, null);
         this.shoot.setTimers(0.4, 0.0, null);
-        this.shoot.dynOnChargeStart = () -> this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/env/trap_shot_charge.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        this.shoot.dynOnChargeStart = () -> this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/trap_shot_charge.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         this.shoot.dynOnCharging = function(r: Float) {
         var fx2: Fx = this._level.fx;
         var var10: Float = Math.sin(this.ang);
@@ -119,7 +119,7 @@ class TumulusTimedShooter extends en.LevelTrap {
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, var44, null);
         atk.addTag(19);
         (new en.bu.Saw(this, atk, this.ang, 0.5)).init();
-        this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/env/trap_shot.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/trap_shot.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
     };
     }
 

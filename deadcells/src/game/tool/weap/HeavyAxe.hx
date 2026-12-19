@@ -10,7 +10,7 @@ class HeavyAxe extends tool.Cooldown.Weapon {
     public function new(o: en.Hero, i: tool.InventItem) {
         this.shouldCrit = false;
         super(o, i);
-        this.touchGroundSfx = (cast hxd.Res.get_loader().loadCache("sfx/weapon/weapon_metal_hit_floor.wav", hxd.res.Sound) : hxd.res.Sound);
+        this.touchGroundSfx = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/weapon/weapon_metal_hit_floor.wav", hxd.res.Sound); }) : hxd.res.Sound);
     }
 
     public override function set_cycle(v: Int): Int {

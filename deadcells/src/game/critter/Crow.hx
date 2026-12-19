@@ -210,7 +210,7 @@ class Crow extends Critter {
         var var338: Float = var332 + ((0 & 255) - var332) * 1.0;
         spr7.b = Std.int((var338 > 0.0 ? var338 + 0.5 : (var338 < 0.0 ? var338 - 0.5 : 0.0))) / 255.0;
         if (Crow.flySounds == null) {
-            Crow.flySounds = [(cast hxd.Res.get_loader().loadCache("sfx/env/bird_fly1.wav", hxd.res.Sound) : hxd.res.Sound), (cast hxd.Res.get_loader().loadCache("sfx/env/bird_fly2.wav", hxd.res.Sound) : hxd.res.Sound)];
+            Crow.flySounds = [(cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/bird_fly1.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/bird_fly2.wav", hxd.res.Sound); }) : hxd.res.Sound)];
         }
     }
 

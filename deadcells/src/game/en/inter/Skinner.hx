@@ -90,7 +90,7 @@ class Skinner extends en.Interactive {
         gc.cm.__beginNewQueue();
         gc.cm.__add(() -> gc.heroWalkUntil(this._level.game.hero, (this.cx + this.xr) * 24.0, null, 2.0, null), 0, null);
         gc.cm.__add(function() {}, 0, "walk");
-        gc.cm.__add(() -> this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/npc/skinner_enter.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null), 0, null);
+        gc.cm.__add(() -> this._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/skinner_enter.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null), 0, null);
         gc.cm.__add(function() { gc.destroyed = true; }, 0, null);
         gc.disableBars();
         gc.disableShowHUD = true;

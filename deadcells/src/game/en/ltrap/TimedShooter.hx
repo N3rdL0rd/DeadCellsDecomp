@@ -69,14 +69,14 @@ class TimedShooter extends en.LevelTrap {
         this.shoot = new OldSkill("shoot", this, null);
         this.shoot.setTimers(0.4, 0.0, null);
         this.shoot.dynOnChargeStart = function() {
-            this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/env/trap_multishot_charge.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/trap_multishot_charge.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         };
         this.shoot.dynOnCharging = function(r): Void { this._level.fx.chargeCircle((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 10.0, r, 16464900); };
         this.shoot.dynOnExecute = function(_arg: Float) {
         var b: en.bu.MagicMissile;
         var d: Float;
         var var73: Float;
-        this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/env/trap_multishot.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.75, null, null);
+        this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/trap_multishot.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.75, null, null);
         this._level.fx.sonicShoot(this.get_shootX(), this.get_shootY(), this.ang, 4789228);
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, cast 6, null);
         atk.addTag(19);

@@ -134,7 +134,7 @@ class Active extends Entity {
         var rootTrap: en.active.RootTrap;
         var standardTurret: en.active.StandardTurret;
         var teslaCoil: en.active.TeslaCoil;
-        g.explodeSound = (cast hxd.Res.get_loader().loadCache("sfx/active/barrel_break1.wav", hxd.res.Sound) : hxd.res.Sound);
+        g.explodeSound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/active/barrel_break1.wav", hxd.res.Sound); }) : hxd.res.Sound);
         var iiKind: tool.InventItemKind = ii.kind;
         switch (iiKind) {
             case Weapon(enumParam65):

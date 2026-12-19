@@ -421,7 +421,7 @@ class Game extends Process implements hxbit.Serializable {
             outlineColor3.z = (var185 & 255) / 255.0;
             outlineColor3.w = (var185 >>> 24) / 255.0;
         }
-        var t: h2d.Tile = (cast hxd.Res.get_loader().loadCache("darknessScreenEffect.png", hxd.res.Image) : hxd.res.Image).toTile();
+        var t: h2d.Tile = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("darknessScreenEffect.png", hxd.res.Image); }) : hxd.res.Image).toTile();
         t.dx = -Std.int(0.5 * t.width);
         t.dy = -Std.int(0.5 * t.height);
         var var225: Array<h2d.Bitmap> = ([] : Array<h2d.Bitmap>);

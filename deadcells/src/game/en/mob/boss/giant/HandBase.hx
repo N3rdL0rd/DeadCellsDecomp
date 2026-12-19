@@ -365,7 +365,7 @@ class HandBase extends en.Mob {
         }
         this.glowFx = hSprite2;
         (cast this.glowFx.addShader(glowShader) : GlowKey);
-        var t: h3d.mat.Texture = (cast hxd.Res.get_loader().loadCache("textures/impulseH.png", hxd.res.Image) : hxd.res.Image).toTexture();
+        var t: h3d.mat.Texture = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("textures/impulseH.png", hxd.res.Image); }) : hxd.res.Image).toTexture();
         t.set_wrap(h3d.mat.Wrap.Repeat);
         this.maskShader = new h3d.shader.AlphaMap(t);
         var maskShaderUvScale__: h3d.Vector = this.maskShader.uvScale__;

@@ -506,7 +506,7 @@ class BeholderTtcl extends en.Mob {
         this.isStrokeAttk = false;
         super.init();
         this.delayer.addS(null, function() {
-        var e: Event = this._level.lAudio.playEventOn((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_beholder_tentacleloop.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
+        var e: Event = this._level.lAudio.playEventOn((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_beholder_tentacleloop.wav", hxd.res.Sound); }) : hxd.res.Sound), this, null, null, null);
         e.volume = 0.0;
         e.holdWhile(this.isAlive, true, 0.25, function(chan: hxd.snd.Channel) {
         var sqSpeed: Float = this.dx * this.dx + this.dy * this.dy;
@@ -542,7 +542,7 @@ class BeholderTtcl extends en.Mob {
         var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("stroke");
         this.strokeAtk = super.createOldMobSkill(inf);
         this.strokeAtk.areas.push(strokeArea);
-        this.strokeAtk.dynOnChargeStart = function(): Void { this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_charge.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null); };
+        this.strokeAtk.dynOnChargeStart = function(): Void { this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_charge.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null); };
         this.strokeAtk.dynOnExecute = function(__lam0: Float): Void { __anon_29050(__ClosureCtx_14508.Ctx(inf, this), __lam0); };
         this.strokeAtk.dynOnTouchEntity = function(this_): Void {
             tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, this_);
@@ -1621,6 +1621,6 @@ class BeholderTtcl extends en.Mob {
                 throw "this bLevel " + (switch (inf) { case __ClosureCtx_14508.Ctx(_, __param): __param; }).bLevel + " is not handled";
         }
         cd2._setF(-1675624448, lockAiAfter3 * var158 * cd3.baseFps, false);
-        (switch (inf) { case __ClosureCtx_14508.Ctx(_, __param): __param; })._level.lAudio.playEventOn((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_beholder_tentaclepop.wav", hxd.res.Sound) : hxd.res.Sound), (switch (inf) { case __ClosureCtx_14508.Ctx(_, __param): __param; }), null, null, null);
+        (switch (inf) { case __ClosureCtx_14508.Ctx(_, __param): __param; })._level.lAudio.playEventOn((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_beholder_tentaclepop.wav", hxd.res.Sound); }) : hxd.res.Sound), (switch (inf) { case __ClosureCtx_14508.Ctx(_, __param): __param; }), null, null, null);
     }
 }

@@ -989,7 +989,7 @@ class WeakHomunculusHead extends Entity {
                 }
                 fx3.homunculusWalk(this, var409 << 16 | var408 << 8 | var407);
                 lAudio2 = this._level.lAudio;
-                var var73: hxd.res.Sound = (this.moveSoundToggle ? (cast hxd.Res.get_loader().loadCache("sfx/enm/intro_slime_move1.wav", hxd.res.Sound) : hxd.res.Sound) : (cast hxd.Res.get_loader().loadCache("sfx/enm/intro_slime_move2.wav", hxd.res.Sound) : hxd.res.Sound));
+                var var73: hxd.res.Sound = (this.moveSoundToggle ? (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/intro_slime_move1.wav", hxd.res.Sound); }) : hxd.res.Sound) : (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/intro_slime_move2.wav", hxd.res.Sound); }) : hxd.res.Sound));
                 lAudio2.playEvent(var73, 0.5, null, null);
                 var moveSoundToggle2: Bool;
                 moveSoundToggle2 = this.moveSoundToggle;

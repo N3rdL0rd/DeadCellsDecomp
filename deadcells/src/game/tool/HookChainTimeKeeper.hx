@@ -268,7 +268,7 @@ class HookChainTimeKeeper extends Process {
             p.set_visible(true);
         }
         var lAudio2: LevelAudio = this.owner._level.lAudio;
-        var loadCache2: hxd.res.Sound = (cast hxd.Res.get_loader().loadCache("sfx/active/active_hookshot.wav", hxd.res.Sound) : hxd.res.Sound);
+        var loadCache2: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/active/active_hookshot.wav", hxd.res.Sound); }) : hxd.res.Sound);
         var owner3: en.Mob = this.owner;
         var owner2: en.Mob = this.owner;
         var e: Event = lAudio2.playEventAt(loadCache2, (owner3.cx + owner3.xr) * 24.0, (owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5, null, null, null);
@@ -301,7 +301,7 @@ class HookChainTimeKeeper extends Process {
 
     public function retract(): Void {
         var lAudio2: LevelAudio = this.owner._level.lAudio;
-        var loadCache2: hxd.res.Sound = (cast hxd.Res.get_loader().loadCache("sfx/active/active_hookpull.wav", hxd.res.Sound) : hxd.res.Sound);
+        var loadCache2: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/active/active_hookpull.wav", hxd.res.Sound); }) : hxd.res.Sound);
         var owner3: en.Mob = this.owner;
         var owner2: en.Mob = this.owner;
         var e: Event = lAudio2.playEventAt(loadCache2, (owner3.cx + owner3.xr) * 24.0, (owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5, null, null, null);
@@ -445,12 +445,12 @@ class HookChainTimeKeeper extends Process {
                         tool.atk.AttackUtils.hit(this.atkData, e);
                         this.oscil = 1.0;
                         if (e.affects[6].length <= 0 && this.atkData.isSuccess()) {
-                            this.owner._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/env/arrow_hit.wav", hxd.res.Sound) : hxd.res.Sound), this.wx, this.wy, null, null, null);
+                            this.owner._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/arrow_hit.wav", hxd.res.Sound); }) : hxd.res.Sound), this.wx, this.wy, null, null, null);
                             e.removeAllAffects(15);
                             this.hooked = e;
                             this.onHook(this.hooked);
                         } else {
-                            this.owner._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/env/arrow_block.wav", hxd.res.Sound) : hxd.res.Sound), this.wx, this.wy, null, null, null);
+                            this.owner._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/arrow_block.wav", hxd.res.Sound); }) : hxd.res.Sound), this.wx, this.wy, null, null, null);
                             var cd2: Pkg_libs_Cooldown;
                             cd2 = this.cd;
                             for (var49 in cd2.cdList) {
@@ -490,7 +490,7 @@ class HookChainTimeKeeper extends Process {
             var var364: Bool = (!var354 ? !this.owner.sightCheckCase(Std.int(this.wx / 24.0), Std.int(this.wy / 24.0), false, null) : true);
             if (var364 || this.hooked != null) {
                 if (this.hooked != null) {
-                    this.owner._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/env/arrow_hit.wav", hxd.res.Sound) : hxd.res.Sound), this.wx, this.wy, null, null, null);
+                    this.owner._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/arrow_hit.wav", hxd.res.Sound); }) : hxd.res.Sound), this.wx, this.wy, null, null, null);
                     this.owner._level.fx.hookedMult(this, true);
                     var hooked3: Entity;
                     hooked3 = this.hooked;
@@ -510,7 +510,7 @@ class HookChainTimeKeeper extends Process {
                     var462 = Std.int(this.wy / 24.0);
                     var var490: Bool = (!(var458 < 0 || var458 >= map3.wid || var462 < 0 || var462 >= map3.hei || map3.collisions[var458 + var462 * map3.wid] & 1 != 0) ? !this.owner.sightCheckCase(Std.int(this.wx / 24.0), Std.int(this.wy / 24.0), false, null) : true);
                     if (var490) {
-                        this.owner._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/env/arrow_block.wav", hxd.res.Sound) : hxd.res.Sound), this.wx, this.wy, 0.75, null, null);
+                        this.owner._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/arrow_block.wav", hxd.res.Sound); }) : hxd.res.Sound), this.wx, this.wy, 0.75, null, null);
                         this.oscil = 1.0;
                         this.wx = (this.lastWx + this.wx) / 2.0;
                         this.wy = (this.lastWy + this.wy) / 2.0;

@@ -1421,7 +1421,7 @@ if (var109 <= 0.0) {
             lAudio2.playEventAt(hitSound2, var6, var24, null, null, null);
         } else {
             var lAudio3: LevelAudio = this._level.lAudio;
-            var loadCache2: hxd.res.Sound = (cast hxd.Res.get_loader().loadCache("sfx/env/arrow_block.wav", hxd.res.Sound) : hxd.res.Sound);
+            var loadCache2: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/arrow_block.wav", hxd.res.Sound); }) : hxd.res.Sound);
             var var35: Float;
             if (this.spr != null) {
                 var35 = this.spr.x;
@@ -1457,7 +1457,7 @@ if (var109 <= 0.0) {
             lAudio2.playEventAt(blockSound2, var6, var24, null, null, null);
         } else {
             var lAudio3: LevelAudio = this._level.lAudio;
-            var loadCache2: hxd.res.Sound = (cast hxd.Res.get_loader().loadCache("sfx/env/arrow_block.wav", hxd.res.Sound) : hxd.res.Sound);
+            var loadCache2: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/arrow_block.wav", hxd.res.Sound); }) : hxd.res.Sound);
             var var35: Float;
             if (this.spr != null) {
                 var35 = this.spr.x;

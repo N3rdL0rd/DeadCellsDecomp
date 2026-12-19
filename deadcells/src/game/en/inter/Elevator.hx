@@ -54,9 +54,9 @@ class Elevator extends en.Interactive {
         this.sideChainLayer = Const.DP_FOREGROUND;
         this.middleChainLayer = Const.DP_ROOM_BACK;
         this.sprLayer = Const.DP_FOREGROUND;
-        this.sfxElevatorStop = (cast hxd.Res.get_loader().loadCache("sfx/inter/elevator_stop.wav", hxd.res.Sound) : hxd.res.Sound);
-        this.sfxElevatorLoop = (cast hxd.Res.get_loader().loadCache("sfx/inter/elevator_loop.wav", hxd.res.Sound) : hxd.res.Sound);
-        this.sfxElevatorStart = (cast hxd.Res.get_loader().loadCache("sfx/inter/elevator.wav", hxd.res.Sound) : hxd.res.Sound);
+        this.sfxElevatorStop = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/elevator_stop.wav", hxd.res.Sound); }) : hxd.res.Sound);
+        this.sfxElevatorLoop = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/elevator_loop.wav", hxd.res.Sound); }) : hxd.res.Sound);
+        this.sfxElevatorStart = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/elevator.wav", hxd.res.Sound); }) : hxd.res.Sound);
         this.elevatorShakeFactor = 1.0;
         this.canJumpThrough = true;
         this.acceleration = 0.01;
@@ -1443,9 +1443,9 @@ class Elevator extends en.Interactive {
         this.acceleration = 0.01;
         this.canJumpThrough = true;
         this.elevatorShakeFactor = 1.0;
-        this.sfxElevatorStart = (cast hxd.Res.get_loader().loadCache("sfx/inter/elevator.wav", hxd.res.Sound) : hxd.res.Sound);
-        this.sfxElevatorLoop = (cast hxd.Res.get_loader().loadCache("sfx/inter/elevator_loop.wav", hxd.res.Sound) : hxd.res.Sound);
-        this.sfxElevatorStop = (cast hxd.Res.get_loader().loadCache("sfx/inter/elevator_stop.wav", hxd.res.Sound) : hxd.res.Sound);
+        this.sfxElevatorStart = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/elevator.wav", hxd.res.Sound); }) : hxd.res.Sound);
+        this.sfxElevatorLoop = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/elevator_loop.wav", hxd.res.Sound); }) : hxd.res.Sound);
+        this.sfxElevatorStop = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/elevator_stop.wav", hxd.res.Sound); }) : hxd.res.Sound);
         this.sprLayer = Const.DP_FOREGROUND;
         this.middleChainLayer = Const.DP_ROOM_BACK;
         this.sideChainLayer = Const.DP_FOREGROUND;

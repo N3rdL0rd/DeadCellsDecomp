@@ -57,9 +57,9 @@ class AirJumpBeheaded extends tool.mainSkills.AirJump {
         p.animYr = 0.7;
         var consoleCmdId2: String = this.hero.getSkinInfo().consoleCmdId;
         if (consoleCmdId2 == "sklaus") {
-            this.hero._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/hero/xmas_jump2.wav", hxd.res.Sound) : hxd.res.Sound), 0.5, null, null);
+            this.hero._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/xmas_jump2.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5, null, null);
         } else {
-            this.hero._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/hero/jump.wav", hxd.res.Sound) : hxd.res.Sound), 0.5, null, null);
+            this.hero._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/jump.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5, null, null);
         }
         var plants: Array<en.ltrap.CarnivorousPlant> = pr.Level.inlineL41(this.hero._level.entitiesByClass, 4550);
         for (plant in plants) {

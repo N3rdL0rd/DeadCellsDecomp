@@ -36,7 +36,7 @@ class RichterActiveSkillsManager extends tool.hero.activeSkills.BeheadedActiveSk
 
     public override function initSkills(): Void {
         this.activeSkills[0].key = 3;
-        var loadCache2: hxd.res.Sound = (cast hxd.Res.get_loader().loadCache("sfx/active/active_error_l.wav", hxd.res.Sound) : hxd.res.Sound);
+        var loadCache2: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/active/active_error_l.wav", hxd.res.Sound); }) : hxd.res.Sound);
         this.activeSkills[0].uiSnd = loadCache2;
     }
 

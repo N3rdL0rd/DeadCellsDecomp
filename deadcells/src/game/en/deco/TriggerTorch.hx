@@ -106,7 +106,7 @@ class TriggerTorch extends en.Deco {
             }
         }
         light_._animManager.unsync();
-        this.audioChannel = this._level.lAudio.addAmbientPoint((cast hxd.Res.get_loader().loadCache("sfx/env/torch_loop1.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 0.1);
+        this.audioChannel = this._level.lAudio.addAmbientPoint((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/torch_loop1.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 0.1);
     });
         torchStartFx.posChanged = true;
         torchStartFx.x = (this.cx + this.xr) * 24.0;

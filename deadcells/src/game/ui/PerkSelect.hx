@@ -583,7 +583,7 @@ class PerkSelect extends Process {
         gbColor.z = (var464 & 255) / 255.0;
         gbColor.w = (var464 >>> 24) / 255.0;
         this.curPerkId = 0;
-        Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_select.wav", hxd.res.Sound) : hxd.res.Sound), null);
+        Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
         this.onResize();
         var fbMain3: FlowBox = this.fbMain;
         var var495: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
@@ -2900,7 +2900,7 @@ class PerkSelect extends Process {
         var prevId: Int = this.curPerkId;
         this.curPerkId = id;
         if (prevId != this.curPerkId) {
-            Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound) : hxd.res.Sound), 0.5);
+            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
         }
         this.tw.completeAll();
         var var22: h2d.Tile = (this.perks[this.curPerkId].canBeSelected() ? Assets.ui.getTile("boxSelect", 0, (null : libs.heaps.slib.TileFlipMode)) : Assets.ui.getTile("boxSelectRed", 0, (null : libs.heaps.slib.TileFlipMode)));
@@ -3152,7 +3152,7 @@ class PerkSelect extends Process {
                     }
                 }
             }
-            Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_error2.wav", hxd.res.Sound) : hxd.res.Sound), null);
+            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_error2.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
         }
     }
 
@@ -3413,7 +3413,7 @@ class PerkSelect extends Process {
         var title2: Text;
         var var155: String;
         if (this.getMaxPerksHere() - this.hero.inventory.countItemGroup(12) <= 0) {
-            Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_error2.wav", hxd.res.Sound) : hxd.res.Sound), null);
+            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_error2.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
         } else {
             var iiKind: tool.InventItemKind = this.perks[this.curPerkId].ii.kind;
             switch (iiKind) {
@@ -3491,7 +3491,7 @@ class PerkSelect extends Process {
                 var87 = true;
             }
             if (var87) {
-                Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_error2.wav", hxd.res.Sound) : hxd.res.Sound), null);
+                Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_error2.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
             } else {
                 this.hero.applyItemPickEffect(this.source, this.perks[this.curPerkId].ii);
                 pt = this.perks[this.curPerkId].fb.localToGlobal(null);
@@ -4863,7 +4863,7 @@ class PerkSelect extends Process {
                             var1285 = false;
                         }
                         if (var1285) {
-                            Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_back.wav", hxd.res.Sound) : hxd.res.Sound), null);
+                            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_back.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
                             var tw2: Tweenie;
                             tw2 = this.tw;
                             var var65: (Void -> Dynamic);

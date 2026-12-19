@@ -91,7 +91,7 @@ class SkinSelector extends GridSelector {
         this.lockedSprite.get_anim().genSpeed = 0.5;
         (cast this.lockedSprite.addShader(new GradientHiLo(0, 0, null)) : GradientHiLo);
         this.lockedSprite.set_visible(false);
-        var noiseTex: h3d.mat.Texture = (cast hxd.Res.get_loader().loadCache("rgbNoise.png", hxd.res.Image) : hxd.res.Image).toTexture();
+        var noiseTex: h3d.mat.Texture = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("rgbNoise.png", hxd.res.Image); }) : hxd.res.Image).toTexture();
         noiseTex.set_wrap(h3d.mat.Wrap.Repeat);
         noiseTex.set_filter(h3d.mat.Filter.Nearest);
         var lockedSprite2: HSprite = this.lockedSprite;
@@ -181,7 +181,7 @@ class SkinSelector extends GridSelector {
                 spr.get_anim().genSpeed = 0.5;
                 (cast spr.addShader(new DirLighted()) : DirLighted);
                 var normalMap: h3d.mat.Texture;
-                normalMap = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/heroSkins0_n.png", hxd.res.Image) : hxd.res.Image));
+                normalMap = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/heroSkins0_n.png", hxd.res.Image); }) : hxd.res.Image));
                 normalMap.set_filter(h3d.mat.Filter.Nearest);
                 var normalShader: NormalMap;
                 normalShader = new NormalMap(normalMap);

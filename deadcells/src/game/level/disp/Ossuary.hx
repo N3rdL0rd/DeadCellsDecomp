@@ -26,7 +26,7 @@ class Ossuary extends BiomeDisp {
 
     public function new(p: pr.Level, map: LevelMap) {
         super(p, map, null);
-        var tex: h3d.mat.Texture = (cast hxd.Res.get_loader().loadCache("rgbCloud.png", hxd.res.Image) : hxd.res.Image).toTexture();
+        var tex: h3d.mat.Texture = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("rgbCloud.png", hxd.res.Image); }) : hxd.res.Image).toTexture();
         tex.set_wrap(h3d.mat.Wrap.Repeat);
         var var13: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
         var13[0] = cast { inner: 16744576, outer: 16711680, animationTextureMask: tex };
@@ -715,10 +715,10 @@ class Ossuary extends BiomeDisp {
         var cx: Int = Std.int((z.xmax + z.xmin) * 0.5);
         var cy: Int = z.ymax - 1;
         super.addTile(this.groupBackWallProps, "archeSmall", cx, cy, 0.5, 1.0, 0.5, 1.0, 262160, null, function(xmin: Int, xmax: Int, ymin: Int, ymax: Int, pxmin: Float, pxmax: Float, pymin: Float, pymax: Float) {
-        var bg2: h2d.Bitmap = this.addBgScroller(xmin, xmax, ymin, ymax, (cast hxd.Res.get_loader().loadCache("scroller/ossuary/archeBigBg2.png", hxd.res.Image) : hxd.res.Image).toTile(), 0.4, null, true, null, null);
-        var bg1: h2d.Bitmap = this.addBgScroller(xmin, xmax, ymin, ymax, (cast hxd.Res.get_loader().loadCache("scroller/ossuary/archeBigBg1.png", hxd.res.Image) : hxd.res.Image).toTile(), 0.5, null, true, null, null);
-        var bg0: h2d.Bitmap = this.addBgScroller(xmin, xmax, ymin, ymax, (cast hxd.Res.get_loader().loadCache("scroller/ossuary/archeBigBg0.png", hxd.res.Image) : hxd.res.Image).toTile(), 0.6, null, true, null, null);
-        var fg0: h2d.Bitmap = this.addBgScroller(xmin, xmax, ymin, ymax, (cast hxd.Res.get_loader().loadCache("scroller/ossuary/archeBigFg.png", hxd.res.Image) : hxd.res.Image).toTile(), 0.7, null, true, null, null);
+        var bg2: h2d.Bitmap = this.addBgScroller(xmin, xmax, ymin, ymax, (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/ossuary/archeBigBg2.png", hxd.res.Image); }) : hxd.res.Image).toTile(), 0.4, null, true, null, null);
+        var bg1: h2d.Bitmap = this.addBgScroller(xmin, xmax, ymin, ymax, (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/ossuary/archeBigBg1.png", hxd.res.Image); }) : hxd.res.Image).toTile(), 0.5, null, true, null, null);
+        var bg0: h2d.Bitmap = this.addBgScroller(xmin, xmax, ymin, ymax, (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/ossuary/archeBigBg0.png", hxd.res.Image); }) : hxd.res.Image).toTile(), 0.6, null, true, null, null);
+        var fg0: h2d.Bitmap = this.addBgScroller(xmin, xmax, ymin, ymax, (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/ossuary/archeBigFg.png", hxd.res.Image); }) : hxd.res.Image).toTile(), 0.7, null, true, null, null);
         (cast fg0.addShader(this.glowShader) : GlowKey);
         (cast bg0.addShader(this.glowShader) : GlowKey);
         (cast bg1.addShader(this.glowShader) : GlowKey);
@@ -849,13 +849,13 @@ class Ossuary extends BiomeDisp {
                 var43 *= var196 - dpCx;
                 cx = Std.int(dpCx + var43);
                 super.addTile(this.groupBackWallProps, "arche", cx, dp.cy, 0.0, 1.0, 0.0, 1.0, 262160, null, function(xmin: Int, xmax: Int, ymin: Int, ymax: Int, pxmin: Float, pxmax: Float, pymin: Float, pymax: Float) {
-        var bg2: h2d.Bitmap = this.addBgScroller(xmin, xmax, ymin, ymax, (cast hxd.Res.get_loader().loadCache("scroller/ossuary/archeBigBg2.png", hxd.res.Image) : hxd.res.Image).toTile(), 0.4, null, true, null, null);
-        var fo2: h2d.Bitmap = this.addBgScroller(xmin, xmax, ymin, ymax, (cast hxd.Res.get_loader().loadCache("scroller/ossuary/fog.png", hxd.res.Image) : hxd.res.Image).toTile(), 0.45, null, true, null, null);
-        var bg1: h2d.Bitmap = this.addBgScroller(xmin, xmax, ymin, ymax, (cast hxd.Res.get_loader().loadCache("scroller/ossuary/archeBigBg1.png", hxd.res.Image) : hxd.res.Image).toTile(), 0.5, null, true, null, null);
-        var fo1: h2d.Bitmap = this.addBgScroller(xmin, xmax, ymin, ymax, (cast hxd.Res.get_loader().loadCache("scroller/ossuary/fog.png", hxd.res.Image) : hxd.res.Image).toTile(), 0.55, null, true, null, null);
-        var bg0: h2d.Bitmap = this.addBgScroller(xmin, xmax, ymin, ymax, (cast hxd.Res.get_loader().loadCache("scroller/ossuary/archeBigBg0.png", hxd.res.Image) : hxd.res.Image).toTile(), 0.6, null, true, null, null);
-        var fo0: h2d.Bitmap = this.addBgScroller(xmin, xmax, ymin, ymax, (cast hxd.Res.get_loader().loadCache("scroller/ossuary/fog.png", hxd.res.Image) : hxd.res.Image).toTile(), 0.65, null, true, null, null);
-        var fg0: h2d.Bitmap = this.addBgScroller(xmin, xmax, ymin, ymax, (cast hxd.Res.get_loader().loadCache("scroller/ossuary/archeBigFg.png", hxd.res.Image) : hxd.res.Image).toTile(), 0.7, null, true, null, null);
+        var bg2: h2d.Bitmap = this.addBgScroller(xmin, xmax, ymin, ymax, (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/ossuary/archeBigBg2.png", hxd.res.Image); }) : hxd.res.Image).toTile(), 0.4, null, true, null, null);
+        var fo2: h2d.Bitmap = this.addBgScroller(xmin, xmax, ymin, ymax, (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/ossuary/fog.png", hxd.res.Image); }) : hxd.res.Image).toTile(), 0.45, null, true, null, null);
+        var bg1: h2d.Bitmap = this.addBgScroller(xmin, xmax, ymin, ymax, (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/ossuary/archeBigBg1.png", hxd.res.Image); }) : hxd.res.Image).toTile(), 0.5, null, true, null, null);
+        var fo1: h2d.Bitmap = this.addBgScroller(xmin, xmax, ymin, ymax, (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/ossuary/fog.png", hxd.res.Image); }) : hxd.res.Image).toTile(), 0.55, null, true, null, null);
+        var bg0: h2d.Bitmap = this.addBgScroller(xmin, xmax, ymin, ymax, (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/ossuary/archeBigBg0.png", hxd.res.Image); }) : hxd.res.Image).toTile(), 0.6, null, true, null, null);
+        var fo0: h2d.Bitmap = this.addBgScroller(xmin, xmax, ymin, ymax, (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/ossuary/fog.png", hxd.res.Image); }) : hxd.res.Image).toTile(), 0.65, null, true, null, null);
+        var fg0: h2d.Bitmap = this.addBgScroller(xmin, xmax, ymin, ymax, (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/ossuary/archeBigFg.png", hxd.res.Image); }) : hxd.res.Image).toTile(), 0.7, null, true, null, null);
         fo0.blendMode = fo1.blendMode = fo2.blendMode = h2d.BlendMode.Add;
         fo0.alpha = fo1.alpha = fo2.alpha = 0.25;
         (cast fg0.addShader(this.glowShader) : GlowKey);

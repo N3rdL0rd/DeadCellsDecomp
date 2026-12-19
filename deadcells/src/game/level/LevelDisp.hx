@@ -204,7 +204,7 @@ class LevelDisp extends Process {
         if (this.smokeShader != null) {
             this.tgSmoke.removeShader(this.smokeShader);
         }
-        var tex: h3d.mat.Texture = (cast hxd.Res.get_loader().loadCache("rgbCloud.png", hxd.res.Image) : hxd.res.Image).toTexture();
+        var tex: h3d.mat.Texture = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("rgbCloud.png", hxd.res.Image); }) : hxd.res.Image).toTexture();
         tex.set_wrap(h3d.mat.Wrap.Repeat);
         this.smokeShader = new Foggy(tex);
         (cast this.tgSmoke.addShader(this.smokeShader) : Foggy);
@@ -1012,7 +1012,7 @@ class LevelDisp extends Process {
     }
 
     public function initCloudShader(): Void {
-        var tfog: h3d.mat.Texture = (cast hxd.Res.get_loader().loadCache("rgbCloud.png", hxd.res.Image) : hxd.res.Image).toTexture();
+        var tfog: h3d.mat.Texture = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("rgbCloud.png", hxd.res.Image); }) : hxd.res.Image).toTexture();
         tfog.set_wrap(h3d.mat.Wrap.Repeat);
         this.cloudShader = new Foggy(tfog);
     }

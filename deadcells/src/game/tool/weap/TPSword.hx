@@ -861,7 +861,7 @@ class TPSword extends tool.Cooldown.Weapon {
             for (e in var702) {
                 if (Std.is(e, en.Mob) && !(cast e : en.Mob).hidden && this.teleportTo(e)) {
                     this.owner.tryToPlayAtkSound();
-                    this.owner._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/weapon/purpleDLC_AlucardSword_tp.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+                    this.owner._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/weapon/purpleDLC_AlucardSword_tp.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null);
                     return;
                 }
             }

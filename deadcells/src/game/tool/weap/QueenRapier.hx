@@ -160,7 +160,7 @@ class QueenRapier extends tool.Cooldown.Weapon {
         tool.atk.AttackUtils.hit(atk, target);
         if (atk.isSuccess()) {
             this.owner._level.viewport.shakeS(0.6, 0.1, 0.25);
-            this.owner._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_queen_split_release.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
+            this.owner._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_queen_split_release.wav", hxd.res.Sound); }) : hxd.res.Sound), cast 1, null, null);
             var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
             var sqrt: ((Float) -> Float) = Math.sqrt;
             var sin: ((Float) -> Float) = Math.sin;

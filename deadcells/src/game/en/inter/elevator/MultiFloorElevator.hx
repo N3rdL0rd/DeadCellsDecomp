@@ -42,8 +42,8 @@ class MultiFloorElevator extends en.inter.Elevator {
         this.frontElevatorLayer = Const.DP_ROOM_FRONT_HERO;
         this.lastMusicPos = 0.0;
         this.musicSet = false;
-        this.sfxElevatorArrival = [(cast hxd.Res.get_loader().loadCache("sfx/inter/bank_elevator_bell1.wav", hxd.res.Sound) : hxd.res.Sound), (cast hxd.Res.get_loader().loadCache("sfx/inter/bank_elevator_bell2.wav", hxd.res.Sound) : hxd.res.Sound), (cast hxd.Res.get_loader().loadCache("sfx/inter/bank_elevator_bell3.wav", hxd.res.Sound) : hxd.res.Sound), (cast hxd.Res.get_loader().loadCache("sfx/inter/bank_elevator_bell4.wav", hxd.res.Sound) : hxd.res.Sound), (cast hxd.Res.get_loader().loadCache("sfx/inter/bank_elevator_bell5.wav", hxd.res.Sound) : hxd.res.Sound)];
-        this.sfxElevatorCall = (cast hxd.Res.get_loader().loadCache("sfx/inter/bank_elevator_call.wav", hxd.res.Sound) : hxd.res.Sound);
+        this.sfxElevatorArrival = [(cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/bank_elevator_bell1.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/bank_elevator_bell2.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/bank_elevator_bell3.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/bank_elevator_bell4.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/bank_elevator_bell5.wav", hxd.res.Sound); }) : hxd.res.Sound)];
+        this.sfxElevatorCall = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/bank_elevator_call.wav", hxd.res.Sound); }) : hxd.res.Sound);
         this.doorsInitDone = false;
         this.focusUp = false;
         this.focusDown = false;
@@ -88,9 +88,9 @@ class MultiFloorElevator extends en.inter.Elevator {
 
     public override function init(): Void {
         super.init();
-        this.sfxElevatorStart = (cast hxd.Res.get_loader().loadCache("sfx/inter/bank_elevator_button.wav", hxd.res.Sound) : hxd.res.Sound);
-        this.sfxElevatorLoop = (cast hxd.Res.get_loader().loadCache("sfx/inter/elevator_loop.wav", hxd.res.Sound) : hxd.res.Sound);
-        this.sfxElevatorStop = (cast hxd.Res.get_loader().loadCache("sfx/inter/elevator_stop.wav", hxd.res.Sound) : hxd.res.Sound);
+        this.sfxElevatorStart = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/bank_elevator_button.wav", hxd.res.Sound); }) : hxd.res.Sound);
+        this.sfxElevatorLoop = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/elevator_loop.wav", hxd.res.Sound); }) : hxd.res.Sound);
+        this.sfxElevatorStop = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/elevator_stop.wav", hxd.res.Sound); }) : hxd.res.Sound);
         this.canJumpThrough = false;
         this.elevatorShakeFactor = 0.0;
         this.downButtonArea = new tool.Area((this.cWid / 2.0 - 1.0) * 24.0, cast 72);
@@ -1758,8 +1758,8 @@ class MultiFloorElevator extends en.inter.Elevator {
         this.focusDown = false;
         this.focusUp = false;
         this.doorsInitDone = false;
-        this.sfxElevatorCall = (cast hxd.Res.get_loader().loadCache("sfx/inter/bank_elevator_call.wav", hxd.res.Sound) : hxd.res.Sound);
-        this.sfxElevatorArrival = [(cast hxd.Res.get_loader().loadCache("sfx/inter/bank_elevator_bell1.wav", hxd.res.Sound) : hxd.res.Sound), (cast hxd.Res.get_loader().loadCache("sfx/inter/bank_elevator_bell2.wav", hxd.res.Sound) : hxd.res.Sound), (cast hxd.Res.get_loader().loadCache("sfx/inter/bank_elevator_bell3.wav", hxd.res.Sound) : hxd.res.Sound), (cast hxd.Res.get_loader().loadCache("sfx/inter/bank_elevator_bell4.wav", hxd.res.Sound) : hxd.res.Sound), (cast hxd.Res.get_loader().loadCache("sfx/inter/bank_elevator_bell5.wav", hxd.res.Sound) : hxd.res.Sound)];
+        this.sfxElevatorCall = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/bank_elevator_call.wav", hxd.res.Sound); }) : hxd.res.Sound);
+        this.sfxElevatorArrival = [(cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/bank_elevator_bell1.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/bank_elevator_bell2.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/bank_elevator_bell3.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/bank_elevator_bell4.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/bank_elevator_bell5.wav", hxd.res.Sound); }) : hxd.res.Sound)];
         this.musicSet = false;
         this.lastMusicPos = 0.0;
         this.frontElevatorLayer = Const.DP_ROOM_FRONT_HERO;

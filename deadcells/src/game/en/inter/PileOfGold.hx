@@ -123,9 +123,9 @@ class PileOfGold extends en.Interactive {
                     lAudio2 = this._level.lAudio;
                     random2 = Std.random(2);
                     var27 = switch (random2) {
-                        case 0: (cast hxd.Res.get_loader().loadCache("sfx/inter/bank_goldpile_hit1.wav", hxd.res.Sound) : hxd.res.Sound);
-                        case 1: (cast hxd.Res.get_loader().loadCache("sfx/inter/bank_goldpile_hit2.wav", hxd.res.Sound) : hxd.res.Sound);
-                        default: (cast hxd.Res.get_loader().loadCache("sfx/inter/bank_goldpile_hit1.wav", hxd.res.Sound) : hxd.res.Sound);
+                        case 0: (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/bank_goldpile_hit1.wav", hxd.res.Sound); }) : hxd.res.Sound);
+                        case 1: (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/bank_goldpile_hit2.wav", hxd.res.Sound); }) : hxd.res.Sound);
+                        default: (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/bank_goldpile_hit1.wav", hxd.res.Sound); }) : hxd.res.Sound);
                     }
                     lAudio2.playEventAt(var27, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.8 + Math.random() * 0.19999999999999996, null, null);
                 default:

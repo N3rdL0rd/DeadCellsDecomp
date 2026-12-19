@@ -170,7 +170,7 @@ class Arm {
         (cast this.lowerGlow.addShader(this.glowShader) : GlowKey);
         (cast this.braceletGlow.addShader(this.glowShader) : GlowKey);
         this.time = 0.0;
-        var t: h3d.mat.Texture = (cast hxd.Res.get_loader().loadCache("textures/impulse.png", hxd.res.Image) : hxd.res.Image).toTexture();
+        var t: h3d.mat.Texture = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("textures/impulse.png", hxd.res.Image); }) : hxd.res.Image).toTexture();
         t.set_wrap(h3d.mat.Wrap.Repeat);
         this.upperMaskShader = new h3d.shader.AlphaMap(t);
         var upperMaskShaderUvScale__: h3d.Vector = this.upperMaskShader.uvScale__;

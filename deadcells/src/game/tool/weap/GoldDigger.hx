@@ -74,14 +74,14 @@ class GoldDigger extends tool.Cooldown.Weapon {
             var cycle2: Int = super.get_cycle();
             switch (cycle2) {
                 case 0:
-                    this.owner._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/weapon/weapon_golddigger_hit1.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+                    this.owner._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/weapon/weapon_golddigger_hit1.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null);
                 case 1:
-                    this.owner._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/weapon/weapon_golddigger_hit2.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+                    this.owner._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/weapon/weapon_golddigger_hit2.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null);
                 case 2:
                     if (this.evolved) {
-                        this.owner._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/weapon/weapon_golddigger_hit3_full.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+                        this.owner._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/weapon/weapon_golddigger_hit3_full.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null);
                     } else {
-                        this.owner._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/weapon/weapon_golddigger_hit3.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+                        this.owner._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/weapon/weapon_golddigger_hit3.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null);
                     }
                 default:
                     throw "cycle exceed";

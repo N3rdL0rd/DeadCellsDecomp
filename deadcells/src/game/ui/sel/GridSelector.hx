@@ -117,7 +117,7 @@ class GridSelector extends Process {
             hSprite.smooth = zzSmooth0;
         }
         this.sliderScroller = hSprite;
-        Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_select.wav", hxd.res.Sound) : hxd.res.Sound), null);
+        Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
         this.initRightFlow();
         this.initGrid();
         this.onResize();
@@ -305,7 +305,7 @@ class GridSelector extends Process {
     }
 
     public function updateSelection(scroll: Bool = true): Void {
-        Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound) : hxd.res.Sound), 0.5);
+        Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
         if (scroll) {
             this.updateScrollingBox();
         }

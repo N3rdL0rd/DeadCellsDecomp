@@ -533,7 +533,7 @@ class OptionsBase extends Process {
         var prevWid: Pkg_ui_OptionsBase_OptionWidget = this.widgets[this.curWidgetId];
         this.curWidgetId = id;
         if (prevWid != this.widgets[this.curWidgetId]) {
-            Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound) : hxd.res.Sound), 0.5);
+            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
         }
         if (prevWid != null && prevWid.onUpdate != null && (prevWid.isSlider || prevWid.isList)) {
             prevWid.onUpdate();
@@ -1821,7 +1821,7 @@ class OptionsBase extends Process {
                     var146 = false;
                 }
                 if (var146) {
-                    Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound) : hxd.res.Sound), 0.5);
+                    Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
                     var150 = this;
                     var150.curSubKeyboard--;
                     var154 = this.curSubKeyboard;
@@ -1869,7 +1869,7 @@ class OptionsBase extends Process {
                     var258 = false;
                 }
                 if (var258) {
-                    Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound) : hxd.res.Sound), 0.5);
+                    Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
                     var270 = this;
                     var270.curSubKeyboard++;
                     var274 = this.curSubKeyboard;
@@ -1982,7 +1982,7 @@ class OptionsBase extends Process {
                 var146 = false;
             }
             if (var146) {
-                Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound) : hxd.res.Sound), 0.5);
+                Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
                 var150 = this;
                 var150.curSubKeyboard--;
                 var154 = this.curSubKeyboard;
@@ -2030,7 +2030,7 @@ class OptionsBase extends Process {
                 var258 = false;
             }
             if (var258) {
-                Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound) : hxd.res.Sound), 0.5);
+                Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
                 var270 = this;
                 var270.curSubKeyboard++;
                 var274 = this.curSubKeyboard;
@@ -3771,13 +3771,13 @@ class OptionsBase extends Process {
                 curSubKeyboard2 = (switch (ow) { case __ClosureCtx_23645.Ctx(_, _, _, __param): __param; }).curSubKeyboard;
                 if (curSubKeyboard2 != (switch (ow) { case __ClosureCtx_23645.Ctx(_, _, __param, _): __param; }).indexOf(sub, null)) {
                     (switch (ow) { case __ClosureCtx_23645.Ctx(_, _, _, __param): __param; }).curSubKeyboard = (switch (ow) { case __ClosureCtx_23645.Ctx(_, _, __param, _): __param; }).indexOf(sub, null);
-                    Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound) : hxd.res.Sound), 0.5);
+                    Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
                     var43 = (switch (ow) { case __ClosureCtx_23645.Ctx(_, _, _, __param): __param; }).widgets.indexOf((switch (ow) { case __ClosureCtx_23645.Ctx(__param, _, _, _): __param; }), null);
                     (switch (ow) { case __ClosureCtx_23645.Ctx(_, _, _, __param): __param; }).select(var43, false);
                 }
             } else {
                 (switch (ow) { case __ClosureCtx_23645.Ctx(_, _, _, __param): __param; }).curSubKeyboard = (switch (ow) { case __ClosureCtx_23645.Ctx(_, _, __param, _): __param; }).indexOf(sub, null);
-                Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound) : hxd.res.Sound), 0.5);
+                Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
                 var43 = (switch (ow) { case __ClosureCtx_23645.Ctx(_, _, _, __param): __param; }).widgets.indexOf((switch (ow) { case __ClosureCtx_23645.Ctx(__param, _, _, _): __param; }), null);
                 (switch (ow) { case __ClosureCtx_23645.Ctx(_, _, _, __param): __param; }).select(var43, false);
             }

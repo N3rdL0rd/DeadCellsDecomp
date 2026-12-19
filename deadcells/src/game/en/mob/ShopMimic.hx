@@ -2733,7 +2733,7 @@ class ShopMimic extends en.Mob {
         }
         this._level.fx.customMask(151588, cast(var3, Float), 0.04, cast(var4, Float), cast(var4, Float) * 1.5, null);
         Boot.ME.slowMo(0.8, 0.3, true, true);
-        var jingle: hxd.snd.Channel = Audio.ME.playJingle((cast hxd.Res.get_loader().loadCache("sfx/gpfeedback/jingle_elite_win.wav", hxd.res.Sound) : hxd.res.Sound));
+        var jingle: hxd.snd.Channel = Audio.ME.playJingle((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/gpfeedback/jingle_elite_win.wav", hxd.res.Sound); }) : hxd.res.Sound));
         Audio.ME.stopOverrideMusic(jingle.duration);
         this._level.fx.heavyMobDeath(this, 6785688);
         this.dropBlueprint();

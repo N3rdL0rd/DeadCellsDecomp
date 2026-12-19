@@ -2216,11 +2216,11 @@ class CustomGame extends Process {
             } else {
                 var140 = curNum[0];
                 if (var140 > 0) {
-                    Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound) : hxd.res.Sound), 0.5);
+                    Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
                     var147 = curNum;
                     var147[0]--;
                 } else {
-                    Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_error2.wav", hxd.res.Sound) : hxd.res.Sound), null);
+                    Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_error2.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
                 }
             }
             onUpdateValue(curNum[0]);
@@ -2273,14 +2273,14 @@ class CustomGame extends Process {
                 if (var283 < userMetaValue) {
                     var291 = curNum[0];
                     if (nums.length - 1 >= var291) {
-                        Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound) : hxd.res.Sound), 0.5);
+                        Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
                         var309 = curNum;
                         var309[0]++;
                     } else {
-                        Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_error2.wav", hxd.res.Sound) : hxd.res.Sound), null);
+                        Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_error2.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
                     }
                 } else {
-                    Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_error2.wav", hxd.res.Sound) : hxd.res.Sound), null);
+                    Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_error2.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
                 }
             }
             onUpdateValue(curNum[0]);
@@ -3903,7 +3903,7 @@ class CustomGame extends Process {
                     }
                 }
                 if (var507) {
-                    Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound) : hxd.res.Sound), 0.5);
+                    Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
                     var513 = curNum[0];
                     string2 = Std.string(i);
                     nums[var513].set_text(string2);
@@ -3969,7 +3969,7 @@ class CustomGame extends Process {
                 var668 = false;
             }
             if (var668) {
-                Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound) : hxd.res.Sound), 0.5);
+                Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
                 var680 = curNum;
                 var680[0]--;
             }
@@ -4012,7 +4012,7 @@ class CustomGame extends Process {
                 var789 = false;
             }
             if (var789) {
-                Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound) : hxd.res.Sound), 0.5);
+                Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
                 var801 = curNum;
                 var801[0]++;
             }
@@ -4065,7 +4065,7 @@ class CustomGame extends Process {
                 var943 = false;
             }
             if (var943) {
-                Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound) : hxd.res.Sound), 0.5);
+                Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
                 n = Std.parseInt(nums[curNum[0]].text);
                 var968 = cast(n, Int);
                 var34 = var968 + 1;
@@ -4118,7 +4118,7 @@ class CustomGame extends Process {
                 var1087 = false;
             }
             if (var1087) {
-                Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound) : hxd.res.Sound), 0.5);
+                Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
                 n = Std.parseInt(nums[curNum[0]].text);
                 var1112 = cast(n, Int);
                 var34 = var1112 - 1;
@@ -4170,7 +4170,7 @@ class CustomGame extends Process {
                 var1211 = false;
             }
             if (var1211) {
-                Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_back.wav", hxd.res.Sound) : hxd.res.Sound), 0.5);
+                Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_back.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
                 var1225 = this;
                 waitingForSeed4 = this.waitingForSeed;
                 var1225.waitingForSeed = !waitingForSeed4;
@@ -4886,7 +4886,7 @@ class CustomGame extends Process {
                 }
             }
             if (var155) {
-                Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound) : hxd.res.Sound), 0.5);
+                Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
                 this.select(this.curWidgetId + 1);
                 var cd2: Cooldown;
                 cd2 = this.cd;
@@ -4976,7 +4976,7 @@ class CustomGame extends Process {
                 }
             }
             if (var465) {
-                Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound) : hxd.res.Sound), 0.5);
+                Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
                 this.select(this.curWidgetId - 1);
                 var cd4: Cooldown;
                 cd4 = this.cd;
@@ -5120,9 +5120,9 @@ class CustomGame extends Process {
             }
             if (var982) {
                 if (this.curPage != CGPage.CGMain && this.curPage != CGPage.CGPresets && this.curPage != CGPage.CGItems) {
-                    Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_click4.wav", hxd.res.Sound) : hxd.res.Sound), null);
+                    Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click4.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
                 } else {
-                    Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_select.wav", hxd.res.Sound) : hxd.res.Sound), null);
+                    Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
                 }
                 this.widgets[this.curWidgetId].onValidate();
             } else {
@@ -5349,7 +5349,7 @@ class CustomGame extends Process {
                             var1286 = false;
                         }
                         if (var1286) {
-                            Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_back.wav", hxd.res.Sound) : hxd.res.Sound), null);
+                            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_back.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
                             var var1300: Int;
                             var1300 = Type.enumIndex(this.curPage);
                             if (var1300 == 0) {
@@ -5604,7 +5604,7 @@ class CustomGame extends Process {
             var indexOf3: Int = (switch (userMetaValue) { case __ClosureCtx_23835.Ctx(_, _, _, _, __param, _, _): __param; }).indexOf((switch (userMetaValue) { case __ClosureCtx_23835.Ctx(_, _, _, _, _, __param, _): __param; }), null);
             var var23: Array<Int> = (switch (userMetaValue) { case __ClosureCtx_23835.Ctx(_, _, _, __param, _, _, _): __param; });
             var23[0] = indexOf3;
-            Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound) : hxd.res.Sound), null);
+            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
             var length2: Int = (switch (userMetaValue) { case __ClosureCtx_23835.Ctx(_, _, _, _, __param, _, _): __param; }).length;
             for (i in 0...length2) {
                 if (i == 0) {
@@ -5618,7 +5618,7 @@ class CustomGame extends Process {
             (switch (userMetaValue) { case __ClosureCtx_23835.Ctx(_, _, _, _, _, _, __param): __param; }).select(indexOf4);
             return;
         }
-        Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_error2.wav", hxd.res.Sound) : hxd.res.Sound), null);
+        Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_error2.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
     }
 
     public static function __anon_36702(cgw: __ClosureCtx_23843, bmp: h2d.Object<Dynamic>): Float {

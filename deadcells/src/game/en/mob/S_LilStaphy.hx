@@ -190,11 +190,11 @@ class S_LilStaphy extends en.pet.PetMob {
     }
 
     public override function getDepopSound(): hxd.res.Sound {
-        return (cast hxd.Res.get_loader().loadCache("sfx/enm/enm_sidekick_worm_die.wav", hxd.res.Sound) : hxd.res.Sound);
+        return (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_sidekick_worm_die.wav", hxd.res.Sound); }) : hxd.res.Sound);
     }
 
     public override function getUseSound(): hxd.res.Sound {
-        return (cast hxd.Res.get_loader().loadCache("sfx/active/active_staphy_use.wav", hxd.res.Sound) : hxd.res.Sound);
+        return (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/active/active_staphy_use.wav", hxd.res.Sound); }) : hxd.res.Sound);
     }
 
     public override function init(): Void {
@@ -226,7 +226,7 @@ class S_LilStaphy extends en.pet.PetMob {
             var paws2: Array<en.mob.AnimatedPaw>;
             paws2 = cast this.paws;
             var animatedPaw: en.mob.AnimatedPaw;
-            animatedPaw = new en.mob.AnimatedPaw(this, Assets.lib.get("atlas/staphy.atlas"), ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/staphy_n.png", hxd.res.Image) : hxd.res.Image)));
+            animatedPaw = new en.mob.AnimatedPaw(this, Assets.lib.get("atlas/staphy.atlas"), ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/staphy_n.png", hxd.res.Image); }) : hxd.res.Image)));
             paws2[i] = animatedPaw;
             this.paws[i].set_segmentLength((this.get_isGrownUp() ? 12 : 8));
             var mode: en.mob.PawMode;

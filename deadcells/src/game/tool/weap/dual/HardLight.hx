@@ -360,7 +360,7 @@ class HardLightGun extends tool.Cooldown.Weapon {
         }
         b.removeAllLights(true);
         b.createLight(glowColor2, 1.2 * cast(var61, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
-        b.blockSound = (cast hxd.Res.get_loader().loadCache("sfx/weapon/weapon_hyperlight_sword_hit.wav", hxd.res.Sound) : hxd.res.Sound);
+        b.blockSound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/weapon/weapon_hyperlight_sword_hit.wav", hxd.res.Sound); }) : hxd.res.Sound);
         b.onBulletHit = function(e: Entity, a: tool.atk.AttackData) {
         if (a.isSuccess() && Std.is(e, en.Mob)) {
             var swordWeapon: tool.Cooldown.Weapon = this.owner.weaponsManager.findInMain(tool.weap.dual.HardLight.HardLightSword);

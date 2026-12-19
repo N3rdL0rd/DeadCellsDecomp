@@ -175,14 +175,14 @@ class Collector extends en.mob.Boss {
 
     public override function initSpeechDeck(): Void {
         this.speechSfxDeck = new RandDeck(null);
-        this.speechSfxDeck.push((cast hxd.Res.get_loader().loadCache("sfx/npc/npc_speech_collector1.wav", hxd.res.Sound) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast hxd.Res.get_loader().loadCache("sfx/npc/npc_speech_collector2.wav", hxd.res.Sound) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast hxd.Res.get_loader().loadCache("sfx/npc/npc_speech_collector3.wav", hxd.res.Sound) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast hxd.Res.get_loader().loadCache("sfx/npc/npc_speech_collector4.wav", hxd.res.Sound) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast hxd.Res.get_loader().loadCache("sfx/npc/npc_speech_collector5.wav", hxd.res.Sound) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast hxd.Res.get_loader().loadCache("sfx/npc/npc_speech_collector6.wav", hxd.res.Sound) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast hxd.Res.get_loader().loadCache("sfx/npc/npc_speech_collector7.wav", hxd.res.Sound) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast hxd.Res.get_loader().loadCache("sfx/npc/npc_speech_collector8.wav", hxd.res.Sound) : hxd.res.Sound));
+        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_collector1.wav", hxd.res.Sound); }) : hxd.res.Sound));
+        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_collector2.wav", hxd.res.Sound); }) : hxd.res.Sound));
+        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_collector3.wav", hxd.res.Sound); }) : hxd.res.Sound));
+        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_collector4.wav", hxd.res.Sound); }) : hxd.res.Sound));
+        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_collector5.wav", hxd.res.Sound); }) : hxd.res.Sound));
+        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_collector6.wav", hxd.res.Sound); }) : hxd.res.Sound));
+        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_collector7.wav", hxd.res.Sound); }) : hxd.res.Sound));
+        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_collector8.wav", hxd.res.Sound); }) : hxd.res.Sound));
         this.speechSfxDeck.shuffle();
     }
 
@@ -4495,7 +4495,7 @@ class Collector extends en.mob.Boss {
         };
             var39 = var38;
             new RewardPopup(get2, var39);
-            Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/jingle_unlock_collector1.wav", hxd.res.Sound) : hxd.res.Sound), null);
+            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/jingle_unlock_collector1.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
         } else {
             if (this._level.game.hero.hasSkin("king", null)) {
                 new EndCollectorPostSmashKS();
@@ -4508,7 +4508,7 @@ class Collector extends en.mob.Boss {
 
     public override function onDie(): Void {
         super.onDie();
-        Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/gpfeedback/jingle_boss_win.wav", hxd.res.Sound) : hxd.res.Sound), null);
+        Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/gpfeedback/jingle_boss_win.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
         if (!this._level.game.isTraining()) {
             Boot.ME.slowMo(1.5, 0.35, true, false);
             this._level.fx.heavyMobDeath(this, 6843289);
@@ -6501,7 +6501,7 @@ class Collector extends en.mob.Boss {
         var var26: Int = (switch (temp) { case __ClosureCtx_14560.Ctx(_, __param): __param; }).maxLife - (switch (temp) { case __ClosureCtx_14560.Ctx(_, __param): __param; }).life;
         var var7: Null<Float> = ((switch (temp) { case __ClosureCtx_14560.Ctx(__param, _): __param; }) ? cast 5 : cast 2);
         var1.powerHeal = new pow.Heal(var3, var26, var7, null);
-        (switch (temp) { case __ClosureCtx_14560.Ctx(_, __param): __param; })._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_collector_potion_drink_loop.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null).holdWhile(() -> (switch (temp) { case __ClosureCtx_14560.Ctx(_, __param): __param; }).cd.fastCheck.exists(29360128), true, 0.25, null);
+        (switch (temp) { case __ClosureCtx_14560.Ctx(_, __param): __param; })._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_collector_potion_drink_loop.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null).holdWhile(() -> (switch (temp) { case __ClosureCtx_14560.Ctx(_, __param): __param; }).cd.fastCheck.exists(29360128), true, 0.25, null);
         (switch (temp) { case __ClosureCtx_14560.Ctx(_, __param): __param; }).powerHeal.onFinish = () -> (switch (temp) { case __ClosureCtx_14560.Ctx(_, __param): __param; }).endDrinkPhase();
     }
 

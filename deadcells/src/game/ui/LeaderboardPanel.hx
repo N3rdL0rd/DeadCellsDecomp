@@ -184,7 +184,7 @@ class LeaderboardPanel extends Process {
         }
         this.entryFlow.reflow();
         if (this.entryFlow.get_outerHeight() < this.entryMask.height) {
-            var t: h2d.Tile = (cast hxd.Res.get_loader().loadCache("textures/trame.png", hxd.res.Image) : hxd.res.Image).toTile();
+            var t: h2d.Tile = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("textures/trame.png", hxd.res.Image); }) : hxd.res.Image).toTile();
             var entryMaskWidth: Int = this.entryMask.width;
             var pixelScale: Float = this.get_pixelScale();
             var var155: Float = entryMaskWidth / pixelScale;

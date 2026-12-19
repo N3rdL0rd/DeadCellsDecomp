@@ -65,7 +65,7 @@ class Door extends en.Interactive {
 
     public override function init(): Void {
         super.init();
-        this.openSfx = (cast hxd.Res.get_loader().loadCache("sfx/inter/door_open.wav", hxd.res.Sound) : hxd.res.Sound);
+        this.openSfx = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/door_open.wav", hxd.res.Sound); }) : hxd.res.Sound);
         if (this.destroyed) {
             this.applyPermanentlyOpen();
         }

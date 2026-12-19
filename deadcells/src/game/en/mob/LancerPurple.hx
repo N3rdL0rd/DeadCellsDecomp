@@ -27,7 +27,7 @@ class LancerPurple extends en.mob.Lancer {
     }
 
     public override function getNormalMap(): h3d.mat.Texture {
-        return ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/lancerPurple0_n.png", hxd.res.Image) : hxd.res.Image));
+        return ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/lancerPurple0_n.png", hxd.res.Image); }) : hxd.res.Image));
     }
 
     public override function createBodyPart(): Array<en.BodyPart> {

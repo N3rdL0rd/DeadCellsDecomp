@@ -186,7 +186,7 @@ class DoubleHero extends GameCinematic {
         this.king.spr.get_anim().play("wineDrink", null, null).play("winePose", 99999, true);
     }, 0, null);
         this.cm.__add(function(): Void {
-        this.cm.__addParallel(() -> pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_collector_potion_drink.wav", hxd.res.Sound) : hxd.res.Sound), 0.5, null, null), 500, null);
+        this.cm.__addParallel(() -> pr.Game.ME.curLevel.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/cine/rtc_collector_potion_drink.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5, null, null), 500, null);
     }, 0, null);
         this.cm.__add(function(): Void {
 
@@ -327,7 +327,7 @@ class DoubleHero extends GameCinematic {
     }, 0, null);
         this.cm.__add(function() {
         var curLevelLAudio: LevelAudio = pr.Game.ME.curLevel.lAudio;
-        var loadCache2: hxd.res.Sound = (cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_spit_wine.wav", hxd.res.Sound) : hxd.res.Sound);
+        var loadCache2: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/cine/rtc_spit_wine.wav", hxd.res.Sound); }) : hxd.res.Sound);
         var arg0King: en.KingSkin = this.king;
         var arg0King2: en.KingSkin = this.king;
         curLevelLAudio.playEventAt(loadCache2, (arg0King.cx + arg0King.xr) * 24.0, (arg0King2.cy + arg0King2.yr) * 24.0 - arg0King2.hei * 0.5, null, null, null);

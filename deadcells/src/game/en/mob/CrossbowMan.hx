@@ -47,7 +47,7 @@ class CrossbowMan extends en.Mob {
         var loader: hxd.res.Loader = hxd.Res.get_loader();
         super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/CrossbowMan0_n.png", hxd.res.Image) : hxd.res.Image)));
         super.setGlowColor(16744448, 16711680, null, null);
-        this.animationTracks = Assets.getAnimationTracks(hxd.Res.get_loader().loadCache("atlas/CrossbowMan_tracks.json", hxd.res.Resource));
+        this.animationTracks = Assets.getAnimationTracks(({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/CrossbowMan_tracks.json", hxd.res.Resource); }));
         this.spr.get_anim().registerStateAnim("land", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
         var get2: LevelMap;

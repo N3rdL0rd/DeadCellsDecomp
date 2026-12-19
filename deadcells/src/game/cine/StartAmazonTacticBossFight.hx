@@ -17,7 +17,7 @@ class StartAmazonTacticBossFight extends GameCinematic {
     public var spellSound: hxd.res.Sound;
 
     public function new(hero: en.Hero) {
-        this.spellSound = (cast hxd.Res.get_loader().loadCache("sfx/enm/enm_amazon_s_release1.wav", hxd.res.Sound) : hxd.res.Sound);
+        this.spellSound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_amazon_s_release1.wav", hxd.res.Sound); }) : hxd.res.Sound);
         super();
         tool.log.LogUtils.logInformation("Begin Lighthouse Tactic Boss Fight", cast { fileName: "src/cine/StartAmazonTacticBossFight.hx", lineNumber: 13, className: "cine.StartAmazonTacticBossFight", methodName: "new" });
         this.manager = (pr.Level.inlineL41(hero._level.entitiesByClass, 26020) : Array<en.AmazonManager>)[0];

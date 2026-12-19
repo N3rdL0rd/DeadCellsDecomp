@@ -438,7 +438,7 @@ class PrisonRoof extends BiomeDisp {
                     }
                 }
                 be._animManager.unsync();
-                this.level.lAudio.addAmbientPoint((cast hxd.Res.get_loader().loadCache("sfx/env/flag.wav", hxd.res.Sound) : hxd.res.Sound), be.x, be.y, null);
+                this.level.lAudio.addAmbientPoint((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/flag.wav", hxd.res.Sound); }) : hxd.res.Sound), be.x, be.y, null);
             }
         }
     }
@@ -1328,7 +1328,7 @@ class PrisonRoof extends BiomeDisp {
                                 }
                             }
                             be._animManager.unsync();
-                            this.level.lAudio.addAmbientPoint((cast hxd.Res.get_loader().loadCache("sfx/env/flag.wav", hxd.res.Sound) : hxd.res.Sound), be.x, be.y, null);
+                            this.level.lAudio.addAmbientPoint((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/flag.wav", hxd.res.Sound); }) : hxd.res.Sound), be.x, be.y, null);
                         }
                     }
                 }

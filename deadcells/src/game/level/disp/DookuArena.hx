@@ -183,7 +183,7 @@ class DookuArena extends DynamicBiomeDisp {
             var449[4] = Assets.lib.get("atlas/lancerPurple.atlas");
             var449[5] = Assets.lib.get("atlas/werewolf.atlas");
             this.mobPreload = cast hl.types.ArrayObj.alloc(var449);
-            this.thunderSoundsDeck = [(cast hxd.Res.get_loader().loadCache("sfx/env/cliff_thunder1.wav", hxd.res.Sound) : hxd.res.Sound), (cast hxd.Res.get_loader().loadCache("sfx/env/cliff_thunder2.wav", hxd.res.Sound) : hxd.res.Sound), (cast hxd.Res.get_loader().loadCache("sfx/env/cliff_thunder3.wav", hxd.res.Sound) : hxd.res.Sound), (cast hxd.Res.get_loader().loadCache("sfx/env/cliff_thunder4.wav", hxd.res.Sound) : hxd.res.Sound)];
+            this.thunderSoundsDeck = [(cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/cliff_thunder1.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/cliff_thunder2.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/cliff_thunder3.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/cliff_thunder4.wav", hxd.res.Sound); }) : hxd.res.Sound)];
         }
     }
 
@@ -878,7 +878,7 @@ class DookuArena extends DynamicBiomeDisp {
             throw 'cannot bind onComplete(${650117120}): cooldown ${650117120} isn\'t running';
         }
         var76.cb = (__anon_32954).bind(this.initFallingObject);
-        var noiseTex: h3d.mat.Texture = (cast hxd.Res.get_loader().loadCache("perlinNoise.png", hxd.res.Image) : hxd.res.Image).toTexture();
+        var noiseTex: h3d.mat.Texture = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("perlinNoise.png", hxd.res.Image); }) : hxd.res.Image).toTexture();
         noiseTex.set_wrap(h3d.mat.Wrap.Repeat);
         noiseTex.set_filter(h3d.mat.Filter.Nearest);
         for (p in this.fallingObject) {

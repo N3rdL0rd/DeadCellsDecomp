@@ -90,9 +90,9 @@ class DookuManager extends Entity {
             }
             this.roomMiddle = new tool.CPoint(var57, var59.y + this.middleM.cy);
         }
-        var dookuMainTex: h3d.mat.Texture = (cast hxd.Res.get_loader().loadCache("anims/dookuBeast/dookuBeast.png", hxd.res.Image) : hxd.res.Image).toTile().innerTex;
-        hxd.Res.get_loader().loadCache("anims/dookuBeast/dookuBeast.satlas", hxd.res.Resource);
-        hxd.Res.get_loader().loadCache("anims/dookuBeast/dookuBeast.json", hxd.res.Resource);
+        var dookuMainTex: h3d.mat.Texture = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("anims/dookuBeast/dookuBeast.png", hxd.res.Image); }) : hxd.res.Image).toTile().innerTex;
+        ({ var loader = hxd.Res.get_loader(); loader.loadCache("anims/dookuBeast/dookuBeast.satlas", hxd.res.Resource); });
+        ({ var loader = hxd.Res.get_loader(); loader.loadCache("anims/dookuBeast/dookuBeast.json", hxd.res.Resource); });
         var dookuHeadTex: SpriteLib = Assets.lib.get("atlas/dookuHead.atlas");
         var path: String = "cinematics/purple_end/";
         var endCineFile: Array<String> = ["cinefinal.aep.comp-1-Composition 1", "cinefinal.aep.comp-54-Composition 2", "cinefinal.aep.comp-138-Composition 4", "cinefinal.aep.comp-217-Composition 5", "cinefinal.aep.comp-266-Composition 6"];
@@ -105,7 +105,7 @@ class DookuManager extends Entity {
             this.dookuBatManager = dookuBatManager2;
         }
         if (this.phase == 0) {
-            this.ambiantChannel = this._level.lAudio.addAmbientLoop((cast hxd.Res.get_loader().loadCache("sfx/env/purpleDLC_ambDookuArena.wav", hxd.res.Sound) : hxd.res.Sound), 1.0);
+            this.ambiantChannel = this._level.lAudio.addAmbientLoop((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/purpleDLC_ambDookuArena.wav", hxd.res.Sound); }) : hxd.res.Sound), 1.0);
         }
     }
 
@@ -134,7 +134,7 @@ class DookuManager extends Entity {
     }
 
     public function startBeastPhase(dooku: en.mob.boss.DookuBeast, noParralax: Bool = false): Void {
-        this.ambiantChannel = this._level.lAudio.addAmbientLoop((cast hxd.Res.get_loader().loadCache("sfx/env/purpleDLC_amb_DookuBeastArena.wav", hxd.res.Sound) : hxd.res.Sound), 1.0);
+        this.ambiantChannel = this._level.lAudio.addAmbientLoop((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/purpleDLC_amb_DookuBeastArena.wav", hxd.res.Sound); }) : hxd.res.Sound), 1.0);
         if (dooku == null) {
             return;
         }

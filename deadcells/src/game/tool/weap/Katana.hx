@@ -105,7 +105,7 @@ class Katana extends tool.Cooldown.Weapon {
                 var owner7: en.Hero;
                 owner7 = this.owner;
                 this.owner._level.fx.stoneExplosion((owner6.cx + owner6.xr) * 24.0 + this.owner.dir * 2 * 24, (owner7.cy + owner7.yr) * 24.0, 19.200000000000003, 4940167, null, null);
-                pr.Game.ME.curLevel.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/weapon/stomp_char3.wav", hxd.res.Sound) : hxd.res.Sound), 0.5, null, null);
+                pr.Game.ME.curLevel.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/weapon/stomp_char3.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5, null, null);
                 this.owner._level.viewport.shakeS(0.3, 0.5, 0.3);
             }
             var owner8: en.Hero = this.owner;
@@ -249,7 +249,7 @@ class Katana extends tool.Cooldown.Weapon {
         var owner2: en.Hero = this.owner;
         this.owner._level.fx.hitLines((owner3.cx + owner3.xr) * 24.0, (owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5, this.owner.dir, 16777215, null);
         var levelAudio: level.LevelAudio = pr.Game.ME.curLevel.lAudio;
-        levelAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/env/hit_crit.wav", hxd.res.Sound) : hxd.res.Sound), 0.8, 1.2 + Math.random() * 0.19999999999999996, null);
+        levelAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/hit_crit.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.8, 1.2 + Math.random() * 0.19999999999999996, null);
     }
 
     public function tryTeleport(): Void {

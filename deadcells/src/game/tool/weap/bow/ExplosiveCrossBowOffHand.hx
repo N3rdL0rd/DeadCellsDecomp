@@ -74,7 +74,7 @@ class ExplosiveCrossBowOffHand extends tool.Cooldown.Weapon {
         }
         var px: Float = 24.0 * (cx + 0.5);
         var py: Float = 24.0 * (cy + 0.9);
-        this.owner._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/env/explode.wav", hxd.res.Sound) : hxd.res.Sound), px, py, 1.0, null, null);
+        this.owner._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/explode.wav", hxd.res.Sound); }) : hxd.res.Sound), px, py, 1.0, null, null);
         this.owner._level.fx.deflagration(px, py, 24.0 * cast(super.get_curSkillInf().props.range, Float), 16701503, 9717936);
         this.owner._level.viewport.shakeS(0.6, 0.2, 0.5);
         var owner2: en.Hero = this.owner;

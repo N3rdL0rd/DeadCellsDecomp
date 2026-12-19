@@ -45,7 +45,7 @@ class BossRushStatueSelector extends GridSelector {
     public override function onValidate(): Void {
         var section: { var cy: Int; var f: h2d.Flow; var firstIndex: Int; var idx: Int; };
         if (super.getEntryAt(this.curX, this.curY).isLocked) {
-            Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_error2.wav", hxd.res.Sound) : hxd.res.Sound), null);
+            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_error2.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
             return;
         }
         var bossRushData: tool.bossRush.BossRushData = Main.ME.user.userStats.bossRushData;
@@ -68,7 +68,7 @@ class BossRushStatueSelector extends GridSelector {
             }
         }
         if (this.statue != null) {
-            Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/inter/fx_bossrush_statue.wav", hxd.res.Sound) : hxd.res.Sound), null);
+            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/fx_bossrush_statue.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
             this.statue.updateSprites();
         }
         super.onValidate();

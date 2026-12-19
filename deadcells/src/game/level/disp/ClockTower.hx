@@ -681,7 +681,7 @@ class ClockTower extends BiomeDisp {
         var lmapBounds11: h2d.col.Bounds = this.lmap.bounds;
         var var372: Int = Math.ceil(lmapBounds11.xMax - lmapBounds11.xMin);
         var lmapBounds12: h2d.col.Bounds = this.lmap.bounds;
-        var fog1: h2d.Bitmap = super.addBgScroller(0, var372, 0, Math.ceil(lmapBounds12.yMax - lmapBounds12.yMin), (cast hxd.Res.get_loader().loadCache("textures/fog.png", hxd.res.Image) : hxd.res.Image).toTile(), 0.45, null, true, null, null);
+        var fog1: h2d.Bitmap = super.addBgScroller(0, var372, 0, Math.ceil(lmapBounds12.yMax - lmapBounds12.yMin), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("textures/fog.png", hxd.res.Image); }) : hxd.res.Image).toTile(), 0.45, null, true, null, null);
         this.fogs.push(fog1);
         for (f in this.fogs) {
             var fColor: h3d.Vector;

@@ -74,7 +74,7 @@ class RichterCastle extends DookuCastle {
                 decoGrid3[var121] = decoGrid3[var121] | var125;
             }
         }
-        this.level.lAudio.addAmbientPoint((cast hxd.Res.get_loader().loadCache("sfx/env/torch_loop1.wav", hxd.res.Sound) : hxd.res.Sound), px1, py1, 0.1);
+        this.level.lAudio.addAmbientPoint((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/torch_loop1.wav", hxd.res.Sound); }) : hxd.res.Sound), px1, py1, 0.1);
     }
 
     public override function renderCustomDeco(r: Room): Void {

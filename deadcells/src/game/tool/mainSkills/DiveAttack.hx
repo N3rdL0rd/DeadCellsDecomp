@@ -1076,9 +1076,9 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
         }
         var r: Int = Std.int(var152);
         if (high) {
-            this.hero._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/hero/stomp_char2.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+            this.hero._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/stomp_char2.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null);
         } else {
-            this.hero._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/hero/stomp_char1.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+            this.hero._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/stomp_char1.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null);
         }
         if (hasMeta) {
             if (high) {

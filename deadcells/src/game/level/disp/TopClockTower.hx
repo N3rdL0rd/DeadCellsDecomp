@@ -653,7 +653,7 @@ class TopClockTower extends BiomeDisp {
         var moon: h2d.Bitmap = new h2d.Bitmap(atlas.getTile("bg/" + "clockMoon", 0, 0.5, 0.5, null), scat);
         super.applyScatterConf(scat, this.lmap.biome.scatterConf);
         moon.blendMode = h2d.BlendMode.None;
-        var tileCloud: h2d.Tile = (cast hxd.Res.get_loader().loadCache("clockCloud.png", hxd.res.Image) : hxd.res.Image).toTile().clone();
+        var tileCloud: h2d.Tile = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("clockCloud.png", hxd.res.Image); }) : hxd.res.Image).toTile().clone();
         tileCloud.setSize(Std.int(this.level.map.wid * 24 / 1.0), tileCloud.height);
         var cloudBmp: h2d.Bitmap = new h2d.Bitmap(tileCloud, null);
         cloudBmp.set_tileWrap(true);

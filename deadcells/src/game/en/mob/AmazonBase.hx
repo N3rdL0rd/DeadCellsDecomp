@@ -1005,7 +1005,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
         super.cleanDOT();
         this.delayer.addS(null, function() {
         var powerHeal: pow.Heal = new pow.Heal(this, this.maxLife - this.life, cast 3, null);
-        this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_amazon_drink.wav", hxd.res.Sound) : hxd.res.Sound), 0.5, null, null);
+        this._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_amazon_drink.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5, null, null);
     }, 0.5);
     }
 

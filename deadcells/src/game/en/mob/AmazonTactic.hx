@@ -4416,7 +4416,7 @@ class AmazonTactic extends en.mob.AmazonBase {
         }
         var gc: GameCinematic = new GameCinematic();
         gc.cm.__beginNewQueue();
-        gc.cm.__add(() -> this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_amazon_defeat.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null), 0, null);
+        gc.cm.__add(() -> this._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_amazon_defeat.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null), 0, null);
         if (this.inSecondBossFight) {
             gc.cm.__add(function() {
         var cdInst: tool.Cooldown.CdInst;
@@ -4534,7 +4534,7 @@ class AmazonTactic extends en.mob.AmazonBase {
                 gc.cm.__add(() -> __anon_27290(__ClosureCtx_12151.Ctx(gc, this)), 0, null);
             }
             gc.cm.__add(__anon_27292, 350, null);
-            gc.cm.__add(() -> this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_amazon_die.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null), 0, null);
+            gc.cm.__add(() -> this._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_amazon_die.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null), 0, null);
             gc.cm.__add(() -> this.kill(), 0, null);
             gc.cm.__add(() -> this._level.viewport.track(this._level.game.hero, null), 0, null);
             gc.cm.__add(() -> this.tryToPreventDeathBool = false, 0, null);
@@ -5144,7 +5144,7 @@ class AmazonTactic extends en.mob.AmazonBase {
     }
 
     public static function __anon_27283(gc: __ClosureCtx_12151): Void {
-        (switch (gc) { case __ClosureCtx_12151.Ctx(__param, _): __param; }).cm.__addParallel(() -> (switch (gc) { case __ClosureCtx_12151.Ctx(_, __param): __param; })._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/enm/stomp_floorbreak.wav", hxd.res.Sound) : hxd.res.Sound), ((switch (gc) { case __ClosureCtx_12151.Ctx(_, __param): __param; }).cx + (switch (gc) { case __ClosureCtx_12151.Ctx(_, __param): __param; }).xr) * 24.0, ((switch (gc) { case __ClosureCtx_12151.Ctx(_, __param): __param; }).cy + (switch (gc) { case __ClosureCtx_12151.Ctx(_, __param): __param; }).yr) * 24.0 - (switch (gc) { case __ClosureCtx_12151.Ctx(_, __param): __param; }).hei * 0.5, null, null, null), 1600, null);
+        (switch (gc) { case __ClosureCtx_12151.Ctx(__param, _): __param; }).cm.__addParallel(() -> (switch (gc) { case __ClosureCtx_12151.Ctx(_, __param): __param; })._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/stomp_floorbreak.wav", hxd.res.Sound); }) : hxd.res.Sound), ((switch (gc) { case __ClosureCtx_12151.Ctx(_, __param): __param; }).cx + (switch (gc) { case __ClosureCtx_12151.Ctx(_, __param): __param; }).xr) * 24.0, ((switch (gc) { case __ClosureCtx_12151.Ctx(_, __param): __param; }).cy + (switch (gc) { case __ClosureCtx_12151.Ctx(_, __param): __param; }).yr) * 24.0 - (switch (gc) { case __ClosureCtx_12151.Ctx(_, __param): __param; }).hei * 0.5, null, null, null), 1600, null);
     }
 
     public static function __anon_27287(): Void {
@@ -5155,7 +5155,7 @@ class AmazonTactic extends en.mob.AmazonBase {
     }
 
     public static function __anon_27290(gc: __ClosureCtx_12151): Void {
-        (switch (gc) { case __ClosureCtx_12151.Ctx(__param, _): __param; }).cm.__addParallel(() -> (switch (gc) { case __ClosureCtx_12151.Ctx(_, __param): __param; })._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/enm/stomp_floorbreak.wav", hxd.res.Sound) : hxd.res.Sound), ((switch (gc) { case __ClosureCtx_12151.Ctx(_, __param): __param; }).cx + (switch (gc) { case __ClosureCtx_12151.Ctx(_, __param): __param; }).xr) * 24.0, ((switch (gc) { case __ClosureCtx_12151.Ctx(_, __param): __param; }).cy + (switch (gc) { case __ClosureCtx_12151.Ctx(_, __param): __param; }).yr) * 24.0 - (switch (gc) { case __ClosureCtx_12151.Ctx(_, __param): __param; }).hei * 0.5, null, null, null), 1600, null);
+        (switch (gc) { case __ClosureCtx_12151.Ctx(__param, _): __param; }).cm.__addParallel(() -> (switch (gc) { case __ClosureCtx_12151.Ctx(_, __param): __param; })._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/stomp_floorbreak.wav", hxd.res.Sound); }) : hxd.res.Sound), ((switch (gc) { case __ClosureCtx_12151.Ctx(_, __param): __param; }).cx + (switch (gc) { case __ClosureCtx_12151.Ctx(_, __param): __param; }).xr) * 24.0, ((switch (gc) { case __ClosureCtx_12151.Ctx(_, __param): __param; }).cy + (switch (gc) { case __ClosureCtx_12151.Ctx(_, __param): __param; }).yr) * 24.0 - (switch (gc) { case __ClosureCtx_12151.Ctx(_, __param): __param; }).hei * 0.5, null, null, null), 1600, null);
     }
 
     public static function __anon_27292(): Void {

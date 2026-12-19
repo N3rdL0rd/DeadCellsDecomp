@@ -161,7 +161,7 @@ class Cliff extends DynamicBiomeDisp {
         this.rainLayerSb.hasRotationScale = true;
         this.level.scroller.addChildAt(this.rainLayer, Const.DP_ROOM_WALLS);
         this.level.scroller.under(this.rainLayer);
-        var glowAnimationMask: h3d.mat.Texture = (cast hxd.Res.get_loader().loadCache("rgbCloud.png", hxd.res.Image) : hxd.res.Image).toTexture();
+        var glowAnimationMask: h3d.mat.Texture = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("rgbCloud.png", hxd.res.Image); }) : hxd.res.Image).toTexture();
         var scale: Null<Float> = this.lmap.infos.props.glowTextureScale;
         var var262: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
         var var58: { @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var outer: Null<Int>; } = cast {};
@@ -200,7 +200,7 @@ class Cliff extends DynamicBiomeDisp {
         var var69: Array<{ var curAlpha: Float; var isBackgroundLayer: Bool; var parallaxes: Array<{ var maxAlpha: Float; var parallax: Parallax; var parallaxGroup: ParallaxGroup; }>; }> = ([] : Array<{ var curAlpha: Float; var isBackgroundLayer: Bool; var parallaxes: Array<{ var maxAlpha: Float; var parallax: Parallax; var parallaxGroup: ParallaxGroup; }>; }>);
         var69[3] = null;
         this.lightningParallaxes = var69;
-        this.thunderSoundsDeck = [(cast hxd.Res.get_loader().loadCache("sfx/env/cliff_thunder1.wav", hxd.res.Sound) : hxd.res.Sound), (cast hxd.Res.get_loader().loadCache("sfx/env/cliff_thunder2.wav", hxd.res.Sound) : hxd.res.Sound), (cast hxd.Res.get_loader().loadCache("sfx/env/cliff_thunder3.wav", hxd.res.Sound) : hxd.res.Sound), (cast hxd.Res.get_loader().loadCache("sfx/env/cliff_thunder4.wav", hxd.res.Sound) : hxd.res.Sound)];
+        this.thunderSoundsDeck = [(cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/cliff_thunder1.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/cliff_thunder2.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/cliff_thunder3.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/cliff_thunder4.wav", hxd.res.Sound); }) : hxd.res.Sound)];
         if (this.lmap.id == "T_Castle") {
             this.waterLayer = Const.DP_FOREGROUND_FX;
             var levelMap: LevelMap = this.level.map;
@@ -1057,7 +1057,7 @@ class Cliff extends DynamicBiomeDisp {
         var shaderNorm: NormalMap = new NormalMap(this.level.norm);
         (cast spriteFabric.addShader(shaderNorm) : NormalMap);
         var var35: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
-        var35[0] = cast { inner: 12278476, outer: 6036618, animationTextureMask: (cast hxd.Res.get_loader().loadCache("rgbCloud.png", hxd.res.Image) : hxd.res.Image).toTexture() };
+        var35[0] = cast { inner: 12278476, outer: 6036618, animationTextureMask: (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("rgbCloud.png", hxd.res.Image); }) : hxd.res.Image).toTexture() };
         var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(var35);
         var glow: GlowKey = new GlowKey(colorsData);
         (cast spriteFabric.addShader(glow) : GlowKey);
@@ -3227,7 +3227,7 @@ class Cliff extends DynamicBiomeDisp {
             var glassY: Int = (__cx3.roof ? 67 : 67);
             var glassWid: Int = 64;
             var glassHei: Int = 103;
-            __cx2.level.lAudio.addAmbientPoint((cast hxd.Res.get_loader().loadCache("sfx/env/cliff_big_cuve_bubble.wav", hxd.res.Sound) : hxd.res.Sound), cxmid, cymid, 0.5);
+            __cx2.level.lAudio.addAmbientPoint((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/cliff_big_cuve_bubble.wav", hxd.res.Sound); }) : hxd.res.Sound), cxmid, cymid, 0.5);
             e.onUpdate = () -> {
         var var12: Bool;
         var cd2: Cooldown = __cx2.cd;
@@ -3326,7 +3326,7 @@ class Cliff extends DynamicBiomeDisp {
             var glassY: Float = dimensions[1];
             var glassWid: Float = dimensions[2] - dimensions[0];
             var glassHei: Float = dimensions[3] - dimensions[1];
-            (switch (arg0) { case __ClosureCtx_18435.Ctx(__param, _, _, _, _, _, _): __param; }).level.lAudio.addAmbientPoint((cast hxd.Res.get_loader().loadCache("sfx/env/cliff_small_cuve_bubble.wav", hxd.res.Sound) : hxd.res.Sound), xmid, ymid, 0.3);
+            (switch (arg0) { case __ClosureCtx_18435.Ctx(__param, _, _, _, _, _, _): __param; }).level.lAudio.addAmbientPoint((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/cliff_small_cuve_bubble.wav", hxd.res.Sound); }) : hxd.res.Sound), xmid, ymid, 0.3);
             e.onUpdate = () -> {
         var var12: Bool;
         var cd2: Cooldown = (switch (arg0) { case __ClosureCtx_18435.Ctx(__param, _, _, _, _, _, _): __param; }).cd;
@@ -3430,39 +3430,39 @@ class Cliff extends DynamicBiomeDisp {
         var lightPy: Float = (xmin + xmax) / 2.0 * 24.0;
         (switch (cx) { case __ClosureCtx_18452.Ctx(_, _, __param): __param; }).addDecoLight(lightPx, lightPy, "CliffScroller");
         if (ui.Console.ME.flags.exists("cliffScrollerNone") == ui.Console.ME.flags.exists("cliffScroller9")) {
-            var toTile2: h2d.Tile = (cast hxd.Res.get_loader().loadCache("scroller/cliff/scrollerBg_0.png", hxd.res.Image) : hxd.res.Image).toTile();
+            var toTile2: h2d.Tile = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/cliff/scrollerBg_0.png", hxd.res.Image); }) : hxd.res.Image).toTile();
             (switch (cx) { case __ClosureCtx_18452.Ctx(_, _, __param): __param; }).addBgScroller(cy, this_, xmin, xmax, toTile2, 1.0, null, true, null, null);
         }
         if (ui.Console.ME.flags.exists("cliffScrollerNone") == ui.Console.ME.flags.exists("cliffScroller8")) {
-            var toTile3: h2d.Tile = (cast hxd.Res.get_loader().loadCache("scroller/cliff/glow2.png", hxd.res.Image) : hxd.res.Image).toTile();
+            var toTile3: h2d.Tile = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/cliff/glow2.png", hxd.res.Image); }) : hxd.res.Image).toTile();
             (switch (cx) { case __ClosureCtx_18452.Ctx(_, _, __param): __param; }).addBgScroller(cy, this_, xmin, xmax, toTile3, 1.0, null, true, null, h2d.BlendMode.Add);
         }
         if (ui.Console.ME.flags.exists("cliffScrollerNone") == ui.Console.ME.flags.exists("cliffScroller7")) {
-            var toTile4: h2d.Tile = (cast hxd.Res.get_loader().loadCache("scroller/cliff/godray_2.png", hxd.res.Image) : hxd.res.Image).toTile();
+            var toTile4: h2d.Tile = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/cliff/godray_2.png", hxd.res.Image); }) : hxd.res.Image).toTile();
             (switch (cx) { case __ClosureCtx_18452.Ctx(_, _, __param): __param; }).addBgScroller(cy, this_, xmin, xmax, toTile4, 1.0, null, true, null, h2d.BlendMode.Add);
         }
         if (ui.Console.ME.flags.exists("cliffScrollerNone") == ui.Console.ME.flags.exists("cliffScroller6")) {
-            var toTile5: h2d.Tile = (cast hxd.Res.get_loader().loadCache("scroller/cliff/scrollerLayer2_0.png", hxd.res.Image) : hxd.res.Image).toTile();
+            var toTile5: h2d.Tile = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/cliff/scrollerLayer2_0.png", hxd.res.Image); }) : hxd.res.Image).toTile();
             (switch (cx) { case __ClosureCtx_18452.Ctx(_, _, __param): __param; }).addBgScroller(cy, this_, xmin, xmax, toTile5, 0.99, null, true, null, null);
         }
         if (ui.Console.ME.flags.exists("cliffScrollerNone") == ui.Console.ME.flags.exists("cliffScroller5")) {
-            var toTile6: h2d.Tile = (cast hxd.Res.get_loader().loadCache("scroller/cliff/godray_1.png", hxd.res.Image) : hxd.res.Image).toTile();
+            var toTile6: h2d.Tile = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/cliff/godray_1.png", hxd.res.Image); }) : hxd.res.Image).toTile();
             (switch (cx) { case __ClosureCtx_18452.Ctx(_, _, __param): __param; }).addBgScroller(cy, this_, xmin, xmax, toTile6, 1.0, null, true, null, h2d.BlendMode.Add);
         }
         if (ui.Console.ME.flags.exists("cliffScrollerNone") == ui.Console.ME.flags.exists("cliffScroller4")) {
-            var toTile7: h2d.Tile = (cast hxd.Res.get_loader().loadCache("scroller/cliff/godray_0.png", hxd.res.Image) : hxd.res.Image).toTile();
+            var toTile7: h2d.Tile = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/cliff/godray_0.png", hxd.res.Image); }) : hxd.res.Image).toTile();
             (switch (cx) { case __ClosureCtx_18452.Ctx(_, _, __param): __param; }).addBgScroller(cy, this_, xmin, xmax, toTile7, 1.0, null, true, null, h2d.BlendMode.Add);
         }
         if (ui.Console.ME.flags.exists("cliffScrollerNone") == ui.Console.ME.flags.exists("cliffScroller3")) {
-            var toTile8: h2d.Tile = (cast hxd.Res.get_loader().loadCache("scroller/cliff/glow1.png", hxd.res.Image) : hxd.res.Image).toTile();
+            var toTile8: h2d.Tile = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/cliff/glow1.png", hxd.res.Image); }) : hxd.res.Image).toTile();
             (switch (cx) { case __ClosureCtx_18452.Ctx(_, _, __param): __param; }).addBgScroller(cy, this_, xmin, xmax, toTile8, 1.0, null, true, null, h2d.BlendMode.Add);
         }
         if (ui.Console.ME.flags.exists("cliffScrollerNone") == ui.Console.ME.flags.exists("cliffScroller2")) {
-            var toTile9: h2d.Tile = (cast hxd.Res.get_loader().loadCache("scroller/cliff/scrollerLayer1_0.png", hxd.res.Image) : hxd.res.Image).toTile();
+            var toTile9: h2d.Tile = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/cliff/scrollerLayer1_0.png", hxd.res.Image); }) : hxd.res.Image).toTile();
             (switch (cx) { case __ClosureCtx_18452.Ctx(_, _, __param): __param; }).addBgScroller(cy, this_, xmin, xmax, toTile9, 0.98, null, true, null, null);
         }
         if (ui.Console.ME.flags.exists("cliffScrollerNone") == ui.Console.ME.flags.exists("cliffScroller1")) {
-            var toTile10: h2d.Tile = (cast hxd.Res.get_loader().loadCache("scroller/cliff/glow0.png", hxd.res.Image) : hxd.res.Image).toTile();
+            var toTile10: h2d.Tile = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/cliff/glow0.png", hxd.res.Image); }) : hxd.res.Image).toTile();
             (switch (cx) { case __ClosureCtx_18452.Ctx(_, _, __param): __param; }).addBgScroller(cy, this_, xmin, xmax, toTile10, 1.0, null, true, null, h2d.BlendMode.Add);
         }
     }

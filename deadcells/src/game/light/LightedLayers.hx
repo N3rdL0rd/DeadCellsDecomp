@@ -197,14 +197,14 @@ class LightedLayers extends h2d.Layers {
         this.normalState.depthTest = h3d.mat.Compare.LessEqual;
         this.blendFilter = BlendFilter.All;
         this.deferreds = new DeferredList();
-        var t: h3d.mat.Texture = (cast hxd.Res.get_loader().loadCache("rgbCloud.png", hxd.res.Image) : hxd.res.Image).toTexture();
+        var t: h3d.mat.Texture = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("rgbCloud.png", hxd.res.Image); }) : hxd.res.Image).toTexture();
         t.set_wrap(h3d.mat.Wrap.Repeat);
         this.lightCombine = new h3d.pass.ScreenFx(new CombineLight(t), null);
         this.displaceFx = new h3d.pass.ScreenFx(new Displacement(), null);
         this.scatterFx = new h3d.pass.ScreenFx(new Scatter(), null);
         this.debugDepth = new h3d.pass.ScreenFx(new DebugDepth(), null);
         this.lightningMaskFx = new h3d.pass.ScreenFx(new LightningMask(), null);
-        t = (cast hxd.Res.get_loader().loadCache("darknessCloud.png", hxd.res.Image) : hxd.res.Image).toTexture();
+        t = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("darknessCloud.png", hxd.res.Image); }) : hxd.res.Image).toTexture();
         t.set_wrap(h3d.mat.Wrap.Repeat);
         this.darknessFx = new h3d.pass.ScreenFx(new Darkness(t), null);
         this.postProcessing = new h3d.pass.ScreenFx(new PostProcessing(), null);
@@ -1093,7 +1093,7 @@ class LightedLayers extends h2d.Layers {
             s2DecalD__.w = decalD2.w;
             if (s2.enableGlitch__) {
                 if (this.glitchNoise == null) {
-                    this.glitchNoise = (cast hxd.Res.get_loader().loadCache("rgbNoise.png", hxd.res.Image) : hxd.res.Image).toTexture();
+                    this.glitchNoise = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("rgbNoise.png", hxd.res.Image); }) : hxd.res.Image).toTexture();
                     this.glitchNoise.set_wrap(h3d.mat.Wrap.Repeat);
                     this.glitchNoise.set_filter(h3d.mat.Filter.Nearest);
                 }
@@ -1111,7 +1111,7 @@ class LightedLayers extends h2d.Layers {
                 var var1280: Float = (this.level.game.cd.fastCheck.exists(247463936) ? 0.8 : this.vhsHShift);
                 s2.hShiftScale__ = var1280;
                 if (this.noiseTex == null) {
-                    this.noiseTex = (cast hxd.Res.get_loader().loadCache("rgbNoise.png", hxd.res.Image) : hxd.res.Image).toTexture();
+                    this.noiseTex = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("rgbNoise.png", hxd.res.Image); }) : hxd.res.Image).toTexture();
                     this.noiseTex.set_wrap(h3d.mat.Wrap.Repeat);
                     this.noiseTex.set_filter(h3d.mat.Filter.Nearest);
                 }
@@ -1125,7 +1125,7 @@ class LightedLayers extends h2d.Layers {
             }
             if (s2.enableVignette__) {
                 if (this.smokeMask == null) {
-                    this.smokeMask = (cast hxd.Res.get_loader().loadCache("smokeMask.jpg", hxd.res.Image) : hxd.res.Image).toTexture();
+                    this.smokeMask = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("smokeMask.jpg", hxd.res.Image); }) : hxd.res.Image).toTexture();
                     this.smokeMask.set_wrap(h3d.mat.Wrap.Repeat);
                     this.smokeMask.set_filter(h3d.mat.Filter.Nearest);
                 }

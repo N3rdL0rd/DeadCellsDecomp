@@ -27,7 +27,7 @@ class SmashCinem extends KeyframesCinematic {
     public var funnySfx: Array<hxd.res.Sound>;
 
     public function new(hasKingSkin: Bool, endCb: (Void -> Void)) {
-        this.funnySfx = [(cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_collector_kick4.wav", hxd.res.Sound) : hxd.res.Sound), (cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_collector_kick5.wav", hxd.res.Sound) : hxd.res.Sound), (cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_collector_kick6.wav", hxd.res.Sound) : hxd.res.Sound), (cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_collector_kick7.wav", hxd.res.Sound) : hxd.res.Sound)];
+        this.funnySfx = [(cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/cine/rtc_collector_kick4.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/cine/rtc_collector_kick5.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/cine/rtc_collector_kick6.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/cine/rtc_collector_kick7.wav", hxd.res.Sound); }) : hxd.res.Sound)];
         var var97: hl.NativeArray<String> = new hl.NativeArray<String>(9);
         var97[0] = Lang.t.get("Incapable de régler un conflit pacifiquement...", null);
         var97[1] = Lang.t.get("J’espère que tout le monde est dans les crédits ici.", null);

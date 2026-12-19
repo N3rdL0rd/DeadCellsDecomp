@@ -366,7 +366,7 @@ class JumpCastlevania extends tool.mainSkills.Jump {
                 hero4.dy = dy2 + eDy;
             }
         }
-        this.hero._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/hero/jump.wav", hxd.res.Sound) : hxd.res.Sound), 0.5, null, null);
+        this.hero._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/jump.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5, null, null);
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(1226833920, 0.85 * this.cd.baseFps, false);
         if (!isNeutral) {

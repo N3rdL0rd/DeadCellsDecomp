@@ -29,7 +29,7 @@ class DarkCamp extends LoreManager {
             this.get_fx().customMask(7099060, cast(var7, Float), 0.04, cast(var8, Float), cast(var8, Float) * 1.5, null);
             this.get_viewport().shakeS(0.4, 0.6, 5.0);
             var levelLAudio: LevelAudio = this.level.lAudio;
-            var loadCache2: hxd.res.Sound = (cast hxd.Res.get_loader().loadCache("sfx/gpfeedback/lore_room_quake.wav", hxd.res.Sound) : hxd.res.Sound);
+            var loadCache2: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/gpfeedback/lore_room_quake.wav", hxd.res.Sound); }) : hxd.res.Sound);
             var hero2: en.Hero = pr.Game.ME.hero;
             var hero3: en.Hero = pr.Game.ME.hero;
             levelLAudio.playEventAt(loadCache2, (hero2.cx + hero2.xr) * 24.0 + 120.0, (hero3.cy + hero3.yr) * 24.0 - hero3.hei * 0.5, null, null, null);

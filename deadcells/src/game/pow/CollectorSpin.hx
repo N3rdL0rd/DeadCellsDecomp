@@ -687,7 +687,7 @@ class CollectorSpin extends Power {
             var arg0Cd: tool.Cooldown = this.cd;
             arg0Cd._unsetK(-1967128576);
             var lAudio2: LevelAudio = this.owner._level.lAudio;
-            var loadCache2: hxd.res.Sound = (cast hxd.Res.get_loader().loadCache("sfx/enm/enm_collector_spin_release2.wav", hxd.res.Sound) : hxd.res.Sound);
+            var loadCache2: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_collector_spin_release2.wav", hxd.res.Sound); }) : hxd.res.Sound);
             var var19: (Void -> Bool) = (__anon_33858).bind(this.owner.hasAffect);
             lAudio2.playEvent(loadCache2, cast 1, null, null).holdWhile(var19, true, 0.5, null);
         }

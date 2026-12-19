@@ -56,7 +56,7 @@ class Lancer extends en.Mob {
     }
 
     public function getNormalMap(): h3d.mat.Texture {
-        return ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/lancer_n.png", hxd.res.Image) : hxd.res.Image));
+        return ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/lancer_n.png", hxd.res.Image); }) : hxd.res.Image));
     }
 
     public override function init(): Void {

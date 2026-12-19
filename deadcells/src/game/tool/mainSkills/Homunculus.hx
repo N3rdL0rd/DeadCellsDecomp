@@ -121,7 +121,7 @@ class Homunculus extends tool.Cooldown.HeroMainSkill {
         this.hero._level.fx.dirtExplosion(this.hero.get_headX(), this.hero.get_headY(), 24.0, 6725166, 4026967);
         this.hero._level.fx.bloodHitFree(this.hero.get_headX(), this.hero.get_headY(), this.hero.dir);
         this.hero.heroHead.killAllParticles();
-        this.hero._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/hero/homunculus_release.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        this.hero._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/homunculus_release.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null);
         this.hero.eyeShine = false;
     }
 

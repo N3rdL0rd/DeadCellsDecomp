@@ -8313,24 +8313,24 @@ class Mob extends Entity {
             switch (var44) {
                 case 2, 11:
                     if (!this.cd._hasSetF(583008256, dotCd * this.cd.baseFps, false)) {
-                        snd = (cast hxd.Res.get_loader().loadCache("sfx/weapon/hit_blood.wav", hxd.res.Sound) : hxd.res.Sound);
+                        snd = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/weapon/hit_blood.wav", hxd.res.Sound); }) : hxd.res.Sound);
                     } else {
                         snd = null;
                     }
                 case 3:
                     if (!this.cd._hasSetF(585105408, dotCd * this.cd.baseFps, false)) {
-                        snd = (cast hxd.Res.get_loader().loadCache("sfx/weapon/hit_poison.wav", hxd.res.Sound) : hxd.res.Sound);
+                        snd = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/weapon/hit_poison.wav", hxd.res.Sound); }) : hxd.res.Sound);
                     } else {
                         snd = null;
                     }
                 case 5:
                     if (!this.cd._hasSetF(587202560, dotCd * this.cd.baseFps, false)) {
-                        snd = (cast hxd.Res.get_loader().loadCache("sfx/weapon/hit_fire.wav", hxd.res.Sound) : hxd.res.Sound);
+                        snd = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/weapon/hit_fire.wav", hxd.res.Sound); }) : hxd.res.Sound);
                     } else {
                         snd = null;
                     }
                 default:
-                    snd = (cast hxd.Res.get_loader().loadCache("sfx/enm/enm_zmb_dmg.wav", hxd.res.Sound) : hxd.res.Sound);
+                    snd = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_zmb_dmg.wav", hxd.res.Sound); }) : hxd.res.Sound);
             }
             if (snd != null) {
                 this._level.lAudio.playEventAt(snd, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.75, null, null);
@@ -8907,7 +8907,7 @@ class Mob extends Entity {
                 var lAudio2: LevelAudio;
                 lAudio2 = this._level.lAudio;
                 var loadCache2: hxd.res.Sound;
-                loadCache2 = (cast hxd.Res.get_loader().loadCache("sfx/gpfeedback/perk_combo_hit10.wav", hxd.res.Sound) : hxd.res.Sound);
+                loadCache2 = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/gpfeedback/perk_combo_hit10.wav", hxd.res.Sound); }) : hxd.res.Sound);
                 var gameHero2: en.Hero;
                 gameHero2 = this._level.game.hero;
                 var gameHero: en.Hero;
@@ -8917,7 +8917,7 @@ class Mob extends Entity {
                 var lAudio3: LevelAudio;
                 lAudio3 = this._level.lAudio;
                 var loadCache3: hxd.res.Sound;
-                loadCache3 = (cast hxd.Res.get_loader().loadCache("sfx/gpfeedback/perk_combo_hit.wav", hxd.res.Sound) : hxd.res.Sound);
+                loadCache3 = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/gpfeedback/perk_combo_hit.wav", hxd.res.Sound); }) : hxd.res.Sound);
                 var gameHero3: en.Hero;
                 gameHero3 = this._level.game.hero;
                 var gameHero4: en.Hero;

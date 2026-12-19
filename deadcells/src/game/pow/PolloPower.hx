@@ -58,9 +58,9 @@ class PolloPower extends Entity {
         if (this.baseInf == null) {
             this.baseInf = Data.item.byId.get("PolloPower");
         }
-        this.jumpSound = (cast hxd.Res.get_loader().loadCache("sfx/active/active_mushroom_land.wav", hxd.res.Sound) : hxd.res.Sound);
+        this.jumpSound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/active/active_mushroom_land.wav", hxd.res.Sound); }) : hxd.res.Sound);
         this.hitSound = hxd.Res.load(this.pHero.get_infos().sounds.dmg).toSound();
-        this.newBombSound = (cast hxd.Res.get_loader().loadCache("sfx/active/active_pollo_egg_drop.wav", hxd.res.Sound) : hxd.res.Sound);
+        this.newBombSound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/active/active_pollo_egg_drop.wav", hxd.res.Sound); }) : hxd.res.Sound);
         if (this.cd == null) {
             this.cd = new tool.Cooldown(60.0, this.onCooldownEnd);
         }

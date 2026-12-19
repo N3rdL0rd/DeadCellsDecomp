@@ -400,7 +400,7 @@ class RotatingAxes extends en.LevelTrap {
         axe13.posChanged = true;
         axe13.scaleY = var562;
         this._level.scroller.over(this.spr);
-        this._level.lAudio.addAmbientPoint((cast hxd.Res.get_loader().loadCache("sfx/env/trap_axe_loop.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null);
+        this._level.lAudio.addAmbientPoint((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/trap_axe_loop.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null);
     }
 
     public override function onOutOfGameChange(): Void {

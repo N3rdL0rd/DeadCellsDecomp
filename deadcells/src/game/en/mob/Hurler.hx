@@ -217,7 +217,7 @@ class Hurler extends en.Mob {
                 anim2.registerTransition(var136, var142, "idleLoadAtkB", 1.0, false, null);
             }
         }
-        this.animationTracks = Assets.getAnimationTracks(hxd.Res.get_loader().loadCache("atlas/Hurler_tracks.json", hxd.res.Resource));
+        this.animationTracks = Assets.getAnimationTracks(({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/Hurler_tracks.json", hxd.res.Resource); }));
         var var153: Null<Int> = 0;
         var var155: Null<Float> = 0.5;
         var var157: Null<Float> = 0.5;

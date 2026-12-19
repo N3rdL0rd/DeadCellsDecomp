@@ -33,7 +33,7 @@ class Werewolf extends en.mob.Rampager {
     }
 
     public override function getNormalMap(): h3d.mat.Texture {
-        return ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/werewolf0_n.png", hxd.res.Image) : hxd.res.Image));
+        return ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/werewolf0_n.png", hxd.res.Image); }) : hxd.res.Image));
     }
 
     public override function initSkills(): Void {

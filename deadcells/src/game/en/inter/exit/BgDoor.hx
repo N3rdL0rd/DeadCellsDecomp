@@ -53,7 +53,7 @@ class BgDoor extends en.inter.Exit {
             function(value:Dynamic):Void { this.fxLockFactor = cast(value, Float); },
             null, this.lockFactor, TType.TElasticEnd, delayMs);
         _tween.delayMs(offsetMs);
-        _tween.start(function(): Void { this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/inter/door_fence_close.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.75, null, null); });
+        _tween.start(function(): Void { this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/door_fence_close.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.75, null, null); });
     }
 
     public override function initGfx(): Void {

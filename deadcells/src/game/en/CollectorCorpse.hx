@@ -23,7 +23,7 @@ class CollectorCorpse extends Entity {
         super.initSprite(Assets.lib.get("atlas/observatoryBoss.atlas"), "lethalHit", 0.5, 0.5, null, null, null, null);
         var spr2: libs.heaps.slib.HSprite = this.spr;
         spr2.setFrame((Assets.lib.get("atlas/observatoryBoss.atlas").groups.get("lethalHit") : LibGroup).anim.length - 1);
-        super.setNormal(this.spr, ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/observatoryBoss0_n.png", hxd.res.Image) : hxd.res.Image)), null, null);
+        super.setNormal(this.spr, ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/observatoryBoss0_n.png", hxd.res.Image); }) : hxd.res.Image)), null, null);
         super.setGlowColor(cast(infos.glowInnerColor, Int), infos.glowOuterColor, null, this.spr);
     }
 

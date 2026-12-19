@@ -484,7 +484,7 @@ class AirJumpUppercut extends tool.mainSkills.AirJump {
         pT.dy = -Std.int(0.7 * pT.height);
         p.animXr = 0.5;
         p.animYr = 0.7;
-        this.hero._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/hero/jump.wav", hxd.res.Sound) : hxd.res.Sound), 0.5, null, null);
+        this.hero._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/jump.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5, null, null);
         var plants: Array<en.ltrap.CarnivorousPlant> = pr.Level.inlineL41(this.hero._level.entitiesByClass, 4550);
         for (plant in plants) {
             var var822: Bool;

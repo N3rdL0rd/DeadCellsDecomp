@@ -173,13 +173,13 @@ class BoilerRoom extends en.Mob {
         }
         super.setAffectS(64, 99999.0);
         this.updateIsInCeilingState();
-        var snd1: hxd.res.Sound = (cast hxd.Res.get_loader().loadCache("sfx/enm/enm_staphy_move1.wav", hxd.res.Sound) : hxd.res.Sound);
-        var snd2: hxd.res.Sound = (cast hxd.Res.get_loader().loadCache("sfx/enm/enm_staphy_move2.wav", hxd.res.Sound) : hxd.res.Sound);
-        var snd3: hxd.res.Sound = (cast hxd.Res.get_loader().loadCache("sfx/enm/enm_staphy_move3.wav", hxd.res.Sound) : hxd.res.Sound);
-        var snd4: hxd.res.Sound = (cast hxd.Res.get_loader().loadCache("sfx/enm/enm_staphy_move4.wav", hxd.res.Sound) : hxd.res.Sound);
-        var snd5: hxd.res.Sound = (cast hxd.Res.get_loader().loadCache("sfx/enm/enm_staphy_move5.wav", hxd.res.Sound) : hxd.res.Sound);
-        var snd6: hxd.res.Sound = (cast hxd.Res.get_loader().loadCache("sfx/enm/enm_staphy_move6.wav", hxd.res.Sound) : hxd.res.Sound);
-        var snd7: hxd.res.Sound = (cast hxd.Res.get_loader().loadCache("sfx/enm/enm_staphy_move7.wav", hxd.res.Sound) : hxd.res.Sound);
+        var snd1: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_staphy_move1.wav", hxd.res.Sound); }) : hxd.res.Sound);
+        var snd2: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_staphy_move2.wav", hxd.res.Sound); }) : hxd.res.Sound);
+        var snd3: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_staphy_move3.wav", hxd.res.Sound); }) : hxd.res.Sound);
+        var snd4: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_staphy_move4.wav", hxd.res.Sound); }) : hxd.res.Sound);
+        var snd5: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_staphy_move5.wav", hxd.res.Sound); }) : hxd.res.Sound);
+        var snd6: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_staphy_move6.wav", hxd.res.Sound); }) : hxd.res.Sound);
+        var snd7: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_staphy_move7.wav", hxd.res.Sound); }) : hxd.res.Sound);
         this.moveSounds = [snd1, snd2, snd3, snd4, snd5, snd6, snd7];
     }
 
@@ -6178,7 +6178,7 @@ class BoilerRoom extends en.Mob {
         }
         var oneWayToDestroyCandidatesLength: Int = (switch (inf) { case __ClosureCtx_12419.Ctx(_, __param): __param; }).oneWayToDestroyCandidates.length;
         if (oneWayToDestroyCandidatesLength != 0) {
-            (switch (inf) { case __ClosureCtx_12419.Ctx(_, __param): __param; })._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_staphy_break_wall.wav", hxd.res.Sound) : hxd.res.Sound), ((switch (inf) { case __ClosureCtx_12419.Ctx(_, __param): __param; }).cx + (switch (inf) { case __ClosureCtx_12419.Ctx(_, __param): __param; }).xr) * 24.0, ((switch (inf) { case __ClosureCtx_12419.Ctx(_, __param): __param; }).cy + (switch (inf) { case __ClosureCtx_12419.Ctx(_, __param): __param; }).yr) * 24.0 - (switch (inf) { case __ClosureCtx_12419.Ctx(_, __param): __param; }).hei * 0.5, null, null, null);
+            (switch (inf) { case __ClosureCtx_12419.Ctx(_, __param): __param; })._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_staphy_break_wall.wav", hxd.res.Sound); }) : hxd.res.Sound), ((switch (inf) { case __ClosureCtx_12419.Ctx(_, __param): __param; }).cx + (switch (inf) { case __ClosureCtx_12419.Ctx(_, __param): __param; }).xr) * 24.0, ((switch (inf) { case __ClosureCtx_12419.Ctx(_, __param): __param; }).cy + (switch (inf) { case __ClosureCtx_12419.Ctx(_, __param): __param; }).yr) * 24.0 - (switch (inf) { case __ClosureCtx_12419.Ctx(_, __param): __param; }).hei * 0.5, null, null, null);
             for (e in (switch (inf) { case __ClosureCtx_12419.Ctx(_, __param): __param; }).oneWayToDestroyCandidates) {
                 e.kill();
             }
@@ -6517,7 +6517,7 @@ class BoilerRoom extends en.Mob {
         (switch (arg0) { case __ClosureCtx_12432.Ctx(__param, _): __param; }).lockAiS((switch (arg0) { case __ClosureCtx_12432.Ctx(_, __param): __param; }).lockAiAfter);
         var oneWayToDestroyCandidatesLength: Int = (switch (arg0) { case __ClosureCtx_12432.Ctx(__param, _): __param; }).oneWayToDestroyCandidates.length;
         if (oneWayToDestroyCandidatesLength != 0) {
-            (switch (arg0) { case __ClosureCtx_12432.Ctx(__param, _): __param; })._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_staphy_break_wall.wav", hxd.res.Sound) : hxd.res.Sound), ((switch (arg0) { case __ClosureCtx_12432.Ctx(__param, _): __param; }).cx + (switch (arg0) { case __ClosureCtx_12432.Ctx(__param, _): __param; }).xr) * 24.0, ((switch (arg0) { case __ClosureCtx_12432.Ctx(__param, _): __param; }).cy + (switch (arg0) { case __ClosureCtx_12432.Ctx(__param, _): __param; }).yr) * 24.0 - (switch (arg0) { case __ClosureCtx_12432.Ctx(__param, _): __param; }).hei * 0.5, null, null, null);
+            (switch (arg0) { case __ClosureCtx_12432.Ctx(__param, _): __param; })._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_staphy_break_wall.wav", hxd.res.Sound); }) : hxd.res.Sound), ((switch (arg0) { case __ClosureCtx_12432.Ctx(__param, _): __param; }).cx + (switch (arg0) { case __ClosureCtx_12432.Ctx(__param, _): __param; }).xr) * 24.0, ((switch (arg0) { case __ClosureCtx_12432.Ctx(__param, _): __param; }).cy + (switch (arg0) { case __ClosureCtx_12432.Ctx(__param, _): __param; }).yr) * 24.0 - (switch (arg0) { case __ClosureCtx_12432.Ctx(__param, _): __param; }).hei * 0.5, null, null, null);
             for (e in (switch (arg0) { case __ClosureCtx_12432.Ctx(__param, _): __param; }).oneWayToDestroyCandidates) {
                 e.kill();
             }

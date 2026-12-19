@@ -25,7 +25,7 @@ class BossRushZone extends BiomeDisp {
 
     public function new(p: pr.Level, m: LevelMap) {
         super(p, m, null);
-        var tex: h3d.mat.Texture = (cast hxd.Res.get_loader().loadCache("rgbCloud.png", hxd.res.Image) : hxd.res.Image).toTexture();
+        var tex: h3d.mat.Texture = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("rgbCloud.png", hxd.res.Image); }) : hxd.res.Image).toTexture();
         tex.set_wrap(h3d.mat.Wrap.Repeat);
         var c: Int = 16777215;
         this.gears = ([] : Array<{ var delay: Float; var hbe: HSpriteBE; }>);

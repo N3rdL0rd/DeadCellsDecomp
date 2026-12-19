@@ -266,7 +266,7 @@ class Medusa extends en.mob.Boss {
         }
         this.headSnakes = hSprite;
         (cast this.spr.addShader(new DirLighted()) : DirLighted);
-        (cast this.spr.addShader(new NormalMap(ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/MedusaMultiSnakes0_n.png", hxd.res.Image) : hxd.res.Image)))) : NormalMap);
+        (cast this.spr.addShader(new NormalMap(ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/MedusaMultiSnakes0_n.png", hxd.res.Image); }) : hxd.res.Image)))) : NormalMap);
         var headSnakesPivot: SpritePivot = this.headSnakes.pivot;
         headSnakesPivot.centerFactorX = 0.5;
         headSnakesPivot.centerFactorY = 0.5;
@@ -447,7 +447,7 @@ class Medusa extends en.mob.Boss {
             }
         }
         this.spr.get_anim().registerTransition("Walk", "Idle", "WalkToIdle", 1.5, null, null);
-        this.animationTracks = Assets.getAnimationTracks(hxd.Res.get_loader().loadCache("atlas/Medusa_tracks.json", hxd.res.Resource));
+        this.animationTracks = Assets.getAnimationTracks(({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/Medusa_tracks.json", hxd.res.Resource); }));
     }
 
     public override function initSkills(): Void {
@@ -745,21 +745,21 @@ class Medusa extends en.mob.Boss {
 
     public override function initSpeechDeck(): Void {
         this.speechSfxDeck = new RandDeck(null);
-        this.speechSfxDeck.push((cast hxd.Res.get_loader().loadCache("sfx/npc/Medusa_text_001.wav", hxd.res.Sound) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast hxd.Res.get_loader().loadCache("sfx/npc/Medusa_text_002.wav", hxd.res.Sound) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast hxd.Res.get_loader().loadCache("sfx/npc/Medusa_text_003.wav", hxd.res.Sound) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast hxd.Res.get_loader().loadCache("sfx/npc/Medusa_text_004.wav", hxd.res.Sound) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast hxd.Res.get_loader().loadCache("sfx/npc/Medusa_text_005.wav", hxd.res.Sound) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast hxd.Res.get_loader().loadCache("sfx/npc/Medusa_text_006.wav", hxd.res.Sound) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast hxd.Res.get_loader().loadCache("sfx/npc/Medusa_text_007.wav", hxd.res.Sound) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast hxd.Res.get_loader().loadCache("sfx/npc/Medusa_text_008.wav", hxd.res.Sound) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast hxd.Res.get_loader().loadCache("sfx/npc/Medusa_text_009.wav", hxd.res.Sound) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast hxd.Res.get_loader().loadCache("sfx/npc/Medusa_text_010.wav", hxd.res.Sound) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast hxd.Res.get_loader().loadCache("sfx/npc/Medusa_text_011.wav", hxd.res.Sound) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast hxd.Res.get_loader().loadCache("sfx/npc/Medusa_text_012.wav", hxd.res.Sound) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast hxd.Res.get_loader().loadCache("sfx/npc/Medusa_text_013.wav", hxd.res.Sound) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast hxd.Res.get_loader().loadCache("sfx/npc/Medusa_text_014.wav", hxd.res.Sound) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast hxd.Res.get_loader().loadCache("sfx/npc/Medusa_text_015.wav", hxd.res.Sound) : hxd.res.Sound));
+        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Medusa_text_001.wav", hxd.res.Sound); }) : hxd.res.Sound));
+        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Medusa_text_002.wav", hxd.res.Sound); }) : hxd.res.Sound));
+        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Medusa_text_003.wav", hxd.res.Sound); }) : hxd.res.Sound));
+        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Medusa_text_004.wav", hxd.res.Sound); }) : hxd.res.Sound));
+        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Medusa_text_005.wav", hxd.res.Sound); }) : hxd.res.Sound));
+        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Medusa_text_006.wav", hxd.res.Sound); }) : hxd.res.Sound));
+        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Medusa_text_007.wav", hxd.res.Sound); }) : hxd.res.Sound));
+        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Medusa_text_008.wav", hxd.res.Sound); }) : hxd.res.Sound));
+        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Medusa_text_009.wav", hxd.res.Sound); }) : hxd.res.Sound));
+        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Medusa_text_010.wav", hxd.res.Sound); }) : hxd.res.Sound));
+        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Medusa_text_011.wav", hxd.res.Sound); }) : hxd.res.Sound));
+        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Medusa_text_012.wav", hxd.res.Sound); }) : hxd.res.Sound));
+        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Medusa_text_013.wav", hxd.res.Sound); }) : hxd.res.Sound));
+        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Medusa_text_014.wav", hxd.res.Sound); }) : hxd.res.Sound));
+        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Medusa_text_015.wav", hxd.res.Sound); }) : hxd.res.Sound));
         this.speechSfxDeck.shuffle();
     }
 
@@ -1088,7 +1088,7 @@ class Medusa extends en.mob.Boss {
         var gc: GameCinematic = new GameCinematic();
         gc.cm.__beginNewQueue();
         gc.cm.__add(() -> __anon_28271(__ClosureCtx_13447.Ctx(gc, this)), 0, null);
-        gc.cm.__add(() -> this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_medusa_die.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null), 0, null);
+        gc.cm.__add(() -> this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_medusa_die.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null), 0, null);
         gc.cm.__add(() -> __anon_28274(__ClosureCtx_13447.Ctx(gc, this)), 0, null);
         gc.cm.__add(() -> __anon_28276(__ClosureCtx_13447.Ctx(gc, this)), 0, null);
         gc.cm.__add(__anon_28278, 0, "anim");
@@ -1108,7 +1108,7 @@ class Medusa extends en.mob.Boss {
 
     public override function onDie(): Void {
         super.onDie();
-        Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/gpfeedback/jingle_boss_win.wav", hxd.res.Sound) : hxd.res.Sound), null);
+        Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/gpfeedback/jingle_boss_win.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
         this._level.fx.heavyMobDeath(this, 6785688);
         this._level.game.delayer.addS(null, function() {
         if (this._level.viewport.tracked != this._level.game.hero) {
@@ -1242,7 +1242,7 @@ class Medusa extends en.mob.Boss {
     }
 
     public static function __anon_28276(gc: __ClosureCtx_13447): Void {
-        (switch (gc) { case __ClosureCtx_13447.Ctx(__param, _): __param; }).cm.__addParallel(() -> (switch (gc) { case __ClosureCtx_13447.Ctx(_, __param): __param; })._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/enm/stomp_floorbreak.wav", hxd.res.Sound) : hxd.res.Sound), ((switch (gc) { case __ClosureCtx_13447.Ctx(_, __param): __param; }).cx + (switch (gc) { case __ClosureCtx_13447.Ctx(_, __param): __param; }).xr) * 24.0, ((switch (gc) { case __ClosureCtx_13447.Ctx(_, __param): __param; }).cy + (switch (gc) { case __ClosureCtx_13447.Ctx(_, __param): __param; }).yr) * 24.0 - (switch (gc) { case __ClosureCtx_13447.Ctx(_, __param): __param; }).hei * 0.5, null, null, null), 1600, null);
+        (switch (gc) { case __ClosureCtx_13447.Ctx(__param, _): __param; }).cm.__addParallel(() -> (switch (gc) { case __ClosureCtx_13447.Ctx(_, __param): __param; })._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/stomp_floorbreak.wav", hxd.res.Sound); }) : hxd.res.Sound), ((switch (gc) { case __ClosureCtx_13447.Ctx(_, __param): __param; }).cx + (switch (gc) { case __ClosureCtx_13447.Ctx(_, __param): __param; }).xr) * 24.0, ((switch (gc) { case __ClosureCtx_13447.Ctx(_, __param): __param; }).cy + (switch (gc) { case __ClosureCtx_13447.Ctx(_, __param): __param; }).yr) * 24.0 - (switch (gc) { case __ClosureCtx_13447.Ctx(_, __param): __param; }).hei * 0.5, null, null, null), 1600, null);
     }
 
     public static function __anon_28278(): Void {

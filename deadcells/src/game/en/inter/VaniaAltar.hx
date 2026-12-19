@@ -125,7 +125,7 @@ class VaniaAltar extends en.inter.ItemAltar {
         }
         this.off = hSprite;
         this._level.scroller.addChildAt(this.off, this.curLayer);
-        var offNrmShader: NormalMap = new NormalMap(ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/gameElements_n.png", hxd.res.Image) : hxd.res.Image)));
+        var offNrmShader: NormalMap = new NormalMap(ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/gameElements_n.png", hxd.res.Image); }) : hxd.res.Image)));
         (cast this.off.addShader(offNrmShader) : NormalMap);
         this.off.blendMode = h2d.BlendMode.None;
         this._level.lDisp.applyLayerConf(this.off, "MainProps");

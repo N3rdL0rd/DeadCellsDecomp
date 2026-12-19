@@ -35,8 +35,8 @@ class Prison extends BiomeDisp {
         this.biome = biome;
         switch (biome) {
             case "PrisonCorrupt":
-                this.bigHoleBgTex = (cast hxd.Res.get_loader().loadCache("scroller/prison/prisonStartScrollerA.png", hxd.res.Image) : hxd.res.Image).toTexture();
-                this.bigHoleFgTex = (cast hxd.Res.get_loader().loadCache("scroller/prison/prisonStartScrollerB.png", hxd.res.Image) : hxd.res.Image).toTexture();
+                this.bigHoleBgTex = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/prison/prisonStartScrollerA.png", hxd.res.Image); }) : hxd.res.Image).toTexture();
+                this.bigHoleFgTex = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/prison/prisonStartScrollerB.png", hxd.res.Image); }) : hxd.res.Image).toTexture();
                 var var69: hl.NativeArray<{ var space: Int; var tile: String; }> = new hl.NativeArray<{ var space: Int; var tile: String; }>(1);
                 var69[0] = cast { tile: "bigDoor", space: 5 };
                 this.bigDoorTiles = cast hl.types.ArrayObj.alloc(var69);
@@ -47,8 +47,8 @@ class Prison extends BiomeDisp {
                 this.fxCauldron = "fxTorchYellow";
                 this.fxBrasero = "fxTorchYellow";
             case "PrisonDepths":
-                this.bigHoleBgTex = (cast hxd.Res.get_loader().loadCache("scroller/prison/prisonScrollerA.png", hxd.res.Image) : hxd.res.Image).toTexture();
-                this.bigHoleFgTex = (cast hxd.Res.get_loader().loadCache("scroller/prison/prisonScrollerB.png", hxd.res.Image) : hxd.res.Image).toTexture();
+                this.bigHoleBgTex = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/prison/prisonScrollerA.png", hxd.res.Image); }) : hxd.res.Image).toTexture();
+                this.bigHoleFgTex = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/prison/prisonScrollerB.png", hxd.res.Image); }) : hxd.res.Image).toTexture();
                 var var99: hl.NativeArray<{ var space: Int; var tile: String; }> = new hl.NativeArray<{ var space: Int; var tile: String; }>(2);
                 var99[0] = cast { tile: "bigDoor", space: 6 };
                 var99[1] = cast { tile: "prisonBigAlcove", space: 6 };
@@ -56,8 +56,8 @@ class Prison extends BiomeDisp {
                 var var111: hl.NativeArray<{ var space: Int; var tile: String; }> = new hl.NativeArray<{ var space: Int; var tile: String; }>(1);
                 var111[0] = cast { tile: "smallDoor", space: 4 };
                 this.smallDoorTiles = cast hl.types.ArrayObj.alloc(var111);
-                var toTexture4: h3d.mat.Texture = (cast hxd.Res.get_loader().loadCache("scroller/prison/archeSmallBg_0.png", hxd.res.Image) : hxd.res.Image).toTexture();
-                var toTexture2: h3d.mat.Texture = (cast hxd.Res.get_loader().loadCache("scroller/prison/archeSmallBg_1.png", hxd.res.Image) : hxd.res.Image).toTexture();
+                var toTexture4: h3d.mat.Texture = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/prison/archeSmallBg_0.png", hxd.res.Image); }) : hxd.res.Image).toTexture();
+                var toTexture2: h3d.mat.Texture = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/prison/archeSmallBg_1.png", hxd.res.Image); }) : hxd.res.Image).toTexture();
                 var loader: hxd.res.Loader = hxd.Res.get_loader();
                 var var128: hl.NativeArray<h3d.mat.Texture> = new hl.NativeArray<h3d.mat.Texture>(3);
                 var128[0] = toTexture4;
@@ -65,8 +65,8 @@ class Prison extends BiomeDisp {
                 var loadCache2: hxd.res.Image = (cast loader.loadCache("scroller/prison/archeSmallBg_2.png", hxd.res.Image) : hxd.res.Image);
                 var128[2] = loadCache2.toTexture();
                 this.smallHoleBgTex = cast hl.types.ArrayObj.alloc(var128);
-                var toTexture5: h3d.mat.Texture = (cast hxd.Res.get_loader().loadCache("scroller/prison/archeSmallFg_0.png", hxd.res.Image) : hxd.res.Image).toTexture();
-                var toTexture3: h3d.mat.Texture = (cast hxd.Res.get_loader().loadCache("scroller/prison/archeSmallFg_1.png", hxd.res.Image) : hxd.res.Image).toTexture();
+                var toTexture5: h3d.mat.Texture = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/prison/archeSmallFg_0.png", hxd.res.Image); }) : hxd.res.Image).toTexture();
+                var toTexture3: h3d.mat.Texture = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/prison/archeSmallFg_1.png", hxd.res.Image); }) : hxd.res.Image).toTexture();
                 var loader2: hxd.res.Loader = hxd.Res.get_loader();
                 var var148: hl.NativeArray<h3d.mat.Texture> = new hl.NativeArray<h3d.mat.Texture>(3);
                 var148[0] = toTexture5;
@@ -84,8 +84,8 @@ class Prison extends BiomeDisp {
                 Assets.loadAtlas(DynamicLoadAtlas.FxMedusa);
                 Assets.loadAtlas(DynamicLoadAtlas.FxTick);
                 Assets.loadAtlas(DynamicLoadAtlas.FxLibrarian);
-                this.bigHoleBgTex = (cast hxd.Res.get_loader().loadCache("scroller/prison/prisonStartScrollerA.png", hxd.res.Image) : hxd.res.Image).toTexture();
-                this.bigHoleFgTex = (cast hxd.Res.get_loader().loadCache("scroller/prison/prisonStartScrollerB.png", hxd.res.Image) : hxd.res.Image).toTexture();
+                this.bigHoleBgTex = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/prison/prisonStartScrollerA.png", hxd.res.Image); }) : hxd.res.Image).toTexture();
+                this.bigHoleFgTex = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/prison/prisonStartScrollerB.png", hxd.res.Image); }) : hxd.res.Image).toTexture();
                 var var179: hl.NativeArray<{ var space: Int; var tile: String; }> = new hl.NativeArray<{ var space: Int; var tile: String; }>(1);
                 var179[0] = cast { tile: "bigDoor", space: 5 };
                 this.bigDoorTiles = cast hl.types.ArrayObj.alloc(var179);
@@ -104,7 +104,7 @@ class Prison extends BiomeDisp {
         this.groupBackWallProps.addShader(new GlowKey(colorsData));
         if (biome == "PrisonCorrupt") {
             var var204: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
-            var204[0] = cast { inner: 13466880, outer: 5515264, animationTextureMask: (cast hxd.Res.get_loader().loadCache("rgbCloud.png", hxd.res.Image) : hxd.res.Image).toTexture() };
+            var204[0] = cast { inner: 13466880, outer: 5515264, animationTextureMask: (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("rgbCloud.png", hxd.res.Image); }) : hxd.res.Image).toTexture() };
             colorsData = cast hl.types.ArrayObj.alloc(var204);
             this.groupMainProps.addShader(new GlowKey(colorsData));
         }
@@ -750,7 +750,7 @@ class Prison extends BiomeDisp {
         super.addHoleBackground(r, xmin, xmax, ymin, ymax);
         super.addBgScroller(xmin, xmax, ymin, ymax, h2d.Tile.fromTexture(this.bigHoleBgTex), 0.5, null, true, null, null);
         super.addBgScroller(xmin, xmax, ymin, ymax, h2d.Tile.fromTexture(this.bigHoleFgTex), 0.75, null, true, null, null);
-        var fo0: h2d.Bitmap = super.addBgScroller(xmin, xmax, ymin, ymax, (cast hxd.Res.get_loader().loadCache("scroller/prison/fog.png", hxd.res.Image) : hxd.res.Image).toTile(), 0.85, cast 1, true, null, null);
+        var fo0: h2d.Bitmap = super.addBgScroller(xmin, xmax, ymin, ymax, (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/prison/fog.png", hxd.res.Image); }) : hxd.res.Image).toTile(), 0.85, cast 1, true, null, null);
         fo0.blendMode = h2d.BlendMode.Add;
         fo0.alpha = 0.25;
         var bgAddMask: h2d.Mask = new h2d.Mask(r.wid * 24, r.hei * 24, null);
@@ -995,7 +995,7 @@ class Prison extends BiomeDisp {
         var i: Int = ((Std.int(var37) & 1073741823) : Int) % smallHoleBgTexLength;
         this.addBgScroller(xmin, xmax, ymin, ymax, h2d.Tile.fromTexture(this.smallHoleBgTex[i]), 0.9, 1.0, true, null, null);
         this.addBgScroller(xmin, xmax, ymin, ymax, h2d.Tile.fromTexture(this.smallHoleFgTex[i]), 0.925, 1.0, true, null, null);
-        var fg0: h2d.Bitmap = this.addBgScroller(xmin, xmax, ymin, ymax, (cast hxd.Res.get_loader().loadCache("scroller/prison/fog.png", hxd.res.Image) : hxd.res.Image).toTile(), 0.95, null, true, null, null);
+        var fg0: h2d.Bitmap = this.addBgScroller(xmin, xmax, ymin, ymax, (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/prison/fog.png", hxd.res.Image); }) : hxd.res.Image).toTile(), 0.95, null, true, null, null);
         fg0.blendMode = h2d.BlendMode.Add;
     }, null, null, null);
     }

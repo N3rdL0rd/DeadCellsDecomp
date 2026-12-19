@@ -424,7 +424,7 @@ class TierSelectFree extends TierSelect {
         this.selectionAlphaOverride = null;
         this.selectionBlinkTime = 0.0;
     };
-        Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound) : hxd.res.Sound), 0.5);
+        Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
     }
 
     public function updateArrowsVisuals(): Void {
@@ -899,7 +899,7 @@ class TierSelectFree extends TierSelect {
         i = tool.InventItem.fromItem(k, null);
         HUD.ME.onItemPick(i, this.sourceEnt.get_globalSprX(), this.sourceEnt.get_globalSprY());
         pr.Game.ME.log.textBmp(GetText.inlineL113(Lang.t, "U34_SCROLLS_CHOSEN", null), 16762368, Icon.createItemIcon("AnyUp", null), null);
-        Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/inter/pick_book.wav", hxd.res.Sound) : hxd.res.Sound), null);
+        Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/pick_book.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
         this.closing = true;
         if (pr.Game.ME != null) {
             pr.Game.ME.hud.hideBuffs();
@@ -932,7 +932,7 @@ class TierSelectFree extends TierSelect {
     }
 
     public function cancel(): Void {
-        Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_back.wav", hxd.res.Sound) : hxd.res.Sound), null);
+        Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_back.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
         this.hero.onEquipedItemsChange(true);
         this.closing = true;
         if (pr.Game.ME != null) {

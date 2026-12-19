@@ -614,7 +614,7 @@ class SwitchBossRune extends en.Interactive {
             this.dataCells.push(cast { varY: cast 1, speedY: cast 10, baseScale: this.cells[i].root.scaleX });
             i++;
         }
-        this._level.lAudio.addAmbientPoint((cast hxd.Res.get_loader().loadCache("sfx/inter/bosscells_pipeloop.wav", hxd.res.Sound) : hxd.res.Sound), super.get_headX(), super.get_headY(), 0.5);
+        this._level.lAudio.addAmbientPoint((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/bosscells_pipeloop.wav", hxd.res.Sound); }) : hxd.res.Sound), super.get_headX(), super.get_headY(), 0.5);
         this.lightOn = super.createConfLight("BossRuneAltarOn");
         this.lightOff = super.createConfLight("BossRuneAltarOff");
         this.updateLight();

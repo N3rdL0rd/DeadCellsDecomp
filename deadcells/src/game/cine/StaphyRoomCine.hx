@@ -260,7 +260,7 @@ class StaphyRoomCine extends GameCinematic {
     }, 0, null);
         this.cm.__add(function() {
         var curLevelLAudio: LevelAudio = pr.Game.ME.curLevel.lAudio;
-        var loadCache2: hxd.res.Sound = (cast hxd.Res.get_loader().loadCache("sfx/active/active_mushroom_land.wav", hxd.res.Sound) : hxd.res.Sound);
+        var loadCache2: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/active/active_mushroom_land.wav", hxd.res.Sound); }) : hxd.res.Sound);
         var arg0LilStaphy: en.mob.S_LilStaphy = this.lilStaphy;
         var arg0LilStaphy2: en.mob.S_LilStaphy = this.lilStaphy;
         curLevelLAudio.playEventAt(loadCache2, (arg0LilStaphy.cx + arg0LilStaphy.xr) * 24.0, (arg0LilStaphy2.cy + arg0LilStaphy2.yr) * 24.0 - arg0LilStaphy2.hei * 0.5, null, null, null);
@@ -293,7 +293,7 @@ class StaphyRoomCine extends GameCinematic {
         }, 250, null);
         this.cm.__add(function() {
         var curLevelLAudio: LevelAudio = pr.Game.ME.curLevel.lAudio;
-        var loadCache2: hxd.res.Sound = (cast hxd.Res.get_loader().loadCache("sfx/active/active_mushroom_jump.wav", hxd.res.Sound) : hxd.res.Sound);
+        var loadCache2: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/active/active_mushroom_jump.wav", hxd.res.Sound); }) : hxd.res.Sound);
         var arg0LilStaphy: en.mob.S_LilStaphy = this.lilStaphy;
         var arg0LilStaphy2: en.mob.S_LilStaphy = this.lilStaphy;
         curLevelLAudio.playEventAt(loadCache2, (arg0LilStaphy.cx + arg0LilStaphy.xr) * 24.0, (arg0LilStaphy2.cy + arg0LilStaphy2.yr) * 24.0 - arg0LilStaphy2.hei * 0.5, null, null, null);

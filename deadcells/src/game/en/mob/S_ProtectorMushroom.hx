@@ -48,11 +48,11 @@ class S_ProtectorMushroom extends en.pet.PetMob {
     public static var __eclids: Array<Int> = [8604, 35936, 32068, 38538];
 
     public override function getDepopSound(): hxd.res.Sound {
-        return (cast hxd.Res.get_loader().loadCache("sfx/enm/enm_sidekick_worm_die.wav", hxd.res.Sound) : hxd.res.Sound);
+        return (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_sidekick_worm_die.wav", hxd.res.Sound); }) : hxd.res.Sound);
     }
 
     public override function getUseSound(): hxd.res.Sound {
-        return (cast hxd.Res.get_loader().loadCache("sfx/active/active_mushroom_use.wav", hxd.res.Sound) : hxd.res.Sound);
+        return (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/active/active_mushroom_use.wav", hxd.res.Sound); }) : hxd.res.Sound);
     }
 
     public override function initGfx(): Void {
@@ -1868,7 +1868,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                 }
             }
         }
-        this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/active/active_mushroom_die.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/active/active_mushroom_die.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         if (this._level != null) {
             var var96: Null<Int> = 5;
             var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this._level.map.infos.flagsProps;

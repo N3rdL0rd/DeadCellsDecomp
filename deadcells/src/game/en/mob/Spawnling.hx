@@ -26,7 +26,7 @@ class Spawnling extends en.Mob {
         var var56: Float = (get3 == null ? 0.0 : get3.frames);
         super.lockAiS(var56 / this.cd.baseFps);
         this.oldDir = this.dir;
-        this._level.lAudio.playEventOn((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_spawner_pop.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
+        this._level.lAudio.playEventOn((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_spawner_pop.wav", hxd.res.Sound); }) : hxd.res.Sound), this, null, null, null);
     }
 
     public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.Spawnling {

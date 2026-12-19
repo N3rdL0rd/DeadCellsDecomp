@@ -17,7 +17,7 @@ class Lustre extends en.Interactive {
     public var explodeSound: hxd.res.Sound;
 
     public function new(lvl: pr.Level, x: Int, y: Int) {
-        this.explodeSound = (cast hxd.Res.get_loader().loadCache("sfx/env/lighthouse_chandelier_fall.wav", hxd.res.Sound) : hxd.res.Sound);
+        this.explodeSound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/lighthouse_chandelier_fall.wav", hxd.res.Sound); }) : hxd.res.Sound);
         this.hasBeenActivated = false;
         super(lvl, x, y);
         super.disableAllPhysics();
@@ -160,7 +160,7 @@ class Lustre extends en.Interactive {
     public override function unserializeInit(): Void {
         super.unserializeInit();
         this.hasBeenActivated = false;
-        this.explodeSound = (cast hxd.Res.get_loader().loadCache("sfx/env/lighthouse_chandelier_fall.wav", hxd.res.Sound) : hxd.res.Sound);
+        this.explodeSound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/lighthouse_chandelier_fall.wav", hxd.res.Sound); }) : hxd.res.Sound);
     }
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {

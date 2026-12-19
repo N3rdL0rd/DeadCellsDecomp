@@ -426,7 +426,7 @@ class AspectSelect extends Process {
         gbColor.w = (var319 >>> 24) / 255.0;
         this.warning = Assets.makeText(GetText.inlineL113(Lang.t, "U34_ASPECT_WARNING || Aspect warning", null), 16711680, true, this.fbMain);
         this.curAspectId = 0;
-        Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_select.wav", hxd.res.Sound) : hxd.res.Sound), null);
+        Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
         this.onResize();
         var fbMain3: FlowBox = this.fbMain;
         var var361: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
@@ -2473,7 +2473,7 @@ class AspectSelect extends Process {
         var prevId: Int = this.curAspectId;
         this.curAspectId = id;
         if (prevId != this.curAspectId) {
-            Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound) : hxd.res.Sound), 0.5);
+            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
         }
         this.tw.completeAll();
         this.selection.tile = Assets.ui.getTile("boxSelect", 0, (null : libs.heaps.slib.TileFlipMode));
@@ -3384,7 +3384,7 @@ class AspectSelect extends Process {
                     var1085 = false;
                 }
                 if (var1085) {
-                    Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_back.wav", hxd.res.Sound) : hxd.res.Sound), null);
+                    Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_back.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
                     if (Std.is(this.source, en.inter.npc.AspectMaster)) {
                         (cast this.source : en.inter.npc.AspectMaster).selectedAspectId = this.selectedAspectId;
                     }

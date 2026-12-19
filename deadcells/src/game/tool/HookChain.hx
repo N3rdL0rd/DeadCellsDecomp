@@ -271,7 +271,7 @@ class HookChain extends Process {
         cd6._setCd(637534208, var17, null);
         if (this.audible) {
             var lAudio2: LevelAudio = this.owner._level.lAudio;
-            var loadCache2: hxd.res.Sound = (cast hxd.Res.get_loader().loadCache("sfx/active/active_hookshot.wav", hxd.res.Sound) : hxd.res.Sound);
+            var loadCache2: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/active/active_hookshot.wav", hxd.res.Sound); }) : hxd.res.Sound);
             var owner3: Entity = this.owner;
             var owner2: Entity = this.owner;
             var e: Event = lAudio2.playEventAt(loadCache2, (owner3.cx + owner3.xr) * 24.0, (owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5, null, null, null);
@@ -588,7 +588,7 @@ class HookChain extends Process {
                 this.owner._level.fx.hooked(this, false);
             }
             if (this.audible) {
-                this.owner._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/env/arrow_block.wav", hxd.res.Sound) : hxd.res.Sound), this.owner.get_shootX() + this.dir * this.maxChainLength * this.ratio, this.owner.get_shootY(), 0.75, null, null);
+                this.owner._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/arrow_block.wav", hxd.res.Sound); }) : hxd.res.Sound), this.owner.get_shootX() + this.dir * this.maxChainLength * this.ratio, this.owner.get_shootY(), 0.75, null, null);
             }
             var cd2: Pkg_libs_Cooldown = this.cd;
             for (var43 in cd2.cdList) {
@@ -657,7 +657,7 @@ class HookChain extends Process {
                 var lAudio2: LevelAudio;
                 lAudio2 = this.owner._level.lAudio;
                 var loadCache2: hxd.res.Sound;
-                loadCache2 = (cast hxd.Res.get_loader().loadCache("sfx/active/active_hookpull.wav", hxd.res.Sound) : hxd.res.Sound);
+                loadCache2 = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/active/active_hookpull.wav", hxd.res.Sound); }) : hxd.res.Sound);
                 var owner5: Entity;
                 owner5 = this.owner;
                 var owner2: Entity;
@@ -886,7 +886,7 @@ class HookChain extends Process {
                             var lAudio3: LevelAudio;
                             lAudio3 = this.owner._level.lAudio;
                             var loadCache3: hxd.res.Sound;
-                            loadCache3 = (cast hxd.Res.get_loader().loadCache("sfx/env/arrow_hit.wav", hxd.res.Sound) : hxd.res.Sound);
+                            loadCache3 = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/arrow_hit.wav", hxd.res.Sound); }) : hxd.res.Sound);
                             var owner14: Entity;
                             owner14 = this.owner;
                             var ownerShootX2: Float;
@@ -921,7 +921,7 @@ class HookChain extends Process {
                             var lAudio4: LevelAudio;
                             lAudio4 = this.owner._level.lAudio;
                             var loadCache4: hxd.res.Sound;
-                            loadCache4 = (cast hxd.Res.get_loader().loadCache("sfx/env/arrow_block.wav", hxd.res.Sound) : hxd.res.Sound);
+                            loadCache4 = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/arrow_block.wav", hxd.res.Sound); }) : hxd.res.Sound);
                             var owner17: Entity;
                             owner17 = this.owner;
                             var ownerShootX3: Float;

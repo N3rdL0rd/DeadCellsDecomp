@@ -37,7 +37,7 @@ class TextInput extends Process {
         super(Main.ME);
         this.from = from;
         this.onValidate = onValidate;
-        var var13: hxd.res.Sound = (validSfx == null ? (cast hxd.Res.get_loader().loadCache("sfx/ui/menu_select.wav", hxd.res.Sound) : hxd.res.Sound) : validSfx);
+        var var13: hxd.res.Sound = (validSfx == null ? (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound); }) : hxd.res.Sound) : validSfx);
         this.validSfx = var13;
         super.createRootInLayers(this.parent.root, Const.ROOT_DP_MAX);
         this.controller = Boot.ME.controller.createAccess("confirmation", true);

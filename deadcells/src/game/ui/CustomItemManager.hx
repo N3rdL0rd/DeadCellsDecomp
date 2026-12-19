@@ -610,7 +610,7 @@ class CustomItemManager extends Process {
 
     public function toggleAll(): Void {
         if (this.getItemAt(this.curX, this.curY).isLocked) {
-            Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_error2.wav", hxd.res.Sound) : hxd.res.Sound), null);
+            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_error2.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
             return;
         }
         var isUnavailable: Bool = this.cg.cgData.itemIsLocked(this.getItemAt(this.curX, this.curY).id);
@@ -1049,7 +1049,7 @@ class CustomItemManager extends Process {
                 var763 = false;
             }
             if (var763) {
-                Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_back.wav", hxd.res.Sound) : hxd.res.Sound), null);
+                Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_back.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
                 this.destroyed = true;
                 this.cg.openPrevGroup(cast(this.group, Int));
             } else {
@@ -1091,7 +1091,7 @@ class CustomItemManager extends Process {
                     var848 = false;
                 }
                 if (var848) {
-                    Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_back.wav", hxd.res.Sound) : hxd.res.Sound), null);
+                    Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_back.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
                     this.destroyed = true;
                     this.cg.openNextGroup(cast(this.group, Int));
                 }
@@ -1135,7 +1135,7 @@ class CustomItemManager extends Process {
             var945 = false;
         }
         if (var945) {
-            Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_back.wav", hxd.res.Sound) : hxd.res.Sound), null);
+            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_back.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
             this.destroyed = true;
         }
     }

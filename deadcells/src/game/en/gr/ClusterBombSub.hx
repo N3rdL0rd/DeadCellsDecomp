@@ -23,7 +23,7 @@ class ClusterBombSub extends en.gr.GrenadeSkill {
 
     public override function init(): Void {
         super.init();
-        this.explodeSound = (cast hxd.Res.get_loader().loadCache("sfx/active/active_grenade_explo.wav", hxd.res.Sound) : hxd.res.Sound);
+        this.explodeSound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/active/active_grenade_explo.wav", hxd.res.Sound); }) : hxd.res.Sound);
     }
 
     public override function initGfx(): Void {

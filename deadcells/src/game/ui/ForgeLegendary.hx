@@ -163,7 +163,7 @@ class ForgeLegendary extends Process {
             throw "Cannot access tile when there is multiple pages";
         }
         this.fxPool = new ParticlePool(assetsFx.pages[0], 2048, 30);
-        Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_select.wav", hxd.res.Sound) : hxd.res.Sound), null);
+        Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
         this.currentIdx = 0;
         this.onResize();
         var fb3: FlowBox = this.fb;
@@ -996,7 +996,7 @@ class ForgeLegendary extends Process {
             id = 0;
         }
         if (id != this.currentIdx) {
-            Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound) : hxd.res.Sound), 0.5);
+            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
         }
         this.currentIdx = id;
         this.tw.completeAll();
@@ -1202,7 +1202,7 @@ class ForgeLegendary extends Process {
     };
         }
         if (0.0 < 0.05 && Main.ME.user.itemMeta.f_getIngameLootRatio(upLevel) != old) {
-            Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/upgrade_new_item.wav", hxd.res.Sound) : hxd.res.Sound), null);
+            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/upgrade_new_item.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
         } else {
             var cd3: Cooldown = this.cd;
             var var179: Float = 0.09 * this.cd.baseFps;
@@ -1214,7 +1214,7 @@ class ForgeLegendary extends Process {
                 var74 = false;
             }
             if (!var74) {
-                Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/upgrade_invest.wav", hxd.res.Sound) : hxd.res.Sound), null);
+                Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/upgrade_invest.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
             }
         }
         this.invests++;
@@ -1331,7 +1331,7 @@ class ForgeLegendary extends Process {
                         var29 = false;
                     }
                     if (!var29) {
-                        Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_error2.wav", hxd.res.Sound) : hxd.res.Sound), cast 1);
+                        Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_error2.wav", hxd.res.Sound); }) : hxd.res.Sound), cast 1);
                     }
                     break;
                 }
@@ -1917,7 +1917,7 @@ class ForgeLegendary extends Process {
                 var1250 = false;
             }
             if (var1250) {
-                Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_back.wav", hxd.res.Sound) : hxd.res.Sound), cast 1);
+                Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_back.wav", hxd.res.Sound); }) : hxd.res.Sound), cast 1);
                 var tw2: Tweenie;
                 tw2 = this.tw;
                 var var62: (Void -> Dynamic);

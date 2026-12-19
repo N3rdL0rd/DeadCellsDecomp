@@ -934,7 +934,7 @@ class U28_VacuumCleaner extends en.Mob {
         if (var13 == null) {
             return;
         }
-        pr.Game.ME.curLevel.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_vaccum_ground_release.wav", hxd.res.Sound) : hxd.res.Sound), atkPos[0].cx * 24, atkPos[0].cy * 24, null, null, null);
+        pr.Game.ME.curLevel.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_vaccum_ground_release.wav", hxd.res.Sound); }) : hxd.res.Sound), atkPos[0].cx * 24, atkPos[0].cy * 24, null, null, null);
         var var91: en.mob.U28_VacuumCleaner = this;
         var cx2: Int = atkPos[0].cx;
         var cy2: Int = atkPos[0].cy;

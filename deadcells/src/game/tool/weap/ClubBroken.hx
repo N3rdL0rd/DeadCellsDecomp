@@ -396,7 +396,7 @@ class ClubBroken extends tool.Cooldown.Weapon {
             var14 = false;
         }
         if (var14) {
-            this.owner._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/weapon/weapon_club_ready.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+            this.owner._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/weapon/weapon_club_ready.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null);
             this.woodRechargeFX();
         }
     }

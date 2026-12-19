@@ -52,7 +52,7 @@ class AdeleScythe extends tool.Cooldown.Weapon {
             return;
         }
         var lvl: pr.Level = mob._level;
-        lvl.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/enm/purpleDLC_scytheGhost_spawn.wav", hxd.res.Sound) : hxd.res.Sound), (mob.cx + mob.xr) * 24.0, (mob.cy + mob.yr) * 24.0 - mob.hei * 0.5, null, null, null);
+        lvl.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/purpleDLC_scytheGhost_spawn.wav", hxd.res.Sound); }) : hxd.res.Sound), (mob.cx + mob.xr) * 24.0, (mob.cy + mob.yr) * 24.0 - mob.hei * 0.5, null, null, null);
         var var22: Null<Int> = 1;
         var var23: Null<Bool> = true;
         if (var23 == null) {

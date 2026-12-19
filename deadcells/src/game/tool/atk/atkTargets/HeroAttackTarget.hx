@@ -545,7 +545,7 @@ class HeroAttackTarget extends tool.atk.AttackTargetImpl<en.Hero> {
                     } else {
                         if (canhitFeedback) {
                             Boot.ME.slowMo(0.35, 0.5, false, null);
-                            this.parent._level.lAudio.playEventOn((cast hxd.Res.get_loader().loadCache("sfx/env/explode.wav", hxd.res.Sound) : hxd.res.Sound), this.parent, null, null, null);
+                            this.parent._level.lAudio.playEventOn((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/explode.wav", hxd.res.Sound); }) : hxd.res.Sound), this.parent, null, null, null);
                         }
                         this.parent.onHitGlobalShield(atk);
                         this.parent.substractMoney(Math.ceil(goldToLoose));

@@ -85,7 +85,7 @@ class OilSword extends tool.Cooldown.Weapon {
         }
         if (atk.isSuccess()) {
             if (this.owner.cd.fastCheck.exists(1329594368 | (this.item.permanentId & 2097151))) {
-                this.owner._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/weapon/hit_fire.wav", hxd.res.Sound) : hxd.res.Sound), (e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, null, null, null);
+                this.owner._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/weapon/hit_fire.wav", hxd.res.Sound); }) : hxd.res.Sound), (e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, null, null, null);
             }
             if (e.affects[88].length > 0) {
                 var ownerCd: tool.Cooldown;

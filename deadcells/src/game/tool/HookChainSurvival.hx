@@ -213,7 +213,7 @@ class HookChainSurvival extends Process {
 
     public function retract(): Void {
         var lAudio2: LevelAudio = this.owner._level.lAudio;
-        var loadCache2: hxd.res.Sound = (cast hxd.Res.get_loader().loadCache("sfx/active/active_hookpull.wav", hxd.res.Sound) : hxd.res.Sound);
+        var loadCache2: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/active/active_hookpull.wav", hxd.res.Sound); }) : hxd.res.Sound);
         var owner3: en.mob.AmazonSurvival = this.owner;
         var owner2: en.mob.AmazonSurvival = this.owner;
         var e: Event = lAudio2.playEventAt(loadCache2, (owner3.cx + owner3.xr) * 24.0, (owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5, null, null, null);
@@ -310,7 +310,7 @@ class HookChainSurvival extends Process {
         }
         if (this.audible) {
             var lAudio2: LevelAudio = this.owner._level.lAudio;
-            var loadCache2: hxd.res.Sound = (cast hxd.Res.get_loader().loadCache("sfx/active/active_hookshot.wav", hxd.res.Sound) : hxd.res.Sound);
+            var loadCache2: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/active/active_hookshot.wav", hxd.res.Sound); }) : hxd.res.Sound);
             var owner3: en.mob.AmazonSurvival = this.owner;
             var owner2: en.mob.AmazonSurvival = this.owner;
             var e: Event = lAudio2.playEventAt(loadCache2, (owner3.cx + owner3.xr) * 24.0, (owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5, null, null, null);
@@ -640,7 +640,7 @@ class HookChainSurvival extends Process {
                     eCd = e.cd;
                     eCd._setF(-1690304512, 0.5 * e.cd.baseFps, false);
                 } else {
-                    this.owner._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/env/arrow_block.wav", hxd.res.Sound) : hxd.res.Sound), x, y, null, null, null);
+                    this.owner._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/arrow_block.wav", hxd.res.Sound); }) : hxd.res.Sound), x, y, null, null, null);
                     var cd2: Pkg_libs_Cooldown;
                     cd2 = this.cd;
                     for (var46 in cd2.cdList) {
@@ -829,7 +829,7 @@ class HookChainSurvival extends Process {
                         var336 = false;
                     }
                     if (var336) {
-                        this.owner._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/env/arrow_block.wav", hxd.res.Sound) : hxd.res.Sound), this.wx, this.wy, 0.75, null, null);
+                        this.owner._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/arrow_block.wav", hxd.res.Sound); }) : hxd.res.Sound), this.wx, this.wy, 0.75, null, null);
                         this.oscil = 1.0;
                         this.wx = (this.lastWx + this.wx) / 2.0;
                         this.wy = (this.lastWy + this.wy) / 2.0;

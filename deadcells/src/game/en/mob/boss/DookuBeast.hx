@@ -1922,7 +1922,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 gc.cm.__add(() -> e.kill(), 0, null);
             }
         }
-        gc.cm.__add(() -> this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/npc/Dracula_beast_die.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null), 0, null);
+        gc.cm.__add(() -> this._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Dracula_beast_die.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null), 0, null);
         gc.cm.__add(__anon_29268, 2000, null);
         gc.cm.__add(__anon_29269, 3000, null);
         gc.cm.__add(() -> Audio.ME.stopMusic(null), 0, null);
@@ -2218,7 +2218,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
             this._level.fx.customMask(16777215, cast(var37, Float), 0.04, cast(var38, Float), cast(var38, Float) * 1.5, null);
             this._level.fx.heavyMobDeath(this, 9987943);
-            Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/gpfeedback/jingle_boss_win.wav", hxd.res.Sound) : hxd.res.Sound), null);
+            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/gpfeedback/jingle_boss_win.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
             en.BodyPart.fromEntity(this, [535815], 2.0, cast 2, null, null, null, null, null);
             en.BodyPart.fromEntity(this, [12271937], 2.0, cast 2, null, null, null, null, null);
             this._level.viewport.cancelShake();
@@ -4285,7 +4285,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var66: (Void -> Void);
         var var67: Float;
         var var68: Float;
-        var tex: h3d.mat.Texture = (cast hxd.Res.get_loader().loadCache("rgbCloud.png", hxd.res.Image) : hxd.res.Image).toTexture();
+        var tex: h3d.mat.Texture = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("rgbCloud.png", hxd.res.Image); }) : hxd.res.Image).toTexture();
         tex.set_wrap(h3d.mat.Wrap.Repeat);
         var fogShader: Foggy = new Foggy(tex);
         fogShader.speed__ = 0.015;
@@ -13525,7 +13525,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         (switch (arg0) { case __ClosureCtx_14692.Ctx(__param, _): __param; })._level.fx.customMask(16711680, cast(var373, Float), 0.04, cast(var378, Float), cast(var378, Float) * 1.5, null);
         (switch (arg0) { case __ClosureCtx_14692.Ctx(_, __param): __param; }).playReleaseSfx(null, null, false, 0.0, null);
-        var e: Event = (switch (arg0) { case __ClosureCtx_14692.Ctx(__param, _): __param; })._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_purpleDLC_dookuBeast_laser_loop.wav", hxd.res.Sound) : hxd.res.Sound), 0.65, null, null);
+        var e: Event = (switch (arg0) { case __ClosureCtx_14692.Ctx(__param, _): __param; })._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_purpleDLC_dookuBeast_laser_loop.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.65, null, null);
         e.holdWhile((switch (arg0) { case __ClosureCtx_14692.Ctx(__param, _): __param; }).isLasering, true, 0.2, null);
         (switch (arg0) { case __ClosureCtx_14692.Ctx(__param, _): __param; }).head.unlockHead();
         (switch (arg0) { case __ClosureCtx_14692.Ctx(__param, _): __param; }).head.waitSprFor(cast((switch (arg0) { case __ClosureCtx_14692.Ctx(__param, _): __param; }).onHeroLaserInf.props.duration, Float));
@@ -13588,7 +13588,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         (switch (arg0) { case __ClosureCtx_14697.Ctx(__param, _, _): __param; })._level.fx.customMask(16711680, cast(var63, Float), 0.04, cast(var24, Float), cast(var24, Float) * 1.5, null);
         (switch (arg0) { case __ClosureCtx_14697.Ctx(_, _, __param): __param; }).playReleaseSfx(null, null, false, 0.0, null);
-        var e: Event = (switch (arg0) { case __ClosureCtx_14697.Ctx(__param, _, _): __param; })._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_purpleDLC_dookuBeast_laser_loop.wav", hxd.res.Sound) : hxd.res.Sound), 0.5, null, null);
+        var e: Event = (switch (arg0) { case __ClosureCtx_14697.Ctx(__param, _, _): __param; })._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_purpleDLC_dookuBeast_laser_loop.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5, null, null);
         e.holdWhile((switch (arg0) { case __ClosureCtx_14697.Ctx(__param, _, _): __param; }).isLasering, true, 0.2, null);
         (switch (arg0) { case __ClosureCtx_14697.Ctx(__param, _, _): __param; }).sprite.resetGlowToBaseColor();
         (switch (arg0) { case __ClosureCtx_14697.Ctx(__param, _, _): __param; }).head.unlockHead();
@@ -19130,7 +19130,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 queue8.drainDisabled = false;
             }
         }
-        (switch (arg0) { case __ClosureCtx_14708.Ctx(__param, _): __param; })._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_purpleDLC_dookuBeast_interphase_backgroundCharge.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        (switch (arg0) { case __ClosureCtx_14708.Ctx(__param, _): __param; })._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_purpleDLC_dookuBeast_interphase_backgroundCharge.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null);
         (switch (arg0) { case __ClosureCtx_14708.Ctx(__param, _): __param; }).cancelVelocities();
         (switch (arg0) { case __ClosureCtx_14708.Ctx(__param, _): __param; }).frict = 0.3;
         (switch (arg0) { case __ClosureCtx_14708.Ctx(__param, _): __param; }).disableAllPhysics(true);
@@ -20544,7 +20544,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 gameHero3 = (switch (arg0) { case __ClosureCtx_14692.Ctx(__param, _): __param; })._level.game.hero;
                 gameHero4 = (switch (arg0) { case __ClosureCtx_14692.Ctx(__param, _): __param; })._level.game.hero;
                 (switch (arg0) { case __ClosureCtx_14692.Ctx(__param, _): __param; })._level.fx.shockwave((gameHero3.cx + gameHero3.xr) * 24.0, (gameHero4.cy + gameHero4.yr) * 24.0, 72.0);
-                (switch (arg0) { case __ClosureCtx_14692.Ctx(__param, _): __param; })._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/hero/hero_stun.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+                (switch (arg0) { case __ClosureCtx_14692.Ctx(__param, _): __param; })._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/hero_stun.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null);
                 dookuFist2 = (switch (arg0) { case __ClosureCtx_14692.Ctx(__param, _): __param; }).dookuFist;
                 if (dookuFist2 != null && dookuFist2.parent != null) {
                     dookuFist2.parent.removeChild(dookuFist2);

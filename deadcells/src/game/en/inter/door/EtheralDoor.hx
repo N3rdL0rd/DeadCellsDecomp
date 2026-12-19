@@ -108,7 +108,7 @@ class EtheralDoor extends en.inter.Door {
 
     public override function init(): Void {
         super.init();
-        this.openSfx = (cast hxd.Res.get_loader().loadCache("sfx/active/active_etheral_door_open.wav", hxd.res.Sound) : hxd.res.Sound);
+        this.openSfx = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/active/active_etheral_door_open.wav", hxd.res.Sound); }) : hxd.res.Sound);
         var mobs: Array<en.Mob> = pr.Level.inlineL41(this._level.entitiesByClass, 32068);
         this.cancelMobsPlannedMove(mobs);
         this.bumpOutOfTheDoor(mobs);

@@ -439,7 +439,7 @@ class Tick extends en.Mob {
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, power, null);
         var bullet: en.bu.PoisonSpit = new en.bu.PoisonSpit(this, atk, ang, 16573697, 9967360, 11518754, 13887744, 10192384, 11837440);
         bullet.init();
-        var loadCache2: hxd.res.Resource = hxd.Res.get_loader().loadCache("sfx/weapon/hit_blood.wav", hxd.res.Sound);
+        var loadCache2: hxd.res.Resource = ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/weapon/hit_blood.wav", hxd.res.Sound); });
         bullet.hitSound = bullet.blockSound = (cast loadCache2 : hxd.res.Sound);
         bullet.maxDist = (cast 11) * 1.5 * 24.0;
         this._level.fx.playAnimOld("shot", (bullet.cx + bullet.xr) * 24.0, (bullet.cy + bullet.yr) * 24.0 - bullet.hei * 0.5, this.dir, null, null, null);
@@ -509,7 +509,7 @@ class Tick extends en.Mob {
         this.visible = true;
         super.lockAiS(this.revealDurationS);
         this.spr.get_anim().play("appear", null, null);
-        pr.Game.ME.curLevel.lAudio.playEventOn((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_tick_rising.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
+        pr.Game.ME.curLevel.lAudio.playEventOn((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_tick_rising.wav", hxd.res.Sound); }) : hxd.res.Sound), this, null, null, null);
         var cd2: tool.Cooldown = this.cd;
         var cd3: tool.Cooldown = this.cd;
         var get2: tool.Cooldown.CdInst = this.cd.fastCheck.get(262144000);

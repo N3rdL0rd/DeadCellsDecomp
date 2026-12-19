@@ -29,7 +29,7 @@ class GodAxeWeapon extends tool.Cooldown.Weapon {
                 var lAudio2: LevelAudio;
                 lAudio2 = this.owner._level.lAudio;
                 var loadCache2: hxd.res.Sound;
-                loadCache2 = (cast hxd.Res.get_loader().loadCache("sfx/inter/pick_spear.wav", hxd.res.Sound) : hxd.res.Sound);
+                loadCache2 = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/pick_spear.wav", hxd.res.Sound); }) : hxd.res.Sound);
                 var owner4: en.Hero;
                 owner4 = this.owner;
                 var owner3: en.Hero;

@@ -281,7 +281,7 @@ class EndCollectorPostSmashKS extends GameCinematic {
         pr.Game.ME.curLevel.viewport.bumpDir(this.hero.dir, null);
         this.collectorCorpse.bumpAwayFrom(this.hero, null, null);
         var curLevelLAudio: LevelAudio = pr.Game.ME.curLevel.lAudio;
-        var loadCache2: hxd.res.Sound = (cast hxd.Res.get_loader().loadCache("sfx/enm/enm_zmb_die.wav", hxd.res.Sound) : hxd.res.Sound);
+        var loadCache2: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_zmb_die.wav", hxd.res.Sound); }) : hxd.res.Sound);
         var arg0CollectorCorpse2: en.CollectorCorpse = this.collectorCorpse;
         var arg0CollectorCorpse: en.CollectorCorpse = this.collectorCorpse;
         curLevelLAudio.playEventAt(loadCache2, (arg0CollectorCorpse2.cx + arg0CollectorCorpse2.xr) * 24.0, (arg0CollectorCorpse.cy + arg0CollectorCorpse.yr) * 24.0 - arg0CollectorCorpse.hei * 0.5, null, null, null);

@@ -2151,7 +2151,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
                 this.dir = var362;
                 this.spr.get_anim().play("introAngryLoop", null, null).loop(null);
-                Audio.ME.playSpeechEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_gardener_hoe_charge.wav", hxd.res.Sound) : hxd.res.Sound), null, null);
+                Audio.ME.playSpeechEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_gardener_hoe_charge.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null);
             case "wateringAnticipation":
                 var audioTmp12 = this._level.lAudio;
                 var loaderTmp12 = hxd.Res.get_loader();
@@ -6968,7 +6968,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public static function __anon_29540(gc: __ClosureCtx_14867): Void {
-        (switch (gc) { case __ClosureCtx_14867.Ctx(__param, _): __param; }).cm.__addParallel(() -> (switch (gc) { case __ClosureCtx_14867.Ctx(_, __param): __param; })._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_gardener_die.wav", hxd.res.Sound) : hxd.res.Sound), ((switch (gc) { case __ClosureCtx_14867.Ctx(_, __param): __param; }).cx + (switch (gc) { case __ClosureCtx_14867.Ctx(_, __param): __param; }).xr) * 24.0, ((switch (gc) { case __ClosureCtx_14867.Ctx(_, __param): __param; }).cy + (switch (gc) { case __ClosureCtx_14867.Ctx(_, __param): __param; }).yr) * 24.0 - (switch (gc) { case __ClosureCtx_14867.Ctx(_, __param): __param; }).hei * 0.5, null, null, null), 1600, null);
+        (switch (gc) { case __ClosureCtx_14867.Ctx(__param, _): __param; }).cm.__addParallel(() -> (switch (gc) { case __ClosureCtx_14867.Ctx(_, __param): __param; })._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_gardener_die.wav", hxd.res.Sound); }) : hxd.res.Sound), ((switch (gc) { case __ClosureCtx_14867.Ctx(_, __param): __param; }).cx + (switch (gc) { case __ClosureCtx_14867.Ctx(_, __param): __param; }).xr) * 24.0, ((switch (gc) { case __ClosureCtx_14867.Ctx(_, __param): __param; }).cy + (switch (gc) { case __ClosureCtx_14867.Ctx(_, __param): __param; }).yr) * 24.0 - (switch (gc) { case __ClosureCtx_14867.Ctx(_, __param): __param; }).hei * 0.5, null, null, null), 1600, null);
     }
 
     public static function __anon_29542(): Void {

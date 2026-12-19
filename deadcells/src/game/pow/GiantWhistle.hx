@@ -1012,7 +1012,7 @@ class GiantWhistle extends Power {
             e.bump(0.0, -cast(var74.props.bump, Float), null);
             if ((e.life <= 0 || e.destroyed) && Std.random(100) <= 5) {
                 var var76: (Void -> Event);
-                var76 = () -> this.owner._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/active/rtc_giant_laugh.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+                var76 = () -> this.owner._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/active/rtc_giant_laugh.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null);
                 var var77: (Void -> Void);
                 var77 = var76;
                 haxe.Timer.delay(var77, 2);

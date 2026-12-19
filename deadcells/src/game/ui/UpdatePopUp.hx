@@ -40,7 +40,7 @@ class UpdatePopUp extends Process {
         this.closing = false;
         super(Main.ME);
         this.from = from;
-        var var7: hxd.res.Sound = (validSfx == null ? (cast hxd.Res.get_loader().loadCache("sfx/ui/menu_select.wav", hxd.res.Sound) : hxd.res.Sound) : validSfx);
+        var var7: hxd.res.Sound = (validSfx == null ? (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound); }) : hxd.res.Sound) : validSfx);
         this.validSfx = var7;
         super.createRootInLayers(this.parent.root, Const.ROOT_DP_MAX);
         this.controller = Boot.ME.controller.createAccess("updatePopUp", true);

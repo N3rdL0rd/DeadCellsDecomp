@@ -83,11 +83,11 @@ class ConsoleVideo extends LoreManager {
                 h.visible = false;
                 h.setHeadMode(tool.HeadMode.None, 99999.0, null);
                 this.level.lAudio.playEvent(hxd.Res.load(h.get_infos().sounds.dmg).toSound(), null, null, null);
-                this.level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/hero/stomp_floorbreak.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+                this.level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/stomp_floorbreak.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null);
                 this.get_fx().heavyMobDeath(h, 8136483);
             case "open":
                 this.get_fx().footKick(h);
-                this.level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/inter/door_break.wav", hxd.res.Sound) : hxd.res.Sound), 0.75, null, null);
+                this.level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/door_break.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.75, null, null);
                 this.get_viewport().shakeS(1.0, 0.3, 0.6);
                 this.treasure.open(h);
             case "rocks":

@@ -51,7 +51,7 @@ class MariaRoom extends LoreManager {
             h.inventory.add(itemDrop.item);
             itemDrop.destroy();
             h.onEquipedItemsChange(true);
-            this.level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/inter/pick_active.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+            this.level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/pick_active.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null);
             h.activeSkillsManager.onActiveSkill(0, 0.0);
             for (catEntity in (cast pr.Level.inlineL41(this.level.entitiesByClass, 39194) : Array<en.mob.S_Cat>)) {
                 var catEntityCd: tool.Cooldown;

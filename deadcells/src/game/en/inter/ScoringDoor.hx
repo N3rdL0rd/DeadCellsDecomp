@@ -378,7 +378,7 @@ class ScoringDoor extends en.Interactive {
         var _tween: Tween = arg0Tw.create_(var4, var6, null, 0.0, TType.TBurnOut, cast 1000);
     }, 0, null);
             gc.cm.__add(function() {}, 1000, null);
-            gc.cm.__add(() -> Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/inter/door_iron2.wav", hxd.res.Sound) : hxd.res.Sound), null), 0, null);
+            gc.cm.__add(() -> Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/door_iron2.wav", hxd.res.Sound); }) : hxd.res.Sound), null), 0, null);
             gc.cm.__add(function() {
         var var6: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
@@ -439,7 +439,7 @@ class ScoringDoor extends en.Interactive {
             gc.cm.__add(function() {}, 500, null);
             gc.cm.__add(function() { by.heroHead.cineHeadMode = tool.HeadMode.None; }, 0, null);
             gc.cm.__add(function() {}, 100, null);
-            gc.cm.__add(() -> gc.cm.__addParallel(() -> Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/gpfeedback/daily_doorclose.wav", hxd.res.Sound) : hxd.res.Sound), null), 300, null), 0, null);
+            gc.cm.__add(() -> gc.cm.__addParallel(() -> Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/gpfeedback/daily_doorclose.wav", hxd.res.Sound); }) : hxd.res.Sound), null), 300, null), 0, null);
             gc.cm.__add(function() {
         var var6: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
@@ -523,7 +523,7 @@ class ScoringDoor extends en.Interactive {
         var11.launchGame(var5, null, null);
     };
         } else {
-            this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/inter/door_lock1.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/door_lock1.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
             var var264: String = GetText.inlineL113(Lang.t, "Impossible de l'ouvrir...", null);
             if (by.life > 0 && !by.destroyed) {
                 by.say(var264, null, null, null);
@@ -875,7 +875,7 @@ class ScoringDoor extends en.Interactive {
     }
 
     public static function __anon_24441(gc: __ClosureCtx_10467): Void {
-        (switch (gc) { case __ClosureCtx_10467.Ctx(__param, _): __param; }).cm.__addParallel(() -> (switch (gc) { case __ClosureCtx_10467.Ctx(_, __param): __param; })._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/inter/door_knock.wav", hxd.res.Sound) : hxd.res.Sound), 0.8, null, null), 300, null);
+        (switch (gc) { case __ClosureCtx_10467.Ctx(__param, _): __param; }).cm.__addParallel(() -> (switch (gc) { case __ClosureCtx_10467.Ctx(_, __param): __param; })._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/door_knock.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.8, null, null), 300, null);
     }
 
     public static function __anon_24443(gc: __ClosureCtx_10467): Void {
@@ -887,7 +887,7 @@ class ScoringDoor extends en.Interactive {
     }
 
     public static function __anon_24447(gc: __ClosureCtx_10467): Void {
-        (switch (gc) { case __ClosureCtx_10467.Ctx(__param, _): __param; }).cm.__addParallel(() -> (switch (gc) { case __ClosureCtx_10467.Ctx(_, __param): __param; })._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/inter/door_knock.wav", hxd.res.Sound) : hxd.res.Sound), 0.6, null, null), 550, null);
+        (switch (gc) { case __ClosureCtx_10467.Ctx(__param, _): __param; }).cm.__addParallel(() -> (switch (gc) { case __ClosureCtx_10467.Ctx(_, __param): __param; })._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/door_knock.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.6, null, null), 550, null);
     }
 
     public static function __anon_24449(gc: __ClosureCtx_10467): Void {
@@ -899,7 +899,7 @@ class ScoringDoor extends en.Interactive {
     }
 
     public static function __anon_24453(gc: __ClosureCtx_10467): Void {
-        (switch (gc) { case __ClosureCtx_10467.Ctx(__param, _): __param; }).cm.__addParallel(() -> (switch (gc) { case __ClosureCtx_10467.Ctx(_, __param): __param; })._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/inter/door_knock.wav", hxd.res.Sound) : hxd.res.Sound), 0.6, null, null), 800, null);
+        (switch (gc) { case __ClosureCtx_10467.Ctx(__param, _): __param; }).cm.__addParallel(() -> (switch (gc) { case __ClosureCtx_10467.Ctx(_, __param): __param; })._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/door_knock.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.6, null, null), 800, null);
     }
 
     public static function __anon_24455(gc: __ClosureCtx_10467): Void {

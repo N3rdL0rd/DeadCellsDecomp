@@ -229,7 +229,7 @@ class U28_Steal extends en.Mob {
         var anim: AnimManager = this.spr.get_anim();
         if (!anim.destroyed && anim.stack.length > 0) {
             if (anim.stack[0].group == "run" && (f == 3 || f == 9)) {
-                this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_steal_step.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.getOldSkillInfos("run").props.height, null, null);
+                this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_steal_step.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.getOldSkillInfos("run").props.height, null, null);
             }
         }
     };
@@ -252,7 +252,7 @@ class U28_Steal extends en.Mob {
                 var lAudio2: LevelAudio;
                 lAudio2 = this._level.lAudio;
                 var loadCache2: hxd.res.Sound;
-                loadCache2 = (cast hxd.Res.get_loader().loadCache("sfx/enm/bank_steal_rummage.wav", hxd.res.Sound) : hxd.res.Sound);
+                loadCache2 = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/bank_steal_rummage.wav", hxd.res.Sound); }) : hxd.res.Sound);
                 var goldPile2: en.inter.PileOfGold;
                 goldPile2 = this.goldPile;
                 var goldPile3: en.inter.PileOfGold;

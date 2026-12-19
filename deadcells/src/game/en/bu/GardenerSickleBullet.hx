@@ -421,7 +421,7 @@ class GardenerSickleBullet extends en.Bullet {
                     var lAudio2: LevelAudio;
                     lAudio2 = this._level.lAudio;
                     var loadCache2: hxd.res.Sound;
-                    loadCache2 = (cast hxd.Res.get_loader().loadCache("sfx/active/active_sickle_grab.wav", hxd.res.Sound) : hxd.res.Sound);
+                    loadCache2 = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/active/active_sickle_grab.wav", hxd.res.Sound); }) : hxd.res.Sound);
                     var parent8: Entity;
                     parent8 = this.parent;
                     var parent3: Entity;

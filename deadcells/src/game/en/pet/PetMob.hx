@@ -94,11 +94,11 @@ class PetMob extends en.Mob {
     public static var __clid: Int = hxbit.Serializer.registerClass(en.pet.PetMob);
 
     public function getDepopSound(): hxd.res.Sound {
-        return (cast hxd.Res.get_loader().loadCache("sfx/enm/enm_sidekick_worm_die.wav", hxd.res.Sound) : hxd.res.Sound);
+        return (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_sidekick_worm_die.wav", hxd.res.Sound); }) : hxd.res.Sound);
     }
 
     public function getUseSound(): hxd.res.Sound {
-        return (cast hxd.Res.get_loader().loadCache("sfx/active/active_mushroom_use.wav", hxd.res.Sound) : hxd.res.Sound);
+        return (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/active/active_mushroom_use.wav", hxd.res.Sound); }) : hxd.res.Sound);
     }
 
     public override function init(): Void {
