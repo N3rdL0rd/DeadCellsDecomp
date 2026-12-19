@@ -5565,7 +5565,6 @@ this.applyHudLockFade();
         var cdInst4: tool.Cooldown.CdInst;
         var aRawFinalDmg: Float;
         var f: Float;
-        var cd7: tool.Cooldown;
         var var425: Entity;
         var var434: Entity;
         var var447: Int;
@@ -5767,8 +5766,7 @@ this.applyHudLockFade();
                         this.setAffectS(8, 0.5 * f);
                     }
                 }
-                cd7 = this.cd;
-                cd7._setF(1589641216, 2.0 * this.cd.baseFps, false);
+                this.cd._setS(1589641216, 2.0, false);
             }
             if (a.carrier != null) {
                 var425 = a.carrier;
@@ -15371,8 +15369,7 @@ this.applyHudLockFade();
             }
         }
         this.invisibilityTimer = 0.0;
-        var cd3: tool.Cooldown = this.cd;
-        cd3._setF(1587544064, 5.0 * this.cd.baseFps, false);
+        this.cd._setS(1587544064, 5.0, false);
     }
 
     public function inCombat(): Bool {
@@ -15920,8 +15917,7 @@ this.applyHudLockFade();
             var34 = false;
         }
         if (var34) {
-            var cd4: tool.Cooldown = this.cd;
-            cd4._setF(-1843396608, 0.3 * this.cd.baseFps, false);
+            this.cd._setS(-1843396608, 0.3, false);
         }
         if (onLadder) {
             var151 = CollisionMode.Ladder;
@@ -17080,7 +17076,6 @@ this.applyHudLockFade();
         var var6185: Int;
         var var6195: Bool;
         var var6229: Bool;
-        var cd6: tool.Cooldown;
         var var6263: LevelMap;
         var var6273: Bool;
         var var6276: SpotFlags;
@@ -20906,8 +20901,7 @@ this.applyHudLockFade();
             }
             if (var6229) {
                 this.stopClimbing();
-                cd6 = this.cd;
-                cd6._setF(736100352, 0.7 * this.cd.baseFps, false);
+                this.cd._setS(736100352, 0.7, false);
                 this.dy = 0.2;
             }
         }
@@ -23689,8 +23683,6 @@ this.applyHudLockFade();
         var var5122: LevelMap;
         var var5179: Bool;
         var var5180: Bool;
-        var cd35: tool.Cooldown;
-        var cd36: tool.Cooldown;
         var cd37: tool.Cooldown;
         var cdBaseFps: Float;
         var var5291: LevelMap;
@@ -26409,7 +26401,7 @@ this.applyHudLockFade();
                 var2928.addAreaAffectS(var5, cy10, var2942, 88, propsDuration, Const.scaleHeroValueToTier(propsDps2, var2949), null);
             }
         }
-        if (this.inventory.hasItem("P_DmgPlantedArrow") && !this.cd._hasSetF(-1816133632, cast((cast Data.item.byId.get("P_DmgPlantedArrow") : { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; }).props.tick, Float) * this.cd.baseFps, false)) {
+        if (this.inventory.hasItem("P_DmgPlantedArrow") && !this.cd._hasSetS(-1816133632, cast((cast Data.item.byId.get("P_DmgPlantedArrow") : { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; }).props.tick, Float), false)) {
             inf1 = Data.item.byId.get("P_DmgPlantedArrow");
             var propsDps3: Dynamic = inf1.props.dps;
             if (propsDps3 == null) {
@@ -27351,7 +27343,7 @@ this.applyHudLockFade();
         if (var4011 && this.cd.fastCheck.exists(10485760)) {
             this.setAffectS(75, 99999.0);
         }
-        if (super.getLifeRatio() <= 0.33 && !this.cd._hasSetF(-1807745024, (0.1 + Math.random() * 0.19999999999999998) * this.cd.baseFps, false) && this.visible) {
+        if (super.getLifeRatio() <= 0.33 && !this.cd._hasSetS(-1807745024, (0.1 + Math.random() * 0.19999999999999998), false) && this.visible) {
             if (this.inventory.hasItem("P_U28_PerkGoldPerDamage")) {
                 this._level.fx.bloodDrop(this, (this.cx + this.xr) * 24.0 + Math.random() * 9.0 * (Std.random(2) * 2 - 1), (this.cy + this.yr) * 24.0 - this.hei * 0.5 + (-20.0 + Math.random() * 30.0), 15843890, 12554240);
             } else {
@@ -27412,7 +27404,7 @@ this.applyHudLockFade();
                 }
             }
         }
-        if (!this.cd._hasSetF(-1805647872, 0.1 * this.cd.baseFps, false)) {
+        if (!this.cd._hasSetS(-1805647872, 0.1, false)) {
             if (this._team == null) {
                 e = null;
             } else {
@@ -28065,7 +28057,7 @@ this.applyHudLockFade();
             }
         }
         this.cleanupSidekicks();
-        if (this.affects[86].length > 0 && !this.cd._hasSetF(-1803550720, 0.06 * this.cd.baseFps, false)) {
+        if (this.affects[86].length > 0 && !this.cd._hasSetS(-1803550720, 0.06, false)) {
             this._level.fx.adeleScytheShield(this);
         }
         if (this.affects[96].length <= 0) {
@@ -28135,10 +28127,8 @@ this.applyHudLockFade();
         }
         if (var5180 && !this.mainSkillsManager.canPreventStuckInWall(this.cx, this.cy)) {
             if (!this.cd.fastCheck.exists(333447168)) {
-                cd35 = this.cd;
-                cd35._setF(333447168, 99999.0 * this.cd.baseFps, false);
-                cd36 = this.cd;
-                cd36._setF(335544320, 0.1 * this.cd.baseFps, false);
+                this.cd._setS(333447168, 99999.0, false);
+                this.cd._setS(335544320, 0.1, false);
             }
             if (!this.cd.fastCheck.exists(335544320)) {
                 cd37 = this.cd;
@@ -28177,7 +28167,7 @@ this.applyHudLockFade();
             this.diminishingReturns[1] = 0;
             this.diminishingReturnsTimers[1] = 0.0;
         }
-        if (this.affects[114].length > 0 && !this.cd._hasSetF(-1799356416, cast((cast Data.affix.byId.get("LightningAoe") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.coolDown, Float) * this.cd.baseFps, false)) {
+        if (this.affects[114].length > 0 && !this.cd._hasSetS(-1799356416, cast((cast Data.affix.byId.get("LightningAoe") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.coolDown, Float), false)) {
             inf = Data.affix.byId.get("LightningAoe");
             var n: Int = 0;
             if (this._team == null) {
@@ -28944,7 +28934,7 @@ this.applyHudLockFade();
             }
             var group2: Int = (cast levelById.get(var6235.id) : { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<Dynamic>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<Dynamic>; var name: String; var nextLevels: Array<Dynamic>; var parallax: Array<Dynamic>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<Dynamic>; var specificSubBiome: Array<Dynamic>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; }).group;
             if (group2 != 1) {
-                if (!this.cd._hasSetF(-1797259264, this.modBloodthirstDamageDelay * this.cd.baseFps, false)) {
+                if (!this.cd._hasSetS(-1797259264, this.modBloodthirstDamageDelay, false)) {
                     dps = this.maxLife * this.modBloodthirstDamageValue;
                     atk = tool.atk.AttackUtils.createFromMob(null, this.modBloodthirstDamageDelay * dps, null);
                     atk.addTag(7);
@@ -28982,7 +28972,7 @@ this.applyHudLockFade();
             }
         }
         if (var6302 || pr.Game.ME != null && pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) && var6290.infos.group != 3 && var6290.infos.group != 1) {
-            if (this.darknessCounter >= this.get_darknessCounterMax() && !this.cd._hasSetF(-1795162112, 0.33 * this.cd.baseFps, false)) {
+            if (this.darknessCounter >= this.get_darknessCounterMax() && !this.cd._hasSetS(-1795162112, 0.33, false)) {
                 var6385 = (this.darknessCounter / this.get_darknessCounterMax() - 1.0) / (this.darknessHitPowerMaxRatio - 1.0);
                 overflowRatio = (var6385 < 0.0 ? 0.0 : (var6385 > 1.0 ? 1.0 : var6385));
                 dmg = this.darknessHitPowerMin + overflowRatio * (this.darknessHitPowerMax - this.darknessHitPowerMin);

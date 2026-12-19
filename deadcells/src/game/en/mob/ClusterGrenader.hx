@@ -490,8 +490,7 @@ class ClusterGrenader extends en.Mob {
         } else {
             gSpr.setEmptyTexture();
         }
-        var gCd3: tool.Cooldown = g.cd;
-        gCd3._setF(369098752, 99999.0 * g.cd.baseFps, false);
+        g.cd._setS(369098752, 99999.0, false);
         g.throwUsingFakePhysics(var7[0], var4[0]);
         g.onFixedUpdate = () -> {
         var var4_: LevelMap;
@@ -629,8 +628,7 @@ class ClusterGrenader extends en.Mob {
             var134 = false;
         }
         if (var134) {
-            var cd3: tool.Cooldown = g.cd;
-            cd3._setF(369098752, cast(inf.props.triggerDelay, Float) * (this.elite ? 0.8 : 1.0) * g.cd.baseFps, false);
+            g.cd._setS(369098752, cast(inf.props.triggerDelay, Float) * (this.elite ? 0.8 : 1.0), false);
         }
         return;
         };
@@ -718,8 +716,7 @@ class ClusterGrenader extends en.Mob {
             var16 = ((aTarget2.cx + aTarget2.xr) * 24.0 < var36 * 24.0 ? -1 : 1);
         }
         mvWalk.hJump(propsDistance * -var16, 0.75, 1.5, false);
-        var cd2: tool.Cooldown = this.cd;
-        cd2._setF(562036736, 2.0 * this.cd.baseFps, false);
+        this.cd._setS(562036736, 2.0, false);
         this._level.fx.landSmoke((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null);
         return;
     };

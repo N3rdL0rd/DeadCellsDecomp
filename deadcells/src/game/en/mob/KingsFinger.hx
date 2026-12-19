@@ -454,8 +454,7 @@ class KingsFinger extends en.Mob {
             var12 = false;
         }
         if (var12) {
-            var cd2: tool.Cooldown = this.cd;
-            cd2._setF(2067791872, cast(inf2.props.duration, Float) * this.cd.baseFps, false);
+            this.cd._setS(2067791872, cast(inf2.props.duration, Float), false);
             this.lookAt(this.aTarget);
             var play2: AnimManager = this.spr.get_anim().play(inf2.chargeAnim, null, null);
             if (!play2.destroyed && play2.stack.length > 0) {
@@ -786,7 +785,7 @@ class KingsFinger extends en.Mob {
                     var227 = false;
                 }
                 if (var227 && e1.cy >= this.cy - 2 && this.cy + 1 >= e1.cy) {
-                    if (!e1.cd._hasSetF(1887436800, cast(inf.props.effectCD, Float) * e1.cd.baseFps, false)) {
+                    if (!e1.cd._hasSetS(1887436800, cast(inf.props.effectCD, Float), false)) {
                         a = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
                         tool.atk.AttackUtils.hit(a, e1);
                         if (a.isSuccess()) {

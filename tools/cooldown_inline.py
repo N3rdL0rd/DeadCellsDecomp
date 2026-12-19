@@ -67,6 +67,9 @@ HELPER_TEXT = '''
     }
 '''
 
+HELPER_NAMES = ('_setF', '_hasSetF', '_setS', '_hasSetS', '_unsetK')
+
+
 def _helper_blocks() -> dict[str, str]:
     blocks = re.split(r'\n(?=    public inline function )', HELPER_TEXT.strip('\n'))
     return {re.search(r'inline function (\w+)\(', b).group(1): b.rstrip('\n') + '\n' for b in blocks}
@@ -319,12 +322,13 @@ def to_seconds(body: str, stats: dict) -> str:
         r = m.group('r')
         head = body[:m.start()]
         bm = list(re.finditer(r'^[ \t]*(?:var )?' + re.escape(r) + r'(?:: tool\.Cooldown)? = ' + re.escape(x) + r';\n', head, re.M))
-        if not bm or m.start() - bm[-1].end() > 400:
+        if not bm:
             continue
         b = bm[-1]
         rest = body[m.end():]
         between = body[b.end():m.start()]
-        if _used_later(rest, [r]) or re.search(r'\b' + re.escape(r) + r'\b', between):
+        # the receiver must be bound directly before the call, or its evaluation order changes
+        if between.strip() or _used_later(rest, [r]):
             continue
         new = f"{m['i']}{x}._setS({m['k']}, {e}, false);\n"
         body = body[:b.start()] + body[b.end():m.start()] + new + body[m.end():]
@@ -337,6 +341,8 @@ def fold_text(text: str, stats: dict) -> str:
     edits = []
     for cls in src.classes:
         for m in cls.methods:
+            if m.name in HELPER_NAMES:
+                continue  # never fold the helpers' own bodies
             body = text[m.body_start:m.end]
             if 'fastCheck.get(' not in body and '_getCdObject(' not in body:
                 continue

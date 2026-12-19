@@ -859,8 +859,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
             case 2:
                 this.spr.get_anim().play("atkD", null, null).play("atkDEnd", 99999, true);
         }
-        var cd2: tool.Cooldown = this.cd;
-        cd2._setF(-1698693120, 1.5 * this.cd.baseFps, false);
+        this.cd._setS(-1698693120, 1.5, false);
         a.playReleaseSfx(null, null, false, 0.0, null);
         return;
     };
@@ -894,8 +893,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
                     this.spr.get_anim().play("atkDtoIdle", null, null).stopOnLastFrame();
             }
             this.unlockAi();
-            var arg0Cd: tool.Cooldown = this.cd;
-            arg0Cd._setF(-1696595968, 1.2 * this.cd.baseFps, false);
+            this.cd._setS(-1696595968, 1.2, false);
         }
     };
     }
