@@ -193,7 +193,7 @@ class Medusa extends en.mob.Boss {
                 var var100: LevelMap;
                 var var102: Int;
                 var var103: Int;
-                if (cx2 < 0 || cx2 >= var71.wid || var76 < 0 || var76 >= var71.hei || var71.collisions[cx2 + var76 * var71.wid] & 1 != 0) {
+                if (var71.hasColl(cx2, var76)) {
                     var yr2: Float;
                     yr2 = this.yr;
                     var var20: LevelMap = (this._level == null ? null : this._level.map);
@@ -304,7 +304,7 @@ class Medusa extends en.mob.Boss {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= pivot2.wid || var28 < 0 || var28 >= pivot2.hei || pivot2.collisions[arg0Cx + var28 * pivot2.wid] & 1 != 0) {
+                if (pivot2.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -382,7 +382,7 @@ class Medusa extends en.mob.Boss {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= pivot2.wid || var28 < 0 || var28 >= pivot2.hei || pivot2.collisions[arg0Cx + var28 * pivot2.wid] & 1 != 0) {
+                if (pivot2.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;

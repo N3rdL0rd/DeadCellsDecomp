@@ -598,7 +598,7 @@ class RunicShrine extends en.Interactive {
                     var var98: LevelMap;
                     var var100: Int;
                     var var101: Int;
-                    if (cx2 < 0 || cx2 >= var73.wid || var75 < 0 || var75 >= var73.hei || var73.collisions[cx2 + var75 * var73.wid] & 1 != 0) {
+                    if (var73.hasColl(cx2, var75)) {
                         var yr2: Float;
                         yr2 = this.yr;
                         var var10: LevelMap = (this._level == null ? null : this._level.map);
@@ -656,7 +656,7 @@ class RunicShrine extends en.Interactive {
                     var var158: LevelMap;
                     var var160: Int;
                     var var161: Int;
-                    if (byCx < 0 || byCx >= var121.wid || var126 < 0 || var126 >= var121.hei || var121.collisions[byCx + var126 * var121.wid] & 1 != 0) {
+                    if (var121.hasColl(byCx, var126)) {
                         var byYr: Float;
                         byYr = by.yr;
                         var var146: LevelMap = (by._level == null ? null : by._level.map);
@@ -712,7 +712,7 @@ class RunicShrine extends en.Interactive {
                 cx3 = this.cx;
                 var cy2: Int;
                 cy2 = this.cy;
-                var32 = cx3 < 0 || cx3 >= var181.wid || cy2 < 0 || cy2 >= var181.hei || var181.collisions[cx3 + cy2 * var181.wid] & 1 != 0;
+                var32 = var181.hasColl(cx3, cy2);
             }
             var var213: Bool;
             if (var32) {
@@ -739,7 +739,7 @@ class RunicShrine extends en.Interactive {
                     var var291: LevelMap;
                     var var45: Bool;
                     if (var222 >= 0 && var222 < var258.wid && var233 >= 0 && var233 < var258.hei) {
-                        if (var222 < 0 || var222 >= var258.wid || var233 < 0 || var233 >= var258.hei || var258.collisions[var222 + var233 * var258.wid] & 1 != 0 && var258.collisions[var222 + var233 * var258.wid] & 4 == 0) {
+                        if (var258.hasColl(var222, var233) && var258.collisions[var222 + var233 * var258.wid] & 4 == 0) {
                             if (false) {
                                 if (by._level == null) {
                                     var291 = null;
@@ -817,7 +817,7 @@ class RunicShrine extends en.Interactive {
                         var var22: LevelMap;
                         var var52: Bool;
                         if (var242 >= 0 && var242 < var361.wid && var253 >= 0 && var253 < var361.hei) {
-                            if (var242 < 0 || var242 >= var361.wid || var253 < 0 || var253 >= var361.hei || var361.collisions[var242 + var253 * var361.wid] & 1 != 0 && var361.collisions[var242 + var253 * var361.wid] & 4 == 0) {
+                            if (var361.hasColl(var242, var253) && var361.collisions[var242 + var253 * var361.wid] & 4 == 0) {
                                 if (false) {
                                     if (by._level == null) {
                                         var22 = null;
@@ -1251,7 +1251,7 @@ class RunicShrine extends en.Interactive {
                 cx4 = this.cx;
                 var cy3: Int;
                 cy3 = this.cy;
-                var799 = cx4 < 0 || cx4 >= var778.wid || cy3 < 0 || cy3 >= var778.hei || var778.collisions[cx4 + cy3 * var778.wid] & 1 != 0;
+                var799 = var778.hasColl(cx4, cy3);
             } else {
                 var799 = true;
             }

@@ -723,7 +723,7 @@ class GardenerStage extends Cliff {
                         var var133: LevelMap;
                         var var135: Int;
                         var var136: Int;
-                        if (heroCx < 0 || heroCx >= var103.wid || var107 < 0 || var107 >= var103.hei || var103.collisions[heroCx + var107 * var103.wid] & 1 != 0) {
+                        if (var103.hasColl(heroCx, var107)) {
                             var heroYr: Float;
                             heroYr = hero.yr;
                             var var31: LevelMap = (hero._level == null ? null : hero._level.map);

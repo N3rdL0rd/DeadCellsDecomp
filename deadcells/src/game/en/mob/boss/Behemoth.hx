@@ -115,7 +115,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -192,7 +192,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     }
                     arg0Cx = this.cx;
                     var28 = this.cy + 1;
-                    if (arg0Cx < 0 || arg0Cx >= var25.wid || var28 < 0 || var28 >= var25.hei || var25.collisions[arg0Cx + var28 * var25.wid] & 1 != 0) {
+                    if (var25.hasColl(arg0Cx, var28)) {
                         arg0Yr = this.yr;
                         if (this._level == null) {
                             var10 = null;
@@ -653,14 +653,14 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var162 = this;
             cy2 = var162.cy;
             var165 = var162.cy + 1;
-            if (cx < 0 || cx >= var35.wid || var165 < 0 || var165 >= var35.hei || var35.collisions[cx + var165 * var35.wid] & 1 != 0) {
+            if (var35.hasColl(cx, var165)) {
                 if (this._level == null) {
                     var36 = null;
                 } else {
                     var36 = this._level.map;
                 }
                 cy3 = this.cy;
-                var38 = cx < 0 || cx >= var36.wid || cy3 < 0 || cy3 >= var36.hei || var36.collisions[cx + cy3 * var36.wid] & 1 != 0;
+                var38 = var36.hasColl(cx, cy3);
             } else {
                 var38 = true;
             }
@@ -688,14 +688,14 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var247 = this;
             cy5 = var247.cy;
             var250 = var247.cy + 1;
-            if (cx < 0 || cx >= var244.wid || var250 < 0 || var250 >= var244.hei || var244.collisions[cx + var250 * var244.wid] & 1 != 0) {
+            if (var244.hasColl(cx, var250)) {
                 if (this._level == null) {
                     var270 = null;
                 } else {
                     var270 = this._level.map;
                 }
                 cy6 = this.cy;
-                var291 = cx < 0 || cx >= var270.wid || cy6 < 0 || cy6 >= var270.hei || var270.collisions[cx + cy6 * var270.wid] & 1 != 0;
+                var291 = var270.hasColl(cx, cy6);
             } else {
                 var291 = true;
             }
@@ -1040,7 +1040,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         var var80: LevelMap;
                         var var82: Int;
                         var var83: Int;
-                        if (cx2 < 0 || cx2 >= var53.wid || var56 < 0 || var56 >= var53.hei || var53.collisions[cx2 + var56 * var53.wid] & 1 != 0) {
+                        if (var53.hasColl(cx2, var56)) {
                             var yr2: Float;
                             yr2 = this.yr;
                             var var11: LevelMap = (this._level == null ? null : this._level.map);

@@ -589,7 +589,7 @@ class Swamp extends BiomeDisp {
                         lmap2 = this.lmap;
                         var117 = rect.x + i;
                         var120 = rect.y - 1;
-                        var51 = var117 < 0 || var117 >= lmap2.wid || var120 < 0 || var120 >= lmap2.hei || lmap2.collisions[var117 + var120 * lmap2.wid] & 1 != 0;
+                        var51 = lmap2.hasColl(var117, var120);
                     } else {
                         var51 = false;
                     }

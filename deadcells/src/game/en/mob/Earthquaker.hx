@@ -67,7 +67,7 @@ class Earthquaker extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -143,7 +143,7 @@ class Earthquaker extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -221,7 +221,7 @@ class Earthquaker extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -495,7 +495,7 @@ class Earthquaker extends en.Mob {
             }
             var this_Cx: Int = this_.cx;
             var this_Cy: Int = this_.cy;
-            var14 = this_Cx < 0 || this_Cx >= var10.wid || this_Cy < 0 || this_Cy >= var10.hei || var10.collisions[this_Cx + this_Cy * var10.wid] & 1 != 0;
+            var14 = var10.hasColl(this_Cx, this_Cy);
         }
         if (var14) {
             var94 = this.sightCheckCase(this_.cx - 1, this_.cy, false, null) || this.sightCheckCase(this_.cx + 1, this_.cy, false, null);
@@ -515,7 +515,7 @@ class Earthquaker extends en.Mob {
                     var140 = var6._level.map;
                 }
                 if (var103 >= 0 && var103 < var140.wid && var117 >= 0 && var117 < var140.hei) {
-                    if (var103 < 0 || var103 >= var140.wid || var117 < 0 || var117 >= var140.hei || var140.collisions[var103 + var117 * var140.wid] & 1 != 0 && var140.collisions[var103 + var117 * var140.wid] & 4 == 0) {
+                    if (var140.hasColl(var103, var117) && var140.collisions[var103 + var117 * var140.wid] & 4 == 0) {
                         if (false) {
                             if (var6._level == null) {
                                 var17 = null;
@@ -598,7 +598,7 @@ class Earthquaker extends en.Mob {
                         var242 = var6._level.map;
                     }
                     if (var126 >= 0 && var126 < var242.wid && var137 >= 0 && var137 < var242.hei) {
-                        if (var126 < 0 || var126 >= var242.wid || var137 < 0 || var137 >= var242.hei || var242.collisions[var126 + var137 * var242.wid] & 1 != 0 && var242.collisions[var126 + var137 * var242.wid] & 4 == 0) {
+                        if (var242.hasColl(var126, var137) && var242.collisions[var126 + var137 * var242.wid] & 4 == 0) {
                             if (false) {
                                 if (var6._level == null) {
                                     var36 = null;
@@ -1174,7 +1174,7 @@ class Earthquaker extends en.Mob {
             }
             var infCx: Int = inf.cx;
             var infCy: Int = inf.cy;
-            var14 = infCx < 0 || infCx >= var10.wid || infCy < 0 || infCy >= var10.hei || var10.collisions[infCx + infCy * var10.wid] & 1 != 0;
+            var14 = var10.hasColl(infCx, infCy);
         }
         if (var14) {
             var94 = this.sightCheckCase(inf.cx - 1, inf.cy, false, null) || this.sightCheckCase(inf.cx + 1, inf.cy, false, null);
@@ -1194,7 +1194,7 @@ class Earthquaker extends en.Mob {
                     var140 = var6._level.map;
                 }
                 if (var103 >= 0 && var103 < var140.wid && var117 >= 0 && var117 < var140.hei) {
-                    if (var103 < 0 || var103 >= var140.wid || var117 < 0 || var117 >= var140.hei || var140.collisions[var103 + var117 * var140.wid] & 1 != 0 && var140.collisions[var103 + var117 * var140.wid] & 4 == 0) {
+                    if (var140.hasColl(var103, var117) && var140.collisions[var103 + var117 * var140.wid] & 4 == 0) {
                         if (false) {
                             if (var6._level == null) {
                                 var17 = null;
@@ -1277,7 +1277,7 @@ class Earthquaker extends en.Mob {
                         var242 = var6._level.map;
                     }
                     if (var126 >= 0 && var126 < var242.wid && var137 >= 0 && var137 < var242.hei) {
-                        if (var126 < 0 || var126 >= var242.wid || var137 < 0 || var137 >= var242.hei || var242.collisions[var126 + var137 * var242.wid] & 1 != 0 && var242.collisions[var126 + var137 * var242.wid] & 4 == 0) {
+                        if (var242.hasColl(var126, var137) && var242.collisions[var126 + var137 * var242.wid] & 4 == 0) {
                             if (false) {
                                 if (var6._level == null) {
                                     var36 = null;
@@ -1853,7 +1853,7 @@ class Earthquaker extends en.Mob {
             }
             var infCx: Int = inf.cx;
             var infCy: Int = inf.cy;
-            var14 = infCx < 0 || infCx >= var10.wid || infCy < 0 || infCy >= var10.hei || var10.collisions[infCx + infCy * var10.wid] & 1 != 0;
+            var14 = var10.hasColl(infCx, infCy);
         }
         if (var14) {
             var94 = this.sightCheckCase(inf.cx - 1, inf.cy, false, null) || this.sightCheckCase(inf.cx + 1, inf.cy, false, null);
@@ -1873,7 +1873,7 @@ class Earthquaker extends en.Mob {
                     var140 = var6._level.map;
                 }
                 if (var103 >= 0 && var103 < var140.wid && var117 >= 0 && var117 < var140.hei) {
-                    if (var103 < 0 || var103 >= var140.wid || var117 < 0 || var117 >= var140.hei || var140.collisions[var103 + var117 * var140.wid] & 1 != 0 && var140.collisions[var103 + var117 * var140.wid] & 4 == 0) {
+                    if (var140.hasColl(var103, var117) && var140.collisions[var103 + var117 * var140.wid] & 4 == 0) {
                         if (false) {
                             if (var6._level == null) {
                                 var17 = null;
@@ -1956,7 +1956,7 @@ class Earthquaker extends en.Mob {
                         var242 = var6._level.map;
                     }
                     if (var126 >= 0 && var126 < var242.wid && var137 >= 0 && var137 < var242.hei) {
-                        if (var126 < 0 || var126 >= var242.wid || var137 < 0 || var137 >= var242.hei || var242.collisions[var126 + var137 * var242.wid] & 1 != 0 && var242.collisions[var126 + var137 * var242.wid] & 4 == 0) {
+                        if (var242.hasColl(var126, var137) && var242.collisions[var126 + var137 * var242.wid] & 4 == 0) {
                             if (false) {
                                 if (var6._level == null) {
                                     var36 = null;
@@ -2401,14 +2401,14 @@ class Earthquaker extends en.Mob {
                 var30 = this._level.map;
             }
             var cy2: Int = this.cy;
-            if (!(x < 0 || x >= var30.wid || cy2 < 0 || cy2 >= var30.hei || var30.collisions[x + cy2 * var30.wid] & 1 != 0)) {
+            if (!(var30.hasColl(x, cy2))) {
                 if (this._level == null) {
                     var32 = null;
                 } else {
                     var32 = this._level.map;
                 }
                 var var104: Int = this.cy + 1;
-                var36 = x < 0 || x >= var32.wid || var104 < 0 || var104 >= var32.hei || var32.collisions[x + var104 * var32.wid] & 1 != 0;
+                var36 = var32.hasColl(x, var104);
             } else {
                 var36 = false;
             }
@@ -2499,14 +2499,14 @@ class Earthquaker extends en.Mob {
                 var28 = this._level.map;
             }
             var cy2: Int = this.cy;
-            if (!(x < 0 || x >= var28.wid || cy2 < 0 || cy2 >= var28.hei || var28.collisions[x + cy2 * var28.wid] & 1 != 0)) {
+            if (!(var28.hasColl(x, cy2))) {
                 if (this._level == null) {
                     var30 = null;
                 } else {
                     var30 = this._level.map;
                 }
                 var var156: Int = this.cy + 1;
-                var34 = x < 0 || x >= var30.wid || var156 < 0 || var156 >= var30.hei || var30.collisions[x + var156 * var30.wid] & 1 != 0;
+                var34 = var30.hasColl(x, var156);
             } else {
                 var34 = false;
             }
@@ -2636,7 +2636,7 @@ class Earthquaker extends en.Mob {
             }
             var infCx: Int = inf.cx;
             var infCy: Int = inf.cy;
-            var14 = infCx < 0 || infCx >= var10.wid || infCy < 0 || infCy >= var10.hei || var10.collisions[infCx + infCy * var10.wid] & 1 != 0;
+            var14 = var10.hasColl(infCx, infCy);
         }
         if (var14) {
             var94 = this.sightCheckCase(inf.cx - 1, inf.cy, false, null) || this.sightCheckCase(inf.cx + 1, inf.cy, false, null);
@@ -2656,7 +2656,7 @@ class Earthquaker extends en.Mob {
                     var140 = var6._level.map;
                 }
                 if (var103 >= 0 && var103 < var140.wid && var117 >= 0 && var117 < var140.hei) {
-                    if (var103 < 0 || var103 >= var140.wid || var117 < 0 || var117 >= var140.hei || var140.collisions[var103 + var117 * var140.wid] & 1 != 0 && var140.collisions[var103 + var117 * var140.wid] & 4 == 0) {
+                    if (var140.hasColl(var103, var117) && var140.collisions[var103 + var117 * var140.wid] & 4 == 0) {
                         if (false) {
                             if (var6._level == null) {
                                 var17 = null;
@@ -2739,7 +2739,7 @@ class Earthquaker extends en.Mob {
                         var242 = var6._level.map;
                     }
                     if (var126 >= 0 && var126 < var242.wid && var137 >= 0 && var137 < var242.hei) {
-                        if (var126 < 0 || var126 >= var242.wid || var137 < 0 || var137 >= var242.hei || var242.collisions[var126 + var137 * var242.wid] & 1 != 0 && var242.collisions[var126 + var137 * var242.wid] & 4 == 0) {
+                        if (var242.hasColl(var126, var137) && var242.collisions[var126 + var137 * var242.wid] & 4 == 0) {
                             if (false) {
                                 if (var6._level == null) {
                                     var36 = null;
@@ -3177,7 +3177,7 @@ class Earthquaker extends en.Mob {
                 var31 = this._level.map;
             }
             fallCy2 = this.fallCy;
-            if (!(x < 0 || x >= var31.wid || fallCy2 < 0 || fallCy2 >= var31.hei || var31.collisions[x + fallCy2 * var31.wid] & 1 != 0)) {
+            if (!(var31.hasColl(x, fallCy2))) {
                 cy2 = this.cy;
                 if (this._level == null) {
                     var35 = null;
@@ -3287,7 +3287,7 @@ class Earthquaker extends en.Mob {
         var var58: Bool;
         if (hcx < 0 || hcx >= var9.wid || hcy + 1 < 0 || hcy + 1 >= var9.hei || var9.collisions[hcx + (hcy + 1) * var9.wid] & 1 != 0) {
             var var15: LevelMap = (this._level == null ? null : this._level.map);
-            var58 = !(hcx < 0 || hcx >= var15.wid || hcy < 0 || hcy >= var15.hei || var15.collisions[hcx + hcy * var15.wid] & 1 != 0);
+            var58 = !(var15.hasColl(hcx, hcy));
         } else {
             var58 = false;
         }

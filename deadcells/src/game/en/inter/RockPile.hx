@@ -278,7 +278,7 @@ class RockPile extends en.Interactive {
             var4 = Std.int(e.x / 24.0);
             var var43: Int;
             var43 = Std.int((e.y + 2.0) / 24.0);
-            if (!(var4 < 0 || var4 >= var10.wid || var43 < 0 || var43 >= var10.hei || var10.collisions[var4 + var43 * var10.wid] & 1 != 0)) {
+            if (!(var10.hasColl(var4, var43))) {
                 e.onGround = false;
             }
             if (!e.onGround) {
@@ -306,7 +306,7 @@ class RockPile extends en.Interactive {
                     var var111: LevelMap;
                     var var113: Int;
                     var var114: Int;
-                    if (cx2 < 0 || cx2 >= var79.wid || var84 < 0 || var84 >= var79.hei || var79.collisions[cx2 + var84 * var79.wid] & 1 != 0) {
+                    if (var79.hasColl(cx2, var84)) {
                         var yr2: Float;
                         yr2 = this.yr;
                         var var25: LevelMap = (this._level == null ? null : this._level.map);
@@ -358,7 +358,7 @@ class RockPile extends en.Interactive {
                 var145 = Std.int(e.x / 24.0);
                 var var151: Int;
                 var151 = Std.int((e.y + 2.0) / 24.0);
-                var168 = var145 < 0 || var145 >= var140.wid || var151 < 0 || var151 >= var140.hei || var140.collisions[var145 + var151 * var140.wid] & 1 != 0;
+                var168 = var140.hasColl(var145, var151);
             } else {
                 var168 = false;
             }

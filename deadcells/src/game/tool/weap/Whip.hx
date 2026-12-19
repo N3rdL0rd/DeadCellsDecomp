@@ -591,7 +591,7 @@ class Whip extends tool.Cooldown.Weapon {
             var map2: LevelMap = this.owner._level.map;
             var eCx: Int = e.cx;
             var eCy: Int = e.cy;
-            var710 = eCx < 0 || eCx >= map2.wid || eCy < 0 || eCy >= map2.hei || map2.collisions[eCx + eCy * map2.wid] & 1 != 0;
+            var710 = map2.hasColl(eCx, eCy);
         } else {
             return false;
         }
@@ -613,7 +613,7 @@ class Whip extends tool.Cooldown.Weapon {
                 eCx2 = e.cx;
                 var eCy2: Int;
                 eCy2 = e.cy;
-                var734 = eCx2 < 0 || eCx2 >= var28.wid || eCy2 < 0 || eCy2 >= var28.hei || var28.collisions[eCx2 + eCy2 * var28.wid] & 1 != 0;
+                var734 = var28.hasColl(eCx2, eCy2);
             }
         } else {
             return true;
@@ -637,7 +637,7 @@ class Whip extends tool.Cooldown.Weapon {
             var var36: LevelMap;
             var var48: Bool;
             if (var756 >= 0 && var756 < var794.wid && var769 >= 0 && var769 < var794.hei) {
-                if (var756 < 0 || var756 >= var794.wid || var769 < 0 || var769 >= var794.hei || var794.collisions[var756 + var769 * var794.wid] & 1 != 0 && var794.collisions[var756 + var769 * var794.wid] & 4 == 0) {
+                if (var794.hasColl(var756, var769) && var794.collisions[var756 + var769 * var794.wid] & 4 == 0) {
                     if (var712) {
                         if (owner3._level == null) {
                             var36 = null;
@@ -715,7 +715,7 @@ class Whip extends tool.Cooldown.Weapon {
                 var var46: LevelMap;
                 var var52: Bool;
                 if (var778 >= 0 && var778 < var899.wid && var791 >= 0 && var791 < var899.hei) {
-                    if (var778 < 0 || var778 >= var899.wid || var791 < 0 || var791 >= var899.hei || var899.collisions[var778 + var791 * var899.wid] & 1 != 0 && var899.collisions[var778 + var791 * var899.wid] & 4 == 0) {
+                    if (var899.hasColl(var778, var791) && var899.collisions[var778 + var791 * var899.wid] & 4 == 0) {
                         if (var712) {
                             if (owner3._level == null) {
                                 var46 = null;

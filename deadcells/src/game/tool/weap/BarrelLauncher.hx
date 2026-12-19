@@ -65,7 +65,7 @@ class BarrelLauncher extends tool.weap.BaseBow {
         var owner2: en.Hero = this.owner;
         var var7: LevelMap = (owner2._level == null ? null : owner2._level.map);
         var var24: Int = this.owner.cy - 2;
-        var throughWall: Bool = cx < 0 || cx >= var7.wid || var24 < 0 || var24 >= var7.hei || var7.collisions[cx + var24 * var7.wid] & 1 != 0 || !this.owner.sightCheckCase(cx, this.owner.cy - 2, false, (null : Null<Int>));
+        var throughWall: Bool = var7.hasColl(cx, var24) || !this.owner.sightCheckCase(cx, this.owner.cy - 2, false, (null : Null<Int>));
         if (throughWall) {
             var owner3: en.Hero = this.owner;
             return (owner3.cx + owner3.xr) * 24.0;

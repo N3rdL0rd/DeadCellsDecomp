@@ -75,7 +75,7 @@ class Enforcer extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -150,7 +150,7 @@ class Enforcer extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -234,7 +234,7 @@ class Enforcer extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -311,7 +311,7 @@ class Enforcer extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -1466,7 +1466,7 @@ class Enforcer extends en.Mob {
                     var var71: LevelMap;
                     var var73: Int;
                     var var74: Int;
-                    if (cx2 < 0 || cx2 >= var45.wid || var47 < 0 || var47 >= var45.hei || var45.collisions[cx2 + var47 * var45.wid] & 1 != 0) {
+                    if (var45.hasColl(cx2, var47)) {
                         var yr2: Float;
                         yr2 = this.yr;
                         var var9: LevelMap;
@@ -1756,7 +1756,7 @@ class Enforcer extends en.Mob {
             var var10: LevelMap = ((switch (bump) { case __ClosureCtx_12948.Ctx(_, __param, _): __param; })._level == null ? null : (switch (bump) { case __ClosureCtx_12948.Ctx(_, __param, _): __param; })._level.map);
             var this_Cx: Int = this_.cx;
             var this_Cy: Int = this_.cy;
-            var14 = this_Cx < 0 || this_Cx >= var10.wid || this_Cy < 0 || this_Cy >= var10.hei || var10.collisions[this_Cx + this_Cy * var10.wid] & 1 != 0;
+            var14 = var10.hasColl(this_Cx, this_Cy);
         }
         var var97: Bool;
         if (var14) {
@@ -1779,7 +1779,7 @@ class Enforcer extends en.Mob {
                 var var17: LevelMap;
                 var var38: Bool;
                 if (var106 >= 0 && var106 < var143.wid && var120 >= 0 && var120 < var143.hei) {
-                    if (var106 < 0 || var106 >= var143.wid || var120 < 0 || var120 >= var143.hei || var143.collisions[var106 + var120 * var143.wid] & 1 != 0 && var143.collisions[var106 + var120 * var143.wid] & 4 == 0) {
+                    if (var143.hasColl(var106, var120) && var143.collisions[var106 + var120 * var143.wid] & 4 == 0) {
                         if (false) {
                             if (var6._level == null) {
                                 var17 = null;
@@ -1857,7 +1857,7 @@ class Enforcer extends en.Mob {
                     var var36: LevelMap;
                     var var45: Bool;
                     if (var129 >= 0 && var129 < var245.wid && var140 >= 0 && var140 < var245.hei) {
-                        if (var129 < 0 || var129 >= var245.wid || var140 < 0 || var140 >= var245.hei || var245.collisions[var129 + var140 * var245.wid] & 1 != 0 && var245.collisions[var129 + var140 * var245.wid] & 4 == 0) {
+                        if (var245.hasColl(var129, var140) && var245.collisions[var129 + var140 * var245.wid] & 4 == 0) {
                             if (false) {
                                 if (var6._level == null) {
                                     var36 = null;

@@ -61,7 +61,7 @@ class CastleKnight extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -139,7 +139,7 @@ class CastleKnight extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -256,7 +256,7 @@ class CastleKnight extends en.Mob {
                 var13 = this._level.map;
             }
             cy2 = this.cy;
-            if (!(x < 0 || x >= var13.wid || cy2 < 0 || cy2 >= var13.hei || var13.collisions[x + cy2 * var13.wid] & 1 != 0)) {
+            if (!(var13.hasColl(x, cy2))) {
                 var11 = cast(max, Float);
                 if (this._level == null) {
                     var18 = null;

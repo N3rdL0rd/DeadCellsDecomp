@@ -99,7 +99,7 @@ class ExitToRichterCastle extends en.Interactive {
                     byCx = by.cx;
                     var var62: Int;
                     var62 = by.cy + 1;
-                    if (byCx < 0 || byCx >= var59.wid || var62 < 0 || var62 >= var59.hei || var59.collisions[byCx + var62 * var59.wid] & 1 != 0) {
+                    if (var59.hasColl(byCx, var62)) {
                         var byYr: Float;
                         byYr = by.yr;
                         var var23: LevelMap = (by._level == null ? null : by._level.map);

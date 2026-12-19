@@ -787,7 +787,7 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
             var map2: LevelMap = this.owner._level.map;
             var eCx15: Int = e.cx;
             var eCy15: Int = e.cy;
-            var719 = eCx15 < 0 || eCx15 >= map2.wid || eCy15 < 0 || eCy15 >= map2.hei || map2.collisions[eCx15 + eCy15 * map2.wid] & 1 != 0;
+            var719 = map2.hasColl(eCx15, eCy15);
         } else {
             return false;
         }
@@ -809,7 +809,7 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                 eCx16 = e.cx;
                 var eCy16: Int;
                 eCy16 = e.cy;
-                var35 = eCx16 < 0 || eCx16 >= var28.wid || eCy16 < 0 || eCy16 >= var28.hei || var28.collisions[eCx16 + eCy16 * var28.wid] & 1 != 0;
+                var35 = var28.hasColl(eCx16, eCy16);
             }
         } else {
             return true;
@@ -833,7 +833,7 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
             var var37: LevelMap;
             var var49: Bool;
             if (var764 >= 0 && var764 < var802.wid && var777 >= 0 && var777 < var802.hei) {
-                if (var764 < 0 || var764 >= var802.wid || var777 < 0 || var777 >= var802.hei || var802.collisions[var764 + var777 * var802.wid] & 1 != 0 && var802.collisions[var764 + var777 * var802.wid] & 4 == 0) {
+                if (var802.hasColl(var764, var777) && var802.collisions[var764 + var777 * var802.wid] & 4 == 0) {
                     if (var721) {
                         if (owner3._level == null) {
                             var37 = null;
@@ -911,7 +911,7 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                 var var47: LevelMap;
                 var var53: Bool;
                 if (var786 >= 0 && var786 < var907.wid && var799 >= 0 && var799 < var907.hei) {
-                    if (var786 < 0 || var786 >= var907.wid || var799 < 0 || var799 >= var907.hei || var907.collisions[var786 + var799 * var907.wid] & 1 != 0 && var907.collisions[var786 + var799 * var907.wid] & 4 == 0) {
+                    if (var907.hasColl(var786, var799) && var907.collisions[var786 + var799 * var907.wid] & 4 == 0) {
                         if (var721) {
                             if (owner3._level == null) {
                                 var47 = null;

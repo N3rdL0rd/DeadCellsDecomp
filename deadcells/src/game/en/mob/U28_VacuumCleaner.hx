@@ -143,7 +143,7 @@ class U28_VacuumCleaner extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -220,7 +220,7 @@ class U28_VacuumCleaner extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -559,7 +559,7 @@ class U28_VacuumCleaner extends en.Mob {
                     }
                     arg0Cx = this.cx;
                     var40 = this.cy + 1;
-                    if (arg0Cx < 0 || arg0Cx >= var36.wid || var40 < 0 || var40 >= var36.hei || var36.collisions[arg0Cx + var40 * var36.wid] & 1 != 0) {
+                    if (var36.hasColl(arg0Cx, var40)) {
                         arg0Yr = this.yr;
                         if (this._level == null) {
                             var13 = null;
@@ -667,11 +667,11 @@ class U28_VacuumCleaner extends en.Mob {
                     lMap2 = pf.lMap;
                     var57 = pf.left - 1;
                     walkY2 = pf.walkY;
-                    if (!(var57 < 0 || var57 >= lMap2.wid || walkY2 < 0 || walkY2 >= lMap2.hei || lMap2.collisions[var57 + walkY2 * lMap2.wid] & 1 != 0)) {
+                    if (!(lMap2.hasColl(var57, walkY2))) {
                         lMap3 = pf.lMap;
                         var72 = pf.left - 1;
                         var75 = pf.walkY + 1;
-                        var90 = !(var72 < 0 || var72 >= lMap3.wid || var75 < 0 || var75 >= lMap3.hei || lMap3.collisions[var72 + var75 * lMap3.wid] & 1 != 0);
+                        var90 = !(lMap3.hasColl(var72, var75));
                     } else {
                         var90 = false;
                     }
@@ -685,11 +685,11 @@ class U28_VacuumCleaner extends en.Mob {
                                 var105 = var104.lMap;
                                 var112 = var104.left + var104.wid - 1 + 1;
                                 var113 = var104.walkY;
-                                if (!(var112 < 0 || var112 >= var105.wid || var113 < 0 || var113 >= var105.hei || var105.collisions[var112 + var113 * var105.wid] & 1 != 0)) {
+                                if (!(var105.hasColl(var112, var113))) {
                                     var29 = var104.lMap;
                                     var137 = var104.left + var104.wid - 1 + 1;
                                     var140 = var104.walkY + 1;
-                                    var155 = !(var137 < 0 || var137 >= var29.wid || var140 < 0 || var140 >= var29.hei || var29.collisions[var137 + var140 * var29.wid] & 1 != 0);
+                                    var155 = !(var29.hasColl(var137, var140));
                                 } else {
                                     var155 = false;
                                 }
@@ -717,11 +717,11 @@ class U28_VacuumCleaner extends en.Mob {
                             var105 = var104.lMap;
                             var112 = var104.left + var104.wid - 1 + 1;
                             var113 = var104.walkY;
-                            if (!(var112 < 0 || var112 >= var105.wid || var113 < 0 || var113 >= var105.hei || var105.collisions[var112 + var113 * var105.wid] & 1 != 0)) {
+                            if (!(var105.hasColl(var112, var113))) {
                                 var29 = var104.lMap;
                                 var137 = var104.left + var104.wid - 1 + 1;
                                 var140 = var104.walkY + 1;
-                                var155 = !(var137 < 0 || var137 >= var29.wid || var140 < 0 || var140 >= var29.hei || var29.collisions[var137 + var140 * var29.wid] & 1 != 0);
+                                var155 = !(var29.hasColl(var137, var140));
                             } else {
                                 var155 = false;
                             }
@@ -747,11 +747,11 @@ class U28_VacuumCleaner extends en.Mob {
                         var105 = var104.lMap;
                         var112 = var104.left + var104.wid - 1 + 1;
                         var113 = var104.walkY;
-                        if (!(var112 < 0 || var112 >= var105.wid || var113 < 0 || var113 >= var105.hei || var105.collisions[var112 + var113 * var105.wid] & 1 != 0)) {
+                        if (!(var105.hasColl(var112, var113))) {
                             var29 = var104.lMap;
                             var137 = var104.left + var104.wid - 1 + 1;
                             var140 = var104.walkY + 1;
-                            var155 = !(var137 < 0 || var137 >= var29.wid || var140 < 0 || var140 >= var29.hei || var29.collisions[var137 + var140 * var29.wid] & 1 != 0);
+                            var155 = !(var29.hasColl(var137, var140));
                         } else {
                             var155 = false;
                         }
@@ -850,14 +850,14 @@ class U28_VacuumCleaner extends en.Mob {
                         var45 = this._level.map;
                     }
                     cy2 = atkPos[0].cy;
-                    if (tcx < 0 || tcx >= var45.wid || cy2 < 0 || cy2 >= var45.hei || var45.collisions[tcx + cy2 * var45.wid] & 1 != 0) {
+                    if (var45.hasColl(tcx, cy2)) {
                         if (this._level == null) {
                             var48 = null;
                         } else {
                             var48 = this._level.map;
                         }
                         var166 = atkPos[0].cy - 1;
-                        var182 = !(tcx < 0 || tcx >= var48.wid || var166 < 0 || var166 >= var48.hei || var48.collisions[tcx + var166 * var48.wid] & 1 != 0);
+                        var182 = !(var48.hasColl(tcx, var166));
                     } else {
                         var182 = false;
                     }
@@ -1166,7 +1166,7 @@ class U28_VacuumCleaner extends en.Mob {
                     }
                     o1Cx = o1.cx;
                     var754 = o1.cy + 1;
-                    if (o1Cx < 0 || o1Cx >= var749.wid || var754 < 0 || var754 >= var749.hei || var749.collisions[o1Cx + var754 * var749.wid] & 1 != 0) {
+                    if (var749.hasColl(o1Cx, var754)) {
                         o1Yr = o1.yr;
                         if (o1._level == null) {
                             var54 = null;
@@ -1691,7 +1691,7 @@ class U28_VacuumCleaner extends en.Mob {
                         var var232: LevelMap;
                         var var234: Int;
                         var var235: Int;
-                        if (cx6 < 0 || cx6 >= var202.wid || var205 < 0 || var205 >= var202.hei || var202.collisions[cx6 + var205 * var202.wid] & 1 != 0) {
+                        if (var202.hasColl(cx6, var205)) {
                             var yr2: Float;
                             yr2 = aTarget2.yr;
                             var var48: LevelMap;
@@ -1757,7 +1757,7 @@ class U28_VacuumCleaner extends en.Mob {
                     var y2: Int;
                     y2 = var62.y;
                     var var63: Bool;
-                    if (!(x2 < 0 || x2 >= var263.wid || y2 < 0 || y2 >= var263.hei || var263.collisions[x2 + y2 * var263.wid] & 1 != 0)) {
+                    if (!(var263.hasColl(x2, y2))) {
                         var var285: LevelMap;
                         if (this._level == null) {
                             var285 = null;
@@ -1768,7 +1768,7 @@ class U28_VacuumCleaner extends en.Mob {
                         x3 = var62.x;
                         var var290: Int;
                         var290 = var62.y + 1;
-                        var63 = x3 < 0 || x3 >= var285.wid || var290 < 0 || var290 >= var285.hei || var285.collisions[x3 + var290 * var285.wid] & 1 != 0;
+                        var63 = var285.hasColl(x3, var290);
                     } else {
                         var63 = false;
                     }
@@ -2008,14 +2008,14 @@ class U28_VacuumCleaner extends en.Mob {
                 var walkY2: Int;
                 walkY2 = pf3.walkY;
                 var var133: Bool;
-                if (!(var98 < 0 || var98 >= lMap2.wid || walkY2 < 0 || walkY2 >= lMap2.hei || lMap2.collisions[var98 + walkY2 * lMap2.wid] & 1 != 0)) {
+                if (!(lMap2.hasColl(var98, walkY2))) {
                     var lMap3: LevelMap;
                     lMap3 = pf3.lMap;
                     var var115: Int;
                     var115 = pf3.left - 1;
                     var var118: Int;
                     var118 = pf3.walkY + 1;
-                    var133 = !(var115 < 0 || var115 >= lMap3.wid || var118 < 0 || var118 >= lMap3.hei || lMap3.collisions[var115 + var118 * lMap3.wid] & 1 != 0);
+                    var133 = !(lMap3.hasColl(var115, var118));
                 } else {
                     var133 = false;
                 }
@@ -2037,7 +2037,7 @@ class U28_VacuumCleaner extends en.Mob {
                                 var var179: LevelMap;
                                 var var181: Int;
                                 var var182: Int;
-                                if (cx2 < 0 || cx2 >= var145.wid || var150 < 0 || var150 >= var145.hei || var145.collisions[cx2 + var150 * var145.wid] & 1 != 0) {
+                                if (var145.hasColl(cx2, var150)) {
                                     var yr2: Float;
                                     yr2 = this.yr;
                                     var var31: LevelMap = (this._level == null ? null : this._level.map);
@@ -2096,14 +2096,14 @@ class U28_VacuumCleaner extends en.Mob {
                     var walkY3: Int;
                     walkY3 = pf4.walkY;
                     var var254: Bool;
-                    if (!(var208 < 0 || var208 >= lMap4.wid || walkY3 < 0 || walkY3 >= lMap4.hei || lMap4.collisions[var208 + walkY3 * lMap4.wid] & 1 != 0)) {
+                    if (!(lMap4.hasColl(var208, walkY3))) {
                         var lMap5: LevelMap;
                         lMap5 = pf4.lMap;
                         var var234: Int;
                         var234 = pf4.left + pf4.wid - 1 + 1;
                         var var237: Int;
                         var237 = pf4.walkY + 1;
-                        var254 = !(var234 < 0 || var234 >= lMap5.wid || var237 < 0 || var237 >= lMap5.hei || lMap5.collisions[var234 + var237 * lMap5.wid] & 1 != 0);
+                        var254 = !(lMap5.hasColl(var234, var237));
                     } else {
                         var254 = false;
                     }
@@ -2130,7 +2130,7 @@ class U28_VacuumCleaner extends en.Mob {
                                 var var308: LevelMap;
                                 var var310: Int;
                                 var var311: Int;
-                                if (cx3 < 0 || cx3 >= var270.wid || var275 < 0 || var275 >= var270.hei || var270.collisions[cx3 + var275 * var270.wid] & 1 != 0) {
+                                if (var270.hasColl(cx3, var275)) {
                                     var yr3: Float;
                                     yr3 = this.yr;
                                     var var38: LevelMap = (this._level == null ? null : this._level.map);

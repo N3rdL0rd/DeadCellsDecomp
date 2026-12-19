@@ -42,7 +42,7 @@ class Jump extends tool.Cooldown.HeroMainSkill {
                     var var68: LevelMap;
                     var var70: Int;
                     var var71: Int;
-                    if (cx2 < 0 || cx2 >= var41.wid || var44 < 0 || var44 >= var41.hei || var41.collisions[cx2 + var44 * var41.wid] & 1 != 0) {
+                    if (var41.hasColl(cx2, var44)) {
                         var yr2: Float;
                         yr2 = hero2.yr;
                         var var14: LevelMap = (hero2._level == null ? null : hero2._level.map);

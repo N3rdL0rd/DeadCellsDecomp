@@ -80,12 +80,12 @@ class Lava extends en.LevelTrap {
                         var69 = a.rect.cx - 1;
                         var var73: Int;
                         var73 = a.rect.cy - 1;
-                        if (!(var69 < 0 || var69 >= map.wid || var73 < 0 || var73 >= map.hei || map.collisions[var69 + var73 * map.wid] & 1 != 0)) {
+                        if (!(map.hasColl(var69, var73))) {
                             var rectCx: Int;
                             rectCx = a.rect.cx;
                             var var93: Int;
                             var93 = a.rect.cy - 1;
-                            var108 = rectCx < 0 || rectCx >= map.wid || var93 < 0 || var93 >= map.hei || map.collisions[rectCx + var93 * map.wid] & 1 != 0;
+                            var108 = map.hasColl(rectCx, var93);
                         } else {
                             var108 = true;
                         }
@@ -98,12 +98,12 @@ class Lava extends en.LevelTrap {
                         var113 = a.rect.cx + a.rect.wid;
                         var var117: Int;
                         var117 = a.rect.cy - 1;
-                        if (!(var113 < 0 || var113 >= map.wid || var117 < 0 || var117 >= map.hei || map.collisions[var113 + var117 * map.wid] & 1 != 0)) {
+                        if (!(map.hasColl(var113, var117))) {
                             var var141: Int;
                             var141 = a.rect.cx + a.rect.wid - 1;
                             var var145: Int;
                             var145 = a.rect.cy - 1;
-                            var25 = var141 < 0 || var141 >= map.wid || var145 < 0 || var145 >= map.hei || map.collisions[var141 + var145 * map.wid] & 1 != 0;
+                            var25 = map.hasColl(var141, var145);
                         } else {
                             var25 = true;
                         }
@@ -478,7 +478,7 @@ class Lava extends en.LevelTrap {
                 refCx = ref.cx;
                 var var50: Int;
                 var50 = ref.cy - 1;
-                if (refCx < 0 || refCx >= var12.wid || var50 < 0 || var50 >= var12.hei || var12.collisions[refCx + var50 * var12.wid] & 1 != 0) {
+                if (var12.hasColl(refCx, var50)) {
                     break;
                 }
                 ref.cy--;
@@ -498,7 +498,7 @@ class Lava extends en.LevelTrap {
                     x3 = item2.x;
                     var var88: Int;
                     var88 = item2.y + 1;
-                    var27 = x3 < 0 || x3 >= var84.wid || var88 < 0 || var88 >= var84.hei || var84.collisions[x3 + var88 * var84.wid] & 1 != 0;
+                    var27 = var84.hasColl(x3, var88);
                 } else {
                     var27 = false;
                 }
@@ -509,7 +509,7 @@ class Lava extends en.LevelTrap {
                     x4 = item2.x;
                     var y3: Int;
                     y3 = item2.y;
-                    var124 = !(x4 < 0 || x4 >= var104.wid || y3 < 0 || y3 >= var104.hei || var104.collisions[x4 + y3 * var104.wid] & 1 != 0);
+                    var124 = !(var104.hasColl(x4, y3));
                 } else {
                     var124 = false;
                 }

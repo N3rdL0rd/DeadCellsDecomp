@@ -144,7 +144,7 @@ class BoilerRoomNavigation extends Process {
 
     public function isCollision(x: Int, y: Int): Bool {
         var levelMap: LevelMap = this.level.map;
-        if (x < 0 || x >= levelMap.wid || y < 0 || y >= levelMap.hei || levelMap.collisions[x + y * levelMap.wid] & 1 != 0) {
+        if (levelMap.hasColl(x, y)) {
             var levelMap2: LevelMap = this.level.map;
             if (x >= 0 && x < levelMap2.wid && y >= 0 && y < levelMap2.hei) {
                 if (levelMap2.collisions[x + y * levelMap2.wid] & 64 != 0) {

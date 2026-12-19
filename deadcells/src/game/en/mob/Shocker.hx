@@ -82,7 +82,7 @@ class Shocker extends en.Mob {
         var var2: LevelMap = (this._level == null ? null : this._level.map);
         var eCx: Int = e.cx;
         var eCy: Int = e.cy;
-        if (eCx < 0 || eCx >= var2.wid || eCy < 0 || eCy >= var2.hei || var2.collisions[eCx + eCy * var2.wid] & 1 != 0 && !this.sightCheckCase(e.cx, e.cy - 1, false, null)) {
+        if (var2.hasColl(eCx, eCy) && !this.sightCheckCase(e.cx, e.cy - 1, false, null)) {
             return this.sightCheckCase(e.cx, e.cy + 1, false, null);
         }
         return true;

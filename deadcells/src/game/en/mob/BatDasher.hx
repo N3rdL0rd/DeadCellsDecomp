@@ -67,7 +67,7 @@ class BatDasher extends en.mob.Bat {
         }
         var arg0Cx: Int = this.cx;
         var arg0Cy: Int = this.cy;
-        return !(arg0Cx < 0 || arg0Cx >= var6.wid || arg0Cy < 0 || arg0Cy >= var6.hei || var6.collisions[arg0Cx + arg0Cy * var6.wid] & 1 != 0);
+        return !(var6.hasColl(arg0Cx, arg0Cy));
     };
         atk.dynOnChargeStart = () -> {
         this.cancelVelocities();
@@ -189,7 +189,7 @@ class BatDasher extends en.mob.Bat {
             }
             var arg0Cx: Int = this.cx;
             var arg0Cy: Int = this.cy;
-            var29 = !(arg0Cx < 0 || arg0Cx >= var6.wid || arg0Cy < 0 || arg0Cy >= var6.hei || var6.collisions[arg0Cx + arg0Cy * var6.wid] & 1 != 0);
+            var29 = !(var6.hasColl(arg0Cx, arg0Cy));
         } else {
             var29 = false;
         }

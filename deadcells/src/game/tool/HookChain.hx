@@ -557,7 +557,7 @@ class HookChain extends Process {
             var15 = this.owner.get_shootY();
             var15 /= 24.0;
             var var114: Int = Std.int(var15);
-            var17 = var111 < 0 || var111 >= map2.wid || var114 < 0 || var114 >= map2.hei || map2.collisions[var111 + var114 * map2.wid] & 1 != 0;
+            var17 = map2.hasColl(var111, var114);
         } else {
             var17 = false;
         }
@@ -567,7 +567,7 @@ class HookChain extends Process {
             var15 = this.owner.get_shootY();
             var15 /= 24.0;
             var var141: Int = Std.int(var15);
-            var17 = var138 < 0 || var138 >= map4.wid || var141 < 0 || var141 >= map4.hei || map4.collisions[var138 + var141 * map4.wid] & 1 != 0;
+            var17 = map4.hasColl(var138, var141);
             if (!var17) {
                 var var175: Float;
                 var175 = (Std.int((this.owner.get_shootX() + this.dir * this.maxChainLength * this.ratio) / 24.0) + 0.2) * 24.0 - this.owner.get_shootX();
@@ -579,7 +579,7 @@ class HookChain extends Process {
                 var194 = Std.int((this.owner.get_shootX() + this.dir * this.maxChainLength * this.ratio) / 24.0) + 1;
                 var var199: Int;
                 var199 = Std.int(this.owner.get_shootY() / 24.0);
-                if (!(var194 < 0 || var194 >= map3.wid || var199 < 0 || var199 >= map3.hei || map3.collisions[var194 + var199 * map3.wid] & 1 != 0)) {
+                if (!(map3.hasColl(var194, var199))) {
                     var var232: Float;
                     var232 = (Std.int((this.owner.get_shootX() + this.dir * this.maxChainLength * this.ratio) / 24.0) + 0.8) * 24.0 - this.owner.get_shootX();
                     this.ratio = (var232 < 0.0 ? -var232 : var232) / this.maxChainLength;
@@ -1050,7 +1050,7 @@ class HookChain extends Process {
                     var937 = Std.int((this.owner.get_shootX() + this.dir * this.maxChainLength * this.ratio) / 24.0);
                     var hookedCy: Int;
                     hookedCy = this.hooked.cy;
-                    if (var937 < 0 || var937 >= map5.wid || hookedCy < 0 || hookedCy >= map5.hei || map5.collisions[var937 + hookedCy * map5.wid] & 1 != 0 && (hookedMob == null || hookedMob != null && !hookedMob.get_flying())) {
+                    if (map5.hasColl(var937, hookedCy) && (hookedMob == null || hookedMob != null && !hookedMob.get_flying())) {
                         this.hooked = null;
                     } else {
                         var var964: Bool;

@@ -650,7 +650,7 @@ class HiddenBlock extends en.Interactive {
             }
             var var31: Int = this.cx - this.dir;
             var cy2: Int = this.cy;
-            if (var31 < 0 || var31 >= var8.wid || cy2 < 0 || cy2 >= var8.hei || var8.collisions[var31 + cy2 * var8.wid] & 1 != 0) {
+            if (var8.hasColl(var31, cy2)) {
                 return false;
             }
         }
@@ -670,7 +670,7 @@ class HiddenBlock extends en.Interactive {
         var var63: Int = cx2 + var50;
         var var66: Int = this.cy + 1;
         var var118: Bool;
-        if (!(var63 < 0 || var63 >= var47.wid || var66 < 0 || var66 >= var47.hei || var47.collisions[var63 + var66 * var47.wid] & 1 != 0)) {
+        if (!(var47.hasColl(var63, var66))) {
             var var12: LevelMap;
             if (this._level == null) {
                 var12 = null;
@@ -686,7 +686,7 @@ class HiddenBlock extends en.Interactive {
             }
             var var100: Int = cx3 + var87;
             var var103: Int = this.cy + 2;
-            var118 = !(var100 < 0 || var100 >= var12.wid || var103 < 0 || var103 >= var12.hei || var12.collisions[var100 + var103 * var12.wid] & 1 != 0);
+            var118 = !(var12.hasColl(var100, var103));
         } else {
             var118 = false;
         }

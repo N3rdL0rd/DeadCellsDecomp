@@ -422,7 +422,7 @@ class CryptDemon extends en.inter.Npc {
                 hCx = h.cx;
                 var hCy: Int;
                 hCy = h.cy;
-                var23 = hCx < 0 || hCx >= var21.wid || hCy < 0 || hCy >= var21.hei || var21.collisions[hCx + hCy * var21.wid] & 1 != 0;
+                var23 = var21.hasColl(hCx, hCy);
             }
             if (var23) {
                 var122 = super.sightCheckCase(h.cx - 1, h.cy, false, null) || super.sightCheckCase(h.cx + 1, h.cy, false, null);
@@ -448,7 +448,7 @@ class CryptDemon extends en.inter.Npc {
                     var var26: LevelMap;
                     var var41: Bool;
                     if (var128 >= 0 && var128 < var161.wid && var136 >= 0 && var136 < var161.hei) {
-                        if (var128 < 0 || var128 >= var161.wid || var136 < 0 || var136 >= var161.hei || var161.collisions[var128 + var136 * var161.wid] & 1 != 0 && var161.collisions[var128 + var136 * var161.wid] & 4 == 0) {
+                        if (var161.hasColl(var128, var136) && var161.collisions[var128 + var136 * var161.wid] & 4 == 0) {
                             if (false) {
                                 if (this._level == null) {
                                     var26 = null;
@@ -526,7 +526,7 @@ class CryptDemon extends en.inter.Npc {
                         var var39: LevelMap;
                         var var48: Bool;
                         if (var145 >= 0 && var145 < var263.wid && var158 >= 0 && var158 < var263.hei) {
-                            if (var145 < 0 || var145 >= var263.wid || var158 < 0 || var158 >= var263.hei || var263.collisions[var145 + var158 * var263.wid] & 1 != 0 && var263.collisions[var145 + var158 * var263.wid] & 4 == 0) {
+                            if (var263.hasColl(var145, var158) && var263.collisions[var145 + var158 * var263.wid] & 4 == 0) {
                                 if (false) {
                                     if (this._level == null) {
                                         var39 = null;
@@ -970,7 +970,7 @@ class CryptDemon extends en.inter.Npc {
                     var var722: LevelMap;
                     var var724: Int;
                     var var725: Int;
-                    if (hCx2 < 0 || hCx2 >= var685.wid || var690 < 0 || var690 >= var685.hei || var685.collisions[hCx2 + var690 * var685.wid] & 1 != 0) {
+                    if (var685.hasColl(hCx2, var690)) {
                         var hYr: Float;
                         hYr = h.yr;
                         var var710: LevelMap = (h._level == null ? null : h._level.map);

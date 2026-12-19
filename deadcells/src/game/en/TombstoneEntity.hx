@@ -98,7 +98,7 @@ class TombstoneEntity extends Entity {
                     var var64: LevelMap;
                     var var66: Int;
                     var var67: Int;
-                    if (cx2 < 0 || cx2 >= var37.wid || var40 < 0 || var40 >= var37.hei || var37.collisions[cx2 + var40 * var37.wid] & 1 != 0) {
+                    if (var37.hasColl(cx2, var40)) {
                         var yr2: Float;
                         yr2 = this.yr;
                         var var13: LevelMap;
@@ -204,7 +204,7 @@ class TombstoneEntity extends Entity {
                 var var104: LevelMap;
                 var var106: Int;
                 var var107: Int;
-                if (cx2 < 0 || cx2 >= var76.wid || var79 < 0 || var79 >= var76.hei || var76.collisions[cx2 + var79 * var76.wid] & 1 != 0) {
+                if (var76.hasColl(cx2, var79)) {
                     var yr2: Float;
                     yr2 = this.yr;
                     var var34: LevelMap = (this._level == null ? null : this._level.map);
@@ -264,7 +264,7 @@ class TombstoneEntity extends Entity {
                 var var178: LevelMap;
                 var var180: Int;
                 var var181: Int;
-                if (cx3 < 0 || cx3 >= var141.wid || var146 < 0 || var146 >= var141.hei || var141.collisions[cx3 + var146 * var141.wid] & 1 != 0) {
+                if (var141.hasColl(cx3, var146)) {
                     var yr3: Float;
                     yr3 = this.yr;
                     var var166: LevelMap = (this._level == null ? null : this._level.map);
@@ -374,7 +374,7 @@ class TombstoneEntity extends Entity {
             var map2: LevelMap = this._level.map;
             var cx2: Int = this.cx;
             var cy2: Int = this.cy;
-            var139 = cx2 < 0 || cx2 >= map2.wid || cy2 < 0 || cy2 >= map2.hei || map2.collisions[cx2 + cy2 * map2.wid] & 1 != 0;
+            var139 = map2.hasColl(cx2, cy2);
         } else {
             var139 = true;
         }

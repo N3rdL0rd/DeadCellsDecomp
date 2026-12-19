@@ -938,7 +938,7 @@ class FireTurret extends en.active.Turret {
                 }
                 var var23: Int = this.rightMax + 1;
                 var cy2: Int = this.cy;
-                var36 = !(var23 < 0 || var23 >= var8.wid || cy2 < 0 || cy2 >= var8.hei || var8.collisions[var23 + cy2 * var8.wid] & 1 != 0);
+                var36 = !(var8.hasColl(var23, cy2));
             } else {
                 var36 = false;
             }
@@ -960,7 +960,7 @@ class FireTurret extends en.active.Turret {
                 }
                 var var54: Int = this.leftMax - 1;
                 var cy3: Int = this.cy;
-                var73 = !(var54 < 0 || var54 >= var50.wid || cy3 < 0 || cy3 >= var50.hei || var50.collisions[var54 + cy3 * var50.wid] & 1 != 0);
+                var73 = !(var50.hasColl(var54, cy3));
             } else {
                 var73 = false;
             }

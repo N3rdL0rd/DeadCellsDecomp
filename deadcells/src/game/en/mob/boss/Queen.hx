@@ -879,14 +879,14 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var167 = this;
             cy2 = var167.cy;
             var170 = var167.cy + 1;
-            if (cx < 0 || cx >= var39.wid || var170 < 0 || var170 >= var39.hei || var39.collisions[cx + var170 * var39.wid] & 1 != 0) {
+            if (var39.hasColl(cx, var170)) {
                 if (this._level == null) {
                     var40 = null;
                 } else {
                     var40 = this._level.map;
                 }
                 cy3 = this.cy;
-                var42 = cx < 0 || cx >= var40.wid || cy3 < 0 || cy3 >= var40.hei || var40.collisions[cx + cy3 * var40.wid] & 1 != 0;
+                var42 = var40.hasColl(cx, cy3);
             } else {
                 var42 = true;
             }
@@ -916,14 +916,14 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             grabAttack3 = this;
             cy5 = grabAttack3.cy;
             var256 = grabAttack3.cy + 1;
-            if (cx < 0 || cx >= grabAttack2.wid || var256 < 0 || var256 >= grabAttack2.hei || grabAttack2.collisions[cx + var256 * grabAttack2.wid] & 1 != 0) {
+            if (grabAttack2.hasColl(cx, var256)) {
                 if (this._level == null) {
                     var276 = null;
                 } else {
                     var276 = this._level.map;
                 }
                 cy6 = this.cy;
-                var297 = cx < 0 || cx >= var276.wid || cy6 < 0 || cy6 >= var276.hei || var276.collisions[cx + cy6 * var276.wid] & 1 != 0;
+                var297 = var276.hasColl(cx, cy6);
             } else {
                 var297 = true;
             }
@@ -1121,7 +1121,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
             var infCx: Int = inf.cx;
             var infCy: Int = inf.cy;
-            var14 = infCx < 0 || infCx >= var10.wid || infCy < 0 || infCy >= var10.hei || var10.collisions[infCx + infCy * var10.wid] & 1 != 0;
+            var14 = var10.hasColl(infCx, infCy);
         }
         if (var14) {
             var94 = this.sightCheckCase(inf.cx - 1, inf.cy, false, null) || this.sightCheckCase(inf.cx + 1, inf.cy, false, null);
@@ -1141,7 +1141,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     var140 = var6._level.map;
                 }
                 if (var103 >= 0 && var103 < var140.wid && var117 >= 0 && var117 < var140.hei) {
-                    if (var103 < 0 || var103 >= var140.wid || var117 < 0 || var117 >= var140.hei || var140.collisions[var103 + var117 * var140.wid] & 1 != 0 && var140.collisions[var103 + var117 * var140.wid] & 4 == 0) {
+                    if (var140.hasColl(var103, var117) && var140.collisions[var103 + var117 * var140.wid] & 4 == 0) {
                         if (false) {
                             if (var6._level == null) {
                                 var17 = null;
@@ -1224,7 +1224,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         var242 = var6._level.map;
                     }
                     if (var126 >= 0 && var126 < var242.wid && var137 >= 0 && var137 < var242.hei) {
-                        if (var126 < 0 || var126 >= var242.wid || var137 < 0 || var137 >= var242.hei || var242.collisions[var126 + var137 * var242.wid] & 1 != 0 && var242.collisions[var126 + var137 * var242.wid] & 4 == 0) {
+                        if (var242.hasColl(var126, var137) && var242.collisions[var126 + var137 * var242.wid] & 4 == 0) {
                             if (false) {
                                 if (var6._level == null) {
                                     var36 = null;
@@ -2132,7 +2132,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
             var infCx: Int = inf.cx;
             var infCy: Int = inf.cy;
-            var14 = infCx < 0 || infCx >= var10.wid || infCy < 0 || infCy >= var10.hei || var10.collisions[infCx + infCy * var10.wid] & 1 != 0;
+            var14 = var10.hasColl(infCx, infCy);
         }
         if (var14) {
             var94 = this.sightCheckCase(inf.cx - 1, inf.cy, false, null) || this.sightCheckCase(inf.cx + 1, inf.cy, false, null);
@@ -2152,7 +2152,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     var140 = var6._level.map;
                 }
                 if (var103 >= 0 && var103 < var140.wid && var117 >= 0 && var117 < var140.hei) {
-                    if (var103 < 0 || var103 >= var140.wid || var117 < 0 || var117 >= var140.hei || var140.collisions[var103 + var117 * var140.wid] & 1 != 0 && var140.collisions[var103 + var117 * var140.wid] & 4 == 0) {
+                    if (var140.hasColl(var103, var117) && var140.collisions[var103 + var117 * var140.wid] & 4 == 0) {
                         if (false) {
                             if (var6._level == null) {
                                 var17 = null;
@@ -2235,7 +2235,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         var242 = var6._level.map;
                     }
                     if (var126 >= 0 && var126 < var242.wid && var137 >= 0 && var137 < var242.hei) {
-                        if (var126 < 0 || var126 >= var242.wid || var137 < 0 || var137 >= var242.hei || var242.collisions[var126 + var137 * var242.wid] & 1 != 0 && var242.collisions[var126 + var137 * var242.wid] & 4 == 0) {
+                        if (var242.hasColl(var126, var137) && var242.collisions[var126 + var137 * var242.wid] & 4 == 0) {
                             if (false) {
                                 if (var6._level == null) {
                                     var36 = null;
@@ -3952,7 +3952,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
             var infCx: Int = inf.cx;
             var infCy: Int = inf.cy;
-            var14 = infCx < 0 || infCx >= var10.wid || infCy < 0 || infCy >= var10.hei || var10.collisions[infCx + infCy * var10.wid] & 1 != 0;
+            var14 = var10.hasColl(infCx, infCy);
         }
         if (var14) {
             var99 = this.sightCheckCase(inf.cx - 1, inf.cy, false, null) || this.sightCheckCase(inf.cx + 1, inf.cy, false, null);
@@ -3972,7 +3972,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     disableGrenadeSkill2 = var6._level.map;
                 }
                 if (var108 >= 0 && var108 < disableGrenadeSkill2.wid && var122 >= 0 && var122 < disableGrenadeSkill2.hei) {
-                    if (var108 < 0 || var108 >= disableGrenadeSkill2.wid || var122 < 0 || var122 >= disableGrenadeSkill2.hei || disableGrenadeSkill2.collisions[var108 + var122 * disableGrenadeSkill2.wid] & 1 != 0 && disableGrenadeSkill2.collisions[var108 + var122 * disableGrenadeSkill2.wid] & 4 == 0) {
+                    if (disableGrenadeSkill2.hasColl(var108, var122) && disableGrenadeSkill2.collisions[var108 + var122 * disableGrenadeSkill2.wid] & 4 == 0) {
                         if (false) {
                             if (var6._level == null) {
                                 var17 = null;
@@ -4055,7 +4055,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         var247 = var6._level.map;
                     }
                     if (var131 >= 0 && var131 < var247.wid && var142 >= 0 && var142 < var247.hei) {
-                        if (var131 < 0 || var131 >= var247.wid || var142 < 0 || var142 >= var247.hei || var247.collisions[var131 + var142 * var247.wid] & 1 != 0 && var247.collisions[var131 + var142 * var247.wid] & 4 == 0) {
+                        if (var247.hasColl(var131, var142) && var247.collisions[var131 + var142 * var247.wid] & 4 == 0) {
                             if (false) {
                                 if (var6._level == null) {
                                     var36 = null;
@@ -5989,19 +5989,19 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var map2: LevelMap = this._level.map;
         var var30: Int = e.cx + dir * 0;
         var eCy: Int = e.cy;
-        if (var30 < 0 || var30 >= map2.wid || eCy < 0 || eCy >= map2.hei || map2.collisions[var30 + eCy * map2.wid] & 1 != 0) {
+        if (map2.hasColl(var30, eCy)) {
             return false;
         }
         var map3: LevelMap = this._level.map;
         var var48: Int = e.cx + dir;
         var eCy2: Int = e.cy;
-        if (var48 < 0 || var48 >= map3.wid || eCy2 < 0 || eCy2 >= map3.hei || map3.collisions[var48 + eCy2 * map3.wid] & 1 != 0) {
+        if (map3.hasColl(var48, eCy2)) {
             return false;
         }
         var map4: LevelMap = this._level.map;
         var var70: Int = e.cx + dir * 2;
         var eCy3: Int = e.cy;
-        if (var70 < 0 || var70 >= map4.wid || eCy3 < 0 || eCy3 >= map4.hei || map4.collisions[var70 + eCy3 * map4.wid] & 1 != 0) {
+        if (map4.hasColl(var70, eCy3)) {
             return false;
         }
         return true;
@@ -7166,7 +7166,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var8: LevelMap = (this._level == null ? null : this._level.map);
         var lastStablePtCx: Int = this.lastStablePt.cx;
         var lastStablePtCy: Int = this.lastStablePt.cy;
-        if (lastStablePtCx < 0 || lastStablePtCx >= var8.wid || lastStablePtCy < 0 || lastStablePtCy >= var8.hei || var8.collisions[lastStablePtCx + lastStablePtCy * var8.wid] & 1 != 0) {
+        if (var8.hasColl(lastStablePtCx, lastStablePtCy)) {
             var lastStablePt2: tool.CPoint = this.lastStablePt;
             lastStablePt2.cx = this.middlePoint.cx;
             lastStablePt2.cy = this.middlePoint.cy;
@@ -7317,7 +7317,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -11807,7 +11807,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var var23: LevelMap = ((switch (arg0) { case __ClosureCtx_15097.Ctx(__param, _, _): __param; })._level == null ? null : (switch (arg0) { case __ClosureCtx_15097.Ctx(__param, _, _): __param; })._level.map);
             var nemesisTargetCx: Int = (switch (arg0) { case __ClosureCtx_15097.Ctx(__param, _, _): __param; }).nemesisTarget.cx;
             var var81: Int = (switch (arg0) { case __ClosureCtx_15097.Ctx(__param, _, _): __param; }).middlePoint.cy + 1;
-            var29 = nemesisTargetCx < 0 || nemesisTargetCx >= var23.wid || var81 < 0 || var81 >= var23.hei || var23.collisions[nemesisTargetCx + var81 * var23.wid] & 1 != 0;
+            var29 = var23.hasColl(nemesisTargetCx, var81);
         } else {
             var29 = false;
         }
@@ -11819,7 +11819,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var var104: LevelMap = ((switch (arg0) { case __ClosureCtx_15097.Ctx(__param, _, _): __param; })._level == null ? null : (switch (arg0) { case __ClosureCtx_15097.Ctx(__param, _, _): __param; })._level.map);
             var tpPointCx: Int = tpPoint.cx;
             var tpPointCy: Int = tpPoint.cy;
-            if (tpPointCx < 0 || tpPointCx >= var104.wid || tpPointCy < 0 || tpPointCy >= var104.hei || var104.collisions[tpPointCx + tpPointCy * var104.wid] & 1 != 0) {
+            if (var104.hasColl(tpPointCx, tpPointCy)) {
                 var middlePointCy2: Int;
                 middlePointCy2 = (switch (arg0) { case __ClosureCtx_15097.Ctx(__param, _, _): __param; }).middlePoint.cy;
                 tpPoint.cx = (switch (arg0) { case __ClosureCtx_15097.Ctx(__param, _, _): __param; }).middlePoint.cx;
@@ -12088,7 +12088,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var var10: LevelMap = ((switch (attackTags) { case __ClosureCtx_15135.Ctx(_, _, __param): __param; })._level == null ? null : (switch (attackTags) { case __ClosureCtx_15135.Ctx(_, _, __param): __param; })._level.map);
             var infCx: Int = inf.cx;
             var infCy: Int = inf.cy;
-            var14 = infCx < 0 || infCx >= var10.wid || infCy < 0 || infCy >= var10.hei || var10.collisions[infCx + infCy * var10.wid] & 1 != 0;
+            var14 = var10.hasColl(infCx, infCy);
         }
         var var103: Bool;
         if (var14) {
@@ -12111,7 +12111,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var var17: LevelMap;
                 var var38: Bool;
                 if (var112 >= 0 && var112 < var149.wid && var126 >= 0 && var126 < var149.hei) {
-                    if (var112 < 0 || var112 >= var149.wid || var126 < 0 || var126 >= var149.hei || var149.collisions[var112 + var126 * var149.wid] & 1 != 0 && var149.collisions[var112 + var126 * var149.wid] & 4 == 0) {
+                    if (var149.hasColl(var112, var126) && var149.collisions[var112 + var126 * var149.wid] & 4 == 0) {
                         if (false) {
                             if (var6._level == null) {
                                 var17 = null;
@@ -12189,7 +12189,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     var var36: LevelMap;
                     var var45: Bool;
                     if (var135 >= 0 && var135 < var251.wid && var146 >= 0 && var146 < var251.hei) {
-                        if (var135 < 0 || var135 >= var251.wid || var146 < 0 || var146 >= var251.hei || var251.collisions[var135 + var146 * var251.wid] & 1 != 0 && var251.collisions[var135 + var146 * var251.wid] & 4 == 0) {
+                        if (var251.hasColl(var135, var146) && var251.collisions[var135 + var146 * var251.wid] & 4 == 0) {
                             if (false) {
                                 if (var6._level == null) {
                                     var36 = null;

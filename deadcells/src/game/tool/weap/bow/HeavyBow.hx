@@ -186,7 +186,7 @@ class HeavyBow extends tool.weap.BaseBow {
         var cx: Int = Std.int(targetX / 24.0);
         var cy: Int = Std.int(targetY / 24.0);
         var map2: LevelMap = this.owner._level.map;
-        if (cx < 0 || cx >= map2.wid || cy < 0 || cy >= map2.hei || map2.collisions[cx + cy * map2.wid] & 1 != 0) {
+        if (map2.hasColl(cx, cy)) {
             var map3: LevelMap = this.owner._level.map;
             var91 = !(cx < 0 || cx >= map3.wid || cy - 1 < 0 || cy - 1 >= map3.hei || map3.collisions[cx + (cy - 1) * map3.wid] & 1 != 0);
         } else {

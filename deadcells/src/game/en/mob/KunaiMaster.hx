@@ -84,7 +84,7 @@ class KunaiMaster extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -163,7 +163,7 @@ class KunaiMaster extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -490,7 +490,7 @@ class KunaiMaster extends en.Mob {
             }
             var eCx: Int = e.cx;
             var eCy: Int = e.cy;
-            var108 = !(eCx < 0 || eCx >= var16.wid || eCy < 0 || eCy >= var16.hei || var16.collisions[eCx + eCy * var16.wid] & 1 != 0);
+            var108 = !(var16.hasColl(eCx, eCy));
         } else {
             var108 = false;
         }
@@ -515,7 +515,7 @@ class KunaiMaster extends en.Mob {
                 eCx2 = e.cx;
                 var eCy2: Int;
                 eCy2 = e.cy;
-                var29 = eCx2 < 0 || eCx2 >= var112.wid || eCy2 < 0 || eCy2 >= var112.hei || var112.collisions[eCx2 + eCy2 * var112.wid] & 1 != 0;
+                var29 = var112.hasColl(eCx2, eCy2);
             }
         } else {
             return false;
@@ -544,7 +544,7 @@ class KunaiMaster extends en.Mob {
             var var21: LevelMap;
             var var40: Bool;
             if (var153 >= 0 && var153 < var191.wid && var166 >= 0 && var166 < var191.hei) {
-                if (var153 < 0 || var153 >= var191.wid || var166 < 0 || var166 >= var191.hei || var191.collisions[var153 + var166 * var191.wid] & 1 != 0 && var191.collisions[var153 + var166 * var191.wid] & 4 == 0) {
+                if (var191.hasColl(var153, var166) && var191.collisions[var153 + var166 * var191.wid] & 4 == 0) {
                     if (var109) {
                         if (this._level == null) {
                             var21 = null;
@@ -637,7 +637,7 @@ class KunaiMaster extends en.Mob {
                 var var38: LevelMap;
                 var var44: Bool;
                 if (var175 >= 0 && var175 < var296.wid && var188 >= 0 && var188 < var296.hei) {
-                    if (var175 < 0 || var175 >= var296.wid || var188 < 0 || var188 >= var296.hei || var296.collisions[var175 + var188 * var296.wid] & 1 != 0 && var296.collisions[var175 + var188 * var296.wid] & 4 == 0) {
+                    if (var296.hasColl(var175, var188) && var296.collisions[var175 + var188 * var296.wid] & 4 == 0) {
                         if (var109) {
                             if (this._level == null) {
                                 var38 = null;

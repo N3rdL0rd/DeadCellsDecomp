@@ -190,7 +190,7 @@ class MedusaHeadBullet extends en.Bullet {
                 }
                 arg0Cx = this.cx;
                 var30 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var28.wid || var30 < 0 || var30 >= var28.hei || var28.collisions[arg0Cx + var30 * var28.wid] & 1 != 0) {
+                if (var28.hasColl(arg0Cx, var30)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var10 = null;

@@ -81,7 +81,7 @@ class Duelist extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -159,7 +159,7 @@ class Duelist extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -254,7 +254,7 @@ class Duelist extends en.Mob {
                 }
                 var82 = this.cx + Std.int(dx / 24.0);
                 arg0Cy = this.cy;
-                if (!(var82 < 0 || var82 >= var15.wid || arg0Cy < 0 || arg0Cy >= var15.hei || var15.collisions[var82 + arg0Cy * var15.wid] & 1 != 0)) {
+                if (!(var15.hasColl(var82, arg0Cy))) {
                     if (this._level == null) {
                         var19 = null;
                     } else {
@@ -262,7 +262,7 @@ class Duelist extends en.Mob {
                     }
                     var102 = this.cx + Std.int(dx / 24.0);
                     var105 = this.cy + 1;
-                    var120 = !(var102 < 0 || var102 >= var19.wid || var105 < 0 || var105 >= var19.hei || var19.collisions[var102 + var105 * var19.wid] & 1 != 0);
+                    var120 = !(var19.hasColl(var102, var105));
                 } else {
                     var120 = true;
                 }
@@ -552,7 +552,7 @@ class Duelist extends en.Mob {
                     var var80: LevelMap;
                     var var82: Int;
                     var var83: Int;
-                    if (cx2 < 0 || cx2 >= var51.wid || var54 < 0 || var54 >= var51.hei || var51.collisions[cx2 + var54 * var51.wid] & 1 != 0) {
+                    if (var51.hasColl(cx2, var54)) {
                         var yr2: Float;
                         yr2 = this.yr;
                         var var14: LevelMap;

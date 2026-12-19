@@ -276,7 +276,7 @@ class FisherBarqueExit extends en.inter.Exit {
                 cx2 = gameHero2.cx;
                 var cy2: Int;
                 cy2 = gameHero2.cy;
-                var33 = cx2 < 0 || cx2 >= var31.wid || cy2 < 0 || cy2 >= var31.hei || var31.collisions[cx2 + cy2 * var31.wid] & 1 != 0;
+                var33 = var31.hasColl(cx2, cy2);
             }
             if (var33) {
                 var186 = super.sightCheckCase(gameHero2.cx - 1, gameHero2.cy, false, null) || super.sightCheckCase(gameHero2.cx + 1, gameHero2.cy, false, null);
@@ -302,7 +302,7 @@ class FisherBarqueExit extends en.inter.Exit {
                     var var36: LevelMap;
                     var var51: Bool;
                     if (var195 >= 0 && var195 < var233.wid && var208 >= 0 && var208 < var233.hei) {
-                        if (var195 < 0 || var195 >= var233.wid || var208 < 0 || var208 >= var233.hei || var233.collisions[var195 + var208 * var233.wid] & 1 != 0 && var233.collisions[var195 + var208 * var233.wid] & 4 == 0) {
+                        if (var233.hasColl(var195, var208) && var233.collisions[var195 + var208 * var233.wid] & 4 == 0) {
                             if (false) {
                                 if (this._level == null) {
                                     var36 = null;
@@ -380,7 +380,7 @@ class FisherBarqueExit extends en.inter.Exit {
                         var var49: LevelMap;
                         var var58: Bool;
                         if (var217 >= 0 && var217 < var335.wid && var230 >= 0 && var230 < var335.hei) {
-                            if (var217 < 0 || var217 >= var335.wid || var230 < 0 || var230 >= var335.hei || var335.collisions[var217 + var230 * var335.wid] & 1 != 0 && var335.collisions[var217 + var230 * var335.wid] & 4 == 0) {
+                            if (var335.hasColl(var217, var230) && var335.collisions[var217 + var230 * var335.wid] & 4 == 0) {
                                 if (false) {
                                     if (this._level == null) {
                                         var49 = null;

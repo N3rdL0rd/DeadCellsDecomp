@@ -57,7 +57,7 @@ class LanternMelee extends tool.Cooldown.Weapon {
                     var var119: LevelMap;
                     var var121: Int;
                     var var122: Int;
-                    if (cx2 < 0 || cx2 >= var86.wid || var91 < 0 || var91 >= var86.hei || var86.collisions[cx2 + var91 * var86.wid] & 1 != 0) {
+                    if (var86.hasColl(cx2, var91)) {
                         var yr2: Float;
                         yr2 = owner3.yr;
                         var var22: LevelMap = (owner3._level == null ? null : owner3._level.map);

@@ -680,7 +680,7 @@ class Knight extends en.inter.Npc {
                 }
                 hCx = h.cx;
                 hCy = h.cy;
-                var24 = hCx < 0 || hCx >= var22.wid || hCy < 0 || hCy >= var22.hei || var22.collisions[hCx + hCy * var22.wid] & 1 != 0;
+                var24 = var22.hasColl(hCx, hCy);
             }
             if (var24) {
                 var126 = super.sightCheckCase(h.cx - 1, h.cy, false, null) || super.sightCheckCase(h.cx + 1, h.cy, false, null);
@@ -700,7 +700,7 @@ class Knight extends en.inter.Npc {
                         var165 = this._level.map;
                     }
                     if (var132 >= 0 && var132 < var165.wid && var140 >= 0 && var140 < var165.hei) {
-                        if (var132 < 0 || var132 >= var165.wid || var140 < 0 || var140 >= var165.hei || var165.collisions[var132 + var140 * var165.wid] & 1 != 0 && var165.collisions[var132 + var140 * var165.wid] & 4 == 0) {
+                        if (var165.hasColl(var132, var140) && var165.collisions[var132 + var140 * var165.wid] & 4 == 0) {
                             if (false) {
                                 if (this._level == null) {
                                     var27 = null;
@@ -783,7 +783,7 @@ class Knight extends en.inter.Npc {
                             var267 = this._level.map;
                         }
                         if (var149 >= 0 && var149 < var267.wid && var162 >= 0 && var162 < var267.hei) {
-                            if (var149 < 0 || var149 >= var267.wid || var162 < 0 || var162 >= var267.hei || var267.collisions[var149 + var162 * var267.wid] & 1 != 0 && var267.collisions[var149 + var162 * var267.wid] & 4 == 0) {
+                            if (var267.hasColl(var149, var162) && var267.collisions[var149 + var162 * var267.wid] & 4 == 0) {
                                 if (false) {
                                     if (this._level == null) {
                                         var40 = null;
@@ -1201,7 +1201,7 @@ class Knight extends en.inter.Npc {
                     }
                     hCx2 = h.cx;
                     var694 = h.cy + 1;
-                    if (hCx2 < 0 || hCx2 >= var689.wid || var694 < 0 || var694 >= var689.hei || var689.collisions[hCx2 + var694 * var689.wid] & 1 != 0) {
+                    if (var689.hasColl(hCx2, var694)) {
                         hYr = h.yr;
                         if (h._level == null) {
                             var714 = null;

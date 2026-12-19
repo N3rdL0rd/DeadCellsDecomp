@@ -120,7 +120,7 @@ class AxeStatue extends en.Mob {
                     }
                     arg0Cx = this.cx;
                     var29 = this.cy + 1;
-                    if (arg0Cx < 0 || arg0Cx >= var27.wid || var29 < 0 || var29 >= var27.hei || var27.collisions[arg0Cx + var29 * var27.wid] & 1 != 0) {
+                    if (var27.hasColl(arg0Cx, var29)) {
                         arg0Yr = this.yr;
                         if (this._level == null) {
                             var8 = null;
@@ -202,7 +202,7 @@ class AxeStatue extends en.Mob {
                     }
                     arg0Cx = this.cx;
                     var28 = this.cy + 1;
-                    if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                    if (var26.hasColl(arg0Cx, var28)) {
                         arg0Yr = this.yr;
                         if (this._level == null) {
                             var8 = null;
@@ -282,7 +282,7 @@ class AxeStatue extends en.Mob {
                     }
                     arg0Cx = this.cx;
                     var28 = this.cy + 1;
-                    if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                    if (var26.hasColl(arg0Cx, var28)) {
                         arg0Yr = this.yr;
                         if (this._level == null) {
                             var8 = null;
@@ -613,7 +613,7 @@ class AxeStatue extends en.Mob {
             }
             var infCx: Int = inf.cx;
             var infCy: Int = inf.cy;
-            var14 = infCx < 0 || infCx >= var10.wid || infCy < 0 || infCy >= var10.hei || var10.collisions[infCx + infCy * var10.wid] & 1 != 0;
+            var14 = var10.hasColl(infCx, infCy);
         }
         if (var14) {
             var102 = this.sightCheckCase(inf.cx - 1, inf.cy, false, null) || this.sightCheckCase(inf.cx + 1, inf.cy, false, null);
@@ -633,7 +633,7 @@ class AxeStatue extends en.Mob {
                     var148 = var6._level.map;
                 }
                 if (var111 >= 0 && var111 < var148.wid && var125 >= 0 && var125 < var148.hei) {
-                    if (var111 < 0 || var111 >= var148.wid || var125 < 0 || var125 >= var148.hei || var148.collisions[var111 + var125 * var148.wid] & 1 != 0 && var148.collisions[var111 + var125 * var148.wid] & 4 == 0) {
+                    if (var148.hasColl(var111, var125) && var148.collisions[var111 + var125 * var148.wid] & 4 == 0) {
                         if (false) {
                             if (var6._level == null) {
                                 var17 = null;
@@ -716,7 +716,7 @@ class AxeStatue extends en.Mob {
                         var250 = var6._level.map;
                     }
                     if (var134 >= 0 && var134 < var250.wid && var145 >= 0 && var145 < var250.hei) {
-                        if (var134 < 0 || var134 >= var250.wid || var145 < 0 || var145 >= var250.hei || var250.collisions[var134 + var145 * var250.wid] & 1 != 0 && var250.collisions[var134 + var145 * var250.wid] & 4 == 0) {
+                        if (var250.hasColl(var134, var145) && var250.collisions[var134 + var145 * var250.wid] & 4 == 0) {
                             if (false) {
                                 if (var6._level == null) {
                                     var36 = null;

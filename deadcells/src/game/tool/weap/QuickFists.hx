@@ -294,7 +294,7 @@ class QuickFists extends tool.Cooldown.Weapon {
             }
             var this_Cx: Int = this_.cx;
             var this_Cy: Int = this_.cy;
-            var25 = this_Cx < 0 || this_Cx >= var22.wid || this_Cy < 0 || this_Cy >= var22.hei || var22.collisions[this_Cx + this_Cy * var22.wid] & 1 != 0;
+            var25 = var22.hasColl(this_Cx, this_Cy);
         }
         if (var25) {
             sightCheck = owner3.sightCheckCase(this_.cx - 1, this_.cy, false, null) || owner3.sightCheckCase(this_.cx + 1, this_.cy, false, null);
@@ -314,7 +314,7 @@ class QuickFists extends tool.Cooldown.Weapon {
                     var168 = owner3._level.map;
                 }
                 if (var130 >= 0 && var130 < var168.wid && var143 >= 0 && var143 < var168.hei) {
-                    if (var130 < 0 || var130 >= var168.wid || var143 < 0 || var143 >= var168.hei || var168.collisions[var130 + var143 * var168.wid] & 1 != 0 && var168.collisions[var130 + var143 * var168.wid] & 4 == 0) {
+                    if (var168.hasColl(var130, var143) && var168.collisions[var130 + var143 * var168.wid] & 4 == 0) {
                         if (owner3._level == null) {
                             var28 = null;
                         } else {
@@ -389,7 +389,7 @@ class QuickFists extends tool.Cooldown.Weapon {
                         var270 = owner3._level.map;
                     }
                     if (var152 >= 0 && var152 < var270.wid && var165 >= 0 && var165 < var270.hei) {
-                        if (var152 < 0 || var152 >= var270.wid || var165 < 0 || var165 >= var270.hei || var270.collisions[var152 + var165 * var270.wid] & 1 != 0 && var270.collisions[var152 + var165 * var270.wid] & 4 == 0) {
+                        if (var270.hasColl(var152, var165) && var270.collisions[var152 + var165 * var270.wid] & 4 == 0) {
                             if (owner3._level == null) {
                                 var41 = null;
                             } else {

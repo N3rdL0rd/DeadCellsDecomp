@@ -161,7 +161,7 @@ class S_Cat extends en.pet.PetMob {
                     }
                     cx2 = arg0Parent.cx;
                     var28 = arg0Parent.cy + 1;
-                    if (cx2 < 0 || cx2 >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[cx2 + var28 * var26.wid] & 1 != 0) {
+                    if (var26.hasColl(cx2, var28)) {
                         yr2 = arg0Parent.yr;
                         if (arg0Parent._level == null) {
                             var9 = null;

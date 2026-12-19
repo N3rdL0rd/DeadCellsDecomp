@@ -129,7 +129,7 @@ class Examinable extends en.Interactive {
                     var var97: LevelMap;
                     var var99: Int;
                     var var100: Int;
-                    if (byCx < 0 || byCx >= var71.wid || var73 < 0 || var73 >= var71.hei || var71.collisions[byCx + var73 * var71.wid] & 1 != 0) {
+                    if (var71.hasColl(byCx, var73)) {
                         var byYr: Float;
                         byYr = by.yr;
                         var var9: LevelMap = (by._level == null ? null : by._level.map);
@@ -190,7 +190,7 @@ class Examinable extends en.Interactive {
                 cx2 = this.cx;
                 var cy2: Int;
                 cy2 = this.cy;
-                var30 = cx2 < 0 || cx2 >= var120.wid || cy2 < 0 || cy2 >= var120.hei || var120.collisions[cx2 + cy2 * var120.wid] & 1 != 0;
+                var30 = var120.hasColl(cx2, cy2);
             }
         } else {
             return false;
@@ -214,7 +214,7 @@ class Examinable extends en.Interactive {
             var var230: LevelMap;
             var var43: Bool;
             if (var161 >= 0 && var161 < var197.wid && var172 >= 0 && var172 < var197.hei) {
-                if (var161 < 0 || var161 >= var197.wid || var172 < 0 || var172 >= var197.hei || var197.collisions[var161 + var172 * var197.wid] & 1 != 0 && var197.collisions[var161 + var172 * var197.wid] & 4 == 0) {
+                if (var197.hasColl(var161, var172) && var197.collisions[var161 + var172 * var197.wid] & 4 == 0) {
                     if (var117) {
                         if (by._level == null) {
                             var230 = null;
@@ -292,7 +292,7 @@ class Examinable extends en.Interactive {
                 var var21: LevelMap;
                 var var49: Bool;
                 if (var181 >= 0 && var181 < var300.wid && var192 >= 0 && var192 < var300.hei) {
-                    if (var181 < 0 || var181 >= var300.wid || var192 < 0 || var192 >= var300.hei || var300.collisions[var181 + var192 * var300.wid] & 1 != 0 && var300.collisions[var181 + var192 * var300.wid] & 4 == 0) {
+                    if (var300.hasColl(var181, var192) && var300.collisions[var181 + var192 * var300.wid] & 4 == 0) {
                         if (var117) {
                             if (by._level == null) {
                                 var21 = null;

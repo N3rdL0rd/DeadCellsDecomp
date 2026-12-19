@@ -71,7 +71,7 @@ class SoreLooser extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -149,7 +149,7 @@ class SoreLooser extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -367,7 +367,7 @@ class SoreLooser extends en.Mob {
                     var var98: LevelMap;
                     var var100: Int;
                     var var101: Int;
-                    if (cx2 < 0 || cx2 >= var71.wid || var74 < 0 || var74 >= var71.hei || var71.collisions[cx2 + var74 * var71.wid] & 1 != 0) {
+                    if (var71.hasColl(cx2, var74)) {
                         var yr2: Float;
                         yr2 = this.yr;
                         var var17: LevelMap = (this._level == null ? null : this._level.map);
@@ -424,7 +424,7 @@ class SoreLooser extends en.Mob {
                         var var157: LevelMap;
                         var var159: Int;
                         var var160: Int;
-                        if (cx3 < 0 || cx3 >= var121.wid || var126 < 0 || var126 >= var121.hei || var121.collisions[cx3 + var126 * var121.wid] & 1 != 0) {
+                        if (var121.hasColl(cx3, var126)) {
                             var yr3: Float;
                             yr3 = aTarget2.yr;
                             var var146: LevelMap = (aTarget2._level == null ? null : aTarget2._level.map);
@@ -498,7 +498,7 @@ class SoreLooser extends en.Mob {
                 var var247: LevelMap;
                 var var249: Int;
                 var var250: Int;
-                if (cx4 < 0 || cx4 >= var210.wid || var215 < 0 || var215 >= var210.hei || var210.collisions[cx4 + var215 * var210.wid] & 1 != 0) {
+                if (var210.hasColl(cx4, var215)) {
                     var yr4: Float;
                     yr4 = this.yr;
                     var var235: LevelMap = (this._level == null ? null : this._level.map);
@@ -554,7 +554,7 @@ class SoreLooser extends en.Mob {
                     var var321: LevelMap;
                     var var323: Int;
                     var var324: Int;
-                    if (cx5 < 0 || cx5 >= var283.wid || var288 < 0 || var288 >= var283.hei || var283.collisions[cx5 + var288 * var283.wid] & 1 != 0) {
+                    if (var283.hasColl(cx5, var288)) {
                         var yr5: Float;
                         yr5 = aTarget5.yr;
                         var var308: LevelMap = (aTarget5._level == null ? null : aTarget5._level.map);

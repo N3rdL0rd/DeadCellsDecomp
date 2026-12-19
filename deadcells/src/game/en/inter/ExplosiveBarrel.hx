@@ -360,7 +360,7 @@ class ExplosiveBarrel extends en.Interactive {
                 var var96: LevelMap;
                 var var98: Int;
                 var var99: Int;
-                if (cx2 < 0 || cx2 >= var66.wid || var70 < 0 || var70 >= var66.hei || var66.collisions[cx2 + var70 * var66.wid] & 1 != 0) {
+                if (var66.hasColl(cx2, var70)) {
                     var yr2: Float;
                     yr2 = this.yr;
                     var var21: LevelMap = (this._level == null ? null : this._level.map);

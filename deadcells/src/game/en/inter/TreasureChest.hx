@@ -873,7 +873,7 @@ class TreasureChest extends en.Interactive {
                 cx2 = gameHero2.cx;
                 var cy2: Int;
                 cy2 = gameHero2.cy;
-                var27 = cx2 < 0 || cx2 >= var26.wid || cy2 < 0 || cy2 >= var26.hei || var26.collisions[cx2 + cy2 * var26.wid] & 1 != 0;
+                var27 = var26.hasColl(cx2, cy2);
             }
             if (var27) {
                 var158 = super.sightCheckCase(gameHero2.cx - 1, gameHero2.cy, false, null) || super.sightCheckCase(gameHero2.cx + 1, gameHero2.cy, false, null);
@@ -899,7 +899,7 @@ class TreasureChest extends en.Interactive {
                     var var29: LevelMap;
                     var var44: Bool;
                     if (var163 >= 0 && var163 < var201.wid && var176 >= 0 && var176 < var201.hei) {
-                        if (var163 < 0 || var163 >= var201.wid || var176 < 0 || var176 >= var201.hei || var201.collisions[var163 + var176 * var201.wid] & 1 != 0 && var201.collisions[var163 + var176 * var201.wid] & 4 == 0) {
+                        if (var201.hasColl(var163, var176) && var201.collisions[var163 + var176 * var201.wid] & 4 == 0) {
                             if (false) {
                                 if (this._level == null) {
                                     var29 = null;
@@ -977,7 +977,7 @@ class TreasureChest extends en.Interactive {
                         var var42: LevelMap;
                         var var51: Bool;
                         if (var185 >= 0 && var185 < var303.wid && var198 >= 0 && var198 < var303.hei) {
-                            if (var185 < 0 || var185 >= var303.wid || var198 < 0 || var198 >= var303.hei || var303.collisions[var185 + var198 * var303.wid] & 1 != 0 && var303.collisions[var185 + var198 * var303.wid] & 4 == 0) {
+                            if (var303.hasColl(var185, var198) && var303.collisions[var185 + var198 * var303.wid] & 4 == 0) {
                                 if (false) {
                                     if (this._level == null) {
                                         var42 = null;
@@ -1468,7 +1468,7 @@ class TreasureChest extends en.Interactive {
                 cx3 = gameHero4.cx;
                 var cy3: Int;
                 cy3 = gameHero4.cy;
-                var808 = cx3 < 0 || cx3 >= var788.wid || cy3 < 0 || cy3 >= var788.hei || var788.collisions[cx3 + cy3 * var788.wid] & 1 != 0;
+                var808 = var788.hasColl(cx3, cy3);
             }
             if (var808) {
                 var824 = super.sightCheckCase(gameHero4.cx - 1, gameHero4.cy, false, null) || super.sightCheckCase(gameHero4.cx + 1, gameHero4.cy, false, null);
@@ -1494,7 +1494,7 @@ class TreasureChest extends en.Interactive {
                     var var910: LevelMap;
                     var var965: Bool;
                     if (var833 >= 0 && var833 < var874.wid && var846 >= 0 && var846 < var874.hei) {
-                        if (var833 < 0 || var833 >= var874.wid || var846 < 0 || var846 >= var874.hei || var874.collisions[var833 + var846 * var874.wid] & 1 != 0 && var874.collisions[var833 + var846 * var874.wid] & 4 == 0) {
+                        if (var874.hasColl(var833, var846) && var874.collisions[var833 + var846 * var874.wid] & 4 == 0) {
                             if (false) {
                                 if (this._level == null) {
                                     var910 = null;
@@ -1572,7 +1572,7 @@ class TreasureChest extends en.Interactive {
                         var var1024: LevelMap;
                         var var1079: Bool;
                         if (var855 >= 0 && var855 < var988.wid && var868 >= 0 && var868 < var988.hei) {
-                            if (var855 < 0 || var855 >= var988.wid || var868 < 0 || var868 >= var988.hei || var988.collisions[var855 + var868 * var988.wid] & 1 != 0 && var988.collisions[var855 + var868 * var988.wid] & 4 == 0) {
+                            if (var988.hasColl(var855, var868) && var988.collisions[var855 + var868 * var988.wid] & 4 == 0) {
                                 if (false) {
                                     if (this._level == null) {
                                         var1024 = null;
@@ -2065,7 +2065,7 @@ class TreasureChest extends en.Interactive {
                     cx4 = gameHero6.cx;
                     var cy4: Int;
                     cy4 = gameHero6.cy;
-                    var1493 = cx4 < 0 || cx4 >= var1473.wid || cy4 < 0 || cy4 >= var1473.hei || var1473.collisions[cx4 + cy4 * var1473.wid] & 1 != 0;
+                    var1493 = var1473.hasColl(cx4, cy4);
                 }
                 var var1509: Bool;
                 if (var1493) {
@@ -2092,7 +2092,7 @@ class TreasureChest extends en.Interactive {
                         var var1595: LevelMap;
                         var var1650: Bool;
                         if (var1518 >= 0 && var1518 < var1559.wid && var1531 >= 0 && var1531 < var1559.hei) {
-                            if (var1518 < 0 || var1518 >= var1559.wid || var1531 < 0 || var1531 >= var1559.hei || var1559.collisions[var1518 + var1531 * var1559.wid] & 1 != 0 && var1559.collisions[var1518 + var1531 * var1559.wid] & 4 == 0) {
+                            if (var1559.hasColl(var1518, var1531) && var1559.collisions[var1518 + var1531 * var1559.wid] & 4 == 0) {
                                 if (false) {
                                     if (this._level == null) {
                                         var1595 = null;
@@ -2170,7 +2170,7 @@ class TreasureChest extends en.Interactive {
                             var var1709: LevelMap;
                             var var1764: Bool;
                             if (var1540 >= 0 && var1540 < var1673.wid && var1553 >= 0 && var1553 < var1673.hei) {
-                                if (var1540 < 0 || var1540 >= var1673.wid || var1553 < 0 || var1553 >= var1673.hei || var1673.collisions[var1540 + var1553 * var1673.wid] & 1 != 0 && var1673.collisions[var1540 + var1553 * var1673.wid] & 4 == 0) {
+                                if (var1673.hasColl(var1540, var1553) && var1673.collisions[var1540 + var1553 * var1673.wid] & 4 == 0) {
                                     if (false) {
                                         if (this._level == null) {
                                             var1709 = null;

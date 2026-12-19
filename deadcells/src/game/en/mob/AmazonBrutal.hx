@@ -125,7 +125,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
                 }
                 arg0Cx = this.cx;
                 var26 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var24.wid || var26 < 0 || var26 >= var24.hei || var24.collisions[arg0Cx + var26 * var24.wid] & 1 != 0) {
+                if (var24.hasColl(arg0Cx, var26)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -202,7 +202,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -755,13 +755,13 @@ class AmazonBrutal extends en.mob.AmazonBase {
         var map2: LevelMap = this._level.map;
         var var22: Int = this.targetWall.cx - 1;
         var targetWallCy: Int = this.targetWall.cy;
-        if (var22 < 0 || var22 >= map2.wid || targetWallCy < 0 || targetWallCy >= map2.hei || map2.collisions[var22 + targetWallCy * map2.wid] & 1 != 0) {
+        if (map2.hasColl(var22, targetWallCy)) {
             offsetX = 0;
         } else {
             var map3: LevelMap = this._level.map;
             var var41: Int = this.targetWall.cx + 1;
             var targetWallCy2: Int = this.targetWall.cy;
-            if (var41 < 0 || var41 >= map3.wid || targetWallCy2 < 0 || targetWallCy2 >= map3.hei || map3.collisions[var41 + targetWallCy2 * map3.wid] & 1 != 0) {
+            if (map3.hasColl(var41, targetWallCy2)) {
                 offsetX = -1;
             }
         }
@@ -1101,7 +1101,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
                         var var84: LevelMap;
                         var var86: Int;
                         var var87: Int;
-                        if (cx2 < 0 || cx2 >= var55.wid || var59 < 0 || var59 >= var55.hei || var55.collisions[cx2 + var59 * var55.wid] & 1 != 0) {
+                        if (var55.hasColl(cx2, var59)) {
                             var yr2: Float;
                             yr2 = this.yr;
                             var var19: LevelMap;
@@ -1253,7 +1253,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
                             var var170: LevelMap;
                             var var172: Int;
                             var var173: Int;
-                            if (cx2 < 0 || cx2 >= var141.wid || var145 < 0 || var145 >= var141.hei || var141.collisions[cx2 + var145 * var141.wid] & 1 != 0) {
+                            if (var141.hasColl(cx2, var145)) {
                                 var yr2: Float;
                                 yr2 = this.yr;
                                 var var32: LevelMap = (this._level == null ? null : this._level.map);
@@ -1424,7 +1424,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
                             var var145: LevelMap;
                             var var147: Int;
                             var var148: Int;
-                            if (cx2 < 0 || cx2 >= var114.wid || var118 < 0 || var118 >= var114.hei || var114.collisions[cx2 + var118 * var114.wid] & 1 != 0) {
+                            if (var114.hasColl(cx2, var118)) {
                                 var yr2: Float;
                                 yr2 = gameHero.yr;
                                 var var28: LevelMap;

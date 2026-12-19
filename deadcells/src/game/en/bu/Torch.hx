@@ -302,7 +302,7 @@ class Torch extends en.Bullet {
                 var61 = var7._level.map;
             }
             if (var8 >= 0 && var8 < var61.wid && var10 >= 0 && var10 < var61.hei) {
-                if (var8 < 0 || var8 >= var61.wid || var10 < 0 || var10 >= var61.hei || var61.collisions[var8 + var10 * var61.wid] & 1 != 0 && var61.collisions[var8 + var10 * var61.wid] & 4 == 0) {
+                if (var61.hasColl(var8, var10) && var61.collisions[var8 + var10 * var61.wid] & 4 == 0) {
                     if (false) {
                         if (var7._level == null) {
                             var19 = null;
@@ -399,7 +399,7 @@ class Torch extends en.Bullet {
                     var170 = var7._level.map;
                 }
                 if (this_ >= 0 && this_ < var170.wid && x >= 0 && x < var170.hei) {
-                    if (this_ < 0 || this_ >= var170.wid || x < 0 || x >= var170.hei || var170.collisions[this_ + x * var170.wid] & 1 != 0 && var170.collisions[this_ + x * var170.wid] & 4 == 0) {
+                    if (var170.hasColl(this_, x) && var170.collisions[this_ + x * var170.wid] & 4 == 0) {
                         if (false) {
                             if (var7._level == null) {
                                 var206 = null;
@@ -532,7 +532,7 @@ class Torch extends en.Bullet {
                             var311 = var7._level.map;
                         }
                         if (var36 >= 0 && var36 < var311.wid && var306 >= 0 && var306 < var311.hei) {
-                            if (var36 < 0 || var36 >= var311.wid || var306 < 0 || var306 >= var311.hei || var311.collisions[var36 + var306 * var311.wid] & 1 != 0 && var311.collisions[var36 + var306 * var311.wid] & 4 == 0) {
+                            if (var311.hasColl(var36, var306) && var311.collisions[var36 + var306 * var311.wid] & 4 == 0) {
                                 if (false) {
                                     if (var7._level == null) {
                                         var344 = null;
@@ -642,7 +642,7 @@ class Torch extends en.Bullet {
                             var436 = var7._level.map;
                         }
                         if (var429 >= 0 && var429 < var436.wid && var36 >= 0 && var36 < var436.hei) {
-                            if (var429 < 0 || var429 >= var436.wid || var36 < 0 || var36 >= var436.hei || var436.collisions[var429 + var36 * var436.wid] & 1 != 0 && var436.collisions[var429 + var36 * var436.wid] & 4 == 0) {
+                            if (var436.hasColl(var429, var36) && var436.collisions[var429 + var36 * var436.wid] & 4 == 0) {
                                 if (false) {
                                     if (var7._level == null) {
                                         var472 = null;

@@ -68,7 +68,7 @@ class Shield extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -145,7 +145,7 @@ class Shield extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -221,7 +221,7 @@ class Shield extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -321,7 +321,7 @@ class Shield extends en.Mob {
                     }
                     arg0Cx = this.cx;
                     var27 = this.cy + 1;
-                    if (arg0Cx < 0 || arg0Cx >= var24.wid || var27 < 0 || var27 >= var24.hei || var24.collisions[arg0Cx + var27 * var24.wid] & 1 != 0) {
+                    if (var24.hasColl(arg0Cx, var27)) {
                         arg0Yr = this.yr;
                         if (this._level == null) {
                             var9 = null;
@@ -388,7 +388,7 @@ class Shield extends en.Mob {
                 }
                 cx2 = this.cx;
                 var51 = this.cy + 1;
-                if (cx2 < 0 || cx2 >= var46.wid || var51 < 0 || var51 >= var46.hei || var46.collisions[cx2 + var51 * var46.wid] & 1 != 0) {
+                if (var46.hasColl(cx2, var51)) {
                     yr2 = this.yr;
                     if (this._level == null) {
                         var10 = null;
@@ -474,13 +474,13 @@ class Shield extends en.Mob {
         while (x != tx) {
             var var5: LevelMap = (this._level == null ? null : this._level.map);
             var cy2: Int = this.cy;
-            if (x < 0 || x >= var5.wid || cy2 < 0 || cy2 >= var5.hei || var5.collisions[x + cy2 * var5.wid] & 1 != 0) {
+            if (var5.hasColl(x, cy2)) {
                 return false;
             }
             var var9: LevelMap = (this._level == null ? null : this._level.map);
             var var31: Int;
             var31 = this.cy + 1;
-            if (!(x < 0 || x >= var9.wid || var31 < 0 || var31 >= var9.hei || var9.collisions[x + var31 * var9.wid] & 1 != 0)) {
+            if (!(var9.hasColl(x, var31))) {
                 return false;
             }
             x += (tx < this.cx ? -1 : 1);

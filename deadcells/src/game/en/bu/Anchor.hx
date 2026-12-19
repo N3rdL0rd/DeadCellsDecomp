@@ -365,7 +365,7 @@ class Anchor extends en.Bullet {
                 cx2 = this.cx;
                 var var34: Int;
                 var34 = this.cy + 1;
-                if (cx2 < 0 || cx2 >= var5.wid || var34 < 0 || var34 >= var5.hei || var5.collisions[cx2 + var34 * var5.wid] & 1 != 0) {
+                if (var5.hasColl(cx2, var34)) {
                     var var11: LevelMap = (this._level == null ? null : this._level.map);
                     var cx3: Int;
                     cx3 = this.cx;
@@ -399,7 +399,7 @@ class Anchor extends en.Bullet {
                 var111 = this.cx + this.dir;
                 var cy2: Int;
                 cy2 = this.cy;
-                if (var111 < 0 || var111 >= var107.wid || cy2 < 0 || cy2 >= var107.hei || var107.collisions[var111 + cy2 * var107.wid] & 1 != 0) {
+                if (var107.hasColl(var111, cy2)) {
                     var var131: LevelMap = (this._level == null ? null : this._level.map);
                     var var135: Int;
                     var135 = this.cx + this.dir;

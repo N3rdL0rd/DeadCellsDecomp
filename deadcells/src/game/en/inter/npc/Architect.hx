@@ -121,7 +121,7 @@ class Architect extends en.inter.Npc {
                 cx2 = gameHero3.cx;
                 var cy2: Int;
                 cy2 = gameHero3.cy;
-                var25 = cx2 < 0 || cx2 >= var24.wid || cy2 < 0 || cy2 >= var24.hei || var24.collisions[cx2 + cy2 * var24.wid] & 1 != 0;
+                var25 = var24.hasColl(cx2, cy2);
             }
             if (var25) {
                 var155 = super.sightCheckCase(gameHero3.cx - 1, gameHero3.cy, false, null) || super.sightCheckCase(gameHero3.cx + 1, gameHero3.cy, false, null);
@@ -152,7 +152,7 @@ class Architect extends en.inter.Npc {
                     var var28: LevelMap;
                     var var43: Bool;
                     if (var161 >= 0 && var161 < var194.wid && var169 >= 0 && var169 < var194.hei) {
-                        if (var161 < 0 || var161 >= var194.wid || var169 < 0 || var169 >= var194.hei || var194.collisions[var161 + var169 * var194.wid] & 1 != 0 && var194.collisions[var161 + var169 * var194.wid] & 4 == 0) {
+                        if (var194.hasColl(var161, var169) && var194.collisions[var161 + var169 * var194.wid] & 4 == 0) {
                             if (false) {
                                 if (this._level == null) {
                                     var28 = null;
@@ -245,7 +245,7 @@ class Architect extends en.inter.Npc {
                         var var41: LevelMap;
                         var var50: Bool;
                         if (var178 >= 0 && var178 < var296.wid && var191 >= 0 && var191 < var296.hei) {
-                            if (var178 < 0 || var178 >= var296.wid || var191 < 0 || var191 >= var296.hei || var296.collisions[var178 + var191 * var296.wid] & 1 != 0 && var296.collisions[var178 + var191 * var296.wid] & 4 == 0) {
+                            if (var296.hasColl(var178, var191) && var296.collisions[var178 + var191 * var296.wid] & 4 == 0) {
                                 if (false) {
                                     if (this._level == null) {
                                         var41 = null;
@@ -745,7 +745,7 @@ class Architect extends en.inter.Npc {
                     var var758: LevelMap;
                     var var760: Int;
                     var var761: Int;
-                    if (cx3 < 0 || cx3 >= var721.wid || var726 < 0 || var726 >= var721.hei || var721.collisions[cx3 + var726 * var721.wid] & 1 != 0) {
+                    if (var721.hasColl(cx3, var726)) {
                         var yr2: Float;
                         yr2 = gameHero4.yr;
                         var var746: LevelMap;

@@ -190,7 +190,7 @@ class ChallengeGuy extends en.inter.Npc {
                 hCx = h.cx;
                 var hCy: Int;
                 hCy = h.cy;
-                var22 = hCx < 0 || hCx >= var20.wid || hCy < 0 || hCy >= var20.hei || var20.collisions[hCx + hCy * var20.wid] & 1 != 0;
+                var22 = var20.hasColl(hCx, hCy);
             }
             if (var22) {
                 var121 = super.sightCheckCase(h.cx - 1, h.cy, false, null) || super.sightCheckCase(h.cx + 1, h.cy, false, null);
@@ -216,7 +216,7 @@ class ChallengeGuy extends en.inter.Npc {
                     var var25: LevelMap;
                     var var40: Bool;
                     if (var127 >= 0 && var127 < var160.wid && var135 >= 0 && var135 < var160.hei) {
-                        if (var127 < 0 || var127 >= var160.wid || var135 < 0 || var135 >= var160.hei || var160.collisions[var127 + var135 * var160.wid] & 1 != 0 && var160.collisions[var127 + var135 * var160.wid] & 4 == 0) {
+                        if (var160.hasColl(var127, var135) && var160.collisions[var127 + var135 * var160.wid] & 4 == 0) {
                             if (false) {
                                 if (this._level == null) {
                                     var25 = null;
@@ -294,7 +294,7 @@ class ChallengeGuy extends en.inter.Npc {
                         var var38: LevelMap;
                         var var47: Bool;
                         if (var144 >= 0 && var144 < var262.wid && var157 >= 0 && var157 < var262.hei) {
-                            if (var144 < 0 || var144 >= var262.wid || var157 < 0 || var157 >= var262.hei || var262.collisions[var144 + var157 * var262.wid] & 1 != 0 && var262.collisions[var144 + var157 * var262.wid] & 4 == 0) {
+                            if (var262.hasColl(var144, var157) && var262.collisions[var144 + var157 * var262.wid] & 4 == 0) {
                                 if (false) {
                                     if (this._level == null) {
                                         var38 = null;
@@ -738,7 +738,7 @@ class ChallengeGuy extends en.inter.Npc {
                     var var721: LevelMap;
                     var var723: Int;
                     var var724: Int;
-                    if (hCx2 < 0 || hCx2 >= var684.wid || var689 < 0 || var689 >= var684.hei || var684.collisions[hCx2 + var689 * var684.wid] & 1 != 0) {
+                    if (var684.hasColl(hCx2, var689)) {
                         var hYr: Float;
                         hYr = h.yr;
                         var var709: LevelMap = (h._level == null ? null : h._level.map);

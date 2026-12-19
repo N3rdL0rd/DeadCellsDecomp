@@ -201,7 +201,7 @@ class FlipPF extends en.LevelTrap {
             }
             var var106: Int = this.xRight + 1;
             var cy3: Int = this.cy;
-            if (!(var106 < 0 || var106 >= var102.wid || cy3 < 0 || cy3 >= var102.hei || var102.collisions[var106 + cy3 * var102.wid] & 1 != 0)) {
+            if (!(var102.hasColl(var106, cy3))) {
                 var var15: LevelMap;
                 if (this._level == null) {
                     var15 = null;

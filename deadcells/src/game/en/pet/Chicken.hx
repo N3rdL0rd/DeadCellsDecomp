@@ -66,7 +66,7 @@ class Chicken extends en.Pet {
                 }
                 arg0Cx = this.cx;
                 var26 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var24.wid || var26 < 0 || var26 >= var24.hei || var24.collisions[arg0Cx + var26 * var24.wid] & 1 != 0) {
+                if (var24.hasColl(arg0Cx, var26)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -138,7 +138,7 @@ class Chicken extends en.Pet {
                 }
                 arg0Cx = this.cx;
                 var26 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var24.wid || var26 < 0 || var26 >= var24.hei || var24.collisions[arg0Cx + var26 * var24.wid] & 1 != 0) {
+                if (var24.hasColl(arg0Cx, var26)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -1295,7 +1295,7 @@ class Chicken extends en.Pet {
                 }
                 cx2 = this.cx;
                 var30 = this.cy + 1;
-                if (cx2 < 0 || cx2 >= var28.wid || var30 < 0 || var30 >= var28.hei || var28.collisions[cx2 + var30 * var28.wid] & 1 != 0) {
+                if (var28.hasColl(cx2, var30)) {
                     yr2 = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -3046,7 +3046,7 @@ class Chicken extends en.Pet {
                     }
                     cx4 = target3.cx;
                     cy4 = target3.cy;
-                    var62 = cx4 < 0 || cx4 >= var61.wid || cy4 < 0 || cy4 >= var61.hei || var61.collisions[cx4 + cy4 * var61.wid] & 1 != 0;
+                    var62 = var61.hasColl(cx4, cy4);
                 }
                 if (var62) {
                     var420 = parent5.sightCheckCase(target3.cx - 1, target3.cy, false, null) || parent5.sightCheckCase(target3.cx + 1, target3.cy, false, null);
@@ -3067,7 +3067,7 @@ class Chicken extends en.Pet {
                             var455 = parent5._level.map;
                         }
                         if (var422 >= 0 && var422 < var455.wid && var430 >= 0 && var430 < var455.hei) {
-                            if (var422 < 0 || var422 >= var455.wid || var430 < 0 || var430 >= var455.hei || var455.collisions[var422 + var430 * var455.wid] & 1 != 0 && var455.collisions[var422 + var430 * var455.wid] & 4 == 0) {
+                            if (var455.hasColl(var422, var430) && var455.collisions[var422 + var430 * var455.wid] & 4 == 0) {
                                 if (false) {
                                     if (parent5._level == null) {
                                         var65 = null;
@@ -3150,7 +3150,7 @@ class Chicken extends en.Pet {
                                 var558 = parent5._level.map;
                             }
                             if (var439 >= 0 && var439 < var558.wid && var452 >= 0 && var452 < var558.hei) {
-                                if (var439 < 0 || var439 >= var558.wid || var452 < 0 || var452 >= var558.hei || var558.collisions[var439 + var452 * var558.wid] & 1 != 0 && var558.collisions[var439 + var452 * var558.wid] & 4 == 0) {
+                                if (var558.hasColl(var439, var452) && var558.collisions[var439 + var452 * var558.wid] & 4 == 0) {
                                     if (false) {
                                         if (parent5._level == null) {
                                             var77 = null;
@@ -3612,7 +3612,7 @@ class Chicken extends en.Pet {
                         }
                         cx5 = this.cx;
                         cy5 = this.cy;
-                        var1061 = !(cx5 < 0 || cx5 >= var1040.wid || cy5 < 0 || cy5 >= var1040.hei || var1040.collisions[cx5 + cy5 * var1040.wid] & 1 != 0);
+                        var1061 = !(var1040.hasColl(cx5, cy5));
                     } else {
                         var1061 = false;
                     }
@@ -4062,7 +4062,7 @@ class Chicken extends en.Pet {
                         }
                         cx6 = this.cx;
                         var1452 = this.cy + 1;
-                        if (cx6 < 0 || cx6 >= var1447.wid || var1452 < 0 || var1452 >= var1447.hei || var1447.collisions[cx6 + var1452 * var1447.wid] & 1 != 0) {
+                        if (var1447.hasColl(cx6, var1452)) {
                             yr3 = this.yr;
                             if (this._level == null) {
                                 var1472 = null;
@@ -4316,7 +4316,7 @@ class Chicken extends en.Pet {
                     }
                     cx7 = target9.cx;
                     cy6 = target9.cy;
-                    var1724 = cx7 < 0 || cx7 >= var1704.wid || cy6 < 0 || cy6 >= var1704.hei || var1704.collisions[cx7 + cy6 * var1704.wid] & 1 != 0;
+                    var1724 = var1704.hasColl(cx7, cy6);
                 }
                 if (var1724) {
                     var1740 = super.sightCheckCase(target9.cx - 1, target9.cy, false, null) || super.sightCheckCase(target9.cx + 1, target9.cy, false, null);
@@ -4336,7 +4336,7 @@ class Chicken extends en.Pet {
                             var1790 = this._level.map;
                         }
                         if (var1749 >= 0 && var1749 < var1790.wid && var1762 >= 0 && var1762 < var1790.hei) {
-                            if (var1749 < 0 || var1749 >= var1790.wid || var1762 < 0 || var1762 >= var1790.hei || var1790.collisions[var1749 + var1762 * var1790.wid] & 1 != 0 && var1790.collisions[var1749 + var1762 * var1790.wid] & 4 == 0) {
+                            if (var1790.hasColl(var1749, var1762) && var1790.collisions[var1749 + var1762 * var1790.wid] & 4 == 0) {
                                 if (false) {
                                     if (this._level == null) {
                                         var1826 = null;
@@ -4419,7 +4419,7 @@ class Chicken extends en.Pet {
                                 var1904 = this._level.map;
                             }
                             if (var1771 >= 0 && var1771 < var1904.wid && var1784 >= 0 && var1784 < var1904.hei) {
-                                if (var1771 < 0 || var1771 >= var1904.wid || var1784 < 0 || var1784 >= var1904.hei || var1904.collisions[var1771 + var1784 * var1904.wid] & 1 != 0 && var1904.collisions[var1771 + var1784 * var1904.wid] & 4 == 0) {
+                                if (var1904.hasColl(var1771, var1784) && var1904.collisions[var1771 + var1784 * var1904.wid] & 4 == 0) {
                                     if (false) {
                                         if (this._level == null) {
                                             var1940 = null;

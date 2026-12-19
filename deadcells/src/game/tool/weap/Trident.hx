@@ -274,7 +274,7 @@ class Trident extends tool.Cooldown.Weapon {
                     }
                     cx2 = owner3.cx;
                     e1Cd = owner3.cy + 1;
-                    if (cx2 < 0 || cx2 >= var46.wid || e1Cd < 0 || e1Cd >= var46.hei || var46.collisions[cx2 + e1Cd * var46.wid] & 1 != 0) {
+                    if (var46.hasColl(cx2, e1Cd)) {
                         yr2 = owner3.yr;
                         if (owner3._level == null) {
                             var17 = null;

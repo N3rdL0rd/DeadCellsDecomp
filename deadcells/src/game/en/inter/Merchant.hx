@@ -366,7 +366,7 @@ class Merchant extends en.Interactive {
                 cx2 = gameHero2.cx;
                 var cy2: Int;
                 cy2 = gameHero2.cy;
-                var22 = cx2 < 0 || cx2 >= var20.wid || cy2 < 0 || cy2 >= var20.hei || var20.collisions[cx2 + cy2 * var20.wid] & 1 != 0;
+                var22 = var20.hasColl(cx2, cy2);
             }
             if (var22) {
                 var125 = super.sightCheckCase(gameHero2.cx - 1, gameHero2.cy, false, null) || super.sightCheckCase(gameHero2.cx + 1, gameHero2.cy, false, null);
@@ -392,7 +392,7 @@ class Merchant extends en.Interactive {
                     var var25: LevelMap;
                     var var40: Bool;
                     if (var134 >= 0 && var134 < var172.wid && var147 >= 0 && var147 < var172.hei) {
-                        if (var134 < 0 || var134 >= var172.wid || var147 < 0 || var147 >= var172.hei || var172.collisions[var134 + var147 * var172.wid] & 1 != 0 && var172.collisions[var134 + var147 * var172.wid] & 4 == 0) {
+                        if (var172.hasColl(var134, var147) && var172.collisions[var134 + var147 * var172.wid] & 4 == 0) {
                             if (false) {
                                 if (this._level == null) {
                                     var25 = null;
@@ -470,7 +470,7 @@ class Merchant extends en.Interactive {
                         var var38: LevelMap;
                         var var47: Bool;
                         if (var156 >= 0 && var156 < var274.wid && var169 >= 0 && var169 < var274.hei) {
-                            if (var156 < 0 || var156 >= var274.wid || var169 < 0 || var169 >= var274.hei || var274.collisions[var156 + var169 * var274.wid] & 1 != 0 && var274.collisions[var156 + var169 * var274.wid] & 4 == 0) {
+                            if (var274.hasColl(var156, var169) && var274.collisions[var156 + var169 * var274.wid] & 4 == 0) {
                                 if (false) {
                                     if (this._level == null) {
                                         var38 = null;
@@ -967,7 +967,7 @@ class Merchant extends en.Interactive {
                 cx3 = gameHero6.cx;
                 var cy3: Int;
                 cy3 = gameHero6.cy;
-                var787 = cx3 < 0 || cx3 >= var767.wid || cy3 < 0 || cy3 >= var767.hei || var767.collisions[cx3 + cy3 * var767.wid] & 1 != 0;
+                var787 = var767.hasColl(cx3, cy3);
             }
             if (var787) {
                 var803 = super.sightCheckCase(gameHero6.cx - 1, gameHero6.cy, false, null) || super.sightCheckCase(gameHero6.cx + 1, gameHero6.cy, false, null);
@@ -993,7 +993,7 @@ class Merchant extends en.Interactive {
                     var var889: LevelMap;
                     var var944: Bool;
                     if (var812 >= 0 && var812 < var853.wid && var825 >= 0 && var825 < var853.hei) {
-                        if (var812 < 0 || var812 >= var853.wid || var825 < 0 || var825 >= var853.hei || var853.collisions[var812 + var825 * var853.wid] & 1 != 0 && var853.collisions[var812 + var825 * var853.wid] & 4 == 0) {
+                        if (var853.hasColl(var812, var825) && var853.collisions[var812 + var825 * var853.wid] & 4 == 0) {
                             if (false) {
                                 if (this._level == null) {
                                     var889 = null;
@@ -1071,7 +1071,7 @@ class Merchant extends en.Interactive {
                         var var1003: LevelMap;
                         var var1058: Bool;
                         if (var834 >= 0 && var834 < var967.wid && var847 >= 0 && var847 < var967.hei) {
-                            if (var834 < 0 || var834 >= var967.wid || var847 < 0 || var847 >= var967.hei || var967.collisions[var834 + var847 * var967.wid] & 1 != 0 && var967.collisions[var834 + var847 * var967.wid] & 4 == 0) {
+                            if (var967.hasColl(var834, var847) && var967.collisions[var834 + var847 * var967.wid] & 4 == 0) {
                                 if (false) {
                                     if (this._level == null) {
                                         var1003 = null;

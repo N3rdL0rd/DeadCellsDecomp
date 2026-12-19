@@ -547,7 +547,7 @@ class BankEntrance extends en.Interactive {
                 cx2 = gameHero2.cx;
                 var cy2: Int;
                 cy2 = gameHero2.cy;
-                var36 = cx2 < 0 || cx2 >= var35.wid || cy2 < 0 || cy2 >= var35.hei || var35.collisions[cx2 + cy2 * var35.wid] & 1 != 0;
+                var36 = var35.hasColl(cx2, cy2);
             }
             if (var36) {
                 var198 = super.sightCheckCase(gameHero2.cx - 1, gameHero2.cy, false, null) || super.sightCheckCase(gameHero2.cx + 1, gameHero2.cy, false, null);
@@ -573,7 +573,7 @@ class BankEntrance extends en.Interactive {
                     var var38: LevelMap;
                     var var53: Bool;
                     if (var203 >= 0 && var203 < var241.wid && var216 >= 0 && var216 < var241.hei) {
-                        if (var203 < 0 || var203 >= var241.wid || var216 < 0 || var216 >= var241.hei || var241.collisions[var203 + var216 * var241.wid] & 1 != 0 && var241.collisions[var203 + var216 * var241.wid] & 4 == 0) {
+                        if (var241.hasColl(var203, var216) && var241.collisions[var203 + var216 * var241.wid] & 4 == 0) {
                             if (false) {
                                 if (this._level == null) {
                                     var38 = null;
@@ -651,7 +651,7 @@ class BankEntrance extends en.Interactive {
                         var var51: LevelMap;
                         var var57: Bool;
                         if (var225 >= 0 && var225 < var346.wid && var238 >= 0 && var238 < var346.hei) {
-                            if (var225 < 0 || var225 >= var346.wid || var238 < 0 || var238 >= var346.hei || var346.collisions[var225 + var238 * var346.wid] & 1 != 0 && var346.collisions[var225 + var238 * var346.wid] & 4 == 0) {
+                            if (var346.hasColl(var225, var238) && var346.collisions[var225 + var238 * var346.wid] & 4 == 0) {
                                 if (false) {
                                     if (this._level == null) {
                                         var51 = null;
@@ -1142,7 +1142,7 @@ class BankEntrance extends en.Interactive {
                 cx3 = gameHero4.cx;
                 var cy3: Int;
                 cy3 = gameHero4.cy;
-                var853 = cx3 < 0 || cx3 >= var833.wid || cy3 < 0 || cy3 >= var833.hei || var833.collisions[cx3 + cy3 * var833.wid] & 1 != 0;
+                var853 = var833.hasColl(cx3, cy3);
             }
             if (var853) {
                 var869 = super.sightCheckCase(gameHero4.cx - 1, gameHero4.cy, false, null) || super.sightCheckCase(gameHero4.cx + 1, gameHero4.cy, false, null);
@@ -1168,7 +1168,7 @@ class BankEntrance extends en.Interactive {
                     var var955: LevelMap;
                     var var1010: Bool;
                     if (var878 >= 0 && var878 < var919.wid && var891 >= 0 && var891 < var919.hei) {
-                        if (var878 < 0 || var878 >= var919.wid || var891 < 0 || var891 >= var919.hei || var919.collisions[var878 + var891 * var919.wid] & 1 != 0 && var919.collisions[var878 + var891 * var919.wid] & 4 == 0) {
+                        if (var919.hasColl(var878, var891) && var919.collisions[var878 + var891 * var919.wid] & 4 == 0) {
                             if (false) {
                                 if (this._level == null) {
                                     var955 = null;
@@ -1246,7 +1246,7 @@ class BankEntrance extends en.Interactive {
                         var var1069: LevelMap;
                         var var1124: Bool;
                         if (var900 >= 0 && var900 < var1033.wid && var913 >= 0 && var913 < var1033.hei) {
-                            if (var900 < 0 || var900 >= var1033.wid || var913 < 0 || var913 >= var1033.hei || var1033.collisions[var900 + var913 * var1033.wid] & 1 != 0 && var1033.collisions[var900 + var913 * var1033.wid] & 4 == 0) {
+                            if (var1033.hasColl(var900, var913) && var1033.collisions[var900 + var913 * var1033.wid] & 4 == 0) {
                                 if (false) {
                                     if (this._level == null) {
                                         var1069 = null;
@@ -1739,7 +1739,7 @@ class BankEntrance extends en.Interactive {
                     cx4 = gameHero6.cx;
                     var cy4: Int;
                     cy4 = gameHero6.cy;
-                    var1538 = cx4 < 0 || cx4 >= var1518.wid || cy4 < 0 || cy4 >= var1518.hei || var1518.collisions[cx4 + cy4 * var1518.wid] & 1 != 0;
+                    var1538 = var1518.hasColl(cx4, cy4);
                 }
                 var var1554: Bool;
                 if (var1538) {
@@ -1766,7 +1766,7 @@ class BankEntrance extends en.Interactive {
                         var var1640: LevelMap;
                         var var1695: Bool;
                         if (var1563 >= 0 && var1563 < var1604.wid && var1576 >= 0 && var1576 < var1604.hei) {
-                            if (var1563 < 0 || var1563 >= var1604.wid || var1576 < 0 || var1576 >= var1604.hei || var1604.collisions[var1563 + var1576 * var1604.wid] & 1 != 0 && var1604.collisions[var1563 + var1576 * var1604.wid] & 4 == 0) {
+                            if (var1604.hasColl(var1563, var1576) && var1604.collisions[var1563 + var1576 * var1604.wid] & 4 == 0) {
                                 if (false) {
                                     if (this._level == null) {
                                         var1640 = null;
@@ -1844,7 +1844,7 @@ class BankEntrance extends en.Interactive {
                             var var1754: LevelMap;
                             var var1809: Bool;
                             if (var1585 >= 0 && var1585 < var1718.wid && var1598 >= 0 && var1598 < var1718.hei) {
-                                if (var1585 < 0 || var1585 >= var1718.wid || var1598 < 0 || var1598 >= var1718.hei || var1718.collisions[var1585 + var1598 * var1718.wid] & 1 != 0 && var1718.collisions[var1585 + var1598 * var1718.wid] & 4 == 0) {
+                                if (var1718.hasColl(var1585, var1598) && var1718.collisions[var1585 + var1598 * var1718.wid] & 4 == 0) {
                                     if (false) {
                                         if (this._level == null) {
                                             var1754 = null;

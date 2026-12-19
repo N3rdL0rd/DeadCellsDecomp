@@ -147,7 +147,7 @@ class AirJump extends tool.Cooldown.HeroMainSkill {
                     }
                     cx2 = hero2.cx;
                     var72 = hero2.cy + 1;
-                    if (cx2 < 0 || cx2 >= var68.wid || var72 < 0 || var72 >= var68.hei || var68.collisions[cx2 + var72 * var68.wid] & 1 != 0) {
+                    if (var68.hasColl(cx2, var72)) {
                         yr2 = hero2.yr;
                         if (hero2._level == null) {
                             var24 = null;

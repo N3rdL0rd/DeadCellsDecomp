@@ -1191,14 +1191,14 @@ class Dodge extends tool.Cooldown.HeroMainSkill {
             var map3: LevelMap = this.hero._level.map;
             var var506: Int = this.hero.cx - this.hero.dir;
             var heroCy2: Int = this.hero.cy;
-            var posx: Int = (var506 < 0 || var506 >= map3.wid || heroCy2 < 0 || heroCy2 >= map3.hei || map3.collisions[var506 + heroCy2 * map3.wid] & 1 != 0 ? this.hero.cx : this.hero.cx - this.hero.dir);
+            var posx: Int = (map3.hasColl(var506, heroCy2) ? this.hero.cx : this.hero.cx - this.hero.dir);
             (new en.Caltrop(this.hero, posx, this.hero.cy, info.props.power, cast(info.props.duration, Float), cast(info.props.power2, Int))).init();
             for (i in 1...cast(count, Int)) {
                 this.hero.delayer.addS(null, () -> {
         var map2: LevelMap = this.hero._level.map;
         var var27: Int = this.hero.cx - this.hero.dir;
         var heroCy: Int = this.hero.cy;
-        var posx: Int = (var27 < 0 || var27 >= map2.wid || heroCy < 0 || heroCy >= map2.hei || map2.collisions[var27 + heroCy * map2.wid] & 1 != 0 ? this.hero.cx : this.hero.cx - this.hero.dir);
+        var posx: Int = (map2.hasColl(var27, heroCy) ? this.hero.cx : this.hero.cx - this.hero.dir);
         (new en.Caltrop(this.hero, posx, this.hero.cy, info.props.power, cast(info.props.duration, Float), cast(info.props.power2, Int))).init();
         return;
     }, delay * i);

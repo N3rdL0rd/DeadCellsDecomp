@@ -142,7 +142,7 @@ class PullBomb extends en.LevelTrap {
                 var var171: LevelMap;
                 var var173: Int;
                 var var174: Int;
-                if (eCx < 0 || eCx >= var142.wid || var146 < 0 || var146 >= var142.hei || var142.collisions[eCx + var146 * var142.wid] & 1 != 0) {
+                if (var142.hasColl(eCx, var146)) {
                     var eYr: Float;
                     eYr = e.yr;
                     var var28: LevelMap;

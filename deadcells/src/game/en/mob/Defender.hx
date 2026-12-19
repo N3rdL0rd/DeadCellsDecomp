@@ -88,7 +88,7 @@ class Defender extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -166,7 +166,7 @@ class Defender extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -379,7 +379,7 @@ class Defender extends en.Mob {
                 var var235: LevelMap;
                 var var237: Int;
                 var var238: Int;
-                if (cx2 < 0 || cx2 >= var204.wid || var208 < 0 || var208 >= var204.hei || var204.collisions[cx2 + var208 * var204.wid] & 1 != 0) {
+                if (var204.hasColl(cx2, var208)) {
                     var yr2: Float;
                     yr2 = this.yr;
                     var var36: LevelMap = (this._level == null ? null : this._level.map);
@@ -1396,7 +1396,7 @@ class Defender extends en.Mob {
                     cx2 = protege2.cx;
                     var cy2: Int;
                     cy2 = protege2.cy;
-                    var19 = cx2 < 0 || cx2 >= var17.wid || cy2 < 0 || cy2 >= var17.hei || var17.collisions[cx2 + cy2 * var17.wid] & 1 != 0;
+                    var19 = var17.hasColl(cx2, cy2);
                 }
                 var var118: Bool;
                 if (var19) {
@@ -1423,7 +1423,7 @@ class Defender extends en.Mob {
                         var var22: LevelMap;
                         var var42: Bool;
                         if (var126 >= 0 && var126 < var160.wid && var137 >= 0 && var137 < var160.hei) {
-                            if (var126 < 0 || var126 >= var160.wid || var137 < 0 || var137 >= var160.hei || var160.collisions[var126 + var137 * var160.wid] & 1 != 0 && var160.collisions[var126 + var137 * var160.wid] & 4 == 0) {
+                            if (var160.hasColl(var126, var137) && var160.collisions[var126 + var137 * var160.wid] & 4 == 0) {
                                 if (false) {
                                     if (this._level == null) {
                                         var22 = null;
@@ -1501,7 +1501,7 @@ class Defender extends en.Mob {
                             var var40: LevelMap;
                             var var49: Bool;
                             if (var146 >= 0 && var146 < var262.wid && var157 >= 0 && var157 < var262.hei) {
-                                if (var146 < 0 || var146 >= var262.wid || var157 < 0 || var157 >= var262.hei || var262.collisions[var146 + var157 * var262.wid] & 1 != 0 && var262.collisions[var146 + var157 * var262.wid] & 4 == 0) {
+                                if (var262.hasColl(var146, var157) && var262.collisions[var146 + var157 * var262.wid] & 4 == 0) {
                                     if (false) {
                                         if (this._level == null) {
                                             var40 = null;

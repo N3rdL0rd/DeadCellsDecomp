@@ -255,7 +255,7 @@ class Lightning extends tool.Cooldown.Weapon {
                     var379 = this.owner.cx + this.owner.dir * d;
                     var var383: Int;
                     var383 = Std.int(this.get_shootY() / 24.0);
-                    if (var379 < 0 || var379 >= map2.wid || var383 < 0 || var383 >= map2.hei || map2.collisions[var379 + var383 * map2.wid] & 1 != 0) {
+                    if (map2.hasColl(var379, var383)) {
                         var map3: LevelMap;
                         map3 = this.owner._level.map;
                         var var408: Int;
@@ -393,7 +393,7 @@ class Lightning extends tool.Cooldown.Weapon {
                         }
                         cx2 = owner13.cx;
                         var657 = owner13.cy + 1;
-                        if (cx2 < 0 || cx2 >= var652.wid || var657 < 0 || var657 >= var652.hei || var652.collisions[cx2 + var657 * var652.wid] & 1 != 0) {
+                        if (var652.hasColl(cx2, var657)) {
                             yr2 = owner13.yr;
                             if (owner13._level == null) {
                                 var677 = null;

@@ -29,7 +29,7 @@ class Rod extends Entity {
                 var var65: LevelMap;
                 var var67: Int;
                 var var68: Int;
-                if (cx2 < 0 || cx2 >= var38.wid || var40 < 0 || var40 >= var38.hei || var38.collisions[cx2 + var40 * var38.wid] & 1 != 0) {
+                if (var38.hasColl(cx2, var40)) {
                     var yr2: Float;
                     yr2 = this.yr;
                     var var15: LevelMap = (this._level == null ? null : this._level.map);
@@ -97,7 +97,7 @@ class Rod extends Entity {
                 var var79: LevelMap;
                 var var81: Int;
                 var var82: Int;
-                if (cx2 < 0 || cx2 >= var51.wid || var54 < 0 || var54 >= var51.hei || var51.collisions[cx2 + var54 * var51.wid] & 1 != 0) {
+                if (var51.hasColl(cx2, var54)) {
                     var yr2: Float;
                     yr2 = this.yr;
                     var var19: LevelMap = (this._level == null ? null : this._level.map);

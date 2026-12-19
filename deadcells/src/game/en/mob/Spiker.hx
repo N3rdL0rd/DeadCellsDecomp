@@ -236,7 +236,7 @@ class Spiker extends en.Mob {
                     }
                     this_Cx = this_.cx;
                     this_Cy = this_.cy;
-                    var23 = this_Cx < 0 || this_Cx >= var22.wid || this_Cy < 0 || this_Cy >= var22.hei || var22.collisions[this_Cx + this_Cy * var22.wid] & 1 != 0;
+                    var23 = var22.hasColl(this_Cx, this_Cy);
                 }
                 if (var23) {
                     var134 = this.sightCheckCase(this_.cx - 1, this_.cy, false, null) || this.sightCheckCase(this_.cx + 1, this_.cy, false, null);
@@ -256,7 +256,7 @@ class Spiker extends en.Mob {
                             var186 = var9._level.map;
                         }
                         if (var145 >= 0 && var145 < var186.wid && var161 >= 0 && var161 < var186.hei) {
-                            if (var145 < 0 || var145 >= var186.wid || var161 < 0 || var161 >= var186.hei || var186.collisions[var145 + var161 * var186.wid] & 1 != 0 && var186.collisions[var145 + var161 * var186.wid] & 4 == 0) {
+                            if (var186.hasColl(var145, var161) && var186.collisions[var145 + var161 * var186.wid] & 4 == 0) {
                                 if (false) {
                                     if (var9._level == null) {
                                         var26 = null;
@@ -339,7 +339,7 @@ class Spiker extends en.Mob {
                                 var288 = var9._level.map;
                             }
                             if (var170 >= 0 && var170 < var288.wid && var183 >= 0 && var183 < var288.hei) {
-                                if (var170 < 0 || var170 >= var288.wid || var183 < 0 || var183 >= var288.hei || var288.collisions[var170 + var183 * var288.wid] & 1 != 0 && var288.collisions[var170 + var183 * var288.wid] & 4 == 0) {
+                                if (var288.hasColl(var170, var183) && var288.collisions[var170 + var183 * var288.wid] & 4 == 0) {
                                     if (false) {
                                         if (var9._level == null) {
                                             var39 = null;
@@ -816,7 +816,7 @@ class Spiker extends en.Mob {
                 }
                 var var60: Int = this.left - 1;
                 var var63: Int = this.tcy + 1;
-                var19 = var60 < 0 || var60 >= var55.wid || var63 < 0 || var63 >= var55.hei || var55.collisions[var60 + var63 * var55.wid] & 1 != 0;
+                var19 = var55.hasColl(var60, var63);
             } else {
                 var19 = false;
             }
@@ -828,7 +828,7 @@ class Spiker extends en.Mob {
                 }
                 var var84: Int = this.left - 1;
                 var tcy2: Int = this.tcy;
-                var103 = !(var84 < 0 || var84 >= var78.wid || tcy2 < 0 || tcy2 >= var78.hei || var78.collisions[var84 + tcy2 * var78.wid] & 1 != 0);
+                var103 = !(var78.hasColl(var84, tcy2));
             } else {
                 var103 = false;
             }
@@ -851,7 +851,7 @@ class Spiker extends en.Mob {
                 }
                 var var127: Int = this.right + 1;
                 var var131: Int = this.tcy + 1;
-                var148 = var127 < 0 || var127 >= var121.wid || var131 < 0 || var131 >= var121.hei || var121.collisions[var127 + var131 * var121.wid] & 1 != 0;
+                var148 = var121.hasColl(var127, var131);
             } else {
                 var148 = false;
             }
@@ -863,7 +863,7 @@ class Spiker extends en.Mob {
                 }
                 var var157: Int = this.right + 1;
                 var tcy3: Int = this.tcy;
-                var177 = !(var157 < 0 || var157 >= var151.wid || tcy3 < 0 || tcy3 >= var151.hei || var151.collisions[var157 + tcy3 * var151.wid] & 1 != 0);
+                var177 = !(var151.hasColl(var157, tcy3));
             } else {
                 var177 = false;
             }
@@ -918,7 +918,7 @@ class Spiker extends en.Mob {
                     var20 = this._level.map;
                 }
                 var50 = this.tcy + 1;
-                if (tcx < 0 || tcx >= var20.wid || var50 < 0 || var50 >= var20.hei || var20.collisions[tcx + var50 * var20.wid] & 1 != 0) {
+                if (var20.hasColl(tcx, var50)) {
                     this._level.fx.mushroomAnnounce((tcx + 0.5) * 24.0, (this.tcy + 1) * 24, r);
                 }
             }
@@ -967,7 +967,7 @@ class Spiker extends en.Mob {
             var77 = this;
             tcy2 = var77.tcy;
             var78 = var77.tcy + 1;
-            if (tcx < 0 || tcx >= var8.wid || var78 < 0 || var78 >= var8.hei || var8.collisions[tcx + var78 * var8.wid] & 1 != 0) {
+            if (var8.hasColl(tcx, var78)) {
                 n = 3 + Std.random(2);
                 for (i in 0...n) {
                     eName = "mushroomSpike";

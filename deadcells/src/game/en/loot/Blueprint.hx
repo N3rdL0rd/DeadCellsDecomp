@@ -170,7 +170,7 @@ class Blueprint extends en.Loot {
                 }
                 cx2 = this.cx;
                 cy2 = this.cy;
-                var12 = cx2 < 0 || cx2 >= var8.wid || cy2 < 0 || cy2 >= var8.hei || var8.collisions[cx2 + cy2 * var8.wid] & 1 != 0;
+                var12 = var8.hasColl(cx2, cy2);
             }
             if (var12) {
                 var87 = by.sightCheckCase(this.cx - 1, this.cy, false, null) || by.sightCheckCase(this.cx + 1, this.cy, false, null);
@@ -190,7 +190,7 @@ class Blueprint extends en.Loot {
                         var128 = by._level.map;
                     }
                     if (var94 >= 0 && var94 < var128.wid && var105 >= 0 && var105 < var128.hei) {
-                        if (var94 < 0 || var94 >= var128.wid || var105 < 0 || var105 >= var128.hei || var128.collisions[var94 + var105 * var128.wid] & 1 != 0 && var128.collisions[var94 + var105 * var128.wid] & 4 == 0) {
+                        if (var128.hasColl(var94, var105) && var128.collisions[var94 + var105 * var128.wid] & 4 == 0) {
                             if (false) {
                                 if (by._level == null) {
                                     var15 = null;
@@ -273,7 +273,7 @@ class Blueprint extends en.Loot {
                             var230 = by._level.map;
                         }
                         if (var114 >= 0 && var114 < var230.wid && var125 >= 0 && var125 < var230.hei) {
-                            if (var114 < 0 || var114 >= var230.wid || var125 < 0 || var125 >= var230.hei || var230.collisions[var114 + var125 * var230.wid] & 1 != 0 && var230.collisions[var114 + var125 * var230.wid] & 4 == 0) {
+                            if (var230.hasColl(var114, var125) && var230.collisions[var114 + var125 * var230.wid] & 4 == 0) {
                                 if (false) {
                                     if (by._level == null) {
                                         var34 = null;
@@ -684,7 +684,7 @@ class Blueprint extends en.Loot {
             }
             var byCx: Int = by.cx;
             var byCy: Int = by.cy;
-            var669 = !(byCx < 0 || byCx >= var648.wid || byCy < 0 || byCy >= var648.hei || var648.collisions[byCx + byCy * var648.wid] & 1 != 0);
+            var669 = !(var648.hasColl(byCx, byCy));
         } else {
             var669 = false;
         }
@@ -853,7 +853,7 @@ class Blueprint extends en.Loot {
                     var var98: LevelMap;
                     var var100: Int;
                     var var101: Int;
-                    if (cx2 < 0 || cx2 >= var68.wid || var71 < 0 || var71 >= var68.hei || var68.collisions[cx2 + var71 * var68.wid] & 1 != 0) {
+                    if (var68.hasColl(cx2, var71)) {
                         var yr2: Float;
                         yr2 = this.yr;
                         var var18: LevelMap = (this._level == null ? null : this._level.map);
@@ -921,7 +921,7 @@ class Blueprint extends en.Loot {
         var var18: Float;
         var var36: Float;
         var pt: h2d.col.IPoint;
-        if (cx2 < 0 || cx2 >= var3.wid || cy2 < 0 || cy2 >= var3.hei || var3.collisions[cx2 + cy2 * var3.wid] & 1 != 0 && !this.cd.fastCheck.exists(465567744)) {
+        if (var3.hasColl(cx2, cy2) && !this.cd.fastCheck.exists(465567744)) {
             var cd2: tool.Cooldown = this.cd;
             var18 = Math.ffloor(this.cd.baseFps * 1000.0);
             var18 /= 1000.0;
@@ -956,7 +956,7 @@ class Blueprint extends en.Loot {
                     x2 = item2.x;
                     var y2: Int;
                     y2 = item2.y;
-                    var127 = !!(x2 < 0 || x2 >= var10.wid || y2 < 0 || y2 >= var10.hei || var10.collisions[x2 + y2 * var10.wid] & 1 != 0);
+                    var127 = !!(var10.hasColl(x2, y2));
                 } else {
                     var127 = false;
                 }
@@ -976,7 +976,7 @@ class Blueprint extends en.Loot {
                     var156 = item3.y + 1;
                     var var159: tool.DecisionHelper.DecisionElement;
                     var159 = dh.all[var136];
-                    var159.score += (x3 < 0 || x3 >= var151.wid || var156 < 0 || var156 >= var151.hei || var151.collisions[x3 + var156 * var151.wid] & 1 != 0 ? 5.0 : 0.0);
+                    var159.score += (var151.hasColl(x3, var156) ? 5.0 : 0.0);
                 }
             }
             var dhElementsCount3: Int = dh.elementsCount;
@@ -1033,7 +1033,7 @@ class Blueprint extends en.Loot {
                 var var306: LevelMap;
                 var var308: Int;
                 var var309: Int;
-                if (cx3 < 0 || cx3 >= var272.wid || var277 < 0 || var277 >= var272.hei || var272.collisions[cx3 + var277 * var272.wid] & 1 != 0) {
+                if (var272.hasColl(cx3, var277)) {
                     var yr2: Float;
                     yr2 = this.yr;
                     var var34: LevelMap = (this._level == null ? null : this._level.map);
@@ -1090,7 +1090,7 @@ class Blueprint extends en.Loot {
                             var var418: LevelMap;
                             var var420: Int;
                             var var421: Int;
-                            if (eCx < 0 || eCx >= var379.wid || var384 < 0 || var384 >= var379.hei || var379.collisions[eCx + var384 * var379.wid] & 1 != 0) {
+                            if (var379.hasColl(eCx, var384)) {
                                 var eYr: Float;
                                 eYr = e.yr;
                                 var var404: LevelMap = (e._level == null ? null : e._level.map);
@@ -1197,7 +1197,7 @@ class Blueprint extends en.Loot {
                     x5 = item6.x;
                     var y4: Int;
                     y4 = item6.y;
-                    var584 = !!(x5 < 0 || x5 >= var564.wid || y4 < 0 || y4 >= var564.hei || var564.collisions[x5 + y4 * var564.wid] & 1 != 0);
+                    var584 = !!(var564.hasColl(x5, y4));
                 } else {
                     var584 = false;
                 }
@@ -1235,7 +1235,7 @@ class Blueprint extends en.Loot {
                     var661 = item8.y + 1;
                     var var664: tool.DecisionHelper.DecisionElement;
                     var664 = dh1.all[var641];
-                    var664.score += (x6 < 0 || x6 >= var656.wid || var661 < 0 || var661 >= var656.hei || var656.collisions[x6 + var661 * var656.wid] & 1 != 0 ? 10.0 : 0.0);
+                    var664.score += (var656.hasColl(x6, var661) ? 10.0 : 0.0);
                 }
             }
             var dh1ElementsCount4: Int = dh1.elementsCount;

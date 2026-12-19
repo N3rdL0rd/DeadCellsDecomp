@@ -1127,7 +1127,7 @@ class TPSword extends tool.Cooldown.Weapon {
         }
         var dirToE: Int = -var91;
         var map2: LevelMap = this.owner._level.map;
-        var var18: Bool = tcx < 0 || tcx >= map2.wid || tcy < 0 || tcy >= map2.hei || map2.collisions[tcx + tcy * map2.wid] & 1 != 0;
+        var var18: Bool = map2.hasColl(tcx, tcy);
         if (var18) {
             var map3: LevelMap = this.owner._level.map;
             var18 = tcx < 0 || tcx >= map3.wid || tcy - 1 < 0 || tcy - 1 >= map3.hei || map3.collisions[tcx + (tcy - 1) * map3.wid] & 1 != 0;
@@ -1147,7 +1147,7 @@ class TPSword extends tool.Cooldown.Weapon {
                     eCx = e.cx;
                     var eCy: Int;
                     eCy = e.cy;
-                    if (!(eCx < 0 || eCx >= map5.wid || eCy < 0 || eCy >= map5.hei || map5.collisions[eCx + eCy * map5.wid] & 1 != 0)) {
+                    if (!(map5.hasColl(eCx, eCy))) {
                         tcx = e.cx;
                         tcy = e.cy;
                     } else {

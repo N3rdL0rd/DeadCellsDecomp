@@ -254,7 +254,7 @@ class Ice extends en.gr.GrenadeSkill {
             } else {
                 dataItem2 = this._level.map;
             }
-            var61 = !(x < 0 || x >= dataItem2.wid || y < 0 || y >= dataItem2.hei || dataItem2.collisions[x + y * dataItem2.wid] & 1 != 0);
+            var61 = !(dataItem2.hasColl(x, y));
         } else {
             var61 = false;
         }

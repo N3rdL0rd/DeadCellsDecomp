@@ -109,7 +109,7 @@ class HookWhip extends tool.Cooldown.Weapon {
                 var var121: LevelMap;
                 var var123: Int;
                 var var124: Int;
-                if (cx2 < 0 || cx2 >= var90.wid || var95 < 0 || var95 >= var90.hei || var90.collisions[cx2 + var95 * var90.wid] & 1 != 0) {
+                if (var90.hasColl(cx2, var95)) {
                     var yr2: Float;
                     yr2 = owner3.yr;
                     var var35: LevelMap;

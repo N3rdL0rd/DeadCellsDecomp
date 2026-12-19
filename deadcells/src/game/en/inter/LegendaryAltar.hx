@@ -418,7 +418,7 @@ class LegendaryAltar extends en.Interactive {
                     var var96: LevelMap;
                     var var98: Int;
                     var var99: Int;
-                    if (byCx < 0 || byCx >= var70.wid || var72 < 0 || var72 >= var70.hei || var70.collisions[byCx + var72 * var70.wid] & 1 != 0) {
+                    if (var70.hasColl(byCx, var72)) {
                         var byYr: Float;
                         byYr = by.yr;
                         var var10: LevelMap = (by._level == null ? null : by._level.map);
@@ -479,7 +479,7 @@ class LegendaryAltar extends en.Interactive {
                 cx2 = this.cx;
                 var cy2: Int;
                 cy2 = this.cy;
-                var29 = cx2 < 0 || cx2 >= var117.wid || cy2 < 0 || cy2 >= var117.hei || var117.collisions[cx2 + cy2 * var117.wid] & 1 != 0;
+                var29 = var117.hasColl(cx2, cy2);
             }
         } else {
             return false;
@@ -505,7 +505,7 @@ class LegendaryAltar extends en.Interactive {
                 var var227: LevelMap;
                 var var42: Bool;
                 if (var158 >= 0 && var158 < var194.wid && var169 >= 0 && var169 < var194.hei) {
-                    if (var158 < 0 || var158 >= var194.wid || var169 < 0 || var169 >= var194.hei || var194.collisions[var158 + var169 * var194.wid] & 1 != 0 && var194.collisions[var158 + var169 * var194.wid] & 4 == 0) {
+                    if (var194.hasColl(var158, var169) && var194.collisions[var158 + var169 * var194.wid] & 4 == 0) {
                         if (var114) {
                             if (by._level == null) {
                                 var227 = null;
@@ -583,7 +583,7 @@ class LegendaryAltar extends en.Interactive {
                     var var22: LevelMap;
                     var var49: Bool;
                     if (var178 >= 0 && var178 < var297.wid && var189 >= 0 && var189 < var297.hei) {
-                        if (var178 < 0 || var178 >= var297.wid || var189 < 0 || var189 >= var297.hei || var297.collisions[var178 + var189 * var297.wid] & 1 != 0 && var297.collisions[var178 + var189 * var297.wid] & 4 == 0) {
+                        if (var297.hasColl(var178, var189) && var297.collisions[var178 + var189 * var297.wid] & 4 == 0) {
                             if (var114) {
                                 if (by._level == null) {
                                     var22 = null;

@@ -76,7 +76,7 @@ class Blobby extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -154,7 +154,7 @@ class Blobby extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -451,7 +451,7 @@ class Blobby extends en.Mob {
             }
             var infCx: Int = inf.cx;
             var infCy: Int = inf.cy;
-            var14 = infCx < 0 || infCx >= var10.wid || infCy < 0 || infCy >= var10.hei || var10.collisions[infCx + infCy * var10.wid] & 1 != 0;
+            var14 = var10.hasColl(infCx, infCy);
         }
         if (var14) {
             var106 = this.sightCheckCase(inf.cx - 1, inf.cy, false, null) || this.sightCheckCase(inf.cx + 1, inf.cy, false, null);
@@ -471,7 +471,7 @@ class Blobby extends en.Mob {
                     var152 = var6._level.map;
                 }
                 if (var115 >= 0 && var115 < var152.wid && var129 >= 0 && var129 < var152.hei) {
-                    if (var115 < 0 || var115 >= var152.wid || var129 < 0 || var129 >= var152.hei || var152.collisions[var115 + var129 * var152.wid] & 1 != 0 && var152.collisions[var115 + var129 * var152.wid] & 4 == 0) {
+                    if (var152.hasColl(var115, var129) && var152.collisions[var115 + var129 * var152.wid] & 4 == 0) {
                         if (false) {
                             if (var6._level == null) {
                                 var17 = null;
@@ -554,7 +554,7 @@ class Blobby extends en.Mob {
                         var254 = var6._level.map;
                     }
                     if (var138 >= 0 && var138 < var254.wid && var149 >= 0 && var149 < var254.hei) {
-                        if (var138 < 0 || var138 >= var254.wid || var149 < 0 || var149 >= var254.hei || var254.collisions[var138 + var149 * var254.wid] & 1 != 0 && var254.collisions[var138 + var149 * var254.wid] & 4 == 0) {
+                        if (var254.hasColl(var138, var149) && var254.collisions[var138 + var149 * var254.wid] & 4 == 0) {
                             if (false) {
                                 if (var6._level == null) {
                                     var36 = null;
@@ -1029,7 +1029,7 @@ class Blobby extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -1250,7 +1250,7 @@ class Blobby extends en.Mob {
                 var var277: LevelMap;
                 var var279: Int;
                 var var280: Int;
-                if (cx2 < 0 || cx2 >= var240.wid || var245 < 0 || var245 >= var240.hei || var240.collisions[cx2 + var245 * var240.wid] & 1 != 0) {
+                if (var240.hasColl(cx2, var245)) {
                     var yr2: Float;
                     yr2 = this.yr;
                     var var265: LevelMap = (this._level == null ? null : this._level.map);

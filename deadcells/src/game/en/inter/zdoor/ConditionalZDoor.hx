@@ -270,7 +270,7 @@ class ConditionalZDoor extends en.inter.ZDoor {
                 hCx = h.cx;
                 var hCy: Int;
                 hCy = h.cy;
-                var14 = hCx < 0 || hCx >= var13.wid || hCy < 0 || hCy >= var13.hei || var13.collisions[hCx + hCy * var13.wid] & 1 != 0;
+                var14 = var13.hasColl(hCx, hCy);
             }
             if (var14) {
                 var96 = super.sightCheckCase(h.cx - 1, h.cy, false, null) || super.sightCheckCase(h.cx + 1, h.cy, false, null);
@@ -296,7 +296,7 @@ class ConditionalZDoor extends en.inter.ZDoor {
                     var var17: LevelMap;
                     var var38: Bool;
                     if (var103 >= 0 && var103 < var137.wid && var114 >= 0 && var114 < var137.hei) {
-                        if (var103 < 0 || var103 >= var137.wid || var114 < 0 || var114 >= var137.hei || var137.collisions[var103 + var114 * var137.wid] & 1 != 0 && var137.collisions[var103 + var114 * var137.wid] & 4 == 0) {
+                        if (var137.hasColl(var103, var114) && var137.collisions[var103 + var114 * var137.wid] & 4 == 0) {
                             if (false) {
                                 if (this._level == null) {
                                     var17 = null;
@@ -374,7 +374,7 @@ class ConditionalZDoor extends en.inter.ZDoor {
                         var var36: LevelMap;
                         var var45: Bool;
                         if (var123 >= 0 && var123 < var239.wid && var134 >= 0 && var134 < var239.hei) {
-                            if (var123 < 0 || var123 >= var239.wid || var134 < 0 || var134 >= var239.hei || var239.collisions[var123 + var134 * var239.wid] & 1 != 0 && var239.collisions[var123 + var134 * var239.wid] & 4 == 0) {
+                            if (var239.hasColl(var123, var134) && var239.collisions[var123 + var134 * var239.wid] & 4 == 0) {
                                 if (false) {
                                     if (this._level == null) {
                                         var36 = null;

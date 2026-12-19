@@ -124,7 +124,7 @@ class Blowgunner extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -201,7 +201,7 @@ class Blowgunner extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -284,7 +284,7 @@ class Blowgunner extends en.Mob {
                     x2 = item2.x;
                     var var85: Int;
                     var85 = item2.y - 1;
-                    var98 = !(x2 < 0 || x2 >= var24.wid || var85 < 0 || var85 >= var24.hei || var24.collisions[x2 + var85 * var24.wid] & 1 != 0);
+                    var98 = !(var24.hasColl(x2, var85));
                 } else {
                     var98 = false;
                 }
@@ -300,7 +300,7 @@ class Blowgunner extends en.Mob {
                     x3 = item2.x;
                     var y2: Int;
                     y2 = item2.y;
-                    var120 = !(x3 < 0 || x3 >= var100.wid || y2 < 0 || y2 >= var100.hei || var100.collisions[x3 + y2 * var100.wid] & 1 != 0);
+                    var120 = !(var100.hasColl(x3, y2));
                 } else {
                     var120 = false;
                 }
@@ -316,7 +316,7 @@ class Blowgunner extends en.Mob {
                     x4 = item2.x;
                     var var127: Int;
                     var127 = item2.y + 1;
-                    var34 = x4 < 0 || x4 >= var122.wid || var127 < 0 || var127 >= var122.hei || var122.collisions[x4 + var127 * var122.wid] & 1 != 0;
+                    var34 = var122.hasColl(x4, var127);
                 } else {
                     var34 = false;
                 }
@@ -332,7 +332,7 @@ class Blowgunner extends en.Mob {
                     var149 = item2.x + 1;
                     var var152: Int;
                     var152 = item2.y + 1;
-                    var35 = var149 < 0 || var149 >= var145.wid || var152 < 0 || var152 >= var145.hei || var145.collisions[var149 + var152 * var145.wid] & 1 != 0;
+                    var35 = var145.hasColl(var149, var152);
                 } else {
                     var35 = false;
                 }
@@ -348,7 +348,7 @@ class Blowgunner extends en.Mob {
                     var174 = item2.x - 1;
                     var var177: Int;
                     var177 = item2.y + 1;
-                    var36 = var174 < 0 || var174 >= var170.wid || var177 < 0 || var177 >= var170.hei || var170.collisions[var174 + var177 * var170.wid] & 1 != 0;
+                    var36 = var170.hasColl(var174, var177);
                 } else {
                     var36 = false;
                 }
@@ -894,7 +894,7 @@ class Blowgunner extends en.Mob {
                 }
                 eCx = e.cx;
                 eCy = e.cy;
-                var23 = eCx < 0 || eCx >= var21.wid || eCy < 0 || eCy >= var21.hei || var21.collisions[eCx + eCy * var21.wid] & 1 != 0;
+                var23 = var21.hasColl(eCx, eCy);
             }
         } else {
             return false;
@@ -920,7 +920,7 @@ class Blowgunner extends en.Mob {
                 var225 = this._level.map;
             }
             if (var187 >= 0 && var187 < var225.wid && var200 >= 0 && var200 < var225.hei) {
-                if (var187 < 0 || var187 >= var225.wid || var200 < 0 || var200 >= var225.hei || var225.collisions[var187 + var200 * var225.wid] & 1 != 0 && var225.collisions[var187 + var200 * var225.wid] & 4 == 0) {
+                if (var225.hasColl(var187, var200) && var225.collisions[var187 + var200 * var225.wid] & 4 == 0) {
                     if (this._level == null) {
                         var26 = null;
                     } else {
@@ -995,7 +995,7 @@ class Blowgunner extends en.Mob {
                     var327 = this._level.map;
                 }
                 if (var209 >= 0 && var209 < var327.wid && var222 >= 0 && var222 < var327.hei) {
-                    if (var209 < 0 || var209 >= var327.wid || var222 < 0 || var222 >= var327.hei || var327.collisions[var209 + var222 * var327.wid] & 1 != 0 && var327.collisions[var209 + var222 * var327.wid] & 4 == 0) {
+                    if (var327.hasColl(var209, var222) && var327.collisions[var209 + var222 * var327.wid] & 4 == 0) {
                         if (this._level == null) {
                             var39 = null;
                         } else {
@@ -1419,7 +1419,7 @@ class Blowgunner extends en.Mob {
             }
             var eCx: Int = e.cx;
             var eCy: Int = e.cy;
-            var107 = !(eCx < 0 || eCx >= var16.wid || eCy < 0 || eCy >= var16.hei || var16.collisions[eCx + eCy * var16.wid] & 1 != 0);
+            var107 = !(var16.hasColl(eCx, eCy));
         } else {
             var107 = false;
         }
@@ -1442,7 +1442,7 @@ class Blowgunner extends en.Mob {
                 eCx2 = e.cx;
                 var eCy2: Int;
                 eCy2 = e.cy;
-                var28 = eCx2 < 0 || eCx2 >= var111.wid || eCy2 < 0 || eCy2 >= var111.hei || var111.collisions[eCx2 + eCy2 * var111.wid] & 1 != 0;
+                var28 = var111.hasColl(eCx2, eCy2);
             }
         } else {
             return false;
@@ -1471,7 +1471,7 @@ class Blowgunner extends en.Mob {
             var var21: LevelMap;
             var var39: Bool;
             if (var152 >= 0 && var152 < var190.wid && var165 >= 0 && var165 < var190.hei) {
-                if (var152 < 0 || var152 >= var190.wid || var165 < 0 || var165 >= var190.hei || var190.collisions[var152 + var165 * var190.wid] & 1 != 0 && var190.collisions[var152 + var165 * var190.wid] & 4 == 0) {
+                if (var190.hasColl(var152, var165) && var190.collisions[var152 + var165 * var190.wid] & 4 == 0) {
                     if (this._level == null) {
                         var21 = null;
                     } else {
@@ -1556,7 +1556,7 @@ class Blowgunner extends en.Mob {
                 var var37: LevelMap;
                 var var43: Bool;
                 if (var174 >= 0 && var174 < var295.wid && var187 >= 0 && var187 < var295.hei) {
-                    if (var174 < 0 || var174 >= var295.wid || var187 < 0 || var187 >= var295.hei || var295.collisions[var174 + var187 * var295.wid] & 1 != 0 && var295.collisions[var174 + var187 * var295.wid] & 4 == 0) {
+                    if (var295.hasColl(var174, var187) && var295.collisions[var174 + var187 * var295.wid] & 4 == 0) {
                         if (this._level == null) {
                             var37 = null;
                         } else {

@@ -99,7 +99,7 @@ class IceShield extends tool.weap.BaseShield {
         var map2: LevelMap = this.owner._level.map;
         if (x < 0 || x >= map2.wid || y + 1 < 0 || y + 1 >= map2.hei || map2.collisions[x + (y + 1) * map2.wid] & 1 != 0) {
             var map3: LevelMap = this.owner._level.map;
-            var53 = !(x < 0 || x >= map3.wid || y < 0 || y >= map3.hei || map3.collisions[x + y * map3.wid] & 1 != 0);
+            var53 = !(map3.hasColl(x, y));
         } else {
             var53 = false;
         }

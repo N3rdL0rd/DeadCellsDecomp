@@ -660,14 +660,14 @@ class Distillery extends BiomeDisp {
                     var var51: Int;
                     var51 = Math.floor(flameY / 24.0);
                     var var160: Bool;
-                    if (!(var119 < 0 || var119 >= lmap3.wid || var51 < 0 || var51 >= lmap3.hei || lmap3.collisions[var119 + var51 * lmap3.wid] & 1 != 0)) {
+                    if (!(lmap3.hasColl(var119, var51))) {
                         var lmap4: LevelMap;
                         lmap4 = this.lmap;
                         var var139: Int;
                         var139 = Math.floor((x + xOffset) / 24.0);
                         var var145: Int;
                         var145 = Math.floor((flameY + 1) / 24.0);
-                        var160 = !(var139 < 0 || var139 >= lmap4.wid || var145 < 0 || var145 >= lmap4.hei || lmap4.collisions[var139 + var145 * lmap4.wid] & 1 != 0);
+                        var160 = !(lmap4.hasColl(var139, var145));
                     } else {
                         var160 = false;
                     }

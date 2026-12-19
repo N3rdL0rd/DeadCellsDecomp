@@ -115,7 +115,7 @@ class Spawnling extends en.Mob {
                     var var68: LevelMap;
                     var var70: Int;
                     var var71: Int;
-                    if (cx2 < 0 || cx2 >= var43.wid || var45 < 0 || var45 >= var43.hei || var43.collisions[cx2 + var45 * var43.wid] & 1 != 0) {
+                    if (var43.hasColl(cx2, var45)) {
                         var yr2: Float;
                         yr2 = this.yr;
                         var var10: LevelMap;
@@ -191,7 +191,7 @@ class Spawnling extends en.Mob {
                 var var131: LevelMap;
                 var var133: Int;
                 var var134: Int;
-                if (cx3 < 0 || cx3 >= var94.wid || var99 < 0 || var99 >= var94.hei || var94.collisions[cx3 + var99 * var94.wid] & 1 != 0) {
+                if (var94.hasColl(cx3, var99)) {
                     var yr3: Float;
                     yr3 = this.yr;
                     var var119: LevelMap;

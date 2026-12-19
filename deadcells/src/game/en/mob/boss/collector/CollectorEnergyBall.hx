@@ -23,7 +23,7 @@ class CollectorEnergyBall extends Entity {
         this.hei = this.radius * 2.0;
         this.frict = 1.0;
         var var14: LevelMap = (this._level == null ? null : this._level.map);
-        this.inWall = cx < 0 || cx >= var14.wid || cy < 0 || cy >= var14.hei || var14.collisions[cx + cy * var14.wid] & 1 != 0;
+        this.inWall = var14.hasColl(cx, cy);
     }
 
     public override function shouldSave(): Bool {
@@ -95,7 +95,7 @@ class CollectorEnergyBall extends Entity {
             var var3: LevelMap = (this._level == null ? null : this._level.map);
             var cx2: Int = this.cx;
             var cy2: Int = this.cy;
-            var25 = !(cx2 < 0 || cx2 >= var3.wid || cy2 < 0 || cy2 >= var3.hei || var3.collisions[cx2 + cy2 * var3.wid] & 1 != 0);
+            var25 = !(var3.hasColl(cx2, cy2));
         } else {
             var25 = false;
         }

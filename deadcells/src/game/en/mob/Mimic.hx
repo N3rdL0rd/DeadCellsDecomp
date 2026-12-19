@@ -50,11 +50,11 @@ class Mimic extends en.Mob {
             var var59: Int;
             var59 = this.cy + 1;
             var var91: Bool;
-            if (newX < 0 || newX >= var21.wid || var59 < 0 || var59 >= var21.hei || var21.collisions[newX + var59 * var21.wid] & 1 != 0) {
+            if (var21.hasColl(newX, var59)) {
                 var var23: LevelMap = (this._level == null ? null : this._level.map);
                 var cy2: Int;
                 cy2 = this.cy;
-                var91 = !(newX < 0 || newX >= var23.wid || cy2 < 0 || cy2 >= var23.hei || var23.collisions[newX + cy2 * var23.wid] & 1 != 0);
+                var91 = !(var23.hasColl(newX, cy2));
             } else {
                 var91 = false;
             }
@@ -66,11 +66,11 @@ class Mimic extends en.Mob {
                 var var102: Int;
                 var102 = this.cy + 1;
                 var var138: Bool;
-                if (newX < 0 || newX >= var98.wid || var102 < 0 || var102 >= var98.hei || var98.collisions[newX + var102 * var98.wid] & 1 != 0) {
+                if (var98.hasColl(newX, var102)) {
                     var var28: LevelMap = (this._level == null ? null : this._level.map);
                     var cy3: Int;
                     cy3 = this.cy;
-                    var138 = !(newX < 0 || newX >= var28.wid || cy3 < 0 || cy3 >= var28.hei || var28.collisions[newX + cy3 * var28.wid] & 1 != 0);
+                    var138 = !(var28.hasColl(newX, cy3));
                 } else {
                     var138 = false;
                 }
@@ -139,7 +139,7 @@ class Mimic extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -217,7 +217,7 @@ class Mimic extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -722,7 +722,7 @@ class Mimic extends en.Mob {
                     var var113: LevelMap;
                     var var115: Int;
                     var var116: Int;
-                    if (cx2 < 0 || cx2 >= var84.wid || var88 < 0 || var88 >= var84.hei || var84.collisions[cx2 + var88 * var84.wid] & 1 != 0) {
+                    if (var84.hasColl(cx2, var88)) {
                         var yr2: Float;
                         yr2 = this.yr;
                         var var32: LevelMap;
@@ -795,7 +795,7 @@ class Mimic extends en.Mob {
                     var var182: LevelMap;
                     var var184: Int;
                     var var185: Int;
-                    if (cx3 < 0 || cx3 >= var145.wid || var150 < 0 || var150 >= var145.hei || var145.collisions[cx3 + var150 * var145.wid] & 1 != 0) {
+                    if (var145.hasColl(cx3, var150)) {
                         var yr3: Float;
                         yr3 = aTarget2.yr;
                         var var170: LevelMap;

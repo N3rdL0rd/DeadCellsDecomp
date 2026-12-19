@@ -106,7 +106,7 @@ class Screamer extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -184,7 +184,7 @@ class Screamer extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -296,7 +296,7 @@ class Screamer extends en.Mob {
             }
             var52 = this.cx - (i + 1);
             cy2 = this.cy;
-            if (!(var52 < 0 || var52 >= var23.wid || cy2 < 0 || cy2 >= var23.hei || var23.collisions[var52 + cy2 * var23.wid] & 1 != 0)) {
+            if (!(var23.hasColl(var52, cy2))) {
                 if (this._level == null) {
                     var29 = null;
                 } else {
@@ -304,7 +304,7 @@ class Screamer extends en.Mob {
                 }
                 var77 = this.cx - (i + 1);
                 var81 = this.cy + 1;
-                var31 = var77 < 0 || var77 >= var29.wid || var81 < 0 || var81 >= var29.hei || var29.collisions[var77 + var81 * var29.wid] & 1 != 0;
+                var31 = var29.hasColl(var77, var81);
             } else {
                 var31 = false;
             }
@@ -322,7 +322,7 @@ class Screamer extends en.Mob {
             }
             var117 = this.cx + i + 1;
             cy3 = this.cy;
-            if (!(var117 < 0 || var117 >= var110.wid || cy3 < 0 || cy3 >= var110.hei || var110.collisions[var117 + cy3 * var110.wid] & 1 != 0)) {
+            if (!(var110.hasColl(var117, cy3))) {
                 if (this._level == null) {
                     var139 = null;
                 } else {
@@ -330,7 +330,7 @@ class Screamer extends en.Mob {
                 }
                 var146 = this.cx + i + 1;
                 var150 = this.cy + 1;
-                var167 = var146 < 0 || var146 >= var139.wid || var150 < 0 || var150 >= var139.hei || var139.collisions[var146 + var150 * var139.wid] & 1 != 0;
+                var167 = var139.hasColl(var146, var150);
             } else {
                 var167 = false;
             }
@@ -369,7 +369,7 @@ class Screamer extends en.Mob {
             }
             var37 = this.cx + i + 1;
             cy2 = this.cy;
-            if (!(var37 < 0 || var37 >= var12.wid || cy2 < 0 || cy2 >= var12.hei || var12.collisions[var37 + cy2 * var12.wid] & 1 != 0)) {
+            if (!(var12.hasColl(var37, cy2))) {
                 if (this._level == null) {
                     var19 = null;
                 } else {
@@ -377,7 +377,7 @@ class Screamer extends en.Mob {
                 }
                 var60 = this.cx + i + 1;
                 var64 = this.cy + 1;
-                var79 = !(var60 < 0 || var60 >= var19.wid || var64 < 0 || var64 >= var19.hei || var19.collisions[var60 + var64 * var19.wid] & 1 != 0);
+                var79 = !(var19.hasColl(var60, var64));
             } else {
                 var79 = true;
             }
@@ -391,7 +391,7 @@ class Screamer extends en.Mob {
             }
             var90 = this.cx - (i + 1);
             cy3 = this.cy;
-            if (!(var90 < 0 || var90 >= var83.wid || cy3 < 0 || cy3 >= var83.hei || var83.collisions[var90 + cy3 * var83.wid] & 1 != 0)) {
+            if (!(var83.hasColl(var90, cy3))) {
                 if (this._level == null) {
                     var25 = null;
                 } else {
@@ -399,7 +399,7 @@ class Screamer extends en.Mob {
                 }
                 var118 = this.cx - (i + 1);
                 var122 = this.cy + 1;
-                var137 = !(var118 < 0 || var118 >= var25.wid || var122 < 0 || var122 >= var25.hei || var25.collisions[var118 + var122 * var25.wid] & 1 != 0);
+                var137 = !(var25.hasColl(var118, var122));
             } else {
                 var137 = true;
             }
@@ -642,7 +642,7 @@ class Screamer extends en.Mob {
                 var y2: Int;
                 y2 = item2.y;
                 var var98: Bool;
-                if (!(x2 < 0 || x2 >= var22.wid || y2 < 0 || y2 >= var22.hei || var22.collisions[x2 + y2 * var22.wid] & 1 != 0)) {
+                if (!(var22.hasColl(x2, y2))) {
                     var var26: LevelMap;
                     if (this._level == null) {
                         var26 = null;
@@ -653,7 +653,7 @@ class Screamer extends en.Mob {
                     x3 = item2.x;
                     var var83: Int;
                     var83 = item2.y + 1;
-                    var98 = !(x3 < 0 || x3 >= var26.wid || var83 < 0 || var83 >= var26.hei || var26.collisions[x3 + var83 * var26.wid] & 1 != 0);
+                    var98 = !(var26.hasColl(x3, var83));
                 } else {
                     var98 = true;
                 }

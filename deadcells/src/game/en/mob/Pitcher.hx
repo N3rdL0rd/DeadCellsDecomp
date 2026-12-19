@@ -87,7 +87,7 @@ class Pitcher extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         get2 = null;
@@ -165,7 +165,7 @@ class Pitcher extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         get2 = null;
@@ -378,7 +378,7 @@ class Pitcher extends en.Mob {
                     cx2 = item2.cx;
                     var cy3: Int;
                     cy3 = item2.cy;
-                    var36 = cx2 < 0 || cx2 >= var34.wid || cy3 < 0 || cy3 >= var34.hei || var34.collisions[cx2 + cy3 * var34.wid] & 1 != 0;
+                    var36 = var34.hasColl(cx2, cy3);
                 } else {
                     var36 = true;
                 }
@@ -403,7 +403,7 @@ class Pitcher extends en.Mob {
             }
             pt2X = pt2.x;
             pt2Y = pt2.y;
-            if (pt2X < 0 || pt2X >= var11.wid || pt2Y < 0 || pt2Y >= var11.hei || var11.collisions[pt2X + pt2Y * var11.wid] & 1 != 0) {
+            if (var11.hasColl(pt2X, pt2Y)) {
                 return true;
             }
         }
@@ -825,7 +825,7 @@ class Pitcher extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var27 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var25.wid || var27 < 0 || var27 >= var25.hei || var25.collisions[arg0Cx + var27 * var25.wid] & 1 != 0) {
+                if (var25.hasColl(arg0Cx, var27)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -964,7 +964,7 @@ class Pitcher extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -1293,7 +1293,7 @@ class Pitcher extends en.Mob {
                     var var66: LevelMap;
                     var var68: Int;
                     var var69: Int;
-                    if (cx2 < 0 || cx2 >= var39.wid || var43 < 0 || var43 >= var39.hei || var39.collisions[cx2 + var43 * var39.wid] & 1 != 0) {
+                    if (var39.hasColl(cx2, var43)) {
                         var yr2: Float;
                         yr2 = this.yr;
                         var var11: LevelMap;
@@ -1367,7 +1367,7 @@ class Pitcher extends en.Mob {
                         var var129: LevelMap;
                         var var131: Int;
                         var var132: Int;
-                        if (cx3 < 0 || cx3 >= var92.wid || var97 < 0 || var97 >= var92.hei || var92.collisions[cx3 + var97 * var92.wid] & 1 != 0) {
+                        if (var92.hasColl(cx3, var97)) {
                             var yr3: Float;
                             yr3 = aTarget2.yr;
                             var var117: LevelMap;

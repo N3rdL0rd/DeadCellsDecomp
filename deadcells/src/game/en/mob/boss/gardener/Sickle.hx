@@ -739,7 +739,7 @@ class Sickle extends en.Bullet {
                 var var86: LevelMap;
                 var var88: Int;
                 var var89: Int;
-                if (cx2 < 0 || cx2 >= var59.wid || var62 < 0 || var62 >= var59.hei || var59.collisions[cx2 + var62 * var59.wid] & 1 != 0) {
+                if (var59.hasColl(cx2, var62)) {
                     var yr2: Float;
                     yr2 = this.yr;
                     var var13: LevelMap;

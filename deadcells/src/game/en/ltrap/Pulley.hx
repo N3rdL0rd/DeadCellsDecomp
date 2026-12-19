@@ -855,7 +855,7 @@ class Pulley extends en.LevelTrap {
                 cx2 = this.cx;
                 var cy2: Int;
                 cy2 = this.cy;
-                var709 = cx2 < 0 || cx2 >= var29.wid || cy2 < 0 || cy2 >= var29.hei || var29.collisions[cx2 + cy2 * var29.wid] & 1 != 0;
+                var709 = var29.hasColl(cx2, cy2);
             }
             if (var709) {
                 var722 = hero3.sightCheckCase(this.cx - 1, this.cy, false, null) || hero3.sightCheckCase(this.cx + 1, this.cy, false, null);
@@ -881,7 +881,7 @@ class Pulley extends en.LevelTrap {
                     var var33: LevelMap;
                     var var48: Bool;
                     if (var731 >= 0 && var731 < var769.wid && var744 >= 0 && var744 < var769.hei) {
-                        if (var731 < 0 || var731 >= var769.wid || var744 < 0 || var744 >= var769.hei || var769.collisions[var731 + var744 * var769.wid] & 1 != 0 && var769.collisions[var731 + var744 * var769.wid] & 4 == 0) {
+                        if (var769.hasColl(var731, var744) && var769.collisions[var731 + var744 * var769.wid] & 4 == 0) {
                             if (false) {
                                 if (hero3._level == null) {
                                     var33 = null;
@@ -959,7 +959,7 @@ class Pulley extends en.LevelTrap {
                         var var46: LevelMap;
                         var var52: Bool;
                         if (var753 >= 0 && var753 < var874.wid && var766 >= 0 && var766 < var874.hei) {
-                            if (var753 < 0 || var753 >= var874.wid || var766 < 0 || var766 >= var874.hei || var874.collisions[var753 + var766 * var874.wid] & 1 != 0 && var874.collisions[var753 + var766 * var874.wid] & 4 == 0) {
+                            if (var874.hasColl(var753, var766) && var874.collisions[var753 + var766 * var874.wid] & 4 == 0) {
                                 if (false) {
                                     if (hero3._level == null) {
                                         var46 = null;

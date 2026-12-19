@@ -210,7 +210,7 @@ class GroundSaw extends en.Active {
                 }
                 var var56: Int = this.left - 1;
                 var cy2: Int = this.cy;
-                var69 = !(var56 < 0 || var56 >= var21.wid || cy2 < 0 || cy2 >= var21.hei || var21.collisions[var56 + cy2 * var21.wid] & 1 != 0);
+                var69 = !(var21.hasColl(var56, cy2));
             } else {
                 var69 = false;
             }
@@ -222,7 +222,7 @@ class GroundSaw extends en.Active {
                 }
                 var var75: Int = this.left - 1;
                 var var78: Int = this.cy + 1;
-                var29 = var75 < 0 || var75 >= var71.wid || var78 < 0 || var78 >= var71.hei || var71.collisions[var75 + var78 * var71.wid] & 1 != 0;
+                var29 = var71.hasColl(var75, var78);
             } else {
                 var29 = false;
             }
@@ -242,7 +242,7 @@ class GroundSaw extends en.Active {
                 }
                 var var111: Int = this.right + 1;
                 var cy3: Int = this.cy;
-                var130 = !(var111 < 0 || var111 >= var107.wid || cy3 < 0 || cy3 >= var107.hei || var107.collisions[var111 + cy3 * var107.wid] & 1 != 0);
+                var130 = !(var107.hasColl(var111, cy3));
             } else {
                 var130 = false;
             }
@@ -254,7 +254,7 @@ class GroundSaw extends en.Active {
                 }
                 var var136: Int = this.right + 1;
                 var var139: Int = this.cy + 1;
-                var156 = var136 < 0 || var136 >= var132.wid || var139 < 0 || var139 >= var132.hei || var132.collisions[var136 + var139 * var132.wid] & 1 != 0;
+                var156 = var132.hasColl(var136, var139);
             } else {
                 var156 = false;
             }

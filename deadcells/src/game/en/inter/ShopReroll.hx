@@ -163,7 +163,7 @@ class ShopReroll extends en.Interactive {
                 }
                 cx2 = this.cx;
                 cy2 = this.cy;
-                var12 = cx2 < 0 || cx2 >= var8.wid || cy2 < 0 || cy2 >= var8.hei || var8.collisions[cx2 + cy2 * var8.wid] & 1 != 0;
+                var12 = var8.hasColl(cx2, cy2);
             }
             if (var12) {
                 var90 = by.sightCheckCase(this.cx - 1, this.cy, false, null) || by.sightCheckCase(this.cx + 1, this.cy, false, null);
@@ -183,7 +183,7 @@ class ShopReroll extends en.Interactive {
                         var131 = by._level.map;
                     }
                     if (var97 >= 0 && var97 < var131.wid && var108 >= 0 && var108 < var131.hei) {
-                        if (var97 < 0 || var97 >= var131.wid || var108 < 0 || var108 >= var131.hei || var131.collisions[var97 + var108 * var131.wid] & 1 != 0 && var131.collisions[var97 + var108 * var131.wid] & 4 == 0) {
+                        if (var131.hasColl(var97, var108) && var131.collisions[var97 + var108 * var131.wid] & 4 == 0) {
                             if (false) {
                                 if (by._level == null) {
                                     var15 = null;
@@ -266,7 +266,7 @@ class ShopReroll extends en.Interactive {
                             var233 = by._level.map;
                         }
                         if (var117 >= 0 && var117 < var233.wid && var128 >= 0 && var128 < var233.hei) {
-                            if (var117 < 0 || var117 >= var233.wid || var128 < 0 || var128 >= var233.hei || var233.collisions[var117 + var128 * var233.wid] & 1 != 0 && var233.collisions[var117 + var128 * var233.wid] & 4 == 0) {
+                            if (var233.hasColl(var117, var128) && var233.collisions[var117 + var128 * var233.wid] & 4 == 0) {
                                 if (false) {
                                     if (by._level == null) {
                                         var34 = null;

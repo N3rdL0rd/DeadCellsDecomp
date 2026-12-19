@@ -2864,7 +2864,7 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                     var var82: LevelMap;
                     var var84: Int;
                     var var85: Int;
-                    if (eCx < 0 || eCx >= var56.wid || var58 < 0 || var58 >= var56.hei || var56.collisions[eCx + var58 * var56.wid] & 1 != 0) {
+                    if (var56.hasColl(eCx, var58)) {
                         var eYr: Float;
                         eYr = e.yr;
                         var var13: LevelMap;

@@ -271,7 +271,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
                 arg0Cx = this.cx;
                 var31 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var29.wid || var31 < 0 || var31 >= var29.hei || var29.collisions[arg0Cx + var31 * var29.wid] & 1 != 0) {
+                if (var29.hasColl(arg0Cx, var31)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -356,7 +356,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
                 arg0Cx = this.cx;
                 var29 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var27.wid || var29 < 0 || var29 >= var27.hei || var27.collisions[arg0Cx + var29 * var27.wid] & 1 != 0) {
+                if (var27.hasColl(arg0Cx, var29)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -2020,7 +2020,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var var205: LevelMap;
                 var var207: Int;
                 var var208: Int;
-                if (cx3 < 0 || cx3 >= var172.wid || var177 < 0 || var177 >= var172.hei || var172.collisions[cx3 + var177 * var172.wid] & 1 != 0) {
+                if (var172.hasColl(cx3, var177)) {
                     var yr2: Float;
                     yr2 = this.yr;
                     var var31: LevelMap = (this._level == null ? null : this._level.map);

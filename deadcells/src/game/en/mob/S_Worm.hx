@@ -82,7 +82,7 @@ class S_Worm extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var25 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var23.wid || var25 < 0 || var25 >= var23.hei || var23.collisions[arg0Cx + var25 * var23.wid] & 1 != 0) {
+                if (var23.hasColl(arg0Cx, var25)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -311,7 +311,7 @@ class S_Worm extends en.Mob {
                 var var85: LevelMap;
                 var var87: Int;
                 var var88: Int;
-                if (cx2 < 0 || cx2 >= var54.wid || var58 < 0 || var58 >= var54.hei || var54.collisions[cx2 + var58 * var54.wid] & 1 != 0) {
+                if (var54.hasColl(cx2, var58)) {
                     var yr2: Float;
                     yr2 = this.yr;
                     var var16: LevelMap = (this._level == null ? null : this._level.map);
@@ -410,7 +410,7 @@ class S_Worm extends en.Mob {
                     var var114: LevelMap;
                     var var116: Int;
                     var var117: Int;
-                    if (cx2 < 0 || cx2 >= var90.wid || var92 < 0 || var92 >= var90.hei || var90.collisions[cx2 + var92 * var90.wid] & 1 != 0) {
+                    if (var90.hasColl(cx2, var92)) {
                         var yr2: Float;
                         yr2 = this.yr;
                         var var11: LevelMap = (this._level == null ? null : this._level.map);
@@ -472,7 +472,7 @@ class S_Worm extends en.Mob {
                         var var176: LevelMap;
                         var var178: Int;
                         var var179: Int;
-                        if (cx3 < 0 || cx3 >= var140.wid || var145 < 0 || var145 >= var140.hei || var140.collisions[cx3 + var145 * var140.wid] & 1 != 0) {
+                        if (var140.hasColl(cx3, var145)) {
                             var yr3: Float;
                             yr3 = this.yr;
                             var var165: LevelMap = (this._level == null ? null : this._level.map);
@@ -726,7 +726,7 @@ class S_Worm extends en.Mob {
                         var var445: LevelMap;
                         var var447: Int;
                         var var448: Int;
-                        if (cx10 < 0 || cx10 >= var408.wid || var413 < 0 || var413 >= var408.hei || var408.collisions[cx10 + var413 * var408.wid] & 1 != 0) {
+                        if (var408.hasColl(cx10, var413)) {
                             var yr4: Float;
                             yr4 = this.yr;
                             var var433: LevelMap = (this._level == null ? null : this._level.map);
@@ -805,7 +805,7 @@ class S_Worm extends en.Mob {
                             var var544: LevelMap;
                             var var546: Int;
                             var var547: Int;
-                            if (cx12 < 0 || cx12 >= var507.wid || var512 < 0 || var512 >= var507.hei || var507.collisions[cx12 + var512 * var507.wid] & 1 != 0) {
+                            if (var507.hasColl(cx12, var512)) {
                                 var yr5: Float;
                                 yr5 = this.yr;
                                 var var532: LevelMap = (this._level == null ? null : this._level.map);
@@ -864,7 +864,7 @@ class S_Worm extends en.Mob {
                         var579 = this.cx + this.dir;
                         var cy2: Int;
                         cy2 = this.cy;
-                        var67 = var579 < 0 || var579 >= var575.wid || cy2 < 0 || cy2 >= var575.hei || var575.collisions[var579 + cy2 * var575.wid] & 1 != 0;
+                        var67 = var575.hasColl(var579, cy2);
                     } else {
                         var67 = false;
                     }
@@ -875,7 +875,7 @@ class S_Worm extends en.Mob {
                         var602 = this.cx + this.dir;
                         var var605: Int;
                         var605 = this.cy - 1;
-                        var622 = !(var602 < 0 || var602 >= var598.wid || var605 < 0 || var605 >= var598.hei || var598.collisions[var602 + var605 * var598.wid] & 1 != 0);
+                        var622 = !(var598.hasColl(var602, var605));
                     } else {
                         var622 = false;
                     }
@@ -894,7 +894,7 @@ class S_Worm extends en.Mob {
                                 var var702: LevelMap;
                                 var var704: Int;
                                 var var705: Int;
-                                if (cx13 < 0 || cx13 >= var663.wid || var668 < 0 || var668 >= var663.hei || var663.collisions[cx13 + var668 * var663.wid] & 1 != 0) {
+                                if (var663.hasColl(cx13, var668)) {
                                     var yr6: Float;
                                     yr6 = this.yr;
                                     var var688: LevelMap = (this._level == null ? null : this._level.map);
@@ -953,7 +953,7 @@ class S_Worm extends en.Mob {
                             var742 = this.cx + this.dir;
                             var var745: Int;
                             var745 = this.cy + 1;
-                            var762 = !(var742 < 0 || var742 >= var738.wid || var745 < 0 || var745 >= var738.hei || var738.collisions[var742 + var745 * var738.wid] & 1 != 0);
+                            var762 = !(var738.hasColl(var742, var745));
                         } else {
                             var762 = false;
                         }
@@ -964,7 +964,7 @@ class S_Worm extends en.Mob {
                             var768 = this.cx + this.dir;
                             var var771: Int;
                             var771 = this.cy + 2;
-                            var75 = var768 < 0 || var768 >= var764.wid || var771 < 0 || var771 >= var764.hei || var764.collisions[var768 + var771 * var764.wid] & 1 != 0;
+                            var75 = var764.hasColl(var768, var771);
                         } else {
                             var75 = false;
                         }

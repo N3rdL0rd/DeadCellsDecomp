@@ -1557,7 +1557,7 @@ class CarnivorousPlant extends en.LevelTrap {
                     var var84: LevelMap;
                     var var86: Int;
                     var var87: Int;
-                    if (eCx < 0 || eCx >= var57.wid || var60 < 0 || var60 >= var57.hei || var57.collisions[eCx + var60 * var57.wid] & 1 != 0) {
+                    if (var57.hasColl(eCx, var60)) {
                         var eYr: Float;
                         eYr = e.yr;
                         var var17: LevelMap;
@@ -2574,7 +2574,7 @@ class CarnivorousPlant extends en.LevelTrap {
                         var var1306: LevelMap;
                         var var1308: Int;
                         var var1309: Int;
-                        if (cx12 < 0 || cx12 >= var1274.wid || var1279 < 0 || var1279 >= var1274.hei || var1274.collisions[cx12 + var1279 * var1274.wid] & 1 != 0) {
+                        if (var1274.hasColl(cx12, var1279)) {
                             var yr16: Float;
                             yr16 = hero3.yr;
                             var var34: LevelMap = (hero3._level == null ? null : hero3._level.map);

@@ -98,7 +98,7 @@ class Bomber extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -174,7 +174,7 @@ class Bomber extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -366,7 +366,7 @@ class Bomber extends en.Mob {
                 }
                 cx2 = arg0ATarget.cx;
                 cy2 = arg0ATarget.cy;
-                var12 = cx2 < 0 || cx2 >= var8.wid || cy2 < 0 || cy2 >= var8.hei || var8.collisions[cx2 + cy2 * var8.wid] & 1 != 0;
+                var12 = var8.hasColl(cx2, cy2);
             }
             if (var12) {
                 var88 = this.sightCheckCase(arg0ATarget.cx - 1, arg0ATarget.cy, false, null) || this.sightCheckCase(arg0ATarget.cx + 1, arg0ATarget.cy, false, null);
@@ -386,7 +386,7 @@ class Bomber extends en.Mob {
                         var129 = this._level.map;
                     }
                     if (var95 >= 0 && var95 < var129.wid && var106 >= 0 && var106 < var129.hei) {
-                        if (var95 < 0 || var95 >= var129.wid || var106 < 0 || var106 >= var129.hei || var129.collisions[var95 + var106 * var129.wid] & 1 != 0 && var129.collisions[var95 + var106 * var129.wid] & 4 == 0) {
+                        if (var129.hasColl(var95, var106) && var129.collisions[var95 + var106 * var129.wid] & 4 == 0) {
                             if (false) {
                                 if (this._level == null) {
                                     var15 = null;
@@ -469,7 +469,7 @@ class Bomber extends en.Mob {
                             var231 = this._level.map;
                         }
                         if (var115 >= 0 && var115 < var231.wid && var126 >= 0 && var126 < var231.hei) {
-                            if (var115 < 0 || var115 >= var231.wid || var126 < 0 || var126 >= var231.hei || var231.collisions[var115 + var126 * var231.wid] & 1 != 0 && var231.collisions[var115 + var126 * var231.wid] & 4 == 0) {
+                            if (var231.hasColl(var115, var126) && var231.collisions[var115 + var126 * var231.wid] & 4 == 0) {
                                 if (false) {
                                     if (this._level == null) {
                                         var34 = null;
@@ -883,7 +883,7 @@ class Bomber extends en.Mob {
         }
         var aTargetCx: Int = this.aTarget.cx;
         var aTargetCy: Int = this.aTarget.cy;
-        return !(aTargetCx < 0 || aTargetCx >= var649.wid || aTargetCy < 0 || aTargetCy >= var649.hei || var649.collisions[aTargetCx + aTargetCy * var649.wid] & 1 != 0);
+        return !(var649.hasColl(aTargetCx, aTargetCy));
     };
         atk.addFrontRect(inf.radius, 1.5, 0.75, null, null);
         atk.dynOnChargeStart = () -> {
@@ -1036,7 +1036,7 @@ class Bomber extends en.Mob {
                 }
                 infCx = inf.cx;
                 infCy = inf.cy;
-                var16 = infCx < 0 || infCx >= var13.wid || infCy < 0 || infCy >= var13.hei || var13.collisions[infCx + infCy * var13.wid] & 1 != 0;
+                var16 = var13.hasColl(infCx, infCy);
             }
             if (var16) {
                 var107 = this.sightCheckCase(inf.cx - 1, inf.cy, false, null) || this.sightCheckCase(inf.cx + 1, inf.cy, false, null);
@@ -1056,7 +1056,7 @@ class Bomber extends en.Mob {
                         var156 = var7._level.map;
                     }
                     if (var118 >= 0 && var118 < var156.wid && var133 >= 0 && var133 < var156.hei) {
-                        if (var118 < 0 || var118 >= var156.wid || var133 < 0 || var133 >= var156.hei || var156.collisions[var118 + var133 * var156.wid] & 1 != 0 && var156.collisions[var118 + var133 * var156.wid] & 4 == 0) {
+                        if (var156.hasColl(var118, var133) && var156.collisions[var118 + var133 * var156.wid] & 4 == 0) {
                             if (false) {
                                 if (var7._level == null) {
                                     var19 = null;
@@ -1139,7 +1139,7 @@ class Bomber extends en.Mob {
                             var258 = var7._level.map;
                         }
                         if (var142 >= 0 && var142 < var258.wid && var153 >= 0 && var153 < var258.hei) {
-                            if (var142 < 0 || var142 >= var258.wid || var153 < 0 || var153 >= var258.hei || var258.collisions[var142 + var153 * var258.wid] & 1 != 0 && var258.collisions[var142 + var153 * var258.wid] & 4 == 0) {
+                            if (var258.hasColl(var142, var153) && var258.collisions[var142 + var153 * var258.wid] & 4 == 0) {
                                 if (false) {
                                     if (var7._level == null) {
                                         var35 = null;
@@ -1715,7 +1715,7 @@ class Bomber extends en.Mob {
             var var4: LevelMap = (this._level == null ? null : this._level.map);
             var cx2: Int = this.cx;
             var cy2: Int = this.cy;
-            var34 = !(cx2 < 0 || cx2 >= var4.wid || cy2 < 0 || cy2 >= var4.hei || var4.collisions[cx2 + cy2 * var4.wid] & 1 != 0);
+            var34 = !(var4.hasColl(cx2, cy2));
         } else {
             var34 = false;
         }
@@ -2039,7 +2039,7 @@ class Bomber extends en.Mob {
                     cx3 = this.cx;
                     var cy3: Int;
                     cy3 = this.cy;
-                    var398 = !(cx3 < 0 || cx3 >= var377.wid || cy3 < 0 || cy3 >= var377.hei || var377.collisions[cx3 + cy3 * var377.wid] & 1 != 0);
+                    var398 = !(var377.hasColl(cx3, cy3));
                 }
                 var var59: Bool;
                 if (var398) {
@@ -2091,7 +2091,7 @@ class Bomber extends en.Mob {
                             x2 = item2.x;
                             var y2: Int;
                             y2 = item2.y;
-                            if (!(x2 < 0 || x2 >= var164.wid || y2 < 0 || y2 >= var164.hei || var164.collisions[x2 + y2 * var164.wid] & 1 != 0)) {
+                            if (!(var164.hasColl(x2, y2))) {
                                 var var39: LevelMap;
                                 if (this._level == null) {
                                     var39 = null;
@@ -2102,7 +2102,7 @@ class Bomber extends en.Mob {
                                 x3 = item2.x;
                                 var var184: Int;
                                 var184 = item2.y + 1;
-                                var199 = !(x3 < 0 || x3 >= var39.wid || var184 < 0 || var184 >= var39.hei || var39.collisions[x3 + var184 * var39.wid] & 1 != 0);
+                                var199 = !(var39.hasColl(x3, var184));
                             } else {
                                 var199 = true;
                             }
@@ -2172,7 +2172,7 @@ class Bomber extends en.Mob {
                     cx2 = this.cx;
                     var cy2: Int;
                     cy2 = this.cy;
-                    var294 = !(cx2 < 0 || cx2 >= var273.wid || cy2 < 0 || cy2 >= var273.hei || var273.collisions[cx2 + cy2 * var273.wid] & 1 != 0);
+                    var294 = !(var273.hasColl(cx2, cy2));
                 } else {
                     var294 = false;
                 }
@@ -2206,7 +2206,7 @@ class Bomber extends en.Mob {
                             var var477: LevelMap;
                             var var479: Int;
                             var var480: Int;
-                            if (cx5 < 0 || cx5 >= var440.wid || var445 < 0 || var445 >= var440.hei || var440.collisions[cx5 + var445 * var440.wid] & 1 != 0) {
+                            if (var440.hasColl(cx5, var445)) {
                                 var yr2: Float;
                                 yr2 = this.yr;
                                 var var465: LevelMap;
@@ -2297,7 +2297,7 @@ class Bomber extends en.Mob {
                                 var var576: LevelMap;
                                 var var578: Int;
                                 var var579: Int;
-                                if (cx6 < 0 || cx6 >= var539.wid || var544 < 0 || var544 >= var539.hei || var539.collisions[cx6 + var544 * var539.wid] & 1 != 0) {
+                                if (var539.hasColl(cx6, var544)) {
                                     var yr3: Float;
                                     yr3 = this.yr;
                                     var var564: LevelMap;
@@ -2369,7 +2369,7 @@ class Bomber extends en.Mob {
                                     var var643: LevelMap;
                                     var var645: Int;
                                     var var646: Int;
-                                    if (cx7 < 0 || cx7 >= var604.wid || var609 < 0 || var609 >= var604.hei || var604.collisions[cx7 + var609 * var604.wid] & 1 != 0) {
+                                    if (var604.hasColl(cx7, var609)) {
                                         var yr4: Float;
                                         yr4 = aTarget7.yr;
                                         var var629: LevelMap;

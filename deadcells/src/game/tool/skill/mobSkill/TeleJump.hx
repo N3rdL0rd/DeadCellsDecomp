@@ -202,7 +202,7 @@ class TeleJump extends tool.skill.OldMobSkill {
                 var var59: Int;
                 var59 = item2.y - 1;
                 var var91: Bool;
-                if (!(x2 < 0 || x2 >= var19.wid || var59 < 0 || var59 >= var19.hei || var19.collisions[x2 + var59 * var19.wid] & 1 != 0)) {
+                if (!(var19.hasColl(x2, var59))) {
                     var owner2: Entity;
                     owner2 = this.owner;
                     var var24: LevelMap = (owner2._level == null ? null : owner2._level.map);
@@ -210,7 +210,7 @@ class TeleJump extends tool.skill.OldMobSkill {
                     x3 = item2.x;
                     var y2: Int;
                     y2 = item2.y;
-                    var91 = !(x3 < 0 || x3 >= var24.wid || y2 < 0 || y2 >= var24.hei || var24.collisions[x3 + y2 * var24.wid] & 1 != 0);
+                    var91 = !(var24.hasColl(x3, y2));
                 } else {
                     var91 = false;
                 }
@@ -223,7 +223,7 @@ class TeleJump extends tool.skill.OldMobSkill {
                     x4 = item2.x;
                     var var99: Int;
                     var99 = item2.y + 1;
-                    var31 = x4 < 0 || x4 >= var94.wid || var99 < 0 || var99 >= var94.hei || var94.collisions[x4 + var99 * var94.wid] & 1 != 0;
+                    var31 = var94.hasColl(x4, var99);
                 } else {
                     var31 = false;
                 }

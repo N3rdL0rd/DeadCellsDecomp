@@ -57,7 +57,7 @@ class GenericCell extends en.Loot {
         var var23: LevelMap = (this._level == null ? null : this._level.map);
         var cx2: Int = this.cx;
         var cy2: Int = this.cy;
-        if (cx2 < 0 || cx2 >= var23.wid || cy2 < 0 || cy2 >= var23.hei || var23.collisions[cx2 + cy2 * var23.wid] & 1 != 0) {
+        if (var23.hasColl(cx2, cy2)) {
             var th: tool.TargetHelper = new tool.TargetHelper(pr.Level.inlineL41(this._level.entitiesByClass, 60929));
             th.init(this);
             th.closestTo(th.owner, 100.0, 1.0);

@@ -947,7 +947,7 @@ class UpgradeShrine extends en.Interactive {
                     }
                     cx2 = this.cx;
                     var75 = this.cy + 1;
-                    if (cx2 < 0 || cx2 >= var73.wid || var75 < 0 || var75 >= var73.hei || var73.collisions[cx2 + var75 * var73.wid] & 1 != 0) {
+                    if (var73.hasColl(cx2, var75)) {
                         yr2 = this.yr;
                         if (this._level == null) {
                             var10 = null;
@@ -1009,7 +1009,7 @@ class UpgradeShrine extends en.Interactive {
                     }
                     byCx = by.cx;
                     var126 = by.cy + 1;
-                    if (byCx < 0 || byCx >= var121.wid || var126 < 0 || var126 >= var121.hei || var121.collisions[byCx + var126 * var121.wid] & 1 != 0) {
+                    if (var121.hasColl(byCx, var126)) {
                         byYr = by.yr;
                         if (by._level == null) {
                             var146 = null;
@@ -1070,7 +1070,7 @@ class UpgradeShrine extends en.Interactive {
                 }
                 cx3 = this.cx;
                 cy2 = this.cy;
-                var32 = cx3 < 0 || cx3 >= var181.wid || cy2 < 0 || cy2 >= var181.hei || var181.collisions[cx3 + cy2 * var181.wid] & 1 != 0;
+                var32 = var181.hasColl(cx3, cy2);
             }
         } else {
             return false;
@@ -1093,7 +1093,7 @@ class UpgradeShrine extends en.Interactive {
                     var258 = by._level.map;
                 }
                 if (var222 >= 0 && var222 < var258.wid && var233 >= 0 && var233 < var258.hei) {
-                    if (var222 < 0 || var222 >= var258.wid || var233 < 0 || var233 >= var258.hei || var258.collisions[var222 + var233 * var258.wid] & 1 != 0 && var258.collisions[var222 + var233 * var258.wid] & 4 == 0) {
+                    if (var258.hasColl(var222, var233) && var258.collisions[var222 + var233 * var258.wid] & 4 == 0) {
                         if (var178) {
                             if (by._level == null) {
                                 var291 = null;
@@ -1176,7 +1176,7 @@ class UpgradeShrine extends en.Interactive {
                         var361 = by._level.map;
                     }
                     if (var242 >= 0 && var242 < var361.wid && var253 >= 0 && var253 < var361.hei) {
-                        if (var242 < 0 || var242 >= var361.wid || var253 < 0 || var253 >= var361.hei || var361.collisions[var242 + var253 * var361.wid] & 1 != 0 && var361.collisions[var242 + var253 * var361.wid] & 4 == 0) {
+                        if (var361.hasColl(var242, var253) && var361.collisions[var242 + var253 * var361.wid] & 4 == 0) {
                             if (var178) {
                                 if (by._level == null) {
                                     var22 = null;

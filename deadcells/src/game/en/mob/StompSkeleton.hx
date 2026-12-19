@@ -91,7 +91,7 @@ class StompSkeleton extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -169,7 +169,7 @@ class StompSkeleton extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -299,7 +299,7 @@ class StompSkeleton extends en.Mob {
                             var var20: LevelMap = (this._level == null ? null : this._level.map);
                             var var89: Int;
                             var89 = this.stompGroundY + 1;
-                            var23 = cxL < 0 || cxL >= var20.wid || var89 < 0 || var89 >= var20.hei || var20.collisions[cxL + var89 * var20.wid] & 1 != 0;
+                            var23 = var20.hasColl(cxL, var89);
                         } else {
                             var23 = false;
                         }
@@ -308,7 +308,7 @@ class StompSkeleton extends en.Mob {
                             var var103: LevelMap = (this._level == null ? null : this._level.map);
                             var stompGroundY2: Int;
                             stompGroundY2 = this.stompGroundY;
-                            var123 = !(cxL < 0 || cxL >= var103.wid || stompGroundY2 < 0 || stompGroundY2 >= var103.hei || var103.collisions[cxL + stompGroundY2 * var103.wid] & 1 != 0);
+                            var123 = !(var103.hasColl(cxL, stompGroundY2));
                             keepLeft = var123;
                         } else {
                             var123 = false;
@@ -324,7 +324,7 @@ class StompSkeleton extends en.Mob {
                             var var139: LevelMap = (this._level == null ? null : this._level.map);
                             var var143: Int;
                             var143 = this.stompGroundY + 1;
-                            var35 = cxR < 0 || cxR >= var139.wid || var143 < 0 || var143 >= var139.hei || var139.collisions[cxR + var143 * var139.wid] & 1 != 0;
+                            var35 = var139.hasColl(cxR, var143);
                         } else {
                             var35 = false;
                         }
@@ -333,7 +333,7 @@ class StompSkeleton extends en.Mob {
                             var var161: LevelMap = (this._level == null ? null : this._level.map);
                             var stompGroundY3: Int;
                             stompGroundY3 = this.stompGroundY;
-                            var181 = !(cxR < 0 || cxR >= var161.wid || stompGroundY3 < 0 || stompGroundY3 >= var161.hei || var161.collisions[cxR + stompGroundY3 * var161.wid] & 1 != 0);
+                            var181 = !(var161.hasColl(cxR, stompGroundY3));
                             keepRight = var181;
                         } else {
                             var181 = false;

@@ -228,7 +228,7 @@ class GlitchedKnight extends en.inter.Npc {
                 hCx = h.cx;
                 var hCy: Int;
                 hCy = h.cy;
-                var23 = hCx < 0 || hCx >= var22.wid || hCy < 0 || hCy >= var22.hei || var22.collisions[hCx + hCy * var22.wid] & 1 != 0;
+                var23 = var22.hasColl(hCx, hCy);
             }
             if (var23) {
                 var127 = super.sightCheckCase(h.cx - 1, h.cy, false, null) || super.sightCheckCase(h.cx + 1, h.cy, false, null);
@@ -254,7 +254,7 @@ class GlitchedKnight extends en.inter.Npc {
                     var var26: LevelMap;
                     var var41: Bool;
                     if (var133 >= 0 && var133 < var166.wid && var141 >= 0 && var141 < var166.hei) {
-                        if (var133 < 0 || var133 >= var166.wid || var141 < 0 || var141 >= var166.hei || var166.collisions[var133 + var141 * var166.wid] & 1 != 0 && var166.collisions[var133 + var141 * var166.wid] & 4 == 0) {
+                        if (var166.hasColl(var133, var141) && var166.collisions[var133 + var141 * var166.wid] & 4 == 0) {
                             if (false) {
                                 if (this._level == null) {
                                     var26 = null;
@@ -332,7 +332,7 @@ class GlitchedKnight extends en.inter.Npc {
                         var var39: LevelMap;
                         var var48: Bool;
                         if (var150 >= 0 && var150 < var268.wid && var163 >= 0 && var163 < var268.hei) {
-                            if (var150 < 0 || var150 >= var268.wid || var163 < 0 || var163 >= var268.hei || var268.collisions[var150 + var163 * var268.wid] & 1 != 0 && var268.collisions[var150 + var163 * var268.wid] & 4 == 0) {
+                            if (var268.hasColl(var150, var163) && var268.collisions[var150 + var163 * var268.wid] & 4 == 0) {
                                 if (false) {
                                     if (this._level == null) {
                                         var39 = null;
@@ -776,7 +776,7 @@ class GlitchedKnight extends en.inter.Npc {
                     var var727: LevelMap;
                     var var729: Int;
                     var var730: Int;
-                    if (hCx2 < 0 || hCx2 >= var690.wid || var695 < 0 || var695 >= var690.hei || var690.collisions[hCx2 + var695 * var690.wid] & 1 != 0) {
+                    if (var690.hasColl(hCx2, var695)) {
                         var hYr: Float;
                         hYr = h.yr;
                         var var715: LevelMap = (h._level == null ? null : h._level.map);

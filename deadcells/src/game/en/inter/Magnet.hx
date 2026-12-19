@@ -85,7 +85,7 @@ class Magnet extends en.Interactive {
                     var var98: LevelMap;
                     var var100: Int;
                     var var101: Int;
-                    if (cx2 < 0 || cx2 >= var67.wid || var71 < 0 || var71 >= var67.hei || var67.collisions[cx2 + var71 * var67.wid] & 1 != 0) {
+                    if (var67.hasColl(cx2, var71)) {
                         var yr2: Float;
                         yr2 = this.yr;
                         var var23: LevelMap = (this._level == null ? null : this._level.map);
@@ -204,7 +204,7 @@ class Magnet extends en.Interactive {
                         var var136: LevelMap;
                         var var138: Int;
                         var var139: Int;
-                        if (eCx < 0 || eCx >= var105.wid || var109 < 0 || var109 >= var105.hei || var105.collisions[eCx + var109 * var105.wid] & 1 != 0) {
+                        if (var105.hasColl(eCx, var109)) {
                             var eYr: Float;
                             eYr = e.yr;
                             var var29: LevelMap;

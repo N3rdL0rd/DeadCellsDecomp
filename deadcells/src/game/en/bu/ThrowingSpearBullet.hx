@@ -112,7 +112,7 @@ class ThrowingSpearBullet extends en.Bullet {
             }
             var cx2: Int = a.cx;
             var cy2: Int = a.cy;
-            if (cx2 < 0 || cx2 >= var4.wid || cy2 < 0 || cy2 >= var4.hei || var4.collisions[cx2 + cy2 * var4.wid] & 1 != 0) {
+            if (var4.hasColl(cx2, cy2)) {
                 if (this._level == null) {
                     var11 = null;
                 } else {

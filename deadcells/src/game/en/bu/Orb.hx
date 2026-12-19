@@ -656,7 +656,7 @@ class Orb extends en.Bullet {
             }
             var var459: Int = this.cx + this.dir;
             var cy2: Int = this.cy;
-            if (!(var459 < 0 || var459 >= var59.wid || cy2 < 0 || cy2 >= var59.hei || var59.collisions[var459 + cy2 * var59.wid] & 1 != 0)) {
+            if (!(var59.hasColl(var459, cy2))) {
                 if (this._level == null) {
                     var63 = null;
                 } else {
@@ -664,7 +664,7 @@ class Orb extends en.Bullet {
                 }
                 cx2 = this.cx;
                 cy3 = this.cy;
-                var492 = cx2 < 0 || cx2 >= var63.wid || cy3 < 0 || cy3 >= var63.hei || var63.collisions[cx2 + cy3 * var63.wid] & 1 != 0;
+                var492 = var63.hasColl(cx2, cy3);
             } else {
                 var492 = true;
             }

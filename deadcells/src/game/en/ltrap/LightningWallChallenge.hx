@@ -267,7 +267,7 @@ class LightningWallChallenge extends en.ltrap.LightningWall {
             var var25: LevelMap = (this._level == null ? null : this._level.map);
             var var91: Int = Std.int(super.getEndX() / 24.0);
             var var95: Int = Std.int(super.getEndY() / 24.0);
-            if (var91 < 0 || var91 >= var25.wid || var95 < 0 || var95 >= var25.hei || var25.collisions[var91 + var95 * var25.wid] & 1 != 0) {
+            if (var25.hasColl(var91, var95)) {
                 this._level.fx.lightningWallEnd(super.getEndX(), super.getEndY(), super.getWallAng(), 7169732);
             }
         }
@@ -358,7 +358,7 @@ class LightningWallChallenge extends en.ltrap.LightningWall {
         var y: Int = this.cy;
         while (true) {
             var var5: LevelMap = (this._level == null ? null : this._level.map);
-            if (x < 0 || x >= var5.wid || y < 0 || y >= var5.hei || var5.collisions[x + y * var5.wid] & 1 != 0) {
+            if (var5.hasColl(x, y)) {
                 break;
             }
             var rot2: Int = this.rot;

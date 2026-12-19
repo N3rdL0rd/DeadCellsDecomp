@@ -683,7 +683,7 @@ class WiggleWhip extends tool.Cooldown.Weapon {
             var var12: LevelMap = (owner2._level == null ? null : owner2._level.map);
             var eCx: Int = e.cx;
             var eCy: Int = e.cy;
-            var16 = eCx < 0 || eCx >= var12.wid || eCy < 0 || eCy >= var12.hei || var12.collisions[eCx + eCy * var12.wid] & 1 != 0;
+            var16 = var12.hasColl(eCx, eCy);
         }
         var var90: Bool;
         if (var16) {
@@ -706,7 +706,7 @@ class WiggleWhip extends tool.Cooldown.Weapon {
                 var var19: LevelMap;
                 var var40: Bool;
                 if (var97 >= 0 && var97 < var131.wid && var108 >= 0 && var108 < var131.hei) {
-                    if (var97 < 0 || var97 >= var131.wid || var108 < 0 || var108 >= var131.hei || var131.collisions[var97 + var108 * var131.wid] & 1 != 0 && var131.collisions[var97 + var108 * var131.wid] & 4 == 0) {
+                    if (var131.hasColl(var97, var108) && var131.collisions[var97 + var108 * var131.wid] & 4 == 0) {
                         if (false) {
                             if (owner2._level == null) {
                                 var19 = null;
@@ -784,7 +784,7 @@ class WiggleWhip extends tool.Cooldown.Weapon {
                     var var38: LevelMap;
                     var var47: Bool;
                     if (var117 >= 0 && var117 < var233.wid && var128 >= 0 && var128 < var233.hei) {
-                        if (var117 < 0 || var117 >= var233.wid || var128 < 0 || var128 >= var233.hei || var233.collisions[var117 + var128 * var233.wid] & 1 != 0 && var233.collisions[var117 + var128 * var233.wid] & 4 == 0) {
+                        if (var233.hasColl(var117, var128) && var233.collisions[var117 + var128 * var233.wid] & 4 == 0) {
                             if (false) {
                                 if (owner2._level == null) {
                                     var38 = null;

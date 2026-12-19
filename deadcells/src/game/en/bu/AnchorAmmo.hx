@@ -61,7 +61,7 @@ class AnchorAmmo extends Entity {
                 var var11: LevelMap = (this._level == null ? null : this._level.map);
                 var cx2: Int = this.cx;
                 var cy2: Int = this.cy;
-                var13 = cx2 < 0 || cx2 >= var11.wid || cy2 < 0 || cy2 >= var11.hei || var11.collisions[cx2 + cy2 * var11.wid] & 1 != 0;
+                var13 = var11.hasColl(cx2, cy2);
             } else {
                 var13 = false;
             }

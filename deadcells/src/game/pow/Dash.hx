@@ -193,7 +193,7 @@ class Dash extends Power {
                     var var226: LevelMap;
                     var var228: Int;
                     var var229: Int;
-                    if (var12 < 0 || var12 >= var198.wid || var202 < 0 || var202 >= var198.hei || var198.collisions[var12 + var202 * var198.wid] & 1 != 0) {
+                    if (var198.hasColl(var12, var202)) {
                         var oYr: Float;
                         oYr = o.yr;
                         var var38: LevelMap = (o._level == null ? null : o._level.map);
@@ -373,7 +373,7 @@ class Dash extends Power {
                 var340 = o.cx + this.dir * i1;
                 var oCy: Int;
                 oCy = o.cy;
-                if (!(var340 < 0 || var340 >= var335.wid || oCy < 0 || oCy >= var335.hei || var335.collisions[var340 + oCy * var335.wid] & 1 != 0)) {
+                if (!(var335.hasColl(var340, oCy))) {
                     var owner3: Entity;
                     owner3 = this.owner;
                     var var47: LevelMap = (owner3._level == null ? null : owner3._level.map);
@@ -381,7 +381,7 @@ class Dash extends Power {
                     var361 = o.cx + this.dir * i1;
                     var var364: Int;
                     var364 = o.cy - 1;
-                    var59 = var361 < 0 || var361 >= var47.wid || var364 < 0 || var364 >= var47.hei || var47.collisions[var361 + var364 * var47.wid] & 1 != 0;
+                    var59 = var47.hasColl(var361, var364);
                 } else {
                     var59 = true;
                 }

@@ -157,13 +157,13 @@ class Imp extends en.Mob {
                 var var59: Int;
                 var59 = item2.y - 1;
                 var var91: Bool;
-                if (!(x2 < 0 || x2 >= var22.wid || var59 < 0 || var59 >= var22.hei || var22.collisions[x2 + var59 * var22.wid] & 1 != 0)) {
+                if (!(var22.hasColl(x2, var59))) {
                     var var26: LevelMap = (this._level == null ? null : this._level.map);
                     var x3: Int;
                     x3 = item2.x;
                     var y2: Int;
                     y2 = item2.y;
-                    var91 = !(x3 < 0 || x3 >= var26.wid || y2 < 0 || y2 >= var26.hei || var26.collisions[x3 + y2 * var26.wid] & 1 != 0);
+                    var91 = !(var26.hasColl(x3, y2));
                 } else {
                     var91 = false;
                 }
@@ -174,7 +174,7 @@ class Imp extends en.Mob {
                     x4 = item2.x;
                     var var98: Int;
                     var98 = item2.y + 1;
-                    var33 = x4 < 0 || x4 >= var93.wid || var98 < 0 || var98 >= var93.hei || var93.collisions[x4 + var98 * var93.wid] & 1 != 0;
+                    var33 = var93.hasColl(x4, var98);
                 } else {
                     var33 = false;
                 }
@@ -252,7 +252,7 @@ class Imp extends en.Mob {
                 var var57: LevelMap;
                 var var59: Int;
                 var var60: Int;
-                if (cx2 < 0 || cx2 >= var29.wid || var32 < 0 || var32 >= var29.hei || var29.collisions[cx2 + var32 * var29.wid] & 1 != 0) {
+                if (var29.hasColl(cx2, var32)) {
                     var yr2: Float;
                     yr2 = this.yr;
                     var var14: LevelMap;

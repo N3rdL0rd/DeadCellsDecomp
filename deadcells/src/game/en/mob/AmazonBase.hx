@@ -805,7 +805,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
                 var var81: Int;
                 var81 = this.aTarget.get_pf().walkY + 1;
                 var var115: Bool;
-                if (x2 < 0 || x2 >= var76.wid || var81 < 0 || var81 >= var76.hei || var76.collisions[x2 + var81 * var76.wid] & 1 != 0) {
+                if (var76.hasColl(x2, var81)) {
                     var var21: LevelMap;
                     if (this._level == null) {
                         var21 = null;
@@ -814,7 +814,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
                     }
                     var walkY3: Int;
                     walkY3 = this.aTarget.get_pf().walkY;
-                    var115 = !(x2 < 0 || x2 >= var21.wid || walkY3 < 0 || walkY3 >= var21.hei || var21.collisions[x2 + walkY3 * var21.wid] & 1 != 0);
+                    var115 = !(var21.hasColl(x2, walkY3));
                 } else {
                     var115 = false;
                 }
@@ -1568,7 +1568,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
                             var var79: LevelMap;
                             var var81: Int;
                             var var82: Int;
-                            if (cx2 < 0 || cx2 >= var51.wid || var55 < 0 || var55 >= var51.hei || var51.collisions[cx2 + var55 * var51.wid] & 1 != 0) {
+                            if (var51.hasColl(cx2, var55)) {
                                 var yr2: Float;
                                 yr2 = sAmazon.yr;
                                 var var19: LevelMap;

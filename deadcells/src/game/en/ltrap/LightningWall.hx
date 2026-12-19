@@ -58,7 +58,7 @@ class LightningWall extends en.LevelTrap {
             var var16: LevelMap = (this._level == null ? null : this._level.map);
             var var71: Int = this.cx - 1;
             var cy2: Int = this.cy;
-            if (var71 < 0 || var71 >= var16.wid || cy2 < 0 || cy2 >= var16.hei || var16.collisions[var71 + cy2 * var16.wid] & 1 != 0) {
+            if (var16.hasColl(var71, cy2)) {
                 this.rot = 1;
             } else {
                 var var19: LevelMap = (this._level == null ? null : this._level.map);
@@ -66,7 +66,7 @@ class LightningWall extends en.LevelTrap {
                 cx2 = this.cx;
                 var var92: Int;
                 var92 = this.cy - 1;
-                if (cx2 < 0 || cx2 >= var19.wid || var92 < 0 || var92 >= var19.hei || var19.collisions[cx2 + var92 * var19.wid] & 1 != 0) {
+                if (var19.hasColl(cx2, var92)) {
                     this.rot = 2;
                 } else {
                     var var23: LevelMap = (this._level == null ? null : this._level.map);
@@ -74,7 +74,7 @@ class LightningWall extends en.LevelTrap {
                     var113 = this.cx + 1;
                     var cy3: Int;
                     cy3 = this.cy;
-                    if (var113 < 0 || var113 >= var23.wid || cy3 < 0 || cy3 >= var23.hei || var23.collisions[var113 + cy3 * var23.wid] & 1 != 0) {
+                    if (var23.hasColl(var113, cy3)) {
                         this.rot = 3;
                     }
                 }
@@ -109,7 +109,7 @@ class LightningWall extends en.LevelTrap {
         var y: Int = this.cy;
         while (true) {
             var var5: LevelMap = (this._level == null ? null : this._level.map);
-            if (x < 0 || x >= var5.wid || y < 0 || y >= var5.hei || var5.collisions[x + y * var5.wid] & 1 != 0) {
+            if (var5.hasColl(x, y)) {
                 break;
             }
             var rot2: Int = this.rot;
@@ -301,13 +301,13 @@ class LightningWall extends en.LevelTrap {
                 var var59: Int;
                 var59 = item2.y + 1;
                 var var91: Bool;
-                if (x2 < 0 || x2 >= var19.wid || var59 < 0 || var59 >= var19.hei || var19.collisions[x2 + var59 * var19.wid] & 1 != 0) {
+                if (var19.hasColl(x2, var59)) {
                     var var23: LevelMap = (this._level == null ? null : this._level.map);
                     var x4: Int;
                     x4 = item2.x;
                     var y3: Int;
                     y3 = item2.y;
-                    var91 = !(x4 < 0 || x4 >= var23.wid || y3 < 0 || y3 >= var23.hei || var23.collisions[x4 + y3 * var23.wid] & 1 != 0);
+                    var91 = !(var23.hasColl(x4, y3));
                 } else {
                     var91 = false;
                 }
@@ -486,7 +486,7 @@ class LightningWall extends en.LevelTrap {
             }
             var var92: Int = Std.int(this.endBallX / 24.0);
             var var96: Int = Std.int(this.endBallY / 24.0);
-            if (var92 < 0 || var92 >= var25.wid || var96 < 0 || var96 >= var25.hei || var25.collisions[var92 + var96 * var25.wid] & 1 != 0) {
+            if (var25.hasColl(var92, var96)) {
                 this._level.fx.lightningWallEnd(this.endBallX, this.endBallY, this.getWallAng(), 7169732);
             }
         }

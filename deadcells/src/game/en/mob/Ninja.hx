@@ -68,7 +68,7 @@ class Ninja extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -147,7 +147,7 @@ class Ninja extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -393,7 +393,7 @@ class Ninja extends en.Mob {
             var12 = this._level.map;
         }
         var arg0Cy: Int = this.cy;
-        if (!(tcx < 0 || tcx >= var12.wid || arg0Cy < 0 || arg0Cy >= var12.hei || var12.collisions[tcx + arg0Cy * var12.wid] & 1 != 0)) {
+        if (!(var12.hasColl(tcx, arg0Cy))) {
             this.spr.get_anim().stopWithStateAnims();
             this.disableRepellingForS(99999.0, true);
             this.cancelVelocities();
@@ -620,7 +620,7 @@ class Ninja extends en.Mob {
                 var var95: LevelMap;
                 var var97: Int;
                 var var98: Int;
-                if (cx2 < 0 || cx2 >= var70.wid || var72 < 0 || var72 >= var70.hei || var70.collisions[cx2 + var72 * var70.wid] & 1 != 0) {
+                if (var70.hasColl(cx2, var72)) {
                     var yr2: Float;
                     yr2 = this.yr;
                     var var10: LevelMap = (this._level == null ? null : this._level.map);

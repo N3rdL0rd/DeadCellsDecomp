@@ -9,7 +9,7 @@ import libs.Cooldown.CdInst;
 class LevelAreaAffect implements hxbit.Serializable {
     public static function isValidPosFor(level_: pr.Level, a: Int, cx: Int, cy: Int): Bool {
         var level_Map: LevelMap = level_.map;
-        if (cx < 0 || cx >= level_Map.wid || cy < 0 || cy >= level_Map.hei || level_Map.collisions[cx + cy * level_Map.wid] & 1 != 0) {
+        if (level_Map.hasColl(cx, cy)) {
             return false;
         }
         var level_Map2: LevelMap = level_.map;

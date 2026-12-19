@@ -616,7 +616,7 @@ class Tornado extends Power {
             var map3: LevelMap = this.owner._level.map;
             var var187: Int = Std.int(this.curX / 24.0);
             var var192: Int = Std.int((this.curY - 5.0) / 24.0);
-            if (var187 < 0 || var187 >= map3.wid || var192 < 0 || var192 >= map3.hei || map3.collisions[var187 + var192 * map3.wid] & 1 != 0) {
+            if (map3.hasColl(var187, var192)) {
                 this.onGround = true;
                 var var217: Int;
                 var217 = Std.int((this.curY - 5.0) / 24.0) * 24 - 1;
@@ -678,7 +678,7 @@ class Tornado extends Power {
                 var258 = var228 + Std.int(cast(var46.props.width, Float) * 0.5);
                 var var266: Int;
                 var266 = Std.int((this.curY - 5.0) / 24.0) + -1;
-                var47 = var258 < 0 || var258 >= map4.wid || var266 < 0 || var266 >= map4.hei || map4.collisions[var258 + var266 * map4.wid] & 1 != 0;
+                var47 = map4.hasColl(var258, var266);
             } else {
                 var47 = false;
             }
@@ -738,7 +738,7 @@ class Tornado extends Power {
                     var322 = var291 - Std.int(cast(var293.props.width, Float) * 0.5);
                     var var330: Int;
                     var330 = Std.int((this.curY - 5.0) / 24.0) + -1;
-                    var49 = var322 < 0 || var322 >= map5.wid || var330 < 0 || var330 >= map5.hei || map5.collisions[var322 + var330 * map5.wid] & 1 != 0;
+                    var49 = map5.hasColl(var322, var330);
                 } else {
                     var49 = false;
                 }
@@ -799,7 +799,7 @@ class Tornado extends Power {
                 var387 = var356 + Std.int(cast(var358.props.width, Float) * 0.5);
                 var var393: Int;
                 var393 = Std.int((this.curY - 5.0) / 24.0);
-                var410 = var387 < 0 || var387 >= map6.wid || var393 < 0 || var393 >= map6.hei || map6.collisions[var387 + var393 * map6.wid] & 1 != 0;
+                var410 = map6.hasColl(var387, var393);
             } else {
                 var410 = false;
             }
@@ -858,7 +858,7 @@ class Tornado extends Power {
                     var451 = var420 - Std.int(cast(var422.props.width, Float) * 0.5);
                     var var457: Int;
                     var457 = Std.int((this.curY - 5.0) / 24.0);
-                    var50 = var451 < 0 || var451 >= map7.wid || var457 < 0 || var457 >= map7.hei || map7.collisions[var451 + var457 * map7.wid] & 1 != 0;
+                    var50 = map7.hasColl(var451, var457);
                 } else {
                     var50 = false;
                 }
@@ -874,7 +874,7 @@ class Tornado extends Power {
                 var485 = Std.int(this.curX / 24.0) + this.dir;
                 var var493: Int;
                 var493 = Std.int((this.curY - 5.0) / 24.0) + 1;
-                var511 = !(var485 < 0 || var485 >= map8.wid || var493 < 0 || var493 >= map8.hei || map8.collisions[var485 + var493 * map8.wid] & 1 != 0);
+                var511 = !(map8.hasColl(var485, var493));
             } else {
                 var511 = false;
             }
@@ -889,7 +889,7 @@ class Tornado extends Power {
                 var523 = Std.int(this.curX / 24.0) + this.dir;
                 var var531: Int;
                 var531 = Std.int((this.curY - 5.0) / 24.0) + 1;
-                var549 = !(var523 < 0 || var523 >= map9.wid || var531 < 0 || var531 >= map9.hei || map9.collisions[var523 + var531 * map9.wid] & 1 != 0);
+                var549 = !(map9.hasColl(var523, var531));
             } else {
                 var549 = false;
             }

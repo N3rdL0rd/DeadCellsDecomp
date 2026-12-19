@@ -1139,7 +1139,7 @@ class Cliff extends DynamicBiomeDisp {
             var lmap4: LevelMap = this.lmap;
             var zXmax: Int = z.xmax;
             var zYmin2: Int = z.ymin;
-            var37 = zXmax < 0 || zXmax >= lmap4.wid || zYmin2 < 0 || zYmin2 >= lmap4.hei || lmap4.collisions[zXmax + zYmin2 * lmap4.wid] & 1 != 0;
+            var37 = lmap4.hasColl(zXmax, zYmin2);
         } else {
             var37 = false;
         }
@@ -1148,7 +1148,7 @@ class Cliff extends DynamicBiomeDisp {
             var lmap5: LevelMap = this.lmap;
             var zXmax2: Int = z.xmax;
             var var162: Int = z.ymin + 1;
-            var39 = zXmax2 < 0 || zXmax2 >= lmap5.wid || var162 < 0 || var162 >= lmap5.hei || lmap5.collisions[zXmax2 + var162 * lmap5.wid] & 1 != 0;
+            var39 = lmap5.hasColl(zXmax2, var162);
         } else {
             var39 = false;
         }

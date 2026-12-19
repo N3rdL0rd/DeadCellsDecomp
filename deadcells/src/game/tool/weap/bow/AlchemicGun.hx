@@ -160,7 +160,7 @@ class AlchemicGun extends tool.weap.BaseBow {
                 var74 = var7._level.map;
             }
             if (var8 >= 0 && var8 < var74.wid && var10 >= 0 && var10 < var74.hei) {
-                if (var8 < 0 || var8 >= var74.wid || var10 < 0 || var10 >= var74.hei || var74.collisions[var8 + var10 * var74.wid] & 1 != 0 && var74.collisions[var8 + var10 * var74.wid] & 4 == 0) {
+                if (var74.hasColl(var8, var10) && var74.collisions[var8 + var10 * var74.wid] & 4 == 0) {
                     if (false) {
                         if (var7._level == null) {
                             var19 = null;
@@ -257,7 +257,7 @@ class AlchemicGun extends tool.weap.BaseBow {
                     var183 = var7._level.map;
                 }
                 if (this_ >= 0 && this_ < var183.wid && x >= 0 && x < var183.hei) {
-                    if (this_ < 0 || this_ >= var183.wid || x < 0 || x >= var183.hei || var183.collisions[this_ + x * var183.wid] & 1 != 0 && var183.collisions[this_ + x * var183.wid] & 4 == 0) {
+                    if (var183.hasColl(this_, x) && var183.collisions[this_ + x * var183.wid] & 4 == 0) {
                         if (false) {
                             if (var7._level == null) {
                                 var219 = null;

@@ -939,7 +939,7 @@ class HiddenTrigger extends en.Interactive {
                                         var var1195: LevelMap;
                                         var var1197: Int;
                                         var var1198: Int;
-                                        if (hero1Cx < 0 || hero1Cx >= var1161.wid || var1166 < 0 || var1166 >= var1161.hei || var1161.collisions[hero1Cx + var1166 * var1161.wid] & 1 != 0) {
+                                        if (var1161.hasColl(hero1Cx, var1166)) {
                                             var hero1Yr: Float;
                                             hero1Yr = hero1.yr;
                                             var var25: LevelMap = (hero1._level == null ? null : hero1._level.map);
@@ -1040,7 +1040,7 @@ class HiddenTrigger extends en.Interactive {
                                         var var1304: LevelMap;
                                         var var1306: Int;
                                         var var1307: Int;
-                                        if (hero2Cx < 0 || hero2Cx >= var1265.wid || var1270 < 0 || var1270 >= var1265.hei || var1265.collisions[hero2Cx + var1270 * var1265.wid] & 1 != 0) {
+                                        if (var1265.hasColl(hero2Cx, var1270)) {
                                             var hero2Yr: Float;
                                             hero2Yr = hero2.yr;
                                             var var1290: LevelMap = (hero2._level == null ? null : hero2._level.map);

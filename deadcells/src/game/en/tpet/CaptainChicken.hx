@@ -108,7 +108,7 @@ class CaptainChicken extends en.TwitchPet {
                 }
                 arg0Cx = this.cx;
                 var26 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var24.wid || var26 < 0 || var26 >= var24.hei || var24.collisions[arg0Cx + var26 * var24.wid] & 1 != 0) {
+                if (var24.hasColl(arg0Cx, var26)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -180,7 +180,7 @@ class CaptainChicken extends en.TwitchPet {
                 }
                 arg0Cx = this.cx;
                 var26 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var24.wid || var26 < 0 || var26 >= var24.hei || var24.collisions[arg0Cx + var26 * var24.wid] & 1 != 0) {
+                if (var24.hasColl(arg0Cx, var26)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -252,7 +252,7 @@ class CaptainChicken extends en.TwitchPet {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -376,7 +376,7 @@ class CaptainChicken extends en.TwitchPet {
                 }
                 cx2 = this.cx;
                 var30 = this.cy + 1;
-                if (cx2 < 0 || cx2 >= var28.wid || var30 < 0 || var30 >= var28.hei || var28.collisions[cx2 + var30 * var28.wid] & 1 != 0) {
+                if (var28.hasColl(cx2, var30)) {
                     yr2 = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -635,7 +635,7 @@ class CaptainChicken extends en.TwitchPet {
                     var var154: LevelMap;
                     var var156: Int;
                     var var157: Int;
-                    if (cx2 < 0 || cx2 >= var128.wid || var131 < 0 || var131 >= var128.hei || var128.collisions[cx2 + var131 * var128.wid] & 1 != 0) {
+                    if (var128.hasColl(cx2, var131)) {
                         var yr2: Float;
                         yr2 = this.yr;
                         var var11: LevelMap;
@@ -775,7 +775,7 @@ class CaptainChicken extends en.TwitchPet {
                     cx3 = this.cx;
                     var cy2: Int;
                     cy2 = this.cy;
-                    var285 = !(cx3 < 0 || cx3 >= var265.wid || cy2 < 0 || cy2 >= var265.hei || var265.collisions[cx3 + cy2 * var265.wid] & 1 != 0);
+                    var285 = !(var265.hasColl(cx3, cy2));
                 } else {
                     var285 = false;
                 }
@@ -859,7 +859,7 @@ class CaptainChicken extends en.TwitchPet {
                         var var474: LevelMap;
                         var var476: Int;
                         var var477: Int;
-                        if (cx4 < 0 || cx4 >= var435.wid || var440 < 0 || var440 >= var435.hei || var435.collisions[cx4 + var440 * var435.wid] & 1 != 0) {
+                        if (var435.hasColl(cx4, var440)) {
                             var yr3: Float;
                             yr3 = this.yr;
                             var var460: LevelMap;

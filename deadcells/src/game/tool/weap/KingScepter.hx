@@ -285,7 +285,7 @@ class KingScepter extends tool.Cooldown.Weapon {
                 }
                 eCx = e.cx;
                 eCy = e.cy;
-                var23 = eCx < 0 || eCx >= var20.wid || eCy < 0 || eCy >= var20.hei || var20.collisions[eCx + eCy * var20.wid] & 1 != 0;
+                var23 = var20.hasColl(eCx, eCy);
             }
             if (var23) {
                 var142 = owner3.sightCheckCase(e.cx - 1, e.cy, false, null) || owner3.sightCheckCase(e.cx + 1, e.cy, false, null);
@@ -305,7 +305,7 @@ class KingScepter extends tool.Cooldown.Weapon {
                         var189 = owner3._level.map;
                     }
                     if (var151 >= 0 && var151 < var189.wid && var164 >= 0 && var164 < var189.hei) {
-                        if (var151 < 0 || var151 >= var189.wid || var164 < 0 || var164 >= var189.hei || var189.collisions[var151 + var164 * var189.wid] & 1 != 0 && var189.collisions[var151 + var164 * var189.wid] & 4 == 0) {
+                        if (var189.hasColl(var151, var164) && var189.collisions[var151 + var164 * var189.wid] & 4 == 0) {
                             if (false) {
                                 if (owner3._level == null) {
                                     var26 = null;
@@ -388,7 +388,7 @@ class KingScepter extends tool.Cooldown.Weapon {
                             var291 = owner3._level.map;
                         }
                         if (var173 >= 0 && var173 < var291.wid && var186 >= 0 && var186 < var291.hei) {
-                            if (var173 < 0 || var173 >= var291.wid || var186 < 0 || var186 >= var291.hei || var291.collisions[var173 + var186 * var291.wid] & 1 != 0 && var291.collisions[var173 + var186 * var291.wid] & 4 == 0) {
+                            if (var291.hasColl(var173, var186) && var291.collisions[var173 + var186 * var291.wid] & 4 == 0) {
                                 if (false) {
                                     if (owner3._level == null) {
                                         var39 = null;

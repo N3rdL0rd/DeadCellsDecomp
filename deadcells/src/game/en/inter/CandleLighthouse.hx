@@ -55,7 +55,7 @@ class CandleLighthouse extends en.Interactive {
                     var var67: LevelMap;
                     var var69: Int;
                     var var70: Int;
-                    if (cx2 < 0 || cx2 >= var37.wid || var40 < 0 || var40 >= var37.hei || var37.collisions[cx2 + var40 * var37.wid] & 1 != 0) {
+                    if (var37.hasColl(cx2, var40)) {
                         var yr2: Float;
                         yr2 = this.yr;
                         var var14: LevelMap;

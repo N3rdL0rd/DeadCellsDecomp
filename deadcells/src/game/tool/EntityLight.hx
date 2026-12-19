@@ -270,7 +270,7 @@ class EntityLight {
         var levelMap: LevelMap = this.level.map;
         var var265: Int = Std.int(this.l.x / 24.0);
         var var32: Int = Std.int(this.l.y / 24.0);
-        if (var265 < 0 || var265 >= levelMap.wid || var32 < 0 || var32 >= levelMap.hei || levelMap.collisions[var265 + var32 * levelMap.wid] & 1 != 0) {
+        if (levelMap.hasColl(var265, var32)) {
             var levelMap2: LevelMap = this.level.map;
             var var286: Int = Std.int(this.l.x / 24.0);
             var41 = Std.int(this.l.y / 24.0) * levelMap2.wid;
@@ -307,7 +307,7 @@ class EntityLight {
             var levelMap6: LevelMap = this.level.map;
             var var325: Int = Std.int(this.lastStable.x / 24.0);
             var var330: Int = Std.int(this.l.y / 24.0);
-            if (var325 < 0 || var325 >= levelMap6.wid || var330 < 0 || var330 >= levelMap6.hei || levelMap6.collisions[var325 + var330 * levelMap6.wid] & 1 != 0) {
+            if (levelMap6.hasColl(var325, var330)) {
                 levelMap3 = this.level.map;
                 var347 = Std.int(this.lastStable.x / 24.0) + Std.int(this.l.y / 24.0) * levelMap3.wid;
                 if (var347 >= levelMap3.fastSpots.length) {
@@ -339,7 +339,7 @@ class EntityLight {
                 levelMap7 = this.level.map;
                 var377 = Std.int(this.l.x / 24.0);
                 var41 = Std.int(this.lastStable.y / 24.0);
-                if (var377 < 0 || var377 >= levelMap7.wid || var41 < 0 || var41 >= levelMap7.hei || levelMap7.collisions[var377 + var41 * levelMap7.wid] & 1 != 0) {
+                if (levelMap7.hasColl(var377, var41)) {
                     levelMap4 = this.level.map;
                     var404 = Std.int(this.l.x / 24.0);
                     var56 = Std.int(this.lastStable.y / 24.0) * levelMap4.wid;

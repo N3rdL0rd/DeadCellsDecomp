@@ -122,7 +122,7 @@ class SmallBlacksmith extends en.inter.Npc {
                 cx2 = gameHero.cx;
                 var cy2: Int;
                 cy2 = gameHero.cy;
-                var17 = cx2 < 0 || cx2 >= var16.wid || cy2 < 0 || cy2 >= var16.hei || var16.collisions[cx2 + cy2 * var16.wid] & 1 != 0;
+                var17 = var16.hasColl(cx2, cy2);
             }
             if (var17) {
                 var105 = super.sightCheckCase(gameHero.cx - 1, gameHero.cy, false, null) || super.sightCheckCase(gameHero.cx + 1, gameHero.cy, false, null);
@@ -149,7 +149,7 @@ class SmallBlacksmith extends en.inter.Npc {
                     var var20: LevelMap;
                     var var41: Bool;
                     if (var110 >= 0 && var110 < var139.wid && var116 >= 0 && var116 < var139.hei) {
-                        if (var110 < 0 || var110 >= var139.wid || var116 < 0 || var116 >= var139.hei || var139.collisions[var110 + var116 * var139.wid] & 1 != 0 && var139.collisions[var110 + var116 * var139.wid] & 4 == 0) {
+                        if (var139.hasColl(var110, var116) && var139.collisions[var110 + var116 * var139.wid] & 4 == 0) {
                             if (false) {
                                 if (this._level == null) {
                                     var20 = null;
@@ -227,7 +227,7 @@ class SmallBlacksmith extends en.inter.Npc {
                         var var39: LevelMap;
                         var var48: Bool;
                         if (var125 >= 0 && var125 < var241.wid && var136 >= 0 && var136 < var241.hei) {
-                            if (var125 < 0 || var125 >= var241.wid || var136 < 0 || var136 >= var241.hei || var241.collisions[var125 + var136 * var241.wid] & 1 != 0 && var241.collisions[var125 + var136 * var241.wid] & 4 == 0) {
+                            if (var241.hasColl(var125, var136) && var241.collisions[var125 + var136 * var241.wid] & 4 == 0) {
                                 if (false) {
                                     if (this._level == null) {
                                         var39 = null;
@@ -726,7 +726,7 @@ class SmallBlacksmith extends en.inter.Npc {
                     var var737: LevelMap;
                     var var739: Int;
                     var var740: Int;
-                    if (cx3 < 0 || cx3 >= var700.wid || var705 < 0 || var705 >= var700.hei || var700.collisions[cx3 + var705 * var700.wid] & 1 != 0) {
+                    if (var700.hasColl(cx3, var705)) {
                         var yr2: Float;
                         yr2 = gameHero3.yr;
                         var var725: LevelMap = (gameHero3._level == null ? null : gameHero3._level.map);
@@ -794,7 +794,7 @@ class SmallBlacksmith extends en.inter.Npc {
                 cx4 = gameHero5.cx;
                 var cy3: Int;
                 cy3 = gameHero5.cy;
-                var830 = cx4 < 0 || cx4 >= var810.wid || cy3 < 0 || cy3 >= var810.hei || var810.collisions[cx4 + cy3 * var810.wid] & 1 != 0;
+                var830 = var810.hasColl(cx4, cy3);
             }
             if (var830) {
                 var846 = super.sightCheckCase(gameHero5.cx - 1, gameHero5.cy, false, null) || super.sightCheckCase(gameHero5.cx + 1, gameHero5.cy, false, null);
@@ -820,7 +820,7 @@ class SmallBlacksmith extends en.inter.Npc {
                     var var932: LevelMap;
                     var var987: Bool;
                     if (var855 >= 0 && var855 < var896.wid && var868 >= 0 && var868 < var896.hei) {
-                        if (var855 < 0 || var855 >= var896.wid || var868 < 0 || var868 >= var896.hei || var896.collisions[var855 + var868 * var896.wid] & 1 != 0 && var896.collisions[var855 + var868 * var896.wid] & 4 == 0) {
+                        if (var896.hasColl(var855, var868) && var896.collisions[var855 + var868 * var896.wid] & 4 == 0) {
                             if (false) {
                                 if (this._level == null) {
                                     var932 = null;
@@ -898,7 +898,7 @@ class SmallBlacksmith extends en.inter.Npc {
                         var var1046: LevelMap;
                         var var1101: Bool;
                         if (var877 >= 0 && var877 < var1010.wid && var890 >= 0 && var890 < var1010.hei) {
-                            if (var877 < 0 || var877 >= var1010.wid || var890 < 0 || var890 >= var1010.hei || var1010.collisions[var877 + var890 * var1010.wid] & 1 != 0 && var1010.collisions[var877 + var890 * var1010.wid] & 4 == 0) {
+                            if (var1010.hasColl(var877, var890) && var1010.collisions[var877 + var890 * var1010.wid] & 4 == 0) {
                                 if (false) {
                                     if (this._level == null) {
                                         var1046 = null;

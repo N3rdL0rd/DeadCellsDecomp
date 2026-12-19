@@ -2758,7 +2758,7 @@ class LightningRod extends Power {
                 areaCx = area.cx;
                 var areaCy: Int;
                 areaCy = area.cy;
-                var25 = areaCx < 0 || areaCx >= var22.wid || areaCy < 0 || areaCy >= var22.hei || var22.collisions[areaCx + areaCy * var22.wid] & 1 != 0;
+                var25 = var22.hasColl(areaCx, areaCy);
             }
             var var123: Bool;
             if (var25) {
@@ -2785,7 +2785,7 @@ class LightningRod extends Power {
                     var var28: LevelMap;
                     var var43: Bool;
                     if (var132 >= 0 && var132 < var170.wid && var145 >= 0 && var145 < var170.hei) {
-                        if (var132 < 0 || var132 >= var170.wid || var145 < 0 || var145 >= var170.hei || var170.collisions[var132 + var145 * var170.wid] & 1 != 0 && var170.collisions[var132 + var145 * var170.wid] & 4 == 0) {
+                        if (var170.hasColl(var132, var145) && var170.collisions[var132 + var145 * var170.wid] & 4 == 0) {
                             if (false) {
                                 if (rod3._level == null) {
                                     var28 = null;
@@ -2863,7 +2863,7 @@ class LightningRod extends Power {
                         var var41: LevelMap;
                         var var50: Bool;
                         if (var154 >= 0 && var154 < var272.wid && var167 >= 0 && var167 < var272.hei) {
-                            if (var154 < 0 || var154 >= var272.wid || var167 < 0 || var167 >= var272.hei || var272.collisions[var154 + var167 * var272.wid] & 1 != 0 && var272.collisions[var154 + var167 * var272.wid] & 4 == 0) {
+                            if (var272.hasColl(var154, var167) && var272.collisions[var154 + var167 * var272.wid] & 4 == 0) {
                                 if (false) {
                                     if (rod3._level == null) {
                                         var41 = null;

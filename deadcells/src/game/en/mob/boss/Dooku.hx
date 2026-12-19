@@ -1881,7 +1881,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 x2 = item2.x;
                 var y2: Int;
                 y2 = item2.y;
-                if (!(x2 < 0 || x2 >= var26.wid || y2 < 0 || y2 >= var26.hei || var26.collisions[x2 + y2 * var26.wid] & 1 != 0)) {
+                if (!(var26.hasColl(x2, y2))) {
                     var var30: LevelMap;
                     if (this._level == null) {
                         var30 = null;
@@ -1892,7 +1892,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     x3 = item2.x;
                     var var81: Int;
                     var81 = item2.y + 1;
-                    var96 = !(x3 < 0 || x3 >= var30.wid || var81 < 0 || var81 >= var30.hei || var30.collisions[x3 + var81 * var30.wid] & 1 != 0);
+                    var96 = !(var30.hasColl(x3, var81));
                 } else {
                     var96 = true;
                 }
@@ -2208,7 +2208,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var newCx: Int = Std.int(newPosX / 24.0);
             var newCy: Int = Std.int(newPosY / 24.0);
             var map2: LevelMap = this._level.map;
-            if (!(newCx < 0 || newCx >= map2.wid || newCy < 0 || newCy >= map2.hei || map2.collisions[newCx + newCy * map2.wid] & 1 != 0)) {
+            if (!(map2.hasColl(newCx, newCy))) {
                 this.grabbedHero.cx = newCx;
                 this.grabbedHero.cy = newCy;
                 this.grabbedHero.xr = (newPosX - this.grabbedHero.cx * 24) / 24.0;

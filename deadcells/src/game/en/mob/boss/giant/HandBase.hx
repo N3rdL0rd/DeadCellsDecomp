@@ -1403,7 +1403,7 @@ class HandBase extends en.Mob {
                         var var30: LevelMap = (this._level == null ? null : this._level.map);
                         var var163: Int;
                         var163 = this.giant.combatZoneCYMax - 1 + 1;
-                        var32 = cxL < 0 || cxL >= var30.wid || var163 < 0 || var163 >= var30.hei || var30.collisions[cxL + var163 * var30.wid] & 1 != 0;
+                        var32 = var30.hasColl(cxL, var163);
                     } else {
                         var32 = false;
                     }
@@ -1412,7 +1412,7 @@ class HandBase extends en.Mob {
                         var var177: LevelMap = (this._level == null ? null : this._level.map);
                         var var182: Int;
                         var182 = this.giant.combatZoneCYMax - 1;
-                        var199 = !(cxL < 0 || cxL >= var177.wid || var182 < 0 || var182 >= var177.hei || var177.collisions[cxL + var182 * var177.wid] & 1 != 0);
+                        var199 = !(var177.hasColl(cxL, var182));
                     } else {
                         var199 = false;
                     }
@@ -1428,7 +1428,7 @@ class HandBase extends en.Mob {
                         var var221: LevelMap = (this._level == null ? null : this._level.map);
                         var var228: Int;
                         var228 = this.giant.combatZoneCYMax - 1 + 1;
-                        var43 = cxR < 0 || cxR >= var221.wid || var228 < 0 || var228 >= var221.hei || var221.collisions[cxR + var228 * var221.wid] & 1 != 0;
+                        var43 = var221.hasColl(cxR, var228);
                     } else {
                         var43 = false;
                     }
@@ -1437,7 +1437,7 @@ class HandBase extends en.Mob {
                         var var246: LevelMap = (this._level == null ? null : this._level.map);
                         var var251: Int;
                         var251 = this.giant.combatZoneCYMax - 1;
-                        var268 = !(cxR < 0 || cxR >= var246.wid || var251 < 0 || var251 >= var246.hei || var246.collisions[cxR + var251 * var246.wid] & 1 != 0);
+                        var268 = !(var246.hasColl(cxR, var251));
                     } else {
                         var268 = false;
                     }

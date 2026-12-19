@@ -492,7 +492,7 @@ class ChallengeZDoor extends en.inter.ZDoor {
                 hCx = h.cx;
                 var hCy: Int;
                 hCy = h.cy;
-                var27 = hCx < 0 || hCx >= var26.wid || hCy < 0 || hCy >= var26.hei || var26.collisions[hCx + hCy * var26.wid] & 1 != 0;
+                var27 = var26.hasColl(hCx, hCy);
             }
             if (var27) {
                 var129 = super.sightCheckCase(h.cx - 1, h.cy, false, null) || super.sightCheckCase(h.cx + 1, h.cy, false, null);
@@ -518,7 +518,7 @@ class ChallengeZDoor extends en.inter.ZDoor {
                     var var30: LevelMap;
                     var var46: Bool;
                     if (var138 >= 0 && var138 < var175.wid && var151 >= 0 && var151 < var175.hei) {
-                        if (var138 < 0 || var138 >= var175.wid || var151 < 0 || var151 >= var175.hei || var175.collisions[var138 + var151 * var175.wid] & 1 != 0 && var175.collisions[var138 + var151 * var175.wid] & 4 == 0) {
+                        if (var175.hasColl(var138, var151) && var175.collisions[var138 + var151 * var175.wid] & 4 == 0) {
                             if (false) {
                                 if (this._level == null) {
                                     var30 = null;
@@ -596,7 +596,7 @@ class ChallengeZDoor extends en.inter.ZDoor {
                         var var44: LevelMap;
                         var var51: Bool;
                         if (var160 >= 0 && var160 < var279.wid && var172 >= 0 && var172 < var279.hei) {
-                            if (var160 < 0 || var160 >= var279.wid || var172 < 0 || var172 >= var279.hei || var279.collisions[var160 + var172 * var279.wid] & 1 != 0 && var279.collisions[var160 + var172 * var279.wid] & 4 == 0) {
+                            if (var279.hasColl(var160, var172) && var279.collisions[var160 + var172 * var279.wid] & 4 == 0) {
                                 if (false) {
                                     if (this._level == null) {
                                         var44 = null;

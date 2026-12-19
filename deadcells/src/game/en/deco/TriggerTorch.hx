@@ -216,7 +216,7 @@ class TriggerTorch extends en.Deco {
                 cx2 = gameHero2.cx;
                 var cy2: Int;
                 cy2 = gameHero2.cy;
-                var23 = cx2 < 0 || cx2 >= var21.wid || cy2 < 0 || cy2 >= var21.hei || var21.collisions[cx2 + cy2 * var21.wid] & 1 != 0;
+                var23 = var21.hasColl(cx2, cy2);
             }
             if (var23) {
                 var125 = super.sightCheckCase(gameHero2.cx - 1, gameHero2.cy, false, null) || super.sightCheckCase(gameHero2.cx + 1, gameHero2.cy, false, null);
@@ -242,7 +242,7 @@ class TriggerTorch extends en.Deco {
                     var var26: LevelMap;
                     var var41: Bool;
                     if (var134 >= 0 && var134 < var172.wid && var147 >= 0 && var147 < var172.hei) {
-                        if (var134 < 0 || var134 >= var172.wid || var147 < 0 || var147 >= var172.hei || var172.collisions[var134 + var147 * var172.wid] & 1 != 0 && var172.collisions[var134 + var147 * var172.wid] & 4 == 0) {
+                        if (var172.hasColl(var134, var147) && var172.collisions[var134 + var147 * var172.wid] & 4 == 0) {
                             if (false) {
                                 if (this._level == null) {
                                     var26 = null;
@@ -320,7 +320,7 @@ class TriggerTorch extends en.Deco {
                         var var39: LevelMap;
                         var var48: Bool;
                         if (var156 >= 0 && var156 < var274.wid && var169 >= 0 && var169 < var274.hei) {
-                            if (var156 < 0 || var156 >= var274.wid || var169 < 0 || var169 >= var274.hei || var274.collisions[var156 + var169 * var274.wid] & 1 != 0 && var274.collisions[var156 + var169 * var274.wid] & 4 == 0) {
+                            if (var274.hasColl(var156, var169) && var274.collisions[var156 + var169 * var274.wid] & 4 == 0) {
                                 if (false) {
                                     if (this._level == null) {
                                         var39 = null;

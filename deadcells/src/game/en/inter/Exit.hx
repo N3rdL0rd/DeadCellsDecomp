@@ -287,7 +287,7 @@ class Exit extends en.Interactive {
                     var var56: LevelMap;
                     var var58: Int;
                     var var59: Int;
-                    if (byCx < 0 || byCx >= var30.wid || var32 < 0 || var32 >= var30.hei || var30.collisions[byCx + var32 * var30.wid] & 1 != 0) {
+                    if (var30.hasColl(byCx, var32)) {
                         var byYr: Float;
                         byYr = by.yr;
                         var var10: LevelMap = (by._level == null ? null : by._level.map);

@@ -188,11 +188,11 @@ class BoilerRoom extends en.Mob {
         var map2: LevelMap = this._level.map;
         var cx2: Int = this.cx;
         var var16: Int = this.cy + 1;
-        if (cx2 < 0 || cx2 >= map2.wid || var16 < 0 || var16 >= map2.hei || map2.collisions[cx2 + var16 * map2.wid] & 1 != 0) {
+        if (map2.hasColl(cx2, var16)) {
             var map3: LevelMap = this._level.map;
             var cx3: Int = this.cx;
             var var33: Int = this.cy - 1;
-            var13 = cx3 < 0 || cx3 >= map3.wid || var33 < 0 || var33 >= map3.hei || map3.collisions[cx3 + var33 * map3.wid] & 1 != 0;
+            var13 = map3.hasColl(cx3, var33);
         } else {
             var13 = false;
         }
@@ -4865,7 +4865,7 @@ class BoilerRoom extends en.Mob {
             var18 = y + 2;
             for (cy in y - 1...var18) {
                 var var10: LevelMap = (this._level == null ? null : this._level.map);
-                if (cx < 0 || cx >= var10.wid || cy < 0 || cy >= var10.hei || var10.collisions[cx + cy * var10.wid] & 1 != 0) {
+                if (var10.hasColl(cx, cy)) {
                     return true;
                 }
             }
@@ -5077,7 +5077,7 @@ class BoilerRoom extends en.Mob {
         var var18: LevelMap;
         var var25: Bool;
         if (var7 >= 0 && var7 < var14.wid && var57 >= 0 && var57 < var14.hei) {
-            if (var7 < 0 || var7 >= var14.wid || var57 < 0 || var57 >= var14.hei || var14.collisions[var7 + var57 * var14.wid] & 1 != 0 && var14.collisions[var7 + var57 * var14.wid] & 4 == 0) {
+            if (var14.hasColl(var7, var57) && var14.collisions[var7 + var57 * var14.wid] & 4 == 0) {
                 if (ignoreOneWay) {
                     if (this._level == null) {
                         var18 = null;
@@ -5159,7 +5159,7 @@ class BoilerRoom extends en.Mob {
             var var23: LevelMap;
             var var32: Bool;
             if (tx >= 0 && tx < var156.wid && ty >= 0 && ty < var156.hei) {
-                if (tx < 0 || tx >= var156.wid || ty < 0 || ty >= var156.hei || var156.collisions[tx + ty * var156.wid] & 1 != 0 && var156.collisions[tx + ty * var156.wid] & 4 == 0) {
+                if (var156.hasColl(tx, ty) && var156.collisions[tx + ty * var156.wid] & 4 == 0) {
                     if (ignoreOneWay) {
                         if (this._level == null) {
                             var23 = null;
@@ -5276,7 +5276,7 @@ class BoilerRoom extends en.Mob {
                 var var323: LevelMap;
                 var var46: Bool;
                 if (var37 >= 0 && var37 < var290.wid && var288 >= 0 && var288 < var290.hei) {
-                    if (var37 < 0 || var37 >= var290.wid || var288 < 0 || var288 >= var290.hei || var290.collisions[var37 + var288 * var290.wid] & 1 != 0 && var290.collisions[var37 + var288 * var290.wid] & 4 == 0) {
+                    if (var290.hasColl(var37, var288) && var290.collisions[var37 + var288 * var290.wid] & 4 == 0) {
                         if (ignoreOneWay) {
                             if (this._level == null) {
                                 var323 = null;
@@ -5371,7 +5371,7 @@ class BoilerRoom extends en.Mob {
                 var var442: LevelMap;
                 var var497: Bool;
                 if (var404 >= 0 && var404 < var406.wid && var37 >= 0 && var37 < var406.hei) {
-                    if (var404 < 0 || var404 >= var406.wid || var37 < 0 || var37 >= var406.hei || var406.collisions[var404 + var37 * var406.wid] & 1 != 0 && var406.collisions[var404 + var37 * var406.wid] & 4 == 0) {
+                    if (var406.hasColl(var404, var37) && var406.collisions[var404 + var37 * var406.wid] & 4 == 0) {
                         if (ignoreOneWay) {
                             if (this._level == null) {
                                 var442 = null;
@@ -5506,7 +5506,7 @@ class BoilerRoom extends en.Mob {
             }
             pointX2 = point.x;
             pointY2 = point.y;
-            if (pointX2 < 0 || pointX2 >= var17.wid || pointY2 < 0 || pointY2 >= var17.hei || var17.collisions[pointX2 + pointY2 * var17.wid] & 1 != 0) {
+            if (var17.hasColl(pointX2, pointY2)) {
                 continue;
             }
             if (this._level == null) {
@@ -6589,7 +6589,7 @@ class BoilerRoom extends en.Mob {
         var currentCY: Int = Std.int((switch (arg0) { case __ClosureCtx_12441.Ctx(__param, _): __param; }).get_targetSprPosY() * 0.041666666666666664);
         var map2: LevelMap = (switch (arg0) { case __ClosureCtx_12441.Ctx(__param, _): __param; })._level.map;
         var var26: Bool;
-        if (!(currentCX < 0 || currentCX >= map2.wid || currentCY < 0 || currentCY >= map2.hei || map2.collisions[currentCX + currentCY * map2.wid] & 1 != 0)) {
+        if (!(map2.hasColl(currentCX, currentCY))) {
             var map3: LevelMap = (switch (arg0) { case __ClosureCtx_12441.Ctx(__param, _): __param; })._level.map;
             var26 = currentCX < 0 || currentCX >= map3.wid || currentCY + 1 < 0 || currentCY + 1 >= map3.hei || map3.collisions[currentCX + (currentCY + 1) * map3.wid] & 1 != 0;
         } else {

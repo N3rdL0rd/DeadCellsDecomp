@@ -134,7 +134,7 @@ class GiantStaff extends tool.Cooldown.Weapon {
                     var var129: LevelMap;
                     var var131: Int;
                     var var132: Int;
-                    if (cx2 < 0 || cx2 >= var96.wid || var101 < 0 || var101 >= var96.hei || var96.collisions[cx2 + var101 * var96.wid] & 1 != 0) {
+                    if (var96.hasColl(cx2, var101)) {
                         var yr2: Float;
                         yr2 = owner3.yr;
                         var var22: LevelMap = (owner3._level == null ? null : owner3._level.map);

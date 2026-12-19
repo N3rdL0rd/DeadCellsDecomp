@@ -173,7 +173,7 @@ class PolloPower extends Entity {
                 }
                 arg0Cx = this.cx;
                 var26 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var24.wid || var26 < 0 || var26 >= var24.hei || var24.collisions[arg0Cx + var26 * var24.wid] & 1 != 0) {
+                if (var24.hasColl(arg0Cx, var26)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -245,7 +245,7 @@ class PolloPower extends Entity {
                 }
                 arg0Cx = this.cx;
                 var26 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var24.wid || var26 < 0 || var26 >= var24.hei || var24.collisions[arg0Cx + var26 * var24.wid] & 1 != 0) {
+                if (var24.hasColl(arg0Cx, var26)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -498,7 +498,7 @@ class PolloPower extends Entity {
                     var var142: LevelMap;
                     var var144: Int;
                     var var145: Int;
-                    if (cx2 < 0 || cx2 >= var109.wid || var114 < 0 || var114 >= var109.hei || var109.collisions[cx2 + var114 * var109.wid] & 1 != 0) {
+                    if (var109.hasColl(cx2, var114)) {
                         var yr2: Float;
                         yr2 = this.yr;
                         var var23: LevelMap;
@@ -754,7 +754,7 @@ class PolloPower extends Entity {
                     var var449: LevelMap;
                     var var451: Int;
                     var var452: Int;
-                    if (cx3 < 0 || cx3 >= var412.wid || var417 < 0 || var417 >= var412.hei || var412.collisions[cx3 + var417 * var412.wid] & 1 != 0) {
+                    if (var412.hasColl(cx3, var417)) {
                         var yr2: Float;
                         yr2 = this.yr;
                         var var20: LevelMap = (this._level == null ? null : this._level.map);

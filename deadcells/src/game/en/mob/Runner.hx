@@ -74,7 +74,7 @@ class Runner extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -152,7 +152,7 @@ class Runner extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -228,7 +228,7 @@ class Runner extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var30 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var28.wid || var30 < 0 || var30 >= var28.hei || var28.collisions[arg0Cx + var30 * var28.wid] & 1 != 0) {
+                if (var28.hasColl(arg0Cx, var30)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -307,7 +307,7 @@ class Runner extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -608,7 +608,7 @@ class Runner extends en.Mob {
                     }
                     x2 = var28.x;
                     y2 = var28.y;
-                    if (!(x2 < 0 || x2 >= var29.wid || y2 < 0 || y2 >= var29.hei || var29.collisions[x2 + y2 * var29.wid] & 1 != 0)) {
+                    if (!(var29.hasColl(x2, y2))) {
                         if (this._level == null) {
                             var32 = null;
                         } else {
@@ -616,7 +616,7 @@ class Runner extends en.Mob {
                         }
                         x3 = var28.x;
                         var127 = var28.y + 1;
-                        var36 = x3 < 0 || x3 >= var32.wid || var127 < 0 || var127 >= var32.hei || var32.collisions[x3 + var127 * var32.wid] & 1 != 0;
+                        var36 = var32.hasColl(x3, var127);
                     } else {
                         var36 = false;
                     }

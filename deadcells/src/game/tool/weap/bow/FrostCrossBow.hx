@@ -209,7 +209,7 @@ class FrostCrossBowOffHand extends tool.weap.dual.OffHandRanged {
                 }
                 eCx = e.cx;
                 var44 = e.cy + 1;
-                if (eCx < 0 || eCx >= var39.wid || var44 < 0 || var44 >= var39.hei || var39.collisions[eCx + var44 * var39.wid] & 1 != 0) {
+                if (var39.hasColl(eCx, var44)) {
                     eYr = e.yr;
                     if (e._level == null) {
                         var17 = null;
@@ -292,7 +292,7 @@ class FrostCrossBowOffHand extends tool.weap.dual.OffHandRanged {
             }
             var var107: Int = this.owner.cy - 1;
             var var29: Bool;
-            if (!(curCx < 0 || curCx >= var23.wid || var107 < 0 || var107 >= var23.hei || var23.collisions[curCx + var107 * var23.wid] & 1 != 0)) {
+            if (!(var23.hasColl(curCx, var107))) {
                 var var123: Int = curCx - this.owner.cx;
                 var var128: tool.Area;
                 if (this.areas != null) {

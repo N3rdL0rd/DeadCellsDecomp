@@ -91,7 +91,7 @@ class EtheralDoor extends en.inter.Door {
         var map2: LevelMap = this._level.map;
         var var95: Int = this.cx + 1;
         var cy2: Int = this.cy;
-        if (!(var95 < 0 || var95 >= map2.wid || cy2 < 0 || cy2 >= map2.hei || map2.collisions[var95 + cy2 * map2.wid] & 1 != 0)) {
+        if (!(map2.hasColl(var95, cy2))) {
             var etheralDoorSocle: en.active.EtheralDoorSocle = new en.active.EtheralDoorSocle(pr.Game.ME.hero, this.cx + 1, this.cy, this.item, this);
             etheralDoorSocle.init();
             this.socleRight = etheralDoorSocle;
@@ -99,7 +99,7 @@ class EtheralDoor extends en.inter.Door {
         var map3: LevelMap = this._level.map;
         var var120: Int = this.cx - 1;
         var cy3: Int = this.cy;
-        if (!(var120 < 0 || var120 >= map3.wid || cy3 < 0 || cy3 >= map3.hei || map3.collisions[var120 + cy3 * map3.wid] & 1 != 0)) {
+        if (!(map3.hasColl(var120, cy3))) {
             var etheralDoorSocle2: en.active.EtheralDoorSocle = new en.active.EtheralDoorSocle(pr.Game.ME.hero, this.cx - 1, this.cy, this.item, this);
             etheralDoorSocle2.init();
             this.socleLeft = etheralDoorSocle2;
@@ -228,7 +228,7 @@ class EtheralDoor extends en.inter.Door {
                 var49 = e.cx + e.dir;
                 var eCy: Int;
                 eCy = e.cy;
-                if (!(var49 < 0 || var49 >= var17.wid || eCy < 0 || eCy >= var17.hei || var17.collisions[var49 + eCy * var17.wid] & 1 != 0)) {
+                if (!(var17.hasColl(var49, eCy))) {
                     e.cx += e.dir;
                     e.xr = (e.dir == 1 ? 0.1 : 0.9);
                 } else {
@@ -243,7 +243,7 @@ class EtheralDoor extends en.inter.Door {
                     var eCy2: Int;
                     eCy2 = e.cy;
                     var var95: Float;
-                    if (!(var73 < 0 || var73 >= var20.wid || eCy2 < 0 || eCy2 >= var20.hei || var20.collisions[var73 + eCy2 * var20.wid] & 1 != 0)) {
+                    if (!(var20.hasColl(var73, eCy2))) {
                         e.cx -= e.dir;
                         var95 = (e.dir == 1 ? 0.9 : 0.1);
                     } else {
@@ -805,7 +805,7 @@ class EtheralDoor extends en.inter.Door {
                 var68 = e.cx + tDir;
                 var eCy: Int;
                 eCy = e.cy;
-                if (!(var68 < 0 || var68 >= var22.wid || eCy < 0 || eCy >= var22.hei || var22.collisions[var68 + eCy * var22.wid] & 1 != 0)) {
+                if (!(var22.hasColl(var68, eCy))) {
                     e.cx += tDir;
                     e.xr = (tDir == 1 ? 0.1 : 0.9);
                 } else {
@@ -815,7 +815,7 @@ class EtheralDoor extends en.inter.Door {
                     var eCy2: Int;
                     eCy2 = e.cy;
                     var var108: Float;
-                    if (!(var88 < 0 || var88 >= var25.wid || eCy2 < 0 || eCy2 >= var25.hei || var25.collisions[var88 + eCy2 * var25.wid] & 1 != 0)) {
+                    if (!(var25.hasColl(var88, eCy2))) {
                         e.cx -= tDir;
                         var108 = (tDir == 1 ? 0.9 : 0.1);
                     } else {

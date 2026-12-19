@@ -518,7 +518,7 @@ class HeroHead implements hxbit.Serializable {
                 }
                 cx2 = arg0Hero.cx;
                 var26 = arg0Hero.cy + 1;
-                if (cx2 < 0 || cx2 >= var24.wid || var26 < 0 || var26 >= var24.hei || var24.collisions[cx2 + var26 * var24.wid] & 1 != 0) {
+                if (var24.hasColl(cx2, var26)) {
                     yr2 = arg0Hero.yr;
                     if (arg0Hero._level == null) {
                         var9 = null;
@@ -580,7 +580,7 @@ class HeroHead implements hxbit.Serializable {
                     }
                     cx2 = arg0Hero2.cx;
                     var36 = arg0Hero2.cy + 1;
-                    if (cx2 < 0 || cx2 >= var34.wid || var36 < 0 || var36 >= var34.hei || var34.collisions[cx2 + var36 * var34.wid] & 1 != 0) {
+                    if (var34.hasColl(cx2, var36)) {
                         yr2 = arg0Hero2.yr;
                         if (arg0Hero2._level == null) {
                             var12 = null;
@@ -1285,7 +1285,7 @@ class HeroHead implements hxbit.Serializable {
                     var var93: LevelMap;
                     var var95: Int;
                     var var96: Int;
-                    if (cx2 < 0 || cx2 >= var63.wid || var67 < 0 || var67 >= var63.hei || var63.collisions[cx2 + var67 * var63.wid] & 1 != 0) {
+                    if (var63.hasColl(cx2, var67)) {
                         var yr2: Float;
                         yr2 = hero2.yr;
                         var var24: LevelMap = (hero2._level == null ? null : hero2._level.map);

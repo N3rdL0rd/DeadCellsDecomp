@@ -187,7 +187,7 @@ class MariaCat extends en.Mob {
                 x3 = var14.x;
                 var var79: Int;
                 var79 = var14.y - 1;
-                var92 = !(x3 < 0 || x3 >= var20.wid || var79 < 0 || var79 >= var20.hei || var20.collisions[x3 + var79 * var20.wid] & 1 != 0);
+                var92 = !(var20.hasColl(x3, var79));
             } else {
                 var92 = false;
             }
@@ -198,7 +198,7 @@ class MariaCat extends en.Mob {
                 x4 = var14.x;
                 var y3: Int;
                 y3 = var14.y;
-                var114 = !(x4 < 0 || x4 >= var94.wid || y3 < 0 || y3 >= var94.hei || var94.collisions[x4 + y3 * var94.wid] & 1 != 0);
+                var114 = !(var94.hasColl(x4, y3));
             } else {
                 var114 = false;
             }
@@ -220,7 +220,7 @@ class MariaCat extends en.Mob {
                 x6 = var14.x;
                 var var143: Int;
                 var143 = var14.y + 1;
-                var32 = x6 < 0 || x6 >= var138.wid || var143 < 0 || var143 >= var138.hei || var138.collisions[x6 + var143 * var138.wid] & 1 != 0;
+                var32 = var138.hasColl(x6, var143);
             } else {
                 var32 = false;
             }
@@ -441,7 +441,7 @@ class MariaCat extends en.Mob {
                 var var205: LevelMap;
                 var var207: Int;
                 var var208: Int;
-                if (cx2 < 0 || cx2 >= var172.wid || var177 < 0 || var177 >= var172.hei || var172.collisions[cx2 + var177 * var172.wid] & 1 != 0) {
+                if (var172.hasColl(cx2, var177)) {
                     var yr2: Float;
                     yr2 = this.yr;
                     var var34: LevelMap = (this._level == null ? null : this._level.map);

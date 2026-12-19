@@ -126,7 +126,7 @@ class ShieldPylon extends en.Interactive {
                 cx2 = shieldTarget3.cx;
                 var cy2: Int;
                 cy2 = shieldTarget3.cy;
-                var14 = cx2 < 0 || cx2 >= var12.wid || cy2 < 0 || cy2 >= var12.hei || var12.collisions[cx2 + cy2 * var12.wid] & 1 != 0;
+                var14 = var12.hasColl(cx2, cy2);
             }
             var var100: Bool;
             if (var14) {
@@ -153,7 +153,7 @@ class ShieldPylon extends en.Interactive {
                     var var17: LevelMap;
                     var var38: Bool;
                     if (var107 >= 0 && var107 < var141.wid && var118 >= 0 && var118 < var141.hei) {
-                        if (var107 < 0 || var107 >= var141.wid || var118 < 0 || var118 >= var141.hei || var141.collisions[var107 + var118 * var141.wid] & 1 != 0 && var141.collisions[var107 + var118 * var141.wid] & 4 == 0) {
+                        if (var141.hasColl(var107, var118) && var141.collisions[var107 + var118 * var141.wid] & 4 == 0) {
                             if (false) {
                                 if (this._level == null) {
                                     var17 = null;
@@ -231,7 +231,7 @@ class ShieldPylon extends en.Interactive {
                         var var36: LevelMap;
                         var var45: Bool;
                         if (var127 >= 0 && var127 < var243.wid && var138 >= 0 && var138 < var243.hei) {
-                            if (var127 < 0 || var127 >= var243.wid || var138 < 0 || var138 >= var243.hei || var243.collisions[var127 + var138 * var243.wid] & 1 != 0 && var243.collisions[var127 + var138 * var243.wid] & 4 == 0) {
+                            if (var243.hasColl(var127, var138) && var243.collisions[var127 + var138 * var243.wid] & 4 == 0) {
                                 if (false) {
                                     if (this._level == null) {
                                         var36 = null;

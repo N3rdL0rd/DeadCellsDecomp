@@ -173,7 +173,7 @@ class BatVolleyBullet extends en.Bullet {
         }
         var var29: Int = Std.int((var4 + this.dir * 15) / 24.0);
         var cy2: Int = this.cy;
-        var hasCollOnNextSpot: Bool = var29 < 0 || var29 >= var1.wid || cy2 < 0 || cy2 >= var1.hei || var1.collisions[var29 + cy2 * var1.wid] & 1 != 0;
+        var hasCollOnNextSpot: Bool = var1.hasColl(var29, cy2);
         if (hasCollOnNextSpot && !this.destroyed) {
             if (this.bigBrains) {
                 var var47: Int;

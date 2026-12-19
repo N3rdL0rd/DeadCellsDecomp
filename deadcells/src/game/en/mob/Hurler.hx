@@ -70,7 +70,7 @@ class Hurler extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -148,7 +148,7 @@ class Hurler extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -277,7 +277,7 @@ class Hurler extends en.Mob {
         var x: Int = this.cx + this.dir * 2;
         var var8: LevelMap = (this._level == null ? null : this._level.map);
         var arg0Cy: Int = this.cy;
-        var2 = x < 0 || x >= var8.wid || arg0Cy < 0 || arg0Cy >= var8.hei || var8.collisions[x + arg0Cy * var8.wid] & 1 != 0;
+        var2 = var8.hasColl(x, arg0Cy);
         if (var2) {
             x -= this.dir;
         }

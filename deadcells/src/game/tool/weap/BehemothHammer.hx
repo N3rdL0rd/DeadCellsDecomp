@@ -323,12 +323,12 @@ class BehemothHammer extends tool.Cooldown.Weapon {
                 var var323: Int;
                 var323 = this.owner.cy + 1;
                 var var356: Bool;
-                if (cx < 0 || cx >= map2.wid || var323 < 0 || var323 >= map2.hei || map2.collisions[cx + var323 * map2.wid] & 1 != 0) {
+                if (map2.hasColl(cx, var323)) {
                     var map3: LevelMap;
                     map3 = this.owner._level.map;
                     var ownerCy: Int;
                     ownerCy = this.owner.cy;
-                    var356 = cx < 0 || cx >= map3.wid || ownerCy < 0 || ownerCy >= map3.hei || map3.collisions[cx + ownerCy * map3.wid] & 1 != 0;
+                    var356 = map3.hasColl(cx, ownerCy);
                 } else {
                     var356 = true;
                 }

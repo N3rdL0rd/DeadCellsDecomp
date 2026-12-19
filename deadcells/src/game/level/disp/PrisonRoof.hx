@@ -86,7 +86,7 @@ class PrisonRoof extends BiomeDisp {
                     var lmap4: LevelMap;
                     lmap4 = this.lmap;
                     var var145: Bool;
-                    if (!(cx < 0 || cx >= lmap4.wid || cy < 0 || cy >= lmap4.hei || lmap4.collisions[cx + cy * lmap4.wid] & 1 != 0)) {
+                    if (!(lmap4.hasColl(cx, cy))) {
                         var lmap5: LevelMap;
                         lmap5 = this.lmap;
                         var145 = cx < 0 || cx >= lmap5.wid || cy + 1 < 0 || cy + 1 >= lmap5.hei || lmap5.collisions[cx + (cy + 1) * lmap5.wid] & 1 != 0;

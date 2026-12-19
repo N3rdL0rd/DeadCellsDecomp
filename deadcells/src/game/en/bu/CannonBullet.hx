@@ -1012,7 +1012,7 @@ class CannonBullet extends en.Bullet {
             var var4: LevelMap = (this._level == null ? null : this._level.map);
             var cx2: Int = this.cx;
             var var15: Int = this.cy + 1;
-            var9 = cx2 < 0 || cx2 >= var4.wid || var15 < 0 || var15 >= var4.hei || var4.collisions[cx2 + var15 * var4.wid] & 1 != 0;
+            var9 = var4.hasColl(cx2, var15);
         } else {
             var9 = false;
         }

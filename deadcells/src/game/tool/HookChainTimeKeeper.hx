@@ -485,7 +485,7 @@ class HookChainTimeKeeper extends Process {
                 var335 = Std.int(this.wx / 24.0);
                 var var339: Int;
                 var339 = Std.int(this.wy / 24.0);
-                var354 = var335 < 0 || var335 >= map2.wid || var339 < 0 || var339 >= map2.hei || map2.collisions[var335 + var339 * map2.wid] & 1 != 0;
+                var354 = map2.hasColl(var335, var339);
             } else {
                 var354 = true;
             }
@@ -510,7 +510,7 @@ class HookChainTimeKeeper extends Process {
                     var458 = Std.int(this.wx / 24.0);
                     var var462: Int;
                     var462 = Std.int(this.wy / 24.0);
-                    var var490: Bool = (!(var458 < 0 || var458 >= map3.wid || var462 < 0 || var462 >= map3.hei || map3.collisions[var458 + var462 * map3.wid] & 1 != 0) ? !this.owner.sightCheckCase(Std.int(this.wx / 24.0), Std.int(this.wy / 24.0), false, null) : true);
+                    var var490: Bool = (!(map3.hasColl(var458, var462)) ? !this.owner.sightCheckCase(Std.int(this.wx / 24.0), Std.int(this.wy / 24.0), false, null) : true);
                     if (var490) {
                         this.owner._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/arrow_block.wav", hxd.res.Sound); }) : hxd.res.Sound), this.wx, this.wy, 0.75, null, null);
                         this.oscil = 1.0;
@@ -581,7 +581,7 @@ class HookChainTimeKeeper extends Process {
                         var747 = Std.int(this.wx / 24.0);
                         var var751: Int;
                         var751 = Std.int(this.wy / 24.0);
-                        if (var747 < 0 || var747 >= map4.wid || var751 < 0 || var751 >= map4.hei || map4.collisions[var747 + var751 * map4.wid] & 1 != 0) {
+                        if (map4.hasColl(var747, var751)) {
                             this.hooked = null;
                         } else {
                             this.hooked.setPosPixel(this.wx, this.wy + this.hooked.hei * 0.5);

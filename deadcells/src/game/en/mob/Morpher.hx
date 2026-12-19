@@ -78,7 +78,7 @@ class Morpher extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -156,7 +156,7 @@ class Morpher extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -644,7 +644,7 @@ class Morpher extends en.Mob {
                 }
                 cx2 = this.cx;
                 var217 = this.cy + 1;
-                if (cx2 < 0 || cx2 >= var212.wid || var217 < 0 || var217 >= var212.hei || var212.collisions[cx2 + var217 * var212.wid] & 1 != 0) {
+                if (var212.hasColl(cx2, var217)) {
                     yr2 = this.yr;
                     if (this._level == null) {
                         var35 = null;
@@ -708,7 +708,7 @@ class Morpher extends en.Mob {
                     }
                     cx3 = this.cx;
                     var316 = this.cy + 1;
-                    if (cx3 < 0 || cx3 >= var311.wid || var316 < 0 || var316 >= var311.hei || var311.collisions[cx3 + var316 * var311.wid] & 1 != 0) {
+                    if (var311.hasColl(cx3, var316)) {
                         yr3 = this.yr;
                         if (this._level == null) {
                             var336 = null;

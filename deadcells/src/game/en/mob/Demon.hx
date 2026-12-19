@@ -81,7 +81,7 @@ class Demon extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var26 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var24.wid || var26 < 0 || var26 >= var24.hei || var24.collisions[arg0Cx + var26 * var24.wid] & 1 != 0) {
+                if (var24.hasColl(arg0Cx, var26)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -157,7 +157,7 @@ class Demon extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -635,7 +635,7 @@ class Demon extends en.Mob {
             var var4: LevelMap = (this._level == null ? null : this._level.map);
             var cx2: Int = this.cx;
             var cy2: Int = this.cy;
-            var34 = !(cx2 < 0 || cx2 >= var4.wid || cy2 < 0 || cy2 >= var4.hei || var4.collisions[cx2 + cy2 * var4.wid] & 1 != 0);
+            var34 = !(var4.hasColl(cx2, cy2));
         } else {
             var34 = false;
         }
@@ -667,7 +667,7 @@ class Demon extends en.Mob {
                 var var89: LevelMap;
                 var var91: Int;
                 var var92: Int;
-                if (cx2 < 0 || cx2 >= var62.wid || var64 < 0 || var64 >= var62.hei || var62.collisions[cx2 + var64 * var62.wid] & 1 != 0) {
+                if (var62.hasColl(cx2, var64)) {
                     var yr2: Float;
                     yr2 = this.yr;
                     if (this._level == null) {
@@ -1701,7 +1701,7 @@ class Demon extends en.Mob {
                             var var346: LevelMap;
                             var var348: Int;
                             var var349: Int;
-                            if (cx3 < 0 || cx3 >= var311.wid || var316 < 0 || var316 >= var311.hei || var311.collisions[cx3 + var316 * var311.wid] & 1 != 0) {
+                            if (var311.hasColl(cx3, var316)) {
                                 var yr2: Float;
                                 yr2 = aTarget5.yr;
                                 var var336: LevelMap = (aTarget5._level == null ? null : aTarget5._level.map);
@@ -2253,7 +2253,7 @@ class Demon extends en.Mob {
                 cx8 = this.cx;
                 var cy6: Int;
                 cy6 = this.cy;
-                var928 = !(cx8 < 0 || cx8 >= var907.wid || cy6 < 0 || cy6 >= var907.hei || var907.collisions[cx8 + cy6 * var907.wid] & 1 != 0);
+                var928 = !(var907.hasColl(cx8, cy6));
             } else {
                 var928 = false;
             }
@@ -2281,7 +2281,7 @@ class Demon extends en.Mob {
                 cx10 = this.cx;
                 var cy7: Int;
                 cy7 = this.cy;
-                var974 = !(cx10 < 0 || cx10 >= var953.wid || cy7 < 0 || cy7 >= var953.hei || var953.collisions[cx10 + cy7 * var953.wid] & 1 != 0);
+                var974 = !(var953.hasColl(cx10, cy7));
             } else {
                 var974 = false;
             }
@@ -2303,7 +2303,7 @@ class Demon extends en.Mob {
                         var var1023: LevelMap;
                         var var1025: Int;
                         var var1026: Int;
-                        if (cx11 < 0 || cx11 >= var986.wid || var991 < 0 || var991 >= var986.hei || var986.collisions[cx11 + var991 * var986.wid] & 1 != 0) {
+                        if (var986.hasColl(cx11, var991)) {
                             var yr5: Float;
                             yr5 = this.yr;
                             var var1011: LevelMap = (this._level == null ? null : this._level.map);
@@ -2360,7 +2360,7 @@ class Demon extends en.Mob {
                             var var1093: LevelMap;
                             var var1095: Int;
                             var var1096: Int;
-                            if (cx12 < 0 || cx12 >= var1056.wid || var1061 < 0 || var1061 >= var1056.hei || var1056.collisions[cx12 + var1061 * var1056.wid] & 1 != 0) {
+                            if (var1056.hasColl(cx12, var1061)) {
                                 var yr6: Float;
                                 yr6 = this.yr;
                                 var var1081: LevelMap = (this._level == null ? null : this._level.map);
@@ -2439,7 +2439,7 @@ class Demon extends en.Mob {
                                 var var1192: LevelMap;
                                 var var1194: Int;
                                 var var1195: Int;
-                                if (cx13 < 0 || cx13 >= var1153.wid || var1158 < 0 || var1158 >= var1153.hei || var1153.collisions[cx13 + var1158 * var1153.wid] & 1 != 0) {
+                                if (var1153.hasColl(cx13, var1158)) {
                                     var yr7: Float;
                                     yr7 = aTarget14.yr;
                                     var var1178: LevelMap = (aTarget14._level == null ? null : aTarget14._level.map);

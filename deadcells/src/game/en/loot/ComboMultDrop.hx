@@ -123,7 +123,7 @@ class ComboMultDrop extends en.Loot {
                 }
                 cx2 = this.cx;
                 var52 = this.cy + 1;
-                if (cx2 < 0 || cx2 >= var49.wid || var52 < 0 || var52 >= var49.hei || var49.collisions[cx2 + var52 * var49.wid] & 1 != 0) {
+                if (var49.hasColl(cx2, var52)) {
                     yr2 = this.yr;
                     if (this._level == null) {
                         var13 = null;

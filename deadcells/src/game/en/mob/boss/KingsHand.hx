@@ -262,7 +262,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
                 arg0Cx = this.cx;
                 var26 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var24.wid || var26 < 0 || var26 >= var24.hei || var24.collisions[arg0Cx + var26 * var24.wid] & 1 != 0) {
+                if (var24.hasColl(arg0Cx, var26)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -335,7 +335,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -1000,7 +1000,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
                 arg0Cx = this.cx;
                 var25 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var23.wid || var25 < 0 || var25 >= var23.hei || var23.collisions[arg0Cx + var25 * var23.wid] & 1 != 0) {
+                if (var23.hasColl(arg0Cx, var25)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -2194,7 +2194,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     var var107: LevelMap;
                     var var109: Int;
                     var var110: Int;
-                    if (cx2 < 0 || cx2 >= var79.wid || var83 < 0 || var83 >= var79.hei || var79.collisions[cx2 + var83 * var79.wid] & 1 != 0) {
+                    if (var79.hasColl(cx2, var83)) {
                         var yr2: Float;
                         yr2 = this.yr;
                         var var22: LevelMap = (this._level == null ? null : this._level.map);
@@ -2765,7 +2765,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         }
                         cx2 = this.cx;
                         var431 = this.cy + 1;
-                        if (cx2 < 0 || cx2 >= var426.wid || var431 < 0 || var431 >= var426.hei || var426.collisions[cx2 + var431 * var426.wid] & 1 != 0) {
+                        if (var426.hasColl(cx2, var431)) {
                             yr2 = this.yr;
                             if (this._level == null) {
                                 var36 = null;
@@ -2901,7 +2901,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         }
                         cx3 = this.cx;
                         var618 = this.cy + 1;
-                        if (cx3 < 0 || cx3 >= var613.wid || var618 < 0 || var618 >= var613.hei || var613.collisions[cx3 + var618 * var613.wid] & 1 != 0) {
+                        if (var613.hasColl(cx3, var618)) {
                             yr3 = this.yr;
                             if (this._level == null) {
                                 var638 = null;
@@ -2999,7 +2999,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         }
                         cx4 = this.cx;
                         var751 = this.cy + 1;
-                        if (cx4 < 0 || cx4 >= var746.wid || var751 < 0 || var751 >= var746.hei || var746.collisions[cx4 + var751 * var746.wid] & 1 != 0) {
+                        if (var746.hasColl(cx4, var751)) {
                             yr4 = this.yr;
                             if (this._level == null) {
                                 var771 = null;
@@ -3091,7 +3091,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         }
                         cx5 = this.cx;
                         var889 = this.cy + 1;
-                        if (cx5 < 0 || cx5 >= var884.wid || var889 < 0 || var889 >= var884.hei || var884.collisions[cx5 + var889 * var884.wid] & 1 != 0) {
+                        if (var884.hasColl(cx5, var889)) {
                             yr5 = this.yr;
                             if (this._level == null) {
                                 var909 = null;
@@ -3479,7 +3479,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         var var236: LevelMap;
                         var var238: Int;
                         var var239: Int;
-                        if (cx2 < 0 || cx2 >= var205.wid || var210 < 0 || var210 >= var205.hei || var205.collisions[cx2 + var210 * var205.wid] & 1 != 0) {
+                        if (var205.hasColl(cx2, var210)) {
                             var yr2: Float;
                             yr2 = this.yr;
                             var var37: LevelMap = (this._level == null ? null : this._level.map);
@@ -3554,7 +3554,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     var var354: LevelMap;
                     var var356: Int;
                     var var357: Int;
-                    if (cx3 < 0 || cx3 >= var315.wid || var320 < 0 || var320 >= var315.hei || var315.collisions[cx3 + var320 * var315.wid] & 1 != 0) {
+                    if (var315.hasColl(cx3, var320)) {
                         var yr3: Float;
                         yr3 = this.yr;
                         var var340: LevelMap = (this._level == null ? null : this._level.map);
@@ -3635,7 +3635,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         stompLeft2 = Std.int(this.stompLeft);
                         var stompY2: Int;
                         stompY2 = this.stompY;
-                        var471 = stompLeft2 < 0 || stompLeft2 >= var450.wid || stompY2 < 0 || stompY2 >= var450.hei || var450.collisions[stompLeft2 + stompY2 * var450.wid] & 1 != 0;
+                        var471 = var450.hasColl(stompLeft2, stompY2);
                     } else {
                         var471 = true;
                     }
@@ -3646,7 +3646,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         stompLeft3 = Std.int(this.stompLeft);
                         var var479: Int;
                         var479 = this.stompY + 1;
-                        var496 = !(stompLeft3 < 0 || stompLeft3 >= var473.wid || var479 < 0 || var479 >= var473.hei || var473.collisions[stompLeft3 + var479 * var473.wid] & 1 != 0);
+                        var496 = !(var473.hasColl(stompLeft3, var479));
                     } else {
                         var496 = true;
                     }
@@ -3663,7 +3663,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         stompRight2 = Std.int(this.stompRight);
                         var stompY3: Int;
                         stompY3 = this.stompY;
-                        var532 = stompRight2 < 0 || stompRight2 >= var511.wid || stompY3 < 0 || stompY3 >= var511.hei || var511.collisions[stompRight2 + stompY3 * var511.wid] & 1 != 0;
+                        var532 = var511.hasColl(stompRight2, stompY3);
                     } else {
                         var532 = true;
                     }
@@ -3674,7 +3674,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         stompRight3 = Std.int(this.stompRight);
                         var var540: Int;
                         var540 = this.stompY + 1;
-                        var558 = !(stompRight3 < 0 || stompRight3 >= var534.wid || var540 < 0 || var540 >= var534.hei || var534.collisions[stompRight3 + var540 * var534.wid] & 1 != 0);
+                        var558 = !(var534.hasColl(stompRight3, var540));
                     } else {
                         var558 = true;
                     }

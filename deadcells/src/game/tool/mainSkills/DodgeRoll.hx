@@ -261,7 +261,7 @@ class DodgeRoll extends tool.mainSkills.Dodge {
                             }
                             var273 = var266.cx;
                             var276 = var266.cy + 1;
-                            if (var273 < 0 || var273 >= var271.wid || var276 < 0 || var276 >= var271.hei || var271.collisions[var273 + var276 * var271.wid] & 1 != 0) {
+                            if (var271.hasColl(var273, var276)) {
                                 var294 = var266.yr;
                                 if (var266._level == null) {
                                     var59 = null;
@@ -466,7 +466,7 @@ class DodgeRoll extends tool.mainSkills.Dodge {
                                 }
                                 var592 = var584.cx;
                                 var595 = var584.cy + 1;
-                                if (var592 < 0 || var592 >= var590.wid || var595 < 0 || var595 >= var590.hei || var590.collisions[var592 + var595 * var590.wid] & 1 != 0) {
+                                if (var590.hasColl(var592, var595)) {
                                     var613 = var584.yr;
                                     if (var584._level == null) {
                                         var615 = null;
@@ -659,7 +659,7 @@ class DodgeRoll extends tool.mainSkills.Dodge {
                             }
                             var273 = var266.cx;
                             var276 = var266.cy + 1;
-                            if (var273 < 0 || var273 >= var271.wid || var276 < 0 || var276 >= var271.hei || var271.collisions[var273 + var276 * var271.wid] & 1 != 0) {
+                            if (var271.hasColl(var273, var276)) {
                                 var294 = var266.yr;
                                 if (var266._level == null) {
                                     var59 = null;
@@ -866,7 +866,7 @@ class DodgeRoll extends tool.mainSkills.Dodge {
                                 }
                                 var592 = var584.cx;
                                 var595 = var584.cy + 1;
-                                if (var592 < 0 || var592 >= var590.wid || var595 < 0 || var595 >= var590.hei || var590.collisions[var592 + var595 * var590.wid] & 1 != 0) {
+                                if (var590.hasColl(var592, var595)) {
                                     var613 = var584.yr;
                                     if (var584._level == null) {
                                         var615 = null;
@@ -934,14 +934,14 @@ class DodgeRoll extends tool.mainSkills.Dodge {
                 var46 = pf.left - 1;
                 var walkY2: Int;
                 walkY2 = pf.walkY;
-                if (!(var46 < 0 || var46 >= lMap2.wid || walkY2 < 0 || walkY2 >= lMap2.hei || lMap2.collisions[var46 + walkY2 * lMap2.wid] & 1 != 0)) {
+                if (!(lMap2.hasColl(var46, walkY2))) {
                     var lMap3: LevelMap;
                     lMap3 = pf.lMap;
                     var var62: Int;
                     var62 = pf.left - 1;
                     var var65: Int;
                     var65 = pf.walkY + 1;
-                    var80 = !(var62 < 0 || var62 >= lMap3.wid || var65 < 0 || var65 >= lMap3.hei || lMap3.collisions[var62 + var65 * lMap3.wid] & 1 != 0);
+                    var80 = !(lMap3.hasColl(var62, var65));
                 } else {
                     var80 = false;
                 }
@@ -952,14 +952,14 @@ class DodgeRoll extends tool.mainSkills.Dodge {
                 var88 = pf.left + pf.wid - 1 + 1;
                 var walkY3: Int;
                 walkY3 = pf.walkY;
-                if (!(var88 < 0 || var88 >= lMap4.wid || walkY3 < 0 || walkY3 >= lMap4.hei || lMap4.collisions[var88 + walkY3 * lMap4.wid] & 1 != 0)) {
+                if (!(lMap4.hasColl(var88, walkY3))) {
                     var lMap5: LevelMap;
                     lMap5 = pf.lMap;
                     var var114: Int;
                     var114 = pf.left + pf.wid - 1 + 1;
                     var var117: Int;
                     var117 = pf.walkY + 1;
-                    var80 = !(var114 < 0 || var114 >= lMap5.wid || var117 < 0 || var117 >= lMap5.hei || lMap5.collisions[var114 + var117 * lMap5.wid] & 1 != 0);
+                    var80 = !(lMap5.hasColl(var114, var117));
                 } else {
                     var80 = false;
                 }
@@ -993,7 +993,7 @@ class DodgeRoll extends tool.mainSkills.Dodge {
                     var var192: LevelMap;
                     var var194: Int;
                     var var195: Int;
-                    if (cx2 < 0 || cx2 >= var157.wid || var162 < 0 || var162 >= var157.hei || var157.collisions[cx2 + var162 * var157.wid] & 1 != 0) {
+                    if (var157.hasColl(cx2, var162)) {
                         var yr2: Float;
                         yr2 = hero3.yr;
                         var var182: LevelMap = (hero3._level == null ? null : hero3._level.map);
@@ -1271,7 +1271,7 @@ class DodgeRoll extends tool.mainSkills.Dodge {
                 var var376: LevelMap;
                 var var378: Int;
                 var var379: Int;
-                if (cx2 < 0 || cx2 >= var339.wid || var344 < 0 || var344 >= var339.hei || var339.collisions[cx2 + var344 * var339.wid] & 1 != 0) {
+                if (var339.hasColl(cx2, var344)) {
                     var yr2: Float;
                     yr2 = hero10.yr;
                     var var364: LevelMap;
@@ -1398,14 +1398,14 @@ class DodgeRoll extends tool.mainSkills.Dodge {
                 var581 = pf.left + pf.wid - 1 + 1;
                 var pfWalkY: Int;
                 pfWalkY = pf.walkY;
-                if (!(var581 < 0 || var581 >= pfLMap.wid || pfWalkY < 0 || pfWalkY >= pfLMap.hei || pfLMap.collisions[var581 + pfWalkY * pfLMap.wid] & 1 != 0)) {
+                if (!(pfLMap.hasColl(var581, pfWalkY))) {
                     var pfLMap2: LevelMap;
                     pfLMap2 = pf.lMap;
                     var var607: Int;
                     var607 = pf.left + pf.wid - 1 + 1;
                     var var610: Int;
                     var610 = pf.walkY + 1;
-                    var628 = !(var607 < 0 || var607 >= pfLMap2.wid || var610 < 0 || var610 >= pfLMap2.hei || pfLMap2.collisions[var607 + var610 * pfLMap2.wid] & 1 != 0);
+                    var628 = !(pfLMap2.hasColl(var607, var610));
                 } else {
                     var628 = false;
                 }
@@ -1423,14 +1423,14 @@ class DodgeRoll extends tool.mainSkills.Dodge {
                 var645 = pf.left - 1;
                 var pfWalkY2: Int;
                 pfWalkY2 = pf.walkY;
-                if (!(var645 < 0 || var645 >= pfLMap3.wid || pfWalkY2 < 0 || pfWalkY2 >= pfLMap3.hei || pfLMap3.collisions[var645 + pfWalkY2 * pfLMap3.wid] & 1 != 0)) {
+                if (!(pfLMap3.hasColl(var645, pfWalkY2))) {
                     var pfLMap4: LevelMap;
                     pfLMap4 = pf.lMap;
                     var var667: Int;
                     var667 = pf.left - 1;
                     var var670: Int;
                     var670 = pf.walkY + 1;
-                    var688 = !(var667 < 0 || var667 >= pfLMap4.wid || var670 < 0 || var670 >= pfLMap4.hei || pfLMap4.collisions[var667 + var670 * pfLMap4.wid] & 1 != 0);
+                    var688 = !(pfLMap4.hasColl(var667, var670));
                 } else {
                     var688 = false;
                 }
@@ -1625,7 +1625,7 @@ class DodgeRoll extends tool.mainSkills.Dodge {
         var heroCx: Int = this.hero.cx;
         var heroCy: Int = this.hero.cy;
         var var154: Bool;
-        if (heroCx < 0 || heroCx >= map2.wid || heroCy < 0 || heroCy >= map2.hei || map2.collisions[heroCx + heroCy * map2.wid] & 1 != 0) {
+        if (map2.hasColl(heroCx, heroCy)) {
             var map3: LevelMap = this.hero._level.map;
             var heroCx2: Int = this.hero.cx;
             var heroCy2: Int = this.hero.cy;
@@ -1789,7 +1789,7 @@ class DodgeRoll extends tool.mainSkills.Dodge {
         var map2: LevelMap = this.hero._level.map;
         var var17: Int = this.hero.cx + this.hero.dir;
         var heroCy: Int = this.hero.cy;
-        if (!(var17 < 0 || var17 >= map2.wid || heroCy < 0 || heroCy >= map2.hei || map2.collisions[var17 + heroCy * map2.wid] & 1 != 0)) {
+        if (!(map2.hasColl(var17, heroCy))) {
             var hero2: en.Hero = this.hero;
             hero2.dx *= 0.75;
         } else {

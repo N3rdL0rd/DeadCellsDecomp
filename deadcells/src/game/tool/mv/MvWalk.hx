@@ -395,10 +395,10 @@ class MvWalk extends tool.AutoMove {
             var map2: LevelMap = this.parent._level.map;
             var parentCy: Int = this.parent.cy;
             var var21: Bool;
-            if (!(x < 0 || x >= map2.wid || parentCy < 0 || parentCy >= map2.hei || map2.collisions[x + parentCy * map2.wid] & 1 != 0)) {
+            if (!(map2.hasColl(x, parentCy))) {
                 var map3: LevelMap = this.parent._level.map;
                 var var51: Int = this.parent.cy - 1;
-                var21 = x < 0 || x >= map3.wid || var51 < 0 || var51 >= map3.hei || map3.collisions[x + var51 * map3.wid] & 1 != 0;
+                var21 = map3.hasColl(x, var51);
             } else {
                 var21 = true;
             }
@@ -407,14 +407,14 @@ class MvWalk extends tool.AutoMove {
             }
             var map5: LevelMap = this.parent._level.map;
             var var73: Int = this.parent.cy + 1;
-            if (!(x < 0 || x >= map5.wid || var73 < 0 || var73 >= map5.hei || map5.collisions[x + var73 * map5.wid] & 1 != 0)) {
+            if (!(map5.hasColl(x, var73))) {
                 gapFound = true;
             }
             var var24: Bool;
             if (gapFound) {
                 var map4: LevelMap = this.parent._level.map;
                 var var97: Int = this.parent.cy + 1;
-                var24 = x < 0 || x >= map4.wid || var97 < 0 || var97 >= map4.hei || map4.collisions[x + var97 * map4.wid] & 1 != 0;
+                var24 = map4.hasColl(x, var97);
             } else {
                 var24 = false;
             }
@@ -425,7 +425,7 @@ class MvWalk extends tool.AutoMove {
             map6 = this.parent._level.map;
             var var122: Int;
             var122 = this.parent.cy + 1;
-            if (x < 0 || x >= map6.wid || var122 < 0 || var122 >= map6.hei || map6.collisions[x + var122 * map6.wid] & 1 != 0) {
+            if (map6.hasColl(x, var122)) {
                 best = x - this.parent.cx;
             }
             x += dir;
@@ -437,7 +437,7 @@ class MvWalk extends tool.AutoMove {
         var map2: LevelMap = this.parent._level.map;
         var parentCx: Int = this.parent.cx;
         var parentCy: Int = this.parent.cy;
-        if (parentCx < 0 || parentCx >= map2.wid || parentCy < 0 || parentCy >= map2.hei || map2.collisions[parentCx + parentCy * map2.wid] & 1 != 0) {
+        if (map2.hasColl(parentCx, parentCy)) {
             return false;
         }
         if (!this.basicCanGoto(tx, ty)) {
@@ -473,7 +473,7 @@ class MvWalk extends tool.AutoMove {
         var map2: LevelMap = this.parent._level.map;
         var parentCx: Int = this.parent.cx;
         var parentCy: Int = this.parent.cy;
-        if (parentCx < 0 || parentCx >= map2.wid || parentCy < 0 || parentCy >= map2.hei || map2.collisions[parentCx + parentCy * map2.wid] & 1 != 0) {
+        if (map2.hasColl(parentCx, parentCy)) {
             return false;
         }
         if (!this.canFall) {

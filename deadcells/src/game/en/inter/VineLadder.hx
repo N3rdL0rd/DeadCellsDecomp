@@ -130,7 +130,7 @@ class VineLadder extends en.Interactive {
                 byCx = by.cx;
                 var byCy: Int;
                 byCy = by.cy;
-                var12 = byCx < 0 || byCx >= var8.wid || byCy < 0 || byCy >= var8.hei || var8.collisions[byCx + byCy * var8.wid] & 1 != 0;
+                var12 = var8.hasColl(byCx, byCy);
             }
         } else {
             return false;
@@ -154,7 +154,7 @@ class VineLadder extends en.Interactive {
             var var15: LevelMap;
             var var36: Bool;
             if (var94 >= 0 && var94 < var128.wid && var105 >= 0 && var105 < var128.hei) {
-                if (var94 < 0 || var94 >= var128.wid || var105 < 0 || var105 >= var128.hei || var128.collisions[var94 + var105 * var128.wid] & 1 != 0 && var128.collisions[var94 + var105 * var128.wid] & 4 == 0) {
+                if (var128.hasColl(var94, var105) && var128.collisions[var94 + var105 * var128.wid] & 4 == 0) {
                     if (var61) {
                         if (this._level == null) {
                             var15 = null;
@@ -232,7 +232,7 @@ class VineLadder extends en.Interactive {
                 var var34: LevelMap;
                 var var42: Bool;
                 if (var114 >= 0 && var114 < var230.wid && var125 >= 0 && var125 < var230.hei) {
-                    if (var114 < 0 || var114 >= var230.wid || var125 < 0 || var125 >= var230.hei || var230.collisions[var114 + var125 * var230.wid] & 1 != 0 && var230.collisions[var114 + var125 * var230.wid] & 4 == 0) {
+                    if (var230.hasColl(var114, var125) && var230.collisions[var114 + var125 * var230.wid] & 4 == 0) {
                         if (var61) {
                             if (this._level == null) {
                                 var34 = null;
@@ -671,7 +671,7 @@ class VineLadder extends en.Interactive {
                 var var4: LevelMap = (this._level == null ? null : this._level.map);
                 var cx2: Int;
                 cx2 = this.cx;
-                if (cx2 < 0 || cx2 >= var4.wid || y < 0 || y >= var4.hei || var4.collisions[cx2 + y * var4.wid] & 1 != 0) {
+                if (var4.hasColl(cx2, y)) {
                     break;
                 }
                 if (y == this.cy) {
@@ -708,7 +708,7 @@ class VineLadder extends en.Interactive {
                     var var81: LevelMap = (this._level == null ? null : this._level.map);
                     var cx5: Int;
                     cx5 = this.cx;
-                    var100 = !(cx5 < 0 || cx5 >= var81.wid || y < 0 || y >= var81.hei || var81.collisions[cx5 + y * var81.wid] & 1 != 0);
+                    var100 = !(var81.hasColl(cx5, y));
                 } else {
                     var100 = true;
                 }
@@ -718,7 +718,7 @@ class VineLadder extends en.Interactive {
                 var var102: LevelMap = (this._level == null ? null : this._level.map);
                 var cx6: Int;
                 cx6 = this.cx;
-                if (cx6 < 0 || cx6 >= var102.wid || y < 0 || y >= var102.hei || var102.collisions[cx6 + y * var102.wid] & 1 != 0) {
+                if (var102.hasColl(cx6, y)) {
                     foundHole = true;
                 }
                 var var124: LevelMap = (this._level == null ? null : this._level.map);

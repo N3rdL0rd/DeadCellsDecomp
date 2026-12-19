@@ -333,7 +333,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     }
                     arg0Cx = this.cx;
                     var28 = this.cy + 1;
-                    if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                    if (var26.hasColl(arg0Cx, var28)) {
                         arg0Yr = this.yr;
                         if (this._level == null) {
                             var8 = null;
@@ -408,7 +408,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     }
                     arg0Cx = this.cx;
                     var27 = this.cy + 1;
-                    if (arg0Cx < 0 || arg0Cx >= var25.wid || var27 < 0 || var27 >= var25.hei || var25.collisions[arg0Cx + var27 * var25.wid] & 1 != 0) {
+                    if (var25.hasColl(arg0Cx, var27)) {
                         arg0Yr = this.yr;
                         if (this._level == null) {
                             var10 = null;
@@ -2184,7 +2184,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     }
                     arg0Cx = this.cx;
                     var27 = this.cy + 1;
-                    if (arg0Cx < 0 || arg0Cx >= var25.wid || var27 < 0 || var27 >= var25.hei || var25.collisions[arg0Cx + var27 * var25.wid] & 1 != 0) {
+                    if (var25.hasColl(arg0Cx, var27)) {
                         arg0Yr = this.yr;
                         if (this._level == null) {
                             var8 = null;
@@ -2287,7 +2287,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         }
                         var50 = this.cx;
                         var52 = this.cy + 1;
-                        if (var50 < 0 || var50 >= var48.wid || var52 < 0 || var52 >= var48.hei || var48.collisions[var50 + var52 * var48.wid] & 1 != 0) {
+                        if (var48.hasColl(var50, var52)) {
                             var9 = this.yr;
                             if (this._level == null) {
                                 var19 = null;
@@ -2349,7 +2349,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     }
                     var50 = this.cx;
                     var52 = this.cy + 1;
-                    if (var50 < 0 || var50 >= var48.wid || var52 < 0 || var52 >= var48.hei || var48.collisions[var50 + var52 * var48.wid] & 1 != 0) {
+                    if (var48.hasColl(var50, var52)) {
                         var9 = this.yr;
                         if (this._level == null) {
                             var19 = null;
@@ -2459,7 +2459,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     var var223: LevelMap;
                     var var225: Int;
                     var var226: Int;
-                    if (cx5 < 0 || cx5 >= var185.wid || var190 < 0 || var190 >= var185.hei || var185.collisions[cx5 + var190 * var185.wid] & 1 != 0) {
+                    if (var185.hasColl(cx5, var190)) {
                         var yr4: Float;
                         yr4 = this.yr;
                         var var210: LevelMap = (this._level == null ? null : this._level.map);
@@ -2518,7 +2518,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var var81: LevelMap;
                 var var83: Int;
                 var var84: Int;
-                if (cx2 < 0 || cx2 >= var56.wid || var58 < 0 || var58 >= var56.hei || var56.collisions[cx2 + var58 * var56.wid] & 1 != 0) {
+                if (var56.hasColl(cx2, var58)) {
                     var yr2: Float;
                     yr2 = gameHero.yr;
                     var var12: LevelMap = (gameHero._level == null ? null : gameHero._level.map);
@@ -3061,7 +3061,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     var var229: LevelMap;
                     var var231: Int;
                     var var232: Int;
-                    if (cx2 < 0 || cx2 >= var198.wid || var202 < 0 || var202 >= var198.hei || var198.collisions[cx2 + var202 * var198.wid] & 1 != 0) {
+                    if (var198.hasColl(cx2, var202)) {
                         var yr2: Float;
                         yr2 = this.yr;
                         var var45: LevelMap = (this._level == null ? null : this._level.map);
@@ -3540,7 +3540,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     var var109: LevelMap;
                     var var111: Int;
                     var var112: Int;
-                    if (cx2 < 0 || cx2 >= var81.wid || var84 < 0 || var84 >= var81.hei || var81.collisions[cx2 + var84 * var81.wid] & 1 != 0) {
+                    if (var81.hasColl(cx2, var84)) {
                         var yr2: Float;
                         yr2 = this.yr;
                         var var21: LevelMap = (this._level == null ? null : this._level.map);
@@ -3651,7 +3651,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var var252: LevelMap;
                 var var254: Int;
                 var var255: Int;
-                if (cx3 < 0 || cx3 >= var213.wid || var218 < 0 || var218 >= var213.hei || var213.collisions[cx3 + var218 * var213.wid] & 1 != 0) {
+                if (var213.hasColl(cx3, var218)) {
                     var yr3: Float;
                     yr3 = this.yr;
                     var var238: LevelMap = (this._level == null ? null : this._level.map);
@@ -3919,7 +3919,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     var var85: LevelMap;
                     var var87: Int;
                     var var88: Int;
-                    if (cx2 < 0 || cx2 >= var56.wid || var60 < 0 || var60 >= var56.hei || var56.collisions[cx2 + var60 * var56.wid] & 1 != 0) {
+                    if (var56.hasColl(cx2, var60)) {
                         var yr2: Float;
                         yr2 = this.yr;
                         var var22: LevelMap = (this._level == null ? null : this._level.map);
@@ -4134,7 +4134,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     var var83: LevelMap;
                     var var85: Int;
                     var var86: Int;
-                    if (cx2 < 0 || cx2 >= var56.wid || var58 < 0 || var58 >= var56.hei || var56.collisions[cx2 + var58 * var56.wid] & 1 != 0) {
+                    if (var56.hasColl(cx2, var58)) {
                         var yr2: Float;
                         yr2 = this.yr;
                         var var12: LevelMap = (this._level == null ? null : this._level.map);
@@ -4884,7 +4884,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     }
                     cx2 = this.cx;
                     var250 = this.cy + 1;
-                    if (cx2 < 0 || cx2 >= var246.wid || var250 < 0 || var250 >= var246.hei || var246.collisions[cx2 + var250 * var246.wid] & 1 != 0) {
+                    if (var246.hasColl(cx2, var250)) {
                         yr2 = this.yr;
                         if (this._level == null) {
                             var49 = null;
@@ -4999,7 +4999,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     var var77: LevelMap;
                     var var79: Int;
                     var var80: Int;
-                    if (cx2 < 0 || cx2 >= var51.wid || var53 < 0 || var53 >= var51.hei || var51.collisions[cx2 + var53 * var51.wid] & 1 != 0) {
+                    if (var51.hasColl(cx2, var53)) {
                         var yr2: Float;
                         yr2 = this.yr;
                         var var12: LevelMap = (this._level == null ? null : this._level.map);
@@ -5065,7 +5065,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     var var143: LevelMap;
                     var var145: Int;
                     var var146: Int;
-                    if (cx3 < 0 || cx3 >= var106.wid || var111 < 0 || var111 >= var106.hei || var106.collisions[cx3 + var111 * var106.wid] & 1 != 0) {
+                    if (var106.hasColl(cx3, var111)) {
                         var yr3: Float;
                         yr3 = this.yr;
                         var var131: LevelMap = (this._level == null ? null : this._level.map);
@@ -5623,7 +5623,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     var var99: LevelMap;
                     var var101: Int;
                     var var102: Int;
-                    if (cx2 < 0 || cx2 >= var73.wid || var75 < 0 || var75 >= var73.hei || var73.collisions[cx2 + var75 * var73.wid] & 1 != 0) {
+                    if (var73.hasColl(cx2, var75)) {
                         var yr2: Float;
                         yr2 = this.yr;
                         var var11: LevelMap;
@@ -5791,7 +5791,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     var var86: LevelMap;
                     var var88: Int;
                     var var89: Int;
-                    if (cx2 < 0 || cx2 >= var58.wid || var61 < 0 || var61 >= var58.hei || var58.collisions[cx2 + var61 * var58.wid] & 1 != 0) {
+                    if (var58.hasColl(cx2, var61)) {
                         var yr2: Float;
                         yr2 = this.yr;
                         var var15: LevelMap = (this._level == null ? null : this._level.map);
@@ -5885,7 +5885,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     var var211: LevelMap;
                     var var213: Int;
                     var var214: Int;
-                    if (cx3 < 0 || cx3 >= var172.wid || var177 < 0 || var177 >= var172.hei || var172.collisions[cx3 + var177 * var172.wid] & 1 != 0) {
+                    if (var172.hasColl(cx3, var177)) {
                         var yr3: Float;
                         yr3 = this.yr;
                         var var197: LevelMap = (this._level == null ? null : this._level.map);

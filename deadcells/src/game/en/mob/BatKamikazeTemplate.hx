@@ -898,7 +898,7 @@ class BatKamikazeTemplate extends en.mob.Bat {
                     var152 = this.cx - 1;
                     var cy2: Int;
                     cy2 = this.cy;
-                    if (!(var152 < 0 || var152 >= var26.wid || cy2 < 0 || cy2 >= var26.hei || var26.collisions[var152 + cy2 * var26.wid] & 1 != 0)) {
+                    if (!(var26.hasColl(var152, cy2))) {
                         this.dx -= Math.cos(a) * 0.1;
                     }
                     var var29: LevelMap = (this._level == null ? null : this._level.map);
@@ -906,7 +906,7 @@ class BatKamikazeTemplate extends en.mob.Bat {
                     var175 = e.cx + 1;
                     var eCy: Int;
                     eCy = e.cy;
-                    if (!(var175 < 0 || var175 >= var29.wid || eCy < 0 || eCy >= var29.hei || var29.collisions[var175 + eCy * var29.wid] & 1 != 0)) {
+                    if (!(var29.hasColl(var175, eCy))) {
                         e.dx += Math.cos(a) * 0.1;
                     }
                 }

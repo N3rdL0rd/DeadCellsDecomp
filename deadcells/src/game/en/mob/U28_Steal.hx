@@ -88,7 +88,7 @@ class U28_Steal extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var33 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var31.wid || var33 < 0 || var33 >= var31.hei || var31.collisions[arg0Cx + var33 * var31.wid] & 1 != 0) {
+                if (var31.hasColl(arg0Cx, var33)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -166,7 +166,7 @@ class U28_Steal extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -673,7 +673,7 @@ class U28_Steal extends en.Mob {
                     }
                     cx2 = this.cx;
                     var60 = this.cy + 1;
-                    if (cx2 < 0 || cx2 >= var54.wid || var60 < 0 || var60 >= var54.hei || var54.collisions[cx2 + var60 * var54.wid] & 1 != 0) {
+                    if (var54.hasColl(cx2, var60)) {
                         yr2 = this.yr;
                         if (this._level == null) {
                             var13 = null;
@@ -923,7 +923,7 @@ class U28_Steal extends en.Mob {
                 var var134: LevelMap;
                 var var136: Int;
                 var var137: Int;
-                if (cx2 < 0 || cx2 >= var108.wid || var111 < 0 || var111 >= var108.hei || var108.collisions[cx2 + var111 * var108.wid] & 1 != 0) {
+                if (var108.hasColl(cx2, var111)) {
                     var yr2: Float;
                     yr2 = this.yr;
                     var var12: LevelMap;
@@ -1046,7 +1046,7 @@ class U28_Steal extends en.Mob {
                 var var245: LevelMap;
                 var var247: Int;
                 var var248: Int;
-                if (cx4 < 0 || cx4 >= var208.wid || var213 < 0 || var213 >= var208.hei || var208.collisions[cx4 + var213 * var208.wid] & 1 != 0) {
+                if (var208.hasColl(cx4, var213)) {
                     var yr3: Float;
                     yr3 = this.yr;
                     var var233: LevelMap;
@@ -1116,7 +1116,7 @@ class U28_Steal extends en.Mob {
                     var var317: LevelMap;
                     var var319: Int;
                     var var320: Int;
-                    if (cx5 < 0 || cx5 >= var280.wid || var285 < 0 || var285 >= var280.hei || var280.collisions[cx5 + var285 * var280.wid] & 1 != 0) {
+                    if (var280.hasColl(cx5, var285)) {
                         var yr4: Float;
                         yr4 = aTarget4.yr;
                         var var305: LevelMap;
@@ -1222,7 +1222,7 @@ class U28_Steal extends en.Mob {
                         var var428: LevelMap;
                         var var430: Int;
                         var var431: Int;
-                        if (cx6 < 0 || cx6 >= var389.wid || var394 < 0 || var394 >= var389.hei || var389.collisions[cx6 + var394 * var389.wid] & 1 != 0) {
+                        if (var389.hasColl(cx6, var394)) {
                             var yr5: Float;
                             yr5 = this.yr;
                             var var414: LevelMap;
@@ -1317,7 +1317,7 @@ class U28_Steal extends en.Mob {
                     cx7 = aTarget6.cx;
                     var cy2: Int;
                     cy2 = aTarget6.cy;
-                    var68 = cx7 < 0 || cx7 >= var496.wid || cy2 < 0 || cy2 >= var496.hei || var496.collisions[cx7 + cy2 * var496.wid] & 1 != 0;
+                    var68 = var496.hasColl(cx7, cy2);
                 }
                 if (var68) {
                     var528 = super.sightCheckCase(aTarget6.cx - 1, aTarget6.cy, false, null) || super.sightCheckCase(aTarget6.cx + 1, aTarget6.cy, false, null);
@@ -1348,7 +1348,7 @@ class U28_Steal extends en.Mob {
                         var var609: LevelMap;
                         var var78: Bool;
                         if (var537 >= 0 && var537 < var576.wid && var550 >= 0 && var550 < var576.hei) {
-                            if (var537 < 0 || var537 >= var576.wid || var550 < 0 || var550 >= var576.hei || var576.collisions[var537 + var550 * var576.wid] & 1 != 0 && var576.collisions[var537 + var550 * var576.wid] & 4 == 0) {
+                            if (var576.hasColl(var537, var550) && var576.collisions[var537 + var550 * var576.wid] & 4 == 0) {
                                 if (false) {
                                     if (this._level == null) {
                                         var609 = null;
@@ -1441,7 +1441,7 @@ class U28_Steal extends en.Mob {
                             var var24: LevelMap;
                             var var82: Bool;
                             if (var559 >= 0 && var559 < var682.wid && var571 >= 0 && var571 < var682.hei) {
-                                if (var559 < 0 || var559 >= var682.wid || var571 < 0 || var571 >= var682.hei || var682.collisions[var559 + var571 * var682.wid] & 1 != 0 && var682.collisions[var559 + var571 * var682.wid] & 4 == 0) {
+                                if (var682.hasColl(var559, var571) && var682.collisions[var559 + var571 * var682.wid] & 4 == 0) {
                                     if (false) {
                                         if (this._level == null) {
                                             var24 = null;

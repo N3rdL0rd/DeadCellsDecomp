@@ -214,7 +214,7 @@ class MobSkill extends tool.skill.Skill {
                 }
                 eCx = e.cx;
                 eCy = e.cy;
-                var17 = eCx < 0 || eCx >= var15.wid || eCy < 0 || eCy >= var15.hei || var15.collisions[eCx + eCy * var15.wid] & 1 != 0;
+                var17 = var15.hasColl(eCx, eCy);
             }
             if (var17) {
                 var107 = owner4.sightCheckCase(e.cx - 1, e.cy, false, null) || owner4.sightCheckCase(e.cx + 1, e.cy, false, null);
@@ -234,7 +234,7 @@ class MobSkill extends tool.skill.Skill {
                         var148 = owner4._level.map;
                     }
                     if (var114 >= 0 && var114 < var148.wid && var125 >= 0 && var125 < var148.hei) {
-                        if (var114 < 0 || var114 >= var148.wid || var125 < 0 || var125 >= var148.hei || var148.collisions[var114 + var125 * var148.wid] & 1 != 0 && var148.collisions[var114 + var125 * var148.wid] & 4 == 0) {
+                        if (var148.hasColl(var114, var125) && var148.collisions[var114 + var125 * var148.wid] & 4 == 0) {
                             if (false) {
                                 if (owner4._level == null) {
                                     var20 = null;
@@ -317,7 +317,7 @@ class MobSkill extends tool.skill.Skill {
                             var250 = owner4._level.map;
                         }
                         if (var134 >= 0 && var134 < var250.wid && var145 >= 0 && var145 < var250.hei) {
-                            if (var134 < 0 || var134 >= var250.wid || var145 < 0 || var145 >= var250.hei || var250.collisions[var134 + var145 * var250.wid] & 1 != 0 && var250.collisions[var134 + var145 * var250.wid] & 4 == 0) {
+                            if (var250.hasColl(var134, var145) && var250.collisions[var134 + var145 * var250.wid] & 4 == 0) {
                                 if (false) {
                                     if (owner4._level == null) {
                                         var38 = null;

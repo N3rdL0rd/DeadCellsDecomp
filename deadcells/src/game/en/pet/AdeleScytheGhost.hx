@@ -920,7 +920,7 @@ class AdeleScytheGhost extends en.Mob {
                 }
                 this_Cx = this_.cx;
                 this_Cy = this_.cy;
-                var24 = this_Cx < 0 || this_Cx >= var21.wid || this_Cy < 0 || this_Cy >= var21.hei || var21.collisions[this_Cx + this_Cy * var21.wid] & 1 != 0;
+                var24 = var21.hasColl(this_Cx, this_Cy);
             }
             if (var24) {
                 var131 = this.sightCheckCase(this_.cx - 1, this_.cy, false, null) || this.sightCheckCase(this_.cx + 1, this_.cy, false, null);
@@ -940,7 +940,7 @@ class AdeleScytheGhost extends en.Mob {
                         var183 = var2._level.map;
                     }
                     if (var142 >= 0 && var142 < var183.wid && var158 >= 0 && var158 < var183.hei) {
-                        if (var142 < 0 || var142 >= var183.wid || var158 < 0 || var158 >= var183.hei || var183.collisions[var142 + var158 * var183.wid] & 1 != 0 && var183.collisions[var142 + var158 * var183.wid] & 4 == 0) {
+                        if (var183.hasColl(var142, var158) && var183.collisions[var142 + var158 * var183.wid] & 4 == 0) {
                             if (var2._level == null) {
                                 var27 = null;
                             } else {
@@ -1015,7 +1015,7 @@ class AdeleScytheGhost extends en.Mob {
                             var285 = var2._level.map;
                         }
                         if (var167 >= 0 && var167 < var285.wid && var180 >= 0 && var180 < var285.hei) {
-                            if (var167 < 0 || var167 >= var285.wid || var180 < 0 || var180 >= var285.hei || var285.collisions[var167 + var180 * var285.wid] & 1 != 0 && var285.collisions[var167 + var180 * var285.wid] & 4 == 0) {
+                            if (var285.hasColl(var167, var180) && var285.collisions[var167 + var180 * var285.wid] & 4 == 0) {
                                 if (var2._level == null) {
                                     var40 = null;
                                 } else {
@@ -1423,7 +1423,7 @@ class AdeleScytheGhost extends en.Mob {
                     }
                     this_Cx2 = this_.cx;
                     this_Cy2 = this_.cy;
-                    var734 = this_Cx2 < 0 || this_Cx2 >= var714.wid || this_Cy2 < 0 || this_Cy2 >= var714.hei || var714.collisions[this_Cx2 + this_Cy2 * var714.wid] & 1 != 0;
+                    var734 = var714.hasColl(this_Cx2, this_Cy2);
                 }
                 if (var734) {
                     sightCheck = chargeTarget2.sightCheckCase(this_.cx - 1, this_.cy, false, null) || chargeTarget2.sightCheckCase(this_.cx + 1, this_.cy, false, null);
@@ -1443,7 +1443,7 @@ class AdeleScytheGhost extends en.Mob {
                             var799 = chargeTarget2._level.map;
                         }
                         if (var758 >= 0 && var758 < var799.wid && var771 >= 0 && var771 < var799.hei) {
-                            if (var758 < 0 || var758 >= var799.wid || var771 < 0 || var771 >= var799.hei || var799.collisions[var758 + var771 * var799.wid] & 1 != 0 && var799.collisions[var758 + var771 * var799.wid] & 4 == 0) {
+                            if (var799.hasColl(var758, var771) && var799.collisions[var758 + var771 * var799.wid] & 4 == 0) {
                                 if (chargeTarget2._level == null) {
                                     var835 = null;
                                 } else {
@@ -1518,7 +1518,7 @@ class AdeleScytheGhost extends en.Mob {
                                 var913 = chargeTarget2._level.map;
                             }
                             if (var780 >= 0 && var780 < var913.wid && var793 >= 0 && var793 < var913.hei) {
-                                if (var780 < 0 || var780 >= var913.wid || var793 < 0 || var793 >= var913.hei || var913.collisions[var780 + var793 * var913.wid] & 1 != 0 && var913.collisions[var780 + var793 * var913.wid] & 4 == 0) {
+                                if (var913.hasColl(var780, var793) && var913.collisions[var780 + var793 * var913.wid] & 4 == 0) {
                                     if (chargeTarget2._level == null) {
                                         var949 = null;
                                     } else {

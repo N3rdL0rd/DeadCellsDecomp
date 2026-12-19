@@ -283,7 +283,7 @@ import ui.hud.MiniMap;
                         var var214: Int;
                         var214 = r.y + r.hei;
                         for (cy in r.y...var214) {
-                            var var52: Bool = (!(cx < 0 || cx >= map.wid || cy < 0 || cy >= map.hei || map.collisions[cx + cy * map.wid] & 1 != 0) ? cx < 0 || cx >= map.wid || cy - 1 < 0 || cy - 1 >= map.hei || map.collisions[cx + (cy - 1) * map.wid] & 1 != 0 : false);
+                            var var52: Bool = (!(map.hasColl(cx, cy)) ? cx < 0 || cx >= map.wid || cy - 1 < 0 || cy - 1 >= map.hei || map.collisions[cx + (cy - 1) * map.wid] & 1 != 0 : false);
                             var var261: Bool = (var52 ? !(cx - 1 < 0 || cx - 1 >= map.wid || cy < 0 || cy >= map.hei || map.collisions[cx - 1 + cy * map.wid] & 1 != 0) : false);
                             var var280: Bool = (var261 ? !(cx + 1 < 0 || cx + 1 >= map.wid || cy < 0 || cy >= map.hei || map.collisions[cx + 1 + cy * map.wid] & 1 != 0) : false);
                             var var299: Bool = (var280 ? !(cx - 2 < 0 || cx - 2 >= map.wid || cy < 0 || cy >= map.hei || map.collisions[cx - 2 + cy * map.wid] & 1 != 0) : false);
@@ -876,7 +876,7 @@ import ui.hud.MiniMap;
         var var39: Int = platform.left - 1;
         var platformWalkY: Int = platform.walkY;
         var var68: Bool;
-        if (var39 < 0 || var39 >= map2.wid || platformWalkY < 0 || platformWalkY >= map2.hei || map2.collisions[var39 + platformWalkY * map2.wid] & 1 != 0) {
+        if (map2.hasColl(var39, platformWalkY)) {
             var map3: LevelMap = this.map;
             var var58: Int = platform.left - 1 + platform.walkY * map3.wid;
             var var21: Bool;
@@ -904,7 +904,7 @@ import ui.hud.MiniMap;
             var var75: Int = platform.left + platform.wid;
             var platformWalkY2: Int = platform.walkY;
             var var114: Bool;
-            if (var75 < 0 || var75 >= map5.wid || platformWalkY2 < 0 || platformWalkY2 >= map5.hei || map5.collisions[var75 + platformWalkY2 * map5.wid] & 1 != 0) {
+            if (map5.hasColl(var75, platformWalkY2)) {
                 var map4: LevelMap;
                 map4 = this.map;
                 var var99: Int;
@@ -2311,7 +2311,7 @@ import ui.hud.MiniMap;
                 mCx = m.cx;
                 var mCy: Int;
                 mCy = m.cy;
-                if (mCx < 0 || mCx >= map3.wid || mCy < 0 || mCy >= map3.hei || map3.collisions[mCx + mCy * map3.wid] & 1 != 0) {
+                if (map3.hasColl(mCx, mCy)) {
                     continue;
                 }
                 var dataMob: cdb.Types.IndexId<Dynamic, Dynamic>;
@@ -3926,7 +3926,7 @@ import ui.hud.MiniMap;
         var var41: Int = cx + maxDist + 1;
         for (x in cx - maxDist...var41) {
             map2 = this.map;
-            if (!(x < 0 || x >= map2.wid || cy < 0 || cy >= map2.hei || map2.collisions[x + cy * map2.wid] & 1 != 0)) {
+            if (!(map2.hasColl(x, cy))) {
                 var56 = this;
                 var57 = cx;
                 var58 = cy;
@@ -3934,11 +3934,11 @@ import ui.hud.MiniMap;
                 var14 = cy;
                 map3 = var56.map;
                 if (var57 >= 0 && var57 < map3.wid && var58 >= 0 && var58 < map3.hei) {
-                    if (var57 < 0 || var57 >= map3.wid || var58 < 0 || var58 >= map3.hei || map3.collisions[var57 + var58 * map3.wid] & 1 != 0) {
+                    if (map3.hasColl(var57, var58)) {
                         if (map3.collisions[var57 + var58 * map3.wid] & 4 != 0) {
                             var17 = var56.map;
                             if (x >= 0 && x < var17.wid && var14 >= 0 && var14 < var17.hei) {
-                                var122 = !(x < 0 || x >= var17.wid || var14 < 0 || var14 >= var17.hei || var17.collisions[x + var14 * var17.wid] & 1 != 0) || var17.collisions[x + var14 * var17.wid] & 4 != 0;
+                                var122 = !(var17.hasColl(x, var14)) || var17.collisions[x + var14 * var17.wid] & 4 != 0;
                             } else {
                                 var122 = false;
                             }
@@ -3949,7 +3949,7 @@ import ui.hud.MiniMap;
                     } else {
                         var17 = var56.map;
                         if (x >= 0 && x < var17.wid && var14 >= 0 && var14 < var17.hei) {
-                            var122 = !(x < 0 || x >= var17.wid || var14 < 0 || var14 >= var17.hei || var17.collisions[x + var14 * var17.wid] & 1 != 0) || var17.collisions[x + var14 * var17.wid] & 4 != 0;
+                            var122 = !(var17.hasColl(x, var14)) || var17.collisions[x + var14 * var17.wid] & 4 != 0;
                         } else {
                             var122 = false;
                         }
@@ -3993,7 +3993,7 @@ import ui.hud.MiniMap;
                         for (var139 in var57...var32) {
                             map4 = var56.map;
                             if (var28 >= 0 && var28 < map4.wid && var139 >= 0 && var139 < map4.hei) {
-                                if (var28 < 0 || var28 >= map4.wid || var139 < 0 || var139 >= map4.hei || map4.collisions[var28 + var139 * map4.wid] & 1 != 0) {
+                                if (map4.hasColl(var28, var139)) {
                                     if (map4.collisions[var28 + var139 * map4.wid] & 4 == 0) {
                                         var23 = false;
                                         break;
@@ -4015,7 +4015,7 @@ import ui.hud.MiniMap;
                         for (var178 in var57...var177) {
                             map5 = var56.map;
                             if (var178 >= 0 && var178 < map5.wid && var28 >= 0 && var28 < map5.hei) {
-                                if (var178 < 0 || var178 >= map5.wid || var28 < 0 || var28 >= map5.hei || map5.collisions[var178 + var28 * map5.wid] & 1 != 0) {
+                                if (map5.hasColl(var178, var28)) {
                                     if (map5.collisions[var178 + var28 * map5.wid] & 4 == 0) {
                                         var23 = false;
                                         break;

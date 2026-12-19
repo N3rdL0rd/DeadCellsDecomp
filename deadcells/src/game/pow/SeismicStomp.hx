@@ -43,7 +43,7 @@ class SeismicStomp extends Power {
                     var var126: LevelMap;
                     var var128: Int;
                     var var129: Int;
-                    if (oCx < 0 || oCx >= var98.wid || var101 < 0 || var101 >= var98.hei || var98.collisions[oCx + var101 * var98.wid] & 1 != 0) {
+                    if (var98.hasColl(oCx, var101)) {
                         var oYr: Float;
                         oYr = o.yr;
                         var var25: LevelMap = (o._level == null ? null : o._level.map);
@@ -343,11 +343,11 @@ class SeismicStomp extends Power {
         var var60: Int = this.owner.cx - 1;
         var stompY2: Int = this.stompY;
         var var96: Bool;
-        if (!(var60 < 0 || var60 >= map2.wid || stompY2 < 0 || stompY2 >= map2.hei || map2.collisions[var60 + stompY2 * map2.wid] & 1 != 0)) {
+        if (!(map2.hasColl(var60, stompY2))) {
             var map3: LevelMap = this.owner._level.map;
             var var78: Int = this.owner.cx - 1;
             var var81: Int = this.stompY + 1;
-            var96 = !(var78 < 0 || var78 >= map3.wid || var81 < 0 || var81 >= map3.hei || map3.collisions[var78 + var81 * map3.wid] & 1 != 0);
+            var96 = !(map3.hasColl(var78, var81));
         } else {
             var96 = true;
         }
@@ -358,11 +358,11 @@ class SeismicStomp extends Power {
         var var104: Int = this.owner.cx + 1;
         var stompY3: Int = this.stompY;
         var var146: Bool;
-        if (!(var104 < 0 || var104 >= map5.wid || stompY3 < 0 || stompY3 >= map5.hei || map5.collisions[var104 + stompY3 * map5.wid] & 1 != 0)) {
+        if (!(map5.hasColl(var104, stompY3))) {
             var map4: LevelMap = this.owner._level.map;
             var var128: Int = this.owner.cx + 1;
             var var131: Int = this.stompY + 1;
-            var146 = !(var128 < 0 || var128 >= map4.wid || var131 < 0 || var131 >= map4.hei || map4.collisions[var128 + var131 * map4.wid] & 1 != 0);
+            var146 = !(map4.hasColl(var128, var131));
         } else {
             var146 = true;
         }
@@ -916,7 +916,7 @@ class SeismicStomp extends Power {
                     stompLeft4 = Std.int(this.stompLeft);
                     var stompY2: Int;
                     stompY2 = this.stompY;
-                    var445 = stompLeft4 < 0 || stompLeft4 >= map2.wid || stompY2 < 0 || stompY2 >= map2.hei || map2.collisions[stompLeft4 + stompY2 * map2.wid] & 1 != 0 && !this.checkIfCanDestroyCollision(Std.int(this.stompLeft), this.stompY);
+                    var445 = map2.hasColl(stompLeft4, stompY2) && !this.checkIfCanDestroyCollision(Std.int(this.stompLeft), this.stompY);
                 } else {
                     var445 = true;
                 }
@@ -928,7 +928,7 @@ class SeismicStomp extends Power {
                     stompLeft5 = Std.int(this.stompLeft);
                     var var453: Int;
                     var453 = this.stompY + 1;
-                    var470 = !(stompLeft5 < 0 || stompLeft5 >= map3.wid || var453 < 0 || var453 >= map3.hei || map3.collisions[stompLeft5 + var453 * map3.wid] & 1 != 0);
+                    var470 = !(map3.hasColl(stompLeft5, var453));
                 } else {
                     var470 = true;
                 }
@@ -1038,7 +1038,7 @@ class SeismicStomp extends Power {
                     stompRight4 = Std.int(this.stompRight);
                     var stompY3: Int;
                     stompY3 = this.stompY;
-                    var560 = stompRight4 < 0 || stompRight4 >= map4.wid || stompY3 < 0 || stompY3 >= map4.hei || map4.collisions[stompRight4 + stompY3 * map4.wid] & 1 != 0 && !this.checkIfCanDestroyCollision(Std.int(this.stompRight), this.stompY);
+                    var560 = map4.hasColl(stompRight4, stompY3) && !this.checkIfCanDestroyCollision(Std.int(this.stompRight), this.stompY);
                 } else {
                     var560 = true;
                 }
@@ -1050,7 +1050,7 @@ class SeismicStomp extends Power {
                     stompRight5 = Std.int(this.stompRight);
                     var var568: Int;
                     var568 = this.stompY + 1;
-                    var586 = !(stompRight5 < 0 || stompRight5 >= map5.wid || var568 < 0 || var568 >= map5.hei || map5.collisions[stompRight5 + var568 * map5.wid] & 1 != 0);
+                    var586 = !(map5.hasColl(stompRight5, var568));
                 } else {
                     var586 = true;
                 }

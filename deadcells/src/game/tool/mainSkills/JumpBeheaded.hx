@@ -96,7 +96,7 @@ class JumpBeheaded extends tool.mainSkills.Jump {
                     }
                     cx2 = hero3.cx;
                     var120 = hero3.cy + 1;
-                    if (cx2 < 0 || cx2 >= var115.wid || var120 < 0 || var120 >= var115.hei || var115.collisions[cx2 + var120 * var115.wid] & 1 != 0) {
+                    if (var115.hasColl(cx2, var120)) {
                         yr2 = hero3.yr;
                         if (hero3._level == null) {
                             var27 = null;

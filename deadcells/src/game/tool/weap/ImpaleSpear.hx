@@ -75,14 +75,14 @@ class ImpaleSpear extends tool.Cooldown.Weapon {
             var map2: LevelMap = this.owner._level.map;
             var var38: Int = e.cx + this.owner.dir;
             var eCy: Int = e.cy;
-            if (!(var38 < 0 || var38 >= map2.wid || eCy < 0 || eCy >= map2.hei || map2.collisions[var38 + eCy * map2.wid] & 1 != 0)) {
+            if (!(map2.hasColl(var38, eCy))) {
                 var map3: LevelMap;
                 map3 = this.owner._level.map;
                 var var56: Int;
                 var56 = e.cx + this.owner.dir;
                 var var59: Int;
                 var59 = e.cy - 1;
-                var21 = var56 < 0 || var56 >= map3.wid || var59 < 0 || var59 >= map3.hei || map3.collisions[var56 + var59 * map3.wid] & 1 != 0;
+                var21 = map3.hasColl(var56, var59);
             } else {
                 var21 = true;
             }
@@ -97,14 +97,14 @@ class ImpaleSpear extends tool.Cooldown.Weapon {
             var map4: LevelMap = this.owner._level.map;
             var var83: Int = e.cx + this.owner.dir * 2;
             var eCy2: Int = e.cy;
-            if (!(var83 < 0 || var83 >= map4.wid || eCy2 < 0 || eCy2 >= map4.hei || map4.collisions[var83 + eCy2 * map4.wid] & 1 != 0)) {
+            if (!(map4.hasColl(var83, eCy2))) {
                 var map5: LevelMap;
                 map5 = this.owner._level.map;
                 var var110: Int;
                 var110 = e.cx + this.owner.dir * 2;
                 var var113: Int;
                 var113 = e.cy - 1;
-                var24 = var110 < 0 || var110 >= map5.wid || var113 < 0 || var113 >= map5.hei || map5.collisions[var110 + var113 * map5.wid] & 1 != 0;
+                var24 = map5.hasColl(var110, var113);
             } else {
                 var24 = true;
             }
@@ -126,14 +126,14 @@ class ImpaleSpear extends tool.Cooldown.Weapon {
                 var149 = pf.left - 1;
                 var walkY2: Int;
                 walkY2 = pf.walkY;
-                if (!(var149 < 0 || var149 >= lMap2.wid || walkY2 < 0 || walkY2 >= lMap2.hei || lMap2.collisions[var149 + walkY2 * lMap2.wid] & 1 != 0)) {
+                if (!(lMap2.hasColl(var149, walkY2))) {
                     var lMap3: LevelMap;
                     lMap3 = pf.lMap;
                     var var171: Int;
                     var171 = pf.left - 1;
                     var var174: Int;
                     var174 = pf.walkY + 1;
-                    var191 = !(var171 < 0 || var171 >= lMap3.wid || var174 < 0 || var174 >= lMap3.hei || lMap3.collisions[var171 + var174 * lMap3.wid] & 1 != 0);
+                    var191 = !(lMap3.hasColl(var171, var174));
                 } else {
                     var191 = false;
                 }
@@ -144,14 +144,14 @@ class ImpaleSpear extends tool.Cooldown.Weapon {
                 var199 = pf.left + pf.wid - 1 + 1;
                 var walkY3: Int;
                 walkY3 = pf.walkY;
-                if (!(var199 < 0 || var199 >= lMap4.wid || walkY3 < 0 || walkY3 >= lMap4.hei || lMap4.collisions[var199 + walkY3 * lMap4.wid] & 1 != 0)) {
+                if (!(lMap4.hasColl(var199, walkY3))) {
                     var lMap5: LevelMap;
                     lMap5 = pf.lMap;
                     var var225: Int;
                     var225 = pf.left + pf.wid - 1 + 1;
                     var var228: Int;
                     var228 = pf.walkY + 1;
-                    var191 = !(var225 < 0 || var225 >= lMap5.wid || var228 < 0 || var228 >= lMap5.hei || lMap5.collisions[var225 + var228 * lMap5.wid] & 1 != 0);
+                    var191 = !(lMap5.hasColl(var225, var228));
                 } else {
                     var191 = false;
                 }

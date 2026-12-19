@@ -60,7 +60,7 @@ class MedusaHead extends tool.Cooldown.Weapon {
         var var10: LevelMap = (owner4._level == null ? null : owner4._level.map);
         var var31: Int = Std.int(curX * 0.041666666666666664);
         var var13: Int = Std.int(this.get_shootY() * 0.041666666666666664);
-        if (var31 < 0 || var31 >= var10.wid || var13 < 0 || var13 >= var10.hei || var10.collisions[var31 + var13 * var10.wid] & 1 != 0) {
+        if (var10.hasColl(var31, var13)) {
             var owner3: en.Hero = this.owner;
             curX = (owner3.cx + owner3.xr) * 24.0;
         }

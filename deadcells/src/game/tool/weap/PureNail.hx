@@ -1983,7 +1983,7 @@ class PureNail extends tool.Cooldown.Weapon {
             var map2: LevelMap = this.owner._level.map;
             var eCx: Int = e.cx;
             var eCy: Int = e.cy;
-            var723 = eCx < 0 || eCx >= map2.wid || eCy < 0 || eCy >= map2.hei || map2.collisions[eCx + eCy * map2.wid] & 1 != 0;
+            var723 = map2.hasColl(eCx, eCy);
         } else {
             return false;
         }
@@ -2005,7 +2005,7 @@ class PureNail extends tool.Cooldown.Weapon {
                 eCx2 = e.cx;
                 var eCy2: Int;
                 eCy2 = e.cy;
-                var747 = eCx2 < 0 || eCx2 >= var33.wid || eCy2 < 0 || eCy2 >= var33.hei || var33.collisions[eCx2 + eCy2 * var33.wid] & 1 != 0;
+                var747 = var33.hasColl(eCx2, eCy2);
             }
         } else {
             return true;
@@ -2029,7 +2029,7 @@ class PureNail extends tool.Cooldown.Weapon {
             var var41: LevelMap;
             var var53: Bool;
             if (var769 >= 0 && var769 < var807.wid && var782 >= 0 && var782 < var807.hei) {
-                if (var769 < 0 || var769 >= var807.wid || var782 < 0 || var782 >= var807.hei || var807.collisions[var769 + var782 * var807.wid] & 1 != 0 && var807.collisions[var769 + var782 * var807.wid] & 4 == 0) {
+                if (var807.hasColl(var769, var782) && var807.collisions[var769 + var782 * var807.wid] & 4 == 0) {
                     if (throughOneWays) {
                         if (owner3._level == null) {
                             var41 = null;
@@ -2107,7 +2107,7 @@ class PureNail extends tool.Cooldown.Weapon {
                 var var51: LevelMap;
                 var var57: Bool;
                 if (var791 >= 0 && var791 < var912.wid && var804 >= 0 && var804 < var912.hei) {
-                    if (var791 < 0 || var791 >= var912.wid || var804 < 0 || var804 >= var912.hei || var912.collisions[var791 + var804 * var912.wid] & 1 != 0 && var912.collisions[var791 + var804 * var912.wid] & 4 == 0) {
+                    if (var912.hasColl(var791, var804) && var912.collisions[var791 + var804 * var912.wid] & 4 == 0) {
                         if (throughOneWays) {
                             if (owner3._level == null) {
                                 var51 = null;

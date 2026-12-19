@@ -610,7 +610,7 @@ class SnakeFang extends tool.Cooldown.Weapon {
         var owner2: en.Hero = this.owner;
         var dirToE: Int = (e == null ? owner2.dir : ((e.cx + e.xr) * 24.0 < (owner2.cx + owner2.xr) * 24.0 ? -1 : 1));
         var map2: LevelMap = this.owner._level.map;
-        var var18: Bool = tcx < 0 || tcx >= map2.wid || tcy < 0 || tcy >= map2.hei || map2.collisions[tcx + tcy * map2.wid] & 1 != 0;
+        var var18: Bool = map2.hasColl(tcx, tcy);
         if (var18) {
             var map3: LevelMap = this.owner._level.map;
             if (tcx >= 0 && tcx < map3.wid && tcy - 1 >= 0 && tcy - 1 < map3.hei) {

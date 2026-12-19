@@ -83,7 +83,7 @@ class BossCell extends en.Loot {
                 cx2 = this.cx;
                 var cy2: Int;
                 cy2 = this.cy;
-                var12 = cx2 < 0 || cx2 >= var8.wid || cy2 < 0 || cy2 >= var8.hei || var8.collisions[cx2 + cy2 * var8.wid] & 1 != 0;
+                var12 = var8.hasColl(cx2, cy2);
             }
         } else {
             return false;
@@ -107,7 +107,7 @@ class BossCell extends en.Loot {
             var var15: LevelMap;
             var var36: Bool;
             if (var93 >= 0 && var93 < var127.wid && var104 >= 0 && var104 < var127.hei) {
-                if (var93 < 0 || var93 >= var127.wid || var104 < 0 || var104 >= var127.hei || var127.collisions[var93 + var104 * var127.wid] & 1 != 0 && var127.collisions[var93 + var104 * var127.wid] & 4 == 0) {
+                if (var127.hasColl(var93, var104) && var127.collisions[var93 + var104 * var127.wid] & 4 == 0) {
                     if (var60) {
                         if (by._level == null) {
                             var15 = null;
@@ -185,7 +185,7 @@ class BossCell extends en.Loot {
                 var var34: LevelMap;
                 var var42: Bool;
                 if (var113 >= 0 && var113 < var229.wid && var124 >= 0 && var124 < var229.hei) {
-                    if (var113 < 0 || var113 >= var229.wid || var124 < 0 || var124 >= var229.hei || var229.collisions[var113 + var124 * var229.wid] & 1 != 0 && var229.collisions[var113 + var124 * var229.wid] & 4 == 0) {
+                    if (var229.hasColl(var113, var124) && var229.collisions[var113 + var124 * var229.wid] & 4 == 0) {
                         if (var60) {
                             if (by._level == null) {
                                 var34 = null;
@@ -681,7 +681,7 @@ class BossCell extends en.Loot {
             var var35: LevelMap = (this._level == null ? null : this._level.map);
             var cx2: Int = this.cx;
             var cy2: Int = this.cy;
-            if (!(cx2 < 0 || cx2 >= var35.wid || cy2 < 0 || cy2 >= var35.hei || var35.collisions[cx2 + cy2 * var35.wid] & 1 != 0)) {
+            if (!(var35.hasColl(cx2, cy2))) {
                 var var224: Bool;
                 if (this._level != null) {
                     var var40: LevelMap = (this._level == null ? null : this._level.map);
@@ -694,7 +694,7 @@ class BossCell extends en.Loot {
                         var var206: LevelMap;
                         var var208: Int;
                         var var209: Int;
-                        if (cx3 < 0 || cx3 >= var172.wid || var177 < 0 || var177 >= var172.hei || var172.collisions[cx3 + var177 * var172.wid] & 1 != 0) {
+                        if (var172.hasColl(cx3, var177)) {
                             var yr2: Float;
                             yr2 = this.yr;
                             var var44: LevelMap = (this._level == null ? null : this._level.map);
@@ -777,13 +777,13 @@ class BossCell extends en.Loot {
                     var y2: Int;
                     y2 = item2.y;
                     var var340: Bool;
-                    if (!(x2 < 0 || x2 >= var297.wid || y2 < 0 || y2 >= var297.hei || var297.collisions[x2 + y2 * var297.wid] & 1 != 0)) {
+                    if (!(var297.hasColl(x2, y2))) {
                         var var319: LevelMap = (this._level == null ? null : this._level.map);
                         var x3: Int;
                         x3 = item2.x;
                         var var324: Int;
                         var324 = item2.y + 1;
-                        var340 = x3 < 0 || x3 >= var319.wid || var324 < 0 || var324 >= var319.hei || var319.collisions[x3 + var324 * var319.wid] & 1 != 0;
+                        var340 = var319.hasColl(x3, var324);
                     } else {
                         var340 = false;
                     }

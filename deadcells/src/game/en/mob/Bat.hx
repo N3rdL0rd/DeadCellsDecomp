@@ -836,7 +836,7 @@ class Bat extends en.Mob {
         var var3: LevelMap = (this._level == null ? null : this._level.map);
         var attachCx: Int = this.attach.cx;
         var var56: Int = this.attach.cy - 1;
-        var attachHasColl: Bool = attachCx < 0 || attachCx >= var3.wid || var56 < 0 || var56 >= var3.hei || var3.collisions[attachCx + var56 * var3.wid] & 1 != 0;
+        var attachHasColl: Bool = var3.hasColl(attachCx, var56);
         if (!this.awake && this.canWakeUp() && (this.aTarget != null || !attachHasColl)) {
             this.wakeUp();
         }
@@ -862,13 +862,13 @@ class Bat extends en.Mob {
                         var var111: Int;
                         var111 = item2.y - 1;
                         var var145: Bool;
-                        if (x2 < 0 || x2 >= var11.wid || var111 < 0 || var111 >= var11.hei || var11.collisions[x2 + var111 * var11.wid] & 1 != 0) {
+                        if (var11.hasColl(x2, var111)) {
                             var var37: LevelMap = (this._level == null ? null : this._level.map);
                             var x3: Int;
                             x3 = item2.x;
                             var y2: Int;
                             y2 = item2.y;
-                            var145 = !(x3 < 0 || x3 >= var37.wid || y2 < 0 || y2 >= var37.hei || var37.collisions[x3 + y2 * var37.wid] & 1 != 0);
+                            var145 = !(var37.hasColl(x3, y2));
                         } else {
                             var145 = false;
                         }

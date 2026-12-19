@@ -274,7 +274,7 @@ class BibleBullet extends en.Bullet {
                 eCx = e.cx;
                 var eCy: Int;
                 eCy = e.cy;
-                var15 = eCx < 0 || eCx >= var13.wid || eCy < 0 || eCy >= var13.hei || var13.collisions[eCx + eCy * var13.wid] & 1 != 0;
+                var15 = var13.hasColl(eCx, eCy);
             }
         } else {
             return false;
@@ -298,7 +298,7 @@ class BibleBullet extends en.Bullet {
             var var18: LevelMap;
             var var39: Bool;
             if (var104 >= 0 && var104 < var138.wid && var115 >= 0 && var115 < var138.hei) {
-                if (var104 < 0 || var104 >= var138.wid || var115 < 0 || var115 >= var138.hei || var138.collisions[var104 + var115 * var138.wid] & 1 != 0 && var138.collisions[var104 + var115 * var138.wid] & 4 == 0) {
+                if (var138.hasColl(var104, var115) && var138.collisions[var104 + var115 * var138.wid] & 4 == 0) {
                     if (var69) {
                         if (parent3._level == null) {
                             var18 = null;
@@ -376,7 +376,7 @@ class BibleBullet extends en.Bullet {
                 var var37: LevelMap;
                 var var45: Bool;
                 if (var124 >= 0 && var124 < var240.wid && var135 >= 0 && var135 < var240.hei) {
-                    if (var124 < 0 || var124 >= var240.wid || var135 < 0 || var135 >= var240.hei || var240.collisions[var124 + var135 * var240.wid] & 1 != 0 && var240.collisions[var124 + var135 * var240.wid] & 4 == 0) {
+                    if (var240.hasColl(var124, var135) && var240.collisions[var124 + var135 * var240.wid] & 4 == 0) {
                         if (var69) {
                             if (parent3._level == null) {
                                 var37 = null;

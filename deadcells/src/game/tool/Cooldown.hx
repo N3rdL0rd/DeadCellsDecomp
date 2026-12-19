@@ -6423,7 +6423,7 @@ class Weapon {
             var map2: LevelMap = this.owner._level.map;
             var var28: Int = this.owner.cx + this.owner.dir * dx;
             var var31: Int = this.owner.cy + 1;
-            var12 = var28 < 0 || var28 >= map2.wid || var31 < 0 || var31 >= map2.hei || map2.collisions[var28 + var31 * map2.wid] & 1 != 0;
+            var12 = map2.hasColl(var28, var31);
         } else {
             var12 = false;
         }
@@ -6432,7 +6432,7 @@ class Weapon {
             var map3: LevelMap = this.owner._level.map;
             var var52: Int = this.owner.cx + this.owner.dir * dx;
             var ownerCy: Int = this.owner.cy;
-            var71 = var52 < 0 || var52 >= map3.wid || ownerCy < 0 || ownerCy >= map3.hei || map3.collisions[var52 + ownerCy * map3.wid] & 1 != 0;
+            var71 = map3.hasColl(var52, ownerCy);
         } else {
             return false;
         }
@@ -7942,7 +7942,7 @@ class Weapon {
             var map2: LevelMap = this.owner._level.map;
             var eCx: Int = e.cx;
             var eCy: Int = e.cy;
-            var719 = eCx < 0 || eCx >= map2.wid || eCy < 0 || eCy >= map2.hei || map2.collisions[eCx + eCy * map2.wid] & 1 != 0;
+            var719 = map2.hasColl(eCx, eCy);
         } else {
             return false;
         }
@@ -7958,7 +7958,7 @@ class Weapon {
                 eCx2 = e.cx;
                 var eCy2: Int;
                 eCy2 = e.cy;
-                var743 = eCx2 < 0 || eCx2 >= var29.wid || eCy2 < 0 || eCy2 >= var29.hei || var29.collisions[eCx2 + eCy2 * var29.wid] & 1 != 0;
+                var743 = var29.hasColl(eCx2, eCy2);
             }
             if (var743) {
                 var756 = owner3.sightCheckCase(e.cx - 1, e.cy, false, null) || owner3.sightCheckCase(e.cx + 1, e.cy, false, null);
@@ -7984,7 +7984,7 @@ class Weapon {
                     var var37: LevelMap;
                     var var50: Bool;
                     if (var765 >= 0 && var765 < var803.wid && var778 >= 0 && var778 < var803.hei) {
-                        if (var765 < 0 || var765 >= var803.wid || var778 < 0 || var778 >= var803.hei || var803.collisions[var765 + var778 * var803.wid] & 1 != 0 && var803.collisions[var765 + var778 * var803.wid] & 4 == 0) {
+                        if (var803.hasColl(var765, var778) && var803.collisions[var765 + var778 * var803.wid] & 4 == 0) {
                             if (false) {
                                 if (owner3._level == null) {
                                     var37 = null;
@@ -8062,7 +8062,7 @@ class Weapon {
                         var var48: LevelMap;
                         var var54: Bool;
                         if (var787 >= 0 && var787 < var908.wid && var800 >= 0 && var800 < var908.hei) {
-                            if (var787 < 0 || var787 >= var908.wid || var800 < 0 || var800 >= var908.hei || var908.collisions[var787 + var800 * var908.wid] & 1 != 0 && var908.collisions[var787 + var800 * var908.wid] & 4 == 0) {
+                            if (var908.hasColl(var787, var800) && var908.collisions[var787 + var800 * var908.wid] & 4 == 0) {
                                 if (false) {
                                     if (owner3._level == null) {
                                         var48 = null;
@@ -9606,7 +9606,7 @@ class Weapon {
                 cx2 = bullet.cx;
                 var cy2: Int;
                 cy2 = bullet.cy;
-                var61 = cx2 < 0 || cx2 >= var59.wid || cy2 < 0 || cy2 >= var59.hei || var59.collisions[cx2 + cy2 * var59.wid] & 1 != 0;
+                var61 = var59.hasColl(cx2, cy2);
             }
             var var247: Bool;
             if (var61) {
@@ -9633,7 +9633,7 @@ class Weapon {
                     var var63: LevelMap;
                     var var78: Bool;
                     if (var256 >= 0 && var256 < var292.wid && var269 >= 0 && var269 < var292.hei) {
-                        if (var256 < 0 || var256 >= var292.wid || var269 < 0 || var269 >= var292.hei || var292.collisions[var256 + var269 * var292.wid] & 1 != 0 && var292.collisions[var256 + var269 * var292.wid] & 4 == 0) {
+                        if (var292.hasColl(var256, var269) && var292.collisions[var256 + var269 * var292.wid] & 4 == 0) {
                             if (false) {
                                 if (owner2._level == null) {
                                     var63 = null;
@@ -9711,7 +9711,7 @@ class Weapon {
                         var var76: LevelMap;
                         var var82: Bool;
                         if (var278 >= 0 && var278 < var397.wid && var289 >= 0 && var289 < var397.hei) {
-                            if (var278 < 0 || var278 >= var397.wid || var289 < 0 || var289 >= var397.hei || var397.collisions[var278 + var289 * var397.wid] & 1 != 0 && var397.collisions[var278 + var289 * var397.wid] & 4 == 0) {
+                            if (var397.hasColl(var278, var289) && var397.collisions[var278 + var289 * var397.wid] & 4 == 0) {
                                 if (false) {
                                     if (owner2._level == null) {
                                         var76 = null;
@@ -10260,7 +10260,7 @@ class Weapon {
                 cx3 = bullet2.cx;
                 var cy3: Int;
                 cy3 = bullet2.cy;
-                var1003 = cx3 < 0 || cx3 >= var983.wid || cy3 < 0 || cy3 >= var983.hei || var983.collisions[cx3 + cy3 * var983.wid] & 1 != 0;
+                var1003 = var983.hasColl(cx3, cy3);
             }
             var var1019: Bool;
             if (var1003) {
@@ -10287,7 +10287,7 @@ class Weapon {
                     var var1105: LevelMap;
                     var var1160: Bool;
                     if (var1028 >= 0 && var1028 < var1069.wid && var1041 >= 0 && var1041 < var1069.hei) {
-                        if (var1028 < 0 || var1028 >= var1069.wid || var1041 < 0 || var1041 >= var1069.hei || var1069.collisions[var1028 + var1041 * var1069.wid] & 1 != 0 && var1069.collisions[var1028 + var1041 * var1069.wid] & 4 == 0) {
+                        if (var1069.hasColl(var1028, var1041) && var1069.collisions[var1028 + var1041 * var1069.wid] & 4 == 0) {
                             if (false) {
                                 if (owner3._level == null) {
                                     var1105 = null;
@@ -10365,7 +10365,7 @@ class Weapon {
                         var var1219: LevelMap;
                         var var1274: Bool;
                         if (var1050 >= 0 && var1050 < var1183.wid && var1063 >= 0 && var1063 < var1183.hei) {
-                            if (var1050 < 0 || var1050 >= var1183.wid || var1063 < 0 || var1063 >= var1183.hei || var1183.collisions[var1050 + var1063 * var1183.wid] & 1 != 0 && var1183.collisions[var1050 + var1063 * var1183.wid] & 4 == 0) {
+                            if (var1183.hasColl(var1050, var1063) && var1183.collisions[var1050 + var1063 * var1183.wid] & 4 == 0) {
                                 if (false) {
                                     if (owner3._level == null) {
                                         var1219 = null;
@@ -10910,7 +10910,7 @@ class Weapon {
                 cx4 = bullet3.cx;
                 var cy4: Int;
                 cy4 = bullet3.cy;
-                var1806 = cx4 < 0 || cx4 >= var1786.wid || cy4 < 0 || cy4 >= var1786.hei || var1786.collisions[cx4 + cy4 * var1786.wid] & 1 != 0;
+                var1806 = var1786.hasColl(cx4, cy4);
             }
             var var1822: Bool;
             if (var1806) {
@@ -10937,7 +10937,7 @@ class Weapon {
                     var var1908: LevelMap;
                     var var1963: Bool;
                     if (var1831 >= 0 && var1831 < var1872.wid && var1844 >= 0 && var1844 < var1872.hei) {
-                        if (var1831 < 0 || var1831 >= var1872.wid || var1844 < 0 || var1844 >= var1872.hei || var1872.collisions[var1831 + var1844 * var1872.wid] & 1 != 0 && var1872.collisions[var1831 + var1844 * var1872.wid] & 4 == 0) {
+                        if (var1872.hasColl(var1831, var1844) && var1872.collisions[var1831 + var1844 * var1872.wid] & 4 == 0) {
                             if (false) {
                                 if (owner4._level == null) {
                                     var1908 = null;
@@ -11015,7 +11015,7 @@ class Weapon {
                         var var2022: LevelMap;
                         var var2077: Bool;
                         if (var1853 >= 0 && var1853 < var1986.wid && var1866 >= 0 && var1866 < var1986.hei) {
-                            if (var1853 < 0 || var1853 >= var1986.wid || var1866 < 0 || var1866 >= var1986.hei || var1986.collisions[var1853 + var1866 * var1986.wid] & 1 != 0 && var1986.collisions[var1853 + var1866 * var1986.wid] & 4 == 0) {
+                            if (var1986.hasColl(var1853, var1866) && var1986.collisions[var1853 + var1866 * var1986.wid] & 4 == 0) {
                                 if (false) {
                                     if (owner4._level == null) {
                                         var2022 = null;

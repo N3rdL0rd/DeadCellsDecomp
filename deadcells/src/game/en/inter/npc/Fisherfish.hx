@@ -51,7 +51,7 @@ class Fisherfish extends en.inter.Npc {
         var map2: LevelMap = this._level.map;
         var var55: Int = this.cx - 3;
         var cy2: Int = this.cy;
-        if (var55 < 0 || var55 >= map2.wid || cy2 < 0 || cy2 >= map2.hei || map2.collisions[var55 + cy2 * map2.wid] & 1 != 0) {
+        if (map2.hasColl(var55, cy2)) {
             if (this.onDirChange != null && this.dir != -1) {
                 this.onDirChange(-1);
             }

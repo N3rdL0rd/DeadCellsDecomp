@@ -286,13 +286,13 @@ class LootGen {
             var pfLMap: LevelMap = pf.lMap;
             var var16: Int = pf.left - 1;
             var pfWalkY: Int = pf.walkY;
-            var29 = (var16 < 0 || var16 >= pfLMap.wid || pfWalkY < 0 || pfWalkY >= pfLMap.hei || pfLMap.collisions[var16 + pfWalkY * pfLMap.wid] & 1 != 0);
+            var29 = (pfLMap.hasColl(var16, pfWalkY));
             var29 = !var29;
         } else {
             var pfLMap2: LevelMap = pf.lMap;
             var var37: Int = pf.left + pf.wid - 1 + 1;
             var pfWalkY2: Int = pf.walkY;
-            var29 = (var37 < 0 || var37 >= pfLMap2.wid || pfWalkY2 < 0 || pfWalkY2 >= pfLMap2.hei || pfLMap2.collisions[var37 + pfWalkY2 * pfLMap2.wid] & 1 != 0);
+            var29 = (pfLMap2.hasColl(var37, pfWalkY2));
             var29 = !var29;
         }
         if (var29) {
@@ -340,7 +340,7 @@ class LootGen {
             var pfWalkY: Int;
             pfWalkY = pf.walkY;
             var var96: Bool;
-            if (!(var61 < 0 || var61 >= pfLMap.wid || pfWalkY < 0 || pfWalkY >= pfLMap.hei || pfLMap.collisions[var61 + pfWalkY * pfLMap.wid] & 1 != 0)) {
+            if (!(pfLMap.hasColl(var61, pfWalkY))) {
                 var pfLMap2: LevelMap;
                 pfLMap2 = pf.lMap;
                 var var80: Int;
@@ -8589,7 +8589,7 @@ class LootGen {
                     var123 = s.pt.cx + 1;
                     var ptCy2: Int;
                     ptCy2 = s.pt.cy;
-                    inGround = var123 < 0 || var123 >= pfLMap2.wid || ptCy2 < 0 || ptCy2 >= pfLMap2.hei || pfLMap2.collisions[var123 + ptCy2 * pfLMap2.wid] & 1 != 0;
+                    inGround = pfLMap2.hasColl(var123, ptCy2);
                 } else {
                     inGround = false;
                 }

@@ -73,7 +73,7 @@ class KingsFinger extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -792,7 +792,7 @@ class KingsFinger extends en.Mob {
                     stompLeft2 = Std.int(this.stompLeft);
                     var stompY2: Int;
                     stompY2 = this.stompY;
-                    var474 = stompLeft2 < 0 || stompLeft2 >= var455.wid || stompY2 < 0 || stompY2 >= var455.hei || var455.collisions[stompLeft2 + stompY2 * var455.wid] & 1 != 0;
+                    var474 = var455.hasColl(stompLeft2, stompY2);
                 } else {
                     var474 = true;
                 }
@@ -803,7 +803,7 @@ class KingsFinger extends en.Mob {
                     stompLeft3 = Std.int(this.stompLeft);
                     var var482: Int;
                     var482 = this.stompY + 1;
-                    var500 = !(stompLeft3 < 0 || stompLeft3 >= var476.wid || var482 < 0 || var482 >= var476.hei || var476.collisions[stompLeft3 + var482 * var476.wid] & 1 != 0);
+                    var500 = !(var476.hasColl(stompLeft3, var482));
                 } else {
                     var500 = true;
                 }
@@ -820,7 +820,7 @@ class KingsFinger extends en.Mob {
                     stompRight2 = Std.int(this.stompRight);
                     var stompY3: Int;
                     stompY3 = this.stompY;
-                    var537 = stompRight2 < 0 || stompRight2 >= var516.wid || stompY3 < 0 || stompY3 >= var516.hei || var516.collisions[stompRight2 + stompY3 * var516.wid] & 1 != 0;
+                    var537 = var516.hasColl(stompRight2, stompY3);
                 } else {
                     var537 = true;
                 }
@@ -831,7 +831,7 @@ class KingsFinger extends en.Mob {
                     stompRight3 = Std.int(this.stompRight);
                     var var545: Int;
                     var545 = this.stompY + 1;
-                    var563 = !(stompRight3 < 0 || stompRight3 >= var539.wid || var545 < 0 || var545 >= var539.hei || var539.collisions[stompRight3 + var545 * var539.wid] & 1 != 0);
+                    var563 = !(var539.hasColl(stompRight3, var545));
                 } else {
                     var563 = true;
                 }

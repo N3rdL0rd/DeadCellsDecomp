@@ -244,7 +244,7 @@ class Teleport extends en.Interactive {
                     var var53: LevelMap;
                     var var55: Int;
                     var var56: Int;
-                    if (byCx < 0 || byCx >= var27.wid || var29 < 0 || var29 >= var27.hei || var27.collisions[byCx + var29 * var27.wid] & 1 != 0) {
+                    if (var27.hasColl(byCx, var29)) {
                         var byYr: Float;
                         byYr = by.yr;
                         var var9: LevelMap;

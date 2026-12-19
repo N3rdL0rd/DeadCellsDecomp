@@ -64,7 +64,7 @@ class SpikedSatyr extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -143,7 +143,7 @@ class SpikedSatyr extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -484,7 +484,7 @@ class SpikedSatyr extends en.Mob {
                 var var73: LevelMap;
                 var var75: Int;
                 var var76: Int;
-                if (cx2 < 0 || cx2 >= var46.wid || var49 < 0 || var49 >= var46.hei || var46.collisions[cx2 + var49 * var46.wid] & 1 != 0) {
+                if (var46.hasColl(cx2, var49)) {
                     var yr2: Float;
                     yr2 = this.yr;
                     var var11: LevelMap = (this._level == null ? null : this._level.map);
@@ -795,7 +795,7 @@ class SpikedSatyr extends en.Mob {
                     var var96: LevelMap;
                     var var98: Int;
                     var var99: Int;
-                    if (cx2 < 0 || cx2 >= var69.wid || var72 < 0 || var72 >= var69.hei || var69.collisions[cx2 + var72 * var69.wid] & 1 != 0) {
+                    if (var69.hasColl(cx2, var72)) {
                         var yr2: Float;
                         yr2 = this.yr;
                         var var12: LevelMap = (this._level == null ? null : this._level.map);
@@ -877,14 +877,14 @@ class SpikedSatyr extends en.Mob {
                     var150 = pf2.left - 1;
                     var walkY2: Int;
                     walkY2 = pf2.walkY;
-                    if (!(var150 < 0 || var150 >= lMap2.wid || walkY2 < 0 || walkY2 >= lMap2.hei || lMap2.collisions[var150 + walkY2 * lMap2.wid] & 1 != 0)) {
+                    if (!(lMap2.hasColl(var150, walkY2))) {
                         var lMap3: LevelMap;
                         lMap3 = pf2.lMap;
                         var var172: Int;
                         var172 = pf2.left - 1;
                         var var175: Int;
                         var175 = pf2.walkY + 1;
-                        var192 = !(var172 < 0 || var172 >= lMap3.wid || var175 < 0 || var175 >= lMap3.hei || lMap3.collisions[var172 + var175 * lMap3.wid] & 1 != 0);
+                        var192 = !(lMap3.hasColl(var172, var175));
                     } else {
                         var192 = false;
                     }
@@ -895,14 +895,14 @@ class SpikedSatyr extends en.Mob {
                     var200 = pf2.left + pf2.wid - 1 + 1;
                     var walkY3: Int;
                     walkY3 = pf2.walkY;
-                    if (!(var200 < 0 || var200 >= lMap4.wid || walkY3 < 0 || walkY3 >= lMap4.hei || lMap4.collisions[var200 + walkY3 * lMap4.wid] & 1 != 0)) {
+                    if (!(lMap4.hasColl(var200, walkY3))) {
                         var lMap5: LevelMap;
                         lMap5 = pf2.lMap;
                         var var226: Int;
                         var226 = pf2.left + pf2.wid - 1 + 1;
                         var var229: Int;
                         var229 = pf2.walkY + 1;
-                        var192 = !(var226 < 0 || var226 >= lMap5.wid || var229 < 0 || var229 >= lMap5.hei || lMap5.collisions[var226 + var229 * lMap5.wid] & 1 != 0);
+                        var192 = !(lMap5.hasColl(var226, var229));
                     } else {
                         var192 = false;
                     }

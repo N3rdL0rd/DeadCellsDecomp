@@ -26,7 +26,7 @@ class DookuCastleMapBuilder extends MapBuilder {
         dat = this.buildBigRoomExtensionTransitions(dat);
         for (cx in 0...dat.wid) {
             for (cy in 0...dat.viewportRect.yMin) {
-                var solid = cx < 0 || cx >= dat.wid || cy < 0 || cy >= dat.hei || dat.collisions[cx + cy * dat.wid] & 1 != 0;
+                var solid = dat.hasColl(cx, cy);
                 if (!solid) {
                     dat.setCell(cx, cy, ColType.Invisible);
                 }

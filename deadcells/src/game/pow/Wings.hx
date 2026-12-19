@@ -2255,7 +2255,7 @@ class Wings extends Power {
                 }
                 eCx = e.cx;
                 eCy = e.cy;
-                var33 = eCx < 0 || eCx >= owner3.wid || eCy < 0 || eCy >= owner3.hei || owner3.collisions[eCx + eCy * owner3.wid] & 1 != 0;
+                var33 = owner3.hasColl(eCx, eCy);
             }
             if (var33) {
                 var142 = arg0Owner2.sightCheckCase(e.cx - 1, e.cy, false, null) || arg0Owner2.sightCheckCase(e.cx + 1, e.cy, false, null);
@@ -2275,7 +2275,7 @@ class Wings extends Power {
                         var189 = arg0Owner2._level.map;
                     }
                     if (var151 >= 0 && var151 < var189.wid && var164 >= 0 && var164 < var189.hei) {
-                        if (var151 < 0 || var151 >= var189.wid || var164 < 0 || var164 >= var189.hei || var189.collisions[var151 + var164 * var189.wid] & 1 != 0 && var189.collisions[var151 + var164 * var189.wid] & 4 == 0) {
+                        if (var189.hasColl(var151, var164) && var189.collisions[var151 + var164 * var189.wid] & 4 == 0) {
                             if (false) {
                                 if (arg0Owner2._level == null) {
                                     var36 = null;
@@ -2358,7 +2358,7 @@ class Wings extends Power {
                             var292 = arg0Owner2._level.map;
                         }
                         if (var173 >= 0 && var173 < var292.wid && var186 >= 0 && var186 < var292.hei) {
-                            if (var173 < 0 || var173 >= var292.wid || var186 < 0 || var186 >= var292.hei || var292.collisions[var173 + var186 * var292.wid] & 1 != 0 && var292.collisions[var173 + var186 * var292.wid] & 4 == 0) {
+                            if (var292.hasColl(var173, var186) && var292.collisions[var173 + var186 * var292.wid] & 4 == 0) {
                                 if (false) {
                                     if (arg0Owner2._level == null) {
                                         var49 = null;

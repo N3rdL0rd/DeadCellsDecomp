@@ -124,7 +124,7 @@ class HauntedArmor extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var26 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var24.wid || var26 < 0 || var26 >= var24.hei || var24.collisions[arg0Cx + var26 * var24.wid] & 1 != 0) {
+                if (var24.hasColl(arg0Cx, var26)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -197,7 +197,7 @@ class HauntedArmor extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -494,7 +494,7 @@ class HauntedArmor extends en.Mob {
                 }
                 eCx = e.cx;
                 eCy = e.cy;
-                var21 = eCx < 0 || eCx >= var18.wid || eCy < 0 || eCy >= var18.hei || var18.collisions[eCx + eCy * var18.wid] & 1 != 0;
+                var21 = var18.hasColl(eCx, eCy);
             }
             if (var21) {
                 var120 = super.sightCheckCase(e.cx - 1, e.cy, false, null) || super.sightCheckCase(e.cx + 1, e.cy, false, null);
@@ -514,7 +514,7 @@ class HauntedArmor extends en.Mob {
                         var167 = this._level.map;
                     }
                     if (var129 >= 0 && var129 < var167.wid && var142 >= 0 && var142 < var167.hei) {
-                        if (var129 < 0 || var129 >= var167.wid || var142 < 0 || var142 >= var167.hei || var167.collisions[var129 + var142 * var167.wid] & 1 != 0 && var167.collisions[var129 + var142 * var167.wid] & 4 == 0) {
+                        if (var167.hasColl(var129, var142) && var167.collisions[var129 + var142 * var167.wid] & 4 == 0) {
                             if (seeThroughOneWays2) {
                                 if (this._level == null) {
                                     var24 = null;
@@ -597,7 +597,7 @@ class HauntedArmor extends en.Mob {
                             var269 = this._level.map;
                         }
                         if (var151 >= 0 && var151 < var269.wid && var164 >= 0 && var164 < var269.hei) {
-                            if (var151 < 0 || var151 >= var269.wid || var164 < 0 || var164 >= var269.hei || var269.collisions[var151 + var164 * var269.wid] & 1 != 0 && var269.collisions[var151 + var164 * var269.wid] & 4 == 0) {
+                            if (var269.hasColl(var151, var164) && var269.collisions[var151 + var164 * var269.wid] & 4 == 0) {
                                 if (seeThroughOneWays2) {
                                     if (this._level == null) {
                                         var37 = null;
@@ -1008,7 +1008,7 @@ class HauntedArmor extends en.Mob {
             }
             var eCx2: Int = e.cx;
             var eCy2: Int = e.cy;
-            var708 = !(eCx2 < 0 || eCx2 >= var687.wid || eCy2 < 0 || eCy2 >= var687.hei || var687.collisions[eCx2 + eCy2 * var687.wid] & 1 != 0);
+            var708 = !(var687.hasColl(eCx2, eCy2));
         } else {
             var708 = false;
         }
@@ -1157,7 +1157,7 @@ class HauntedArmor extends en.Mob {
                     }
                     cx2 = aTarget2.cx;
                     cy2 = aTarget2.cy;
-                    var15 = cx2 < 0 || cx2 >= var13.wid || cy2 < 0 || cy2 >= var13.hei || var13.collisions[cx2 + cy2 * var13.wid] & 1 != 0;
+                    var15 = var13.hasColl(cx2, cy2);
                 }
                 if (var15) {
                     var100 = super.sightCheckCase(aTarget2.cx - 1, aTarget2.cy, false, null) || super.sightCheckCase(aTarget2.cx + 1, aTarget2.cy, false, null);
@@ -1177,7 +1177,7 @@ class HauntedArmor extends en.Mob {
                             var141 = this._level.map;
                         }
                         if (var107 >= 0 && var107 < var141.wid && var118 >= 0 && var118 < var141.hei) {
-                            if (var107 < 0 || var107 >= var141.wid || var118 < 0 || var118 >= var141.hei || var141.collisions[var107 + var118 * var141.wid] & 1 != 0 && var141.collisions[var107 + var118 * var141.wid] & 4 == 0) {
+                            if (var141.hasColl(var107, var118) && var141.collisions[var107 + var118 * var141.wid] & 4 == 0) {
                                 if (false) {
                                     if (this._level == null) {
                                         var18 = null;
@@ -1260,7 +1260,7 @@ class HauntedArmor extends en.Mob {
                                 var244 = this._level.map;
                             }
                             if (var127 >= 0 && var127 < var244.wid && var138 >= 0 && var138 < var244.hei) {
-                                if (var127 < 0 || var127 >= var244.wid || var138 < 0 || var138 >= var244.hei || var244.collisions[var127 + var138 * var244.wid] & 1 != 0 && var244.collisions[var127 + var138 * var244.wid] & 4 == 0) {
+                                if (var244.hasColl(var127, var138) && var244.collisions[var127 + var138 * var244.wid] & 4 == 0) {
                                     if (false) {
                                         if (this._level == null) {
                                             var37 = null;

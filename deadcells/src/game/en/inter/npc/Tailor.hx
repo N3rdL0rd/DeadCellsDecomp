@@ -419,7 +419,7 @@ class Tailor extends en.inter.Npc {
                 hCx = h.cx;
                 var hCy: Int;
                 hCy = h.cy;
-                var23 = hCx < 0 || hCx >= var21.wid || hCy < 0 || hCy >= var21.hei || var21.collisions[hCx + hCy * var21.wid] & 1 != 0;
+                var23 = var21.hasColl(hCx, hCy);
             }
             if (var23) {
                 var122 = super.sightCheckCase(h.cx - 1, h.cy, false, null) || super.sightCheckCase(h.cx + 1, h.cy, false, null);
@@ -445,7 +445,7 @@ class Tailor extends en.inter.Npc {
                     var var26: LevelMap;
                     var var41: Bool;
                     if (var128 >= 0 && var128 < var161.wid && var136 >= 0 && var136 < var161.hei) {
-                        if (var128 < 0 || var128 >= var161.wid || var136 < 0 || var136 >= var161.hei || var161.collisions[var128 + var136 * var161.wid] & 1 != 0 && var161.collisions[var128 + var136 * var161.wid] & 4 == 0) {
+                        if (var161.hasColl(var128, var136) && var161.collisions[var128 + var136 * var161.wid] & 4 == 0) {
                             if (false) {
                                 if (this._level == null) {
                                     var26 = null;
@@ -523,7 +523,7 @@ class Tailor extends en.inter.Npc {
                         var var39: LevelMap;
                         var var48: Bool;
                         if (var145 >= 0 && var145 < var263.wid && var158 >= 0 && var158 < var263.hei) {
-                            if (var145 < 0 || var145 >= var263.wid || var158 < 0 || var158 >= var263.hei || var263.collisions[var145 + var158 * var263.wid] & 1 != 0 && var263.collisions[var145 + var158 * var263.wid] & 4 == 0) {
+                            if (var263.hasColl(var145, var158) && var263.collisions[var145 + var158 * var263.wid] & 4 == 0) {
                                 if (false) {
                                     if (this._level == null) {
                                         var39 = null;
@@ -967,7 +967,7 @@ class Tailor extends en.inter.Npc {
                     var var724: LevelMap;
                     var var726: Int;
                     var var727: Int;
-                    if (hCx2 < 0 || hCx2 >= var687.wid || var692 < 0 || var692 >= var687.hei || var687.collisions[hCx2 + var692 * var687.wid] & 1 != 0) {
+                    if (var687.hasColl(hCx2, var692)) {
                         var hYr: Float;
                         hYr = h.yr;
                         var var712: LevelMap = (h._level == null ? null : h._level.map);

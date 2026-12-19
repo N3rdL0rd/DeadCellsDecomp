@@ -333,7 +333,7 @@ class CellShrine extends en.Interactive {
                     var var102: LevelMap;
                     var var104: Int;
                     var var105: Int;
-                    if (cx2 < 0 || cx2 >= var75.wid || var79 < 0 || var79 >= var75.hei || var75.collisions[cx2 + var79 * var75.wid] & 1 != 0) {
+                    if (var75.hasColl(cx2, var79)) {
                         var yr2: Float;
                         yr2 = this.yr;
                         var var9: LevelMap;
@@ -406,7 +406,7 @@ class CellShrine extends en.Interactive {
                     var var162: LevelMap;
                     var var164: Int;
                     var var165: Int;
-                    if (byCx < 0 || byCx >= var125.wid || var130 < 0 || var130 >= var125.hei || var125.collisions[byCx + var130 * var125.wid] & 1 != 0) {
+                    if (var125.hasColl(byCx, var130)) {
                         var byYr: Float;
                         byYr = by.yr;
                         var var150: LevelMap;
@@ -472,7 +472,7 @@ class CellShrine extends en.Interactive {
         var var26: Null<Int>;
         var var27: Entity;
         var var31: Bool;
-        if (!(cx3 < 0 || cx3 >= var185.wid || cy2 < 0 || cy2 >= var185.hei || var185.collisions[cx3 + cy2 * var185.wid] & 1 != 0)) {
+        if (!(var185.hasColl(cx3, cy2))) {
             var206 = false;
             var26 = null;
             var27 = by;
@@ -489,7 +489,7 @@ class CellShrine extends en.Interactive {
                 cx4 = this.cx;
                 var cy3: Int;
                 cy3 = this.cy;
-                var31 = cx4 < 0 || cx4 >= var209.wid || cy3 < 0 || cy3 >= var209.hei || var209.collisions[cx4 + cy3 * var209.wid] & 1 != 0;
+                var31 = var209.hasColl(cx4, cy3);
             }
         } else {
             return true;
@@ -518,7 +518,7 @@ class CellShrine extends en.Interactive {
             var var21: LevelMap;
             var var47: Bool;
             if (var250 >= 0 && var250 < var284.wid && var261 >= 0 && var261 < var284.hei) {
-                if (var250 < 0 || var250 >= var284.wid || var261 < 0 || var261 >= var284.hei || var284.collisions[var250 + var261 * var284.wid] & 1 != 0 && var284.collisions[var250 + var261 * var284.wid] & 4 == 0) {
+                if (var284.hasColl(var250, var261) && var284.collisions[var250 + var261 * var284.wid] & 4 == 0) {
                     if (var206) {
                         if (by._level == null) {
                             var21 = null;
@@ -611,7 +611,7 @@ class CellShrine extends en.Interactive {
                 var var45: LevelMap;
                 var var53: Bool;
                 if (var270 >= 0 && var270 < var386.wid && var281 >= 0 && var281 < var386.hei) {
-                    if (var270 < 0 || var270 >= var386.wid || var281 < 0 || var281 >= var386.hei || var386.collisions[var270 + var281 * var386.wid] & 1 != 0 && var386.collisions[var270 + var281 * var386.wid] & 4 == 0) {
+                    if (var386.hasColl(var270, var281) && var386.collisions[var270 + var281 * var386.wid] & 4 == 0) {
                         if (var206) {
                             if (by._level == null) {
                                 var45 = null;

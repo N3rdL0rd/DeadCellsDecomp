@@ -242,7 +242,7 @@ class Collector extends en.mob.Boss {
                 }
                 arg0Cx = this.cx;
                 var30 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var28.wid || var30 < 0 || var30 >= var28.hei || var28.collisions[arg0Cx + var30 * var28.wid] & 1 != 0) {
+                if (var28.hasColl(arg0Cx, var30)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         get2 = null;
@@ -320,7 +320,7 @@ class Collector extends en.mob.Boss {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         get2 = null;
@@ -395,7 +395,7 @@ class Collector extends en.mob.Boss {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         get2 = null;
@@ -470,7 +470,7 @@ class Collector extends en.mob.Boss {
                 }
                 arg0Cx = this.cx;
                 var27 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var25.wid || var27 < 0 || var27 >= var25.hei || var25.collisions[arg0Cx + var27 * var25.wid] & 1 != 0) {
+                if (var25.hasColl(arg0Cx, var27)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         get2 = null;
@@ -916,7 +916,7 @@ class Collector extends en.mob.Boss {
                     var28 = this._level.map;
                 }
                 collY2 = this.get_pf().collY;
-                if (tcx < 0 || tcx >= var28.wid || collY2 < 0 || collY2 >= var28.hei || var28.collisions[tcx + collY2 * var28.wid] & 1 != 0) {
+                if (var28.hasColl(tcx, collY2)) {
                     this._level.fx.mushroomAnnounce((tcx + 0.5) * 24.0, this.get_pf().collY * 24, this_ * 1.5);
                 }
             }
@@ -1009,7 +1009,7 @@ class Collector extends en.mob.Boss {
             var75 = this;
             cy2 = var75.cy;
             var76 = var75.cy + 1;
-            if (var74 < 0 || var74 >= var21.wid || var76 < 0 || var76 >= var21.hei || var21.collisions[var74 + var76 * var21.wid] & 1 != 0) {
+            if (var21.hasColl(var74, var76)) {
                 if (this._level == null) {
                     var26 = null;
                 } else {
@@ -1017,7 +1017,7 @@ class Collector extends en.mob.Boss {
                 }
                 var95 = this.cx + i;
                 cy3 = this.cy;
-                var112 = !(var95 < 0 || var95 >= var26.wid || cy3 < 0 || cy3 >= var26.hei || var26.collisions[var95 + cy3 * var26.wid] & 1 != 0);
+                var112 = !(var26.hasColl(var95, cy3));
             } else {
                 var112 = false;
             }
@@ -1038,7 +1038,7 @@ class Collector extends en.mob.Boss {
             var128 = this;
             cy4 = var128.cy;
             var131 = var128.cy + 1;
-            if (var127 < 0 || var127 >= var122.wid || var131 < 0 || var131 >= var122.hei || var122.collisions[var127 + var131 * var122.wid] & 1 != 0) {
+            if (var122.hasColl(var127, var131)) {
                 if (this._level == null) {
                     var151 = null;
                 } else {
@@ -1046,7 +1046,7 @@ class Collector extends en.mob.Boss {
                 }
                 var156 = this.cx - i;
                 cy5 = this.cy;
-                var176 = !(var156 < 0 || var156 >= var151.wid || cy5 < 0 || cy5 >= var151.hei || var151.collisions[var156 + cy5 * var151.wid] & 1 != 0);
+                var176 = !(var151.hasColl(var156, cy5));
             } else {
                 var176 = false;
             }
@@ -1078,7 +1078,7 @@ class Collector extends en.mob.Boss {
                         }
                         o1Cx = o1.cx;
                         var199 = o1.cy + 1;
-                        if (o1Cx < 0 || o1Cx >= var195.wid || var199 < 0 || var199 >= var195.hei || var195.collisions[o1Cx + var199 * var195.wid] & 1 != 0) {
+                        if (var195.hasColl(o1Cx, var199)) {
                             o1Yr = o1.yr;
                             if (o1._level == null) {
                                 var219 = null;
@@ -3692,7 +3692,7 @@ class Collector extends en.mob.Boss {
                         var var140: LevelMap;
                         var var142: Int;
                         var var143: Int;
-                        if (cx2 < 0 || cx2 >= var111.wid || var115 < 0 || var115 >= var111.hei || var111.collisions[cx2 + var115 * var111.wid] & 1 != 0) {
+                        if (var111.hasColl(cx2, var115)) {
                             var yr2: Float;
                             yr2 = this.yr;
                             var var26: LevelMap = (this._level == null ? null : this._level.map);
@@ -3795,7 +3795,7 @@ class Collector extends en.mob.Boss {
                                                 var var249: LevelMap;
                                                 var var251: Int;
                                                 var var252: Int;
-                                                if (cx3 < 0 || cx3 >= var210.wid || var215 < 0 || var215 >= var210.hei || var210.collisions[cx3 + var215 * var210.wid] & 1 != 0) {
+                                                if (var210.hasColl(cx3, var215)) {
                                                     var yr3: Float;
                                                     yr3 = this.yr;
                                                     var var235: LevelMap = (this._level == null ? null : this._level.map);
@@ -4574,7 +4574,7 @@ class Collector extends en.mob.Boss {
                     var140 = this.cx + 1;
                     var cy2: Int;
                     cy2 = this.cy;
-                    var19 = var140 < 0 || var140 >= var136.wid || cy2 < 0 || cy2 >= var136.hei || var136.collisions[var140 + cy2 * var136.wid] & 1 != 0;
+                    var19 = var136.hasColl(var140, cy2);
                 } else {
                     var19 = false;
                 }
@@ -4586,7 +4586,7 @@ class Collector extends en.mob.Boss {
                         var160 = this.cx - 1;
                         var cy3: Int;
                         cy3 = this.cy;
-                        var25 = var160 < 0 || var160 >= var156.wid || cy3 < 0 || cy3 >= var156.hei || var156.collisions[var160 + cy3 * var156.wid] & 1 != 0;
+                        var25 = var156.hasColl(var160, cy3);
                     } else {
                         var25 = false;
                     }

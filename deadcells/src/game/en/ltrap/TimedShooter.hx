@@ -32,7 +32,7 @@ class TimedShooter extends en.LevelTrap {
             var var16: LevelMap = (this._level == null ? null : this._level.map);
             var endCx: Int = this.end.cx;
             var endCy: Int = this.end.cy;
-            if (endCx < 0 || endCx >= var16.wid || endCy < 0 || endCy >= var16.hei || var16.collisions[endCx + endCy * var16.wid] & 1 != 0) {
+            if (var16.hasColl(endCx, endCy)) {
                 break;
             }
             var var51: Int = limit;

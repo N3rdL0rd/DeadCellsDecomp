@@ -211,7 +211,7 @@ class OldMobSkill extends OldSkill {
                 eCx = e.cx;
                 var eCy: Int;
                 eCy = e.cy;
-                var15 = eCx < 0 || eCx >= var13.wid || eCy < 0 || eCy >= var13.hei || var13.collisions[eCx + eCy * var13.wid] & 1 != 0;
+                var15 = var13.hasColl(eCx, eCy);
             }
             var var109: Bool;
             if (var15) {
@@ -238,7 +238,7 @@ class OldMobSkill extends OldSkill {
                     var var18: LevelMap;
                     var var39: Bool;
                     if (var116 >= 0 && var116 < var150.wid && var127 >= 0 && var127 < var150.hei) {
-                        if (var116 < 0 || var116 >= var150.wid || var127 < 0 || var127 >= var150.hei || var150.collisions[var116 + var127 * var150.wid] & 1 != 0 && var150.collisions[var116 + var127 * var150.wid] & 4 == 0) {
+                        if (var150.hasColl(var116, var127) && var150.collisions[var116 + var127 * var150.wid] & 4 == 0) {
                             if (false) {
                                 if (owner4._level == null) {
                                     var18 = null;
@@ -316,7 +316,7 @@ class OldMobSkill extends OldSkill {
                         var var37: LevelMap;
                         var var45: Bool;
                         if (var136 >= 0 && var136 < var252.wid && var147 >= 0 && var147 < var252.hei) {
-                            if (var136 < 0 || var136 >= var252.wid || var147 < 0 || var147 >= var252.hei || var252.collisions[var136 + var147 * var252.wid] & 1 != 0 && var252.collisions[var136 + var147 * var252.wid] & 4 == 0) {
+                            if (var252.hasColl(var136, var147) && var252.collisions[var136 + var147 * var252.wid] & 4 == 0) {
                                 if (false) {
                                     if (owner4._level == null) {
                                         var37 = null;

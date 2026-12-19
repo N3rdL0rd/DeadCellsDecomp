@@ -1529,7 +1529,7 @@ class LevelMap implements hxbit.Serializable {
         for (cx in var22...var9) {
             cy = this.hei - 1;
             while (maxY < cy) {
-                if (cx < 0 || cx >= this.wid || cy < 0 || cy >= this.hei || this.collisions[cx + cy * this.wid] & 1 != 0) {
+                if (this.hasColl(cx, cy)) {
                     var54 = !(cx < 0 || cx >= this.wid || cy - 1 < 0 || cy - 1 >= this.hei || this.collisions[cx + (cy - 1) * this.wid] & 1 != 0);
                 } else {
                     var54 = false;
@@ -3075,7 +3075,7 @@ class LevelMap implements hxbit.Serializable {
             var hei2: Int;
             hei2 = this.hei;
             for (cy in 0...hei2) {
-                var var17: Bool = (!(cx < 0 || cx >= this.wid || cy < 0 || cy >= this.hei || this.collisions[cx + cy * this.wid] & 1 != 0) ? cx >= 0 && cx < this.wid && cy - 1 >= 0 && cy - 1 < this.hei && this.collisions[cx + (cy - 1) * this.wid] & 512 != 0 : true);
+                var var17: Bool = (!(this.hasColl(cx, cy)) ? cx >= 0 && cx < this.wid && cy - 1 >= 0 && cy - 1 < this.hei && this.collisions[cx + (cy - 1) * this.wid] & 512 != 0 : true);
                 if (var17) {
                     continue;
                 }
@@ -3281,7 +3281,7 @@ class LevelMap implements hxbit.Serializable {
         var cy: Int = doorY;
         var var16: Int = right + 1;
         for (cx in left...var16) {
-            if (!(cx < 0 || cx >= this.wid || doorY < 0 || doorY >= this.hei || this.collisions[cx + doorY * this.wid] & 1 != 0)) {
+            if (!(this.hasColl(cx, doorY))) {
                 if (cx >= 0 && cx < this.wid && doorY >= 0 && doorY < this.hei) {
                     if (this.collisions[cx + doorY * this.wid] & 512 != 0) {
                         continue;
@@ -3551,7 +3551,7 @@ class LevelMap implements hxbit.Serializable {
             var10 = cy + hei;
             for (y in cy...var10) {
                 var var18: Bool;
-                if ((x < 0 || x >= this.wid || y < 0 || y >= this.hei || this.collisions[x + y * this.wid] & 1 != 0) == wantedColl) {
+                if ((this.hasColl(x, y)) == wantedColl) {
                     if (x >= 0 && x < this.wid && y >= 0 && y < this.hei) {
                         if (this.collisions[x + y * this.wid] & 32 == 0) {
                             if (x >= 0 && x < this.wid && y >= 0 && y < this.hei) {
@@ -3681,7 +3681,7 @@ class LevelMap implements hxbit.Serializable {
     public function getGroundY(cx: Int, cy: Int): Int {
         while (true) {
             var y1: Int = cy + 1;
-            var bad: Bool = cx < 0 || cx >= this.wid || y1 < 0 || y1 >= this.hei || this.collisions[cx + y1 * this.wid] & 1 != 0;
+            var bad: Bool = this.hasColl(cx, y1);
             if (bad) {
                 break;
             }
@@ -4135,7 +4135,7 @@ class LevelMap implements hxbit.Serializable {
         for (cx in 0...wid2) {
             hei2 = this.hei;
             for (cy in 0...hei2) {
-                p.setPixel(cx, cy, (cx < 0 || cx >= this.wid || cy < 0 || cy >= this.hei || this.collisions[cx + cy * this.wid] & 1 != 0 ? -1 : -16777216));
+                p.setPixel(cx, cy, (this.hasColl(cx, cy) ? -1 : -16777216));
             }
         }
         var tsrc: h3d.mat.Texture = h3d.mat.Texture.fromPixels(p, null);
@@ -4175,7 +4175,7 @@ class LevelMap implements hxbit.Serializable {
                 if (visibleCheck) {
                     hasCol = cx < 0 || cx >= this.wid || cy < 0 || cy >= this.hei || this.collisions[cx + cy * this.wid] & 225 == 1;
                 } else {
-                    hasCol = cx < 0 || cx >= this.wid || cy < 0 || cy >= this.hei || this.collisions[cx + cy * this.wid] & 1 != 0;
+                    hasCol = this.hasColl(cx, cy);
                 }
                 var var71: Bool;
                 if (hasCol && visibleCheck) {
@@ -5710,6 +5710,13 @@ class LevelMap implements hxbit.Serializable {
             __ctx.inPos += 4;
         }
         this.seed = var389;
+    }
+
+    public inline function hasColl(cx: Int, cy: Int): Bool {
+        if (cx >= 0 && cx < this.wid && cy >= 0 && cy < this.hei) {
+            return this.collisions[cx + cy * this.wid] & 1 != 0;
+        }
+        return true;
     }
 }
 

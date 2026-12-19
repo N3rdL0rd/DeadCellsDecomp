@@ -65,7 +65,7 @@ class MultiCrossBow extends tool.weap.BaseBow {
                     }
                     eCx = e.cx;
                     var52 = e.cy + 1;
-                    if (eCx < 0 || eCx >= var47.wid || var52 < 0 || var52 >= var47.hei || var47.collisions[eCx + var52 * var47.wid] & 1 != 0) {
+                    if (var47.hasColl(eCx, var52)) {
                         eYr = e.yr;
                         if (e._level == null) {
                             var20 = null;

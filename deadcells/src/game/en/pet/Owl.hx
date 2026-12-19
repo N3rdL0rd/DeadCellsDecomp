@@ -3496,7 +3496,7 @@ class Owl extends en.Pet {
                     }
                     cx2 = target3.cx;
                     cy2 = target3.cy;
-                    var36 = cx2 < 0 || cx2 >= var34.wid || cy2 < 0 || cy2 >= var34.hei || var34.collisions[cx2 + cy2 * var34.wid] & 1 != 0;
+                    var36 = var34.hasColl(cx2, cy2);
                 }
                 if (var36) {
                     var178 = parent3.sightCheckCase(target3.cx - 1, target3.cy, false, null) || parent3.sightCheckCase(target3.cx + 1, target3.cy, false, null);
@@ -3516,7 +3516,7 @@ class Owl extends en.Pet {
                             var225 = parent3._level.map;
                         }
                         if (var187 >= 0 && var187 < var225.wid && var200 >= 0 && var200 < var225.hei) {
-                            if (var187 < 0 || var187 >= var225.wid || var200 < 0 || var200 >= var225.hei || var225.collisions[var187 + var200 * var225.wid] & 1 != 0 && var225.collisions[var187 + var200 * var225.wid] & 4 == 0) {
+                            if (var225.hasColl(var187, var200) && var225.collisions[var187 + var200 * var225.wid] & 4 == 0) {
                                 if (false) {
                                     if (parent3._level == null) {
                                         var39 = null;
@@ -3599,7 +3599,7 @@ class Owl extends en.Pet {
                                 var328 = parent3._level.map;
                             }
                             if (var209 >= 0 && var209 < var328.wid && var222 >= 0 && var222 < var328.hei) {
-                                if (var209 < 0 || var209 >= var328.wid || var222 < 0 || var222 >= var328.hei || var328.collisions[var209 + var222 * var328.wid] & 1 != 0 && var328.collisions[var209 + var222 * var328.wid] & 4 == 0) {
+                                if (var328.hasColl(var209, var222) && var328.collisions[var209 + var222 * var328.wid] & 4 == 0) {
                                     if (false) {
                                         if (parent3._level == null) {
                                             var52 = null;
@@ -4606,7 +4606,7 @@ class Owl extends en.Pet {
                     }
                     cx3 = target8.cx;
                     cy3 = target8.cy;
-                    var1355 = cx3 < 0 || cx3 >= var1335.wid || cy3 < 0 || cy3 >= var1335.hei || var1335.collisions[cx3 + cy3 * var1335.wid] & 1 != 0;
+                    var1355 = var1335.hasColl(cx3, cy3);
                 }
                 if (var1355) {
                     var1371 = super.sightCheckCase(target8.cx - 1, target8.cy, false, null) || super.sightCheckCase(target8.cx + 1, target8.cy, false, null);
@@ -4626,7 +4626,7 @@ class Owl extends en.Pet {
                             var1421 = this._level.map;
                         }
                         if (var1380 >= 0 && var1380 < var1421.wid && var1393 >= 0 && var1393 < var1421.hei) {
-                            if (var1380 < 0 || var1380 >= var1421.wid || var1393 < 0 || var1393 >= var1421.hei || var1421.collisions[var1380 + var1393 * var1421.wid] & 1 != 0 && var1421.collisions[var1380 + var1393 * var1421.wid] & 4 == 0) {
+                            if (var1421.hasColl(var1380, var1393) && var1421.collisions[var1380 + var1393 * var1421.wid] & 4 == 0) {
                                 if (false) {
                                     if (this._level == null) {
                                         var1457 = null;
@@ -4709,7 +4709,7 @@ class Owl extends en.Pet {
                                 var1535 = this._level.map;
                             }
                             if (var1402 >= 0 && var1402 < var1535.wid && var1415 >= 0 && var1415 < var1535.hei) {
-                                if (var1402 < 0 || var1402 >= var1535.wid || var1415 < 0 || var1415 >= var1535.hei || var1535.collisions[var1402 + var1415 * var1535.wid] & 1 != 0 && var1535.collisions[var1402 + var1415 * var1535.wid] & 4 == 0) {
+                                if (var1535.hasColl(var1402, var1415) && var1535.collisions[var1402 + var1415 * var1535.wid] & 4 == 0) {
                                     if (false) {
                                         if (this._level == null) {
                                             var1571 = null;

@@ -95,7 +95,7 @@ class FlyingShooter extends en.Mob {
         }
         var arg0Cx: Int = this.cx;
         var arg0Cy: Int = this.cy;
-        return !(arg0Cx < 0 || arg0Cx >= var13.wid || arg0Cy < 0 || arg0Cy >= var13.hei || var13.collisions[arg0Cx + arg0Cy * var13.wid] & 1 != 0);
+        return !(var13.hasColl(arg0Cx, arg0Cy));
     };
         atk.dynNeedFacing = () -> false;
         atk.dynOnChargeStart = function() {
@@ -243,13 +243,13 @@ class FlyingShooter extends en.Mob {
                     var var217: Int;
                     var217 = item2.y + 1;
                     var var250: Bool;
-                    if (x3 < 0 || x3 >= var39.wid || var217 < 0 || var217 >= var39.hei || var39.collisions[x3 + var217 * var39.wid] & 1 != 0) {
+                    if (var39.hasColl(x3, var217)) {
                         var var43: LevelMap = (this._level == null ? null : this._level.map);
                         var x7: Int;
                         x7 = item2.x;
                         var y6: Int;
                         y6 = item2.y;
-                        var250 = !(x7 < 0 || x7 >= var43.wid || y6 < 0 || y6 >= var43.hei || var43.collisions[x7 + y6 * var43.wid] & 1 != 0);
+                        var250 = !(var43.hasColl(x7, y6));
                     } else {
                         var250 = false;
                     }

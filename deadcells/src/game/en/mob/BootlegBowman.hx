@@ -72,7 +72,7 @@ class BootlegBowman extends en.mob.BootlegBase {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -150,7 +150,7 @@ class BootlegBowman extends en.mob.BootlegBase {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -1207,7 +1207,7 @@ class BootlegBowman extends en.mob.BootlegBase {
                     var var59: LevelMap;
                     var var61: Int;
                     var var62: Int;
-                    if (cx2 < 0 || cx2 >= var33.wid || var35 < 0 || var35 >= var33.hei || var33.collisions[cx2 + var35 * var33.wid] & 1 != 0) {
+                    if (var33.hasColl(cx2, var35)) {
                         var yr2: Float;
                         yr2 = this.yr;
                         var var9: LevelMap;

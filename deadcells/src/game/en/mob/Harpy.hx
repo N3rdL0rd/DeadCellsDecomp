@@ -76,7 +76,7 @@ class Harpy extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var26 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var24.wid || var26 < 0 || var26 >= var24.hei || var24.collisions[arg0Cx + var26 * var24.wid] & 1 != 0) {
+                if (var24.hasColl(arg0Cx, var26)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         loader = null;
@@ -151,7 +151,7 @@ class Harpy extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         loader = null;
@@ -240,7 +240,7 @@ class Harpy extends en.Mob {
         }
         var arg0Cx: Int = this.cx;
         var arg0Cy: Int = this.cy;
-        return !(arg0Cx < 0 || arg0Cx >= var6.wid || arg0Cy < 0 || arg0Cy >= var6.hei || var6.collisions[arg0Cx + arg0Cy * var6.wid] & 1 != 0);
+        return !(var6.hasColl(arg0Cx, arg0Cy));
     };
         atk.dynOnChargeStart = () -> {
         if (this.get_mvFly() != null) {
@@ -505,7 +505,7 @@ class Harpy extends en.Mob {
                 eCx = e.cx;
                 var eCy: Int;
                 eCy = e.cy;
-                var20 = eCx < 0 || eCx >= var17.wid || eCy < 0 || eCy >= var17.hei || var17.collisions[eCx + eCy * var17.wid] & 1 != 0;
+                var20 = var17.hasColl(eCx, eCy);
             }
         } else {
             return false;
@@ -534,7 +534,7 @@ class Harpy extends en.Mob {
             var var23: LevelMap;
             var var38: Bool;
             if (var125 >= 0 && var125 < var163.wid && var138 >= 0 && var138 < var163.hei) {
-                if (var125 < 0 || var125 >= var163.wid || var138 < 0 || var138 >= var163.hei || var163.collisions[var125 + var138 * var163.wid] & 1 != 0 && var163.collisions[var125 + var138 * var163.wid] & 4 == 0) {
+                if (var163.hasColl(var125, var138) && var163.collisions[var125 + var138 * var163.wid] & 4 == 0) {
                     if (var12) {
                         if (this._level == null) {
                             var23 = null;
@@ -627,7 +627,7 @@ class Harpy extends en.Mob {
                 var var36: LevelMap;
                 var var44: Bool;
                 if (var147 >= 0 && var147 < var265.wid && var160 >= 0 && var160 < var265.hei) {
-                    if (var147 < 0 || var147 >= var265.wid || var160 < 0 || var160 >= var265.hei || var265.collisions[var147 + var160 * var265.wid] & 1 != 0 && var265.collisions[var147 + var160 * var265.wid] & 4 == 0) {
+                    if (var265.hasColl(var147, var160) && var265.collisions[var147 + var160 * var265.wid] & 4 == 0) {
                         if (var12) {
                             if (this._level == null) {
                                 var36 = null;
@@ -1225,13 +1225,13 @@ class Harpy extends en.Mob {
                         var y2: Int;
                         y2 = var43.y;
                         var var407: Bool;
-                        if (!(x2 < 0 || x2 >= var44.wid || y2 < 0 || y2 >= var44.hei || var44.collisions[x2 + y2 * var44.wid] & 1 != 0)) {
+                        if (!(var44.hasColl(x2, y2))) {
                             var var48: LevelMap = (this._level == null ? null : this._level.map);
                             var x3: Int;
                             x3 = var43.x;
                             var var392: Int;
                             var392 = var43.y + 1;
-                            var407 = !(x3 < 0 || x3 >= var48.wid || var392 < 0 || var392 >= var48.hei || var48.collisions[x3 + var392 * var48.wid] & 1 != 0);
+                            var407 = !(var48.hasColl(x3, var392));
                         } else {
                             var407 = false;
                         }
@@ -1242,7 +1242,7 @@ class Harpy extends en.Mob {
                             var413 = var43.x - 1;
                             var y3: Int;
                             y3 = var43.y;
-                            var431 = !(var413 < 0 || var413 >= var409.wid || y3 < 0 || y3 >= var409.hei || var409.collisions[var413 + y3 * var409.wid] & 1 != 0);
+                            var431 = !(var409.hasColl(var413, y3));
                         } else {
                             var431 = false;
                         }
@@ -1253,7 +1253,7 @@ class Harpy extends en.Mob {
                             var437 = var43.x + 1;
                             var y4: Int;
                             y4 = var43.y;
-                            var455 = !(var437 < 0 || var437 >= var433.wid || y4 < 0 || y4 >= var433.hei || var433.collisions[var437 + y4 * var433.wid] & 1 != 0);
+                            var455 = !(var433.hasColl(var437, y4));
                         } else {
                             var455 = false;
                         }

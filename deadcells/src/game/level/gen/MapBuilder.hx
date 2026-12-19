@@ -672,7 +672,7 @@ class MapBuilder {
                         for (dy in 0...rdY5) {
                             var544 = rd.y - 1 - dy;
                             if (inRoomCells[cx + var544 * dat.wid]) {
-                                if (cx < 0 || cx >= dat.wid || var544 < 0 || var544 >= dat.hei || dat.collisions[cx + var544 * dat.wid] & 1 != 0) {
+                                if (dat.hasColl(cx, var544)) {
                                     break;
                                 }
                             }

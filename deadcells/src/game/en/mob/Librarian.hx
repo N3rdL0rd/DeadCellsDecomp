@@ -469,7 +469,7 @@ class Librarian extends en.Mob {
         while (true) {
             var var3: LevelMap = (this._level == null ? null : this._level.map);
             var cx2: Int = this.cx;
-            if (!(cx2 < 0 || cx2 >= var3.wid || cy < 0 || cy >= var3.hei || var3.collisions[cx2 + cy * var3.wid] & 1 != 0)) {
+            if (!(var3.hasColl(cx2, cy))) {
                 break;
             }
             var var8: LevelMap = (this._level == null ? null : this._level.map);
@@ -614,7 +614,7 @@ class Librarian extends en.Mob {
                 }
                 eCx = e.cx;
                 eCy = e.cy;
-                var19 = eCx < 0 || eCx >= var16.wid || eCy < 0 || eCy >= var16.hei || var16.collisions[eCx + eCy * var16.wid] & 1 != 0;
+                var19 = var16.hasColl(eCx, eCy);
             }
             if (var19) {
                 var115 = super.sightCheckCase(e.cx - 1, e.cy, false, null) || super.sightCheckCase(e.cx + 1, e.cy, false, null);
@@ -634,7 +634,7 @@ class Librarian extends en.Mob {
                         var162 = this._level.map;
                     }
                     if (var124 >= 0 && var124 < var162.wid && var137 >= 0 && var137 < var162.hei) {
-                        if (var124 < 0 || var124 >= var162.wid || var137 < 0 || var137 >= var162.hei || var162.collisions[var124 + var137 * var162.wid] & 1 != 0 && var162.collisions[var124 + var137 * var162.wid] & 4 == 0) {
+                        if (var162.hasColl(var124, var137) && var162.collisions[var124 + var137 * var162.wid] & 4 == 0) {
                             if (this._level == null) {
                                 var22 = null;
                             } else {
@@ -709,7 +709,7 @@ class Librarian extends en.Mob {
                             var264 = this._level.map;
                         }
                         if (var146 >= 0 && var146 < var264.wid && var159 >= 0 && var159 < var264.hei) {
-                            if (var146 < 0 || var146 >= var264.wid || var159 < 0 || var159 >= var264.hei || var264.collisions[var146 + var159 * var264.wid] & 1 != 0 && var264.collisions[var146 + var159 * var264.wid] & 4 == 0) {
+                            if (var264.hasColl(var146, var159) && var264.collisions[var146 + var159 * var264.wid] & 4 == 0) {
                                 if (this._level == null) {
                                     var35 = null;
                                 } else {
@@ -1092,7 +1092,7 @@ class Librarian extends en.Mob {
             }
             var eCx2: Int = e.cx;
             var eCy2: Int = e.cy;
-            var703 = !(eCx2 < 0 || eCx2 >= var682.wid || eCy2 < 0 || eCy2 >= var682.hei || var682.collisions[eCx2 + eCy2 * var682.wid] & 1 != 0);
+            var703 = !(var682.hasColl(eCx2, eCy2));
         } else {
             var703 = false;
         }

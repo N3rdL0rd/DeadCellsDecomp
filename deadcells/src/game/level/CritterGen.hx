@@ -362,14 +362,14 @@ class CritterGen {
                     var var547: Int;
                     var547 = var60.y - 1;
                     var var583: Bool;
-                    if (x2 < 0 || x2 >= levelMap2.wid || var547 < 0 || var547 >= levelMap2.hei || levelMap2.collisions[x2 + var547 * levelMap2.wid] & 1 != 0) {
+                    if (levelMap2.hasColl(x2, var547)) {
                         var levelMap3: LevelMap;
                         levelMap3 = this.level.map;
                         var x3: Int;
                         x3 = var60.x;
                         var y2: Int;
                         y2 = var60.y;
-                        var583 = !(x3 < 0 || x3 >= levelMap3.wid || y2 < 0 || y2 >= levelMap3.hei || levelMap3.collisions[x3 + y2 * levelMap3.wid] & 1 != 0);
+                        var583 = !(levelMap3.hasColl(x3, y2));
                     } else {
                         var583 = false;
                     }

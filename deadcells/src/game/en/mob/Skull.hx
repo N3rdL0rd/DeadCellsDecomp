@@ -134,7 +134,7 @@ class Skull extends en.Mob {
                 cx2 = this.cx;
                 var var40: Int;
                 var40 = Std.int(this.groundY / 24.0);
-                fx2.lightningWallBase(var223 * 24.0, groundY2, c1, c2, cx2 < 0 || cx2 >= var43.wid || var40 < 0 || var40 >= var43.hei || var43.collisions[cx2 + var40 * var43.wid] & 1 != 0);
+                fx2.lightningWallBase(var223 * 24.0, groundY2, c1, c2, var43.hasColl(cx2, var40));
             }
             if (this.ceilY >= 0.0) {
                 this._level.fx.lightningWall((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (this.cx + this.xr) * 24.0, this.ceilY, this.dx * 24.0, 0.0, c1, c2, null, null);
@@ -149,7 +149,7 @@ class Skull extends en.Mob {
                 cx3 = this.cx;
                 var var297: Int;
                 var297 = Std.int((this.ceilY - 1.0) / 24.0);
-                fx3.lightningWallBase(var284 * 24.0, ceilY2, c1, c2, cx3 < 0 || cx3 >= var289.wid || var297 < 0 || var297 >= var289.hei || var289.collisions[cx3 + var297 * var289.wid] & 1 != 0);
+                fx3.lightningWallBase(var284 * 24.0, ceilY2, c1, c2, var289.hasColl(cx3, var297));
             }
         }
         if (this.cd.fastCheck.exists(134217728)) {
@@ -212,7 +212,7 @@ class Skull extends en.Mob {
         }
         var cx2: Int = this.cx;
         var cy2: Int = this.cy;
-        if (cx2 < 0 || cx2 >= var24.wid || cy2 < 0 || cy2 >= var24.hei || var24.collisions[cx2 + cy2 * var24.wid] & 1 != 0) {
+        if (var24.hasColl(cx2, cy2)) {
             this._level.fx.deflagration((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 48.0, 16757504, 15812366);
             super.destroy();
         }
@@ -226,7 +226,7 @@ class Skull extends en.Mob {
             }
             var cx3: Int = this.cx;
             var cy3: Int = this.cy;
-            if (!(cx3 < 0 || cx3 >= var27.wid || cy3 < 0 || cy3 >= var27.hei || var27.collisions[cx3 + cy3 * var27.wid] & 1 != 0)) {
+            if (!(var27.hasColl(cx3, cy3))) {
                 var distToCeilCase2: Float;
                 distToCeilCase2 = super.distToCeilCase(null);
                 if (cast(this.wallSkill.props.distance, Float) >= distToCeilCase2) {
@@ -251,7 +251,7 @@ class Skull extends en.Mob {
             }
             var cx4: Int = this.cx;
             var cy4: Int = this.cy;
-            if (!(cx4 < 0 || cx4 >= var201.wid || cy4 < 0 || cy4 >= var201.hei || var201.collisions[cx4 + cy4 * var201.wid] & 1 != 0)) {
+            if (!(var201.hasColl(cx4, cy4))) {
                 var distToGroundCase2: Float;
                 distToGroundCase2 = super.distToGroundCase();
                 if (cast(this.wallSkill.props.distance, Float) >= distToGroundCase2) {
@@ -279,7 +279,7 @@ class Skull extends en.Mob {
             }
             var cx5: Int = this.cx;
             var cy5: Int = this.cy;
-            var273 = !(cx5 < 0 || cx5 >= var253.wid || cy5 < 0 || cy5 >= var253.hei || var253.collisions[cx5 + cy5 * var253.wid] & 1 != 0);
+            var273 = !(var253.hasColl(cx5, cy5));
         } else {
             var273 = false;
         }

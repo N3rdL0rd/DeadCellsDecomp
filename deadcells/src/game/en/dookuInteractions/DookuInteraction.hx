@@ -242,13 +242,13 @@ class DookuInteraction {
                 var var60: Int;
                 var60 = item2.y - 1;
                 var var92: Bool;
-                if (!(x2 < 0 || x2 >= var27.wid || var60 < 0 || var60 >= var27.hei || var27.collisions[x2 + var60 * var27.wid] & 1 != 0)) {
+                if (!(var27.hasColl(x2, var60))) {
                     var var31: LevelMap = (target._level == null ? null : target._level.map);
                     var x3: Int;
                     x3 = item2.x;
                     var y2: Int;
                     y2 = item2.y;
-                    var92 = !(x3 < 0 || x3 >= var31.wid || y2 < 0 || y2 >= var31.hei || var31.collisions[x3 + y2 * var31.wid] & 1 != 0);
+                    var92 = !(var31.hasColl(x3, y2));
                 } else {
                     var92 = false;
                 }
@@ -259,7 +259,7 @@ class DookuInteraction {
                     x4 = item2.x;
                     var var99: Int;
                     var99 = item2.y + 1;
-                    var38 = x4 < 0 || x4 >= var94.wid || var99 < 0 || var99 >= var94.hei || var94.collisions[x4 + var99 * var94.wid] & 1 != 0;
+                    var38 = var94.hasColl(x4, var99);
                 } else {
                     var38 = false;
                 }

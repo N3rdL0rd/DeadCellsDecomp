@@ -156,7 +156,7 @@ class Club extends tool.Cooldown.Weapon {
                     var var164: LevelMap;
                     var var166: Int;
                     var var167: Int;
-                    if (cx2 < 0 || cx2 >= var133.wid || var138 < 0 || var138 >= var133.hei || var133.collisions[cx2 + var138 * var133.wid] & 1 != 0) {
+                    if (var133.hasColl(cx2, var138)) {
                         var yr2: Float;
                         yr2 = owner3.yr;
                         var var27: LevelMap = (owner3._level == null ? null : owner3._level.map);
@@ -218,7 +218,7 @@ class Club extends tool.Cooldown.Weapon {
                     var var236: LevelMap;
                     var var238: Int;
                     var var239: Int;
-                    if (cx3 < 0 || cx3 >= var197.wid || var202 < 0 || var202 >= var197.hei || var197.collisions[cx3 + var202 * var197.wid] & 1 != 0) {
+                    if (var197.hasColl(cx3, var202)) {
                         var yr3: Float;
                         yr3 = owner4.yr;
                         var var222: LevelMap = (owner4._level == null ? null : owner4._level.map);

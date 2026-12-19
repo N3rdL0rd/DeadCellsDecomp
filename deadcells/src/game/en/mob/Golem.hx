@@ -92,7 +92,7 @@ class Golem extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -169,7 +169,7 @@ class Golem extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -345,7 +345,7 @@ class Golem extends en.Mob {
             var50 = this;
             cy2 = var50.cy;
             var51 = var50.cy + 1;
-            if (var49 < 0 || var49 >= var6.wid || var51 < 0 || var51 >= var6.hei || var6.collisions[var49 + var51 * var6.wid] & 1 != 0) {
+            if (var6.hasColl(var49, var51)) {
                 if (this._level == null) {
                     var13 = null;
                 } else {
@@ -353,7 +353,7 @@ class Golem extends en.Mob {
                 }
                 var70 = this.cx + i;
                 cy3 = this.cy;
-                var87 = !(var70 < 0 || var70 >= var13.wid || cy3 < 0 || cy3 >= var13.hei || var13.collisions[var70 + cy3 * var13.wid] & 1 != 0);
+                var87 = !(var13.hasColl(var70, cy3));
             } else {
                 var87 = false;
             }
@@ -374,7 +374,7 @@ class Golem extends en.Mob {
             var103 = this;
             cy4 = var103.cy;
             var106 = var103.cy + 1;
-            if (var102 < 0 || var102 >= var97.wid || var106 < 0 || var106 >= var97.hei || var97.collisions[var102 + var106 * var97.wid] & 1 != 0) {
+            if (var97.hasColl(var102, var106)) {
                 if (this._level == null) {
                     var126 = null;
                 } else {
@@ -382,7 +382,7 @@ class Golem extends en.Mob {
                 }
                 var131 = this.cx - i;
                 cy5 = this.cy;
-                var151 = !(var131 < 0 || var131 >= var126.wid || cy5 < 0 || cy5 >= var126.hei || var126.collisions[var131 + cy5 * var126.wid] & 1 != 0);
+                var151 = !(var126.hasColl(var131, cy5));
             } else {
                 var151 = false;
             }
@@ -415,7 +415,7 @@ class Golem extends en.Mob {
                         }
                         o1Cx = o1.cx;
                         var176 = o1.cy + 1;
-                        if (o1Cx < 0 || o1Cx >= var172.wid || var176 < 0 || var176 >= var172.hei || var172.collisions[o1Cx + var176 * var172.wid] & 1 != 0) {
+                        if (var172.hasColl(o1Cx, var176)) {
                             o1Yr = o1.yr;
                             if (o1._level == null) {
                                 var196 = null;
@@ -553,7 +553,7 @@ class Golem extends en.Mob {
                 }
                 cx2 = nemesisTarget4.cx;
                 var109 = nemesisTarget4.cy + 1;
-                if (cx2 < 0 || cx2 >= var105.wid || var109 < 0 || var109 >= var105.hei || var105.collisions[cx2 + var109 * var105.wid] & 1 != 0) {
+                if (var105.hasColl(cx2, var109)) {
                     yr2 = nemesisTarget4.yr;
                     if (nemesisTarget4._level == null) {
                         var32 = null;

@@ -1077,7 +1077,7 @@ class CursedChest extends en.Interactive {
                     }
                     cx2 = this.cx;
                     var553 = this.cy + 1;
-                    if (cx2 < 0 || cx2 >= var550.wid || var553 < 0 || var553 >= var550.hei || var550.collisions[cx2 + var553 * var550.wid] & 1 != 0) {
+                    if (var550.hasColl(cx2, var553)) {
                         yr2 = this.yr;
                         if (this._level == null) {
                             var40 = null;
@@ -1229,7 +1229,7 @@ class CursedChest extends en.Interactive {
                 cx2 = gameHero2.cx;
                 var cy2: Int;
                 cy2 = gameHero2.cy;
-                var27 = cx2 < 0 || cx2 >= var26.wid || cy2 < 0 || cy2 >= var26.hei || var26.collisions[cx2 + cy2 * var26.wid] & 1 != 0;
+                var27 = var26.hasColl(cx2, cy2);
             }
             if (var27) {
                 var176 = super.sightCheckCase(gameHero2.cx - 1, gameHero2.cy, false, null) || super.sightCheckCase(gameHero2.cx + 1, gameHero2.cy, false, null);
@@ -1255,7 +1255,7 @@ class CursedChest extends en.Interactive {
                     var var29: LevelMap;
                     var var44: Bool;
                     if (var185 >= 0 && var185 < var223.wid && var198 >= 0 && var198 < var223.hei) {
-                        if (var185 < 0 || var185 >= var223.wid || var198 < 0 || var198 >= var223.hei || var223.collisions[var185 + var198 * var223.wid] & 1 != 0 && var223.collisions[var185 + var198 * var223.wid] & 4 == 0) {
+                        if (var223.hasColl(var185, var198) && var223.collisions[var185 + var198 * var223.wid] & 4 == 0) {
                             if (false) {
                                 if (this._level == null) {
                                     var29 = null;
@@ -1333,7 +1333,7 @@ class CursedChest extends en.Interactive {
                         var var42: LevelMap;
                         var var51: Bool;
                         if (var207 >= 0 && var207 < var325.wid && var220 >= 0 && var220 < var325.hei) {
-                            if (var207 < 0 || var207 >= var325.wid || var220 < 0 || var220 >= var325.hei || var325.collisions[var207 + var220 * var325.wid] & 1 != 0 && var325.collisions[var207 + var220 * var325.wid] & 4 == 0) {
+                            if (var325.hasColl(var207, var220) && var325.collisions[var207 + var220 * var325.wid] & 4 == 0) {
                                 if (false) {
                                     if (this._level == null) {
                                         var42 = null;
@@ -1827,7 +1827,7 @@ class CursedChest extends en.Interactive {
                 cx3 = gameHero4.cx;
                 var cy3: Int;
                 cy3 = gameHero4.cy;
-                var851 = cx3 < 0 || cx3 >= var831.wid || cy3 < 0 || cy3 >= var831.hei || var831.collisions[cx3 + cy3 * var831.wid] & 1 != 0;
+                var851 = var831.hasColl(cx3, cy3);
             }
             if (var851) {
                 var867 = super.sightCheckCase(gameHero4.cx - 1, gameHero4.cy, false, null) || super.sightCheckCase(gameHero4.cx + 1, gameHero4.cy, false, null);
@@ -1853,7 +1853,7 @@ class CursedChest extends en.Interactive {
                     var var953: LevelMap;
                     var var1008: Bool;
                     if (var876 >= 0 && var876 < var917.wid && var889 >= 0 && var889 < var917.hei) {
-                        if (var876 < 0 || var876 >= var917.wid || var889 < 0 || var889 >= var917.hei || var917.collisions[var876 + var889 * var917.wid] & 1 != 0 && var917.collisions[var876 + var889 * var917.wid] & 4 == 0) {
+                        if (var917.hasColl(var876, var889) && var917.collisions[var876 + var889 * var917.wid] & 4 == 0) {
                             if (false) {
                                 if (this._level == null) {
                                     var953 = null;
@@ -1931,7 +1931,7 @@ class CursedChest extends en.Interactive {
                         var var1067: LevelMap;
                         var var1122: Bool;
                         if (var898 >= 0 && var898 < var1031.wid && var911 >= 0 && var911 < var1031.hei) {
-                            if (var898 < 0 || var898 >= var1031.wid || var911 < 0 || var911 >= var1031.hei || var1031.collisions[var898 + var911 * var1031.wid] & 1 != 0 && var1031.collisions[var898 + var911 * var1031.wid] & 4 == 0) {
+                            if (var1031.hasColl(var898, var911) && var1031.collisions[var898 + var911 * var1031.wid] & 4 == 0) {
                                 if (false) {
                                     if (this._level == null) {
                                         var1067 = null;
@@ -2424,7 +2424,7 @@ class CursedChest extends en.Interactive {
                     cx4 = gameHero6.cx;
                     var cy4: Int;
                     cy4 = gameHero6.cy;
-                    var1537 = cx4 < 0 || cx4 >= var1517.wid || cy4 < 0 || cy4 >= var1517.hei || var1517.collisions[cx4 + cy4 * var1517.wid] & 1 != 0;
+                    var1537 = var1517.hasColl(cx4, cy4);
                 }
                 var var1553: Bool;
                 if (var1537) {
@@ -2451,7 +2451,7 @@ class CursedChest extends en.Interactive {
                         var var1639: LevelMap;
                         var var1694: Bool;
                         if (var1562 >= 0 && var1562 < var1603.wid && var1575 >= 0 && var1575 < var1603.hei) {
-                            if (var1562 < 0 || var1562 >= var1603.wid || var1575 < 0 || var1575 >= var1603.hei || var1603.collisions[var1562 + var1575 * var1603.wid] & 1 != 0 && var1603.collisions[var1562 + var1575 * var1603.wid] & 4 == 0) {
+                            if (var1603.hasColl(var1562, var1575) && var1603.collisions[var1562 + var1575 * var1603.wid] & 4 == 0) {
                                 if (false) {
                                     if (this._level == null) {
                                         var1639 = null;
@@ -2529,7 +2529,7 @@ class CursedChest extends en.Interactive {
                             var var1753: LevelMap;
                             var var1808: Bool;
                             if (var1584 >= 0 && var1584 < var1717.wid && var1597 >= 0 && var1597 < var1717.hei) {
-                                if (var1584 < 0 || var1584 >= var1717.wid || var1597 < 0 || var1597 >= var1717.hei || var1717.collisions[var1584 + var1597 * var1717.wid] & 1 != 0 && var1717.collisions[var1584 + var1597 * var1717.wid] & 4 == 0) {
+                                if (var1717.hasColl(var1584, var1597) && var1717.collisions[var1584 + var1597 * var1717.wid] & 4 == 0) {
                                     if (false) {
                                         if (this._level == null) {
                                             var1753 = null;

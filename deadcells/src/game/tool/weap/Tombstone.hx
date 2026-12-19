@@ -94,7 +94,7 @@ class Tombstone extends tool.Cooldown.Weapon {
                     var var172: LevelMap;
                     var var174: Int;
                     var var175: Int;
-                    if (cx2 < 0 || cx2 >= var140.wid || var145 < 0 || var145 >= var140.hei || var140.collisions[cx2 + var145 * var140.wid] & 1 != 0) {
+                    if (var140.hasColl(cx2, var145)) {
                         var yr2: Float;
                         yr2 = owner4.yr;
                         var var27: LevelMap = (owner4._level == null ? null : owner4._level.map);

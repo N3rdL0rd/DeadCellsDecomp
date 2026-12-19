@@ -538,7 +538,7 @@ class AdeleScythe extends tool.Cooldown.Weapon {
             var map2: LevelMap = this.owner._level.map;
             var eCx: Int = e.cx;
             var eCy: Int = e.cy;
-            if (!(eCx < 0 || eCx >= map2.wid || eCy < 0 || eCy >= map2.hei || map2.collisions[eCx + eCy * map2.wid] & 1 != 0)) {
+            if (!(map2.hasColl(eCx, eCy))) {
                 var owner3: en.Hero;
                 owner3 = this.owner;
                 var var782: Bool;
@@ -550,7 +550,7 @@ class AdeleScythe extends tool.Cooldown.Weapon {
                     eCx2 = e.cx;
                     var eCy2: Int;
                     eCy2 = e.cy;
-                    var782 = eCx2 < 0 || eCx2 >= var42.wid || eCy2 < 0 || eCy2 >= var42.hei || var42.collisions[eCx2 + eCy2 * var42.wid] & 1 != 0;
+                    var782 = var42.hasColl(eCx2, eCy2);
                 }
                 if (var782) {
                     var795 = owner3.sightCheckCase(e.cx - 1, e.cy, false, null) || owner3.sightCheckCase(e.cx + 1, e.cy, false, null);
@@ -576,7 +576,7 @@ class AdeleScythe extends tool.Cooldown.Weapon {
                         var var49: LevelMap;
                         var var62: Bool;
                         if (var804 >= 0 && var804 < var842.wid && var817 >= 0 && var817 < var842.hei) {
-                            if (var804 < 0 || var804 >= var842.wid || var817 < 0 || var817 >= var842.hei || var842.collisions[var804 + var817 * var842.wid] & 1 != 0 && var842.collisions[var804 + var817 * var842.wid] & 4 == 0) {
+                            if (var842.hasColl(var804, var817) && var842.collisions[var804 + var817 * var842.wid] & 4 == 0) {
                                 if (false) {
                                     if (owner3._level == null) {
                                         var49 = null;
@@ -654,7 +654,7 @@ class AdeleScythe extends tool.Cooldown.Weapon {
                             var var60: LevelMap;
                             var var66: Bool;
                             if (var826 >= 0 && var826 < var947.wid && var839 >= 0 && var839 < var947.hei) {
-                                if (var826 < 0 || var826 >= var947.wid || var839 < 0 || var839 >= var947.hei || var947.collisions[var826 + var839 * var947.wid] & 1 != 0 && var947.collisions[var826 + var839 * var947.wid] & 4 == 0) {
+                                if (var947.hasColl(var826, var839) && var947.collisions[var826 + var839 * var947.wid] & 4 == 0) {
                                     if (false) {
                                         if (owner3._level == null) {
                                             var60 = null;

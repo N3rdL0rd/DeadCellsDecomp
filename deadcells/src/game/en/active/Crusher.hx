@@ -152,7 +152,7 @@ class Crusher extends en.Active {
                 var var28: LevelMap = (this._level == null ? null : this._level.map);
                 var var78: Int = c1.dx + c1.e.cx;
                 var var84: Int = c1.dy + c1.e.cy + 1;
-                var29 = var78 < 0 || var78 >= var28.wid || var84 < 0 || var84 >= var28.hei || var28.collisions[var78 + var84 * var28.wid] & 1 != 0;
+                var29 = var28.hasColl(var78, var84);
             } else {
                 var29 = false;
             }
@@ -260,7 +260,7 @@ class Crusher extends en.Active {
             var var12: LevelMap = (this._level == null ? null : this._level.map);
             var eCx: Int = e.cx;
             var var76: Int = this.cy + 1;
-            var13 = eCx < 0 || eCx >= var12.wid || var76 < 0 || var76 >= var12.hei || var12.collisions[eCx + var76 * var12.wid] & 1 != 0;
+            var13 = var12.hasColl(eCx, var76);
         } else {
             var13 = false;
         }
@@ -280,7 +280,7 @@ class Crusher extends en.Active {
                 eCx2 = e.cx;
                 var eCy: Int;
                 eCy = e.cy;
-                var23 = eCx2 < 0 || eCx2 >= var92.wid || eCy < 0 || eCy >= var92.hei || var92.collisions[eCx2 + eCy * var92.wid] & 1 != 0;
+                var23 = var92.hasColl(eCx2, eCy);
             }
         } else {
             return false;
@@ -304,7 +304,7 @@ class Crusher extends en.Active {
             var var15: LevelMap;
             var var41: Bool;
             if (var131 >= 0 && var131 < var165.wid && var142 >= 0 && var142 < var165.hei) {
-                if (var131 < 0 || var131 >= var165.wid || var142 < 0 || var142 >= var165.hei || var165.collisions[var131 + var142 * var165.wid] & 1 != 0 && var165.collisions[var131 + var142 * var165.wid] & 4 == 0) {
+                if (var165.hasColl(var131, var142) && var165.collisions[var131 + var142 * var165.wid] & 4 == 0) {
                     if (var89) {
                         if (this._level == null) {
                             var15 = null;
@@ -382,7 +382,7 @@ class Crusher extends en.Active {
                 var var39: LevelMap;
                 var var47: Bool;
                 if (var151 >= 0 && var151 < var267.wid && var162 >= 0 && var162 < var267.hei) {
-                    if (var151 < 0 || var151 >= var267.wid || var162 < 0 || var162 >= var267.hei || var267.collisions[var151 + var162 * var267.wid] & 1 != 0 && var267.collisions[var151 + var162 * var267.wid] & 4 == 0) {
+                    if (var267.hasColl(var151, var162) && var267.collisions[var151 + var162 * var267.wid] & 4 == 0) {
                         if (var89) {
                             if (this._level == null) {
                                 var39 = null;
@@ -1106,7 +1106,7 @@ class Crusher extends en.Active {
                         }
                         var402 = c1.dx + c1.e.cx;
                         var408 = c1.dy + c1.e.cy + 1;
-                        var48 = var402 < 0 || var402 >= var46.wid || var408 < 0 || var408 >= var46.hei || var46.collisions[var402 + var408 * var46.wid] & 1 != 0;
+                        var48 = var46.hasColl(var402, var408);
                     } else {
                         var48 = false;
                     }

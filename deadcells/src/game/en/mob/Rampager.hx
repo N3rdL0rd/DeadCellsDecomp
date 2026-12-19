@@ -90,7 +90,7 @@ class Rampager extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -168,7 +168,7 @@ class Rampager extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -461,7 +461,7 @@ class Rampager extends en.Mob {
                 var var84: LevelMap;
                 var var86: Int;
                 var var87: Int;
-                if (cx2 < 0 || cx2 >= var58.wid || var61 < 0 || var61 >= var58.hei || var58.collisions[cx2 + var61 * var58.wid] & 1 != 0) {
+                if (var58.hasColl(cx2, var61)) {
                     var yr2: Float;
                     yr2 = this.yr;
                     var var12: LevelMap;
@@ -532,7 +532,7 @@ class Rampager extends en.Mob {
                     var var152: LevelMap;
                     var var154: Int;
                     var var155: Int;
-                    if (cx3 < 0 || cx3 >= var116.wid || var121 < 0 || var121 >= var116.hei || var116.collisions[cx3 + var121 * var116.wid] & 1 != 0) {
+                    if (var116.hasColl(cx3, var121)) {
                         var yr3: Float;
                         yr3 = aTarget2.yr;
                         var var141: LevelMap;
@@ -639,7 +639,7 @@ class Rampager extends en.Mob {
                         var var254: LevelMap;
                         var var256: Int;
                         var var257: Int;
-                        if (cx4 < 0 || cx4 >= var215.wid || var220 < 0 || var220 >= var215.hei || var215.collisions[cx4 + var220 * var215.wid] & 1 != 0) {
+                        if (var215.hasColl(cx4, var220)) {
                             var yr4: Float;
                             yr4 = this.yr;
                             var var240: LevelMap;
@@ -799,7 +799,7 @@ class Rampager extends en.Mob {
                 cx2 = aTarget3.cx;
                 var cy2: Int;
                 cy2 = aTarget3.cy;
-                var21 = cx2 < 0 || cx2 >= var19.wid || cy2 < 0 || cy2 >= var19.hei || var19.collisions[cx2 + cy2 * var19.wid] & 1 != 0;
+                var21 = var19.hasColl(cx2, cy2);
             }
             if (var21) {
                 var119 = super.sightCheckCase(aTarget3.cx - 1, aTarget3.cy, false, null) || super.sightCheckCase(aTarget3.cx + 1, aTarget3.cy, false, null);
@@ -825,7 +825,7 @@ class Rampager extends en.Mob {
                     var var24: LevelMap;
                     var var42: Bool;
                     if (var128 >= 0 && var128 < var163.wid && var140 >= 0 && var140 < var163.hei) {
-                        if (var128 < 0 || var128 >= var163.wid || var140 < 0 || var140 >= var163.hei || var163.collisions[var128 + var140 * var163.wid] & 1 != 0 && var163.collisions[var128 + var140 * var163.wid] & 4 == 0) {
+                        if (var163.hasColl(var128, var140) && var163.collisions[var128 + var140 * var163.wid] & 4 == 0) {
                             if (false) {
                                 if (this._level == null) {
                                     var24 = null;
@@ -903,7 +903,7 @@ class Rampager extends en.Mob {
                         var var40: LevelMap;
                         var var46: Bool;
                         if (var149 >= 0 && var149 < var268.wid && var160 >= 0 && var160 < var268.hei) {
-                            if (var149 < 0 || var149 >= var268.wid || var160 < 0 || var160 >= var268.hei || var268.collisions[var149 + var160 * var268.wid] & 1 != 0 && var268.collisions[var149 + var160 * var268.wid] & 4 == 0) {
+                            if (var268.hasColl(var149, var160) && var268.collisions[var149 + var160 * var268.wid] & 4 == 0) {
                                 if (false) {
                                     if (this._level == null) {
                                         var40 = null;

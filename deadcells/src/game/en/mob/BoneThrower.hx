@@ -72,7 +72,7 @@ class BoneThrower extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var26 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var24.wid || var26 < 0 || var26 >= var24.hei || var24.collisions[arg0Cx + var26 * var24.wid] & 1 != 0) {
+                if (var24.hasColl(arg0Cx, var26)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -144,7 +144,7 @@ class BoneThrower extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -220,7 +220,7 @@ class BoneThrower extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var30 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var28.wid || var30 < 0 || var30 >= var28.hei || var28.collisions[arg0Cx + var30 * var28.wid] & 1 != 0) {
+                if (var28.hasColl(arg0Cx, var30)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -302,7 +302,7 @@ class BoneThrower extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var30 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var28.wid || var30 < 0 || var30 >= var28.hei || var28.collisions[arg0Cx + var30 * var28.wid] & 1 != 0) {
+                if (var28.hasColl(arg0Cx, var30)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -402,7 +402,7 @@ class BoneThrower extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;

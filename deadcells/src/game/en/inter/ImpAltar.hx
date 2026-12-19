@@ -86,13 +86,13 @@ class ImpAltar extends en.Interactive {
                 var var55: Int;
                 var55 = item2.y - 1;
                 var var87: Bool;
-                if (!(x2 < 0 || x2 >= var17.wid || var55 < 0 || var55 >= var17.hei || var17.collisions[x2 + var55 * var17.wid] & 1 != 0)) {
+                if (!(var17.hasColl(x2, var55))) {
                     var var21: LevelMap = (this._level == null ? null : this._level.map);
                     var x3: Int;
                     x3 = item2.x;
                     var y2: Int;
                     y2 = item2.y;
-                    var87 = !(x3 < 0 || x3 >= var21.wid || y2 < 0 || y2 >= var21.hei || var21.collisions[x3 + y2 * var21.wid] & 1 != 0);
+                    var87 = !(var21.hasColl(x3, y2));
                 } else {
                     var87 = false;
                 }
@@ -103,7 +103,7 @@ class ImpAltar extends en.Interactive {
                     x4 = item2.x;
                     var var94: Int;
                     var94 = item2.y + 1;
-                    var28 = x4 < 0 || x4 >= var89.wid || var94 < 0 || var94 >= var89.hei || var89.collisions[x4 + var94 * var89.wid] & 1 != 0;
+                    var28 = var89.hasColl(x4, var94);
                 } else {
                     var28 = false;
                 }

@@ -78,7 +78,7 @@ class Comboter extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -155,7 +155,7 @@ class Comboter extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -231,7 +231,7 @@ class Comboter extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -468,7 +468,7 @@ class Comboter extends en.Mob {
             }
             var this_Cx: Int = this_.cx;
             var this_Cy: Int = this_.cy;
-            var14 = this_Cx < 0 || this_Cx >= var10.wid || this_Cy < 0 || this_Cy >= var10.hei || var10.collisions[this_Cx + this_Cy * var10.wid] & 1 != 0;
+            var14 = var10.hasColl(this_Cx, this_Cy);
         }
         if (var14) {
             var98 = this.sightCheckCase(this_.cx - 1, this_.cy, false, null) || this.sightCheckCase(this_.cx + 1, this_.cy, false, null);
@@ -488,7 +488,7 @@ class Comboter extends en.Mob {
                     var144 = var6._level.map;
                 }
                 if (var107 >= 0 && var107 < var144.wid && var121 >= 0 && var121 < var144.hei) {
-                    if (var107 < 0 || var107 >= var144.wid || var121 < 0 || var121 >= var144.hei || var144.collisions[var107 + var121 * var144.wid] & 1 != 0 && var144.collisions[var107 + var121 * var144.wid] & 4 == 0) {
+                    if (var144.hasColl(var107, var121) && var144.collisions[var107 + var121 * var144.wid] & 4 == 0) {
                         if (false) {
                             if (var6._level == null) {
                                 var17 = null;
@@ -571,7 +571,7 @@ class Comboter extends en.Mob {
                         var246 = var6._level.map;
                     }
                     if (var130 >= 0 && var130 < var246.wid && var141 >= 0 && var141 < var246.hei) {
-                        if (var130 < 0 || var130 >= var246.wid || var141 < 0 || var141 >= var246.hei || var246.collisions[var130 + var141 * var246.wid] & 1 != 0 && var246.collisions[var130 + var141 * var246.wid] & 4 == 0) {
+                        if (var246.hasColl(var130, var141) && var246.collisions[var130 + var141 * var246.wid] & 4 == 0) {
                             if (false) {
                                 if (var6._level == null) {
                                     var36 = null;
@@ -1140,7 +1140,7 @@ class Comboter extends en.Mob {
             }
             var infCx: Int = inf.cx;
             var infCy: Int = inf.cy;
-            var14 = infCx < 0 || infCx >= var10.wid || infCy < 0 || infCy >= var10.hei || var10.collisions[infCx + infCy * var10.wid] & 1 != 0;
+            var14 = var10.hasColl(infCx, infCy);
         }
         if (var14) {
             var98 = this.sightCheckCase(inf.cx - 1, inf.cy, false, null) || this.sightCheckCase(inf.cx + 1, inf.cy, false, null);
@@ -1160,7 +1160,7 @@ class Comboter extends en.Mob {
                     var144 = var6._level.map;
                 }
                 if (var107 >= 0 && var107 < var144.wid && var121 >= 0 && var121 < var144.hei) {
-                    if (var107 < 0 || var107 >= var144.wid || var121 < 0 || var121 >= var144.hei || var144.collisions[var107 + var121 * var144.wid] & 1 != 0 && var144.collisions[var107 + var121 * var144.wid] & 4 == 0) {
+                    if (var144.hasColl(var107, var121) && var144.collisions[var107 + var121 * var144.wid] & 4 == 0) {
                         if (false) {
                             if (var6._level == null) {
                                 var17 = null;
@@ -1243,7 +1243,7 @@ class Comboter extends en.Mob {
                         var246 = var6._level.map;
                     }
                     if (var130 >= 0 && var130 < var246.wid && var141 >= 0 && var141 < var246.hei) {
-                        if (var130 < 0 || var130 >= var246.wid || var141 < 0 || var141 >= var246.hei || var246.collisions[var130 + var141 * var246.wid] & 1 != 0 && var246.collisions[var130 + var141 * var246.wid] & 4 == 0) {
+                        if (var246.hasColl(var130, var141) && var246.collisions[var130 + var141 * var246.wid] & 4 == 0) {
                             if (false) {
                                 if (var6._level == null) {
                                     var36 = null;
@@ -1787,7 +1787,7 @@ class Comboter extends en.Mob {
             var106 = this;
             cy2 = var106.cy;
             var108 = var106.cy + 1;
-            if (var105 < 0 || var105 >= var27.wid || var108 < 0 || var108 >= var27.hei || var27.collisions[var105 + var108 * var27.wid] & 1 != 0) {
+            if (var27.hasColl(var105, var108)) {
                 if (this._level == null) {
                     var31 = null;
                 } else {
@@ -1795,7 +1795,7 @@ class Comboter extends en.Mob {
                 }
                 var131 = this.cx + this.dir * o;
                 cy3 = this.cy;
-                var148 = !(var131 < 0 || var131 >= var31.wid || cy3 < 0 || cy3 >= var31.hei || var31.collisions[var131 + cy3 * var31.wid] & 1 != 0);
+                var148 = !(var31.hasColl(var131, cy3));
             } else {
                 var148 = false;
             }
@@ -1915,7 +1915,7 @@ class Comboter extends en.Mob {
             }
             var infCx: Int = inf.cx;
             var infCy: Int = inf.cy;
-            var14 = infCx < 0 || infCx >= var10.wid || infCy < 0 || infCy >= var10.hei || var10.collisions[infCx + infCy * var10.wid] & 1 != 0;
+            var14 = var10.hasColl(infCx, infCy);
         }
         if (var14) {
             var103 = this.sightCheckCase(inf.cx - 1, inf.cy, false, null) || this.sightCheckCase(inf.cx + 1, inf.cy, false, null);
@@ -1935,7 +1935,7 @@ class Comboter extends en.Mob {
                     var149 = var6._level.map;
                 }
                 if (var112 >= 0 && var112 < var149.wid && var126 >= 0 && var126 < var149.hei) {
-                    if (var112 < 0 || var112 >= var149.wid || var126 < 0 || var126 >= var149.hei || var149.collisions[var112 + var126 * var149.wid] & 1 != 0 && var149.collisions[var112 + var126 * var149.wid] & 4 == 0) {
+                    if (var149.hasColl(var112, var126) && var149.collisions[var112 + var126 * var149.wid] & 4 == 0) {
                         if (false) {
                             if (var6._level == null) {
                                 var17 = null;
@@ -2018,7 +2018,7 @@ class Comboter extends en.Mob {
                         var251 = var6._level.map;
                     }
                     if (var135 >= 0 && var135 < var251.wid && var146 >= 0 && var146 < var251.hei) {
-                        if (var135 < 0 || var135 >= var251.wid || var146 < 0 || var146 >= var251.hei || var251.collisions[var135 + var146 * var251.wid] & 1 != 0 && var251.collisions[var135 + var146 * var251.wid] & 4 == 0) {
+                        if (var251.hasColl(var135, var146) && var251.collisions[var135 + var146 * var251.wid] & 4 == 0) {
                             if (false) {
                                 if (var6._level == null) {
                                     var36 = null;

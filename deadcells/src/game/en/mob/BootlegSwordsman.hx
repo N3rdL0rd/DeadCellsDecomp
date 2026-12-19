@@ -59,7 +59,7 @@ class BootlegSwordsman extends en.mob.BootlegBase {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -137,7 +137,7 @@ class BootlegSwordsman extends en.mob.BootlegBase {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -212,7 +212,7 @@ class BootlegSwordsman extends en.mob.BootlegBase {
                 }
                 arg0Cx = this.cx;
                 var36 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var34.wid || var36 < 0 || var36 >= var34.hei || var34.collisions[arg0Cx + var36 * var34.wid] & 1 != 0) {
+                if (var34.hasColl(arg0Cx, var36)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;

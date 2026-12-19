@@ -130,7 +130,7 @@ class FireBall extends en.Bullet {
                 var56 = this._level.map;
             }
             if (var7 >= 0 && var7 < var56.wid && var8 >= 0 && var8 < var56.hei) {
-                if (var7 < 0 || var7 >= var56.wid || var8 < 0 || var8 >= var56.hei || var56.collisions[var7 + var8 * var56.wid] & 1 != 0 && var56.collisions[var7 + var8 * var56.wid] & 4 == 0) {
+                if (var56.hasColl(var7, var8) && var56.collisions[var7 + var8 * var56.wid] & 4 == 0) {
                     if (false) {
                         if (this._level == null) {
                             var17 = null;
@@ -227,7 +227,7 @@ class FireBall extends en.Bullet {
                     var165 = this._level.map;
                 }
                 if (x >= 0 && x < var165.wid && y >= 0 && y < var165.hei) {
-                    if (x < 0 || x >= var165.wid || y < 0 || y >= var165.hei || var165.collisions[x + y * var165.wid] & 1 != 0 && var165.collisions[x + y * var165.wid] & 4 == 0) {
+                    if (var165.hasColl(x, y) && var165.collisions[x + y * var165.wid] & 4 == 0) {
                         if (false) {
                             if (this._level == null) {
                                 var201 = null;
@@ -360,7 +360,7 @@ class FireBall extends en.Bullet {
                             var306 = this._level.map;
                         }
                         if (var34 >= 0 && var34 < var306.wid && var301 >= 0 && var301 < var306.hei) {
-                            if (var34 < 0 || var34 >= var306.wid || var301 < 0 || var301 >= var306.hei || var306.collisions[var34 + var301 * var306.wid] & 1 != 0 && var306.collisions[var34 + var301 * var306.wid] & 4 == 0) {
+                            if (var306.hasColl(var34, var301) && var306.collisions[var34 + var301 * var306.wid] & 4 == 0) {
                                 if (false) {
                                     if (this._level == null) {
                                         var339 = null;
@@ -470,7 +470,7 @@ class FireBall extends en.Bullet {
                             var431 = this._level.map;
                         }
                         if (var424 >= 0 && var424 < var431.wid && var34 >= 0 && var34 < var431.hei) {
-                            if (var424 < 0 || var424 >= var431.wid || var34 < 0 || var34 >= var431.hei || var431.collisions[var424 + var34 * var431.wid] & 1 != 0 && var431.collisions[var424 + var34 * var431.wid] & 4 == 0) {
+                            if (var431.hasColl(var424, var34) && var431.collisions[var424 + var34 * var431.wid] & 4 == 0) {
                                 if (false) {
                                     if (this._level == null) {
                                         var467 = null;

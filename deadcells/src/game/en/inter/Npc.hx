@@ -193,7 +193,7 @@ class Npc extends en.Interactive {
                 cx2 = gameHero2.cx;
                 var cy2: Int;
                 cy2 = gameHero2.cy;
-                var23 = cx2 < 0 || cx2 >= var21.wid || cy2 < 0 || cy2 >= var21.hei || var21.collisions[cx2 + cy2 * var21.wid] & 1 != 0;
+                var23 = var21.hasColl(cx2, cy2);
             }
             if (var23) {
                 var130 = super.sightCheckCase(gameHero2.cx - 1, gameHero2.cy, false, null) || super.sightCheckCase(gameHero2.cx + 1, gameHero2.cy, false, null);
@@ -219,7 +219,7 @@ class Npc extends en.Interactive {
                     var var26: LevelMap;
                     var var41: Bool;
                     if (var139 >= 0 && var139 < var177.wid && var152 >= 0 && var152 < var177.hei) {
-                        if (var139 < 0 || var139 >= var177.wid || var152 < 0 || var152 >= var177.hei || var177.collisions[var139 + var152 * var177.wid] & 1 != 0 && var177.collisions[var139 + var152 * var177.wid] & 4 == 0) {
+                        if (var177.hasColl(var139, var152) && var177.collisions[var139 + var152 * var177.wid] & 4 == 0) {
                             if (false) {
                                 if (this._level == null) {
                                     var26 = null;
@@ -297,7 +297,7 @@ class Npc extends en.Interactive {
                         var var39: LevelMap;
                         var var48: Bool;
                         if (var161 >= 0 && var161 < var279.wid && var174 >= 0 && var174 < var279.hei) {
-                            if (var161 < 0 || var161 >= var279.wid || var174 < 0 || var174 >= var279.hei || var279.collisions[var161 + var174 * var279.wid] & 1 != 0 && var279.collisions[var161 + var174 * var279.wid] & 4 == 0) {
+                            if (var279.hasColl(var161, var174) && var279.collisions[var161 + var174 * var279.wid] & 4 == 0) {
                                 if (false) {
                                     if (this._level == null) {
                                         var39 = null;
@@ -778,7 +778,7 @@ class Npc extends en.Interactive {
                 cx2 = gameHero2.cx;
                 var cy2: Int;
                 cy2 = gameHero2.cy;
-                var23 = cx2 < 0 || cx2 >= var21.wid || cy2 < 0 || cy2 >= var21.hei || var21.collisions[cx2 + cy2 * var21.wid] & 1 != 0;
+                var23 = var21.hasColl(cx2, cy2);
             }
             if (var23) {
                 var130 = super.sightCheckCase(gameHero2.cx - 1, gameHero2.cy, false, null) || super.sightCheckCase(gameHero2.cx + 1, gameHero2.cy, false, null);
@@ -804,7 +804,7 @@ class Npc extends en.Interactive {
                     var var26: LevelMap;
                     var var41: Bool;
                     if (var139 >= 0 && var139 < var177.wid && var152 >= 0 && var152 < var177.hei) {
-                        if (var139 < 0 || var139 >= var177.wid || var152 < 0 || var152 >= var177.hei || var177.collisions[var139 + var152 * var177.wid] & 1 != 0 && var177.collisions[var139 + var152 * var177.wid] & 4 == 0) {
+                        if (var177.hasColl(var139, var152) && var177.collisions[var139 + var152 * var177.wid] & 4 == 0) {
                             if (false) {
                                 if (this._level == null) {
                                     var26 = null;
@@ -882,7 +882,7 @@ class Npc extends en.Interactive {
                         var var39: LevelMap;
                         var var48: Bool;
                         if (var161 >= 0 && var161 < var279.wid && var174 >= 0 && var174 < var279.hei) {
-                            if (var161 < 0 || var161 >= var279.wid || var174 < 0 || var174 >= var279.hei || var279.collisions[var161 + var174 * var279.wid] & 1 != 0 && var279.collisions[var161 + var174 * var279.wid] & 4 == 0) {
+                            if (var279.hasColl(var161, var174) && var279.collisions[var161 + var174 * var279.wid] & 4 == 0) {
                                 if (false) {
                                     if (this._level == null) {
                                         var39 = null;

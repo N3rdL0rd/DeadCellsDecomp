@@ -252,7 +252,7 @@ class Mushroom extends en.Interactive {
         var var386: LevelMap = (this._level == null ? null : this._level.map);
         var cx2: Int = this.cx;
         var cy2: Int = this.cy;
-        this.inWall = cx2 < 0 || cx2 >= var386.wid || cy2 < 0 || cy2 >= var386.hei || var386.collisions[cx2 + cy2 * var386.wid] & 1 != 0;
+        this.inWall = var386.hasColl(cx2, cy2);
         this.collisionMode = CollisionMode.None;
     }
 
@@ -643,7 +643,7 @@ class Mushroom extends en.Interactive {
             var var7: LevelMap = (this._level == null ? null : this._level.map);
             var cx2: Int = this.cx;
             var cy2: Int = this.cy;
-            var64 = !(cx2 < 0 || cx2 >= var7.wid || cy2 < 0 || cy2 >= var7.hei || var7.collisions[cx2 + cy2 * var7.wid] & 1 != 0);
+            var64 = !(var7.hasColl(cx2, cy2));
         } else {
             var64 = false;
         }
@@ -665,7 +665,7 @@ class Mushroom extends en.Interactive {
                     var var107: LevelMap;
                     var var109: Int;
                     var var110: Int;
-                    if (cx3 < 0 || cx3 >= var74.wid || var79 < 0 || var79 >= var74.hei || var74.collisions[cx3 + var79 * var74.wid] & 1 != 0) {
+                    if (var74.hasColl(cx3, var79)) {
                         var yr2: Float;
                         yr2 = gameHero.yr;
                         var var11: LevelMap = (gameHero._level == null ? null : gameHero._level.map);
@@ -867,7 +867,7 @@ class Mushroom extends en.Interactive {
                 }
                 cx2 = this.cx;
                 var58 = this.cy + 1;
-                if (cx2 < 0 || cx2 >= var55.wid || var58 < 0 || var58 >= var55.hei || var55.collisions[cx2 + var58 * var55.wid] & 1 != 0) {
+                if (var55.hasColl(cx2, var58)) {
                     yr2 = this.yr;
                     if (this._level == null) {
                         var13 = null;

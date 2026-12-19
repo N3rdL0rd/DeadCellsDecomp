@@ -171,7 +171,7 @@ class Hand extends en.mob.boss.giant.HandBase {
                 var var51: LevelMap;
                 var var53: Int;
                 var var54: Int;
-                if (cx2 < 0 || cx2 >= var25.wid || var27 < 0 || var27 >= var25.hei || var25.collisions[cx2 + var27 * var25.wid] & 1 != 0) {
+                if (var25.hasColl(cx2, var27)) {
                     var yr2: Float;
                     yr2 = this.yr;
                     var var9: LevelMap;
@@ -286,7 +286,7 @@ class Hand extends en.mob.boss.giant.HandBase {
                         var var38: LevelMap = (this._level == null ? null : this._level.map);
                         var var203: Int;
                         var203 = this.giant.combatZoneCYMax - 1 + 1;
-                        var40 = cx < 0 || cx >= var38.wid || var203 < 0 || var203 >= var38.hei || var38.collisions[cx + var203 * var38.wid] & 1 != 0;
+                        var40 = var38.hasColl(cx, var203);
                     } else {
                         var40 = false;
                     }
@@ -295,7 +295,7 @@ class Hand extends en.mob.boss.giant.HandBase {
                         var var217: LevelMap = (this._level == null ? null : this._level.map);
                         var var222: Int;
                         var222 = this.giant.combatZoneCYMax - 1;
-                        var239 = !(cx < 0 || cx >= var217.wid || var222 < 0 || var222 >= var217.hei || var217.collisions[cx + var222 * var217.wid] & 1 != 0);
+                        var239 = !(var217.hasColl(cx, var222));
                     } else {
                         var239 = false;
                     }
@@ -351,7 +351,7 @@ class Hand extends en.mob.boss.giant.HandBase {
                             var var20: LevelMap = (this._level == null ? null : this._level.map);
                             var var84: Int;
                             var84 = this.giant.combatZoneCYMax - 1 + 1;
-                            var23 = cxL < 0 || cxL >= var20.wid || var84 < 0 || var84 >= var20.hei || var20.collisions[cxL + var84 * var20.wid] & 1 != 0;
+                            var23 = var20.hasColl(cxL, var84);
                         } else {
                             var23 = false;
                         }
@@ -360,7 +360,7 @@ class Hand extends en.mob.boss.giant.HandBase {
                             var var98: LevelMap = (this._level == null ? null : this._level.map);
                             var var103: Int;
                             var103 = this.giant.combatZoneCYMax - 1;
-                            var120 = !(cxL < 0 || cxL >= var98.wid || var103 < 0 || var103 >= var98.hei || var98.collisions[cxL + var103 * var98.wid] & 1 != 0);
+                            var120 = !(var98.hasColl(cxL, var103));
                         } else {
                             var120 = false;
                         }
@@ -376,7 +376,7 @@ class Hand extends en.mob.boss.giant.HandBase {
                             var var140: LevelMap = (this._level == null ? null : this._level.map);
                             var var147: Int;
                             var147 = this.giant.combatZoneCYMax - 1 + 1;
-                            var36 = cxR < 0 || cxR >= var140.wid || var147 < 0 || var147 >= var140.hei || var140.collisions[cxR + var147 * var140.wid] & 1 != 0;
+                            var36 = var140.hasColl(cxR, var147);
                         } else {
                             var36 = false;
                         }
@@ -385,7 +385,7 @@ class Hand extends en.mob.boss.giant.HandBase {
                             var var165: LevelMap = (this._level == null ? null : this._level.map);
                             var var170: Int;
                             var170 = this.giant.combatZoneCYMax - 1;
-                            var187 = !(cxR < 0 || cxR >= var165.wid || var170 < 0 || var170 >= var165.hei || var165.collisions[cxR + var170 * var165.wid] & 1 != 0);
+                            var187 = !(var165.hasColl(cxR, var170));
                         } else {
                             var187 = false;
                         }

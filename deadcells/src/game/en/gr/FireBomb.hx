@@ -161,7 +161,7 @@ class FireBomb extends en.gr.GrenadeSkill {
             } else {
                 var10 = this._level.map;
             }
-            var72 = !(x < 0 || x >= var10.wid || y < 0 || y >= var10.hei || var10.collisions[x + y * var10.wid] & 1 != 0);
+            var72 = !(var10.hasColl(x, y));
         } else {
             var72 = false;
         }

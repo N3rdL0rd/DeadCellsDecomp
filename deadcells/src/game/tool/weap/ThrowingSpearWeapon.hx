@@ -150,7 +150,7 @@ class ThrowingSpearWeapon extends tool.Cooldown.Weapon {
             return;
         }
         var map2: LevelMap = this.owner._level.map;
-        var var20: Bool = tcx < 0 || tcx >= map2.wid || tcy < 0 || tcy >= map2.hei || map2.collisions[tcx + tcy * map2.wid] & 1 != 0;
+        var var20: Bool = map2.hasColl(tcx, tcy);
         if (var20) {
             var map3: LevelMap = this.owner._level.map;
             var20 = tcx < 0 || tcx >= map3.wid || tcy - 1 < 0 || tcy - 1 >= map3.hei || map3.collisions[tcx + (tcy - 1) * map3.wid] & 1 != 0;

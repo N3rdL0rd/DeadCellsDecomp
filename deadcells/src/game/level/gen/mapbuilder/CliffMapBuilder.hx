@@ -21,7 +21,7 @@ class CliffMapBuilder extends MapBuilder {
         var ret: Int = room.x;
         var var14: Int = room.x + room.wid;
         for (cx in room.x...var14) {
-            var out: Bool = cx < 0 || cx >= dat.wid || cy < 0 || cy >= dat.hei || dat.collisions[cx + cy * dat.wid] & 1 != 0;
+            var out: Bool = dat.hasColl(cx, cy);
             if (out) {
                 ret = cx;
             }
@@ -406,7 +406,7 @@ class CliffMapBuilder extends MapBuilder {
                 var var161: Bool;
                 if (this.inRoomCells != null) {
                     if (!this.inRoomCells[cx1 + cy1 * levelMap.wid]) {
-                        if (!(cx1 < 0 || cx1 >= levelMap.wid || cy1 < 0 || cy1 >= levelMap.hei || levelMap.collisions[cx1 + cy1 * levelMap.wid] & 1 != 0)) {
+                        if (!(levelMap.hasColl(cx1, cy1))) {
                             var var131: Bool;
                             if (!(cx1 < 0 || cx1 >= levelMap.wid || cy1 + 1 < 0 || cy1 + 1 >= levelMap.hei || levelMap.collisions[cx1 + (cy1 + 1) * levelMap.wid] & 1 != 0)) {
                                 var131 = cx1 < 0 || cx1 >= levelMap.wid || cy1 + 2 < 0 || cy1 + 2 >= levelMap.hei || levelMap.collisions[cx1 + (cy1 + 2) * levelMap.wid] & 1 != 0 && !this.inRoomCells[cx1 + (cy1 + 1) * levelMap.wid];

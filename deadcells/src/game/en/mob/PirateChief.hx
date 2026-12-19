@@ -77,7 +77,7 @@ class PirateChief extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -154,7 +154,7 @@ class PirateChief extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -230,7 +230,7 @@ class PirateChief extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -541,7 +541,7 @@ class PirateChief extends en.Mob {
                 }
                 sourceCx = source.cx;
                 sourceCy = source.cy;
-                var16 = sourceCx < 0 || sourceCx >= var12.wid || sourceCy < 0 || sourceCy >= var12.hei || var12.collisions[sourceCx + sourceCy * var12.wid] & 1 != 0;
+                var16 = var12.hasColl(sourceCx, sourceCy);
             }
             if (var16) {
                 var91 = super.sightCheckCase(source.cx - 1, source.cy, false, null) || super.sightCheckCase(source.cx + 1, source.cy, false, null);
@@ -561,7 +561,7 @@ class PirateChief extends en.Mob {
                         var132 = this._level.map;
                     }
                     if (var98 >= 0 && var98 < var132.wid && var109 >= 0 && var109 < var132.hei) {
-                        if (var98 < 0 || var98 >= var132.wid || var109 < 0 || var109 >= var132.hei || var132.collisions[var98 + var109 * var132.wid] & 1 != 0 && var132.collisions[var98 + var109 * var132.wid] & 4 == 0) {
+                        if (var132.hasColl(var98, var109) && var132.collisions[var98 + var109 * var132.wid] & 4 == 0) {
                             if (false) {
                                 if (this._level == null) {
                                     var19 = null;
@@ -644,7 +644,7 @@ class PirateChief extends en.Mob {
                             var234 = this._level.map;
                         }
                         if (var118 >= 0 && var118 < var234.wid && var129 >= 0 && var129 < var234.hei) {
-                            if (var118 < 0 || var118 >= var234.wid || var129 < 0 || var129 >= var234.hei || var234.collisions[var118 + var129 * var234.wid] & 1 != 0 && var234.collisions[var118 + var129 * var234.wid] & 4 == 0) {
+                            if (var234.hasColl(var118, var129) && var234.collisions[var118 + var129 * var234.wid] & 4 == 0) {
                                 if (false) {
                                     if (this._level == null) {
                                         var38 = null;
@@ -1181,7 +1181,7 @@ class PirateChief extends en.Mob {
                 }
                 eCx = e.cx;
                 eCy = e.cy;
-                var20 = eCx < 0 || eCx >= var17.wid || eCy < 0 || eCy >= var17.hei || var17.collisions[eCx + eCy * var17.wid] & 1 != 0;
+                var20 = var17.hasColl(eCx, eCy);
             }
             if (var20) {
                 var115 = super.sightCheckCase(e.cx - 1, e.cy, false, null) || super.sightCheckCase(e.cx + 1, e.cy, false, null);
@@ -1201,7 +1201,7 @@ class PirateChief extends en.Mob {
                         var162 = this._level.map;
                     }
                     if (var124 >= 0 && var124 < var162.wid && var137 >= 0 && var137 < var162.hei) {
-                        if (var124 < 0 || var124 >= var162.wid || var137 < 0 || var137 >= var162.hei || var162.collisions[var124 + var137 * var162.wid] & 1 != 0 && var162.collisions[var124 + var137 * var162.wid] & 4 == 0) {
+                        if (var162.hasColl(var124, var137) && var162.collisions[var124 + var137 * var162.wid] & 4 == 0) {
                             if (false) {
                                 if (this._level == null) {
                                     var23 = null;
@@ -1284,7 +1284,7 @@ class PirateChief extends en.Mob {
                             var264 = this._level.map;
                         }
                         if (var146 >= 0 && var146 < var264.wid && var159 >= 0 && var159 < var264.hei) {
-                            if (var146 < 0 || var146 >= var264.wid || var159 < 0 || var159 >= var264.hei || var264.collisions[var146 + var159 * var264.wid] & 1 != 0 && var264.collisions[var146 + var159 * var264.wid] & 4 == 0) {
+                            if (var264.hasColl(var146, var159) && var264.collisions[var146 + var159 * var264.wid] & 4 == 0) {
                                 if (false) {
                                     if (this._level == null) {
                                         var36 = null;
@@ -1698,7 +1698,7 @@ class PirateChief extends en.Mob {
         }
         var eCx2: Int = e.cx;
         var eCy2: Int = e.cy;
-        return !(eCx2 < 0 || eCx2 >= var682.wid || eCy2 < 0 || eCy2 >= var682.hei || var682.collisions[eCx2 + eCy2 * var682.wid] & 1 != 0);
+        return !(var682.hasColl(eCx2, eCy2));
     }
 
     public function explosion(inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, g: en.gr.RollingBomb): Void {

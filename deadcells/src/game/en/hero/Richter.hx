@@ -117,7 +117,7 @@ class Richter extends en.Hero {
                     }
                     arg0Cx = this.cx;
                     var36 = this.cy + 1;
-                    if (arg0Cx < 0 || arg0Cx >= var33.wid || var36 < 0 || var36 >= var33.hei || var33.collisions[arg0Cx + var36 * var33.wid] & 1 != 0) {
+                    if (var33.hasColl(arg0Cx, var36)) {
                         arg0Yr = this.yr;
                         if (this._level == null) {
                             var12 = null;
@@ -197,7 +197,7 @@ class Richter extends en.Hero {
                     }
                     arg0Cx = this.cx;
                     var35 = this.cy + 1;
-                    if (arg0Cx < 0 || arg0Cx >= var32.wid || var35 < 0 || var35 >= var32.hei || var32.collisions[arg0Cx + var35 * var32.wid] & 1 != 0) {
+                    if (var32.hasColl(arg0Cx, var35)) {
                         arg0Yr = this.yr;
                         if (this._level == null) {
                             var12 = null;
@@ -282,7 +282,7 @@ class Richter extends en.Hero {
                 }
                 arg0Cx = this.cx;
                 var29 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var27.wid || var29 < 0 || var29 >= var27.hei || var27.collisions[arg0Cx + var29 * var27.wid] & 1 != 0) {
+                if (var27.hasColl(arg0Cx, var29)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -369,7 +369,7 @@ class Richter extends en.Hero {
                 }
                 arg0Cx = this.cx;
                 var31 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var29.wid || var31 < 0 || var31 >= var29.hei || var29.collisions[arg0Cx + var31 * var29.wid] & 1 != 0) {
+                if (var29.hasColl(arg0Cx, var31)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -515,7 +515,7 @@ class Richter extends en.Hero {
                         }
                         var85 = this.cx;
                         var88 = this.cy + 1;
-                        if (var85 < 0 || var85 >= var81.wid || var88 < 0 || var88 >= var81.hei || var81.collisions[var85 + var88 * var81.wid] & 1 != 0) {
+                        if (var81.hasColl(var85, var88)) {
                             var102 = this.yr;
                             if (this._level == null) {
                                 var19 = null;
@@ -597,7 +597,7 @@ class Richter extends en.Hero {
                     }
                     var85 = this.cx;
                     var88 = this.cy + 1;
-                    if (var85 < 0 || var85 >= var81.wid || var88 < 0 || var88 >= var81.hei || var81.collisions[var85 + var88 * var81.wid] & 1 != 0) {
+                    if (var81.hasColl(var85, var88)) {
                         var102 = this.yr;
                         if (this._level == null) {
                             var19 = null;
@@ -920,7 +920,7 @@ class Richter extends en.Hero {
                 }
                 arg0Cx = this.cx;
                 var29 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var27.wid || var29 < 0 || var29 >= var27.hei || var27.collisions[arg0Cx + var29 * var27.wid] & 1 != 0) {
+                if (var27.hasColl(arg0Cx, var29)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -1320,7 +1320,7 @@ class Richter extends en.Hero {
             var var8: LevelMap = (this._level == null ? null : this._level.map);
             var var25: Int = this.cx + wDir;
             var var27: Int = this.cy - 1;
-            var40 = !(var25 < 0 || var25 >= var8.wid || var27 < 0 || var27 >= var8.hei || var8.collisions[var25 + var27 * var8.wid] & 1 != 0);
+            var40 = !(var8.hasColl(var25, var27));
         } else {
             var40 = false;
         }

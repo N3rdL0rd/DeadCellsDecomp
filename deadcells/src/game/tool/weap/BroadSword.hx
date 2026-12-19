@@ -55,7 +55,7 @@ class BroadSword extends tool.Cooldown.Weapon {
                     var var113: LevelMap;
                     var var115: Int;
                     var var116: Int;
-                    if (cx2 < 0 || cx2 >= var82.wid || var87 < 0 || var87 >= var82.hei || var82.collisions[cx2 + var87 * var82.wid] & 1 != 0) {
+                    if (var82.hasColl(cx2, var87)) {
                         var yr2: Float;
                         yr2 = owner3.yr;
                         var var22: LevelMap = (owner3._level == null ? null : owner3._level.map);
@@ -118,7 +118,7 @@ class BroadSword extends tool.Cooldown.Weapon {
                     var var208: LevelMap;
                     var var210: Int;
                     var var211: Int;
-                    if (cx3 < 0 || cx3 >= var169.wid || var174 < 0 || var174 >= var169.hei || var169.collisions[cx3 + var174 * var169.wid] & 1 != 0) {
+                    if (var169.hasColl(cx3, var174)) {
                         var yr3: Float;
                         yr3 = owner6.yr;
                         var var194: LevelMap = (owner6._level == null ? null : owner6._level.map);

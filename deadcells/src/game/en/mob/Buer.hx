@@ -284,7 +284,7 @@ class Buer extends en.Mob {
                     var var64: LevelMap;
                     var var66: Int;
                     var var67: Int;
-                    if (cx2 < 0 || cx2 >= var36.wid || var39 < 0 || var39 >= var36.hei || var36.collisions[cx2 + var39 * var36.wid] & 1 != 0) {
+                    if (var36.hasColl(cx2, var39)) {
                         var yr2: Float;
                         yr2 = this.yr;
                         var var14: LevelMap;
@@ -411,7 +411,7 @@ class Buer extends en.Mob {
                 var var116: LevelMap;
                 var var118: Int;
                 var var119: Int;
-                if (cx2 < 0 || cx2 >= var86.wid || var90 < 0 || var90 >= var86.hei || var86.collisions[cx2 + var90 * var86.wid] & 1 != 0) {
+                if (var86.hasColl(cx2, var90)) {
                     var yr2: Float;
                     yr2 = this.yr;
                     var var22: LevelMap = (this._level == null ? null : this._level.map);
@@ -491,14 +491,14 @@ class Buer extends en.Mob {
                 var174 = pf2.left - 1;
                 var walkY2: Int;
                 walkY2 = pf2.walkY;
-                if (!(var174 < 0 || var174 >= lMap2.wid || walkY2 < 0 || walkY2 >= lMap2.hei || lMap2.collisions[var174 + walkY2 * lMap2.wid] & 1 != 0)) {
+                if (!(lMap2.hasColl(var174, walkY2))) {
                     var lMap3: LevelMap;
                     lMap3 = pf2.lMap;
                     var var196: Int;
                     var196 = pf2.left - 1;
                     var var199: Int;
                     var199 = pf2.walkY + 1;
-                    var216 = !(var196 < 0 || var196 >= lMap3.wid || var199 < 0 || var199 >= lMap3.hei || lMap3.collisions[var196 + var199 * lMap3.wid] & 1 != 0);
+                    var216 = !(lMap3.hasColl(var196, var199));
                 } else {
                     var216 = false;
                 }
@@ -509,14 +509,14 @@ class Buer extends en.Mob {
                 var224 = pf2.left + pf2.wid - 1 + 1;
                 var walkY3: Int;
                 walkY3 = pf2.walkY;
-                if (!(var224 < 0 || var224 >= lMap4.wid || walkY3 < 0 || walkY3 >= lMap4.hei || lMap4.collisions[var224 + walkY3 * lMap4.wid] & 1 != 0)) {
+                if (!(lMap4.hasColl(var224, walkY3))) {
                     var lMap5: LevelMap;
                     lMap5 = pf2.lMap;
                     var var250: Int;
                     var250 = pf2.left + pf2.wid - 1 + 1;
                     var var253: Int;
                     var253 = pf2.walkY + 1;
-                    var216 = !(var250 < 0 || var250 >= lMap5.wid || var253 < 0 || var253 >= lMap5.hei || lMap5.collisions[var250 + var253 * lMap5.wid] & 1 != 0);
+                    var216 = !(lMap5.hasColl(var250, var253));
                 } else {
                     var216 = false;
                 }

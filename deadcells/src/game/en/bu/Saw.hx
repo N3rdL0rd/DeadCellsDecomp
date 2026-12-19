@@ -94,7 +94,7 @@ class Saw extends en.Bullet {
             var var3: LevelMap = (this._level == null ? null : this._level.map);
             var cx2: Int = this.cx;
             var cy2: Int = this.cy;
-            var25 = !(cx2 < 0 || cx2 >= var3.wid || cy2 < 0 || cy2 >= var3.hei || var3.collisions[cx2 + cy2 * var3.wid] & 1 != 0);
+            var25 = !(var3.hasColl(cx2, cy2));
         } else {
             var25 = false;
         }

@@ -24,7 +24,7 @@ class ScoringLimit extends en.Interactive {
             var20 = this.cx + this.cWid;
             var cy2: Int;
             cy2 = this.cy;
-            if (var20 < 0 || var20 >= var10.wid || cy2 < 0 || cy2 >= var10.hei || var10.collisions[var20 + cy2 * var10.wid] & 1 != 0) {
+            if (var10.hasColl(var20, cy2)) {
                 break;
             }
             this.cWid++;

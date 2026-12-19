@@ -171,7 +171,7 @@ class ThrowingAxeEntity extends Entity {
                     var var20: LevelMap;
                     var var23: Bool;
                     if (var123 >= 0 && var123 < var132.wid && var124 >= 0 && var124 < var132.hei) {
-                        if (var123 < 0 || var123 >= var132.wid || var124 < 0 || var124 >= var132.hei || var132.collisions[var123 + var124 * var132.wid] & 1 != 0 && var132.collisions[var123 + var124 * var132.wid] & 4 == 0) {
+                        if (var132.hasColl(var123, var124) && var132.collisions[var123 + var124 * var132.wid] & 4 == 0) {
                             if (this._level == null) {
                                 var20 = null;
                             } else {
@@ -252,7 +252,7 @@ class ThrowingAxeEntity extends Entity {
                         var var280: LevelMap;
                         var var29: Bool;
                         if (var125 >= 0 && var125 < var244.wid && var126 >= 0 && var126 < var244.hei) {
-                            if (var125 < 0 || var125 >= var244.wid || var126 < 0 || var126 >= var244.hei || var244.collisions[var125 + var126 * var244.wid] & 1 != 0 && var244.collisions[var125 + var126 * var244.wid] & 4 == 0) {
+                            if (var244.hasColl(var125, var126) && var244.collisions[var125 + var126 * var244.wid] & 4 == 0) {
                                 if (this._level == null) {
                                     var280 = null;
                                 } else {
@@ -387,7 +387,7 @@ class ThrowingAxeEntity extends Entity {
                                 var var419: LevelMap;
                                 var var46: Bool;
                                 if (var35 >= 0 && var35 < var386.wid && var381 >= 0 && var381 < var386.hei) {
-                                    if (var35 < 0 || var35 >= var386.wid || var381 < 0 || var381 >= var386.hei || var386.collisions[var35 + var381 * var386.wid] & 1 != 0 && var386.collisions[var35 + var381 * var386.wid] & 4 == 0) {
+                                    if (var386.hasColl(var35, var381) && var386.collisions[var35 + var381 * var386.wid] & 4 == 0) {
                                         if (this._level == null) {
                                             var419 = null;
                                         } else {
@@ -482,7 +482,7 @@ class ThrowingAxeEntity extends Entity {
                                 var var547: LevelMap;
                                 var var602: Bool;
                                 if (var504 >= 0 && var504 < var511.wid && var35 >= 0 && var35 < var511.hei) {
-                                    if (var504 < 0 || var504 >= var511.wid || var35 < 0 || var35 >= var511.hei || var511.collisions[var504 + var35 * var511.wid] & 1 != 0 && var511.collisions[var504 + var35 * var511.wid] & 4 == 0) {
+                                    if (var511.hasColl(var504, var35) && var511.collisions[var504 + var35 * var511.wid] & 4 == 0) {
                                         if (this._level == null) {
                                             var547 = null;
                                         } else {
@@ -716,7 +716,7 @@ class ThrowingAxeEntity extends Entity {
                 }
                 eCx = e.cx;
                 eCy = e.cy;
-                var13 = eCx < 0 || eCx >= var9.wid || eCy < 0 || eCy >= var9.hei || var9.collisions[eCx + eCy * var9.wid] & 1 != 0;
+                var13 = var9.hasColl(eCx, eCy);
             }
             if (var13) {
                 var88 = super.sightCheckCase(e.cx - 1, e.cy, false, null) || super.sightCheckCase(e.cx + 1, e.cy, false, null);
@@ -736,7 +736,7 @@ class ThrowingAxeEntity extends Entity {
                         var129 = this._level.map;
                     }
                     if (var95 >= 0 && var95 < var129.wid && var106 >= 0 && var106 < var129.hei) {
-                        if (var95 < 0 || var95 >= var129.wid || var106 < 0 || var106 >= var129.hei || var129.collisions[var95 + var106 * var129.wid] & 1 != 0 && var129.collisions[var95 + var106 * var129.wid] & 4 == 0) {
+                        if (var129.hasColl(var95, var106) && var129.collisions[var95 + var106 * var129.wid] & 4 == 0) {
                             if (false) {
                                 if (this._level == null) {
                                     var16 = null;
@@ -819,7 +819,7 @@ class ThrowingAxeEntity extends Entity {
                             var231 = this._level.map;
                         }
                         if (var115 >= 0 && var115 < var231.wid && var126 >= 0 && var126 < var231.hei) {
-                            if (var115 < 0 || var115 >= var231.wid || var126 < 0 || var126 >= var231.hei || var231.collisions[var115 + var126 * var231.wid] & 1 != 0 && var231.collisions[var115 + var126 * var231.wid] & 4 == 0) {
+                            if (var231.hasColl(var115, var126) && var231.collisions[var115 + var126 * var231.wid] & 4 == 0) {
                                 if (false) {
                                     if (this._level == null) {
                                         var35 = null;

@@ -535,7 +535,7 @@ class RichterDodge extends tool.mainSkills.Dodge {
                 var var769: LevelMap;
                 var var771: Int;
                 var var772: Int;
-                if (cx2 < 0 || cx2 >= var732.wid || var737 < 0 || var737 >= var732.hei || var732.collisions[cx2 + var737 * var732.wid] & 1 != 0) {
+                if (var732.hasColl(cx2, var737)) {
                     var yr2: Float;
                     yr2 = hero11.yr;
                     var var757: LevelMap = (hero11._level == null ? null : hero11._level.map);
@@ -732,7 +732,7 @@ class RichterDodge extends tool.mainSkills.Dodge {
         var heroCx: Int = this.hero.cx;
         var heroCy: Int = this.hero.cy;
         var var154: Bool;
-        if (heroCx < 0 || heroCx >= map2.wid || heroCy < 0 || heroCy >= map2.hei || map2.collisions[heroCx + heroCy * map2.wid] & 1 != 0) {
+        if (map2.hasColl(heroCx, heroCy)) {
             var map3: LevelMap = this.hero._level.map;
             var heroCx2: Int = this.hero.cx;
             var heroCy2: Int = this.hero.cy;
@@ -806,7 +806,7 @@ class RichterDodge extends tool.mainSkills.Dodge {
         var map2: LevelMap = this.hero._level.map;
         var var17: Int = this.hero.cx + this.hero.dir;
         var heroCy: Int = this.hero.cy;
-        if (!(var17 < 0 || var17 >= map2.wid || heroCy < 0 || heroCy >= map2.hei || map2.collisions[var17 + heroCy * map2.wid] & 1 != 0)) {
+        if (!(map2.hasColl(var17, heroCy))) {
             var hero2: en.Hero = this.hero;
             hero2.dx *= 0.75;
         } else {

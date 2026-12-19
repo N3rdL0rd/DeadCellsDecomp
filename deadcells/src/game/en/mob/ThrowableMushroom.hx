@@ -125,7 +125,7 @@ class ThrowableMushroom extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -224,7 +224,7 @@ class ThrowableMushroom extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -444,7 +444,7 @@ class ThrowableMushroom extends en.Mob {
                 eCx = e.cx;
                 var eCy: Int;
                 eCy = e.cy;
-                var21 = eCx < 0 || eCx >= var19.wid || eCy < 0 || eCy >= var19.hei || var19.collisions[eCx + eCy * var19.wid] & 1 != 0;
+                var21 = var19.hasColl(eCx, eCy);
             }
             if (var21) {
                 var123 = super.sightCheckCase(e.cx - 1, e.cy, false, null) || super.sightCheckCase(e.cx + 1, e.cy, false, null);
@@ -470,7 +470,7 @@ class ThrowableMushroom extends en.Mob {
                     var var23: LevelMap;
                     var var38: Bool;
                     if (var132 >= 0 && var132 < var170.wid && var145 >= 0 && var145 < var170.hei) {
-                        if (var132 < 0 || var132 >= var170.wid || var145 < 0 || var145 >= var170.hei || var170.collisions[var132 + var145 * var170.wid] & 1 != 0 && var170.collisions[var132 + var145 * var170.wid] & 4 == 0) {
+                        if (var170.hasColl(var132, var145) && var170.collisions[var132 + var145 * var170.wid] & 4 == 0) {
                             if (this._level == null) {
                                 var23 = null;
                             } else {
@@ -540,7 +540,7 @@ class ThrowableMushroom extends en.Mob {
                         var var36: LevelMap;
                         var var45: Bool;
                         if (var154 >= 0 && var154 < var272.wid && var167 >= 0 && var167 < var272.hei) {
-                            if (var154 < 0 || var154 >= var272.wid || var167 < 0 || var167 >= var272.hei || var272.collisions[var154 + var167 * var272.wid] & 1 != 0 && var272.collisions[var154 + var167 * var272.wid] & 4 == 0) {
+                            if (var272.hasColl(var154, var167) && var272.collisions[var154 + var167 * var272.wid] & 4 == 0) {
                                 if (this._level == null) {
                                     var36 = null;
                                 } else {
@@ -960,7 +960,7 @@ class ThrowableMushroom extends en.Mob {
         }
         var eCx2: Int = e.cx;
         var eCy2: Int = e.cy;
-        return !(eCx2 < 0 || eCx2 >= var690.wid || eCy2 < 0 || eCy2 >= var690.hei || var690.collisions[eCx2 + eCy2 * var690.wid] & 1 != 0);
+        return !(var690.hasColl(eCx2, eCy2));
     }
 
     public override function onTouch(e: Entity): Void {
@@ -1060,12 +1060,12 @@ class ThrowableMushroom extends en.Mob {
             var cy2: Int;
             cy2 = this.cy;
             var var59: Bool;
-            if (!(x < 0 || x >= map2.wid || cy2 < 0 || cy2 >= map2.hei || map2.collisions[x + cy2 * map2.wid] & 1 != 0)) {
+            if (!(map2.hasColl(x, cy2))) {
                 var map3: LevelMap;
                 map3 = this._level.map;
                 var var43: Int;
                 var43 = this.cy + 1;
-                var59 = !(x < 0 || x >= map3.wid || var43 < 0 || var43 >= map3.hei || map3.collisions[x + var43 * map3.wid] & 1 != 0);
+                var59 = !(map3.hasColl(x, var43));
             } else {
                 var59 = true;
             }
@@ -1187,7 +1187,7 @@ class ThrowableMushroom extends en.Mob {
             }
             var cx2: Int = this.cx;
             var cy2: Int = this.cy;
-            var12 = cx2 < 0 || cx2 >= var7.wid || cy2 < 0 || cy2 >= var7.hei || var7.collisions[cx2 + cy2 * var7.wid] & 1 != 0;
+            var12 = var7.hasColl(cx2, cy2);
         }
         if (var12) {
             var98 = aTarget2.sightCheckCase(this.cx - 1, this.cy, false, null) || aTarget2.sightCheckCase(this.cx + 1, this.cy, false, null);
@@ -1207,7 +1207,7 @@ class ThrowableMushroom extends en.Mob {
                     var139 = aTarget2._level.map;
                 }
                 if (var105 >= 0 && var105 < var139.wid && var116 >= 0 && var116 < var139.hei) {
-                    if (var105 < 0 || var105 >= var139.wid || var116 < 0 || var116 >= var139.hei || var139.collisions[var105 + var116 * var139.wid] & 1 != 0 && var139.collisions[var105 + var116 * var139.wid] & 4 == 0) {
+                    if (var139.hasColl(var105, var116) && var139.collisions[var105 + var116 * var139.wid] & 4 == 0) {
                         if (aTarget2._level == null) {
                             var15 = null;
                         } else {
@@ -1282,7 +1282,7 @@ class ThrowableMushroom extends en.Mob {
                         var241 = aTarget2._level.map;
                     }
                     if (var125 >= 0 && var125 < var241.wid && var136 >= 0 && var136 < var241.hei) {
-                        if (var125 < 0 || var125 >= var241.wid || var136 < 0 || var136 >= var241.hei || var241.collisions[var125 + var136 * var241.wid] & 1 != 0 && var241.collisions[var125 + var136 * var241.wid] & 4 == 0) {
+                        if (var241.hasColl(var125, var136) && var241.collisions[var125 + var136 * var241.wid] & 4 == 0) {
                             if (aTarget2._level == null) {
                                 var34 = null;
                             } else {
@@ -1711,7 +1711,7 @@ class ThrowableMushroom extends en.Mob {
                 cx2 = this.cx;
                 var cy2: Int;
                 cy2 = this.cy;
-                var20 = cx2 < 0 || cx2 >= var18.wid || cy2 < 0 || cy2 >= var18.hei || var18.collisions[cx2 + cy2 * var18.wid] & 1 != 0;
+                var20 = var18.hasColl(cx2, cy2);
             }
             if (var20) {
                 var129 = aTarget2.sightCheckCase(this.cx - 1, this.cy, false, null) || aTarget2.sightCheckCase(this.cx + 1, this.cy, false, null);
@@ -1737,7 +1737,7 @@ class ThrowableMushroom extends en.Mob {
                     var var23: LevelMap;
                     var var44: Bool;
                     if (var136 >= 0 && var136 < var170.wid && var147 >= 0 && var147 < var170.hei) {
-                        if (var136 < 0 || var136 >= var170.wid || var147 < 0 || var147 >= var170.hei || var170.collisions[var136 + var147 * var170.wid] & 1 != 0 && var170.collisions[var136 + var147 * var170.wid] & 4 == 0) {
+                        if (var170.hasColl(var136, var147) && var170.collisions[var136 + var147 * var170.wid] & 4 == 0) {
                             if (aTarget2._level == null) {
                                 var23 = null;
                             } else {
@@ -1807,7 +1807,7 @@ class ThrowableMushroom extends en.Mob {
                         var var42: LevelMap;
                         var var50: Bool;
                         if (var156 >= 0 && var156 < var272.wid && var167 >= 0 && var167 < var272.hei) {
-                            if (var156 < 0 || var156 >= var272.wid || var167 < 0 || var167 >= var272.hei || var272.collisions[var156 + var167 * var272.wid] & 1 != 0 && var272.collisions[var156 + var167 * var272.wid] & 4 == 0) {
+                            if (var272.hasColl(var156, var167) && var272.collisions[var156 + var167 * var272.wid] & 4 == 0) {
                                 if (aTarget2._level == null) {
                                     var42 = null;
                                 } else {
@@ -2577,14 +2577,14 @@ class ThrowableMushroom extends en.Mob {
                     var66 = pf2.left - 1;
                     var walkY2: Int;
                     walkY2 = pf2.walkY;
-                    if (!(var66 < 0 || var66 >= lMap2.wid || walkY2 < 0 || walkY2 >= lMap2.hei || lMap2.collisions[var66 + walkY2 * lMap2.wid] & 1 != 0)) {
+                    if (!(lMap2.hasColl(var66, walkY2))) {
                         var lMap3: LevelMap;
                         lMap3 = pf2.lMap;
                         var var84: Int;
                         var84 = pf2.left - 1;
                         var var87: Int;
                         var87 = pf2.walkY + 1;
-                        var102 = !(var84 < 0 || var84 >= lMap3.wid || var87 < 0 || var87 >= lMap3.hei || lMap3.collisions[var84 + var87 * lMap3.wid] & 1 != 0);
+                        var102 = !(lMap3.hasColl(var84, var87));
                     } else {
                         var102 = false;
                     }
@@ -2595,14 +2595,14 @@ class ThrowableMushroom extends en.Mob {
                     var110 = pf2.left + pf2.wid - 1 + 1;
                     var walkY3: Int;
                     walkY3 = pf2.walkY;
-                    if (!(var110 < 0 || var110 >= lMap4.wid || walkY3 < 0 || walkY3 >= lMap4.hei || lMap4.collisions[var110 + walkY3 * lMap4.wid] & 1 != 0)) {
+                    if (!(lMap4.hasColl(var110, walkY3))) {
                         var lMap5: LevelMap;
                         lMap5 = pf2.lMap;
                         var var136: Int;
                         var136 = pf2.left + pf2.wid - 1 + 1;
                         var var139: Int;
                         var139 = pf2.walkY + 1;
-                        var102 = !(var136 < 0 || var136 >= lMap5.wid || var139 < 0 || var139 >= lMap5.hei || lMap5.collisions[var136 + var139 * lMap5.wid] & 1 != 0);
+                        var102 = !(lMap5.hasColl(var136, var139));
                     } else {
                         var102 = false;
                     }
@@ -2618,7 +2618,7 @@ class ThrowableMushroom extends en.Mob {
                 var163 = this.cx + this.dir * (this.fromBoss ? 2 : 1);
                 var cy2: Int;
                 cy2 = this.cy;
-                var29 = var163 < 0 || var163 >= map2.wid || cy2 < 0 || cy2 >= map2.hei || map2.collisions[var163 + cy2 * map2.wid] & 1 != 0;
+                var29 = map2.hasColl(var163, cy2);
             } else {
                 var29 = true;
             }

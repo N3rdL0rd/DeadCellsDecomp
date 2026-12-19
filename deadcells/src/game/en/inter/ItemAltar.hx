@@ -548,7 +548,7 @@ class ItemAltar extends en.Interactive {
                     var var98: LevelMap;
                     var var100: Int;
                     var var101: Int;
-                    if (byCx < 0 || byCx >= var72.wid || var74 < 0 || var74 >= var72.hei || var72.collisions[byCx + var74 * var72.wid] & 1 != 0) {
+                    if (var72.hasColl(byCx, var74)) {
                         var byYr: Float;
                         byYr = by.yr;
                         var var9: LevelMap;
@@ -614,7 +614,7 @@ class ItemAltar extends en.Interactive {
         var var23: Null<Int>;
         var var24: Entity;
         var var28: Bool;
-        if (!(cx2 < 0 || cx2 >= var117.wid || cy2 < 0 || cy2 >= var117.hei || var117.collisions[cx2 + cy2 * var117.wid] & 1 != 0)) {
+        if (!(var117.hasColl(cx2, cy2))) {
             var138 = false;
             var23 = null;
             var24 = by;
@@ -631,7 +631,7 @@ class ItemAltar extends en.Interactive {
                 cx3 = this.cx;
                 var cy3: Int;
                 cy3 = this.cy;
-                var28 = cx3 < 0 || cx3 >= var141.wid || cy3 < 0 || cy3 >= var141.hei || var141.collisions[cx3 + cy3 * var141.wid] & 1 != 0;
+                var28 = var141.hasColl(cx3, cy3);
             }
         } else {
             return true;
@@ -660,7 +660,7 @@ class ItemAltar extends en.Interactive {
             var var21: LevelMap;
             var var44: Bool;
             if (var182 >= 0 && var182 < var216.wid && var193 >= 0 && var193 < var216.hei) {
-                if (var182 < 0 || var182 >= var216.wid || var193 < 0 || var193 >= var216.hei || var216.collisions[var182 + var193 * var216.wid] & 1 != 0 && var216.collisions[var182 + var193 * var216.wid] & 4 == 0) {
+                if (var216.hasColl(var182, var193) && var216.collisions[var182 + var193 * var216.wid] & 4 == 0) {
                     if (var138) {
                         if (by._level == null) {
                             var21 = null;
@@ -753,7 +753,7 @@ class ItemAltar extends en.Interactive {
                 var var42: LevelMap;
                 var var50: Bool;
                 if (var202 >= 0 && var202 < var318.wid && var213 >= 0 && var213 < var318.hei) {
-                    if (var202 < 0 || var202 >= var318.wid || var213 < 0 || var213 >= var318.hei || var318.collisions[var202 + var213 * var318.wid] & 1 != 0 && var318.collisions[var202 + var213 * var318.wid] & 4 == 0) {
+                    if (var318.hasColl(var202, var213) && var318.collisions[var202 + var213 * var318.wid] & 4 == 0) {
                         if (var138) {
                             if (by._level == null) {
                                 var42 = null;

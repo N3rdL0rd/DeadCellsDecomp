@@ -1588,7 +1588,7 @@ class Lighthouse extends DynamicBiomeDisp {
             var36 = r.x + m.cx;
             var var38: Int;
             var38 = r.y + m.cy;
-            if (!(var36 < 0 || var36 >= lmap2.wid || var38 < 0 || var38 >= lmap2.hei || lmap2.collisions[var36 + var38 * lmap2.wid] & 1 != 0)) {
+            if (!(lmap2.hasColl(var36, var38))) {
                 continue;
             }
             if (m.customId == "wallRun_launcher" && m.offset == "BottomLeft") {

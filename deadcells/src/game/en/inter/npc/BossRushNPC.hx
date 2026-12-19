@@ -666,7 +666,7 @@ class BossRushNPC extends en.inter.Npc {
                 hCx = h.cx;
                 var hCy: Int;
                 hCy = h.cy;
-                var25 = hCx < 0 || hCx >= var24.wid || hCy < 0 || hCy >= var24.hei || var24.collisions[hCx + hCy * var24.wid] & 1 != 0;
+                var25 = var24.hasColl(hCx, hCy);
             }
             if (var25) {
                 var152 = super.sightCheckCase(h.cx - 1, h.cy, false, null) || super.sightCheckCase(h.cx + 1, h.cy, false, null);
@@ -692,7 +692,7 @@ class BossRushNPC extends en.inter.Npc {
                     var var28: LevelMap;
                     var var43: Bool;
                     if (var158 >= 0 && var158 < var191.wid && var166 >= 0 && var166 < var191.hei) {
-                        if (var158 < 0 || var158 >= var191.wid || var166 < 0 || var166 >= var191.hei || var191.collisions[var158 + var166 * var191.wid] & 1 != 0 && var191.collisions[var158 + var166 * var191.wid] & 4 == 0) {
+                        if (var191.hasColl(var158, var166) && var191.collisions[var158 + var166 * var191.wid] & 4 == 0) {
                             if (false) {
                                 if (this._level == null) {
                                     var28 = null;
@@ -770,7 +770,7 @@ class BossRushNPC extends en.inter.Npc {
                         var var41: LevelMap;
                         var var50: Bool;
                         if (var175 >= 0 && var175 < var293.wid && var188 >= 0 && var188 < var293.hei) {
-                            if (var175 < 0 || var175 >= var293.wid || var188 < 0 || var188 >= var293.hei || var293.collisions[var175 + var188 * var293.wid] & 1 != 0 && var293.collisions[var175 + var188 * var293.wid] & 4 == 0) {
+                            if (var293.hasColl(var175, var188) && var293.collisions[var175 + var188 * var293.wid] & 4 == 0) {
                                 if (false) {
                                     if (this._level == null) {
                                         var41 = null;
@@ -1214,7 +1214,7 @@ class BossRushNPC extends en.inter.Npc {
                     var var752: LevelMap;
                     var var754: Int;
                     var var755: Int;
-                    if (hCx2 < 0 || hCx2 >= var715.wid || var720 < 0 || var720 >= var715.hei || var715.collisions[hCx2 + var720 * var715.wid] & 1 != 0) {
+                    if (var715.hasColl(hCx2, var720)) {
                         var hYr: Float;
                         hYr = h.yr;
                         var var740: LevelMap = (h._level == null ? null : h._level.map);

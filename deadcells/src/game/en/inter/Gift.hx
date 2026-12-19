@@ -53,7 +53,7 @@ class Gift extends en.Interactive {
                     }
                     cx2 = this.cx;
                     var28 = this.cy + 1;
-                    if (cx2 < 0 || cx2 >= var24.wid || var28 < 0 || var28 >= var24.hei || var24.collisions[cx2 + var28 * var24.wid] & 1 != 0) {
+                    if (var24.hasColl(cx2, var28)) {
                         yr2 = this.yr;
                         if (this._level == null) {
                             var9 = null;

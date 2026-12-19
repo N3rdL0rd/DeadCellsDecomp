@@ -44,7 +44,7 @@ class AirJumpBackflip extends tool.mainSkills.AirJump {
                     var var63: LevelMap;
                     var var65: Int;
                     var var66: Int;
-                    if (cx2 < 0 || cx2 >= var36.wid || var39 < 0 || var39 >= var36.hei || var36.collisions[cx2 + var39 * var36.wid] & 1 != 0) {
+                    if (var36.hasColl(cx2, var39)) {
                         var yr2: Float;
                         yr2 = hero2.yr;
                         var var13: LevelMap;
@@ -310,7 +310,7 @@ class AirJumpBackflip extends tool.mainSkills.AirJump {
                     var var102: LevelMap;
                     var var104: Int;
                     var var105: Int;
-                    if (cx2 < 0 || cx2 >= var74.wid || var77 < 0 || var77 >= var74.hei || var74.collisions[cx2 + var77 * var74.wid] & 1 != 0) {
+                    if (var74.hasColl(cx2, var77)) {
                         var yr2: Float;
                         yr2 = hero2.yr;
                         var var20: LevelMap = (hero2._level == null ? null : hero2._level.map);

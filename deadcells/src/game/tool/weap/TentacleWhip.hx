@@ -213,7 +213,7 @@ class TentacleWhip extends tool.Cooldown.Weapon {
                 var var109: LevelMap;
                 var var111: Int;
                 var var112: Int;
-                if (cx2 < 0 || cx2 >= var80.wid || var83 < 0 || var83 >= var80.hei || var80.collisions[cx2 + var83 * var80.wid] & 1 != 0) {
+                if (var80.hasColl(cx2, var83)) {
                     var yr2: Float;
                     yr2 = owner2.yr;
                     var var30: LevelMap = (owner2._level == null ? null : owner2._level.map);
@@ -689,7 +689,7 @@ class TentacleWhip extends tool.Cooldown.Weapon {
             var map2: LevelMap = this.owner._level.map;
             var eCx: Int = e.cx;
             var eCy: Int = e.cy;
-            var721 = eCx < 0 || eCx >= map2.wid || eCy < 0 || eCy >= map2.hei || map2.collisions[eCx + eCy * map2.wid] & 1 != 0;
+            var721 = map2.hasColl(eCx, eCy);
         } else {
             return false;
         }
@@ -708,7 +708,7 @@ class TentacleWhip extends tool.Cooldown.Weapon {
                 }
                 eCx2 = e.cx;
                 eCy2 = e.cy;
-                var745 = eCx2 < 0 || eCx2 >= get2.wid || eCy2 < 0 || eCy2 >= get2.hei || get2.collisions[eCx2 + eCy2 * get2.wid] & 1 != 0;
+                var745 = get2.hasColl(eCx2, eCy2);
             }
         } else {
             return true;
@@ -734,7 +734,7 @@ class TentacleWhip extends tool.Cooldown.Weapon {
                 var805 = arg0Owner2._level.map;
             }
             if (var767 >= 0 && var767 < var805.wid && var780 >= 0 && var780 < var805.hei) {
-                if (var767 < 0 || var767 >= var805.wid || var780 < 0 || var780 >= var805.hei || var805.collisions[var767 + var780 * var805.wid] & 1 != 0 && var805.collisions[var767 + var780 * var805.wid] & 4 == 0) {
+                if (var805.hasColl(var767, var780) && var805.collisions[var767 + var780 * var805.wid] & 4 == 0) {
                     if (var723) {
                         if (arg0Owner2._level == null) {
                             var36 = null;
@@ -817,7 +817,7 @@ class TentacleWhip extends tool.Cooldown.Weapon {
                     var910 = arg0Owner2._level.map;
                 }
                 if (var789 >= 0 && var789 < var910.wid && var802 >= 0 && var802 < var910.hei) {
-                    if (var789 < 0 || var789 >= var910.wid || var802 < 0 || var802 >= var910.hei || var910.collisions[var789 + var802 * var910.wid] & 1 != 0 && var910.collisions[var789 + var802 * var910.wid] & 4 == 0) {
+                    if (var910.hasColl(var789, var802) && var910.collisions[var789 + var802 * var910.wid] & 4 == 0) {
                         if (var723) {
                             if (arg0Owner2._level == null) {
                                 var46 = null;
@@ -1537,7 +1537,7 @@ class TentacleWhip extends tool.Cooldown.Weapon {
                         var var138: LevelMap;
                         var var140: Int;
                         var var141: Int;
-                        if (cx2 < 0 || cx2 >= var109.wid || var113 < 0 || var113 >= var109.hei || var109.collisions[cx2 + var113 * var109.wid] & 1 != 0) {
+                        if (var109.hasColl(cx2, var113)) {
                             var yr2: Float;
                             yr2 = owner2.yr;
                             var var44: LevelMap = (owner2._level == null ? null : owner2._level.map);
@@ -1597,7 +1597,7 @@ class TentacleWhip extends tool.Cooldown.Weapon {
                         var var204: LevelMap;
                         var var206: Int;
                         var var207: Int;
-                        if (cx3 < 0 || cx3 >= var165.wid || var170 < 0 || var170 >= var165.hei || var165.collisions[cx3 + var170 * var165.wid] & 1 != 0) {
+                        if (var165.hasColl(cx3, var170)) {
                             var yr3: Float;
                             yr3 = owner4.yr;
                             var var190: LevelMap = (owner4._level == null ? null : owner4._level.map);

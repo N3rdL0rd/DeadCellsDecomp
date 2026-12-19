@@ -29,7 +29,7 @@ class GardenerSeed extends en.Interactive {
         this.hei = this.radius * 2.0;
         this.frict = 1.0;
         var var13: LevelMap = (this._level == null ? null : this._level.map);
-        this.inWall = cx < 0 || cx >= var13.wid || cy < 0 || cy >= var13.hei || var13.collisions[cx + cy * var13.wid] & 1 != 0;
+        this.inWall = var13.hasColl(cx, cy);
     }
 
     public override function shouldSave(): Bool {
@@ -97,7 +97,7 @@ class GardenerSeed extends en.Interactive {
             var var3: LevelMap = (this._level == null ? null : this._level.map);
             var cx2: Int = this.cx;
             var cy2: Int = this.cy;
-            var25 = !(cx2 < 0 || cx2 >= var3.wid || cy2 < 0 || cy2 >= var3.hei || var3.collisions[cx2 + cy2 * var3.wid] & 1 != 0);
+            var25 = !(var3.hasColl(cx2, cy2));
         } else {
             var25 = false;
         }
@@ -155,7 +155,7 @@ class GardenerSeed extends en.Interactive {
                 var var87: LevelMap;
                 var var89: Int;
                 var var90: Int;
-                if (cx2 < 0 || cx2 >= var58.wid || var61 < 0 || var61 >= var58.hei || var58.collisions[cx2 + var61 * var58.wid] & 1 != 0) {
+                if (var58.hasColl(cx2, var61)) {
                     var yr2: Float;
                     yr2 = this.yr;
                     var var24: LevelMap = (this._level == null ? null : this._level.map);

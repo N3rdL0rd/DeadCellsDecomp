@@ -42,11 +42,11 @@ class ZDoor extends en.Interactive {
         var var34: Int = this.cx + 3;
         var cy2: Int = this.cy;
         var var24: Bool;
-        if (!(var34 < 0 || var34 >= var13.wid || cy2 < 0 || cy2 >= var13.hei || var13.collisions[var34 + cy2 * var13.wid] & 1 != 0)) {
+        if (!(var13.hasColl(var34, cy2))) {
             var var20: LevelMap = (this._level == null ? null : this._level.map);
             var var51: Int = this.cx + 4;
             var cy3: Int = this.cy;
-            var24 = var51 < 0 || var51 >= var20.wid || cy3 < 0 || cy3 >= var20.hei || var20.collisions[var51 + cy3 * var20.wid] & 1 != 0;
+            var24 = var20.hasColl(var51, cy3);
         } else {
             var24 = true;
         }
@@ -1096,7 +1096,7 @@ class ZDoor extends en.Interactive {
                     var var66: LevelMap;
                     var var68: Int;
                     var var69: Int;
-                    if (byCx < 0 || byCx >= var40.wid || var42 < 0 || var42 >= var40.hei || var40.collisions[byCx + var42 * var40.wid] & 1 != 0) {
+                    if (var40.hasColl(byCx, var42)) {
                         var byYr: Float;
                         byYr = by.yr;
                         var var14: LevelMap = (by._level == null ? null : by._level.map);

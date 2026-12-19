@@ -885,7 +885,7 @@ class HeroWeaponsManager extends tool.HeroManager {
                         var var617: LevelMap;
                         var var619: Int;
                         var var620: Int;
-                        if (cx2 < 0 || cx2 >= var581.wid || var586 < 0 || var586 >= var581.hei || var581.collisions[cx2 + var586 * var581.wid] & 1 != 0) {
+                        if (var581.hasColl(cx2, var586)) {
                             var yr2: Float;
                             yr2 = hero2.yr;
                             var var65: LevelMap = (hero2._level == null ? null : hero2._level.map);

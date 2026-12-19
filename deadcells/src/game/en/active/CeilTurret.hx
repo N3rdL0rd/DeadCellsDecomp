@@ -52,13 +52,13 @@ class CeilTurret extends en.active.Turret {
                 var var88: Int;
                 var88 = item2.y - 1;
                 var var120: Bool;
-                if (x2 < 0 || x2 >= var23.wid || var88 < 0 || var88 >= var23.hei || var23.collisions[x2 + var88 * var23.wid] & 1 != 0) {
+                if (var23.hasColl(x2, var88)) {
                     var var28: LevelMap = (this._level == null ? null : this._level.map);
                     var x3: Int;
                     x3 = item2.x;
                     var y2: Int;
                     y2 = item2.y;
-                    var120 = !(x3 < 0 || x3 >= var28.wid || y2 < 0 || y2 >= var28.hei || var28.collisions[x3 + y2 * var28.wid] & 1 != 0);
+                    var120 = !(var28.hasColl(x3, y2));
                 } else {
                     var120 = false;
                 }
@@ -1081,7 +1081,7 @@ class CeilTurret extends en.active.Turret {
                 cx2 = this.cx;
                 var var33: Int;
                 var33 = this.cy - 1;
-                var46 = !(cx2 < 0 || cx2 >= var4.wid || var33 < 0 || var33 >= var4.hei || var4.collisions[cx2 + var33 * var4.wid] & 1 != 0) || this.yr > 0.0;
+                var46 = !(var4.hasColl(cx2, var33)) || this.yr > 0.0;
             } else {
                 var46 = false;
             }
@@ -1099,7 +1099,7 @@ class CeilTurret extends en.active.Turret {
                 cx3 = this.cx;
                 var var69: Int;
                 var69 = this.cy - 1;
-                var17 = cx3 < 0 || cx3 >= var64.wid || var69 < 0 || var69 >= var64.hei || var64.collisions[cx3 + var69 * var64.wid] & 1 != 0;
+                var17 = var64.hasColl(cx3, var69);
             } else {
                 var17 = false;
             }
@@ -1128,7 +1128,7 @@ class CeilTurret extends en.active.Turret {
             var var189: LevelMap = (this._level == null ? null : this._level.map);
             var targetCx: Int = this.target.cx;
             var var196: Int = this.target.cy - 1;
-            var214 = !(targetCx < 0 || targetCx >= var189.wid || var196 < 0 || var196 >= var189.hei || var189.collisions[targetCx + var196 * var189.wid] & 1 != 0);
+            var214 = !(var189.hasColl(targetCx, var196));
         } else {
             var214 = false;
         }
@@ -1279,7 +1279,7 @@ class CeilTurret extends en.active.Turret {
     public static function __anon_21598(pts: __ClosureCtx_8264, marks: Int, this_: Int): Void {
         var var4: LevelMap = ((switch (pts) { case __ClosureCtx_8264.Ctx(_, _, __param): __param; })._level == null ? null : (switch (pts) { case __ClosureCtx_8264.Ctx(_, _, __param): __param; })._level.map);
         var var38: Bool;
-        if (marks < 0 || marks >= var4.wid || this_ < 0 || this_ >= var4.hei || var4.collisions[marks + this_ * var4.wid] & 1 != 0) {
+        if (var4.hasColl(marks, this_)) {
             if ((switch (pts) { case __ClosureCtx_8264.Ctx(_, _, __param): __param; })._level != null) {
                 var map2: LevelMap;
                 map2 = (switch (pts) { case __ClosureCtx_8264.Ctx(_, _, __param): __param; })._level.map;

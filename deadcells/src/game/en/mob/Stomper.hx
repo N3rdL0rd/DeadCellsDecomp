@@ -96,7 +96,7 @@ class Stomper extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -172,7 +172,7 @@ class Stomper extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -250,7 +250,7 @@ class Stomper extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -371,7 +371,7 @@ class Stomper extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -585,7 +585,7 @@ class Stomper extends en.Mob {
                         var var111: LevelMap;
                         var var113: Int;
                         var var114: Int;
-                        if (cx2 < 0 || cx2 >= var85.wid || var88 < 0 || var88 >= var85.hei || var85.collisions[cx2 + var88 * var85.wid] & 1 != 0) {
+                        if (var85.hasColl(cx2, var88)) {
                             var yr2: Float;
                             yr2 = this.yr;
                             var var13: LevelMap;
@@ -653,7 +653,7 @@ class Stomper extends en.Mob {
                     cx3 = aTarget2.cx;
                     var cy2: Int;
                     cy2 = aTarget2.cy;
-                    var35 = cx3 < 0 || cx3 >= var134.wid || cy2 < 0 || cy2 >= var134.hei || var134.collisions[cx3 + cy2 * var134.wid] & 1 != 0;
+                    var35 = var134.hasColl(cx3, cy2);
                 }
                 if (var35) {
                     var166 = super.sightCheckCase(aTarget2.cx - 1, aTarget2.cy, false, null) || super.sightCheckCase(aTarget2.cx + 1, aTarget2.cy, false, null);
@@ -684,7 +684,7 @@ class Stomper extends en.Mob {
                         var var228: LevelMap;
                         var var48: Bool;
                         if (var172 >= 0 && var172 < var195.wid && var178 >= 0 && var178 < var195.hei) {
-                            if (var172 < 0 || var172 >= var195.wid || var178 < 0 || var178 >= var195.hei || var195.collisions[var172 + var178 * var195.wid] & 1 != 0 && var195.collisions[var172 + var178 * var195.wid] & 4 == 0) {
+                            if (var195.hasColl(var172, var178) && var195.collisions[var172 + var178 * var195.wid] & 4 == 0) {
                                 if (false) {
                                     if (this._level == null) {
                                         var228 = null;
@@ -777,7 +777,7 @@ class Stomper extends en.Mob {
                             var var25: LevelMap;
                             var var54: Bool;
                             if (var184 >= 0 && var184 < var298.wid && var190 >= 0 && var190 < var298.hei) {
-                                if (var184 < 0 || var184 >= var298.wid || var190 < 0 || var190 >= var298.hei || var298.collisions[var184 + var190 * var298.wid] & 1 != 0 && var298.collisions[var184 + var190 * var298.wid] & 4 == 0) {
+                                if (var298.hasColl(var184, var190) && var298.collisions[var184 + var190 * var298.wid] & 4 == 0) {
                                     if (false) {
                                         if (this._level == null) {
                                             var25 = null;
@@ -1325,7 +1325,7 @@ class Stomper extends en.Mob {
                         var var802: LevelMap;
                         var var804: Int;
                         var var805: Int;
-                        if (cx4 < 0 || cx4 >= var765.wid || var770 < 0 || var770 >= var765.hei || var765.collisions[cx4 + var770 * var765.wid] & 1 != 0) {
+                        if (var765.hasColl(cx4, var770)) {
                             var yr3: Float;
                             yr3 = this.yr;
                             var var790: LevelMap;
@@ -1398,7 +1398,7 @@ class Stomper extends en.Mob {
                                 var var874: LevelMap;
                                 var var876: Int;
                                 var var877: Int;
-                                if (cx5 < 0 || cx5 >= var835.wid || var840 < 0 || var840 >= var835.hei || var835.collisions[cx5 + var840 * var835.wid] & 1 != 0) {
+                                if (var835.hasColl(cx5, var840)) {
                                     var yr4: Float;
                                     yr4 = aTarget4.yr;
                                     var var860: LevelMap;
@@ -1507,7 +1507,7 @@ class Stomper extends en.Mob {
                     var var92: LevelMap;
                     var var94: Int;
                     var var95: Int;
-                    if (cx2 < 0 || cx2 >= var64.wid || var67 < 0 || var67 >= var64.hei || var64.collisions[cx2 + var67 * var64.wid] & 1 != 0) {
+                    if (var64.hasColl(cx2, var67)) {
                         var yr2: Float;
                         yr2 = this.yr;
                         var var18: LevelMap;

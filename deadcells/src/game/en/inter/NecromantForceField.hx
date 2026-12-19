@@ -73,7 +73,7 @@ class NecromantForceField extends en.Interactive {
             cx2 = this.cx;
             var var37: Int;
             var37 = this.cy - this.cHei;
-            if (cx2 < 0 || cx2 >= var13.wid || var37 < 0 || var37 >= var13.hei || var13.collisions[cx2 + var37 * var13.wid] & 1 != 0) {
+            if (var13.hasColl(cx2, var37)) {
                 break;
             }
             this.cHei++;

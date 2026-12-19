@@ -714,7 +714,7 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
                 }
                 gCx = g.cx;
                 var31 = g.cy + 1;
-                if (gCx < 0 || gCx >= var28.wid || var31 < 0 || var31 >= var28.hei || var28.collisions[gCx + var31 * var28.wid] & 1 != 0) {
+                if (var28.hasColl(gCx, var31)) {
                     gYr = g.yr;
                     if (g._level == null) {
                         var12 = null;

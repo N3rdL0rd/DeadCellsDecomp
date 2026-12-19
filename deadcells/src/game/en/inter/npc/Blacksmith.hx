@@ -346,7 +346,7 @@ class Blacksmith extends en.inter.Npc {
                 }
                 cx2 = gameHero.cx;
                 cy2 = gameHero.cy;
-                var16 = cx2 < 0 || cx2 >= var15.wid || cy2 < 0 || cy2 >= var15.hei || var15.collisions[cx2 + cy2 * var15.wid] & 1 != 0;
+                var16 = var15.hasColl(cx2, cy2);
             }
             if (var16) {
                 var105 = super.sightCheckCase(gameHero.cx - 1, gameHero.cy, false, null) || super.sightCheckCase(gameHero.cx + 1, gameHero.cy, false, null);
@@ -367,7 +367,7 @@ class Blacksmith extends en.inter.Npc {
                         var139 = this._level.map;
                     }
                     if (var110 >= 0 && var110 < var139.wid && var116 >= 0 && var116 < var139.hei) {
-                        if (var110 < 0 || var110 >= var139.wid || var116 < 0 || var116 >= var139.hei || var139.collisions[var110 + var116 * var139.wid] & 1 != 0 && var139.collisions[var110 + var116 * var139.wid] & 4 == 0) {
+                        if (var139.hasColl(var110, var116) && var139.collisions[var110 + var116 * var139.wid] & 4 == 0) {
                             if (false) {
                                 if (this._level == null) {
                                     var19 = null;
@@ -450,7 +450,7 @@ class Blacksmith extends en.inter.Npc {
                             var241 = this._level.map;
                         }
                         if (var125 >= 0 && var125 < var241.wid && var136 >= 0 && var136 < var241.hei) {
-                            if (var125 < 0 || var125 >= var241.wid || var136 < 0 || var136 >= var241.hei || var241.collisions[var125 + var136 * var241.wid] & 1 != 0 && var241.collisions[var125 + var136 * var241.wid] & 4 == 0) {
+                            if (var241.hasColl(var125, var136) && var241.collisions[var125 + var136 * var241.wid] & 4 == 0) {
                                 if (false) {
                                     if (this._level == null) {
                                         var38 = null;
@@ -907,7 +907,7 @@ class Blacksmith extends en.inter.Npc {
                     }
                     cx3 = gameHero3.cx;
                     var705 = gameHero3.cy + 1;
-                    if (cx3 < 0 || cx3 >= var700.wid || var705 < 0 || var705 >= var700.hei || var700.collisions[cx3 + var705 * var700.wid] & 1 != 0) {
+                    if (var700.hasColl(cx3, var705)) {
                         yr2 = gameHero3.yr;
                         if (gameHero3._level == null) {
                             var725 = null;
@@ -982,7 +982,7 @@ class Blacksmith extends en.inter.Npc {
                 }
                 cx4 = gameHero5.cx;
                 cy3 = gameHero5.cy;
-                var835 = cx4 < 0 || cx4 >= var815.wid || cy3 < 0 || cy3 >= var815.hei || var815.collisions[cx4 + cy3 * var815.wid] & 1 != 0;
+                var835 = var815.hasColl(cx4, cy3);
             }
             if (var835) {
                 var851 = super.sightCheckCase(gameHero5.cx - 1, gameHero5.cy, false, null) || super.sightCheckCase(gameHero5.cx + 1, gameHero5.cy, false, null);
@@ -1002,7 +1002,7 @@ class Blacksmith extends en.inter.Npc {
                         var901 = this._level.map;
                     }
                     if (var860 >= 0 && var860 < var901.wid && var873 >= 0 && var873 < var901.hei) {
-                        if (var860 < 0 || var860 >= var901.wid || var873 < 0 || var873 >= var901.hei || var901.collisions[var860 + var873 * var901.wid] & 1 != 0 && var901.collisions[var860 + var873 * var901.wid] & 4 == 0) {
+                        if (var901.hasColl(var860, var873) && var901.collisions[var860 + var873 * var901.wid] & 4 == 0) {
                             if (false) {
                                 if (this._level == null) {
                                     var937 = null;
@@ -1085,7 +1085,7 @@ class Blacksmith extends en.inter.Npc {
                             var1015 = this._level.map;
                         }
                         if (var882 >= 0 && var882 < var1015.wid && var895 >= 0 && var895 < var1015.hei) {
-                            if (var882 < 0 || var882 >= var1015.wid || var895 < 0 || var895 >= var1015.hei || var1015.collisions[var882 + var895 * var1015.wid] & 1 != 0 && var1015.collisions[var882 + var895 * var1015.wid] & 4 == 0) {
+                            if (var1015.hasColl(var882, var895) && var1015.collisions[var882 + var895 * var1015.wid] & 4 == 0) {
                                 if (false) {
                                     if (this._level == null) {
                                         var1051 = null;

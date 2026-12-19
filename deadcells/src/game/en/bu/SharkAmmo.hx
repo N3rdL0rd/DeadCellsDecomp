@@ -283,7 +283,7 @@ class SharkAmmo extends en.loot.Ammo {
                 eCx = e.cx;
                 var eCy: Int;
                 eCy = e.cy;
-                var14 = eCx < 0 || eCx >= var10.wid || eCy < 0 || eCy >= var10.hei || var10.collisions[eCx + eCy * var10.wid] & 1 != 0;
+                var14 = var10.hasColl(eCx, eCy);
             }
             if (var14) {
                 var92 = super.sightCheckCase(e.cx - 1, e.cy, false, null) || super.sightCheckCase(e.cx + 1, e.cy, false, null);
@@ -314,7 +314,7 @@ class SharkAmmo extends en.loot.Ammo {
                     var var17: LevelMap;
                     var var38: Bool;
                     if (var99 >= 0 && var99 < var133.wid && var110 >= 0 && var110 < var133.hei) {
-                        if (var99 < 0 || var99 >= var133.wid || var110 < 0 || var110 >= var133.hei || var133.collisions[var99 + var110 * var133.wid] & 1 != 0 && var133.collisions[var99 + var110 * var133.wid] & 4 == 0) {
+                        if (var133.hasColl(var99, var110) && var133.collisions[var99 + var110 * var133.wid] & 4 == 0) {
                             if (false) {
                                 if (this._level == null) {
                                     var17 = null;
@@ -407,7 +407,7 @@ class SharkAmmo extends en.loot.Ammo {
                         var var36: LevelMap;
                         var var45: Bool;
                         if (var119 >= 0 && var119 < var235.wid && var130 >= 0 && var130 < var235.hei) {
-                            if (var119 < 0 || var119 >= var235.wid || var130 < 0 || var130 >= var235.hei || var235.collisions[var119 + var130 * var235.wid] & 1 != 0 && var235.collisions[var119 + var130 * var235.wid] & 4 == 0) {
+                            if (var235.hasColl(var119, var130) && var235.collisions[var119 + var130 * var235.wid] & 4 == 0) {
                                 if (false) {
                                     if (this._level == null) {
                                         var36 = null;

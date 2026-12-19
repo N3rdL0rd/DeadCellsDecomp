@@ -178,7 +178,7 @@ class AnchorGuy extends en.Mob {
                 var var63: LevelMap;
                 var var65: Int;
                 var var66: Int;
-                if (cx2 < 0 || cx2 >= var34.wid || var38 < 0 || var38 >= var34.hei || var34.collisions[cx2 + var38 * var34.wid] & 1 != 0) {
+                if (var34.hasColl(cx2, var38)) {
                     var yr2: Float;
                     yr2 = this.yr;
                     var var15: LevelMap;
@@ -503,7 +503,7 @@ class AnchorGuy extends en.Mob {
             }
             var infCx: Int = inf.cx;
             var infCy: Int = inf.cy;
-            var14 = infCx < 0 || infCx >= var10.wid || infCy < 0 || infCy >= var10.hei || var10.collisions[infCx + infCy * var10.wid] & 1 != 0;
+            var14 = var10.hasColl(infCx, infCy);
         }
         if (var14) {
             var97 = this.sightCheckCase(inf.cx - 1, inf.cy, false, null) || this.sightCheckCase(inf.cx + 1, inf.cy, false, null);
@@ -523,7 +523,7 @@ class AnchorGuy extends en.Mob {
                     var143 = var6._level.map;
                 }
                 if (var106 >= 0 && var106 < var143.wid && var120 >= 0 && var120 < var143.hei) {
-                    if (var106 < 0 || var106 >= var143.wid || var120 < 0 || var120 >= var143.hei || var143.collisions[var106 + var120 * var143.wid] & 1 != 0 && var143.collisions[var106 + var120 * var143.wid] & 4 == 0) {
+                    if (var143.hasColl(var106, var120) && var143.collisions[var106 + var120 * var143.wid] & 4 == 0) {
                         if (false) {
                             if (var6._level == null) {
                                 var17 = null;
@@ -606,7 +606,7 @@ class AnchorGuy extends en.Mob {
                         var245 = var6._level.map;
                     }
                     if (var129 >= 0 && var129 < var245.wid && var140 >= 0 && var140 < var245.hei) {
-                        if (var129 < 0 || var129 >= var245.wid || var140 < 0 || var140 >= var245.hei || var245.collisions[var129 + var140 * var245.wid] & 1 != 0 && var245.collisions[var129 + var140 * var245.wid] & 4 == 0) {
+                        if (var245.hasColl(var129, var140) && var245.collisions[var129 + var140 * var245.wid] & 4 == 0) {
                             if (false) {
                                 if (var6._level == null) {
                                     var36 = null;
@@ -1121,7 +1121,7 @@ class AnchorGuy extends en.Mob {
                 eCx2 = e.cx;
                 var eCy2: Int;
                 eCy2 = e.cy;
-                var31 = eCx2 < 0 || eCx2 >= var152.wid || eCy2 < 0 || eCy2 >= var152.hei || var152.collisions[eCx2 + eCy2 * var152.wid] & 1 != 0;
+                var31 = var152.hasColl(eCx2, eCy2);
             }
         } else {
             return false;
@@ -1145,7 +1145,7 @@ class AnchorGuy extends en.Mob {
             var var12: LevelMap;
             var var41: Bool;
             if (var193 >= 0 && var193 < var233.wid && var206 >= 0 && var206 < var233.hei) {
-                if (var193 < 0 || var193 >= var233.wid || var206 < 0 || var206 >= var233.hei || var233.collisions[var193 + var206 * var233.wid] & 1 != 0 && var233.collisions[var193 + var206 * var233.wid] & 4 == 0) {
+                if (var233.hasColl(var193, var206) && var233.collisions[var193 + var206 * var233.wid] & 4 == 0) {
                     if (this._level == null) {
                         var12 = null;
                     } else {
@@ -1215,7 +1215,7 @@ class AnchorGuy extends en.Mob {
                 var var39: LevelMap;
                 var var47: Bool;
                 if (var215 >= 0 && var215 < var335.wid && var228 >= 0 && var228 < var335.hei) {
-                    if (var215 < 0 || var215 >= var335.wid || var228 < 0 || var228 >= var335.hei || var335.collisions[var215 + var228 * var335.wid] & 1 != 0 && var335.collisions[var215 + var228 * var335.wid] & 4 == 0) {
+                    if (var335.hasColl(var215, var228) && var335.collisions[var215 + var228 * var335.wid] & 4 == 0) {
                         if (this._level == null) {
                             var39 = null;
                         } else {
@@ -1632,7 +1632,7 @@ class AnchorGuy extends en.Mob {
                 var var63: LevelMap;
                 var var65: Int;
                 var var66: Int;
-                if (cx2 < 0 || cx2 >= var35.wid || var39 < 0 || var39 >= var35.hei || var35.collisions[cx2 + var39 * var35.wid] & 1 != 0) {
+                if (var35.hasColl(cx2, var39)) {
                     var yr2: Float;
                     yr2 = this.yr;
                     var var13: LevelMap;
@@ -1859,7 +1859,7 @@ class AnchorGuy extends en.Mob {
         var var2: LevelMap = (this._level == null ? null : this._level.map);
         var cx2: Int = this.cx;
         var cy2: Int = this.cy;
-        if (cx2 < 0 || cx2 >= var2.wid || cy2 < 0 || cy2 >= var2.hei || var2.collisions[cx2 + cy2 * var2.wid] & 1 != 0) {
+        if (var2.hasColl(cx2, cy2)) {
             if (!this.cd.fastCheck.exists(333447168)) {
                 var cd2: tool.Cooldown;
                 cd2 = this.cd;

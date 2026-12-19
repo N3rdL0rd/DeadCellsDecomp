@@ -247,7 +247,7 @@ class RedTeleporter extends en.Interactive {
                 cx2 = this.cx;
                 var cy2: Int;
                 cy2 = this.cy;
-                var12 = cx2 < 0 || cx2 >= var8.wid || cy2 < 0 || cy2 >= var8.hei || var8.collisions[cx2 + cy2 * var8.wid] & 1 != 0;
+                var12 = var8.hasColl(cx2, cy2);
             }
         } else {
             return false;
@@ -271,7 +271,7 @@ class RedTeleporter extends en.Interactive {
             var var15: LevelMap;
             var var36: Bool;
             if (var93 >= 0 && var93 < var127.wid && var104 >= 0 && var104 < var127.hei) {
-                if (var93 < 0 || var93 >= var127.wid || var104 < 0 || var104 >= var127.hei || var127.collisions[var93 + var104 * var127.wid] & 1 != 0 && var127.collisions[var93 + var104 * var127.wid] & 4 == 0) {
+                if (var127.hasColl(var93, var104) && var127.collisions[var93 + var104 * var127.wid] & 4 == 0) {
                     if (var60) {
                         if (by._level == null) {
                             var15 = null;
@@ -349,7 +349,7 @@ class RedTeleporter extends en.Interactive {
                 var var34: LevelMap;
                 var var42: Bool;
                 if (var113 >= 0 && var113 < var229.wid && var124 >= 0 && var124 < var229.hei) {
-                    if (var113 < 0 || var113 >= var229.wid || var124 < 0 || var124 >= var229.hei || var229.collisions[var113 + var124 * var229.wid] & 1 != 0 && var229.collisions[var113 + var124 * var229.wid] & 4 == 0) {
+                    if (var229.hasColl(var113, var124) && var229.collisions[var113 + var124 * var229.wid] & 4 == 0) {
                         if (var60) {
                             if (by._level == null) {
                                 var34 = null;

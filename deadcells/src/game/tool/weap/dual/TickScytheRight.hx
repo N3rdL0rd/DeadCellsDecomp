@@ -39,7 +39,7 @@ class TickScytheRight extends tool.weap.dual.TickScythe {
                     var var106: LevelMap;
                     var var108: Int;
                     var var109: Int;
-                    if (cx2 < 0 || cx2 >= var78.wid || var80 < 0 || var80 >= var78.hei || var78.collisions[cx2 + var80 * var78.wid] & 1 != 0) {
+                    if (var78.hasColl(cx2, var80)) {
                         var yr2: Float;
                         yr2 = owner2.yr;
                         var var21: LevelMap = (owner2._level == null ? null : owner2._level.map);

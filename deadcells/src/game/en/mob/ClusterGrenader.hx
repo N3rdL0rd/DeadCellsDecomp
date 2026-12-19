@@ -66,7 +66,7 @@ class ClusterGrenader extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var26 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var24.wid || var26 < 0 || var26 >= var24.hei || var24.collisions[arg0Cx + var26 * var24.wid] & 1 != 0) {
+                if (var24.hasColl(arg0Cx, var26)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -138,7 +138,7 @@ class ClusterGrenader extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -214,7 +214,7 @@ class ClusterGrenader extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -312,7 +312,7 @@ class ClusterGrenader extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var25 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var23.wid || var25 < 0 || var25 >= var23.hei || var23.collisions[arg0Cx + var25 * var23.wid] & 1 != 0) {
+                if (var23.hasColl(arg0Cx, var25)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -528,7 +528,7 @@ class ClusterGrenader extends en.Mob {
                 }
                 cx2 = g.cx;
                 var49 = g.cy + 1;
-                if (cx2 < 0 || cx2 >= var44.wid || var49 < 0 || var49 >= var44.hei || var44.collisions[cx2 + var49 * var44.wid] & 1 != 0) {
+                if (var44.hasColl(cx2, var49)) {
                     yr2 = g.yr;
                     if (g._level == null) {
                         var10 = null;

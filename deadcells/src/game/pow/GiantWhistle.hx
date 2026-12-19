@@ -785,7 +785,7 @@ class GiantWhistle extends Power {
                     var var267: LevelMap;
                     var var269: Int;
                     var var270: Int;
-                    if (eCx < 0 || eCx >= var235.wid || var239 < 0 || var239 >= var235.hei || var235.collisions[eCx + var239 * var235.wid] & 1 != 0) {
+                    if (var235.hasColl(eCx, var239)) {
                         var eYr: Float;
                         eYr = e.yr;
                         var var48: LevelMap = (e._level == null ? null : e._level.map);

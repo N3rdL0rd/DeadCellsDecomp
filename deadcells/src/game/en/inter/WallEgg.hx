@@ -47,20 +47,20 @@ class WallEgg extends en.Interactive {
                 var y2: Int;
                 y2 = item2.y;
                 var var165: Bool;
-                if (!(x2 < 0 || x2 >= var23.wid || y2 < 0 || y2 >= var23.hei || var23.collisions[x2 + y2 * var23.wid] & 1 != 0)) {
+                if (!(var23.hasColl(x2, y2))) {
                     var var27: LevelMap = (this._level == null ? null : this._level.map);
                     var var82: Int;
                     var82 = item2.x - 1;
                     var y3: Int;
                     y3 = item2.y;
                     var var34: Bool;
-                    if (!(var82 < 0 || var82 >= var27.wid || y3 < 0 || y3 >= var27.hei || var27.collisions[var82 + y3 * var27.wid] & 1 != 0)) {
+                    if (!(var27.hasColl(var82, y3))) {
                         var var32: LevelMap = (this._level == null ? null : this._level.map);
                         var var103: Int;
                         var103 = item2.x + 1;
                         var y4: Int;
                         y4 = item2.y;
-                        var34 = var103 < 0 || var103 >= var32.wid || y4 < 0 || y4 >= var32.hei || var32.collisions[var103 + y4 * var32.wid] & 1 != 0;
+                        var34 = var32.hasColl(var103, y4);
                     } else {
                         var34 = true;
                     }
@@ -71,7 +71,7 @@ class WallEgg extends en.Interactive {
                         x3 = item2.x;
                         var var125: Int;
                         var125 = item2.y - 1;
-                        var37 = x3 < 0 || x3 >= var120.wid || var125 < 0 || var125 >= var120.hei || var120.collisions[x3 + var125 * var120.wid] & 1 != 0;
+                        var37 = var120.hasColl(x3, var125);
                     } else {
                         var37 = true;
                     }
@@ -81,7 +81,7 @@ class WallEgg extends en.Interactive {
                         x4 = item2.x;
                         var var148: Int;
                         var148 = item2.y + 1;
-                        var165 = x4 < 0 || x4 >= var143.wid || var148 < 0 || var148 >= var143.hei || var143.collisions[x4 + var148 * var143.wid] & 1 != 0;
+                        var165 = var143.hasColl(x4, var148);
                     } else {
                         var165 = true;
                     }
@@ -184,7 +184,7 @@ class WallEgg extends en.Interactive {
                 var353 = item7.y + 1;
                 var var356: tool.DecisionHelper.DecisionElement;
                 var356 = dh.all[var333];
-                var356.score += (x6 < 0 || x6 >= var348.wid || var353 < 0 || var353 >= var348.hei || var348.collisions[x6 + var353 * var348.wid] & 1 != 0 ? 2.0 : 0.0);
+                var356.score += (var348.hasColl(x6, var353) ? 2.0 : 0.0);
             }
         }
         var dhElementsCount7: Int = dh.elementsCount;
@@ -198,7 +198,7 @@ class WallEgg extends en.Interactive {
                 var y7: Int;
                 y7 = item8.y;
                 var var481: Float;
-                if (var400 < 0 || var400 >= var396.wid || y7 < 0 || y7 >= var396.hei || var396.collisions[var400 + y7 * var396.wid] & 1 != 0) {
+                if (var396.hasColl(var400, y7)) {
                     var var420: LevelMap = (this._level == null ? null : this._level.map);
                     var var424: Int;
                     var424 = item8.x - 1;
@@ -238,7 +238,7 @@ class WallEgg extends en.Interactive {
                 var y9: Int;
                 y9 = item9.y;
                 var var592: Float;
-                if (var511 < 0 || var511 >= var507.wid || y9 < 0 || y9 >= var507.hei || var507.collisions[var511 + y9 * var507.wid] & 1 != 0) {
+                if (var507.hasColl(var511, y9)) {
                     var var531: LevelMap = (this._level == null ? null : this._level.map);
                     var var535: Int;
                     var535 = item9.x + 1;
@@ -278,7 +278,7 @@ class WallEgg extends en.Interactive {
                 var var623: Int;
                 var623 = item10.y - 1;
                 var var703: Float;
-                if (x7 < 0 || x7 >= var618.wid || var623 < 0 || var623 >= var618.hei || var618.collisions[x7 + var623 * var618.wid] & 1 != 0) {
+                if (var618.hasColl(x7, var623)) {
                     var var642: LevelMap = (this._level == null ? null : this._level.map);
                     var x8: Int;
                     x8 = item10.x;
@@ -2870,7 +2870,7 @@ class WallEgg extends en.Interactive {
     public static function __anon_25022(pts: __ClosureCtx_10810, marks: Int, this_: Int): Void {
         var var4: LevelMap = ((switch (pts) { case __ClosureCtx_10810.Ctx(_, _, __param): __param; })._level == null ? null : (switch (pts) { case __ClosureCtx_10810.Ctx(_, _, __param): __param; })._level.map);
         var var38: Bool;
-        if (marks < 0 || marks >= var4.wid || this_ < 0 || this_ >= var4.hei || var4.collisions[marks + this_ * var4.wid] & 1 != 0) {
+        if (var4.hasColl(marks, this_)) {
             if ((switch (pts) { case __ClosureCtx_10810.Ctx(_, _, __param): __param; })._level != null) {
                 var map2: LevelMap;
                 map2 = (switch (pts) { case __ClosureCtx_10810.Ctx(_, _, __param): __param; })._level.map;

@@ -101,7 +101,7 @@ class ShopBooth extends en.Interactive {
                 cx2 = this.cx;
                 var cy2: Int;
                 cy2 = this.cy;
-                var13 = cx2 < 0 || cx2 >= var9.wid || cy2 < 0 || cy2 >= var9.hei || var9.collisions[cx2 + cy2 * var9.wid] & 1 != 0;
+                var13 = var9.hasColl(cx2, cy2);
             }
         } else {
             return false;
@@ -125,7 +125,7 @@ class ShopBooth extends en.Interactive {
             var var16: LevelMap;
             var var37: Bool;
             if (var94 >= 0 && var94 < var128.wid && var105 >= 0 && var105 < var128.hei) {
-                if (var94 < 0 || var94 >= var128.wid || var105 < 0 || var105 >= var128.hei || var128.collisions[var94 + var105 * var128.wid] & 1 != 0 && var128.collisions[var94 + var105 * var128.wid] & 4 == 0) {
+                if (var128.hasColl(var94, var105) && var128.collisions[var94 + var105 * var128.wid] & 4 == 0) {
                     if (var61) {
                         if (by._level == null) {
                             var16 = null;
@@ -203,7 +203,7 @@ class ShopBooth extends en.Interactive {
                 var var35: LevelMap;
                 var var43: Bool;
                 if (var114 >= 0 && var114 < var230.wid && var125 >= 0 && var125 < var230.hei) {
-                    if (var114 < 0 || var114 >= var230.wid || var125 < 0 || var125 >= var230.hei || var230.collisions[var114 + var125 * var230.wid] & 1 != 0 && var230.collisions[var114 + var125 * var230.wid] & 4 == 0) {
+                    if (var230.hasColl(var114, var125) && var230.collisions[var114 + var125 * var230.wid] & 4 == 0) {
                         if (var61) {
                             if (by._level == null) {
                                 var35 = null;

@@ -427,7 +427,7 @@ class Worm extends en.Mob {
                                 var var129: LevelMap;
                                 var var131: Int;
                                 var var132: Int;
-                                if (cx3 < 0 || cx3 >= var100.wid || var105 < 0 || var105 >= var100.hei || var100.collisions[cx3 + var105 * var100.wid] & 1 != 0) {
+                                if (var100.hasColl(cx3, var105)) {
                                     var yr2: Float;
                                     yr2 = aTarget2.yr;
                                     var var18: LevelMap = (aTarget2._level == null ? null : aTarget2._level.map);
@@ -508,7 +508,7 @@ class Worm extends en.Mob {
                             cx4 = aTarget4.cx;
                             var cy2: Int;
                             cy2 = aTarget4.cy;
-                            var43 = cx4 < 0 || cx4 >= var178.wid || cy2 < 0 || cy2 >= var178.hei || var178.collisions[cx4 + cy2 * var178.wid] & 1 != 0;
+                            var43 = var178.hasColl(cx4, cy2);
                         }
                         if (var43) {
                             var210 = super.sightCheckCase(aTarget4.cx - 1, aTarget4.cy, false, null) || super.sightCheckCase(aTarget4.cx + 1, aTarget4.cy, false, null);
@@ -534,7 +534,7 @@ class Worm extends en.Mob {
                                 var var284: LevelMap;
                                 var var52: Bool;
                                 if (var216 >= 0 && var216 < var251.wid && var224 >= 0 && var224 < var251.hei) {
-                                    if (var216 < 0 || var216 >= var251.wid || var224 < 0 || var224 >= var251.hei || var251.collisions[var216 + var224 * var251.wid] & 1 != 0 && var251.collisions[var216 + var224 * var251.wid] & 4 == 0) {
+                                    if (var251.hasColl(var216, var224) && var251.collisions[var216 + var224 * var251.wid] & 4 == 0) {
                                         if (false) {
                                             if (this._level == null) {
                                                 var284 = null;
@@ -612,7 +612,7 @@ class Worm extends en.Mob {
                                     var var30: LevelMap;
                                     var var58: Bool;
                                     if (var233 >= 0 && var233 < var354.wid && var246 >= 0 && var246 < var354.hei) {
-                                        if (var233 < 0 || var233 >= var354.wid || var246 < 0 || var246 >= var354.hei || var354.collisions[var233 + var246 * var354.wid] & 1 != 0 && var354.collisions[var233 + var246 * var354.wid] & 4 == 0) {
+                                        if (var354.hasColl(var233, var246) && var354.collisions[var233 + var246 * var354.wid] & 4 == 0) {
                                             if (false) {
                                                 if (this._level == null) {
                                                     var30 = null;
@@ -1107,7 +1107,7 @@ class Worm extends en.Mob {
                                 var var837: LevelMap;
                                 var var839: Int;
                                 var var840: Int;
-                                if (cx5 < 0 || cx5 >= var798.wid || var803 < 0 || var803 >= var798.hei || var798.collisions[cx5 + var803 * var798.wid] & 1 != 0) {
+                                if (var798.hasColl(cx5, var803)) {
                                     var yr3: Float;
                                     yr3 = aTarget5.yr;
                                     var var823: LevelMap = (aTarget5._level == null ? null : aTarget5._level.map);
@@ -1188,7 +1188,7 @@ class Worm extends en.Mob {
                             cx6 = aTarget7.cx;
                             var cy3: Int;
                             cy3 = aTarget7.cy;
-                            var921 = cx6 < 0 || cx6 >= var901.wid || cy3 < 0 || cy3 >= var901.hei || var901.collisions[cx6 + cy3 * var901.wid] & 1 != 0;
+                            var921 = var901.hasColl(cx6, cy3);
                         }
                         if (var921) {
                             var937 = super.sightCheckCase(aTarget7.cx - 1, aTarget7.cy, false, null) || super.sightCheckCase(aTarget7.cx + 1, aTarget7.cy, false, null);
@@ -1214,7 +1214,7 @@ class Worm extends en.Mob {
                                 var var1023: LevelMap;
                                 var var1078: Bool;
                                 if (var946 >= 0 && var946 < var987.wid && var959 >= 0 && var959 < var987.hei) {
-                                    if (var946 < 0 || var946 >= var987.wid || var959 < 0 || var959 >= var987.hei || var987.collisions[var946 + var959 * var987.wid] & 1 != 0 && var987.collisions[var946 + var959 * var987.wid] & 4 == 0) {
+                                    if (var987.hasColl(var946, var959) && var987.collisions[var946 + var959 * var987.wid] & 4 == 0) {
                                         if (false) {
                                             if (this._level == null) {
                                                 var1023 = null;
@@ -1292,7 +1292,7 @@ class Worm extends en.Mob {
                                     var var1137: LevelMap;
                                     var var1192: Bool;
                                     if (var968 >= 0 && var968 < var1101.wid && var981 >= 0 && var981 < var1101.hei) {
-                                        if (var968 < 0 || var968 >= var1101.wid || var981 < 0 || var981 >= var1101.hei || var1101.collisions[var968 + var981 * var1101.wid] & 1 != 0 && var1101.collisions[var968 + var981 * var1101.wid] & 4 == 0) {
+                                        if (var1101.hasColl(var968, var981) && var1101.collisions[var968 + var981 * var1101.wid] & 4 == 0) {
                                             if (false) {
                                                 if (this._level == null) {
                                                     var1137 = null;

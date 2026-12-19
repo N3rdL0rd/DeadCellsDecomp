@@ -190,7 +190,7 @@ class FireBall extends tool.Cooldown.Weapon {
             var var19: LevelMap;
             var var24: Bool;
             if (var9 >= 0 && var9 < var58.wid && var10 >= 0 && var10 < var58.hei) {
-                if (var9 < 0 || var9 >= var58.wid || var10 < 0 || var10 >= var58.hei || var58.collisions[var9 + var10 * var58.wid] & 1 != 0 && var58.collisions[var9 + var10 * var58.wid] & 4 == 0) {
+                if (var58.hasColl(var9, var10) && var58.collisions[var9 + var10 * var58.wid] & 4 == 0) {
                     if (false) {
                         if (owner2._level == null) {
                             var19 = null;
@@ -279,7 +279,7 @@ class FireBall extends tool.Cooldown.Weapon {
                 var var203: LevelMap;
                 var var30: Bool;
                 if (cx >= 0 && cx < var167.wid && cy >= 0 && cy < var167.hei) {
-                    if (cx < 0 || cx >= var167.wid || cy < 0 || cy >= var167.hei || var167.collisions[cx + cy * var167.wid] & 1 != 0 && var167.collisions[cx + cy * var167.wid] & 4 == 0) {
+                    if (var167.hasColl(cx, cy) && var167.collisions[cx + cy * var167.wid] & 4 == 0) {
                         if (false) {
                             if (owner2._level == null) {
                                 var203 = null;
@@ -408,7 +408,7 @@ class FireBall extends tool.Cooldown.Weapon {
                         var var341: LevelMap;
                         var var47: Bool;
                         if (var36 >= 0 && var36 < var308.wid && var303 >= 0 && var303 < var308.hei) {
-                            if (var36 < 0 || var36 >= var308.wid || var303 < 0 || var303 >= var308.hei || var308.collisions[var36 + var303 * var308.wid] & 1 != 0 && var308.collisions[var36 + var303 * var308.wid] & 4 == 0) {
+                            if (var308.hasColl(var36, var303) && var308.collisions[var36 + var303 * var308.wid] & 4 == 0) {
                                 if (false) {
                                     if (owner2._level == null) {
                                         var341 = null;
@@ -511,7 +511,7 @@ class FireBall extends tool.Cooldown.Weapon {
                         var var469: LevelMap;
                         var var524: Bool;
                         if (var426 >= 0 && var426 < var433.wid && var36 >= 0 && var36 < var433.hei) {
-                            if (var426 < 0 || var426 >= var433.wid || var36 < 0 || var36 >= var433.hei || var433.collisions[var426 + var36 * var433.wid] & 1 != 0 && var433.collisions[var426 + var36 * var433.wid] & 4 == 0) {
+                            if (var433.hasColl(var426, var36) && var433.collisions[var426 + var36 * var433.wid] & 4 == 0) {
                                 if (false) {
                                     if (owner2._level == null) {
                                         var469 = null;

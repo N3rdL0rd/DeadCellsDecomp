@@ -221,7 +221,7 @@ class ShopMimic extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -298,7 +298,7 @@ class ShopMimic extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -374,7 +374,7 @@ class ShopMimic extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -2290,7 +2290,7 @@ class ShopMimic extends en.Mob {
                 var var82: LevelMap;
                 var var84: Int;
                 var var85: Int;
-                if (cx2 < 0 || cx2 >= var56.wid || var59 < 0 || var59 >= var56.hei || var56.collisions[cx2 + var59 * var56.wid] & 1 != 0) {
+                if (var56.hasColl(cx2, var59)) {
                     var yr2: Float;
                     yr2 = this.yr;
                     var var12: LevelMap;
@@ -2363,7 +2363,7 @@ class ShopMimic extends en.Mob {
                         var var153: LevelMap;
                         var var155: Int;
                         var var156: Int;
-                        if (cx3 < 0 || cx3 >= var116.wid || var121 < 0 || var121 >= var116.hei || var116.collisions[cx3 + var121 * var116.wid] & 1 != 0) {
+                        if (var116.hasColl(cx3, var121)) {
                             var yr3: Float;
                             yr3 = aTarget2.yr;
                             var var141: LevelMap;

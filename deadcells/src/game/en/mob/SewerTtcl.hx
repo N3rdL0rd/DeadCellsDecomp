@@ -90,7 +90,7 @@ class SewerTtcl extends en.Mob {
             cx = notPassThrough[0].cx + Std.random(notPassThrough[0].wid + 1);
         }
         var level_Map4: LevelMap = level_.map;
-        if (cx < 0 || cx >= level_Map4.wid || cy < 0 || cy >= level_Map4.hei || level_Map4.collisions[cx + cy * level_Map4.wid] & 1 != 0) {
+        if (level_Map4.hasColl(cx, cy)) {
             return null;
         }
         return new tool.CPoint(cx, cy);

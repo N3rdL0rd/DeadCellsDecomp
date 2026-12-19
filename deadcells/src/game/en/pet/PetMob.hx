@@ -568,7 +568,7 @@ class PetMob extends en.Mob {
                 eCx = e.cx;
                 var eCy: Int;
                 eCy = e.cy;
-                var21 = eCx < 0 || eCx >= var19.wid || eCy < 0 || eCy >= var19.hei || var19.collisions[eCx + eCy * var19.wid] & 1 != 0;
+                var21 = var19.hasColl(eCx, eCy);
             }
             if (var21) {
                 var123 = super.sightCheckCase(e.cx - 1, e.cy, false, null) || super.sightCheckCase(e.cx + 1, e.cy, false, null);
@@ -594,7 +594,7 @@ class PetMob extends en.Mob {
                     var var23: LevelMap;
                     var var38: Bool;
                     if (var132 >= 0 && var132 < var170.wid && var145 >= 0 && var145 < var170.hei) {
-                        if (var132 < 0 || var132 >= var170.wid || var145 < 0 || var145 >= var170.hei || var170.collisions[var132 + var145 * var170.wid] & 1 != 0 && var170.collisions[var132 + var145 * var170.wid] & 4 == 0) {
+                        if (var170.hasColl(var132, var145) && var170.collisions[var132 + var145 * var170.wid] & 4 == 0) {
                             if (this._level == null) {
                                 var23 = null;
                             } else {
@@ -664,7 +664,7 @@ class PetMob extends en.Mob {
                         var var36: LevelMap;
                         var var45: Bool;
                         if (var154 >= 0 && var154 < var272.wid && var167 >= 0 && var167 < var272.hei) {
-                            if (var154 < 0 || var154 >= var272.wid || var167 < 0 || var167 >= var272.hei || var272.collisions[var154 + var167 * var272.wid] & 1 != 0 && var272.collisions[var154 + var167 * var272.wid] & 4 == 0) {
+                            if (var272.hasColl(var154, var167) && var272.collisions[var154 + var167 * var272.wid] & 4 == 0) {
                                 if (this._level == null) {
                                     var36 = null;
                                 } else {
@@ -1084,7 +1084,7 @@ class PetMob extends en.Mob {
         }
         var eCx2: Int = e.cx;
         var eCy2: Int = e.cy;
-        return !(eCx2 < 0 || eCx2 >= var690.wid || eCy2 < 0 || eCy2 >= var690.hei || var690.collisions[eCx2 + eCy2 * var690.wid] & 1 != 0);
+        return !(var690.hasColl(eCx2, eCy2));
     }
 
     public override function onCooldownEnd(k: String, subIndex: Int): Void {

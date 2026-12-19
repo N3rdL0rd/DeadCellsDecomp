@@ -89,7 +89,7 @@ class TimeKeeperBot extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -167,7 +167,7 @@ class TimeKeeperBot extends en.Mob {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -251,12 +251,12 @@ class TimeKeeperBot extends en.Mob {
                 lMap2 = pf.lMap;
                 var51 = pf.left - 1;
                 walkY2 = pf.walkY;
-                var16 = var51 < 0 || var51 >= lMap2.wid || walkY2 < 0 || walkY2 >= lMap2.hei || lMap2.collisions[var51 + walkY2 * lMap2.wid] & 1 != 0;
+                var16 = lMap2.hasColl(var51, walkY2);
             } else {
                 lMap3 = pf.lMap;
                 var72 = pf.left + pf.wid - 1 + 1;
                 walkY3 = pf.walkY;
-                var16 = var72 < 0 || var72 >= lMap3.wid || walkY3 < 0 || walkY3 >= lMap3.hei || lMap3.collisions[var72 + walkY3 * lMap3.wid] & 1 != 0;
+                var16 = lMap3.hasColl(var72, walkY3);
             }
         } else {
             var16 = false;
@@ -393,13 +393,13 @@ class TimeKeeperBot extends en.Mob {
         var pfLMap: LevelMap = pf.lMap;
         var var14: Int = pf.left - 1;
         var pfWalkY: Int = pf.walkY;
-        if (var14 < 0 || var14 >= pfLMap.wid || pfWalkY < 0 || pfWalkY >= pfLMap.hei || pfLMap.collisions[var14 + pfWalkY * pfLMap.wid] & 1 != 0) {
+        if (pfLMap.hasColl(var14, pfWalkY)) {
             return pf.left + 1;
         }
         var pfLMap2: LevelMap = pf.lMap;
         var var36: Int = pf.left + pf.wid - 1 + 1;
         var pfWalkY2: Int = pf.walkY;
-        if (var36 < 0 || var36 >= pfLMap2.wid || pfWalkY2 < 0 || pfWalkY2 >= pfLMap2.hei || pfLMap2.collisions[var36 + pfWalkY2 * pfLMap2.wid] & 1 != 0) {
+        if (pfLMap2.hasColl(var36, pfWalkY2)) {
             return pf.left + pf.wid - 1 - 1;
         }
         var randomDir: Int = 2 * Std.random(2) - 1;
@@ -964,7 +964,7 @@ class TimeKeeperBot extends en.Mob {
                 }
                 eCx = e.cx;
                 eCy = e.cy;
-                var20 = eCx < 0 || eCx >= var17.wid || eCy < 0 || eCy >= var17.hei || var17.collisions[eCx + eCy * var17.wid] & 1 != 0;
+                var20 = var17.hasColl(eCx, eCy);
             }
             if (var20) {
                 detected = super.sightCheckCase(e.cx - 1, e.cy, false, null) || super.sightCheckCase(e.cx + 1, e.cy, false, null);
@@ -984,7 +984,7 @@ class TimeKeeperBot extends en.Mob {
                         var143 = this._level.map;
                     }
                     if (var108 >= 0 && var108 < var143.wid && var120 >= 0 && var120 < var143.hei) {
-                        if (var108 < 0 || var108 >= var143.wid || var120 < 0 || var120 >= var143.hei || var143.collisions[var108 + var120 * var143.wid] & 1 != 0 && var143.collisions[var108 + var120 * var143.wid] & 4 == 0) {
+                        if (var143.hasColl(var108, var120) && var143.collisions[var108 + var120 * var143.wid] & 4 == 0) {
                             if (false) {
                                 if (this._level == null) {
                                     var23 = null;
@@ -1067,7 +1067,7 @@ class TimeKeeperBot extends en.Mob {
                             var245 = this._level.map;
                         }
                         if (var129 >= 0 && var129 < var245.wid && var140 >= 0 && var140 < var245.hei) {
-                            if (var129 < 0 || var129 >= var245.wid || var140 < 0 || var140 >= var245.hei || var245.collisions[var129 + var140 * var245.wid] & 1 != 0 && var245.collisions[var129 + var140 * var245.wid] & 4 == 0) {
+                            if (var245.hasColl(var129, var140) && var245.collisions[var129 + var140 * var245.wid] & 4 == 0) {
                                 if (false) {
                                     if (this._level == null) {
                                         var39 = null;
@@ -1611,7 +1611,7 @@ class TimeKeeperBot extends en.Mob {
                         var164 = pf.left - 1;
                         var walkY4: Int;
                         walkY4 = pf.walkY;
-                        var29 = var164 < 0 || var164 >= lMap4.wid || walkY4 < 0 || walkY4 >= lMap4.hei || lMap4.collisions[var164 + walkY4 * lMap4.wid] & 1 != 0;
+                        var29 = lMap4.hasColl(var164, walkY4);
                     } else {
                         var lMap5: LevelMap;
                         lMap5 = pf.lMap;
@@ -1619,7 +1619,7 @@ class TimeKeeperBot extends en.Mob {
                         var187 = pf.left + pf.wid - 1 + 1;
                         var walkY5: Int;
                         walkY5 = pf.walkY;
-                        var29 = var187 < 0 || var187 >= lMap5.wid || walkY5 < 0 || walkY5 >= lMap5.hei || lMap5.collisions[var187 + walkY5 * lMap5.wid] & 1 != 0;
+                        var29 = lMap5.hasColl(var187, walkY5);
                     }
                     var var205: Int;
                     var205 = (var29 ? 3 : 0);

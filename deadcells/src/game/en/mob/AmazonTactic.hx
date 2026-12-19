@@ -217,7 +217,7 @@ class AmazonTactic extends en.mob.AmazonBase {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -292,7 +292,7 @@ class AmazonTactic extends en.mob.AmazonBase {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -367,7 +367,7 @@ class AmazonTactic extends en.mob.AmazonBase {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -443,7 +443,7 @@ class AmazonTactic extends en.mob.AmazonBase {
                 }
                 arg0Cx = this.cx;
                 var28 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[arg0Cx + var28 * var26.wid] & 1 != 0) {
+                if (var26.hasColl(arg0Cx, var28)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -524,7 +524,7 @@ class AmazonTactic extends en.mob.AmazonBase {
                 }
                 arg0Cx = this.cx;
                 var26 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var24.wid || var26 < 0 || var26 >= var24.hei || var24.collisions[arg0Cx + var26 * var24.wid] & 1 != 0) {
+                if (var24.hasColl(arg0Cx, var26)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -906,7 +906,7 @@ class AmazonTactic extends en.mob.AmazonBase {
                                                         if (var400 >= 0 && var400 < var39.wid && checkY[0] >= 0 && checkY[0] < var39.hei) {
                                                             if (var39.collisions[var400 + checkY[0] * var39.wid] & 8 != 0) {
                                                                 var458 = checkY[0] + 1;
-                                                                if (var400 < 0 || var400 >= var39.wid || var458 < 0 || var458 >= var39.hei || var39.collisions[var400 + var458 * var39.wid] & 1 != 0) {
+                                                                if (var39.hasColl(var400, var458)) {
                                                                     var483 = checkY[0] - 1;
                                                                     var499 = var400 >= 0 && var400 < var39.wid && var483 >= 0 && var483 < var39.hei && var39.collisions[var400 + var483 * var39.wid] & 512 != 0;
                                                                 } else {
@@ -1384,7 +1384,7 @@ class AmazonTactic extends en.mob.AmazonBase {
                 }
                 cx2 = this.cx;
                 var1646 = this.cy + 1;
-                if (cx2 < 0 || cx2 >= var1638.wid || var1646 < 0 || var1646 >= var1638.hei || var1638.collisions[cx2 + var1646 * var1638.wid] & 1 != 0) {
+                if (var1638.hasColl(cx2, var1646)) {
                     yr2 = this.yr;
                     if (this._level == null) {
                         var1667 = null;
@@ -1935,7 +1935,7 @@ class AmazonTactic extends en.mob.AmazonBase {
             var111 = this;
             cx2 = var111.cx;
             var112 = var111.cx + ox;
-            if (var112 < 0 || var112 >= var108.wid || targetGroundCy < 0 || targetGroundCy >= var108.hei || var108.collisions[var112 + targetGroundCy * var108.wid] & 1 != 0) {
+            if (var108.hasColl(var112, targetGroundCy)) {
                 this._level.fx.tacticServantDiveAttackSign((this.cx + 0.5 + ox) * 24.0, targetGroundCy * 24, 16724787, inf2.charge, 0.7);
             }
         }
@@ -2295,14 +2295,14 @@ class AmazonTactic extends en.mob.AmazonBase {
                     var30 = this._level.map;
                 }
                 var119 = this.cy + 1;
-                if (cx < 0 || cx >= var30.wid || var119 < 0 || var119 >= var30.hei || var30.collisions[cx + var119 * var30.wid] & 1 != 0) {
+                if (var30.hasColl(cx, var119)) {
                     if (this._level == null) {
                         var33 = null;
                     } else {
                         var33 = this._level.map;
                     }
                     cy2 = this.cy;
-                    var37 = cx < 0 || cx >= var33.wid || cy2 < 0 || cy2 >= var33.hei || var33.collisions[cx + cy2 * var33.wid] & 1 != 0;
+                    var37 = var33.hasColl(cx, cy2);
                 } else {
                     var37 = true;
                 }
@@ -2338,14 +2338,14 @@ class AmazonTactic extends en.mob.AmazonBase {
                     var180 = this._level.map;
                 }
                 var184 = this.cy + 1;
-                if (cx < 0 || cx >= var180.wid || var184 < 0 || var184 >= var180.hei || var180.collisions[cx + var184 * var180.wid] & 1 != 0) {
+                if (var180.hasColl(cx, var184)) {
                     if (this._level == null) {
                         var203 = null;
                     } else {
                         var203 = this._level.map;
                     }
                     cy3 = this.cy;
-                    var222 = cx < 0 || cx >= var203.wid || cy3 < 0 || cy3 >= var203.hei || var203.collisions[cx + cy3 * var203.wid] & 1 != 0;
+                    var222 = var203.hasColl(cx, cy3);
                 } else {
                     var222 = true;
                 }
@@ -2520,7 +2520,7 @@ class AmazonTactic extends en.mob.AmazonBase {
             }
             var eCx: Int = e.cx;
             var eCy: Int = e.cy;
-            var108 = !(eCx < 0 || eCx >= var16.wid || eCy < 0 || eCy >= var16.hei || var16.collisions[eCx + eCy * var16.wid] & 1 != 0);
+            var108 = !(var16.hasColl(eCx, eCy));
         } else {
             var108 = false;
         }
@@ -2545,7 +2545,7 @@ class AmazonTactic extends en.mob.AmazonBase {
                 eCx2 = e.cx;
                 var eCy2: Int;
                 eCy2 = e.cy;
-                var29 = eCx2 < 0 || eCx2 >= var112.wid || eCy2 < 0 || eCy2 >= var112.hei || var112.collisions[eCx2 + eCy2 * var112.wid] & 1 != 0;
+                var29 = var112.hasColl(eCx2, eCy2);
             }
         } else {
             return false;
@@ -2574,7 +2574,7 @@ class AmazonTactic extends en.mob.AmazonBase {
             var var21: LevelMap;
             var var40: Bool;
             if (var153 >= 0 && var153 < var191.wid && var166 >= 0 && var166 < var191.hei) {
-                if (var153 < 0 || var153 >= var191.wid || var166 < 0 || var166 >= var191.hei || var191.collisions[var153 + var166 * var191.wid] & 1 != 0 && var191.collisions[var153 + var166 * var191.wid] & 4 == 0) {
+                if (var191.hasColl(var153, var166) && var191.collisions[var153 + var166 * var191.wid] & 4 == 0) {
                     if (var109) {
                         if (this._level == null) {
                             var21 = null;
@@ -2667,7 +2667,7 @@ class AmazonTactic extends en.mob.AmazonBase {
                 var var38: LevelMap;
                 var var44: Bool;
                 if (var175 >= 0 && var175 < var296.wid && var188 >= 0 && var188 < var296.hei) {
-                    if (var175 < 0 || var175 >= var296.wid || var188 < 0 || var188 >= var296.hei || var296.collisions[var175 + var188 * var296.wid] & 1 != 0 && var296.collisions[var175 + var188 * var296.wid] & 4 == 0) {
+                    if (var296.hasColl(var175, var188) && var296.collisions[var175 + var188 * var296.wid] & 4 == 0) {
                         if (var109) {
                             if (this._level == null) {
                                 var38 = null;
@@ -3855,7 +3855,7 @@ class AmazonTactic extends en.mob.AmazonBase {
                             var var192: LevelMap;
                             var var194: Int;
                             var var195: Int;
-                            if (cx3 < 0 || cx3 >= var163.wid || var167 < 0 || var167 >= var163.hei || var163.collisions[cx3 + var167 * var163.wid] & 1 != 0) {
+                            if (var163.hasColl(cx3, var167)) {
                                 var yr2: Float;
                                 yr2 = this.yr;
                                 var var31: LevelMap = (this._level == null ? null : this._level.map);
@@ -3998,7 +3998,7 @@ class AmazonTactic extends en.mob.AmazonBase {
                     var var395: LevelMap;
                     var var397: Int;
                     var var398: Int;
-                    if (cx4 < 0 || cx4 >= var358.wid || var363 < 0 || var363 >= var358.hei || var358.collisions[cx4 + var363 * var358.wid] & 1 != 0) {
+                    if (var358.hasColl(cx4, var363)) {
                         var yr3: Float;
                         yr3 = this.yr;
                         var var383: LevelMap = (this._level == null ? null : this._level.map);
@@ -4068,7 +4068,7 @@ class AmazonTactic extends en.mob.AmazonBase {
                     var var491: LevelMap;
                     var var493: Int;
                     var var494: Int;
-                    if (cx5 < 0 || cx5 >= var454.wid || var459 < 0 || var459 >= var454.hei || var454.collisions[cx5 + var459 * var454.wid] & 1 != 0) {
+                    if (var454.hasColl(cx5, var459)) {
                         var yr4: Float;
                         yr4 = this.yr;
                         var var479: LevelMap = (this._level == null ? null : this._level.map);
@@ -4132,7 +4132,7 @@ class AmazonTactic extends en.mob.AmazonBase {
                 var var578: LevelMap;
                 var var580: Int;
                 var var581: Int;
-                if (cx6 < 0 || cx6 >= var539.wid || var544 < 0 || var544 >= var539.hei || var539.collisions[cx6 + var544 * var539.wid] & 1 != 0) {
+                if (var539.hasColl(cx6, var544)) {
                     var yr5: Float;
                     yr5 = this.yr;
                     var var564: LevelMap = (this._level == null ? null : this._level.map);
@@ -4215,7 +4215,7 @@ class AmazonTactic extends en.mob.AmazonBase {
                     var var76: LevelMap;
                     var var78: Int;
                     var var79: Int;
-                    if (cx2 < 0 || cx2 >= var48.wid || var52 < 0 || var52 >= var48.hei || var48.collisions[cx2 + var52 * var48.wid] & 1 != 0) {
+                    if (var48.hasColl(cx2, var52)) {
                         var yr2: Float;
                         yr2 = this.yr;
                         var var10: LevelMap;
@@ -4882,7 +4882,7 @@ class AmazonTactic extends en.mob.AmazonBase {
                 var var54: LevelMap;
                 var var56: Int;
                 var var57: Int;
-                if (entityCx < 0 || entityCx >= var29.wid || var31 < 0 || var31 >= var29.hei || var29.collisions[entityCx + var31 * var29.wid] & 1 != 0) {
+                if (var29.hasColl(entityCx, var31)) {
                     var entityYr: Float;
                     entityYr = entity.yr;
                     var var10: LevelMap = (entity._level == null ? null : entity._level.map);

@@ -2210,7 +2210,7 @@ class TargetHelper {
                 eCx = t.e.cx;
                 var eCy: Int;
                 eCy = t.e.cy;
-                var14 = eCx < 0 || eCx >= lMap.wid || eCy < 0 || eCy >= lMap.hei || lMap.collisions[eCx + eCy * lMap.wid] & 1 != 0;
+                var14 = lMap.hasColl(eCx, eCy);
             } else {
                 var14 = false;
             }

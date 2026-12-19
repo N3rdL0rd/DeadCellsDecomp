@@ -220,7 +220,7 @@ class MobThrowingAxe extends en.Bullet {
             }
             var cx2: Int = this.cx;
             var cy2: Int = this.cy;
-            if (!(cx2 < 0 || cx2 >= var20.wid || cy2 < 0 || cy2 >= var20.hei || var20.collisions[cx2 + cy2 * var20.wid] & 1 != 0)) {
+            if (!(var20.hasColl(cx2, cy2))) {
                 break;
             }
             this.xr = (this.dir == -1 ? 0.9 : 0.1);
