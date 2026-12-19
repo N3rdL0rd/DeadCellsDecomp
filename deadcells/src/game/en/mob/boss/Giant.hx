@@ -3260,10 +3260,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
             var particlePool3: ParticlePool = this.particlePool;
             var sbFxAdd3: h2d.SpriteBatch = this.sbFxAdd;
-            var var319: Array<tool.FxTileCache.FxTile> = cast assetsFxTile2._fxLineWhite;
-            var var320: Array<tool.FxTileCache.FxTile> = cast assetsFxTile2._fxLineWhite;
-            var random3: Int = Std.random(assetsFxTile2._fxLineWhite.length);
-            p = particlePool3.alloc(sbFxAdd3, var319[random3], pt.x, pt.y, false, null, null);
+            p = particlePool3.alloc(sbFxAdd3, assetsFxTile2._fxLineWhite[Std.random(assetsFxTile2._fxLineWhite.length)], pt.x, pt.y, false, null, null);
             var var336: Float = 16777215 >>> 16;
             var var342: Float = ((16753408 >>> 16) - var336) * 1.0;
             var var343: Float = var336 + var342;
