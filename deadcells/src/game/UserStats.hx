@@ -689,7 +689,7 @@ class UserStats implements hxbit.Serializable {
                         }
                         for (next in (cast transition : Data.Level_nextLevels).level.nextLevels) {
                             if (id == next.level) {
-                                this.biomesTransitions.push(cast { from: lastid, to: id });
+                                this.biomesTransitions.push({ from: lastid, to: id });
                                 break;
                             }
                         }

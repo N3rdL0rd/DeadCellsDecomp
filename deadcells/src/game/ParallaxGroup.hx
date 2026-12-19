@@ -456,7 +456,9 @@ class ParallaxGroup extends h2d.TileGroup {
         var var22: Float = (switch (tiles) { case __ClosureCtx_5692.Ctx(_, _, _, _, __param, _, _, _, _, _): __param; });
         array2[0] = var47 + var52 * var53 / var22;
         var var23: Array<Float> = (switch (tiles) { case __ClosureCtx_5692.Ctx(_, _, _, _, _, __param, _, _, _, _): __param; });
-        var23[0] = var23[0] + tile.width + randomAdditionalTile;
+        var varrmw0: Float;
+        varrmw0 = var23[0];
+        var23[0] = varrmw0 + tile.width + randomAdditionalTile;
         return var23[0];
     }
 

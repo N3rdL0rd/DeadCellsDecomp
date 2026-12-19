@@ -12857,7 +12857,7 @@ class Fx extends Process {
                 var12 = 99999;
             }
             var smoothVar: Null<Bool> = null;
-            var hSprite: HSprite = new HSprite(fxTimeKeeper, id, 0, null);
+            var hSprite: HSprite = new HSprite(fxTimeKeeper, id);
             if (eSpr != null) {
                 eSpr.addChild(hSprite);
             }
@@ -31005,7 +31005,7 @@ class Fx extends Process {
             p.data0 = 1 + Std.random(3);
             p.onUpdate = this._physics;
         }
-        var bmp: h2d.Bitmap = new h2d.Bitmap(Assets.gameElements.getTile("portalRune", (null : Null<Int>), (null : libs.heaps.slib.TileFlipMode)), this.topAddSb);
+        var bmp: h2d.Bitmap = new h2d.Bitmap(Assets.gameElements.getTile("portalRune"), this.topAddSb);
         bmp.blendMode = h2d.BlendMode.Add;
         var bmpTile: h2d.Tile = bmp.tile;
         bmpTile.dx = -Std.int(0.5 * bmpTile.width);
@@ -44987,7 +44987,7 @@ class Fx extends Process {
         p.dsFrict = 0.75;
         p.userData = e;
         p.onUpdate = this._trackEntity;
-        var bmp: h2d.Bitmap = new h2d.Bitmap(Assets.gameElements.getTile("redPotionLarge", (null : Null<Int>), (null : libs.heaps.slib.TileFlipMode)), this.topAddSb);
+        var bmp: h2d.Bitmap = new h2d.Bitmap(Assets.gameElements.getTile("redPotionLarge"), this.topAddSb);
         var bmpTile: h2d.Tile = bmp.tile;
         bmpTile.dx = -Std.int(0.5 * bmpTile.width);
         bmpTile.dy = -Std.int(0.5 * bmpTile.height);
@@ -50931,7 +50931,7 @@ class Fx extends Process {
     }
 
     public function bomberFlyingDagger(bomber: en.mob.Bomber, xOffset: Float): HParticle {
-        var bmp: h2d.Bitmap = new h2d.Bitmap(Assets.gameElements.getTile("spectralSwordLong", (null : Null<Int>), (null : libs.heaps.slib.TileFlipMode)), this.topAddSb);
+        var bmp: h2d.Bitmap = new h2d.Bitmap(Assets.gameElements.getTile("spectralSwordLong"), this.topAddSb);
         bmp.blendMode = h2d.BlendMode.Add;
         var bmpTile: h2d.Tile = bmp.tile;
         bmpTile.dx = -Std.int(0.5 * bmpTile.width);
@@ -53198,7 +53198,7 @@ class Fx extends Process {
     }
 
     public function wormGrenadeParry(e: Entity): Void {
-        var t: h2d.Tile = Assets.gameElements.getTile("life", (null : Null<Int>), (null : libs.heaps.slib.TileFlipMode));
+        var t: h2d.Tile = Assets.gameElements.getTile("life");
         var bmp: h2d.Bitmap = new h2d.Bitmap(t, this.topNormalSb);
         t.dx = -Std.int(0.5 * t.width);
         t.dy = -Std.int(0.5 * t.height);
@@ -53220,7 +53220,7 @@ class Fx extends Process {
     }
 
     public function giantShoryuken(x: Float, y: Float, duration: Float, e: Entity, flip: Bool = false): Void {
-        var t: h2d.Tile = Assets.gameElements.getTile("giantFist", (null : Null<Int>), (null : libs.heaps.slib.TileFlipMode));
+        var t: h2d.Tile = Assets.gameElements.getTile("giantFist");
         t.dx = -Std.int(0.5 * t.width);
         t.dy = -Std.int(0.0 * t.height);
         var bmp: h2d.Bitmap = new h2d.Bitmap(t, this.bgNormalSb);
@@ -57429,7 +57429,9 @@ class Fx extends Process {
             (switch (bomber) { case __ClosureCtx_5435.Ctx(_, _, __param, _, _): __param; }).y = ((switch (bomber) { case __ClosureCtx_5435.Ctx(__param, _, _, _, _): __param; }).cy + (switch (bomber) { case __ClosureCtx_5435.Ctx(__param, _, _, _, _): __param; }).yr) * 24.0 - (switch (bomber) { case __ClosureCtx_5435.Ctx(__param, _, _, _, _): __param; }).hei * 0.5;
             (switch (bomber) { case __ClosureCtx_5435.Ctx(_, _, _, _, __param): __param; })._linkBmp(xOffset);
             var var137: Array<Float> = (switch (bomber) { case __ClosureCtx_5435.Ctx(_, _, _, __param, _): __param; });
-            var137[0] = var137[0] + 0.05;
+            var varrmw0: Float;
+            varrmw0 = var137[0];
+            var137[0] = varrmw0 + 0.05;
             var var149: Float = (switch (bomber) { case __ClosureCtx_5435.Ctx(_, _, _, __param, _): __param; })[0];
             if (var149 > 1.0) {
                 var var154: Array<Float>;

@@ -35,7 +35,7 @@ class GiantDeath4 extends GameCinematic {
         var groundY: Float = (this.boss.leftHand.giant.combatZoneCYMax - 1 + 1) * 24;
         var get2: SpriteLib = Assets.lib.get("atlas/giant.atlas");
         var bossSpr2: h2d.Object<Dynamic> = this.boss.spr;
-        var hSprite: HSprite = new HSprite(get2, "explosionHead", 0, null);
+        var hSprite: HSprite = new HSprite(get2, "explosionHead");
         if (bossSpr2 != null) {
             bossSpr2.addChild(hSprite);
         }
@@ -56,7 +56,7 @@ class GiantDeath4 extends GameCinematic {
         bossHeadFxPivot.isUndefined = false;
         var get3: SpriteLib = Assets.lib.get("atlas/giant.atlas");
         var bossJaws: h2d.Object<Dynamic> = this.boss.jaws;
-        var hSprite2: HSprite = new HSprite(get3, "explosionMouth", 0, null);
+        var hSprite2: HSprite = new HSprite(get3, "explosionMouth");
         if (bossJaws != null) {
             bossJaws.addChild(hSprite2);
         }
@@ -76,7 +76,7 @@ class GiantDeath4 extends GameCinematic {
         bossJawsFxPivot.usingFactor = true;
         bossJawsFxPivot.isUndefined = false;
         var bossSpr3: h2d.Object<Dynamic> = this.boss.spr;
-        var hSprite3: HSprite = new HSprite(Assets.fx, "fxGlowWhite", 0, null);
+        var hSprite3: HSprite = new HSprite(Assets.fx, "fxGlowWhite");
         if (bossSpr3 != null) {
             bossSpr3.addChild(hSprite3);
         }

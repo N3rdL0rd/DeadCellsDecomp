@@ -45,7 +45,7 @@ class EnterRoomDeathBoss extends GameCinematic {
             if (var23 == null) {
                 var23 = 0.0;
             }
-            var hSprite: HSprite = new HSprite(fxDeath, "AdeleShadow_background", 0, null);
+            var hSprite: HSprite = new HSprite(fxDeath, "AdeleShadow_background");
             if (__dcNp != null) {
                 __dcNp.addChild(hSprite);
             }
@@ -66,7 +66,7 @@ class EnterRoomDeathBoss extends GameCinematic {
             if (var103 == null) {
                 var103 = 0.0;
             }
-            var hSprite2: HSprite = new HSprite(fxDeath, "AdeleShadow_foreground", 0, null);
+            var hSprite2: HSprite = new HSprite(fxDeath, "AdeleShadow_foreground");
             if (__dcNp != null) {
                 __dcNp.addChild(hSprite2);
             }

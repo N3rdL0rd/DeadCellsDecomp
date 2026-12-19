@@ -248,6 +248,98 @@ def op_castdrop(body: str):
     return res
 
 
+LIT = re.compile(r"(?:false|true|null|-?\d+(?:\.\d+)?)$")
+
+
+def _call_sites(body: str):
+    """[(open_idx, close_idx, [(arg_start, arg_end)])] for every `name(args)` call with >= 1 argument."""
+    out = []
+    for m in re.finditer(r"[\w$]\(", body):
+        po = m.end() - 1
+        d, instr, k, cur, parts = 0, None, po, po + 1, []
+        while k < len(body):
+            c = body[k]
+            if instr:
+                if c == "\\":
+                    k += 1
+                elif c == instr:
+                    instr = None
+            elif c in "\"'":
+                instr = c
+            elif c in "([{":
+                d += 1
+            elif c in ")]}":
+                d -= 1
+                if d == 0:
+                    parts.append((cur, k))
+                    break
+            elif c == "," and d == 1:
+                parts.append((cur, k))
+                cur = k + 1
+            k += 1
+        else:
+            continue
+        if parts and body[parts[0][0]:parts[0][1]].strip():
+            out.append((po, k, parts))
+    return out
+
+
+def op_defargs(body: str):
+    """Optional-argument forms: (a) drop trailing literal arguments, (b) turn literal arguments into `null`."""
+    sites = _call_sites(body)
+    drop, tonull = [], []
+    for po, pc, parts in sites:
+        n = len(parts)
+        while n > 0 and LIT.match(body[parts[n - 1][0]:parts[n - 1][1]].strip()):
+            n -= 1
+        if n < len(parts):
+            a = parts[n][0] if n == 0 else parts[n - 1][1]
+            drop.append((a, parts[-1][1], ""))
+        for a, b in parts:
+            t = body[a:b].strip()
+            if t in ("false", "true", "0", "0.0", "1.0") :
+                off = body[a:b].index(t)
+                tonull.append((a + off, a + off + len(t), "null"))
+    res = []
+    for group in (drop, tonull):
+        if not group:
+            continue
+        res.append(_rewrite(body, group))
+        if len(group) > 1:
+            for e in group[:3]:
+                res.append(_rewrite(body, [e]))
+    return res
+
+
+CLAMP = re.compile(r"var (\w+): (?:Float|Int) = \((\w+) ([<>]=?) ([\w.\-]+) \? \4 : \2\);")
+
+
+def op_clamp(body: str):
+    """`var V = (A > K ? K : A);` -> clamp A in place (`if (A > K) { A = K; }`) and use A for V; or keep V as a copy."""
+    sites = list(CLAMP.finditer(body))
+    if not sites:
+        return []
+    res = []
+    inplace, copy = [], []
+    for m in sites:
+        v, a, op, k = m.group(1), m.group(2), m.group(3), m.group(4)
+        inplace.append((m, "if (%s %s %s) { %s = %s; }" % (a, op, k, a, k), v, a))
+        copy.append((m.start(), m.end(), "var %s: %s = %s; if (%s %s %s) { %s = %s; }" % (
+            v, "Float" if "." in k else "Float", a, v, op, k, v, k)))
+    def apply_inplace(items):
+        out = body
+        for m, text, v, a in sorted(items, key=lambda x: -x[0].start()):
+            head, tail = out[:m.start()], out[m.end():]
+            tail = re.sub(r"\b%s\b" % re.escape(v), a, tail)
+            out = head + text + tail
+        return out
+    res.append(apply_inplace(inplace))
+    for it in inplace[:3]:
+        if len(inplace) > 1:
+            res.append(apply_inplace([it]))
+    return res
+
+
 TEMP = re.compile(r"var\d+")
 SIMPLE = re.compile(r"[\w.]+(\([^()]*\))?|\d+(\.\d+)?|\"[^\"]*\"")
 
@@ -327,7 +419,7 @@ def op_inline(body: str):
     return res
 
 
-OPERATORS = {"polarity": op_polarity, "ifswap": op_ifswap, "castdrop": op_castdrop, "inline": op_inline}
+OPERATORS = {"defargs": op_defargs, "clamp": op_clamp, "polarity": op_polarity, "ifswap": op_ifswap, "castdrop": op_castdrop, "inline": op_inline}
 
 
 # --------------------------------------------------------------------------- project plumbing

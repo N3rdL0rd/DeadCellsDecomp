@@ -460,7 +460,7 @@ class Viewport extends Process implements hxbit.Serializable {
 
     public function showFocus(x: Float, y: Float, alpha: Float = 1.0): Void {
         if (this.bmpFocus == null) {
-            var hSprite: HSprite = new HSprite(Assets.gameElements, "focus", 0, null);
+            var hSprite: HSprite = new HSprite(Assets.gameElements, "focus");
             if (null != null) {
                 null.addChild(hSprite);
             }

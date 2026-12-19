@@ -814,7 +814,9 @@ class GameCinematic extends Process {
             }
         }
         var var10: Array<Float> = (switch (e) { case __ClosureCtx_5497.Ctx(_, _, _, _, _, __param): __param; });
-        var10[0] = var10[0] + pr.Game.ME.tmod;
+        var varrmw0: Float;
+        varrmw0 = var10[0];
+        var10[0] = varrmw0 + pr.Game.ME.tmod;
         var var53: Float = (switch (e) { case __ClosureCtx_5497.Ctx(_, _, _, _, _, __param): __param; })[0];
         if (var53 >= 60.0 * (switch (e) { case __ClosureCtx_5497.Ctx(_, _, _, __param, _, _): __param; })) {
             spd.destroyed = true;

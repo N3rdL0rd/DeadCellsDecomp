@@ -240,7 +240,7 @@ class DoubleHero extends GameCinematic {
         if (var2 == null) {
             var2 = 99999;
         }
-        var hSprite: HSprite = new HSprite(Assets.fx, "spit", 0, null);
+        var hSprite: HSprite = new HSprite(Assets.fx, "spit");
         if (__dcNp != null) {
             __dcNp.addChild(hSprite);
         }
@@ -680,7 +680,7 @@ class DoubleHero extends GameCinematic {
         if (var23 == null) {
             var23 = 0;
         }
-        var hSprite: HSprite = new HSprite(get2, "logo", var23, null);
+        var hSprite: HSprite = new HSprite(get2, "logo", var23);
         if (null != null) {
             null.addChild(hSprite);
         }

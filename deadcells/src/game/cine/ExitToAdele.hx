@@ -212,7 +212,7 @@ class ExitToAdele extends GameCinematic {
         if (var2 == null) {
             var2 = 0;
         }
-        var hSprite: HSprite = new HSprite(Assets.gameElements, "whiteGradient", var2, null);
+        var hSprite: HSprite = new HSprite(Assets.gameElements, "whiteGradient", var2);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite);
         }

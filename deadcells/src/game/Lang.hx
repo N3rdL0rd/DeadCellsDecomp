@@ -1503,7 +1503,7 @@ class Lang {
                     break;
                 }
             }
-            Lang.LANGS.push(cast { id: langId, name: langName, src: settings.lang.src, codes: [settings.lang.code], chars: settings.lang.chars, mo: path + "/main.mo", isMod: true });
+            Lang.LANGS.push({ id: langId, name: langName, src: settings.lang.src, codes: [settings.lang.code], chars: settings.lang.chars, mo: path + "/main.mo", isMod: true });
             if (Lang.LANG == langId) {
                 Lang.set(Lang.LANG, true);
             }

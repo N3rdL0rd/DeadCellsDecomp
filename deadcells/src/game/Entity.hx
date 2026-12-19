@@ -1036,7 +1036,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 spr2.parent.removeChild(spr2);
             }
         }
-        this.spr = new HSprite(lib, group, 0, null);
+        this.spr = new HSprite(lib, group);
         this.nrmShader = null;
         if (cast(lighted, Bool)) {
             if (depth == null) {
@@ -3292,7 +3292,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 return;
             }
         }
-        this.receivedAffixes.push(cast { k: k, t: 60.0 * durationS });
+        this.receivedAffixes.push({ k: k, t: 60.0 * durationS });
     }
 
     public function invisibilitySuspended(): Bool {
@@ -3908,7 +3908,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             if (var13 == null) {
                 var13 = 0;
             }
-            e = new HSprite(this.spr.lib, this.spr.groupName, var13, null);
+            e = new HSprite(this.spr.lib, this.spr.groupName, var13);
             if (null != null) {
                 null.addChild(e);
             }
@@ -4034,7 +4034,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             if (var17 == null) {
                 var17 = 0;
             }
-            e = new HSprite(this.spr.lib, this.spr.groupName, var17, null);
+            e = new HSprite(this.spr.lib, this.spr.groupName, var17);
             if (null != null) {
                 null.addChild(e);
             }
@@ -4177,7 +4177,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         if (var209 == null) {
             var209 = 0;
         }
-        var e1: HSprite = new HSprite(Assets.fx, "fxRaisedHalo", var209, null);
+        var e1: HSprite = new HSprite(Assets.fx, "fxRaisedHalo", var209);
         if (null != null) {
             null.addChild(e1);
         }
@@ -4210,7 +4210,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         if (var253 == null) {
             var253 = 0;
         }
-        var e11: HSprite = new HSprite(Assets.fx, "fxRaisedHaloGlow", var253, null);
+        var e11: HSprite = new HSprite(Assets.fx, "fxRaisedHaloGlow", var253);
         if (null != null) {
             null.addChild(e11);
         }
@@ -4251,7 +4251,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             if (var13 == null) {
                 var13 = 0;
             }
-            e = new HSprite(this.spr.lib, this.spr.groupName, var13, null);
+            e = new HSprite(this.spr.lib, this.spr.groupName, var13);
             if (null != null) {
                 null.addChild(e);
             }
@@ -4914,7 +4914,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 }
             } else {
                 if (this.spr.blendMode == h2d.BlendMode.Add) {
-                    this.outlineDummy = new HSprite(this.spr.lib, this.spr.groupName, this.spr.frame, null);
+                    this.outlineDummy = new HSprite(this.spr.lib, this.spr.groupName, this.spr.frame);
                     outlineDummy7 = this.outlineDummy;
                     outlineDummy7.posChanged = true;
                     outlineDummy7.x = this.spr.x;

@@ -34,7 +34,7 @@ class GiantEscape extends GameCinematic {
         if (var8 == null) {
             var8 = 0.0;
         }
-        var hSprite: HSprite = new HSprite(this.hero._level.slib, "rightHeadSide", 0, null);
+        var hSprite: HSprite = new HSprite(this.hero._level.slib, "rightHeadSide");
         if (__dcNp != null) {
             __dcNp.addChild(hSprite);
         }
