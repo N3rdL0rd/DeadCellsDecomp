@@ -125,17 +125,8 @@ class GameCinematic extends Process {
             return;
         }
         if (this.bars > 0.0) {
-            var var10: (Void -> Dynamic);
-            var10 = function(): Dynamic { return this.bars; };
-            var var11: (Void -> Float) = (var10 == null ? null : function(): Float { return cast(var10(), Float); });
-            
-
-            
-
-            var tw: Tween;
-            tw = Main.ME.tw.create_(var11, function(_setV): Void { this.bars = cast(_setV, Float); }, null, 0.0, TType.TEaseIn, 600.0);
-            var t: Tween;
-            t = tw.update(this.updateBars);
+            var tw: Tween = Main.ME.tw.create_(function(): Dynamic { return this.bars; }, function(_setV: Dynamic): Void { this.bars = cast(_setV, Float); }, null, 0.0, TType.TEaseIn, 600.0);
+            var t: Tween = tw.update(this.updateBars);
             if (cb != null) {
                 t.end(cb);
             }
