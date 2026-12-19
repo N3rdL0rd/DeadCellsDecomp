@@ -138,8 +138,7 @@ class Buer extends en.Mob {
         var cdInst: tool.Cooldown.CdInst;
         atk1.playReleaseSfx(null, null, false, 0.0, null);
         this.bump(this.dir * 0.2, -0.1, null);
-        var cd2: tool.Cooldown = this.cd;
-        cd2._setF(1700790272, cast(inf1.props.duration, Float) * this.cd.baseFps, false);
+        this.cd._setS(1700790272, cast(inf1.props.duration, Float), false);
         return;
     };
         this.jumpData = new tool.skill.mobSkill.TeleJump.TeleJumpData();

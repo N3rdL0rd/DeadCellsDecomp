@@ -153,7 +153,6 @@ class TrainingKnight extends en.inter.Npc {
     public override function onGreet(h: en.Hero): Void {
         var gc: GameCinematic;
         var gc1: GameCinematic;
-        var cd2: tool.Cooldown;
         var sentenceIndex: Int;
         var var232: String;
         var cd3: tool.Cooldown;
@@ -229,8 +228,7 @@ class TrainingKnight extends en.inter.Npc {
                     gc1.cm.__add(() -> this.onCompleteProgress(), 0, null);
                     gc1.cm.__add(function() { gc1.destroyed = true; }, 0, null);
                     gc1.onSkip = this.onCompleteProgress;
-                    cd2 = this.cd;
-                    cd2._setF(878706688, 99999.0 * this.cd.baseFps, false);
+                    this.cd._setS(878706688, 99999.0, false);
                 case 1, 2:
                     sentenceIndex = Std.random(3);
                     switch (sentenceIndex) {
@@ -291,8 +289,7 @@ class TrainingKnight extends en.inter.Npc {
                     }
             }
         }
-        var cd9: tool.Cooldown = this.cd;
-        cd9._setF(520093696, 99999.0 * this.cd.baseFps, false);
+        this.cd._setS(520093696, 99999.0, false);
     }
 
     public function setHeadFlip(v: Bool): Void {

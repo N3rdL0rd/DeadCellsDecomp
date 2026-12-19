@@ -1333,7 +1333,7 @@ class FireTurret extends en.active.Turret {
                 }
             }
         }
-        if (!this.cd._hasSetF(-1883242496, 0.33 * this.cd.baseFps, false)) {
+        if (!this.cd._hasSetS(-1883242496, 0.33, false)) {
             this.updateBounds();
         }
     }

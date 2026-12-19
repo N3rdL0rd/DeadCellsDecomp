@@ -965,8 +965,7 @@ class BatKamikaze extends en.mob.BatKamikazeTemplate {
         atk1.addSurroundingCircle(inf1.radius);
         atk1.dynOnExecute = (inf) -> {
         var cdInst: tool.Cooldown.CdInst;
-        var cd2: tool.Cooldown = this.cd;
-        cd2._setF(1730150400, cast(inf1.props.duration, Float) * this.cd.baseFps, false);
+        this.cd._setS(1730150400, cast(inf1.props.duration, Float), false);
         return;
     };
     }

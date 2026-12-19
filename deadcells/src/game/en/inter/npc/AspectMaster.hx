@@ -114,8 +114,7 @@ class AspectMaster extends en.inter.Npc {
             var10 = this._level.game.user;
         }
         var10.story.incNpcProgress(this.npcId);
-        var cd2: tool.Cooldown = this.cd;
-        cd2._setF(1017118720, 99999.0 * this.cd.baseFps, false);
+        this.cd._setS(1017118720, 99999.0, false);
         if (hasJustUnlockedGuillainHead) {
             this._level.game.log.head("Guillain");
         }

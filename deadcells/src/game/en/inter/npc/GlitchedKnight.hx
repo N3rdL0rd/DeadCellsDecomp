@@ -166,8 +166,7 @@ class GlitchedKnight extends en.inter.Npc {
                 gc.cm.__add(function() { gc.destroyed = true; }, 0, null);
                 gc.onSkip = onComplete;
             }
-            var cd4: tool.Cooldown = this.cd;
-            cd4._setF(878706688, 99999.0 * this.cd.baseFps, false);
+            this.cd._setS(878706688, 99999.0, false);
             return;
         }
         var sentence: String = this.getSentence();

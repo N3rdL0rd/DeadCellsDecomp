@@ -715,8 +715,7 @@ class HandBase extends en.Mob {
         var cdInst: tool.Cooldown.CdInst;
         var var48: Int;
         this.stopMove();
-        var cd2: tool.Cooldown = this.cd;
-        cd2._setF(1075838976, 99999.0 * this.cd.baseFps, false);
+        this.cd._setS(1075838976, 99999.0, false);
         if (this.right) {
             var48 = this.giant.combatZoneCXMin + 1;
         } else {
@@ -1157,16 +1156,16 @@ class HandBase extends en.Mob {
                     spr5.posChanged = true;
                     spr5.x = x2 + var6;
                 }
-                if (!this.cd._hasSetF(-1608515584, 0.03 * this.cd.baseFps, false)) {
+                if (!this.cd._hasSetS(-1608515584, 0.03, false)) {
                     tool.OnionSkin.fromEntity(this, null, 16737860, 0.4, 0.5);
                 }
             }
             if (this.cd.fastCheck.exists(1075838976)) {
-                if (!this.cd._hasSetF(-1606418432, 0.03 * this.cd.baseFps, false)) {
+                if (!this.cd._hasSetS(-1606418432, 0.03, false)) {
                     this._level.fx.ghFrontShield(this, 52.800000000000004, 16737860);
                     this._level.fx.giantSparkTrail(this);
                 }
-                if (!this.cd._hasSetF(-1608515584, 0.03 * this.cd.baseFps, false)) {
+                if (!this.cd._hasSetS(-1608515584, 0.03, false)) {
                     tool.OnionSkin.fromEntity(this, null, 16737860, 0.4, 0.5);
                 }
             }
@@ -1188,7 +1187,7 @@ class HandBase extends en.Mob {
                 r = var42;
             }
             this.setGlowAlpha(r, 1);
-            if (!this.cd._hasSetF(-1604321280, 0.03 * this.cd.baseFps, false)) {
+            if (!this.cd._hasSetS(-1604321280, 0.03, false)) {
                 spr6 = this.spr;
                 var42 = spr6.x + (1.0 + Math.random() * 2.0) * (Std.random(2) * 2 - 1);
                 spr6.posChanged = true;
@@ -1238,7 +1237,7 @@ class HandBase extends en.Mob {
         }
         this.glowFx.set_visible(curAnim == "leftHandClosed" || curAnim == "rightHandClosed");
         if ((this.curAction == en.mob.boss.giant.GHAction.GH_Stomp || this.curAction == en.mob.boss.giant.GHAction.GH_StompHell || this.curAction == en.mob.boss.giant.GHAction.GH_DoubleStomp) && (this.cd.fastCheck.exists(144703488) || super.isChargingSkill("stomp") || this.cd.fastCheck.exists(1080033280) || super.isChargingSkill("doubleStomp"))) {
-            if (!this.cd._hasSetF(-1608515584, 0.03 * this.cd.baseFps, false)) {
+            if (!this.cd._hasSetS(-1608515584, 0.03, false)) {
                 tool.OnionSkin.fromEntity(this, null, 16737860, 0.4, 0.5);
             }
         }
@@ -1254,13 +1253,13 @@ class HandBase extends en.Mob {
                 this.giant.fxChargeBulletGrid(this.__uid, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 128.0, r, 16737860);
             }
             if (super.isChargingSkill("shootGrid") || this.cd.fastCheck.exists(1082130432)) {
-                if (!this.cd._hasSetF(-1602224128, 0.03 * this.cd.baseFps, false)) {
+                if (!this.cd._hasSetS(-1602224128, 0.03, false)) {
                     spr8 = this.spr;
                     var487 = spr8.x + (1.0 + Math.random() * 2.0) * (Std.random(2) * 2 - 1);
                     spr8.posChanged = true;
                     spr8.x = var487;
                 }
-                if (!this.cd._hasSetF(897581056, 0.06 * this.cd.baseFps, false)) {
+                if (!this.cd._hasSetS(897581056, 0.06, false)) {
                     this.giant.fxBulletPortal((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 64.0, (this.right ? -1 : 1), 16737860);
                 }
             }

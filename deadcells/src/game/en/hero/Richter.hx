@@ -1289,7 +1289,6 @@ class Richter extends en.Hero {
     }
 
     public override function postUpdate(): Void {
-        var cd3: tool.Cooldown;
         var var85: Float;
         super.postUpdate();
         var isRunning: Bool = super.isPlayingRunAnim();
@@ -1298,11 +1297,10 @@ class Richter extends en.Hero {
             cd2._unsetK(-1793064960);
         } else {
             if (!this.wasRunning) {
-                cd3 = this.cd;
-                cd3._setF(-1793064960, 1.5 * this.cd.baseFps, false);
+                this.cd._setS(-1793064960, 1.5, false);
             }
         }
-        if (this.cd.fastCheck.exists(-1793064960) && !this.cd._hasSetF(1577058304, 0.06 * this.cd.baseFps, false)) {
+        if (this.cd.fastCheck.exists(-1793064960) && !this.cd._hasSetS(1577058304, 0.06, false)) {
             var get5: tool.Cooldown.CdInst = this.cd.fastCheck.get(-1793064960);
             if (get5 == null) {
                 var85 = 0.0;

@@ -604,7 +604,6 @@ class WeakHomunculusHead extends Entity {
         var var557: Int;
         var var577: Float;
         var var78: Bool;
-        var cd5: tool.Cooldown;
         var e11: Event;
         var var620: Float;
         var var83: Bool;
@@ -1259,7 +1258,7 @@ class WeakHomunculusHead extends Entity {
                 moveSoundToggle2 = this.moveSoundToggle;
                 this.moveSoundToggle = !moveSoundToggle2;
             }
-            if (this.visible && !this.cd._hasSetF(377487360, 0.03 * this.cd.baseFps, false)) {
+            if (this.visible && !this.cd._hasSetS(377487360, 0.03, false)) {
                 this._level.fx.tailLine(this, 16208154, 0.5, 1.0, 0.6);
                 var494 = this.dx + this.bdx;
                 var11 = (var494 < 0.0 ? -var494 : var494);
@@ -1349,8 +1348,7 @@ class WeakHomunculusHead extends Entity {
                 var78 = false;
             }
             if (var78 && !this.cd.fastCheck.exists(1908408320)) {
-                cd5 = this.cd;
-                cd5._setF(1908408320, 99999.0 * this.cd.baseFps, false);
+                this.cd._setS(1908408320, 99999.0, false);
                 var audioTmp3 = this._level.lAudio;
                 var loaderTmp3 = hxd.Res.get_loader();
                 e11 = audioTmp3.playEvent((cast loaderTmp3.loadCache("sfx/enm/intro_slime_move_loop.wav", hxd.res.Sound) : hxd.res.Sound), 0.7, null, null);
@@ -1987,7 +1985,7 @@ class WeakHomunculusHead extends Entity {
             e2.posChanged = true;
             e2.scaleY = bodyScale9 * (1.0 + 0.3 * var1325 + (!fallStretch ? 0.0 : 0.2));
         }
-        if (this.eye.visible && !this.cd._hasSetF(1910505472, 0.02 * this.cd.baseFps, false)) {
+        if (this.eye.visible && !this.cd._hasSetS(1910505472, 0.02, false)) {
             var assetsFxTile: tool.FxTileCache = Assets.fxTile;
             var p: HParticle = this.pool.alloc(this.fxSb, assetsFxTile._fxDotWhite[Std.random(assetsFxTile._fxDotWhite.length)], Math.random() * 2.0 * (Std.random(2) * 2 - 1), Math.random() * 1.6 * (Std.random(2) * 2 - 1) + 3.0, false, null, null);
             var body2: en.mob.BootlegHomunculus = this.body;

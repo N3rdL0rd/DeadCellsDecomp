@@ -1500,8 +1500,7 @@ class Mob extends Entity {
         }
         this.visible = true;
         this.lockAiS(this.revealDurationS);
-        var cd2: tool.Cooldown = this.cd;
-        cd2._setF(262144000, this.revealDurationS * this.cd.baseFps, false);
+        this.cd._setS(262144000, this.revealDurationS, false);
         var cd3: tool.Cooldown = this.cd;
         var cd4: tool.Cooldown = this.cd;
         var get3: tool.Cooldown.CdInst = this.cd.fastCheck.get(262144000);
@@ -2416,7 +2415,7 @@ class Mob extends Entity {
         if (!this.cd.fastCheck.exists(77594624)) {
             return;
         }
-        if (!this.cd._hasSetF(79691776, 0.06 * this.cd.baseFps, false)) {
+        if (!this.cd._hasSetS(79691776, 0.06, false)) {
             this._level.fx.electricArea(this, inf.radius * 24.0, 16711680, 13074488);
         }
         if (this._team == null) {
@@ -2861,7 +2860,7 @@ class Mob extends Entity {
             }
             tcx++;
         }
-        if (!this.cd._hasSetF(85983232, 0.09 * this.cd.baseFps, false)) {
+        if (!this.cd._hasSetS(85983232, 0.09, false)) {
             this._level.fx.lightningBolt((fcx + 0.5) * 24.0, (this.cy + this.yr) * 24.0 - cast(inf.props.height, Float), (tcx + 0.5) * 24.0, (this.cy + this.yr) * 24.0 - cast(inf.props.height, Float), 0.0, 16768548, 12141065, null, null, null);
         }
         var y: Float = (this.cy + this.yr) * 24.0 - cast(inf.props.height, Float);
@@ -3653,7 +3652,7 @@ class Mob extends Entity {
         if (var28) {
             return;
         }
-        if (!this.cd._hasSetF(90177536, 0.7 * this.cd.baseFps, false)) {
+        if (!this.cd._hasSetS(90177536, 0.7, false)) {
             var e: en.inter.FireflyElite = en.inter.FireflyElite.getFromOwner(this);
             if (e == null) {
                 e = new en.inter.FireflyElite(this._level, this.cx, this.cy, this, inf);
@@ -3915,10 +3914,8 @@ class Mob extends Entity {
         var var1530: Int;
         var var1532: Bool;
         var var1534: Int;
-        var cd6: tool.Cooldown;
         var get5: tool.Cooldown.CdInst;
         var cdInst2: tool.Cooldown.CdInst;
-        var cd7: tool.Cooldown;
         var cdInst3: tool.Cooldown.CdInst;
         if (this.aTarget != null) {
             var aTarget2: Entity = this.aTarget;
@@ -4765,10 +4762,8 @@ class Mob extends Entity {
                         var964 = false;
                     }
                     if (var964) {
-                        cd6 = this.cd;
-                        cd6._setF(98566144, inf.charge * this.cd.baseFps, false);
-                        cd7 = this.cd;
-                        cd7._setF(96468992, cast(inf.props.duration, Float) * this.cd.baseFps, false);
+                        this.cd._setS(98566144, inf.charge, false);
+                        this.cd._setS(96468992, cast(inf.props.duration, Float), false);
                         this._level.fx.linePreviewBasic((var15[0] + 0.5) * 24.0, (var14[0] + 0.5) * 24.0, 0.0, (cast(inf.props.x, Float) - 1.0) * 24.0, inf.charge, 16711680);
                         this._level.fx.linePreviewBasic((var15[0] + 0.5) * 24.0, (var14[0] + var13[0] - 1 + 0.5) * 24.0, 0.0, (cast(inf.props.x, Float) - 1.0) * 24.0, inf.charge, 16711680);
                         this._level.fx.linePreviewBasic((var15[0] + 0.5) * 24.0, (var14[0] + 0.5) * 24.0, 1.57, (cast(inf.props.y, Float) - 1.0) * 24.0, inf.charge, 16711680);
@@ -4784,8 +4779,7 @@ class Mob extends Entity {
         var cdInst: tool.Cooldown.CdInst;
         var cd2: tool.Cooldown = this.cd;
         cd2._unsetK(96468992);
-        var cd3: tool.Cooldown = this.cd;
-        cd3._setF(94371840, inf.coolDown * this.cd.baseFps, false);
+        this.cd._setS(94371840, inf.coolDown, false);
         return;
         };
     };
@@ -4827,7 +4821,7 @@ class Mob extends Entity {
         if (var44) {
             return;
         }
-        if (!this.cd._hasSetF(100663296, 99999.0 * this.cd.baseFps, false)) {
+        if (!this.cd._hasSetS(100663296, 99999.0, false)) {
             var var78: Float = (this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0;
             var e: en.Mob = en.Mob.create(this.type, this._level, this.cx, this.cy, Std.int(var78));
             e.setElite(true);
@@ -4879,8 +4873,7 @@ class Mob extends Entity {
                 }
             }
             e.disableRepellingForS(0.5, true);
-            var eCd: tool.Cooldown = e.cd;
-            eCd._setF(104857600, 99999.0 * e.cd.baseFps, false);
+            e.cd._setS(104857600, 99999.0, false);
             e.eliteWakeUp(this.aTarget);
             this.setAffectS(8, cast(inf.props.stunTime, Float));
             var propsStunTime: Float = cast(inf.props.stunTime, Float);
@@ -4922,8 +4915,7 @@ class Mob extends Entity {
             skillList.add(var253, var259);
             var var262: (Void -> Void) = function() {
         var cdInst: tool.Cooldown.CdInst;
-        var arg0Cd: tool.Cooldown = this.cd;
-        arg0Cd._setF(111149056, 99999.0 * this.cd.baseFps, false);
+        this.cd._setS(111149056, 99999.0, false);
         var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = this.getEliteSkillInfos("shieldPylon");
         this.eSpecialInfos = inf;
         this.eliteSkillId = "shieldPylon";
@@ -5009,12 +5001,9 @@ class Mob extends Entity {
             var21 = false;
         }
         if (var21) {
-            var cd2: tool.Cooldown = this.cd;
-            cd2._setF(119537664, (inf.charge + cast(inf.props.duration, Float)) * this.cd.baseFps, false);
-            var cd3: tool.Cooldown = this.cd;
-            cd3._setF(121634816, inf.charge * this.cd.baseFps, false);
-            var cd4: tool.Cooldown = this.cd;
-            cd4._setF(117440512, (inf.charge + cast(inf.props.duration, Float) + inf.coolDown) * this.cd.baseFps, false);
+            this.cd._setS(119537664, (inf.charge + cast(inf.props.duration, Float)), false);
+            this.cd._setS(121634816, inf.charge, false);
+            this.cd._setS(117440512, (inf.charge + cast(inf.props.duration, Float) + inf.coolDown), false);
             var var28: Array<Float> = x;
             var28[0] = (this.cx + this.xr) * 24.0 - cast(inf.props.range, Int) * 0.5 * 24.0;
             var var236: Array<Float> = y;
@@ -7758,8 +7747,7 @@ class Mob extends Entity {
         if (this._team == this._level.teamMob && this._level.game.hasGameplayMod(GameplayMod.DeathBombs)) {
             var g1: en.gr.EnemyGrenade = new en.gr.EnemyGrenade(this);
             g1.init();
-            var g1Cd: tool.Cooldown = g1.cd;
-            g1Cd._setF(369098752, this.modDeathGrenadeTimer * g1.cd.baseFps, false);
+            g1.cd._setS(369098752, this.modDeathGrenadeTimer, false);
             g1.dx = Math.random() * 0.1 * (Std.random(2) * 2 - 1);
             g1.dy = -(0.3 + Math.random() * 0.2);
             g1.onTrigger = () -> __anon_21346(__ClosureCtx_8031.Ctx(this, g1, this._level.fx));
@@ -9395,7 +9383,7 @@ class Mob extends Entity {
                 }
             }
         }
-        if (this.cd.fastCheck.exists(593494016) && Math.abs(this.bdx) > 0.1 && !e.cd._hasSetF(593494016, 0.5 * e.cd.baseFps, false)) {
+        if (this.cd.fastCheck.exists(593494016) && Math.abs(this.bdx) > 0.1 && !e.cd._hasSetS(593494016, 0.5, false)) {
             var bdx2: Float = this.bdx;
             if (e == null) {
                 var177 = this.dir;
@@ -11505,10 +11493,8 @@ class Mob extends Entity {
         var petriDmgMult: Float;
         var a: tool.atk.AttackData;
         var var343: Float;
-        var cd3: tool.Cooldown;
         var get5: tool.Cooldown.CdInst;
         var var385: Float;
-        var var429: tool.Cooldown;
         var var462: tool.Cooldown.CdInst;
         var var463: Float;
         if (this._infos == null) {
@@ -11631,8 +11617,7 @@ class Mob extends Entity {
             a = tool.atk.AttackUtils.createFromHero(null, dmg, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0));
             tool.atk.AttackUtils.hit(a, this);
             this.fallSplashDamage(a.finalDmg * this.fallSplashDamageFactor, 24.0 * this.fallSplashDamageRange);
-            var cd2: tool.Cooldown = this.cd;
-            cd2._setF(65011712, 1.5 * this.cd.baseFps, false);
+            this.cd._setS(65011712, 1.5, false);
             var get3: tool.Cooldown.CdInst = this.cd.fastCheck.get(65011712);
             if (get3 == null) {
                 var343 = 0.0;
@@ -11643,8 +11628,7 @@ class Mob extends Entity {
         } else {
             if (floors >= 0.75) {
                 super.removeAllAffects(65);
-                cd3 = this.cd;
-                cd3._setF(65011712, 0.3 * this.cd.baseFps, false);
+                this.cd._setS(65011712, 0.3, false);
                 get5 = this.cd.fastCheck.get(65011712);
                 if (get5 == null) {
                     var385 = 0.0;
@@ -11660,8 +11644,7 @@ class Mob extends Entity {
                 if (this.affects[65].length <= 0) {
                     if (this.affects[46].length > 0) {
                         super.removeAllAffects(65);
-                        var429 = this.cd;
-                        var429._setF(65011712, 0.3 * this.cd.baseFps, false);
+                        this.cd._setS(65011712, 0.3, false);
                         var462 = this.cd.fastCheck.get(65011712);
                         if (var462 == null) {
                             var463 = 0.0;
@@ -11676,8 +11659,7 @@ class Mob extends Entity {
                     }
                 } else {
                     super.removeAllAffects(65);
-                    var429 = this.cd;
-                    var429._setF(65011712, 0.3 * this.cd.baseFps, false);
+                    this.cd._setS(65011712, 0.3, false);
                     var462 = this.cd.fastCheck.get(65011712);
                     if (var462 == null) {
                         var463 = 0.0;
@@ -12661,7 +12643,7 @@ class Mob extends Entity {
         } else {
             var34 = false;
         }
-        if (var34 && this.aggrTeleport.isReady() && !this.cd._hasSetF(318767104, 0.45 * this.cd.baseFps, false) && !this.cd.fastCheck.exists(320864256)) {
+        if (var34 && this.aggrTeleport.isReady() && !this.cd._hasSetS(318767104, 0.45, false) && !this.cd.fastCheck.exists(320864256)) {
             var aTarget4: Entity = this.aTarget;
             if (aTarget4._level == null) {
                 var44 = null;
@@ -13126,7 +13108,7 @@ class Mob extends Entity {
         } else {
             var36 = false;
         }
-        if (var36 && this.aggrTeleport.isReady() && !this.cd._hasSetF(318767104, 0.45 * this.cd.baseFps, false) && !this.cd.fastCheck.exists(320864256)) {
+        if (var36 && this.aggrTeleport.isReady() && !this.cd._hasSetS(318767104, 0.45, false) && !this.cd.fastCheck.exists(320864256)) {
             var pfCells: Array<Int> = ([] : Array<Int>);
             var pf: Platform = this.aTarget.get_pf();
             var x: { function hasNext(): Bool; function next(): Int; } = new IntIterator(pf.left, pf.left + pf.wid - 1 + 1);

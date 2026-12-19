@@ -476,7 +476,7 @@ class DoomBringer extends en.Mob {
         var get7: tool.Cooldown.CdInst;
         var var175: Float;
         super.fixedUpdate();
-        if (!super.hasSkillCharging() && !this.cd._hasSetF(706740224, (4.0 + Math.random() * 2.0) * this.cd.baseFps, false)) {
+        if (!super.hasSkillCharging() && !this.cd._hasSetS(706740224, (4.0 + Math.random() * 2.0), false)) {
             var rndSaying: Int = Std.random(3);
             switch (rndSaying) {
                 case 0:
@@ -617,8 +617,7 @@ class DoomBringer extends en.Mob {
                     }
                 }
         }
-        var cd8: tool.Cooldown = this.cd;
-        cd8._setF(706740224, (4.0 + Math.random() * 2.0) * this.cd.baseFps, false);
+        this.cd._setS(706740224, (4.0 + Math.random() * 2.0), false);
     }
 
     public function stunAtkSpeech(): Void {
@@ -691,8 +690,7 @@ class DoomBringer extends en.Mob {
                     }
                 }
         }
-        var cd8: tool.Cooldown = this.cd;
-        cd8._setF(706740224, (4.0 + Math.random() * 2.0) * this.cd.baseFps, false);
+        this.cd._setS(706740224, (4.0 + Math.random() * 2.0), false);
     }
 
     public override function getEntityCLIDS(): Array<Int> {

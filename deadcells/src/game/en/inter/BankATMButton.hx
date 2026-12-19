@@ -213,7 +213,7 @@ class BankATMButton extends en.Interactive {
         var cd12: tool.Cooldown;
         var get11: tool.Cooldown.CdInst;
         var var287: Float;
-        if (!this.cd._hasSetF(618659840, 0.3 * this.cd.baseFps, false)) {
+        if (!this.cd._hasSetS(618659840, 0.3, false)) {
             var random2: Int = Std.random(4);
             switch (random2) {
                 case 0:

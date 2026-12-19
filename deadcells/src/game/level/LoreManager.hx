@@ -1376,8 +1376,7 @@ class LoreManager implements hxbit.Serializable {
         this.gc.cm.__add(() -> by.spr.get_anim().stopWithStateAnims(), 0, null);
         this.gc.cm.__add(function() {
         var cdInst: tool.Cooldown.CdInst;
-        var byCd: tool.Cooldown = by.cd;
-        byCd._setF(538968064, 0.15 * by.cd.baseFps, false);
+        by.cd._setS(538968064, 0.15, false);
     }, 0, null);
         this.gc.cm.__add(() -> by.lookAt(e), 0, null);
     }

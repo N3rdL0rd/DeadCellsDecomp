@@ -837,7 +837,7 @@ class RollingBomb extends en.Grenade {
         } else {
             var32 = get2.frames;
         }
-        if (var32 / this.cd.baseFps < this.triggerDelay * 0.25 && !this.cd._hasSetF(1514143744, 0.1 * this.cd.baseFps, false)) {
+        if (var32 / this.cd.baseFps < this.triggerDelay * 0.25 && !this.cd._hasSetS(1514143744, 0.1, false)) {
             super.colorBlink(16777215, null, null);
         } else {
             var get4: tool.Cooldown.CdInst = this.cd.fastCheck.get(1551892480);
@@ -846,7 +846,7 @@ class RollingBomb extends en.Grenade {
             } else {
                 var74 = get4.frames;
             }
-            if (var74 / this.cd.baseFps < this.triggerDelay * 0.5 && !this.cd._hasSetF(1514143744, 0.3 * this.cd.baseFps, false)) {
+            if (var74 / this.cd.baseFps < this.triggerDelay * 0.5 && !this.cd._hasSetS(1514143744, 0.3, false)) {
                 super.colorBlink(16777215, null, null);
             }
         }

@@ -983,7 +983,6 @@ class Blueprint extends en.Loot {
         var var420: Int;
         var var421: Int;
         var var439: Bool;
-        var eCd: tool.Cooldown;
         var cd4: tool.Cooldown;
         var var497: Float;
         var get5: tool.Cooldown.CdInst;
@@ -1166,7 +1165,7 @@ class Blueprint extends en.Loot {
         } else {
             var326 = false;
         }
-        if (var326 && !this.cd._hasSetF(467664896, 0.35 * this.cd.baseFps, false)) {
+        if (var326 && !this.cd._hasSetS(467664896, 0.35, false)) {
             for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 47977) : Array<en.Interactive>)) {
                 if (this.cx == e.cx && this.cy == e.cy) {
                     if (e._level != null) {
@@ -1237,8 +1236,7 @@ class Blueprint extends en.Loot {
                         continue;
                     }
                     super.bump(this.dir * 0.25 * (0.9 + Math.random() * 0.20000000000000007), -0.15, null);
-                    eCd = e.cd;
-                    eCd._setF(467664896, 0.4 * e.cd.baseFps, false);
+                    e.cd._setS(467664896, 0.4, false);
                     cd4 = this.cd;
                     var497 = Math.ffloor(0.1 * this.cd.baseFps * 1000.0) / 1000.0;
                     get5 = cd4.fastCheck.get(467664896);

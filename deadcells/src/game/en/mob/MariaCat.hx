@@ -144,8 +144,7 @@ class MariaCat extends en.Mob {
                 this.lastSay.tf.set_textColor(16777215);
             }
         }
-        var cd4: tool.Cooldown = this.cd;
-        cd4._setF(1606418432, 99999.0 * this.cd.baseFps, false);
+        this.cd._setS(1606418432, 99999.0, false);
     }
 
     public override function initSkills(): Void {

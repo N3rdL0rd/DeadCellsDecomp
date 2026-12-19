@@ -2386,7 +2386,7 @@ class Decoy extends en.Mob {
         } else {
             var19 = false;
         }
-        if (var19 && !this.cd._hasSetF(1115684864, (3.0 + Math.random() * 2.0) * this.cd.baseFps, false)) {
+        if (var19 && !this.cd._hasSetS(1115684864, (3.0 + Math.random() * 2.0), false)) {
             var talkId2: Int = this.talkId;
             var var121: String = switch (talkId2) {
                 case 0: GetText.inlineL113(Lang.t, "Tapez moi !", null);

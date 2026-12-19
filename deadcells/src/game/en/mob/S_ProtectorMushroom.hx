@@ -692,7 +692,6 @@ class S_ProtectorMushroom extends en.pet.PetMob {
         var var42: Float;
         var var55: Float;
         var cdInst: tool.Cooldown.CdInst;
-        var arg0Cd3: tool.Cooldown;
         var arg0Parent: Entity = this.parent;
         if (arg0Parent == null) {
             var5 = 99999.0;
@@ -750,8 +749,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
         return;
         };
             if (this.sacrifice) {
-                arg0Cd3 = this.cd;
-                arg0Cd3._setF(1556086784, 99999.0 * this.cd.baseFps, false);
+                this.cd._setS(1556086784, 99999.0, false);
             }
         } else {
             this.teleJump.interrupt();

@@ -425,7 +425,6 @@ class SewerTtcl extends en.Mob {
         var get2: tool.Cooldown.CdInst;
         var var23: Float;
         var cd2: tool.Cooldown;
-        var cd3: tool.Cooldown;
         super.onAffectChange(x, isActive);
         if (x == 133 && this.fxSweep != null) {
             var anim: AnimManager = this.fxSweep.get_anim();
@@ -449,8 +448,7 @@ class SewerTtcl extends en.Mob {
                 if (this.fxSweep != null) {
                     this.setGenSpeed(this.fxSweep.get_anim(), 0.5);
                 }
-                cd3 = this.cd;
-                cd3._setF(2074083328, this.timeLeftOffGround * this.cd.baseFps, false);
+                this.cd._setS(2074083328, this.timeLeftOffGround, false);
             }
         }
         if (x == 24 && this.fxSweep != null) {

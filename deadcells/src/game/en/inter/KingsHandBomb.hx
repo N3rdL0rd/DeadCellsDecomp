@@ -229,13 +229,13 @@ class KingsHandBomb extends en.Interactive {
         } else {
             var33 = false;
         }
-        if (var33 && !this.cd._hasSetF(1866465280, 0.03 * this.cd.baseFps, false)) {
+        if (var33 && !this.cd._hasSetS(1866465280, 0.03, false)) {
             var spr2: HSprite = this.spr;
             var var161: Float = Math.cos(this.__uid * 1.5 + pr.Game.ME.ftime * 0.07);
             spr2.posChanged = true;
             spr2.rotation = var161 * 0.1;
         }
-        if (this.cd.fastCheck.exists(914358272) && !this.cd._hasSetF(1868562432, 0.03 * this.cd.baseFps, false)) {
+        if (this.cd.fastCheck.exists(914358272) && !this.cd._hasSetS(1868562432, 0.03, false)) {
             var cy2: Int = this.cy;
             var fx2: Fx = this._level.fx;
             var var209: Float = this.cx + this.xr;
@@ -259,7 +259,7 @@ class KingsHandBomb extends en.Interactive {
             var var255: Float = Math.sin(pr.Game.ME.ftime * 0.25) * 6.0;
             spr3.posChanged = true;
             spr3.y = y2 - (var255 < 0.0 ? -var255 : var255);
-            if (!this.cd._hasSetF(975175680, 0.5 * this.cd.baseFps, false)) {
+            if (!this.cd._hasSetS(975175680, 0.5, false)) {
                 this._level.fx.grenadeWarning((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 1.0, 16711680);
             }
             var cd5: tool.Cooldown = this.cd;

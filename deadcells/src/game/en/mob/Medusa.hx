@@ -886,8 +886,7 @@ class Medusa extends en.mob.Boss {
         if (var15) {
             var cd2: tool.Cooldown = this.cd;
             cd2._unsetK(1694498816);
-            var cd3: tool.Cooldown = this.cd;
-            cd3._setF(1694498816, 0.3 * this.cd.baseFps, false);
+            this.cd._setS(1694498816, 0.3, false);
             return;
         }
         this.updateSightCone();

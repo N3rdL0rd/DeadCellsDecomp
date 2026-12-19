@@ -171,8 +171,7 @@ class Shielder extends en.Mob {
         var e1: en.Mob;
         super.fixedUpdate();
         if (!this.cd.fastCheck.exists(721420288) && !this.cd.fastCheck.exists(2101346304)) {
-            var cd2: tool.Cooldown = this.cd;
-            cd2._setF(721420288, 4.0 * this.cd.baseFps, false);
+            this.cd._setS(721420288, 4.0, false);
             var cd3: tool.Cooldown = this.cd;
             var cd4: tool.Cooldown = this.cd;
             var get3: tool.Cooldown.CdInst = this.cd.fastCheck.get(721420288);
@@ -188,7 +187,7 @@ class Shielder extends en.Mob {
                 if (this.isOnScreen) {
                     this._level.fx.emitShield((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 14436179);
                 }
-                if (!this.cd._hasSetF(1463812096, 0.2 * this.cd.baseFps, false)) {
+                if (!this.cd._hasSetS(1463812096, 0.2, false)) {
                     this.shieldingSomeone = false;
                     if (this._infos == null) {
                         this._infos = Data.mob.byId.get(this.type);

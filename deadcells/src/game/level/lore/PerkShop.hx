@@ -269,7 +269,7 @@ class PerkShop extends LoreManager {
         var var336: Int;
         var var344: Float;
         super.postUpdate(dt);
-        if (!this.cd._hasSetF(417333248, 0.06 * this.cd.baseFps, false)) {
+        if (!this.cd._hasSetS(417333248, 0.06, false)) {
             var size2: Int = this.size;
             switch (size2) {
                 case 0:

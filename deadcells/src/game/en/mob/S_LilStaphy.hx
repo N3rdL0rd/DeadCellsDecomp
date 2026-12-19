@@ -3040,7 +3040,6 @@ class S_LilStaphy extends en.pet.PetMob {
         var pt: tool.FPoint;
         var var193: Float;
         var pawMoveTo: tool.FPoint;
-        var pawCd: tool.Cooldown;
         var cd2: tool.Cooldown;
         var cd3: tool.Cooldown;
         var var259: Float;
@@ -3126,8 +3125,7 @@ class S_LilStaphy extends en.pet.PetMob {
                     pawMoveTo.x += Std.random(13) * (Std.random(2) * 2 - 1);
                     paw.moveFrom = paw.anchoredPoint;
                     paw.state = en.mob.PawState.Moving;
-                    pawCd = paw.cd;
-                    pawCd._setF(945815552, paw.moveCD * paw.cd.baseFps, false);
+                    paw.cd._setS(945815552, paw.moveCD, false);
                     cd2 = this.cd;
                     cd3 = this.cd;
                     if (this._infos == null) {

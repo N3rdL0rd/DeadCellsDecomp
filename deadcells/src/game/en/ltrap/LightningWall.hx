@@ -555,7 +555,7 @@ class LightningWall extends en.LevelTrap {
         var var25: LevelMap;
         var var124: Float;
         var var132: Bool;
-        if (this.cd.fastCheck.exists(721420288) && !this.cd._hasSetF(954204160, 0.03 * this.cd.baseFps, false) && this.canBeActive()) {
+        if (this.cd.fastCheck.exists(721420288) && !this.cd._hasSetS(954204160, 0.03, false) && this.canBeActive()) {
             var fx2: Fx = this._level.fx;
             var var62: Float = this.cx + this.xr;
             var var74: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
@@ -594,7 +594,7 @@ class LightningWall extends en.LevelTrap {
         } else {
             var132 = false;
         }
-        if (var132 && !this.cd._hasSetF(987758592, 0.03 * this.cd.baseFps, false)) {
+        if (var132 && !this.cd._hasSetS(987758592, 0.03, false)) {
             this._level.fx.lightningWallPreview((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.getWallAng(), (this.len - 0.5) * 24.0, 16711680);
         }
     }

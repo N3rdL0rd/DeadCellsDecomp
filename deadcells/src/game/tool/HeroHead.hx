@@ -920,8 +920,7 @@ class HeroHead implements hxbit.Serializable {
             var62 = false;
         }
         if (var62 && this.headModes.length > 0) {
-            var heroCd: tool.Cooldown = this.hero.cd;
-            heroCd._setF(360710144, this.headModes[this.headModes.length - 1].duration * this.hero.cd.baseFps, false);
+            this.hero.cd._setS(360710144, this.headModes[this.headModes.length - 1].duration, false);
         }
     }
 

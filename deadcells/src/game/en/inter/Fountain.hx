@@ -414,8 +414,7 @@ class Fountain extends en.Interactive {
         if (!this.used) {
             this.used = true;
             new HealFountain(by, this);
-            var cd2: tool.Cooldown = this.cd;
-            cd2._setF(903872512, 4.0 * this.cd.baseFps, false);
+            this.cd._setS(903872512, 4.0, false);
             var l: tool.EntityLight = super.createConfLight("FountainEmpty");
             l.offX = -96.0;
         } else {

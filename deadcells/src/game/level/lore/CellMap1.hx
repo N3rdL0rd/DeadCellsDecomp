@@ -64,7 +64,7 @@ class CellMap1 extends LoreManager {
         var var121: tool.CPoint;
         var var142: tool.CPoint;
         super.postUpdate(dt);
-        if (!this.cd._hasSetF(417333248, 0.1 * this.cd.baseFps, false)) {
+        if (!this.cd._hasSetS(417333248, 0.1, false)) {
             var fx: Fx = this.get_fx();
             if (this._pile == null) {
                 var48 = super.getMarkerPoint("pile");

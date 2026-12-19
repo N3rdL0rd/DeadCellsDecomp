@@ -142,8 +142,7 @@ class TrainingKnightBoss extends en.inter.npc.TrainingKnight {
                         }
                 }
         }
-        var cd8: tool.Cooldown = this.cd;
-        cd8._setF(520093696, 99999.0 * this.cd.baseFps, false);
+        this.cd._setS(520093696, 99999.0, false);
     }
 
     public override function getEntityCLIDS(): Array<Int> {

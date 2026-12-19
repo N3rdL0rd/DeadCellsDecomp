@@ -425,8 +425,7 @@ class KunaiMaster extends en.Mob {
         this.fleeSkill.dynOnExecute = (inf) -> {
         var cdInst: tool.Cooldown.CdInst;
         var var50: Int;
-        var cd2: tool.Cooldown = this.cd;
-        cd2._setF(559939584, cast(inf3.props.duration, Float) * this.cd.baseFps, false);
+        this.cd._setS(559939584, cast(inf3.props.duration, Float), false);
         var mvWalk: tool.mv.MobWalk = this.get_mvWalk();
         var aTarget2: Entity = this.aTarget;
         if (aTarget2 == null) {
@@ -437,8 +436,7 @@ class KunaiMaster extends en.Mob {
         }
         var propsDistance: Float = cast(inf3.props.distance, Float);
         mvWalk.hJump(-var50 * propsDistance, 0.5, cast(inf3.props.speed, Float), false);
-        var cd3: tool.Cooldown = this.cd;
-        cd3._setF(562036736, 2.0 * this.cd.baseFps, false);
+        this.cd._setS(562036736, 2.0, false);
         this._level.fx.landSmoke((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null);
         this.fleeSkill.playReleaseSfx(null, null, false, 0.0, null);
         this.flewOnce = true;

@@ -1065,7 +1065,7 @@ class Crusher extends en.Active {
                 e1.setAffectS(133, var168, propsCount, null);
             }
         }
-        if (!this.cd.fastCheck.exists(2101346304) && !this.cd._hasSetF(1463812096, 0.25 * this.cd.baseFps, false)) {
+        if (!this.cd.fastCheck.exists(2101346304) && !this.cd._hasSetS(1463812096, 0.25, false)) {
             if (this.affects[37].length <= 0) {
                 parent3 = this.parent;
                 if (parent3._team == null) {
@@ -1173,7 +1173,7 @@ class Crusher extends en.Active {
                 }
             }
         }
-        if (!this.cd._hasSetF(2097152000, 0.06 * this.cd.baseFps, false)) {
+        if (!this.cd._hasSetS(2097152000, 0.06, false)) {
             if (this.affects[37].length <= 0) {
                 c = this.activeCells.iterator();
                 while (c.hasNext()) {

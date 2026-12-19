@@ -1651,7 +1651,7 @@ class Beheaded extends en.Hero {
                 tool.OnionSkin.fromEntity(this, null, 6984927, 0.25);
             }
         }
-        if (this.cd.fastCheck.exists(1260388352) && !this.cd._hasSetF(1579155456, 0.06 * this.cd.baseFps, false)) {
+        if (this.cd.fastCheck.exists(1260388352) && !this.cd._hasSetS(1579155456, 0.06, false)) {
             tool.OnionSkin.fromEntity(this, null, 13138521);
         }
     }

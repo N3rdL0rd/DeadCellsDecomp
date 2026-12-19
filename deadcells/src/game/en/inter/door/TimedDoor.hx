@@ -166,7 +166,7 @@ class TimedDoor extends en.inter.Door {
         var var84: Float;
         super.onActivate(by, lp);
         var var38: Float = this.limitS - this._level.game.data.gameTimeS;
-        if ((var38 < 0.0 ? 0.0 : var38) <= 0.0 && !this.cd._hasSetF(1115684864, 0.4 * this.cd.baseFps, false) && !this.cd.fastCheck.exists(1117782016)) {
+        if ((var38 < 0.0 ? 0.0 : var38) <= 0.0 && !this.cd._hasSetS(1115684864, 0.4, false) && !this.cd.fastCheck.exists(1117782016)) {
             var var75: String = GetText.inlineL113(Lang.t, "Cette porte a été condamnée il y a ::time::. Dommage...", { _time: Lang.ftime(this._level.game.data.gameTimeS - this.limitS, true, null) });
             if (by.life > 0 && !by.destroyed) {
                 by.say(var75, null, null, null);

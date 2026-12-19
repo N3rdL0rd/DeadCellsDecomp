@@ -221,6 +221,14 @@ import en.Active;
         return v0 + v1 * v2._getRatio(v3);
     }
 
+    public inline function _setS(k: Int, t: Float, onlyIfLonger: Bool): Void {
+        this._setF(k, t * this.baseFps, onlyIfLonger);
+    }
+
+    public inline function _hasSetS(k: Int, t: Float, onlyIfLonger: Bool): Bool {
+        return this._hasSetF(k, t * this.baseFps, onlyIfLonger);
+    }
+
     public inline function _setF(k: Int, frames: Float, onlyIfLonger: Bool): Void {
         frames = Math.ffloor(frames * 1000.0) / 1000.0;
         var inst: tool.Cooldown.CdInst = this.fastCheck.get(k);
@@ -4226,7 +4234,7 @@ class TwitchVote implements hxbit.Serializable {
         var var76: Int;
         var var79: Int;
         var var83: Int;
-        if (!this.cd._hasSetF(-1782579200, 99999.0 * this.cd.baseFps, false)) {
+        if (!this.cd._hasSetS(-1782579200, 99999.0, false)) {
             this.onResize();
         } else {
             var oldTime2: Float = this.oldTime;

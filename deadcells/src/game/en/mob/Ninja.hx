@@ -803,7 +803,7 @@ class Ninja extends en.Mob {
                 } else {
                     var34 = false;
                 }
-                if (var34 && super.getOldSkill("teleport").isReady() && !this.cd.fastCheck.exists(-2097152000) && !this.cd._hasSetF(-2092957696, 0.3 * this.cd.baseFps, false) && !super.moveBlocked()) {
+                if (var34 && super.getOldSkill("teleport").isReady() && !this.cd.fastCheck.exists(-2097152000) && !this.cd._hasSetS(-2092957696, 0.3, false) && !super.moveBlocked()) {
                     pfCells = ([] : Array<Int>);
                     pf = this.aTarget.get_pf();
                     x = new IntIterator(pf.left, pf.left + pf.wid - 1 + 1);

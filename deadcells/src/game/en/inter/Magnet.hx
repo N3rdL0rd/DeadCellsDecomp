@@ -145,7 +145,7 @@ class Magnet extends en.Interactive {
                 this._level.fx.electricGround((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 6245072);
             }
         }
-        if (!this.cd._hasSetF(-1864368128, 0.06 * this.cd.baseFps, false)) {
+        if (!this.cd._hasSetS(-1864368128, 0.06, false)) {
             this._level.fx.magnetArea((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.radius, 5329407);
         }
     }

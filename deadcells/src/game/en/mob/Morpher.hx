@@ -696,7 +696,7 @@ class Morpher extends en.Mob {
         } else {
             var260 = false;
         }
-        if (var260 && this.cd.fastCheck.exists(696254464) && !this.cd._hasSetF(698351616, 99999.0 * this.cd.baseFps, false)) {
+        if (var260 && this.cd.fastCheck.exists(696254464) && !this.cd._hasSetS(698351616, 99999.0, false)) {
             this._level.fx.warnSpecialSkill(this);
             super.lockAiS(0.6);
             this.move.stop();

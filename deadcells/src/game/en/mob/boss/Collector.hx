@@ -591,10 +591,6 @@ class Collector extends en.mob.Boss {
         var var64: Room;
         var var66: LevelMap;
         var cd3: tool.Cooldown;
-        var cd4: tool.Cooldown;
-        var cd5: tool.Cooldown;
-        var cd6: tool.Cooldown;
-        var cd7: tool.Cooldown;
         var cd8: tool.Cooldown;
         var cd9: tool.Cooldown;
         var get8: tool.Cooldown.CdInst;
@@ -670,28 +666,23 @@ class Collector extends en.mob.Boss {
             var18 = cast -1;
         }
         if (cast(var18, Float) >= 0.0) {
-            var cd2: tool.Cooldown = this.cd;
-            cd2._setF(528482304, cast(var18, Float) * this.cd.baseFps, false);
+            this.cd._setS(528482304, cast(var18, Float), false);
         } else {
             if (this.phase == 4) {
                 cd3 = this.cd;
                 cd3._setF(528482304, this.cd.baseFps, false);
             } else {
                 if (this.numAtkBeforePause > 0) {
-                    cd4 = this.cd;
-                    cd4._setF(528482304, 1.5 * this.cd.baseFps, false);
+                    this.cd._setS(528482304, 1.5, false);
                 } else {
                     if (this.phase == 1) {
-                        cd5 = this.cd;
-                        cd5._setF(528482304, (this.stepPhase1 == 1 ? 4.0 : (this.stepPhase1 == 2 ? 3.0 : 2.0)) * this.cd.baseFps, false);
+                        this.cd._setS(528482304, (this.stepPhase1 == 1 ? 4.0 : (this.stepPhase1 == 2 ? 3.0 : 2.0)), false);
                     } else {
                         if (this.phase == 2) {
-                            cd6 = this.cd;
-                            cd6._setF(528482304, (this.stepPhase2 == 1 ? 4.0 : (this.stepPhase2 == 2 ? 3.0 : 2.0)) * this.cd.baseFps, false);
+                            this.cd._setS(528482304, (this.stepPhase2 == 1 ? 4.0 : (this.stepPhase2 == 2 ? 3.0 : 2.0)), false);
                         } else {
                             if (this.phase == 3) {
-                                cd7 = this.cd;
-                                cd7._setF(528482304, (this.stepPhase3 == 1 ? 4.0 : (this.stepPhase3 == 2 ? 3.0 : 2.0)) * this.cd.baseFps, false);
+                                this.cd._setS(528482304, (this.stepPhase3 == 1 ? 4.0 : (this.stepPhase3 == 2 ? 3.0 : 2.0)), false);
                             }
                         }
                     }
@@ -742,8 +733,7 @@ class Collector extends en.mob.Boss {
             case 2:
                 this.stepPhase2++;
                 (this._level.entitiesByClass.get(8781) : Array<Dynamic>)[0].isActive = true;
-                var cd11: tool.Cooldown = this.cd;
-                cd11._setF(532676608, 2.0 * this.cd.baseFps, false);
+                this.cd._setS(532676608, 2.0, false);
                 var cd12: tool.Cooldown = this.cd;
                 cd12._setF(534773760, this.cd.baseFps, false);
                 super.lockAiS(99999.0);
@@ -1038,7 +1028,6 @@ class Collector extends en.mob.Boss {
         var var50: (Void -> en.mob.boss.collector.CollectorBomb);
         var var52: (Void -> Void);
         var cdInst: tool.Cooldown.CdInst;
-        var cd3: tool.Cooldown;
         var get3: tool.Cooldown.CdInst;
         var cdInst3: tool.Cooldown.CdInst;
         var phase3: Int;
@@ -1270,8 +1259,7 @@ class Collector extends en.mob.Boss {
         } else {
             var numAtkBeforePause2: Int = this.numAtkBeforePause;
             if (numAtkBeforePause2 > 0) {
-                cd3 = this.cd;
-                cd3._setF(528482304, 1.5 * this.cd.baseFps, false);
+                this.cd._setS(528482304, 1.5, false);
             } else {
                 phase3 = this.phase;
                 if (phase3 == 1) {
@@ -1432,16 +1420,13 @@ class Collector extends en.mob.Boss {
                     }
                 } else {
                     if (this.phase == 1) {
-                        arg0Cd4 = this.cd;
-                        arg0Cd4._setF(528482304, (this.stepPhase1 == 1 ? 4.0 : (this.stepPhase1 == 2 ? 3.0 : 2.0)) * this.cd.baseFps, false);
+                        this.cd._setS(528482304, (this.stepPhase1 == 1 ? 4.0 : (this.stepPhase1 == 2 ? 3.0 : 2.0)), false);
                     } else {
                         if (this.phase == 2) {
-                            arg0Cd5 = this.cd;
-                            arg0Cd5._setF(528482304, (this.stepPhase2 == 1 ? 4.0 : (this.stepPhase2 == 2 ? 3.0 : 2.0)) * this.cd.baseFps, false);
+                            this.cd._setS(528482304, (this.stepPhase2 == 1 ? 4.0 : (this.stepPhase2 == 2 ? 3.0 : 2.0)), false);
                         } else {
                             if (this.phase == 3) {
-                                arg0Cd6 = this.cd;
-                                arg0Cd6._setF(528482304, (this.stepPhase3 == 1 ? 4.0 : (this.stepPhase3 == 2 ? 3.0 : 2.0)) * this.cd.baseFps, false);
+                                this.cd._setS(528482304, (this.stepPhase3 == 1 ? 4.0 : (this.stepPhase3 == 2 ? 3.0 : 2.0)), false);
                             }
                         }
                     }
@@ -1716,16 +1701,13 @@ class Collector extends en.mob.Boss {
                     }
                 } else {
                     if (this.phase == 1) {
-                        arg0Cd4 = this.cd;
-                        arg0Cd4._setF(528482304, (this.stepPhase1 == 1 ? 4.0 : (this.stepPhase1 == 2 ? 3.0 : 2.0)) * this.cd.baseFps, false);
+                        this.cd._setS(528482304, (this.stepPhase1 == 1 ? 4.0 : (this.stepPhase1 == 2 ? 3.0 : 2.0)), false);
                     } else {
                         if (this.phase == 2) {
-                            arg0Cd5 = this.cd;
-                            arg0Cd5._setF(528482304, (this.stepPhase2 == 1 ? 4.0 : (this.stepPhase2 == 2 ? 3.0 : 2.0)) * this.cd.baseFps, false);
+                            this.cd._setS(528482304, (this.stepPhase2 == 1 ? 4.0 : (this.stepPhase2 == 2 ? 3.0 : 2.0)), false);
                         } else {
                             if (this.phase == 3) {
-                                arg0Cd6 = this.cd;
-                                arg0Cd6._setF(528482304, (this.stepPhase3 == 1 ? 4.0 : (this.stepPhase3 == 2 ? 3.0 : 2.0)) * this.cd.baseFps, false);
+                                this.cd._setS(528482304, (this.stepPhase3 == 1 ? 4.0 : (this.stepPhase3 == 2 ? 3.0 : 2.0)), false);
                             }
                         }
                     }
@@ -2329,13 +2311,11 @@ class Collector extends en.mob.Boss {
         this.switchRoomSkill.dynOnChargeStart = () -> {
         var cdInst: tool.Cooldown.CdInst;
         var cdInst2: tool.Cooldown.CdInst;
-        var cd2: tool.Cooldown = this.cd;
-        cd2._setF(-1568669696, 0.6 * this.cd.baseFps, false);
+        this.cd._setS(-1568669696, 0.6, false);
         this.spr.get_anim().stopWithStateAnims();
         this.spr.get_anim().play("teleport", null, null).loop(null);
         this.setAffectS(28, 99999.0);
-        var cd3: tool.Cooldown = this.cd;
-        cd3._setF(-1566572544, (inf5.charge + 1.0) * this.cd.baseFps, false);
+        this.cd._setS(-1566572544, (inf5.charge + 1.0), false);
         var audioTmp2 = this._level.lAudio;
         var loaderTmp2 = hxd.Res.get_loader();
         audioTmp2.playEvent((cast loaderTmp2.loadCache("sfx/enm/enm_collector_tp.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
@@ -2544,8 +2524,7 @@ class Collector extends en.mob.Boss {
             case 2:
                 this.stepPhase2++;
                 (this._level.entitiesByClass.get(8781) : Array<Dynamic>)[0].isActive = true;
-                var arg0Cd2: tool.Cooldown = this.cd;
-                arg0Cd2._setF(532676608, 2.0 * this.cd.baseFps, false);
+                this.cd._setS(532676608, 2.0, false);
                 var arg0Cd3: tool.Cooldown = this.cd;
                 arg0Cd3._setF(534773760, this.cd.baseFps, false);
                 this.lockAiS(99999.0);
@@ -3095,22 +3074,13 @@ class Collector extends en.mob.Boss {
     }
 
     public function endDashPhase(interrupt: Bool): Void {
-        var cd2: tool.Cooldown;
         var cd3: tool.Cooldown;
-        var cd4: tool.Cooldown;
-        var cd5: tool.Cooldown;
-        var cd6: tool.Cooldown;
-        var cd7: tool.Cooldown;
         var cd8: tool.Cooldown;
         var cd9: tool.Cooldown;
         var get8: tool.Cooldown.CdInst;
         var var224: Float;
         var currentSay2: Int;
         var cd10: tool.Cooldown;
-        var cd11: tool.Cooldown;
-        var cd12: tool.Cooldown;
-        var cd13: tool.Cooldown;
-        var cd14: tool.Cooldown;
         var cd15: tool.Cooldown;
         var cd16: tool.Cooldown;
         var get15: tool.Cooldown.CdInst;
@@ -3125,28 +3095,23 @@ class Collector extends en.mob.Boss {
                 var30 = cast -1;
             }
             if (cast(var30, Float) >= 0.0) {
-                cd2 = this.cd;
-                cd2._setF(528482304, cast(var30, Float) * this.cd.baseFps, false);
+                this.cd._setS(528482304, cast(var30, Float), false);
             } else {
                 if (this.phase == 4) {
                     cd3 = this.cd;
                     cd3._setF(528482304, this.cd.baseFps, false);
                 } else {
                     if (this.numAtkBeforePause > 0) {
-                        cd4 = this.cd;
-                        cd4._setF(528482304, 1.5 * this.cd.baseFps, false);
+                        this.cd._setS(528482304, 1.5, false);
                     } else {
                         if (this.phase == 1) {
-                            cd5 = this.cd;
-                            cd5._setF(528482304, (this.stepPhase1 == 1 ? 4.0 : (this.stepPhase1 == 2 ? 3.0 : 2.0)) * this.cd.baseFps, false);
+                            this.cd._setS(528482304, (this.stepPhase1 == 1 ? 4.0 : (this.stepPhase1 == 2 ? 3.0 : 2.0)), false);
                         } else {
                             if (this.phase == 2) {
-                                cd6 = this.cd;
-                                cd6._setF(528482304, (this.stepPhase2 == 1 ? 4.0 : (this.stepPhase2 == 2 ? 3.0 : 2.0)) * this.cd.baseFps, false);
+                                this.cd._setS(528482304, (this.stepPhase2 == 1 ? 4.0 : (this.stepPhase2 == 2 ? 3.0 : 2.0)), false);
                             } else {
                                 if (this.phase == 3) {
-                                    cd7 = this.cd;
-                                    cd7._setF(528482304, (this.stepPhase3 == 1 ? 4.0 : (this.stepPhase3 == 2 ? 3.0 : 2.0)) * this.cd.baseFps, false);
+                                    this.cd._setS(528482304, (this.stepPhase3 == 1 ? 4.0 : (this.stepPhase3 == 2 ? 3.0 : 2.0)), false);
                                 }
                             }
                         }
@@ -3175,20 +3140,16 @@ class Collector extends en.mob.Boss {
                 cd10._setF(528482304, this.cd.baseFps, false);
             } else {
                 if (this.numAtkBeforePause > 0) {
-                    cd11 = this.cd;
-                    cd11._setF(528482304, 1.5 * this.cd.baseFps, false);
+                    this.cd._setS(528482304, 1.5, false);
                 } else {
                     if (this.phase == 1) {
-                        cd12 = this.cd;
-                        cd12._setF(528482304, (this.stepPhase1 == 1 ? 4.0 : (this.stepPhase1 == 2 ? 3.0 : 2.0)) * this.cd.baseFps, false);
+                        this.cd._setS(528482304, (this.stepPhase1 == 1 ? 4.0 : (this.stepPhase1 == 2 ? 3.0 : 2.0)), false);
                     } else {
                         if (this.phase == 2) {
-                            cd13 = this.cd;
-                            cd13._setF(528482304, (this.stepPhase2 == 1 ? 4.0 : (this.stepPhase2 == 2 ? 3.0 : 2.0)) * this.cd.baseFps, false);
+                            this.cd._setS(528482304, (this.stepPhase2 == 1 ? 4.0 : (this.stepPhase2 == 2 ? 3.0 : 2.0)), false);
                         } else {
                             if (this.phase == 3) {
-                                cd14 = this.cd;
-                                cd14._setF(528482304, (this.stepPhase3 == 1 ? 4.0 : (this.stepPhase3 == 2 ? 3.0 : 2.0)) * this.cd.baseFps, false);
+                                this.cd._setS(528482304, (this.stepPhase3 == 1 ? 4.0 : (this.stepPhase3 == 2 ? 3.0 : 2.0)), false);
                             }
                         }
                     }
@@ -3224,10 +3185,6 @@ class Collector extends en.mob.Boss {
     }
 
     public function stopSpin(): Void {
-        var cd4: tool.Cooldown;
-        var cd5: tool.Cooldown;
-        var cd6: tool.Cooldown;
-        var cd7: tool.Cooldown;
         var cd8: tool.Cooldown;
         var cd9: tool.Cooldown;
         var get8: tool.Cooldown.CdInst;
@@ -3245,20 +3202,16 @@ class Collector extends en.mob.Boss {
             cd3._setF(528482304, this.cd.baseFps, false);
         } else {
             if (this.numAtkBeforePause > 0) {
-                cd4 = this.cd;
-                cd4._setF(528482304, 1.5 * this.cd.baseFps, false);
+                this.cd._setS(528482304, 1.5, false);
             } else {
                 if (this.phase == 1) {
-                    cd5 = this.cd;
-                    cd5._setF(528482304, (this.stepPhase1 == 1 ? 4.0 : (this.stepPhase1 == 2 ? 3.0 : 2.0)) * this.cd.baseFps, false);
+                    this.cd._setS(528482304, (this.stepPhase1 == 1 ? 4.0 : (this.stepPhase1 == 2 ? 3.0 : 2.0)), false);
                 } else {
                     if (this.phase == 2) {
-                        cd6 = this.cd;
-                        cd6._setF(528482304, (this.stepPhase2 == 1 ? 4.0 : (this.stepPhase2 == 2 ? 3.0 : 2.0)) * this.cd.baseFps, false);
+                        this.cd._setS(528482304, (this.stepPhase2 == 1 ? 4.0 : (this.stepPhase2 == 2 ? 3.0 : 2.0)), false);
                     } else {
                         if (this.phase == 3) {
-                            cd7 = this.cd;
-                            cd7._setF(528482304, (this.stepPhase3 == 1 ? 4.0 : (this.stepPhase3 == 2 ? 3.0 : 2.0)) * this.cd.baseFps, false);
+                            this.cd._setS(528482304, (this.stepPhase3 == 1 ? 4.0 : (this.stepPhase3 == 2 ? 3.0 : 2.0)), false);
                         }
                     }
                 }
@@ -3418,22 +3371,13 @@ class Collector extends en.mob.Boss {
     }
 
     public function endLaserBeamPhase(interrupt: Bool): Void {
-        var cd2: tool.Cooldown;
         var cd3: tool.Cooldown;
-        var cd4: tool.Cooldown;
-        var cd5: tool.Cooldown;
-        var cd6: tool.Cooldown;
-        var cd7: tool.Cooldown;
         var cd8: tool.Cooldown;
         var cd9: tool.Cooldown;
         var get8: tool.Cooldown.CdInst;
         var var249: Float;
         var currentSay2: Int;
         var cd10: tool.Cooldown;
-        var cd11: tool.Cooldown;
-        var cd12: tool.Cooldown;
-        var cd13: tool.Cooldown;
-        var cd14: tool.Cooldown;
         var cd15: tool.Cooldown;
         var cd16: tool.Cooldown;
         var get15: tool.Cooldown.CdInst;
@@ -3460,28 +3404,23 @@ class Collector extends en.mob.Boss {
                 var52 = cast -1;
             }
             if (cast(var52, Float) >= 0.0) {
-                cd2 = this.cd;
-                cd2._setF(528482304, cast(var52, Float) * this.cd.baseFps, false);
+                this.cd._setS(528482304, cast(var52, Float), false);
             } else {
                 if (this.phase == 4) {
                     cd3 = this.cd;
                     cd3._setF(528482304, this.cd.baseFps, false);
                 } else {
                     if (this.numAtkBeforePause > 0) {
-                        cd4 = this.cd;
-                        cd4._setF(528482304, 1.5 * this.cd.baseFps, false);
+                        this.cd._setS(528482304, 1.5, false);
                     } else {
                         if (this.phase == 1) {
-                            cd5 = this.cd;
-                            cd5._setF(528482304, (this.stepPhase1 == 1 ? 4.0 : (this.stepPhase1 == 2 ? 3.0 : 2.0)) * this.cd.baseFps, false);
+                            this.cd._setS(528482304, (this.stepPhase1 == 1 ? 4.0 : (this.stepPhase1 == 2 ? 3.0 : 2.0)), false);
                         } else {
                             if (this.phase == 2) {
-                                cd6 = this.cd;
-                                cd6._setF(528482304, (this.stepPhase2 == 1 ? 4.0 : (this.stepPhase2 == 2 ? 3.0 : 2.0)) * this.cd.baseFps, false);
+                                this.cd._setS(528482304, (this.stepPhase2 == 1 ? 4.0 : (this.stepPhase2 == 2 ? 3.0 : 2.0)), false);
                             } else {
                                 if (this.phase == 3) {
-                                    cd7 = this.cd;
-                                    cd7._setF(528482304, (this.stepPhase3 == 1 ? 4.0 : (this.stepPhase3 == 2 ? 3.0 : 2.0)) * this.cd.baseFps, false);
+                                    this.cd._setS(528482304, (this.stepPhase3 == 1 ? 4.0 : (this.stepPhase3 == 2 ? 3.0 : 2.0)), false);
                                 }
                             }
                         }
@@ -3510,20 +3449,16 @@ class Collector extends en.mob.Boss {
                 cd10._setF(528482304, this.cd.baseFps, false);
             } else {
                 if (this.numAtkBeforePause > 0) {
-                    cd11 = this.cd;
-                    cd11._setF(528482304, 1.5 * this.cd.baseFps, false);
+                    this.cd._setS(528482304, 1.5, false);
                 } else {
                     if (this.phase == 1) {
-                        cd12 = this.cd;
-                        cd12._setF(528482304, (this.stepPhase1 == 1 ? 4.0 : (this.stepPhase1 == 2 ? 3.0 : 2.0)) * this.cd.baseFps, false);
+                        this.cd._setS(528482304, (this.stepPhase1 == 1 ? 4.0 : (this.stepPhase1 == 2 ? 3.0 : 2.0)), false);
                     } else {
                         if (this.phase == 2) {
-                            cd13 = this.cd;
-                            cd13._setF(528482304, (this.stepPhase2 == 1 ? 4.0 : (this.stepPhase2 == 2 ? 3.0 : 2.0)) * this.cd.baseFps, false);
+                            this.cd._setS(528482304, (this.stepPhase2 == 1 ? 4.0 : (this.stepPhase2 == 2 ? 3.0 : 2.0)), false);
                         } else {
                             if (this.phase == 3) {
-                                cd14 = this.cd;
-                                cd14._setF(528482304, (this.stepPhase3 == 1 ? 4.0 : (this.stepPhase3 == 2 ? 3.0 : 2.0)) * this.cd.baseFps, false);
+                                this.cd._setS(528482304, (this.stepPhase3 == 1 ? 4.0 : (this.stepPhase3 == 2 ? 3.0 : 2.0)), false);
                             }
                         }
                     }
@@ -3558,10 +3493,6 @@ class Collector extends en.mob.Boss {
     }
 
     public function endFWPhase(): Void {
-        var cd4: tool.Cooldown;
-        var cd5: tool.Cooldown;
-        var cd6: tool.Cooldown;
-        var cd7: tool.Cooldown;
         var cd8: tool.Cooldown;
         var cd9: tool.Cooldown;
         var get8: tool.Cooldown.CdInst;
@@ -3570,27 +3501,22 @@ class Collector extends en.mob.Boss {
         this.mode = en.mob.boss.BCMode.Idle;
         super.removeAllAffects(43);
         super.lockAiS(0.3);
-        var cd2: tool.Cooldown = this.cd;
-        cd2._setF(-1570766848, 0.3 * this.cd.baseFps, false);
+        this.cd._setS(-1570766848, 0.3, false);
         if (this.phase == 4) {
             var cd3: tool.Cooldown = this.cd;
             cd3._setF(528482304, this.cd.baseFps, false);
         } else {
             if (this.numAtkBeforePause > 0) {
-                cd4 = this.cd;
-                cd4._setF(528482304, 1.5 * this.cd.baseFps, false);
+                this.cd._setS(528482304, 1.5, false);
             } else {
                 if (this.phase == 1) {
-                    cd5 = this.cd;
-                    cd5._setF(528482304, (this.stepPhase1 == 1 ? 4.0 : (this.stepPhase1 == 2 ? 3.0 : 2.0)) * this.cd.baseFps, false);
+                    this.cd._setS(528482304, (this.stepPhase1 == 1 ? 4.0 : (this.stepPhase1 == 2 ? 3.0 : 2.0)), false);
                 } else {
                     if (this.phase == 2) {
-                        cd6 = this.cd;
-                        cd6._setF(528482304, (this.stepPhase2 == 1 ? 4.0 : (this.stepPhase2 == 2 ? 3.0 : 2.0)) * this.cd.baseFps, false);
+                        this.cd._setS(528482304, (this.stepPhase2 == 1 ? 4.0 : (this.stepPhase2 == 2 ? 3.0 : 2.0)), false);
                     } else {
                         if (this.phase == 3) {
-                            cd7 = this.cd;
-                            cd7._setF(528482304, (this.stepPhase3 == 1 ? 4.0 : (this.stepPhase3 == 2 ? 3.0 : 2.0)) * this.cd.baseFps, false);
+                            this.cd._setS(528482304, (this.stepPhase3 == 1 ? 4.0 : (this.stepPhase3 == 2 ? 3.0 : 2.0)), false);
                         }
                     }
                 }
@@ -3622,10 +3548,6 @@ class Collector extends en.mob.Boss {
     }
 
     public function endEnergyBallPhase(): Void {
-        var cd3: tool.Cooldown;
-        var cd4: tool.Cooldown;
-        var cd5: tool.Cooldown;
-        var cd6: tool.Cooldown;
         var cd7: tool.Cooldown;
         var cd8: tool.Cooldown;
         var get7: tool.Cooldown.CdInst;
@@ -3638,20 +3560,16 @@ class Collector extends en.mob.Boss {
             cd2._setF(528482304, this.cd.baseFps, false);
         } else {
             if (this.numAtkBeforePause > 0) {
-                cd3 = this.cd;
-                cd3._setF(528482304, 1.5 * this.cd.baseFps, false);
+                this.cd._setS(528482304, 1.5, false);
             } else {
                 if (this.phase == 1) {
-                    cd4 = this.cd;
-                    cd4._setF(528482304, (this.stepPhase1 == 1 ? 4.0 : (this.stepPhase1 == 2 ? 3.0 : 2.0)) * this.cd.baseFps, false);
+                    this.cd._setS(528482304, (this.stepPhase1 == 1 ? 4.0 : (this.stepPhase1 == 2 ? 3.0 : 2.0)), false);
                 } else {
                     if (this.phase == 2) {
-                        cd5 = this.cd;
-                        cd5._setF(528482304, (this.stepPhase2 == 1 ? 4.0 : (this.stepPhase2 == 2 ? 3.0 : 2.0)) * this.cd.baseFps, false);
+                        this.cd._setS(528482304, (this.stepPhase2 == 1 ? 4.0 : (this.stepPhase2 == 2 ? 3.0 : 2.0)), false);
                     } else {
                         if (this.phase == 3) {
-                            cd6 = this.cd;
-                            cd6._setF(528482304, (this.stepPhase3 == 1 ? 4.0 : (this.stepPhase3 == 2 ? 3.0 : 2.0)) * this.cd.baseFps, false);
+                            this.cd._setS(528482304, (this.stepPhase3 == 1 ? 4.0 : (this.stepPhase3 == 2 ? 3.0 : 2.0)), false);
                         }
                     }
                 }
@@ -4447,10 +4365,6 @@ class Collector extends en.mob.Boss {
         var var95: LevelMap;
         var var103: Room;
         var var105: LevelMap;
-        var cd3: tool.Cooldown;
-        var cd4: tool.Cooldown;
-        var cd5: tool.Cooldown;
-        var cd6: tool.Cooldown;
         var cd7: tool.Cooldown;
         var cd8: tool.Cooldown;
         var get7: tool.Cooldown.CdInst;
@@ -4530,20 +4444,16 @@ class Collector extends en.mob.Boss {
             cd2._setF(528482304, this.cd.baseFps, false);
         } else {
             if (this.numAtkBeforePause > 0) {
-                cd3 = this.cd;
-                cd3._setF(528482304, 1.5 * this.cd.baseFps, false);
+                this.cd._setS(528482304, 1.5, false);
             } else {
                 if (this.phase == 1) {
-                    cd4 = this.cd;
-                    cd4._setF(528482304, (this.stepPhase1 == 1 ? 4.0 : (this.stepPhase1 == 2 ? 3.0 : 2.0)) * this.cd.baseFps, false);
+                    this.cd._setS(528482304, (this.stepPhase1 == 1 ? 4.0 : (this.stepPhase1 == 2 ? 3.0 : 2.0)), false);
                 } else {
                     if (this.phase == 2) {
-                        cd5 = this.cd;
-                        cd5._setF(528482304, (this.stepPhase2 == 1 ? 4.0 : (this.stepPhase2 == 2 ? 3.0 : 2.0)) * this.cd.baseFps, false);
+                        this.cd._setS(528482304, (this.stepPhase2 == 1 ? 4.0 : (this.stepPhase2 == 2 ? 3.0 : 2.0)), false);
                     } else {
                         if (this.phase == 3) {
-                            cd6 = this.cd;
-                            cd6._setF(528482304, (this.stepPhase3 == 1 ? 4.0 : (this.stepPhase3 == 2 ? 3.0 : 2.0)) * this.cd.baseFps, false);
+                            this.cd._setS(528482304, (this.stepPhase3 == 1 ? 4.0 : (this.stepPhase3 == 2 ? 3.0 : 2.0)), false);
                         }
                     }
                 }

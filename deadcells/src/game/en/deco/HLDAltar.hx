@@ -104,8 +104,7 @@ class HLDAltar extends en.Deco {
             var var10: ((Dynamic) -> Void) = (_setV) -> this.glow.alpha = cast(_setV, Float);
             var11 = var10;
             _tween = tw2.create_(var9, var11, null, this.force, TType.TEaseIn, this.transitionTime * 1000.0);
-            var cd2: tool.Cooldown = this.cd;
-            cd2._setF(1151336448, (this.transitionTime + this.onTime) * this.cd.baseFps, false);
+            this.cd._setS(1151336448, (this.transitionTime + this.onTime), false);
         } else {
             if (k == "startOnToOff") {
                 tw3 = this.tw;

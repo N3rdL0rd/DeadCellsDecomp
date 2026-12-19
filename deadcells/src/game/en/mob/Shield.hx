@@ -454,8 +454,7 @@ class Shield extends en.Mob {
         if (!var20) {
             return;
         }
-        var cd2: tool.Cooldown = this.cd;
-        cd2._setF(1170210816, 0.5 * this.cd.baseFps, false);
+        this.cd._setS(1170210816, 0.5, false);
         this.get_mvWalk().hJump(this.dir * cast(inf.props.distance, Float), 0.0, 3.0, false);
         var get3: tool.Cooldown.CdInst = this.cd.fastCheck.get(1170210816);
         var var145: en.mob.Shield = this;

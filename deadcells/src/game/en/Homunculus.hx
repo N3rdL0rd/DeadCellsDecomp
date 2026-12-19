@@ -6535,7 +6535,7 @@ class Homunculus extends Entity {
             var moveSoundToggle2: Bool = this.moveSoundToggle;
             this.moveSoundToggle = !moveSoundToggle2;
         }
-        if (this.visible && !this.forCinematic && !this.cd._hasSetF(377487360, 0.03 * this.cd.baseFps, false)) {
+        if (this.visible && !this.forCinematic && !this.cd._hasSetS(377487360, 0.03, false)) {
             this._level.fx.tailLine(this, 16208154, 0.5, 1.0, 0.6);
             var var484: Float = this.dx + this.bdx;
             var12 = (var484 < 0.0 ? -var484 : var484);
@@ -6625,8 +6625,7 @@ class Homunculus extends Entity {
             var78 = false;
         }
         if (var78 && !this.cd.fastCheck.exists(1908408320)) {
-            var cd5: tool.Cooldown = this.cd;
-            cd5._setF(1908408320, 99999.0 * this.cd.baseFps, false);
+            this.cd._setS(1908408320, 99999.0, false);
             var audioRecv = this._level.lAudio;
             var loader: hxd.res.Loader = hxd.Res.get_loader();
             var e11: Event = audioRecv.playEvent((cast loader.loadCache("sfx/enm/intro_slime_move_loop.wav", hxd.res.Sound) : hxd.res.Sound), 0.7, null, null);
@@ -7400,7 +7399,7 @@ class Homunculus extends Entity {
             e2.posChanged = true;
             e2.scaleY = bodyScale9 * (1.0 + 0.3 * var1436 + (!fallStretch ? 0.0 : 0.2));
         }
-        if (this.eye.visible && !this.cd._hasSetF(1910505472, 0.02 * this.cd.baseFps, false)) {
+        if (this.eye.visible && !this.cd._hasSetS(1910505472, 0.02, false)) {
             var p: HParticle = this.pool.alloc(this.fxSb, this._level.fx.makeFxTile(Assets.fx.getTile("fxDotWhite", 0, (null : libs.heaps.slib.TileFlipMode)), null), Math.random() * 2.0 * (Std.random(2) * 2 - 1), Math.random() * 1.6 * (Std.random(2) * 2 - 1) + 3.0, false, null, null);
             var var1517: Float = 16777215 >>> 16;
             var var1524: Float = var1517 + ((13049661 >>> 16) - var1517) * 1.0;

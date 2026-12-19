@@ -929,8 +929,6 @@ class CaptainChicken extends en.TwitchPet {
         var var1602: Dynamic;
         var var1603: Int;
         var a: tool.atk.AttackData;
-        var cd8: tool.Cooldown;
-        var cd9: tool.Cooldown;
         this.hasGravity = !this.cd.fastCheck.exists(838860800) && !this.cd.fastCheck.exists(1220542464);
         super.fixedUpdate();
         if (!this.cd.fastCheck.exists(838860800)) {
@@ -1200,7 +1198,7 @@ class CaptainChicken extends en.TwitchPet {
                 var535 = ((this.cx + this.xr) * 24.0 + 5.0 < this.tx ? 1 : (this.tx < (this.cx + this.xr) * 24.0 - 5.0 ? -1 : 0));
             }
             this.delayedDir(var535);
-            if (this._level.game.hasGameplayMod(GameplayMod.ChickenLightning) && !this.cd._hasSetF(1224736768, 0.2 * this.cd.baseFps, false) && !this.cd.fastCheck.exists(689963008) && this._level.game.hero != null) {
+            if (this._level.game.hasGameplayMod(GameplayMod.ChickenLightning) && !this.cd._hasSetS(1224736768, 0.2, false) && !this.cd.fastCheck.exists(689963008) && this._level.game.hero != null) {
                 gameHero3 = this._level.game.hero;
                 var616 = gameHero3.life > 0 && !gameHero3.destroyed;
             } else {
@@ -2059,12 +2057,10 @@ class CaptainChicken extends en.TwitchPet {
                     a.dmgType = DamageType.Electricity;
                     tool.atk.AttackUtils.hit(a, target);
                     this._level.fx.lightningBoltWhip((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, target.get_headX(), target.get_headY(), 4.0 + Math.random() * 6.0, 15571756, 2944464, a.isSuccess());
-                    cd8 = this.cd;
-                    cd8._setF(689963008, 0.7 * this.cd.baseFps, false);
+                    this.cd._setS(689963008, 0.7, false);
                     super.cancelVelocities();
                     super.lockAiS(0.2);
-                    cd9 = this.cd;
-                    cd9._setF(1220542464, 0.2 * this.cd.baseFps, false);
+                    this.cd._setS(1220542464, 0.2, false);
                 }
             }
         }

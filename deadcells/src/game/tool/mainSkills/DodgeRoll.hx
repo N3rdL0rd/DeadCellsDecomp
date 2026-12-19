@@ -120,7 +120,6 @@ class DodgeRoll extends tool.mainSkills.Dodge {
         var var629: LevelMap;
         var var631: Int;
         var var632: Int;
-        var var651: tool.Cooldown;
         var var687: AnimManager;
         var device2: hxd.Pad;
         var device3: hxd.Pad;
@@ -514,8 +513,7 @@ class DodgeRoll extends tool.mainSkills.Dodge {
                             var649 = false;
                         }
                         if (var649) {
-                            var651 = this.hero.cd;
-                            var651._setF(1264582656, 0.3 * this.hero.cd.baseFps, false);
+                            this.hero.cd._setS(1264582656, 0.3, false);
                             var687 = this.hero.spr.get_anim().play("rollRun", null, null);
                             if (!var687.destroyed && var687.stack.length > 0) {
                                 var687.stack[var687.stack.length - 1].speed = 0.6;
@@ -913,8 +911,7 @@ class DodgeRoll extends tool.mainSkills.Dodge {
                             var649 = false;
                         }
                         if (var649) {
-                            var651 = this.hero.cd;
-                            var651._setF(1264582656, 0.3 * this.hero.cd.baseFps, false);
+                            this.hero.cd._setS(1264582656, 0.3, false);
                             var687 = this.hero.spr.get_anim().play("rollRun", null, null);
                             if (!var687.destroyed && var687.stack.length > 0) {
                                 var687.stack[var687.stack.length - 1].speed = 0.6;
@@ -1123,7 +1120,6 @@ class DodgeRoll extends tool.mainSkills.Dodge {
         var var378: Int;
         var var379: Int;
         var cdInst: tool.Cooldown.CdInst;
-        var cd4: tool.Cooldown;
         var cd5: tool.Cooldown;
         var cdInst3: tool.Cooldown.CdInst;
         var pfLMap: LevelMap;
@@ -1391,8 +1387,7 @@ class DodgeRoll extends tool.mainSkills.Dodge {
                 }
             }
             if (cast(var416, Float) > 0.0) {
-                cd4 = hero12.cd;
-                cd4._setF(494927872, cast(var416, Float) * hero12.cd.baseFps, false);
+                hero12.cd._setS(494927872, cast(var416, Float), false);
             } else {
                 cd5 = hero12.cd;
                 cd5._unsetK(494927872);
@@ -1428,8 +1423,7 @@ class DodgeRoll extends tool.mainSkills.Dodge {
         this.hero.removeAllAffects(98);
         this.hero.removeAllAffects(96);
         this.hero.disableRepellingForS(this.duration, true);
-        var cd8: tool.Cooldown = this.cd;
-        cd8._setF(1262485504, this.duration * this.getNoDodgeCancelRatio() * this.cd.baseFps, false);
+        this.cd._setS(1262485504, this.duration * this.getNoDodgeCancelRatio(), false);
         this.stopDodgeOnCliff = false;
         var pf: Platform = this.hero.get_pf();
         if (pf != null) {

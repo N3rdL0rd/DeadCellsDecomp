@@ -236,8 +236,7 @@ class Librarian extends en.Mob {
             this.fxPentacle = null;
         }
         this.laserBeamSkill.playReleaseSfx(null, null, false, 0.0, null);
-        var cd2: tool.Cooldown = this.cd;
-        cd2._setF(23068672, cast(inf.props.duration, Float) * this.cd.baseFps, false);
+        this.cd._setS(23068672, cast(inf.props.duration, Float), false);
         if (ui.Console.ME.flags.exists("area")) {
             this._level.fx.debugArea(this.laserBeamArea, 16711680);
         }

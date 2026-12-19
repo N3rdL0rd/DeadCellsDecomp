@@ -1495,8 +1495,7 @@ class CarnivorousPlant extends en.LevelTrap {
                 pr.Game.ME.hero.setAffectS(45, 0.25);
             }
         }
-        var cd4: tool.Cooldown = this.cd;
-        cd4._setF(201326592, 1.25 * this.cd.baseFps, false);
+        this.cd._setS(201326592, 1.25, false);
         var audioRecv = this._level.lAudio;
         var loader: hxd.res.Loader = hxd.Res.get_loader();
         audioRecv.playEventOn((cast loader.loadCache("sfx/inter/garden_plant_bite.wav", hxd.res.Sound) : hxd.res.Sound), this, 1.0, null, null);

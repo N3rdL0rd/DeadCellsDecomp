@@ -159,7 +159,7 @@ class ForceField extends en.Interactive {
         var var233: Float;
         var cd6: tool.Cooldown;
         super.fixedUpdate();
-        if (this.closed && !this.cd._hasSetF(1006632960, 0.06 * this.cd.baseFps, false)) {
+        if (this.closed && !this.cd._hasSetS(1006632960, 0.06, false)) {
             this._level.fx.columnWall((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.cHei * 24, 5098971, 4542635);
         }
         if (this._level.game.isScoring() && !this._level.game.scoring.endOpened && !this._level.game.hasCinematic()) {
@@ -180,7 +180,7 @@ class ForceField extends en.Interactive {
         } else {
             var118 = false;
         }
-        if (var118 && !this.cd._hasSetF(520093696, 99999.0 * this.cd.baseFps, false)) {
+        if (var118 && !this.cd._hasSetS(520093696, 99999.0, false)) {
             var gameHero2: en.Hero = this._level.game.hero;
             var var157: String = GetText.inlineL113(Lang.t, "Il y a sûrement quelque part un moyen d'ouvrir cette barrière...", null);
             if (gameHero2.life > 0 && !gameHero2.destroyed) {

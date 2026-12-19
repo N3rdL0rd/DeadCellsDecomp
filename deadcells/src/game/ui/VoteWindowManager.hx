@@ -44,7 +44,6 @@ class VoteWindowManager extends Process {
     }
 
     public function onVoteChange(): Void {
-        var vCd2: tool.Cooldown;
         var tw2: Tweenie;
         var var107: Int;
         var var111: Int;
@@ -95,9 +94,8 @@ class VoteWindowManager extends Process {
         for (v in gameTwitchVotes) {
             if (!v.isSuspended() && v.visible) {
                 v.onResize();
-                if (!v.cd._hasSetF(161480704, 99999.0 * v.cd.baseFps, false)) {
-                    vCd2 = v.cd;
-                    vCd2._setF(163577856, 0.45 * v.cd.baseFps, false);
+                if (!v.cd._hasSetS(161480704, 99999.0, false)) {
+                    v.cd._setS(163577856, 0.45, false);
                     if (Main.ME.options.twitchUIIsOnRight) {
                         tw2 = this.tw;
                         if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {

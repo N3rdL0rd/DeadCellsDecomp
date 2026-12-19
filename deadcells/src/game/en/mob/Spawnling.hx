@@ -22,8 +22,7 @@ class Spawnling extends en.Mob {
         super(lvl, x, y, "Spawnling", dmgTier, lifeTier);
         this.hei = 30.0;
         this.radius = 16.799999999999997;
-        var cd2: tool.Cooldown = this.cd;
-        cd2._setF(125829120, 0.3 * this.cd.baseFps, false);
+        this.cd._setS(125829120, 0.3, false);
         var get3: tool.Cooldown.CdInst = this.cd.fastCheck.get(125829120);
         if (get3 == null) {
             var56 = 0.0;

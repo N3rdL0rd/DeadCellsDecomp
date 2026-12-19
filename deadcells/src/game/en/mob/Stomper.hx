@@ -1577,8 +1577,7 @@ class Stomper extends en.Mob {
             var27 = false;
         }
         if (var27 && this.life > 0 && !this.destroyed && !this.cd.fastCheck.exists(-2059403264)) {
-            var cd3: tool.Cooldown = this.cd;
-            cd3._setF(-2067791872, (2.0 + Math.random()) * this.cd.baseFps, false);
+            this.cd._setS(-2067791872, (2.0 + Math.random()), false);
             var cd4: tool.Cooldown = this.cd;
             var cd5: tool.Cooldown = this.cd;
             var get4: tool.Cooldown.CdInst = this.cd.fastCheck.get(-2067791872);

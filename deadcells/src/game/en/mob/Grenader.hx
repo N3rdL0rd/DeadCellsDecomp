@@ -368,8 +368,7 @@ class Grenader extends en.Mob {
         }
         var propsDistance: Float = cast(inf1.props.distance, Float);
         mvWalk.hJump(-var14 * propsDistance, 0.5, 0.75, false);
-        var cd2: tool.Cooldown = this.cd;
-        cd2._setF(562036736, 2.0 * this.cd.baseFps, false);
+        this.cd._setS(562036736, 2.0, false);
         this._level.fx.landSmoke((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null);
         return;
     };

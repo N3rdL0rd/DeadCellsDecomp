@@ -167,7 +167,6 @@ class JumpBeheaded extends tool.mainSkills.Jump {
         var var60: Bool;
         var var290: Int;
         var var62: Bool;
-        var heroCd: tool.Cooldown;
         var parent4: tool.Controller;
         var var380: Int;
         var var389: Bool;
@@ -183,7 +182,6 @@ class JumpBeheaded extends tool.mainSkills.Jump {
         var var470: Bool;
         var var474: Int;
         var var484: Bool;
-        var heroCd2: tool.Cooldown;
         var parent6: tool.Controller;
         var var570: Int;
         var var579: Bool;
@@ -210,7 +208,6 @@ class JumpBeheaded extends tool.mainSkills.Jump {
         var var732: Float;
         var var733: Float;
         var hero4: en.Hero;
-        var heroCd3: tool.Cooldown;
         var parent9: tool.Controller;
         var var800: Int;
         var var810: Bool;
@@ -237,7 +234,6 @@ class JumpBeheaded extends tool.mainSkills.Jump {
         var var972: Float;
         var var974: Float;
         var hero5: en.Hero;
-        var heroCd4: tool.Cooldown;
         super.normalJump();
         var wasClimbingLadder: Bool = this.hero.collisionMode == CollisionMode.Ladder;
         var wasClimbingWall: Bool = this.hero.collisionMode == CollisionMode.WallGrab;
@@ -346,8 +342,7 @@ class JumpBeheaded extends tool.mainSkills.Jump {
                 var202 = 0.0;
             }
             if (var202 > 0.0) {
-                heroCd = this.hero.cd;
-                heroCd._setF(736100352, 0.25 * this.hero.cd.baseFps, false);
+                this.hero.cd._setS(736100352, 0.25, false);
             }
             var heroController2: tool.Controller.ControllerAccess = this.hero.controller;
             var var358: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
@@ -422,8 +417,7 @@ class JumpBeheaded extends tool.mainSkills.Jump {
             }
             if (var376 < 0.0) {
                 this.hero.dy = 0.5;
-                heroCd2 = this.hero.cd;
-                heroCd2._setF(736100352, 0.35 * this.hero.cd.baseFps, false);
+                this.hero.cd._setS(736100352, 0.35, false);
             }
             var heroController3: tool.Controller.ControllerAccess = this.hero.controller;
             var var549: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
@@ -532,8 +526,7 @@ class JumpBeheaded extends tool.mainSkills.Jump {
             if (var566 < 0.0) {
                 hero4 = this.hero;
                 hero4.dx -= 0.3;
-                heroCd3 = this.hero.cd;
-                heroCd3._setF(736100352, 0.4 * this.hero.cd.baseFps, false);
+                this.hero.cd._setS(736100352, 0.4, false);
             }
             var heroController4: tool.Controller.ControllerAccess = this.hero.controller;
             var var779: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
@@ -642,8 +635,7 @@ class JumpBeheaded extends tool.mainSkills.Jump {
             if (var796 > 0.0) {
                 hero5 = this.hero;
                 hero5.dx += 0.3;
-                heroCd4 = this.hero.cd;
-                heroCd4._setF(736100352, 0.4 * this.hero.cd.baseFps, false);
+                this.hero.cd._setS(736100352, 0.4, false);
             }
         }
         if (wasClimbingWall) {
@@ -664,8 +656,7 @@ class JumpBeheaded extends tool.mainSkills.Jump {
                 hero6.onDirChange(var1086);
             }
             hero6.dir = var1086;
-            var heroCd7: tool.Cooldown = this.hero.cd;
-            heroCd7._setF(1260388352, 0.3 * this.hero.cd.baseFps, false);
+            this.hero.cd._setS(1260388352, 0.3, false);
         }
     }
 

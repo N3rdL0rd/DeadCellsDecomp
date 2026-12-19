@@ -87,10 +87,8 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
         var var394: Bool;
         var var398: Int;
         var var408: Bool;
-        var heroCd: tool.Cooldown;
         var get3: tool.Cooldown.CdInst;
         var var474: Float;
-        var heroCd2: tool.Cooldown;
         var heroCd3: tool.Cooldown;
         var parent7: tool.Controller;
         var var570: Int;
@@ -100,7 +98,6 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
         var var598: Int;
         var var608: Bool;
         var var609: Bool;
-        var heroCd4: tool.Cooldown;
         var parent8: tool.Controller;
         var var692: Int;
         var var702: Bool;
@@ -306,8 +303,7 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                     }
                     if (var296 < 0.0) {
                         if (!this.hero.cd.fastCheck.exists(731906048)) {
-                            heroCd = this.hero.cd;
-                            heroCd._setF(731906048, (0.1 + 0.1) * this.hero.cd.baseFps, false);
+                            this.hero.cd._setS(731906048, (0.1 + 0.1), false);
                         } else {
                             get3 = this.hero.cd.fastCheck.get(731906048);
                             if (get3 == null) {
@@ -316,8 +312,7 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                                 var474 = get3.frames;
                             }
                             if (var474 / this.hero.cd.baseFps <= 0.1) {
-                                heroCd2 = this.hero.cd;
-                                heroCd2._setF(729808896, 0.2 * this.hero.cd.baseFps, false);
+                                this.hero.cd._setS(729808896, 0.2, false);
                                 return true;
                             }
                         }
@@ -370,8 +365,7 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                     if (this.hero.cd.fastCheck.exists(725614592)) {
                         return true;
                     }
-                    heroCd4 = this.hero.cd;
-                    heroCd4._setF(725614592, 0.25 * this.hero.cd.baseFps, false);
+                    this.hero.cd._setS(725614592, 0.25, false);
                 }
             case 3:
                 var heroController5: tool.Controller.ControllerAccess = this.hero.controller;

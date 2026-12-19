@@ -218,8 +218,7 @@ class TickPriest extends en.inter.Npc {
                 this.lastSay.tf.set_textColor(16777215);
             }
         }
-        var cd4: tool.Cooldown = this.cd;
-        cd4._setF(876609536, 2.0 * this.cd.baseFps, false);
+        this.cd._setS(876609536, 2.0, false);
         if (!this.sacrificed) {
             this.sacrificed = true;
             this._level.game.user.story.incNpcProgress(this.npcId);

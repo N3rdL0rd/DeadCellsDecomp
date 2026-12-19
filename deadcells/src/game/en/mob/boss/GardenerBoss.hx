@@ -1958,11 +1958,9 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
                 atk = tool.atk.AttackUtils.createFromMob(this, var16, null);
                 sickle = this.doThrowSickle(atk, Math.PI * 5.0 / 4.0, cast(inf.props.speed, Float));
-                sickleCd = sickle.cd;
-                sickleCd._setF(1971322880, 0.1 * sickle.cd.baseFps, false);
+                sickle.cd._setS(1971322880, 0.1, false);
                 sickle = this.doThrowSickle(atk, Math.PI * 7.0 / 4.0, cast(inf.props.speed, Float));
-                sickleCd2 = sickle.cd;
-                sickleCd2._setF(1971322880, 0.1 * sickle.cd.baseFps, false);
+                sickle.cd._setS(1971322880, 0.1, false);
             }
         }
         return;
@@ -3144,7 +3142,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.yr = 0.0;
             this.dy = 0.0;
         }
-        if (this.cd.fastCheck.exists(1990197248) && !this.cd._hasSetF(597688320, 0.03 * this.cd.baseFps, false)) {
+        if (this.cd.fastCheck.exists(1990197248) && !this.cd._hasSetS(597688320, 0.03, false)) {
             tool.OnionSkin.fromEntity(this, null, 16737860, 0.4, 0.5);
         }
         if (!this._level.game.hero.isChargingSkill()) {
@@ -4744,7 +4742,6 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var535: LevelMap;
         var var537: Int;
         var var538: Int;
-        var cd5: tool.Cooldown;
         var cd6: tool.Cooldown;
         var oldSkill: OldSkill;
         if (this.nbSickle >= nbLoop) {
@@ -5196,8 +5193,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     var555 = false;
                 }
                 if (var555 == false && !this.cd.fastCheck.exists(2048917504) && !this.cd.fastCheck.exists(2044723200) && !this.sicklesFloatingAround) {
-                    cd5 = this.cd;
-                    cd5._setF(2048917504, 1.0 / this.currentSpeed * this.cd.baseFps, false);
+                    this.cd._setS(2048917504, 1.0 / this.currentSpeed, false);
                     cd6 = this.cd;
                     cd6._unsetK(2046820352);
                     this.spr.get_anim().stopWithStateAnims();
@@ -5704,7 +5700,6 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var distXFirstMush: Float;
         var var277: Float;
         var oldSkill: OldSkill;
-        var var386: tool.Cooldown;
         var var425: Float;
         var var437: HSprite;
         var var451: HSprite;
@@ -5720,13 +5715,12 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.spr.get_anim().stopWithStateAnims();
             this.spr.get_anim().play("shovelBurry", null, null).stopOnLastFrame();
             this.spr.get_anim().stack[0].speed = cast(super.getOldSkillInfos("shovelBurry").chargeAnimSpd, Float) * this.currentSpeed;
-            var cd2: tool.Cooldown = this.cd;
-            cd2._setF(2034237440, cast(super.getOldSkillInfos("shovelBurry").execAnimSpd, Float) / this.currentSpeed * this.cd.baseFps, false);
+            this.cd._setS(2034237440, cast(super.getOldSkillInfos("shovelBurry").execAnimSpd, Float) / this.currentSpeed, false);
             return;
         }
         if (!this.isBuried && this.cd.fastCheck.exists(2034237440) && !this.cd.fastCheck.exists(1992294400)) {
             this.spr.get_anim().resumeCurrentAnim();
-            if (!this.cd._hasSetF(2036334592, 0.75 * this.cd.baseFps, false)) {
+            if (!this.cd._hasSetS(2036334592, 0.75, false)) {
                 this._level.fx.stoneExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 1.0, 5388842, false, null);
                 var audioTmp16 = this._level.lAudio;
                 var loaderTmp16 = hxd.Res.get_loader();
@@ -5742,7 +5736,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var42 = this.mushes[0];
                 distXFirstMush = ((var42.cx + var42.xr) * 24.0 - (this.cx + this.xr) * 24.0) / 100.0;
                 this.dx = distXFirstMush;
-                if (!this.cd._hasSetF(2038431744, 0.25 * this.cd.baseFps, false)) {
+                if (!this.cd._hasSetS(2038431744, 0.25, false)) {
                     var audioTmp17 = this._level.lAudio;
                     var loaderTmp17 = hxd.Res.get_loader();
                     audioTmp17.playEventAt((cast loaderTmp17.loadCache("sfx/enm/enm_gardener_shovelDig.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
@@ -5789,8 +5783,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             super.setAffectResist(133, 1.0);
                             super.setAffectResist(93, 1.0);
                             super.setAffectResist(9, 1.0);
-                            var386 = this.cd;
-                            var386._setF(2011168768, super.getOldSkillInfos("shovelAppear").coolDown / this.currentSpeed * this.cd.baseFps, false);
+                            this.cd._setS(2011168768, super.getOldSkillInfos("shovelAppear").coolDown / this.currentSpeed, false);
                             var425 = this._level.game.hero.cx - this.roomOffsetX + this.xr;
                             if (this.mainRoomCenterX < var425) {
                                 this.cx = this._level.game.hero.cx - 4;
@@ -5838,8 +5831,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         super.setAffectResist(133, 1.0);
                         super.setAffectResist(93, 1.0);
                         super.setAffectResist(9, 1.0);
-                        var386 = this.cd;
-                        var386._setF(2011168768, super.getOldSkillInfos("shovelAppear").coolDown / this.currentSpeed * this.cd.baseFps, false);
+                        this.cd._setS(2011168768, super.getOldSkillInfos("shovelAppear").coolDown / this.currentSpeed, false);
                         var425 = this._level.game.hero.cx - this.roomOffsetX + this.xr;
                         if (this.mainRoomCenterX < var425) {
                             this.cx = this._level.game.hero.cx - 4;

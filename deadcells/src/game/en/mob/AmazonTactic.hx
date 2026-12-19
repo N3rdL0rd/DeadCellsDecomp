@@ -1963,8 +1963,7 @@ class AmazonTactic extends en.mob.AmazonBase {
         }
         atk2.playReleaseSfx(null, null, false, 0.0, null);
         this.teleJump.interrupt();
-        var cd2: tool.Cooldown = this.cd;
-        cd2._setF(-1738539008, 1.25 * this.cd.baseFps, false);
+        this.cd._setS(-1738539008, 1.25, false);
         this.bump(0.0, cast(inf2.props.speed, Float), null);
         var cd3: tool.Cooldown = this.cd;
         cd3._setF(2097152, this.cd.baseFps, false);

@@ -1973,7 +1973,6 @@ class Bomber extends en.Mob {
         var ceilY: Int;
         var var341: Int;
         var flyTo3: tool.CPoint;
-        var cd5: tool.Cooldown;
         var var398: Bool;
         var var377: LevelMap;
         var cx3: Int;
@@ -2118,7 +2117,7 @@ class Bomber extends en.Mob {
                 var116 = true;
             }
             if (!var116 && this.aTarget.canBeDetected()) {
-                if (!this.cd._hasSetF(-2038431744, cast(this.flyInfos.props.tick, Float) * this.cd.baseFps, false)) {
+                if (!this.cd._hasSetS(-2038431744, cast(this.flyInfos.props.tick, Float), false)) {
                     tcy = Std.int(this.aTarget.cy - this.diveHei);
                     if (this._level == null) {
                         var332 = null;
@@ -2135,8 +2134,7 @@ class Bomber extends en.Mob {
                     flyTo3 = this.flyTo;
                     flyTo3.cx = this.aTarget.cx;
                     flyTo3.cy = tcy;
-                    cd5 = this.cd;
-                    cd5._setF(-1543503872, (cast(this.flyInfos.props.tick, Float) + 0.2) * this.cd.baseFps, false);
+                    this.cd._setS(-1543503872, (cast(this.flyInfos.props.tick, Float) + 0.2), false);
                 }
                 if (!targetIsUndercover && this.diveSkill.isReady() || !(3.0 >= super.distToGroundCase())) {
                     var398 = false;
@@ -2172,7 +2170,7 @@ class Bomber extends en.Mob {
                     this.stopFlight(true);
                 }
             } else {
-                if (!this.cd._hasSetF(-2030043136, 5.0 * this.cd.baseFps, false)) {
+                if (!this.cd._hasSetS(-2030043136, 5.0, false)) {
                     all = Bresenham.getDisc(this.cx, this.cy, 12);
                     dh = new tool.DecisionHelper((cast all : Array<Dynamic>));
                     dhElementsCount = dh.elementsCount;
@@ -2791,8 +2789,7 @@ class Bomber extends en.Mob {
             this.stopFlight(false);
         }
         if (super.isUnconscious()) {
-            var cd2: tool.Cooldown = this.cd;
-            cd2._setF(-1541406720, 0.5 * this.cd.baseFps, false);
+            this.cd._setS(-1541406720, 0.5, false);
         }
         if (this.cd.fastCheck.exists(-1556086784)) {
             this.dy += cast(super.getOldSkillInfos("skyDive").props.speed, Float) * super.getMoveSpeedMul();
@@ -3269,7 +3266,7 @@ class Bomber extends en.Mob {
                         this.dy *= 0.7;
                     }
                 }
-                if (!this.cd._hasSetF(-2023751680, 0.2 * this.cd.baseFps, false)) {
+                if (!this.cd._hasSetS(-2023751680, 0.2, false)) {
                     if (this.aTarget == null) {
                         var915 = ((this.cx + this.xr) * 24.0 < (this.flyTo.cx + 0.5) * 24.0 ? 1 : -1);
                     } else {
@@ -3308,8 +3305,7 @@ class Bomber extends en.Mob {
                 this.stopFlight(false);
             }
         }
-        var cd4: tool.Cooldown = this.cd;
-        cd4._setF(316669952, 10.0 * this.cd.baseFps, false);
+        this.cd._setS(316669952, 10.0, false);
     }
 
     public override function getEntityCLIDS(): Array<Int> {

@@ -605,8 +605,7 @@ class AmazonManager extends Entity {
             var237 = false;
         }
         if (var237 && this.hero.collisionMode != CollisionMode.Pully && this.hero.dy >= 0.0 && this.hero.cd != null && !this.hero.cd.fastCheck.exists(264241152)) {
-            var heroCd: tool.Cooldown = this.hero.cd;
-            heroCd._setF(836763648, 0.5 * this.hero.cd.baseFps, false);
+            this.hero.cd._setS(836763648, 0.5, false);
             this.hero.cancelSkillControlLock();
             var cd2: tool.Cooldown = this.cd;
             cd2._unsetK(815792128);
@@ -1530,7 +1529,6 @@ class AmazonManager extends Entity {
     public function activateDeactivateAmazons(): Void {
         var var28: { var amazon: en.mob.AmazonBase; var name: String; };
         var var36: Int;
-        var cd2: tool.Cooldown;
         var amazonCd: tool.Cooldown;
         var amazonCd2: tool.Cooldown;
         var var165: Int;
@@ -1562,8 +1560,7 @@ class AmazonManager extends Entity {
             }
             var amazon2: en.mob.AmazonBase = this.activeAmazon[this.fightAmazonIndex].amazon;
             if (!amazon2.hasFight && !this.cd.fastCheck.exists(1052770304)) {
-                cd2 = this.cd;
-                cd2._setF(1052770304, (this.timeInAscension + prctAscenssionTower * 2.0 - (this.timeInAscension + prctAscenssionTower * 2.0) * (this.factorBossdeactivatedAsc / (3 - this.activeAmazon.length + 1))) * this.cd.baseFps, false);
+                this.cd._setS(1052770304, (this.timeInAscension + prctAscenssionTower * 2.0 - (this.timeInAscension + prctAscenssionTower * 2.0) * (this.factorBossdeactivatedAsc / (3 - this.activeAmazon.length + 1))), false);
                 amazonCd = this.activeAmazon[this.fightAmazonIndex].amazon.cd;
                 amazonCd._setF(1050673152, (2.5 + 2.0 * prctAscenssionTower) * this.activeAmazon[this.fightAmazonIndex].amazon.cd.baseFps, false);
                 amazonCd2 = this.activeAmazon[this.fightAmazonIndex].amazon.cd;

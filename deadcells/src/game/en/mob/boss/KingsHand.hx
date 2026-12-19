@@ -882,8 +882,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var26 = 0.35;
             }
             this._level.fx.customMask((r >= 0.4 ? 16762368 : 14688031), cast(var26, Float), 0.04, cast(var27, Float), cast(var27, Float) * 1.5, null);
-            var arg0Cd2: tool.Cooldown = this.cd;
-            arg0Cd2._setF(1849688064, (0.15 + Math.random() * 0.1) * this.cd.baseFps, false);
+            this.cd._setS(1849688064, (0.15 + Math.random() * 0.1), false);
         }
     };
         atk8.dynOnChargeComplete = () -> {
@@ -975,8 +974,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
             }
         }
-        var arg0Cd2: tool.Cooldown = this.cd;
-        arg0Cd2._setF(1853882368, 0.9 * this.cd.baseFps, false);
+        this.cd._setS(1853882368, 0.9, false);
         var get4: tool.Cooldown.CdInst = this.cd.fastCheck.get(134217728);
         if (get4 == null) {
             var68 = 0.0;
@@ -1308,7 +1306,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             fx2.khRaiseStones(this, var54 * 24.0, (var19.getGroundY(this.cx, this.cy) + 1) * 24, 150.0, 10197186);
         }
         this.dy = 0.3 * (this.playZone.walkY - 8.5 - this.cy) / 24.0;
-        if (!this.cd._hasSetF(1860173824, (0.06 + Math.random() * 0.09) * this.cd.baseFps, false)) {
+        if (!this.cd._hasSetS(1860173824, (0.06 + Math.random() * 0.09), false)) {
             var fx3: Fx = this._level.fx;
             var var25: Null<Float> = 0.05 + Math.random() * 0.05;
             var var26: Null<Float> = 0.1;
@@ -3646,17 +3644,17 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         } else {
             super.set_sprAlpha(this.sprAlpha + (0.4 - this.sprAlpha) * 0.03);
         }
-        if (this.affects[96].length > 0 && !this.cd._hasSetF(1874853888, 0.03 * this.cd.baseFps, false)) {
+        if (this.affects[96].length > 0 && !this.cd._hasSetS(1874853888, 0.03, false)) {
             if (this.cd.fastCheck.exists(134217728) && !this.cd.fastCheck.exists(1845493760)) {
                 this._level.fx.khFrontShieldCharge(this, 67.19999999999999, 16767232, 14104348);
             } else {
                 this._level.fx.khFrontShield(this, 24.0, (super.isChargingSkill("shieldCharge") ? 16089098 : 3115216));
             }
         }
-        if (this.cd.fastCheck.exists(134217728) && !this.cd.fastCheck.exists(1845493760) && !this.cd._hasSetF(1876951040, 0.03 * this.cd.baseFps, false)) {
+        if (this.cd.fastCheck.exists(134217728) && !this.cd.fastCheck.exists(1845493760) && !this.cd._hasSetS(1876951040, 0.03, false)) {
             this._level.fx.khSparkTrail(this);
         }
-        if (this.action == en.mob.boss.KHAction.KH_OutOfCombat && !this.cd._hasSetF(1879048192, 0.03 * this.cd.baseFps, false)) {
+        if (this.action == en.mob.boss.KHAction.KH_OutOfCombat && !this.cd._hasSetS(1879048192, 0.03, false)) {
             this._level.fx.khOutOfCombat(this, 5165995, 9069504);
         }
         if (this.action == en.mob.boss.KHAction.KH_OutOfCombat) {
@@ -3854,7 +3852,6 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var804: Bool;
         var playZone5: Platform;
         var var810: Int;
-        var cd7: tool.Cooldown;
         var var870: Int;
         var baseActions: RandList;
         var cd8: tool.Cooldown;
@@ -3867,7 +3864,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var pf: Platform;
         var var969: Float;
         if (this.inCombat()) {
-            if (this.life / this.maxLife <= 0.9 && !this.cd._hasSetF(1883242496, 99999.0 * this.cd.baseFps, false)) {
+            if (this.life / this.maxLife <= 0.9 && !this.cd._hasSetS(1883242496, 99999.0, false)) {
                 this.setSideFloorState(false);
             }
             if (this.action != en.mob.boss.KHAction.KH_OutOfCombat && this.action != en.mob.boss.KHAction.KH_NextPhase && !super.aiLocked() && !super.hasSkillCharging() && !super.isUnconscious()) {
@@ -3995,7 +3992,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             } else {
                 var264 = false;
             }
-            if (var264 && !this.cd._hasSetF(1885339648, 0.3 * this.cd.baseFps, false)) {
+            if (var264 && !this.cd._hasSetS(1885339648, 0.3, false)) {
                 this.setAction(en.mob.boss.KHAction.KH_Wait);
                 this.move.stop();
                 playZone3 = this.playZone;
@@ -4291,8 +4288,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     var810 = this.shieldChargeCpt - 1;
                     this.shieldChargeCpt = var810;
                     if (var810 > 0) {
-                        cd7 = this.cd;
-                        cd7._setF(1845493760, 0.3 * this.cd.baseFps, false);
+                        this.cd._setS(1845493760, 0.3, false);
                         var audioTmp4 = this._level.lAudio;
                         var loaderTmp4 = hxd.Res.get_loader();
                         audioTmp4.playEventAt((cast loaderTmp4.loadCache("sfx/enm/enm_hand_cccharge2.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);

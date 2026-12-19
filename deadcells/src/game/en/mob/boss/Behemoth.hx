@@ -755,8 +755,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
         fx.animXr = 0.5;
         fx.animYr = 0.7;
         this.get_mvWalk().hJump(this.dir * (cast(inf7.props.distance, Float) + 3.0), 1.2, 2.5, false);
-        var cd2: tool.Cooldown = this.cd;
-        cd2._setF(1226833920, 0.2 * this.cd.baseFps, false);
+        this.cd._setS(1226833920, 0.2, false);
         this.isJumping = true;
         return;
     };

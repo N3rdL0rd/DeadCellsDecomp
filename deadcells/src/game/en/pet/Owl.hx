@@ -2170,7 +2170,7 @@ class Owl extends en.Pet {
         spr4.posChanged = true;
         spr4.y = y2 + var343 * 2.0;
         if (this.cd != null && this.cd.fastCheck.exists(230686720)) {
-            if (!this.cd._hasSetF(-1910505472, 0.03 * this.cd.baseFps, false)) {
+            if (!this.cd._hasSetS(-1910505472, 0.03, false)) {
                 this._level.fx.buffedOwl(this, 44799);
             }
             var cd3: tool.Cooldown = this.cd;

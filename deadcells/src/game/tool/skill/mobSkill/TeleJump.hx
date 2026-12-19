@@ -128,8 +128,7 @@ class TeleJump extends tool.skill.OldMobSkill {
             }
             this.owner.setDepth(Const.DP_FOREGROUND);
             this.owner.spr.get_anim().stopWithStateAnims();
-            var ownerCd: tool.Cooldown = this.owner.cd;
-            ownerCd._setF(73400320, 99999.0 * this.owner.cd.baseFps, false);
+            this.owner.cd._setS(73400320, 99999.0, false);
             (cast this.owner : en.Mob).interruptRunningEliteSkills();
             super.playReleaseSfx(null, null, false, 0.0, null);
             this.onExecuteSucceed();

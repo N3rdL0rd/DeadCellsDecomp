@@ -748,8 +748,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.lockAiAdaptedS(var70);
         }
         this.currentAction = en.mob.boss.death.DeathAction.None;
-        var cd3: tool.Cooldown = this.cd;
-        cd3._setF(748683264, 0.6 * this.cd.baseFps, false);
+        this.cd._setS(748683264, 0.6, false);
         FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 7625956, inf5.radius * 24.0 * 1.3, 2.5, 1.5, null);
         var fx2: Fx = this._level.fx;
         var var143: Float = this.cx + this.xr;
@@ -918,8 +917,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.soulUltimate.playReleaseSfx(null, null, false, 0.0, null);
         this.currentAction = en.mob.boss.death.DeathAction.None;
         this.lockAiS(2.5);
-        var arg0Cd: tool.Cooldown = this.cd;
-        arg0Cd._setF(748683264, 0.6 * this.cd.baseFps, false);
+        this.cd._setS(748683264, 0.6, false);
         var arg0Cd2: tool.Cooldown = this.cd;
         arg0Cd2._unsetK(717225984);
         this.endHeroChoke();
@@ -976,8 +974,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this._level.game.hero.startCooldownForItem(active.item, null);
             }
         }
-        var heroCd: tool.Cooldown = this._level.game.hero.cd;
-        heroCd._setF(765460480, 0.5 * this._level.game.hero.cd.baseFps, false);
+        this._level.game.hero.cd._setS(765460480, 0.5, false);
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(null, this._level.game.hero.maxLife * 0.9, null);
         if (this._level.game.hero.life < cast(atk.baseDmg, Float) * this._level.game.hero.getDamageReduction(atk) * this._level.game.hero.inventory.getDamageReduction()) {
             this._level.game.hero.kill();

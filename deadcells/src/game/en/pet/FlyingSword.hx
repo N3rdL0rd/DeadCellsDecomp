@@ -2955,8 +2955,7 @@ class FlyingSword extends en.Pet {
         }
         this.lastSay.forceSfxPlay = true;
         this.lastSay.speechVolume = 0.5;
-        var cd4: tool.Cooldown = this.cd;
-        cd4._setF(1317011456, (5.0 + Math.random() * 5.0) * this.cd.baseFps, false);
+        this.cd._setS(1317011456, (5.0 + Math.random() * 5.0), false);
     }
 
     public override function onTargetLost(): Void {
@@ -5034,8 +5033,7 @@ class FlyingSword extends en.Pet {
         var var211: Int;
         var var225: Int;
         this._level.fx.attackAnnounce(this);
-        var cd2: tool.Cooldown = this.cd;
-        cd2._setF(1321205760, 2.0 * this.cd.baseFps, false);
+        this.cd._setS(1321205760, 2.0, false);
         if (this.petCount == 0) {
             var var52: String = GetText.inlineL113(Lang.t, "U30_SERENADE_PAT_1", null);
             if (this.life > 0 && !this.destroyed) {

@@ -3005,10 +3005,8 @@ class AggressiveZombie extends en.Mob {
                 this.onDirChange(var142);
             }
             this.dir = var142;
-            var cd2: tool.Cooldown = this.cd;
-            cd2._setF(-2021654528, cast(inf5.props.duration, Float) * this.cd.baseFps, false);
-            var aTargetCd: tool.Cooldown = this.aTarget.cd;
-            aTargetCd._setF(1105199104, 1.5 * this.aTarget.cd.baseFps, false);
+            this.cd._setS(-2021654528, cast(inf5.props.duration, Float), false);
+            this.aTarget.cd._setS(1105199104, 1.5, false);
             atk5.playReleaseSfx(null, null, false, 0.0, null);
             this.resetQueuedOldSkill();
         }
@@ -3076,7 +3074,7 @@ class AggressiveZombie extends en.Mob {
         var t: Float;
         var bumpForce: Float;
         super.postUpdate();
-        if (this.cd.fastCheck.exists(-2021654528) && !this.cd._hasSetF(-2019557376, 0.03 * this.cd.baseFps, false)) {
+        if (this.cd.fastCheck.exists(-2021654528) && !this.cd._hasSetS(-2019557376, 0.03, false)) {
             tool.OnionSkin.fromEntity(this, null, 2654423, 0.2);
         }
         if (this.cd.fastCheck.exists(1226833920)) {

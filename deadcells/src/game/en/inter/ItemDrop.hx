@@ -3727,7 +3727,7 @@ class ItemDrop extends en.Interactive {
         } else {
             var290 = false;
         }
-        if (var290 && !this.cd._hasSetF(467664896, 0.35 * this.cd.baseFps, false)) {
+        if (var290 && !this.cd._hasSetS(467664896, 0.35, false)) {
             var item4: tool.InventItem = this.item;
             if (item4._itemData == null) {
                 dataItem3 = Data.item;
@@ -4039,7 +4039,7 @@ class ItemDrop extends en.Interactive {
         } else {
             var705 = false;
         }
-        if (var705 && !this.cd._hasSetF(-1784676352, 99999.0 * this.cd.baseFps, false)) {
+        if (var705 && !this.cd._hasSetS(-1784676352, 99999.0, false)) {
             var inBlock: Bool = false;
             for (e1 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 9440) : Array<en.inter.HiddenBlock>)) {
                 if (e1.cx == this.cx && e1.cy == this.cy) {

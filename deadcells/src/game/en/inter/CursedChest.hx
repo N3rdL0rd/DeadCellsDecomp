@@ -895,12 +895,9 @@ class CursedChest extends en.Interactive {
         var var195: Float;
         var var205: Float;
         var var216: Float;
-        var cd5: tool.Cooldown;
         var get5: tool.Cooldown.CdInst;
         var var264: Float;
         var var30: Bool;
-        var cd6: tool.Cooldown;
-        var cd3: tool.Cooldown;
         var top3: HSprite;
         var y2: Float;
         var random2: Float;
@@ -950,11 +947,11 @@ class CursedChest extends en.Interactive {
         super.postUpdate();
         if (!this.isOpen) {
             this._level.fx.bigChestDust((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this._level.map.getCeilY(this.cx, this.cy, null, null) * 24, 16762368);
-            if (!this.cd._hasSetF(146800640, (0.1 + Math.random() * 0.1) * this.cd.baseFps, false)) {
+            if (!this.cd._hasSetS(146800640, (0.1 + Math.random() * 0.1), false)) {
                 this._level.fx.bigChestShine((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 80.4, 62.400000000000006);
             }
         }
-        if (this.cd.fastCheck.exists(855638016) && !this.cd._hasSetF(910163968, 0.06 * this.cd.baseFps, false)) {
+        if (this.cd.fastCheck.exists(855638016) && !this.cd._hasSetS(910163968, 0.06, false)) {
             this._level.fx.chestOpenShine((this.cx + this.xr) * 24.0 - 14.0, (this.cy + this.yr) * 24.0 - 35.0, 64.80000000000001, 391826);
             this._level.fx.chestOpenShine((this.cx + this.xr) * 24.0 - 14.0, (this.cy + this.yr) * 24.0 - 34.0, 72.0, 8936388);
         }
@@ -972,8 +969,7 @@ class CursedChest extends en.Interactive {
                 if (!this.cd.fastCheck.exists(1193279488)) {
                     this._level.fx.wakeUp(this);
                 }
-                cd5 = this.cd;
-                cd5._setF(1193279488, 99999.0 * this.cd.baseFps, false);
+                this.cd._setS(1193279488, 99999.0, false);
             }
             if (!afraid) {
                 get5 = this.cd.fastCheck.get(1193279488);
@@ -987,17 +983,15 @@ class CursedChest extends en.Interactive {
                 var30 = false;
             }
             if (var30) {
-                cd6 = this.cd;
-                cd6._setF(1193279488, 2.0 * this.cd.baseFps, false);
+                this.cd._setS(1193279488, 2.0, false);
             }
             var top2: HSprite = this.top;
             top2.posChanged = true;
             top2.x = this.spr.x;
             top2.posChanged = true;
             top2.y = this.spr.y - 37.0;
-            if (!this.cd._hasSetF(1195376640, (0.7 + Math.random() * 0.5) * this.cd.baseFps, false)) {
-                cd3 = this.cd;
-                cd3._setF(1197473792, (0.1 + Math.random() * 0.19999999999999998) * this.cd.baseFps, false);
+            if (!this.cd._hasSetS(1195376640, (0.7 + Math.random() * 0.5), false)) {
+                this.cd._setS(1197473792, (0.1 + Math.random() * 0.19999999999999998), false);
             }
             if (this.cd.fastCheck.exists(1197473792)) {
                 top3 = this.top;
@@ -1145,8 +1139,8 @@ class CursedChest extends en.Interactive {
             } else {
                 var47 = false;
             }
-            if (var47 && afraid && !this.cd._hasSetF(140509184, (0.1 + Math.random() * 0.19999999999999998) * this.cd.baseFps, false)) {
-                if (!this.cd._hasSetF(1199570944, (0.2 + Math.random() * 0.39999999999999997) * this.cd.baseFps, false)) {
+            if (var47 && afraid && !this.cd._hasSetS(140509184, (0.1 + Math.random() * 0.19999999999999998), false)) {
+                if (!this.cd._hasSetS(1199570944, (0.2 + Math.random() * 0.39999999999999997), false)) {
                     this.dx = Math.random() * 0.04 * (this.originX < (this.cx + this.xr) * 24.0 ? -1 : 1);
                 }
                 this.dy = -(0.12 + Math.random() * 0.08000000000000002);
@@ -2131,8 +2125,7 @@ class CursedChest extends en.Interactive {
             var176 = false;
         }
         if (var176) {
-            var cd2: tool.Cooldown = this.cd;
-            cd2._setF(914358272, 99999.0 * this.cd.baseFps, false);
+            this.cd._setS(914358272, 99999.0, false);
             this._level.game.log.text(GetText.inlineL113(Lang.t, "Trésor maudit découvert", null), 16777215, Assets.ui.getTile("chestCurse", 0, (null : libs.heaps.slib.TileFlipMode)), 0.6);
             if (this._level.game.data._twitchMode && Main.ME.options.twitchCommentary) {
                 new tool.vote.DoOrDont(GetText.inlineL113(Lang.t, "Un coffre maudit a été trouvé !", null));
@@ -3264,8 +3257,7 @@ class CursedChest extends en.Interactive {
             }
         }
         if (this.talkId < this.talks.length && this.isFocused && !this.cd.fastCheck.exists(1115684864)) {
-            var cd3: tool.Cooldown = this.cd;
-            cd3._setF(1115684864, (4.3 + Math.random() * 0.2999999999999998) * this.cd.baseFps, false);
+            this.cd._setS(1115684864, (4.3 + Math.random() * 0.2999999999999998), false);
             var var2218: String = this.talks[this.talkId++];
             if (this.life > 0 && !this.destroyed) {
                 super.say(var2218, null, null, null);
@@ -3292,9 +3284,8 @@ class CursedChest extends en.Interactive {
         var get4: tool.Cooldown.CdInst;
         var var100: Float;
         var atkSource: Entity = atk.source;
-        if (Std.downcast(atkSource, en.mob.S_Cat) != null && !this.cd._hasSetF(1201668096, 8.0 * this.cd.baseFps, false)) {
-            var cd3: tool.Cooldown = this.cd;
-            cd3._setF(1115684864, (4.3 + Math.random() * 0.2999999999999998) * this.cd.baseFps, false);
+        if (Std.downcast(atkSource, en.mob.S_Cat) != null && !this.cd._hasSetS(1201668096, 8.0, false)) {
+            this.cd._setS(1115684864, (4.3 + Math.random() * 0.2999999999999998), false);
             var var24: String = this.catReacts[Std.random(this.catReacts.length)];
             if (this.life > 0 && !this.destroyed) {
                 super.say(var24, null, null, null);

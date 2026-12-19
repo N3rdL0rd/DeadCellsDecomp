@@ -301,8 +301,7 @@ class StandardTurret extends en.active.Turret {
         var bow3: HSprite = this.bow;
         bow3.posChanged = true;
         bow3.scaleY += 0.5;
-        var cd2: tool.Cooldown = this.cd;
-        cd2._setF(413138944, 0.2 * this.cd.baseFps, false);
+        this.cd._setS(413138944, 0.2, false);
         if (this.item == null) {
             var21 = null;
         } else {

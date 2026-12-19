@@ -574,8 +574,7 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
         var var262: Int;
         var create2: en.mob.S_HeroChicken;
         if (g.canTrigger() && g.canTrigger() && !g.destroyed && !g.cd.fastCheck.exists(973078528)) {
-            var gCd: tool.Cooldown = g.cd;
-            gCd._setF(973078528, 99999.0 * g.cd.baseFps, false);
+            g.cd._setS(973078528, 99999.0, false);
             g.onTrigger();
             if (g.hasReceivedAffix("OilDeploy")) {
                 get3 = Data.affix.byId.get("OilDeploy");
@@ -765,8 +764,7 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
     };
         g.onTrigger = () -> __anon_35977(__ClosureCtx_22037.Ctx(id, i, infos, g, this));
         if (infos.commonProps.deployTimer != null) {
-            var gCd2: tool.Cooldown = g.cd;
-            gCd2._setF(369098752, cast(infos.commonProps.deployTimer, Float) * g.cd.baseFps, false);
+            g.cd._setS(369098752, cast(infos.commonProps.deployTimer, Float), false);
         }
         this.hero._level.lAudio.playEventOn((cast hxd.Res.get_loader().loadCache("sfx/active/active_grenade_throw.wav", hxd.res.Sound) : hxd.res.Sound), g, null, null, null);
     }

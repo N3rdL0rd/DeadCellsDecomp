@@ -1867,7 +1867,6 @@ class Demon extends en.Mob {
         var var1230: Float;
         var var1240: Float;
         var var1253: Float;
-        var cd5: tool.Cooldown;
         if (this.isFlying) {
             if (this.aTarget != null) {
                 aTarget3 = this.aTarget;
@@ -2800,8 +2799,7 @@ class Demon extends en.Mob {
                             } else {
                                 if (!this.cd.fastCheck.exists(-2025848832) && !this.cd.fastCheck.exists(-2040528896)) {
                                     ui.Console.ME.flags.exists("demon");
-                                    cd5 = this.cd;
-                                    cd5._setF(-2025848832, cast(super.getOldSkillInfos("airShoot").props.delay, Float) * this.cd.baseFps, false);
+                                    this.cd._setS(-2025848832, cast(super.getOldSkillInfos("airShoot").props.delay, Float), false);
                                     this.flySkill.prepare(-1);
                                     this.remainingShots = cast(super.getOldSkillInfos("airShoot").props.count, Int);
                                 }

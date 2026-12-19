@@ -315,7 +315,7 @@ class HomunculusFlush extends en.Deco {
                 break;
             }
         }
-        if (this.cd.fastCheck.exists(721420288) && !this.cd._hasSetF(893386752, (1.0 + Math.random() * 3.0) * this.cd.baseFps, false)) {
+        if (this.cd.fastCheck.exists(721420288) && !this.cd._hasSetS(893386752, (1.0 + Math.random() * 3.0), false)) {
             var i: Int = 0;
             var var222: Int = 1 + Std.random(2);
             while (i < var222) {

@@ -504,8 +504,7 @@ class Knight extends en.inter.Npc {
                 gc4.cm.__add(() -> this._level.viewport.track(this.h, null), 0, null);
                 gc4.cm.__add(function() { gc4.destroyed = true; }, 0, null);
         }
-        var cd8: tool.Cooldown = this.cd;
-        cd8._setF(878706688, 99999.0 * this.cd.baseFps, false);
+        this.cd._setS(878706688, 99999.0, false);
     }
 
     public function dropLoot(): Void {

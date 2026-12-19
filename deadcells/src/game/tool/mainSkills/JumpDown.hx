@@ -301,7 +301,6 @@ class JumpDown extends tool.Cooldown.HeroMainSkill {
         var var393: Bool;
         var var397: Int;
         var var407: Bool;
-        var heroCd: tool.Cooldown;
         var get3: tool.Cooldown.CdInst;
         var var473: Float;
         var heroCd2: tool.Cooldown;
@@ -313,7 +312,6 @@ class JumpDown extends tool.Cooldown.HeroMainSkill {
         var var567: Int;
         var var577: Bool;
         var var578: Bool;
-        var heroCd3: tool.Cooldown;
         var parent8: tool.Controller;
         var var661: Int;
         var var671: Bool;
@@ -519,8 +517,7 @@ class JumpDown extends tool.Cooldown.HeroMainSkill {
                     }
                     if (var295 < 0.0) {
                         if (!this.hero.cd.fastCheck.exists(731906048)) {
-                            heroCd = this.hero.cd;
-                            heroCd._setF(731906048, (0.1 + 0.1) * this.hero.cd.baseFps, false);
+                            this.hero.cd._setS(731906048, (0.1 + 0.1), false);
                         } else {
                             get3 = this.hero.cd.fastCheck.get(731906048);
                             if (get3 == null) {
@@ -581,8 +578,7 @@ class JumpDown extends tool.Cooldown.HeroMainSkill {
                     if (this.hero.cd.fastCheck.exists(725614592)) {
                         return true;
                     }
-                    heroCd3 = this.hero.cd;
-                    heroCd3._setF(725614592, 0.25 * this.hero.cd.baseFps, false);
+                    this.hero.cd._setS(725614592, 0.25, false);
                 }
             case 3:
                 var heroController5: tool.Controller.ControllerAccess = this.hero.controller;

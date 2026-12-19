@@ -751,7 +751,7 @@ class BossCell extends en.Loot {
         var item4: h2d.col.IPoint;
         var var439: tool.DecisionHelper.DecisionElement;
         super.fixedUpdate();
-        if (this.cd.fastCheck.exists(631242752) && !pr.Game.ME.hasCinematic() && !this.cd._hasSetF(633339904, 99999.0 * this.cd.baseFps, false)) {
+        if (this.cd.fastCheck.exists(631242752) && !pr.Game.ME.hasCinematic() && !this.cd._hasSetS(633339904, 99999.0, false)) {
             var gc: GameCinematic = new GameCinematic();
             var hero: en.Hero = pr.Game.ME.hero;
             var gcCd: Cooldown = gc.cd;
@@ -891,8 +891,7 @@ class BossCell extends en.Loot {
             var236 = false;
         }
         if (var236) {
-            var cd3: tool.Cooldown = this.cd;
-            cd3._setF(465567744, 3.0 * this.cd.baseFps, false);
+            this.cd._setS(465567744, 3.0, false);
             var dh: tool.DecisionHelper = new tool.DecisionHelper((cast Bresenham.getDisc(this.cx, this.cy, 8) : Array<Dynamic>));
             var dhElementsCount: Int = dh.elementsCount;
             for (var284 in 0...dhElementsCount) {

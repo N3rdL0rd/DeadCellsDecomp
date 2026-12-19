@@ -305,7 +305,6 @@ class LightningWallChallenge extends en.ltrap.LightningWall {
     }
 
     public override function onCooldownEnd(k: String, subIndex: Int): Void {
-        var cd3: tool.Cooldown;
         var cd5: tool.Cooldown;
         var var154: Float;
         var fastCheck2: haxe.ds.IntMap<tool.Cooldown.CdInst>;
@@ -313,23 +312,20 @@ class LightningWallChallenge extends en.ltrap.LightningWall {
         var cdInst4: tool.Cooldown.CdInst;
         super.onCooldownEnd(k, subIndex);
         if (k == "startCyclePreview") {
-            var cd2: tool.Cooldown = this.cd;
-            cd2._setF(983564288, this.previewTime * this.cd.baseFps, false);
+            this.cd._setS(983564288, this.previewTime, false);
         }
         if (k == "cycle") {
             var alive2: Bool = this.alive;
             this.alive = !alive2;
             if (!this.alive) {
-                cd3 = this.cd;
-                cd3._setF(989855744, (cast((cast Data.truelle.byId.get("U28_LightningTrapRetractable") : { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; }).value0, Float) - this.previewTime) * this.cd.baseFps, false);
+                this.cd._setS(989855744, (cast((cast Data.truelle.byId.get("U28_LightningTrapRetractable") : { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; }).value0, Float) - this.previewTime), false);
                 for (c in this.chains) {
                     c.alpha = 0.0;
                 }
             } else {
                 super.initSfx();
             }
-            var cd4: tool.Cooldown = this.cd;
-            cd4._setF(788529152, cast((cast Data.truelle.byId.get("U28_LightningTrapRetractable") : { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; }).value0, Float) * this.cd.baseFps, false);
+            this.cd._setS(788529152, cast((cast Data.truelle.byId.get("U28_LightningTrapRetractable") : { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; }).value0, Float), false);
             var var128: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
             var128[0] = cast { inner: this.retractableBaseColor };
             var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(var128);
@@ -365,8 +361,7 @@ class LightningWallChallenge extends en.ltrap.LightningWall {
             }
         }
         if (k == "charging") {
-            var cd6: tool.Cooldown = this.cd;
-            cd6._setF(721420288, (cast 99999) * this.cd.baseFps, false);
+            this.cd._setS(721420288, (cast 99999), false);
         }
     }
 

@@ -371,7 +371,7 @@ class MassGrave1 extends LoreManager {
         var var126: tool.CPoint;
         var var147: tool.CPoint;
         super.postUpdate(dt);
-        if (!this.cd._hasSetF(417333248, 0.06 * this.cd.baseFps, false)) {
+        if (!this.cd._hasSetS(417333248, 0.06, false)) {
             var fx: Fx = this.get_fx();
             if (this._pile == null) {
                 var49 = super.getMarkerPoint("pile");

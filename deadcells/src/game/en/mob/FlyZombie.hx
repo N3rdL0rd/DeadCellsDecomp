@@ -364,8 +364,7 @@ class FlyZombie extends en.Mob {
     };
         atk2.dynOnExecute = (inf) -> {
         var cdInst: tool.Cooldown.CdInst;
-        var cd2: tool.Cooldown = this.cd;
-        cd2._setF(1700790272, 99999.0 * this.cd.baseFps, false);
+        this.cd._setS(1700790272, 99999.0, false);
         this.spr.get_anim().setStateAnimSpeed("walk", cast(inf2.props.speed, Float));
         var move2: tool.AutoMove = this.move;
         var var56: Int = this.cx + toX[0] * this.dir;

@@ -66,16 +66,16 @@ class RootTrap extends en.Active {
             } else {
                 var8 = get2.frames;
             }
-            if (var8 / this.cd.baseFps <= 2.0 && !this.cd._hasSetF(1514143744, 0.2 * this.cd.baseFps, false)) {
+            if (var8 / this.cd.baseFps <= 2.0 && !this.cd._hasSetS(1514143744, 0.2, false)) {
                 super.colorBlink(16711680, 0.5, 0.1);
             }
-            if (!this.cd._hasSetF(-1889533952, Math.random() * 0.2 * this.cd.baseFps, false)) {
+            if (!this.cd._hasSetS(-1889533952, Math.random() * 0.2, false)) {
                 spr2 = this.spr;
                 var104 = spr2.x + Math.random() * (Std.random(2) * 2 - 1);
                 spr2.posChanged = true;
                 spr2.x = var104;
             }
-            if (!this.cd._hasSetF(-1887436800, Math.random() * 0.2 * this.cd.baseFps, false)) {
+            if (!this.cd._hasSetS(-1887436800, Math.random() * 0.2, false)) {
                 spr3 = this.spr;
                 var148 = spr3.y + Math.random() * (Std.random(2) * 2 - 1);
                 spr3.posChanged = true;

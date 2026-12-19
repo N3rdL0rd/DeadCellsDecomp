@@ -232,7 +232,6 @@ class BeholderTtcl extends en.Mob {
         var get2: tool.Cooldown.CdInst;
         var var22: Float;
         var cd2: tool.Cooldown;
-        var cd3: tool.Cooldown;
         super.onAffectChange(x, isActive);
         if (x == 133) {
             var anim: AnimManager = this.fxSweep.get_anim();
@@ -257,8 +256,7 @@ class BeholderTtcl extends en.Mob {
                 this.fxSweep.get_anim().genSpeed = 0.0;
             } else {
                 this.fxSweep.get_anim().genSpeed = 0.5;
-                cd3 = this.cd;
-                cd3._setF(-1675624448, this.timeLeftOffGround * this.cd.baseFps, false);
+                this.cd._setS(-1675624448, this.timeLeftOffGround, false);
             }
         }
         if (x == 24) {

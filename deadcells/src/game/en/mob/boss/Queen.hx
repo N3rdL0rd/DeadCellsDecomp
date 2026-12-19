@@ -8704,8 +8704,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         eye6.posChanged = true;
         eye6.scaleY = 1.0;
         if (this.eye.visible && !this.cd.fastCheck.exists(1558183936)) {
-            var cd2: tool.Cooldown = this.cd;
-            cd2._setF(1558183936, (3.0 + Math.random() * 12.0) * this.cd.baseFps, false);
+            this.cd._setS(1558183936, (3.0 + Math.random() * 12.0), false);
             this.eyeShine(16760576);
         }
         var eyeLeft2: HSprite = this.eyeLeft;

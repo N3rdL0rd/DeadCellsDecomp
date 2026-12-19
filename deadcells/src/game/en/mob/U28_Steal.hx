@@ -770,8 +770,7 @@ class U28_Steal extends en.Mob {
                 }
             }
         }
-        var cd3: tool.Cooldown = this.cd;
-        cd3._setF(140509184, 0.8 * this.cd.baseFps, false);
+        this.cd._setS(140509184, 0.8, false);
         this.comboHit = false;
         this.nextIsJumpBack = false;
         return;
@@ -837,8 +836,7 @@ class U28_Steal extends en.Mob {
             return;
         }
         this.setAffectS(63, 0.6);
-        var cd3: tool.Cooldown = this.cd;
-        cd3._setF(140509184, 0.8 * this.cd.baseFps, false);
+        this.cd._setS(140509184, 0.8, false);
         this._level.fx.dash(this, cast(this.jumpBack.data, Int), 7628951);
         this.get_mvWalk().cancelJump();
         var mvWalk: tool.mv.MobWalk = this.get_mvWalk();
