@@ -106,7 +106,7 @@ class BarrelSpawner extends Entity {
                             cx2 = hero2.cx;
                             var cy2: Int;
                             cy2 = hero2.cy;
-                            var34 = cx2 < 0 || cx2 >= var33.wid || cy2 < 0 || cy2 >= var33.hei || var33.collisions[cx2 + cy2 * var33.wid] & 1 != 0;
+                            var34 = var33.hasColl(cx2, cy2);
                         }
                         if (var34) {
                             var214 = super.sightCheckCase(hero2.cx - 1, hero2.cy, false, null) || super.sightCheckCase(hero2.cx + 1, hero2.cy, false, null);
@@ -132,7 +132,7 @@ class BarrelSpawner extends Entity {
                                 var var36: LevelMap;
                                 var var52: Bool;
                                 if (var223 >= 0 && var223 < var259.wid && var236 >= 0 && var236 < var259.hei) {
-                                    if (var223 < 0 || var223 >= var259.wid || var236 < 0 || var236 >= var259.hei || var259.collisions[var223 + var236 * var259.wid] & 1 != 0 && var259.collisions[var223 + var236 * var259.wid] & 4 == 0) {
+                                    if (var259.hasColl(var223, var236) && var259.collisions[var223 + var236 * var259.wid] & 4 == 0) {
                                         if (false) {
                                             if (this._level == null) {
                                                 var36 = null;
@@ -210,7 +210,7 @@ class BarrelSpawner extends Entity {
                                     var var50: LevelMap;
                                     var var59: Bool;
                                     if (var245 >= 0 && var245 < var361.wid && var256 >= 0 && var256 < var361.hei) {
-                                        if (var245 < 0 || var245 >= var361.wid || var256 < 0 || var256 >= var361.hei || var361.collisions[var245 + var256 * var361.wid] & 1 != 0 && var361.collisions[var245 + var256 * var361.wid] & 4 == 0) {
+                                        if (var361.hasColl(var245, var256) && var361.collisions[var245 + var256 * var361.wid] & 4 == 0) {
                                             if (false) {
                                                 if (this._level == null) {
                                                     var50 = null;

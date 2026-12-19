@@ -1163,7 +1163,7 @@ class GiantDeath4 extends GameCinematic {
                     var var60: LevelMap;
                     var var62: Int;
                     var var63: Int;
-                    if (cx2 < 0 || cx2 >= var34.wid || var36 < 0 || var36 >= var34.hei || var34.collisions[cx2 + var36 * var34.wid] & 1 != 0) {
+                    if (var34.hasColl(cx2, var36)) {
                         var yr2: Float;
                         yr2 = hero2.yr;
                         var var10: LevelMap;

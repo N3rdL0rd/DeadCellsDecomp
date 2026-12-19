@@ -287,7 +287,7 @@ class Critter {
             var levelMap: LevelMap = this.level.map;
             var cx2: Int = this.cx;
             var var33: Int = this.cy + 1;
-            var9 = cx2 < 0 || cx2 >= levelMap.wid || var33 < 0 || var33 >= levelMap.hei || levelMap.collisions[cx2 + var33 * levelMap.wid] & 1 != 0;
+            var9 = levelMap.hasColl(cx2, var33);
         } else {
             var9 = false;
         }
@@ -301,7 +301,7 @@ class Critter {
             var levelMap3: LevelMap = this.level.map;
             var cx3: Int = this.cx;
             var var65: Int = this.cy + 1;
-            var18 = cx3 < 0 || cx3 >= levelMap3.wid || var65 < 0 || var65 >= levelMap3.hei || levelMap3.collisions[cx3 + var65 * levelMap3.wid] & 1 != 0;
+            var18 = levelMap3.hasColl(cx3, var65);
         } else {
             var18 = false;
         }

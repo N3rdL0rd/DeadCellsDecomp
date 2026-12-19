@@ -319,7 +319,7 @@ class LevelTransition extends GameCinematic {
                 }
                 cx2 = hero1.cx;
                 var54 = hero1.cy + 1;
-                if (cx2 < 0 || cx2 >= var49.wid || var54 < 0 || var54 >= var49.hei || var49.collisions[cx2 + var54 * var49.wid] & 1 != 0) {
+                if (var49.hasColl(cx2, var54)) {
                     yr2 = hero1.yr;
                     if (hero1._level == null) {
                         var10 = null;

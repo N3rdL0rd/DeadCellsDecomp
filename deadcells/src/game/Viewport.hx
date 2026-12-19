@@ -713,7 +713,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                         var var392: LevelMap;
                                         var var394: Int;
                                         var var395: Int;
-                                        if (cx2 < 0 || cx2 >= var361.wid || var365 < 0 || var365 >= var361.hei || var361.collisions[cx2 + var365 * var361.wid] & 1 != 0) {
+                                        if (var361.hasColl(cx2, var365)) {
                                             var yr2: Float;
                                             yr2 = tracked11.yr;
                                             var var44: LevelMap;

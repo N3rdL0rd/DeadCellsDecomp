@@ -241,7 +241,7 @@ class Revealed extends GameCinematic {
                     var var80: LevelMap;
                     var var82: Int;
                     var var83: Int;
-                    if (cx2 < 0 || cx2 >= var50.wid || var55 < 0 || var55 >= var50.hei || var50.collisions[cx2 + var55 * var50.wid] & 1 != 0) {
+                    if (var50.hasColl(cx2, var55)) {
                         var yr2: Float;
                         yr2 = hero2.yr;
                         var var22: LevelMap;

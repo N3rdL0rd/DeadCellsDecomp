@@ -8378,7 +8378,7 @@ this.applyHudLockFade();
                     var124 = this._level.map;
                 }
                 var var160: Bool;
-                if (x < 0 || x >= var124.wid || y < 0 || y >= var124.hei || var124.collisions[x + y * var124.wid] & 1 != 0) {
+                if (var124.hasColl(x, y)) {
                     var var22: LevelMap;
                     if (this._level == null) {
                         var22 = null;
@@ -8534,7 +8534,7 @@ this.applyHudLockFade();
                 var var348: Int;
                 var348 = item4.cy + 1;
                 var var390: Bool;
-                if (var345 < 0 || var345 >= var341.wid || var348 < 0 || var348 >= var341.hei || var341.collisions[var345 + var348 * var341.wid] & 1 != 0) {
+                if (var341.hasColl(var345, var348)) {
                     var var367: LevelMap;
                     if (this._level == null) {
                         var367 = null;
@@ -8545,7 +8545,7 @@ this.applyHudLockFade();
                     var371 = item4.cx + 1;
                     var var374: Int;
                     var374 = item4.cy + 1;
-                    var390 = !(var371 < 0 || var371 >= var367.wid || var374 < 0 || var374 >= var367.hei || var367.collisions[var371 + var374 * var367.wid] & 1 != 0);
+                    var390 = !(var367.hasColl(var371, var374));
                 } else {
                     var390 = true;
                 }
@@ -8765,7 +8765,7 @@ this.applyHudLockFade();
         var var5: LevelMap = (this._level == null ? null : this._level.map);
         var lastStablePtCx: Int = this.lastStablePt.cx;
         var lastStablePtCy: Int = this.lastStablePt.cy;
-        if (!(lastStablePtCx < 0 || lastStablePtCx >= var5.wid || lastStablePtCy < 0 || lastStablePtCy >= var5.hei || var5.collisions[lastStablePtCx + lastStablePtCy * var5.wid] & 1 != 0)) {
+        if (!(var5.hasColl(lastStablePtCx, lastStablePtCy))) {
             if (this._level == null) {
                 var13 = null;
             } else {
@@ -8773,7 +8773,7 @@ this.applyHudLockFade();
             }
             var lastStablePtCx2: Int = this.lastStablePt.cx;
             var var107: Int = this.lastStablePt.cy + 1;
-            var122 = !(lastStablePtCx2 < 0 || lastStablePtCx2 >= var13.wid || var107 < 0 || var107 >= var13.hei || var13.collisions[lastStablePtCx2 + var107 * var13.wid] & 1 != 0);
+            var122 = !(var13.hasColl(lastStablePtCx2, var107));
         } else {
             var122 = true;
         }
@@ -9431,7 +9431,7 @@ this.applyHudLockFade();
             }
             var var825: Int = this.cx - 1;
             var var828: Int = this.cy + 1;
-            if (!(var825 < 0 || var825 >= var821.wid || var828 < 0 || var828 >= var821.hei || var821.collisions[var825 + var828 * var821.wid] & 1 != 0)) {
+            if (!(var821.hasColl(var825, var828))) {
                 if (this.onDirChange != null && this.dir != 1) {
                     this.onDirChange(1);
                 }
@@ -9444,7 +9444,7 @@ this.applyHudLockFade();
             }
             var var854: Int = this.cx + 1;
             var var857: Int = this.cy + 1;
-            if (!(var854 < 0 || var854 >= var850.wid || var857 < 0 || var857 >= var850.hei || var850.collisions[var854 + var857 * var850.wid] & 1 != 0)) {
+            if (!(var850.hasColl(var854, var857))) {
                 if (this.onDirChange != null && this.dir != -1) {
                     this.onDirChange(-1);
                 }
@@ -9488,7 +9488,7 @@ this.applyHudLockFade();
                         var var76: LevelMap;
                         var var78: Int;
                         var var79: Int;
-                        if (eCx < 0 || eCx >= var48.wid || var52 < 0 || var52 >= var48.hei || var48.collisions[eCx + var52 * var48.wid] & 1 != 0) {
+                        if (var48.hasColl(eCx, var52)) {
                             var eYr: Float;
                             eYr = e.yr;
                             var var17: LevelMap;
@@ -10215,7 +10215,7 @@ this.applyHudLockFade();
                                     var var526: LevelMap;
                                     var var528: Int;
                                     var var529: Int;
-                                    if (cx13 < 0 || cx13 >= var492.wid || var497 < 0 || var497 >= var492.hei || var492.collisions[cx13 + var497 * var492.wid] & 1 != 0) {
+                                    if (var492.hasColl(cx13, var497)) {
                                         var yr3: Float;
                                         yr3 = this.yr;
                                         var var58: LevelMap = (this._level == null ? null : this._level.map);
@@ -13656,7 +13656,7 @@ this.applyHudLockFade();
                                 var var93: LevelMap;
                                 var var95: Int;
                                 var var96: Int;
-                                if (cx2 < 0 || cx2 >= var65.wid || var69 < 0 || var69 >= var65.hei || var65.collisions[cx2 + var69 * var65.wid] & 1 != 0) {
+                                if (var65.hasColl(cx2, var69)) {
                                     var yr2: Float;
                                     yr2 = this.yr;
                                     var var21: LevelMap;
@@ -13814,7 +13814,7 @@ this.applyHudLockFade();
                     var var62: LevelMap;
                     var var64: Int;
                     var var65: Int;
-                    if (cx2 < 0 || cx2 >= var35.wid || var38 < 0 || var38 >= var35.hei || var35.collisions[cx2 + var38 * var35.wid] & 1 != 0) {
+                    if (var35.hasColl(cx2, var38)) {
                         var yr2: Float;
                         yr2 = this.yr;
                         var var11: LevelMap;
@@ -15004,7 +15004,7 @@ this.applyHudLockFade();
                 var var101: Int;
                 var101 = this.cx + this.dir;
                 var var136: Bool;
-                if (!(var101 < 0 || var101 >= var14.wid || y < 0 || y >= var14.hei || var14.collisions[var101 + y * var14.wid] & 1 != 0)) {
+                if (!(var14.hasColl(var101, y))) {
                     var var18: LevelMap = (this._level == null ? null : this._level.map);
                     var var119: Int;
                     var119 = this.cx + this.dir;
@@ -15029,7 +15029,7 @@ this.applyHudLockFade();
                         cx2 = this.cx;
                         var var170: Int;
                         var170 = this.cy + 1;
-                        var187 = !(cx2 < 0 || cx2 >= var165.wid || var170 < 0 || var170 >= var165.hei || var165.collisions[cx2 + var170 * var165.wid] & 1 != 0);
+                        var187 = !(var165.hasColl(cx2, var170));
                     } else {
                         var187 = false;
                     }
@@ -15266,7 +15266,7 @@ this.applyHudLockFade();
                 var var105: LevelMap;
                 var var107: Int;
                 var var108: Int;
-                if (cx2 < 0 || cx2 >= var76.wid || var79 < 0 || var79 >= var76.hei || var76.collisions[cx2 + var79 * var76.wid] & 1 != 0) {
+                if (var76.hasColl(cx2, var79)) {
                     var yr2: Float;
                     yr2 = this.yr;
                     var var27: LevelMap = (this._level == null ? null : this._level.map);
@@ -16730,7 +16730,7 @@ this.applyHudLockFade();
                                 }
                                 cx2 = this.cx;
                                 var344 = this.cy + 1;
-                                if (cx2 < 0 || cx2 >= var339.wid || var344 < 0 || var344 >= var339.hei || var339.collisions[cx2 + var344 * var339.wid] & 1 != 0) {
+                                if (var339.hasColl(cx2, var344)) {
                                     yr2 = this.yr;
                                     if (this._level == null) {
                                         var56 = null;
@@ -17024,7 +17024,7 @@ this.applyHudLockFade();
                                 }
                                 cx3 = this.cx;
                                 var832 = this.cy + 1;
-                                if (cx3 < 0 || cx3 >= var827.wid || var832 < 0 || var832 >= var827.hei || var827.collisions[cx3 + var832 * var827.wid] & 1 != 0) {
+                                if (var827.hasColl(cx3, var832)) {
                                     var43 = this.yr;
                                     if (this._level == null) {
                                         var851 = null;
@@ -17460,7 +17460,7 @@ this.applyHudLockFade();
                         }
                         cx4 = this.cx;
                         var1550 = this.cy + 1;
-                        if (cx4 < 0 || cx4 >= var1545.wid || var1550 < 0 || var1550 >= var1545.hei || var1545.collisions[cx4 + var1550 * var1545.wid] & 1 != 0) {
+                        if (var1545.hasColl(cx4, var1550)) {
                             yr3 = this.yr;
                             if (this._level == null) {
                                 var1570 = null;
@@ -17601,7 +17601,7 @@ this.applyHudLockFade();
                         }
                         cx5 = this.cx;
                         var1778 = this.cy + 1;
-                        if (cx5 < 0 || cx5 >= var1773.wid || var1778 < 0 || var1778 >= var1773.hei || var1773.collisions[cx5 + var1778 * var1773.wid] & 1 != 0) {
+                        if (var1773.hasColl(cx5, var1778)) {
                             yr4 = this.yr;
                             if (this._level == null) {
                                 var1798 = null;
@@ -17668,7 +17668,7 @@ this.applyHudLockFade();
                 }
                 cx6 = this.cx;
                 var1853 = this.cy + 1;
-                if (cx6 < 0 || cx6 >= var1848.wid || var1853 < 0 || var1853 >= var1848.hei || var1848.collisions[cx6 + var1853 * var1848.wid] & 1 != 0) {
+                if (var1848.hasColl(cx6, var1853)) {
                     yr5 = this.yr;
                     if (this._level == null) {
                         var1873 = null;
@@ -17751,7 +17751,7 @@ this.applyHudLockFade();
                     }
                     cx7 = this.cx;
                     var1940 = this.cy + 1;
-                    if (cx7 < 0 || cx7 >= var1935.wid || var1940 < 0 || var1940 >= var1935.hei || var1935.collisions[cx7 + var1940 * var1935.wid] & 1 != 0) {
+                    if (var1935.hasColl(cx7, var1940)) {
                         yr6 = this.yr;
                         if (this._level == null) {
                             var1960 = null;
@@ -18033,7 +18033,7 @@ this.applyHudLockFade();
                     }
                     cx8 = this.cx;
                     var2401 = this.cy + 1;
-                    if (cx8 < 0 || cx8 >= var2396.wid || var2401 < 0 || var2401 >= var2396.hei || var2396.collisions[cx8 + var2401 * var2396.wid] & 1 != 0) {
+                    if (var2396.hasColl(cx8, var2401)) {
                         yr7 = this.yr;
                         if (this._level == null) {
                             var2421 = null;
@@ -18475,7 +18475,7 @@ this.applyHudLockFade();
                         }
                         var3227 = this.cx + 1;
                         cy2 = this.cy;
-                        var3246 = !(var3227 < 0 || var3227 >= var59.wid || cy2 < 0 || cy2 >= var59.hei || var59.collisions[var3227 + cy2 * var59.wid] & 1 != 0);
+                        var3246 = !(var59.hasColl(var3227, cy2));
                     } else {
                         var3246 = false;
                     }
@@ -18514,7 +18514,7 @@ this.applyHudLockFade();
                             }
                             var3281 = this.cx - 1;
                             cy3 = this.cy;
-                            var3298 = !(var3281 < 0 || var3281 >= var113.wid || cy3 < 0 || cy3 >= var113.hei || var113.collisions[var3281 + cy3 * var113.wid] & 1 != 0);
+                            var3298 = !(var113.hasColl(var3281, cy3));
                         } else {
                             var3298 = false;
                         }
@@ -18577,7 +18577,7 @@ this.applyHudLockFade();
                                     }
                                     var3359 = this.cx + 1;
                                     var3361 = this.cy - 1;
-                                    var3376 = !(var3359 < 0 || var3359 >= var120.wid || var3361 < 0 || var3361 >= var120.hei || var120.collisions[var3359 + var3361 * var120.wid] & 1 != 0);
+                                    var3376 = !(var120.hasColl(var3359, var3361));
                                 } else {
                                     var3376 = false;
                                 }
@@ -18589,7 +18589,7 @@ this.applyHudLockFade();
                                     }
                                     var3382 = this.cx + 1;
                                     cy4 = this.cy;
-                                    ladderFeetHasColl = var3382 < 0 || var3382 >= var3378.wid || cy4 < 0 || cy4 >= var3378.hei || var3378.collisions[var3382 + cy4 * var3378.wid] & 1 != 0;
+                                    ladderFeetHasColl = var3378.hasColl(var3382, cy4);
                                     var3402 = this.cx + 1;
                                     if (ladderFeetHasColl) {
                                         var3405 = this.cy - 1;
@@ -18636,7 +18636,7 @@ this.applyHudLockFade();
                                         }
                                         var3440 = this.cx - 1;
                                         var3443 = this.cy - 1;
-                                        var3458 = !(var3440 < 0 || var3440 >= var125.wid || var3443 < 0 || var3443 >= var125.hei || var125.collisions[var3440 + var3443 * var125.wid] & 1 != 0);
+                                        var3458 = !(var125.hasColl(var3440, var3443));
                                     } else {
                                         var3458 = false;
                                     }
@@ -18648,7 +18648,7 @@ this.applyHudLockFade();
                                         }
                                         var3464 = this.cx - 1;
                                         cy5 = this.cy;
-                                        ladderFeetHasColl = var3464 < 0 || var3464 >= var3460.wid || cy5 < 0 || cy5 >= var3460.hei || var3460.collisions[var3464 + cy5 * var3460.wid] & 1 != 0;
+                                        ladderFeetHasColl = var3460.hasColl(var3464, cy5);
                                         var3484 = this.cx - 1;
                                         if (ladderFeetHasColl) {
                                             var3487 = this.cy - 1;
@@ -19006,7 +19006,7 @@ this.applyHudLockFade();
                             }
                             var4023 = this.cx + 1;
                             var4026 = this.cy + 2;
-                            var4044 = !(var4023 < 0 || var4023 >= var4019.wid || var4026 < 0 || var4026 >= var4019.hei || var4019.collisions[var4023 + var4026 * var4019.wid] & 1 != 0);
+                            var4044 = !(var4019.hasColl(var4023, var4026));
                         } else {
                             var4044 = false;
                         }
@@ -19093,7 +19093,7 @@ this.applyHudLockFade();
                                 }
                                 var4137 = this.cx - 1;
                                 var4140 = this.cy + 2;
-                                var4157 = !(var4137 < 0 || var4137 >= var4133.wid || var4140 < 0 || var4140 >= var4133.hei || var4133.collisions[var4137 + var4140 * var4133.wid] & 1 != 0);
+                                var4157 = !(var4133.hasColl(var4137, var4140));
                             } else {
                                 var4157 = false;
                             }
@@ -19398,7 +19398,7 @@ this.applyHudLockFade();
                     }
                     cx9 = this.cx;
                     var4739 = this.cy + 1;
-                    if (cx9 < 0 || cx9 >= var4734.wid || var4739 < 0 || var4739 >= var4734.hei || var4734.collisions[cx9 + var4739 * var4734.wid] & 1 != 0) {
+                    if (var4734.hasColl(cx9, var4739)) {
                         yr8 = this.yr;
                         if (this._level == null) {
                             var4759 = null;
@@ -21959,7 +21959,7 @@ this.applyHudLockFade();
                         var var84: LevelMap;
                         var var86: Int;
                         var var87: Int;
-                        if (cx2 < 0 || cx2 >= var57.wid || var59 < 0 || var59 >= var57.hei || var57.collisions[cx2 + var59 * var57.wid] & 1 != 0) {
+                        if (var57.hasColl(cx2, var59)) {
                             var yr2: Float;
                             yr2 = this.yr;
                             var var17: LevelMap;
@@ -22163,7 +22163,7 @@ this.applyHudLockFade();
             var var16: LevelMap = (this._level == null ? null : this._level.map);
             var cx3: Int = this.cx;
             var var60: Int = this.cy - 1;
-            return !(cx3 < 0 || cx3 >= var16.wid || var60 < 0 || var60 >= var16.hei || var16.collisions[cx3 + var60 * var16.wid] & 1 != 0);
+            return !(var16.hasColl(cx3, var60));
         }
         return false;
     }
@@ -23521,7 +23521,7 @@ this.applyHudLockFade();
                     }
                     var5 = this.cx - 1;
                     cy2 = this.cy;
-                    var673 = !(var5 < 0 || var5 >= var652.wid || cy2 < 0 || cy2 >= var652.hei || var652.collisions[var5 + cy2 * var652.wid] & 1 != 0);
+                    var673 = !(var652.hasColl(var5, cy2));
                 } else {
                     var673 = false;
                 }
@@ -23614,7 +23614,7 @@ this.applyHudLockFade();
                     }
                     var5 = this.cx + 1;
                     cy3 = this.cy;
-                    var776 = !(var5 < 0 || var5 >= var755.wid || cy3 < 0 || cy3 >= var755.hei || var755.collisions[var5 + cy3 * var755.wid] & 1 != 0);
+                    var776 = !(var755.hasColl(var5, cy3));
                 } else {
                     var776 = false;
                 }
@@ -24382,7 +24382,7 @@ this.applyHudLockFade();
                 }
                 var5 = this.cx;
                 var1590 = this.cy + 1;
-                if (var5 < 0 || var5 >= var1586.wid || var1590 < 0 || var1590 >= var1586.hei || var1586.collisions[var5 + var1590 * var1586.wid] & 1 != 0) {
+                if (var1586.hasColl(var5, var1590)) {
                     yr3 = this.yr;
                     if (this._level == null) {
                         var1610 = null;
@@ -24690,7 +24690,7 @@ this.applyHudLockFade();
                 }
                 var5 = this.cx;
                 var1966 = this.cy + 1;
-                if (var5 < 0 || var5 >= var1962.wid || var1966 < 0 || var1966 >= var1962.hei || var1962.collisions[var5 + var1966 * var1962.wid] & 1 != 0) {
+                if (var1962.hasColl(var5, var1966)) {
                     yr4 = this.yr;
                     if (this._level == null) {
                         var1986 = null;
@@ -24848,7 +24848,7 @@ this.applyHudLockFade();
                 }
                 var5 = this.cx;
                 var2139 = this.cy + 1;
-                if (var5 < 0 || var5 >= var2135.wid || var2139 < 0 || var2139 >= var2135.hei || var2135.collisions[var5 + var2139 * var2135.wid] & 1 != 0) {
+                if (var2135.hasColl(var5, var2139)) {
                     yr5 = this.yr;
                     if (this._level == null) {
                         var2159 = null;
@@ -24915,7 +24915,7 @@ this.applyHudLockFade();
                                     lMap2 = pf.lMap;
                                     var5 = pf.left - 1;
                                     walkY2 = pf.walkY;
-                                    var2234 = var5 < 0 || var5 >= lMap2.wid || walkY2 < 0 || walkY2 >= lMap2.hei || lMap2.collisions[var5 + walkY2 * lMap2.wid] & 1 != 0;
+                                    var2234 = lMap2.hasColl(var5, walkY2);
                                 } else {
                                     var2234 = false;
                                 }
@@ -25010,7 +25010,7 @@ this.applyHudLockFade();
                                     lMap3 = pf2.lMap;
                                     var5 = pf2.left + pf2.wid - 1 + 1;
                                     walkY3 = pf2.walkY;
-                                    var2333 = var5 < 0 || var5 >= lMap3.wid || walkY3 < 0 || walkY3 >= lMap3.hei || lMap3.collisions[var5 + walkY3 * lMap3.wid] & 1 != 0;
+                                    var2333 = lMap3.hasColl(var5, walkY3);
                                 } else {
                                     var2333 = false;
                                 }
@@ -25106,7 +25106,7 @@ this.applyHudLockFade();
                         }
                         var5 = this.cx;
                         var2410 = this.cy + 1;
-                        var2428 = !(var5 < 0 || var5 >= var2406.wid || var2410 < 0 || var2410 >= var2406.hei || var2406.collisions[var5 + var2410 * var2406.wid] & 1 != 0);
+                        var2428 = !(var2406.hasColl(var5, var2410));
                     } else {
                         var2428 = false;
                     }
@@ -25338,7 +25338,7 @@ this.applyHudLockFade();
                 }
                 var5 = this.cx;
                 var2660 = this.cy + 1;
-                if (var5 < 0 || var5 >= var2656.wid || var2660 < 0 || var2660 >= var2656.hei || var2656.collisions[var5 + var2660 * var2656.wid] & 1 != 0) {
+                if (var2656.hasColl(var5, var2660)) {
                     yr6 = this.yr;
                     if (this._level == null) {
                         var2680 = null;
@@ -25407,7 +25407,7 @@ this.applyHudLockFade();
                         }
                         var5 = this.cx;
                         var2729 = this.cy + 1;
-                        if (var5 < 0 || var5 >= var2725.wid || var2729 < 0 || var2729 >= var2725.hei || var2725.collisions[var5 + var2729 * var2725.wid] & 1 != 0) {
+                        if (var2725.hasColl(var5, var2729)) {
                             yr7 = this.yr;
                             if (this._level == null) {
                                 var2749 = null;
@@ -25535,7 +25535,7 @@ this.applyHudLockFade();
                             }
                             var5 = this.cx;
                             var2847 = this.cy + 1;
-                            if (var5 < 0 || var5 >= var2843.wid || var2847 < 0 || var2847 >= var2843.hei || var2843.collisions[var5 + var2847 * var2843.wid] & 1 != 0) {
+                            if (var2843.hasColl(var5, var2847)) {
                                 yr8 = this.yr;
                                 if (this._level == null) {
                                     var2867 = null;
@@ -26270,7 +26270,7 @@ this.applyHudLockFade();
                 }
                 var67 = this.cx;
                 var71 = this.cy + 1;
-                if (var67 < 0 || var67 >= var3684.wid || var71 < 0 || var71 >= var3684.hei || var3684.collisions[var67 + var71 * var3684.wid] & 1 != 0) {
+                if (var3684.hasColl(var67, var71)) {
                     yr9 = this.yr;
                     if (this._level == null) {
                         var3706 = null;
@@ -27326,7 +27326,7 @@ this.applyHudLockFade();
             }
             var cx12: Int = this.cx;
             var cy17: Int = this.cy;
-            var5120 = cx12 < 0 || cx12 >= var5100.wid || cy17 < 0 || cy17 >= var5100.hei || var5100.collisions[cx12 + cy17 * var5100.wid] & 1 != 0;
+            var5120 = var5100.hasColl(cx12, cy17);
         } else {
             var5120 = false;
         }
@@ -27385,7 +27385,7 @@ this.applyHudLockFade();
             }
             var cx14: Int = this.cx;
             var cy19: Int = this.cy;
-            var224 = !(cx14 < 0 || cx14 >= var5291.wid || cy19 < 0 || cy19 >= var5291.hei || var5291.collisions[cx14 + cy19 * var5291.wid] & 1 != 0);
+            var224 = !(var5291.hasColl(cx14, cy19));
         } else {
             var224 = false;
         }

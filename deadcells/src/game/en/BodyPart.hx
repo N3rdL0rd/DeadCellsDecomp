@@ -1112,7 +1112,7 @@ class BodyPart extends Entity {
                 var var103: LevelMap;
                 var var105: Int;
                 var var106: Int;
-                if (cx2 < 0 || cx2 >= var73.wid || var76 < 0 || var76 >= var73.hei || var73.collisions[cx2 + var76 * var73.wid] & 1 != 0) {
+                if (var73.hasColl(cx2, var76)) {
                     var yr2: Float;
                     yr2 = this.yr;
                     var var18: LevelMap = (this._level == null ? null : this._level.map);

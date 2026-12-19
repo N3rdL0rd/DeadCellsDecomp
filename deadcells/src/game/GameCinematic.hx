@@ -312,10 +312,10 @@ class GameCinematic extends Process {
                 var25 = Std.int(item2 / 24.0);
                 var19 = (item2 - var25 * 24) / 24.0;
                 var var36: Bool;
-                if (!(var25 < 0 || var25 >= lMap.wid || cy < 0 || cy >= lMap.hei || lMap.collisions[var25 + cy * lMap.wid] & 1 != 0)) {
+                if (!(lMap.hasColl(var25, cy))) {
                     var var99: Int;
                     var99 = (var19 > 0.5 ? var25 + 1 : var25 - 1);
-                    var36 = var99 < 0 || var99 >= lMap.wid || cy < 0 || cy >= lMap.hei || lMap.collisions[var99 + cy * lMap.wid] & 1 != 0;
+                    var36 = lMap.hasColl(var99, cy);
                 } else {
                     var36 = true;
                 }

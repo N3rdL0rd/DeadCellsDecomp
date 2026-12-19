@@ -422,7 +422,7 @@ class Boomerang extends Entity {
         var var204: Int = this.cx + this.dir;
         var cy2: Int = this.cy;
         var var37: Bool;
-        if (var204 < 0 || var204 >= var29.wid || cy2 < 0 || cy2 >= var29.hei || var29.collisions[var204 + cy2 * var29.wid] & 1 != 0) {
+        if (var29.hasColl(var204, cy2)) {
             var dx2: Float = this.dx;
             var37 = (dx2 > 0.0 ? 1 : (dx2 < 0.0 ? -1 : 0)) == this.dir;
         } else {
@@ -435,7 +435,7 @@ class Boomerang extends Entity {
         var cx2: Int = this.cx;
         var cy3: Int = this.cy;
         var var283: Bool;
-        if (cx2 < 0 || cx2 >= var33.wid || cy3 < 0 || cy3 >= var33.hei || var33.collisions[cx2 + cy3 * var33.wid] & 1 != 0) {
+        if (var33.hasColl(cx2, cy3)) {
             var dx3: Float = this.dx;
             var283 = (dx3 > 0.0 ? 1 : (dx3 < 0.0 ? -1 : 0)) == this.dir;
         } else {

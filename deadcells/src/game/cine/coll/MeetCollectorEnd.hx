@@ -212,7 +212,7 @@ class MeetCollectorEnd extends GameCinematic {
                 var var178: LevelMap;
                 var var180: Int;
                 var var181: Int;
-                if (cx2 < 0 || cx2 >= var149.wid || var154 < 0 || var154 >= var149.hei || var149.collisions[cx2 + var154 * var149.wid] & 1 != 0) {
+                if (var149.hasColl(cx2, var154)) {
                     var yr2: Float;
                     yr2 = hero2.yr;
                     if (hero2._level == null) {
@@ -1852,7 +1852,7 @@ class MeetCollectorEnd extends GameCinematic {
                     var var92: LevelMap;
                     var var94: Int;
                     var var95: Int;
-                    if (cx2 < 0 || cx2 >= var65.wid || var68 < 0 || var68 >= var65.hei || var65.collisions[cx2 + var68 * var65.wid] & 1 != 0) {
+                    if (var65.hasColl(cx2, var68)) {
                         var yr2: Float;
                         yr2 = hero2.yr;
                         var var12: LevelMap;

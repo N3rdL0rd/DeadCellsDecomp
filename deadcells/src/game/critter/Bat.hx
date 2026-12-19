@@ -46,7 +46,7 @@ class Bat extends Critter {
             cx2 = this.cx;
             var var75: Int;
             var75 = this.cy - d - 1;
-            if (cx2 < 0 || cx2 >= levelMap.wid || var75 < 0 || var75 >= levelMap.hei || levelMap.collisions[cx2 + var75 * levelMap.wid] & 1 != 0 || d >= 10) {
+            if (levelMap.hasColl(cx2, var75) || d >= 10) {
                 break;
             }
             d++;
@@ -54,7 +54,7 @@ class Bat extends Critter {
         var levelMap2: LevelMap = this.level.map;
         var cx3: Int = this.cx;
         var var96: Int = this.cy - d - 1;
-        if (cx3 < 0 || cx3 >= levelMap2.wid || var96 < 0 || var96 >= levelMap2.hei || levelMap2.collisions[cx3 + var96 * levelMap2.wid] & 1 != 0) {
+        if (levelMap2.hasColl(cx3, var96)) {
             this.cy -= d;
         }
         var spr2: HSpriteBE = this.spr;

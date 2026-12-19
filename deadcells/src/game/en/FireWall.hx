@@ -64,7 +64,7 @@ class FireWall extends Entity {
             var var4: LevelMap = (this._level == null ? null : this._level.map);
             var var25: Int = this.cx + this.dir;
             var cy2: Int = this.cy;
-            var8 = var25 < 0 || var25 >= var4.wid || cy2 < 0 || cy2 >= var4.hei || var4.collisions[var25 + cy2 * var4.wid] & 1 != 0;
+            var8 = var4.hasColl(var25, cy2);
         } else {
             var8 = false;
         }

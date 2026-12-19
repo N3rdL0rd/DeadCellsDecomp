@@ -2459,7 +2459,7 @@ class Mob extends Entity {
         }
         var arg0Cx: Int = this.cx;
         var arg0Cy: Int = this.cy;
-        return !(arg0Cx < 0 || arg0Cx >= var5.wid || arg0Cy < 0 || arg0Cy >= var5.hei || var5.collisions[arg0Cx + arg0Cy * var5.wid] & 1 != 0);
+        return !(var5.hasColl(arg0Cx, arg0Cy));
         };
         atk.dynOnChargeStart = function(): Void { this._level.fx.linePreviewBasic((this.cx + this.xr) * 24.0 - cast(inf.props.distance, Float) * 24.0, (this.cy + this.yr) * 24.0 - cast(inf.props.height, Float), 0.0, cast(inf.props.distance, Float) * 2.0 * 24.0, inf.charge, 11800078); };
         atk.dynOnExecute = function(__lam0: Float): Void { __anon_21256(__ClosureCtx_7993.Ctx(this, inf), __lam0); };
@@ -4032,7 +4032,7 @@ class Mob extends Entity {
                         }
                         cx3 = this.cx;
                         var754 = this.cy + 1;
-                        if (cx3 < 0 || cx3 >= var746.wid || var754 < 0 || var754 >= var746.hei || var746.collisions[cx3 + var754 * var746.wid] & 1 != 0) {
+                        if (var746.hasColl(cx3, var754)) {
                             yr2 = this.yr;
                             if (this._level == null) {
                                 var47 = null;
@@ -4124,7 +4124,7 @@ class Mob extends Entity {
                                 }
                                 cx5 = aTarget3.cx;
                                 cy4 = aTarget3.cy;
-                                var52 = cx5 < 0 || cx5 >= var928.wid || cy4 < 0 || cy4 >= var928.hei || var928.collisions[cx5 + cy4 * var928.wid] & 1 != 0;
+                                var52 = var928.hasColl(cx5, cy4);
                             }
                             if (var52) {
                                 var964 = this.sightCheckCase(aTarget3.cx - 1, aTarget3.cy, false, null) || this.sightCheckCase(aTarget3.cx + 1, aTarget3.cy, false, null);
@@ -4144,7 +4144,7 @@ class Mob extends Entity {
                                         var1015 = var6._level.map;
                                     }
                                     if (var975 >= 0 && var975 < var1015.wid && var991 >= 0 && var991 < var1015.hei) {
-                                        if (var975 < 0 || var975 >= var1015.wid || var991 < 0 || var991 >= var1015.hei || var1015.collisions[var975 + var991 * var1015.wid] & 1 != 0 && var1015.collisions[var975 + var991 * var1015.wid] & 4 == 0) {
+                                        if (var1015.hasColl(var975, var991) && var1015.collisions[var975 + var991 * var1015.wid] & 4 == 0) {
                                             if (false) {
                                                 if (var6._level == null) {
                                                     var1048 = null;
@@ -4227,7 +4227,7 @@ class Mob extends Entity {
                                             var1120 = var6._level.map;
                                         }
                                         if (var1000 >= 0 && var1000 < var1120.wid && var1011 >= 0 && var1011 < var1120.hei) {
-                                            if (var1000 < 0 || var1000 >= var1120.wid || var1011 < 0 || var1011 >= var1120.hei || var1120.collisions[var1000 + var1011 * var1120.wid] & 1 != 0 && var1120.collisions[var1000 + var1011 * var1120.wid] & 4 == 0) {
+                                            if (var1120.hasColl(var1000, var1011) && var1120.collisions[var1000 + var1011 * var1120.wid] & 4 == 0) {
                                                 if (false) {
                                                     if (var6._level == null) {
                                                         var49 = null;
@@ -9962,7 +9962,7 @@ class Mob extends Entity {
             } else {
                 var10 = this._level.map;
             }
-            var51 = !(x < 0 || x >= var10.wid || y < 0 || y >= var10.hei || var10.collisions[x + y * var10.wid] & 1 != 0);
+            var51 = !(var10.hasColl(x, y));
         } else {
             var51 = false;
         }
@@ -11536,7 +11536,7 @@ class Mob extends Entity {
                     var var62: LevelMap;
                     var var64: Int;
                     var var65: Int;
-                    if (cx2 < 0 || cx2 >= var35.wid || var39 < 0 || var39 >= var35.hei || var35.collisions[cx2 + var39 * var35.wid] & 1 != 0) {
+                    if (var35.hasColl(cx2, var39)) {
                         var yr2: Float;
                         yr2 = this.yr;
                         var var11: LevelMap;
@@ -11608,7 +11608,7 @@ class Mob extends Entity {
                         var var123: LevelMap;
                         var var125: Int;
                         var var126: Int;
-                        if (cx3 < 0 || cx3 >= var86.wid || var91 < 0 || var91 >= var86.hei || var86.collisions[cx3 + var91 * var86.wid] & 1 != 0) {
+                        if (var86.hasColl(cx3, var91)) {
                             var yr3: Float;
                             yr3 = aTarget2.yr;
                             var var111: LevelMap;
@@ -11804,14 +11804,14 @@ class Mob extends Entity {
                 var walkY2: Int;
                 walkY2 = pf4.walkY;
                 var var298: Bool;
-                if (!(var257 < 0 || var257 >= lMap3.wid || walkY2 < 0 || walkY2 >= lMap3.hei || lMap3.collisions[var257 + walkY2 * lMap3.wid] & 1 != 0)) {
+                if (!(lMap3.hasColl(var257, walkY2))) {
                     var lMap2: LevelMap;
                     lMap2 = pf4.lMap;
                     var var278: Int;
                     var278 = pf4.left - 1;
                     var var281: Int;
                     var281 = pf4.walkY + 1;
-                    var298 = !(var278 < 0 || var278 >= lMap2.wid || var281 < 0 || var281 >= lMap2.hei || lMap2.collisions[var278 + var281 * lMap2.wid] & 1 != 0);
+                    var298 = !(lMap2.hasColl(var278, var281));
                 } else {
                     var298 = false;
                 }
@@ -11833,7 +11833,7 @@ class Mob extends Entity {
                                 var var341: LevelMap;
                                 var var343: Int;
                                 var var344: Int;
-                                if (cx6 < 0 || cx6 >= var308.wid || var313 < 0 || var313 >= var308.hei || var308.collisions[cx6 + var313 * var308.wid] & 1 != 0) {
+                                if (var308.hasColl(cx6, var313)) {
                                     var yr2: Float;
                                     yr2 = this.yr;
                                     var var27: LevelMap = (this._level == null ? null : this._level.map);
@@ -11898,14 +11898,14 @@ class Mob extends Entity {
                 var walkY3: Int;
                 walkY3 = pf5.walkY;
                 var var446: Bool;
-                if (!(var399 < 0 || var399 >= lMap4.wid || walkY3 < 0 || walkY3 >= lMap4.hei || lMap4.collisions[var399 + walkY3 * lMap4.wid] & 1 != 0)) {
+                if (!(lMap4.hasColl(var399, walkY3))) {
                     var lMap5: LevelMap;
                     lMap5 = pf5.lMap;
                     var var425: Int;
                     var425 = pf5.left + pf5.wid - 1 + 1;
                     var var428: Int;
                     var428 = pf5.walkY + 1;
-                    var446 = !(var425 < 0 || var425 >= lMap5.wid || var428 < 0 || var428 >= lMap5.hei || lMap5.collisions[var425 + var428 * lMap5.wid] & 1 != 0);
+                    var446 = !(lMap5.hasColl(var425, var428));
                 } else {
                     var446 = false;
                 }
@@ -11932,7 +11932,7 @@ class Mob extends Entity {
                             var var499: LevelMap;
                             var var501: Int;
                             var var502: Int;
-                            if (cx8 < 0 || cx8 >= var461.wid || var466 < 0 || var466 >= var461.hei || var461.collisions[cx8 + var466 * var461.wid] & 1 != 0) {
+                            if (var461.hasColl(cx8, var466)) {
                                 var yr3: Float;
                                 yr3 = this.yr;
                                 var var34: LevelMap = (this._level == null ? null : this._level.map);
@@ -12059,7 +12059,7 @@ class Mob extends Entity {
                     var var107: LevelMap;
                     var var109: Int;
                     var var110: Int;
-                    if (cx2 < 0 || cx2 >= var81.wid || var83 < 0 || var83 >= var81.hei || var81.collisions[cx2 + var83 * var81.wid] & 1 != 0) {
+                    if (var81.hasColl(cx2, var83)) {
                         var yr2: Float;
                         yr2 = this.yr;
                         var var13: LevelMap;
@@ -12535,7 +12535,7 @@ class Mob extends Entity {
                     var var111: LevelMap;
                     var var113: Int;
                     var var114: Int;
-                    if (cx2 < 0 || cx2 >= var85.wid || var87 < 0 || var87 >= var85.hei || var85.collisions[cx2 + var87 * var85.wid] & 1 != 0) {
+                    if (var85.hasColl(cx2, var87)) {
                         var yr2: Float;
                         yr2 = this.yr;
                         var var16: LevelMap;
@@ -12965,7 +12965,7 @@ class Mob extends Entity {
                 eCx = e.cx;
                 var eCy: Int;
                 eCy = e.cy;
-                var28 = eCx < 0 || eCx >= var27.wid || eCy < 0 || eCy >= var27.hei || var27.collisions[eCx + eCy * var27.wid] & 1 != 0;
+                var28 = var27.hasColl(eCx, eCy);
             }
             if (var28) {
                 var134 = this.sightCheckCase(e.cx - 1, e.cy, false, null) || this.sightCheckCase(e.cx + 1, e.cy, false, null);
@@ -12996,7 +12996,7 @@ class Mob extends Entity {
                     var var30: LevelMap;
                     var var45: Bool;
                     if (var143 >= 0 && var143 < var181.wid && var156 >= 0 && var156 < var181.hei) {
-                        if (var143 < 0 || var143 >= var181.wid || var156 < 0 || var156 >= var181.hei || var181.collisions[var143 + var156 * var181.wid] & 1 != 0 && var181.collisions[var143 + var156 * var181.wid] & 4 == 0) {
+                        if (var181.hasColl(var143, var156) && var181.collisions[var143 + var156 * var181.wid] & 4 == 0) {
                             if (seeThroughOneWays2) {
                                 if (this._level == null) {
                                     var30 = null;
@@ -13089,7 +13089,7 @@ class Mob extends Entity {
                         var var43: LevelMap;
                         var var49: Bool;
                         if (var165 >= 0 && var165 < var286.wid && var178 >= 0 && var178 < var286.hei) {
-                            if (var165 < 0 || var165 >= var286.wid || var178 < 0 || var178 >= var286.hei || var286.collisions[var165 + var178 * var286.wid] & 1 != 0 && var286.collisions[var165 + var178 * var286.wid] & 4 == 0) {
+                            if (var286.hasColl(var165, var178) && var286.collisions[var165 + var178 * var286.wid] & 4 == 0) {
                                 if (seeThroughOneWays2) {
                                     if (this._level == null) {
                                         var43 = null;
@@ -13577,7 +13577,7 @@ class Mob extends Entity {
         }
         var eCx2: Int = e.cx;
         var eCy2: Int = e.cy;
-        return !(eCx2 < 0 || eCx2 >= var704.wid || eCy2 < 0 || eCy2 >= var704.hei || var704.collisions[eCx2 + eCy2 * var704.wid] & 1 != 0);
+        return !(var704.hasColl(eCx2, eCy2));
     }
 
     public function updateThreat(): Void {
@@ -13873,7 +13873,7 @@ class Mob extends Entity {
                     var var283: LevelMap;
                     var var285: Int;
                     var var286: Int;
-                    if (cx2 < 0 || cx2 >= var250.wid || var255 < 0 || var255 >= var250.hei || var250.collisions[cx2 + var255 * var250.wid] & 1 != 0) {
+                    if (var250.hasColl(cx2, var255)) {
                         var yr2: Float;
                         yr2 = this.yr;
                         var var48: LevelMap = (this._level == null ? null : this._level.map);
@@ -13930,7 +13930,7 @@ class Mob extends Entity {
             var var359: LevelMap = (this._level == null ? null : this._level.map);
             var cx3: Int = this.cx;
             var cy2: Int = this.cy;
-            var379 = cx3 < 0 || cx3 >= var359.wid || cy2 < 0 || cy2 >= var359.hei || var359.collisions[cx3 + cy2 * var359.wid] & 1 != 0;
+            var379 = var359.hasColl(cx3, cy2);
         } else {
             var379 = false;
         }
@@ -13952,7 +13952,7 @@ class Mob extends Entity {
             var var501: LevelMap = (this._level == null ? null : this._level.map);
             var cx4: Int = this.cx;
             var cy3: Int = this.cy;
-            var522 = !(cx4 < 0 || cx4 >= var501.wid || cy3 < 0 || cy3 >= var501.hei || var501.collisions[cx4 + cy3 * var501.wid] & 1 != 0);
+            var522 = !(var501.hasColl(cx4, cy3));
         } else {
             var522 = false;
         }
@@ -13981,7 +13981,7 @@ class Mob extends Entity {
             var var572: LevelMap = (this._level == null ? null : this._level.map);
             var cx5: Int = this.cx;
             var cy4: Int = this.cy;
-            var593 = !(cx5 < 0 || cx5 >= var572.wid || cy4 < 0 || cy4 >= var572.hei || var572.collisions[cx5 + cy4 * var572.wid] & 1 != 0);
+            var593 = !(var572.hasColl(cx5, cy4));
         } else {
             var593 = false;
         }
@@ -14102,7 +14102,7 @@ class Mob extends Entity {
                 x2 = var22.x;
                 var y2: Int;
                 y2 = var22.y;
-                var99 = !(x2 < 0 || x2 >= var27.wid || y2 < 0 || y2 >= var27.hei || var27.collisions[x2 + y2 * var27.wid] & 1 != 0);
+                var99 = !(var27.hasColl(x2, y2));
             } else {
                 var99 = false;
             }
@@ -14119,7 +14119,7 @@ class Mob extends Entity {
                 var var106: Int;
                 var106 = var22.y - 1;
                 var var35: Bool;
-                if (!(x3 < 0 || x3 >= var101.wid || var106 < 0 || var106 >= var101.hei || var101.collisions[x3 + var106 * var101.wid] & 1 != 0)) {
+                if (!(var101.hasColl(x3, var106))) {
                     var var31: LevelMap;
                     if (this._level == null) {
                         var31 = null;
@@ -14130,7 +14130,7 @@ class Mob extends Entity {
                     x4 = var22.x;
                     var var129: Int;
                     var129 = var22.y + 1;
-                    var35 = x4 < 0 || x4 >= var31.wid || var129 < 0 || var129 >= var31.hei || var31.collisions[x4 + var129 * var31.wid] & 1 != 0;
+                    var35 = var31.hasColl(x4, var129);
                 } else {
                     var35 = true;
                 }
@@ -14146,7 +14146,7 @@ class Mob extends Entity {
                     var149 = var22.x + 1;
                     var y3: Int;
                     y3 = var22.y;
-                    var38 = var149 < 0 || var149 >= var145.wid || y3 < 0 || y3 >= var145.hei || var145.collisions[var149 + y3 * var145.wid] & 1 != 0;
+                    var38 = var145.hasColl(var149, y3);
                 } else {
                     var38 = true;
                 }
@@ -14161,7 +14161,7 @@ class Mob extends Entity {
                     var172 = var22.x - 1;
                     var y4: Int;
                     y4 = var22.y;
-                    var190 = var172 < 0 || var172 >= var168.wid || y4 < 0 || y4 >= var168.hei || var168.collisions[var172 + y4 * var168.wid] & 1 != 0;
+                    var190 = var168.hasColl(var172, y4);
                 } else {
                     var190 = true;
                 }
@@ -14250,7 +14250,7 @@ class Mob extends Entity {
                 }
                 x2 = var13.x;
                 y2 = var13.y;
-                var60 = !(x2 < 0 || x2 >= var18.wid || y2 < 0 || y2 >= var18.hei || var18.collisions[x2 + y2 * var18.wid] & 1 != 0);
+                var60 = !(var18.hasColl(x2, y2));
             } else {
                 var60 = false;
             }
@@ -14262,7 +14262,7 @@ class Mob extends Entity {
                 }
                 x3 = var13.x;
                 var67 = var13.y - 1;
-                if (!(x3 < 0 || x3 >= var62.wid || var67 < 0 || var67 >= var62.hei || var62.collisions[x3 + var67 * var62.wid] & 1 != 0)) {
+                if (!(var62.hasColl(x3, var67))) {
                     if (this._level == null) {
                         var22 = null;
                     } else {
@@ -14270,7 +14270,7 @@ class Mob extends Entity {
                     }
                     x4 = var13.x;
                     var90 = var13.y + 1;
-                    var26 = x4 < 0 || x4 >= var22.wid || var90 < 0 || var90 >= var22.hei || var22.collisions[x4 + var90 * var22.wid] & 1 != 0;
+                    var26 = var22.hasColl(x4, var90);
                 } else {
                     var26 = true;
                 }
@@ -14282,7 +14282,7 @@ class Mob extends Entity {
                     }
                     var110 = var13.x + 1;
                     y3 = var13.y;
-                    var29 = var110 < 0 || var110 >= var106.wid || y3 < 0 || y3 >= var106.hei || var106.collisions[var110 + y3 * var106.wid] & 1 != 0;
+                    var29 = var106.hasColl(var110, y3);
                 } else {
                     var29 = true;
                 }
@@ -14294,7 +14294,7 @@ class Mob extends Entity {
                     }
                     var133 = var13.x - 1;
                     y4 = var13.y;
-                    var151 = var133 < 0 || var133 >= var129.wid || y4 < 0 || y4 >= var129.hei || var129.collisions[var133 + y4 * var129.wid] & 1 != 0;
+                    var151 = var129.hasColl(var133, y4);
                 } else {
                     var151 = true;
                 }
@@ -14337,7 +14337,7 @@ class Mob extends Entity {
         var var2: LevelMap = (this._level == null ? null : this._level.map);
         var ptX: Int = pt.x;
         var var29: Int = pt.y - 1;
-        if (ptX < 0 || ptX >= var2.wid || var29 < 0 || var29 >= var2.hei || var2.collisions[ptX + var29 * var2.wid] & 1 != 0) {
+        if (var2.hasColl(ptX, var29)) {
             var var44: Int = pt.x * 24;
             var var45: Float = Math.random() * 22.0;
             return new tool.FPoint(var44 + (1.0 + var45), pt.y * 24 - this.pawGroundOffset);
@@ -14345,7 +14345,7 @@ class Mob extends Entity {
         var var10: LevelMap = (this._level == null ? null : this._level.map);
         var ptX2: Int = pt.x;
         var var59: Int = pt.y + 1;
-        if (ptX2 < 0 || ptX2 >= var10.wid || var59 < 0 || var59 >= var10.hei || var10.collisions[ptX2 + var59 * var10.wid] & 1 != 0) {
+        if (var10.hasColl(ptX2, var59)) {
             var var78: Int = pt.x * 24;
             var var83: Float = Math.random() * 22.0;
             return new tool.FPoint(var78 + (1.0 + var83), (pt.y + 1) * 24 + this.pawGroundOffset);
@@ -14353,7 +14353,7 @@ class Mob extends Entity {
         var var20: LevelMap = (this._level == null ? null : this._level.map);
         var var98: Int = pt.x - 1;
         var ptY: Int = pt.y;
-        if (var98 < 0 || var98 >= var20.wid || ptY < 0 || ptY >= var20.hei || var20.collisions[var98 + ptY * var20.wid] & 1 != 0) {
+        if (var20.hasColl(var98, ptY)) {
             var var121: Float = pt.x * 24 - this.pawGroundOffset;
             var var124: Int = pt.y * 24;
             var var128: Float = Math.random() * 22.0;
@@ -14362,7 +14362,7 @@ class Mob extends Entity {
         var var23: LevelMap = (this._level == null ? null : this._level.map);
         var var135: Int = pt.x + 1;
         var ptY2: Int = pt.y;
-        if (var135 < 0 || var135 >= var23.wid || ptY2 < 0 || ptY2 >= var23.hei || var23.collisions[var135 + ptY2 * var23.wid] & 1 != 0) {
+        if (var23.hasColl(var135, ptY2)) {
             var var160: Float = (pt.x + 1) * 24 + this.pawGroundOffset;
             var var163: Int = pt.y * 24;
             var var168: Float = Math.random() * 22.0;
@@ -15639,7 +15639,7 @@ class Mob extends Entity {
                             var var137: LevelMap;
                             var var141: Int;
                             var var143: Int;
-                            if (cx2 < 0 || cx2 >= var93.wid || var100 < 0 || var100 >= var93.hei || var93.collisions[cx2 + var100 * var93.wid] & 1 != 0) {
+                            if (var93.hasColl(cx2, var100)) {
                                 var yr2: Float;
                                 yr2 = (switch (arg0) { case __ClosureCtx_7993.Ctx(__param, _): __param; }).yr;
                                 var var23: LevelMap = ((switch (arg0) { case __ClosureCtx_7993.Ctx(__param, _): __param; })._level == null ? null : (switch (arg0) { case __ClosureCtx_7993.Ctx(__param, _): __param; })._level.map);

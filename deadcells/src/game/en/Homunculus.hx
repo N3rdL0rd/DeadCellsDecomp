@@ -1521,7 +1521,7 @@ class Homunculus extends Entity {
                 cx2 = this.cx;
                 var var1215: Int;
                 var1215 = this.cy + 1;
-                var1232 = cx2 < 0 || cx2 >= var71.wid || var1215 < 0 || var1215 >= var71.hei || var71.collisions[cx2 + var1215 * var71.wid] & 1 != 0;
+                var1232 = var71.hasColl(cx2, var1215);
             } else {
                 var1232 = false;
             }
@@ -1562,7 +1562,7 @@ class Homunculus extends Entity {
                         var var1333: LevelMap;
                         var var1335: Int;
                         var var1336: Int;
-                        if (cx4 < 0 || cx4 >= var1299.wid || var1304 < 0 || var1304 >= var1299.hei || var1299.collisions[cx4 + var1304 * var1299.wid] & 1 != 0) {
+                        if (var1299.hasColl(cx4, var1304)) {
                             var yr2: Float;
                             yr2 = this.yr;
                             var var72: LevelMap = (this._level == null ? null : this._level.map);
@@ -1673,7 +1673,7 @@ class Homunculus extends Entity {
                     var var1451: LevelMap;
                     var var1453: Int;
                     var var1454: Int;
-                    if (cx5 < 0 || cx5 >= var1414.wid || var1419 < 0 || var1419 >= var1414.hei || var1414.collisions[cx5 + var1419 * var1414.wid] & 1 != 0) {
+                    if (var1414.hasColl(cx5, var1419)) {
                         var yr3: Float;
                         yr3 = this.yr;
                         var var1439: LevelMap = (this._level == null ? null : this._level.map);
@@ -1759,7 +1759,7 @@ class Homunculus extends Entity {
                             var var1547: LevelMap;
                             var var1549: Int;
                             var var1550: Int;
-                            if (cx6 < 0 || cx6 >= var1510.wid || var1515 < 0 || var1515 >= var1510.hei || var1510.collisions[cx6 + var1515 * var1510.wid] & 1 != 0) {
+                            if (var1510.hasColl(cx6, var1515)) {
                                 var yr4: Float;
                                 yr4 = this.yr;
                                 var var1535: LevelMap = (this._level == null ? null : this._level.map);
@@ -2017,7 +2017,7 @@ class Homunculus extends Entity {
                             var var1935: LevelMap;
                             var var1937: Int;
                             var var1938: Int;
-                            if (cx7 < 0 || cx7 >= var1898.wid || var1903 < 0 || var1903 >= var1898.hei || var1898.collisions[cx7 + var1903 * var1898.wid] & 1 != 0) {
+                            if (var1898.hasColl(cx7, var1903)) {
                                 var yr5: Float;
                                 yr5 = this.yr;
                                 var var1923: LevelMap = (this._level == null ? null : this._level.map);
@@ -2230,7 +2230,7 @@ class Homunculus extends Entity {
                     var var2249: LevelMap;
                     var var2251: Int;
                     var var2252: Int;
-                    if (cx8 < 0 || cx8 >= var2212.wid || var2217 < 0 || var2217 >= var2212.hei || var2212.collisions[cx8 + var2217 * var2212.wid] & 1 != 0) {
+                    if (var2212.hasColl(cx8, var2217)) {
                         var yr6: Float;
                         yr6 = this.yr;
                         var var2237: LevelMap = (this._level == null ? null : this._level.map);
@@ -2288,7 +2288,7 @@ class Homunculus extends Entity {
                     var var2327: LevelMap;
                     var var2329: Int;
                     var var2330: Int;
-                    if (cx9 < 0 || cx9 >= var2290.wid || var2295 < 0 || var2295 >= var2290.hei || var2290.collisions[cx9 + var2295 * var2290.wid] & 1 != 0) {
+                    if (var2290.hasColl(cx9, var2295)) {
                         var yr7: Float;
                         yr7 = this.yr;
                         var var2315: LevelMap = (this._level == null ? null : this._level.map);
@@ -2572,7 +2572,7 @@ class Homunculus extends Entity {
                     var var2748: LevelMap;
                     var var2750: Int;
                     var var2751: Int;
-                    if (cx10 < 0 || cx10 >= var2711.wid || var2716 < 0 || var2716 >= var2711.hei || var2711.collisions[cx10 + var2716 * var2711.wid] & 1 != 0) {
+                    if (var2711.hasColl(cx10, var2716)) {
                         var yr8: Float;
                         yr8 = this.yr;
                         var var2736: LevelMap = (this._level == null ? null : this._level.map);
@@ -2625,7 +2625,7 @@ class Homunculus extends Entity {
                 cx11 = this.cx;
                 var cy2: Int;
                 cy2 = this.cy;
-                var2810 = !(cx11 < 0 || cx11 >= var2789.wid || cy2 < 0 || cy2 >= var2789.hei || var2789.collisions[cx11 + cy2 * var2789.wid] & 1 != 0);
+                var2810 = !(var2789.hasColl(cx11, cy2));
             } else {
                 var2810 = false;
             }
@@ -2719,7 +2719,7 @@ class Homunculus extends Entity {
                 cx12 = this.cx;
                 var cy3: Int;
                 cy3 = this.cy;
-                var3004 = !(cx12 < 0 || cx12 >= var2983.wid || cy3 < 0 || cy3 >= var2983.hei || var2983.collisions[cx12 + cy3 * var2983.wid] & 1 != 0);
+                var3004 = !(var2983.hasColl(cx12, cy3));
             } else {
                 var3004 = false;
             }
@@ -2738,7 +2738,7 @@ class Homunculus extends Entity {
                         var var3047: LevelMap;
                         var var3049: Int;
                         var var3050: Int;
-                        if (cx13 < 0 || cx13 >= var3010.wid || var3015 < 0 || var3015 >= var3010.hei || var3010.collisions[cx13 + var3015 * var3010.wid] & 1 != 0) {
+                        if (var3010.hasColl(cx13, var3015)) {
                             var yr9: Float;
                             yr9 = this.yr;
                             var var3035: LevelMap = (this._level == null ? null : this._level.map);
@@ -3033,7 +3033,7 @@ class Homunculus extends Entity {
                     var3461 = this.cx + this.dir;
                     var cy4: Int;
                     cy4 = this.cy;
-                    var3479 = var3461 < 0 || var3461 >= var3457.wid || cy4 < 0 || cy4 >= var3457.hei || var3457.collisions[var3461 + cy4 * var3457.wid] & 1 != 0;
+                    var3479 = var3457.hasColl(var3461, cy4);
                 } else {
                     var3479 = false;
                 }
@@ -3062,7 +3062,7 @@ class Homunculus extends Entity {
                             var var3545: LevelMap;
                             var var3547: Int;
                             var var3548: Int;
-                            if (cx14 < 0 || cx14 >= var3510.wid || var3515 < 0 || var3515 >= var3510.hei || var3510.collisions[cx14 + var3515 * var3510.wid] & 1 != 0) {
+                            if (var3510.hasColl(cx14, var3515)) {
                                 var111 = this.yr;
                                 var var3534: LevelMap = (this._level == null ? null : this._level.map);
                                 var112 = var3534.getGroundYr(this.cx, this.cy, this.xr, this.yr);
@@ -3229,7 +3229,7 @@ class Homunculus extends Entity {
                         var3771 = this.cx + this.dir;
                         var cy6: Int;
                         cy6 = this.cy;
-                        var3789 = var3771 < 0 || var3771 >= var3767.wid || cy6 < 0 || cy6 >= var3767.hei || var3767.collisions[var3771 + cy6 * var3767.wid] & 1 != 0;
+                        var3789 = var3767.hasColl(var3771, cy6);
                     } else {
                         var3789 = false;
                     }
@@ -3258,7 +3258,7 @@ class Homunculus extends Entity {
                                 var var3860: LevelMap;
                                 var var3862: Int;
                                 var var3863: Int;
-                                if (cx15 < 0 || cx15 >= var3821.wid || var3826 < 0 || var3826 >= var3821.hei || var3821.collisions[cx15 + var3826 * var3821.wid] & 1 != 0) {
+                                if (var3821.hasColl(cx15, var3826)) {
                                     var yr10: Float;
                                     yr10 = this.yr;
                                     var var3846: LevelMap = (this._level == null ? null : this._level.map);
@@ -3944,13 +3944,13 @@ class Homunculus extends Entity {
                 var var4823: Int;
                 var4823 = this.cy - 1;
                 var var4878: Bool;
-                if (!(cx16 < 0 || cx16 >= var4818.wid || var4823 < 0 || var4823 >= var4818.hei || var4818.collisions[cx16 + var4823 * var4818.wid] & 1 != 0)) {
+                if (!(var4818.hasColl(cx16, var4823))) {
                     var var4842: LevelMap = (this._level == null ? null : this._level.map);
                     var var4846: Int;
                     var4846 = this.cx + this.dir;
                     var var4849: Int;
                     var4849 = this.cy - 1;
-                    if (!(var4846 < 0 || var4846 >= var4842.wid || var4849 < 0 || var4849 >= var4842.hei || var4842.collisions[var4846 + var4849 * var4842.wid] & 1 != 0)) {
+                    if (!(var4842.hasColl(var4846, var4849))) {
                         var var4868: LevelMap = (this._level == null ? null : this._level.map);
                         var var4875: Int;
                         var4875 = this.cx + this.cy * var4868.wid;
@@ -4712,7 +4712,7 @@ class Homunculus extends Entity {
                     var6152 = this.cx + this.dir;
                     var var6155: Int;
                     var6155 = this.cy + 1;
-                    if (!(var6152 < 0 || var6152 >= var6148.wid || var6155 < 0 || var6155 >= var6148.hei || var6148.collisions[var6152 + var6155 * var6148.wid] & 1 != 0)) {
+                    if (!(var6148.hasColl(var6152, var6155))) {
                         var var6174: LevelMap = (this._level == null ? null : this._level.map);
                         var var6181: Int;
                         var6181 = this.cx + this.cy * var6174.wid;
@@ -4868,7 +4868,7 @@ class Homunculus extends Entity {
                         var var6454: LevelMap;
                         var var6456: Int;
                         var var6457: Int;
-                        if (cx17 < 0 || cx17 >= var6415.wid || var6420 < 0 || var6420 >= var6415.hei || var6415.collisions[cx17 + var6420 * var6415.wid] & 1 != 0) {
+                        if (var6415.hasColl(cx17, var6420)) {
                             var yr11: Float;
                             yr11 = this.yr;
                             var var6440: LevelMap = (this._level == null ? null : this._level.map);
@@ -5150,7 +5150,7 @@ class Homunculus extends Entity {
                     var var220: LevelMap;
                     var var222: Int;
                     var var223: Int;
-                    if (cx2 < 0 || cx2 >= var192.wid || var196 < 0 || var196 >= var192.hei || var192.collisions[cx2 + var196 * var192.wid] & 1 != 0) {
+                    if (var192.hasColl(cx2, var196)) {
                         var yr2: Float;
                         yr2 = this.yr;
                         var var24: LevelMap = (this._level == null ? null : this._level.map);
@@ -5359,7 +5359,7 @@ class Homunculus extends Entity {
                     var var337: LevelMap;
                     var var339: Int;
                     var var340: Int;
-                    if (cx3 < 0 || cx3 >= var301.wid || var306 < 0 || var306 >= var301.hei || var301.collisions[cx3 + var306 * var301.wid] & 1 != 0) {
+                    if (var301.hasColl(cx3, var306)) {
                         var yr3: Float;
                         yr3 = this.yr;
                         var var326: LevelMap = (this._level == null ? null : this._level.map);
@@ -5590,7 +5590,7 @@ class Homunculus extends Entity {
                     var var544: LevelMap;
                     var var546: Int;
                     var var547: Int;
-                    if (cx4 < 0 || cx4 >= var506.wid || var511 < 0 || var511 >= var506.hei || var506.collisions[cx4 + var511 * var506.wid] & 1 != 0) {
+                    if (var506.hasColl(cx4, var511)) {
                         var yr4: Float;
                         yr4 = this.yr;
                         var var531: LevelMap = (this._level == null ? null : this._level.map);
@@ -5679,7 +5679,7 @@ class Homunculus extends Entity {
                     }
                     arg0Cx = this.cx;
                     var30 = this.cy + 1;
-                    if (arg0Cx < 0 || arg0Cx >= var26.wid || var30 < 0 || var30 >= var26.hei || var26.collisions[arg0Cx + var30 * var26.wid] & 1 != 0) {
+                    if (var26.hasColl(arg0Cx, var30)) {
                         arg0Yr = this.yr;
                         if (this._level == null) {
                             var12 = null;
@@ -5742,7 +5742,7 @@ class Homunculus extends Entity {
                         var var665: LevelMap;
                         var var667: Int;
                         var var668: Int;
-                        if (cx5 < 0 || cx5 >= var633.wid || var638 < 0 || var638 >= var633.hei || var633.collisions[cx5 + var638 * var633.wid] & 1 != 0) {
+                        if (var633.hasColl(cx5, var638)) {
                             var44 = this.yr;
                             var var657: LevelMap = (this._level == null ? null : this._level.map);
                             var45 = var657.getGroundYr(this.cx, this.cy, this.xr, this.yr);
@@ -5801,7 +5801,7 @@ class Homunculus extends Entity {
                         var var722: LevelMap;
                         var var724: Int;
                         var var725: Int;
-                        if (cx6 < 0 || cx6 >= var690.wid || var695 < 0 || var695 >= var690.hei || var690.collisions[cx6 + var695 * var690.wid] & 1 != 0) {
+                        if (var690.hasColl(cx6, var695)) {
                             var47 = this.yr;
                             var var714: LevelMap = (this._level == null ? null : this._level.map);
                             var48 = var714.getGroundYr(this.cx, this.cy, this.xr, this.yr);
@@ -5864,7 +5864,7 @@ class Homunculus extends Entity {
                     var var783: LevelMap;
                     var var785: Int;
                     var var786: Int;
-                    if (cx7 < 0 || cx7 >= var751.wid || var756 < 0 || var756 >= var751.hei || var751.collisions[cx7 + var756 * var751.wid] & 1 != 0) {
+                    if (var751.hasColl(cx7, var756)) {
                         var44 = this.yr;
                         var var775: LevelMap = (this._level == null ? null : this._level.map);
                         var47 = var775.getGroundYr(this.cx, this.cy, this.xr, this.yr);
@@ -5919,7 +5919,7 @@ class Homunculus extends Entity {
                     var var841: LevelMap;
                     var var843: Int;
                     var var844: Int;
-                    if (cx8 < 0 || cx8 >= var809.wid || var814 < 0 || var814 >= var809.hei || var809.collisions[cx8 + var814 * var809.wid] & 1 != 0) {
+                    if (var809.hasColl(cx8, var814)) {
                         var51 = this.yr;
                         var var833: LevelMap = (this._level == null ? null : this._level.map);
                         var53 = var833.getGroundYr(this.cx, this.cy, this.xr, this.yr);
@@ -5972,7 +5972,7 @@ class Homunculus extends Entity {
                         var var905: LevelMap;
                         var var907: Int;
                         var var908: Int;
-                        if (cx9 < 0 || cx9 >= var871.wid || var876 < 0 || var876 >= var871.hei || var871.collisions[cx9 + var876 * var871.wid] & 1 != 0) {
+                        if (var871.hasColl(cx9, var876)) {
                             var51 = this.yr;
                             var var895: LevelMap = (this._level == null ? null : this._level.map);
                             var55 = var895.getGroundYr(this.cx, this.cy, this.xr, this.yr);
@@ -6027,7 +6027,7 @@ class Homunculus extends Entity {
                         var var971: LevelMap;
                         var var973: Int;
                         var var974: Int;
-                        if (cx10 < 0 || cx10 >= var933.wid || var938 < 0 || var938 >= var933.hei || var933.collisions[cx10 + var938 * var933.wid] & 1 != 0) {
+                        if (var933.hasColl(cx10, var938)) {
                             var yr5: Float;
                             yr5 = this.yr;
                             var var958: LevelMap = (this._level == null ? null : this._level.map);
@@ -6671,7 +6671,7 @@ class Homunculus extends Entity {
                 eCx = e.cx;
                 var eCy: Int;
                 eCy = e.cy;
-                var26 = eCx < 0 || eCx >= var24.wid || eCy < 0 || eCy >= var24.hei || var24.collisions[eCx + eCy * var24.wid] & 1 != 0;
+                var26 = var24.hasColl(eCx, eCy);
             }
             var var166: Bool;
             if (var26) {
@@ -6698,7 +6698,7 @@ class Homunculus extends Entity {
                     var var29: LevelMap;
                     var var44: Bool;
                     if (var175 >= 0 && var175 < var213.wid && var188 >= 0 && var188 < var213.hei) {
-                        if (var175 < 0 || var175 >= var213.wid || var188 < 0 || var188 >= var213.hei || var213.collisions[var175 + var188 * var213.wid] & 1 != 0 && var213.collisions[var175 + var188 * var213.wid] & 4 == 0) {
+                        if (var213.hasColl(var175, var188) && var213.collisions[var175 + var188 * var213.wid] & 4 == 0) {
                             if (false) {
                                 if (this._level == null) {
                                     var29 = null;
@@ -6776,7 +6776,7 @@ class Homunculus extends Entity {
                         var var42: LevelMap;
                         var var50: Bool;
                         if (var197 >= 0 && var197 < var315.wid && var210 >= 0 && var210 < var315.hei) {
-                            if (var197 < 0 || var197 >= var315.wid || var210 < 0 || var210 >= var315.hei || var315.collisions[var197 + var210 * var315.wid] & 1 != 0 && var315.collisions[var197 + var210 * var315.wid] & 4 == 0) {
+                            if (var315.hasColl(var197, var210) && var315.collisions[var197 + var210 * var315.wid] & 4 == 0) {
                                 if (false) {
                                     if (this._level == null) {
                                         var42 = null;
@@ -7326,7 +7326,7 @@ class Homunculus extends Entity {
                     var var243: LevelMap;
                     var var245: Int;
                     var var246: Int;
-                    if (cx2 < 0 || cx2 >= var214.wid || var218 < 0 || var218 >= var214.hei || var214.collisions[cx2 + var218 * var214.wid] & 1 != 0) {
+                    if (var214.hasColl(cx2, var218)) {
                         var yr2: Float;
                         yr2 = this.yr;
                         if (this._level == null) {
@@ -7491,7 +7491,7 @@ class Homunculus extends Entity {
                         var var435: LevelMap;
                         var var437: Int;
                         var var438: Int;
-                        if (cx3 < 0 || cx3 >= var396.wid || var401 < 0 || var401 >= var396.hei || var396.collisions[cx3 + var401 * var396.wid] & 1 != 0) {
+                        if (var396.hasColl(cx3, var401)) {
                             yr3 = this.yr;
                             var var421: LevelMap;
                             if (this._level == null) {
@@ -7576,7 +7576,7 @@ class Homunculus extends Entity {
                             var var520: LevelMap;
                             var var522: Int;
                             var var523: Int;
-                            if (cx4 < 0 || cx4 >= var483.wid || var488 < 0 || var488 >= var483.hei || var483.collisions[cx4 + var488 * var483.wid] & 1 != 0) {
+                            if (var483.hasColl(cx4, var488)) {
                                 var yr4: Float;
                                 yr4 = this.yr;
                                 var var508: LevelMap;
@@ -7651,7 +7651,7 @@ class Homunculus extends Entity {
                             var var583: LevelMap;
                             var var585: Int;
                             var var586: Int;
-                            if (cx5 < 0 || cx5 >= var548.wid || var553 < 0 || var553 >= var548.hei || var548.collisions[cx5 + var553 * var548.wid] & 1 != 0) {
+                            if (var548.hasColl(cx5, var553)) {
                                 var54 = this.yr;
                                 var var572: LevelMap;
                                 if (this._level == null) {
@@ -7737,7 +7737,7 @@ class Homunculus extends Entity {
                             var var671: LevelMap;
                             var var673: Int;
                             var var674: Int;
-                            if (cx6 < 0 || cx6 >= var632.wid || var637 < 0 || var637 >= var632.hei || var632.collisions[cx6 + var637 * var632.wid] & 1 != 0) {
+                            if (var632.hasColl(cx6, var637)) {
                                 yr5 = this.yr;
                                 var var657: LevelMap;
                                 if (this._level == null) {
@@ -7812,7 +7812,7 @@ class Homunculus extends Entity {
                             var var741: LevelMap;
                             var var743: Int;
                             var var744: Int;
-                            if (cx7 < 0 || cx7 >= var702.wid || var707 < 0 || var707 >= var702.hei || var702.collisions[cx7 + var707 * var702.wid] & 1 != 0) {
+                            if (var702.hasColl(cx7, var707)) {
                                 var yr6: Float;
                                 yr6 = this.yr;
                                 var var727: LevelMap;
@@ -7885,7 +7885,7 @@ class Homunculus extends Entity {
                 var785 = this.cx + this.dir;
                 var var788: Int;
                 var788 = this.cy + 1;
-                var806 = !(var785 < 0 || var785 >= var781.wid || var788 < 0 || var788 >= var781.hei || var781.collisions[var785 + var788 * var781.wid] & 1 != 0);
+                var806 = !(var781.hasColl(var785, var788));
             } else {
                 var806 = false;
             }
@@ -7937,7 +7937,7 @@ class Homunculus extends Entity {
                 var834 = this.cx + this.dir;
                 var cy2: Int;
                 cy2 = this.cy;
-                var853 = !(var834 < 0 || var834 >= var830.wid || cy2 < 0 || cy2 >= var830.hei || var830.collisions[var834 + cy2 * var830.wid] & 1 != 0);
+                var853 = !(var830.hasColl(var834, cy2));
             } else {
                 var853 = false;
             }
@@ -8015,7 +8015,7 @@ class Homunculus extends Entity {
                 cx8 = this.cx;
                 var var908: Int;
                 var908 = this.cy - 1;
-                var73 = cx8 < 0 || cx8 >= var903.wid || var908 < 0 || var908 >= var903.hei || var903.collisions[cx8 + var908 * var903.wid] & 1 != 0;
+                var73 = var903.hasColl(cx8, var908);
             }
             var var75: Bool;
             if (var73) {
@@ -8374,7 +8374,7 @@ class Homunculus extends Entity {
             var cx10: Int = this.cx;
             var var1477: Int = this.cy - 1;
             var var1520: Bool;
-            if (cx10 < 0 || cx10 >= var1472.wid || var1477 < 0 || var1477 >= var1472.hei || var1472.collisions[cx10 + var1477 * var1472.wid] & 1 != 0) {
+            if (var1472.hasColl(cx10, var1477)) {
                 if (this._level == null) {
                     var37 = null;
                 } else {
@@ -8384,7 +8384,7 @@ class Homunculus extends Entity {
                 var1499 = this.cx + this.dir;
                 var var1502: Int;
                 var1502 = this.cy - 1;
-                var1520 = !(var1499 < 0 || var1499 >= var37.wid || var1502 < 0 || var1502 >= var37.hei || var37.collisions[var1499 + var1502 * var37.wid] & 1 != 0);
+                var1520 = !(var37.hasColl(var1499, var1502));
             } else {
                 var1520 = false;
             }
@@ -8400,7 +8400,7 @@ class Homunculus extends Entity {
                 var1528 = this.cx + this.dir * 2;
                 var var1531: Int;
                 var1531 = this.cy - 1;
-                var1548 = var1528 < 0 || var1528 >= var1522.wid || var1531 < 0 || var1531 >= var1522.hei || var1522.collisions[var1528 + var1531 * var1522.wid] & 1 != 0;
+                var1548 = var1522.hasColl(var1528, var1531);
             } else {
                 var1548 = false;
             }
@@ -10090,7 +10090,7 @@ class Homunculus extends Entity {
                     }
                     eCx = e.cx;
                     eCy = e.cy;
-                    var16 = eCx < 0 || eCx >= var14.wid || eCy < 0 || eCy >= var14.hei || var14.collisions[eCx + eCy * var14.wid] & 1 != 0;
+                    var16 = var14.hasColl(eCx, eCy);
                 }
                 if (var16) {
                     var107 = this.sightCheckCase(e.cx - 1, e.cy, false, null) || this.sightCheckCase(e.cx + 1, e.cy, false, null);
@@ -10110,7 +10110,7 @@ class Homunculus extends Entity {
                             var151 = this._level.map;
                         }
                         if (var116 >= 0 && var116 < var151.wid && var128 >= 0 && var128 < var151.hei) {
-                            if (var116 < 0 || var116 >= var151.wid || var128 < 0 || var128 >= var151.hei || var151.collisions[var116 + var128 * var151.wid] & 1 != 0 && var151.collisions[var116 + var128 * var151.wid] & 4 == 0) {
+                            if (var151.hasColl(var116, var128) && var151.collisions[var116 + var128 * var151.wid] & 4 == 0) {
                                 if (false) {
                                     if (this._level == null) {
                                         var19 = null;
@@ -10193,7 +10193,7 @@ class Homunculus extends Entity {
                                 var253 = this._level.map;
                             }
                             if (var137 >= 0 && var137 < var253.wid && var148 >= 0 && var148 < var253.hei) {
-                                if (var137 < 0 || var137 >= var253.wid || var148 < 0 || var148 >= var253.hei || var253.collisions[var137 + var148 * var253.wid] & 1 != 0 && var253.collisions[var137 + var148 * var253.wid] & 4 == 0) {
+                                if (var253.hasColl(var137, var148) && var253.collisions[var137 + var148 * var253.wid] & 4 == 0) {
                                     if (false) {
                                         if (this._level == null) {
                                             var35 = null;

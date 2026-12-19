@@ -128,7 +128,7 @@ class Crow extends Critter {
             var levelMap: LevelMap = this.level.map;
             var cx2: Int = this.cx;
             var var16: Int = this.cy + 1;
-            var9 = cx2 < 0 || cx2 >= levelMap.wid || var16 < 0 || var16 >= levelMap.hei || levelMap.collisions[cx2 + var16 * levelMap.wid] & 1 != 0;
+            var9 = levelMap.hasColl(cx2, var16);
         } else {
             var9 = false;
         }
@@ -286,7 +286,7 @@ class Crow extends Critter {
                         cx3 = this.cx;
                         var var485: Int;
                         var485 = this.cy + 1;
-                        var29 = cx3 < 0 || cx3 >= levelMap.wid || var485 < 0 || var485 >= levelMap.hei || levelMap.collisions[cx3 + var485 * levelMap.wid] & 1 != 0;
+                        var29 = levelMap.hasColl(cx3, var485);
                     } else {
                         var29 = false;
                     }
@@ -311,7 +311,7 @@ class Crow extends Critter {
                     cx4 = this.cx;
                     var var586: Int;
                     var586 = this.cy + 1;
-                    var603 = cx4 < 0 || cx4 >= levelMap2.wid || var586 < 0 || var586 >= levelMap2.hei || levelMap2.collisions[cx4 + var586 * levelMap2.wid] & 1 != 0;
+                    var603 = levelMap2.hasColl(cx4, var586);
                 } else {
                     var603 = false;
                 }
@@ -369,7 +369,7 @@ class Crow extends Critter {
                 cx5 = this.cx;
                 var var673: Int;
                 var673 = this.cy + 1;
-                var690 = cx5 < 0 || cx5 >= levelMap3.wid || var673 < 0 || var673 >= levelMap3.hei || levelMap3.collisions[cx5 + var673 * levelMap3.wid] & 1 != 0;
+                var690 = levelMap3.hasColl(cx5, var673);
             } else {
                 var690 = false;
             }

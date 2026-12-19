@@ -211,7 +211,7 @@ class GroundPart extends Entity {
                 var var69: LevelMap;
                 var var71: Int;
                 var var72: Int;
-                if (cx2 < 0 || cx2 >= var41.wid || var44 < 0 || var44 >= var41.hei || var41.collisions[cx2 + var44 * var41.wid] & 1 != 0) {
+                if (var41.hasColl(cx2, var44)) {
                     var yr2: Float;
                     yr2 = this.yr;
                     var var13: LevelMap;

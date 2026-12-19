@@ -915,7 +915,7 @@ class Bullet extends Entity {
         }
         var cx2: Int = this.cx;
         var cy2: Int = this.cy;
-        if (!(cx2 < 0 || cx2 >= var2.wid || cy2 < 0 || cy2 >= var2.hei || var2.collisions[cx2 + cy2 * var2.wid] & 1 != 0)) {
+        if (!(var2.hasColl(cx2, cy2))) {
             var lastStablePt2: tool.CPoint = this.lastStablePt;
             lastStablePt2.cx = this.cx;
             lastStablePt2.cy = this.cy;
@@ -927,7 +927,7 @@ class Bullet extends Entity {
         }
         var cx3: Int = this.cx;
         var cy3: Int = this.cy;
-        var hasCollOnSpot: Bool = cx3 < 0 || cx3 >= var9.wid || cy3 < 0 || cy3 >= var9.hei || var9.collisions[cx3 + cy3 * var9.wid] & 1 != 0;
+        var hasCollOnSpot: Bool = var9.hasColl(cx3, cy3);
         if (!hasCollOnSpot) {
             return;
         }
@@ -1186,7 +1186,7 @@ class Bullet extends Entity {
                 var var51: LevelMap = (this._level == null ? null : this._level.map);
                 var var157: Int = Std.int(s.x / 24.0);
                 var var161: Int = Std.int(s.y / 24.0);
-                var176 = !(var157 < 0 || var157 >= var51.wid || var161 < 0 || var161 >= var51.hei || var51.collisions[var157 + var161 * var51.wid] & 1 != 0);
+                var176 = !(var51.hasColl(var157, var161));
             } else {
                 var176 = false;
             }
@@ -3601,7 +3601,7 @@ if (var109 <= 0.0) {
             }
             var cx2: Int = this.cx;
             var cy2: Int = this.cy;
-            var10 = cx2 < 0 || cx2 >= var6.wid || cy2 < 0 || cy2 >= var6.hei || var6.collisions[cx2 + cy2 * var6.wid] & 1 != 0;
+            var10 = var6.hasColl(cx2, cy2);
         } else {
             var10 = false;
         }

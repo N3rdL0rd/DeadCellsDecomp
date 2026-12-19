@@ -132,7 +132,7 @@ class AnathemaProjectile extends Entity {
             var var15: LevelMap;
             var var20: Bool;
             if (var4 >= 0 && var4 < var57.wid && var5 >= 0 && var5 < var57.hei) {
-                if (var4 < 0 || var4 >= var57.wid || var5 < 0 || var5 >= var57.hei || var57.collisions[var4 + var5 * var57.wid] & 1 != 0 && var57.collisions[var4 + var5 * var57.wid] & 4 == 0) {
+                if (var57.hasColl(var4, var5) && var57.collisions[var4 + var5 * var57.wid] & 4 == 0) {
                     if (this._level == null) {
                         var15 = null;
                     } else {
@@ -233,7 +233,7 @@ class AnathemaProjectile extends Entity {
                 var var202: LevelMap;
                 var var27: Bool;
                 if (var6 >= 0 && var6 < var166.wid && var7 >= 0 && var7 < var166.hei) {
-                    if (var6 < 0 || var6 >= var166.wid || var7 < 0 || var7 >= var166.hei || var166.collisions[var6 + var7 * var166.wid] & 1 != 0 && var166.collisions[var6 + var7 * var166.wid] & 4 == 0) {
+                    if (var166.hasColl(var6, var7) && var166.collisions[var6 + var7 * var166.wid] & 4 == 0) {
                         if (this._level == null) {
                             var202 = null;
                         } else {
@@ -680,7 +680,7 @@ class AnathemaProjectile extends Entity {
                     var var606: LevelMap;
                     var var661: Bool;
                     if (var560 >= 0 && var560 < var570.wid && var561 >= 0 && var561 < var570.hei) {
-                        if (var560 < 0 || var560 >= var570.wid || var561 < 0 || var561 >= var570.hei || var570.collisions[var560 + var561 * var570.wid] & 1 != 0 && var570.collisions[var560 + var561 * var570.wid] & 4 == 0) {
+                        if (var570.hasColl(var560, var561) && var570.collisions[var560 + var561 * var570.wid] & 4 == 0) {
                             if (this._level == null) {
                                 var606 = null;
                             } else {
@@ -781,7 +781,7 @@ class AnathemaProjectile extends Entity {
                         var var728: LevelMap;
                         var var783: Bool;
                         if (var562 >= 0 && var562 < var692.wid && var563 >= 0 && var563 < var692.hei) {
-                            if (var562 < 0 || var562 >= var692.wid || var563 < 0 || var563 >= var692.hei || var692.collisions[var562 + var563 * var692.wid] & 1 != 0 && var692.collisions[var562 + var563 * var692.wid] & 4 == 0) {
+                            if (var692.hasColl(var562, var563) && var692.collisions[var562 + var563 * var692.wid] & 4 == 0) {
                                 if (this._level == null) {
                                     var728 = null;
                                 } else {
@@ -1373,7 +1373,7 @@ class AnathemaProjectile extends Entity {
                 }
                 eCx = e.cx;
                 eCy = e.cy;
-                var13 = eCx < 0 || eCx >= var9.wid || eCy < 0 || eCy >= var9.hei || var9.collisions[eCx + eCy * var9.wid] & 1 != 0;
+                var13 = var9.hasColl(eCx, eCy);
             }
             if (var13) {
                 var88 = super.sightCheckCase(e.cx - 1, e.cy, false, null) || super.sightCheckCase(e.cx + 1, e.cy, false, null);
@@ -1393,7 +1393,7 @@ class AnathemaProjectile extends Entity {
                         var129 = this._level.map;
                     }
                     if (var95 >= 0 && var95 < var129.wid && var106 >= 0 && var106 < var129.hei) {
-                        if (var95 < 0 || var95 >= var129.wid || var106 < 0 || var106 >= var129.hei || var129.collisions[var95 + var106 * var129.wid] & 1 != 0 && var129.collisions[var95 + var106 * var129.wid] & 4 == 0) {
+                        if (var129.hasColl(var95, var106) && var129.collisions[var95 + var106 * var129.wid] & 4 == 0) {
                             if (false) {
                                 if (this._level == null) {
                                     var16 = null;
@@ -1476,7 +1476,7 @@ class AnathemaProjectile extends Entity {
                             var231 = this._level.map;
                         }
                         if (var115 >= 0 && var115 < var231.wid && var126 >= 0 && var126 < var231.hei) {
-                            if (var115 < 0 || var115 >= var231.wid || var126 < 0 || var126 >= var231.hei || var231.collisions[var115 + var126 * var231.wid] & 1 != 0 && var231.collisions[var115 + var126 * var231.wid] & 4 == 0) {
+                            if (var231.hasColl(var115, var126) && var231.collisions[var115 + var126 * var231.wid] & 4 == 0) {
                                 if (false) {
                                     if (this._level == null) {
                                         var35 = null;

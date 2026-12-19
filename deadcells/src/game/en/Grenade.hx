@@ -48,7 +48,7 @@ class Grenade extends Entity {
         var var15: LevelMap = (this._level == null ? null : this._level.map);
         var cx2: Int = this.cx;
         var cy2: Int = this.cy;
-        if (cx2 < 0 || cx2 >= var15.wid || cy2 < 0 || cy2 >= var15.hei || var15.collisions[cx2 + cy2 * var15.wid] & 1 != 0) {
+        if (var15.hasColl(cx2, cy2)) {
             this.setPosPixel((from.cx + from.xr) * 24.0, (from.cy + from.yr) * 24.0 - from.hei * 0.5);
         }
         var var100: Int = Std.int((from.brutalityTier + from.survivalTier + from.tacticTier) / 3.0);
@@ -1212,7 +1212,7 @@ if (var123 <= 0.0) {
                     }
                     cx2 = this.cx;
                     var450 = this.cy + 1;
-                    if (cx2 < 0 || cx2 >= var446.wid || var450 < 0 || var450 >= var446.hei || var446.collisions[cx2 + var450 * var446.wid] & 1 != 0) {
+                    if (var446.hasColl(cx2, var450)) {
                         yr2 = this.yr;
                         if (this._level == null) {
                             var65 = null;
@@ -1268,7 +1268,7 @@ if (var123 <= 0.0) {
             }
             var cx3: Int = this.cx;
             var cy2: Int = this.cy;
-            var522 = cx3 < 0 || cx3 >= var502.wid || cy2 < 0 || cy2 >= var502.hei || var502.collisions[cx3 + cy2 * var502.wid] & 1 != 0;
+            var522 = var502.hasColl(cx3, cy2);
         } else {
             var522 = false;
         }

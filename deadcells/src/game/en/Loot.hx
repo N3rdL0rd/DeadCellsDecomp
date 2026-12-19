@@ -329,7 +329,7 @@ class Loot extends Entity {
                 cx2 = this.cx;
                 var cy2: Int;
                 cy2 = this.cy;
-                var35 = !(cx2 < 0 || cx2 >= var4.wid || cy2 < 0 || cy2 >= var4.hei || var4.collisions[cx2 + cy2 * var4.wid] & 1 != 0) && !this.canBePickedUpBy(this.magnetedTo);
+                var35 = !(var4.hasColl(cx2, cy2)) && !this.canBePickedUpBy(this.magnetedTo);
             } else {
                 var35 = true;
             }

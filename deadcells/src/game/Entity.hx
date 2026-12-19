@@ -1169,7 +1169,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                             var var71: LevelMap;
                             var var73: Int;
                             var var74: Int;
-                            if (cx2 < 0 || cx2 >= var45.wid || var48 < 0 || var48 >= var45.hei || var45.collisions[cx2 + var48 * var45.wid] & 1 != 0) {
+                            if (var45.hasColl(cx2, var48)) {
                                 var yr2: Float;
                                 yr2 = this.yr;
                                 var var13: LevelMap = (this._level == null ? null : this._level.map);
@@ -1230,7 +1230,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                         var var135: LevelMap;
                         var var137: Int;
                         var var138: Int;
-                        if (cx3 < 0 || cx3 >= var98.wid || var103 < 0 || var103 >= var98.hei || var98.collisions[cx3 + var103 * var98.wid] & 1 != 0) {
+                        if (var98.hasColl(cx3, var103)) {
                             var yr3: Float;
                             yr3 = this.yr;
                             var var123: LevelMap = (this._level == null ? null : this._level.map);
@@ -1359,7 +1359,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             var var17: LevelMap;
             var var22: Bool;
             if (var7 >= 0 && var7 < var48.wid && var8 >= 0 && var8 < var48.hei) {
-                if (var7 < 0 || var7 >= var48.wid || var8 < 0 || var8 >= var48.hei || var48.collisions[var7 + var8 * var48.wid] & 1 != 0 && var48.collisions[var7 + var8 * var48.wid] & 4 == 0) {
+                if (var48.hasColl(var7, var8) && var48.collisions[var7 + var8 * var48.wid] & 4 == 0) {
                     if (ignoreOneWay) {
                         if (this._level == null) {
                             var17 = null;
@@ -1448,7 +1448,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 var var193: LevelMap;
                 var var28: Bool;
                 if (tx >= 0 && tx < var157.wid && ty >= 0 && ty < var157.hei) {
-                    if (tx < 0 || tx >= var157.wid || ty < 0 || ty >= var157.hei || var157.collisions[tx + ty * var157.wid] & 1 != 0 && var157.collisions[tx + ty * var157.wid] & 4 == 0) {
+                    if (var157.hasColl(tx, ty) && var157.collisions[tx + ty * var157.wid] & 4 == 0) {
                         if (ignoreOneWay) {
                             if (this._level == null) {
                                 var193 = null;
@@ -1572,7 +1572,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                     var var331: LevelMap;
                     var var44: Bool;
                     if (var33 >= 0 && var33 < var298.wid && var293 >= 0 && var293 < var298.hei) {
-                        if (var33 < 0 || var33 >= var298.wid || var293 < 0 || var293 >= var298.hei || var298.collisions[var33 + var293 * var298.wid] & 1 != 0 && var298.collisions[var33 + var293 * var298.wid] & 4 == 0) {
+                        if (var298.hasColl(var33, var293) && var298.collisions[var33 + var293 * var298.wid] & 4 == 0) {
                             if (ignoreOneWay) {
                                 if (this._level == null) {
                                     var331 = null;
@@ -1674,7 +1674,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                     var var459: LevelMap;
                     var var514: Bool;
                     if (var416 >= 0 && var416 < var423.wid && var33 >= 0 && var33 < var423.hei) {
-                        if (var416 < 0 || var416 >= var423.wid || var33 < 0 || var33 >= var423.hei || var423.collisions[var416 + var33 * var423.wid] & 1 != 0 && var423.collisions[var416 + var33 * var423.wid] & 4 == 0) {
+                        if (var423.hasColl(var416, var33) && var423.collisions[var416 + var33 * var423.wid] & 4 == 0) {
                             if (ignoreOneWay) {
                                 if (this._level == null) {
                                     var459 = null;
@@ -1772,7 +1772,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         var var3: LevelMap = (this._level == null ? null : this._level.map);
         var var7: Bool;
         if (x >= 0 && x < var3.wid && y >= 0 && y < var3.hei) {
-            var7 = x < 0 || x >= var3.wid || y < 0 || y >= var3.hei || var3.collisions[x + y * var3.wid] & 1 != 0;
+            var7 = var3.hasColl(x, y);
         } else {
             return false;
         }
@@ -4352,7 +4352,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             } else {
                 var11 = this._level.map;
             }
-            var67 = !(this_ < 0 || this_ >= var11.wid || x < 0 || x >= var11.hei || var11.collisions[this_ + x * var11.wid] & 1 != 0);
+            var67 = !(var11.hasColl(this_, x));
         } else {
             var67 = false;
         }
@@ -5184,7 +5184,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             caseCoordX = caseCoord.x;
             var caseCoordY: Int;
             caseCoordY = caseCoord.y;
-            if (caseCoordX < 0 || caseCoordX >= var19.wid || caseCoordY < 0 || caseCoordY >= var19.hei || var19.collisions[caseCoordX + caseCoordY * var19.wid] & 1 != 0) {
+            if (var19.hasColl(caseCoordX, caseCoordY)) {
                 if (!ignoreColl) {
                     success = false;
                     break;
@@ -5674,7 +5674,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                             }
                             var142 = var137.cx;
                             var143 = var137.cy;
-                            var28 = var142 < 0 || var142 >= var27.wid || var143 < 0 || var143 >= var27.hei || var27.collisions[var142 + var143 * var27.wid] & 1 != 0;
+                            var28 = var27.hasColl(var142, var143);
                         }
                         if (var28) {
                             var167 = this.sightCheckCase(var137.cx - 1, var137.cy, false, null) || this.sightCheckCase(var137.cx + 1, var137.cy, false, null);
@@ -5694,7 +5694,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                                     var214 = this._level.map;
                                 }
                                 if (var176 >= 0 && var176 < var214.wid && var189 >= 0 && var189 < var214.hei) {
-                                    if (var176 < 0 || var176 >= var214.wid || var189 < 0 || var189 >= var214.hei || var214.collisions[var176 + var189 * var214.wid] & 1 != 0 && var214.collisions[var176 + var189 * var214.wid] & 4 == 0) {
+                                    if (var214.hasColl(var176, var189) && var214.collisions[var176 + var189 * var214.wid] & 4 == 0) {
                                         if (false) {
                                             if (this._level == null) {
                                                 var31 = null;
@@ -5777,7 +5777,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                                         var319 = this._level.map;
                                     }
                                     if (var198 >= 0 && var198 < var319.wid && var211 >= 0 && var211 < var319.hei) {
-                                        if (var198 < 0 || var198 >= var319.wid || var211 < 0 || var211 >= var319.hei || var319.collisions[var198 + var211 * var319.wid] & 1 != 0 && var319.collisions[var198 + var211 * var319.wid] & 4 == 0) {
+                                        if (var319.hasColl(var198, var211) && var319.collisions[var198 + var211 * var319.wid] & 4 == 0) {
                                             if (false) {
                                                 if (this._level == null) {
                                                     var44 = null;
@@ -5895,7 +5895,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                                                 var452 = this._level.map;
                                             }
                                             if (var55 >= 0 && var55 < var452.wid && var450 >= 0 && var450 < var452.hei) {
-                                                if (var55 < 0 || var55 >= var452.wid || var450 < 0 || var450 >= var452.hei || var452.collisions[var55 + var450 * var452.wid] & 1 != 0) {
+                                                if (var452.hasColl(var55, var450)) {
                                                     var472 = var452.collisions;
                                                     var473 = var452.wid;
                                                     var475 = var55 + var450 * var473;
@@ -6009,7 +6009,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                                                 var568 = this._level.map;
                                             }
                                             if (var566 >= 0 && var566 < var568.wid && var55 >= 0 && var55 < var568.hei) {
-                                                if (var566 < 0 || var566 >= var568.wid || var55 < 0 || var55 >= var568.hei || var568.collisions[var566 + var55 * var568.wid] & 1 != 0) {
+                                                if (var568.hasColl(var566, var55)) {
                                                     var591 = var568.collisions;
                                                     var592 = var568.wid;
                                                     var594 = var566 + var55 * var592;
@@ -6228,7 +6228,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                         }
                         var142 = var137.cx;
                         var143 = var137.cy;
-                        var28 = var142 < 0 || var142 >= var27.wid || var143 < 0 || var143 >= var27.hei || var27.collisions[var142 + var143 * var27.wid] & 1 != 0;
+                        var28 = var27.hasColl(var142, var143);
                     }
                     if (var28) {
                         var167 = this.sightCheckCase(var137.cx - 1, var137.cy, false, null) || this.sightCheckCase(var137.cx + 1, var137.cy, false, null);
@@ -6248,7 +6248,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                                 var214 = this._level.map;
                             }
                             if (var176 >= 0 && var176 < var214.wid && var189 >= 0 && var189 < var214.hei) {
-                                if (var176 < 0 || var176 >= var214.wid || var189 < 0 || var189 >= var214.hei || var214.collisions[var176 + var189 * var214.wid] & 1 != 0 && var214.collisions[var176 + var189 * var214.wid] & 4 == 0) {
+                                if (var214.hasColl(var176, var189) && var214.collisions[var176 + var189 * var214.wid] & 4 == 0) {
                                     if (false) {
                                         if (this._level == null) {
                                             var31 = null;
@@ -6331,7 +6331,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                                     var319 = this._level.map;
                                 }
                                 if (var198 >= 0 && var198 < var319.wid && var211 >= 0 && var211 < var319.hei) {
-                                    if (var198 < 0 || var198 >= var319.wid || var211 < 0 || var211 >= var319.hei || var319.collisions[var198 + var211 * var319.wid] & 1 != 0 && var319.collisions[var198 + var211 * var319.wid] & 4 == 0) {
+                                    if (var319.hasColl(var198, var211) && var319.collisions[var198 + var211 * var319.wid] & 4 == 0) {
                                         if (false) {
                                             if (this._level == null) {
                                                 var44 = null;
@@ -6449,7 +6449,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                                             var452 = this._level.map;
                                         }
                                         if (var55 >= 0 && var55 < var452.wid && var450 >= 0 && var450 < var452.hei) {
-                                            if (var55 < 0 || var55 >= var452.wid || var450 < 0 || var450 >= var452.hei || var452.collisions[var55 + var450 * var452.wid] & 1 != 0) {
+                                            if (var452.hasColl(var55, var450)) {
                                                 var472 = var452.collisions;
                                                 var473 = var452.wid;
                                                 var475 = var55 + var450 * var473;
@@ -6563,7 +6563,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                                             var568 = this._level.map;
                                         }
                                         if (var566 >= 0 && var566 < var568.wid && var55 >= 0 && var55 < var568.hei) {
-                                            if (var566 < 0 || var566 >= var568.wid || var55 < 0 || var55 >= var568.hei || var568.collisions[var566 + var55 * var568.wid] & 1 != 0) {
+                                            if (var568.hasColl(var566, var55)) {
                                                 var591 = var568.collisions;
                                                 var592 = var568.wid;
                                                 var594 = var566 + var55 * var592;
@@ -7920,7 +7920,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             }
             var cx11: Int = this.cx;
             var var1019: Int = this.cy + 1;
-            if (!(cx11 < 0 || cx11 >= var1014.wid || var1019 < 0 || var1019 >= var1014.hei || var1014.collisions[cx11 + var1019 * var1014.wid] & 1 != 0)) {
+            if (!(var1014.hasColl(cx11, var1019))) {
                 var var14: LevelMap;
                 if (this._level == null) {
                     var14 = null;
@@ -7956,7 +7956,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                     cx13 = this.cx;
                     var var1087: Int;
                     var1087 = this.cy + 1;
-                    if (!(cx13 < 0 || cx13 >= var1082.wid || var1087 < 0 || var1087 >= var1082.hei || var1082.collisions[cx13 + var1087 * var1082.wid] & 1 != 0)) {
+                    if (!(var1082.hasColl(cx13, var1087))) {
                         var var1106: LevelMap;
                         if (this._level == null) {
                             var1106 = null;
@@ -8006,7 +8006,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 var var1195: LevelMap;
                 var var1197: Int;
                 var var1198: Int;
-                if (cx15 < 0 || cx15 >= var1158.wid || var1163 < 0 || var1163 >= var1158.hei || var1158.collisions[cx15 + var1163 * var1158.wid] & 1 != 0) {
+                if (var1158.hasColl(cx15, var1163)) {
                     var yr2: Float;
                     yr2 = this.yr;
                     var var1183: LevelMap;
@@ -8078,7 +8078,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             }
             var cx16: Int = this.cx;
             var var1237: Int = this.cy + 1;
-            var1254 = cx16 < 0 || cx16 >= var1232.wid || var1237 < 0 || var1237 >= var1232.hei || var1232.collisions[cx16 + var1237 * var1232.wid] & 1 != 0;
+            var1254 = var1232.hasColl(cx16, var1237);
         } else {
             var1254 = false;
         }
@@ -8841,7 +8841,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             }
             var cx32: Int = this.cx;
             var var1945: Int = this.cy + 1;
-            var1962 = cx32 < 0 || cx32 >= var1940.wid || var1945 < 0 || var1945 >= var1940.hei || var1940.collisions[cx32 + var1945 * var1940.wid] & 1 != 0;
+            var1962 = var1940.hasColl(cx32, var1945);
         } else {
             var1962 = false;
         }
@@ -8869,7 +8869,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             }
             var cx34: Int = this.cx;
             var cy36: Int = this.cy;
-            var2009 = !(cx34 < 0 || cx34 >= var1988.wid || cy36 < 0 || cy36 >= var1988.hei || var1988.collisions[cx34 + cy36 * var1988.wid] & 1 != 0);
+            var2009 = !(var1988.hasColl(cx34, cy36));
         } else {
             var2009 = false;
         }
@@ -10382,7 +10382,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 }
                 var5 = this.cx;
                 var1125 = this.cy + 1;
-                if (var5 < 0 || var5 >= var1121.wid || var1125 < 0 || var1125 >= var1121.hei || var1121.collisions[var5 + var1125 * var1121.wid] & 1 != 0) {
+                if (var1121.hasColl(var5, var1125)) {
                     yr6 = this.yr;
                     if (this._level == null) {
                         var1145 = null;
@@ -10442,7 +10442,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             }
             var5 = this.cx;
             var cy10: Int = this.cy;
-            var1200 = !(var5 < 0 || var5 >= var1181.wid || cy10 < 0 || cy10 >= var1181.hei || var1181.collisions[var5 + cy10 * var1181.wid] & 1 != 0);
+            var1200 = !(var1181.hasColl(var5, cy10));
         } else {
             var1200 = false;
         }

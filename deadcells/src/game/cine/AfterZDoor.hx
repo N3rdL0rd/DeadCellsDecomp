@@ -13,11 +13,11 @@ class AfterZDoor extends GameCinematic {
         var var25: Int = hero.cx + hero.dir;
         var heroCy: Int = hero.cy;
         var var16: Bool;
-        if (!(var25 < 0 || var25 >= curLevelMap.wid || heroCy < 0 || heroCy >= curLevelMap.hei || curLevelMap.collisions[var25 + heroCy * curLevelMap.wid] & 1 != 0)) {
+        if (!(curLevelMap.hasColl(var25, heroCy))) {
             var curLevelMap2: LevelMap = pr.Game.ME.curLevel.map;
             var var45: Int = hero.cx + hero.dir * 2;
             var heroCy2: Int = hero.cy;
-            var16 = var45 < 0 || var45 >= curLevelMap2.wid || heroCy2 < 0 || heroCy2 >= curLevelMap2.hei || curLevelMap2.collisions[var45 + heroCy2 * curLevelMap2.wid] & 1 != 0;
+            var16 = curLevelMap2.hasColl(var45, heroCy2);
         } else {
             var16 = true;
         }
@@ -26,7 +26,7 @@ class AfterZDoor extends GameCinematic {
             var curLevelMap3: LevelMap = pr.Game.ME.curLevel.map;
             var var69: Int = hero.cx + hero.dir * 3;
             var heroCy3: Int = hero.cy;
-            var19 = var69 < 0 || var69 >= curLevelMap3.wid || heroCy3 < 0 || heroCy3 >= curLevelMap3.hei || curLevelMap3.collisions[var69 + heroCy3 * curLevelMap3.wid] & 1 != 0;
+            var19 = curLevelMap3.hasColl(var69, heroCy3);
         } else {
             var19 = true;
         }

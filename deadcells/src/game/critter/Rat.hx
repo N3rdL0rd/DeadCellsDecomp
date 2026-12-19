@@ -165,7 +165,7 @@ class Rat extends Critter {
         var levelMap: LevelMap = this.level.map;
         var cx2: Int = this.cx;
         var cy2: Int = this.cy;
-        if (cx2 < 0 || cx2 >= levelMap.wid || cy2 < 0 || cy2 >= levelMap.hei || levelMap.collisions[cx2 + cy2 * levelMap.wid] & 1 != 0) {
+        if (levelMap.hasColl(cx2, cy2)) {
             var spr3: HSpriteBE = this.spr;
             spr3.y += 1.0;
         }
@@ -178,7 +178,7 @@ class Rat extends Critter {
             var levelMap: LevelMap = this.level.map;
             var cx2: Int = this.cx;
             var var45: Int = this.cy + 1;
-            var9 = cx2 < 0 || cx2 >= levelMap.wid || var45 < 0 || var45 >= levelMap.hei || levelMap.collisions[cx2 + var45 * levelMap.wid] & 1 != 0;
+            var9 = levelMap.hasColl(cx2, var45);
         } else {
             var9 = false;
         }

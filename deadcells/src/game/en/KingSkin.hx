@@ -72,7 +72,7 @@ class KingSkin extends Entity {
                 }
                 arg0Cx = this.cx;
                 var37 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var35.wid || var37 < 0 || var37 >= var35.hei || var35.collisions[arg0Cx + var37 * var35.wid] & 1 != 0) {
+                if (var35.hasColl(arg0Cx, var37)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -163,7 +163,7 @@ class KingSkin extends Entity {
                     }
                     arg0Cx = this.cx;
                     var34 = this.cy + 1;
-                    if (arg0Cx < 0 || arg0Cx >= var31.wid || var34 < 0 || var34 >= var31.hei || var31.collisions[arg0Cx + var34 * var31.wid] & 1 != 0) {
+                    if (var31.hasColl(arg0Cx, var34)) {
                         arg0Yr = this.yr;
                         if (this._level == null) {
                             var12 = null;
@@ -243,7 +243,7 @@ class KingSkin extends Entity {
                     }
                     arg0Cx = this.cx;
                     var33 = this.cy + 1;
-                    if (arg0Cx < 0 || arg0Cx >= var30.wid || var33 < 0 || var33 >= var30.hei || var30.collisions[arg0Cx + var33 * var30.wid] & 1 != 0) {
+                    if (var30.hasColl(arg0Cx, var33)) {
                         arg0Yr = this.yr;
                         if (this._level == null) {
                             var12 = null;
@@ -319,7 +319,7 @@ class KingSkin extends Entity {
                 }
                 arg0Cx = this.cx;
                 var29 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var27.wid || var29 < 0 || var29 >= var27.hei || var27.collisions[arg0Cx + var29 * var27.wid] & 1 != 0) {
+                if (var27.hasColl(arg0Cx, var29)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -406,7 +406,7 @@ class KingSkin extends Entity {
                 }
                 arg0Cx = this.cx;
                 var31 = this.cy + 1;
-                if (arg0Cx < 0 || arg0Cx >= var29.wid || var31 < 0 || var31 >= var29.hei || var29.collisions[arg0Cx + var31 * var29.wid] & 1 != 0) {
+                if (var29.hasColl(arg0Cx, var31)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -491,7 +491,7 @@ class KingSkin extends Entity {
                     }
                     arg0Cx = this.cx;
                     var31 = this.cy + 1;
-                    if (arg0Cx < 0 || arg0Cx >= var29.wid || var31 < 0 || var31 >= var29.hei || var29.collisions[arg0Cx + var31 * var29.wid] & 1 != 0) {
+                    if (var29.hasColl(arg0Cx, var31)) {
                         arg0Yr = this.yr;
                         if (this._level == null) {
                             var12 = null;

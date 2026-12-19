@@ -270,7 +270,7 @@ class TierItemFound extends GameCinematic {
                         }
                         heroCx = hero.cx;
                         var202 = hero.cy + 1;
-                        if (heroCx < 0 || heroCx >= var198.wid || var202 < 0 || var202 >= var198.hei || var198.collisions[heroCx + var202 * var198.wid] & 1 != 0) {
+                        if (var198.hasColl(heroCx, var202)) {
                             heroYr = hero.yr;
                             if (hero._level == null) {
                                 var48 = null;

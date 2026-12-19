@@ -217,7 +217,7 @@ class FakeHeroDeath extends GameCinematic {
                     var var505: LevelMap;
                     var var507: Int;
                     var var508: Int;
-                    if (cx2 < 0 || cx2 >= var475.wid || var479 < 0 || var479 >= var475.hei || var475.collisions[cx2 + var479 * var475.wid] & 1 != 0) {
+                    if (var475.hasColl(cx2, var479)) {
                         var yr2: Float;
                         yr2 = corpse3.yr;
                         var var68: LevelMap = (corpse3._level == null ? null : corpse3._level.map);

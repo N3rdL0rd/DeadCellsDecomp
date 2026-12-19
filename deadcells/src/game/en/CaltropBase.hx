@@ -65,7 +65,7 @@ class CaltropBase extends Entity {
                         var var77: LevelMap;
                         var var79: Int;
                         var var80: Int;
-                        if (eCx < 0 || eCx >= var47.wid || var51 < 0 || var51 >= var47.hei || var47.collisions[eCx + var51 * var47.wid] & 1 != 0) {
+                        if (var47.hasColl(eCx, var51)) {
                             var eYr: Float;
                             eYr = e.yr;
                             var var20: LevelMap;

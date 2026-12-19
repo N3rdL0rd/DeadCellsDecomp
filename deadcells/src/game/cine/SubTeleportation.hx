@@ -21,7 +21,7 @@ class SubTeleportation extends GameCinematic {
                 var35 = t.cx + 1;
                 var tCy: Int;
                 tCy = t.cy;
-                var48 = !(var35 < 0 || var35 >= map2.wid || tCy < 0 || tCy >= map2.hei || map2.collisions[var35 + tCy * map2.wid] & 1 != 0);
+                var48 = !(map2.hasColl(var35, tCy));
             } else {
                 var48 = false;
             }
@@ -34,7 +34,7 @@ class SubTeleportation extends GameCinematic {
                 var54 = t.cx - 1;
                 var tCy2: Int;
                 tCy2 = t.cy;
-                xOff = (!(var54 < 0 || var54 >= map3.wid || tCy2 < 0 || tCy2 >= map3.hei || map3.collisions[var54 + tCy2 * map3.wid] & 1 != 0) ? -1 : 0);
+                xOff = (!(map3.hasColl(var54, tCy2)) ? -1 : 0);
             }
         }
         var tang: Float = Math.atan2((t.cy + 0.5) * 24.0 - ((hero.cy + hero.yr) * 24.0 - hero.hei * 0.5), (t.cx + 0.5) * 24.0 - (hero.cx + hero.xr) * 24.0);

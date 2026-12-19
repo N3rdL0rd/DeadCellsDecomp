@@ -41,23 +41,23 @@ class TakeControlCultist extends GameCinematic {
         var map2: LevelMap = level_.map;
         var pCx: Int = p.cx;
         var pCy: Int = p.cy;
-        if (pCx < 0 || pCx >= map2.wid || pCy < 0 || pCy >= map2.hei || map2.collisions[pCx + pCy * map2.wid] & 1 != 0) {
+        if (map2.hasColl(pCx, pCy)) {
             var map3: LevelMap = level_.map;
             var pCx2: Int = p.cx;
             var var51: Int = p.cy - 1;
-            if (!(pCx2 < 0 || pCx2 >= map3.wid || var51 < 0 || var51 >= map3.hei || map3.collisions[pCx2 + var51 * map3.wid] & 1 != 0)) {
+            if (!(map3.hasColl(pCx2, var51))) {
                 p = { cx: p.cx, cy: p.cy - 1 };
             } else {
                 map4 = level_.map;
                 var74 = p.cx - 1;
                 pCy2 = p.cy;
-                if (!(var74 < 0 || var74 >= map4.wid || pCy2 < 0 || pCy2 >= map4.hei || map4.collisions[var74 + pCy2 * map4.wid] & 1 != 0)) {
+                if (!(map4.hasColl(var74, pCy2))) {
                     p = { cx: p.cx - 1, cy: p.cy };
                 } else {
                     map5 = level_.map;
                     var99 = p.cx + 1;
                     pCy3 = p.cy;
-                    if (!(var99 < 0 || var99 >= map5.wid || pCy3 < 0 || pCy3 >= map5.hei || map5.collisions[var99 + pCy3 * map5.wid] & 1 != 0)) {
+                    if (!(map5.hasColl(var99, pCy3))) {
                         var116 = { cx: p.cx + 1, cy: p.cy };
                     } else {
                         var116 = { cx: hero.lastStablePt.cx, cy: hero.lastStablePt.cy };
