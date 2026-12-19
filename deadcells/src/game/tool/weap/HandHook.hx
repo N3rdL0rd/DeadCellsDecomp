@@ -44,7 +44,7 @@ class HandHook extends tool.Cooldown.Weapon {
                     var59 = (var72 < 0.0 ? -var72 : var72);
                 }
                 if (var57 < var59) {
-                    owner2.bump(var45, 0.0, true);
+                    (cast owner2 : Entity).bump(var45, 0.0, true);
                 }
             }
         }

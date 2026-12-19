@@ -48,7 +48,7 @@ class Shovel extends tool.Cooldown.Weapon {
                         var55 = (var68 < 0.0 ? -var68 : var68);
                     }
                     if (var53 < var55) {
-                        owner2.bump(var40, 0.0, true);
+                        (cast owner2 : Entity).bump(var40, 0.0, true);
                     }
                 }
             case 1:
@@ -78,7 +78,7 @@ class Shovel extends tool.Cooldown.Weapon {
                         var98 = (var114 < 0.0 ? -var114 : var114);
                     }
                     if (var95 < var98) {
-                        owner3.bump(var80, 0.0, true);
+                        (cast owner3 : Entity).bump(var80, 0.0, true);
                     }
                 }
             case 2:
@@ -108,7 +108,7 @@ class Shovel extends tool.Cooldown.Weapon {
                         var143 = (var159 < 0.0 ? -var159 : var159);
                     }
                     if (var140 < var143) {
-                        owner4.bump(var125, 0.0, true);
+                        (cast owner4 : Entity).bump(var125, 0.0, true);
                     }
                 }
         }

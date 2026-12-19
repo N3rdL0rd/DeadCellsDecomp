@@ -38,7 +38,7 @@ class NotFlyingSword extends tool.Cooldown.Weapon {
                 var48 = (var61 < 0.0 ? -var61 : var61);
             }
             if (var46 < var48) {
-                owner2.bump(var35, 0.0, true);
+                (cast owner2 : Entity).bump(var35, 0.0, true);
             }
         }
         var anyHit: Bool = false;

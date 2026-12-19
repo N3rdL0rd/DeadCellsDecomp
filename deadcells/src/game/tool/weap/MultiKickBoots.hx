@@ -42,7 +42,7 @@ class MultiKickBoots extends tool.Cooldown.Weapon {
                 var69 = (var80 < 0.0 ? -var80 : var80);
             }
             if (var68 < var69) {
-                owner2.bump(var58, 0.0, true);
+                (cast owner2 : Entity).bump(var58, 0.0, true);
             }
         }
         var anyHit: Bool = false;

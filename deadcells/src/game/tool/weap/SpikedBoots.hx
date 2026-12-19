@@ -54,7 +54,7 @@ class SpikedBoots extends tool.Cooldown.Weapon {
                 var54 = (var67 < 0.0 ? -var67 : var67);
             }
             if (var52 < var54) {
-                owner2.bump(var40, 0.0, true);
+                (cast owner2 : Entity).bump(var40, 0.0, true);
             }
         }
         if (super.get_cycle() == 1) {

@@ -328,20 +328,12 @@ class AnimManager {
         var offset: Int;
         if (var40 > 0.0) {
             var var43: Int = Std.int(var40 + 0.5);
-            if (var43 < var40) {
-                offset = var43 + 1;
-            } else {
-                offset = var43;
-            }
+            offset = (var43 < var40 ? var43 + 1 : var43);
         } else {
             if (var40 < 0.0) {
                 var var48: Int;
                 var48 = Std.int(var40 - 0.5);
-                if (var48 < var40) {
-                    offset = var48 + 1;
-                } else {
-                    offset = var48;
-                }
+                offset = (var48 < var40 ? var48 + 1 : var48);
             } else {
                 offset = 0;
             }

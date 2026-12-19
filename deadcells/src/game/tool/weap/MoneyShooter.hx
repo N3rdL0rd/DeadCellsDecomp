@@ -89,7 +89,7 @@ class MoneyShooter extends tool.Cooldown.Weapon {
                 var102 = (var115 < 0.0 ? -var115 : var115);
             }
             if (var100 < var102) {
-                owner3.bump(var88, 0.0, true);
+                (cast owner3 : Entity).bump(var88, 0.0, true);
             }
         }
         this.owner._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/weapon/weapon_moneyshot_release.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null);

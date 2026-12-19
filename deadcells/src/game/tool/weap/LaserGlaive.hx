@@ -92,7 +92,7 @@ class LaserGlaive extends tool.Cooldown.Weapon {
                     var87 = (var100 < 0.0 ? -var100 : var100);
                 }
                 if (var85 < var87) {
-                    owner2.bump(var73, 0.0, true);
+                    (cast owner2 : Entity).bump(var73, 0.0, true);
                 }
             }
         }

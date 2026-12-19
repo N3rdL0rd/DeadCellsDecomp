@@ -55,7 +55,7 @@ class Bible extends tool.Cooldown.Weapon {
                     var61 = (var74 < 0.0 ? -var74 : var74);
                 }
                 if (var59 < var61) {
-                    owner2.bump(var48, 0.0, true);
+                    (cast owner2 : Entity).bump(var48, 0.0, true);
                 }
             }
         }

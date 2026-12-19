@@ -40,7 +40,7 @@ class LanternMelee extends tool.Cooldown.Weapon {
                 var62 = (var75 < 0.0 ? -var75 : var75);
             }
             if (var9 < var62) {
-                owner2.bump(var50, 0.0, true);
+                (cast owner2 : Entity).bump(var50, 0.0, true);
             }
         }
         if (super.get_cycle() == 2) {

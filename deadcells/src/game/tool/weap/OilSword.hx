@@ -50,7 +50,7 @@ class OilSword extends tool.Cooldown.Weapon {
                 var49 = (var62 < 0.0 ? -var62 : var62);
             }
             if (var47 < var49) {
-                owner2.bump(var36, 0.0, true);
+                (cast owner2 : Entity).bump(var36, 0.0, true);
             }
         }
         this.owner._level.addAreaAffectS(this.owner.cx + this.owner.dir * 3, this.owner.cy, 5.0, 94, cast(super.get_curSkillInf().props.duration, Float), 0.0, null);

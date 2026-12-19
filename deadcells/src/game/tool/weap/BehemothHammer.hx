@@ -148,7 +148,7 @@ class BehemothHammer extends tool.Cooldown.Weapon {
                 var126 = (var139 < 0.0 ? -var139 : var139);
             }
             if (var124 < var126) {
-                owner3.bump(var113, 0.0, true);
+                (cast owner3 : Entity).bump(var113, 0.0, true);
             }
         }
         if (super.checkGroundHit(3)) {

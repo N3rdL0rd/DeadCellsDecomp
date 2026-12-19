@@ -67,11 +67,7 @@ class HauntedArmor extends en.Mob {
         if (var12) {
             var aTarget3: Entity = this.aTarget;
             dir2 = this.dir;
-            if (aTarget3 == null) {
-                var15 = this.dir;
-            } else {
-                var15 = ((aTarget3.cx + aTarget3.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-            }
+            var15 = (aTarget3 == null ? this.dir : ((aTarget3.cx + aTarget3.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
         } else {
             return false;
         }

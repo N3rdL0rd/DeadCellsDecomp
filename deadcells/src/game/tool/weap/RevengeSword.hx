@@ -89,7 +89,7 @@ class RevengeSword extends tool.Cooldown.Weapon {
                     var51 = (var64 < 0.0 ? -var64 : var64);
                 }
                 if (var49 < var51) {
-                    owner2.bump(var38, 0.0, true);
+                    (cast owner2 : Entity).bump(var38, 0.0, true);
                 }
             }
         } else {
@@ -119,7 +119,7 @@ class RevengeSword extends tool.Cooldown.Weapon {
                     var91 = (var107 < 0.0 ? -var107 : var107);
                 }
                 if (var88 < var91) {
-                    owner3.bump(var73, 0.0, true);
+                    (cast owner3 : Entity).bump(var73, 0.0, true);
                 }
             }
         }

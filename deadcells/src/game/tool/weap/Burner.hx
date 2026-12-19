@@ -35,7 +35,7 @@ class Burner extends tool.Cooldown.Weapon {
                 var67 = (var80 < 0.0 ? -var80 : var80);
             }
             if (var65 < var67) {
-                owner2.bump(var54, 0.0, true);
+                (cast owner2 : Entity).bump(var54, 0.0, true);
             }
         }
         if ((super.get_cycle() : Int) % 2 != 0) {

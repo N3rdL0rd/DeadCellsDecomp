@@ -2298,11 +2298,7 @@ class S_Cat extends en.pet.PetMob {
             if (this.maxDistFromParent + 0.5 < distToParent) {
                 parent3 = this.parent;
                 dir2 = this.dir;
-                if (parent3 == null) {
-                    var11 = this.dir;
-                } else {
-                    var11 = ((parent3.cx + parent3.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                }
+                var11 = (parent3 == null ? this.dir : ((parent3.cx + parent3.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
                 var10 = dir2 == var11;
             } else {
                 var10 = false;

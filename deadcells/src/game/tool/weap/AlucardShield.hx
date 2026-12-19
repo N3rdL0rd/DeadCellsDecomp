@@ -146,7 +146,7 @@ class AlucardShield extends tool.weap.BaseShield {
                 var56 = (var69 < 0.0 ? -var69 : var69);
             }
             if (var54 < var56) {
-                owner2.bump(var43, 0.0, true);
+                (cast owner2 : Entity).bump(var43, 0.0, true);
             }
         }
         var cycle: Int = super.get_cycle();
@@ -180,7 +180,7 @@ class AlucardShield extends tool.weap.BaseShield {
                         var109 = (var125 < 0.0 ? -var125 : var125);
                     }
                     if (var106 < var109) {
-                        owner3.bump(var91, 0.0, true);
+                        (cast owner3 : Entity).bump(var91, 0.0, true);
                     }
                 }
             case 2:
@@ -212,7 +212,7 @@ class AlucardShield extends tool.weap.BaseShield {
                         var160 = (var176 < 0.0 ? -var176 : var176);
                     }
                     if (var157 < var160) {
-                        owner4.bump(var142, 0.0, true);
+                        (cast owner4 : Entity).bump(var142, 0.0, true);
                     }
                 }
                 this.owner._level.viewport.bumpDir(this.owner.dir, 1.5);

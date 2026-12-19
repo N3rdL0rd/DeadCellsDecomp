@@ -491,7 +491,7 @@ class LanternRanged extends tool.weap.BaseBow {
                 var64 = (var78 < 0.0 ? -var78 : var78);
             }
             if (var62 < var64) {
-                owner2.bump(var48, 0.0, true);
+                (cast owner2 : Entity).bump(var48, 0.0, true);
             }
         }
         super.stopCritFeedback();

@@ -53,7 +53,7 @@ class SnakeSwordWeapon extends tool.weap.dual.SnakeSwordBase {
                 var37 = (var50 < 0.0 ? -var50 : var50);
             }
             if (var35 < var37) {
-                owner2.bump(var25, 0.0, true);
+                (cast owner2 : Entity).bump(var25, 0.0, true);
             }
         }
         var owner3: en.Hero = this.owner;
@@ -127,7 +127,7 @@ class SnakeSwordWeaponAlt extends tool.weap.dual.SnakeSwordBase {
                 var37 = (var50 < 0.0 ? -var50 : var50);
             }
             if (var35 < var37) {
-                owner2.bump(var25, 0.0, true);
+                (cast owner2 : Entity).bump(var25, 0.0, true);
             }
         }
         var owner3: en.Hero = this.owner;

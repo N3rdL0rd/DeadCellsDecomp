@@ -43,7 +43,7 @@ class DualDaggers extends tool.Cooldown.Weapon {
                     var60 = (var73 < 0.0 ? -var73 : var73);
                 }
                 if (var58 < var60) {
-                    owner2.bump(var46, 0.0, true);
+                    (cast owner2 : Entity).bump(var46, 0.0, true);
                 }
             }
         } else {
@@ -73,7 +73,7 @@ class DualDaggers extends tool.Cooldown.Weapon {
                     var100 = (var116 < 0.0 ? -var116 : var116);
                 }
                 if (var97 < var100) {
-                    owner3.bump(var82, 0.0, true);
+                    (cast owner3 : Entity).bump(var82, 0.0, true);
                 }
             }
         }

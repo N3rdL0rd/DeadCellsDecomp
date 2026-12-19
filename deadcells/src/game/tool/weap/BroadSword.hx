@@ -38,7 +38,7 @@ class BroadSword extends tool.Cooldown.Weapon {
                 var60 = (var71 < 0.0 ? -var71 : var71);
             }
             if (var10 < var60) {
-                owner2.bump(var50, 0.0, true);
+                (cast owner2 : Entity).bump(var50, 0.0, true);
             }
         }
         if (super.get_cycle() == 1) {

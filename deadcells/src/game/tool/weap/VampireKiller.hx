@@ -61,7 +61,7 @@ class VampireKiller extends tool.Cooldown.Weapon {
                 var136 = (var151 < 0.0 ? -var151 : var151);
             }
             if (var134 < var136) {
-                owner6.bump(var119, 0.0, true);
+                (cast owner6 : Entity).bump(var119, 0.0, true);
             }
         }
         this.owner.tryToPlayAtkSound();
@@ -114,7 +114,7 @@ class VampireKiller extends tool.Cooldown.Weapon {
                     var34 = (var47 < 0.0 ? -var47 : var47);
                 }
                 if (var32 < var34) {
-                    owner2.bump(var21, 0.0, true);
+                    (cast owner2 : Entity).bump(var21, 0.0, true);
                 }
             }
         }

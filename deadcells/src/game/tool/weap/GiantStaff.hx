@@ -117,7 +117,7 @@ class GiantStaff extends tool.Cooldown.Weapon {
                 var72 = (var85 < 0.0 ? -var85 : var85);
             }
             if (var9 < var72) {
-                owner2.bump(var58, 0.0, true);
+                (cast owner2 : Entity).bump(var58, 0.0, true);
             }
         }
         if (super.get_cycle() == 2) {

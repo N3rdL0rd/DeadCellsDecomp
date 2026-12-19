@@ -52,7 +52,7 @@ class QuickSword extends tool.Cooldown.Weapon {
                     var56 = (var69 < 0.0 ? -var69 : var69);
                 }
                 if (var54 < var56) {
-                    owner2.bump(var43, 0.0, true);
+                    (cast owner2 : Entity).bump(var43, 0.0, true);
                 }
             }
         }

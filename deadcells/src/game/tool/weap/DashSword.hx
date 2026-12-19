@@ -47,7 +47,7 @@ class DashSword extends tool.Cooldown.Weapon {
                     var110 = (var123 < 0.0 ? -var123 : var123);
                 }
                 if (var108 < var110) {
-                    owner2.bump(var96, 0.0, true);
+                    (cast owner2 : Entity).bump(var96, 0.0, true);
                 }
             }
         }

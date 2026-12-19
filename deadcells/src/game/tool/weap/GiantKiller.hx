@@ -48,7 +48,7 @@ class GiantKiller extends tool.Cooldown.Weapon {
                     var39 = (var52 < 0.0 ? -var52 : var52);
                 }
                 if (var37 < var39) {
-                    owner2.bump(var26, 0.0, true);
+                    (cast owner2 : Entity).bump(var26, 0.0, true);
                 }
             }
         }
@@ -87,7 +87,7 @@ class GiantKiller extends tool.Cooldown.Weapon {
                     var52 = (var65 < 0.0 ? -var65 : var65);
                 }
                 if (var50 < var52) {
-                    owner2.bump(var39, 0.0, true);
+                    (cast owner2 : Entity).bump(var39, 0.0, true);
                 }
             }
         }

@@ -1440,7 +1440,7 @@ class BaseballBat extends tool.Cooldown.Weapon {
                 var58 = (var71 < 0.0 ? -var71 : var71);
             }
             if (var56 < var58) {
-                owner2.bump(var45, 0.0, true);
+                (cast owner2 : Entity).bump(var45, 0.0, true);
             }
         }
         var anyHit: Bool = false;

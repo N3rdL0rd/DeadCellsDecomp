@@ -116,7 +116,7 @@ class QuickFists extends tool.Cooldown.Weapon {
                     var69 = (var82 < 0.0 ? -var82 : var82);
                 }
                 if (var67 < var69) {
-                    owner3.bump(var55, 0.0, true);
+                    (cast owner3 : Entity).bump(var55, 0.0, true);
                 }
             }
         }

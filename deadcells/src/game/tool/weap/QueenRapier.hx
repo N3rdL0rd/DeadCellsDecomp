@@ -88,7 +88,7 @@ class QueenRapier extends tool.Cooldown.Weapon {
                     var47 = (var60 < 0.0 ? -var60 : var60);
                 }
                 if (var45 < var47) {
-                    owner2.bump(var34, 0.0, true);
+                    (cast owner2 : Entity).bump(var34, 0.0, true);
                 }
             }
         }

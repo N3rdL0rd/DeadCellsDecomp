@@ -41,7 +41,7 @@ class Crowbar extends tool.Cooldown.Weapon {
                     var51 = (var64 < 0.0 ? -var64 : var64);
                 }
                 if (var49 < var51) {
-                    owner2.bump(var38, 0.0, true);
+                    (cast owner2 : Entity).bump(var38, 0.0, true);
                 }
             }
         }

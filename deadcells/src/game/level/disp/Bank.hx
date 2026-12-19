@@ -911,11 +911,7 @@ class Bank extends BiomeDisp {
             for (j in 0...size) {
                 lmap2 = this.lmap;
                 var16 = cx + j;
-                if (var16 >= 0 && var16 < lmap2.wid && cy + i >= 0 && cy + i < lmap2.hei) {
-                    df = lmap2.decoGrid[var16 + (cy + i) * lmap2.wid];
-                } else {
-                    df = 0;
-                }
+                df = (var16 >= 0 && var16 < lmap2.wid && cy + i >= 0 && cy + i < lmap2.hei ? lmap2.decoGrid[var16 + (cy + i) * lmap2.wid] : 0);
                 if (df & 16 != 0 || df & 64 != 0 && i != size - 1 || df & 262144 != 0 || df & 2 != 0 || df & 1024 != 0 && df & 2048 == 0 || df & 2097152 != 0 || df & 16384 != 0 || df & 131072 != 0 || df & 4194304 != 0 && df & 65536 != 0 || df & 8 == 0 && i != size - 1) {
                     return false;
                 }

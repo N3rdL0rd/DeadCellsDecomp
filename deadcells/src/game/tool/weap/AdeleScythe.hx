@@ -185,7 +185,7 @@ class AdeleScythe extends tool.Cooldown.Weapon {
                 var84 = (var95 < 0.0 ? -var95 : var95);
             }
             if (var82 < var84) {
-                owner2.bump(var70, 0.0, true);
+                (cast owner2 : Entity).bump(var70, 0.0, true);
             }
         }
         this.owner.tryToPlayAtkSound();

@@ -36,7 +36,7 @@ class StunMace extends tool.Cooldown.Weapon {
                 var64 = (var77 < 0.0 ? -var77 : var77);
             }
             if (var62 < var64) {
-                owner2.bump(var49, 0.0, true);
+                (cast owner2 : Entity).bump(var49, 0.0, true);
             }
         }
         if (super.get_cycle() == 0 || super.get_cycle() == 2) {

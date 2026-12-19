@@ -111,7 +111,7 @@ class Katana extends tool.Cooldown.Weapon {
             var owner8: en.Hero = this.owner;
             var ownerDir2: Int = this.owner.dir;
             var propsBump: Float = cast(super.get_curSkillInf().props.bump, Float);
-            owner8.bump(ownerDir2 * propsBump, 0.0, null);
+            (cast owner8 : Entity).bump(ownerDir2 * propsBump, 0.0, null);
         }
         var anyHit: Bool = false;
         var e: tool.Team.TeamIterator;

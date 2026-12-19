@@ -64,7 +64,7 @@ class Tombstone extends tool.Cooldown.Weapon {
                     var88 = (var99 < 0.0 ? -var99 : var99);
                 }
                 if (var87 < var88) {
-                    owner2.bump(var76, 0.0, true);
+                    (cast owner2 : Entity).bump(var76, 0.0, true);
                 }
             }
         }

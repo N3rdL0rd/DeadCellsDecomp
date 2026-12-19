@@ -138,7 +138,7 @@ class Club extends tool.Cooldown.Weapon {
                     var111 = (var122 < 0.0 ? -var122 : var122);
                 }
                 if (var11 < var111) {
-                    owner2.bump(var102, 0.0, true);
+                    (cast owner2 : Entity).bump(var102, 0.0, true);
                 }
             }
         }

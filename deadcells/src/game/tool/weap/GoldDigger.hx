@@ -66,7 +66,7 @@ class GoldDigger extends tool.Cooldown.Weapon {
                 var101 = (var113 < 0.0 ? -var113 : var113);
             }
             if (var99 < var101) {
-                owner2.bump(var87, 0.0, true);
+                (cast owner2 : Entity).bump(var87, 0.0, true);
             }
         }
         this.owner.breakBreakableGround(this.owner.cx + this.owner.dir * 3, this.owner.cy);

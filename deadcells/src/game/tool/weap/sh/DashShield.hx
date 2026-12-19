@@ -29,7 +29,7 @@ class DashShield extends tool.weap.BaseShield {
         var owner2: en.Hero = this.owner;
         var ownerDir: Int = this.owner.dir;
         var propsBump: Float = cast(super.get_curSkillInf().props.bump, Float);
-        owner2.bump(ownerDir * propsBump * this.dashMul, 0.0, null);
+        (cast owner2 : Entity).bump(ownerDir * propsBump * this.dashMul, 0.0, null);
         this.owner.ignoreGround = null;
         this.owner.unlockControls();
         this.owner.lockControlsS(0.3);

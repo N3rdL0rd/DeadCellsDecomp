@@ -196,7 +196,7 @@ class MultiCrossBowOffHand extends tool.weap.dual.OffHandRanged {
                     var307 = (var323 < 0.0 ? -var323 : var323);
                 }
                 if (var305 < var307) {
-                    owner2.bump(var290, 0.0, true);
+                    (cast owner2 : Entity).bump(var290, 0.0, true);
                 }
             }
         }

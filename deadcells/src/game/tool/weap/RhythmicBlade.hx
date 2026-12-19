@@ -368,7 +368,7 @@ class RhythmicBlade extends tool.Cooldown.Weapon {
                     var58 = (var71 < 0.0 ? -var71 : var71);
                 }
                 if (var56 < var58) {
-                    owner2.bump(var44, 0.0, true);
+                    (cast owner2 : Entity).bump(var44, 0.0, true);
                 }
             }
             var viewport2: Viewport = this.owner._level.viewport;

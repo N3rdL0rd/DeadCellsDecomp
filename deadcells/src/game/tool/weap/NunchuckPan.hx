@@ -78,7 +78,7 @@ class NunchuckPan extends tool.Cooldown.Weapon {
                 var79 = (var92 < 0.0 ? -var92 : var92);
             }
             if (var77 < var79) {
-                owner2.bump(var66, 0.0, true);
+                (cast owner2 : Entity).bump(var66, 0.0, true);
             }
         }
         var anyHit: Bool = false;

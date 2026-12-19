@@ -1366,7 +1366,7 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                 var45 = (var58 < 0.0 ? -var58 : var58);
             }
             if (var43 < var45) {
-                owner2.bump(var32, 0.0, true);
+                (cast owner2 : Entity).bump(var32, 0.0, true);
             }
         }
         if (ui.Console.ME.flags.exists("area")) {

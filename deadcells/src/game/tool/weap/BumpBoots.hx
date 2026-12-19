@@ -35,7 +35,7 @@ class BumpBoots extends tool.Cooldown.Weapon {
                 var46 = (var59 < 0.0 ? -var59 : var59);
             }
             if (var44 < var46) {
-                owner2.bump(var32, 0.0, true);
+                (cast owner2 : Entity).bump(var32, 0.0, true);
             }
         }
         var anyHit: Bool = false;

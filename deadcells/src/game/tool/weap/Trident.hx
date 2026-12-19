@@ -157,7 +157,7 @@ class Trident extends tool.Cooldown.Weapon {
                     var60 = (var73 < 0.0 ? -var73 : var73);
                 }
                 if (var58 < var60) {
-                    owner2.bump(var46, 0.0, true);
+                    (cast owner2 : Entity).bump(var46, 0.0, true);
                 }
             }
         }

@@ -50,7 +50,7 @@ class SnakeFang extends tool.Cooldown.Weapon {
                 var76 = (var89 < 0.0 ? -var89 : var89);
             }
             if (var74 < var76) {
-                owner2.bump(var63, 0.0, true);
+                (cast owner2 : Entity).bump(var63, 0.0, true);
             }
         }
         var anyHit: Bool = false;

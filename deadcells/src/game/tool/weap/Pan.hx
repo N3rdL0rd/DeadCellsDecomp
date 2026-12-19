@@ -69,7 +69,7 @@ class Pan extends tool.Cooldown.Weapon {
                 var53 = (var66 < 0.0 ? -var66 : var66);
             }
             if (var51 < var53) {
-                owner2.bump(var7, 0.0, true);
+                (cast owner2 : Entity).bump(var7, 0.0, true);
             }
         }
         var anyHit: Bool = false;

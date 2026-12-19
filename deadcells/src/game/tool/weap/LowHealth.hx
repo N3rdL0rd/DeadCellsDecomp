@@ -76,7 +76,7 @@ class LowHealth extends tool.Cooldown.Weapon {
                 var45 = (var58 < 0.0 ? -var58 : var58);
             }
             if (var43 < var45) {
-                owner2.bump(var32, 0.0, true);
+                (cast owner2 : Entity).bump(var32, 0.0, true);
             }
         }
         var anyHit: Bool = false;

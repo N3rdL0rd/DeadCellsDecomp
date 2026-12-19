@@ -40,7 +40,7 @@ class PerfectHalberd extends tool.Cooldown.Weapon {
                 var55 = (var68 < 0.0 ? -var68 : var68);
             }
             if (var53 < var55) {
-                owner2.bump(var42, 0.0, true);
+                (cast owner2 : Entity).bump(var42, 0.0, true);
             }
         }
         var anyHit: Bool = false;
