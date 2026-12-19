@@ -91,26 +91,7 @@ class BossCellFound extends GameCinematic {
         this.cm.__add(function() {
         var cdInst: tool.Cooldown.CdInst;
         var cCd: tool.Cooldown = c.cd;
-        var var18: Float = Math.ffloor(99999.0 * c.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cCd.fastCheck.get(413138944);
-        if (get2 != null && var18 < get2.frames && false) {
-        } else {
-            if (var18 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cCd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cCd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var18;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(413138944, var18);
-                    cCd.fastCheck.set(413138944, cdInst);
-                    cCd.cdList.push(cdInst);
-                }
-            }
-        }
+        cCd._setF(413138944, 99999.0 * c.cd.baseFps, false);
     }, 0, null);
         this.cm.__add(function(): Void {
 
@@ -205,26 +186,7 @@ class BossCellFound extends GameCinematic {
         this.cm.__add(function() {
         var cdInst: tool.Cooldown.CdInst;
         var cCd: tool.Cooldown = c.cd;
-        var var18: Float = Math.ffloor(99999.0 * c.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cCd.fastCheck.get(413138944);
-        if (get2 != null && var18 < get2.frames && false) {
-        } else {
-            if (var18 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cCd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cCd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var18;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(413138944, var18);
-                    cCd.fastCheck.set(413138944, cdInst);
-                    cCd.cdList.push(cdInst);
-                }
-            }
-        }
+        cCd._setF(413138944, 99999.0 * c.cd.baseFps, false);
     }, 0, null);
         this.cm.__add(function(): Void {
 

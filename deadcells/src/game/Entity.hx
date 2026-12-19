@@ -1014,28 +1014,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                     var cd2: tool.Cooldown;
                     cd2 = this.cd;
                     var var37: Float;
-                    var37 = Math.ffloor(cast(forS, Float) * this.cd.baseFps * 1000.0) / 1000.0;
-                    var get2: tool.Cooldown.CdInst;
-                    get2 = cd2.fastCheck.get(41943040);
-                    if (get2 != null && var37 < get2.frames && false) {
-                    } else {
-                        if (var37 <= 0.0 && get2 != null) {
-                            if (get2 != null) {
-                                cd2.cdList.remove(get2);
-                                get2.frames = 0.0;
-                                cd2.fastCheck.remove(get2.k);
-                            }
-                        } else {
-                            if (get2 != null) {
-                                get2.frames = var37;
-                            } else {
-                                var cdInst: tool.Cooldown.CdInst;
-                                cdInst = new tool.Cooldown.CdInst(41943040, var37);
-                                cd2.fastCheck.set(41943040, cdInst);
-                                cd2.cdList.push(cdInst);
-                            }
-                        }
-                    }
+                    cd2._setF(41943040, cast(forS, Float) * this.cd.baseFps, false);
                 }
                 this.intengibleShader = new Intengible(noiseTex);
                 (cast this.spr.addShader(this.intengibleShader) : Intengible);
@@ -1299,28 +1278,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 var cd2: tool.Cooldown;
                 cd2 = this.cd;
                 var var165: Float;
-                var165 = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
-                var get2: tool.Cooldown.CdInst;
-                get2 = cd2.fastCheck.get(37748736);
-                if (get2 != null && var165 < get2.frames && false) {
-                } else {
-                    if (var165 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var165;
-                        } else {
-                            var cdInst: tool.Cooldown.CdInst;
-                            cdInst = new tool.Cooldown.CdInst(37748736, var165);
-                            cd2.fastCheck.set(37748736, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
+                cd2._setF(37748736, 0.5 * this.cd.baseFps, false);
                 var var182: LevelMap = (this._level == null ? null : this._level.map);
                 var cx4: Int;
                 cx4 = this.cx;
@@ -2631,47 +2589,9 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             }
         }
         var cd2: tool.Cooldown = this.cd;
-        var var140: Float = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(356515840);
-        if (get2 != null && var140 < get2.frames && false) {
-        } else {
-            if (var140 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var140;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(356515840, var140);
-                    cd2.fastCheck.set(356515840, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(356515840, 0.3 * this.cd.baseFps, false);
         var cd3: tool.Cooldown = this.cd;
-        var var164: Float = Math.ffloor(0.4 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(272629760);
-        if (get3 != null && var164 < get3.frames && false) {
-        } else {
-            if (var164 <= 0.0 && get3 != null) {
-                if (get3 != null) {
-                    cd3.cdList.remove(get3);
-                    get3.frames = 0.0;
-                    cd3.fastCheck.remove(get3.k);
-                }
-            } else {
-                if (get3 != null) {
-                    get3.frames = var164;
-                } else {
-                    cdInst2 = new tool.Cooldown.CdInst(272629760, var164);
-                    cd3.fastCheck.set(272629760, cdInst2);
-                    cd3.cdList.push(cdInst2);
-                }
-            }
-        }
+        cd3._setF(272629760, 0.4 * this.cd.baseFps, false);
         this.dmgIdx++;
         if (this.dmgIdx > 4) {
             this.dmgIdx = 0;
@@ -2681,27 +2601,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     public function popText(str: String, col: Int): PopText {
         var pop: PopText = new PopText(this, str, col, this.textIdx, false);
         var cd2: tool.Cooldown = this.cd;
-        var var22: Float = Math.ffloor(2.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(8388608);
-        if (get2 != null && var22 < get2.frames && false) {
-        } else {
-            if (var22 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var22;
-                } else {
-                    var cdInst: tool.Cooldown.CdInst;
-                    cdInst = new tool.Cooldown.CdInst(8388608, var22);
-                    cd2.fastCheck.set(8388608, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(8388608, 2.0 * this.cd.baseFps, false);
         var var37: Int = this.textIdx + 1;
         this.textIdx = var37;
         if (var37 > 2) {
@@ -2759,49 +2659,9 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         }
         this.lastSay = new Saying(this, str, bgCol, this.speechSfxDeck, null, offsetX, offsetY);
         var cd2: tool.Cooldown = this.cd;
-        var var38: Float = Math.ffloor((1.4 + str.length * 0.07) * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(226492416);
-        if (get2 != null && var38 < get2.frames && false) {
-        } else {
-            if (var38 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var38;
-                } else {
-                    var cdInst: tool.Cooldown.CdInst;
-                    cdInst = new tool.Cooldown.CdInst(226492416, var38);
-                    cd2.fastCheck.set(226492416, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(226492416, (1.4 + str.length * 0.07) * this.cd.baseFps, false);
         var cd3: tool.Cooldown = this.cd;
-        var var61: Float = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
-        var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(224395264);
-        if (get3 != null && var61 < get3.frames && false) {
-        } else {
-            if (var61 <= 0.0 && get3 != null) {
-                if (get3 != null) {
-                    cd3.cdList.remove(get3);
-                    get3.frames = 0.0;
-                    cd3.fastCheck.remove(get3.k);
-                }
-            } else {
-                if (get3 != null) {
-                    get3.frames = var61;
-                } else {
-                    var cdInst2: tool.Cooldown.CdInst;
-                    cdInst2 = new tool.Cooldown.CdInst(224395264, var61);
-                    cd3.fastCheck.set(224395264, cdInst2);
-                    cd3.cdList.push(cdInst2);
-                }
-            }
-        }
+        cd3._setF(224395264, this.cd.baseFps, false);
     }
 
     public function popError(str: String, col: Null<Int> = 16711680): Bool {
@@ -2814,27 +2674,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         if (cd2.fastCheck.exists(48234496)) {
             var13 = true;
         } else {
-            var var27: Float = Math.ffloor(var22 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(48234496);
-            if (get2 != null && var27 < get2.frames && false) {
-            } else {
-                if (var27 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var27;
-                    } else {
-                        var cdInst: tool.Cooldown.CdInst;
-                        cdInst = new tool.Cooldown.CdInst(48234496, var27);
-                        cd2.fastCheck.set(48234496, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(48234496, var22, false);
             var13 = false;
         }
         if (!var13) {
@@ -3694,28 +3534,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                             var27 = true;
                         } else {
                             var var79: Float;
-                            var79 = Math.ffloor(var73 * 1000.0) / 1000.0;
-                            var get2: tool.Cooldown.CdInst;
-                            get2 = cd2.fastCheck.get(12582912);
-                            if (get2 != null && var79 < get2.frames && false) {
-                            } else {
-                                if (var79 <= 0.0 && get2 != null) {
-                                    if (get2 != null) {
-                                        cd2.cdList.remove(get2);
-                                        get2.frames = 0.0;
-                                        cd2.fastCheck.remove(get2.k);
-                                    }
-                                } else {
-                                    if (get2 != null) {
-                                        get2.frames = var79;
-                                    } else {
-                                        var cdInst: tool.Cooldown.CdInst;
-                                        cdInst = new tool.Cooldown.CdInst(12582912, var79);
-                                        cd2.fastCheck.set(12582912, cdInst);
-                                        cd2.cdList.push(cdInst);
-                                    }
-                                }
-                            }
+                            cd2._setF(12582912, var73, false);
                             var27 = false;
                         }
                         var97 = !var27;
@@ -3737,28 +3556,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                         var cd3: tool.Cooldown;
                         cd3 = this.cd;
                         var var118: Float;
-                        var118 = Math.ffloor(sec * this.cd.baseFps * 1000.0) / 1000.0;
-                        var get3: tool.Cooldown.CdInst;
-                        get3 = cd3.fastCheck.get(14680064);
-                        if (get3 != null && var118 < get3.frames && false) {
-                        } else {
-                            if (var118 <= 0.0 && get3 != null) {
-                                if (get3 != null) {
-                                    cd3.cdList.remove(get3);
-                                    get3.frames = 0.0;
-                                    cd3.fastCheck.remove(get3.k);
-                                }
-                            } else {
-                                if (get3 != null) {
-                                    get3.frames = var118;
-                                } else {
-                                    var cdInst2: tool.Cooldown.CdInst;
-                                    cdInst2 = new tool.Cooldown.CdInst(14680064, var118);
-                                    cd3.fastCheck.set(14680064, cdInst2);
-                                    cd3.cdList.push(cdInst2);
-                                }
-                            }
-                        }
+                        cd3._setF(14680064, sec * this.cd.baseFps, false);
                     } else {
                         var cd4: tool.Cooldown;
                         cd4 = this.cd;
@@ -4533,27 +4331,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         if (cd2.fastCheck.exists(6291456)) {
             var9 = true;
         } else {
-            var var26: Float = Math.ffloor(var23 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(6291456);
-            if (get2 != null && var26 < get2.frames && false) {
-            } else {
-                if (var26 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var26;
-                    } else {
-                        var cdInst: tool.Cooldown.CdInst;
-                        cdInst = new tool.Cooldown.CdInst(6291456, var26);
-                        cd2.fastCheck.set(6291456, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(6291456, var23, false);
             var9 = false;
         }
         if (var9) {
@@ -4809,28 +4587,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 var31 = true;
             } else {
                 var var336: Float;
-                var336 = Math.ffloor(var329 * 1000.0) / 1000.0;
-                var get2: tool.Cooldown.CdInst;
-                get2 = cd2.fastCheck.get(211812352);
-                if (get2 != null && var336 < get2.frames && false) {
-                } else {
-                    if (var336 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var336;
-                        } else {
-                            var cdInst: tool.Cooldown.CdInst;
-                            cdInst = new tool.Cooldown.CdInst(211812352, var336);
-                            cd2.fastCheck.set(211812352, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
+                cd2._setF(211812352, var329, false);
                 var31 = false;
             }
             var354 = !var31;
@@ -4849,28 +4606,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 var372 = true;
             } else {
                 var var377: Float;
-                var377 = Math.ffloor(var368 * 1000.0) / 1000.0;
-                var get3: tool.Cooldown.CdInst;
-                get3 = cd3.fastCheck.get(213909504);
-                if (get3 != null && var377 < get3.frames && false) {
-                } else {
-                    if (var377 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            cd3.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            cd3.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var377;
-                        } else {
-                            var cdInst2: tool.Cooldown.CdInst;
-                            cdInst2 = new tool.Cooldown.CdInst(213909504, var377);
-                            cd3.fastCheck.set(213909504, cdInst2);
-                            cd3.cdList.push(cdInst2);
-                        }
-                    }
-                }
+                cd3._setF(213909504, var368, false);
                 var372 = false;
             }
             var397 = !var372;
@@ -4889,28 +4625,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 var419 = true;
             } else {
                 var var424: Float;
-                var424 = Math.ffloor(var415 * 1000.0) / 1000.0;
-                var get4: tool.Cooldown.CdInst;
-                get4 = cd4.fastCheck.get(216006656);
-                if (get4 != null && var424 < get4.frames && false) {
-                } else {
-                    if (var424 <= 0.0 && get4 != null) {
-                        if (get4 != null) {
-                            cd4.cdList.remove(get4);
-                            get4.frames = 0.0;
-                            cd4.fastCheck.remove(get4.k);
-                        }
-                    } else {
-                        if (get4 != null) {
-                            get4.frames = var424;
-                        } else {
-                            var cdInst3: tool.Cooldown.CdInst;
-                            cdInst3 = new tool.Cooldown.CdInst(216006656, var424);
-                            cd4.fastCheck.set(216006656, cdInst3);
-                            cd4.cdList.push(cdInst3);
-                        }
-                    }
-                }
+                cd4._setF(216006656, var415, false);
                 var419 = false;
             }
             var444 = !var419;
@@ -5028,26 +4743,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             if (cd2.fastCheck.exists(207618048)) {
                 var14 = true;
             } else {
-                var126 = Math.ffloor(var121 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(207618048);
-                if (get2 != null && var126 < get2.frames && false) {
-                } else {
-                    if (var126 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var126;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(207618048, var126);
-                            cd2.fastCheck.set(207618048, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
+                cd2._setF(207618048, var121, false);
                 var14 = false;
             }
             if (var14) {
@@ -5065,26 +4761,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             if (cd3.fastCheck.exists(209715200)) {
                 var160 = true;
             } else {
-                var165 = Math.ffloor(var157 * 1000.0) / 1000.0;
-                get3 = cd3.fastCheck.get(209715200);
-                if (get3 != null && var165 < get3.frames && false) {
-                } else {
-                    if (var165 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            cd3.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            cd3.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var165;
-                        } else {
-                            cdInst2 = new tool.Cooldown.CdInst(209715200, var165);
-                            cd3.fastCheck.set(209715200, cdInst2);
-                            cd3.cdList.push(cdInst2);
-                        }
-                    }
-                }
+                cd3._setF(209715200, var157, false);
                 var160 = false;
             }
             if (var160) {
@@ -5489,49 +5166,9 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
 
     public function onFatalFallStart(delay: Float = 1.0): Void {
         var cd2: tool.Cooldown = this.cd;
-        var var20: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(264241152);
-        if (get2 != null && var20 < get2.frames && false) {
-        } else {
-            if (var20 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var20;
-                } else {
-                    var cdInst: tool.Cooldown.CdInst;
-                    cdInst = new tool.Cooldown.CdInst(264241152, var20);
-                    cd2.fastCheck.set(264241152, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(264241152, 99999.0 * this.cd.baseFps, false);
         var cd3: tool.Cooldown = this.cd;
-        var var41: Float = Math.ffloor(delay * this.cd.baseFps * 1000.0) / 1000.0;
-        var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(266338304);
-        if (get3 != null && var41 < get3.frames && false) {
-        } else {
-            if (var41 <= 0.0 && get3 != null) {
-                if (get3 != null) {
-                    cd3.cdList.remove(get3);
-                    get3.frames = 0.0;
-                    cd3.fastCheck.remove(get3.k);
-                }
-            } else {
-                if (get3 != null) {
-                    get3.frames = var41;
-                } else {
-                    var cdInst2: tool.Cooldown.CdInst;
-                    cdInst2 = new tool.Cooldown.CdInst(266338304, var41);
-                    cd3.fastCheck.set(266338304, cdInst2);
-                    cd3.cdList.push(cdInst2);
-                }
-            }
-        }
+        cd3._setF(266338304, delay * this.cd.baseFps, false);
     }
 
     public function onFatalFallDamage(): Void {
@@ -10595,26 +10232,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             if (cd27.fastCheck.exists(301989888)) {
                 var899 = true;
             } else {
-                var904 = Math.ffloor(var896 * 1000.0) / 1000.0;
-                get21 = cd27.fastCheck.get(301989888);
-                if (get21 != null && var904 < get21.frames && false) {
-                } else {
-                    if (var904 <= 0.0 && get21 != null) {
-                        if (get21 != null) {
-                            cd27.cdList.remove(get21);
-                            get21.frames = 0.0;
-                            cd27.fastCheck.remove(get21.k);
-                        }
-                    } else {
-                        if (get21 != null) {
-                            get21.frames = var904;
-                        } else {
-                            cdInst14 = new tool.Cooldown.CdInst(301989888, var904);
-                            cd27.fastCheck.set(301989888, cdInst14);
-                            cd27.cdList.push(cdInst14);
-                        }
-                    }
-                }
+                cd27._setF(301989888, var896, false);
                 var899 = false;
             }
             var920 = !var899;
@@ -10645,26 +10263,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             if (cd28.fastCheck.exists(304087040)) {
                 var956 = true;
             } else {
-                var961 = Math.ffloor(var953 * 1000.0) / 1000.0;
-                get22 = cd28.fastCheck.get(304087040);
-                if (get22 != null && var961 < get22.frames && false) {
-                } else {
-                    if (var961 <= 0.0 && get22 != null) {
-                        if (get22 != null) {
-                            cd28.cdList.remove(get22);
-                            get22.frames = 0.0;
-                            cd28.fastCheck.remove(get22.k);
-                        }
-                    } else {
-                        if (get22 != null) {
-                            get22.frames = var961;
-                        } else {
-                            cdInst15 = new tool.Cooldown.CdInst(304087040, var961);
-                            cd28.fastCheck.set(304087040, cdInst15);
-                            cd28.cdList.push(cdInst15);
-                        }
-                    }
-                }
+                cd28._setF(304087040, var953, false);
                 var956 = false;
             }
             var976 = !var956;
@@ -10744,26 +10343,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 if (var1044.fastCheck.exists(306184192)) {
                     var1051 = true;
                 } else {
-                    var1056 = Math.ffloor(var1047 * 1000.0) / 1000.0;
-                    var1060 = var1044.fastCheck.get(306184192);
-                    if (var1060 != null && var1056 < var1060.frames && false) {
-                    } else {
-                        if (var1056 <= 0.0 && var1060 != null) {
-                            if (var1060 != null) {
-                                var1044.cdList.remove(var1060);
-                                var1060.frames = 0.0;
-                                var1044.fastCheck.remove(var1060.k);
-                            }
-                        } else {
-                            if (var1060 != null) {
-                                var1060.frames = var1056;
-                            } else {
-                                var1070 = new tool.Cooldown.CdInst(306184192, var1056);
-                                var1044.fastCheck.set(306184192, var1070);
-                                var1044.cdList.push(var1070);
-                            }
-                        }
-                    }
+                    var1044._setF(306184192, var1047, false);
                     var1051 = false;
                 }
                 if (!var1051) {
@@ -10778,26 +10358,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             if (cd29.fastCheck.exists(308281344)) {
                 var1092 = true;
             } else {
-                var1097 = Math.ffloor(var1089 * 1000.0) / 1000.0;
-                get23 = cd29.fastCheck.get(308281344);
-                if (get23 != null && var1097 < get23.frames && false) {
-                } else {
-                    if (var1097 <= 0.0 && get23 != null) {
-                        if (get23 != null) {
-                            cd29.cdList.remove(get23);
-                            get23.frames = 0.0;
-                            cd29.fastCheck.remove(get23.k);
-                        }
-                    } else {
-                        if (get23 != null) {
-                            get23.frames = var1097;
-                        } else {
-                            cdInst16 = new tool.Cooldown.CdInst(308281344, var1097);
-                            cd29.fastCheck.set(308281344, cdInst16);
-                            cd29.cdList.push(cdInst16);
-                        }
-                    }
-                }
+                cd29._setF(308281344, var1089, false);
                 var1092 = false;
             }
             var1112 = !var1092;
@@ -10913,26 +10474,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         }
         if (var1221 && !this.cd.fastCheck.exists(264241152)) {
             var cd30: tool.Cooldown = this.cd;
-            var var1235: Float = Math.ffloor(0.25 * this.cd.baseFps * 1000.0) / 1000.0;
-            var get24: tool.Cooldown.CdInst = cd30.fastCheck.get(39845888);
-            if (get24 != null && var1235 < get24.frames && false) {
-            } else {
-                if (var1235 <= 0.0 && get24 != null) {
-                    if (get24 != null) {
-                        cd30.cdList.remove(get24);
-                        get24.frames = 0.0;
-                        cd30.fastCheck.remove(get24.k);
-                    }
-                } else {
-                    if (get24 != null) {
-                        get24.frames = var1235;
-                    } else {
-                        cdInst17 = new tool.Cooldown.CdInst(39845888, var1235);
-                        cd30.fastCheck.set(39845888, cdInst17);
-                        cd30.cdList.push(cdInst17);
-                    }
-                }
-            }
+            cd30._setF(39845888, 0.25 * this.cd.baseFps, false);
             var lastStablePt2: tool.CPoint = this.lastStablePt;
             lastStablePt2.cx = this.cx;
             lastStablePt2.cy = this.cy;
@@ -10943,26 +10485,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             if (cd31.fastCheck.exists(310378496)) {
                 var1263 = true;
             } else {
-                var1268 = Math.ffloor(var1260 * 1000.0) / 1000.0;
-                get25 = cd31.fastCheck.get(310378496);
-                if (get25 != null && var1268 < get25.frames && false) {
-                } else {
-                    if (var1268 <= 0.0 && get25 != null) {
-                        if (get25 != null) {
-                            cd31.cdList.remove(get25);
-                            get25.frames = 0.0;
-                            cd31.fastCheck.remove(get25.k);
-                        }
-                    } else {
-                        if (get25 != null) {
-                            get25.frames = var1268;
-                        } else {
-                            cdInst18 = new tool.Cooldown.CdInst(310378496, var1268);
-                            cd31.fastCheck.set(310378496, cdInst18);
-                            cd31.cdList.push(cdInst18);
-                        }
-                    }
-                }
+                cd31._setF(310378496, var1260, false);
                 var1263 = false;
             }
             var1283 = !var1263;
@@ -11029,48 +10552,10 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                     }
                     if (var97) {
                         cd32 = this.cd;
-                        var1400 = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
-                        get26 = cd32.fastCheck.get(270532608);
-                        if (get26 != null && var1400 < get26.frames && false) {
-                        } else {
-                            if (var1400 <= 0.0 && get26 != null) {
-                                if (get26 != null) {
-                                    cd32.cdList.remove(get26);
-                                    get26.frames = 0.0;
-                                    cd32.fastCheck.remove(get26.k);
-                                }
-                            } else {
-                                if (get26 != null) {
-                                    get26.frames = var1400;
-                                } else {
-                                    cdInst19 = new tool.Cooldown.CdInst(270532608, var1400);
-                                    cd32.fastCheck.set(270532608, cdInst19);
-                                    cd32.cdList.push(cdInst19);
-                                }
-                            }
-                        }
+                        cd32._setF(270532608, 0.3 * this.cd.baseFps, false);
                     }
                     cd33 = this.cd;
-                    var1429 = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
-                    get27 = cd33.fastCheck.get(10485760);
-                    if (get27 != null && var1429 < get27.frames && false) {
-                    } else {
-                        if (var1429 <= 0.0 && get27 != null) {
-                            if (get27 != null) {
-                                cd33.cdList.remove(get27);
-                                get27.frames = 0.0;
-                                cd33.fastCheck.remove(get27.k);
-                            }
-                        } else {
-                            if (get27 != null) {
-                                get27.frames = var1429;
-                            } else {
-                                cdInst20 = new tool.Cooldown.CdInst(10485760, var1429);
-                                cd33.fastCheck.set(10485760, cdInst20);
-                                cd33.cdList.push(cdInst20);
-                            }
-                        }
-                    }
+                    cd33._setF(10485760, 0.3 * this.cd.baseFps, false);
                 }
             }
             if (this.cd.fastCheck.exists(10485760) && (this.cy + this.yr) * 24.0 < this.lastWaterY) {
@@ -11130,26 +10615,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                         if (cd36.fastCheck.exists(312475648)) {
                             var101 = true;
                         } else {
-                            var1621 = Math.ffloor(var1613 * 1000.0) / 1000.0;
-                            get30 = cd36.fastCheck.get(312475648);
-                            if (get30 != null && var1621 < get30.frames && false) {
-                            } else {
-                                if (var1621 <= 0.0 && get30 != null) {
-                                    if (get30 != null) {
-                                        cd36.cdList.remove(get30);
-                                        get30.frames = 0.0;
-                                        cd36.fastCheck.remove(get30.k);
-                                    }
-                                } else {
-                                    if (get30 != null) {
-                                        get30.frames = var1621;
-                                    } else {
-                                        cdInst21 = new tool.Cooldown.CdInst(312475648, var1621);
-                                        cd36.fastCheck.set(312475648, cdInst21);
-                                        cd36.cdList.push(cdInst21);
-                                    }
-                                }
-                            }
+                            cd36._setF(312475648, var1613, false);
                             var101 = false;
                         }
                         var1641 = !var101;
@@ -11167,26 +10633,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                         if (cd37.fastCheck.exists(312475648)) {
                             var1699 = true;
                         } else {
-                            var1704 = Math.ffloor(var1695 * 1000.0) / 1000.0;
-                            get31 = cd37.fastCheck.get(312475648);
-                            if (get31 != null && var1704 < get31.frames && false) {
-                            } else {
-                                if (var1704 <= 0.0 && get31 != null) {
-                                    if (get31 != null) {
-                                        cd37.cdList.remove(get31);
-                                        get31.frames = 0.0;
-                                        cd37.fastCheck.remove(get31.k);
-                                    }
-                                } else {
-                                    if (get31 != null) {
-                                        get31.frames = var1704;
-                                    } else {
-                                        cdInst22 = new tool.Cooldown.CdInst(312475648, var1704);
-                                        cd37.fastCheck.set(312475648, cdInst22);
-                                        cd37.cdList.push(cdInst22);
-                                    }
-                                }
-                            }
+                            cd37._setF(312475648, var1695, false);
                             var1699 = false;
                         }
                         var1724 = !var1699;

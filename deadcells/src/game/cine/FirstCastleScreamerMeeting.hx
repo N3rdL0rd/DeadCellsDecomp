@@ -139,26 +139,7 @@ class FirstCastleScreamerMeeting extends GameCinematic {
         this.mob.unlockAi();
         var arg0Mob: en.mob.Screamer = this.mob;
         var cd2: tool.Cooldown = arg0Mob.cd;
-        var var40: Float = Math.ffloor(5.0 * arg0Mob.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(656408576);
-        if (get2 != null && var40 < get2.frames && false) {
-        } else {
-            if (var40 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var40;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(656408576, var40);
-                    cd2.fastCheck.set(656408576, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(656408576, 5.0 * arg0Mob.cd.baseFps, false);
         arg0Mob.isAwake = true;
         arg0Mob.isAlwaysUpdated = true;
         arg0Mob.setNemesisTarget(arg0Mob._level.game.hero);

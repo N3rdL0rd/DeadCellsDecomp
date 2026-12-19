@@ -1912,7 +1912,7 @@ class AnathemaProjectile extends Entity {
         this._level.fx.customMask(cast(this.infos.props.color, Int), cast(var98, Float), 0.04, 0.1, 0.15000000000000002, null);
         var th: tool.TargetHelper = this._team.get_targetHelper().init(this);
         th.filterUntargetables();
-        th.filterBySight(null, false, null);
+        th.filterBySight(null, null, null);
         th.filterByGrenadeDistance(cast(r, Float), null);
         var var26: Array<Entity> = ([] : Array<Entity>);
         for (var32 in th.currents) {

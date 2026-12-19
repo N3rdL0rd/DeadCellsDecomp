@@ -24,27 +24,7 @@ class Teleportation extends GameCinematic {
         hero.disableRepellingForS(ds + 1.2, true);
         hero.lockControlsS(2.5);
         var heroCd: tool.Cooldown = hero.cd;
-        var var84: Float = Math.ffloor((ds + 1.2) * hero.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = heroCd.fastCheck.get(1323302912);
-        if (get2 != null && var84 < get2.frames && false) {
-        } else {
-            if (var84 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    heroCd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    heroCd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var84;
-                } else {
-                    var cdInst: tool.Cooldown.CdInst;
-                    cdInst = new tool.Cooldown.CdInst(1323302912, var84);
-                    heroCd.fastCheck.set(1323302912, cdInst);
-                    heroCd.cdList.push(cdInst);
-                }
-            }
-        }
+        heroCd._setF(1323302912, (ds + 1.2) * hero.cd.baseFps, false);
         hero.cancelVelocities();
         hero.dx = ((from.cx + from.xr) * 24.0 - (hero.cx + hero.xr) * 24.0) * 0.03;
         pr.Game.ME.curLevel.fx.teleporterStart(from, 16022016, 53492);

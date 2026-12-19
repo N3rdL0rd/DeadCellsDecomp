@@ -1217,28 +1217,7 @@ class Fx extends Process {
                 var51 = true;
             } else {
                 var var54: Float;
-                var54 = Math.ffloor(3.0 * 1000.0) / 1000.0;
-                var get2: tool.Cooldown.CdInst;
-                get2 = eCd.fastCheck.get(576716800);
-                if (get2 != null && var54 < get2.frames && false) {
-                } else {
-                    if (var54 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            eCd.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            eCd.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var54;
-                        } else {
-                            var cdInst: tool.Cooldown.CdInst;
-                            cdInst = new tool.Cooldown.CdInst(576716800, var54);
-                            eCd.fastCheck.set(576716800, cdInst);
-                            eCd.cdList.push(cdInst);
-                        }
-                    }
-                }
+                eCd._setF(576716800, 3.0, false);
                 var51 = false;
             }
         } else {
@@ -1522,28 +1501,7 @@ class Fx extends Process {
                 var47 = true;
             } else {
                 var var50: Float;
-                var50 = Math.ffloor(3.0 * 1000.0) / 1000.0;
-                var get2: tool.Cooldown.CdInst;
-                get2 = eCd.fastCheck.get(578813952);
-                if (get2 != null && var50 < get2.frames && false) {
-                } else {
-                    if (var50 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            eCd.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            eCd.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var50;
-                        } else {
-                            var cdInst: tool.Cooldown.CdInst;
-                            cdInst = new tool.Cooldown.CdInst(578813952, var50);
-                            eCd.fastCheck.set(578813952, cdInst);
-                            eCd.cdList.push(cdInst);
-                        }
-                    }
-                }
+                eCd._setF(578813952, 3.0, false);
                 var47 = false;
             }
         } else {
@@ -23866,27 +23824,7 @@ class Fx extends Process {
         }
         if (!owner.cd.fastCheck.exists(-2139095040)) {
             var ownerCd: tool.Cooldown = owner.cd;
-            var var150: Float = Math.ffloor((0.1 + Math.random() * 0.1) * owner.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = ownerCd.fastCheck.get(-2139095040);
-            if (get2 != null && var150 < get2.frames && false) {
-            } else {
-                if (var150 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        ownerCd.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        ownerCd.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var150;
-                    } else {
-                        var cdInst: tool.Cooldown.CdInst;
-                        cdInst = new tool.Cooldown.CdInst(-2139095040, var150);
-                        ownerCd.fastCheck.set(-2139095040, cdInst);
-                        ownerCd.cdList.push(cdInst);
-                    }
-                }
-            }
+            ownerCd._setF(-2139095040, (0.1 + Math.random() * 0.1) * owner.cd.baseFps, false);
             n = 2;
             i = 0;
             while (i < n) {

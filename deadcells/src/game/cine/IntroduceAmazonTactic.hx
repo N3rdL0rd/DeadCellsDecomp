@@ -150,26 +150,7 @@ class IntroduceAmazonTactic extends GameCinematic {
             this.cm.__add(function() {
         var cdInst: tool.Cooldown.CdInst;
         var servanteCd: tool.Cooldown = this.servante.cd;
-        var var20: Float = Math.ffloor(2.0 * this.servante.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = servanteCd.fastCheck.get(1040187392);
-        if (get2 != null && var20 < get2.frames && false) {
-        } else {
-            if (var20 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    servanteCd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    servanteCd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var20;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1040187392, var20);
-                    servanteCd.fastCheck.set(1040187392, cdInst);
-                    servanteCd.cdList.push(cdInst);
-                }
-            }
-        }
+        servanteCd._setF(1040187392, 2.0 * this.servante.cd.baseFps, false);
     }, 0, null);
             this.cm.__add(function() {
         var var10: ((Float) -> Void);

@@ -147,50 +147,12 @@ class StaphyRoomCine extends GameCinematic {
         this.cm.__add(function() {
         var cdInst: tool.Cooldown.CdInst;
         var lilStaphyCd: tool.Cooldown = this.lilStaphy.cd;
-        var var20: Float = Math.ffloor(99999.0 * this.lilStaphy.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = lilStaphyCd.fastCheck.get(517996544);
-        if (get2 != null && var20 < get2.frames && false) {
-        } else {
-            if (var20 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    lilStaphyCd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    lilStaphyCd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var20;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(517996544, var20);
-                    lilStaphyCd.fastCheck.set(517996544, cdInst);
-                    lilStaphyCd.cdList.push(cdInst);
-                }
-            }
-        }
+        lilStaphyCd._setF(517996544, 99999.0 * this.lilStaphy.cd.baseFps, false);
     }, 0, null);
         this.cm.__add(function() {
         var cdInst: tool.Cooldown.CdInst;
         var lilStaphyCd: tool.Cooldown = this.lilStaphy.cd;
-        var var20: Float = Math.ffloor(99999.0 * this.lilStaphy.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = lilStaphyCd.fastCheck.get(490733568);
-        if (get2 != null && var20 < get2.frames && false) {
-        } else {
-            if (var20 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    lilStaphyCd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    lilStaphyCd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var20;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(490733568, var20);
-                    lilStaphyCd.fastCheck.set(490733568, cdInst);
-                    lilStaphyCd.cdList.push(cdInst);
-                }
-            }
-        }
+        lilStaphyCd._setF(490733568, 99999.0 * this.lilStaphy.cd.baseFps, false);
     }, 0, null);
         this.cm.__add(function(): Void {
         this.lilStaphy.setAffectS(15, 99999.0);

@@ -167,28 +167,7 @@ class LevelTransition extends GameCinematic {
                 var hero1Cd: tool.Cooldown;
                 hero1Cd = hero1.cd;
                 var var80: Float;
-                var80 = Math.ffloor(99999.0 * hero1.cd.baseFps * 1000.0) / 1000.0;
-                var get2: tool.Cooldown.CdInst;
-                get2 = hero1Cd.fastCheck.get(815792128);
-                if (get2 != null && var80 < get2.frames && false) {
-                } else {
-                    if (var80 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            hero1Cd.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            hero1Cd.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var80;
-                        } else {
-                            var cdInst: tool.Cooldown.CdInst;
-                            cdInst = new tool.Cooldown.CdInst(815792128, var80);
-                            hero1Cd.fastCheck.set(815792128, cdInst);
-                            hero1Cd.cdList.push(cdInst);
-                        }
-                    }
-                }
+                hero1Cd._setF(815792128, 99999.0 * hero1.cd.baseFps, false);
                 var moonwalkEasterEgg: Bool;
                 moonwalkEasterEgg = false;
                 if (pr.Game.ME.user.userStats.hasSeenMob("Queen")) {

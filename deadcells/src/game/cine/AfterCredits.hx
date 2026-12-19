@@ -134,26 +134,7 @@ class AfterCredits extends GameCinematic {
         this.cm.__add(function() {
         var cdInst: tool.Cooldown.CdInst;
         var homCd: tool.Cooldown = this.hom.cd;
-        var var20: Float = Math.ffloor(0.4 * this.hom.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = homCd.fastCheck.get(255852544);
-        if (get2 != null && var20 < get2.frames && false) {
-        } else {
-            if (var20 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    homCd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    homCd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var20;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(255852544, var20);
-                    homCd.fastCheck.set(255852544, cdInst);
-                    homCd.cdList.push(cdInst);
-                }
-            }
-        }
+        homCd._setF(255852544, 0.4 * this.hom.cd.baseFps, false);
     }, 0, null);
         this.cm.__add(function(): Void {
         var audioTmp5 = pr.Game.ME.curLevel.lAudio;

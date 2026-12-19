@@ -764,28 +764,7 @@ class GameCinematic extends Process {
                             var heroCd: tool.Cooldown;
                             heroCd = pr.Game.ME.hero.cd;
                             var var701: Float;
-                            var701 = Math.ffloor(0.1 * pr.Game.ME.hero.cd.baseFps * 1000.0) / 1000.0;
-                            var get2: tool.Cooldown.CdInst;
-                            get2 = heroCd.fastCheck.get(538968064);
-                            if (get2 != null && var701 < get2.frames && false) {
-                            } else {
-                                if (var701 <= 0.0 && get2 != null) {
-                                    if (get2 != null) {
-                                        heroCd.cdList.remove(get2);
-                                        get2.frames = 0.0;
-                                        heroCd.fastCheck.remove(get2.k);
-                                    }
-                                } else {
-                                    if (get2 != null) {
-                                        get2.frames = var701;
-                                    } else {
-                                        var cdInst: tool.Cooldown.CdInst;
-                                        cdInst = new tool.Cooldown.CdInst(538968064, var701);
-                                        heroCd.fastCheck.set(538968064, cdInst);
-                                        heroCd.cdList.push(cdInst);
-                                    }
-                                }
-                            }
+                            heroCd._setF(538968064, 0.1 * pr.Game.ME.hero.cd.baseFps, false);
                         }
                         this.cm.signal("next");
                     }
@@ -843,27 +822,7 @@ class GameCinematic extends Process {
         }
         if ((switch (e) { case __ClosureCtx_5497.Ctx(_, _, __param, _, _, _): __param; })) {
             var cd2: tool.Cooldown = (switch (e) { case __ClosureCtx_5497.Ctx(__param, _, _, _, _, _): __param; }).cd;
-            var var67: Float = Math.ffloor(3.0 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(222298112);
-            if (get2 != null && var67 < get2.frames && false) {
-            } else {
-                if (var67 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var67;
-                    } else {
-                        var cdInst: tool.Cooldown.CdInst;
-                        cdInst = new tool.Cooldown.CdInst(222298112, var67);
-                        cd2.fastCheck.set(222298112, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(222298112, 3.0, false);
         }
         var var86: Float = (switch (e) { case __ClosureCtx_5497.Ctx(__param, _, _, _, _, _): __param; }).dir * (switch (e) { case __ClosureCtx_5497.Ctx(_, __param, _, _, _, _): __param; });
         var var94: Float = 0.85 + 0.15 * Math.sin(pr.Game.ME.ftime * 0.25);

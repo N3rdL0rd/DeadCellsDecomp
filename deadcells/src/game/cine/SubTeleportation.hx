@@ -96,26 +96,7 @@ class SubTeleportation extends GameCinematic {
         this.cm.__add(function() {
         var cdInst: tool.Cooldown.CdInst;
         var teleporterCd: tool.Cooldown = teleporter.cd;
-        var var16: Float = Math.ffloor(teleporter.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = teleporterCd.fastCheck.get(641728512);
-        if (get2 != null && var16 < get2.frames && false) {
-        } else {
-            if (var16 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    teleporterCd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    teleporterCd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var16;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(641728512, var16);
-                    teleporterCd.fastCheck.set(641728512, cdInst);
-                    teleporterCd.cdList.push(cdInst);
-                }
-            }
-        }
+        teleporterCd._setF(641728512, teleporter.cd.baseFps, false);
     }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.fx.electricPillar((teleporter.cx + teleporter.xr) * 24.0, (teleporter.cy + teleporter.yr) * 24.0, 24.0, 60.0, 2071776);

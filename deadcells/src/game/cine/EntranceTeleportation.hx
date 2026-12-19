@@ -15,26 +15,7 @@ class EntranceTeleportation extends GameCinematic {
 
         var cdInst: tool.Cooldown.CdInst;
         var cd2: tool.Cooldown = hero.cd;
-        var var24: Float = Math.ffloor(0.5 * hero.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1128267776);
-        if (get2 != null && var24 < get2.frames && false) {
-        } else {
-            if (var24 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var24;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1128267776, var24);
-                    cd2.fastCheck.set(1128267776, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(1128267776, 0.5 * hero.cd.baseFps, false);
         this.cm.__beginNewQueue();
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.fx.electricPillar((teleporter.cx + teleporter.xr) * 24.0, (teleporter.cy + teleporter.yr) * 24.0, 24.0, 60.0, 2071776);
@@ -150,26 +131,7 @@ class EntranceTeleportation extends GameCinematic {
             this.cm.__add(function() {
         var cdInst: tool.Cooldown.CdInst;
         var teleporterCd: tool.Cooldown = teleporter.cd;
-        var var16: Float = Math.ffloor(teleporter.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = teleporterCd.fastCheck.get(641728512);
-        if (get2 != null && var16 < get2.frames && false) {
-        } else {
-            if (var16 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    teleporterCd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    teleporterCd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var16;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(641728512, var16);
-                    teleporterCd.fastCheck.set(641728512, cdInst);
-                    teleporterCd.cdList.push(cdInst);
-                }
-            }
-        }
+        teleporterCd._setF(641728512, teleporter.cd.baseFps, false);
     }, 0, null);
             this.cm.__add(function(): Void {
 
@@ -230,26 +192,7 @@ class EntranceTeleportation extends GameCinematic {
             this.cm.__add(function() {
         var cdInst: tool.Cooldown.CdInst;
         var teleporterCd: tool.Cooldown = teleporter.cd;
-        var var16: Float = Math.ffloor(teleporter.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = teleporterCd.fastCheck.get(641728512);
-        if (get2 != null && var16 < get2.frames && false) {
-        } else {
-            if (var16 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    teleporterCd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    teleporterCd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var16;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(641728512, var16);
-                    teleporterCd.fastCheck.set(641728512, cdInst);
-                    teleporterCd.cdList.push(cdInst);
-                }
-            }
-        }
+        teleporterCd._setF(641728512, teleporter.cd.baseFps, false);
     }, 0, null);
             this.cm.__add(function(): Void {
         endAnim();

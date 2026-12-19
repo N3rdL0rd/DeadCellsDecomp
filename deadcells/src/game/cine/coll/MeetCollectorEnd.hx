@@ -790,26 +790,7 @@ class MeetCollectorEnd extends GameCinematic {
                     var105 = cureMachine2;
                     tw5.create_(var103, var105, null, 0.0, null, cast 1000).end(() -> arg0CureMachine.curGC.cm.signal("potionFill"));
                     cd2 = arg0CureMachine.cd;
-                    var119 = Math.ffloor(arg0CureMachine.cd.baseFps * 1000.0) / 1000.0;
-                    get2 = cd2.fastCheck.get(536870912);
-                    if (get2 != null && var119 < get2.frames && false) {
-                    } else {
-                        if (var119 <= 0.0 && get2 != null) {
-                            if (get2 != null) {
-                                cd2.cdList.remove(get2);
-                                get2.frames = 0.0;
-                                cd2.fastCheck.remove(get2.k);
-                            }
-                        } else {
-                            if (get2 != null) {
-                                get2.frames = var119;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(536870912, var119);
-                                cd2.fastCheck.set(536870912, cdInst);
-                                cd2.cdList.push(cdInst);
-                            }
-                        }
-                    }
+                    cd2._setF(536870912, arg0CureMachine.cd.baseFps, false);
                     arg0CureMachine.delayer.addS(null, function(): Void {
 
         var play2: AnimManager = (arg0CureMachine).potion.get_anim().play("cureMachinePotion", null, null);
@@ -929,26 +910,7 @@ class MeetCollectorEnd extends GameCinematic {
                     var105 = cureMachine2;
                     tw5.create_(var103, var105, null, 0.0, null, cast 1000).end(() -> arg0CureMachine.curGC.cm.signal("potionFill"));
                     cd2 = arg0CureMachine.cd;
-                    var119 = Math.ffloor(arg0CureMachine.cd.baseFps * 1000.0) / 1000.0;
-                    get2 = cd2.fastCheck.get(536870912);
-                    if (get2 != null && var119 < get2.frames && false) {
-                    } else {
-                        if (var119 <= 0.0 && get2 != null) {
-                            if (get2 != null) {
-                                cd2.cdList.remove(get2);
-                                get2.frames = 0.0;
-                                cd2.fastCheck.remove(get2.k);
-                            }
-                        } else {
-                            if (get2 != null) {
-                                get2.frames = var119;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(536870912, var119);
-                                cd2.fastCheck.set(536870912, cdInst);
-                                cd2.cdList.push(cdInst);
-                            }
-                        }
-                    }
+                    cd2._setF(536870912, arg0CureMachine.cd.baseFps, false);
                     arg0CureMachine.delayer.addS(null, function(): Void {
 
         var play2: AnimManager = (arg0CureMachine).potion.get_anim().play("cureMachinePotion", null, null);
@@ -1216,26 +1178,7 @@ class MeetCollectorEnd extends GameCinematic {
                     var105 = cureMachine2;
                     tw5.create_(var103, var105, null, 0.0, null, cast 1000).end(() -> arg0CureMachine.curGC.cm.signal("potionFill"));
                     cd2 = arg0CureMachine.cd;
-                    var119 = Math.ffloor(arg0CureMachine.cd.baseFps * 1000.0) / 1000.0;
-                    get2 = cd2.fastCheck.get(536870912);
-                    if (get2 != null && var119 < get2.frames && false) {
-                    } else {
-                        if (var119 <= 0.0 && get2 != null) {
-                            if (get2 != null) {
-                                cd2.cdList.remove(get2);
-                                get2.frames = 0.0;
-                                cd2.fastCheck.remove(get2.k);
-                            }
-                        } else {
-                            if (get2 != null) {
-                                get2.frames = var119;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(536870912, var119);
-                                cd2.fastCheck.set(536870912, cdInst);
-                                cd2.cdList.push(cdInst);
-                            }
-                        }
-                    }
+                    cd2._setF(536870912, arg0CureMachine.cd.baseFps, false);
                     arg0CureMachine.delayer.addS(null, function(): Void {
 
         var play2: AnimManager = (arg0CureMachine).potion.get_anim().play("cureMachinePotion", null, null);
@@ -1374,26 +1317,7 @@ class MeetCollectorEnd extends GameCinematic {
                     var105 = cureMachine2;
                     tw5.create_(var103, var105, null, 0.0, null, cast 1000).end(() -> arg0CureMachine.curGC.cm.signal("potionFill"));
                     cd2 = arg0CureMachine.cd;
-                    var119 = Math.ffloor(arg0CureMachine.cd.baseFps * 1000.0) / 1000.0;
-                    get2 = cd2.fastCheck.get(536870912);
-                    if (get2 != null && var119 < get2.frames && false) {
-                    } else {
-                        if (var119 <= 0.0 && get2 != null) {
-                            if (get2 != null) {
-                                cd2.cdList.remove(get2);
-                                get2.frames = 0.0;
-                                cd2.fastCheck.remove(get2.k);
-                            }
-                        } else {
-                            if (get2 != null) {
-                                get2.frames = var119;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(536870912, var119);
-                                cd2.fastCheck.set(536870912, cdInst);
-                                cd2.cdList.push(cdInst);
-                            }
-                        }
-                    }
+                    cd2._setF(536870912, arg0CureMachine.cd.baseFps, false);
                     arg0CureMachine.delayer.addS(null, function(): Void {
 
         var play2: AnimManager = (arg0CureMachine).potion.get_anim().play("cureMachinePotion", null, null);
@@ -1558,26 +1482,7 @@ class MeetCollectorEnd extends GameCinematic {
                     var105 = cureMachine2;
                     tw5.create_(var103, var105, null, 0.0, null, cast 1000).end(() -> arg0CureMachine.curGC.cm.signal("potionFill"));
                     cd2 = arg0CureMachine.cd;
-                    var119 = Math.ffloor(arg0CureMachine.cd.baseFps * 1000.0) / 1000.0;
-                    get2 = cd2.fastCheck.get(536870912);
-                    if (get2 != null && var119 < get2.frames && false) {
-                    } else {
-                        if (var119 <= 0.0 && get2 != null) {
-                            if (get2 != null) {
-                                cd2.cdList.remove(get2);
-                                get2.frames = 0.0;
-                                cd2.fastCheck.remove(get2.k);
-                            }
-                        } else {
-                            if (get2 != null) {
-                                get2.frames = var119;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(536870912, var119);
-                                cd2.fastCheck.set(536870912, cdInst);
-                                cd2.cdList.push(cdInst);
-                            }
-                        }
-                    }
+                    cd2._setF(536870912, arg0CureMachine.cd.baseFps, false);
                     arg0CureMachine.delayer.addS(null, function(): Void {
 
         var play2: AnimManager = (arg0CureMachine).potion.get_anim().play("cureMachinePotion", null, null);
@@ -1608,26 +1513,7 @@ class MeetCollectorEnd extends GameCinematic {
         this.cm.__add(function() {
         var cdInst: tool.Cooldown.CdInst;
         var cureMachineCd: tool.Cooldown = this.cureMachine.cd;
-        var var20: Float = Math.ffloor(0.01 * this.cureMachine.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cureMachineCd.fastCheck.get(536870912);
-        if (get2 != null && var20 < get2.frames && false) {
-        } else {
-            if (var20 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cureMachineCd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cureMachineCd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var20;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(536870912, var20);
-                    cureMachineCd.fastCheck.set(536870912, cdInst);
-                    cureMachineCd.cdList.push(cdInst);
-                }
-            }
-        }
+        cureMachineCd._setF(536870912, 0.01 * this.cureMachine.cd.baseFps, false);
     }, 0, null);
         this.cm.__add(function(): Void {
         this.cm.__addParallel(() -> pr.Game.ME.curLevel.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/cine/rtc_collector_ping.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null), 300, null);
@@ -1753,26 +1639,7 @@ class MeetCollectorEnd extends GameCinematic {
                     var105 = cureMachine2;
                     tw5.create_(var103, var105, null, 0.0, null, cast 1000).end(() -> arg0CureMachine.curGC.cm.signal("potionFill"));
                     cd2 = arg0CureMachine.cd;
-                    var119 = Math.ffloor(arg0CureMachine.cd.baseFps * 1000.0) / 1000.0;
-                    get2 = cd2.fastCheck.get(536870912);
-                    if (get2 != null && var119 < get2.frames && false) {
-                    } else {
-                        if (var119 <= 0.0 && get2 != null) {
-                            if (get2 != null) {
-                                cd2.cdList.remove(get2);
-                                get2.frames = 0.0;
-                                cd2.fastCheck.remove(get2.k);
-                            }
-                        } else {
-                            if (get2 != null) {
-                                get2.frames = var119;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(536870912, var119);
-                                cd2.fastCheck.set(536870912, cdInst);
-                                cd2.cdList.push(cdInst);
-                            }
-                        }
-                    }
+                    cd2._setF(536870912, arg0CureMachine.cd.baseFps, false);
                     arg0CureMachine.delayer.addS(null, function(): Void {
 
         var play2: AnimManager = (arg0CureMachine).potion.get_anim().play("cureMachinePotion", null, null);

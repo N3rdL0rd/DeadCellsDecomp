@@ -21,6 +21,7 @@ IFHEAD = re.compile(
     r'^(?P<i>[ \t]*)if \((?P<iv>\w+) != null && (?P<fv>\w+) < (?P=iv)\.frames && false\) \{\n'
     r'[ \t]*\} else \{\n', re.M)
 FRAMES = re.compile(r'^[ \t]*(?:var (\w+): Float = |(\w+) = )Math\.ffloor\((?P<arg>.+) \* 1000\.0\) / 1000\.0;$')
+INST_B = re.compile(r'^[ \t]*(?:var (\w+): [\w.]+ = |(\w+) = )(?P<cd>[\w.$]+)\.fastCheck\.get\((?P<k>.+)\);$')
 INST = re.compile(r'^[ \t]*(?:var (\w+): (?:[\w.]+\.)?CdInst = |(\w+) = )(?P<cd>[\w.$]+)\._getCdObject\((?P<k>.+)\);$')
 BARE = re.compile(r'^[ \t]*var \w+: [\w.<>]+;$')
 SIMPLE_ASSIGN = re.compile(r'^[ \t]*(?:var (\w+): [\w.<>]+ = |(\w+) = )(?P<e>.+);$')
@@ -70,7 +71,9 @@ def process(t):
                 if cb < 0 or cb > body_end:
                     continue
                 inner = t[ob:cb]
-                if 'if (null != null) {' not in inner or 'cannot bind onComplete' not in inner:
+                libs = 'if (null != null) {' in inner and 'cannot bind onComplete' in inner
+                tool_ = 'onComplete' not in inner and 'fastCheck.set(' in inner and 'cdList.push(' in inner
+                if not (libs or tool_):
                     continue
                 # walk up over preceding lines
                 pre = t[m.body_start:h.start()].split('\n')
@@ -79,7 +82,7 @@ def process(t):
                 idx = len(pre) - 1
                 if idx < 0:
                     continue
-                im = INST.match(pre[idx])
+                im = (INST if libs else INST_B).match(pre[idx])
                 if not im or (im.group(1) or im.group(2)) != iv:
                     continue
                 idx -= 1
@@ -121,7 +124,10 @@ def process(t):
                 if bad:
                     continue
                 k = im.group('k')
-                call = '%s%s._setCd(%s, %s, false, null);' % (h.group('i'), im.group('cd'), k, arg)
+                if libs:
+                    call = '%s%s._setCd(%s, %s, false, null);' % (h.group('i'), im.group('cd'), k, arg)
+                else:
+                    call = '%s%s._setF(%s, %s, false);' % (h.group('i'), im.group('cd'), k, arg)
                 if pull is not None:
                     edits.append((base + starts[pull], base + starts[pull + 1], ''))
                 edits.append((start, cb + 1, call))

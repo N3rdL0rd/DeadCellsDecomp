@@ -74,159 +74,19 @@ class FakeHeroDeath extends GameCinematic {
         }
         this.hero.visible = false;
         var heroCd2: tool.Cooldown = this.hero.cd;
-        var var122: Float = Math.ffloor(99999.0 * this.hero.cd.baseFps * 1000.0) / 1000.0;
-        var get3: tool.Cooldown.CdInst = heroCd2.fastCheck.get(-1807745024);
-        if (get3 != null && var122 < get3.frames && false) {
-        } else {
-            if (var122 <= 0.0 && get3 != null) {
-                if (get3 != null) {
-                    heroCd2.cdList.remove(get3);
-                    get3.frames = 0.0;
-                    heroCd2.fastCheck.remove(get3.k);
-                }
-            } else {
-                if (get3 != null) {
-                    get3.frames = var122;
-                } else {
-                    var cdInst2: tool.Cooldown.CdInst;
-                    cdInst2 = new tool.Cooldown.CdInst(-1807745024, var122);
-                    heroCd2.fastCheck.set(-1807745024, cdInst2);
-                    heroCd2.cdList.push(cdInst2);
-                }
-            }
-        }
+        heroCd2._setF(-1807745024, 99999.0 * this.hero.cd.baseFps, false);
         var heroCd3: tool.Cooldown = this.hero.cd;
-        var var150: Float = Math.ffloor(99999.0 * this.hero.cd.baseFps * 1000.0) / 1000.0;
-        var get4: tool.Cooldown.CdInst = heroCd3.fastCheck.get(815792128);
-        if (get4 != null && var150 < get4.frames && false) {
-        } else {
-            if (var150 <= 0.0 && get4 != null) {
-                if (get4 != null) {
-                    heroCd3.cdList.remove(get4);
-                    get4.frames = 0.0;
-                    heroCd3.fastCheck.remove(get4.k);
-                }
-            } else {
-                if (get4 != null) {
-                    get4.frames = var150;
-                } else {
-                    var cdInst3: tool.Cooldown.CdInst;
-                    cdInst3 = new tool.Cooldown.CdInst(815792128, var150);
-                    heroCd3.fastCheck.set(815792128, cdInst3);
-                    heroCd3.cdList.push(cdInst3);
-                }
-            }
-        }
+        heroCd3._setF(815792128, 99999.0 * this.hero.cd.baseFps, false);
         var heroCd4: tool.Cooldown = this.hero.cd;
-        var var181: Float = Math.ffloor(99999.0 * this.hero.cd.baseFps * 1000.0) / 1000.0;
-        var get5: tool.Cooldown.CdInst = heroCd4.fastCheck.get(335544320);
-        if (get5 != null && var181 < get5.frames && false) {
-        } else {
-            if (var181 <= 0.0 && get5 != null) {
-                if (get5 != null) {
-                    heroCd4.cdList.remove(get5);
-                    get5.frames = 0.0;
-                    heroCd4.fastCheck.remove(get5.k);
-                }
-            } else {
-                if (get5 != null) {
-                    get5.frames = var181;
-                } else {
-                    var cdInst4: tool.Cooldown.CdInst;
-                    cdInst4 = new tool.Cooldown.CdInst(335544320, var181);
-                    heroCd4.fastCheck.set(335544320, cdInst4);
-                    heroCd4.cdList.push(cdInst4);
-                }
-            }
-        }
+        heroCd4._setF(335544320, 99999.0 * this.hero.cd.baseFps, false);
         var heroCd5: tool.Cooldown = this.hero.cd;
-        var var212: Float = Math.ffloor(99999.0 * this.hero.cd.baseFps * 1000.0) / 1000.0;
-        var get6: tool.Cooldown.CdInst = heroCd5.fastCheck.get(264241152);
-        if (get6 != null && var212 < get6.frames && false) {
-        } else {
-            if (var212 <= 0.0 && get6 != null) {
-                if (get6 != null) {
-                    heroCd5.cdList.remove(get6);
-                    get6.frames = 0.0;
-                    heroCd5.fastCheck.remove(get6.k);
-                }
-            } else {
-                if (get6 != null) {
-                    get6.frames = var212;
-                } else {
-                    var cdInst5: tool.Cooldown.CdInst;
-                    cdInst5 = new tool.Cooldown.CdInst(264241152, var212);
-                    heroCd5.fastCheck.set(264241152, cdInst5);
-                    heroCd5.cdList.push(cdInst5);
-                }
-            }
-        }
+        heroCd5._setF(264241152, 99999.0 * this.hero.cd.baseFps, false);
         var heroCd6: tool.Cooldown = this.hero.cd;
-        var var243: Float = Math.ffloor(99999.0 * this.hero.cd.baseFps * 1000.0) / 1000.0;
-        var get7: tool.Cooldown.CdInst = heroCd6.fastCheck.get(736100352);
-        if (get7 != null && var243 < get7.frames && false) {
-        } else {
-            if (var243 <= 0.0 && get7 != null) {
-                if (get7 != null) {
-                    heroCd6.cdList.remove(get7);
-                    get7.frames = 0.0;
-                    heroCd6.fastCheck.remove(get7.k);
-                }
-            } else {
-                if (get7 != null) {
-                    get7.frames = var243;
-                } else {
-                    var cdInst6: tool.Cooldown.CdInst;
-                    cdInst6 = new tool.Cooldown.CdInst(736100352, var243);
-                    heroCd6.fastCheck.set(736100352, cdInst6);
-                    heroCd6.cdList.push(cdInst6);
-                }
-            }
-        }
+        heroCd6._setF(736100352, 99999.0 * this.hero.cd.baseFps, false);
         var heroCd7: tool.Cooldown = this.hero.cd;
-        var var274: Float = Math.ffloor(99999.0 * this.hero.cd.baseFps * 1000.0) / 1000.0;
-        var get8: tool.Cooldown.CdInst = heroCd7.fastCheck.get(1258291199);
-        if (get8 != null && var274 < get8.frames && false) {
-        } else {
-            if (var274 <= 0.0 && get8 != null) {
-                if (get8 != null) {
-                    heroCd7.cdList.remove(get8);
-                    get8.frames = 0.0;
-                    heroCd7.fastCheck.remove(get8.k);
-                }
-            } else {
-                if (get8 != null) {
-                    get8.frames = var274;
-                } else {
-                    var cdInst7: tool.Cooldown.CdInst;
-                    cdInst7 = new tool.Cooldown.CdInst(1258291199, var274);
-                    heroCd7.fastCheck.set(1258291199, cdInst7);
-                    heroCd7.cdList.push(cdInst7);
-                }
-            }
-        }
+        heroCd7._setF(1258291199, 99999.0 * this.hero.cd.baseFps, false);
         var heroCd8: tool.Cooldown = this.hero.cd;
-        var var305: Float = Math.ffloor(99999.0 * this.hero.cd.baseFps * 1000.0) / 1000.0;
-        var get9: tool.Cooldown.CdInst = heroCd8.fastCheck.get(1256194049);
-        if (get9 != null && var305 < get9.frames && false) {
-        } else {
-            if (var305 <= 0.0 && get9 != null) {
-                if (get9 != null) {
-                    heroCd8.cdList.remove(get9);
-                    get9.frames = 0.0;
-                    heroCd8.fastCheck.remove(get9.k);
-                }
-            } else {
-                if (get9 != null) {
-                    get9.frames = var305;
-                } else {
-                    var cdInst8: tool.Cooldown.CdInst;
-                    cdInst8 = new tool.Cooldown.CdInst(1256194049, var305);
-                    heroCd8.fastCheck.set(1256194049, cdInst8);
-                    heroCd8.cdList.push(cdInst8);
-                }
-            }
-        }
+        heroCd8._setF(1256194049, 99999.0 * this.hero.cd.baseFps, false);
         this.hero.setAffectS(13, 99999.0);
         if (this.queen != null && this.queen.spr != null) {
             var corpse2: en.HeroDeadCorpse = this.corpse;
@@ -578,26 +438,7 @@ class FakeHeroDeath extends GameCinematic {
         this.cm.__add(function() {
         var cdInst: tool.Cooldown.CdInst;
         var heroCd: tool.Cooldown = this.hero.cd;
-        var var20: Float = Math.ffloor(2.0 * this.hero.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = heroCd.fastCheck.get(805306368);
-        if (get2 != null && var20 < get2.frames && false) {
-        } else {
-            if (var20 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    heroCd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    heroCd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var20;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(805306368, var20);
-                    heroCd.fastCheck.set(805306368, cdInst);
-                    heroCd.cdList.push(cdInst);
-                }
-            }
-        }
+        heroCd._setF(805306368, 2.0 * this.hero.cd.baseFps, false);
     }, 0, null);
         this.cm.__add(function(): Void {
 
@@ -722,26 +563,7 @@ class FakeHeroDeath extends GameCinematic {
         this.cm.__add(function() {
         var cdInst: tool.Cooldown.CdInst;
         var queenCd: tool.Cooldown = this.queen.cd;
-        var var20: Float = Math.ffloor(3.0 * this.queen.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = queenCd.fastCheck.get(-1755316224);
-        if (get2 != null && var20 < get2.frames && false) {
-        } else {
-            if (var20 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    queenCd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    queenCd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var20;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(-1755316224, var20);
-                    queenCd.fastCheck.set(-1755316224, cdInst);
-                    queenCd.cdList.push(cdInst);
-                }
-            }
-        }
+        queenCd._setF(-1755316224, 3.0 * this.queen.cd.baseFps, false);
     }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.track(this.hero, null);

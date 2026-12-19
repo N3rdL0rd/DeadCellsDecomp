@@ -29,27 +29,7 @@ class HeroDeathRespawn extends GameCinematic {
         super();
         HUD.ME.hideBossBar(true);
         var heroCd: tool.Cooldown = this.hero.cd;
-        var var75: Float = Math.ffloor(99999.0 * this.hero.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = heroCd.fastCheck.get(769654784);
-        if (get2 != null && var75 < get2.frames && false) {
-        } else {
-            if (var75 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    heroCd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    heroCd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var75;
-                } else {
-                    var cdInst: tool.Cooldown.CdInst;
-                    cdInst = new tool.Cooldown.CdInst(769654784, var75);
-                    heroCd.fastCheck.set(769654784, cdInst);
-                    heroCd.cdList.push(cdInst);
-                }
-            }
-        }
+        heroCd._setF(769654784, 99999.0 * this.hero.cd.baseFps, false);
         var mob: en.Mob;
         for (e1 in this.hero._level.entities) {
             e1.setAffectS(22, 99999.0);
@@ -72,27 +52,7 @@ class HeroDeathRespawn extends GameCinematic {
         this.containerBack.addChild(this.corpse.spr);
         pr.Game.ME.curLevel.viewport.track(this.corpse, null);
         var heroCd2: tool.Cooldown = this.hero.cd;
-        var var143: Float = Math.ffloor(99999.0 * this.hero.cd.baseFps * 1000.0) / 1000.0;
-        var get3: tool.Cooldown.CdInst = heroCd2.fastCheck.get(771751936);
-        if (get3 != null && var143 < get3.frames && false) {
-        } else {
-            if (var143 <= 0.0 && get3 != null) {
-                if (get3 != null) {
-                    heroCd2.cdList.remove(get3);
-                    get3.frames = 0.0;
-                    heroCd2.fastCheck.remove(get3.k);
-                }
-            } else {
-                if (get3 != null) {
-                    get3.frames = var143;
-                } else {
-                    var cdInst2: tool.Cooldown.CdInst;
-                    cdInst2 = new tool.Cooldown.CdInst(771751936, var143);
-                    heroCd2.fastCheck.set(771751936, cdInst2);
-                    heroCd2.cdList.push(cdInst2);
-                }
-            }
-        }
+        heroCd2._setF(771751936, 99999.0 * this.hero.cd.baseFps, false);
         this.respawnCx = this.hero.cx;
         this.respawnCy = this.hero.cy;
         this.hero.setPosCase(0, 0, null, null);

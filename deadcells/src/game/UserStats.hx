@@ -619,26 +619,7 @@ class UserStats implements hxbit.Serializable {
                 Achievements.setAchievement(EAchievement.BIOME_REACHED_DISTILLERY);
                 if (pr.Game.ME.hero != null && !pr.Game.ME.hero.weaponsManager.hasItemKindInMain("BarrelLauncher")) {
                     heroCd = pr.Game.ME.hero.cd;
-                    var315 = Math.ffloor(99999.0 * pr.Game.ME.hero.cd.baseFps * 1000.0) / 1000.0;
-                    get2 = heroCd.fastCheck.get(775946240);
-                    if (get2 != null && var315 < get2.frames && false) {
-                    } else {
-                        if (var315 <= 0.0 && get2 != null) {
-                            if (get2 != null) {
-                                heroCd.cdList.remove(get2);
-                                get2.frames = 0.0;
-                                heroCd.fastCheck.remove(get2.k);
-                            }
-                        } else {
-                            if (get2 != null) {
-                                get2.frames = var315;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(775946240, var315);
-                                heroCd.fastCheck.set(775946240, cdInst);
-                                heroCd.cdList.push(cdInst);
-                            }
-                        }
-                    }
+                    heroCd._setF(775946240, 99999.0 * pr.Game.ME.hero.cd.baseFps, false);
                 }
             case "DookuArena":
                 Achievements.setAchievement(EAchievement.BIOME_REACHED_DOOKU);

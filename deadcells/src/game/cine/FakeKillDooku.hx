@@ -690,26 +690,7 @@ class SpawnTheBeast extends Entity {
         gc.cm.__add(function() {
         var cdInst: tool.Cooldown.CdInst;
         var bossCd: tool.Cooldown = this.boss.cd;
-        var var20: Float = Math.ffloor(2.0 * this.boss.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = bossCd.fastCheck.get(180355072);
-        if (get2 != null && var20 < get2.frames && false) {
-        } else {
-            if (var20 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    bossCd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    bossCd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var20;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(180355072, var20);
-                    bossCd.fastCheck.set(180355072, cdInst);
-                    bossCd.cdList.push(cdInst);
-                }
-            }
-        }
+        bossCd._setF(180355072, 2.0 * this.boss.cd.baseFps, false);
     }, 0, null);
         gc.cm.__add(function(): Void {
         this.boss.unlockAi();

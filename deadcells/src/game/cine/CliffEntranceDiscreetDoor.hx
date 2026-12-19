@@ -124,26 +124,7 @@ class CliffEntranceDiscreetDoor extends GameCinematic {
                 } else {
                     var18 = get2.frames;
                 }
-                var37 = Math.ffloor(var18 / hero.cd.baseFps * 0.7 * heroCd2.baseFps * 1000.0) / 1000.0;
-                get3 = heroCd.fastCheck.get(226492416);
-                if (get3 != null && var37 < get3.frames && false) {
-                } else {
-                    if (var37 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            heroCd.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            heroCd.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var37;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(226492416, var37);
-                            heroCd.fastCheck.set(226492416, cdInst);
-                            heroCd.cdList.push(cdInst);
-                        }
-                    }
-                }
+                heroCd._setF(226492416, var18 / hero.cd.baseFps * 0.7 * heroCd2.baseFps, false);
                 hero.lastSay.hideBg();
                 hero.lastSay.tf.set_textColor(16777215);
             }
@@ -173,26 +154,7 @@ class CliffEntranceDiscreetDoor extends GameCinematic {
                 } else {
                     var18 = get2.frames;
                 }
-                var37 = Math.ffloor(var18 / hero.cd.baseFps * 0.7 * heroCd2.baseFps * 1000.0) / 1000.0;
-                get3 = heroCd.fastCheck.get(226492416);
-                if (get3 != null && var37 < get3.frames && false) {
-                } else {
-                    if (var37 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            heroCd.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            heroCd.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var37;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(226492416, var37);
-                            heroCd.fastCheck.set(226492416, cdInst);
-                            heroCd.cdList.push(cdInst);
-                        }
-                    }
-                }
+                heroCd._setF(226492416, var18 / hero.cd.baseFps * 0.7 * heroCd2.baseFps, false);
                 hero.lastSay.hideBg();
                 hero.lastSay.tf.set_textColor(16777215);
             }

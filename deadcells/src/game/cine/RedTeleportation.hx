@@ -59,26 +59,7 @@ class RedTeleportation extends GameCinematic {
         this.cm.__add(function() {
         var cdInst: tool.Cooldown.CdInst;
         var teleportCd: tool.Cooldown = teleport.cd;
-        var var16: Float = Math.ffloor(teleport.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = teleportCd.fastCheck.get(641728512);
-        if (get2 != null && var16 < get2.frames && false) {
-        } else {
-            if (var16 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    teleportCd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    teleportCd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var16;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(641728512, var16);
-                    teleportCd.fastCheck.set(641728512, cdInst);
-                    teleportCd.cdList.push(cdInst);
-                }
-            }
-        }
+        teleportCd._setF(641728512, teleport.cd.baseFps, false);
     }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.fx.electricPillar((teleport.cx + teleport.xr) * 24.0, (teleport.cy + teleport.yr) * 24.0, 24.0, 60.0, 2071776);
@@ -129,26 +110,7 @@ class RedTeleportation extends GameCinematic {
         this.cm.__add(function() {
         var cdInst: tool.Cooldown.CdInst;
         var arrivalCd: tool.Cooldown = arrival.cd;
-        var var16: Float = Math.ffloor(arrival.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = arrivalCd.fastCheck.get(641728512);
-        if (get2 != null && var16 < get2.frames && false) {
-        } else {
-            if (var16 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    arrivalCd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    arrivalCd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var16;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(641728512, var16);
-                    arrivalCd.fastCheck.set(641728512, cdInst);
-                    arrivalCd.cdList.push(cdInst);
-                }
-            }
-        }
+        arrivalCd._setF(641728512, arrival.cd.baseFps, false);
     }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.fx.electricPillar((arrival.cx + arrival.xr) * 24.0, (arrival.cy + arrival.yr) * 24.0, 24.0, 60.0, 2071776);

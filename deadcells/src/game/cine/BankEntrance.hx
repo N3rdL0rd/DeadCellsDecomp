@@ -191,26 +191,7 @@ class BankEntrance extends GameCinematic {
                 } else {
                     var19 = get2.frames;
                 }
-                var38 = Math.ffloor(var19 / arg0WalkTo.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
-                get3 = cd2.fastCheck.get(226492416);
-                if (get3 != null && var38 < get3.frames && false) {
-                } else {
-                    if (var38 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            cd2.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            cd2.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var38;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(226492416, var38);
-                            cd2.fastCheck.set(226492416, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
+                cd2._setF(226492416, var19 / arg0WalkTo.cd.baseFps * 0.7 * cd3.baseFps, false);
                 arg0WalkTo.lastSay.hideBg();
                 arg0WalkTo.lastSay.tf.set_textColor(16777215);
             }
@@ -241,26 +222,7 @@ class BankEntrance extends GameCinematic {
                 } else {
                     var19 = get2.frames;
                 }
-                var38 = Math.ffloor(var19 / arg0WalkTo.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
-                get3 = cd2.fastCheck.get(226492416);
-                if (get3 != null && var38 < get3.frames && false) {
-                } else {
-                    if (var38 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            cd2.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            cd2.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var38;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(226492416, var38);
-                            cd2.fastCheck.set(226492416, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
+                cd2._setF(226492416, var19 / arg0WalkTo.cd.baseFps * 0.7 * cd3.baseFps, false);
                 arg0WalkTo.lastSay.hideBg();
                 arg0WalkTo.lastSay.tf.set_textColor(16777215);
             }
