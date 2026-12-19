@@ -81,11 +81,11 @@ class MagicMissile extends en.Bullet {
         this.sprScaleY = 2.0;
         this.spr.blendMode = h2d.BlendMode.Add;
         var color2: Int = this.color;
-        var var110: Float = color2 >>> 16;
+        var var110: Float = ((color2 >>> 16 : UInt));
         var var31: Float = var110 + ((16777215 >>> 16) - var110) * 0.7;
-        var var120: Float = color2 >>> 8 & 255;
+        var var120: Float = ((color2 >>> 8 & 255 : UInt));
         var var128: Float = var120 + ((16777215 >>> 8 & 255) - var120) * 0.7;
-        var var131: Float = color2 & 255;
+        var var131: Float = (color2 & 255 : UInt);
         var var137: Float = var131 + ((16777215 & 255) - var131) * 0.7;
         var var160: Int = Std.int((var31 > 0.0 ? var31 + 0.5 : (var31 < 0.0 ? var31 - 0.5 : 0.0))) << 16 | Std.int((var128 > 0.0 ? var128 + 0.5 : (var128 < 0.0 ? var128 - 0.5 : 0.0))) << 8 | Std.int((var137 > 0.0 ? var137 + 0.5 : (var137 < 0.0 ? var137 - 0.5 : 0.0)));
         var sprColor: h3d.Vector = this.spr.color;

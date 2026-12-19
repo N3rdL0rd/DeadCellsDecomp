@@ -4664,12 +4664,12 @@ class FlyingSword extends en.Pet {
                 var37 = this._baseInfCache;
             }
             var var159: Float = remainingTime / cast(var37.props.lock, Float);
-            var var165: Float = (propsColor2 >>> 16 & 255) / (cast 255);
-            var var172: Float = (propsColor2 >>> 8 & 255) / (cast 255);
-            var var177: Float = (propsColor2 & 255) / (cast 255);
-            var var184: Float = (propsColor >>> 16 & 255) / (cast 255);
-            var var191: Float = (propsColor >>> 8 & 255) / (cast 255);
-            var var196: Float = (propsColor & 255) / (cast 255);
+            var var165: Float = (((propsColor2 >>> 16) & 255 : UInt)) / (cast 255);
+            var var172: Float = (((propsColor2 >>> 8 & 255 : UInt))) / (cast 255);
+            var var177: Float = ((propsColor2 & 255 : UInt)) / (cast 255);
+            var var184: Float = (((propsColor >>> 16) & 255 : UInt)) / (cast 255);
+            var var191: Float = (((propsColor >>> 8 & 255 : UInt))) / (cast 255);
+            var var196: Float = ((propsColor & 255 : UInt)) / (cast 255);
             var max2: Float = Math.max(0.0, var159);
             var min2: Float = Math.min(1.0, max2);
             super.setGlowColor(Std.int((var165 + (var184 - var165) * min2) * 255.0) << 16 | Std.int((var172 + (var191 - var172) * min2) * 255.0) << 8 | Std.int((var177 + (var196 - var177) * min2) * 255.0), null, null, null);

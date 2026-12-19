@@ -133,12 +133,12 @@ class Shocker extends en.Mob {
             this._infos = get4;
         }
         var glowOuterColor2: Int = cast(this._infos.glowOuterColor, Int);
-        var var94: Float = glowInnerColor2 >>> 16;
-        var var100: Float = var94 + ((glowOuterColor2 >>> 16) - var94) * this_;
-        var var105: Float = glowInnerColor2 >>> 8 & 255;
-        var var113: Float = var105 + ((glowOuterColor2 >>> 8 & 255) - var105) * this_;
-        var var116: Float = glowInnerColor2 & 255;
-        var var27: Float = var116 + ((glowOuterColor2 & 255) - var116) * this_;
+        var var94: Float = ((glowInnerColor2 >>> 16 : UInt));
+        var var100: Float = var94 + ((((glowOuterColor2 >>> 16 : UInt))) - var94) * this_;
+        var var105: Float = ((glowInnerColor2 >>> 8 & 255 : UInt));
+        var var113: Float = var105 + ((((glowOuterColor2 >>> 8 & 255 : UInt))) - var105) * this_;
+        var var116: Float = (glowInnerColor2 & 255 : UInt);
+        var var27: Float = var116 + (((glowOuterColor2 & 255 : UInt)) - var116) * this_;
         var var142: Int = Std.int((var100 > 0.0 ? var100 + 0.5 : (var100 < 0.0 ? var100 - 0.5 : 0.0))) << 16 | Std.int((var113 > 0.0 ? var113 + 0.5 : (var113 < 0.0 ? var113 - 0.5 : 0.0))) << 8 | Std.int((var27 > 0.0 ? var27 + 0.5 : (var27 < 0.0 ? var27 - 0.5 : 0.0)));
         this.setGlowColor(var142, null, null, null);
         return;

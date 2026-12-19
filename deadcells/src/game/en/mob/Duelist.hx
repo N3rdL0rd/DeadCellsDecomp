@@ -777,13 +777,13 @@ class Duelist extends en.Mob {
         }
         var propsColor: Int = cast((switch (arg0) { case __ClosureCtx_12888.Ctx(__param, _): __param; })._infos.props.color, Int);
         var var114: Float = 16777215 >>> 16;
-        var var120: Float = var114 + ((propsColor >>> 16) - var114) * 1.0;
+        var var120: Float = var114 + ((((propsColor >>> 16 : UInt))) - var114) * 1.0;
         p.r = Std.int((var120 > 0.0 ? var120 + 0.5 : (var120 < 0.0 ? var120 - 0.5 : 0.0))) / 255.0;
         var var134: Float = 16777215 >>> 8 & 255;
-        var var141: Float = var134 + ((propsColor >>> 8 & 255) - var134) * 1.0;
+        var var141: Float = var134 + ((((propsColor >>> 8 & 255 : UInt))) - var134) * 1.0;
         p.g = Std.int((var141 > 0.0 ? var141 + 0.5 : (var141 < 0.0 ? var141 - 0.5 : 0.0))) / 255.0;
         var var153: Float = 16777215 & 255;
-        var var158: Float = var153 + ((propsColor & 255) - var153) * 1.0;
+        var var158: Float = var153 + (((propsColor & 255 : UInt)) - var153) * 1.0;
         p.b = Std.int((var158 > 0.0 ? var158 + 0.5 : (var158 < 0.0 ? var158 - 0.5 : 0.0))) / 255.0;
         return;
     };

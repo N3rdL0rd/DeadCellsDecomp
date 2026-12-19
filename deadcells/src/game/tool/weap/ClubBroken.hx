@@ -322,14 +322,14 @@ class ClubBroken extends tool.Cooldown.Weapon {
             p = fx.allocMid(fxTile._fxGibWood[Std.random(fxTile._fxGibWood.length)], (hero.cx + hero.xr) * 24.0 + rnd(0.0, 30.0, true), (hero.cy + hero.yr) * 24.0 - rnd(6.0, 8.0), (null : { var __alloc: Int; }));
             p.setFadeS(rnd(0.4, 0.8), 0.1, 0.2);
             var var233: Float = 16777215 >>> 16;
-            var var238: Float = ((c >>> 16) - var233) * 1.0;
+            var var238: Float = ((((c >>> 16 : UInt))) - var233) * 1.0;
             var var239: Float = var233 + var238;
             p.r = Std.int((var233 + var238 > 0.0 ? var239 + 0.5 : (var239 < 0.0 ? var239 - 0.5 : 0.0))) / 255.0;
             var var254: Float = 16777215 >>> 8 & 255;
-            var var262: Float = var254 + ((c >>> 8 & 255) - var254) * 1.0;
+            var var262: Float = var254 + ((((c >>> 8 & 255 : UInt))) - var254) * 1.0;
             p.g = Std.int((var262 > 0.0 ? var262 + 0.5 : (var262 < 0.0 ? var262 - 0.5 : 0.0))) / 255.0;
             var var275: Float = 16777215 & 255;
-            var var280: Float = ((c & 255) - var275) * 1.0;
+            var var280: Float = (((c & 255 : UInt)) - var275) * 1.0;
             var var281: Float = var275 + var280;
             p.b = Std.int((var275 + var280 > 0.0 ? var281 + 0.5 : (var281 < 0.0 ? var281 - 0.5 : 0.0))) / 255.0;
             p.dx = rnd(0.0, 2.0) * (p.x < (hero.cx + hero.xr) * 24.0 ? 1 : -1);
@@ -356,14 +356,14 @@ class ClubBroken extends tool.Cooldown.Weapon {
             }
             p.maxAlpha = var378;
             var var384: Float = 16777215 >>> 16;
-            var var389: Float = ((c >>> 16) - var384) * 1.0;
+            var var389: Float = ((((c >>> 16 : UInt))) - var384) * 1.0;
             var var390: Float = var384 + var389;
             p.r = Std.int((var384 + var389 > 0.0 ? var390 + 0.5 : (var390 < 0.0 ? var390 - 0.5 : 0.0))) / 255.0;
             var var405: Float = 16777215 >>> 8 & 255;
-            var var413: Float = var405 + ((c >>> 8 & 255) - var405) * 1.0;
+            var var413: Float = var405 + ((((c >>> 8 & 255 : UInt))) - var405) * 1.0;
             p.g = Std.int((var413 > 0.0 ? var413 + 0.5 : (var413 < 0.0 ? var413 - 0.5 : 0.0))) / 255.0;
             var var426: Float = 16777215 & 255;
-            var var431: Float = ((c & 255) - var426) * 1.0;
+            var var431: Float = (((c & 255 : UInt)) - var426) * 1.0;
             var var432: Float = var426 + var431;
             p.b = Std.int((var426 + var431 > 0.0 ? var432 + 0.5 : (var432 < 0.0 ? var432 - 0.5 : 0.0))) / 255.0;
             p.dx = rnd(0.0, 2.0, true);

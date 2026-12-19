@@ -164,13 +164,13 @@ class BossRushDoor extends en.Interactive {
         var gadd3: HSpriteBE = this.gadd;
         var glowColor2: Int = this.glowColor;
         var var189: Float = 16777215 >>> 16;
-        var var58: Float = var189 + ((glowColor2 >>> 16) - var189) * 1.0;
+        var var58: Float = var189 + ((((glowColor2 >>> 16 : UInt))) - var189) * 1.0;
         gadd3.r = Std.int((var58 > 0.0 ? var58 + 0.5 : (var58 < 0.0 ? var58 - 0.5 : 0.0))) / 255.0;
         var var207: Float = 16777215 >>> 8 & 255;
-        var var214: Float = var207 + ((glowColor2 >>> 8 & 255) - var207) * 1.0;
+        var var214: Float = var207 + ((((glowColor2 >>> 8 & 255 : UInt))) - var207) * 1.0;
         gadd3.g = Std.int((var214 > 0.0 ? var214 + 0.5 : (var214 < 0.0 ? var214 - 0.5 : 0.0))) / 255.0;
         var var226: Float = 16777215 & 255;
-        var var231: Float = var226 + ((glowColor2 & 255) - var226) * 1.0;
+        var var231: Float = var226 + (((glowColor2 & 255 : UInt)) - var226) * 1.0;
         gadd3.b = Std.int((var231 > 0.0 ? var231 + 0.5 : (var231 < 0.0 ? var231 - 0.5 : 0.0))) / 255.0;
         this.gadd.a = 1.0;
         var var243: Null<Float> = 0.5;

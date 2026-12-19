@@ -130,12 +130,12 @@ class LockedDoorButton extends en.Interactive {
         var var189: Int;
         switch (var141) {
             case 1:
-                var var143: Float = var111 >>> 16;
-                var var68: Float = var143 + ((var140 >>> 16) - var143) * 0.5;
-                var var152: Float = var111 >>> 8 & 255;
-                var var159: Float = var152 + ((var140 >>> 8 & 255) - var152) * 0.5;
-                var var162: Float = var111 & 255;
-                var var167: Float = var162 + ((var140 & 255) - var162) * 0.5;
+                var var143: Float = ((var111 >>> 16 : UInt));
+                var var68: Float = var143 + ((((var140 >>> 16 : UInt))) - var143) * 0.5;
+                var var152: Float = ((var111 >>> 8 & 255 : UInt));
+                var var159: Float = var152 + ((((var140 >>> 8 & 255 : UInt))) - var152) * 0.5;
+                var var162: Float = (var111 & 255 : UInt);
+                var var167: Float = var162 + (((var140 & 255 : UInt)) - var162) * 0.5;
                 var189 = Std.int((var68 > 0.0 ? var68 + 0.5 : (var68 < 0.0 ? var68 - 0.5 : 0.0))) << 16 | Std.int((var159 > 0.0 ? var159 + 0.5 : (var159 < 0.0 ? var159 - 0.5 : 0.0))) << 8 | Std.int((var167 > 0.0 ? var167 + 0.5 : (var167 < 0.0 ? var167 - 0.5 : 0.0)));
             case 4:
                 var var77: { var b: Int; var g: Int; var r: Int; } = cast var111;
@@ -148,11 +148,11 @@ class LockedDoorButton extends en.Interactive {
             default:
                 throw "error";
         }
-        var var223: Float = var189 >>> 16;
+        var var223: Float = ((var189 >>> 16 : UInt));
         var var231: Float = var223 + ((0 >>> 16) - var223) * 0.6;
-        var var236: Float = var189 >>> 8 & 255;
+        var var236: Float = ((var189 >>> 8 & 255 : UInt));
         var var246: Float = var236 + ((0 >>> 8 & 255) - var236) * 0.6;
-        var var249: Float = var189 & 255;
+        var var249: Float = (var189 & 255 : UInt);
         var var257: Float = var249 + ((0 & 255) - var249) * 0.6;
         super.colorize(Std.int((var231 > 0.0 ? var231 + 0.5 : (var231 < 0.0 ? var231 - 0.5 : 0.0))) << 16 | Std.int((var246 > 0.0 ? var246 + 0.5 : (var246 < 0.0 ? var246 - 0.5 : 0.0))) << 8 | Std.int((var257 > 0.0 ? var257 + 0.5 : (var257 < 0.0 ? var257 - 0.5 : 0.0))), 0.5);
         super.set_sprAlpha(0.75);

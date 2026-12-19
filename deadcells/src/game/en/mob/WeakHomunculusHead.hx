@@ -1781,13 +1781,13 @@ class WeakHomunculusHead extends Entity {
             }
             var propsColor: Int = cast(body2._infos.props.color, Int);
             var var1412: Float = 16777215 >>> 16;
-            var var1418: Float = var1412 + ((propsColor >>> 16) - var1412) * 1.0;
+            var var1418: Float = var1412 + ((((propsColor >>> 16 : UInt))) - var1412) * 1.0;
             p.r = Std.int((var1418 > 0.0 ? var1418 + 0.5 : (var1418 < 0.0 ? var1418 - 0.5 : 0.0))) / 255.0;
             var var1433: Float = 16777215 >>> 8 & 255;
-            var var1441: Float = var1433 + ((propsColor >>> 8 & 255) - var1433) * 1.0;
+            var var1441: Float = var1433 + ((((propsColor >>> 8 & 255 : UInt))) - var1433) * 1.0;
             p.g = Std.int((var1441 > 0.0 ? var1441 + 0.5 : (var1441 < 0.0 ? var1441 - 0.5 : 0.0))) / 255.0;
             var var1454: Float = 16777215 & 255;
-            var var1460: Float = var1454 + ((propsColor & 255) - var1454) * 1.0;
+            var var1460: Float = var1454 + (((propsColor & 255 : UInt)) - var1454) * 1.0;
             p.b = Std.int((var1460 > 0.0 ? var1460 + 0.5 : (var1460 < 0.0 ? var1460 - 0.5 : 0.0))) / 255.0;
             p.setFadeS(0.2 + Math.random() * 0.2, 0.1, 0.5);
             var random2: Float = Math.random();
@@ -1806,13 +1806,13 @@ class WeakHomunculusHead extends Entity {
             }
             var propsColor2: Int = cast(body4._infos.props.color, Int);
             var var1565: Float = 16777215 >>> 16;
-            var var1571: Float = var1565 + ((propsColor2 >>> 16) - var1565) * 1.0;
+            var var1571: Float = var1565 + ((((propsColor2 >>> 16 : UInt))) - var1565) * 1.0;
             p.r = Std.int((var1571 > 0.0 ? var1571 + 0.5 : (var1571 < 0.0 ? var1571 - 0.5 : 0.0))) / 255.0;
             var var1586: Float = 16777215 >>> 8 & 255;
-            var var1594: Float = var1586 + ((propsColor2 >>> 8 & 255) - var1586) * 1.0;
+            var var1594: Float = var1586 + ((((propsColor2 >>> 8 & 255 : UInt))) - var1586) * 1.0;
             p.g = Std.int((var1594 > 0.0 ? var1594 + 0.5 : (var1594 < 0.0 ? var1594 - 0.5 : 0.0))) / 255.0;
             var var1607: Float = 16777215 & 255;
-            var var1613: Float = var1607 + ((propsColor2 & 255) - var1607) * 1.0;
+            var var1613: Float = var1607 + (((propsColor2 & 255 : UInt)) - var1607) * 1.0;
             p.b = Std.int((var1613 > 0.0 ? var1613 + 0.5 : (var1613 < 0.0 ? var1613 - 0.5 : 0.0))) / 255.0;
             p.setFadeS(0.2 + Math.random() * 0.2, 0.1, 0.5);
             var random3: Float = Math.random();

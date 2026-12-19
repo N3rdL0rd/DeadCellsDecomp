@@ -262,12 +262,12 @@ class Orb extends en.Bullet {
             var var53: Int = (this.cd.fastCheck.exists(-1927282688) ? 16745984 : this.startColor);
             var endColor2: Int = this.endColor;
             var var57: Float = 1.0 - this.cd._getRatio(-1979711488);
-            var var59: Float = var53 >>> 16;
-            var var64: Float = var59 + ((endColor2 >>> 16) - var59) * var57;
-            var var69: Float = var53 >>> 8 & 255;
-            var var20: Float = var69 + ((endColor2 >>> 8 & 255) - var69) * var57;
-            var var78: Float = var53 & 255;
-            var var22: Float = var78 + ((endColor2 & 255) - var78) * var57;
+            var var59: Float = ((var53 >>> 16 : UInt));
+            var var64: Float = var59 + ((((endColor2 >>> 16 : UInt))) - var59) * var57;
+            var var69: Float = ((var53 >>> 8 & 255 : UInt));
+            var var20: Float = var69 + ((((endColor2 >>> 8 & 255 : UInt))) - var69) * var57;
+            var var78: Float = (var53 & 255 : UInt);
+            var var22: Float = var78 + (((endColor2 & 255 : UInt)) - var78) * var57;
             var color: Int = Std.int((var64 > 0.0 ? var64 + 0.5 : (var64 < 0.0 ? var64 - 0.5 : 0.0))) << 16 | Std.int((var20 > 0.0 ? var20 + 0.5 : (var20 < 0.0 ? var20 - 0.5 : 0.0))) << 8 | Std.int((var22 > 0.0 ? var22 + 0.5 : (var22 < 0.0 ? var22 - 0.5 : 0.0)));
             this._level.fx.orb((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dx * 24.0, this.radius, color);
         }

@@ -559,15 +559,15 @@ class QueenArena extends BiomeDisp {
                     p = fx.allocExternal(sbFireFront, tile2, var80, var81, (null : { var __alloc: Int; }));
                     frontInfColor = cast(frontInf.color, Int);
                     var81 = 16777215 >>> 16;
-                    var170 = frontInfColor >>> 16;
+                    var170 = (frontInfColor >>> 16);
                     var173 = var81 + (var170 - var81) * 1.0;
                     p.r = Std.int((var81 + (var170 - var81) * 1.0 > 0.0 ? var173 + 0.5 : (var173 < 0.0 ? var173 - 0.5 : 0.0))) / 255.0;
                     var187 = 16777215 >>> 8 & 255;
-                    var102 = frontInfColor >>> 8 & 255;
+                    var102 = (frontInfColor >>> 8 & 255);
                     var194 = var187 + (var102 - var187) * 1.0;
                     p.g = Std.int((var187 + (var102 - var187) * 1.0 > 0.0 ? var194 + 0.5 : (var194 < 0.0 ? var194 - 0.5 : 0.0))) / 255.0;
                     var206 = 16777215 & 255;
-                    var104 = frontInfColor & 255;
+                    var104 = (frontInfColor & 255 : UInt);
                     var211 = var206 + (var104 - var206) * 1.0;
                     p.b = Std.int((var206 + (var104 - var206) * 1.0 > 0.0 ? var211 + 0.5 : (var211 < 0.0 ? var211 - 0.5 : 0.0))) / 255.0;
                     p.setFadeS(rnd(0.7, 1.0), 0.0, 1.0);

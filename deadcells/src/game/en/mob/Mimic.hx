@@ -500,13 +500,13 @@ class Mimic extends en.Mob {
         p.animXr = 0.0;
         p.animYr = 0.5;
         var var96: Float = 16777215 >>> 16;
-        var var102: Float = var96 + ((color >>> 16) - var96) * 1.0;
+        var var102: Float = var96 + ((((color >>> 16 : UInt))) - var96) * 1.0;
         p.r = Std.int((var102 > 0.0 ? var102 + 0.5 : (var102 < 0.0 ? var102 - 0.5 : 0.0))) / 255.0;
         var var116: Float = 16777215 >>> 8 & 255;
-        var var123: Float = var116 + ((color >>> 8 & 255) - var116) * 1.0;
+        var var123: Float = var116 + ((((color >>> 8 & 255 : UInt))) - var116) * 1.0;
         p.g = Std.int((var123 > 0.0 ? var123 + 0.5 : (var123 < 0.0 ? var123 - 0.5 : 0.0))) / 255.0;
         var var134: Float = 16777215 & 255;
-        var var139: Float = var134 + ((color & 255) - var134) * 1.0;
+        var var139: Float = var134 + (((color & 255 : UInt)) - var134) * 1.0;
         p.b = Std.int((var139 > 0.0 ? var139 + 0.5 : (var139 < 0.0 ? var139 - 0.5 : 0.0))) / 255.0;
         p.rotation = angle;
         p.a = alpha;

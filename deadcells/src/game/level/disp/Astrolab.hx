@@ -845,14 +845,14 @@ class Astrolab extends BiomeDisp {
                     throw "error";
             }
             var var266: Float = 16777215 >>> 16;
-            var var271: Float = ((var229 >>> 16) - var266) * 1.0;
+            var var271: Float = ((((var229 >>> 16 : UInt))) - var266) * 1.0;
             var var272: Float = var266 + var271;
             e.r = Std.int((var266 + var271 > 0.0 ? var272 + 0.5 : (var272 < 0.0 ? var272 - 0.5 : 0.0))) / 255.0;
             var var287: Float = 16777215 >>> 8 & 255;
-            var var295: Float = var287 + ((var229 >>> 8 & 255) - var287) * 1.0;
+            var var295: Float = var287 + ((((var229 >>> 8 & 255 : UInt))) - var287) * 1.0;
             e.g = Std.int((var295 > 0.0 ? var295 + 0.5 : (var295 < 0.0 ? var295 - 0.5 : 0.0))) / 255.0;
             var var308: Float = 16777215 & 255;
-            var var313: Float = ((var229 & 255) - var308) * 1.0;
+            var var313: Float = (((var229 & 255 : UInt)) - var308) * 1.0;
             var var314: Float = var308 + var313;
             e.b = Std.int((var308 + var313 > 0.0 ? var314 + 0.5 : (var314 < 0.0 ? var314 - 0.5 : 0.0))) / 255.0;
             var rng4: Rand = this.rng;
@@ -1009,22 +1009,22 @@ class Astrolab extends BiomeDisp {
                     throw "error";
             }
             var var231: Float = 16777215 >>> 16;
-            var var237: Float = var231 + ((c >>> 16) - var231) * 1.0;
+            var var237: Float = var231 + ((((c >>> 16 : UInt))) - var231) * 1.0;
             p.r = Std.int((var237 > 0.0 ? var237 + 0.5 : (var237 < 0.0 ? var237 - 0.5 : 0.0))) / 255.0;
             var var252: Float = 16777215 >>> 8 & 255;
-            var var260: Float = var252 + ((c >>> 8 & 255) - var252) * 1.0;
+            var var260: Float = var252 + ((((c >>> 8 & 255 : UInt))) - var252) * 1.0;
             p.g = Std.int((var260 > 0.0 ? var260 + 0.5 : (var260 < 0.0 ? var260 - 0.5 : 0.0))) / 255.0;
             var var273: Float = 16777215 & 255;
-            var var279: Float = var273 + ((c & 255) - var273) * 1.0;
+            var var279: Float = var273 + (((c & 255 : UInt)) - var273) * 1.0;
             p.b = Std.int((var279 > 0.0 ? var279 + 0.5 : (var279 < 0.0 ? var279 - 0.5 : 0.0))) / 255.0;
             var var292: Float = 16777215 >>> 16;
-            var var298: Float = var292 + ((c >>> 16) - var292) * 1.0;
+            var var298: Float = var292 + ((((c >>> 16 : UInt))) - var292) * 1.0;
             p2.r = Std.int((var298 > 0.0 ? var298 + 0.5 : (var298 < 0.0 ? var298 - 0.5 : 0.0))) / 255.0;
             var var313: Float = 16777215 >>> 8 & 255;
-            var var321: Float = var313 + ((c >>> 8 & 255) - var313) * 1.0;
+            var var321: Float = var313 + ((((c >>> 8 & 255 : UInt))) - var313) * 1.0;
             p2.g = Std.int((var321 > 0.0 ? var321 + 0.5 : (var321 < 0.0 ? var321 - 0.5 : 0.0))) / 255.0;
             var var334: Float = 16777215 & 255;
-            var var340: Float = var334 + ((c & 255) - var334) * 1.0;
+            var var340: Float = var334 + (((c & 255 : UInt)) - var334) * 1.0;
             p2.b = Std.int((var340 > 0.0 ? var340 + 0.5 : (var340 < 0.0 ? var340 - 0.5 : 0.0))) / 255.0;
             this.starAccu -= 16.0;
         }

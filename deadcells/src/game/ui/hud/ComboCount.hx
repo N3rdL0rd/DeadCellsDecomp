@@ -183,12 +183,12 @@ class ComboCount extends h2d.Flow {
             var startColor2: Int = this.startColor;
             var endColorS12: Int = this.endColorS1;
             var var81: Float = lerpPos * 3.0;
-            var var82: Float = startColor2 >>> 16;
-            var var22: Float = var82 + ((endColorS12 >>> 16) - var82) * var81;
-            var var91: Float = startColor2 >>> 8 & 255;
-            var var24: Float = var91 + ((endColorS12 >>> 8 & 255) - var91) * var81;
-            var var100: Float = startColor2 & 255;
-            var var26: Float = var100 + ((endColorS12 & 255) - var100) * var81;
+            var var82: Float = ((startColor2 >>> 16 : UInt));
+            var var22: Float = var82 + ((((endColorS12 >>> 16 : UInt))) - var82) * var81;
+            var var91: Float = ((startColor2 >>> 8 & 255 : UInt));
+            var var24: Float = var91 + ((((endColorS12 >>> 8 & 255 : UInt))) - var91) * var81;
+            var var100: Float = (startColor2 & 255 : UInt);
+            var var26: Float = var100 + (((endColorS12 & 255 : UInt)) - var100) * var81;
             this.text.set_textColor(Std.int((var22 > 0.0 ? var22 + 0.5 : (var22 < 0.0 ? var22 - 0.5 : 0.0))) << 16 | Std.int((var24 > 0.0 ? var24 + 0.5 : (var24 < 0.0 ? var24 - 0.5 : 0.0))) << 8 | Std.int((var26 > 0.0 ? var26 + 0.5 : (var26 < 0.0 ? var26 - 0.5 : 0.0))));
         } else {
             if (lerpPos > 0.33 && lerpPos <= 0.66) {
@@ -199,17 +199,17 @@ class ComboCount extends h2d.Flow {
                 var var136: Float;
                 var136 = (lerpPos - 0.33) * 3.0;
                 var var139: Float;
-                var139 = endColorS13 >>> 16;
+                var139 = (endColorS13 >>> 16);
                 var var145: Float;
-                var145 = var139 + ((endColorS22 >>> 16) - var139) * var136;
+                var145 = var139 + (((endColorS22 >>> 16)) - var139) * var136;
                 var var150: Float;
-                var150 = endColorS13 >>> 8 & 255;
+                var150 = (endColorS13 >>> 8 & 255);
                 var var158: Float;
-                var158 = var150 + ((endColorS22 >>> 8 & 255) - var150) * var136;
+                var158 = var150 + (((endColorS22 >>> 8 & 255)) - var150) * var136;
                 var var161: Float;
-                var161 = endColorS13 & 255;
+                var161 = (endColorS13 & 255 : UInt);
                 var var167: Float;
-                var167 = var161 + ((endColorS22 & 255) - var161) * var136;
+                var167 = var161 + (((endColorS22 & 255 : UInt)) - var161) * var136;
                 this.text.set_textColor(Std.int((var145 > 0.0 ? var145 + 0.5 : (var145 < 0.0 ? var145 - 0.5 : 0.0))) << 16 | Std.int((var158 > 0.0 ? var158 + 0.5 : (var158 < 0.0 ? var158 - 0.5 : 0.0))) << 8 | Std.int((var167 > 0.0 ? var167 + 0.5 : (var167 < 0.0 ? var167 - 0.5 : 0.0))));
             } else {
                 if (lerpPos > 0.66) {
@@ -220,17 +220,17 @@ class ComboCount extends h2d.Flow {
                     var var200: Float;
                     var200 = (lerpPos - 0.66) * 3.0;
                     var var203: Float;
-                    var203 = endColorS23 >>> 16;
+                    var203 = (endColorS23 >>> 16);
                     var var209: Float;
-                    var209 = var203 + ((endColorS32 >>> 16) - var203) * var200;
+                    var209 = var203 + (((endColorS32 >>> 16)) - var203) * var200;
                     var var214: Float;
-                    var214 = endColorS23 >>> 8 & 255;
+                    var214 = (endColorS23 >>> 8 & 255);
                     var var222: Float;
-                    var222 = var214 + ((endColorS32 >>> 8 & 255) - var214) * var200;
+                    var222 = var214 + (((endColorS32 >>> 8 & 255)) - var214) * var200;
                     var var225: Float;
-                    var225 = endColorS23 & 255;
+                    var225 = (endColorS23 & 255 : UInt);
                     var var231: Float;
-                    var231 = var225 + ((endColorS32 & 255) - var225) * var200;
+                    var231 = var225 + (((endColorS32 & 255 : UInt)) - var225) * var200;
                     this.text.set_textColor(Std.int((var209 > 0.0 ? var209 + 0.5 : (var209 < 0.0 ? var209 - 0.5 : 0.0))) << 16 | Std.int((var222 > 0.0 ? var222 + 0.5 : (var222 < 0.0 ? var222 - 0.5 : 0.0))) << 8 | Std.int((var231 > 0.0 ? var231 + 0.5 : (var231 < 0.0 ? var231 - 0.5 : 0.0))));
                 }
             }

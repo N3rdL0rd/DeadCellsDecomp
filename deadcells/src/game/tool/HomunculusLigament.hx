@@ -57,13 +57,13 @@ class HomunculusLigament {
                 }
                 var var87: Float = cast(var85, Float);
                 var var90: Float = 16777215 >>> 16;
-                var var95: Float = var90 + ((var82 >>> 16) - var90) * var87;
+                var var95: Float = var90 + ((((var82 >>> 16 : UInt))) - var90) * var87;
                 e.r = Std.int((var95 > 0.0 ? var95 + 0.5 : (var95 < 0.0 ? var95 - 0.5 : 0.0))) / 255.0;
                 var var109: Float = 16777215 >>> 8 & 255;
-                var var116: Float = var109 + ((var82 >>> 8 & 255) - var109) * var87;
+                var var116: Float = var109 + ((((var82 >>> 8 & 255 : UInt))) - var109) * var87;
                 e.g = Std.int((var116 > 0.0 ? var116 + 0.5 : (var116 < 0.0 ? var116 - 0.5 : 0.0))) / 255.0;
                 var var128: Float = 16777215 & 255;
-                var var133: Float = var128 + ((var82 & 255) - var128) * var87;
+                var var133: Float = var128 + (((var82 & 255 : UInt)) - var128) * var87;
                 e.b = Std.int((var133 > 0.0 ? var133 + 0.5 : (var133 < 0.0 ? var133 - 0.5 : 0.0))) / 255.0;
             }
             this.parts.push(e);

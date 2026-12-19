@@ -354,13 +354,13 @@ class QueenRapier extends tool.Cooldown.Weapon {
         p.animXr = 0.5;
         p.animYr = 0.5;
         var var175: Float = 16777215 >>> 16;
-        var var180: Float = var175 + ((color >>> 16) - var175) * 1.0;
+        var var180: Float = var175 + ((((color >>> 16 : UInt))) - var175) * 1.0;
         p.r = Std.int((var180 > 0.0 ? var180 + 0.5 : (var180 < 0.0 ? var180 - 0.5 : 0.0))) / 255.0;
         var var194: Float = 16777215 >>> 8 & 255;
-        var var201: Float = var194 + ((color >>> 8 & 255) - var194) * 1.0;
+        var var201: Float = var194 + ((((color >>> 8 & 255 : UInt))) - var194) * 1.0;
         p.g = Std.int((var201 > 0.0 ? var201 + 0.5 : (var201 < 0.0 ? var201 - 0.5 : 0.0))) / 255.0;
         var var213: Float = 16777215 & 255;
-        var var218: Float = var213 + ((color & 255) - var213) * 1.0;
+        var var218: Float = var213 + (((color & 255 : UInt)) - var213) * 1.0;
         p.b = Std.int((var218 > 0.0 ? var218 + 0.5 : (var218 < 0.0 ? var218 - 0.5 : 0.0))) / 255.0;
         p.rotation = ang;
         if (noFade) {
@@ -378,13 +378,13 @@ class QueenRapier extends tool.Cooldown.Weapon {
         p.animXr = 1.0;
         p.animYr = 0.5;
         var var265: Float = 16777215 >>> 16;
-        var var271: Float = var265 + ((color >>> 16) - var265) * 1.0;
+        var var271: Float = var265 + ((((color >>> 16 : UInt))) - var265) * 1.0;
         p.r = Std.int((var271 > 0.0 ? var271 + 0.5 : (var271 < 0.0 ? var271 - 0.5 : 0.0))) / 255.0;
         var var286: Float = 16777215 >>> 8 & 255;
-        var var294: Float = var286 + ((color >>> 8 & 255) - var286) * 1.0;
+        var var294: Float = var286 + ((((color >>> 8 & 255 : UInt))) - var286) * 1.0;
         p.g = Std.int((var294 > 0.0 ? var294 + 0.5 : (var294 < 0.0 ? var294 - 0.5 : 0.0))) / 255.0;
         var var307: Float = 16777215 & 255;
-        var var313: Float = var307 + ((color & 255) - var307) * 1.0;
+        var var313: Float = var307 + (((color & 255 : UInt)) - var307) * 1.0;
         p.b = Std.int((var313 > 0.0 ? var313 + 0.5 : (var313 < 0.0 ? var313 - 0.5 : 0.0))) / 255.0;
         p.rotation = ang;
         if (noFade) {
@@ -402,13 +402,13 @@ class QueenRapier extends tool.Cooldown.Weapon {
         p.animXr = 0.0;
         p.animYr = 0.5;
         var var362: Float = 16777215 >>> 16;
-        var var368: Float = var362 + ((color >>> 16) - var362) * 1.0;
+        var var368: Float = var362 + ((((color >>> 16 : UInt))) - var362) * 1.0;
         p.r = Std.int((var368 > 0.0 ? var368 + 0.5 : (var368 < 0.0 ? var368 - 0.5 : 0.0))) / 255.0;
         var var383: Float = 16777215 >>> 8 & 255;
-        var var391: Float = var383 + ((color >>> 8 & 255) - var383) * 1.0;
+        var var391: Float = var383 + ((((color >>> 8 & 255 : UInt))) - var383) * 1.0;
         p.g = Std.int((var391 > 0.0 ? var391 + 0.5 : (var391 < 0.0 ? var391 - 0.5 : 0.0))) / 255.0;
         var var404: Float = 16777215 & 255;
-        var var410: Float = var404 + ((color & 255) - var404) * 1.0;
+        var var410: Float = var404 + (((color & 255 : UInt)) - var404) * 1.0;
         p.b = Std.int((var410 > 0.0 ? var410 + 0.5 : (var410 < 0.0 ? var410 - 0.5 : 0.0))) / 255.0;
         p.rotation = ang;
         if (noFade) {

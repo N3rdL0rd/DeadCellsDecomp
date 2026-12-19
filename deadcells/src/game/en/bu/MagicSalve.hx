@@ -80,11 +80,11 @@ class MagicSalve extends en.Bullet {
         this.sprScaleY = 0.25;
         this.spr.blendMode = h2d.BlendMode.Add;
         var colorIn2: Int = this.colorIn;
-        var var107: Float = colorIn2 >>> 16;
+        var var107: Float = ((colorIn2 >>> 16 : UInt));
         var var31: Float = var107 + ((16777215 >>> 16) - var107) * 0.7;
-        var var117: Float = colorIn2 >>> 8 & 255;
+        var var117: Float = ((colorIn2 >>> 8 & 255 : UInt));
         var var125: Float = var117 + ((16777215 >>> 8 & 255) - var117) * 0.7;
-        var var128: Float = colorIn2 & 255;
+        var var128: Float = (colorIn2 & 255 : UInt);
         var var134: Float = var128 + ((16777215 & 255) - var128) * 0.7;
         var var157: Int = Std.int((var31 > 0.0 ? var31 + 0.5 : (var31 < 0.0 ? var31 - 0.5 : 0.0))) << 16 | Std.int((var125 > 0.0 ? var125 + 0.5 : (var125 < 0.0 ? var125 - 0.5 : 0.0))) << 8 | Std.int((var134 > 0.0 ? var134 + 0.5 : (var134 < 0.0 ? var134 - 0.5 : 0.0)));
         var sprColor: h3d.Vector = this.spr.color;
