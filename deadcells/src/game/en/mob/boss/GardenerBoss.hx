@@ -3394,7 +3394,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function addLigament(): Void {
-        var n2: Int = 0;
+        var n2: Int = 4;
         this.leftLigamentAttacked = false;
         this.rightLigamentAttacked = false;
         this.upLigamentFromSource = false;

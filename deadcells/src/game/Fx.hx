@@ -2762,7 +2762,7 @@ class Fx extends Process {
     }
 
     public function spearShine(x: Float, y: Float, ang: Float, dist: Float, c: Int, blink: Bool): Void {
-        var n: Int = 0;
+        var n: Int = 2;
         var assetsFxTile2: tool.FxTileCache;
         var var146: Array<tool.FxTileCache.FxTile>;
         var var171: Float;
@@ -2827,14 +2827,14 @@ class Fx extends Process {
                 p.scaleX = p.scaleY = 1.7 + var232;
                 p.scaleMul = 0.92 + Math.random() * 0.019999999999999907;
                 p.dr = 0.2 + Math.random() * 0.09999999999999998;
-                p.rotation = 3.14 * i / (cast 2) + Math.random() * 0.3 * (Std.random(2) * 2 - 1);
+                p.rotation = 3.14 * i / 2 + Math.random() * 0.3 * (Std.random(2) * 2 - 1);
                 p.set_lifeS(0.2);
             }
         }
     }
 
     public function axeShine(e: en.loot.Ammo, c: Int, blink: Bool): Void {
-        var n: Int = 0;
+        var n: Int = 2;
         var assetsFxTile5: tool.FxTileCache;
         var var596: Array<tool.FxTileCache.FxTile>;
         var var623: Float;
@@ -2987,7 +2987,7 @@ class Fx extends Process {
                 p.scaleX = p.scaleY = 1.7 + var684;
                 p.scaleMul = 0.92 + Math.random() * 0.019999999999999907;
                 p.dr = 0.2 + Math.random() * 0.09999999999999998;
-                p.rotation = 3.14 * i / (cast 2) + Math.random() * 0.3 * (Std.random(2) * 2 - 1);
+                p.rotation = 3.14 * i / 2 + Math.random() * 0.3 * (Std.random(2) * 2 - 1);
                 p.set_lifeS(0.2);
             }
         }
@@ -28487,7 +28487,7 @@ class Fx extends Process {
             p.set_lifeS(0.06 + Math.random() * 0.06);
         }
         if (Main.ME != null && Main.ME.options.noBlood == false) {
-            for (i in 0...n) {
+            for (i in 0...200) {
                 var assetsFxTile2: tool.FxTileCache;
                 assetsFxTile2 = Assets.fxTile;
                 var var189: Array<tool.FxTileCache.FxTile>;
@@ -28544,7 +28544,7 @@ class Fx extends Process {
                 p.onUpdate = this._physicsFlatten;
                 p.set_lifeS(2.0 + Math.random());
                 var var386: Float;
-                var386 = 0.5 + 0.3 * i / (cast 200) + Math.random() * 0.2 * (Std.random(2) * 2 - 1);
+                var386 = 0.5 + 0.3 * i / 200 + Math.random() * 0.2 * (Std.random(2) * 2 - 1);
                 var pFps: Int;
                 pFps = p.fps;
                 var pFps2: Float;

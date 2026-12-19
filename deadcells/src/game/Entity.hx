@@ -872,7 +872,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         if (ratio == null) {
             var4 = 1.0;
         }
-        if (null == null) {
+        if (var6 == null) {
             var6 = 1.0 - cast(var4, Float);
         }
         var var34: Float = cast(var4, Float) * (c >>> 16 & 255) / 255.0;
