@@ -900,7 +900,7 @@ class MultiFloorElevator extends en.inter.Elevator {
             this._level.lAudio.playEventAt(this.sfxElevatorStart, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
             var playEventOn2: Event = this._level.lAudio.playEventOn(this.sfxElevatorLoop, this, null, null, null);
             playEventOn2.fadeInTime = 1.5;
-            playEventOn2.holdWhile(this.isMoving, true, 0.0, null);
+            playEventOn2.holdWhile(this.isMoving, true, (null : Null<(hxd.snd.Channel) -> Void>));
         }
         this.elevatorDoors[previousFloor].close();
     }
@@ -941,7 +941,7 @@ class MultiFloorElevator extends en.inter.Elevator {
                 var playEventOn2: Event;
                 playEventOn2 = this._level.lAudio.playEventOn(this.sfxElevatorLoop, this, null, null, null);
                 playEventOn2.fadeInTime = 1.5;
-                playEventOn2.holdWhile(this.isMoving, true, 0.0, null);
+                playEventOn2.holdWhile(this.isMoving, true, (null : Null<(hxd.snd.Channel) -> Void>));
             }
             this.currentFloor = floorId;
         }

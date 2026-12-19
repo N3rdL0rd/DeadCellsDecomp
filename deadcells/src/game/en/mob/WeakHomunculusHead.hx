@@ -1155,7 +1155,7 @@ class WeakHomunculusHead extends Entity {
             return false;
         }
         return false;
-    }, true, 0.0, null);
+    }, true, (null : Null<(hxd.snd.Channel) -> Void>));
             }
             var var83: Bool;
             if (this.cd.fastCheck.exists(1908408320)) {

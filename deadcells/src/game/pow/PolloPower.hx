@@ -46,7 +46,7 @@ class PolloPower extends Entity {
         var audioTmp2 = this._level.lAudio;
         var loaderTmp2 = hxd.Res.get_loader();
         var loopAudio: Event = audioTmp2.playEvent((cast loaderTmp2.loadCache("sfx/active/active_pollo_loop.wav", hxd.res.Sound) : hxd.res.Sound), 2.5, null, null);
-        loopAudio.holdWhile(() -> !this.destroyed == true, true, 0.0, null);
+        loopAudio.holdWhile(() -> !this.destroyed == true, true, (null : Null<(hxd.snd.Channel) -> Void>));
         this.colLayer = 1;
     }
 

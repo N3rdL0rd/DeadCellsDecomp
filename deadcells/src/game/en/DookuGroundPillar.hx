@@ -51,7 +51,7 @@ class DookuGroundPillar extends Entity {
         if (gameController.parent.mode & tool.Controller.ENABLE_PAD != 0 && Main.ME != null && Main.ME.options != null && Main.ME.options.gamepadRumble && gameController.parent.gc != null) {
             gameController.parent.gc.rumble(0.35, 0.2);
         }
-        var newFx: HParticle = this._level.fx.playDookuAnim(this.dooku.sbDookuFx, randomPick1, this.cx * 24, this.cy * 24 - 378.0, 1, false, 90, null, null);
+        var newFx: HParticle = this._level.fx.playDookuAnim(this.dooku.sbDookuFx, randomPick1, this.cx * 24, this.cy * 24 - 378.0, 1);
         newFx.scaleX = 0.5;
         super.destroy();
     }

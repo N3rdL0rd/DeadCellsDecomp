@@ -59,7 +59,7 @@ class WiggleWhip extends tool.Cooldown.Weapon {
         this.limit = cast(propsLimit, Float);
         this.segmentsCount = cast(inf.props.count, Int);
         this.chainVisibilityRatio = cast(inf.props.fullCharge, Float);
-        this.wigglingChain = new tool.Chain(null, "wiggleWhipChain", false, null);
+        this.wigglingChain = new tool.Chain(null, "wiggleWhipChain", (null : Null<h3d.mat.Texture>));
         this.wigglingChain.init(owner._level, this.segmentsCount, null, Const.DP_ROOM_MAIN_HERO);
         this.wigglingChain.setWidth(0.5);
         this.wigglingChain.getStartX = this.getWhipPosX;

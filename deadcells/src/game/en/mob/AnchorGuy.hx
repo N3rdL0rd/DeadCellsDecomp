@@ -74,7 +74,7 @@ class AnchorGuy extends en.Mob {
     public override function init(): Void {
         super.init();
         this.oneWayToDestroyCandidates = ([] : Array<en.inter.BreakableOneWay>);
-        this.chain = new tool.Chain(null, null, false, null);
+        this.chain = new tool.Chain(null, null, (null : Null<h3d.mat.Texture>));
         this.chain.canCollide = true;
         var chain2: tool.Chain = this.chain;
         var var13: pr.Level = this._level;

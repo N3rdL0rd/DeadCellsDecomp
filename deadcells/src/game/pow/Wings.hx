@@ -76,7 +76,7 @@ class Wings extends Power {
         audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/active/active_feather_release.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
         var audioTmp2 = this.owner._level.lAudio;
         var loaderTmp2 = hxd.Res.get_loader();
-        audioTmp2.playEvent((cast loaderTmp2.loadCache("sfx/active/active_feather_loop.wav", hxd.res.Sound) : hxd.res.Sound), 0.75, null, null).holdWhile(() -> !this.destroyed, true, 0.0, null);
+        audioTmp2.playEvent((cast loaderTmp2.loadCache("sfx/active/active_feather_loop.wav", hxd.res.Sound) : hxd.res.Sound), 0.75, null, null).holdWhile(() -> !this.destroyed, true, (null : Null<(hxd.snd.Channel) -> Void>));
         var heroSignals: tool.signals.HeroSignals = (cast this.owner : en.Hero).heroSignals;
         heroSignals.cleanSignal.add(this.destroy, true, null, null);
         heroSignals.startHoldPullSignal.add(this.destroy, true, null, null);

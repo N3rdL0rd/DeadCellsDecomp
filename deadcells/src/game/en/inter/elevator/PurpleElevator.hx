@@ -71,7 +71,7 @@ class PurpleElevator extends SimpleElevator {
                 var playEventOn2: Event;
                 playEventOn2 = this._level.lAudio.playEventOn(this.sfxElevatorLoop, this, null, null, null);
                 playEventOn2.fadeInTime = 1.5;
-                playEventOn2.holdWhile(this.isMoving, true, 0.0, null);
+                playEventOn2.holdWhile(this.isMoving, true, (null : Null<(hxd.snd.Channel) -> Void>));
             }
         } else {
             super.onActivate(by, longPress);

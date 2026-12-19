@@ -267,7 +267,7 @@ class U28_Steal extends en.Mob {
             return false;
         }
         return false;
-    }, true, 0.0, null);
+    }, true, (null : Null<(hxd.snd.Channel) -> Void>));
                 return;
             }
         }

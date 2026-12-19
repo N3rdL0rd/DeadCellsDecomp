@@ -13,7 +13,7 @@ class SkillAnim extends tool.skill.SkillEvent {
     public var loop: Bool;
 
     public function new(skill: tool.skill.Skill, name: String, speed: Float = 1.0, duration: Null<Float>, loop: Bool = false) {
-        super(skill, 0.0, null, null, null);
+        super(skill, (null : String), null, null);
         this.name = name;
         this.speed = speed;
         this.duration = duration;

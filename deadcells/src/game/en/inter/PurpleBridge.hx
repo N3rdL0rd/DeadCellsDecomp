@@ -89,7 +89,7 @@ class PurpleBridge extends en.Interactive {
             var35 = var37.getRoomAt(this.cx, this.cy);
         }
         this.chainEndPoint = new tool.CPoint(var6, var35.y + chainEndPointMarker.cy);
-        this.chain = new tool.Chain(null, "chainSegment", false, null);
+        this.chain = new tool.Chain(null, "chainSegment", (null : Null<h3d.mat.Texture>));
         this.chain.canCollide = false;
         this.chain.gravity = 0.065 * 0.4;
         this.chain.mode = tool.ChainMode.InverseKinematic;

@@ -271,7 +271,7 @@ class CureMachine extends en.Interactive {
         this._level.scroller.addChildAt(this.hole, Const.DP_ROOM_MAIN_BACK);
         var audioRecv2 = this._level.lAudio;
         var loader2: hxd.res.Loader = hxd.Res.get_loader();
-        audioRecv2.playEventOn((cast loader2.loadCache("sfx/cine/rtc_collector_machine_loop1.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null).holdWhile(this.isAlive, true, 0.0, null);
+        audioRecv2.playEventOn((cast loader2.loadCache("sfx/cine/rtc_collector_machine_loop1.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null).holdWhile(this.isAlive, true, (null : Null<(hxd.snd.Channel) -> Void>));
         var audioRecv1 = this._level.lAudio;
         var loader1: hxd.res.Loader = hxd.Res.get_loader();
         audioRecv1.playEventOn((cast loader1.loadCache("sfx/cine/rtc_collector_machine_loop2.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null).holdWhile(this.isAlive, true, (chan) -> chan.set_volume(chan.volume + ((this.state != en.inter.CMState.ShakeSteam && this.state != en.inter.CMState.EmptyBigTank && this.state != en.inter.CMState.EmptyLittleTank ? 0 : 1) - chan.volume) * 0.1));

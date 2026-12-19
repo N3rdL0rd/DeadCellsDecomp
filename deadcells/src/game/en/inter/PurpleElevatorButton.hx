@@ -111,7 +111,7 @@ class PurpleElevatorButton extends en.Interactive {
                 var playEventOn2: Event;
                 playEventOn2 = elevatorTarget2._level.lAudio.playEventOn(elevatorTarget2.sfxElevatorLoop, elevatorTarget2, null, null, null);
                 playEventOn2.fadeInTime = 1.5;
-                playEventOn2.holdWhile(elevatorTarget2.isMoving, true, 0.0, null);
+                playEventOn2.holdWhile(elevatorTarget2.isMoving, true, (null : Null<(hxd.snd.Channel) -> Void>));
             }
         }
     }

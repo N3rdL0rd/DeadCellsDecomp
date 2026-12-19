@@ -3255,7 +3255,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
 
 class AmazonSurvivalChain extends tool.Chain {
     public function new() {
-        super(Assets.gameElements, null, false, null);
+        super(Assets.gameElements, null, (null : Null<h3d.mat.Texture>));
     }
 
     public override function createSegment(_lastsegmentLenght: Null<Int>): tool.Chain.ChainSegment {
