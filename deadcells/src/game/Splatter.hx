@@ -569,13 +569,13 @@ class Splatter {
         var spr3: HSpriteBE = this.spr;
         var var147: Int = cast(col, Int);
         var var47: Float = 16777215 >>> 16;
-        var var48: Float = var47 + ((var147 >>> 16) - var47) * 1.0;
+        var var48: Float = var47 + ((((var147 >>> 16 : UInt))) - var47) * 1.0;
         spr3.r = Std.int((var48 > 0.0 ? var48 + 0.5 : (var48 < 0.0 ? var48 - 0.5 : 0.0))) / 255.0;
         var var167: Float = 16777215 >>> 8 & 255;
-        var var174: Float = var167 + ((var147 >>> 8 & 255) - var167) * 1.0;
+        var var174: Float = var167 + ((((var147 >>> 8 & 255 : UInt))) - var167) * 1.0;
         spr3.g = Std.int((var174 > 0.0 ? var174 + 0.5 : (var174 < 0.0 ? var174 - 0.5 : 0.0))) / 255.0;
         var var186: Float = 16777215 & 255;
-        var var191: Float = var186 + ((var147 & 255) - var186) * 1.0;
+        var var191: Float = var186 + (((var147 & 255 : UInt)) - var186) * 1.0;
         spr3.b = Std.int((var191 > 0.0 ? var191 + 0.5 : (var191 < 0.0 ? var191 - 0.5 : 0.0))) / 255.0;
         var var204: Float = 0.8 + Math.random() * 0.3999999999999999;
         this.spr.scaleX = var204;
