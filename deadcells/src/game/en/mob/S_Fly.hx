@@ -78,7 +78,7 @@ class S_Fly extends en.Mob {
         var34.dx *= 0.1;
         var var37: en.mob.S_Fly = this;
         var37.dy *= 0.1;
-        atk.playChargeSfx(null, null, false, 0.0, null);
+        atk.playChargeSfx(null, null);
         return;
     };
         atk.dynOnChargeComplete = function(): Void { __anon_28502(__ClosureCtx_13777.Ctx(atk, this)); };
@@ -962,6 +962,6 @@ class S_Fly extends en.Mob {
         if (!anim.destroyed && anim.stack.length > 0) {
             anim.stack[anim.stack.length - 1].playDuration = 9.0;
         }
-        (switch (atk) { case __ClosureCtx_13777.Ctx(__param, _): __param; }).playReleaseSfx(null, null, false, 0.0, null);
+        (switch (atk) { case __ClosureCtx_13777.Ctx(__param, _): __param; }).playReleaseSfx(null, null);
     }
 }

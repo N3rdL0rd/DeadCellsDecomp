@@ -657,7 +657,7 @@ class Fugitive extends en.Mob {
         }
         this.lookAt(this.aTarget);
         this.charged = true;
-        atk.playChargeSfx(null, null, false, 0.0, null);
+        atk.playChargeSfx(null, null);
         return;
     };
         atk.dynOnChargeComplete = function(): Void { __anon_27954(__ClosureCtx_13044.Ctx(inf, atk, this)); };
@@ -672,7 +672,7 @@ class Fugitive extends en.Mob {
         if (!loop2.destroyed && loop2.stack.length > 0) {
             loop2.stack[loop2.stack.length - 1].speed = cast(inf1.chargeAnimSpd, Float);
         }
-        atk1.playChargeSfx(null, null, false, 0.0, null);
+        atk1.playChargeSfx(null, null);
         this.lookAt(this.aTarget);
         return;
     };
@@ -681,7 +681,7 @@ class Fugitive extends en.Mob {
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = cast(inf1.execAnimSpd, Float);
         }
-        atk1.playReleaseSfx(null, null, false, 0.0, null);
+        atk1.playReleaseSfx(null, null);
         this._level.fx.playEnmAnim("fxFugitiveAtk/fxFugitiveAtk", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, cast 1, atk1.getCastSpeed(), null);
         return;
     };

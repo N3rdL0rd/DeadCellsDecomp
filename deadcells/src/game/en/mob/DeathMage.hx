@@ -374,7 +374,7 @@ class DeathMage extends en.Mob {
         atk.dynOnChargeStart = () -> {
         var cdInst: tool.Cooldown.CdInst;
         this.lookAt(this.aTarget);
-        atk.playChargeSfx(null, null, false, 0.0, null);
+        atk.playChargeSfx(null, null);
         var loop2: AnimManager = this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null);
         if (!loop2.destroyed && loop2.stack.length > 0) {
             loop2.stack[loop2.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
@@ -443,7 +443,7 @@ class DeathMage extends en.Mob {
     };
         atk.dynOnExecute = (this_) -> {
         var cdInst: tool.Cooldown.CdInst;
-        atk.playReleaseSfx(null, null, false, 0.0, null);
+        atk.playReleaseSfx(null, null);
         this.createSkull(this.dir);
         this.createSkull(-this.dir);
         this._level.fx.deathMageInvoke(this.book.x, this.book.y - 24.0, 3629000);
@@ -544,7 +544,7 @@ class DeathMage extends en.Mob {
         var var158: Int = Std.int(var154 + var155 * var31);
         this.blinkTcx = var158;
         this._level.fx.chargeStarFree((this.blinkTcx + 0.5) * 24.0, (this.cy + this.yr) * 24.0 - 5.0, inf1.charge, 1282002);
-        s.playChargeSfx(null, null, false, 0.0, null);
+        s.playChargeSfx(null, null);
         return;
     };
         s.dynOnAttackAnim = () -> {
@@ -552,7 +552,7 @@ class DeathMage extends en.Mob {
         if (!loop2.destroyed && loop2.stack.length > 0) {
             loop2.stack[loop2.stack.length - 1].speed = cast(inf1.execAnimSpd, Float);
         }
-        s.playReleaseSfx(null, null, false, 0.0, null);
+        s.playReleaseSfx(null, null);
         return;
     };
         s.dynOnCharging = function(r): Void { this._level.fx.chargeCaster(this, r, 3569090); };
@@ -577,7 +577,7 @@ class DeathMage extends en.Mob {
         if (!loop2.destroyed && loop2.stack.length > 0) {
             loop2.stack[loop2.stack.length - 1].speed = cast(inf2.chargeAnimSpd, Float);
         }
-        s1.playChargeSfx(null, null, false, 0.0, null);
+        s1.playChargeSfx(null, null);
         return;
     };
         s1.dynOnAttackAnim = () -> {
@@ -585,7 +585,7 @@ class DeathMage extends en.Mob {
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = cast(inf2.execAnimSpd, Float);
         }
-        s1.playReleaseSfx(null, null, false, 0.0, null);
+        s1.playReleaseSfx(null, null);
         return;
     };
         s1.dynOnCharging = function(r): Void { this._level.fx.chargeCaster(this, r, 3569090); };

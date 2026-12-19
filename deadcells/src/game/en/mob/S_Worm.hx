@@ -119,11 +119,11 @@ class S_Worm extends en.Mob {
         var var1: en.mob.S_Worm = this;
         var1.dx *= 0.25;
         this.spr.get_anim().play(this.atkLoadAnim, null, null).loop(null);
-        atk.playChargeSfx(null, null, false, 0.0, null);
+        atk.playChargeSfx(null, null);
         return;
     };
         atk.dynOnAttackAnim = () -> {
-        atk.playReleaseSfx(null, null, false, 0.0, null);
+        atk.playReleaseSfx(null, null);
         var anim: AnimManager = this.spr.get_anim();
         anim.play(this.atkAnim, null, null).loop(null);
         if (!anim.destroyed && anim.stack.length > 0) {
@@ -140,7 +140,7 @@ class S_Worm extends en.Mob {
         jump.dynOnExecute = (this_) -> {
         this.spr.get_anim().play(this.atkLoadAnim, null, null);
         this.get_mvWalk().hJump(this.dir * (cast(inf1.props.distance, Float) + 1.0), 0.7 + Math.random() * 0.30000000000000004, 0.4, true);
-        jump.playReleaseSfx(null, null, false, 0.0, null);
+        jump.playReleaseSfx(null, null);
         return;
     };
         jump.useSoundsFromMob(inf1);
@@ -155,7 +155,7 @@ class S_Worm extends en.Mob {
         s.dynOnExecute = (this_) -> {
         this.get_mvWalk().hJump(this.dir * (cast(inf2.props.distance, Float) + 1.0), 2.0, 0.4, false);
         this.disableRepellingForS(3.0, true);
-        s.playReleaseSfx(null, null, false, 0.0, null);
+        s.playReleaseSfx(null, null);
         return;
     };
         s.useSoundsFromMob(inf2);

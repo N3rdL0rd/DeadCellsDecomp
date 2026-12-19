@@ -678,7 +678,7 @@ class Blowgunner extends en.Mob {
         var var31: LibGroup;
         var var88: LibGroup;
         var var36: FrameData;
-        this.shoot.playReleaseSfx(null, null, false, 0.0, null);
+        this.shoot.playReleaseSfx(null, null);
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
         var var60: Null<Float> = inf.props.speed;
         if (var60 == null) {
@@ -1980,7 +1980,7 @@ class Blowgunner extends en.Mob {
 
     public function onJumpEnd(): Void {
         super.setPosPixel(this.jumpData.jumpTo.x, this.jumpData.jumpTo.y);
-        this.teleJump.playHitSfx(null, null, false, 0.0, null);
+        this.teleJump.playHitSfx(null, null);
         var var88: Float = 0.15 * this.dir;
         if (this.life > 0 && !this.destroyed) {
             var var90: Int = (var88 > 0.0 ? 1 : -1);
@@ -3802,7 +3802,7 @@ class Blowgunner extends en.Mob {
             play2.stack[play2.stack.length - 1].speed = cast((switch (inf) { case __ClosureCtx_12385.Ctx(__param, _, _, _): __param; }).chargeAnimSpd, Float);
         }
         play2.onEnd(() -> (switch (inf) { case __ClosureCtx_12385.Ctx(_, _, _, __param): __param; }).setAtkLoadAngle((switch (inf) { case __ClosureCtx_12385.Ctx(_, _, __param, _): __param; })[0]));
-        (switch (inf) { case __ClosureCtx_12385.Ctx(_, _, _, __param): __param; }).shoot.playChargeSfx(null, null, false, 0.0, null);
+        (switch (inf) { case __ClosureCtx_12385.Ctx(_, _, _, __param): __param; }).shoot.playChargeSfx(null, null);
         var var176: Array<Dynamic> = (switch (inf) { case __ClosureCtx_12385.Ctx(_, __param, _, _): __param; });
         var176[0] = false;
     }

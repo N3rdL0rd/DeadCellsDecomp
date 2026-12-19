@@ -344,7 +344,7 @@ class Arbiter extends en.Mob {
         var32[0] = var169;
         var var186: Array<Int> = shootId;
         var186[0] = 0;
-        atk.playChargeSfx(null, null, false, 0.0, null);
+        atk.playChargeSfx(null, null);
         for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 41524) : Array<en.mob.Arbiter>)) {
             if (e != this && e.life > 0 && !e.destroyed) {
                 if (e == null) {
@@ -610,7 +610,7 @@ class Arbiter extends en.Mob {
         var atk1: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
         atk1.addSurroundingCircle(cast 11);
         atk1.dynOnChargeStart = () -> {
-        atk1.playChargeSfx(null, null, false, 0.0, null);
+        atk1.playChargeSfx(null, null);
         var var35: Float = 0.5 * cast(this.getOldSkillInfos("shoot0").props.ang, Float) * shootId[0] / ((cast(this.getOldSkillInfos("shoot0").props.count, Int) : Int) - 1);
         var var19: Array<Float> = angDelta;
         var19[0] = var35;
@@ -631,7 +631,7 @@ class Arbiter extends en.Mob {
         var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
         atk2.addSurroundingCircle(cast 11);
         atk2.dynOnChargeStart = () -> {
-        atk2.playChargeSfx(null, null, false, 0.0, null);
+        atk2.playChargeSfx(null, null);
         var var35: Float = 0.5 * cast(this.getOldSkillInfos("shoot0").props.ang, Float) * shootId[0] / ((cast(this.getOldSkillInfos("shoot0").props.count, Int) : Int) - 1);
         var var19: Array<Float> = angDelta;
         var19[0] = var35;
@@ -658,7 +658,7 @@ class Arbiter extends en.Mob {
         var dodgeData: Int = cast(this.dodge.data, Int);
         var propsDistance: Float = cast(inf3.props.distance, Float);
         mvWalk.hJump(dodgeData * propsDistance, 0.5, 2.0, false);
-        this.dodge.playReleaseSfx(null, null, false, 0.0, null);
+        this.dodge.playReleaseSfx(null, null);
         return;
     };
     }
@@ -1243,7 +1243,7 @@ class Arbiter extends en.Mob {
     }
 
     public static function __anon_27331(shootId: __ClosureCtx_12192, baseAng: Float): Void {
-        (switch (shootId) { case __ClosureCtx_12192.Ctx(_, _, _, __param, _): __param; }).playReleaseSfx(null, null, false, 0.0, null);
+        (switch (shootId) { case __ClosureCtx_12192.Ctx(_, _, _, __param, _): __param; }).playReleaseSfx(null, null);
         (switch (shootId) { case __ClosureCtx_12192.Ctx(_, _, _, _, __param): __param; }).shoot((switch (shootId) { case __ClosureCtx_12192.Ctx(_, _, __param, _, _): __param; }), cast((switch (shootId) { case __ClosureCtx_12192.Ctx(_, __param, _, _, _): __param; })[0], Float), cast((switch (shootId) { case __ClosureCtx_12192.Ctx(_, __param, _, _, _): __param; })[0], Float));
         var var18: Array<Int> = (switch (shootId) { case __ClosureCtx_12192.Ctx(__param, _, _, _, _): __param; });
         var var39: Int = var18[0] + 1;
@@ -1260,7 +1260,7 @@ class Arbiter extends en.Mob {
     }
 
     public static function __anon_27335(shootId: __ClosureCtx_12199, angDelta: Float): Void {
-        (switch (shootId) { case __ClosureCtx_12199.Ctx(_, _, _, _, _, __param): __param; }).playReleaseSfx(null, null, false, 0.0, null);
+        (switch (shootId) { case __ClosureCtx_12199.Ctx(_, _, _, _, _, __param): __param; }).playReleaseSfx(null, null);
         (switch (shootId) { case __ClosureCtx_12199.Ctx(_, _, _, __param, _, _): __param; }).shoot((switch (shootId) { case __ClosureCtx_12199.Ctx(_, _, _, _, __param, _): __param; }), cast((switch (shootId) { case __ClosureCtx_12199.Ctx(_, _, __param, _, _, _): __param; })[0], Float), cast((switch (shootId) { case __ClosureCtx_12199.Ctx(_, _, __param, _, _, _): __param; })[0], Float) - (switch (shootId) { case __ClosureCtx_12199.Ctx(_, __param, _, _, _, _): __param; })[0]);
         (switch (shootId) { case __ClosureCtx_12199.Ctx(_, _, _, __param, _, _): __param; }).shoot((switch (shootId) { case __ClosureCtx_12199.Ctx(_, _, _, _, __param, _): __param; }), cast((switch (shootId) { case __ClosureCtx_12199.Ctx(_, _, __param, _, _, _): __param; })[0], Float), cast((switch (shootId) { case __ClosureCtx_12199.Ctx(_, _, __param, _, _, _): __param; })[0], Float) + (switch (shootId) { case __ClosureCtx_12199.Ctx(_, __param, _, _, _, _): __param; })[0]);
         var var21: Array<Int> = (switch (shootId) { case __ClosureCtx_12199.Ctx(__param, _, _, _, _, _): __param; });
@@ -1278,7 +1278,7 @@ class Arbiter extends en.Mob {
     }
 
     public static function __anon_27338(shootId: __ClosureCtx_12199, angDelta: Float): Void {
-        (switch (shootId) { case __ClosureCtx_12199.Ctx(_, _, _, _, _, __param): __param; }).playReleaseSfx(null, null, false, 0.0, null);
+        (switch (shootId) { case __ClosureCtx_12199.Ctx(_, _, _, _, _, __param): __param; }).playReleaseSfx(null, null);
         (switch (shootId) { case __ClosureCtx_12199.Ctx(_, _, _, __param, _, _): __param; }).shoot((switch (shootId) { case __ClosureCtx_12199.Ctx(_, _, _, _, __param, _): __param; }), cast((switch (shootId) { case __ClosureCtx_12199.Ctx(_, _, __param, _, _, _): __param; })[0], Float), cast((switch (shootId) { case __ClosureCtx_12199.Ctx(_, _, __param, _, _, _): __param; })[0], Float) - (switch (shootId) { case __ClosureCtx_12199.Ctx(_, __param, _, _, _, _): __param; })[0]);
         (switch (shootId) { case __ClosureCtx_12199.Ctx(_, _, _, __param, _, _): __param; }).shoot((switch (shootId) { case __ClosureCtx_12199.Ctx(_, _, _, _, __param, _): __param; }), cast((switch (shootId) { case __ClosureCtx_12199.Ctx(_, _, __param, _, _, _): __param; })[0], Float), cast((switch (shootId) { case __ClosureCtx_12199.Ctx(_, _, __param, _, _, _): __param; })[0], Float) + (switch (shootId) { case __ClosureCtx_12199.Ctx(_, __param, _, _, _, _): __param; })[0]);
         var var21: Array<Int> = (switch (shootId) { case __ClosureCtx_12199.Ctx(__param, _, _, _, _, _): __param; });

@@ -206,12 +206,12 @@ class Zombie extends en.Mob {
         atk.addFrontCircle(inf.radius, false, null);
         atk.dynOnChargeStart = () -> {
         this.spr.get_anim().play("atkLoadA", null, null).loop(null);
-        atk.playChargeSfx(null, null, false, 0.0, null);
+        atk.playChargeSfx(null, null);
         return;
     };
         atk.dynOnAttackAnim = () -> {
         this.spr.get_anim().play("atkA", null, null);
-        atk.playReleaseSfx(null, null, false, 0.0, null);
+        atk.playReleaseSfx(null, null);
         return;
     };
         atk.dynOnChargeComplete = function(): Void {
@@ -242,11 +242,11 @@ class Zombie extends en.Mob {
         }
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(1226833920, this.cd.baseFps, false);
-        atk1.playReleaseSfx(null, null, false, 0.0, null);
+        atk1.playReleaseSfx(null, null);
         return;
     };
         atk1.dynOnChargeStart = () -> {
-        atk1.playChargeSfx(null, null, false, 0.0, null);
+        atk1.playChargeSfx(null, null);
         this.spr.get_anim().play("atkLoadB", null, null).loop(null);
         return;
     };

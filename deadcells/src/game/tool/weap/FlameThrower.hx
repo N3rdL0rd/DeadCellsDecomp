@@ -22,7 +22,7 @@ class FlameThrower extends tool.Cooldown.Weapon {
         this.l.set_range(192.0);
         this.disableSounds = true;
         for (s in this.skills) {
-            s.dynOnChargeStart = function(): Void { s.playChargeSfx(null, null, false, 0.0, null); };
+            s.dynOnChargeStart = function(): Void { s.playChargeSfx(null, null); };
             s.dynOnCharging = function(r: Float) {
         if (r < 1.0) {
             return;

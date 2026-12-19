@@ -353,7 +353,7 @@ class ClusterGrenader extends en.Mob {
         var15[0] = this.aTarget.cx;
         var var35: Array<Int> = var4;
         var35[0] = aTargetCy;
-        atk.playChargeSfx(null, null, false, 0.0, null);
+        atk.playChargeSfx(null, null);
         return;
     };
         atk.dynOnCharging = function(__lam0: Float): Void { __anon_27683(__ClosureCtx_12687.Ctx(tLocked, atk, this, var7, var4), __lam0); };
@@ -705,7 +705,7 @@ class ClusterGrenader extends en.Mob {
         s.dynOnExecute = (inf) -> {
         var var16: Int;
         var cdInst: tool.Cooldown.CdInst;
-        s.playReleaseSfx(null, null, false, 0.0, null);
+        s.playReleaseSfx(null, null);
         var mvWalk: tool.mv.MobWalk = this.get_mvWalk();
         var aTarget2: Entity = this.aTarget;
         var propsDistance: Float = cast(inf1.props.distance, Float);
@@ -1302,7 +1302,7 @@ class ClusterGrenader extends en.Mob {
 
     public static function __anon_27685(atk: __ClosureCtx_12692): Void {
         (switch (atk) { case __ClosureCtx_12692.Ctx(_, __param): __param; }).spr.get_anim().play("atk", null, null).stopOnLastFrame();
-        (switch (atk) { case __ClosureCtx_12692.Ctx(__param, _): __param; }).playReleaseSfx(null, null, false, 0.0, null);
+        (switch (atk) { case __ClosureCtx_12692.Ctx(__param, _): __param; }).playReleaseSfx(null, null);
     }
 
 }

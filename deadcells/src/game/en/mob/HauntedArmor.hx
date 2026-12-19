@@ -307,12 +307,12 @@ class HauntedArmor extends en.Mob {
         ccAtk.addFrontRect(ccInf.radius, cast(ccInf.props.height, Float), null, null, null);
         ccAtk.dynOnChargeStart = () -> {
         this.spr.get_anim().play("idleToAtk", null, null).play(ccInf.chargeAnim, 99999, true);
-        ccAtk.playChargeSfx(null, null, false, 0.0, null);
+        ccAtk.playChargeSfx(null, null);
         return;
     };
         ccAtk.dynOnExecute = function(ratio: Float): Void {
             this.spr.get_anim().play(ccInf.execAnim, null, null);
-            ccAtk.playReleaseSfx(null, null, false, 0.0, null);
+            ccAtk.playReleaseSfx(null, null);
         };
         ccAtk.dynOnTouchEntity = function(this_): Void {
             tool.atk.AttackUtils.createFromMobAndHit(this, ccInf.power, null, this_);
@@ -320,12 +320,12 @@ class HauntedArmor extends en.Mob {
         this.throwInf = super.getOldSkillInfos("throw");
         this.throwAtk = super.createOldMobSkill(this.throwInf);
         this.throwAtk.dynOnChargeStart = function() {
-        this.throwAtk.playChargeSfx(null, null, false, 0.0, null);
+        this.throwAtk.playChargeSfx(null, null);
         this.spr.get_anim().play(this.throwInf.chargeAnim, null, null);
     };
         this.throwAtk.dynOnExecute = function(ratio: Float) {
         this.throwAxe();
-        this.throwAtk.playReleaseSfx(null, null, false, 0.0, null);
+        this.throwAtk.playReleaseSfx(null, null);
     };
     }
 
@@ -1880,6 +1880,6 @@ class HauntedArmor extends en.Mob {
 
     public static function __anon_28044(_arg: __ClosureCtx_13172, ccInf: Float): Void {
         (switch (_arg) { case __ClosureCtx_13172.Ctx(_, _, __param): __param; }).spr.get_anim().play((switch (_arg) { case __ClosureCtx_13172.Ctx(__param, _, _): __param; }).execAnim, null, null);
-        (switch (_arg) { case __ClosureCtx_13172.Ctx(_, __param, _): __param; }).playReleaseSfx(null, null, false, 0.0, null);
+        (switch (_arg) { case __ClosureCtx_13172.Ctx(_, __param, _): __param; }).playReleaseSfx(null, null);
     }
 }

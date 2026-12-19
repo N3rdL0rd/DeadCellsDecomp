@@ -626,7 +626,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
             this.onDirChange(var241);
         }
         this.dir = var241;
-        this.chargingSkill.playChargeSfx(null, null, false, 0.0, null);
+        this.chargingSkill.playChargeSfx(null, null);
         this._level.fx.wakeUp(this);
         var var51: Array<Float> = startX;
         var51[0] = (this.cx + this.xr) * 24.0;
@@ -670,7 +670,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
             }
             this._level.fx.landDirt((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0);
             this.spr.get_anim().stopWithStateAnims();
-            this.chargingSkill.playReleaseSfx(null, null, false, 0.0, null);
+            this.chargingSkill.playReleaseSfx(null, null);
             this.chargingSkill.startCooldown(null);
         }
     };

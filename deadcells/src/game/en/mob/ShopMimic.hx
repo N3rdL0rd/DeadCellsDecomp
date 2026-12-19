@@ -449,7 +449,7 @@ class ShopMimic extends en.Mob {
             }
             play2.stack[play2.stack.length - 1].speed = var19.anim.length * (1.0 / meleeInfCharge / 30.0);
         }
-        this.melee.playChargeSfx(null, null, false, 0.0, null);
+        this.melee.playChargeSfx(null, null);
     };
         this.melee.dynOnAttackAnim = function() {
         var var34: LibGroup;
@@ -466,7 +466,7 @@ class ShopMimic extends en.Mob {
             }
             play2.stack[play2.stack.length - 1].speed = var34.anim.length * (1.0 / meleeInfLockAiAfter / 30.0);
         }
-        this.melee.playReleaseSfx(null, null, false, 0.0, null);
+        this.melee.playReleaseSfx(null, null);
     };
         var var505: tool.DecisionHelper.DecisionElement;
         this.melee.dynOnExecute = function(r: Float) {
@@ -733,12 +733,12 @@ class ShopMimic extends en.Mob {
             }
             play2.stack[play2.stack.length - 1].speed = var19.anim.length * (1.0 / midRangeInfCharge / 30.0);
         }
-        this.midRange.playChargeSfx(null, null, false, 0.0, null);
+        this.midRange.playChargeSfx(null, null);
     };
         this.midRange.dynOnAttackAnim = function() {
         this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxShopMimic, this.midRangeInf.fxId, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, false, 90, 1.0, this.midRange.getCastSpeed());
         this.spr.get_anim().play(this.midRangeInf.execAnim, null, null);
-        this.midRange.playReleaseSfx(null, null, false, 0.0, null);
+        this.midRange.playReleaseSfx(null, null);
     };
         this.midRange.dynOnExecute = function(r: Float) {
         var o: tool.Team.TeamIterator;
@@ -993,12 +993,12 @@ class ShopMimic extends en.Mob {
         }
         this.ranged.dynOnChargeStart = function() {
         this.spr.get_anim().play(this.rangedInf.chargeAnim, null, null).play("loadChainsH", 99999, true);
-        this.ranged.playChargeSfx(null, null, false, 0.0, null);
+        this.ranged.playChargeSfx(null, null);
     };
         this.ranged.dynOnAttackAnim = function() {
         this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxShopMimic, this.rangedInf.fxId, (this.cx + this.xr) * 24.0 + 120 * this.dir, (this.cy + this.yr) * 24.0, this.dir, false, 90, 1.0, this.ranged.getCastSpeed());
         this.spr.get_anim().play(this.rangedInf.execAnim, null, null);
-        this.ranged.playReleaseSfx(null, null, false, 0.0, null);
+        this.ranged.playReleaseSfx(null, null);
     };
         this.ranged.dynOnExecute = function(r: Float) {
         var o: tool.Team.TeamIterator;
@@ -1258,7 +1258,7 @@ class ShopMimic extends en.Mob {
         this.hook.useSoundsFromMob(this.hookInf);
         this.hook.dynOnChargeStart = () -> {
         this.spr.get_anim().play(this.hookInf.chargeAnim, null, null).play("loadChainsH", 99999, true);
-        this.hook.playChargeSfx(null, null, false, 0.0, null);
+        this.hook.playChargeSfx(null, null);
         this.lookAt(this.nemesisTarget);
         this.fxHook = this._level.fx.playTimeKeeperAttack(this, "fxThrowLoadKingsBlade", 99999, 16773535, 16530435);
         var var25: Array<Dynamic> = announced;
@@ -1368,7 +1368,7 @@ class ShopMimic extends en.Mob {
         var arg0Cd: tool.Cooldown = this.cd;
         arg0Cd._setF(1738539008, 99999.0 * this.cd.baseFps, false);
         this.teleJump.prepare(null);
-        this.delayer.addS(null, () -> this.jumpAway.playReleaseSfx(null, null, false, 0.0, null), this.teleJumpInf.charge);
+        this.delayer.addS(null, () -> this.jumpAway.playReleaseSfx(null, null), this.teleJumpInf.charge);
     };
         this.teleJump.onJumpEndCallback = function() {
         if (this.cd.fastCheck.exists(1738539008)) {
@@ -1399,7 +1399,7 @@ class ShopMimic extends en.Mob {
             }
             play2.stack[play2.stack.length - 1].speed = var19.anim.length * (1.0 / bAtkMeleeInfCharge / 30.0);
         }
-        this.bAtkMelee.playChargeSfx(null, null, false, 0.0, null);
+        this.bAtkMelee.playChargeSfx(null, null);
     };
             this.bAtkMelee.dynOnAttackAnim = function() {
         var var34: LibGroup;
@@ -1416,7 +1416,7 @@ class ShopMimic extends en.Mob {
             }
             play2.stack[play2.stack.length - 1].speed = var34.anim.length * (1.0 / bAtkMeleeInfLockAiAfter / 30.0);
         }
-        this.bAtkMelee.playReleaseSfx(null, null, false, 0.0, null);
+        this.bAtkMelee.playReleaseSfx(null, null);
     };
             this.bAtkMelee.dynOnExecute = function(r: Float) {
         var o: tool.Team.TeamIterator;
@@ -1679,13 +1679,13 @@ class ShopMimic extends en.Mob {
             }
             play2.stack[play2.stack.length - 1].speed = var20.anim.length * (1.0 / bAtkRangedInfCharge / 30.0);
         }
-        this.bAtkRanged.playChargeSfx(null, null, false, 0.0, null);
+        this.bAtkRanged.playChargeSfx(null, null);
         var var55: Array<Int> = shootDir;
         var var57: en.mob.ShopMimic = this;
         var55[0] = var57.dir;
         return;
     };
-            this.bAtkRanged.dynOnAttackAnim = function(): Void { this.bAtkRanged.playReleaseSfx(null, null, false, 0.0, null); };
+            this.bAtkRanged.dynOnAttackAnim = function(): Void { this.bAtkRanged.playReleaseSfx(null, null); };
             this.bAtkRanged.dynOnExecute = function(__lam0: Float): Void { __anon_28727(__ClosureCtx_14062.Ctx(this, shootDir), __lam0); };
         }
         if (this.bonusAtkType == en.mob.BonusAttackType.Shield || this.bonusAtkType == en.mob.BonusAttackType.All) {
@@ -1700,7 +1700,7 @@ class ShopMimic extends en.Mob {
             play2.stack[play2.stack.length - 1].speed = cast(this.bAtkShieldInf.chargeAnimSpd, Float);
         }
         play2.play("shield", 99999, true);
-        this.bAtkShield.playChargeSfx(null, null, false, 0.0, null);
+        this.bAtkShield.playChargeSfx(null, null);
         Boot.ME.slowMo(0.25, 0.75, false, true);
         this._level.fx.shieldParryStart(this, 4480637, null);
         var arg0ATarget: Entity = this.aTarget;
@@ -1760,7 +1760,7 @@ class ShopMimic extends en.Mob {
             play2.stack[play2.stack.length - 1].speed = var20.anim.length * (1.0 / bAtkShieldInfLockAiAfter / 30.0);
         }
         this.removeAllAffects(100);
-        this.bAtkShield.playHitSfx(null, null, false, 0.0, null);
+        this.bAtkShield.playHitSfx(null, null);
     };
         }
         var var422: tool.DecisionHelper.DecisionElement;
@@ -1786,12 +1786,12 @@ class ShopMimic extends en.Mob {
             }
             play2.stack[play2.stack.length - 1].speed = var32.anim.length * (1.0 / bAtkPowerInfCharge / 30.0);
         }
-        this.bAtkPower.playChargeSfx(null, null, false, 0.0, null);
+        this.bAtkPower.playChargeSfx(null, null);
     };
             this.bAtkPower.dynOnAttackAnim = function() {
         this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxShopMimic, this.bAtkPowerInf.fxId, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, false, 90, 1.0, this.bAtkPower.getCastSpeed());
         this.spr.get_anim().play(this.bAtkPowerInf.execAnim, null, null);
-        this.bAtkPower.playReleaseSfx(null, null, false, 0.0, null);
+        this.bAtkPower.playReleaseSfx(null, null);
     };
             this.bAtkPower.dynOnExecute = function(r: Float) {
         var o: tool.Team.TeamIterator;
@@ -2056,7 +2056,7 @@ class ShopMimic extends en.Mob {
             }
             play2.stack[play2.stack.length - 1].speed = var19.anim.length * (1.0 / bAtkFoodInfCharge / 30.0);
         }
-        this.bAtkFood.playChargeSfx(null, null, false, 0.0, null);
+        this.bAtkFood.playChargeSfx(null, null);
     };
             this.bAtkFood.dynOnAttackAnim = function() {
         var var19: LibGroup;
@@ -2072,7 +2072,7 @@ class ShopMimic extends en.Mob {
             }
             play2.stack[play2.stack.length - 1].speed = var19.anim.length * (1.0 / bAtkFoodInfLockAiAfter / 30.0);
         }
-        this.bAtkFood.playReleaseSfx(null, null, false, 0.0, null);
+        this.bAtkFood.playReleaseSfx(null, null);
     };
             this.bAtkFood.dynOnExecute = function(r: Float) {
         var pct: Float = cast(this.bAtkFoodInf.props.life, Float);

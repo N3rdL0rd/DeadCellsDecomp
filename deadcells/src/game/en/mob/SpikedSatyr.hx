@@ -318,7 +318,7 @@ class SpikedSatyr extends en.Mob {
         atk.dynOnCharging = function(r): Void { this._level.fx.chargeCaster(this, r, 16711680); };
         atk.dynOnChargeStart = () -> {
         this.spr.get_anim().play("atkLoad", null, null).loop(null);
-        atk.playChargeSfx(null, null, false, 0.0, null);
+        atk.playChargeSfx(null, null);
         return;
     };
         atk.dynOnChargeComplete = function(): Void { __anon_28770(__ClosureCtx_14137.Ctx(this, inf1, atk)); };
@@ -335,12 +335,12 @@ class SpikedSatyr extends en.Mob {
         s.dynOnExecute = (this_) -> {
         this.spr.get_anim().stopWithStateAnims();
         this.get_mvWalk().hJump(-this.dir * cast(inf2.props.distance, Float), 0.6, 1.4, false);
-        s.playReleaseSfx(null, null, false, 0.0, null);
+        s.playReleaseSfx(null, null);
         return;
     };
         s.dynOnChargeStart = () -> {
         this.spr.get_anim().play("stun", null, null).loop(null);
-        s.playChargeSfx(null, null, false, 0.0, null);
+        s.playChargeSfx(null, null);
         return;
     };
         s.setTimers(inf2.charge, inf2.coolDown, null);
@@ -354,12 +354,12 @@ class SpikedSatyr extends en.Mob {
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(2113929216, 1.7 * this.cd.baseFps, false);
         this.lockAiS(1.7);
-        s1.playReleaseSfx(null, null, false, 0.0, null);
+        s1.playReleaseSfx(null, null);
         return;
     };
         s1.dynOnChargeStart = () -> {
         this.spr.get_anim().play("stun", null, null).loop(null);
-        s1.playChargeSfx(null, null, false, 0.0, null);
+        s1.playChargeSfx(null, null);
         return;
     };
         s1.setTimers(inf3.charge, inf3.coolDown, null);
@@ -1035,7 +1035,7 @@ class SpikedSatyr extends en.Mob {
     }
 
     public static function __anon_28770(arg0: __ClosureCtx_14137): Void {
-        (switch (arg0) { case __ClosureCtx_14137.Ctx(_, _, __param): __param; }).playReleaseSfx(null, null, false, 0.0, null);
+        (switch (arg0) { case __ClosureCtx_14137.Ctx(_, _, __param): __param; }).playReleaseSfx(null, null);
         (switch (arg0) { case __ClosureCtx_14137.Ctx(__param, _, _): __param; }).bump((switch (arg0) { case __ClosureCtx_14137.Ctx(__param, _, _): __param; }).dir * 0.2, -0.1, null);
         (switch (arg0) { case __ClosureCtx_14137.Ctx(__param, _, _): __param; }).spr.get_anim().stopWithStateAnims();
         var cd2: tool.Cooldown = (switch (arg0) { case __ClosureCtx_14137.Ctx(__param, _, _): __param; }).cd;
@@ -1059,7 +1059,7 @@ class SpikedSatyr extends en.Mob {
             (switch (arg0) { case __ClosureCtx_14140.Ctx(__param, _, _): __param; }).spr.get_anim().play("chillDefend", null, null);
             var cd2: tool.Cooldown = (switch (arg0) { case __ClosureCtx_14140.Ctx(__param, _, _): __param; }).cd;
             cd2._setF(2113929216, cast((switch (arg0) { case __ClosureCtx_14140.Ctx(_, __param, _): __param; }).props.duration, Float) * (switch (arg0) { case __ClosureCtx_14140.Ctx(__param, _, _): __param; }).cd.baseFps, false);
-            (switch (arg0) { case __ClosureCtx_14140.Ctx(_, _, __param): __param; }).playReleaseSfx(null, null, false, 0.0, null);
+            (switch (arg0) { case __ClosureCtx_14140.Ctx(_, _, __param): __param; }).playReleaseSfx(null, null);
         }
     }
 
@@ -1079,6 +1079,6 @@ class SpikedSatyr extends en.Mob {
         var cd2: tool.Cooldown = (switch (arg0) { case __ClosureCtx_14142.Ctx(__param, _): __param; }).cd;
         cd2._unsetK(2116026368);
         (switch (arg0) { case __ClosureCtx_14142.Ctx(__param, _): __param; }).spr.get_anim().play("chill", null, null).loop(null);
-        (switch (arg0) { case __ClosureCtx_14142.Ctx(_, __param): __param; }).playChargeSfx(null, null, false, 0.0, null);
+        (switch (arg0) { case __ClosureCtx_14142.Ctx(_, __param): __param; }).playChargeSfx(null, null);
     }
 }

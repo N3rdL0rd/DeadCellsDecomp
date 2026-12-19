@@ -13571,9 +13571,6 @@ this.applyHudLockFade();
                 if (this._level.viewport.tracked != this) {
                     this._level.viewport.track(this, null);
                 }
-                this.weaponsManager.onOwnerCooldownEnd(k, idx);
-                this.activeSkillsManager.onOwnerCooldownEnd(k, idx);
-                return;
             case "damnedVigor":
                 Audio.ME.fadeModalEffect(0.0);
                 var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHero(null, 1, null);
@@ -13585,41 +13582,26 @@ this.applyHudLockFade();
                     this.deathRespawn();
                     return;
                 }
-                this.weaponsManager.onOwnerCooldownEnd(k, idx);
-                this.activeSkillsManager.onOwnerCooldownEnd(k, idx);
-                return;
             case "enableGravityBack":
                 if (this.collisionMode != CollisionMode.Ladder && this.collisionMode != CollisionMode.WallGrab) {
                     this.hasGravity = true;
                 }
                 super.removeAllAffects(4);
-                this.weaponsManager.onOwnerCooldownEnd(k, idx);
-                this.activeSkillsManager.onOwnerCooldownEnd(k, idx);
-                return;
             case "fatalFallRepop":
                 if (this.cd.fastCheck.exists(769654784)) {
                     return;
                 }
                 this.respawnOnLastStable(true, 2.5);
                 Main.ME.fadeOut();
-                this.weaponsManager.onOwnerCooldownEnd(k, idx);
-                this.activeSkillsManager.onOwnerCooldownEnd(k, idx);
-                return;
             case "headMode":
                 this.heroHead.resetHeadMode();
-                this.weaponsManager.onOwnerCooldownEnd(k, idx);
-                this.activeSkillsManager.onOwnerCooldownEnd(k, idx);
-                return;
             case "perkCooldown":
                 this.hudUpdatePerkStock();
-                this.weaponsManager.onOwnerCooldownEnd(k, idx);
-                this.activeSkillsManager.onOwnerCooldownEnd(k, idx);
-                return;
             default:
-                this.weaponsManager.onOwnerCooldownEnd(k, idx);
-                this.activeSkillsManager.onOwnerCooldownEnd(k, idx);
-                return;
         }
+            this.weaponsManager.onOwnerCooldownEnd(k, idx);
+            this.activeSkillsManager.onOwnerCooldownEnd(k, idx);
+            return;
     }
 
     public function canWallGrab(): Bool {

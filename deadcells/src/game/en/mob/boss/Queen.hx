@@ -659,7 +659,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
             lAudio2.playEventAt(lungeAttackSfxRelease, var79 + var80 * var82, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         } else {
-            this.lungeAttack.playReleaseSfx(null, null, false, 0.0, null);
+            this.lungeAttack.playReleaseSfx(null, null);
         }
         var p: HParticle = this._level.fx.playDynamicAtlasAnim(this.sbQueenFx, DynamicLoadAtlas.FxQueen, "fxCollectorDash", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir);
         this._level.fx.attachToEntity(p, this, null, null);
@@ -862,7 +862,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
             lAudio2.playEventAt(firewaveAtkSfxRelease, var76 + var77 * var79, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         } else {
-            this.firewaveAtk.playReleaseSfx(null, null, false, 0.0, null);
+            this.firewaveAtk.playReleaseSfx(null, null);
         }
         var var30: Array<Int> = shockDir;
         var var114: en.mob.boss.Queen = this;
@@ -976,7 +976,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 stopOnLastFrame2.stack[stopOnLastFrame2.stack.length - 1].speed = cast(inf4.chargeAnimSpd, Float);
             }
         }
-        this.overshieldAttack.playChargeSfx(null, null, false, 0.0, null);
+        this.overshieldAttack.playChargeSfx(null, null);
         this.disableRepellingForS(inf4.charge, null);
         return;
     };
@@ -1633,7 +1633,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         return;
     };
             this.overshieldAttack.dynOnChargeComplete = () -> {
-        this.overshieldAttack.playReleaseSfx(null, null, false, 0.0, null);
+        this.overshieldAttack.playReleaseSfx(null, null);
         if (inf4.fxId != null) {
             var fxId2: String = inf4.fxId;
             var var28: Float = cast(inf4.chargeAnimSpd, Float) * this.overshieldAttack.getCastSpeed();
@@ -1680,7 +1680,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             play2.stack[play2.stack.length - 1].speed = cast(inf5.chargeAnimSpd, Float);
         }
         play2.stopOnLastFrame();
-        this.grabAttack.playChargeSfx(null, null, false, 0.0, null);
+        this.grabAttack.playChargeSfx(null, null);
         this.startHandSmokeS(inf5.charge + inf5.lockAiAfter * 0.5);
         return;
     };
@@ -1732,12 +1732,12 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var75: Int;
         var var78: Float;
         var var89: Int;
-        this.grabAttack.playReleaseSfx(null, null, false, 0.0, null);
+        this.grabAttack.playReleaseSfx(null, null);
         if (this.nemesisTarget != null && Std.is(this.nemesisTarget, en.Hero)) {
             if (this.grabAttack.getTouchingAreaFor(this.nemesisTarget) != null) {
                 length2 = this.nemesisTarget.affects[3].length;
                 if (length2 <= 0) {
-                    this.grabAttack.playHitSfx(null, null, false, 0.0, null);
+                    this.grabAttack.playHitSfx(null, null);
                     hero = (cast this.nemesisTarget : en.Hero);
                     this.grabbedHero = hero;
                     grabbedHero2 = this.grabbedHero;
@@ -1974,7 +1974,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var285 = var284;
         throwHeroSkill2.dynOnAttackAnim = var285;
         this.throwHeroSkill.dynOnChargeComplete = () -> {
-        this.throwHeroSkill.playReleaseSfx(null, null, false, 0.0, null);
+        this.throwHeroSkill.playReleaseSfx(null, null);
         var bumpAng: Float = cast(inf6.props.ang, Float) * 0.017453292519943295;
         var bumpX: Float = this.dir * Math.cos(bumpAng) * cast(inf6.props.speed, Float);
         var bumpY: Float = -Math.sin(bumpAng) * cast(inf6.props.speed, Float);
@@ -2676,7 +2676,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
             lAudio2.playEventAt(shockWaveAtkSfxRelease, var60 + var61 * var63, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         } else {
-            this.shockWaveAtk.playReleaseSfx(null, null, false, 0.0, null);
+            this.shockWaveAtk.playReleaseSfx(null, null);
         }
         this._level.fx.dispShockWave((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, inf7.radius * 0.5 * 24.0, null, null);
         this._level.fx.shockwave((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, inf7.radius * 24.0);
@@ -2849,7 +2849,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         this.dir = var160;
         this.spr.get_anim().stopWithStateAnims();
-        this.backDashSkill.playReleaseSfx(null, null, false, 0.0, null);
+        this.backDashSkill.playReleaseSfx(null, null);
         if (!this.get_isInCutScreenPhase()) {
             if (!this.get_isInCutScreenPhase()) {
                 if (!this.cd.fastCheck.exists(35651584) && this.isAntiShieldCombo) {
@@ -2888,7 +2888,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 play2.stack[play2.stack.length - 1].speed = cast(inf1.chargeAnimSpd, Float);
             }
         }
-        this.parrySkill.playChargeSfx(null, null, false, 0.0, null);
+        this.parrySkill.playChargeSfx(null, null);
         this.attackReceivedMemory.melee = 0;
         Boot.ME.slowMo(0.25, 0.75, false, true);
         this._level.fx.shieldParryStart(this, 4480637, null);
@@ -2992,13 +2992,13 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.parrySkill.dynOnExecute = function(_arg): Void { this.removeAllAffects(100); };
             this.parrySkill.dynOnInterrupt = function(_arg: Float) {
         this.removeAllAffects(100);
-        this.parrySkill.playHitSfx(null, null, false, 0.0, null);
+        this.parrySkill.playHitSfx(null, null);
     };
         }
         if (!this.get_isInTutorialPhase()) {
             this.parryCounterAtk = this.initMeleeAtk("parryCounterAtk", true, ([] : Array<Int>), true, null);
             this.parryCounterAtk.dynOnChargeComplete = function() {
-        this.parryCounterAtk.playReleaseSfx(null, null, false, 0.0, null);
+        this.parryCounterAtk.playReleaseSfx(null, null);
         this.switchToDefensive();
     };
             this.parryCounterAtk.dynOnInterrupt = (r) -> {};
@@ -3020,7 +3020,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = cast(inf2.chargeAnimSpd, Float);
         }
-        this.repelBulletSkill.playChargeSfx(null, null, false, 0.0, null);
+        this.repelBulletSkill.playChargeSfx(null, null);
         var var50: Array<Array<Dynamic>> = capturedBullets;
         var var54: Array<en.Bullet> = ([] : Array<en.Bullet>);
         var50[0] = var54;
@@ -3609,7 +3609,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             repelBulletSkill5.dynOnAnnounce = var118;
             this.repelBulletSkill.dynOnExecute = (inf) -> {
         var i: Int = 0;
-        this.repelBulletSkill.playReleaseSfx(null, null, false, 0.0, null);
+        this.repelBulletSkill.playReleaseSfx(null, null);
         var var11: Int = 0;
         while (true) {
             var var26: Array<Dynamic> = capturedBullets[0];
@@ -3687,7 +3687,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.onDirChange(var86);
         }
         this.dir = var86;
-        this.disableGrenadeSkill.playChargeSfx(null, null, false, 0.0, null);
+        this.disableGrenadeSkill.playChargeSfx(null, null);
         var play2: AnimManager = this.spr.get_anim().play(this.idleToAnim(inf3.chargeAnim), null, null);
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = cast(inf3.chargeAnimSpd, Float);
@@ -3732,7 +3732,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var148 = var147;
             disableGrenadeSkill2.dynOnAttackAnim = var148;
             this.disableGrenadeSkill.dynOnExecute = function(_arg: Float) {
-        this.disableGrenadeSkill.playReleaseSfx(null, null, false, 0.0, null);
+        this.disableGrenadeSkill.playReleaseSfx(null, null);
         if (this.focusedGrenade != null && !this.focusedGrenade.destroyed) {
             this.cutGrenade(this.focusedGrenade);
             this.focusedGrenade.destroy();
@@ -3778,13 +3778,13 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             play2.stack[play2.stack.length - 1].speed = cast(inf4.chargeAnimSpd, Float);
         }
         play2.stopOnLastFrame();
-        this.removeRootAtk.playChargeSfx(null, null, false, 0.0, null);
+        this.removeRootAtk.playChargeSfx(null, null);
         this.startHandSmokeS(inf4.charge);
         return;
     };
             this.removeRootAtk.dynOnCharging = function(inf): Void { this.fxChargeHand(inf, inf4.charge); };
             this.removeRootAtk.dynOnChargeComplete = () -> {
-        this.removeRootAtk.playReleaseSfx(null, null, false, 0.0, null);
+        this.removeRootAtk.playReleaseSfx(null, null);
         this._level.fx.dispShockWave((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, inf4.radius * 0.5 * 24.0, null, null);
         this._level.fx.shockwave((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, inf4.radius * 24.0);
         this.removeAllAffects(15);
@@ -3826,7 +3826,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var67: Float = cast(inf5.chargeAnimSpd, Float) * this.groundStompAnswerAtk.getCastSpeed();
         this.playFx(fxId2, var67, this.groundStompAnswerAtk);
         Boot.ME.slowMo(inf5.charge, 0.5, null, null);
-        this.groundStompAnswerAtk.playChargeSfx(null, null, false, 0.0, null);
+        this.groundStompAnswerAtk.playChargeSfx(null, null);
         return;
     };
             var groundStompAnswerAtk2: tool.skill.OldMobSkill = this.groundStompAnswerAtk;
@@ -3840,7 +3840,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var var215: (Void -> Void);
             var215 = var214;
             groundStompAnswerAtk2.dynOnAttackAnim = var215;
-            this.groundStompAnswerAtk.dynOnChargeComplete = function(): Void { this.groundStompAnswerAtk.playReleaseSfx(null, null, false, 0.0, null); };
+            this.groundStompAnswerAtk.dynOnChargeComplete = function(): Void { this.groundStompAnswerAtk.playReleaseSfx(null, null); };
             this.groundStompAnswerAtk.dynOnTouchEntity = (inf) -> {
         var var14: Bool;
         var var10: LevelMap;
@@ -4523,7 +4523,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.onDirChange(var41);
         }
         this.dir = var41;
-        this.destroyTurretAttack.playChargeSfx(null, null, false, 0.0, null);
+        this.destroyTurretAttack.playChargeSfx(null, null);
         var fxId2: String = inf7.fxId;
         var var55: Float = cast(inf7.chargeAnimSpd, Float) * this.destroyTurretAttack.getCastSpeed();
         this.playFx(fxId2, var55, this.destroyTurretAttack);
@@ -4573,7 +4573,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var var51: ((Float) -> en.Active) = function(_arg: Float): en.Active {
         var arg0FocusedActive2: en.Active;
         var arg0FocusedActive: en.Active;
-        this.destroyTurretAttack.playReleaseSfx(null, null, false, 0.0, null);
+        this.destroyTurretAttack.playReleaseSfx(null, null);
         if (this.focusedActive != null && !this.focusedActive.destroyed) {
             if (this.bossRushModifiers.enabled && this.bossRushModifiers.sliceOnEverySwordHit) {
                 arg0FocusedActive2 = this.focusedActive;
@@ -4660,7 +4660,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var68.speed = var75;
             }
         }
-        this.killPetSkill.playChargeSfx(null, null, false, 0.0, null);
+        this.killPetSkill.playChargeSfx(null, null);
         this.startHandSmokeS(inf8.charge + inf8.lockAiAfter * 0.5);
         this.focusedPet.spr.get_anim().suspendForF(99999.0);
         var var89: Array<Dynamic> = hadGravity;
@@ -4963,7 +4963,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this._level.viewport.bumpAng(Math.PI * 0.5, 1.0);
             }
         }
-        this.killPetSkill.playReleaseSfx(null, null, false, 0.0, null);
+        this.killPetSkill.playReleaseSfx(null, null);
         this.focusedPet = null;
         return;
     };
@@ -5286,7 +5286,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 play3.stopOnLastFrame();
             }
         }
-        atk.playChargeSfx(null, null, false, 0.0, null);
+        atk.playChargeSfx(null, null);
         return;
     };
         atk.dynOnFxFrame = () -> {
@@ -5324,7 +5324,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         return;
     };
         atk.dynOnChargeComplete = () -> {
-        atk.playReleaseSfx(null, null, false, 0.0, null);
+        atk.playReleaseSfx(null, null);
         if (followUp != null) {
             var oldSkill: OldSkill = this.getOldSkill(followUp);
             if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
@@ -10003,7 +10003,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     play2.stack[play2.stack.length - 1].speed = 0.75;
                 }
                 super.recoil(atk.dirSourceToTarget() * 7);
-                this.parrySkill.playHitSfx(null, null, false, 0.0, null);
+                this.parrySkill.playHitSfx(null, null);
                 var dmgRatio: Null<Float>;
                 dmgRatio = inf.props.frict;
                 var heroController: tool.Controller.ControllerAccess;
@@ -11306,7 +11306,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var33: (Void -> Void);
         var33 = var32;
         mvWalk.onEndJump = var33;
-        (switch (inf) { case __ClosureCtx_15078.Ctx(_, __param): __param; }).gapCloserSkill.playReleaseSfx(null, null, false, 0.0, null);
+        (switch (inf) { case __ClosureCtx_15078.Ctx(_, __param): __param; }).gapCloserSkill.playReleaseSfx(null, null);
         if ((switch (inf) { case __ClosureCtx_15078.Ctx(_, __param): __param; }).isAntiShieldCombo) {
             (switch (inf) { case __ClosureCtx_15078.Ctx(_, __param): __param; }).chainAntiShieldCombo(false);
         } else {
@@ -11386,7 +11386,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             (switch (arg0) { case __ClosureCtx_15081.Ctx(__param, _): __param; }).preventFallingFromBump = true;
         }
     };
-            (switch (arg0) { case __ClosureCtx_15081.Ctx(__param, _): __param; }).swapSkill.playReleaseSfx(null, null, false, 0.0, null);
+            (switch (arg0) { case __ClosureCtx_15081.Ctx(__param, _): __param; }).swapSkill.playReleaseSfx(null, null);
         }
         if ((switch (arg0) { case __ClosureCtx_15081.Ctx(__param, _): __param; }).isAntiShieldCombo) {
             (switch (arg0) { case __ClosureCtx_15081.Ctx(__param, _): __param; }).chainAntiShieldCombo(false);
@@ -11436,7 +11436,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         return false;
     }, false, 0.1, null);
         } else {
-            (switch (arg0) { case __ClosureCtx_15081.Ctx(__param, _): __param; }).lungeAttack.playChargeSfx(null, null, false, 0.0, null);
+            (switch (arg0) { case __ClosureCtx_15081.Ctx(__param, _): __param; }).lungeAttack.playChargeSfx(null, null);
         }
         (switch (arg0) { case __ClosureCtx_15081.Ctx(__param, _): __param; }).lookAt((switch (arg0) { case __ClosureCtx_15081.Ctx(__param, _): __param; }).nemesisTarget);
         (switch (arg0) { case __ClosureCtx_15081.Ctx(__param, _): __param; }).get_mvWalk().cancelJump();
@@ -11483,7 +11483,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         return false;
     }, false, 0.1, null);
         } else {
-            (switch (arg0) { case __ClosureCtx_15081.Ctx(__param, _): __param; }).firewaveAtk.playChargeSfx(null, null, false, 0.0, null);
+            (switch (arg0) { case __ClosureCtx_15081.Ctx(__param, _): __param; }).firewaveAtk.playChargeSfx(null, null);
         }
         var play2: AnimManager = (switch (arg0) { case __ClosureCtx_15081.Ctx(__param, _): __param; }).spr.get_anim().play((switch (arg0) { case __ClosureCtx_15081.Ctx(_, __param): __param; }).chargeAnim, null, null);
         if (!play2.destroyed && play2.stack.length > 0) {
@@ -11558,7 +11558,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         return false;
     }, false, 0.1, null);
         } else {
-            (switch (arg0) { case __ClosureCtx_15081.Ctx(__param, _): __param; }).shockWaveAtk.playChargeSfx(null, null, false, 0.0, null);
+            (switch (arg0) { case __ClosureCtx_15081.Ctx(__param, _): __param; }).shockWaveAtk.playChargeSfx(null, null);
         }
     }
 
@@ -11841,7 +11841,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         (switch (arg0) { case __ClosureCtx_15097.Ctx(__param, _, _): __param; }).lookAt((switch (arg0) { case __ClosureCtx_15097.Ctx(__param, _, _): __param; }).nemesisTarget);
         (switch (arg0) { case __ClosureCtx_15097.Ctx(__param, _, _): __param; }).colorBlink(cast(color, Int), 0.9, cast(immunityTime, Float) * 0.25);
         (switch (arg0) { case __ClosureCtx_15097.Ctx(__param, _, _): __param; })._level.fx.petSpawn((switch (arg0) { case __ClosureCtx_15097.Ctx(__param, _, _): __param; }), cast(color, Int));
-        (switch (arg0) { case __ClosureCtx_15097.Ctx(__param, _, _): __param; }).fallTpSkill.playReleaseSfx(null, null, false, 0.0, null);
+        (switch (arg0) { case __ClosureCtx_15097.Ctx(__param, _, _): __param; }).fallTpSkill.playReleaseSfx(null, null);
         if ((switch (arg0) { case __ClosureCtx_15097.Ctx(__param, _, _): __param; }).cd.fastCheck.exists(-1524629504)) {
             var random2: Int = Std.random((switch (arg0) { case __ClosureCtx_15097.Ctx(_, __param, _): __param; }).length - 1 + 1);
             var line: String = (switch (arg0) { case __ClosureCtx_15097.Ctx(_, __param, _): __param; })[random2];
@@ -11916,7 +11916,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         return false;
     }, false, 0.1, null);
         } else {
-            (switch (arg0) { case __ClosureCtx_15090.Ctx(__param, _, _): __param; }).dispellAOESkill.playChargeSfx(null, null, false, 0.0, null);
+            (switch (arg0) { case __ClosureCtx_15090.Ctx(__param, _, _): __param; }).dispellAOESkill.playChargeSfx(null, null);
         }
         if ((switch (arg0) { case __ClosureCtx_15090.Ctx(_, __param, _): __param; }).fxId != null) {
             var fxId2: String = (switch (arg0) { case __ClosureCtx_15090.Ctx(_, __param, _): __param; }).fxId;
@@ -11959,7 +11959,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
             lAudio2.playEventAt(dispellAOESkillSfxRelease, var72 + var73 * var75, ((switch (arg0) { case __ClosureCtx_15122.Ctx(__param, _, _): __param; }).cy + (switch (arg0) { case __ClosureCtx_15122.Ctx(__param, _, _): __param; }).yr) * 24.0 - (switch (arg0) { case __ClosureCtx_15122.Ctx(__param, _, _): __param; }).hei * 0.5, null, null, null);
         } else {
-            (switch (arg0) { case __ClosureCtx_15122.Ctx(__param, _, _): __param; }).dispellAOESkill.playReleaseSfx(null, null, false, 0.0, null);
+            (switch (arg0) { case __ClosureCtx_15122.Ctx(__param, _, _): __param; }).dispellAOESkill.playReleaseSfx(null, null);
         }
         (switch (arg0) { case __ClosureCtx_15122.Ctx(__param, _, _): __param; }).removeAllAffects(89);
         (switch (arg0) { case __ClosureCtx_15122.Ctx(__param, _, _): __param; }).removeAllAffects(90);

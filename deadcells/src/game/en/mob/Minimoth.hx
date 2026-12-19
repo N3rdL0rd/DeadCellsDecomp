@@ -202,7 +202,7 @@ class Minimoth extends en.Mob {
         this.wave.addFrontRect(cast(inf.props.range, Int), 3.0, inf.props.distance, null, null);
         this.wave.canUse = () -> this.get_pf() != null && this.aTarget != null && this.get_pf() == this.aTarget.get_pf();
         this.wave.dynOnChargeStart = function() {
-        this.wave.playChargeSfx(null, null, false, 0.0, null);
+        this.wave.playChargeSfx(null, null);
         this.spr.get_anim().play("atkLoad", null, null).loop(null);
     };
         this.wave.dynOnAttackAnim = function(): Void {
@@ -288,7 +288,7 @@ class Minimoth extends en.Mob {
         var map3: LevelMap;
         var var283: en.mob.Minimoth;
         var cy7: Int;
-        this.wave.playReleaseSfx(null, null, false, 0.0, null);
+        this.wave.playReleaseSfx(null, null);
         var var9: Array<Int> = shockDir;
         var var41: en.mob.Minimoth = this;
         var9[0] = var41.dir;
@@ -382,7 +382,7 @@ class Minimoth extends en.Mob {
         }
         this.dir = var43;
         this._level.fx.dash(this, this.dir, 7628951);
-        this.roll.playReleaseSfx(null, null, false, 0.0, null);
+        this.roll.playReleaseSfx(null, null);
         this.bump(this.dir * 0.2, -0.1, null);
         this.spr.get_anim().stopWithStateAnims();
         var arg0Cd: tool.Cooldown = this.cd;

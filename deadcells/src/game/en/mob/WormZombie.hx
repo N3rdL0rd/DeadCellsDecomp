@@ -296,12 +296,12 @@ class WormZombie extends en.Mob {
             atk.addFrontCircle(inf.radius, false, null);
             atk.dynOnChargeStart = () -> {
         this.spr.get_anim().play("atkLoadA", null, null).loop(null);
-        atk.playChargeSfx(null, null, false, 0.0, null);
+        atk.playChargeSfx(null, null);
         return;
     };
             atk.dynOnAttackAnim = () -> {
         this.spr.get_anim().play("atkA", null, null);
-        atk.playReleaseSfx(null, null, false, 0.0, null);
+        atk.playReleaseSfx(null, null);
         return;
     };
             atk.dynOnChargeComplete = function(): Void {
@@ -416,7 +416,7 @@ class WormZombie extends en.Mob {
         if (!loop2.destroyed && loop2.stack.length > 0) {
             loop2.stack[loop2.stack.length - 1].speed = cast(inf1.chargeAnimSpd, Float);
         }
-        atk1.playChargeSfx(null, null, false, 0.0, null);
+        atk1.playChargeSfx(null, null);
         return;
     };
             atk1.dynOnAttackAnim = () -> {
@@ -424,7 +424,7 @@ class WormZombie extends en.Mob {
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = cast(inf1.execAnimSpd, Float);
         }
-        atk1.playReleaseSfx(null, null, false, 0.0, null);
+        atk1.playReleaseSfx(null, null);
         return;
     };
             atk1.dynOnCharging = function(_arg: Float) {

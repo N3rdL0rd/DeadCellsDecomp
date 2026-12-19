@@ -395,6 +395,6 @@ class Spawnling extends en.Mob {
 
     public static function __anon_28757(atk: __ClosureCtx_14119): Void {
         (switch (atk) { case __ClosureCtx_14119.Ctx(_, __param): __param; }).spr.get_anim().play("atk", null, null);
-        (switch (atk) { case __ClosureCtx_14119.Ctx(__param, _): __param; }).playReleaseSfx(null, null, false, 0.0, null);
+        (switch (atk) { case __ClosureCtx_14119.Ctx(__param, _): __param; }).playReleaseSfx(null, null);
     }
 }

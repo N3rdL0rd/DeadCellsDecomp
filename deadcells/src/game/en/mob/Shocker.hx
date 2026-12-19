@@ -1144,7 +1144,7 @@ class Shocker extends en.Mob {
 
     public static function __anon_28692(inf: __ClosureCtx_14046, atk: Float): Void {
         (switch (inf) { case __ClosureCtx_14046.Ctx(_, _, __param): __param; }).spr.get_anim().stopWithStateAnims();
-        (switch (inf) { case __ClosureCtx_14046.Ctx(_, __param, _): __param; }).playReleaseSfx(null, null, false, 0.0, null);
+        (switch (inf) { case __ClosureCtx_14046.Ctx(_, __param, _): __param; }).playReleaseSfx(null, null);
         var cd2: tool.Cooldown = (switch (inf) { case __ClosureCtx_14046.Ctx(_, _, __param): __param; }).cd;
         cd2._setF(-2116026368, cast((switch (inf) { case __ClosureCtx_14046.Ctx(__param, _, _): __param; }).props.duration, Float) * (switch (inf) { case __ClosureCtx_14046.Ctx(_, _, __param): __param; }).cd.baseFps, false);
     }

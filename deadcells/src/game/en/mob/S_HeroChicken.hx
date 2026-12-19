@@ -60,7 +60,7 @@ class S_HeroChicken extends en.Mob {
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addFrontCircle(inf.radius, null, null);
         atk.dynOnChargeStart = function(): Void { atk.playChargeSfx(0.2, null, false, 0.0, null); };
-        atk.dynOnChargeComplete = function(): Void { atk.playReleaseSfx(null, null, false, 0.0, null); };
+        atk.dynOnChargeComplete = function(): Void { atk.playReleaseSfx(null, null); };
         atk.dynOnAttackAnim = function() {
         var var71: Int;
         var var79: Float;

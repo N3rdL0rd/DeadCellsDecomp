@@ -237,7 +237,7 @@ class Hooker extends en.Mob {
         atk.dynOnChargeStart = () -> {
         this._level.fx.chargeStarFree((this.cx + this.xr) * 24.0 - this.dir * 38, (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 24.0, inf.charge, 14557492);
         this.spr.get_anim().play("atkLoad", null, null).loop(null);
-        atk.playChargeSfx(null, null, false, 0.0, null);
+        atk.playChargeSfx(null, null);
         return;
     };
         atk.dynOnAttackAnim = function(): Void {
@@ -258,13 +258,13 @@ class Hooker extends en.Mob {
         atk1.addFrontCircle(inf1.radius, null, null);
         atk1.dynOnChargeStart = () -> {
         this.spr.get_anim().play("kickLoad", null, null).loop(null);
-        atk1.playChargeSfx(null, null, false, 0.0, null);
+        atk1.playChargeSfx(null, null);
         return;
     };
         atk1.dynOnAttackAnim = function(): Void {
             this.spr.get_anim().play("kick", null, null);
         };
-        atk1.dynOnExecute = function(_arg): Void { atk1.playReleaseSfx(null, null, false, 0.0, null); };
+        atk1.dynOnExecute = function(_arg): Void { atk1.playReleaseSfx(null, null); };
         atk1.dynOnTouchEntity = (inf) -> {
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf1.power, null);
         tool.atk.AttackUtils.hit(a, inf);
@@ -287,7 +287,7 @@ class Hooker extends en.Mob {
         atk2.dynOnChargeStart = () -> {
         this.spr.get_anim().play("hookLoad", null, null).loop(null);
         this._level.fx.chargeStarFree((this.cx + this.xr) * 24.0 - this.dir * 38, (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 10.0, inf2.charge, 7811024);
-        atk2.playChargeSfx(null, null, false, 0.0, null);
+        atk2.playChargeSfx(null, null);
         return;
     };
         atk2.dynOnAttackAnim = function(): Void {
@@ -299,7 +299,7 @@ class Hooker extends en.Mob {
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, power2, var25);
         this.chain.launch(a, null);
         this.lockAiS(1.0);
-        atk2.playReleaseSfx(null, null, false, 0.0, null);
+        atk2.playReleaseSfx(null, null);
         return;
     };
         this.chain.onUpdateCb = function() {
@@ -426,6 +426,6 @@ class Hooker extends en.Mob {
 
     public static function __anon_28070(_arg: __ClosureCtx_13202, atk: Float): Void {
         (switch (_arg) { case __ClosureCtx_13202.Ctx(_, __param): __param; })._level.fx.playEnmAnim("fxHookerExport/fxHookAtk", ((switch (_arg) { case __ClosureCtx_13202.Ctx(_, __param): __param; }).cx + (switch (_arg) { case __ClosureCtx_13202.Ctx(_, __param): __param; }).xr) * 24.0 + (switch (_arg) { case __ClosureCtx_13202.Ctx(_, __param): __param; }).dir * 18, ((switch (_arg) { case __ClosureCtx_13202.Ctx(_, __param): __param; }).cy + (switch (_arg) { case __ClosureCtx_13202.Ctx(_, __param): __param; }).yr) * 24.0 - (switch (_arg) { case __ClosureCtx_13202.Ctx(_, __param): __param; }).hei * 0.5 + 22.0, (switch (_arg) { case __ClosureCtx_13202.Ctx(_, __param): __param; }).dir, 0.75, (switch (_arg) { case __ClosureCtx_13202.Ctx(__param, _): __param; }).getCastSpeed(), null);
-        (switch (_arg) { case __ClosureCtx_13202.Ctx(__param, _): __param; }).playReleaseSfx(null, null, false, 0.0, null);
+        (switch (_arg) { case __ClosureCtx_13202.Ctx(__param, _): __param; }).playReleaseSfx(null, null);
     }
 }

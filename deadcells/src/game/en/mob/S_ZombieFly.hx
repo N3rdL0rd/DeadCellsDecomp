@@ -100,7 +100,7 @@ class S_ZombieFly extends en.Mob {
         var34.dx *= 0.1;
         var var37: en.mob.S_ZombieFly = this;
         var37.dy *= 0.1;
-        atk.playChargeSfx(null, null, false, 0.0, null);
+        atk.playChargeSfx(null, null);
         return;
     };
         atk.dynOnChargeComplete = function(): Void { __anon_28608(__ClosureCtx_13886.Ctx(atk, this)); };
@@ -3962,6 +3962,6 @@ class S_ZombieFly extends en.Mob {
         if (!anim.destroyed && anim.stack.length > 0) {
             anim.stack[anim.stack.length - 1].playDuration = 9.0;
         }
-        (switch (atk) { case __ClosureCtx_13886.Ctx(__param, _): __param; }).playReleaseSfx(null, null, false, 0.0, null);
+        (switch (atk) { case __ClosureCtx_13886.Ctx(__param, _): __param; }).playReleaseSfx(null, null);
     }
 }

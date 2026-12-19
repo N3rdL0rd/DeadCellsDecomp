@@ -348,7 +348,7 @@ class Earthquaker extends en.Mob {
         if (!loop2.destroyed && loop2.stack.length > 0) {
             loop2.stack[loop2.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
         }
-        atk.playChargeSfx(null, null, false, 0.0, null);
+        atk.playChargeSfx(null, null);
         return;
     };
         atk.dynOnChargeComplete = function(): Void {
@@ -364,7 +364,7 @@ class Earthquaker extends en.Mob {
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
         }
-        atk.playReleaseSfx(null, null, false, 0.0, null);
+        atk.playReleaseSfx(null, null);
         var var47: Float = cast(inf.props.bump, Float) * this.dir;
         var life2: Int = this.life;
         if (life2 > 0 && !this.destroyed) {
@@ -1011,7 +1011,7 @@ class Earthquaker extends en.Mob {
         if (!loop2.destroyed && loop2.stack.length > 0) {
             loop2.stack[loop2.stack.length - 1].speed = cast(inf1.chargeAnimSpd, Float);
         }
-        atk1.playChargeSfx(null, null, false, 0.0, null);
+        atk1.playChargeSfx(null, null);
         return;
     };
         atk1.dynOnChargeComplete = function(): Void {
@@ -1027,7 +1027,7 @@ class Earthquaker extends en.Mob {
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = cast(inf1.execAnimSpd, Float);
         }
-        atk1.playReleaseSfx(null, null, false, 0.0, null);
+        atk1.playReleaseSfx(null, null);
         var var47: Float = cast(inf1.props.bump, Float) * this.dir;
         var life2: Int = this.life;
         if (life2 > 0 && !this.destroyed) {
@@ -1053,7 +1053,7 @@ class Earthquaker extends en.Mob {
         return;
     };
         atk1.dynOnExecute = (inf) -> {
-        atk1.playHitSfx(null, null, false, 0.0, null);
+        atk1.playHitSfx(null, null);
         var var9: en.mob.Earthquaker = this;
         var var26: Float = this.cx + this.xr;
         var var31: Int = this.dir * 24;
@@ -1690,7 +1690,7 @@ class Earthquaker extends en.Mob {
         if (!loop2.destroyed && loop2.stack.length > 0) {
             loop2.stack[loop2.stack.length - 1].speed = cast(inf2.chargeAnimSpd, Float);
         }
-        atk2.playChargeSfx(null, null, false, 0.0, null);
+        atk2.playChargeSfx(null, null);
         return;
     };
         atk2.dynOnChargeComplete = function(): Void {
@@ -1706,7 +1706,7 @@ class Earthquaker extends en.Mob {
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = cast(inf2.execAnimSpd, Float);
         }
-        atk2.playReleaseSfx(null, null, false, 0.0, null);
+        atk2.playReleaseSfx(null, null);
         var var47: Float = cast(inf2.props.bump, Float) * this.dir;
         var life2: Int = this.life;
         if (life2 > 0 && !this.destroyed) {
@@ -1732,7 +1732,7 @@ class Earthquaker extends en.Mob {
         return;
     };
         atk2.dynOnExecute = (inf) -> {
-        atk2.playHitSfx(null, null, false, 0.0, null);
+        atk2.playHitSfx(null, null);
         var var9: en.mob.Earthquaker = this;
         var var26: Float = this.cx + this.xr;
         var var31: Int = this.dir * 24;
@@ -2381,7 +2381,7 @@ class Earthquaker extends en.Mob {
         if (!loop2.destroyed && loop2.stack.length > 0) {
             loop2.stack[loop2.stack.length - 1].speed = cast(inf3.chargeAnimSpd, Float);
         }
-        atk3.playChargeSfx(null, null, false, 0.0, null);
+        atk3.playChargeSfx(null, null);
         var x: Int = this.cx + this.dir * bodyOff;
         if (len > 0.0) {
             var var63: Int = Std.int(len + 0.5);
@@ -2442,7 +2442,7 @@ class Earthquaker extends en.Mob {
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = cast(inf3.execAnimSpd, Float);
         }
-        atk3.playReleaseSfx(null, null, false, 0.0, null);
+        atk3.playReleaseSfx(null, null);
         return;
     };
         atk3.dynOnExecute = (inf) -> {
@@ -2456,7 +2456,7 @@ class Earthquaker extends en.Mob {
         var var28: LevelMap;
         var var30: LevelMap;
         var var34: Bool;
-        atk3.playHitSfx(null, null, false, 0.0, null);
+        atk3.playHitSfx(null, null);
         var var39: Float = cast(inf3.props.bump, Float) * this.dir;
         var life2: Int = this.life;
         if (life2 > 0 && !this.destroyed) {
@@ -3165,7 +3165,7 @@ class Earthquaker extends en.Mob {
         if (!loop2.destroyed && loop2.stack.length > 0) {
             loop2.stack[loop2.stack.length - 1].speed = cast(inf4.chargeAnimSpd, Float);
         }
-        atk4.playChargeSfx(null, null, false, 0.0, null);
+        atk4.playChargeSfx(null, null);
         this.fallCxs = cast hl.types.ArrayBase.allocI32(new hl.Bytes(0), 0);
         this.fallCy = this.cy;
         var r: Int = Std.int(inf4.radius);
@@ -3217,7 +3217,7 @@ class Earthquaker extends en.Mob {
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = cast(inf4.execAnimSpd, Float);
         }
-        atk4.playReleaseSfx(null, null, false, 0.0, null);
+        atk4.playReleaseSfx(null, null);
         return;
     };
         atk4.dynOnExecute = (inf) -> {
@@ -3232,7 +3232,7 @@ class Earthquaker extends en.Mob {
         var var28: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
         var props2: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; };
         this.legHitAt((this.cx + this.xr) * 24.0 + 60.0 * this.dir, (this.cy + this.yr) * 24.0, true);
-        atk4.playHitSfx(null, null, false, 0.0, null);
+        atk4.playHitSfx(null, null);
         this._level.viewport.bumpAng(0.0, cast 3);
         this._level.viewport.shakeS(1.0, 0.2, 1.0);
         for (x in this.fallCxs) {
@@ -3545,7 +3545,7 @@ class Earthquaker extends en.Mob {
     }
 
     public static function __anon_27856(inf: __ClosureCtx_12902, atk: Float): Void {
-        (switch (inf) { case __ClosureCtx_12902.Ctx(_, __param, _): __param; }).playHitSfx(null, null, false, 0.0, null);
+        (switch (inf) { case __ClosureCtx_12902.Ctx(_, __param, _): __param; }).playHitSfx(null, null);
         var var9: en.mob.Earthquaker = (switch (inf) { case __ClosureCtx_12902.Ctx(_, _, __param): __param; });
         var var26: Float = (switch (inf) { case __ClosureCtx_12902.Ctx(_, _, __param): __param; }).cx + (switch (inf) { case __ClosureCtx_12902.Ctx(_, _, __param): __param; }).xr;
         var var31: Int = (switch (inf) { case __ClosureCtx_12902.Ctx(_, _, __param): __param; }).dir * 24;

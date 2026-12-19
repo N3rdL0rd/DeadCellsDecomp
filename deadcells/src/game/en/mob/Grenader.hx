@@ -287,7 +287,7 @@ class Grenader extends en.Mob {
         var15[0] = this.aTarget.cx;
         var var35: Array<Int> = var4;
         var35[0] = aTargetCy;
-        atk.playChargeSfx(null, null, false, 0.0, null);
+        atk.playChargeSfx(null, null);
         return;
     };
         atk.dynOnCharging = function(__lam0: Float): Void { __anon_28002(__ClosureCtx_13100.Ctx(tLocked, atk, this, var7, var4), __lam0); };
@@ -357,7 +357,7 @@ class Grenader extends en.Mob {
         s.dynOnExecute = (inf) -> {
         var var14: Int;
         var cdInst: tool.Cooldown.CdInst;
-        s.playReleaseSfx(null, null, false, 0.0, null);
+        s.playReleaseSfx(null, null);
         var mvWalk: tool.mv.MobWalk = this.get_mvWalk();
         var aTarget2: Entity = this.aTarget;
         if (aTarget2 == null) {
@@ -907,6 +907,6 @@ class Grenader extends en.Mob {
 
     public static function __anon_28004(atk: __ClosureCtx_13105): Void {
         (switch (atk) { case __ClosureCtx_13105.Ctx(_, __param): __param; }).spr.get_anim().play("atk", null, null);
-        (switch (atk) { case __ClosureCtx_13105.Ctx(__param, _): __param; }).playReleaseSfx(null, null, false, 0.0, null);
+        (switch (atk) { case __ClosureCtx_13105.Ctx(__param, _): __param; }).playReleaseSfx(null, null);
     }
 }

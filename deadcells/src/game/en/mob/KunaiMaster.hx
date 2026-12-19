@@ -359,7 +359,7 @@ class KunaiMaster extends en.Mob {
                 }
             }
         }
-        a.playChargeSfx(null, null, false, 0.0, null);
+        a.playChargeSfx(null, null);
         return;
     };
         a.dynOnAttackAnim = () -> {
@@ -369,7 +369,7 @@ class KunaiMaster extends en.Mob {
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
         }
-        a.playReleaseSfx(null, null, false, 0.0, null);
+        a.playReleaseSfx(null, null);
         return;
     };
         a.dynOnCharging = function(__lam0: Float): Void { __anon_28158(__ClosureCtx_13299.Ctx(inf, ang, aiming, this), __lam0); };
@@ -389,7 +389,7 @@ class KunaiMaster extends en.Mob {
             loop2.stack[loop2.stack.length - 1].speed = cast(inf1.chargeAnimSpd, Float);
         }
         this._level.fx.chargeStar(this, inf1.charge, 16580608, null);
-        a1.playChargeSfx(null, null, false, 0.0, null);
+        a1.playChargeSfx(null, null);
         return;
     };
         a1.dynOnAttackAnim = () -> {
@@ -399,7 +399,7 @@ class KunaiMaster extends en.Mob {
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = cast(inf1.execAnimSpd, Float);
         }
-        a1.playReleaseSfx(null, null, false, 0.0, null);
+        a1.playReleaseSfx(null, null);
         return;
     };
         a1.dynOnCharging = function(__lam0: Float): Void { __anon_28163(__ClosureCtx_13308.Ctx(lastShootAng, ang, aiming, this, inf1), __lam0); };
@@ -411,7 +411,7 @@ class KunaiMaster extends en.Mob {
         this._level.fx.smokeBomb((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 48.0, 7628951, null, null);
         this.setPosCase(this.cx + (cast(this.swapSkill.data, Int) : Int) * 3, this.cy, null, null);
         this.bump(cast(this.swapSkill.data, Int) * 0.4, 0.0, null);
-        this.swapSkill.playReleaseSfx(null, null, false, 0.0, null);
+        this.swapSkill.playReleaseSfx(null, null);
         this.flewOnce = true;
     });
         this.swapSkill.useSoundsFromMob(inf2);
@@ -438,7 +438,7 @@ class KunaiMaster extends en.Mob {
         mvWalk.hJump(-var50 * propsDistance, 0.5, cast(inf3.props.speed, Float), false);
         this.cd._setS(562036736, 2.0, false);
         this._level.fx.landSmoke((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null);
-        this.fleeSkill.playReleaseSfx(null, null, false, 0.0, null);
+        this.fleeSkill.playReleaseSfx(null, null);
         this.flewOnce = true;
         return;
     };

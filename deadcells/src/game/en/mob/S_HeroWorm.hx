@@ -78,7 +78,7 @@ class S_HeroWorm extends en.Mob {
         atk.playChargeSfx(0.2, null, false, 0.0, null);
         return;
     };
-        atk.dynOnChargeComplete = function(): Void { atk.playReleaseSfx(null, null, false, 0.0, null); };
+        atk.dynOnChargeComplete = function(): Void { atk.playReleaseSfx(null, null); };
         atk.dynOnAttackAnim = function() {
         var var78: Int;
         var var86: Float;

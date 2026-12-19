@@ -617,7 +617,7 @@ class HandBase extends en.Mob {
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.dynOnChargeStart = () -> {
         this.moveTo((this.cx + this.xr) * 24.0, (this.giant.combatZoneCYMax - 1 - 8) * 24, 0.15, null);
-        atk.playChargeSfx(null, null, false, 0.0, null);
+        atk.playChargeSfx(null, null);
         return;
     };
         atk.dynOnExecute = (this_) -> {
@@ -643,7 +643,7 @@ class HandBase extends en.Mob {
                 }
             }
         }
-        atk.playReleaseSfx(null, null, false, 0.0, null);
+        atk.playReleaseSfx(null, null);
         return;
     };
         atk.dynOnInterrupt = function(_arg): Void { this.resetAction(); };
@@ -652,7 +652,7 @@ class HandBase extends en.Mob {
         atk1.dynOnChargeStart = () -> {
         this.moveTo((this.cx + this.xr) * 24.0, (this.giant.combatZoneCYMax - 1 - 8) * 24, 0.25, null);
         if (this.right) {
-            atk1.playChargeSfx(null, null, false, 0.0, null);
+            atk1.playChargeSfx(null, null);
         }
         var cd2: tool.Cooldown = this.cd;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1084227584);
@@ -687,7 +687,7 @@ class HandBase extends en.Mob {
             }
         }
         if (this.right) {
-            atk1.playReleaseSfx(null, null, false, 0.0, null);
+            atk1.playReleaseSfx(null, null);
         }
         return;
     };
@@ -697,7 +697,7 @@ class HandBase extends en.Mob {
         atk2.dynOnChargeStart = () -> {
         var target: Int = (this.right ? (this.giant.combatZoneCXMax + 2) * 24 : (this.giant.combatZoneCXMin - 2) * 24);
         this.moveTo(target, (this.giant.combatZoneCYMax - 1 + 1) * 24, 0.25, null);
-        atk2.playChargeSfx(null, null, false, 0.0, null);
+        atk2.playChargeSfx(null, null);
         return;
     };
         atk2.dynOnExecute = (atk) -> {
@@ -721,7 +721,7 @@ class HandBase extends en.Mob {
         var shootAng: Float = (this.right ? Math.PI : 0.0);
         inf = super.getOldSkillInfos("shootGrid");
         var atk3: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
-        atk3.dynOnChargeStart = function(): Void { atk3.playChargeSfx(null, null, false, 0.0, null); };
+        atk3.dynOnChargeStart = function(): Void { atk3.playChargeSfx(null, null); };
         atk3.dynOnExecute = function(__lam0: Float): Void { __anon_30260(__ClosureCtx_15468.Ctx(this, dir, shootAng, inf, atk3), __lam0); };
         atk3.dynOnInterrupt = function(_arg: Float) {
         this.delayer.cancelById("shootBall");
@@ -736,14 +736,14 @@ class HandBase extends en.Mob {
         atk4.dynOnInterrupt = function(_arg): Void { this.resetAction(); };
         var inf2: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("bulletHell");
         var atk5: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
-        atk5.dynOnChargeStart = function(): Void { atk5.playChargeSfx(null, null, false, 0.0, null); };
+        atk5.dynOnChargeStart = function(): Void { atk5.playChargeSfx(null, null); };
         atk5.dynOnExecute = function(this_): Void { this.doBulletHell(inf2, atk5); };
         atk5.dynOnInterrupt = function(_arg): Void { this.resetAction(); };
         var inf3: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("stompHell");
         var atk6: tool.skill.OldMobSkill = super.createOldMobSkill(inf3);
         atk6.dynOnChargeStart = () -> {
         this.moveTo((this.cx + this.xr) * 24.0, (this.giant.combatZoneCYMax - 1 - 8) * 24, 0.15, null);
-        atk6.playChargeSfx(null, null, false, 0.0, null);
+        atk6.playChargeSfx(null, null);
         return;
     };
         atk6.dynOnExecute = function(this_): Void { this.doStompHell(inf3, atk6); };
@@ -774,7 +774,7 @@ class HandBase extends en.Mob {
         if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
             throw "Not a OldMobSkill: " + "shootGrid";
         }
-        Std.downcast(oldSkill, tool.skill.OldMobSkill).playReleaseSfx(null, null, false, 0.0, null);
+        Std.downcast(oldSkill, tool.skill.OldMobSkill).playReleaseSfx(null, null);
         for (i in 0...nbullets) {
             var shootAng: Float;
             shootAng = Math.PI * 2.0 * i / nbullets + offset;
@@ -1462,7 +1462,7 @@ class HandBase extends en.Mob {
                 if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
                     throw "Not a OldMobSkill: " + "stomp";
                 }
-                Std.downcast(oldSkill, tool.skill.OldMobSkill).playHitSfx(null, null, false, 0.0, null);
+                Std.downcast(oldSkill, tool.skill.OldMobSkill).playHitSfx(null, null);
             }
         }
     }
@@ -1889,7 +1889,7 @@ class HandBase extends en.Mob {
         var a: tool.atk.AttackData;
         var b: en.bu.MagicBall;
         var bSpr: HSprite;
-        (switch (arg0) { case __ClosureCtx_15468.Ctx(_, _, _, _, __param): __param; }).playReleaseSfx(null, null, false, 0.0, null);
+        (switch (arg0) { case __ClosureCtx_15468.Ctx(_, _, _, _, __param): __param; }).playReleaseSfx(null, null);
         var shootGridHei: Int = (switch (arg0) { case __ClosureCtx_15468.Ctx(__param, _, _, _, _): __param; }).shootGrid.hei;
         for (sy in 0...shootGridHei) {
             if ((switch (arg0) { case __ClosureCtx_15468.Ctx(__param, _, _, _, _): __param; }).shootGrid.get(sx, sy)) {

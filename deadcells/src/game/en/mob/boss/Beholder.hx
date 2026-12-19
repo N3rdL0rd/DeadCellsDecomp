@@ -1242,7 +1242,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var eye3: HSprite = this.eye;
                 eye3.set(null, null, 1);
         this._level.fx.dispShockWave((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.radius, null, null);
-        this.dashAtk.playChargeSfx(null, null, false, 0.0, null);
+        this.dashAtk.playChargeSfx(null, null);
         return;
     };
         this.dashAtk.dynOnCharging = function(__lam0: Float): Void { __anon_29005(__ClosureCtx_14472.Ctx(destX, destY, this), __lam0); };
@@ -1256,7 +1256,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.lastSkillUsed = this.shootSpikesAtk;
         this.isAttacking = true;
         this.curNumShootSpikes = this.numShootSpikes;
-        this.shootSpikesAtk.playChargeSfx(null, null, false, 0.0, null);
+        this.shootSpikesAtk.playChargeSfx(null, null);
     };
         this.shootSpikesAtk.dynOnCharging = function(r: Float) {
         if (!this.cd._hasSetF(-1650458624, 1.0, false)) {
@@ -1299,7 +1299,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.shockAtk.useSoundsFromMob(inf);
         this.shockAtk.dynOnChargeStart = () -> {
         this.move.stop();
-        this.shockAtk.playChargeSfx(null, null, false, 0.0, null);
+        this.shockAtk.playChargeSfx(null, null);
         this.lastSkillUsed = this.shockAtk;
         this._level.fx.warningShockBeholder((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.radius + inf.radius * 1.1 * 24.0, 15466502);
         return;
@@ -4023,7 +4023,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var eye3: HSprite = (switch (arg0) { case __ClosureCtx_14478.Ctx(__param, _): __param; }).eye;
                 eye3.set(null, null, 2);
         (switch (arg0) { case __ClosureCtx_14478.Ctx(__param, _): __param; }).curNumShootSpikes = (switch (arg0) { case __ClosureCtx_14478.Ctx(_, __param): __param; });
-        (switch (arg0) { case __ClosureCtx_14478.Ctx(__param, _): __param; }).megaShootSpikesAtk.playChargeSfx(null, null, false, 0.0, null);
+        (switch (arg0) { case __ClosureCtx_14478.Ctx(__param, _): __param; }).megaShootSpikesAtk.playChargeSfx(null, null);
         var cd2: tool.Cooldown = (switch (arg0) { case __ClosureCtx_14478.Ctx(__param, _): __param; }).cd;
         cd2._setF(-1671430144, 0.05 * (switch (arg0) { case __ClosureCtx_14478.Ctx(__param, _): __param; }).cd.baseFps, false);
         var cd3: tool.Cooldown = (switch (arg0) { case __ClosureCtx_14478.Ctx(__param, _): __param; }).cd;
@@ -4033,7 +4033,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public static function __anon_29018(arg0: __ClosureCtx_14480, inf: Float): Void {
         var cd2: tool.Cooldown = (switch (arg0) { case __ClosureCtx_14480.Ctx(__param, _): __param; }).cd;
         cd2._setF(-1654652928, cast((switch (arg0) { case __ClosureCtx_14480.Ctx(_, __param): __param; }).props.duration, Float) * (switch (arg0) { case __ClosureCtx_14480.Ctx(__param, _): __param; }).cd.baseFps, false);
-        (switch (arg0) { case __ClosureCtx_14480.Ctx(__param, _): __param; }).shockAtk.playReleaseSfx(null, null, false, 0.0, null);
+        (switch (arg0) { case __ClosureCtx_14480.Ctx(__param, _): __param; }).shockAtk.playReleaseSfx(null, null);
     }
 }
 

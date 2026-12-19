@@ -297,7 +297,7 @@ class Tick extends en.Mob {
             }
             this.lookAt(this.aTarget);
         }
-        atk.playChargeSfx(null, null, false, 0.0, null);
+        atk.playChargeSfx(null, null);
         return;
     };
         atk.dynOnAttackAnim = () -> {
@@ -305,7 +305,7 @@ class Tick extends en.Mob {
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
         }
-        atk.playReleaseSfx(null, null, false, 0.0, null);
+        atk.playReleaseSfx(null, null);
         return;
     };
         atk.dynOnChargeComplete = () -> {
@@ -399,7 +399,7 @@ class Tick extends en.Mob {
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
         }
-        atk.playReleaseSfx(null, null, false, 0.0, null);
+        atk.playReleaseSfx(null, null);
         return;
     };
         atk.dynOnChargeComplete = () -> {

@@ -354,7 +354,7 @@ class U28_VacuumCleaner extends en.Mob {
                 atk.addFrontRect(inf.radius * 3.0, cast(inf.props.height, Float) * 3.0, null, null, null);
         }
         atk.dynOnChargeStart = () -> {
-        atk.playChargeSfx(null, null, false, 0.0, null);
+        atk.playChargeSfx(null, null);
         var state2: en.mob.VacuumState = this.state;
         if (state2 == en.mob.VacuumState.Small) {
             this.spr.get_anim().play("AtkA", null, null);
@@ -363,7 +363,7 @@ class U28_VacuumCleaner extends en.Mob {
         }
         return;
     };
-        atk.dynOnAttackAnim = function(): Void { atk.playReleaseSfx(null, null, false, 0.0, null); };
+        atk.dynOnAttackAnim = function(): Void { atk.playReleaseSfx(null, null); };
         atk.dynOnExecute = function(__lam0: Float): Void { __anon_28898(__ClosureCtx_14316.Ctx(fxs, atk, this), __lam0); };
         atk.dynOnChargeComplete = () -> {
         var var46: Float;
@@ -454,11 +454,11 @@ class U28_VacuumCleaner extends en.Mob {
                 atk1.addFrontRect(inf1.radius * 3.5, cast(inf1.props.height, Float) * 3.0, null, null, null);
         }
         atk1.dynOnChargeStart = () -> {
-        atk1.playChargeSfx(null, null, false, 0.0, null);
+        atk1.playChargeSfx(null, null);
         this.spr.get_anim().play("AtkB", null, null);
         return;
     };
-        atk1.dynOnAttackAnim = function(): Void { atk1.playReleaseSfx(null, null, false, 0.0, null); };
+        atk1.dynOnAttackAnim = function(): Void { atk1.playReleaseSfx(null, null); };
         atk1.dynOnChargeComplete = function(): Void { this.resetNextIsTeleport(); };
         atk1.dynOnExecute = (this_) -> {
         var var3: Int = Type.enumIndex(this.state);
@@ -496,7 +496,7 @@ class U28_VacuumCleaner extends en.Mob {
         var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
         atk2.addSurroundingCircle(inf2.radius);
         atk2.canUse = () -> !this.moveBlocked();
-        atk2.dynOnChargeStart = function(): Void { atk2.playChargeSfx(null, null, false, 0.0, null); };
+        atk2.dynOnChargeStart = function(): Void { atk2.playChargeSfx(null, null); };
         atk2.dynOnCharging = function(r): Void { this._level.fx.chargeCaster(this, r, 16745984); };
         atk2.dynOnChargeComplete = () -> {
         var var57: Int;
@@ -520,7 +520,7 @@ class U28_VacuumCleaner extends en.Mob {
         this.dir = var64;
         this.setPosCase(this.tcx, this.tcy, null, null);
         this.interruptRunningEliteSkills();
-        atk2.playReleaseSfx(null, null, false, 0.0, null);
+        atk2.playReleaseSfx(null, null);
         return;
     };
         var inf3: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("groundSpikes");
@@ -658,7 +658,7 @@ class U28_VacuumCleaner extends en.Mob {
         var var248: Int;
         var var260: Array<Dynamic>;
         var var265: Array<Dynamic>;
-        atk3.playChargeSfx(null, null, false, 0.0, null);
+        atk3.playChargeSfx(null, null);
         this.spr.get_anim().play("AtkSpikes", null, null);
         if (this.aTarget != null) {
             if (this.aTarget.get_pf() != null) {

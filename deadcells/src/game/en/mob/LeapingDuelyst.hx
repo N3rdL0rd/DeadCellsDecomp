@@ -217,7 +217,7 @@ class LeapingDuelyst extends en.Mob {
         atk.canUseOn = (e) -> this.get_pf() != null && e.get_pf() == this.get_pf();
         atk.dynOnExecute = function(__lam0: Float): Void { __anon_28206(__ClosureCtx_13367.Ctx(inf, atk, this), __lam0); };
         atk.dynOnChargeStart = () -> {
-        atk.playChargeSfx(null, null, false, 0.0, null);
+        atk.playChargeSfx(null, null);
         this.spr.get_anim().play("jumpAtkLoad", null, null).loop(null);
         return;
     };
@@ -230,7 +230,7 @@ class LeapingDuelyst extends en.Mob {
         var var28: pr.Game;
         var curLevel2: pr.Level;
         this.spr.get_anim().play("atkLoad", null, null).loop(null);
-        atk1.playChargeSfx(null, null, false, 0.0, null);
+        atk1.playChargeSfx(null, null);
         if (ui.Console.ME.flags.exists("area")) {
             var var35: Null<Bool> = true;
             if (var35 == null) {
@@ -262,7 +262,7 @@ class LeapingDuelyst extends en.Mob {
         var var77: Float;
         this.cancelVelocities();
         this.spr.get_anim().play("atk", null, null);
-        atk1.playReleaseSfx(null, null, false, 0.0, null);
+        atk1.playReleaseSfx(null, null);
         var propsBump: Null<Float> = inf1.props.bump;
         var dir2: Int = this.dir;
         if (this.get_pf() == null) {
@@ -366,7 +366,7 @@ class LeapingDuelyst extends en.Mob {
         if (!this.moveBlocked()) {
             this.lookAt(this.aTarget);
         }
-        atk2.playChargeSfx(null, null, false, 0.0, null);
+        atk2.playChargeSfx(null, null);
         if (ui.Console.ME.flags.exists("area")) {
             var var40: Null<Bool> = true;
             if (var40 == null) {
@@ -398,7 +398,7 @@ class LeapingDuelyst extends en.Mob {
         var var77: Float;
         this.cancelVelocities();
         this.spr.get_anim().play("atk", null, null);
-        atk2.playReleaseSfx(null, null, false, 0.0, null);
+        atk2.playReleaseSfx(null, null);
         var propsBump: Null<Float> = inf2.props.bump;
         var dir2: Int = this.dir;
         if (this.get_pf() == null) {
@@ -502,7 +502,7 @@ class LeapingDuelyst extends en.Mob {
         var arg0Cd: tool.Cooldown = this.cd;
         arg0Cd._setF(2105540608, 2.0 * this.cd.baseFps, false);
         this.leaveGrenade();
-        this.dodge.playReleaseSfx(null, null, false, 0.0, null);
+        this.dodge.playReleaseSfx(null, null);
     };
     }
 
@@ -2111,6 +2111,6 @@ class LeapingDuelyst extends en.Mob {
         (switch (inf) { case __ClosureCtx_13367.Ctx(_, _, __param): __param; }).get_mvWalk().hJump((switch (inf) { case __ClosureCtx_13367.Ctx(_, _, __param): __param; }).dir * (cast((switch (inf) { case __ClosureCtx_13367.Ctx(__param, _, _): __param; }).props.distance, Float) + 3.0), 1.2, 2.5, false);
         var cd2: tool.Cooldown = (switch (inf) { case __ClosureCtx_13367.Ctx(_, _, __param): __param; }).cd;
         cd2._setF(1226833920, (switch (inf) { case __ClosureCtx_13367.Ctx(_, _, __param): __param; }).cd.baseFps, false);
-        (switch (inf) { case __ClosureCtx_13367.Ctx(_, __param, _): __param; }).playReleaseSfx(null, null, false, 0.0, null);
+        (switch (inf) { case __ClosureCtx_13367.Ctx(_, __param, _): __param; }).playReleaseSfx(null, null);
     }
 }

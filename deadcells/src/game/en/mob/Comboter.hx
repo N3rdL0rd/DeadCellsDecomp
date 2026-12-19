@@ -320,7 +320,7 @@ class Comboter extends en.Mob {
         slash0.addFrontCircle(inf.radius, null, null);
         slash0.dynOnChargeStart = () -> {
         this.spr.get_anim().play("atkLoad", null, null).loop(null);
-        slash0.playChargeSfx(null, null, false, 0.0, null);
+        slash0.playChargeSfx(null, null);
         return;
     };
         slash0.dynOnAttackAnim = function(): Void { this.spr.get_anim().playCustomSequence("atk", 6, 12, null).stopOnLastFrame(); };
@@ -352,7 +352,7 @@ class Comboter extends en.Mob {
                 this.bump(var28, 0.0, true);
             }
         }
-        slash0.playReleaseSfx(null, null, false, 0.0, null);
+        slash0.playReleaseSfx(null, null);
         var oldSkill: OldSkill = this.getOldSkill("slash1");
         if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
             throw "Not a OldMobSkill: " + "slash1";
@@ -994,7 +994,7 @@ class Comboter extends en.Mob {
             this.lookAt(this.aTarget);
         }
     };
-        slash1.dynOnChargeStart = function(): Void { slash1.playChargeSfx(null, null, false, 0.0, null); };
+        slash1.dynOnChargeStart = function(): Void { slash1.playChargeSfx(null, null); };
         slash1.dynOnAttackAnim = function(): Void { this.spr.get_anim().playCustomSequence("atk", 0, 6, null).stopOnLastFrame(); };
         slash1.dynOnChargeComplete = () -> {
         var var45: Float;
@@ -1024,7 +1024,7 @@ class Comboter extends en.Mob {
                 this.bump(var28, 0.0, true);
             }
         }
-        slash1.playReleaseSfx(null, null, false, 0.0, null);
+        slash1.playReleaseSfx(null, null);
         var oldSkill: OldSkill = this.getOldSkill("slash2");
         if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
             throw "Not a OldMobSkill: " + "slash2";
@@ -1668,7 +1668,7 @@ class Comboter extends en.Mob {
     };
         slash2.dynOnChargeStart = () -> {
         this.spr.get_anim().stopWithoutStateAnims("atk", 6);
-        slash2.playChargeSfx(null, null, false, 0.0, null);
+        slash2.playChargeSfx(null, null);
         this._level.fx.chargeStarFree((this.cx + this.xr) * 24.0 - this.dir * 24 * 0.6, (this.cy + this.yr) * 24.0 - 72.0, inf2.charge, 10862801);
         return;
     };
@@ -1771,7 +1771,7 @@ class Comboter extends en.Mob {
                 this.bump(var46, 0.0, true);
             }
         }
-        slash2.playReleaseSfx(null, null, false, 0.0, null);
+        slash2.playReleaseSfx(null, null);
         var var90: Float = cast(inf2.props.distance, Float) + 2.0;
         var var96: Int = Std.int((var90 > 0.0 ? var90 + 0.5 : (var90 < 0.0 ? var90 - 0.5 : 0.0)));
         for (o in 1...var96) {
@@ -2567,7 +2567,7 @@ class Comboter extends en.Mob {
         var242[0] = best;
         var var24: tool.CPoint = target[0];
         if (var24 != null) {
-            atk.playChargeSfx(null, null, false, 0.0, null);
+            atk.playChargeSfx(null, null);
         } else {
             atk.interrupt();
             atk.resetCoolDown();
@@ -2592,7 +2592,7 @@ class Comboter extends en.Mob {
         if (atk.canUse() && this.aTarget != null) {
             var var10: tool.CPoint = target[0];
             if (var10 != null) {
-                atk.playReleaseSfx(null, null, false, 0.0, null);
+                atk.playReleaseSfx(null, null);
                 fx2 = this._level.fx;
                 var35 = this;
                 var38 = this.cx + this.xr;

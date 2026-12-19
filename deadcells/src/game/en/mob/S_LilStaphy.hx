@@ -399,7 +399,7 @@ class S_LilStaphy extends en.pet.PetMob {
             this.teleJump.interrupt();
             return;
         }
-        this.teleJump.playChargeSfx(null, null, false, 0.0, null);
+        this.teleJump.playChargeSfx(null, null);
         this.teleJump.jumpData.jumpRatio = -1.0;
         this.teleJump.defaultOnChargeStart();
     };
@@ -511,13 +511,13 @@ class S_LilStaphy extends en.pet.PetMob {
         this.superbite1Area.setRelativePos(this, 0.0, -this.hei / 2.0);
         this.superbite1 = super.createOldSkill("superBite1", null);
         this.superbite1.useMobSkillInfos(inf, 1.0);
-        this.superbite1.dynOnChargeStart = function(): Void { this.superbite1.playChargeSfx(null, null, false, 0.0, null); };
+        this.superbite1.dynOnChargeStart = function(): Void { this.superbite1.playChargeSfx(null, null); };
         this.superbite1.dynOnAttackAnim = () -> {
         var play2: AnimManager = this.spr.get_anim().play(inf.execAnim, null, null);
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
         }
-        this.superbite1.playReleaseSfx(null, null, false, 0.0, null);
+        this.superbite1.playReleaseSfx(null, null);
         return;
     };
         this.superbite1.dynOnExecute = function(__lam0: Float): Void { __anon_28531(__ClosureCtx_13829.Ctx(this, inf), __lam0); };
@@ -526,13 +526,13 @@ class S_LilStaphy extends en.pet.PetMob {
         this.superbite2Area.setRelativePos(this, 0.0, -this.grownUpHeight / 2.0);
         this.superbite2 = super.createOldSkill("superBite2", null);
         this.superbite2.useMobSkillInfos(inf1, 1.0);
-        this.superbite2.dynOnChargeStart = function(): Void { this.superbite2.playChargeSfx(null, null, false, 0.0, null); };
+        this.superbite2.dynOnChargeStart = function(): Void { this.superbite2.playChargeSfx(null, null); };
         this.superbite2.dynOnAttackAnim = () -> {
         var play2: AnimManager = this.spr.get_anim().play(inf1.execAnim, null, null);
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = cast(inf1.execAnimSpd, Float);
         }
-        this.superbite2.playReleaseSfx(null, null, false, 0.0, null);
+        this.superbite2.playReleaseSfx(null, null);
         return;
     };
         this.superbite2.dynOnExecute = (inf) -> {
@@ -2172,13 +2172,13 @@ class S_LilStaphy extends en.pet.PetMob {
         }
         return false;
     };
-        atk.dynOnChargeStart = function(): Void { atk.playChargeSfx(null, null, false, 0.0, null); };
+        atk.dynOnChargeStart = function(): Void { atk.playChargeSfx(null, null); };
         atk.dynOnAttackAnim = () -> {
         var play2: AnimManager = this.spr.get_anim().play(inf2.execAnim, null, null);
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = cast(inf2.execAnimSpd, Float);
         }
-        atk.playReleaseSfx(null, null, false, 0.0, null);
+        atk.playReleaseSfx(null, null);
         return;
     };
         atk.dynOnTouchEntity = (inf) -> {
@@ -2281,13 +2281,13 @@ class S_LilStaphy extends en.pet.PetMob {
         }
         return false;
     };
-        atk1.dynOnChargeStart = function(): Void { atk1.playChargeSfx(null, null, false, 0.0, null); };
+        atk1.dynOnChargeStart = function(): Void { atk1.playChargeSfx(null, null); };
         atk1.dynOnAttackAnim = () -> {
         var play2: AnimManager = this.spr.get_anim().play(inf3.execAnim, null, null);
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = cast(inf3.execAnimSpd, Float);
         }
-        atk1.playReleaseSfx(null, null, false, 0.0, null);
+        atk1.playReleaseSfx(null, null);
         return;
     };
         atk1.dynOnTouchEntity = (inf) -> {

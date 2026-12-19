@@ -430,7 +430,7 @@ class Mage360 extends en.Mob {
         if (!loop3.destroyed && loop3.stack.length > 0) {
             loop3.stack[loop3.stack.length - 1].speed = castSpeed2;
         }
-        atk.playChargeSfx(null, null, false, 0.0, null);
+        atk.playChargeSfx(null, null);
         return;
     };
         atk.dynOnCharging = (this_) -> {
@@ -949,7 +949,7 @@ class Mage360 extends en.Mob {
     }
 
     public static function __anon_28230(shootAng: __ClosureCtx_13405, inf: Float): Void {
-        (switch (shootAng) { case __ClosureCtx_13405.Ctx(_, _, __param, _): __param; }).playReleaseSfx(null, null, false, 0.0, null);
+        (switch (shootAng) { case __ClosureCtx_13405.Ctx(_, _, __param, _): __param; }).playReleaseSfx(null, null);
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob((switch (shootAng) { case __ClosureCtx_13405.Ctx(_, _, _, __param): __param; }), (switch (shootAng) { case __ClosureCtx_13405.Ctx(_, __param, _, _): __param; }).power, null);
         var magicBall: en.bu.MagicBall = new en.bu.MagicBall((switch (shootAng) { case __ClosureCtx_13405.Ctx(_, _, _, __param): __param; }), a, cast((switch (shootAng) { case __ClosureCtx_13405.Ctx(__param, _, _, _): __param; })[0], Float), cast((switch (shootAng) { case __ClosureCtx_13405.Ctx(_, __param, _, _): __param; }).props.speed, Float), 7819992);
         magicBall.init();

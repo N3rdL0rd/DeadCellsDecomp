@@ -462,7 +462,7 @@ class BoneThrower extends en.Mob {
         var25[0] = var53;
         var var63: Array<Int> = var4;
         var63[0] = var59;
-        atk.playChargeSfx(null, null, false, 0.0, null);
+        atk.playChargeSfx(null, null);
         return;
     };
         atk.dynOnCharging = function(__lam0: Float): Void { __anon_27569(__ClosureCtx_12511.Ctx(tLocked, atk, this, var7, var4), __lam0); };
@@ -472,7 +472,7 @@ class BoneThrower extends en.Mob {
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
         }
-        atk.playReleaseSfx(null, null, false, 0.0, null);
+        atk.playReleaseSfx(null, null);
         return;
     };
         atk.dynOnExecute = (this_) -> {
@@ -519,7 +519,7 @@ class BoneThrower extends en.Mob {
         s.dynOnExecute = (inf) -> {
         var var14: Int;
         var var96: Int;
-        s.playReleaseSfx(null, null, false, 0.0, null);
+        s.playReleaseSfx(null, null);
         var mvWalk: tool.mv.MobWalk = this.get_mvWalk();
         var aTarget2: Entity = this.aTarget;
         if (aTarget2 == null) {

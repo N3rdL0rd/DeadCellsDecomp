@@ -322,7 +322,7 @@ class Hand extends en.mob.boss.giant.HandBase {
                     if (!Std.is(oldSkill3, tool.skill.OldMobSkill)) {
                         throw "Not a OldMobSkill: " + "doubleStomp";
                     }
-                    Std.downcast(oldSkill3, tool.skill.OldMobSkill).playHitSfx(null, null, false, 0.0, null);
+                    Std.downcast(oldSkill3, tool.skill.OldMobSkill).playHitSfx(null, null);
                 }
             }
         }
@@ -404,7 +404,7 @@ class Hand extends en.mob.boss.giant.HandBase {
                     if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
                         throw "Not a OldMobSkill: " + "stomp";
                     }
-                    Std.downcast(oldSkill, tool.skill.OldMobSkill).playHitSfx(null, null, false, 0.0, null);
+                    Std.downcast(oldSkill, tool.skill.OldMobSkill).playHitSfx(null, null);
                     var cd2: tool.Cooldown;
                     cd2 = this.cd;
                     cd2._unsetK(144703488);
@@ -578,7 +578,7 @@ class Hand extends en.mob.boss.giant.HandBase {
         cd2._setF(20971520, inf.lockAiAfter * this.cd.baseFps, false);
         this.delayer.addS("resetAction", this.resetAction, inf.lockAiAfter);
         this.giant.updateSuperCharges(this.right, this.superCharges);
-        atk.playReleaseSfx(null, null, false, 0.0, null);
+        atk.playReleaseSfx(null, null);
     }
 
     public override function doBulletHell(inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, atk: tool.skill.OldMobSkill): Void {

@@ -415,7 +415,7 @@ class AxeStatue extends en.Mob {
             play2.stack[play2.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
         }
         play2.play("loadAtkA", 99999, true);
-        stomp.playChargeSfx(null, null, false, 0.0, null);
+        stomp.playChargeSfx(null, null);
         return;
     };
         stomp.dynOnAttackAnim = () -> {
@@ -429,7 +429,7 @@ class AxeStatue extends en.Mob {
         }
         return;
     };
-        stomp.dynOnExecute = function(_arg): Void { stomp.playReleaseSfx(null, null, false, 0.0, null); };
+        stomp.dynOnExecute = function(_arg): Void { stomp.playReleaseSfx(null, null); };
         stomp.dynOnChargeComplete = () -> {
         var stompCenterX: Float = (this.cx + this.xr) * 24.0 - stompOffset * 24.0 * this.dir;
         var stompRadius: Float = (inf.radius + 2.0) * 24.0;
@@ -486,7 +486,7 @@ class AxeStatue extends en.Mob {
             play2.stack[play2.stack.length - 1].speed = cast(inf1.chargeAnimSpd, Float);
         }
         play2.play("loadAtkB", 99999, true);
-        slash.playChargeSfx(null, null, false, 0.0, null);
+        slash.playChargeSfx(null, null);
         this._level.fx.chargeStarFree((this.cx + this.xr) * 24.0 - this.dir * 24 * 2.8, (this.cy + this.yr) * 24.0 - 72.0, inf1.charge, 10862801);
         return;
     };
@@ -502,7 +502,7 @@ class AxeStatue extends en.Mob {
         return;
     };
         slash.dynOnChargeComplete = () -> {
-        slash.playReleaseSfx(null, null, false, 0.0, null);
+        slash.playReleaseSfx(null, null);
         this._level.fx.playEnmAnim("FxStatueAtkB/fxStatueAtkB", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 + 7.0, this.dir, cast 1, 1.25 * slash.getCastSpeed(), true, 0.8);
         return;
     };

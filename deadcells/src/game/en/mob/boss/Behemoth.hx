@@ -439,7 +439,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addFrontCircle(inf.radius, null, null);
         atk.dynOnChargeStart = () -> {
-        atk.playChargeSfx(null, null, false, 0.0, null);
+        atk.playChargeSfx(null, null);
         this.spr.get_anim().play("behemothAtkLoadA", null, null).loop(null);
         return;
     };
@@ -447,7 +447,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.spr.get_anim().play("behemothAtkA", null, null);
         };
         atk.dynOnChargeComplete = () -> {
-        atk.playReleaseSfx(null, null, false, 0.0, null);
+        atk.playReleaseSfx(null, null);
         this._level.fx.playEnmAnim("exportFxBehe/fxBeheAtkA", (this.cx + this.xr) * 24.0 + this.dir * 45, (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 20.0, this.dir, 1.5, atk.getCastSpeed(), null);
         return;
     };
@@ -471,7 +471,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
             atk1.addFrontRect(50.0, 5.0, cast 0, -0.5, null);
             atk1.dynOnChargeStart = () -> {
         var cdInst: tool.Cooldown.CdInst;
-        atk1.playChargeSfx(null, null, false, 0.0, null);
+        atk1.playChargeSfx(null, null);
         var cd2: tool.Cooldown = this.cd;
         var var32: Float = Math.ffloor((cast(inf1.props.duration, Float) + inf1.charge) * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1832910848);
@@ -513,7 +513,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var atk4: tool.skill.OldMobSkill = super.createOldMobSkill(inf4);
         atk4.addFrontRect(cast(dist, Float), 3.0, (minDist : Float), null, null);
         atk4.dynOnChargeStart = () -> {
-        atk4.playChargeSfx(null, null, false, 0.0, null);
+        atk4.playChargeSfx(null, null);
         this.spr.get_anim().play("behemothAtkLoadB", null, null).loop(null);
         return;
     };
@@ -636,7 +636,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
             }
         }
-        atk4.playReleaseSfx(null, null, false, 0.0, null);
+        atk4.playReleaseSfx(null, null);
         var var21: Array<Int> = shockDir;
         var var61: en.mob.boss.Behemoth = this;
         var21[0] = var61.dir;
@@ -731,13 +731,13 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var atk7: tool.skill.OldMobSkill = super.createOldMobSkill(inf7);
         atk7.addFrontRect(50.0, 5.0, cast 0, -0.5, null);
         atk7.dynOnChargeStart = () -> {
-        atk7.playChargeSfx(null, null, false, 0.0, null);
+        atk7.playChargeSfx(null, null);
         this.spr.get_anim().play("behemothLand", null, null).loop(null);
         return;
     };
         atk7.dynOnExecute = (inf) -> {
         var cdInst: tool.Cooldown.CdInst;
-        atk7.playReleaseSfx(null, null, false, 0.0, null);
+        atk7.playReleaseSfx(null, null);
         var play2: AnimManager = this.spr.get_anim().play("behemothFall", null, null);
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = 0.5;
@@ -1561,7 +1561,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public static function __anon_28975(arg0: __ClosureCtx_14435, inf: Float): Void {
-        (switch (arg0) { case __ClosureCtx_14435.Ctx(_, _, __param): __param; }).playReleaseSfx(null, null, false, 0.0, null);
+        (switch (arg0) { case __ClosureCtx_14435.Ctx(_, _, __param): __param; }).playReleaseSfx(null, null);
         (switch (arg0) { case __ClosureCtx_14435.Ctx(__param, _, _): __param; })._level.fx.radiusCase(((switch (arg0) { case __ClosureCtx_14435.Ctx(__param, _, _): __param; }).cx + (switch (arg0) { case __ClosureCtx_14435.Ctx(__param, _, _): __param; }).xr) * 24.0, ((switch (arg0) { case __ClosureCtx_14435.Ctx(__param, _, _): __param; }).cy + (switch (arg0) { case __ClosureCtx_14435.Ctx(__param, _, _): __param; }).yr) * 24.0 - (switch (arg0) { case __ClosureCtx_14435.Ctx(__param, _, _): __param; }).hei * 0.5, cast((switch (arg0) { case __ClosureCtx_14435.Ctx(_, __param, _): __param; }).props.distance, Float) * 24.0, 16711680, null);
         var cd2: tool.Cooldown = (switch (arg0) { case __ClosureCtx_14435.Ctx(__param, _, _): __param; }).cd;
         cd2._setF(1828716544, cast((switch (arg0) { case __ClosureCtx_14435.Ctx(_, __param, _): __param; }).props.duration, Float) * (switch (arg0) { case __ClosureCtx_14435.Ctx(__param, _, _): __param; }).cd.baseFps, false);

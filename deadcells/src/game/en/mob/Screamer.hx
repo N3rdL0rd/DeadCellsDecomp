@@ -281,7 +281,7 @@ class Screamer extends en.Mob {
         var var167: Bool;
         var var168: Array<Int>;
         this.spr.get_anim().play("atkLoad", null, null).loop(null);
-        atk.playChargeSfx(null, null, false, 0.0, null);
+        atk.playChargeSfx(null, null);
         var var14: Array<Int> = right;
         var cx2: Int = this.cx;
         var14[0] = cx2;
@@ -422,12 +422,12 @@ class Screamer extends en.Mob {
         atk2.addFrontCircle(inf1.radius, false, null);
         atk2.dynOnChargeStart = () -> {
         this.spr.get_anim().play("atkLoadA", null, null).loop(null);
-        atk2.playChargeSfx(null, null, false, 0.0, null);
+        atk2.playChargeSfx(null, null);
         return;
     };
         atk2.dynOnAttackAnim = () -> {
         this.spr.get_anim().play("atkA", null, null);
-        atk2.playReleaseSfx(null, null, false, 0.0, null);
+        atk2.playReleaseSfx(null, null);
         return;
     };
         atk2.dynOnChargeComplete = function(): Void {
@@ -522,7 +522,7 @@ class Screamer extends en.Mob {
         var inf3: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("teleport");
         var atk11: OldSkill = super.createOldSkill("teleport", null);
         atk11.setTimers(inf3.charge, inf3.coolDown, inf3.lockAiAfter);
-        atk11.dynOnChargeStart = function(): Void { atk11.playChargeSfx(null, null, false, 0.0, null); };
+        atk11.dynOnChargeStart = function(): Void { atk11.playChargeSfx(null, null); };
         atk11.dynOnCharging = function(r): Void { this._level.fx.chargeCaster(this, r, 16745984); };
         atk11.dynOnChargeComplete = () -> {
         var var67: Int;
@@ -545,7 +545,7 @@ class Screamer extends en.Mob {
         }
         this.dir = var75;
         this.setPosCase(cast(this.tcx, Int), cast(this.tcy, Int), null, null);
-        atk11.playReleaseSfx(null, null, false, 0.0, null);
+        atk11.playReleaseSfx(null, null);
         this.tcx = this.tcy = null;
         var var94: en.mob.Screamer = this;
         var94.tpCounter--;
@@ -1525,7 +1525,7 @@ class Screamer extends en.Mob {
 
     public static function __anon_28636(atk: __ClosureCtx_13959): Void {
         (switch (atk) { case __ClosureCtx_13959.Ctx(_, __param): __param; }).spr.get_anim().play("atk", null, null);
-        (switch (atk) { case __ClosureCtx_13959.Ctx(__param, _): __param; }).playReleaseSfx(null, null, false, 0.0, null);
+        (switch (atk) { case __ClosureCtx_13959.Ctx(__param, _): __param; }).playReleaseSfx(null, null);
     }
 
 }

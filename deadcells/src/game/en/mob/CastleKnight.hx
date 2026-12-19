@@ -275,7 +275,7 @@ class CastleKnight extends en.Mob {
         this.hitArea.heiPx = cast(max, Float) * 24.0;
         this.hitArea.setRelativePos(this, 0.0, -(this.hitArea.heiPx - this.hei) * 0.5);
         this.spr.get_anim().play("atkTornadoLoad", null, null).loop(null);
-        atk.playChargeSfx(null, null, false, 0.0, null);
+        atk.playChargeSfx(null, null);
         this.lookAt(this.aTarget);
         this._level.fx.chargeCkSpin(this, inf.charge);
         return;
@@ -288,12 +288,12 @@ class CastleKnight extends en.Mob {
         atk1.addFrontCircle(inf1.radius, false, null);
         atk1.dynOnChargeStart = () -> {
         this.spr.get_anim().play("atkLoad", null, null).loop(null);
-        atk1.playChargeSfx(null, null, false, 0.0, null);
+        atk1.playChargeSfx(null, null);
         return;
     };
         atk1.dynOnAttackAnim = () -> {
         this.spr.get_anim().play("atk", null, null);
-        atk1.playReleaseSfx(null, null, false, 0.0, null);
+        atk1.playReleaseSfx(null, null);
         this._level.fx.playEnmAnim("basherFxAtk/basherFxAtk", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, 1.0, atk1.getCastSpeed(), null);
         return;
     };

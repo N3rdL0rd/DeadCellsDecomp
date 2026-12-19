@@ -72,7 +72,7 @@ class BatDasher extends en.mob.Bat {
         atk.dynOnChargeStart = () -> {
         this.cancelVelocities();
         this.move.stop();
-        atk.playChargeSfx(null, null, false, 0.0, null);
+        atk.playChargeSfx(null, null);
         return;
     };
         atk.dynOnCharging = (this_) -> {
@@ -146,7 +146,7 @@ class BatDasher extends en.mob.Bat {
         var54.side = var55;
         this.move.stop();
         this.cancelVelocities();
-        atk.playReleaseSfx(null, null, false, 0.0, null);
+        atk.playReleaseSfx(null, null);
         var diffLayer2: Int = this.diffLayer;
         if (diffLayer2 >= 1) {
             var cd4: tool.Cooldown = this.cd;
@@ -201,7 +201,7 @@ class BatDasher extends en.mob.Bat {
         atk1.dynOnChargeStart = () -> {
         this.cancelVelocities();
         this.move.stop();
-        atk1.playChargeSfx(null, null, false, 0.0, null);
+        atk1.playChargeSfx(null, null);
         return;
     };
         atk1.dynOnCharging = (atk) -> {
@@ -249,7 +249,7 @@ class BatDasher extends en.mob.Bat {
         var53.side = var54;
         this.move.stop();
         this.cancelVelocities();
-        atk1.playReleaseSfx(null, null, false, 0.0, null);
+        atk1.playReleaseSfx(null, null);
         this.cd._setS(2128609280, 1.5, false);
         return;
     };
@@ -264,7 +264,7 @@ class BatDasher extends en.mob.Bat {
         this.lookAt(this.aTarget);
         this.cancelVelocities();
         this.move.stop();
-        s.playChargeSfx(null, null, false, 0.0, null);
+        s.playChargeSfx(null, null);
         this.decideChargeAng();
         return;
     };
@@ -282,7 +282,7 @@ class BatDasher extends en.mob.Bat {
             var10 = ((aTarget2.cx + aTarget2.xr) * 24.0 < var34 * 24.0 ? -1 : 1);
         }
         var28.side = var10;
-        s.playReleaseSfx(null, null, false, 0.0, null);
+        s.playReleaseSfx(null, null);
         this.cd._setS(2130706432, 1.5, false);
         return;
     };
@@ -294,7 +294,7 @@ class BatDasher extends en.mob.Bat {
         this.lookAt(this.aTarget);
         this.cancelVelocities();
         this.move.stop();
-        s1.playChargeSfx(null, null, false, 0.0, null);
+        s1.playChargeSfx(null, null);
         this.decideChargeAng();
         return;
     };
@@ -311,7 +311,7 @@ class BatDasher extends en.mob.Bat {
             var10 = ((aTarget2.cx + aTarget2.xr) * 24.0 < var27 * 24.0 ? -1 : 1);
         }
         var21.side = var10;
-        s1.playReleaseSfx(null, null, false, 0.0, null);
+        s1.playReleaseSfx(null, null);
         return;
     };
     }

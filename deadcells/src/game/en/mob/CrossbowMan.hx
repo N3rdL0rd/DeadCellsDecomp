@@ -323,7 +323,7 @@ class CrossbowMan extends en.Mob {
         if (var5) {
             return;
         }
-        atk.playChargeSfx(null, null, false, 0.0, null);
+        atk.playChargeSfx(null, null);
         var play2: AnimManager = this.spr.get_anim().play(inf.chargeAnim, null, null);
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
@@ -363,7 +363,7 @@ class CrossbowMan extends en.Mob {
         if (var5) {
             return;
         }
-        atk1.playChargeSfx(null, null, false, 0.0, null);
+        atk1.playChargeSfx(null, null);
         var play2: AnimManager = this.spr.get_anim().play(inf1.chargeAnim, null, null);
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = cast(inf1.chargeAnimSpd, Float);
@@ -380,7 +380,7 @@ class CrossbowMan extends en.Mob {
         return;
     };
         atk1.dynOnExecute = (inf) -> {
-        atk1.playReleaseSfx(null, null, false, 0.0, null);
+        atk1.playReleaseSfx(null, null);
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf1.power, null);
         var nbArrows: Int = 2;
         this.throwArrows(nbArrows, a, true);
@@ -416,7 +416,7 @@ class CrossbowMan extends en.Mob {
             play2.stack[play2.stack.length - 1].speed = cast(inf2.chargeAnimSpd, Float);
         }
         play2.stopOnLastFrame();
-        atk2.playChargeSfx(null, null, false, 0.0, null);
+        atk2.playChargeSfx(null, null);
         this.lookAt(this.aTarget);
         return;
     };
@@ -440,7 +440,7 @@ class CrossbowMan extends en.Mob {
         this._level.fx.stoneExplosion((this.cx + this.xr) * 24.0 + this.dir * 2 * 24, (this.cy + this.yr) * 24.0, 19.200000000000003, 4940167, null, null);
         this._level.fx.meleeAtkBlow((this.cx + this.xr) * 24.0 + this.dir * 2 * 24, (this.cy + this.yr) * 24.0, 72.0, 16701503, 9717936);
         this._level.viewport.shakeS(0.3, 0.5, 0.3);
-        atk2.playReleaseSfx(null, null, false, 0.0, null);
+        atk2.playReleaseSfx(null, null);
         return;
     };
         atk2.dynOnTouchEntity = (inf) -> {
@@ -468,7 +468,7 @@ class CrossbowMan extends en.Mob {
         this._level.fx.smokeBomb((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 48.0, 7628951, null, null);
         this.setPosCase(this.cx + (cast(this.swap.data, Int) : Int) * 3, this.cy, null, null);
         this.bump(cast(this.swap.data, Int) * 0.4, 0.0, null);
-        this.swap.playReleaseSfx(null, null, false, 0.0, null);
+        this.swap.playReleaseSfx(null, null);
     });
         this.swap.useSoundsFromMob(inf3);
         this.swap.setTimers(inf3.charge, inf3.coolDown, null);
@@ -477,7 +477,7 @@ class CrossbowMan extends en.Mob {
         this.dodge = new OldSkill(inf3.id, this, function(_arg: Float) {
         this._level.fx.dash(this, cast(this.dodge.data, Int), 7628951);
         this.get_mvWalk().hJump((cast(this.dodge.data, Int) : Int) * 3, 0.5, 2.0, false);
-        this.dodge.playReleaseSfx(null, null, false, 0.0, null);
+        this.dodge.playReleaseSfx(null, null);
     });
         this.dodge.useSoundsFromMob(inf3);
         this.dodge.setTimers(inf3.charge, inf3.coolDown, null);
@@ -682,7 +682,7 @@ class CrossbowMan extends en.Mob {
         if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
             throw "Not a OldMobSkill: " + "shoot";
         }
-        Std.downcast(oldSkill, tool.skill.OldMobSkill).playHitSfx(null, null, false, 0.0, null);
+        Std.downcast(oldSkill, tool.skill.OldMobSkill).playHitSfx(null, null);
         var e: tool.Team.TeamIterator;
         if (this._team == null) {
             e = null;
@@ -1381,7 +1381,7 @@ class CrossbowMan extends en.Mob {
                 if (!Std.is(oldSkill2, tool.skill.OldMobSkill)) {
                     throw "Not a OldMobSkill: " + "shoot";
                 }
-                Std.downcast(oldSkill2, tool.skill.OldMobSkill).playHitSfx(null, null, false, 0.0, null);
+                Std.downcast(oldSkill2, tool.skill.OldMobSkill).playHitSfx(null, null);
                 if (!Std.is(e1, en.Mob)) {
                     var var783: Int;
                     if (e1 == null) {
@@ -2350,7 +2350,7 @@ class CrossbowMan extends en.Mob {
     }
 
     public static function __anon_27724(inf: __ClosureCtx_12740, atk: Float): Void {
-        (switch (inf) { case __ClosureCtx_12740.Ctx(_, __param, _): __param; }).playReleaseSfx(null, null, false, 0.0, null);
+        (switch (inf) { case __ClosureCtx_12740.Ctx(_, __param, _): __param; }).playReleaseSfx(null, null);
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob((switch (inf) { case __ClosureCtx_12740.Ctx(_, _, __param): __param; }), (switch (inf) { case __ClosureCtx_12740.Ctx(__param, _, _): __param; }).power, null);
         var nbArrows: Int = ((switch (inf) { case __ClosureCtx_12740.Ctx(_, _, __param): __param; }).elite ? 2 : 1);
         (switch (inf) { case __ClosureCtx_12740.Ctx(_, _, __param): __param; }).throwArrows(nbArrows, a);

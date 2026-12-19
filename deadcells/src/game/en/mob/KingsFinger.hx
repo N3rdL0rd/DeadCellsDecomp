@@ -183,7 +183,7 @@ class KingsFinger extends en.Mob {
             play2.stack[play2.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
         }
         play2.stopOnLastFrame();
-        atk.playChargeSfx(null, null, false, 0.0, null);
+        atk.playChargeSfx(null, null);
         var var54: Int = Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0);
         this.setAffectS(96, 0.2, var54, null);
         return;
@@ -225,7 +225,7 @@ class KingsFinger extends en.Mob {
     };
         atk.dynOnAttackAnim = () -> {
         this.spr.get_anim().stopWithStateAnims();
-        atk.playReleaseSfx(null, null, false, 0.0, null);
+        atk.playReleaseSfx(null, null);
         return;
     };
         atk.dynOnChargeComplete = () -> {
@@ -302,7 +302,7 @@ class KingsFinger extends en.Mob {
             play2.stack[play2.stack.length - 1].speed = cast(inf1.chargeAnimSpd, Float);
         }
         play2.stopOnLastFrame();
-        atk1.playChargeSfx(null, null, false, 0.0, null);
+        atk1.playChargeSfx(null, null);
         this.lookAt(this.aTarget);
         return;
     };
@@ -373,7 +373,7 @@ class KingsFinger extends en.Mob {
                 }
             }
         }
-        atk1.playReleaseSfx(null, null, false, 0.0, null);
+        atk1.playReleaseSfx(null, null);
         return;
     };
         atk1.dynOnChargeComplete = () -> {

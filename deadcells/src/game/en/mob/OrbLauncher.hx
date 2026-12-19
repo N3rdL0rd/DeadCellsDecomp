@@ -208,11 +208,11 @@ class OrbLauncher extends en.Mob {
         var flail2: en.bu.Flail = new en.bu.Flail(this);
         flail2.init();
         this.flail = flail2;
-        this.launchAtk.playChargeSfx(null, null, false, 0.0, null);
+        this.launchAtk.playChargeSfx(null, null);
     };
         this.launchAtk.dynOnAttackAnim = function(): Void { this.spr.get_anim().play("atk", null, null); };
         this.launchAtk.dynOnExecute = function(r: Float) {
-        this.launchAtk.playReleaseSfx(null, null, false, 0.0, null);
+        this.launchAtk.playReleaseSfx(null, null);
         this.flail.launch();
     };
         this.launchAtk.dynOnInterrupt = function(r): Void { this.flail.destroy(); };
@@ -223,7 +223,7 @@ class OrbLauncher extends en.Mob {
         this.smokeBombAttk.useSoundsFromMob(inf);
         this.smokeBombAttk.dynOnChargeStart = function() {
         this.move.stop();
-        this.smokeBombAttk.playChargeSfx(null, null, false, 0.0, null);
+        this.smokeBombAttk.playChargeSfx(null, null);
     };
         this.smokeBombAttk.dynOnCharging = function(r): Void { this._level.fx.chargeCircle((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 72.0, r, 1370595); };
         this.smokeBombAttk.dynOnAttackAnim = () -> {};
@@ -279,7 +279,7 @@ class OrbLauncher extends en.Mob {
             var nextX: Null<Int> = dh.getBest();
             this._level.fx.entityTeleport((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, cast(nextX, Int) * 24, this.get_pf().walkY * 24, 8627132);
             this.setPosCase(cast(nextX, Int), this.get_pf().walkY, null, null);
-            this.smokeBombAttk.playReleaseSfx(null, null, false, 0.0, null);
+            this.smokeBombAttk.playReleaseSfx(null, null);
             this.spr.get_anim().stopWithStateAnims();
         }
     };

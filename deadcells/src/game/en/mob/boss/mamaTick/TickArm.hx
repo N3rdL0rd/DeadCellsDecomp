@@ -2256,7 +2256,7 @@ class TickArm implements hxbit.Serializable implements spine.AnimationStateListe
             if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
                 throw "Not a OldMobSkill: " + "harvest";
             }
-            Std.downcast(oldSkill, tool.skill.OldMobSkill).playReleaseSfx(null, null, false, 0.0, null);
+            Std.downcast(oldSkill, tool.skill.OldMobSkill).playReleaseSfx(null, null);
         }
     }
 

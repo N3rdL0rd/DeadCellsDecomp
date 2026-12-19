@@ -4270,7 +4270,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
             throw "Not a OldMobSkill: " + "change side";
         }
-        Std.downcast(oldSkill, tool.skill.OldMobSkill).playReleaseSfx(null, null, false, 0.0, null);
+        Std.downcast(oldSkill, tool.skill.OldMobSkill).playReleaseSfx(null, null);
         var offset: Array<Float> = [0.2];
         var width: Int = 10;
         var tw2: Tweenie = this.tw;
@@ -4372,7 +4372,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var98 = var97._level;
             var97._level.fx.landDirt(x - i * 24, this.lastWaterY);
         }
-        atk.playChargeSfx(null, null, false, 0.0, null);
+        atk.playChargeSfx(null, null);
         return;
     };
         atk.dynOnChargeComplete = function(): Void { this.goToSide(); };
@@ -5852,7 +5852,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
             throw "Not a OldMobSkill: " + "impale";
         }
-        Std.downcast(oldSkill, tool.skill.OldMobSkill).playReleaseSfx(null, null, false, 0.0, null);
+        Std.downcast(oldSkill, tool.skill.OldMobSkill).playReleaseSfx(null, null);
     }
 
     public function initImpale(): Void {
@@ -5888,7 +5888,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         var var114: Array<Float> = x;
         var114[0] = (x[0] + 0.5) * 24.0;
-        atk.playChargeSfx(null, null, false, 0.0, null);
+        atk.playChargeSfx(null, null);
         return;
     };
         atk.dynOnCharging = function(__lam0: Float): Void { __anon_29735(__ClosureCtx_15012.Ctx(x, this), __lam0); };
@@ -6285,7 +6285,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             objects2.splice(0, objects2.length);
             queue8.drainDisabled = false;
         }
-        atk.playChargeSfx(null, null, false, 0.0, null);
+        atk.playChargeSfx(null, null);
         return;
     };
         atk.dynOnCharging = function(t): Void { this._level.fx.timeKeeperDash((this.cx + this.xr) * 24.0, this.lastWaterY - 12.0, this.battleground.length * 24, this.dir, t, 10178815); };
@@ -6318,7 +6318,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var56: spine.Event;
         var var299: Int;
         var var316: Int;
-        atk.playReleaseSfx(null, null, false, 0.0, null);
+        atk.playReleaseSfx(null, null);
         if ((this.slashHit : Int) % 2 == 0) {
             arm = this.leftArm;
         } else {
@@ -6833,7 +6833,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
             throw "Not a OldMobSkill: " + "spit";
         }
-        Std.downcast(oldSkill, tool.skill.OldMobSkill).playReleaseSfx(null, null, false, 0.0, null);
+        Std.downcast(oldSkill, tool.skill.OldMobSkill).playReleaseSfx(null, null);
     }
 
     public function initSpit(): Void {
@@ -7115,7 +7115,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             objects2.splice(0, objects2.length);
             queue8.drainDisabled = false;
         }
-        atk.playChargeSfx(null, null, false, 0.0, null);
+        atk.playChargeSfx(null, null);
         return;
     };
         atk.dynOnCharging = (this_) -> {
@@ -7155,7 +7155,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var dyn3: Dynamic;
         var var56: spine.Event;
         var var292: Int;
-        atk.playReleaseSfx(null, null, false, 0.0, null);
+        atk.playReleaseSfx(null, null);
         var animState: spine.AnimationState = this.leftArm.anim.state;
         var findAnimation2: spine.Animation = animState.data.skeletonData.findAnimation("atk3");
         if (findAnimation2 == null) {
@@ -8155,7 +8155,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var3: Float = ((switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).isOnSide ? (switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).changeSideInf.charge : (switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).changePosInf.charge);
         var2.submerge(var3);
         (switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).delayer.addS(null, () -> (switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; })._level.fx.waterHeavyHit(((switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).cx + (switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).xr) * 24.0, (switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).lastWaterY), 0.4);
-        (switch (atk) { case __ClosureCtx_15003.Ctx(__param, _): __param; }).playChargeSfx(null, null, false, 0.0, null);
+        (switch (atk) { case __ClosureCtx_15003.Ctx(__param, _): __param; }).playChargeSfx(null, null);
     }
 
     public static function __anon_29724(atk: __ClosureCtx_15003): Void {
@@ -8240,7 +8240,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 arm.anim.set_visible(false);
             }
             (switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).emerge((switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).changePosInf.charge, 410.0);
-            (switch (atk) { case __ClosureCtx_15003.Ctx(__param, _): __param; }).playReleaseSfx(null, null, false, 0.0, null);
+            (switch (atk) { case __ClosureCtx_15003.Ctx(__param, _): __param; }).playReleaseSfx(null, null);
         }
     }
 
@@ -8297,7 +8297,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public static function __anon_29743(delays: __ClosureCtx_15015): Void {
         var furyArmsLength: Int = (switch (delays) { case __ClosureCtx_15015.Ctx(_, _, __param): __param; }).furyArms.length;
         for (i in 0...furyArmsLength) {
-            (switch (delays) { case __ClosureCtx_15015.Ctx(_, _, __param): __param; }).delayer.addS("furyFx", () -> (switch (delays) { case __ClosureCtx_15015.Ctx(_, __param, _): __param; }).playChargeSfx(null, null, false, 0.0, null), (switch (delays) { case __ClosureCtx_15015.Ctx(__param, _, _): __param; })[i]);
+            (switch (delays) { case __ClosureCtx_15015.Ctx(_, _, __param): __param; }).delayer.addS("furyFx", () -> (switch (delays) { case __ClosureCtx_15015.Ctx(_, __param, _): __param; }).playChargeSfx(null, null), (switch (delays) { case __ClosureCtx_15015.Ctx(__param, _, _): __param; })[i]);
         }
     }
 
@@ -8338,7 +8338,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         mouthSpr2.posChanged = true;
         mouthSpr2.y = cast(this_, Float);
     }, null, 24.0, TType.TElasticEnd, (switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).spitInf.charge * 1000.0);
-        (switch (atk) { case __ClosureCtx_15003.Ctx(__param, _): __param; }).playChargeSfx(null, null, false, 0.0, null);
+        (switch (atk) { case __ClosureCtx_15003.Ctx(__param, _): __param; }).playChargeSfx(null, null);
     }
 
     public static function __anon_29768(wid: __ClosureCtx_15040, this_: Float): Void {
@@ -9185,6 +9185,6 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             queue8.drainDisabled = false;
         }
     }, 0.1);
-        (switch (atk) { case __ClosureCtx_15003.Ctx(__param, _): __param; }).playChargeSfx(null, null, false, 0.0, null);
+        (switch (atk) { case __ClosureCtx_15003.Ctx(__param, _): __param; }).playChargeSfx(null, null);
     }
 }

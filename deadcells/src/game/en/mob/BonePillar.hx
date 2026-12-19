@@ -77,7 +77,7 @@ class BonePillar extends en.Mob {
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
         }
-        atk.playChargeSfx(null, null, false, 0.0, null);
+        atk.playChargeSfx(null, null);
         return;
     };
         atk.dynOnAttackAnim = () -> {
@@ -87,7 +87,7 @@ class BonePillar extends en.Mob {
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
         }
-        atk.playReleaseSfx(null, null, false, 0.0, null);
+        atk.playReleaseSfx(null, null);
         return;
     };
         atk.dynOnExecute = function(__lam0: Float): Void { __anon_27558(__ClosureCtx_12498.Ctx(inf, this), __lam0); };

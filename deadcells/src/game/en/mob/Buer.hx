@@ -97,11 +97,11 @@ class Buer extends en.Mob {
         }
         return false;
     };
-        atk.dynOnChargeStart = function(): Void { atk.playChargeSfx(null, null, false, 0.0, null); };
+        atk.dynOnChargeStart = function(): Void { atk.playChargeSfx(null, null); };
         atk.dynOnCharging = function(r): Void { this._level.fx.chargeCaster(this, r, 16711680); };
         atk.dynOnChargeComplete = () -> {
         var cdInst: tool.Cooldown.CdInst;
-        atk.playReleaseSfx(null, null, false, 0.0, null);
+        atk.playReleaseSfx(null, null);
         this.bump(this.dir * 0.2, -0.1, null);
         var cd2: tool.Cooldown = this.cd;
         var var36: Float = Math.ffloor(cast(inf.props.duration, Float) * this.cd.baseFps * 1000.0) / 1000.0;
@@ -132,11 +132,11 @@ class Buer extends en.Mob {
         var atk1: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
         atk1.addFrontRect(cast(inf1.props.distance, Float), 4.0, null, null, null);
         atk1.canUse = () -> this.get_pf() != null && this.aTarget != null && this.aTarget.get_pf() == this.get_pf() && this.get_mvWalk().curJump == null;
-        atk1.dynOnChargeStart = function(): Void { atk1.playChargeSfx(null, null, false, 0.0, null); };
+        atk1.dynOnChargeStart = function(): Void { atk1.playChargeSfx(null, null); };
         atk1.dynOnCharging = function(r): Void { this._level.fx.chargeCaster(this, r, 16711680); };
         atk1.dynOnChargeComplete = () -> {
         var cdInst: tool.Cooldown.CdInst;
-        atk1.playReleaseSfx(null, null, false, 0.0, null);
+        atk1.playReleaseSfx(null, null);
         this.bump(this.dir * 0.2, -0.1, null);
         this.cd._setS(1700790272, cast(inf1.props.duration, Float), false);
         return;

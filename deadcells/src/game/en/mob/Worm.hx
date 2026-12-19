@@ -50,7 +50,7 @@ class Worm extends en.Mob {
         atk.addFrontCircle(inf.radius, null, null);
         atk.dynOnChargeStart = () -> {
         this.spr.get_anim().play("atkLoad", null, null).loop(null);
-        atk.playChargeSfx(null, null, false, 0.0, null);
+        atk.playChargeSfx(null, null);
         return;
     };
         atk.dynOnAttackAnim = function(): Void { __anon_28924(__ClosureCtx_14377.Ctx(atk, this)); };
@@ -1825,7 +1825,7 @@ class Worm extends en.Mob {
     }
 
     public static function __anon_28924(atk: __ClosureCtx_14377): Void {
-        (switch (atk) { case __ClosureCtx_14377.Ctx(__param, _): __param; }).playReleaseSfx(null, null, false, 0.0, null);
+        (switch (atk) { case __ClosureCtx_14377.Ctx(__param, _): __param; }).playReleaseSfx(null, null);
         (switch (atk) { case __ClosureCtx_14377.Ctx(_, __param): __param; })._level.fx.playEnmAnim("trackerAtkFx/fxTrackerAtk", ((switch (atk) { case __ClosureCtx_14377.Ctx(_, __param): __param; }).cx + (switch (atk) { case __ClosureCtx_14377.Ctx(_, __param): __param; }).xr) * 24.0 + (switch (atk) { case __ClosureCtx_14377.Ctx(_, __param): __param; }).dir * 25, ((switch (atk) { case __ClosureCtx_14377.Ctx(_, __param): __param; }).cy + (switch (atk) { case __ClosureCtx_14377.Ctx(_, __param): __param; }).yr) * 24.0 - (switch (atk) { case __ClosureCtx_14377.Ctx(_, __param): __param; }).hei * 0.5, (switch (atk) { case __ClosureCtx_14377.Ctx(_, __param): __param; }).dir, 0.35, (switch (atk) { case __ClosureCtx_14377.Ctx(__param, _): __param; }).getCastSpeed(), null);
         var anim: AnimManager = (switch (atk) { case __ClosureCtx_14377.Ctx(_, __param): __param; }).spr.get_anim();
         anim.play("atk", null, null).loop(null);

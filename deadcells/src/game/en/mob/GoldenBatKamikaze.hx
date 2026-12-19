@@ -40,7 +40,7 @@ class GoldenBatKamikaze extends en.mob.BatKamikazeTemplate {
     };
         atk.dynOnChargeStart = () -> {
         this.move.stop();
-        atk.playChargeSfx(null, null, false, 0.0, null);
+        atk.playChargeSfx(null, null);
         var var12: en.mob.GoldenBatKamikaze = this;
         var12.dx *= 0.5;
         var var14: en.mob.GoldenBatKamikaze = this;
@@ -92,7 +92,7 @@ class GoldenBatKamikaze extends en.mob.BatKamikazeTemplate {
     }
 
     public static function __anon_27966(_arg: __ClosureCtx_13065, inf: Float): Void {
-        (switch (_arg) { case __ClosureCtx_13065.Ctx(_, __param, _): __param; }).playReleaseSfx(null, null, false, 0.0, null);
+        (switch (_arg) { case __ClosureCtx_13065.Ctx(_, __param, _): __param; }).playReleaseSfx(null, null);
         (switch (_arg) { case __ClosureCtx_13065.Ctx(_, _, __param): __param; })._level.viewport.shakeS(1.0, 1.0, 0.5);
         en.mob.BatKamikazeTemplate.explode((switch (_arg) { case __ClosureCtx_13065.Ctx(_, _, __param): __param; }), (switch (_arg) { case __ClosureCtx_13065.Ctx(__param, _, _): __param; }));
         (switch (_arg) { case __ClosureCtx_13065.Ctx(_, _, __param): __param; }).markAsSuicided();

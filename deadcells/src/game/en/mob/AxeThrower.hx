@@ -259,7 +259,7 @@ class AxeThrower extends en.Mob {
             this._infos = get2;
         }
         fx2.chargeStarFree(var41, var46 * 24.0 - 93.0, charge2, cast(this._infos.glowOuterColor, Int));
-        atk.playChargeSfx(null, null, false, 0.0, null);
+        atk.playChargeSfx(null, null);
         return;
     };
         atk.dynOnAttackAnim = function(): Void { __anon_27401(__ClosureCtx_12265.Ctx(atk, this)); };
@@ -295,7 +295,7 @@ class AxeThrower extends en.Mob {
 
     public static function __anon_27401(atk: __ClosureCtx_12265): Void {
         (switch (atk) { case __ClosureCtx_12265.Ctx(_, __param): __param; }).spr.get_anim().play("atk", null, null);
-        (switch (atk) { case __ClosureCtx_12265.Ctx(__param, _): __param; }).playReleaseSfx(null, null, false, 0.0, null);
+        (switch (atk) { case __ClosureCtx_12265.Ctx(__param, _): __param; }).playReleaseSfx(null, null);
     }
 
     public static function __anon_27403(inf: __ClosureCtx_12263, atk: Float): Void {

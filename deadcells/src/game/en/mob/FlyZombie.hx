@@ -235,12 +235,12 @@ class FlyZombie extends en.Mob {
         atk.addFrontCircle(inf.radius, false, null);
         atk.dynOnChargeStart = () -> {
         this.spr.get_anim().play("atkLoadA", null, null).loop(null);
-        atk.playChargeSfx(null, null, false, 0.0, null);
+        atk.playChargeSfx(null, null);
         return;
     };
         atk.dynOnAttackAnim = () -> {
         this.spr.get_anim().play("atkA", null, null);
-        atk.playReleaseSfx(null, null, false, 0.0, null);
+        atk.playReleaseSfx(null, null);
         return;
     };
         atk.dynOnChargeComplete = function(): Void {
@@ -259,12 +259,12 @@ class FlyZombie extends en.Mob {
         this.birdCageSkillInfo = inf1;
         atk1.dynOnChargeStart = () -> {
         this.spr.get_anim().play("atkLoadA", null, null).loop(null);
-        atk1.playChargeSfx(null, null, false, 0.0, null);
+        atk1.playChargeSfx(null, null);
         return;
     };
         atk1.dynOnAttackAnim = () -> {
         this.spr.get_anim().play("atkA", null, null);
-        atk1.playReleaseSfx(null, null, false, 0.0, null);
+        atk1.playReleaseSfx(null, null);
         return;
     };
         atk1.dynOnExecute = (inf) -> {

@@ -252,14 +252,14 @@ class Defender extends en.Mob {
             if (!loop2.destroyed && loop2.stack.length > 0) {
                 loop2.stack[loop2.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
             }
-            atk.playChargeSfx(null, null, false, 0.0, null);
+            atk.playChargeSfx(null, null);
         };
         atk.dynOnAttackAnim = function(): Void {
             var play2: AnimManager = this.spr.get_anim().play(inf.execAnim, null, null);
             if (!play2.destroyed && play2.stack.length > 0) {
                 play2.stack[play2.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
             }
-            atk.playReleaseSfx(null, null, false, 0.0, null);
+            atk.playReleaseSfx(null, null);
         };
         atk.dynOnTouchEntity = function(target: Entity): Void {
             tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, target);
@@ -271,7 +271,7 @@ class Defender extends en.Mob {
         s.dynOnExecute = function(ratio: Float): Void {
             var cd2: tool.Cooldown = this.cd;
             cd2._setF(199229440, cast(run.props.duration, Float) * this.cd.baseFps, false);
-            s.playReleaseSfx(null, null, false, 0.0, null);
+            s.playReleaseSfx(null, null);
             this.disableRepellingForS(0.1, true);
         };
     }

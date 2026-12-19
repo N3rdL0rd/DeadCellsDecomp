@@ -305,7 +305,7 @@ class Rat extends en.Mob {
         if (!loop2.destroyed && loop2.stack.length > 0) {
             loop2.stack[loop2.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
         }
-        atk.playChargeSfx(null, null, false, 0.0, null);
+        atk.playChargeSfx(null, null);
         this.setGlowColor(16735022, null, null, null);
         return;
     };
@@ -869,6 +869,6 @@ class Rat extends en.Mob {
         }
         var cd2: tool.Cooldown = (switch (inf) { case __ClosureCtx_13706.Ctx(_, _, __param): __param; }).cd;
         cd2._setF(1226833920, (switch (inf) { case __ClosureCtx_13706.Ctx(_, _, __param): __param; }).cd.baseFps, false);
-        (switch (inf) { case __ClosureCtx_13706.Ctx(_, __param, _): __param; }).playReleaseSfx(null, null, false, 0.0, null);
+        (switch (inf) { case __ClosureCtx_13706.Ctx(_, __param, _): __param; }).playReleaseSfx(null, null);
     }
 }

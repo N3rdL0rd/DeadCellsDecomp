@@ -586,7 +586,7 @@ class Pitcher extends en.Mob {
             play2.stack[play2.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
         }
         play2.play("atkIdle", 1, true);
-        atk.playReleaseSfx(null, null, false, 0.0, null);
+        atk.playReleaseSfx(null, null);
         return;
     };
         atk.dynOnTouchEntity = (this_) -> {
@@ -740,7 +740,7 @@ class Pitcher extends en.Mob {
         }
         this.tHardy = dHardy.getBest();
         if (this.tHardy != null) {
-            this.grabHardyAtk.playChargeSfx(null, null, false, 0.0, null);
+            this.grabHardyAtk.playChargeSfx(null, null);
             var arg0THardy: en.mob.ThrowableMushroom = this.tHardy;
             if (arg0THardy == null) {
                 var216 = this.dir;
@@ -887,7 +887,7 @@ class Pitcher extends en.Mob {
         var22[0] = this.aTarget.cx;
         var var50: Array<Int> = var18;
         var50[0] = aTargetCy;
-        this.throwHardyAtk.playChargeSfx(null, null, false, 0.0, null);
+        this.throwHardyAtk.playChargeSfx(null, null);
         return;
     };
         this.throwHardyAtk.dynOnCharging = function(__lam0: Float): Void { __anon_28420(__ClosureCtx_13641.Ctx(this, tLocked, var21, var18), __lam0); };
@@ -907,7 +907,7 @@ class Pitcher extends en.Mob {
             play2.stack[play2.stack.length - 1].speed = cast(inf1.execAnimSpd, Float);
         }
         play2.play("throwIdle", 1, true);
-        this.throwHardyAtk.playReleaseSfx(null, null, false, 0.0, null);
+        this.throwHardyAtk.playReleaseSfx(null, null);
         return;
     };
         this.throwHardyAtk.dynOnChargeComplete = () -> {
@@ -1016,7 +1016,7 @@ class Pitcher extends en.Mob {
             play2.stack[play2.stack.length - 1].speed = cast(inf2.chargeAnimSpd, Float);
         }
         play2.play("loadAtkC", 99999, true);
-        this.throwRockAtk.playChargeSfx(null, null, false, 0.0, null);
+        this.throwRockAtk.playChargeSfx(null, null);
         return;
     };
         this.throwRockAtk.dynOnAnnounce = () -> {
@@ -1030,7 +1030,7 @@ class Pitcher extends en.Mob {
             play2.stack[play2.stack.length - 1].speed = cast(inf2.execAnimSpd, Float);
         }
         play2.play("atkCLoadIdle", 1, true);
-        this.throwRockAtk.playReleaseSfx(null, null, false, 0.0, null);
+        this.throwRockAtk.playReleaseSfx(null, null);
         this._level.fx.playEnmAnim("fxLaurelAtkC/fxLaurelAtkC", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, 1.0, cast(inf2.execAnimSpd, Float) * this.throwRockAtk.getCastSpeed(), null);
         this._level.fx.groundStones((this.cx + this.xr) * 24.0 - this.dir * 24, (this.cy + this.yr) * 24.0, null, 0.5);
         return;

@@ -1462,7 +1462,7 @@ class AmazonTactic extends en.mob.AmazonBase {
         if (var1711) {
             this.spr.get_anim().play(inf.chargeAnim, null, null);
         }
-        atk.playChargeSfx(null, null, false, 0.0, null);
+        atk.playChargeSfx(null, null);
         this.targetedShootRowCounter = 0;
         this.bossRoomHitCount = 0;
         this.bossRoomJumpAway = false;
@@ -1587,7 +1587,7 @@ class AmazonTactic extends en.mob.AmazonBase {
         var var10: Array<Dynamic> = targetedShootArrowFxStarted;
         var10[0] = false;
         this.dirOnShootChargeStart = this.dir;
-        atk1.playChargeSfx(null, null, false, 0.0, null);
+        atk1.playChargeSfx(null, null);
         this.airShoot = false;
         this.spr.get_anim().play(inf1.chargeAnim, null, null).onEnd(this.holdBeforeShot);
         var anim: AnimManager = this.spr.get_anim();
@@ -1749,7 +1749,7 @@ class AmazonTactic extends en.mob.AmazonBase {
         if (!anim.destroyed && anim.stack.length > 0) {
             anim.stack[anim.stack.length - 1].speed = cast(inf1.execAnimSpd, Float);
         }
-        atk1.playReleaseSfx(null, null, false, 0.0, null);
+        atk1.playReleaseSfx(null, null);
         this.startHolding = false;
         if (inf1.fxId != null) {
             var p: HParticle = this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxServante, inf1.fxId, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, false, true, 90, 1.0, atk1.getCastSpeed());
@@ -1904,7 +1904,7 @@ class AmazonTactic extends en.mob.AmazonBase {
         if (this.curTarget == null) {
             return;
         }
-        atk2.playChargeSfx(null, null, false, 0.0, null);
+        atk2.playChargeSfx(null, null);
         this.hasGravity = false;
         this.gravity = 0.0;
         this.baseWeight = 0.0;
@@ -1951,7 +1951,7 @@ class AmazonTactic extends en.mob.AmazonBase {
         if (!anim.destroyed && anim.stack.length > 0) {
             anim.stack[anim.stack.length - 1].speed = cast(inf2.execAnimSpd, Float);
         }
-        atk2.playReleaseSfx(null, null, false, 0.0, null);
+        atk2.playReleaseSfx(null, null);
         this.teleJump.interrupt();
         this.cd._setS(-1738539008, 1.25, false);
         this.bump(0.0, cast(inf2.props.speed, Float), null);
@@ -1974,7 +1974,7 @@ class AmazonTactic extends en.mob.AmazonBase {
             return;
         }
         this.startHolding = false;
-        atk3.playChargeSfx(null, null, false, 0.0, null);
+        atk3.playChargeSfx(null, null);
         this.airShoot = true;
         this.dirOnShootChargeStart = this.dir;
         this.airShootIsDownAnim = false;
@@ -4783,7 +4783,7 @@ class AmazonTactic extends en.mob.AmazonBase {
         var var75: Float;
         if (!(switch (inf) { case __ClosureCtx_12108.Ctx(_, _, __param): __param; }).tpAwayFromHeroBool) {
             if ((switch (inf) { case __ClosureCtx_12108.Ctx(_, _, __param): __param; }).fledChase) {
-                (switch (inf) { case __ClosureCtx_12108.Ctx(_, __param, _): __param; }).playReleaseSfx(null, null, false, 0.0, null);
+                (switch (inf) { case __ClosureCtx_12108.Ctx(_, __param, _): __param; }).playReleaseSfx(null, null);
                 var10 = (switch (inf) { case __ClosureCtx_12108.Ctx(_, _, __param): __param; })._level.fx;
                 var48 = (switch (inf) { case __ClosureCtx_12108.Ctx(_, _, __param): __param; }).cx + (switch (inf) { case __ClosureCtx_12108.Ctx(_, _, __param): __param; }).xr;
                 var61 = ((switch (inf) { case __ClosureCtx_12108.Ctx(_, _, __param): __param; }).cy + (switch (inf) { case __ClosureCtx_12108.Ctx(_, _, __param): __param; }).yr) * 24.0 - (switch (inf) { case __ClosureCtx_12108.Ctx(_, _, __param): __param; }).hei * 0.5;
@@ -4808,10 +4808,10 @@ class AmazonTactic extends en.mob.AmazonBase {
                 var130 = (switch (inf) { case __ClosureCtx_12108.Ctx(_, _, __param): __param; }).hei * 0.5;
                 fx2.entityTeleport(var97 * 24.0, var112, var118, var125 - var130, 16612096);
                 (switch (inf) { case __ClosureCtx_12108.Ctx(_, _, __param): __param; }).setPosCase((switch (inf) { case __ClosureCtx_12108.Ctx(_, _, __param): __param; }).teleportTo.cx, (switch (inf) { case __ClosureCtx_12108.Ctx(_, _, __param): __param; }).teleportTo.cy, null, null);
-                (switch (inf) { case __ClosureCtx_12108.Ctx(_, __param, _): __param; }).playReleaseSfx(null, null, false, 0.0, null);
+                (switch (inf) { case __ClosureCtx_12108.Ctx(_, __param, _): __param; }).playReleaseSfx(null, null);
             }
         } else {
-            (switch (inf) { case __ClosureCtx_12108.Ctx(_, __param, _): __param; }).playReleaseSfx(null, null, false, 0.0, null);
+            (switch (inf) { case __ClosureCtx_12108.Ctx(_, __param, _): __param; }).playReleaseSfx(null, null);
             var10 = (switch (inf) { case __ClosureCtx_12108.Ctx(_, _, __param): __param; })._level.fx;
             var48 = (switch (inf) { case __ClosureCtx_12108.Ctx(_, _, __param): __param; }).cx + (switch (inf) { case __ClosureCtx_12108.Ctx(_, _, __param): __param; }).xr;
             var61 = ((switch (inf) { case __ClosureCtx_12108.Ctx(_, _, __param): __param; }).cy + (switch (inf) { case __ClosureCtx_12108.Ctx(_, _, __param): __param; }).yr) * 24.0 - (switch (inf) { case __ClosureCtx_12108.Ctx(_, _, __param): __param; }).hei * 0.5;
@@ -4941,7 +4941,7 @@ class AmazonTactic extends en.mob.AmazonBase {
         if (!anim.destroyed && anim.stack.length > 0) {
             anim.stack[anim.stack.length - 1].speed = cast((switch (arg0) { case __ClosureCtx_12121.Ctx(_, __param, _): __param; }).execAnimSpd, Float);
         }
-        (switch (arg0) { case __ClosureCtx_12121.Ctx(_, _, __param): __param; }).playReleaseSfx(null, null, false, 0.0, null);
+        (switch (arg0) { case __ClosureCtx_12121.Ctx(_, _, __param): __param; }).playReleaseSfx(null, null);
         (switch (arg0) { case __ClosureCtx_12121.Ctx(__param, _, _): __param; }).startHolding = false;
         (switch (arg0) { case __ClosureCtx_12121.Ctx(__param, _, _): __param; }).amazonAirShootArrowFx.kill();
         (switch (arg0) { case __ClosureCtx_12121.Ctx(__param, _, _): __param; }).amazonAirShootArrowFx.resetAnimCursor();

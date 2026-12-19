@@ -283,12 +283,12 @@ class Ninja extends en.Mob {
         a.canUse = () -> !this.cd.fastCheck.exists(-2103443456);
         a.dynOnChargeStart = () -> {
         this.spr.get_anim().play("atkLoadA", null, null).loop(null);
-        a.playChargeSfx(null, null, false, 0.0, null);
+        a.playChargeSfx(null, null);
         return;
     };
         a.dynOnAttackAnim = () -> {
         this.spr.get_anim().play("atkA", null, null);
-        a.playReleaseSfx(null, null, false, 0.0, null);
+        a.playReleaseSfx(null, null);
         return;
     };
         a.dynOnTouchEntity = (this_) -> {
@@ -310,7 +310,7 @@ class Ninja extends en.Mob {
         this.cancelVelocities();
         this.spr.get_anim().play("atkLoadB", null, null).loop(null);
         this._level.fx.chargeStarFree((this.cx + this.xr) * 24.0 - this.dir * 21, (this.cy + this.yr) * 24.0 - 53.0, inf1.charge, 11836390);
-        a1.playChargeSfx(null, null, false, 0.0, null);
+        a1.playChargeSfx(null, null);
         return;
     };
         a1.dynOnAttackAnim = () -> {
@@ -318,7 +318,7 @@ class Ninja extends en.Mob {
         var castSpeed: Float = a1.getCastSpeed();
         fx2.playMobAttackAnim(this, "ninjaFxAtkB", null, 1.0, castSpeed);
         this.spr.get_anim().play("atkB", null, null);
-        a1.playReleaseSfx(null, null, false, 0.0, null);
+        a1.playReleaseSfx(null, null);
         return;
     };
         a1.dynOnExecute = function(_arg: Float) {
@@ -438,7 +438,7 @@ class Ninja extends en.Mob {
         s.dynOnChargeStart = () -> {
         var cdInst: tool.Cooldown.CdInst;
         this.spr.get_anim().play("stun", null, null).loop(null);
-        s.playChargeSfx(null, null, false, 0.0, null);
+        s.playChargeSfx(null, null);
         var cd2: tool.Cooldown = this.cd;
         var cd3: tool.Cooldown = this.cd;
         var var39: Float = Math.ffloor((0.8 + Math.random() * 0.5999999999999999) * cd3.baseFps * 1000.0) / 1000.0;
@@ -465,7 +465,7 @@ class Ninja extends en.Mob {
         s.dynOnExecute = (this_) -> {
         this.spr.get_anim().stopWithStateAnims();
         this.get_mvWalk().hJump(-this.dir * cast(inf3.props.distance, Float), 0.6, 1.4, false);
-        a1.playReleaseSfx(null, null, false, 0.0, null);
+        a1.playReleaseSfx(null, null);
         return;
     };
         s.setTimers(inf3.charge, inf3.coolDown, null);
@@ -1168,7 +1168,7 @@ class Ninja extends en.Mob {
         (switch (arg0) { case __ClosureCtx_13563.Ctx(__param, _): __param; }).dir = var74;
         (switch (arg0) { case __ClosureCtx_13563.Ctx(__param, _): __param; }).setPosCase((switch (arg0) { case __ClosureCtx_13563.Ctx(__param, _): __param; }).teleportTo.cx, (switch (arg0) { case __ClosureCtx_13563.Ctx(__param, _): __param; }).teleportTo.cy, null, null);
         (switch (arg0) { case __ClosureCtx_13563.Ctx(__param, _): __param; })._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_tp.wav", hxd.res.Sound); }) : hxd.res.Sound), ((switch (arg0) { case __ClosureCtx_13563.Ctx(__param, _): __param; }).cx + (switch (arg0) { case __ClosureCtx_13563.Ctx(__param, _): __param; }).xr) * 24.0, ((switch (arg0) { case __ClosureCtx_13563.Ctx(__param, _): __param; }).cy + (switch (arg0) { case __ClosureCtx_13563.Ctx(__param, _): __param; }).yr) * 24.0 - (switch (arg0) { case __ClosureCtx_13563.Ctx(__param, _): __param; }).hei * 0.5, null, null, null);
-        (switch (arg0) { case __ClosureCtx_13563.Ctx(_, __param): __param; }).playReleaseSfx(null, null, false, 0.0, null);
+        (switch (arg0) { case __ClosureCtx_13563.Ctx(_, __param): __param; }).playReleaseSfx(null, null);
         (switch (arg0) { case __ClosureCtx_13563.Ctx(__param, _): __param; }).interruptRunningEliteSkills();
     }
 }

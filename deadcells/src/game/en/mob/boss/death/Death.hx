@@ -460,7 +460,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.bigScytheAtkUp.setTimers(inf2.charge, this.adaptCDDuration(inf2.coolDown), null);
         this.bigScytheAtkUp.addFrontRect(inf2.radius, cast(inf2.props.height, Float), null, null, null);
         this.bigScytheAtkUp.dynOnChargeStart = () -> {
-        this.bigScytheAtkUp.playChargeSfx(null, null, false, 0.0, null);
+        this.bigScytheAtkUp.playChargeSfx(null, null);
         var play2: AnimManager = this.spr.get_anim().play(inf2.chargeAnim, null, null);
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = cast(inf2.chargeAnimSpd, Float);
@@ -605,7 +605,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.soulShot = super.createOldMobSkill(inf4);
         this.soulShot.setTimers(inf4.charge, this.adaptCDDuration(inf4.coolDown), null);
         this.soulShot.dynOnChargeStart = () -> {
-        this.soulShot.playChargeSfx(null, null, false, 0.0, null);
+        this.soulShot.playChargeSfx(null, null);
         var play2: AnimManager = this.spr.get_anim().play(inf4.chargeAnim, null, null);
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = cast(inf4.chargeAnimSpd, Float);
@@ -625,7 +625,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
     };
         this.soulShot.dynOnExecute = function(_arg: Float) {
         var cdInst: tool.Cooldown.CdInst;
-        this.soulShot.playReleaseSfx(null, null, false, 0.0, null);
+        this.soulShot.playReleaseSfx(null, null);
         var arg0Cd: tool.Cooldown = this.cd;
         var var25: Float = Math.ffloor(0.8 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(763363328);
@@ -714,7 +714,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.soulBlast.dynOnExecute = (inf) -> {
         var cdInst: tool.Cooldown.CdInst;
         var cdInst2: tool.Cooldown.CdInst;
-        this.soulBlast.playReleaseSfx(null, null, false, 0.0, null);
+        this.soulBlast.playReleaseSfx(null, null);
         var currentAction2: en.mob.boss.death.DeathAction = this.currentAction;
         if (currentAction2 == en.mob.boss.death.DeathAction.ScytheThrow) {
             var cd2: tool.Cooldown = this.cd;
@@ -830,7 +830,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var16: Int;
         var var46: (Void -> Float);
         var var48: ((Float) -> Void);
-        this.soulUltimate.playChargeSfx(null, null, false, 0.0, null);
+        this.soulUltimate.playChargeSfx(null, null);
         var loop2: AnimManager = this.spr.get_anim().play(inf6.chargeAnim, null, null).loop(null);
         if (!loop2.destroyed && loop2.stack.length > 0) {
             loop2.stack[loop2.stack.length - 1].speed = cast(inf6.chargeAnimSpd, Float);
@@ -909,7 +909,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var45: (Void -> Float);
         var var47: ((Float) -> Void);
         var cdInst2: tool.Cooldown.CdInst;
-        this.soulUltimate.playReleaseSfx(null, null, false, 0.0, null);
+        this.soulUltimate.playReleaseSfx(null, null);
         this.currentAction = en.mob.boss.death.DeathAction.None;
         this.lockAiS(2.5);
         this.cd._setS(748683264, 0.6, false);
@@ -2827,7 +2827,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public static function __anon_30103(inf: __ClosureCtx_15270): Void {
-        (switch (inf) { case __ClosureCtx_15270.Ctx(_, __param): __param; }).scytheCombo.playChargeSfx(null, null, false, 0.0, null);
+        (switch (inf) { case __ClosureCtx_15270.Ctx(_, __param): __param; }).scytheCombo.playChargeSfx(null, null);
         var atkFx: HParticle = (switch (inf) { case __ClosureCtx_15270.Ctx(_, __param): __param; })._level.fx.playDynamicAtlasAnim((switch (inf) { case __ClosureCtx_15270.Ctx(_, __param): __param; }).sbFx, DynamicLoadAtlas.FxDeath, "fxSytheSummoning", ((switch (inf) { case __ClosureCtx_15270.Ctx(_, __param): __param; }).cx + (switch (inf) { case __ClosureCtx_15270.Ctx(_, __param): __param; }).xr) * 24.0, ((switch (inf) { case __ClosureCtx_15270.Ctx(_, __param): __param; }).cy + (switch (inf) { case __ClosureCtx_15270.Ctx(_, __param): __param; }).yr) * 24.0, (switch (inf) { case __ClosureCtx_15270.Ctx(_, __param): __param; }).dir, false, 90, 1.0, (switch (inf) { case __ClosureCtx_15270.Ctx(_, __param): __param; }).scytheCombo.getCastSpeed());
         var play2: AnimManager = (switch (inf) { case __ClosureCtx_15270.Ctx(_, __param): __param; }).spr.get_anim().play("invocation_start", null, null);
         play2.play((switch (inf) { case __ClosureCtx_15270.Ctx(__param, _): __param; }).chargeAnim, 1, true);
@@ -2844,11 +2844,11 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public static function __anon_30107(_arg: __ClosureCtx_15270, inf: Float): Void {
         (switch (_arg) { case __ClosureCtx_15270.Ctx(_, __param): __param; }).moveSpeed = cast((switch (_arg) { case __ClosureCtx_15270.Ctx(__param, _): __param; }).props.speed, Float);
-        (switch (_arg) { case __ClosureCtx_15270.Ctx(_, __param): __param; }).scytheCombo.playReleaseSfx(null, null, false, 0.0, null);
+        (switch (_arg) { case __ClosureCtx_15270.Ctx(_, __param): __param; }).scytheCombo.playReleaseSfx(null, null);
     }
 
     public static function __anon_30110(arg0: __ClosureCtx_15276): Void {
-        (switch (arg0) { case __ClosureCtx_15276.Ctx(__param, _, _, _): __param; }).bigScytheAtkDown.playChargeSfx(null, null, false, 0.0, null);
+        (switch (arg0) { case __ClosureCtx_15276.Ctx(__param, _, _, _): __param; }).bigScytheAtkDown.playChargeSfx(null, null);
         var invocationAnim: AnimManager = (switch (arg0) { case __ClosureCtx_15276.Ctx(__param, _, _, _): __param; }).spr.get_anim().play("invocation_start", null, null);
         invocationAnim.onEnd(function() {
         var var13: Float = (switch (arg0) { case __ClosureCtx_15276.Ctx(_, _, _, __param): __param; }).charge - (switch (arg0) { case __ClosureCtx_15276.Ctx(__param, _, _, _): __param; }).spr.get_anim().getDurationS(60.0);
@@ -2895,7 +2895,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public static function __anon_30116(arg0: __ClosureCtx_15276, preshotFxOffsetX: Float): Void {
-        (switch (arg0) { case __ClosureCtx_15276.Ctx(__param, _, _, _): __param; }).bigScytheAtkDown.playReleaseSfx(null, null, false, 0.0, null);
+        (switch (arg0) { case __ClosureCtx_15276.Ctx(__param, _, _, _): __param; }).bigScytheAtkDown.playReleaseSfx(null, null);
         (switch (arg0) { case __ClosureCtx_15276.Ctx(__param, _, _, _): __param; }).scythePreshotFx_exec((switch (arg0) { case __ClosureCtx_15276.Ctx(_, __param, _, _): __param; }), (switch (arg0) { case __ClosureCtx_15276.Ctx(_, _, __param, _): __param; }), (switch (arg0) { case __ClosureCtx_15276.Ctx(_, _, _, __param): __param; }));
         if ((switch (arg0) { case __ClosureCtx_15276.Ctx(__param, _, _, _): __param; }).bigScytheAtkUp.isReady()) {
             (switch (arg0) { case __ClosureCtx_15276.Ctx(__param, _, _, _): __param; }).lockAiS(0.3);
@@ -2913,7 +2913,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public static function __anon_30121(arg0: __ClosureCtx_15276, preshotFxOffsetX: Float): Void {
-        (switch (arg0) { case __ClosureCtx_15276.Ctx(__param, _, _, _): __param; }).bigScytheAtkUp.playReleaseSfx(null, null, false, 0.0, null);
+        (switch (arg0) { case __ClosureCtx_15276.Ctx(__param, _, _, _): __param; }).bigScytheAtkUp.playReleaseSfx(null, null);
         (switch (arg0) { case __ClosureCtx_15276.Ctx(__param, _, _, _): __param; }).scythePreshotFx_exec((switch (arg0) { case __ClosureCtx_15276.Ctx(_, __param, _, _): __param; }), (switch (arg0) { case __ClosureCtx_15276.Ctx(_, _, __param, _): __param; }), (switch (arg0) { case __ClosureCtx_15276.Ctx(_, _, _, __param): __param; }));
         (switch (arg0) { case __ClosureCtx_15276.Ctx(__param, _, _, _): __param; }).currentAction = en.mob.boss.death.DeathAction.None;
         var var32: Float = 1.2 + Math.random() * 1.3;
@@ -2927,7 +2927,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public static function __anon_30124(arg0: __ClosureCtx_15279): Void {
-        (switch (arg0) { case __ClosureCtx_15279.Ctx(__param, _): __param; }).scytheThrow.playChargeSfx(null, null, false, 0.0, null);
+        (switch (arg0) { case __ClosureCtx_15279.Ctx(__param, _): __param; }).scytheThrow.playChargeSfx(null, null);
         var currentAction2: en.mob.boss.death.DeathAction = (switch (arg0) { case __ClosureCtx_15279.Ctx(__param, _): __param; }).currentAction;
         var var111: AnimManager;
         if (currentAction2 == en.mob.boss.death.DeathAction.ScytheThrow) {
@@ -2990,7 +2990,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public static function __anon_30127(arg0: __ClosureCtx_15279, inf: Float): Void {
-        (switch (arg0) { case __ClosureCtx_15279.Ctx(__param, _): __param; }).scytheThrow.playReleaseSfx(null, null, false, 0.0, null);
+        (switch (arg0) { case __ClosureCtx_15279.Ctx(__param, _): __param; }).scytheThrow.playReleaseSfx(null, null);
         var gameHero: en.Hero = (switch (arg0) { case __ClosureCtx_15279.Ctx(__param, _): __param; })._level.game.hero;
         var dir2: Int = (switch (arg0) { case __ClosureCtx_15279.Ctx(__param, _): __param; }).dir;
         var var37: Int = (dir2 == -1 ? (switch (arg0) { case __ClosureCtx_15279.Ctx(__param, _): __param; }).arenaLeft.cx : (switch (arg0) { case __ClosureCtx_15279.Ctx(__param, _): __param; }).arenaRight.cx);
@@ -3019,7 +3019,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public static function __anon_30134(arg0: __ClosureCtx_15279): Void {
-        (switch (arg0) { case __ClosureCtx_15279.Ctx(__param, _): __param; }).soulBlast.playChargeSfx(null, null, false, 0.0, null);
+        (switch (arg0) { case __ClosureCtx_15279.Ctx(__param, _): __param; }).soulBlast.playChargeSfx(null, null);
         var fxCharge: HParticle = (switch (arg0) { case __ClosureCtx_15279.Ctx(__param, _): __param; })._level.fx.playDynamicAtlasAnim((switch (arg0) { case __ClosureCtx_15279.Ctx(__param, _): __param; }).sbFx, DynamicLoadAtlas.FxDeath, "FXAtkExplosion", ((switch (arg0) { case __ClosureCtx_15279.Ctx(__param, _): __param; }).cx + (switch (arg0) { case __ClosureCtx_15279.Ctx(__param, _): __param; }).xr) * 24.0, ((switch (arg0) { case __ClosureCtx_15279.Ctx(__param, _): __param; }).cy + (switch (arg0) { case __ClosureCtx_15279.Ctx(__param, _): __param; }).yr) * 24.0, (switch (arg0) { case __ClosureCtx_15279.Ctx(__param, _): __param; }).dir, false, 0, 1.0, cast((switch (arg0) { case __ClosureCtx_15279.Ctx(_, __param): __param; }).chargeAnimSpd, Float) * (switch (arg0) { case __ClosureCtx_15279.Ctx(__param, _): __param; }).soulBlast.getCastSpeed());
         var play2: AnimManager = (switch (arg0) { case __ClosureCtx_15279.Ctx(__param, _): __param; }).spr.get_anim().play((switch (arg0) { case __ClosureCtx_15279.Ctx(_, __param): __param; }).chargeAnim, null, null);
         if (!play2.destroyed && play2.stack.length > 0) {

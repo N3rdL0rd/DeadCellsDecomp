@@ -318,7 +318,7 @@ class Mimic extends en.Mob {
         var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("self-destroy");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         var var7: (Void -> AnimManager) = () -> {
-        atk.playChargeSfx(null, null, false, 0.0, null);
+        atk.playChargeSfx(null, null);
         var play2: AnimManager = this.spr.get_anim().play(inf.chargeAnim, null, null);
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
@@ -348,7 +348,7 @@ class Mimic extends en.Mob {
         return lifeRatio > cast(this._infos.props.prct, Float);
     };
         var var24: (Void -> AnimManager) = () -> {
-        atk1.playChargeSfx(null, null, false, 0.0, null);
+        atk1.playChargeSfx(null, null);
         var loop2: AnimManager = this.spr.get_anim().play(inf1.chargeAnim, null, null).loop(null);
         if (!loop2.destroyed && loop2.stack.length > 0) {
             loop2.stack[loop2.stack.length - 1].speed = cast(inf1.chargeAnimSpd, Float);
@@ -536,7 +536,7 @@ class Mimic extends en.Mob {
     }
 
     public function shootSpikes(): Void {
-        this.spikes.playReleaseSfx(null, null, false, 0.0, null);
+        this.spikes.playReleaseSfx(null, null);
         this._level.fx.radiusExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 24.0 * cast(this.spikesInf.props.distance, Float), 10370559);
         var hitLimit: haxe.ds.IntMap<Dynamic> = new haxe.ds.IntMap<Dynamic>();
         var n: Null<Int> = this.spikesInf.props.count;
@@ -907,7 +907,7 @@ class Mimic extends en.Mob {
     }
 
     public static function __anon_28295(inf: __ClosureCtx_13472, atk: Float): Void {
-        (switch (inf) { case __ClosureCtx_13472.Ctx(_, __param, _): __param; }).playReleaseSfx(null, null, false, 0.0, null);
+        (switch (inf) { case __ClosureCtx_13472.Ctx(_, __param, _): __param; }).playReleaseSfx(null, null);
         (switch (inf) { case __ClosureCtx_13472.Ctx(_, _, __param): __param; })._level.viewport.shakeS(1.0, 1.0, 0.5);
         (switch (inf) { case __ClosureCtx_13472.Ctx(_, _, __param): __param; }).markAsSuicided();
         (switch (inf) { case __ClosureCtx_13472.Ctx(_, _, __param): __param; }).kill();

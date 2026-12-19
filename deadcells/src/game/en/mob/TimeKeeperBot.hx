@@ -264,7 +264,7 @@ class TimeKeeperBot extends en.Mob {
         fx2.timeKeeperDash(var25 * 24.0, var38, (var40 + (var16 ? 3 : 0)) * 24.0, this.dir, this_, 15637265);
         return;
     };
-        this.dash.dynOnChargeComplete = function(): Void { this.dash.playReleaseSfx(null, null, false, 0.0, null); };
+        this.dash.dynOnChargeComplete = function(): Void { this.dash.playReleaseSfx(null, null); };
         this.dash.dynOnExecute = function(__lam0: Float): Void { __anon_28852(__ClosureCtx_14269.Ctx(distance, this), __lam0); };
         this.dash.dynOnInterrupt = function(_arg): Void { this.endDash(true); };
         this.smokebombInf = super.getOldSkillInfos("smokeBomb");
@@ -1641,7 +1641,7 @@ class TimeKeeperBot extends en.Mob {
                     (switch (distance) { case __ClosureCtx_14269.Ctx(_, __param): __param; }).onDelayedVolteCancel();
                     (switch (distance) { case __ClosureCtx_14269.Ctx(_, __param): __param; }).delayedVolte = null;
                 }
-                (switch (distance) { case __ClosureCtx_14269.Ctx(_, __param): __param; }).dash.playChargeSfx(null, null, false, 0.0, null);
+                (switch (distance) { case __ClosureCtx_14269.Ctx(_, __param): __param; }).dash.playChargeSfx(null, null);
                 return;
             }
         }

@@ -288,7 +288,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         atk.dynOnChargeStart = () -> {
         this.leftEyeTargetX = this.combatZoneCXMin * 24;
         this.rightEyeTargetX = this.combatZoneCXMax * 24;
-        atk.playChargeSfx(null, null, false, 0.0, null);
+        atk.playChargeSfx(null, null);
         return;
     };
         atk.dynOnExecute = function(__lam0: Float): Void { __anon_29550(__ClosureCtx_14883.Ctx(inf, atk, this), __lam0); };
@@ -3996,7 +3996,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var5: Float = cast((switch (inf) { case __ClosureCtx_14883.Ctx(__param, _, _): __param; }).props.duration, Float);
         var5 *= (switch (inf) { case __ClosureCtx_14883.Ctx(_, _, __param): __param; }).cd.baseFps;
         cd2._setF(1077936128, var5, false);
-        (switch (inf) { case __ClosureCtx_14883.Ctx(_, __param, _): __param; }).playReleaseSfx(null, null, false, 0.0, null);
+        (switch (inf) { case __ClosureCtx_14883.Ctx(_, __param, _): __param; }).playReleaseSfx(null, null);
         var e: Event = (switch (inf) { case __ClosureCtx_14883.Ctx(_, _, __param): __param; })._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_giant_laser_loop.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5, null, null);
         e.holdWhile((switch (inf) { case __ClosureCtx_14883.Ctx(_, _, __param): __param; }).isLasering, true, 0.2, null);
     }

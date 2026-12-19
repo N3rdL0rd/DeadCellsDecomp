@@ -849,7 +849,7 @@ class BatKamikaze extends en.mob.BatKamikazeTemplate {
     };
         atk.dynOnChargeStart = () -> {
         this.move.stop();
-        atk.playChargeSfx(null, null, false, 0.0, null);
+        atk.playChargeSfx(null, null);
         var var12: en.mob.BatKamikaze = this;
         var12.dx *= 0.5;
         var var14: en.mob.BatKamikaze = this;
@@ -944,7 +944,7 @@ class BatKamikaze extends en.mob.BatKamikazeTemplate {
     }
 
     public static function __anon_27432(inf: __ClosureCtx_12341, atk: Float): Void {
-        (switch (inf) { case __ClosureCtx_12341.Ctx(_, __param, _): __param; }).playReleaseSfx(null, null, false, 0.0, null);
+        (switch (inf) { case __ClosureCtx_12341.Ctx(_, __param, _): __param; }).playReleaseSfx(null, null);
         (switch (inf) { case __ClosureCtx_12341.Ctx(_, _, __param): __param; })._level.viewport.shakeS(1.0, 1.0, 0.5);
         en.mob.BatKamikazeTemplate.explode((switch (inf) { case __ClosureCtx_12341.Ctx(_, _, __param): __param; }), (switch (inf) { case __ClosureCtx_12341.Ctx(__param, _, _): __param; }));
         var diffLayer2: Int = (switch (inf) { case __ClosureCtx_12341.Ctx(_, _, __param): __param; }).diffLayer;

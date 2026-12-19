@@ -517,7 +517,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.spr.get_anim().play("throwShuriken", null, null).stopOnLastFrame();
         this.updateShurikenLaunch();
         this._level.fx.shurikenShine(this.shuLaunch.x, this.shuLaunch.y, 16777215);
-        this.shurikenShootAttk.playReleaseSfx(null, null, false, 0.0, null);
+        this.shurikenShootAttk.playReleaseSfx(null, null);
         Audio.ME.playSpeechEvent(this.battleVoices.pop(), null, null);
     };
         this.shurikenShootAttk.dynOnExecute = function(__lam0: Float): Void { __anon_29985(__ClosureCtx_15191.Ctx(inf, ang, this), __lam0); };
@@ -537,7 +537,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.onDelayedVolteCancel();
             this.delayedVolte = null;
         }
-        this.levelUpRadiusAttk.playChargeSfx(null, null, false, 0.0, null);
+        this.levelUpRadiusAttk.playChargeSfx(null, null);
         var arg0Cd: tool.Cooldown = this.cd;
         var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(1759510528);
         if (get2 != null) {
@@ -695,7 +695,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.frontAttk.dynOnChargeStart = () -> {
         var frontAttk2: OldSkill;
         var var53: Float;
-        this.frontAttk.playChargeSfx(null, null, false, 0.0, null);
+        this.frontAttk.playChargeSfx(null, null);
         var var9: Array<Dynamic> = announced;
         var9[0] = false;
         this.frontAttk.hitFrame = ((cast(this.curFrontAttk, Int) : Int) % 2 == 0 ? 14 : 16);
@@ -716,7 +716,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (curFrontAttk3 == 2) {
             this.spr.get_anim().play("atkLoadA", null, null).loop(null);
         }
-        this.frontAttk.playChargeSfx(null, null, false, 0.0, null);
+        this.frontAttk.playChargeSfx(null, null);
         return;
     };
         this.frontAttk.dynOnCharging = function(__lam0: Float): Void { __anon_29995(__ClosureCtx_15196.Ctx(this, announced), __lam0); };
@@ -756,14 +756,14 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         this.move.stop();
         this.cancelVelocities();
-        this.frontAttk.playReleaseSfx(null, null, false, 0.0, null);
+        this.frontAttk.playReleaseSfx(null, null);
         Audio.ME.playSpeechEvent(this.battleVoices.pop(), null, null);
         if (this.delayedVolte != null) {
             this.onDelayedVolteCancel();
             this.delayedVolte = null;
         }
     };
-        this.frontAttk.dynOnChargeComplete = function(): Void { this.frontAttk.playReleaseSfx(null, null, false, 0.0, null); };
+        this.frontAttk.dynOnChargeComplete = function(): Void { this.frontAttk.playReleaseSfx(null, null); };
         this.frontAttk.dynOnExecute = function(__lam0: Float): Void { __anon_29998(__ClosureCtx_15198.Ctx(this, inf), __lam0); };
         this.frontAttk.dynOnInterrupt = function(r): Void { this.endFrontAttk(); };
         var inf1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("hook");
@@ -774,7 +774,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.hookAttack.useSoundsFromMob(inf1);
         this.hookAttack.dynOnChargeStart = () -> {
         this.spr.get_anim().play("throwLoad", null, null).loop(null);
-        this.hookAttack.playChargeSfx(null, null, false, 0.0, null);
+        this.hookAttack.playChargeSfx(null, null);
         this.lookAt(this.nemesisTarget);
         this.fxHook = this._level.fx.playTimeKeeperAttack(this, "fxThrowLoadKingsBlade", 99999, 16773535, 16530435);
         var anim: AnimManager = this.fxHook.get_anim();
@@ -945,11 +945,11 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.bigFrontAttk.hitFrame = inf2.hitFrame;
         this.bigFrontAttk.useSoundsFromMob(inf2);
         this.bigFrontAttk.dynOnChargeStart = () -> {
-        this.bigFrontAttk.playChargeSfx(null, null, false, 0.0, null);
+        this.bigFrontAttk.playChargeSfx(null, null);
         var var9: Array<Dynamic> = announced2;
         var9[0] = false;
         this.lookAt(this.nemesisTarget);
-        this.bigFrontAttk.playChargeSfx(null, null, false, 0.0, null);
+        this.bigFrontAttk.playChargeSfx(null, null);
         this.spr.get_anim().play("atkLoadA", null, null).loop(null);
         return;
     };
@@ -993,14 +993,14 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         fx2.chargeStarFree(var41, var49 - 72.0, var55, cast(this._infos.glowInnerColor, Int));
         this.move.stop();
         this.cancelVelocities();
-        this.bigFrontAttk.playReleaseSfx(null, null, false, 0.0, null);
+        this.bigFrontAttk.playReleaseSfx(null, null);
         Audio.ME.playSpeechEvent(this.battleVoices.pop(), null, null);
         if (this.delayedVolte != null) {
             this.onDelayedVolteCancel();
             this.delayedVolte = null;
         }
     };
-        this.bigFrontAttk.dynOnChargeComplete = function(): Void { this.bigFrontAttk.playReleaseSfx(null, null, false, 0.0, null); };
+        this.bigFrontAttk.dynOnChargeComplete = function(): Void { this.bigFrontAttk.playReleaseSfx(null, null); };
         this.bigFrontAttk.dynOnExecute = (inf) -> {
         var o: tool.Team.TeamIterator;
         var o1: Entity;
@@ -1329,7 +1329,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
             this._level.fx.berserkEndSmokeBomb((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 96.0, 15457044);
             this.spr.get_anim().stopWithStateAnims();
-            this.smokeBombAttk.playReleaseSfx(null, null, false, 0.0, null);
+            this.smokeBombAttk.playReleaseSfx(null, null);
             var adaptLockDuration2: Float = this.adaptLockDuration(inf3.lockAiAfter);
             this.lockAiS(adaptLockDuration2);
         }
@@ -1351,7 +1351,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.dashAttk.dynOnChargeStart = () -> {
         var var88: Bool;
         this.spr.get_anim().play("dashLoad", null, null).loop(null);
-        this.dashAttk.playChargeSfx(null, null, false, 0.0, null);
+        this.dashAttk.playChargeSfx(null, null);
         var var41: Int = (-this.dir >= 0 ? 1 : -1);
         if (this.onDirChange != null && this.dir != var41) {
             this.onDirChange(var41);
@@ -1386,19 +1386,19 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.onDelayedVolteCancel();
             this.delayedVolte = null;
         }
-        this.dashAttk.playChargeSfx(null, null, false, 0.0, null);
+        this.dashAttk.playChargeSfx(null, null);
         return;
     };
         this.dashAttk.dynOnCharging = function(__lam0: Float): Void { __anon_30018(__ClosureCtx_15205.Ctx(this, distance), __lam0); };
-        this.dashAttk.dynOnChargeComplete = function(): Void { this.dashAttk.playReleaseSfx(null, null, false, 0.0, null); };
+        this.dashAttk.dynOnChargeComplete = function(): Void { this.dashAttk.playReleaseSfx(null, null); };
         this.dashAttk.dynOnExecute = (this_) -> {
         Audio.ME.playSpeechEvent(this.battleVoices.pop(), null, null);
         this.spr.get_anim().play("dash", null, null).loop(null);
         this.isDashing = true;
-        this.dashAttk.playReleaseSfx(null, null, false, 0.0, null);
+        this.dashAttk.playReleaseSfx(null, null);
         this.get_mvWalk().hJump(this.dir * distance[0], 0.0, cast(inf4.props.speed, Float) * rDist[0], false);
         this.lockAiS(99999.0);
-        this.dashAttk.playReleaseSfx(null, null, false, 0.0, null);
+        this.dashAttk.playReleaseSfx(null, null);
         this._level.fx.playTimeKeeperAttack(this, "kingsBladeFxDash", 1, 16773535, 16530435);
         return;
     };
@@ -1564,7 +1564,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         cd2._unsetK(1761607680);
         super.unlockAi();
         this.initSkills();
-        this.levelUpRadiusAttk.playReleaseSfx(null, null, false, 0.0, null);
+        this.levelUpRadiusAttk.playReleaseSfx(null, null);
         var viewport2: Viewport = this._level.viewport;
         var tw2: Tweenie = viewport2.tw;
         tw2.create_(function(): Dynamic {

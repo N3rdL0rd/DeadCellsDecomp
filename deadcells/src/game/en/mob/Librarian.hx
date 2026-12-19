@@ -90,7 +90,7 @@ class Librarian extends en.Mob {
         this.laserBeamSkill.useMobSkillInfos(inf, 1.0);
         this.laserBeamSkill.dynOnChargeStart = () -> {
         this.fxPentacle = this._level.fx.librarianPentacle(this.sbFx, this);
-        this.laserBeamSkill.playChargeSfx(null, null, false, 0.0, null);
+        this.laserBeamSkill.playChargeSfx(null, null);
         var var14: Array<Dynamic> = announced;
         var14[0] = false;
         var var23: en.mob.Librarian = this;
@@ -235,7 +235,7 @@ class Librarian extends en.Mob {
             this.fxPentacle.kill();
             this.fxPentacle = null;
         }
-        this.laserBeamSkill.playReleaseSfx(null, null, false, 0.0, null);
+        this.laserBeamSkill.playReleaseSfx(null, null);
         this.cd._setS(23068672, cast(inf.props.duration, Float), false);
         if (ui.Console.ME.flags.exists("area")) {
             this._level.fx.debugArea(this.laserBeamArea, 16711680);

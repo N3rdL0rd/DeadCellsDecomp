@@ -311,10 +311,10 @@ class ThrowableMushroom extends en.Mob {
             play2.stack[play2.stack.length - 1].speed = cast(this.hidingSkillInf.chargeAnimSpd, Float);
         }
         play2.stopOnLastFrame();
-        this.hidingSkill.playChargeSfx(null, null, false, 0.0, null);
+        this.hidingSkill.playChargeSfx(null, null);
     };
         this.hidingSkill.dynOnChargeComplete = function() {
-        this.hidingSkill.playReleaseSfx(null, null, false, 0.0, null);
+        this.hidingSkill.playReleaseSfx(null, null);
         this.startHiding();
     };
         this.chargingSkillInf = super.getOldSkillInfos("charge");
@@ -357,7 +357,7 @@ class ThrowableMushroom extends en.Mob {
         }
         this.chargingCX = var69;
         this.chargingCY = this.get_pf().walkY;
-        this.chargingSkill.playChargeSfx(null, null, false, 0.0, null);
+        this.chargingSkill.playChargeSfx(null, null);
         this._level.fx.wakeUp(this);
     };
         this.chargingSkill.dynOnChargeComplete = function() {
@@ -392,7 +392,7 @@ class ThrowableMushroom extends en.Mob {
             var17 = true;
         }
         if (!var17 && this.laurelCalling.get_pf() == this.get_pf()) {
-            this.gotoLaurelSkill.playReleaseSfx(null, null, false, 0.0, null);
+            this.gotoLaurelSkill.playReleaseSfx(null, null);
             this.move.goto(this.laurelCalling.cx, this.laurelCalling.cy);
             return;
         }
@@ -968,7 +968,7 @@ class ThrowableMushroom extends en.Mob {
         if (this.cd.fastCheck.exists(134217728) && e._targetable && super.isOpponent(e)) {
             var var29: Int = (e == null ? this.dir : ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
             if (var29 == this.dir) {
-                this.chargingSkill.playHitSfx(null, null, false, 0.0, null);
+                this.chargingSkill.playHitSfx(null, null);
                 var a: tool.atk.AttackData;
                 a = tool.atk.AttackUtils.createFromMobAndHit(this, this.chargingSkillInf.power, null, e);
                 this._level.fx.playEnmAnim("fxPetHardyCharge/fxPetHardyCharge", (this.cx + this.xr) * 24.0 + this.dir * 24 * 1.0, (this.cy + this.yr) * 24.0, this.dir, 1.0, null, null);
@@ -2472,7 +2472,7 @@ class ThrowableMushroom extends en.Mob {
         var r: Float = inf.radius;
         this._level.fx.minorDeflagration((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, r * 24.0, 16711680, null);
         this._level.viewport.shakeS(0.15, 0.25, 0.25);
-        this.landExplosionSkill.playChargeSfx(null, null, false, 0.0, null);
+        this.landExplosionSkill.playChargeSfx(null, null);
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
         var e: tool.Team.TeamIterator;
         if (this._team == null) {

@@ -849,7 +849,7 @@ class Collector extends en.mob.Boss {
         this.bigStompSkill.useSoundsFromMob(inf);
         this.bigStompSkill.hitFrame = inf.hitFrame;
         this.bigStompSkill.dynOnChargeStart = () -> {
-        this.bigStompSkill.playChargeSfx(null, null, false, 0.0, null);
+        this.bigStompSkill.playChargeSfx(null, null);
         var var9: Array<Dynamic> = announced1001;
         var9[0] = false;
         this.spr.get_anim().play("stomp", null, null);
@@ -1416,7 +1416,7 @@ class Collector extends en.mob.Boss {
         var var23: Float;
         var var55: Int;
         var pf: Platform;
-        this.smallDashSkill.playChargeSfx(null, null, false, 0.0, null);
+        this.smallDashSkill.playChargeSfx(null, null);
         var var9: Array<Dynamic> = announced1;
         var9[0] = false;
         this.spr.get_anim().play("dashLoad", null, null).loop(null);
@@ -1484,7 +1484,7 @@ class Collector extends en.mob.Boss {
         var cdInst: tool.Cooldown.CdInst;
         var var77: Float;
         var cdInst2: tool.Cooldown.CdInst;
-        this.smallDashSkill.playReleaseSfx(null, null, false, 0.0, null);
+        this.smallDashSkill.playReleaseSfx(null, null);
         var p: HParticle = this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxCollector, "fxCollectorDash", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir);
         this._level.fx.attachToEntity(p, this, null, null);
         this.spr.get_anim().stopWithStateAnims();
@@ -1548,7 +1548,7 @@ class Collector extends en.mob.Boss {
         this.spinSkill.hitFrame = inf2.hitFrame;
         this.spinSkill.dynOnChargeStart = function() {
         this.spr.get_anim().play("idleSpinLoad", null, null);
-        this.spinSkill.playChargeSfx(null, null, false, 0.0, null);
+        this.spinSkill.playChargeSfx(null, null);
         this.lookAt(this.aTarget);
         this.spinSpeed = 0.0;
     };
@@ -1692,7 +1692,7 @@ class Collector extends en.mob.Boss {
         this.laserBeamSkill = super.createOldSkill("laserBeam", null);
         this.laserBeamSkill.useMobSkillInfos(inf3, 1.0);
         this.laserBeamSkill.dynOnChargeStart = () -> {
-        this.laserBeamSkill.playChargeSfx(null, null, false, 0.0, null);
+        this.laserBeamSkill.playChargeSfx(null, null);
         var var9: Array<Dynamic> = announced2;
         var9[0] = false;
         var var15: en.mob.boss.Collector = this;
@@ -1839,7 +1839,7 @@ class Collector extends en.mob.Boss {
         var var649: Float;
         var relativeTo21: Entity;
         var relativeTo22: Entity;
-        this.laserBeamSkill.playReleaseSfx(null, null, false, 0.0, null);
+        this.laserBeamSkill.playReleaseSfx(null, null);
         var cd2: tool.Cooldown = this.cd;
         var var57: Float = Math.ffloor(cast(inf3.props.duration, Float) * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(23068672);
@@ -2075,7 +2075,7 @@ class Collector extends en.mob.Boss {
         this.fireWallsSkill = super.createOldSkill("fireWalls", null);
         this.fireWallsSkill.useMobSkillInfos(inf4, 1.0);
         this.fireWallsSkill.dynOnChargeStart = () -> {
-        this.fireWallsSkill.playChargeSfx(null, null, false, 0.0, null);
+        this.fireWallsSkill.playChargeSfx(null, null);
         var var9: Array<Dynamic> = announced3;
         var9[0] = false;
         var sprGroupName: String = this.spr.groupName;
@@ -2114,7 +2114,7 @@ class Collector extends en.mob.Boss {
         return;
     };
         this.fireWallsSkill.dynOnExecute = (inf) -> {
-        this.fireWallsSkill.playReleaseSfx(null, null, false, 0.0, null);
+        this.fireWallsSkill.playReleaseSfx(null, null);
         var var22: en.mob.boss.Collector = this;
         var var23: Int = this.cx - 1;
         var cy2: Int = this.cy;
@@ -2148,7 +2148,7 @@ class Collector extends en.mob.Boss {
         var9[0] = aTargetCx;
         var var33: Array<Int> = var26;
         var33[0] = groundY;
-        this.throwBombSkill.playChargeSfx(null, null, false, 0.0, null);
+        this.throwBombSkill.playChargeSfx(null, null);
         var var18: Array<Dynamic> = announced4;
         var18[0] = false;
         return;
@@ -2200,7 +2200,7 @@ class Collector extends en.mob.Boss {
         return;
     };
         this.throwBombSkill.dynOnExecute = (tPoint_cx) -> {
-        this.throwBombSkill.playReleaseSfx(null, null, false, 0.0, null);
+        this.throwBombSkill.playReleaseSfx(null, null);
         var g: en.mob.boss.collector.CollectorBomb = new en.mob.boss.collector.CollectorBomb(this, this.cx, this.cy - 8);
         g.init();
         g.throwUsingFakePhysics(var28[0], var26[0]);
@@ -2214,7 +2214,7 @@ class Collector extends en.mob.Boss {
         this.energyBallSkill.setTimers(inf5.charge, inf5.coolDown, null);
         this.energyBallSkill.hitFrame = inf5.hitFrame;
         this.energyBallSkill.dynOnChargeStart = () -> {
-        this.energyBallSkill.playChargeSfx(null, null, false, 0.0, null);
+        this.energyBallSkill.playChargeSfx(null, null);
         this.spr.get_anim().play("ball", null, null).loop(null);
         var var14: Array<Dynamic> = announced5;
         var14[0] = false;
@@ -2230,7 +2230,7 @@ class Collector extends en.mob.Boss {
         this.energyBallSkill.dynOnCharging = function(__lam0: Float): Void { __anon_29118(__ClosureCtx_14543.Ctx(this, eb), __lam0); };
         this.energyBallSkill.dynOnExecute = (this_) -> {
         eb[0].launchTo(this.nemesisTarget);
-        this.energyBallSkill.playReleaseSfx(null, null, false, 0.0, null);
+        this.energyBallSkill.playReleaseSfx(null, null);
         return;
     };
         this.energyBallSkill.dynOnInterrupt = function(_arg): Void { eb[0].destroy(); };

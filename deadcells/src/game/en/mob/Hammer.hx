@@ -315,14 +315,14 @@ class Hammer extends en.Mob {
         atk.dynOnChargeStart = () -> {
         this._level.fx.chargeStarFree(this.get_shootX(), this.get_shootY(), inf1.charge, 10108609);
         this.spr.get_anim().play("atkLoad", null, null).loop(null);
-        atk.playChargeSfx(null, null, false, 0.0, null);
+        atk.playChargeSfx(null, null);
         return;
     };
         atk.dynOnAttackAnim = function(): Void {
             this.spr.get_anim().play("atk", null, null);
         };
         atk.dynOnExecute = (inf) -> {
-        atk.playReleaseSfx(null, null, false, 0.0, null);
+        atk.playReleaseSfx(null, null);
         var var10: Null<Int> = n;
         for (i in 0...cast(var10, Int)) {
             this.delayer.addS(null, () -> {
@@ -570,7 +570,7 @@ class Hammer extends en.Mob {
         var atk1: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
         atk1.addSurroundingCircle(inf2.radius);
         atk1.canUse = () -> this.countChildren() <= cast(inf2.props.max, Int);
-        atk1.dynOnChargeStart = function(): Void { atk1.playChargeSfx(null, null, false, 0.0, null); };
+        atk1.dynOnChargeStart = function(): Void { atk1.playChargeSfx(null, null); };
         atk1.dynOnAttackAnim = function() {
         var play2: AnimManager = this.spr.get_anim().play("atk", null, null);
         if (!play2.destroyed && play2.stack.length > 0) {
@@ -607,7 +607,7 @@ class Hammer extends en.Mob {
         var var93: en.mob.Hammer;
         var aTarget2: Entity;
         this._level.viewport.shakeS(0.2, 0.5, 0.3);
-        atk1.playReleaseSfx(null, null, false, 0.0, null);
+        atk1.playReleaseSfx(null, null);
         this._level.fx.hammerPop((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - 75.6);
         var propsCount: Null<Int> = inf2.props.count;
         for (i in 0...cast(propsCount, Int)) {

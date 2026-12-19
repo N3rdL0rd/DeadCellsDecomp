@@ -268,7 +268,7 @@ class SoreLooser extends en.Mob {
                 this.bump(var39, 0.0, true);
             }
         }
-        this.teleJump.playHitSfx(null, null, false, 0.0, null);
+        this.teleJump.playHitSfx(null, null);
         var arg0Cd: tool.Cooldown = this.cd;
         arg0Cd._unsetK(73400320);
         var arg0Cd2: tool.Cooldown = this.cd;

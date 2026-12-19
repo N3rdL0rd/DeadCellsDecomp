@@ -299,7 +299,7 @@ class BootlegSwordsman extends en.mob.BootlegBase {
         if (!loop2.destroyed && loop2.stack.length > 0) {
             loop2.stack[loop2.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
         }
-        atk.playChargeSfx(null, null, false, 0.0, null);
+        atk.playChargeSfx(null, null);
         return;
         };
         atk.dynOnAttackAnim = () -> {
@@ -308,7 +308,7 @@ class BootlegSwordsman extends en.mob.BootlegBase {
             play2.stack[play2.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
         }
         this.spr.get_anim().stopOnLastFrame();
-        atk.playReleaseSfx(null, null, false, 0.0, null);
+        atk.playReleaseSfx(null, null);
         return;
         };
         atk.dynOnFxFrame = () -> {
@@ -357,7 +357,7 @@ class BootlegSwordsman extends en.mob.BootlegBase {
             this.queueAttack(swordAttackA, true, 0);
             return;
         }
-        atk.playReleaseSfx(null, null, false, 0.0, null);
+        atk.playReleaseSfx(null, null);
         var play2: AnimManager = this.spr.get_anim().play(inf.execAnim, null, null);
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = cast(inf.execAnimSpd, Float);

@@ -2314,7 +2314,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var62: spine.Event;
         var var332: Int;
         var objects2: Array<Dynamic>;
-        atk.playChargeSfx(null, null, false, 0.0, null);
+        atk.playChargeSfx(null, null);
         this.sprite.lerpGlowColorTo(16759927, 16730441);
         var cd2: tool.Cooldown = this.cd;
         var var72: Float = Math.ffloor(this.laserInf.charge * this.cd.baseFps * 1000.0) / 1000.0;
@@ -2888,7 +2888,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var387 = 0.35;
         }
         this._level.fx.customMask(16711680, cast(var387, Float), 0.04, cast(var73, Float), cast(var73, Float) * 1.5, null);
-        atk.playReleaseSfx(null, null, false, 0.0, null);
+        atk.playReleaseSfx(null, null);
         var audioTmp1 = this._level.lAudio;
         var loaderTmp1 = hxd.Res.get_loader();
         var e: Event = audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/enm/enm_purpleDLC_dookuBeast_laser_loop.wav", hxd.res.Sound) : hxd.res.Sound), 0.5, null, null);
@@ -2944,7 +2944,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var60: spine.Event;
         var var301: Int;
         var objects2: Array<Dynamic>;
-        atk1.playChargeSfx(null, null, false, 0.0, null);
+        atk1.playChargeSfx(null, null);
         this.sprite.lerpGlowColorTo(16759927, 16730441, cast 6, cast 15);
         var sprite2: en.mob.boss.DookuBeastSpr = this.sprite;
         if (sprite2.dooku.cd == null || !sprite2.dooku.cd.fastCheck.exists(1629487104)) {
@@ -3512,7 +3512,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     queue15.drainDisabled = false;
                 }
             }
-            atk3.playChargeSfx(null, null, false, 0.0, null);
+            atk3.playChargeSfx(null, null);
             this.frict = 1.0;
             this.cancelVelocities();
             this.cameraTrackingDisabled = true;
@@ -3578,7 +3578,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.head.visible = false;
         this.hei = 60.0;
         this.radius = 96.0;
-        atk3.playReleaseSfx(null, null, false, 0.0, null);
+        atk3.playReleaseSfx(null, null);
         var var83: en.mob.boss.DookuBeast = this;
         var fx2: Fx = this._level.fx;
         var sbDookuFx2: HSpriteBatch = this.sbDookuFx;
@@ -3912,7 +3912,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         atk4.addSurroundingCircle(inf2.radius);
         atk4.chargeMul = this.get_diffReduc();
         atk4.dynOnChargeStart = () -> {
-        atk4.playChargeSfx(null, null, false, 0.0, null);
+        atk4.playChargeSfx(null, null);
         if (this.targetStpPf == null) {
             this.resetAndWait(inf2.lockAiAfter);
         }
@@ -4533,7 +4533,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var59: spine.Event;
         var var303: Int;
         var objects2: Array<Dynamic>;
-        atk7.playChargeSfx(null, null, false, 0.0, null);
+        atk7.playChargeSfx(null, null);
         this.pickedWallIdx = this.getClosestWallPos();
         var var65: Int = (-this.get_wallDir() >= 0 ? 1 : -1);
         if (this.onDirChange != null && this.dir != var65) {
@@ -5748,7 +5748,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var599: spine.Event;
         var var602: Int;
         var objects5: Array<Dynamic>;
-        atk8.playChargeSfx(null, null, false, 0.0, null);
+        atk8.playChargeSfx(null, null);
         var rseed2: Rand = this.rseed;
         var var66: Float = (rseed2.seed * 16807.0) % 2147483647.0;
         rseed2.seed = var66;
@@ -6267,7 +6267,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var57: spine.Event;
         var var291: Int;
         var objects2: Array<Dynamic>;
-        atk9.playChargeSfx(null, null, false, 0.0, null);
+        atk9.playChargeSfx(null, null);
         var sprite2: en.mob.boss.DookuBeastSpr = this.sprite;
         if (sprite2.dooku.cd == null || !sprite2.dooku.cd.fastCheck.exists(1629487104)) {
             var animState: spine.AnimationState = sprite2.anim.state;
@@ -13475,7 +13475,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var373 = 0.35;
         }
         (switch (arg0) { case __ClosureCtx_14692.Ctx(__param, _): __param; })._level.fx.customMask(16711680, cast(var373, Float), 0.04, cast(var378, Float), cast(var378, Float) * 1.5, null);
-        (switch (arg0) { case __ClosureCtx_14692.Ctx(_, __param): __param; }).playReleaseSfx(null, null, false, 0.0, null);
+        (switch (arg0) { case __ClosureCtx_14692.Ctx(_, __param): __param; }).playReleaseSfx(null, null);
         var e: Event = (switch (arg0) { case __ClosureCtx_14692.Ctx(__param, _): __param; })._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_purpleDLC_dookuBeast_laser_loop.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.65, null, null);
         e.holdWhile((switch (arg0) { case __ClosureCtx_14692.Ctx(__param, _): __param; }).isLasering, true, 0.2, null);
         (switch (arg0) { case __ClosureCtx_14692.Ctx(__param, _): __param; }).head.unlockHead();
@@ -13505,7 +13505,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var var29: Float = (switch (arg0) { case __ClosureCtx_14695.Ctx(_, __param, _, _): __param; }).lockAiAfter * (switch (arg0) { case __ClosureCtx_14695.Ctx(__param, _, _, _): __param; }).get_diffReduc();
             (switch (arg0) { case __ClosureCtx_14695.Ctx(__param, _, _, _): __param; }).resetAndWait(var29);
         } else {
-            (switch (arg0) { case __ClosureCtx_14695.Ctx(_, _, __param, _): __param; }).playChargeSfx(null, null, false, 0.0, null);
+            (switch (arg0) { case __ClosureCtx_14695.Ctx(_, _, __param, _): __param; }).playChargeSfx(null, null);
             (switch (arg0) { case __ClosureCtx_14695.Ctx(__param, _, _, _): __param; }).sprite.lerpGlowColorTo(16759927, 16730441);
             var cd2: tool.Cooldown = (switch (arg0) { case __ClosureCtx_14695.Ctx(__param, _, _, _): __param; }).cd;
             cd2._setF(1614807040, (switch (arg0) { case __ClosureCtx_14695.Ctx(_, __param, _, _): __param; }).charge * (switch (arg0) { case __ClosureCtx_14695.Ctx(__param, _, _, _): __param; }).cd.baseFps, false);
@@ -13538,7 +13538,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var63 = 0.35;
         }
         (switch (arg0) { case __ClosureCtx_14697.Ctx(__param, _, _): __param; })._level.fx.customMask(16711680, cast(var63, Float), 0.04, cast(var24, Float), cast(var24, Float) * 1.5, null);
-        (switch (arg0) { case __ClosureCtx_14697.Ctx(_, _, __param): __param; }).playReleaseSfx(null, null, false, 0.0, null);
+        (switch (arg0) { case __ClosureCtx_14697.Ctx(_, _, __param): __param; }).playReleaseSfx(null, null);
         var e: Event = (switch (arg0) { case __ClosureCtx_14697.Ctx(__param, _, _): __param; })._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_purpleDLC_dookuBeast_laser_loop.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5, null, null);
         e.holdWhile((switch (arg0) { case __ClosureCtx_14697.Ctx(__param, _, _): __param; }).isLasering, true, 0.2, null);
         (switch (arg0) { case __ClosureCtx_14697.Ctx(__param, _, _): __param; }).sprite.resetGlowToBaseColor();
@@ -13827,7 +13827,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var321: Int = Std.int((switch (arg0) { case __ClosureCtx_14697.Ctx(__param, _, _): __param; }).targetStpPf.get_pfCenterX() / 24.0);
         var floorY: Int = (switch (arg0) { case __ClosureCtx_14697.Ctx(__param, _, _): __param; }).targetStpPf.get_floorY();
         (switch (arg0) { case __ClosureCtx_14697.Ctx(__param, _, _): __param; }).setPosCase(var321, floorY, null, null);
-        (switch (arg0) { case __ClosureCtx_14697.Ctx(_, _, __param): __param; }).playReleaseSfx(null, null, false, 0.0, null);
+        (switch (arg0) { case __ClosureCtx_14697.Ctx(_, _, __param): __param; }).playReleaseSfx(null, null);
         (switch (arg0) { case __ClosureCtx_14697.Ctx(__param, _, _): __param; }).targetStpPf.addForce(1.0);
         var gameController: tool.Controller.ControllerAccess = (switch (arg0) { case __ClosureCtx_14697.Ctx(__param, _, _): __param; })._level.game.controller;
         if (gameController.parent.mode & tool.Controller.ENABLE_PAD != 0 && Main.ME != null && Main.ME.options != null && Main.ME.options.gamepadRumble && gameController.parent.gc != null) {
@@ -15365,7 +15365,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             (switch (arg0) { case __ClosureCtx_14695.Ctx(__param, _, _, _): __param; }).resetAndWait((switch (arg0) { case __ClosureCtx_14695.Ctx(_, __param, _, _): __param; }).lockAiAfter);
             return;
         }
-        (switch (arg0) { case __ClosureCtx_14695.Ctx(_, _, __param, _): __param; }).playChargeSfx(null, null, false, 0.0, null);
+        (switch (arg0) { case __ClosureCtx_14695.Ctx(_, _, __param, _): __param; }).playChargeSfx(null, null);
         var var13: Array<Dynamic> = (switch (arg0) { case __ClosureCtx_14695.Ctx(_, _, _, __param): __param; });
         var13[0] = false;
         (switch (arg0) { case __ClosureCtx_14695.Ctx(__param, _, _, _): __param; }).basePos = new tool.CPoint((switch (arg0) { case __ClosureCtx_14695.Ctx(__param, _, _, _): __param; }).cx, (switch (arg0) { case __ClosureCtx_14695.Ctx(__param, _, _, _): __param; }).cy);
@@ -16196,7 +16196,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (gameController.parent.mode & tool.Controller.ENABLE_PAD != 0 && Main.ME != null && Main.ME.options != null && Main.ME.options.gamepadRumble && gameController.parent.gc != null) {
             gameController.parent.gc.rumble(0.2, 0.2);
         }
-        (switch (arg0) { case __ClosureCtx_14695.Ctx(_, _, __param, _): __param; }).playReleaseSfx(null, null, false, 0.0, null);
+        (switch (arg0) { case __ClosureCtx_14695.Ctx(_, _, __param, _): __param; }).playReleaseSfx(null, null);
         var r: Float = cast((switch (arg0) { case __ClosureCtx_14695.Ctx(_, __param, _, _): __param; }).props.distance, Float) * 24.0;
         var a: tool.Area = new tool.Area(r, null);
         a.setAbsolutePos((switch (arg0) { case __ClosureCtx_14695.Ctx(__param, _, _, _): __param; }).targetStpPf.get_pfCenterX(), (switch (arg0) { case __ClosureCtx_14695.Ctx(__param, _, _, _): __param; }).targetStpPf.get_floorY() * 24);
@@ -17448,7 +17448,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var75: Float = propsCount * diffMult;
         var rockCount: Int = Std.int(var75 * (switch (arg0) { case __ClosureCtx_14697.Ctx(__param, _, _): __param; }).bossRushModifiers.wallRocksCountMul);
         var spawnInterval: Float = cast((switch (arg0) { case __ClosureCtx_14697.Ctx(_, __param, _): __param; }).props.duration, Float) / rockCount;
-        (switch (arg0) { case __ClosureCtx_14697.Ctx(_, _, __param): __param; }).playReleaseSfx(null, null, false, 0.0, null);
+        (switch (arg0) { case __ClosureCtx_14697.Ctx(_, _, __param): __param; }).playReleaseSfx(null, null);
         for (i in 0...rockCount) {
             var leftHandX: Float;
             leftHandX = (switch (arg0) { case __ClosureCtx_14697.Ctx(__param, _, _): __param; }).getLeftHandX(true);
@@ -17595,7 +17595,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (gameController.parent.mode & tool.Controller.ENABLE_PAD != 0 && Main.ME != null && Main.ME.options != null && Main.ME.options.gamepadRumble && gameController.parent.gc != null) {
                 gameController.parent.gc.rumble(0.8, 0.15);
             }
-            (switch (arg0) { case __ClosureCtx_14708.Ctx(_, __param): __param; }).playChargeSfx(null, null, false, 0.0, null);
+            (switch (arg0) { case __ClosureCtx_14708.Ctx(_, __param): __param; }).playChargeSfx(null, null);
         }
     }
 
@@ -17930,7 +17930,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var fx2: Fx;
         var var421: en.mob.boss.DookuBeast;
         var var422: pr.Level;
-        (switch (arg0) { case __ClosureCtx_14708.Ctx(_, __param): __param; }).playReleaseSfx(null, null, false, 0.0, null);
+        (switch (arg0) { case __ClosureCtx_14708.Ctx(_, __param): __param; }).playReleaseSfx(null, null);
         var sprite3: en.mob.boss.DookuBeastSpr = (switch (arg0) { case __ClosureCtx_14708.Ctx(__param, _): __param; }).sprite;
         if (sprite3.dooku.cd == null || !sprite3.dooku.cd.fastCheck.exists(1629487104)) {
             var animState2: spine.AnimationState = sprite3.anim.state;
@@ -18802,8 +18802,8 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 queue15.drainDisabled = false;
             }
         }
-        (switch (arg0) { case __ClosureCtx_14708.Ctx(_, __param): __param; }).playChargeSfx(null, null, false, 0.0, null);
-        (switch (arg0) { case __ClosureCtx_14708.Ctx(__param, _): __param; }).delayer.addS("sfxWait", () -> (switch (arg0) { case __ClosureCtx_14708.Ctx(_, __param): __param; }).playReleaseSfx(null, null, false, 0.0, null), 2.0);
+        (switch (arg0) { case __ClosureCtx_14708.Ctx(_, __param): __param; }).playChargeSfx(null, null);
+        (switch (arg0) { case __ClosureCtx_14708.Ctx(__param, _): __param; }).delayer.addS("sfxWait", () -> (switch (arg0) { case __ClosureCtx_14708.Ctx(_, __param): __param; }).playReleaseSfx(null, null), 2.0);
         (switch (arg0) { case __ClosureCtx_14708.Ctx(__param, _): __param; }).onLastAnimEnd = function() {
         var var32: spine.AnimationState.TrackEntry;
         var tracks2: Array<Dynamic>;
@@ -19183,7 +19183,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var batPickedDir2: Int = (switch (arg0) { case __ClosureCtx_14697.Ctx(__param, _, _): __param; }).batPickedDir;
             var cx1: Int = (batPickedDir2 == 1 ? (switch (arg0) { case __ClosureCtx_14697.Ctx(__param, _, _): __param; }).aerialSpawnPos[0].cx : (switch (arg0) { case __ClosureCtx_14697.Ctx(__param, _, _): __param; }).aerialSpawnPos[1].cx);
             cy = Std.int((switch (arg0) { case __ClosureCtx_14697.Ctx(__param, _, _): __param; }).aerialSpawnPos[0].cy + cast((switch (arg0) { case __ClosureCtx_14697.Ctx(_, __param, _): __param; }).props.distance, Float));
-            (switch (arg0) { case __ClosureCtx_14697.Ctx(__param, _, _): __param; }).spawnBatVolley(cx1, cy, (switch (arg0) { case __ClosureCtx_14697.Ctx(__param, _, _): __param; }).batPickedDir, 0, count, delayQ, (switch (arg0) { case __ClosureCtx_14697.Ctx(__param, _, _): __param; }).batVolleySpawnOrder, height, cast(speed, Float), power, cast(sineAmp, Float), cast(sineFreq, Float), () -> (switch (arg0) { case __ClosureCtx_14697.Ctx(_, _, __param): __param; }).playReleaseSfx(null, null, false, 0.0, null));
+            (switch (arg0) { case __ClosureCtx_14697.Ctx(__param, _, _): __param; }).spawnBatVolley(cx1, cy, (switch (arg0) { case __ClosureCtx_14697.Ctx(__param, _, _): __param; }).batPickedDir, 0, count, delayQ, (switch (arg0) { case __ClosureCtx_14697.Ctx(__param, _, _): __param; }).batVolleySpawnOrder, height, cast(speed, Float), power, cast(sineAmp, Float), cast(sineFreq, Float), () -> (switch (arg0) { case __ClosureCtx_14697.Ctx(_, _, __param): __param; }).playReleaseSfx(null, null));
         } else {
             var batVolleys: Array<{ var cx: Int; var cy: Int; var dirX: Int; var dirY: Int; }> = ([] : Array<{ var cx: Int; var cy: Int; var dirX: Int; var dirY: Int; }>);
             (cast (ArrayStd.shuffle((cast (switch (arg0) { case __ClosureCtx_14697.Ctx(__param, _, _): __param; }).bossRushModifiers.vertBatVolleys : Array<Dynamic>), null)));
@@ -19206,7 +19206,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 dirX = batVolley.dirX;
                 dirY = batVolley.dirY;
                 var var47: (Void -> Void);
-                var47 = () -> __anon_29340(__ClosureCtx_14718.Ctx(cast ((switch (arg0) { case __ClosureCtx_14697.Ctx(__param, _, _): __param; }).spawnBatVolley), cx, cy, dirX, dirY, count, delayQ, (switch (arg0) { case __ClosureCtx_14697.Ctx(__param, _, _): __param; }).batVolleySpawnOrder, height, cast(speed, Float), power, cast(sineAmp, Float), cast(sineFreq, Float), () -> (switch (arg0) { case __ClosureCtx_14697.Ctx(_, _, __param): __param; }).playReleaseSfx(null, null, false, 0.0, null)));
+                var47 = () -> __anon_29340(__ClosureCtx_14718.Ctx(cast ((switch (arg0) { case __ClosureCtx_14697.Ctx(__param, _, _): __param; }).spawnBatVolley), cx, cy, dirX, dirY, count, delayQ, (switch (arg0) { case __ClosureCtx_14697.Ctx(__param, _, _): __param; }).batVolleySpawnOrder, height, cast(speed, Float), power, cast(sineAmp, Float), cast(sineFreq, Float), () -> (switch (arg0) { case __ClosureCtx_14697.Ctx(_, _, __param): __param; }).playReleaseSfx(null, null)));
                 (switch (arg0) { case __ClosureCtx_14697.Ctx(__param, _, _): __param; }).delayer.addS(null, var47, volleyDelay * i);
             }
         }
@@ -19768,7 +19768,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     queue29.drainDisabled = false;
                 }
             }
-            (switch (arg0) { case __ClosureCtx_14692.Ctx(_, __param): __param; }).playReleaseSfx(null, null, false, 0.0, null);
+            (switch (arg0) { case __ClosureCtx_14692.Ctx(_, __param): __param; }).playReleaseSfx(null, null);
             (switch (arg0) { case __ClosureCtx_14692.Ctx(__param, _): __param; })._level.fx.playDookuAnim((switch (arg0) { case __ClosureCtx_14692.Ctx(__param, _): __param; }).sbDookuFx, "fxAtkGrab/fxAtkGrabCatch", ((switch (arg0) { case __ClosureCtx_14692.Ctx(__param, _): __param; }).cx + (switch (arg0) { case __ClosureCtx_14692.Ctx(__param, _): __param; }).xr) * 24.0, ((switch (arg0) { case __ClosureCtx_14692.Ctx(__param, _): __param; }).cy + (switch (arg0) { case __ClosureCtx_14692.Ctx(__param, _): __param; }).yr) * 24.0 - (switch (arg0) { case __ClosureCtx_14692.Ctx(__param, _): __param; }).hei * 0.5, (switch (arg0) { case __ClosureCtx_14692.Ctx(__param, _): __param; }).dir, false, 90, null, null);
             (switch (arg0) { case __ClosureCtx_14692.Ctx(__param, _): __param; }).onLastAnimEnd = function() {
         var var119: Float;

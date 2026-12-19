@@ -236,7 +236,7 @@ class Necromant extends en.Mob {
         if (!loop2.destroyed && loop2.stack.length > 0) {
             loop2.stack[loop2.stack.length - 1].speed = cast(this.reviveSkillInf.chargeAnimSpd, Float);
         }
-        this.reviveSkill.playChargeSfx(null, null, false, 0.0, null);
+        this.reviveSkill.playChargeSfx(null, null);
         return;
     };
         this.reviveSkill.dynOnAttackAnim = function() {
@@ -294,7 +294,7 @@ class Necromant extends en.Mob {
         if (!loop2.destroyed && loop2.stack.length > 0) {
             loop2.stack[loop2.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
         }
-        atk1.playChargeSfx(null, null, false, 0.0, null);
+        atk1.playChargeSfx(null, null);
         return;
     };
         atk1.dynOnAttackAnim = () -> {
@@ -302,7 +302,7 @@ class Necromant extends en.Mob {
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
         }
-        atk1.playReleaseSfx(null, null, false, 0.0, null);
+        atk1.playReleaseSfx(null, null);
         return;
     };
         atk1.dynOnChargeComplete = () -> {
@@ -813,7 +813,7 @@ class Necromant extends en.Mob {
         if (!loop2.destroyed && loop2.stack.length > 0) {
             loop2.stack[loop2.stack.length - 1].speed = cast((switch (inf) { case __ClosureCtx_13531.Ctx(__param, _, _): __param; }).chargeAnimSpd, Float);
         }
-        (switch (inf) { case __ClosureCtx_13531.Ctx(_, __param, _): __param; }).playChargeSfx(null, null, false, 0.0, null);
+        (switch (inf) { case __ClosureCtx_13531.Ctx(_, __param, _): __param; }).playChargeSfx(null, null);
         (switch (inf) { case __ClosureCtx_13531.Ctx(_, _, __param): __param; }).isFleeing = false;
     }
 
@@ -822,7 +822,7 @@ class Necromant extends en.Mob {
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = cast((switch (inf) { case __ClosureCtx_13531.Ctx(__param, _, _): __param; }).execAnimSpd, Float);
         }
-        (switch (inf) { case __ClosureCtx_13531.Ctx(_, __param, _): __param; }).playReleaseSfx(null, null, false, 0.0, null);
+        (switch (inf) { case __ClosureCtx_13531.Ctx(_, __param, _): __param; }).playReleaseSfx(null, null);
     }
 
     public static function __anon_28340(inf: __ClosureCtx_13531): Void {

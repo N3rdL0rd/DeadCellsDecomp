@@ -205,7 +205,7 @@ class BootlegShovelman extends en.mob.BootlegBase {
         if (!loop2.destroyed && loop2.stack.length > 0) {
             loop2.stack[loop2.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
         }
-        atk.playChargeSfx(null, null, false, 0.0, null);
+        atk.playChargeSfx(null, null);
         return;
     };
         atk.dynOnAttackAnim = () -> {
@@ -214,7 +214,7 @@ class BootlegShovelman extends en.mob.BootlegBase {
             play2.stack[play2.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
         }
         play2.stopOnLastFrame();
-        atk.playReleaseSfx(null, null, false, 0.0, null);
+        atk.playReleaseSfx(null, null);
         return;
     };
         atk.dynOnFxFrame = () -> {
@@ -239,7 +239,7 @@ class BootlegShovelman extends en.mob.BootlegBase {
             play2.stack[play2.stack.length - 1].speed = cast(this.repelSkillInf.execAnimSpd, Float);
         }
         play2.stopOnLastFrame();
-        this.repelSkill.playReleaseSfx(null, null, false, 0.0, null);
+        this.repelSkill.playReleaseSfx(null, null);
     };
         var repelSkill2: OldSkill = this.repelSkill;
         var var22: (Void -> HSprite) = () -> this._level.fx.playWeaponFx(this, "fxShovelC", cast(this.repelSkillInf.chargeAnimSpd, Float) * this.repelSkill.getCastSpeed(), null, null, null);
@@ -297,7 +297,7 @@ class BootlegShovelman extends en.mob.BootlegBase {
         var dx: Float;
         var dy: Float;
         var var730: Float;
-        this.repelSkill.playHitSfx(null, null, false, 0.0, null);
+        this.repelSkill.playHitSfx(null, null);
         this._level.fx.playWeaponFx(this, "fxShovelC", cast(this.repelSkillInf.chargeAnimSpd, Float) * this.repelSkill.getCastSpeed(), null, null, null);
         for (g in (cast pr.Level.inlineL41(this._level.entitiesByClass, 27931) : Array<en.Grenade>)) {
             if (this.isOpponent(g.parent)) {

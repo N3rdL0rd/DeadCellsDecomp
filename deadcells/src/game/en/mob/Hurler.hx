@@ -306,7 +306,7 @@ class Hurler extends en.Mob {
         if (!loop2.destroyed && loop2.stack.length > 0) {
             loop2.stack[loop2.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
         }
-        this.hurl.playChargeSfx(null, null, false, 0.0, null);
+        this.hurl.playChargeSfx(null, null);
         return;
     };
         this.hurl.dynOnExecute = function(__lam0: Float): Void { __anon_28094(__ClosureCtx_13225.Ctx(this, inf), __lam0); };
@@ -438,7 +438,7 @@ class Hurler extends en.Mob {
         barrel.dir = var68;
         barrel.bounce(true);
         barrel.setAffectS(5, 0.1);
-        (switch (arg0) { case __ClosureCtx_13225.Ctx(__param, _): __param; }).hurl.playReleaseSfx(null, null, false, 0.0, null);
+        (switch (arg0) { case __ClosureCtx_13225.Ctx(__param, _): __param; }).hurl.playReleaseSfx(null, null);
         var barrelCd: tool.Cooldown = barrel.cd;
         var var85: Int = 1925185536 | ((switch (arg0) { case __ClosureCtx_13225.Ctx(__param, _): __param; }).__uid & 2097151);
         barrelCd._setF(var85, 99999.0 * barrel.cd.baseFps, false);

@@ -444,7 +444,7 @@ class Enforcer extends en.Mob {
         if (!loop2.destroyed && loop2.stack.length > 0) {
             loop2.stack[loop2.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
         }
-        atk.playChargeSfx(null, null, false, 0.0, null);
+        atk.playChargeSfx(null, null);
         return;
         };
         atk.dynOnAttackAnim = () -> {
@@ -452,7 +452,7 @@ class Enforcer extends en.Mob {
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
         }
-        atk.playReleaseSfx(null, null, false, 0.0, null);
+        atk.playReleaseSfx(null, null);
         this._level.fx.landDirt((this.cx + this.xr) * 24.0 + this.dir * inf.radius * 24.0, (this.cy + this.yr) * 24.0);
         this._level.viewport.shakeS(0.0, 0.4, 0.6);
         return;
@@ -493,7 +493,7 @@ class Enforcer extends en.Mob {
         if (!loop2.destroyed && loop2.stack.length > 0) {
             loop2.stack[loop2.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
         }
-        atk.playChargeSfx(null, null, false, 0.0, null);
+        atk.playChargeSfx(null, null);
         return;
     };
         atk.dynOnAttackAnim = function(): Void { __anon_27899(__ClosureCtx_12944.Ctx(this, inf, atk)); };
@@ -2299,7 +2299,7 @@ class Enforcer extends en.Mob {
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = cast((switch (arg0) { case __ClosureCtx_12944.Ctx(_, __param, _): __param; }).execAnimSpd, Float);
         }
-        (switch (arg0) { case __ClosureCtx_12944.Ctx(_, _, __param): __param; }).playReleaseSfx(null, null, false, 0.0, null);
+        (switch (arg0) { case __ClosureCtx_12944.Ctx(_, _, __param): __param; }).playReleaseSfx(null, null);
         (switch (arg0) { case __ClosureCtx_12944.Ctx(__param, _, _): __param; }).delayer.addS(null, function() {
         var anim: AnimManager = (switch (arg0) { case __ClosureCtx_12944.Ctx(__param, _, _): __param; }).spr.get_anim();
         var var5: String = (!anim.destroyed && anim.stack.length > 0 ? anim.stack[0].group : null);

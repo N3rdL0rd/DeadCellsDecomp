@@ -276,7 +276,7 @@ class Golem extends en.Mob {
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addFrontRect(cast(inf.props.distance, Float), 3.0, null, null, null);
         atk.dynOnChargeStart = () -> {
-        atk.playChargeSfx(null, null, false, 0.0, null);
+        atk.playChargeSfx(null, null);
         this.spr.get_anim().play("atkLoad", null, null).loop(null);
         return;
     };
@@ -290,7 +290,7 @@ class Golem extends en.Mob {
             stunGroundAttack.setTimers(inf1.charge, inf1.coolDown, null);
             stunGroundAttack.dynOnChargeStart = () -> {
         this.spr.get_anim().play("smashLoad", null, null).loop(null);
-        stunGroundAttack.playChargeSfx(null, null, false, 0.0, null);
+        stunGroundAttack.playChargeSfx(null, null);
         return;
     };
             stunGroundAttack.dynOnAttackAnim = function(): Void {
@@ -476,7 +476,7 @@ class Golem extends en.Mob {
             }
         }
         this.lockAiS(inf1.lockAiAfter);
-        stunGroundAttack.playReleaseSfx(null, null, false, 0.0, null);
+        stunGroundAttack.playReleaseSfx(null, null);
         return;
     };
             stunGroundAttack.canUse = () -> this.isOnScreen;
@@ -484,7 +484,7 @@ class Golem extends en.Mob {
         var inf11: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("teleport");
         var atk1: tool.skill.OldMobSkill = super.createOldMobSkill(inf11);
         atk1.addSurroundingCircle(inf11.radius);
-        atk1.dynOnChargeStart = function(): Void { atk1.playChargeSfx(null, null, false, 0.0, null); };
+        atk1.dynOnChargeStart = function(): Void { atk1.playChargeSfx(null, null); };
         atk1.dynOnCharging = (atk) -> {
         var var11: Bool;
         var var12: Float;
@@ -612,7 +612,7 @@ class Golem extends en.Mob {
         this._level.fx.entityTeleport((nemesisTarget2.cx + nemesisTarget2.xr) * 24.0, (nemesisTarget3.cy + nemesisTarget3.yr) * 24.0 - nemesisTarget3.hei * 0.5, (cast(this.tcx, Int) : Int) * 24, this.cy * 24, 16737792);
         this.nemesisTarget.setPosCase(cast(this.tcx, Int), this.cy, null, null);
         this.lookAt(this.nemesisTarget);
-        atk1.playReleaseSfx(null, null, false, 0.0, null);
+        atk1.playReleaseSfx(null, null);
         this.tcx = null;
         return;
     };
@@ -1393,7 +1393,7 @@ class Golem extends en.Mob {
         var var105: en.mob.Golem = (switch (inf) { case __ClosureCtx_13081.Ctx(_, _, __param): __param; });
         var var106: Float = (get4 == null ? 0.0 : get4.frames);
         var105.lockAiS(var106 / (switch (inf) { case __ClosureCtx_13081.Ctx(_, _, __param): __param; }).cd.baseFps + cast((switch (inf) { case __ClosureCtx_13081.Ctx(__param, _, _): __param; }).props.duration, Float));
-        (switch (inf) { case __ClosureCtx_13081.Ctx(_, __param, _): __param; }).playReleaseSfx(null, null, false, 0.0, null);
+        (switch (inf) { case __ClosureCtx_13081.Ctx(_, __param, _): __param; }).playReleaseSfx(null, null);
         var tw3: Tweenie = (switch (inf) { case __ClosureCtx_13081.Ctx(_, _, __param): __param; }).tw;
         var _tween: Tween = Tweenie.inlineL357(tw3, function(): Dynamic { return (switch (inf) { case __ClosureCtx_13081.Ctx(_, _, __param): __param; }).fxPunch.alpha; }, function(atk: Dynamic): Void { (switch (inf) { case __ClosureCtx_13081.Ctx(_, _, __param): __param; }).fxPunch.alpha = cast(atk, Float); }, null, 1.0, 100.0);
         var var40: tool.Team.TeamIterator;

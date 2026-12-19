@@ -211,14 +211,14 @@ class BootlegHomunculus extends en.mob.BootlegBase {
         this.throwHead.canUse = () -> !this.homunculusOut;
         this.throwHead.dynOnAttackAnim = function() {
         this.lookAt(this.aTarget);
-        this.throwHead.playChargeSfx(null, null, false, 0.0, null);
+        this.throwHead.playChargeSfx(null, null);
         var play2: AnimManager = this.spr.get_anim().play(this.throwHeadInf.execAnim, null, null);
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = cast(this.throwHeadInf.execAnimSpd, Float);
         }
     };
         this.throwHead.dynOnExecute = function(_arg: Float) {
-        this.throwHead.playReleaseSfx(null, null, false, 0.0, null);
+        this.throwHead.playReleaseSfx(null, null);
         this.homunculus.onHead = false;
         this.homunculus.bodyScale = 1.0;
         this.homunculus.dash(this.dir);
@@ -230,7 +230,7 @@ class BootlegHomunculus extends en.mob.BootlegBase {
         this.recallHead = super.createOldMobSkill(this.recallHeadInf);
         this.recallHead.dynOnAnnounce = function(): Void { this._level.fx.attackAnnounce(this.homunculus); };
         this.recallHead.dynOnAttackAnim = function() {
-        this.recallHead.playChargeSfx(null, null, false, 0.0, null);
+        this.recallHead.playChargeSfx(null, null);
         var play2: AnimManager = this.spr.get_anim().play(this.recallHeadInf.execAnim, null, null);
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = cast(this.recallHeadInf.execAnimSpd, Float);
@@ -238,7 +238,7 @@ class BootlegHomunculus extends en.mob.BootlegBase {
     };
         this.recallHead.dynOnExecute = function(_arg: Float) {
         var var11: (Void -> Void);
-        this.recallHead.playReleaseSfx(null, null, false, 0.0, null);
+        this.recallHead.playReleaseSfx(null, null);
         this.homunculus.comeBack();
         var arg0Homunculus: en.mob.WeakHomunculusHead = this.homunculus;
         var var10: (Void -> Float) = function(): Float {

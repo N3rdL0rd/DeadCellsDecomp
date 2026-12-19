@@ -232,7 +232,7 @@ class StompSkeleton extends en.Mob {
         this.hellStomp = super.createOldMobSkill(this.hellStompInf);
         this.hellStomp.addFrontRect(this.hellStompInf.radius, 3.0, null, null, null);
         this.hellStomp.dynOnChargeStart = function() {
-        this.hellStomp.playChargeSfx(null, null, false, 0.0, null);
+        this.hellStomp.playChargeSfx(null, null);
         this.spr.get_anim().play("atkPreLoad", null, null).loop(null);
         this.stompGroundY = this.get_pf().walkY;
         this.stompGroundXMin = this.get_pf().left;
@@ -347,7 +347,7 @@ class StompSkeleton extends en.Mob {
                     }
                     this._level.viewport.shakeS(0.0, 1.5, 1.0);
                     this._level.viewport.bumpAng(1.57, 2.0);
-                    this.hellStomp.playHitSfx(null, null, false, 0.0, null);
+                    this.hellStomp.playHitSfx(null, null);
                     var cd2: tool.Cooldown;
                     cd2 = this.cd;
                     cd2._unsetK(144703488);
@@ -703,7 +703,7 @@ class StompSkeleton extends en.Mob {
     }
 
     public static function __anon_28797(arg0: __ClosureCtx_14183, inf: Float): Void {
-        (switch (arg0) { case __ClosureCtx_14183.Ctx(_, _, __param): __param; }).playReleaseSfx(null, null, false, 0.0, null);
+        (switch (arg0) { case __ClosureCtx_14183.Ctx(_, _, __param): __param; }).playReleaseSfx(null, null);
         var mvWalk: tool.mv.MobWalk = (switch (arg0) { case __ClosureCtx_14183.Ctx(__param, _, _): __param; }).get_mvWalk();
         var aTarget2: Entity = (switch (arg0) { case __ClosureCtx_14183.Ctx(__param, _, _): __param; }).aTarget;
         var var14: Int;

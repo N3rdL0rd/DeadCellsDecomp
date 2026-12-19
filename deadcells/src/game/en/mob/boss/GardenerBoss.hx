@@ -616,7 +616,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var secToFrames2: Float = atkHoe2.secToFrames(this.getOldSkillInfos("hoe").coolDown);
         atkHoe2.coolDownF = secToFrames2;
         atkHoe2.onSetCooldown(secToFrames2);
-        this.atkHoe.playChargeSfx(null, null, false, 0.0, null);
+        this.atkHoe.playChargeSfx(null, null);
         this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null);
         var anim: AnimManager = this.spr.get_anim();
         if (!anim.destroyed && anim.stack.length > 0) {
@@ -765,7 +765,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var atkPitchFork: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
         atkPitchFork.addBelowRect(2.0, 8.0, 0.5, null, false);
         atkPitchFork.dynOnChargeStart = () -> {
-        atkPitchFork.playChargeSfx(null, null, false, 0.0, null);
+        atkPitchFork.playChargeSfx(null, null);
         this.spr.get_anim().play(inf1.chargeAnim, null, null).loop(null);
         var anim: AnimManager = this.spr.get_anim();
         if (!anim.destroyed && anim.stack.length > 0) {
@@ -845,7 +845,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         return;
     };
         atkPitchFork.dynOnChargeComplete = () -> {
-        atkPitchFork.playReleaseSfx(null, null, false, 0.0, null);
+        atkPitchFork.playReleaseSfx(null, null);
         var fx2: Fx = this._level.fx;
         var var29: Float = (this.cx + this.xr) * 24.0 + 12.0 * this.dir;
         var var34: Float = this.cy + this.yr;
@@ -942,7 +942,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var atkSickle: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
         atkSickle.addFrontRect(3.0, 2.0, cast 0, cast 0, true);
         atkSickle.dynOnChargeStart = () -> {
-        atkSickle.playChargeSfx(null, null, false, 0.0, null);
+        atkSickle.playChargeSfx(null, null);
         this.spr.get_anim().play(inf2.chargeAnim, null, null).loop(null);
         var anim: AnimManager = this.spr.get_anim();
         if (!anim.destroyed && anim.stack.length > 0) {
@@ -966,7 +966,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         audioTmp4.playEventAt((cast loaderTmp4.loadCache("sfx/enm/enm_gardener_weapon_sickles.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         return;
     };
-        atkSickle.dynOnChargeComplete = function(): Void { atkSickle.playReleaseSfx(null, null, false, 0.0, null); };
+        atkSickle.dynOnChargeComplete = function(): Void { atkSickle.playReleaseSfx(null, null); };
         atkSickle.dynOnTouchEntity = (inf) -> {
         var var8: Float;
         var var30: String;
@@ -1050,7 +1050,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var atkSickle1: tool.skill.OldMobSkill = super.createOldMobSkill(inf3);
         atkSickle1.addFrontRect(3.0, 2.0, cast 0, cast 0, true);
         atkSickle1.dynOnChargeStart = () -> {
-        atkSickle1.playChargeSfx(null, null, false, 0.0, null);
+        atkSickle1.playChargeSfx(null, null);
         this.spr.get_anim().play(inf3.chargeAnim, null, null).loop(null);
         var anim: AnimManager = this.spr.get_anim();
         if (!anim.destroyed && anim.stack.length > 0) {
@@ -1074,7 +1074,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         audioTmp6.playEventAt((cast loaderTmp6.loadCache("sfx/enm/enm_gardener_weapon_sickles.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         return;
     };
-        atkSickle1.dynOnChargeComplete = function(): Void { atkSickle1.playReleaseSfx(null, null, false, 0.0, null); };
+        atkSickle1.dynOnChargeComplete = function(): Void { atkSickle1.playReleaseSfx(null, null); };
         atkSickle1.dynOnTouchEntity = (inf) -> {
         var var8: Float;
         var var30: String;
@@ -1185,7 +1185,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
             }
         }
-        atkShovel.playChargeSfx(null, null, false, 0.0, null);
+        atkShovel.playChargeSfx(null, null);
         this.spr.get_anim().play(inf4.chargeAnim, null, null).loop(null);
         var anim: AnimManager = this.spr.get_anim();
         if (!anim.destroyed && anim.stack.length > 0) {
@@ -1230,7 +1230,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         return;
     };
         atkShovel.dynOnChargeComplete = () -> {
-        atkShovel.playReleaseSfx(null, null, false, 0.0, null);
+        atkShovel.playReleaseSfx(null, null);
         var fx2: Fx = this._level.fx;
         var var22: Float = this.cx + this.xr;
         var var29: Float = this.cy + this.yr;
@@ -1399,7 +1399,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.spr.get_anim().onEnd(this.shovelUpEnd);
         return;
     };
-        atkShovelUp.dynOnChargeComplete = function(): Void { atkShovelUp.playReleaseSfx(null, null, false, 0.0, null); };
+        atkShovelUp.dynOnChargeComplete = function(): Void { atkShovelUp.playReleaseSfx(null, null); };
         atkShovelUp.dynOnTouchEntity = (inf) -> {
         var var8: Float;
         var var30: String;
@@ -1565,7 +1565,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var223: Float;
         var get3: tool.Cooldown.CdInst;
         var cdInst2: tool.Cooldown.CdInst;
-        atkVine.playReleaseSfx(null, null, false, 0.0, null);
+        atkVine.playReleaseSfx(null, null);
         var bossRushModifiers2: { var enabled: Bool; var moreSeeds: Int; var sicklesOnEveryAttack: Bool; var spawnPitcher: Bool; var spawnSpiker: Bool; } = this.bossRushModifiers;
         if (bossRushModifiers2.enabled) {
             var bossRushModifiers3: { var enabled: Bool; var moreSeeds: Int; var sicklesOnEveryAttack: Bool; var spawnPitcher: Bool; var spawnSpiker: Bool; } = this.bossRushModifiers;
@@ -1713,7 +1713,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         this.action = en.mob.boss.BossAction.Vine;
     };
-        atkRoots.dynOnChargeComplete = function(): Void { atkRoots.playReleaseSfx(null, null, false, 0.0, null); };
+        atkRoots.dynOnChargeComplete = function(): Void { atkRoots.playReleaseSfx(null, null); };
         atkRoots.dynOnTouchEntity = (inf) -> {
         var var8: Float;
         var var30: String;
@@ -1851,7 +1851,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var223: Float;
         var get3: tool.Cooldown.CdInst;
         var cdInst2: tool.Cooldown.CdInst;
-        atkSpore.playReleaseSfx(null, null, false, 0.0, null);
+        atkSpore.playReleaseSfx(null, null);
         var bossRushModifiers2: { var enabled: Bool; var moreSeeds: Int; var sicklesOnEveryAttack: Bool; var spawnPitcher: Bool; var spawnSpiker: Bool; } = this.bossRushModifiers;
         if (bossRushModifiers2.enabled) {
             var bossRushModifiers3: { var enabled: Bool; var moreSeeds: Int; var sicklesOnEveryAttack: Bool; var spawnPitcher: Bool; var spawnSpiker: Bool; } = this.bossRushModifiers;

@@ -276,7 +276,7 @@ class Lancer extends en.Mob {
         atk.useSoundsFromMob(inf);
         atk.dynOnChargeStart = () -> {
         this.spr.get_anim().play("atkLoad", null, null).loop(null);
-        atk.playChargeSfx(null, null, false, 0.0, null);
+        atk.playChargeSfx(null, null);
         var var14: Array<Dynamic> = announced;
         var14[0] = false;
         return;
@@ -297,7 +297,7 @@ class Lancer extends en.Mob {
         atk1.useSoundsFromMob(inf1);
         atk1.dynOnChargeStart = () -> {
         this.spr.get_anim().play("atkLoad", null, null).loop(null);
-        atk1.playChargeSfx(null, null, false, 0.0, null);
+        atk1.playChargeSfx(null, null);
         return;
     };
         atk1.dynOnCharging = (r) -> {};
@@ -360,7 +360,7 @@ class Lancer extends en.Mob {
         var var661: Float;
         var relativeTo21: Entity;
         var relativeTo22: Entity;
-        atk1.playReleaseSfx(null, null, false, 0.0, null);
+        atk1.playReleaseSfx(null, null);
         var var43: Float = this.dir * this.bumpCCHor;
         var life2: Int = this.life;
         if (life2 > 0 && !this.destroyed) {
@@ -593,7 +593,7 @@ class Lancer extends en.Mob {
         atk2.useSoundsFromMob(inf2);
         atk2.dynOnChargeStart = () -> {
         this.spr.get_anim().play("atkLoad", null, null).loop(null);
-        atk2.playChargeSfx(null, null, false, 0.0, null);
+        atk2.playChargeSfx(null, null);
         if (this.aTarget != null) {
             this.lookAt(this.aTarget);
         }
@@ -683,7 +683,7 @@ class Lancer extends en.Mob {
         var var890: Float;
         var var891: en.mob.Lancer;
         var areaHor7: tool.Area;
-        atk2.playReleaseSfx(null, null, false, 0.0, null);
+        atk2.playReleaseSfx(null, null);
         var var57: Float = this.dir * this.bumpCCHor;
         var life2: Int = this.life;
         if (life2 > 0 && !this.destroyed) {
@@ -993,7 +993,7 @@ class Lancer extends en.Mob {
         atk3.useSoundsFromMob(inf3);
         atk3.dynOnChargeStart = () -> {
         this.spr.get_anim().play("atkUpLoad", null, null).loop(null);
-        atk3.playChargeSfx(null, null, false, 0.0, null);
+        atk3.playChargeSfx(null, null);
         var var14: Array<Dynamic> = announced1;
         var14[0] = false;
         return;
@@ -1051,7 +1051,7 @@ class Lancer extends en.Mob {
         this.spr.get_anim().play("atkUp", null, null);
         return;
     };
-        atk3.dynOnChargeComplete = function(): Void { atk3.playReleaseSfx(null, null, false, 0.0, null); };
+        atk3.dynOnChargeComplete = function(): Void { atk3.playReleaseSfx(null, null); };
         atk3.dynOnExecute = (inf) -> {
         var o: tool.Team.TeamIterator;
         var o1: Entity;
@@ -1318,7 +1318,7 @@ class Lancer extends en.Mob {
         atk4.useSoundsFromMob(inf4);
         atk4.dynOnChargeStart = () -> {
         this.spr.get_anim().play("atkBotLoad", null, null).loop(null);
-        atk4.playChargeSfx(null, null, false, 0.0, null);
+        atk4.playChargeSfx(null, null);
         var var14: Array<Dynamic> = announced2;
         var14[0] = false;
         return;
@@ -1376,7 +1376,7 @@ class Lancer extends en.Mob {
         this.spr.get_anim().play("atkBot", null, null);
         return;
     };
-        atk4.dynOnChargeComplete = function(): Void { atk4.playReleaseSfx(null, null, false, 0.0, null); };
+        atk4.dynOnChargeComplete = function(): Void { atk4.playReleaseSfx(null, null); };
         atk4.dynOnExecute = (inf) -> {
         var o: tool.Team.TeamIterator;
         var o1: Entity;
@@ -3790,7 +3790,7 @@ class Lancer extends en.Mob {
     }
 
     public static function __anon_28176(inf: __ClosureCtx_13337, atk: Float): Void {
-        (switch (inf) { case __ClosureCtx_13337.Ctx(_, __param, _): __param; }).playReleaseSfx(null, null, false, 0.0, null);
+        (switch (inf) { case __ClosureCtx_13337.Ctx(_, __param, _): __param; }).playReleaseSfx(null, null);
         var var58: Float = (switch (inf) { case __ClosureCtx_13337.Ctx(_, _, __param): __param; }).dir * (switch (inf) { case __ClosureCtx_13337.Ctx(_, _, __param): __param; }).bumpCCHor;
         var life2: Int = (switch (inf) { case __ClosureCtx_13337.Ctx(_, _, __param): __param; }).life;
         if (life2 > 0 && !(switch (inf) { case __ClosureCtx_13337.Ctx(_, _, __param): __param; }).destroyed) {

@@ -66,7 +66,7 @@ class Merman extends en.mob.Archer {
     }
 
     public static function __anon_28284(shootSkill: __ClosureCtx_13460, shootInf: Float): Void {
-        (switch (shootSkill) { case __ClosureCtx_13460.Ctx(__param, _, _): __param; }).playReleaseSfx(null, null, false, 0.0, null);
+        (switch (shootSkill) { case __ClosureCtx_13460.Ctx(__param, _, _): __param; }).playReleaseSfx(null, null);
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob((switch (shootSkill) { case __ClosureCtx_13460.Ctx(_, _, __param): __param; }), (switch (shootSkill) { case __ClosureCtx_13460.Ctx(_, __param, _): __param; }).power, null);
         a.onHit = function(shootInf: Entity, this_: Entity) {
         var this_Cd: tool.Cooldown = this_.cd;

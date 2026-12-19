@@ -2371,7 +2371,7 @@ class JavelinSnake extends en.Mob {
         atk.dynOnChargeStart = () -> {
         this.setAffectS(5, inf.charge + inf.lockAiAfter);
         this.spr.get_anim().play(inf.chargeAnim, null, null);
-        atk.playChargeSfx(null, null, false, 0.0, null);
+        atk.playChargeSfx(null, null);
         this._level.fx.attackAnnounce(this.stuckInGroundJavelin);
         return;
     };
@@ -2408,7 +2408,7 @@ class JavelinSnake extends en.Mob {
         this.dir = var89;
         this.javelinAndTeleportPhase = false;
         this.spr.get_anim().play(inf.execAnim, null, null);
-        atk.playReleaseSfx(null, null, false, 0.0, null);
+        atk.playReleaseSfx(null, null);
         return;
     };
         atk.dynOnTouchEntity = (this_) -> {
@@ -2536,7 +2536,7 @@ class JavelinSnake extends en.Mob {
             play2.stack[play2.stack.length - 1].speed = cast(inf1.chargeAnimSpd, Float);
         }
         play2.stopOnLastFrame();
-        javelinThrow.playChargeSfx(null, null, false, 0.0, null);
+        javelinThrow.playChargeSfx(null, null);
         return;
     };
         javelinThrow.dynOnCharging = (inf) -> {
@@ -2556,7 +2556,7 @@ class JavelinSnake extends en.Mob {
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = cast(inf1.execAnimSpd, Float);
         }
-        javelinThrow.playReleaseSfx(null, null, false, 0.0, null);
+        javelinThrow.playReleaseSfx(null, null);
         return;
     };
         var var45: (Void -> Bool) = () -> {
@@ -2618,7 +2618,7 @@ class JavelinSnake extends en.Mob {
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = cast(inf2.chargeAnimSpd, Float);
         }
-        atk1.playChargeSfx(null, null, false, 0.0, null);
+        atk1.playChargeSfx(null, null);
         return;
     };
         atk1.dynOnAttackAnim = () -> {
@@ -2626,7 +2626,7 @@ class JavelinSnake extends en.Mob {
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = cast(inf2.execAnimSpd, Float);
         }
-        atk1.playReleaseSfx(null, null, false, 0.0, null);
+        atk1.playReleaseSfx(null, null);
         return;
     };
         atk1.dynOnChargeComplete = function(): Void {
@@ -2698,7 +2698,7 @@ class JavelinSnake extends en.Mob {
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = cast(inf3.chargeAnimSpd, Float);
         }
-        atk2.playChargeSfx(null, null, false, 0.0, null);
+        atk2.playChargeSfx(null, null);
         return;
     };
         atk2.dynOnAttackAnim = () -> {
@@ -2706,7 +2706,7 @@ class JavelinSnake extends en.Mob {
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = cast(inf3.execAnimSpd, Float);
         }
-        atk2.playReleaseSfx(null, null, false, 0.0, null);
+        atk2.playReleaseSfx(null, null);
         return;
     };
         atk2.dynOnExecute = (inf) -> {
@@ -2783,7 +2783,7 @@ class JavelinSnake extends en.Mob {
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = cast(inf4.chargeAnimSpd, Float);
         }
-        atk3.playChargeSfx(null, null, false, 0.0, null);
+        atk3.playChargeSfx(null, null);
         return;
     };
         atk3.dynOnAttackAnim = () -> {
@@ -2793,7 +2793,7 @@ class JavelinSnake extends en.Mob {
         }
         return;
     };
-        atk3.dynOnExecute = function(_arg): Void { atk3.playReleaseSfx(null, null, false, 0.0, null); };
+        atk3.dynOnExecute = function(_arg): Void { atk3.playReleaseSfx(null, null); };
         atk3.dynOnChargeComplete = function(): Void {
             this._level.fx.playEnmAnim("FxSerpentAtkC/FxSerpentAtkC", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, cast 1, atk3.getCastSpeed(), false);
         };

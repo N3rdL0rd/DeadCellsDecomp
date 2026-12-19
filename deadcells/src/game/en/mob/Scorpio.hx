@@ -291,7 +291,7 @@ class Scorpio extends en.Mob {
         var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("cc");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addFrontCircle(inf.radius, false, null);
-        atk.dynOnChargeStart = function(): Void { atk.playChargeSfx(null, null, false, 0.0, null); };
+        atk.dynOnChargeStart = function(): Void { atk.playChargeSfx(null, null); };
         atk.dynOnAttackAnim = function(): Void { __anon_28625(__ClosureCtx_13935.Ctx(atk, this)); };
         atk.dynOnChargeComplete = function(): Void {
             this._level.fx.playEnmAnim("trackerAtkFx/fxTrackerAtk", (this.cx + this.xr) * 24.0 + 22 * this.dir, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir, 0.75, atk.getCastSpeed(), null);
@@ -309,12 +309,12 @@ class Scorpio extends en.Mob {
         atk1.addFrontRect(cast 11, 3.0, null, null, null);
         atk1.dynOnChargeStart = () -> {
         this.spr.get_anim().play("SpitLoad", null, null).loop(null);
-        atk1.playChargeSfx(null, null, false, 0.0, null);
+        atk1.playChargeSfx(null, null);
         return;
     };
         atk1.dynOnAttackAnim = () -> {
         this.spr.get_anim().play("spit", null, null);
-        atk1.playReleaseSfx(null, null, false, 0.0, null);
+        atk1.playReleaseSfx(null, null);
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf1.power, null);
         a.onHit = (__lam0: Entity, __lam1: Entity) -> __anon_28630(__ClosureCtx_13941.Ctx(this, inf1, a), __lam0, __lam1);
         var ang: Float = (this.dir == 1 ? 0.0 : 3.14);
@@ -360,7 +360,7 @@ class Scorpio extends en.Mob {
 
     public static function __anon_28625(atk: __ClosureCtx_13935): Void {
         (switch (atk) { case __ClosureCtx_13935.Ctx(_, __param): __param; }).spr.get_anim().play("atk", null, null);
-        (switch (atk) { case __ClosureCtx_13935.Ctx(__param, _): __param; }).playReleaseSfx(null, null, false, 0.0, null);
+        (switch (atk) { case __ClosureCtx_13935.Ctx(__param, _): __param; }).playReleaseSfx(null, null);
     }
 
     public static function __anon_28630(arg0: __ClosureCtx_13941, inf: Entity, a: Entity): Void {

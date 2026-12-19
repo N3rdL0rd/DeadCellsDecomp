@@ -432,7 +432,7 @@ class Stomper extends en.Mob {
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
         }
-        atk.playReleaseSfx(null, null, false, 0.0, null);
+        atk.playReleaseSfx(null, null);
         var var47: Float = cast(inf.props.bump, Float) * this.dir;
         var life2: Int = this.life;
         if (life2 > 0 && !this.destroyed) {
@@ -468,7 +468,7 @@ class Stomper extends en.Mob {
         if (!loop2.destroyed && loop2.stack.length > 0) {
             loop2.stack[loop2.stack.length - 1].speed = cast(inf1.chargeAnimSpd, Float);
         }
-        s.playChargeSfx(null, null, false, 0.0, null);
+        s.playChargeSfx(null, null);
         return;
     };
         s.dynOnAttackAnim = () -> {};
@@ -491,7 +491,7 @@ class Stomper extends en.Mob {
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(1226833920, 99999.0 * this.cd.baseFps, false);
         this.spr.get_anim().stopWithStateAnims();
-        s.playReleaseSfx(null, null, false, 0.0, null);
+        s.playReleaseSfx(null, null);
         return;
     };
         this.jumpData = new tool.skill.mobSkill.TeleJump.TeleJumpData();
@@ -513,7 +513,7 @@ class Stomper extends en.Mob {
             this._level.viewport.shakeS(0.0, 0.3, 1.0);
             var cd2: tool.Cooldown = this.cd;
             cd2._unsetK(1226833920);
-            super.getOldSkill("jump").playHitSfx(null, null, false, 0.0, null);
+            super.getOldSkill("jump").playHitSfx(null, null);
             var t: Float = this.jumpInf.lockAiAfter;
             var cd3: tool.Cooldown = this.cd;
             cd3._setF(-2063597568, t * this.cd.baseFps, false);
@@ -1747,7 +1747,7 @@ class Stomper extends en.Mob {
         if (!loop2.destroyed && loop2.stack.length > 0) {
             loop2.stack[loop2.stack.length - 1].speed = cast((switch (count) { case __ClosureCtx_14200.Ctx(_, __param, _, _): __param; }).chargeAnimSpd, Float);
         }
-        (switch (count) { case __ClosureCtx_14200.Ctx(_, _, __param, _): __param; }).playChargeSfx(null, null, false, 0.0, null);
+        (switch (count) { case __ClosureCtx_14200.Ctx(_, _, __param, _): __param; }).playChargeSfx(null, null);
         var tcx: Int = (switch (count) { case __ClosureCtx_14200.Ctx(_, _, _, __param): __param; }).getStompTcx(cast((switch (count) { case __ClosureCtx_14200.Ctx(_, __param, _, _): __param; }).props.distance, Float));
         var var29: LevelMap = ((switch (count) { case __ClosureCtx_14200.Ctx(_, _, _, __param): __param; })._level == null ? null : (switch (count) { case __ClosureCtx_14200.Ctx(_, _, _, __param): __param; })._level.map);
         var y: Int = var29.getGroundY((switch (count) { case __ClosureCtx_14200.Ctx(_, _, _, __param): __param; }).cx, (switch (count) { case __ClosureCtx_14200.Ctx(_, _, _, __param): __param; }).cy);

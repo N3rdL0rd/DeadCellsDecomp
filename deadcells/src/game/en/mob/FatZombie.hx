@@ -238,7 +238,7 @@ class FatZombie extends en.Mob {
         if (!loop2.destroyed && loop2.stack.length > 0) {
             loop2.stack[loop2.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
         }
-        this.roll.playChargeSfx(null, null, false, 0.0, null);
+        this.roll.playChargeSfx(null, null);
         var var38: en.mob.FatZombie = this;
         var var24: Array<Int> = [4, 8, 12];
         var38.atkFrames = var24;
@@ -252,7 +252,7 @@ class FatZombie extends en.Mob {
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
         }
-        this.roll.playReleaseSfx(null, null, false, 0.0, null);
+        this.roll.playReleaseSfx(null, null);
         return;
     };
         this.roll.dynOnChargeComplete = () -> {
@@ -347,7 +347,7 @@ class FatZombie extends en.Mob {
         if (!loop2.destroyed && loop2.stack.length > 0) {
             loop2.stack[loop2.stack.length - 1].speed = cast(inf1.chargeAnimSpd, Float);
         }
-        atk.playChargeSfx(null, null, false, 0.0, null);
+        atk.playChargeSfx(null, null);
         return;
     };
         atk.dynOnAnnounce = () -> {
@@ -673,7 +673,7 @@ class FatZombie extends en.Mob {
             landCY[0] = pfBeneath.walkY;
         }
         (switch (arg0) { case __ClosureCtx_12976.Ctx(__param, _, _, _, _, _): __param; })._level.fx.attackAnnounceFree(landCX * 24, (landCY[0] + 1) * 24, null);
-        (switch (arg0) { case __ClosureCtx_12976.Ctx(_, _, _, _, __param, _): __param; }).playReleaseSfx(null, null, false, 0.0, null);
+        (switch (arg0) { case __ClosureCtx_12976.Ctx(_, _, _, _, __param, _): __param; }).playReleaseSfx(null, null);
         var tw2: Tweenie = (switch (arg0) { case __ClosureCtx_12976.Ctx(__param, _, _, _, _, _): __param; }).tw;
         var var131: Int = landCY[0];
         var var45: TType = TType.TBurnOut;
@@ -762,7 +762,7 @@ class FatZombie extends en.Mob {
             offX += 1.0;
         }
         (switch (arg0) { case __ClosureCtx_12979.Ctx(__param, _, _, _): __param; })._level.viewport.shakeS(0.0, 2.5, 0.8);
-        (switch (arg0) { case __ClosureCtx_12979.Ctx(_, _, __param, _): __param; }).playHitSfx(null, null, false, 0.0, null);
+        (switch (arg0) { case __ClosureCtx_12979.Ctx(_, _, __param, _): __param; }).playHitSfx(null, null);
         var e: tool.Team.TeamIterator;
         if ((switch (arg0) { case __ClosureCtx_12979.Ctx(__param, _, _, _): __param; })._team == null) {
             e = null;

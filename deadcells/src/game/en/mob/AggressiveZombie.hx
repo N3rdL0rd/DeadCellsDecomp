@@ -221,7 +221,7 @@ class AggressiveZombie extends en.Mob {
         if (!loop2.destroyed && loop2.stack.length > 0) {
             loop2.stack[loop2.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
         }
-        atk.playChargeSfx(null, null, false, 0.0, null);
+        atk.playChargeSfx(null, null);
         return;
     };
         atk.dynOnAttackAnim = () -> {
@@ -229,7 +229,7 @@ class AggressiveZombie extends en.Mob {
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
         }
-        atk.playReleaseSfx(null, null, false, 0.0, null);
+        atk.playReleaseSfx(null, null);
         return;
     };
         atk.dynOnChargeComplete = function(): Void {
@@ -893,7 +893,7 @@ class AggressiveZombie extends en.Mob {
         if (!loop2.destroyed && loop2.stack.length > 0) {
             loop2.stack[loop2.stack.length - 1].speed = cast(inf1.chargeAnimSpd, Float);
         }
-        atk1.playChargeSfx(null, null, false, 0.0, null);
+        atk1.playChargeSfx(null, null);
         return;
     };
         atk1.dynOnAttackAnim = () -> {
@@ -901,7 +901,7 @@ class AggressiveZombie extends en.Mob {
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = cast(inf1.execAnimSpd, Float);
         }
-        atk1.playReleaseSfx(null, null, false, 0.0, null);
+        atk1.playReleaseSfx(null, null);
         return;
     };
         atk1.dynOnChargeComplete = function(): Void {
@@ -1565,7 +1565,7 @@ class AggressiveZombie extends en.Mob {
         if (!loop2.destroyed && loop2.stack.length > 0) {
             loop2.stack[loop2.stack.length - 1].speed = cast(inf2.chargeAnimSpd, Float);
         }
-        atk2.playChargeSfx(null, null, false, 0.0, null);
+        atk2.playChargeSfx(null, null);
         return;
     };
         atk2.dynOnAttackAnim = () -> {
@@ -1573,7 +1573,7 @@ class AggressiveZombie extends en.Mob {
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = cast(inf2.execAnimSpd, Float);
         }
-        atk2.playReleaseSfx(null, null, false, 0.0, null);
+        atk2.playReleaseSfx(null, null);
         return;
     };
         atk2.dynOnChargeComplete = function(): Void {
@@ -2240,7 +2240,7 @@ class AggressiveZombie extends en.Mob {
         if (!loop2.destroyed && loop2.stack.length > 0) {
             loop2.stack[loop2.stack.length - 1].speed = cast(inf3.chargeAnimSpd, Float);
         }
-        atk3.playChargeSfx(null, null, false, 0.0, null);
+        atk3.playChargeSfx(null, null);
         return;
     };
         atk3.dynOnAttackAnim = () -> {
@@ -2249,7 +2249,7 @@ class AggressiveZombie extends en.Mob {
             play2.stack[play2.stack.length - 1].speed = cast(inf3.execAnimSpd, Float);
         }
         play2.stopOnLastFrame();
-        atk3.playReleaseSfx(null, null, false, 0.0, null);
+        atk3.playReleaseSfx(null, null);
         return;
     };
         atk3.dynOnChargeComplete = function(): Void {
@@ -2286,7 +2286,7 @@ class AggressiveZombie extends en.Mob {
         }
         this._level.viewport.shakeS(0.0, 0.6, 0.5);
         this._level.fx.landHeavy((this.cx + this.xr) * 24.0 + this.dir * 85, (this.cy + this.yr) * 24.0, null, null);
-        atk3.playHitSfx(null, null, false, 0.0, null);
+        atk3.playHitSfx(null, null);
         var cd2: tool.Cooldown = this.cd;
         var var116: Float = Math.ffloor(inf3.lockAiAfter * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1939865600);
@@ -2964,11 +2964,11 @@ class AggressiveZombie extends en.Mob {
                 }
             }
         }
-        atk4.playReleaseSfx(null, null, false, 0.0, null);
+        atk4.playReleaseSfx(null, null);
         return;
     };
         atk4.dynOnChargeStart = () -> {
-        atk4.playChargeSfx(null, null, false, 0.0, null);
+        atk4.playChargeSfx(null, null);
         var loop2: AnimManager = this.spr.get_anim().play(inf4.chargeAnim, null, null).loop(null);
         if (!loop2.destroyed && loop2.stack.length > 0) {
             loop2.stack[loop2.stack.length - 1].speed = cast(inf4.chargeAnimSpd, Float);
@@ -3007,7 +3007,7 @@ class AggressiveZombie extends en.Mob {
             this.dir = var142;
             this.cd._setS(-2021654528, cast(inf5.props.duration, Float), false);
             this.aTarget.cd._setS(1105199104, 1.5, false);
-            atk5.playReleaseSfx(null, null, false, 0.0, null);
+            atk5.playReleaseSfx(null, null);
             this.resetQueuedOldSkill();
         }
         return;
@@ -3252,7 +3252,7 @@ class AggressiveZombie extends en.Mob {
         super.lockAiS(super.getOldSkillInfos("jump").lockAiAfter);
         this._level.viewport.shakeS(0.0, 0.4, 0.6);
         if (super.distToGroundCase() <= 1.5) {
-            super.getOldSkill("jump").playHitSfx(null, null, false, 0.0, null);
+            super.getOldSkill("jump").playHitSfx(null, null);
             var fx2: Fx = this._level.fx;
             var var76: Float = this.cx + this.xr;
             var var25: LevelMap = (this._level == null ? null : this._level.map);

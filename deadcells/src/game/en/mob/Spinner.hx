@@ -286,7 +286,7 @@ class Spinner extends en.Mob {
         atk.addFrontRect(9.0, 2.0, null, null, null);
         atk.dynOnChargeStart = () -> {
         this.spr.get_anim().play("atkLoad", null, null).stopOnLastFrame();
-        atk.playChargeSfx(null, null, false, 0.0, null);
+        atk.playChargeSfx(null, null);
         this.lookAt(this.aTarget);
         return;
     };

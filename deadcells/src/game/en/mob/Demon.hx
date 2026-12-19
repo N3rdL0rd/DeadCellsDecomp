@@ -238,7 +238,7 @@ class Demon extends en.Mob {
         if (!loop2.destroyed && loop2.stack.length > 0) {
             loop2.stack[loop2.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
         }
-        atk.playChargeSfx(null, null, false, 0.0, null);
+        atk.playChargeSfx(null, null);
         return;
     };
         atk.dynOnAttackAnim = () -> {
@@ -246,7 +246,7 @@ class Demon extends en.Mob {
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
         }
-        atk.playReleaseSfx(null, null, false, 0.0, null);
+        atk.playReleaseSfx(null, null);
         return;
     };
         atk.dynOnExecute = (this_) -> {
@@ -313,7 +313,7 @@ class Demon extends en.Mob {
         if (!loop2.destroyed && loop2.stack.length > 0) {
             loop2.stack[loop2.stack.length - 1].speed = cast(inf1.chargeAnimSpd, Float);
         }
-        atk1.playChargeSfx(null, null, false, 0.0, null);
+        atk1.playChargeSfx(null, null);
         return;
     };
         atk1.dynOnAttackAnim = () -> {
@@ -321,7 +321,7 @@ class Demon extends en.Mob {
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = cast(inf1.execAnimSpd, Float);
         }
-        atk1.playReleaseSfx(null, null, false, 0.0, null);
+        atk1.playReleaseSfx(null, null);
         return;
     };
         atk1.dynOnChargeComplete = () -> {
@@ -358,7 +358,7 @@ class Demon extends en.Mob {
         if (!loop2.destroyed && loop2.stack.length > 0) {
             loop2.stack[loop2.stack.length - 1].speed = cast(inf2.chargeAnimSpd, Float);
         }
-        atk2.playChargeSfx(null, null, false, 0.0, null);
+        atk2.playChargeSfx(null, null);
         return;
     };
         atk2.dynOnAttackAnim = () -> {
@@ -366,7 +366,7 @@ class Demon extends en.Mob {
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = cast(inf2.execAnimSpd, Float);
         }
-        atk2.playReleaseSfx(null, null, false, 0.0, null);
+        atk2.playReleaseSfx(null, null);
         return;
     };
         atk2.dynOnChargeComplete = () -> {
@@ -403,7 +403,7 @@ class Demon extends en.Mob {
         atk3.canUse = () -> this.isFlying && !this.cd.fastCheck.exists(-2040528896) && this.remainingShots > 0;
         atk3.areas.push(a);
         atk3.dynOnAttackAnim = () -> {
-        atk3.playChargeSfx(null, null, false, 0.0, null);
+        atk3.playChargeSfx(null, null);
         var play2: AnimManager = this.spr.get_anim().play(inf3.execAnim, null, null);
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = cast(inf3.execAnimSpd, Float);
@@ -480,7 +480,7 @@ class Demon extends en.Mob {
                 cd2.fastCheck.remove(get2.k);
             }
         }
-        atk3.playReleaseSfx(null, null, false, 0.0, null);
+        atk3.playReleaseSfx(null, null);
         var aTarget2: Entity = this.aTarget;
         if (aTarget2 == null) {
             var57 = 0.0;
@@ -600,7 +600,7 @@ class Demon extends en.Mob {
         }
         var cd2: tool.Cooldown = this.cd;
         cd2._unsetK(-2038431744);
-        s.playChargeSfx(null, null, false, 0.0, null);
+        s.playChargeSfx(null, null);
         return;
     };
         s.dynOnCharging = function(r): Void { this._level.fx.chargeCaster(this, r, 10795474); };
@@ -623,7 +623,7 @@ class Demon extends en.Mob {
             var26.bump(data2 * var14 * 0.15, -cast(inf4.props.bump, Float), null);
         }
         this.lockAiS(inf4.lockAiAfter);
-        s.playReleaseSfx(null, null, false, 0.0, null);
+        s.playReleaseSfx(null, null);
         return;
     };
     }

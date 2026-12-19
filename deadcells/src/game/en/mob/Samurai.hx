@@ -221,7 +221,7 @@ class Samurai extends en.Mob {
         if (!loop2.destroyed && loop2.stack.length > 0) {
             loop2.stack[loop2.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
         }
-        atk.playChargeSfx(null, null, false, 0.0, null);
+        atk.playChargeSfx(null, null);
         var baseX: Float = (this.cx + this.xr) * 24.0 + this.dir * 4 * 24;
         var radius2: Float = inf.radius;
         var endX: Float = (this.cx + this.xr) * 24.0 + this.dir * 24 * (Std.int(radius2) + 1);
@@ -241,7 +241,7 @@ class Samurai extends en.Mob {
             play2.stack[play2.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
         }
         play2.stopOnLastFrame();
-        atk.playReleaseSfx(null, null, false, 0.0, null);
+        atk.playReleaseSfx(null, null);
         return;
         };
         var var19: (Void -> Void) = () -> {

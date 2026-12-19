@@ -317,12 +317,12 @@ class AmazonBrutal extends en.mob.AmazonBase {
         this.cancelVelocities();
         this.lookAt(this.aTarget);
         this.spr.get_anim().play("atkC", null, null);
-        a.playChargeSfx(null, null, false, 0.0, null);
+        a.playChargeSfx(null, null);
         return;
     };
         a.dynOnAttackAnim = () -> {
         playCcAtkBump(inf);
-        a.playReleaseSfx(null, null, false, 0.0, null);
+        a.playReleaseSfx(null, null);
         return;
     };
         a.fxStartFrame = 10;
@@ -355,12 +355,12 @@ class AmazonBrutal extends en.mob.AmazonBase {
         this.cancelVelocities();
         this.lookAt(this.aTarget);
         this.spr.get_anim().play("atkB", null, null);
-        a1.playChargeSfx(null, null, false, 0.0, null);
+        a1.playChargeSfx(null, null);
         return;
     };
         a1.dynOnAttackAnim = () -> {
         playCcAtkBump(inf1);
-        a1.playReleaseSfx(null, null, false, 0.0, null);
+        a1.playReleaseSfx(null, null);
         return;
     };
         a1.fxStartFrame = 12;
@@ -404,13 +404,13 @@ class AmazonBrutal extends en.mob.AmazonBase {
         a2.dynOnChargeStart = () -> {
         this.cancelVelocities();
         this.spr.get_anim().play("atkA", null, null);
-        a2.playChargeSfx(null, null, false, 0.0, null);
+        a2.playChargeSfx(null, null);
         this.lookAt(this.aTarget);
         return;
     };
         a2.dynOnAttackAnim = () -> {
         playCcAtkBump(inf2);
-        a2.playReleaseSfx(null, null, false, 0.0, null);
+        a2.playReleaseSfx(null, null);
         return;
     };
         a2.fxStartFrame = 12;
@@ -464,7 +464,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
         var8.setChargeMul(var9);
         this.spr.get_anim().play("wallJump", null, null).onEnd(startSpinFeedback);
         this.spr.get_anim().play(inf3.execAnim, 99999, true);
-        a3.playChargeSfx(null, null, false, 0.0, null);
+        a3.playChargeSfx(null, null);
         var var84: Float = 3.141592653589793 + Math.atan2((this.cy + this.yr) * 24.0 - this.hei * 0.5 - this.targetWallPos.y * 24, (this.cx + this.xr) * 24.0 - this.targetWallPos.x * 24);
         var var30: Array<Float> = angleToTarget;
         var30[0] = var84;
@@ -2268,14 +2268,14 @@ class AmazonBrutal extends en.mob.AmazonBase {
         (switch (arg0) { case __ClosureCtx_12032.Ctx(__param, _): __param; }).spr.get_anim().play((switch (arg0) { case __ClosureCtx_12032.Ctx(__param, _): __param; }).infTeleport.execAnim, null, null).onEnd(() -> (switch (arg0) { case __ClosureCtx_12032.Ctx(__param, _): __param; }).spr.get_anim().stopWithStateAnims());
         if (!(switch (arg0) { case __ClosureCtx_12032.Ctx(__param, _): __param; }).tpAwayFromHeroBool) {
             if ((switch (arg0) { case __ClosureCtx_12032.Ctx(__param, _): __param; }).fledChase) {
-                (switch (arg0) { case __ClosureCtx_12032.Ctx(_, __param): __param; }).playReleaseSfx(null, null, false, 0.0, null);
+                (switch (arg0) { case __ClosureCtx_12032.Ctx(_, __param): __param; }).playReleaseSfx(null, null);
                 (switch (arg0) { case __ClosureCtx_12032.Ctx(__param, _): __param; }).setPosCase((switch (arg0) { case __ClosureCtx_12032.Ctx(__param, _): __param; }).teleportTo.cx, (switch (arg0) { case __ClosureCtx_12032.Ctx(__param, _): __param; }).teleportTo.cy, null, null);
             } else {
                 (switch (arg0) { case __ClosureCtx_12032.Ctx(__param, _): __param; }).setPosCase((switch (arg0) { case __ClosureCtx_12032.Ctx(__param, _): __param; }).teleportTo.cx, (switch (arg0) { case __ClosureCtx_12032.Ctx(__param, _): __param; }).teleportTo.cy, null, null);
-                (switch (arg0) { case __ClosureCtx_12032.Ctx(_, __param): __param; }).playReleaseSfx(null, null, false, 0.0, null);
+                (switch (arg0) { case __ClosureCtx_12032.Ctx(_, __param): __param; }).playReleaseSfx(null, null);
             }
         } else {
-            (switch (arg0) { case __ClosureCtx_12032.Ctx(_, __param): __param; }).playReleaseSfx(null, null, false, 0.0, null);
+            (switch (arg0) { case __ClosureCtx_12032.Ctx(_, __param): __param; }).playReleaseSfx(null, null);
             (switch (arg0) { case __ClosureCtx_12032.Ctx(__param, _): __param; }).setPosCase((switch (arg0) { case __ClosureCtx_12032.Ctx(__param, _): __param; }).teleportTo.cx, (switch (arg0) { case __ClosureCtx_12032.Ctx(__param, _): __param; }).teleportTo.cy, null, null);
         }
         (switch (arg0) { case __ClosureCtx_12032.Ctx(__param, _): __param; }).nextIsTPBool = false;

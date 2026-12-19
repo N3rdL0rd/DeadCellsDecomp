@@ -460,7 +460,7 @@ class Medusa extends en.mob.Boss {
         atk.canUse = () -> this.aTarget.affects[46].length <= 0;
         atk.dynOnChargeStart = () -> {
         var var28: LibGroup;
-        atk.playChargeSfx(null, null, false, 0.0, null);
+        atk.playChargeSfx(null, null);
         var play2: AnimManager = this.spr.get_anim().play(inf.chargeAnim, null, null);
         var var15: Float = inf.charge;
         var15 -= inf.hitFrame / 60.0;
@@ -557,7 +557,7 @@ class Medusa extends en.mob.Boss {
             var41 = ((gameHero.cx + gameHero.xr) * 24.0 < var45 * 24.0 ? -1 : 1);
         }
         var40.frenzyDirToHero = var41;
-        atk1.playChargeSfx(null, null, false, 0.0, null);
+        atk1.playChargeSfx(null, null);
         var play2: AnimManager = this.spr.get_anim().play(inf1.chargeAnim, null, null);
         var var62: Float = inf1.charge - inf1.hitFrame / 60.0;
         if (!play2.destroyed && play2.stack.length > 0) {
@@ -573,7 +573,7 @@ class Medusa extends en.mob.Boss {
         return;
     };
         atk1.dynOnAttackAnim = () -> {
-        atk1.playReleaseSfx(null, null, false, 0.0, null);
+        atk1.playReleaseSfx(null, null);
         var play2: AnimManager = this.spr.get_anim().play(inf1.execAnim, null, null);
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = cast(inf1.execAnimSpd, Float);
@@ -644,7 +644,7 @@ class Medusa extends en.mob.Boss {
         if (frenzyFollowUpAnimId2 >= frenzyFollowUpAnimSuffixes2.length) {
             this.frenzyFollowUpAnimId = 0;
         }
-        atk2.playChargeSfx(null, null, false, 0.0, null);
+        atk2.playChargeSfx(null, null);
         var play2: AnimManager = this.spr.get_anim().play(inf2.chargeAnim + this.frenzyFollowUpCurSuffix, null, null);
         var var81: Float = inf2.charge - inf2.hitFrame / 60.0;
         if (!play2.destroyed && play2.stack.length > 0) {
@@ -660,7 +660,7 @@ class Medusa extends en.mob.Boss {
         return;
     };
         atk2.dynOnAttackAnim = () -> {
-        atk2.playReleaseSfx(null, null, false, 0.0, null);
+        atk2.playReleaseSfx(null, null);
         var play2: AnimManager = this.spr.get_anim().play(inf2.execAnim + this.frenzyFollowUpCurSuffix, null, null);
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = cast(inf2.execAnimSpd, Float);
@@ -713,7 +713,7 @@ class Medusa extends en.mob.Boss {
         atk3.addFrontRect(cast(inf3.props.width, Float), cast(inf3.props.height, Float), inf3.props.x, inf3.props.y, null);
         atk3.dynOnChargeStart = () -> {
         var var28: LibGroup;
-        atk3.playChargeSfx(null, null, false, 0.0, null);
+        atk3.playChargeSfx(null, null);
         var play2: AnimManager = this.spr.get_anim().play(inf3.chargeAnim, null, null);
         var var37: Float = inf3.charge - inf3.hitFrame / 60.0;
         if (!play2.destroyed && play2.stack.length > 0) {
@@ -729,7 +729,7 @@ class Medusa extends en.mob.Boss {
         return;
     };
         atk3.dynOnAttackAnim = () -> {
-        atk3.playReleaseSfx(null, null, false, 0.0, null);
+        atk3.playReleaseSfx(null, null);
         var play2: AnimManager = this.spr.get_anim().play(inf3.execAnim, null, null);
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = cast(inf3.execAnimSpd, Float);
@@ -1197,7 +1197,7 @@ class Medusa extends en.mob.Boss {
     }
 
     public static function __anon_28247(inf: __ClosureCtx_13432): Void {
-        (switch (inf) { case __ClosureCtx_13432.Ctx(_, __param, _): __param; }).playReleaseSfx(null, null, false, 0.0, null);
+        (switch (inf) { case __ClosureCtx_13432.Ctx(_, __param, _): __param; }).playReleaseSfx(null, null);
         var execAnim: AnimManager = (switch (inf) { case __ClosureCtx_13432.Ctx(_, _, __param): __param; }).spr.get_anim().play((switch (inf) { case __ClosureCtx_13432.Ctx(__param, _, _): __param; }).execAnim, null, null);
         if (!execAnim.destroyed && execAnim.stack.length > 0) {
             execAnim.stack[execAnim.stack.length - 1].speed = cast((switch (inf) { case __ClosureCtx_13432.Ctx(__param, _, _): __param; }).execAnimSpd, Float);

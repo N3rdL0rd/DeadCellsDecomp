@@ -301,7 +301,7 @@ class Archer extends en.Mob {
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addFrontRect((cast 11) * (this.elite ? 2 : 1), 3.0, null, null, null);
         atk.dynOnAttackAnim = () -> {
-        atk.playChargeSfx(null, null, false, 0.0, null);
+        atk.playChargeSfx(null, null);
         this.spr.get_anim().play(inf.execAnim, null, null);
         this.lookAt(this.aTarget);
         return;
@@ -313,7 +313,7 @@ class Archer extends en.Mob {
         this._level.fx.smokeBomb((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 48.0, 7628951, null, null);
         this.setPosCase(this.cx + (cast(this.swap.data, Int) : Int) * 3, this.cy, null, null);
         this.bump(cast(this.swap.data, Int) * 0.4, 0.0, null);
-        this.swap.playReleaseSfx(null, null, false, 0.0, null);
+        this.swap.playReleaseSfx(null, null);
     });
         this.swap.useSoundsFromMob(inf1);
         this.swap.setTimers(inf1.charge, inf1.coolDown, null);
@@ -322,7 +322,7 @@ class Archer extends en.Mob {
         this.dodge = new OldSkill(inf2.id, this, function(_arg: Float) {
         this._level.fx.dash(this, cast(this.dodge.data, Int), 7628951);
         this.get_mvWalk().hJump((cast(this.dodge.data, Int) : Int) * 3, 0.5, 2.0, false);
-        this.dodge.playReleaseSfx(null, null, false, 0.0, null);
+        this.dodge.playReleaseSfx(null, null);
     });
         this.dodge.useSoundsFromMob(inf2);
         this.dodge.setTimers(inf2.charge, inf2.coolDown, null);
@@ -1188,7 +1188,7 @@ class Archer extends en.Mob {
     }
 
     public static function __anon_27349(inf: __ClosureCtx_12219, atk: Float): Void {
-        (switch (inf) { case __ClosureCtx_12219.Ctx(_, __param, _): __param; }).playReleaseSfx(null, null, false, 0.0, null);
+        (switch (inf) { case __ClosureCtx_12219.Ctx(_, __param, _): __param; }).playReleaseSfx(null, null);
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob((switch (inf) { case __ClosureCtx_12219.Ctx(_, _, __param): __param; }), (switch (inf) { case __ClosureCtx_12219.Ctx(__param, _, _): __param; }).power, null);
         a.onHit = function(atk: Entity, this_: Entity) {
         var this_Cd: tool.Cooldown = this_.cd;

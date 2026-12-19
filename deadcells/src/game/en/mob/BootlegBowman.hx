@@ -226,7 +226,7 @@ class BootlegBowman extends en.mob.BootlegBase {
         this.bowAtk = super.createOldMobSkill(inf);
         this.bowAtk.addFrontRect((11 : Float) * (this.elite ? 2 : 1), 3.0, null, null, null);
         this.bowAtk.dynOnAttackAnim = () -> {
-        this.bowAtk.playChargeSfx(null, null, false, 0.0, null);
+        this.bowAtk.playChargeSfx(null, null);
         var play2: AnimManager = this.spr.get_anim().play(inf.execAnim, null, null);
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
@@ -1531,7 +1531,7 @@ class BootlegBowman extends en.mob.BootlegBase {
     }
 
     public static function __anon_27580(inf: __ClosureCtx_12538, this_: Float): Void {
-        (switch (inf) { case __ClosureCtx_12538.Ctx(_, __param): __param; }).bowAtk.playReleaseSfx(null, null, false, 0.0, null);
+        (switch (inf) { case __ClosureCtx_12538.Ctx(_, __param): __param; }).bowAtk.playReleaseSfx(null, null);
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob((switch (inf) { case __ClosureCtx_12538.Ctx(_, __param): __param; }), (switch (inf) { case __ClosureCtx_12538.Ctx(__param, _): __param; }).power, null);
         var bCx: Int;
         a.onHit = function(this_: Entity, f: Entity) {

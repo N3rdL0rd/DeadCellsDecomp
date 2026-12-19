@@ -327,7 +327,7 @@ class U28_Steal extends en.Mob {
         atkCCJump.dynOnInterrupt = function(_arg): Void { this.cancelChain(); };
         atkCCJump.dynOnChargeStart = () -> {
         this.spr.get_anim().play("atkLoadA_fly", null, null);
-        atkCCJump.playChargeSfx(null, null, false, 0.0, null);
+        atkCCJump.playChargeSfx(null, null);
         return;
     };
         atkCCJump.dynOnChargeComplete = () -> {
@@ -346,7 +346,7 @@ class U28_Steal extends en.Mob {
         var cd3: tool.Cooldown = this.cd;
         cd3._unsetK(140509184);
         this.spr.get_anim().play("atkA", null, null);
-        atkCCJump.playReleaseSfx(null, null, false, 0.0, null);
+        atkCCJump.playReleaseSfx(null, null);
         var var61: Float = cast(inf1.props.bump, Float) * this.dir;
         var life2: Int = this.life;
         if (life2 > 0 && !this.destroyed) {
@@ -399,7 +399,7 @@ class U28_Steal extends en.Mob {
         atk.dynOnInterrupt = function(_arg): Void { this.cancelChain(); };
         atk.dynOnChargeStart = () -> {
         this.spr.get_anim().play("atkLoadA", null, null).loop(null);
-        atk.playChargeSfx(null, null, false, 0.0, null);
+        atk.playChargeSfx(null, null);
         this._level.fx.attackAnnounceFree(this.get_headX(), this.get_headY(), this);
         return;
     };
@@ -419,7 +419,7 @@ class U28_Steal extends en.Mob {
         var cd3: tool.Cooldown = this.cd;
         cd3._unsetK(140509184);
         this.spr.get_anim().play("atkA", null, null);
-        atk.playReleaseSfx(null, null, false, 0.0, null);
+        atk.playReleaseSfx(null, null);
         var var61: Float = cast(inf2.props.bump, Float) * this.dir;
         var life2: Int = this.life;
         if (life2 > 0 && !this.destroyed) {
@@ -503,7 +503,7 @@ class U28_Steal extends en.Mob {
     };
         atk1.dynOnAttackAnim = () -> {
         this.spr.get_anim().play("atkB", null, null);
-        atk1.playReleaseSfx(null, null, false, 0.0, null);
+        atk1.playReleaseSfx(null, null);
         return;
     };
         atk1.dynOnTouchEntity = (inf) -> {
@@ -540,7 +540,7 @@ class U28_Steal extends en.Mob {
         var var139: Int;
         var var145: Float;
         this.spr.get_anim().play("atkC", null, null);
-        atk2.playReleaseSfx(null, null, false, 0.0, null);
+        atk2.playReleaseSfx(null, null);
         var var38: Float = cast(inf4.props.bump, Float) * this.dir;
         var life2: Int = this.life;
         if (life2 > 0 && !this.destroyed) {
@@ -748,7 +748,7 @@ class U28_Steal extends en.Mob {
         var jumpBackData: Int = cast(this.jumpBack.data, Int);
         var propsMove: Float = cast(inf5.props.move, Float);
         mvWalk.hJump(jumpBackData * propsMove, cast(inf5.props.height, Float), 3.0 / (cast(inf5.props.move, Float) / 5.0), true);
-        this.jumpBack.playReleaseSfx(null, null, false, 0.0, null);
+        this.jumpBack.playReleaseSfx(null, null);
         this.setAffectS(63, 0.6);
         var cd2: tool.Cooldown = this.cd;
         var var161: Float = Math.ffloor(0.8 * this.cd.baseFps * 1000.0) / 1000.0;
@@ -842,7 +842,7 @@ class U28_Steal extends en.Mob {
         var mvWalk: tool.mv.MobWalk = this.get_mvWalk();
         var aTarget3: Entity = this.aTarget;
         mvWalk.hJumpTo((aTarget3.cx + aTarget3.xr) * 24.0 + this.aTarget.dx * 144.0, cast(inf6.props.height, Float), cast(inf6.props.move, Float));
-        this.jumpIn.playReleaseSfx(null, null, false, 0.0, null);
+        this.jumpIn.playReleaseSfx(null, null);
         return;
     });
         this.jumpIn.dynOnInterrupt = function(_arg): Void { this.cancelChain(); };
@@ -2154,7 +2154,7 @@ class U28_Steal extends en.Mob {
     public static function __anon_28868(arg0: __ClosureCtx_14290, inf: Float): Void {
         var cd2: tool.Cooldown = (switch (arg0) { case __ClosureCtx_14290.Ctx(__param, _): __param; }).cd;
         cd2._setF(1744830464, (switch (arg0) { case __ClosureCtx_14290.Ctx(_, __param): __param; }).coolDown * (switch (arg0) { case __ClosureCtx_14290.Ctx(__param, _): __param; }).cd.baseFps, false);
-        (switch (arg0) { case __ClosureCtx_14290.Ctx(__param, _): __param; }).runSkl.playReleaseSfx(null, null, false, 0.0, null);
+        (switch (arg0) { case __ClosureCtx_14290.Ctx(__param, _): __param; }).runSkl.playReleaseSfx(null, null);
         (switch (arg0) { case __ClosureCtx_14290.Ctx(__param, _): __param; })._level.fx.dispShockWave((switch (arg0) { case __ClosureCtx_14290.Ctx(__param, _): __param; }).get_headX(), (switch (arg0) { case __ClosureCtx_14290.Ctx(__param, _): __param; }).get_headY(), 24.0, cast 1, 0.15);
     }
 }

@@ -408,7 +408,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
         this.frict = 0.3;
         this.collisionMode = CollisionMode.Normal;
         this.spr.get_anim().play(inf.chargeAnim, null, null);
-        atk.playChargeSfx(null, null, false, 0.0, null);
+        atk.playChargeSfx(null, null);
         var var3: Bool = this.cd.fastCheck.exists(-1746927616);
         if (!var3) {
             if (this.teleportTo == null) {
@@ -523,16 +523,16 @@ class AmazonSurvival extends en.mob.AmazonBase {
         }
         if (!this.tpAwayFromHeroBool) {
             if (this.fledChase) {
-                atk.playReleaseSfx(null, null, false, 0.0, null);
+                atk.playReleaseSfx(null, null);
                 this._level.fx.entityTeleport((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (this.teleportTo.cx + 0.5) * 24.0 * 24.0, ((this.teleportTo.cy + 0.5) * 24.0 + 1.0) * 24.0 - this.hei * 0.5, 16612096);
                 this.setPosCase(this.teleportTo.cx, this.teleportTo.cy, null, null);
             } else {
                 this._level.fx.entityTeleport((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (this.teleportTo.cx + 0.5) * 24.0 * 24.0, ((this.teleportTo.cy + 0.5) * 24.0 + 1.0) * 24.0 - this.hei * 0.5, 16612096);
                 this.setPosCase(this.teleportTo.cx, this.teleportTo.cy, null, null);
-                atk.playReleaseSfx(null, null, false, 0.0, null);
+                atk.playReleaseSfx(null, null);
             }
         } else {
-            atk.playReleaseSfx(null, null, false, 0.0, null);
+            atk.playReleaseSfx(null, null);
             this._level.fx.entityTeleport((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (this.teleportTo.cx + 0.5) * 24.0 * 24.0, ((this.teleportTo.cy + 0.5) * 24.0 + 1.0) * 24.0 - this.hei * 0.5, 16612096);
             this.setPosCase(this.teleportTo.cx, this.teleportTo.cy, null, null);
         }
@@ -615,7 +615,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
         if (!anim.destroyed && anim.stack.length > 0) {
             anim.stack[anim.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
         }
-        atk.playChargeSfx(null, null, false, 0.0, null);
+        atk.playChargeSfx(null, null);
         if (this.bossRushModifiers.modifiersEnabled) {
             var37 = this.survivalBossRushModifiers.ccChargeMultiplier;
         } else {
@@ -781,7 +781,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
             this.onDirChange(var41);
         }
         this.dir = var41;
-        a.playChargeSfx(null, null, false, 0.0, null);
+        a.playChargeSfx(null, null);
         this.atkType = en.mob.BallAtkType.Front;
         var gameHero: en.Hero = this._level.game.hero;
         var var60: Float = this.cx + this.xr - (gameHero.cx + gameHero.xr);
@@ -855,7 +855,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
                 this.spr.get_anim().play("atkD", null, null).play("atkDEnd", 99999, true);
         }
         this.cd._setS(-1698693120, 1.5, false);
-        a.playReleaseSfx(null, null, false, 0.0, null);
+        a.playReleaseSfx(null, null);
         return;
     };
         this.chainHookRight.onRetractStart = function() {
@@ -3077,7 +3077,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
     }
 
     public static function __anon_27110(arg0: __ClosureCtx_12073, shockWaveHit: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, inf: tool.skill.OldMobSkill, atk: Bool, cc2: Float): Void {
-        inf.playReleaseSfx(null, null, false, 0.0, null);
+        inf.playReleaseSfx(null, null);
         (switch (arg0) { case __ClosureCtx_12073.Ctx(__param, _): __param; })._level.viewport.shakeS(1.0, 1.0, 1.0);
         var cx: Int;
         (switch (arg0) { case __ClosureCtx_12073.Ctx(__param, _): __param; })._level.fx.radiusExplosion(((switch (arg0) { case __ClosureCtx_12073.Ctx(__param, _): __param; }).cx + (switch (arg0) { case __ClosureCtx_12073.Ctx(__param, _): __param; }).xr) * 24.0 + 60.0 * (switch (arg0) { case __ClosureCtx_12073.Ctx(__param, _): __param; }).dir, ((switch (arg0) { case __ClosureCtx_12073.Ctx(__param, _): __param; }).cy + (switch (arg0) { case __ClosureCtx_12073.Ctx(__param, _): __param; }).yr) * 24.0, 3.5, 16776960, 0.7);

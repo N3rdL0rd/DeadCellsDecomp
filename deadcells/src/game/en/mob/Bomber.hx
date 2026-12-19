@@ -891,7 +891,7 @@ class Bomber extends en.Mob {
         if (!loop2.destroyed && loop2.stack.length > 0) {
             loop2.stack[loop2.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
         }
-        atk.playChargeSfx(null, null, false, 0.0, null);
+        atk.playChargeSfx(null, null);
         return;
     };
         atk.dynOnAttackAnim = () -> {
@@ -899,7 +899,7 @@ class Bomber extends en.Mob {
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
         }
-        atk.playReleaseSfx(null, null, false, 0.0, null);
+        atk.playReleaseSfx(null, null);
         return;
     };
         atk.dynOnExecute = function(__lam0: Float): Void { __anon_27540(__ClosureCtx_12465.Ctx(inf, this), __lam0); };
@@ -1599,7 +1599,7 @@ class Bomber extends en.Mob {
         return;
     };
         atk2.dynOnAttackAnim = () -> {
-        atk2.playChargeSfx(null, null, false, 0.0, null);
+        atk2.playChargeSfx(null, null);
         var play2: AnimManager = this.spr.get_anim().play(inf2.execAnim, null, null);
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = cast(inf2.execAnimSpd, Float);
@@ -1609,7 +1609,7 @@ class Bomber extends en.Mob {
     };
         atk2.dynOnExecute = (inf) -> {
         var cdInst: tool.Cooldown.CdInst;
-        atk2.playReleaseSfx(null, null, false, 0.0, null);
+        atk2.playReleaseSfx(null, null);
         this.stopFlight(true);
         this.cancelVelocities();
         this.bump(0.0, cast(inf2.props.bump, Float), true);
@@ -1701,7 +1701,7 @@ class Bomber extends en.Mob {
                 }
             }
         }
-        s.playChargeSfx(null, null, false, 0.0, null);
+        s.playChargeSfx(null, null);
         return;
     };
         s.dynOnCharging = function(r): Void { this._level.fx.chargeCaster(this, r, 10795474); };
@@ -1883,7 +1883,7 @@ class Bomber extends en.Mob {
             cd2._unsetK(-1556086784);
             this._level.fx.landHeavy((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 1119270, 11406091);
             super.lockAiS(inf.lockAiAfter);
-            super.getOldSkill("skyDive").playHitSfx(null, null, false, 0.0, null);
+            super.getOldSkill("skyDive").playHitSfx(null, null);
             this.spr.get_anim().stopWithStateAnims();
             this.spr.get_anim().play("atkCIdle", null, null);
             var cd3: tool.Cooldown = this.cd;
@@ -3361,7 +3361,7 @@ class Bomber extends en.Mob {
         if (!loop2.destroyed && loop2.stack.length > 0) {
             loop2.stack[loop2.stack.length - 1].speed = cast((switch (arg0) { case __ClosureCtx_12468.Ctx(_, __param, _, _, _): __param; }).chargeAnimSpd, Float);
         }
-        (switch (arg0) { case __ClosureCtx_12468.Ctx(_, _, __param, _, _): __param; }).playChargeSfx(null, null, false, 0.0, null);
+        (switch (arg0) { case __ClosureCtx_12468.Ctx(_, _, __param, _, _): __param; }).playChargeSfx(null, null);
         var aTargetCy: Int = (switch (arg0) { case __ClosureCtx_12468.Ctx(__param, _, _, _, _): __param; }).aTarget.cy;
         var var25: Array<Int> = (switch (arg0) { case __ClosureCtx_12468.Ctx(_, _, _, __param, _): __param; });
         var25[0] = (switch (arg0) { case __ClosureCtx_12468.Ctx(__param, _, _, _, _): __param; }).aTarget.cx;
@@ -3374,7 +3374,7 @@ class Bomber extends en.Mob {
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = cast((switch (arg0) { case __ClosureCtx_12470.Ctx(_, __param, _): __param; }).execAnimSpd, Float);
         }
-        (switch (arg0) { case __ClosureCtx_12470.Ctx(_, _, __param): __param; }).playReleaseSfx(null, null, false, 0.0, null);
+        (switch (arg0) { case __ClosureCtx_12470.Ctx(_, _, __param): __param; }).playReleaseSfx(null, null);
     }
 
     public static function __anon_27545(arg0: __ClosureCtx_12474, inf: Float): Void {
@@ -3567,7 +3567,7 @@ class Bomber extends en.Mob {
         }
         var47.bump(var48 * (cast((switch (arg0) { case __ClosureCtx_12482.Ctx(_, _, __param): __param; }).data, Int) : Int) / 100.0 * cast((switch (arg0) { case __ClosureCtx_12482.Ctx(_, __param, _): __param; }).props.bump, Float) * 0.4, -cast((switch (arg0) { case __ClosureCtx_12482.Ctx(_, __param, _): __param; }).props.bump, Float), null);
         (switch (arg0) { case __ClosureCtx_12482.Ctx(__param, _, _): __param; }).lockAiS((switch (arg0) { case __ClosureCtx_12482.Ctx(_, __param, _): __param; }).lockAiAfter);
-        (switch (arg0) { case __ClosureCtx_12482.Ctx(_, _, __param): __param; }).playReleaseSfx(null, null, false, 0.0, null);
+        (switch (arg0) { case __ClosureCtx_12482.Ctx(_, _, __param): __param; }).playReleaseSfx(null, null);
         var e: Event = (switch (arg0) { case __ClosureCtx_12482.Ctx(__param, _, _): __param; })._level.lAudio.playEventOn((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_bomber_fly.wav", hxd.res.Sound); }) : hxd.res.Sound), (switch (arg0) { case __ClosureCtx_12482.Ctx(__param, _, _): __param; }), null, null, null);
         e.holdWhile(function(): Bool {
         if ((switch (arg0) { case __ClosureCtx_12482.Ctx(__param, _, _): __param; }).isFlying) {

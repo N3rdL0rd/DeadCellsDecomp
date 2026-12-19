@@ -5616,7 +5616,7 @@ class BoilerRoom extends en.Mob {
                 loop2.stack[loop2.stack.length - 1].speed = cast((switch (inf) { case __ClosureCtx_12410.Ctx(__param, _, _, _): __param; }).chargeAnimSpd, Float);
             }
         }
-        (switch (inf) { case __ClosureCtx_12410.Ctx(_, __param, _, _): __param; }).playChargeSfx(null, null, false, 0.0, null);
+        (switch (inf) { case __ClosureCtx_12410.Ctx(_, __param, _, _): __param; }).playChargeSfx(null, null);
         var var66: Array<Dynamic> = (switch (inf) { case __ClosureCtx_12410.Ctx(_, _, __param, _): __param; });
         var66[0] = false;
         var oneWayToDestroyCandidates2: Array<Dynamic> = (switch (inf) { case __ClosureCtx_12410.Ctx(_, _, _, __param): __param; }).oneWayToDestroyCandidates;
@@ -5899,7 +5899,7 @@ class BoilerRoom extends en.Mob {
     public static function __anon_27494(atk: __ClosureCtx_12415): Void {
         (switch (atk) { case __ClosureCtx_12415.Ctx(_, __param): __param; }).spr.get_anim().stopWithStateAnims();
         (switch (atk) { case __ClosureCtx_12415.Ctx(_, __param): __param; }).hasCCTarget = false;
-        (switch (atk) { case __ClosureCtx_12415.Ctx(__param, _): __param; }).playReleaseSfx(null, null, false, 0.0, null);
+        (switch (atk) { case __ClosureCtx_12415.Ctx(__param, _): __param; }).playReleaseSfx(null, null);
         (switch (atk) { case __ClosureCtx_12415.Ctx(_, __param): __param; })._level.viewport.shakeS(0.5, 0.3, 0.3);
         var tw2: Tweenie = (switch (atk) { case __ClosureCtx_12415.Ctx(_, __param): __param; }).tw;
         var _tween: Tween = tw2.create_(function(): Dynamic { return (switch (atk) { case __ClosureCtx_12415.Ctx(_, __param): __param; }).animPositionY; }, function(this_: Dynamic): Void { (switch (atk) { case __ClosureCtx_12415.Ctx(_, __param): __param; }).animPositionY = cast(this_, Float); }, null, ((switch (atk) { case __ClosureCtx_12415.Ctx(_, __param): __param; }).cy + (switch (atk) { case __ClosureCtx_12415.Ctx(_, __param): __param; }).yr) * 24.0 - (switch (atk) { case __ClosureCtx_12415.Ctx(_, __param): __param; }).hei * 0.5, TType.TElasticBoth, 300.0);
@@ -6186,7 +6186,7 @@ class BoilerRoom extends en.Mob {
                 loop2.stack[loop2.stack.length - 1].speed = cast((switch (arg0) { case __ClosureCtx_12423.Ctx(_, __param, _, _): __param; }).chargeAnimSpd, Float);
             }
         }
-        (switch (arg0) { case __ClosureCtx_12423.Ctx(_, _, __param, _): __param; }).playChargeSfx(null, null, false, 0.0, null);
+        (switch (arg0) { case __ClosureCtx_12423.Ctx(_, _, __param, _): __param; }).playChargeSfx(null, null);
         var var66: Array<Dynamic> = (switch (arg0) { case __ClosureCtx_12423.Ctx(_, _, _, __param): __param; });
         var66[0] = false;
         var oneWayToDestroyCandidates2: Array<Dynamic> = (switch (arg0) { case __ClosureCtx_12423.Ctx(__param, _, _, _): __param; }).oneWayToDestroyCandidates;
@@ -6469,7 +6469,7 @@ class BoilerRoom extends en.Mob {
     public static function __anon_27506(arg0: __ClosureCtx_12428): Void {
         (switch (arg0) { case __ClosureCtx_12428.Ctx(__param, _): __param; }).spr.get_anim().stopWithStateAnims();
         (switch (arg0) { case __ClosureCtx_12428.Ctx(__param, _): __param; }).hasCCTarget = false;
-        (switch (arg0) { case __ClosureCtx_12428.Ctx(_, __param): __param; }).playReleaseSfx(null, null, false, 0.0, null);
+        (switch (arg0) { case __ClosureCtx_12428.Ctx(_, __param): __param; }).playReleaseSfx(null, null);
         (switch (arg0) { case __ClosureCtx_12428.Ctx(__param, _): __param; })._level.viewport.shakeS(0.5, 0.3, 0.3);
         var tw2: Tweenie = (switch (arg0) { case __ClosureCtx_12428.Ctx(__param, _): __param; }).tw;
         
@@ -6510,7 +6510,7 @@ class BoilerRoom extends en.Mob {
                 loop2.stack[loop2.stack.length - 1].speed = cast((switch (arg0) { case __ClosureCtx_12436.Ctx(_, __param, _, _): __param; }).chargeAnimSpd, Float);
             }
         }
-        (switch (arg0) { case __ClosureCtx_12436.Ctx(_, _, _, __param): __param; }).playChargeSfx(null, null, false, 0.0, null);
+        (switch (arg0) { case __ClosureCtx_12436.Ctx(_, _, _, __param): __param; }).playChargeSfx(null, null);
         var var58: Array<Dynamic> = (switch (arg0) { case __ClosureCtx_12436.Ctx(_, _, __param, _): __param; });
         var58[0] = false;
         var oneWayToDestroyCandidates2: Array<Dynamic> = (switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).oneWayToDestroyCandidates;
@@ -6583,7 +6583,7 @@ class BoilerRoom extends en.Mob {
     public static function __anon_27523(arg0: __ClosureCtx_12441): Void {
         (switch (arg0) { case __ClosureCtx_12441.Ctx(__param, _): __param; }).spr.get_anim().stopWithStateAnims();
         (switch (arg0) { case __ClosureCtx_12441.Ctx(__param, _): __param; }).hasCCTarget = false;
-        (switch (arg0) { case __ClosureCtx_12441.Ctx(_, __param): __param; }).playReleaseSfx(null, null, false, 0.0, null);
+        (switch (arg0) { case __ClosureCtx_12441.Ctx(_, __param): __param; }).playReleaseSfx(null, null);
         (switch (arg0) { case __ClosureCtx_12441.Ctx(__param, _): __param; })._level.viewport.shakeS(0.5, 0.3, 0.3);
         var currentCX: Int = Std.int((switch (arg0) { case __ClosureCtx_12441.Ctx(__param, _): __param; }).get_targetSprPosX() * 0.041666666666666664);
         var currentCY: Int = Std.int((switch (arg0) { case __ClosureCtx_12441.Ctx(__param, _): __param; }).get_targetSprPosY() * 0.041666666666666664);

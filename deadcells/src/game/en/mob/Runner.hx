@@ -392,7 +392,7 @@ class Runner extends en.Mob {
         atk.addFrontRect(3.5, 2.0, null, null, null);
         atk.dynOnChargeStart = () -> {
         this.spr.get_anim().play("atkLoad", null, null).loop(null);
-        atk.playChargeSfx(null, null, false, 0.0, null);
+        atk.playChargeSfx(null, null);
         return;
     };
         atk.dynOnAttackAnim = function(): Void { __anon_28466(__ClosureCtx_13717.Ctx(atk, this)); };
@@ -404,7 +404,7 @@ class Runner extends en.Mob {
         var atk1: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
         atk1.addSurroundingCircle(inf1.radius);
         atk1.canUse = () -> !this.moveBlocked();
-        atk1.dynOnChargeStart = function(): Void { atk1.playChargeSfx(null, null, false, 0.0, null); };
+        atk1.dynOnChargeStart = function(): Void { atk1.playChargeSfx(null, null); };
         atk1.dynOnCharging = function(r): Void { this._level.fx.chargeCaster(this, r, 16745984); };
         atk1.dynOnChargeComplete = () -> {
         var var55: Int;
@@ -427,7 +427,7 @@ class Runner extends en.Mob {
         this.dir = var62;
         this.setPosCase(this.tcx, this.tcy, null, null);
         this.interruptRunningEliteSkills();
-        atk1.playReleaseSfx(null, null, false, 0.0, null);
+        atk1.playReleaseSfx(null, null);
         return;
     };
     }
@@ -930,7 +930,7 @@ class Runner extends en.Mob {
 
     public static function __anon_28466(atk: __ClosureCtx_13717): Void {
         (switch (atk) { case __ClosureCtx_13717.Ctx(_, __param): __param; }).spr.get_anim().play("atk", null, null);
-        (switch (atk) { case __ClosureCtx_13717.Ctx(__param, _): __param; }).playReleaseSfx(null, null, false, 0.0, null);
+        (switch (atk) { case __ClosureCtx_13717.Ctx(__param, _): __param; }).playReleaseSfx(null, null);
     }
 
     public static function __anon_28467(atk: __ClosureCtx_13717): Void {

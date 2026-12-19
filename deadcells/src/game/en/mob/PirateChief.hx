@@ -338,7 +338,7 @@ class PirateChief extends en.Mob {
         var1[0] = false;
         if (this.hitCounts == null) {
             this.spr.get_anim().play("bashLoad", null, null).loop(null);
-            this.bashAtk.playChargeSfx(null, null, false, 0.0, null);
+            this.bashAtk.playChargeSfx(null, null);
             this.hitCounts = 0;
         }
         if (this.aTarget != null) {
@@ -413,7 +413,7 @@ class PirateChief extends en.Mob {
         var arg0Cd: tool.Cooldown = this.cd;
         arg0Cd._setF(2118123520, (5.0 + Math.random() * 5.0) * this.cd.baseFps, false);
         this.spr.get_anim().play("atkLoad", null, null).loop(null);
-        this.bombAtk.playChargeSfx(null, null, false, 0.0, null);
+        this.bombAtk.playChargeSfx(null, null);
     };
         this.bombAtk.dynOnAttackAnim = function(): Void {
             this.spr.get_anim().play("atk", null, null);
@@ -425,7 +425,7 @@ class PirateChief extends en.Mob {
         var b: en.gr.RollingBomb = new en.gr.RollingBomb(this, cast(inf1.props.triggerDelay, Float), false, 0.25, cast 1);
         b.init();
         b.onTrigger = () -> this.explosion(inf1, b);
-        this.bombAtk.playReleaseSfx(null, null, false, 0.0, null);
+        this.bombAtk.playReleaseSfx(null, null);
         return;
     };
     }
@@ -2557,7 +2557,7 @@ class PirateChief extends en.Mob {
         var var13: Null<Float> = 0.75;
         var var14: Null<Float> = (this.affects[133].length > 0 ? super.get_slowFactor() : cast 1);
         fx2.playEnmAnim("trackerAtkFx/fxTrackerAtk", var97, var105, dir2, var13, var14, null);
-        this.bashAtk.playReleaseSfx(null, null, false, 0.0, null);
+        this.bashAtk.playReleaseSfx(null, null);
         var dir3: Int = this.dir;
         var var120: Float;
         if (super.get_pf() == null) {

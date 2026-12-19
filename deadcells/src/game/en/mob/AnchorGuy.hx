@@ -317,7 +317,7 @@ class AnchorGuy extends en.Mob {
         a.canUse = this.isAnchorMode;
         a.dynOnChargeStart = () -> {
         this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null);
-        a.playChargeSfx(null, null, false, 0.0, null);
+        a.playChargeSfx(null, null);
         this.anchorTargetCX = this.aTarget.cx;
         this.anchorTargetCY = this.aTarget.cy;
         return;
@@ -335,7 +335,7 @@ class AnchorGuy extends en.Mob {
         a.dynOnChargeComplete = function(): Void { __anon_27311(__ClosureCtx_12165.Ctx(inf, this)); };
         a.dynOnAttackAnim = () -> {
         this.spr.get_anim().play(inf.execAnim, null, null);
-        a.playReleaseSfx(null, null, false, 0.0, null);
+        a.playReleaseSfx(null, null);
         return;
     };
         a.dynOnTouchEntity = (e) -> {};
@@ -366,7 +366,7 @@ class AnchorGuy extends en.Mob {
         if (!loop2.destroyed && loop2.stack.length > 0) {
             loop2.stack[loop2.stack.length - 1].speed = cast(inf1.chargeAnimSpd, Float);
         }
-        atk.playChargeSfx(null, null, false, 0.0, null);
+        atk.playChargeSfx(null, null);
         var oneWayToDestroyCandidates2: Array<Dynamic> = this.oneWayToDestroyCandidates;
         oneWayToDestroyCandidates2.splice(0, oneWayToDestroyCandidates2.length);
         for (entity in this._level.listCurrentQuadElements) {
@@ -381,7 +381,7 @@ class AnchorGuy extends en.Mob {
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = cast(inf1.execAnimSpd, Float);
         }
-        atk.playReleaseSfx(null, null, false, 0.0, null);
+        atk.playReleaseSfx(null, null);
         return;
     };
         var var74: (Void -> Array<Dynamic>) = () -> {

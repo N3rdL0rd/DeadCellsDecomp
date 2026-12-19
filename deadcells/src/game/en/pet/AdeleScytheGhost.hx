@@ -430,7 +430,7 @@ class AdeleScytheGhost extends en.Mob {
             return;
         }
         this.aTarget = this.chargeTarget;
-        this.charge.playChargeSfx(null, null, false, 0.0, null);
+        this.charge.playChargeSfx(null, null);
         this._level.fx.wakeUp(this);
         this._level.fx.landDirt((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0);
         var arg0Cd: tool.Cooldown = this.cd;
@@ -520,7 +520,7 @@ class AdeleScytheGhost extends en.Mob {
         this.explosion = super.createOldMobSkill(this.explosionInf);
         this.explosion.dynOnChargeStart = function() {
         this.explosion.interrupt();
-        this.explosion.playReleaseSfx(null, null, false, 0.0, null);
+        this.explosion.playReleaseSfx(null, null);
         this.explode();
     };
         this.teleportInf = super.getOldSkillInfos("teleport");
@@ -535,7 +535,7 @@ class AdeleScytheGhost extends en.Mob {
             this.teleport.interrupt();
             return;
         }
-        this.teleport.playChargeSfx(null, null, false, 0.0, null);
+        this.teleport.playChargeSfx(null, null);
         if (this.tw != null && this.spr != null && this.teleportInf != null) {
             var arg0Tw: Tweenie = this.tw;
             var var13: (Void -> Dynamic) = () -> this.spr.alpha;
@@ -570,7 +570,7 @@ class AdeleScytheGhost extends en.Mob {
             this.hasGravity = false;
             this.cy += this.flyingOffsetCy;
         }
-        this.teleport.playReleaseSfx(null, null, false, 0.0, null);
+        this.teleport.playReleaseSfx(null, null);
         this.lookAt(this.parent);
         if (this.tw != null && this.spr != null && this.teleportInf != null) {
             var arg0Tw: Tweenie = this.tw;

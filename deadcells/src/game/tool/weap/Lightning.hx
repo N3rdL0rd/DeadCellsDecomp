@@ -20,7 +20,7 @@ class Lightning extends tool.Cooldown.Weapon {
         for (s in this.skills) {
             s.dynOnChargeStart = () -> {
         this.ticks = 0;
-        s.playChargeSfx(null, null, false, 0.0, null);
+        s.playChargeSfx(null, null);
         this.owner.weaponsManager.onWeaponExecute(this);
         return;
     };

@@ -256,7 +256,7 @@ class Blobby extends en.Mob {
             play2.stack[play2.stack.length - 1].speed = cast(inf1.chargeAnimSpd, Float);
         }
         play2.stopOnLastFrame();
-        atk1.playChargeSfx(null, null, false, 0.0, null);
+        atk1.playChargeSfx(null, null);
         return;
     };
         atk1.dynOnCharging = (inf) -> {
@@ -292,7 +292,7 @@ class Blobby extends en.Mob {
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = cast(inf1.execAnimSpd, Float);
         }
-        atk1.playReleaseSfx(null, null, false, 0.0, null);
+        atk1.playReleaseSfx(null, null);
         var start: Int = -3;
         var stop: Int = 6;
         var count: Int = 4;
@@ -994,7 +994,7 @@ class Blobby extends en.Mob {
                 var704 = false;
             }
             if (!var704) {
-                atk1.playHitSfx(null, null, false, 0.0, null);
+                atk1.playHitSfx(null, null);
             }
         }
         return;
@@ -1081,7 +1081,7 @@ class Blobby extends en.Mob {
             play2.stack[play2.stack.length - 1].speed = cast(inf2.chargeAnimSpd, Float);
         }
         play2.stopOnLastFrame();
-        atk2.playChargeSfx(null, null, false, 0.0, null);
+        atk2.playChargeSfx(null, null);
         return;
     };
         atk2.dynOnAnnounce = function() {
@@ -1092,7 +1092,7 @@ class Blobby extends en.Mob {
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = cast(inf2.execAnimSpd, Float);
         }
-        atk2.playReleaseSfx(null, null, false, 0.0, null);
+        atk2.playReleaseSfx(null, null);
         return;
     };
         var var30: (Void -> ((Entity, tool.atk.AttackData) -> Void)) = () -> {
@@ -1361,7 +1361,7 @@ class Blobby extends en.Mob {
         fx2.dirtExplosion(var22 * 24.0, var29 * 24.0, radius2, cast(flesh12, Int), cast((switch (inf) { case __ClosureCtx_12355.Ctx(_, _, __param): __param; })._infos.flesh2, Int), true);
     }, cast((switch (inf) { case __ClosureCtx_12355.Ctx(__param, _, _): __param; }).props.delay, Float));
         (switch (inf) { case __ClosureCtx_12355.Ctx(_, _, __param): __param; }).spr.get_anim().play("stunIdle", null, null).stopOnLastFrame().reverse();
-        (switch (inf) { case __ClosureCtx_12355.Ctx(_, __param, _): __param; }).playChargeSfx(null, null, false, 0.0, null);
+        (switch (inf) { case __ClosureCtx_12355.Ctx(_, __param, _): __param; }).playChargeSfx(null, null);
     }
 
     public static function __anon_27445(inf: __ClosureCtx_12355): Void {
@@ -2347,7 +2347,7 @@ class Blobby extends en.Mob {
         var87 = var1056;
         _tween.update(var87);
         (switch (inf) { case __ClosureCtx_12355.Ctx(_, _, __param): __param; }).spr.get_anim().play("stun", null, null);
-        (switch (inf) { case __ClosureCtx_12355.Ctx(_, __param, _): __param; }).playReleaseSfx(null, null, false, 0.0, null);
+        (switch (inf) { case __ClosureCtx_12355.Ctx(_, __param, _): __param; }).playReleaseSfx(null, null);
     }
 
     public static function __anon_27460(arg0: __ClosureCtx_12369, inf: Entity, b: tool.atk.AttackData): Void {

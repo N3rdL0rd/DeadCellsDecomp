@@ -130,7 +130,7 @@ class TeleJump extends tool.skill.OldMobSkill {
             this.owner.spr.get_anim().stopWithStateAnims();
             this.owner.cd._setS(73400320, 99999.0, false);
             (cast this.owner : en.Mob).interruptRunningEliteSkills();
-            super.playReleaseSfx(null, null, false, 0.0, null);
+            super.playReleaseSfx(null, null);
             this.onExecuteSucceed();
         } else {
             super.interrupt();
@@ -359,7 +359,7 @@ class TeleJump extends tool.skill.OldMobSkill {
                 owner4.bump(var101, 0.0, true);
             }
         }
-        super.playHitSfx(null, null, false, 0.0, null);
+        super.playHitSfx(null, null);
         var ownerCd: tool.Cooldown = this.owner.cd;
         ownerCd._unsetK(73400320);
         var ownerCd2: tool.Cooldown = this.owner.cd;
