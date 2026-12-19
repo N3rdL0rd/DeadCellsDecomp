@@ -322,12 +322,8 @@ class LightningWall extends en.LevelTrap {
                     } else {
                         var var31: SpotFlags;
                         var31 = var93.fastSpots[var100];
-                        if (var31 != null) {
-                            var var108: Int = (31 < 28 ? var31.high : var31.low);
-                            var30 = var108 & 1 << 28 != 0;
-                        } else {
-                            var30 = false;
-                        }
+                        var spotK: Int = 28;
+                        if (var31 != null && (spotK > 31 ? var31.high : var31.low) & 1 << spotK != 0) { var30 = true; } else { var30 = false; }
                     }
                     var113 = !var30;
                 } else {

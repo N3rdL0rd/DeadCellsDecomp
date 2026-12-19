@@ -366,12 +366,7 @@ class Crusher extends en.Active {
                 } else {
                     var var45: SpotFlags;
                     var45 = var251.fastSpots[var256];
-                    if (var45 != null) {
-                        var var261: Int = (var253 > 31 ? var45.high : var45.low);
-                        var44 = var261 & 1 << var253 != 0;
-                    } else {
-                        var44 = false;
-                    }
+                    if (var45 != null && (var253 > 31 ? var45.high : var45.low) & 1 << var253 != 0) { var44 = true; } else { var44 = false; }
                 }
             } else {
                 var44 = true;
@@ -444,12 +439,7 @@ class Crusher extends en.Active {
                     } else {
                         var var368: SpotFlags;
                         var368 = var358.fastSpots[var363];
-                        if (var368 != null) {
-                            var var372: Int = (var360 > 31 ? var368.high : var368.low);
-                            var48 = var372 & 1 << var360 != 0;
-                        } else {
-                            var48 = false;
-                        }
+                        if (var368 != null && (var360 > 31 ? var368.high : var368.low) & 1 << var360 != 0) { var48 = true; } else { var48 = false; }
                     }
                 } else {
                     var48 = true;
@@ -575,12 +565,7 @@ class Crusher extends en.Active {
                         } else {
                             var var497: SpotFlags;
                             var497 = var487.fastSpots[var492];
-                            if (var497 != null) {
-                                var var501: Int = (var489 > 31 ? var497.high : var497.low);
-                                var63 = var501 & 1 << var489 != 0;
-                            } else {
-                                var63 = false;
-                            }
+                            if (var497 != null && (var489 > 31 ? var497.high : var497.low) & 1 << var489 != 0) { var63 = true; } else { var63 = false; }
                         }
                     } else {
                         var63 = true;
@@ -683,12 +668,7 @@ class Crusher extends en.Active {
                         } else {
                             var var620: SpotFlags;
                             var620 = var609.fastSpots[var614];
-                            if (var620 != null) {
-                                var var624: Int = (var611 > 31 ? var620.high : var620.low);
-                                var617 = var624 & 1 << var611 != 0;
-                            } else {
-                                var617 = false;
-                            }
+                            if (var620 != null && (var611 > 31 ? var620.high : var620.low) & 1 << var611 != 0) { var617 = true; } else { var617 = false; }
                         }
                     } else {
                         var617 = true;

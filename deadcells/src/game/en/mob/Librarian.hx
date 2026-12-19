@@ -688,16 +688,7 @@ class Librarian extends en.Mob {
                             var40 = false;
                         } else {
                             var41 = var248.fastSpots[var253];
-                            if (var41 != null) {
-                                if (var250 > 31) {
-                                    var258 = var41.high;
-                                } else {
-                                    var258 = var41.low;
-                                }
-                                var40 = var258 & 1 << var250 != 0;
-                            } else {
-                                var40 = false;
-                            }
+                            if (var41 != null && (var250 > 31 ? var41.high : var41.low) & 1 << var250 != 0) { var40 = true; } else { var40 = false; }
                         }
                     } else {
                         var40 = true;
@@ -763,16 +754,7 @@ class Librarian extends en.Mob {
                                 var45 = false;
                             } else {
                                 var365 = var355.fastSpots[var360];
-                                if (var365 != null) {
-                                    if (var357 > 31) {
-                                        var369 = var365.high;
-                                    } else {
-                                        var369 = var365.low;
-                                    }
-                                    var45 = var369 & 1 << var357 != 0;
-                                } else {
-                                    var45 = false;
-                                }
+                                if (var365 != null && (var357 > 31 ? var365.high : var365.low) & 1 << var357 != 0) { var45 = true; } else { var45 = false; }
                             }
                         } else {
                             var45 = true;
@@ -885,16 +867,7 @@ class Librarian extends en.Mob {
                                         var60 = false;
                                     } else {
                                         var494 = var484.fastSpots[var489];
-                                        if (var494 != null) {
-                                            if (var486 > 31) {
-                                                var498 = var494.high;
-                                            } else {
-                                                var498 = var494.low;
-                                            }
-                                            var60 = var498 & 1 << var486 != 0;
-                                        } else {
-                                            var60 = false;
-                                        }
+                                        if (var494 != null && (var486 > 31 ? var494.high : var494.low) & 1 << var486 != 0) { var60 = true; } else { var60 = false; }
                                     }
                                 } else {
                                     var60 = true;
@@ -985,16 +958,7 @@ class Librarian extends en.Mob {
                                         var614 = false;
                                     } else {
                                         var617 = var606.fastSpots[var611];
-                                        if (var617 != null) {
-                                            if (var608 > 31) {
-                                                var621 = var617.high;
-                                            } else {
-                                                var621 = var617.low;
-                                            }
-                                            var614 = var621 & 1 << var608 != 0;
-                                        } else {
-                                            var614 = false;
-                                        }
+                                        if (var617 != null && (var608 > 31 ? var617.high : var617.low) & 1 << var608 != 0) { var614 = true; } else { var614 = false; }
                                     }
                                 } else {
                                     var614 = true;

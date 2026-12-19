@@ -596,12 +596,7 @@ class Worm extends en.Mob {
                                     } else {
                                         var var56: SpotFlags;
                                         var56 = var338.fastSpots[var343];
-                                        if (var56 != null) {
-                                            var var348: Int = (var340 > 31 ? var56.high : var56.low);
-                                            var55 = var348 & 1 << var340 != 0;
-                                        } else {
-                                            var55 = false;
-                                        }
+                                        if (var56 != null && (var340 > 31 ? var56.high : var56.low) & 1 << var340 != 0) { var55 = true; } else { var55 = false; }
                                     }
                                 } else {
                                     var55 = true;
@@ -674,12 +669,7 @@ class Worm extends en.Mob {
                                         } else {
                                             var var455: SpotFlags;
                                             var455 = var445.fastSpots[var450];
-                                            if (var455 != null) {
-                                                var var459: Int = (var447 > 31 ? var455.high : var455.low);
-                                                var59 = var459 & 1 << var447 != 0;
-                                            } else {
-                                                var59 = false;
-                                            }
+                                            if (var455 != null && (var447 > 31 ? var455.high : var455.low) & 1 << var447 != 0) { var59 = true; } else { var59 = false; }
                                         }
                                     } else {
                                         var59 = true;
@@ -831,12 +821,7 @@ class Worm extends en.Mob {
                                                     fastSpots2 = cast var574.fastSpots;
                                                     var var584: SpotFlags;
                                                     var584 = var574.fastSpots[var579];
-                                                    if (var584 != null) {
-                                                        var var588: Int = (var576 > 31 ? var584.high : var584.low);
-                                                        var74 = var588 & 1 << var576 != 0;
-                                                    } else {
-                                                        var74 = false;
-                                                    }
+                                                    if (var584 != null && (var576 > 31 ? var584.high : var584.low) & 1 << var576 != 0) { var74 = true; } else { var74 = false; }
                                                 }
                                             } else {
                                                 var74 = true;
@@ -953,12 +938,7 @@ class Worm extends en.Mob {
                                                     fastSpots3 = cast var696.fastSpots;
                                                     var var707: SpotFlags;
                                                     var707 = var696.fastSpots[var701];
-                                                    if (var707 != null) {
-                                                        var var711: Int = (var698 > 31 ? var707.high : var707.low);
-                                                        var704 = var711 & 1 << var698 != 0;
-                                                    } else {
-                                                        var704 = false;
-                                                    }
+                                                    if (var707 != null && (var698 > 31 ? var707.high : var707.low) & 1 << var698 != 0) { var704 = true; } else { var704 = false; }
                                                 }
                                             } else {
                                                 var704 = true;
@@ -1276,12 +1256,7 @@ class Worm extends en.Mob {
                                     } else {
                                         var var1091: SpotFlags;
                                         var1091 = var1080.fastSpots[var1085];
-                                        if (var1091 != null) {
-                                            var var1095: Int = (var1082 > 31 ? var1091.high : var1091.low);
-                                            var1088 = var1095 & 1 << var1082 != 0;
-                                        } else {
-                                            var1088 = false;
-                                        }
+                                        if (var1091 != null && (var1082 > 31 ? var1091.high : var1091.low) & 1 << var1082 != 0) { var1088 = true; } else { var1088 = false; }
                                     }
                                 } else {
                                     var1088 = true;
@@ -1354,12 +1329,7 @@ class Worm extends en.Mob {
                                         } else {
                                             var var1205: SpotFlags;
                                             var1205 = var1194.fastSpots[var1199];
-                                            if (var1205 != null) {
-                                                var var1209: Int = (var1196 > 31 ? var1205.high : var1205.low);
-                                                var1202 = var1209 & 1 << var1196 != 0;
-                                            } else {
-                                                var1202 = false;
-                                            }
+                                            if (var1205 != null && (var1196 > 31 ? var1205.high : var1205.low) & 1 << var1196 != 0) { var1202 = true; } else { var1202 = false; }
                                         }
                                     } else {
                                         var1202 = true;
@@ -1511,12 +1481,7 @@ class Worm extends en.Mob {
                                                     fastSpots4 = cast var1338.fastSpots;
                                                     var var1349: SpotFlags;
                                                     var1349 = var1338.fastSpots[var1343];
-                                                    if (var1349 != null) {
-                                                        var var1353: Int = (var1340 > 31 ? var1349.high : var1349.low);
-                                                        var1346 = var1353 & 1 << var1340 != 0;
-                                                    } else {
-                                                        var1346 = false;
-                                                    }
+                                                    if (var1349 != null && (var1340 > 31 ? var1349.high : var1349.low) & 1 << var1340 != 0) { var1346 = true; } else { var1346 = false; }
                                                 }
                                             } else {
                                                 var1346 = true;
@@ -1633,12 +1598,7 @@ class Worm extends en.Mob {
                                                     fastSpots5 = cast var1461.fastSpots;
                                                     var var1472: SpotFlags;
                                                     var1472 = var1461.fastSpots[var1466];
-                                                    if (var1472 != null) {
-                                                        var var1476: Int = (var1463 > 31 ? var1472.high : var1472.low);
-                                                        var1469 = var1476 & 1 << var1463 != 0;
-                                                    } else {
-                                                        var1469 = false;
-                                                    }
+                                                    if (var1472 != null && (var1463 > 31 ? var1472.high : var1472.low) & 1 << var1463 != 0) { var1469 = true; } else { var1469 = false; }
                                                 }
                                             } else {
                                                 var1469 = true;

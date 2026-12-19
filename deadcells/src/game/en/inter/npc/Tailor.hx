@@ -507,12 +507,7 @@ class Tailor extends en.inter.Npc {
                         } else {
                             var var45: SpotFlags;
                             var45 = var247.fastSpots[var252];
-                            if (var45 != null) {
-                                var var257: Int = (var249 > 31 ? var45.high : var45.low);
-                                var44 = var257 & 1 << var249 != 0;
-                            } else {
-                                var44 = false;
-                            }
+                            if (var45 != null && (var249 > 31 ? var45.high : var45.low) & 1 << var249 != 0) { var44 = true; } else { var44 = false; }
                         }
                     } else {
                         var44 = true;
@@ -585,12 +580,7 @@ class Tailor extends en.inter.Npc {
                             } else {
                                 var var364: SpotFlags;
                                 var364 = var354.fastSpots[var359];
-                                if (var364 != null) {
-                                    var var368: Int = (var356 > 31 ? var364.high : var364.low);
-                                    var49 = var368 & 1 << var356 != 0;
-                                } else {
-                                    var49 = false;
-                                }
+                                if (var364 != null && (var356 > 31 ? var364.high : var364.low) & 1 << var356 != 0) { var49 = true; } else { var49 = false; }
                             }
                         } else {
                             var49 = true;
@@ -728,12 +718,7 @@ class Tailor extends en.inter.Npc {
                                     } else {
                                         var var493: SpotFlags;
                                         var493 = var483.fastSpots[var488];
-                                        if (var493 != null) {
-                                            var var497: Int = (var485 > 31 ? var493.high : var493.low);
-                                            var64 = var497 & 1 << var485 != 0;
-                                        } else {
-                                            var64 = false;
-                                        }
+                                        if (var493 != null && (var485 > 31 ? var493.high : var493.low) & 1 << var485 != 0) { var64 = true; } else { var64 = false; }
                                     }
                                 } else {
                                     var64 = true;
@@ -836,12 +821,7 @@ class Tailor extends en.inter.Npc {
                                     } else {
                                         var var616: SpotFlags;
                                         var616 = var605.fastSpots[var610];
-                                        if (var616 != null) {
-                                            var var620: Int = (var607 > 31 ? var616.high : var616.low);
-                                            var613 = var620 & 1 << var607 != 0;
-                                        } else {
-                                            var613 = false;
-                                        }
+                                        if (var616 != null && (var607 > 31 ? var616.high : var616.low) & 1 << var607 != 0) { var613 = true; } else { var613 = false; }
                                     }
                                 } else {
                                     var613 = true;

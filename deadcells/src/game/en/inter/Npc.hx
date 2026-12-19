@@ -281,12 +281,7 @@ class Npc extends en.Interactive {
                         } else {
                             var var45: SpotFlags;
                             var45 = var263.fastSpots[var268];
-                            if (var45 != null) {
-                                var var273: Int = (var265 > 31 ? var45.high : var45.low);
-                                var44 = var273 & 1 << var265 != 0;
-                            } else {
-                                var44 = false;
-                            }
+                            if (var45 != null && (var265 > 31 ? var45.high : var45.low) & 1 << var265 != 0) { var44 = true; } else { var44 = false; }
                         }
                     } else {
                         var44 = true;
@@ -359,12 +354,7 @@ class Npc extends en.Interactive {
                             } else {
                                 var var380: SpotFlags;
                                 var380 = var370.fastSpots[var375];
-                                if (var380 != null) {
-                                    var var384: Int = (var372 > 31 ? var380.high : var380.low);
-                                    var49 = var384 & 1 << var372 != 0;
-                                } else {
-                                    var49 = false;
-                                }
+                                if (var380 != null && (var372 > 31 ? var380.high : var380.low) & 1 << var372 != 0) { var49 = true; } else { var49 = false; }
                             }
                         } else {
                             var49 = true;
@@ -502,12 +492,7 @@ class Npc extends en.Interactive {
                                     } else {
                                         var var509: SpotFlags;
                                         var509 = var499.fastSpots[var504];
-                                        if (var509 != null) {
-                                            var var513: Int = (var501 > 31 ? var509.high : var509.low);
-                                            var64 = var513 & 1 << var501 != 0;
-                                        } else {
-                                            var64 = false;
-                                        }
+                                        if (var509 != null && (var501 > 31 ? var509.high : var509.low) & 1 << var501 != 0) { var64 = true; } else { var64 = false; }
                                     }
                                 } else {
                                     var64 = true;
@@ -610,12 +595,7 @@ class Npc extends en.Interactive {
                                     } else {
                                         var var632: SpotFlags;
                                         var632 = var621.fastSpots[var626];
-                                        if (var632 != null) {
-                                            var var636: Int = (var623 > 31 ? var632.high : var632.low);
-                                            var629 = var636 & 1 << var623 != 0;
-                                        } else {
-                                            var629 = false;
-                                        }
+                                        if (var632 != null && (var623 > 31 ? var632.high : var632.low) & 1 << var623 != 0) { var629 = true; } else { var629 = false; }
                                     }
                                 } else {
                                     var629 = true;
@@ -866,12 +846,7 @@ class Npc extends en.Interactive {
                         } else {
                             var var45: SpotFlags;
                             var45 = var263.fastSpots[var268];
-                            if (var45 != null) {
-                                var var273: Int = (var265 > 31 ? var45.high : var45.low);
-                                var44 = var273 & 1 << var265 != 0;
-                            } else {
-                                var44 = false;
-                            }
+                            if (var45 != null && (var265 > 31 ? var45.high : var45.low) & 1 << var265 != 0) { var44 = true; } else { var44 = false; }
                         }
                     } else {
                         var44 = true;
@@ -944,12 +919,7 @@ class Npc extends en.Interactive {
                             } else {
                                 var var380: SpotFlags;
                                 var380 = var370.fastSpots[var375];
-                                if (var380 != null) {
-                                    var var384: Int = (var372 > 31 ? var380.high : var380.low);
-                                    var49 = var384 & 1 << var372 != 0;
-                                } else {
-                                    var49 = false;
-                                }
+                                if (var380 != null && (var372 > 31 ? var380.high : var380.low) & 1 << var372 != 0) { var49 = true; } else { var49 = false; }
                             }
                         } else {
                             var49 = true;
@@ -1087,12 +1057,7 @@ class Npc extends en.Interactive {
                                     } else {
                                         var var509: SpotFlags;
                                         var509 = var499.fastSpots[var504];
-                                        if (var509 != null) {
-                                            var var513: Int = (var501 > 31 ? var509.high : var509.low);
-                                            var64 = var513 & 1 << var501 != 0;
-                                        } else {
-                                            var64 = false;
-                                        }
+                                        if (var509 != null && (var501 > 31 ? var509.high : var509.low) & 1 << var501 != 0) { var64 = true; } else { var64 = false; }
                                     }
                                 } else {
                                     var64 = true;
@@ -1195,12 +1160,7 @@ class Npc extends en.Interactive {
                                     } else {
                                         var var632: SpotFlags;
                                         var632 = var621.fastSpots[var626];
-                                        if (var632 != null) {
-                                            var var636: Int = (var623 > 31 ? var632.high : var632.low);
-                                            var629 = var636 & 1 << var623 != 0;
-                                        } else {
-                                            var629 = false;
-                                        }
+                                        if (var632 != null && (var623 > 31 ? var632.high : var632.low) & 1 << var623 != 0) { var629 = true; } else { var629 = false; }
                                     }
                                 } else {
                                     var629 = true;

@@ -795,12 +795,7 @@ class DarknessRemover extends en.Interactive {
                                     fastSpots2 = cast var295.fastSpots;
                                     var var50: SpotFlags;
                                     var50 = var295.fastSpots[var300];
-                                    if (var50 != null) {
-                                        var var307: Int = (var297 > 31 ? var50.high : var50.low);
-                                        var49 = var307 & 1 << var297 != 0;
-                                    } else {
-                                        var49 = false;
-                                    }
+                                    if (var50 != null && (var297 > 31 ? var50.high : var50.low) & 1 << var297 != 0) { var49 = true; } else { var49 = false; }
                                 }
                             } else {
                                 var49 = true;
@@ -891,12 +886,7 @@ class DarknessRemover extends en.Interactive {
                                         fastSpots3 = cast var404.fastSpots;
                                         var var414: SpotFlags;
                                         var414 = var404.fastSpots[var409];
-                                        if (var414 != null) {
-                                            var var418: Int = (var406 > 31 ? var414.high : var414.low);
-                                            var52 = var418 & 1 << var406 != 0;
-                                        } else {
-                                            var52 = false;
-                                        }
+                                        if (var414 != null && (var406 > 31 ? var414.high : var414.low) & 1 << var406 != 0) { var52 = true; } else { var52 = false; }
                                     }
                                 } else {
                                     var52 = true;
@@ -1036,12 +1026,7 @@ class DarknessRemover extends en.Interactive {
                                                 fastSpots4 = cast var533.fastSpots;
                                                 var var543: SpotFlags;
                                                 var543 = var533.fastSpots[var538];
-                                                if (var543 != null) {
-                                                    var var547: Int = (var535 > 31 ? var543.high : var543.low);
-                                                    var67 = var547 & 1 << var535 != 0;
-                                                } else {
-                                                    var67 = false;
-                                                }
+                                                if (var543 != null && (var535 > 31 ? var543.high : var543.low) & 1 << var535 != 0) { var67 = true; } else { var67 = false; }
                                             }
                                         } else {
                                             var67 = true;
@@ -1146,12 +1131,7 @@ class DarknessRemover extends en.Interactive {
                                                 fastSpots5 = cast var655.fastSpots;
                                                 var var666: SpotFlags;
                                                 var666 = var655.fastSpots[var660];
-                                                if (var666 != null) {
-                                                    var var670: Int = (var657 > 31 ? var666.high : var666.low);
-                                                    var663 = var670 & 1 << var657 != 0;
-                                                } else {
-                                                    var663 = false;
-                                                }
+                                                if (var666 != null && (var657 > 31 ? var666.high : var666.low) & 1 << var657 != 0) { var663 = true; } else { var663 = false; }
                                             }
                                         } else {
                                             var663 = true;

@@ -604,12 +604,7 @@ class TeleJump extends tool.skill.OldMobSkill {
                                 fastSpots2 = cast var393.fastSpots;
                                 var var67: SpotFlags;
                                 var67 = var393.fastSpots[var398];
-                                if (var67 != null) {
-                                    var var405: Int = (var395 > 31 ? var67.high : var67.low);
-                                    var66 = var405 & 1 << var395 != 0;
-                                } else {
-                                    var66 = false;
-                                }
+                                if (var67 != null && (var395 > 31 ? var67.high : var67.low) & 1 << var395 != 0) { var66 = true; } else { var66 = false; }
                             }
                         } else {
                             var66 = true;
@@ -700,12 +695,7 @@ class TeleJump extends tool.skill.OldMobSkill {
                                     fastSpots3 = cast var502.fastSpots;
                                     var var512: SpotFlags;
                                     var512 = var502.fastSpots[var507];
-                                    if (var512 != null) {
-                                        var var516: Int = (var504 > 31 ? var512.high : var512.low);
-                                        var70 = var516 & 1 << var504 != 0;
-                                    } else {
-                                        var70 = false;
-                                    }
+                                    if (var512 != null && (var504 > 31 ? var512.high : var512.low) & 1 << var504 != 0) { var70 = true; } else { var70 = false; }
                                 }
                             } else {
                                 var70 = true;
@@ -845,12 +835,7 @@ class TeleJump extends tool.skill.OldMobSkill {
                                             fastSpots4 = cast var631.fastSpots;
                                             var var641: SpotFlags;
                                             var641 = var631.fastSpots[var636];
-                                            if (var641 != null) {
-                                                var var645: Int = (var633 > 31 ? var641.high : var641.low);
-                                                var85 = var645 & 1 << var633 != 0;
-                                            } else {
-                                                var85 = false;
-                                            }
+                                            if (var641 != null && (var633 > 31 ? var641.high : var641.low) & 1 << var633 != 0) { var85 = true; } else { var85 = false; }
                                         }
                                     } else {
                                         var85 = true;
@@ -955,12 +940,7 @@ class TeleJump extends tool.skill.OldMobSkill {
                                             fastSpots5 = cast var753.fastSpots;
                                             var var764: SpotFlags;
                                             var764 = var753.fastSpots[var758];
-                                            if (var764 != null) {
-                                                var var768: Int = (var755 > 31 ? var764.high : var764.low);
-                                                var761 = var768 & 1 << var755 != 0;
-                                            } else {
-                                                var761 = false;
-                                            }
+                                            if (var764 != null && (var755 > 31 ? var764.high : var764.low) & 1 << var755 != 0) { var761 = true; } else { var761 = false; }
                                         }
                                     } else {
                                         var761 = true;

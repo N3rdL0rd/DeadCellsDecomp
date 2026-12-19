@@ -358,12 +358,7 @@ class ConditionalZDoor extends en.inter.ZDoor {
                         } else {
                             var var42: SpotFlags;
                             var42 = var223.fastSpots[var228];
-                            if (var42 != null) {
-                                var var233: Int = (var225 > 31 ? var42.high : var42.low);
-                                var41 = var233 & 1 << var225 != 0;
-                            } else {
-                                var41 = false;
-                            }
+                            if (var42 != null && (var225 > 31 ? var42.high : var42.low) & 1 << var225 != 0) { var41 = true; } else { var41 = false; }
                         }
                     } else {
                         var41 = true;
@@ -436,12 +431,7 @@ class ConditionalZDoor extends en.inter.ZDoor {
                             } else {
                                 var var340: SpotFlags;
                                 var340 = var330.fastSpots[var335];
-                                if (var340 != null) {
-                                    var var344: Int = (var332 > 31 ? var340.high : var340.low);
-                                    var46 = var344 & 1 << var332 != 0;
-                                } else {
-                                    var46 = false;
-                                }
+                                if (var340 != null && (var332 > 31 ? var340.high : var340.low) & 1 << var332 != 0) { var46 = true; } else { var46 = false; }
                             }
                         } else {
                             var46 = true;
@@ -579,12 +569,7 @@ class ConditionalZDoor extends en.inter.ZDoor {
                                     } else {
                                         var var469: SpotFlags;
                                         var469 = var459.fastSpots[var464];
-                                        if (var469 != null) {
-                                            var var473: Int = (var461 > 31 ? var469.high : var469.low);
-                                            var61 = var473 & 1 << var461 != 0;
-                                        } else {
-                                            var61 = false;
-                                        }
+                                        if (var469 != null && (var461 > 31 ? var469.high : var469.low) & 1 << var461 != 0) { var61 = true; } else { var61 = false; }
                                     }
                                 } else {
                                     var61 = true;
@@ -687,12 +672,7 @@ class ConditionalZDoor extends en.inter.ZDoor {
                                     } else {
                                         var var592: SpotFlags;
                                         var592 = var581.fastSpots[var586];
-                                        if (var592 != null) {
-                                            var var596: Int = (var583 > 31 ? var592.high : var592.low);
-                                            var589 = var596 & 1 << var583 != 0;
-                                        } else {
-                                            var589 = false;
-                                        }
+                                        if (var592 != null && (var583 > 31 ? var592.high : var592.low) & 1 << var583 != 0) { var589 = true; } else { var589 = false; }
                                     }
                                 } else {
                                     var589 = true;

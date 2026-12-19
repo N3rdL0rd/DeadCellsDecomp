@@ -123,16 +123,8 @@ class ThrowingSpearBullet extends en.Bullet {
                     var17 = false;
                 } else {
                     var18 = var11.fastSpots[var54];
-                    if (var18 != null) {
-                        if (31 < 17) {
-                            var59 = var18.high;
-                        } else {
-                            var59 = var18.low;
-                        }
-                        var17 = var59 & 1 << 17 != 0;
-                    } else {
-                        var17 = false;
-                    }
+                    var spotK: Int = 17;
+                    if (var18 != null && (spotK > 31 ? var18.high : var18.low) & 1 << spotK != 0) { var17 = true; } else { var17 = false; }
                 }
             } else {
                 var17 = false;
@@ -148,16 +140,8 @@ class ThrowingSpearBullet extends en.Bullet {
                     var21 = false;
                 } else {
                     var81 = var66.fastSpots[var76];
-                    if (var81 != null) {
-                        if (31 < 17) {
-                            var85 = var81.high;
-                        } else {
-                            var85 = var81.low;
-                        }
-                        var21 = var85 & 1 << 17 != 0;
-                    } else {
-                        var21 = false;
-                    }
+                    var spotK2: Int = 17;
+                    if (var81 != null && (spotK2 > 31 ? var81.high : var81.low) & 1 << spotK2 != 0) { var21 = true; } else { var21 = false; }
                 }
             } else {
                 var21 = true;
@@ -173,16 +157,8 @@ class ThrowingSpearBullet extends en.Bullet {
                     var105 = false;
                 } else {
                     var108 = var92.fastSpots[var102];
-                    if (var108 != null) {
-                        if (31 < 27) {
-                            var112 = var108.high;
-                        } else {
-                            var112 = var108.low;
-                        }
-                        var117 = var112 & 1 << 27 != 0;
-                    } else {
-                        var117 = false;
-                    }
+                    var spotK3: Int = 27;
+                    if (var108 != null && (spotK3 > 31 ? var108.high : var108.low) & 1 << spotK3 != 0) { var117 = true; } else { var117 = false; }
                     var105 = var117;
                 }
             } else {

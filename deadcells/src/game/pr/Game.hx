@@ -1190,16 +1190,7 @@ class Game extends Process implements hxbit.Serializable {
                             } else {
                                 fastSpots2 = var330.fastSpots;
                                 curLevelMap = var330.fastSpots[var335];
-                                if (curLevelMap != null) {
-                                    if (var332 > 31) {
-                                        var340 = curLevelMap.high;
-                                    } else {
-                                        var340 = curLevelMap.low;
-                                    }
-                                    var51 = var340 & 1 << var332 != 0;
-                                } else {
-                                    var51 = false;
-                                }
+                                if (curLevelMap != null && (var332 > 31 ? curLevelMap.high : curLevelMap.low) & 1 << var332 != 0) { var51 = true; } else { var51 = false; }
                             }
                         } else {
                             var51 = true;
@@ -1286,16 +1277,7 @@ class Game extends Process implements hxbit.Serializable {
                                 } else {
                                     fastSpots3 = var437.fastSpots;
                                     var447 = var437.fastSpots[var442];
-                                    if (var447 != null) {
-                                        if (var439 > 31) {
-                                            var451 = var447.high;
-                                        } else {
-                                            var451 = var447.low;
-                                        }
-                                        var56 = var451 & 1 << var439 != 0;
-                                    } else {
-                                        var56 = false;
-                                    }
+                                    if (var447 != null && (var439 > 31 ? var447.high : var447.low) & 1 << var439 != 0) { var56 = true; } else { var56 = false; }
                                 }
                             } else {
                                 var56 = true;
@@ -1417,16 +1399,7 @@ class Game extends Process implements hxbit.Serializable {
                                         } else {
                                             fastSpots4 = var566.fastSpots;
                                             var576 = var566.fastSpots[var571];
-                                            if (var576 != null) {
-                                                if (var568 > 31) {
-                                                    var580 = var576.high;
-                                                } else {
-                                                    var580 = var576.low;
-                                                }
-                                                var71 = var580 & 1 << var568 != 0;
-                                            } else {
-                                                var71 = false;
-                                            }
+                                            if (var576 != null && (var568 > 31 ? var576.high : var576.low) & 1 << var568 != 0) { var71 = true; } else { var71 = false; }
                                         }
                                     } else {
                                         var71 = true;
@@ -1526,16 +1499,7 @@ class Game extends Process implements hxbit.Serializable {
                                         } else {
                                             fastSpots5 = var688.fastSpots;
                                             var699 = var688.fastSpots[var693];
-                                            if (var699 != null) {
-                                                if (var690 > 31) {
-                                                    var703 = var699.high;
-                                                } else {
-                                                    var703 = var699.low;
-                                                }
-                                                var696 = var703 & 1 << var690 != 0;
-                                            } else {
-                                                var696 = false;
-                                            }
+                                            if (var699 != null && (var690 > 31 ? var699.high : var699.low) & 1 << var690 != 0) { var696 = true; } else { var696 = false; }
                                         }
                                     } else {
                                         var696 = true;

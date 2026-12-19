@@ -706,12 +706,7 @@ class Defender extends en.Mob {
                                         fastSpots2 = cast var589.fastSpots;
                                         var var76: SpotFlags;
                                         var76 = var589.fastSpots[var594];
-                                        if (var76 != null) {
-                                            var var602: Int = (var591 > 31 ? var76.high : var76.low);
-                                            var75 = var602 & 1 << var591 != 0;
-                                        } else {
-                                            var75 = false;
-                                        }
+                                        if (var76 != null && (var591 > 31 ? var76.high : var76.low) & 1 << var591 != 0) { var75 = true; } else { var75 = false; }
                                     }
                                 } else {
                                     var75 = true;
@@ -814,12 +809,7 @@ class Defender extends en.Mob {
                                             fastSpots3 = cast var699.fastSpots;
                                             var var709: SpotFlags;
                                             var709 = var699.fastSpots[var704];
-                                            if (var709 != null) {
-                                                var var713: Int = (var701 > 31 ? var709.high : var709.low);
-                                                var78 = var713 & 1 << var701 != 0;
-                                            } else {
-                                                var78 = false;
-                                            }
+                                            if (var709 != null && (var701 > 31 ? var709.high : var709.low) & 1 << var701 != 0) { var78 = true; } else { var78 = false; }
                                         }
                                     } else {
                                         var78 = true;
@@ -971,12 +961,7 @@ class Defender extends en.Mob {
                                                     fastSpots4 = cast var828.fastSpots;
                                                     var var838: SpotFlags;
                                                     var838 = var828.fastSpots[var833];
-                                                    if (var838 != null) {
-                                                        var var842: Int = (var830 > 31 ? var838.high : var838.low);
-                                                        var93 = var842 & 1 << var830 != 0;
-                                                    } else {
-                                                        var93 = false;
-                                                    }
+                                                    if (var838 != null && (var830 > 31 ? var838.high : var838.low) & 1 << var830 != 0) { var93 = true; } else { var93 = false; }
                                                 }
                                             } else {
                                                 var93 = true;
@@ -1093,12 +1078,7 @@ class Defender extends en.Mob {
                                                     fastSpots5 = cast var950.fastSpots;
                                                     var var961: SpotFlags;
                                                     var961 = var950.fastSpots[var955];
-                                                    if (var961 != null) {
-                                                        var var965: Int = (var952 > 31 ? var961.high : var961.low);
-                                                        var958 = var965 & 1 << var952 != 0;
-                                                    } else {
-                                                        var958 = false;
-                                                    }
+                                                    if (var961 != null && (var952 > 31 ? var961.high : var961.low) & 1 << var952 != 0) { var958 = true; } else { var958 = false; }
                                                 }
                                             } else {
                                                 var958 = true;
@@ -1485,12 +1465,7 @@ class Defender extends en.Mob {
                             } else {
                                 var var46: SpotFlags;
                                 var46 = var246.fastSpots[var251];
-                                if (var46 != null) {
-                                    var var256: Int = (var248 > 31 ? var46.high : var46.low);
-                                    var45 = var256 & 1 << var248 != 0;
-                                } else {
-                                    var45 = false;
-                                }
+                                if (var46 != null && (var248 > 31 ? var46.high : var46.low) & 1 << var248 != 0) { var45 = true; } else { var45 = false; }
                             }
                         } else {
                             var45 = true;
@@ -1563,12 +1538,7 @@ class Defender extends en.Mob {
                                 } else {
                                     var var363: SpotFlags;
                                     var363 = var353.fastSpots[var358];
-                                    if (var363 != null) {
-                                        var var367: Int = (var355 > 31 ? var363.high : var363.low);
-                                        var50 = var367 & 1 << var355 != 0;
-                                    } else {
-                                        var50 = false;
-                                    }
+                                    if (var363 != null && (var355 > 31 ? var363.high : var363.low) & 1 << var355 != 0) { var50 = true; } else { var50 = false; }
                                 }
                             } else {
                                 var50 = true;
@@ -1720,12 +1690,7 @@ class Defender extends en.Mob {
                                             fastSpots2 = cast var482.fastSpots;
                                             var var492: SpotFlags;
                                             var492 = var482.fastSpots[var487];
-                                            if (var492 != null) {
-                                                var var496: Int = (var484 > 31 ? var492.high : var492.low);
-                                                var65 = var496 & 1 << var484 != 0;
-                                            } else {
-                                                var65 = false;
-                                            }
+                                            if (var492 != null && (var484 > 31 ? var492.high : var492.low) & 1 << var484 != 0) { var65 = true; } else { var65 = false; }
                                         }
                                     } else {
                                         var65 = true;
@@ -1842,12 +1807,7 @@ class Defender extends en.Mob {
                                             fastSpots3 = cast var604.fastSpots;
                                             var var615: SpotFlags;
                                             var615 = var604.fastSpots[var609];
-                                            if (var615 != null) {
-                                                var var619: Int = (var606 > 31 ? var615.high : var615.low);
-                                                var612 = var619 & 1 << var606 != 0;
-                                            } else {
-                                                var612 = false;
-                                            }
+                                            if (var615 != null && (var606 > 31 ? var615.high : var615.low) & 1 << var606 != 0) { var612 = true; } else { var612 = false; }
                                         }
                                     } else {
                                         var612 = true;
@@ -2228,12 +2188,7 @@ class Defender extends en.Mob {
                                     fastSpots4 = cast var961.fastSpots;
                                     var var971: SpotFlags;
                                     var971 = var961.fastSpots[var966];
-                                    if (var971 != null) {
-                                        var var975: Int = (var963 > 31 ? var971.high : var971.low);
-                                        var968 = var975 & 1 << var963 != 0;
-                                    } else {
-                                        var968 = false;
-                                    }
+                                    if (var971 != null && (var963 > 31 ? var971.high : var971.low) & 1 << var963 != 0) { var968 = true; } else { var968 = false; }
                                 }
                             } else {
                                 var968 = true;
@@ -2336,12 +2291,7 @@ class Defender extends en.Mob {
                                         fastSpots5 = cast var1074.fastSpots;
                                         var var1085: SpotFlags;
                                         var1085 = var1074.fastSpots[var1079];
-                                        if (var1085 != null) {
-                                            var var1089: Int = (var1076 > 31 ? var1085.high : var1085.low);
-                                            var1082 = var1089 & 1 << var1076 != 0;
-                                        } else {
-                                            var1082 = false;
-                                        }
+                                        if (var1085 != null && (var1076 > 31 ? var1085.high : var1085.low) & 1 << var1076 != 0) { var1082 = true; } else { var1082 = false; }
                                     }
                                 } else {
                                     var1082 = true;
@@ -2493,12 +2443,7 @@ class Defender extends en.Mob {
                                                 fastSpots6 = cast var1215.fastSpots;
                                                 var var1225: SpotFlags;
                                                 var1225 = var1215.fastSpots[var1220];
-                                                if (var1225 != null) {
-                                                    var var1229: Int = (var1217 > 31 ? var1225.high : var1225.low);
-                                                    var80 = var1229 & 1 << var1217 != 0;
-                                                } else {
-                                                    var80 = false;
-                                                }
+                                                if (var1225 != null && (var1217 > 31 ? var1225.high : var1225.low) & 1 << var1217 != 0) { var80 = true; } else { var80 = false; }
                                             }
                                         } else {
                                             var80 = true;
@@ -2615,12 +2560,7 @@ class Defender extends en.Mob {
                                                 fastSpots7 = cast var1337.fastSpots;
                                                 var var1348: SpotFlags;
                                                 var1348 = var1337.fastSpots[var1342];
-                                                if (var1348 != null) {
-                                                    var var1352: Int = (var1339 > 31 ? var1348.high : var1348.low);
-                                                    var1345 = var1352 & 1 << var1339 != 0;
-                                                } else {
-                                                    var1345 = false;
-                                                }
+                                                if (var1348 != null && (var1339 > 31 ? var1348.high : var1348.low) & 1 << var1339 != 0) { var1345 = true; } else { var1345 = false; }
                                             }
                                         } else {
                                             var1345 = true;

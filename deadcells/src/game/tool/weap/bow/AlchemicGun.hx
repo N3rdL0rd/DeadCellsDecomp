@@ -223,16 +223,7 @@ class AlchemicGun extends tool.weap.BaseBow {
                         var15 = false;
                     } else {
                         var27 = var158.fastSpots[var163];
-                        if (var27 != null) {
-                            if (var160 > 31) {
-                                var169 = var27.high;
-                            } else {
-                                var169 = var27.low;
-                            }
-                            var174 = var169 & 1 << var160 != 0;
-                        } else {
-                            var174 = false;
-                        }
+                        if (var27 != null && (var160 > 31 ? var27.high : var27.low) & 1 << var160 != 0) { var174 = true; } else { var174 = false; }
                         var15 = var174;
                     }
                 } else {
@@ -320,16 +311,7 @@ class AlchemicGun extends tool.weap.BaseBow {
                             var181 = false;
                         } else {
                             var286 = var275.fastSpots[var280];
-                            if (var286 != null) {
-                                if (var277 > 31) {
-                                    var290 = var286.high;
-                                } else {
-                                    var290 = var286.low;
-                                }
-                                var295 = var290 & 1 << var277 != 0;
-                            } else {
-                                var295 = false;
-                            }
+                            if (var286 != null && (var277 > 31 ? var286.high : var286.low) & 1 << var277 != 0) { var295 = true; } else { var295 = false; }
                             var181 = var295;
                         }
                     } else {
@@ -465,16 +447,7 @@ class AlchemicGun extends tool.weap.BaseBow {
                                     var39 = false;
                                 } else {
                                     var422 = var411.fastSpots[var416];
-                                    if (var422 != null) {
-                                        if (var413 > 31) {
-                                            var426 = var422.high;
-                                        } else {
-                                            var426 = var422.low;
-                                        }
-                                        var431 = var426 & 1 << var413 != 0;
-                                    } else {
-                                        var431 = false;
-                                    }
+                                    if (var422 != null && (var413 > 31 ? var422.high : var422.low) & 1 << var413 != 0) { var431 = true; } else { var431 = false; }
                                     var39 = var431;
                                 }
                             } else {
@@ -587,16 +560,7 @@ class AlchemicGun extends tool.weap.BaseBow {
                                     var447 = false;
                                 } else {
                                     var553 = var542.fastSpots[var547];
-                                    if (var553 != null) {
-                                        if (var544 > 31) {
-                                            var557 = var553.high;
-                                        } else {
-                                            var557 = var553.low;
-                                        }
-                                        var562 = var557 & 1 << var544 != 0;
-                                    } else {
-                                        var562 = false;
-                                    }
+                                    if (var553 != null && (var544 > 31 ? var553.high : var553.low) & 1 << var544 != 0) { var562 = true; } else { var562 = false; }
                                     var447 = var562;
                                 }
                             } else {

@@ -869,17 +869,7 @@ class TargetHelper {
                                 fastSpots2 = cast var294.fastSpots;
                                 var var61: SpotFlags;
                                 var61 = var294.fastSpots[var299];
-                                if (var61 != null) {
-                                    var var306: Int;
-                                    if (var296 > 31) {
-                                        var306 = var61.high;
-                                    } else {
-                                        var306 = var61.low;
-                                    }
-                                    var60 = var306 & 1 << var296 != 0;
-                                } else {
-                                    var60 = false;
-                                }
+                                if (var61 != null && (var296 > 31 ? var61.high : var61.low) & 1 << var296 != 0) { var60 = true; } else { var60 = false; }
                             }
                         } else {
                             var60 = true;
@@ -992,17 +982,7 @@ class TargetHelper {
                                     fastSpots3 = cast var403.fastSpots;
                                     var var413: SpotFlags;
                                     var413 = var403.fastSpots[var408];
-                                    if (var413 != null) {
-                                        var var417: Int;
-                                        if (var405 > 31) {
-                                            var417 = var413.high;
-                                        } else {
-                                            var417 = var413.low;
-                                        }
-                                        var63 = var417 & 1 << var405 != 0;
-                                    } else {
-                                        var63 = false;
-                                    }
+                                    if (var413 != null && (var405 > 31 ? var413.high : var413.low) & 1 << var405 != 0) { var63 = true; } else { var63 = false; }
                                 }
                             } else {
                                 var63 = true;
@@ -1164,17 +1144,7 @@ class TargetHelper {
                                             fastSpots4 = cast var532.fastSpots;
                                             var var542: SpotFlags;
                                             var542 = var532.fastSpots[var537];
-                                            if (var542 != null) {
-                                                var var546: Int;
-                                                if (var534 > 31) {
-                                                    var546 = var542.high;
-                                                } else {
-                                                    var546 = var542.low;
-                                                }
-                                                var78 = var546 & 1 << var534 != 0;
-                                            } else {
-                                                var78 = false;
-                                            }
+                                            if (var542 != null && (var534 > 31 ? var542.high : var542.low) & 1 << var534 != 0) { var78 = true; } else { var78 = false; }
                                         }
                                     } else {
                                         var78 = true;
@@ -1301,17 +1271,7 @@ class TargetHelper {
                                             fastSpots5 = cast var654.fastSpots;
                                             var var665: SpotFlags;
                                             var665 = var654.fastSpots[var659];
-                                            if (var665 != null) {
-                                                var var669: Int;
-                                                if (var656 > 31) {
-                                                    var669 = var665.high;
-                                                } else {
-                                                    var669 = var665.low;
-                                                }
-                                                var662 = var669 & 1 << var656 != 0;
-                                            } else {
-                                                var662 = false;
-                                            }
+                                            if (var665 != null && (var656 > 31 ? var665.high : var665.low) & 1 << var656 != 0) { var662 = true; } else { var662 = false; }
                                         }
                                     } else {
                                         var662 = true;
@@ -1629,17 +1589,7 @@ class TargetHelper {
                                 fastSpots6 = cast var918.fastSpots;
                                 var var929: SpotFlags;
                                 var929 = var918.fastSpots[var923];
-                                if (var929 != null) {
-                                    var var933: Int;
-                                    if (var920 > 31) {
-                                        var933 = var929.high;
-                                    } else {
-                                        var933 = var929.low;
-                                    }
-                                    var926 = var933 & 1 << var920 != 0;
-                                } else {
-                                    var926 = false;
-                                }
+                                if (var929 != null && (var920 > 31 ? var929.high : var929.low) & 1 << var920 != 0) { var926 = true; } else { var926 = false; }
                             }
                         } else {
                             var926 = true;
@@ -1752,17 +1702,7 @@ class TargetHelper {
                                     fastSpots7 = cast var1032.fastSpots;
                                     var var1043: SpotFlags;
                                     var1043 = var1032.fastSpots[var1037];
-                                    if (var1043 != null) {
-                                        var var1047: Int;
-                                        if (var1034 > 31) {
-                                            var1047 = var1043.high;
-                                        } else {
-                                            var1047 = var1043.low;
-                                        }
-                                        var1040 = var1047 & 1 << var1034 != 0;
-                                    } else {
-                                        var1040 = false;
-                                    }
+                                    if (var1043 != null && (var1034 > 31 ? var1043.high : var1043.low) & 1 << var1034 != 0) { var1040 = true; } else { var1040 = false; }
                                 }
                             } else {
                                 var1040 = true;
@@ -1924,17 +1864,7 @@ class TargetHelper {
                                             fastSpots8 = cast var1176.fastSpots;
                                             var var1186: SpotFlags;
                                             var1186 = var1176.fastSpots[var1181];
-                                            if (var1186 != null) {
-                                                var var1190: Int;
-                                                if (var1178 > 31) {
-                                                    var1190 = var1186.high;
-                                                } else {
-                                                    var1190 = var1186.low;
-                                                }
-                                                var80 = var1190 & 1 << var1178 != 0;
-                                            } else {
-                                                var80 = false;
-                                            }
+                                            if (var1186 != null && (var1178 > 31 ? var1186.high : var1186.low) & 1 << var1178 != 0) { var80 = true; } else { var80 = false; }
                                         }
                                     } else {
                                         var80 = true;
@@ -2061,17 +1991,7 @@ class TargetHelper {
                                             fastSpots9 = cast var1298.fastSpots;
                                             var var1309: SpotFlags;
                                             var1309 = var1298.fastSpots[var1303];
-                                            if (var1309 != null) {
-                                                var var1313: Int;
-                                                if (var1300 > 31) {
-                                                    var1313 = var1309.high;
-                                                } else {
-                                                    var1313 = var1309.low;
-                                                }
-                                                var1306 = var1313 & 1 << var1300 != 0;
-                                            } else {
-                                                var1306 = false;
-                                            }
+                                            if (var1309 != null && (var1300 > 31 ? var1309.high : var1309.low) & 1 << var1300 != 0) { var1306 = true; } else { var1306 = false; }
                                         }
                                     } else {
                                         var1306 = true;

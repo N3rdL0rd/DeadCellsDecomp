@@ -567,12 +567,7 @@ class LegendaryAltar extends en.Interactive {
                     } else {
                         var var46: SpotFlags;
                         var46 = var281.fastSpots[var286];
-                        if (var46 != null) {
-                            var var291: Int = (var283 > 31 ? var46.high : var46.low);
-                            var45 = var291 & 1 << var283 != 0;
-                        } else {
-                            var45 = false;
-                        }
+                        if (var46 != null && (var283 > 31 ? var46.high : var46.low) & 1 << var283 != 0) { var45 = true; } else { var45 = false; }
                     }
                 } else {
                     var45 = true;
@@ -645,12 +640,7 @@ class LegendaryAltar extends en.Interactive {
                         } else {
                             var var398: SpotFlags;
                             var398 = var388.fastSpots[var393];
-                            if (var398 != null) {
-                                var var402: Int = (var390 > 31 ? var398.high : var398.low);
-                                var50 = var402 & 1 << var390 != 0;
-                            } else {
-                                var50 = false;
-                            }
+                            if (var398 != null && (var390 > 31 ? var398.high : var398.low) & 1 << var390 != 0) { var50 = true; } else { var50 = false; }
                         }
                     } else {
                         var50 = true;
@@ -788,12 +778,7 @@ class LegendaryAltar extends en.Interactive {
                                 } else {
                                     var var527: SpotFlags;
                                     var527 = var517.fastSpots[var522];
-                                    if (var527 != null) {
-                                        var var531: Int = (var519 > 31 ? var527.high : var527.low);
-                                        var65 = var531 & 1 << var519 != 0;
-                                    } else {
-                                        var65 = false;
-                                    }
+                                    if (var527 != null && (var519 > 31 ? var527.high : var527.low) & 1 << var519 != 0) { var65 = true; } else { var65 = false; }
                                 }
                             } else {
                                 var65 = true;
@@ -896,12 +881,7 @@ class LegendaryAltar extends en.Interactive {
                                 } else {
                                     var var650: SpotFlags;
                                     var650 = var639.fastSpots[var644];
-                                    if (var650 != null) {
-                                        var var654: Int = (var641 > 31 ? var650.high : var650.low);
-                                        var647 = var654 & 1 << var641 != 0;
-                                    } else {
-                                        var647 = false;
-                                    }
+                                    if (var650 != null && (var641 > 31 ? var650.high : var650.low) & 1 << var641 != 0) { var647 = true; } else { var647 = false; }
                                 }
                             } else {
                                 var647 = true;

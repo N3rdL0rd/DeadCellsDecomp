@@ -364,12 +364,7 @@ class FisherBarqueExit extends en.inter.Exit {
                         } else {
                             var var55: SpotFlags;
                             var55 = var319.fastSpots[var324];
-                            if (var55 != null) {
-                                var var329: Int = (var321 > 31 ? var55.high : var55.low);
-                                var54 = var329 & 1 << var321 != 0;
-                            } else {
-                                var54 = false;
-                            }
+                            if (var55 != null && (var321 > 31 ? var55.high : var55.low) & 1 << var321 != 0) { var54 = true; } else { var54 = false; }
                         }
                     } else {
                         var54 = true;
@@ -442,12 +437,7 @@ class FisherBarqueExit extends en.inter.Exit {
                             } else {
                                 var var436: SpotFlags;
                                 var436 = var426.fastSpots[var431];
-                                if (var436 != null) {
-                                    var var440: Int = (var428 > 31 ? var436.high : var436.low);
-                                    var59 = var440 & 1 << var428 != 0;
-                                } else {
-                                    var59 = false;
-                                }
+                                if (var436 != null && (var428 > 31 ? var436.high : var436.low) & 1 << var428 != 0) { var59 = true; } else { var59 = false; }
                             }
                         } else {
                             var59 = true;
@@ -585,12 +575,7 @@ class FisherBarqueExit extends en.inter.Exit {
                                     } else {
                                         var var565: SpotFlags;
                                         var565 = var555.fastSpots[var560];
-                                        if (var565 != null) {
-                                            var var569: Int = (var557 > 31 ? var565.high : var565.low);
-                                            var74 = var569 & 1 << var557 != 0;
-                                        } else {
-                                            var74 = false;
-                                        }
+                                        if (var565 != null && (var557 > 31 ? var565.high : var565.low) & 1 << var557 != 0) { var74 = true; } else { var74 = false; }
                                     }
                                 } else {
                                     var74 = true;
@@ -693,12 +678,7 @@ class FisherBarqueExit extends en.inter.Exit {
                                     } else {
                                         var var688: SpotFlags;
                                         var688 = var677.fastSpots[var682];
-                                        if (var688 != null) {
-                                            var var692: Int = (var679 > 31 ? var688.high : var688.low);
-                                            var685 = var692 & 1 << var679 != 0;
-                                        } else {
-                                            var685 = false;
-                                        }
+                                        if (var688 != null && (var679 > 31 ? var688.high : var688.low) & 1 << var679 != 0) { var685 = true; } else { var685 = false; }
                                     }
                                 } else {
                                     var685 = true;

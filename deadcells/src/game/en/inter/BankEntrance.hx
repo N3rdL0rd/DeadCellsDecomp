@@ -583,12 +583,7 @@ class BankEntrance extends en.Interactive {
                         } else {
                             var var56: SpotFlags;
                             var56 = var327.fastSpots[var332];
-                            if (var56 != null) {
-                                var var340: Int = (var329 > 31 ? var56.high : var56.low);
-                                var55 = var340 & 1 << var329 != 0;
-                            } else {
-                                var55 = false;
-                            }
+                            if (var56 != null && (var329 > 31 ? var56.high : var56.low) & 1 << var329 != 0) { var55 = true; } else { var55 = false; }
                         }
                     } else {
                         var55 = true;
@@ -661,12 +656,7 @@ class BankEntrance extends en.Interactive {
                             } else {
                                 var var447: SpotFlags;
                                 var447 = var437.fastSpots[var442];
-                                if (var447 != null) {
-                                    var var451: Int = (var439 > 31 ? var447.high : var447.low);
-                                    var58 = var451 & 1 << var439 != 0;
-                                } else {
-                                    var58 = false;
-                                }
+                                if (var447 != null && (var439 > 31 ? var447.high : var447.low) & 1 << var439 != 0) { var58 = true; } else { var58 = false; }
                             }
                         } else {
                             var58 = true;
@@ -818,12 +808,7 @@ class BankEntrance extends en.Interactive {
                                         fastSpots2 = cast var566.fastSpots;
                                         var var576: SpotFlags;
                                         var576 = var566.fastSpots[var571];
-                                        if (var576 != null) {
-                                            var var580: Int = (var568 > 31 ? var576.high : var576.low);
-                                            var73 = var580 & 1 << var568 != 0;
-                                        } else {
-                                            var73 = false;
-                                        }
+                                        if (var576 != null && (var568 > 31 ? var576.high : var576.low) & 1 << var568 != 0) { var73 = true; } else { var73 = false; }
                                     }
                                 } else {
                                     var73 = true;
@@ -940,12 +925,7 @@ class BankEntrance extends en.Interactive {
                                         fastSpots3 = cast var688.fastSpots;
                                         var var699: SpotFlags;
                                         var699 = var688.fastSpots[var693];
-                                        if (var699 != null) {
-                                            var var703: Int = (var690 > 31 ? var699.high : var699.low);
-                                            var696 = var703 & 1 << var690 != 0;
-                                        } else {
-                                            var696 = false;
-                                        }
+                                        if (var699 != null && (var690 > 31 ? var699.high : var699.low) & 1 << var690 != 0) { var696 = true; } else { var696 = false; }
                                     }
                                 } else {
                                     var696 = true;
@@ -1178,12 +1158,7 @@ class BankEntrance extends en.Interactive {
                         } else {
                             var var1023: SpotFlags;
                             var1023 = var1012.fastSpots[var1017];
-                            if (var1023 != null) {
-                                var var1027: Int = (var1014 > 31 ? var1023.high : var1023.low);
-                                var1020 = var1027 & 1 << var1014 != 0;
-                            } else {
-                                var1020 = false;
-                            }
+                            if (var1023 != null && (var1014 > 31 ? var1023.high : var1023.low) & 1 << var1014 != 0) { var1020 = true; } else { var1020 = false; }
                         }
                     } else {
                         var1020 = true;
@@ -1256,12 +1231,7 @@ class BankEntrance extends en.Interactive {
                             } else {
                                 var var1137: SpotFlags;
                                 var1137 = var1126.fastSpots[var1131];
-                                if (var1137 != null) {
-                                    var var1141: Int = (var1128 > 31 ? var1137.high : var1137.low);
-                                    var1134 = var1141 & 1 << var1128 != 0;
-                                } else {
-                                    var1134 = false;
-                                }
+                                if (var1137 != null && (var1128 > 31 ? var1137.high : var1137.low) & 1 << var1128 != 0) { var1134 = true; } else { var1134 = false; }
                             }
                         } else {
                             var1134 = true;
@@ -1413,12 +1383,7 @@ class BankEntrance extends en.Interactive {
                                         fastSpots4 = cast var1270.fastSpots;
                                         var var1280: SpotFlags;
                                         var1280 = var1270.fastSpots[var1275];
-                                        if (var1280 != null) {
-                                            var var1284: Int = (var1272 > 31 ? var1280.high : var1280.low);
-                                            var89 = var1284 & 1 << var1272 != 0;
-                                        } else {
-                                            var89 = false;
-                                        }
+                                        if (var1280 != null && (var1272 > 31 ? var1280.high : var1280.low) & 1 << var1272 != 0) { var89 = true; } else { var89 = false; }
                                     }
                                 } else {
                                     var89 = true;
@@ -1535,12 +1500,7 @@ class BankEntrance extends en.Interactive {
                                         fastSpots5 = cast var1392.fastSpots;
                                         var var1403: SpotFlags;
                                         var1403 = var1392.fastSpots[var1397];
-                                        if (var1403 != null) {
-                                            var var1407: Int = (var1394 > 31 ? var1403.high : var1403.low);
-                                            var1400 = var1407 & 1 << var1394 != 0;
-                                        } else {
-                                            var1400 = false;
-                                        }
+                                        if (var1403 != null && (var1394 > 31 ? var1403.high : var1403.low) & 1 << var1394 != 0) { var1400 = true; } else { var1400 = false; }
                                     }
                                 } else {
                                     var1400 = true;
@@ -1776,12 +1736,7 @@ class BankEntrance extends en.Interactive {
                             } else {
                                 var var1708: SpotFlags;
                                 var1708 = var1697.fastSpots[var1702];
-                                if (var1708 != null) {
-                                    var var1712: Int = (var1699 > 31 ? var1708.high : var1708.low);
-                                    var1705 = var1712 & 1 << var1699 != 0;
-                                } else {
-                                    var1705 = false;
-                                }
+                                if (var1708 != null && (var1699 > 31 ? var1708.high : var1708.low) & 1 << var1699 != 0) { var1705 = true; } else { var1705 = false; }
                             }
                         } else {
                             var1705 = true;
@@ -1854,12 +1809,7 @@ class BankEntrance extends en.Interactive {
                                 } else {
                                     var var1822: SpotFlags;
                                     var1822 = var1811.fastSpots[var1816];
-                                    if (var1822 != null) {
-                                        var var1826: Int = (var1813 > 31 ? var1822.high : var1822.low);
-                                        var1819 = var1826 & 1 << var1813 != 0;
-                                    } else {
-                                        var1819 = false;
-                                    }
+                                    if (var1822 != null && (var1813 > 31 ? var1822.high : var1822.low) & 1 << var1813 != 0) { var1819 = true; } else { var1819 = false; }
                                 }
                             } else {
                                 var1819 = true;
@@ -2011,12 +1961,7 @@ class BankEntrance extends en.Interactive {
                                             fastSpots6 = cast var1955.fastSpots;
                                             var var1965: SpotFlags;
                                             var1965 = var1955.fastSpots[var1960];
-                                            if (var1965 != null) {
-                                                var var1969: Int = (var1957 > 31 ? var1965.high : var1965.low);
-                                                var103 = var1969 & 1 << var1957 != 0;
-                                            } else {
-                                                var103 = false;
-                                            }
+                                            if (var1965 != null && (var1957 > 31 ? var1965.high : var1965.low) & 1 << var1957 != 0) { var103 = true; } else { var103 = false; }
                                         }
                                     } else {
                                         var103 = true;
@@ -2133,12 +2078,7 @@ class BankEntrance extends en.Interactive {
                                             fastSpots7 = cast var2077.fastSpots;
                                             var var2088: SpotFlags;
                                             var2088 = var2077.fastSpots[var2082];
-                                            if (var2088 != null) {
-                                                var var2092: Int = (var2079 > 31 ? var2088.high : var2088.low);
-                                                var2085 = var2092 & 1 << var2079 != 0;
-                                            } else {
-                                                var2085 = false;
-                                            }
+                                            if (var2088 != null && (var2079 > 31 ? var2088.high : var2088.low) & 1 << var2079 != 0) { var2085 = true; } else { var2085 = false; }
                                         }
                                     } else {
                                         var2085 = true;

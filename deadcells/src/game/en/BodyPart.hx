@@ -478,12 +478,7 @@ class BodyPart extends Entity {
                                     fastSpots2 = cast var334.fastSpots;
                                     var var68: SpotFlags;
                                     var68 = var334.fastSpots[var339];
-                                    if (var68 != null) {
-                                        var var346: Int = (var336 > 31 ? var68.high : var68.low);
-                                        var67 = var346 & 1 << var336 != 0;
-                                    } else {
-                                        var67 = false;
-                                    }
+                                    if (var68 != null && (var336 > 31 ? var68.high : var68.low) & 1 << var336 != 0) { var67 = true; } else { var67 = false; }
                                 }
                             } else {
                                 var67 = true;
@@ -574,12 +569,7 @@ class BodyPart extends Entity {
                                         fastSpots3 = cast var443.fastSpots;
                                         var var453: SpotFlags;
                                         var453 = var443.fastSpots[var448];
-                                        if (var453 != null) {
-                                            var var457: Int = (var445 > 31 ? var453.high : var453.low);
-                                            var70 = var457 & 1 << var445 != 0;
-                                        } else {
-                                            var70 = false;
-                                        }
+                                        if (var453 != null && (var445 > 31 ? var453.high : var453.low) & 1 << var445 != 0) { var70 = true; } else { var70 = false; }
                                     }
                                 } else {
                                     var70 = true;
@@ -719,12 +709,7 @@ class BodyPart extends Entity {
                                                 fastSpots4 = cast var572.fastSpots;
                                                 var var582: SpotFlags;
                                                 var582 = var572.fastSpots[var577];
-                                                if (var582 != null) {
-                                                    var var586: Int = (var574 > 31 ? var582.high : var582.low);
-                                                    var85 = var586 & 1 << var574 != 0;
-                                                } else {
-                                                    var85 = false;
-                                                }
+                                                if (var582 != null && (var574 > 31 ? var582.high : var582.low) & 1 << var574 != 0) { var85 = true; } else { var85 = false; }
                                             }
                                         } else {
                                             var85 = true;
@@ -829,12 +814,7 @@ class BodyPart extends Entity {
                                                 fastSpots5 = cast var694.fastSpots;
                                                 var var705: SpotFlags;
                                                 var705 = var694.fastSpots[var699];
-                                                if (var705 != null) {
-                                                    var var709: Int = (var696 > 31 ? var705.high : var705.low);
-                                                    var702 = var709 & 1 << var696 != 0;
-                                                } else {
-                                                    var702 = false;
-                                                }
+                                                if (var705 != null && (var696 > 31 ? var705.high : var705.low) & 1 << var696 != 0) { var702 = true; } else { var702 = false; }
                                             }
                                         } else {
                                             var702 = true;

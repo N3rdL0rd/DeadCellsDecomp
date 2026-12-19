@@ -895,12 +895,7 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                 } else {
                     var var52: SpotFlags;
                     var52 = var888.fastSpots[var893];
-                    if (var52 != null) {
-                        var var901: Int = (var890 > 31 ? var52.high : var52.low);
-                        var51 = var901 & 1 << var890 != 0;
-                    } else {
-                        var51 = false;
-                    }
+                    if (var52 != null && (var890 > 31 ? var52.high : var52.low) & 1 << var890 != 0) { var51 = true; } else { var51 = false; }
                 }
             } else {
                 var51 = true;
@@ -973,12 +968,7 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                     } else {
                         var var1008: SpotFlags;
                         var1008 = var998.fastSpots[var1003];
-                        if (var1008 != null) {
-                            var var1012: Int = (var1000 > 31 ? var1008.high : var1008.low);
-                            var54 = var1012 & 1 << var1000 != 0;
-                        } else {
-                            var54 = false;
-                        }
+                        if (var1008 != null && (var1000 > 31 ? var1008.high : var1008.low) & 1 << var1000 != 0) { var54 = true; } else { var54 = false; }
                     }
                 } else {
                     var54 = true;
@@ -1118,12 +1108,7 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                             fastSpots2 = cast var1127.fastSpots;
                             var var1137: SpotFlags;
                             var1137 = var1127.fastSpots[var1132];
-                            if (var1137 != null) {
-                                var var1141: Int = (var1129 > 31 ? var1137.high : var1137.low);
-                                var69 = var1141 & 1 << var1129 != 0;
-                            } else {
-                                var69 = false;
-                            }
+                            if (var1137 != null && (var1129 > 31 ? var1137.high : var1137.low) & 1 << var1129 != 0) { var69 = true; } else { var69 = false; }
                         }
                     } else {
                         var69 = true;
@@ -1240,12 +1225,7 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                             fastSpots3 = cast var1249.fastSpots;
                             var var1260: SpotFlags;
                             var1260 = var1249.fastSpots[var1254];
-                            if (var1260 != null) {
-                                var var1264: Int = (var1251 > 31 ? var1260.high : var1260.low);
-                                var1257 = var1264 & 1 << var1251 != 0;
-                            } else {
-                                var1257 = false;
-                            }
+                            if (var1260 != null && (var1251 > 31 ? var1260.high : var1260.low) & 1 << var1251 != 0) { var1257 = true; } else { var1257 = false; }
                         }
                     } else {
                         var1257 = true;
@@ -1687,12 +1667,7 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                                 fastSpots2 = cast var403.fastSpots;
                                 var var67: SpotFlags;
                                 var67 = var403.fastSpots[var408];
-                                if (var67 != null) {
-                                    var var415: Int = (var405 > 31 ? var67.high : var67.low);
-                                    var66 = var415 & 1 << var405 != 0;
-                                } else {
-                                    var66 = false;
-                                }
+                                if (var67 != null && (var405 > 31 ? var67.high : var67.low) & 1 << var405 != 0) { var66 = true; } else { var66 = false; }
                             }
                         } else {
                             var66 = true;
@@ -1783,12 +1758,7 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                                     fastSpots3 = cast var512.fastSpots;
                                     var var522: SpotFlags;
                                     var522 = var512.fastSpots[var517];
-                                    if (var522 != null) {
-                                        var var526: Int = (var514 > 31 ? var522.high : var522.low);
-                                        var69 = var526 & 1 << var514 != 0;
-                                    } else {
-                                        var69 = false;
-                                    }
+                                    if (var522 != null && (var514 > 31 ? var522.high : var522.low) & 1 << var514 != 0) { var69 = true; } else { var69 = false; }
                                 }
                             } else {
                                 var69 = true;
@@ -1928,12 +1898,7 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                                             fastSpots4 = cast var641.fastSpots;
                                             var var651: SpotFlags;
                                             var651 = var641.fastSpots[var646];
-                                            if (var651 != null) {
-                                                var var655: Int = (var643 > 31 ? var651.high : var651.low);
-                                                var84 = var655 & 1 << var643 != 0;
-                                            } else {
-                                                var84 = false;
-                                            }
+                                            if (var651 != null && (var643 > 31 ? var651.high : var651.low) & 1 << var643 != 0) { var84 = true; } else { var84 = false; }
                                         }
                                     } else {
                                         var84 = true;
@@ -2038,12 +2003,7 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                                             fastSpots5 = cast var763.fastSpots;
                                             var var774: SpotFlags;
                                             var774 = var763.fastSpots[var768];
-                                            if (var774 != null) {
-                                                var var778: Int = (var765 > 31 ? var774.high : var774.low);
-                                                var771 = var778 & 1 << var765 != 0;
-                                            } else {
-                                                var771 = false;
-                                            }
+                                            if (var774 != null && (var765 > 31 ? var774.high : var774.low) & 1 << var765 != 0) { var771 = true; } else { var771 = false; }
                                         }
                                     } else {
                                         var771 = true;

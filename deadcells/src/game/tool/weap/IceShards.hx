@@ -578,16 +578,7 @@ class IceShards extends tool.Cooldown.Weapon {
                                 } else {
                                     fastSpots2 = var369.fastSpots;
                                     var71 = var369.fastSpots[var374];
-                                    if (var71 != null) {
-                                        if (var371 > 31) {
-                                            var380 = var71.high;
-                                        } else {
-                                            var380 = var71.low;
-                                        }
-                                        props3 = var380 & 1 << var371 != 0;
-                                    } else {
-                                        props3 = false;
-                                    }
+                                    if (var71 != null && (var371 > 31 ? var71.high : var71.low) & 1 << var371 != 0) { props3 = true; } else { props3 = false; }
                                 }
                             } else {
                                 props3 = true;
@@ -682,16 +673,7 @@ class IceShards extends tool.Cooldown.Weapon {
                                     } else {
                                         fastSpots3 = var477.fastSpots;
                                         var487 = var477.fastSpots[var482];
-                                        if (var487 != null) {
-                                            if (var479 > 31) {
-                                                var491 = var487.high;
-                                            } else {
-                                                var491 = var487.low;
-                                            }
-                                            var74 = var491 & 1 << var479 != 0;
-                                        } else {
-                                            var74 = false;
-                                        }
+                                        if (var487 != null && (var479 > 31 ? var487.high : var487.low) & 1 << var479 != 0) { var74 = true; } else { var74 = false; }
                                     }
                                 } else {
                                     var74 = true;
@@ -821,16 +803,7 @@ class IceShards extends tool.Cooldown.Weapon {
                                             } else {
                                                 fastSpots4 = var606.fastSpots;
                                                 var616 = var606.fastSpots[var611];
-                                                if (var616 != null) {
-                                                    if (var608 > 31) {
-                                                        var620 = var616.high;
-                                                    } else {
-                                                        var620 = var616.low;
-                                                    }
-                                                    var89 = var620 & 1 << var608 != 0;
-                                                } else {
-                                                    var89 = false;
-                                                }
+                                                if (var616 != null && (var608 > 31 ? var616.high : var616.low) & 1 << var608 != 0) { var89 = true; } else { var89 = false; }
                                             }
                                         } else {
                                             var89 = true;
@@ -938,16 +911,7 @@ class IceShards extends tool.Cooldown.Weapon {
                                             } else {
                                                 fastSpots5 = var728.fastSpots;
                                                 var739 = var728.fastSpots[var733];
-                                                if (var739 != null) {
-                                                    if (var730 > 31) {
-                                                        var743 = var739.high;
-                                                    } else {
-                                                        var743 = var739.low;
-                                                    }
-                                                    var736 = var743 & 1 << var730 != 0;
-                                                } else {
-                                                    var736 = false;
-                                                }
+                                                if (var739 != null && (var730 > 31 ? var739.high : var739.low) & 1 << var730 != 0) { var736 = true; } else { var736 = false; }
                                             }
                                         } else {
                                             var736 = true;

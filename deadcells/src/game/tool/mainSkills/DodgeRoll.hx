@@ -1195,17 +1195,8 @@ class DodgeRoll extends tool.mainSkills.Dodge {
             } else {
                 var var53: SpotFlags;
                 var53 = map2.fastSpots[var260];
-                if (var53 != null) {
-                    var var268: Int;
-                    if (31 < 1) {
-                        var268 = var53.high;
-                    } else {
-                        var268 = var53.low;
-                    }
-                    var263 = var268 & 1 << 1 != 0;
-                } else {
-                    var263 = false;
-                }
+                var spotK: Int = 1;
+                if (var53 != null && (spotK > 31 ? var53.high : var53.low) & 1 << spotK != 0) { var263 = true; } else { var263 = false; }
             }
             if (var263) {
                 var hero7: en.Hero;
@@ -1222,17 +1213,8 @@ class DodgeRoll extends tool.mainSkills.Dodge {
             } else {
                 var var297: SpotFlags;
                 var297 = map3.fastSpots[var291];
-                if (var297 != null) {
-                    var var301: Int;
-                    if (31 < 1) {
-                        var301 = var297.high;
-                    } else {
-                        var301 = var297.low;
-                    }
-                    var294 = var301 & 1 << 1 != 0;
-                } else {
-                    var294 = false;
-                }
+                var spotK2: Int = 1;
+                if (var297 != null && (spotK2 > 31 ? var297.high : var297.low) & 1 << spotK2 != 0) { var294 = true; } else { var294 = false; }
             }
             if (var294) {
                 var hero8: en.Hero;

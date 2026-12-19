@@ -699,12 +699,7 @@ class Whip extends tool.Cooldown.Weapon {
                 } else {
                     var var51: SpotFlags;
                     var51 = var880.fastSpots[var885];
-                    if (var51 != null) {
-                        var var893: Int = (var882 > 31 ? var51.high : var51.low);
-                        var50 = var893 & 1 << var882 != 0;
-                    } else {
-                        var50 = false;
-                    }
+                    if (var51 != null && (var882 > 31 ? var51.high : var51.low) & 1 << var882 != 0) { var50 = true; } else { var50 = false; }
                 }
             } else {
                 var50 = true;
@@ -777,12 +772,7 @@ class Whip extends tool.Cooldown.Weapon {
                     } else {
                         var var1000: SpotFlags;
                         var1000 = var990.fastSpots[var995];
-                        if (var1000 != null) {
-                            var var1004: Int = (var992 > 31 ? var1000.high : var1000.low);
-                            var53 = var1004 & 1 << var992 != 0;
-                        } else {
-                            var53 = false;
-                        }
+                        if (var1000 != null && (var992 > 31 ? var1000.high : var1000.low) & 1 << var992 != 0) { var53 = true; } else { var53 = false; }
                     }
                 } else {
                     var53 = true;
@@ -910,12 +900,7 @@ class Whip extends tool.Cooldown.Weapon {
                             fastSpots2 = cast var1119.fastSpots;
                             var var1129: SpotFlags;
                             var1129 = var1119.fastSpots[var1124];
-                            if (var1129 != null) {
-                                var var1133: Int = (var1121 > 31 ? var1129.high : var1129.low);
-                                var68 = var1133 & 1 << var1121 != 0;
-                            } else {
-                                var68 = false;
-                            }
+                            if (var1129 != null && (var1121 > 31 ? var1129.high : var1129.low) & 1 << var1121 != 0) { var68 = true; } else { var68 = false; }
                         }
                     } else {
                         var68 = true;
@@ -1020,12 +1005,7 @@ class Whip extends tool.Cooldown.Weapon {
                             fastSpots3 = cast var1241.fastSpots;
                             var var1252: SpotFlags;
                             var1252 = var1241.fastSpots[var1246];
-                            if (var1252 != null) {
-                                var var1256: Int = (var1243 > 31 ? var1252.high : var1252.low);
-                                var1249 = var1256 & 1 << var1243 != 0;
-                            } else {
-                                var1249 = false;
-                            }
+                            if (var1252 != null && (var1243 > 31 ? var1252.high : var1252.low) & 1 << var1243 != 0) { var1249 = true; } else { var1249 = false; }
                         }
                     } else {
                         var1249 = true;

@@ -252,16 +252,7 @@ class Blueprint extends en.Loot {
                             var39 = false;
                         } else {
                             var40 = var214.fastSpots[var219];
-                            if (var40 != null) {
-                                if (var216 > 31) {
-                                    var224 = var40.high;
-                                } else {
-                                    var224 = var40.low;
-                                }
-                                var39 = var224 & 1 << var216 != 0;
-                            } else {
-                                var39 = false;
-                            }
+                            if (var40 != null && (var216 > 31 ? var40.high : var40.low) & 1 << var216 != 0) { var39 = true; } else { var39 = false; }
                         }
                     } else {
                         var39 = true;
@@ -335,16 +326,7 @@ class Blueprint extends en.Loot {
                                 var44 = false;
                             } else {
                                 var331 = var321.fastSpots[var326];
-                                if (var331 != null) {
-                                    if (var323 > 31) {
-                                        var335 = var331.high;
-                                    } else {
-                                        var335 = var331.low;
-                                    }
-                                    var44 = var335 & 1 << var323 != 0;
-                                } else {
-                                    var44 = false;
-                                }
+                                if (var331 != null && (var323 > 31 ? var331.high : var331.low) & 1 << var323 != 0) { var44 = true; } else { var44 = false; }
                             }
                         } else {
                             var44 = true;
@@ -465,16 +447,7 @@ class Blueprint extends en.Loot {
                                         var59 = false;
                                     } else {
                                         var460 = var450.fastSpots[var455];
-                                        if (var460 != null) {
-                                            if (var452 > 31) {
-                                                var464 = var460.high;
-                                            } else {
-                                                var464 = var460.low;
-                                            }
-                                            var59 = var464 & 1 << var452 != 0;
-                                        } else {
-                                            var59 = false;
-                                        }
+                                        if (var460 != null && (var452 > 31 ? var460.high : var460.low) & 1 << var452 != 0) { var59 = true; } else { var59 = false; }
                                     }
                                 } else {
                                     var59 = true;
@@ -573,16 +546,7 @@ class Blueprint extends en.Loot {
                                         var580 = false;
                                     } else {
                                         var583 = var572.fastSpots[var577];
-                                        if (var583 != null) {
-                                            if (var574 > 31) {
-                                                var587 = var583.high;
-                                            } else {
-                                                var587 = var583.low;
-                                            }
-                                            var580 = var587 & 1 << var574 != 0;
-                                        } else {
-                                            var580 = false;
-                                        }
+                                        if (var583 != null && (var574 > 31 ? var583.high : var583.low) & 1 << var574 != 0) { var580 = true; } else { var580 = false; }
                                     }
                                 } else {
                                     var580 = true;
@@ -1177,12 +1141,8 @@ class Blueprint extends en.Loot {
             var530 = false;
         } else {
             var var56: SpotFlags = var518.fastSpots[var527];
-            if (var56 != null) {
-                var var536: Int = (31 < 12 ? var56.high : var56.low);
-                var530 = var536 & 1 << 12 != 0;
-            } else {
-                var530 = false;
-            }
+            var spotK: Int = 12;
+            if (var56 != null && (spotK > 31 ? var56.high : var56.low) & 1 << spotK != 0) { var530 = true; } else { var530 = false; }
         }
         if (var530) {
             var dh1: tool.DecisionHelper = new tool.DecisionHelper((cast Bresenham.getDisc(this.lastStablePt.cx, this.lastStablePt.cy, 8) : Array<Dynamic>));

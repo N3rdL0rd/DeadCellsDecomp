@@ -216,12 +216,7 @@ class VineLadder extends en.Interactive {
                 } else {
                     var var40: SpotFlags;
                     var40 = var214.fastSpots[var219];
-                    if (var40 != null) {
-                        var var224: Int = (var216 > 31 ? var40.high : var40.low);
-                        var39 = var224 & 1 << var216 != 0;
-                    } else {
-                        var39 = false;
-                    }
+                    if (var40 != null && (var216 > 31 ? var40.high : var40.low) & 1 << var216 != 0) { var39 = true; } else { var39 = false; }
                 }
             } else {
                 var39 = true;
@@ -294,12 +289,7 @@ class VineLadder extends en.Interactive {
                     } else {
                         var var331: SpotFlags;
                         var331 = var321.fastSpots[var326];
-                        if (var331 != null) {
-                            var var335: Int = (var323 > 31 ? var331.high : var331.low);
-                            var43 = var335 & 1 << var323 != 0;
-                        } else {
-                            var43 = false;
-                        }
+                        if (var331 != null && (var323 > 31 ? var331.high : var331.low) & 1 << var323 != 0) { var43 = true; } else { var43 = false; }
                     }
                 } else {
                     var43 = true;
@@ -425,12 +415,7 @@ class VineLadder extends en.Interactive {
                         } else {
                             var var460: SpotFlags;
                             var460 = var450.fastSpots[var455];
-                            if (var460 != null) {
-                                var var464: Int = (var452 > 31 ? var460.high : var460.low);
-                                var58 = var464 & 1 << var452 != 0;
-                            } else {
-                                var58 = false;
-                            }
+                            if (var460 != null && (var452 > 31 ? var460.high : var460.low) & 1 << var452 != 0) { var58 = true; } else { var58 = false; }
                         }
                     } else {
                         var58 = true;
@@ -533,12 +518,7 @@ class VineLadder extends en.Interactive {
                         } else {
                             var var583: SpotFlags;
                             var583 = var572.fastSpots[var577];
-                            if (var583 != null) {
-                                var var587: Int = (var574 > 31 ? var583.high : var583.low);
-                                var580 = var587 & 1 << var574 != 0;
-                            } else {
-                                var580 = false;
-                            }
+                            if (var583 != null && (var574 > 31 ? var583.high : var583.low) & 1 << var574 != 0) { var580 = true; } else { var580 = false; }
                         }
                     } else {
                         var580 = true;
@@ -772,12 +752,8 @@ class VineLadder extends en.Interactive {
                     var26 = fastSpots2.length;
                     var var29: SpotFlags;
                     var29 = fastSpots2[var70];
-                    if (var29 != null) {
-                        var var73: Int = (31 < 1 ? var29.high : var29.low);
-                        var28 = var73 & 1 << 1 != 0;
-                    } else {
-                        var28 = false;
-                    }
+                    var spotK: Int = 1;
+                    if (var29 != null && (spotK > 31 ? var29.high : var29.low) & 1 << spotK != 0) { var28 = true; } else { var28 = false; }
                 }
                 if (var28) {
                     break;
@@ -796,12 +772,8 @@ class VineLadder extends en.Interactive {
                     var31 = fastSpots3.length;
                     var var81: SpotFlags;
                     var81 = fastSpots3[var26];
-                    if (var81 != null) {
-                        var var84: Int = (31 < 1 ? var81.high : var81.low);
-                        isLast = var84 & 1 << 1 != 0;
-                    } else {
-                        isLast = false;
-                    }
+                    var spotK2: Int = 1;
+                    if (var81 != null && (spotK2 > 31 ? var81.high : var81.low) & 1 << spotK2 != 0) { isLast = true; } else { isLast = false; }
                 }
                 var assetsGameElements: SpriteLib;
                 assetsGameElements = Assets.gameElements;
@@ -872,12 +844,8 @@ class VineLadder extends en.Interactive {
                     var26 = fastSpots4.length;
                     var var136: SpotFlags;
                     var136 = fastSpots4[var132];
-                    if (var136 != null) {
-                        var var139: Int = (31 < 2 ? var136.high : var136.low);
-                        var134 = var139 & 1 << 2 != 0;
-                    } else {
-                        var134 = false;
-                    }
+                    var spotK3: Int = 2;
+                    if (var136 != null && (spotK3 > 31 ? var136.high : var136.low) & 1 << spotK3 != 0) { var134 = true; } else { var134 = false; }
                 }
                 if (var134) {
                     break;

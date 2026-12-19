@@ -429,16 +429,7 @@ class Blacksmith extends en.inter.Npc {
                             var43 = false;
                         } else {
                             var44 = var225.fastSpots[var230];
-                            if (var44 != null) {
-                                if (var227 > 31) {
-                                    var235 = var44.high;
-                                } else {
-                                    var235 = var44.low;
-                                }
-                                var43 = var235 & 1 << var227 != 0;
-                            } else {
-                                var43 = false;
-                            }
+                            if (var44 != null && (var227 > 31 ? var44.high : var44.low) & 1 << var227 != 0) { var43 = true; } else { var43 = false; }
                         }
                     } else {
                         var43 = true;
@@ -512,16 +503,7 @@ class Blacksmith extends en.inter.Npc {
                                 var48 = false;
                             } else {
                                 var342 = var332.fastSpots[var337];
-                                if (var342 != null) {
-                                    if (var334 > 31) {
-                                        var346 = var342.high;
-                                    } else {
-                                        var346 = var342.low;
-                                    }
-                                    var48 = var346 & 1 << var334 != 0;
-                                } else {
-                                    var48 = false;
-                                }
+                                if (var342 != null && (var334 > 31 ? var342.high : var342.low) & 1 << var334 != 0) { var48 = true; } else { var48 = false; }
                             }
                         } else {
                             var48 = true;
@@ -651,16 +633,7 @@ class Blacksmith extends en.inter.Npc {
                                     } else {
                                         fastSpots2 = cast var461.fastSpots;
                                         var471 = var461.fastSpots[var466];
-                                        if (var471 != null) {
-                                            if (var463 > 31) {
-                                                var475 = var471.high;
-                                            } else {
-                                                var475 = var471.low;
-                                            }
-                                            var63 = var475 & 1 << var463 != 0;
-                                        } else {
-                                            var63 = false;
-                                        }
+                                        if (var471 != null && (var463 > 31 ? var471.high : var471.low) & 1 << var463 != 0) { var63 = true; } else { var63 = false; }
                                     }
                                 } else {
                                     var63 = true;
@@ -768,16 +741,7 @@ class Blacksmith extends en.inter.Npc {
                                     } else {
                                         fastSpots3 = cast var583.fastSpots;
                                         var594 = var583.fastSpots[var588];
-                                        if (var594 != null) {
-                                            if (var585 > 31) {
-                                                var598 = var594.high;
-                                            } else {
-                                                var598 = var594.low;
-                                            }
-                                            var591 = var598 & 1 << var585 != 0;
-                                        } else {
-                                            var591 = false;
-                                        }
+                                        if (var594 != null && (var585 > 31 ? var594.high : var594.low) & 1 << var585 != 0) { var591 = true; } else { var591 = false; }
                                     }
                                 } else {
                                     var591 = true;
@@ -1064,16 +1028,7 @@ class Blacksmith extends en.inter.Npc {
                             var1002 = false;
                         } else {
                             var1005 = var994.fastSpots[var999];
-                            if (var1005 != null) {
-                                if (var996 > 31) {
-                                    var1009 = var1005.high;
-                                } else {
-                                    var1009 = var1005.low;
-                                }
-                                var1002 = var1009 & 1 << var996 != 0;
-                            } else {
-                                var1002 = false;
-                            }
+                            if (var1005 != null && (var996 > 31 ? var1005.high : var1005.low) & 1 << var996 != 0) { var1002 = true; } else { var1002 = false; }
                         }
                     } else {
                         var1002 = true;
@@ -1147,16 +1102,7 @@ class Blacksmith extends en.inter.Npc {
                                 var70 = false;
                             } else {
                                 var1118 = var1108.fastSpots[var1113];
-                                if (var1118 != null) {
-                                    if (var1110 > 31) {
-                                        var1122 = var1118.high;
-                                    } else {
-                                        var1122 = var1118.low;
-                                    }
-                                    var70 = var1122 & 1 << var1110 != 0;
-                                } else {
-                                    var70 = false;
-                                }
+                                if (var1118 != null && (var1110 > 31 ? var1118.high : var1118.low) & 1 << var1110 != 0) { var70 = true; } else { var70 = false; }
                             }
                         } else {
                             var70 = true;
@@ -1286,16 +1232,7 @@ class Blacksmith extends en.inter.Npc {
                                     } else {
                                         fastSpots4 = cast var1249.fastSpots;
                                         var1259 = var1249.fastSpots[var1254];
-                                        if (var1259 != null) {
-                                            if (var1251 > 31) {
-                                                var1263 = var1259.high;
-                                            } else {
-                                                var1263 = var1259.low;
-                                            }
-                                            var73 = var1263 & 1 << var1251 != 0;
-                                        } else {
-                                            var73 = false;
-                                        }
+                                        if (var1259 != null && (var1251 > 31 ? var1259.high : var1259.low) & 1 << var1251 != 0) { var73 = true; } else { var73 = false; }
                                     }
                                 } else {
                                     var73 = true;
@@ -1403,16 +1340,7 @@ class Blacksmith extends en.inter.Npc {
                                     } else {
                                         fastSpots5 = cast var1371.fastSpots;
                                         var1382 = var1371.fastSpots[var1376];
-                                        if (var1382 != null) {
-                                            if (var1373 > 31) {
-                                                var1386 = var1382.high;
-                                            } else {
-                                                var1386 = var1382.low;
-                                            }
-                                            var1379 = var1386 & 1 << var1373 != 0;
-                                        } else {
-                                            var1379 = false;
-                                        }
+                                        if (var1382 != null && (var1373 > 31 ? var1382.high : var1382.low) & 1 << var1373 != 0) { var1379 = true; } else { var1379 = false; }
                                     }
                                 } else {
                                     var1379 = true;

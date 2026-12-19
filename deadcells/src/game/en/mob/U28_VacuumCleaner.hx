@@ -1788,17 +1788,8 @@ class U28_VacuumCleaner extends en.Mob {
                         } else {
                             var var66: SpotFlags;
                             var66 = var307.fastSpots[var314];
-                            if (var66 != null) {
-                                var var321: Int;
-                                if (31 < 17) {
-                                    var321 = var66.high;
-                                } else {
-                                    var321 = var66.low;
-                                }
-                                var65 = var321 & 1 << 17 != 0;
-                            } else {
-                                var65 = false;
-                            }
+                            var spotK: Int = 17;
+                            if (var66 != null && (spotK > 31 ? var66.high : var66.low) & 1 << spotK != 0) { var65 = true; } else { var65 = false; }
                         }
                         var326 = !var65;
                     } else {

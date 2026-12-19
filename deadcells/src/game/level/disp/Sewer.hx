@@ -642,16 +642,8 @@ class Sewer extends BiomeDisp {
                 var20 = false;
             } else {
                 var21 = lmap2.fastSpots[var15];
-                if (var21 != null) {
-                    if (31 < 5) {
-                        var43 = var21.high;
-                    } else {
-                        var43 = var21.low;
-                    }
-                    var20 = var43 & 1 << 5 != 0;
-                } else {
-                    var20 = false;
-                }
+                var spotK: Int = 5;
+                if (var21 != null && (spotK > 31 ? var21.high : var21.low) & 1 << spotK != 0) { var20 = true; } else { var20 = false; }
             }
             if (var20) {
                 break;
@@ -3299,12 +3291,8 @@ class Sewer extends BiomeDisp {
                 } else {
                     var var16: SpotFlags;
                     var16 = lmap2.fastSpots[var9];
-                    if (var16 != null) {
-                        var var38: Int = (31 < 5 ? var16.high : var16.low);
-                        var15 = var38 & 1 << 5 != 0;
-                    } else {
-                        var15 = false;
-                    }
+                    var spotK2: Int = 5;
+                    if (var16 != null && (spotK2 > 31 ? var16.high : var16.low) & 1 << spotK2 != 0) { var15 = true; } else { var15 = false; }
                 }
             } else {
                 var15 = true;

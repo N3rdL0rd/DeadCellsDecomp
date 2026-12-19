@@ -423,16 +423,7 @@ class CollectorBomb extends en.Grenade {
                             } else {
                                 fastSpots2 = var333.fastSpots;
                                 var52 = var333.fastSpots[var338];
-                                if (var52 != null) {
-                                    if (var335 > 31) {
-                                        var343 = var52.high;
-                                    } else {
-                                        var343 = var52.low;
-                                    }
-                                    var51 = var343 & 1 << var335 != 0;
-                                } else {
-                                    var51 = false;
-                                }
+                                if (var52 != null && (var335 > 31 ? var52.high : var52.low) & 1 << var335 != 0) { var51 = true; } else { var51 = false; }
                             }
                         } else {
                             var51 = true;
@@ -519,16 +510,7 @@ class CollectorBomb extends en.Grenade {
                                 } else {
                                     fastSpots3 = var440.fastSpots;
                                     var450 = var440.fastSpots[var445];
-                                    if (var450 != null) {
-                                        if (var442 > 31) {
-                                            var454 = var450.high;
-                                        } else {
-                                            var454 = var450.low;
-                                        }
-                                        var56 = var454 & 1 << var442 != 0;
-                                    } else {
-                                        var56 = false;
-                                    }
+                                    if (var450 != null && (var442 > 31 ? var450.high : var450.low) & 1 << var442 != 0) { var56 = true; } else { var56 = false; }
                                 }
                             } else {
                                 var56 = true;
@@ -650,16 +632,7 @@ class CollectorBomb extends en.Grenade {
                                         } else {
                                             fastSpots4 = var569.fastSpots;
                                             var579 = var569.fastSpots[var574];
-                                            if (var579 != null) {
-                                                if (var571 > 31) {
-                                                    var583 = var579.high;
-                                                } else {
-                                                    var583 = var579.low;
-                                                }
-                                                var71 = var583 & 1 << var571 != 0;
-                                            } else {
-                                                var71 = false;
-                                            }
+                                            if (var579 != null && (var571 > 31 ? var579.high : var579.low) & 1 << var571 != 0) { var71 = true; } else { var71 = false; }
                                         }
                                     } else {
                                         var71 = true;
@@ -759,16 +732,7 @@ class CollectorBomb extends en.Grenade {
                                         } else {
                                             fastSpots5 = var691.fastSpots;
                                             var702 = var691.fastSpots[var696];
-                                            if (var702 != null) {
-                                                if (var693 > 31) {
-                                                    var706 = var702.high;
-                                                } else {
-                                                    var706 = var702.low;
-                                                }
-                                                var699 = var706 & 1 << var693 != 0;
-                                            } else {
-                                                var699 = false;
-                                            }
+                                            if (var702 != null && (var693 > 31 ? var702.high : var702.low) & 1 << var693 != 0) { var699 = true; } else { var699 = false; }
                                         }
                                     } else {
                                         var699 = true;

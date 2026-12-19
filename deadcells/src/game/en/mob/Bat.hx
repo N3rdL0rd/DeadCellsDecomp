@@ -197,17 +197,7 @@ class Bat extends en.Mob {
                         } else {
                             var var42: SpotFlags;
                             var42 = var248.fastSpots[var253];
-                            if (var42 != null) {
-                                var var258: Int;
-                                if (var250 > 31) {
-                                    var258 = var42.high;
-                                } else {
-                                    var258 = var42.low;
-                                }
-                                var41 = var258 & 1 << var250 != 0;
-                            } else {
-                                var41 = false;
-                            }
+                            if (var42 != null && (var250 > 31 ? var42.high : var42.low) & 1 << var250 != 0) { var41 = true; } else { var41 = false; }
                         }
                     } else {
                         var41 = true;
@@ -290,17 +280,7 @@ class Bat extends en.Mob {
                             } else {
                                 var var365: SpotFlags;
                                 var365 = var355.fastSpots[var360];
-                                if (var365 != null) {
-                                    var var369: Int;
-                                    if (var357 > 31) {
-                                        var369 = var365.high;
-                                    } else {
-                                        var369 = var365.low;
-                                    }
-                                    var46 = var369 & 1 << var357 != 0;
-                                } else {
-                                    var46 = false;
-                                }
+                                if (var365 != null && (var357 > 31 ? var365.high : var365.low) & 1 << var357 != 0) { var46 = true; } else { var46 = false; }
                             }
                         } else {
                             var46 = true;
@@ -448,17 +428,7 @@ class Bat extends en.Mob {
                                     } else {
                                         var var494: SpotFlags;
                                         var494 = var484.fastSpots[var489];
-                                        if (var494 != null) {
-                                            var var498: Int;
-                                            if (var486 > 31) {
-                                                var498 = var494.high;
-                                            } else {
-                                                var498 = var494.low;
-                                            }
-                                            var61 = var498 & 1 << var486 != 0;
-                                        } else {
-                                            var61 = false;
-                                        }
+                                        if (var494 != null && (var486 > 31 ? var494.high : var494.low) & 1 << var486 != 0) { var61 = true; } else { var61 = false; }
                                     }
                                 } else {
                                     var61 = true;
@@ -571,17 +541,7 @@ class Bat extends en.Mob {
                                     } else {
                                         var var617: SpotFlags;
                                         var617 = var606.fastSpots[var611];
-                                        if (var617 != null) {
-                                            var var621: Int;
-                                            if (var608 > 31) {
-                                                var621 = var617.high;
-                                            } else {
-                                                var621 = var617.low;
-                                            }
-                                            var614 = var621 & 1 << var608 != 0;
-                                        } else {
-                                            var614 = false;
-                                        }
+                                        if (var617 != null && (var608 > 31 ? var617.high : var617.low) & 1 << var608 != 0) { var614 = true; } else { var614 = false; }
                                     }
                                 } else {
                                     var614 = true;
@@ -883,12 +843,8 @@ class Bat extends en.Mob {
                             } else {
                                 var var43: SpotFlags;
                                 var43 = var147.fastSpots[var154];
-                                if (var43 != null) {
-                                    var var162: Int = (31 < 17 ? var43.high : var43.low);
-                                    var42 = var162 & 1 << 17 != 0;
-                                } else {
-                                    var42 = false;
-                                }
+                                var spotK: Int = 17;
+                                if (var43 != null && (spotK > 31 ? var43.high : var43.low) & 1 << spotK != 0) { var42 = true; } else { var42 = false; }
                             }
                             var167 = !var42;
                         } else {

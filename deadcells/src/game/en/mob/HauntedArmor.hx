@@ -572,16 +572,7 @@ class HauntedArmor extends en.Mob {
                             var42 = false;
                         } else {
                             var43 = var253.fastSpots[var258];
-                            if (var43 != null) {
-                                if (var255 > 31) {
-                                    var263 = var43.high;
-                                } else {
-                                    var263 = var43.low;
-                                }
-                                var42 = var263 & 1 << var255 != 0;
-                            } else {
-                                var42 = false;
-                            }
+                            if (var43 != null && (var255 > 31 ? var43.high : var43.low) & 1 << var255 != 0) { var42 = true; } else { var42 = false; }
                         }
                     } else {
                         var42 = true;
@@ -655,16 +646,7 @@ class HauntedArmor extends en.Mob {
                                 var47 = false;
                             } else {
                                 var370 = var360.fastSpots[var365];
-                                if (var370 != null) {
-                                    if (var362 > 31) {
-                                        var374 = var370.high;
-                                    } else {
-                                        var374 = var370.low;
-                                    }
-                                    var47 = var374 & 1 << var362 != 0;
-                                } else {
-                                    var47 = false;
-                                }
+                                if (var370 != null && (var362 > 31 ? var370.high : var370.low) & 1 << var362 != 0) { var47 = true; } else { var47 = false; }
                             }
                         } else {
                             var47 = true;
@@ -785,16 +767,7 @@ class HauntedArmor extends en.Mob {
                                         var62 = false;
                                     } else {
                                         var499 = var489.fastSpots[var494];
-                                        if (var499 != null) {
-                                            if (var491 > 31) {
-                                                var503 = var499.high;
-                                            } else {
-                                                var503 = var499.low;
-                                            }
-                                            var62 = var503 & 1 << var491 != 0;
-                                        } else {
-                                            var62 = false;
-                                        }
+                                        if (var499 != null && (var491 > 31 ? var499.high : var499.low) & 1 << var491 != 0) { var62 = true; } else { var62 = false; }
                                     }
                                 } else {
                                     var62 = true;
@@ -893,16 +866,7 @@ class HauntedArmor extends en.Mob {
                                         var619 = false;
                                     } else {
                                         var622 = var611.fastSpots[var616];
-                                        if (var622 != null) {
-                                            if (var613 > 31) {
-                                                var626 = var622.high;
-                                            } else {
-                                                var626 = var622.low;
-                                            }
-                                            var619 = var626 & 1 << var613 != 0;
-                                        } else {
-                                            var619 = false;
-                                        }
+                                        if (var622 != null && (var613 > 31 ? var622.high : var622.low) & 1 << var613 != 0) { var619 = true; } else { var619 = false; }
                                     }
                                 } else {
                                     var619 = true;
@@ -1235,16 +1199,7 @@ class HauntedArmor extends en.Mob {
                                 var41 = false;
                             } else {
                                 var42 = var227.fastSpots[var232];
-                                if (var42 != null) {
-                                    if (var229 > 31) {
-                                        var238 = var42.high;
-                                    } else {
-                                        var238 = var42.low;
-                                    }
-                                    var41 = var238 & 1 << var229 != 0;
-                                } else {
-                                    var41 = false;
-                                }
+                                if (var42 != null && (var229 > 31 ? var42.high : var42.low) & 1 << var229 != 0) { var41 = true; } else { var41 = false; }
                             }
                         } else {
                             var41 = true;
@@ -1318,16 +1273,7 @@ class HauntedArmor extends en.Mob {
                                     var45 = false;
                                 } else {
                                     var345 = var335.fastSpots[var340];
-                                    if (var345 != null) {
-                                        if (var337 > 31) {
-                                            var349 = var345.high;
-                                        } else {
-                                            var349 = var345.low;
-                                        }
-                                        var45 = var349 & 1 << var337 != 0;
-                                    } else {
-                                        var45 = false;
-                                    }
+                                    if (var345 != null && (var337 > 31 ? var345.high : var345.low) & 1 << var337 != 0) { var45 = true; } else { var45 = false; }
                                 }
                             } else {
                                 var45 = true;
@@ -1448,16 +1394,7 @@ class HauntedArmor extends en.Mob {
                                             var60 = false;
                                         } else {
                                             var474 = var464.fastSpots[var469];
-                                            if (var474 != null) {
-                                                if (var466 > 31) {
-                                                    var478 = var474.high;
-                                                } else {
-                                                    var478 = var474.low;
-                                                }
-                                                var60 = var478 & 1 << var466 != 0;
-                                            } else {
-                                                var60 = false;
-                                            }
+                                            if (var474 != null && (var466 > 31 ? var474.high : var474.low) & 1 << var466 != 0) { var60 = true; } else { var60 = false; }
                                         }
                                     } else {
                                         var60 = true;
@@ -1556,16 +1493,7 @@ class HauntedArmor extends en.Mob {
                                             var594 = false;
                                         } else {
                                             var597 = var586.fastSpots[var591];
-                                            if (var597 != null) {
-                                                if (var588 > 31) {
-                                                    var601 = var597.high;
-                                                } else {
-                                                    var601 = var597.low;
-                                                }
-                                                var594 = var601 & 1 << var588 != 0;
-                                            } else {
-                                                var594 = false;
-                                            }
+                                            if (var597 != null && (var588 > 31 ? var597.high : var597.low) & 1 << var588 != 0) { var594 = true; } else { var594 = false; }
                                         }
                                     } else {
                                         var594 = true;

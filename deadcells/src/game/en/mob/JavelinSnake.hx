@@ -449,12 +449,7 @@ class JavelinSnake extends en.Mob {
                 } else {
                     var var47: SpotFlags;
                     var47 = var351.fastSpots[var356];
-                    if (var47 != null) {
-                        var var364: Int = (var353 > 31 ? var47.high : var47.low);
-                        var46 = var364 & 1 << var353 != 0;
-                    } else {
-                        var46 = false;
-                    }
+                    if (var47 != null && (var353 > 31 ? var47.high : var47.low) & 1 << var353 != 0) { var46 = true; } else { var46 = false; }
                 }
             } else {
                 var46 = true;
@@ -527,12 +522,7 @@ class JavelinSnake extends en.Mob {
                     } else {
                         var var471: SpotFlags;
                         var471 = var461.fastSpots[var466];
-                        if (var471 != null) {
-                            var var475: Int = (var463 > 31 ? var471.high : var471.low);
-                            var49 = var475 & 1 << var463 != 0;
-                        } else {
-                            var49 = false;
-                        }
+                        if (var471 != null && (var463 > 31 ? var471.high : var471.low) & 1 << var463 != 0) { var49 = true; } else { var49 = false; }
                     }
                 } else {
                     var49 = true;
@@ -658,12 +648,7 @@ class JavelinSnake extends en.Mob {
                         } else {
                             var var600: SpotFlags;
                             var600 = var590.fastSpots[var595];
-                            if (var600 != null) {
-                                var var604: Int = (var592 > 31 ? var600.high : var600.low);
-                                var64 = var604 & 1 << var592 != 0;
-                            } else {
-                                var64 = false;
-                            }
+                            if (var600 != null && (var592 > 31 ? var600.high : var600.low) & 1 << var592 != 0) { var64 = true; } else { var64 = false; }
                         }
                     } else {
                         var64 = true;
@@ -766,12 +751,7 @@ class JavelinSnake extends en.Mob {
                         } else {
                             var var723: SpotFlags;
                             var723 = var712.fastSpots[var717];
-                            if (var723 != null) {
-                                var var727: Int = (var714 > 31 ? var723.high : var723.low);
-                                var720 = var727 & 1 << var714 != 0;
-                            } else {
-                                var720 = false;
-                            }
+                            if (var723 != null && (var714 > 31 ? var723.high : var723.low) & 1 << var714 != 0) { var720 = true; } else { var720 = false; }
                         }
                     } else {
                         var720 = true;
@@ -1102,12 +1082,7 @@ class JavelinSnake extends en.Mob {
                                             } else {
                                                 var var50: SpotFlags;
                                                 var50 = var367.fastSpots[var372];
-                                                if (var50 != null) {
-                                                    var var377: Int = (var369 > 31 ? var50.high : var50.low);
-                                                    var49 = var377 & 1 << var369 != 0;
-                                                } else {
-                                                    var49 = false;
-                                                }
+                                                if (var50 != null && (var369 > 31 ? var50.high : var50.low) & 1 << var369 != 0) { var49 = true; } else { var49 = false; }
                                             }
                                         } else {
                                             var49 = true;
@@ -1180,12 +1155,7 @@ class JavelinSnake extends en.Mob {
                                                 } else {
                                                     var var484: SpotFlags;
                                                     var484 = var474.fastSpots[var479];
-                                                    if (var484 != null) {
-                                                        var var488: Int = (var476 > 31 ? var484.high : var484.low);
-                                                        var53 = var488 & 1 << var476 != 0;
-                                                    } else {
-                                                        var53 = false;
-                                                    }
+                                                    if (var484 != null && (var476 > 31 ? var484.high : var484.low) & 1 << var476 != 0) { var53 = true; } else { var53 = false; }
                                                 }
                                             } else {
                                                 var53 = true;
@@ -1337,12 +1307,7 @@ class JavelinSnake extends en.Mob {
                                                             fastSpots2 = cast var603.fastSpots;
                                                             var var613: SpotFlags;
                                                             var613 = var603.fastSpots[var608];
-                                                            if (var613 != null) {
-                                                                var var617: Int = (var605 > 31 ? var613.high : var613.low);
-                                                                var68 = var617 & 1 << var605 != 0;
-                                                            } else {
-                                                                var68 = false;
-                                                            }
+                                                            if (var613 != null && (var605 > 31 ? var613.high : var613.low) & 1 << var605 != 0) { var68 = true; } else { var68 = false; }
                                                         }
                                                     } else {
                                                         var68 = true;
@@ -1459,12 +1424,7 @@ class JavelinSnake extends en.Mob {
                                                             fastSpots3 = cast var725.fastSpots;
                                                             var var736: SpotFlags;
                                                             var736 = var725.fastSpots[var730];
-                                                            if (var736 != null) {
-                                                                var var740: Int = (var727 > 31 ? var736.high : var736.low);
-                                                                var733 = var740 & 1 << var727 != 0;
-                                                            } else {
-                                                                var733 = false;
-                                                            }
+                                                            if (var736 != null && (var727 > 31 ? var736.high : var736.low) & 1 << var727 != 0) { var733 = true; } else { var733 = false; }
                                                         }
                                                     } else {
                                                         var733 = true;
@@ -1725,12 +1685,7 @@ class JavelinSnake extends en.Mob {
                                                 } else {
                                                     var var1035: SpotFlags;
                                                     var1035 = var1024.fastSpots[var1029];
-                                                    if (var1035 != null) {
-                                                        var var1039: Int = (var1026 > 31 ? var1035.high : var1035.low);
-                                                        var1032 = var1039 & 1 << var1026 != 0;
-                                                    } else {
-                                                        var1032 = false;
-                                                    }
+                                                    if (var1035 != null && (var1026 > 31 ? var1035.high : var1035.low) & 1 << var1026 != 0) { var1032 = true; } else { var1032 = false; }
                                                 }
                                             } else {
                                                 var1032 = true;
@@ -1803,12 +1758,7 @@ class JavelinSnake extends en.Mob {
                                                     } else {
                                                         var var1149: SpotFlags;
                                                         var1149 = var1138.fastSpots[var1143];
-                                                        if (var1149 != null) {
-                                                            var var1153: Int = (var1140 > 31 ? var1149.high : var1149.low);
-                                                            var1146 = var1153 & 1 << var1140 != 0;
-                                                        } else {
-                                                            var1146 = false;
-                                                        }
+                                                        if (var1149 != null && (var1140 > 31 ? var1149.high : var1149.low) & 1 << var1140 != 0) { var1146 = true; } else { var1146 = false; }
                                                     }
                                                 } else {
                                                     var1146 = true;
@@ -1960,12 +1910,7 @@ class JavelinSnake extends en.Mob {
                                                                 fastSpots4 = cast var1282.fastSpots;
                                                                 var var1293: SpotFlags;
                                                                 var1293 = var1282.fastSpots[var1287];
-                                                                if (var1293 != null) {
-                                                                    var var1297: Int = (var1284 > 31 ? var1293.high : var1293.low);
-                                                                    var1290 = var1297 & 1 << var1284 != 0;
-                                                                } else {
-                                                                    var1290 = false;
-                                                                }
+                                                                if (var1293 != null && (var1284 > 31 ? var1293.high : var1293.low) & 1 << var1284 != 0) { var1290 = true; } else { var1290 = false; }
                                                             }
                                                         } else {
                                                             var1290 = true;
@@ -2082,12 +2027,7 @@ class JavelinSnake extends en.Mob {
                                                                 fastSpots5 = cast var1405.fastSpots;
                                                                 var var1416: SpotFlags;
                                                                 var1416 = var1405.fastSpots[var1410];
-                                                                if (var1416 != null) {
-                                                                    var var1420: Int = (var1407 > 31 ? var1416.high : var1416.low);
-                                                                    var1413 = var1420 & 1 << var1407 != 0;
-                                                                } else {
-                                                                    var1413 = false;
-                                                                }
+                                                                if (var1416 != null && (var1407 > 31 ? var1416.high : var1416.low) & 1 << var1407 != 0) { var1413 = true; } else { var1413 = false; }
                                                             }
                                                         } else {
                                                             var1413 = true;

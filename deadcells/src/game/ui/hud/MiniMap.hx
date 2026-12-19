@@ -923,12 +923,8 @@ class MiniMap extends Process {
                     } else {
                         var var55: SpotFlags;
                         var55 = lMap.fastSpots[var152];
-                        if (var55 != null) {
-                            var var159: Int = (31 < 24 ? var55.high : var55.low);
-                            var54 = var159 & 1 << 24 != 0;
-                        } else {
-                            var54 = false;
-                        }
+                        var spotK: Int = 24;
+                        if (var55 != null && (spotK > 31 ? var55.high : var55.low) & 1 << spotK != 0) { var54 = true; } else { var54 = false; }
                     }
                     var54 = !var54;
                 } else {
@@ -958,12 +954,8 @@ class MiniMap extends Process {
                         } else {
                             var var239: SpotFlags;
                             var239 = lMap.fastSpots[var233];
-                            if (var239 != null) {
-                                var var243: Int = (31 < 24 ? var239.high : var239.low);
-                                var236 = var243 & 1 << 24 != 0;
-                            } else {
-                                var236 = false;
-                            }
+                            var spotK2: Int = 24;
+                            if (var239 != null && (spotK2 > 31 ? var239.high : var239.low) & 1 << spotK2 != 0) { var236 = true; } else { var236 = false; }
                         }
                         var248 = !var236;
                     } else {

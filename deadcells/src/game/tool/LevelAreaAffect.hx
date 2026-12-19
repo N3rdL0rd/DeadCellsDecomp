@@ -255,17 +255,8 @@ class LevelAreaAffect implements hxbit.Serializable {
                 var23 = false;
             } else {
                 var var24: SpotFlags = level_Map2.fastSpots[var45];
-                if (var24 != null) {
-                    var var53: Int;
-                    if (31 < 5) {
-                        var53 = var24.high;
-                    } else {
-                        var53 = var24.low;
-                    }
-                    var23 = var53 & 1 << 5 != 0;
-                } else {
-                    var23 = false;
-                }
+                var spotK9: Int = 5;
+                if (var24 != null && (spotK9 > 31 ? var24.high : var24.low) & 1 << spotK9 != 0) { var23 = true; } else { var23 = false; }
             }
             var var72: Bool;
             if (var23) {
@@ -288,17 +279,8 @@ class LevelAreaAffect implements hxbit.Serializable {
                 var83 = false;
             } else {
                 var var86: SpotFlags = level_Map3.fastSpots[var80];
-                if (var86 != null) {
-                    var var90: Int;
-                    if (31 < 5) {
-                        var90 = var86.high;
-                    } else {
-                        var90 = var86.low;
-                    }
-                    var83 = var90 & 1 << 5 != 0;
-                } else {
-                    var83 = false;
-                }
+                var spotK10: Int = 5;
+                if (var86 != null && (spotK10 > 31 ? var86.high : var86.low) & 1 << spotK10 != 0) { var83 = true; } else { var83 = false; }
             }
             var var115: Bool;
             if (var83) {
@@ -444,17 +426,8 @@ class LevelAreaAffect implements hxbit.Serializable {
             var33 = false;
         } else {
             var var34: SpotFlags = levelMap.fastSpots[var113];
-            if (var34 != null) {
-                var var121: Int;
-                if (31 < 5) {
-                    var121 = var34.high;
-                } else {
-                    var121 = var34.low;
-                }
-                var33 = var121 & 1 << 5 != 0;
-            } else {
-                var33 = false;
-            }
+            var spotK11: Int = 5;
+            if (var34 != null && (spotK11 > 31 ? var34.high : var34.low) & 1 << spotK11 != 0) { var33 = true; } else { var33 = false; }
         }
         if (var33) {
             tool.LevelAreaAffect.waterPropagation(this.level, affect, this.cx + 1, this.cy + 1, aoeMinS, aoeMaxS, aDurationS, aValue);
@@ -466,17 +439,8 @@ class LevelAreaAffect implements hxbit.Serializable {
             var36 = false;
         } else {
             var var148: SpotFlags = levelMap2.fastSpots[var143];
-            if (var148 != null) {
-                var var152: Int;
-                if (31 < 5) {
-                    var152 = var148.high;
-                } else {
-                    var152 = var148.low;
-                }
-                var36 = var152 & 1 << 5 != 0;
-            } else {
-                var36 = false;
-            }
+            var spotK12: Int = 5;
+            if (var148 != null && (spotK12 > 31 ? var148.high : var148.low) & 1 << spotK12 != 0) { var36 = true; } else { var36 = false; }
         }
         if (var36) {
             tool.LevelAreaAffect.waterPropagation(this.level, affect, this.cx - 1, this.cy + 1, aoeMinS, aoeMaxS, aDurationS, aValue);
@@ -513,12 +477,8 @@ class LevelAreaAffect implements hxbit.Serializable {
                 } else {
                     var var19: SpotFlags;
                     var19 = levelMap.fastSpots[var45];
-                    if (var19 != null) {
-                        var var53: Int = (31 < 5 ? var19.high : var19.low);
-                        var18 = var53 & 1 << 5 != 0;
-                    } else {
-                        var18 = false;
-                    }
+                    var spotK13: Int = 5;
+                    if (var19 != null && (spotK13 > 31 ? var19.high : var19.low) & 1 << spotK13 != 0) { var18 = true; } else { var18 = false; }
                 }
                 if (var18) {
                     var tick: Float;

@@ -909,12 +909,7 @@ class TreasureChest extends en.Interactive {
                         } else {
                             var var48: SpotFlags;
                             var48 = var287.fastSpots[var292];
-                            if (var48 != null) {
-                                var var297: Int = (var289 > 31 ? var48.high : var48.low);
-                                var47 = var297 & 1 << var289 != 0;
-                            } else {
-                                var47 = false;
-                            }
+                            if (var48 != null && (var289 > 31 ? var48.high : var48.low) & 1 << var289 != 0) { var47 = true; } else { var47 = false; }
                         }
                     } else {
                         var47 = true;
@@ -987,12 +982,7 @@ class TreasureChest extends en.Interactive {
                             } else {
                                 var var404: SpotFlags;
                                 var404 = var394.fastSpots[var399];
-                                if (var404 != null) {
-                                    var var408: Int = (var396 > 31 ? var404.high : var404.low);
-                                    var52 = var408 & 1 << var396 != 0;
-                                } else {
-                                    var52 = false;
-                                }
+                                if (var404 != null && (var396 > 31 ? var404.high : var404.low) & 1 << var396 != 0) { var52 = true; } else { var52 = false; }
                             }
                         } else {
                             var52 = true;
@@ -1144,12 +1134,7 @@ class TreasureChest extends en.Interactive {
                                         fastSpots2 = cast var523.fastSpots;
                                         var var533: SpotFlags;
                                         var533 = var523.fastSpots[var528];
-                                        if (var533 != null) {
-                                            var var537: Int = (var525 > 31 ? var533.high : var533.low);
-                                            var67 = var537 & 1 << var525 != 0;
-                                        } else {
-                                            var67 = false;
-                                        }
+                                        if (var533 != null && (var525 > 31 ? var533.high : var533.low) & 1 << var525 != 0) { var67 = true; } else { var67 = false; }
                                     }
                                 } else {
                                     var67 = true;
@@ -1266,12 +1251,7 @@ class TreasureChest extends en.Interactive {
                                         fastSpots3 = cast var645.fastSpots;
                                         var var656: SpotFlags;
                                         var656 = var645.fastSpots[var650];
-                                        if (var656 != null) {
-                                            var var660: Int = (var647 > 31 ? var656.high : var656.low);
-                                            var653 = var660 & 1 << var647 != 0;
-                                        } else {
-                                            var653 = false;
-                                        }
+                                        if (var656 != null && (var647 > 31 ? var656.high : var656.low) & 1 << var647 != 0) { var653 = true; } else { var653 = false; }
                                     }
                                 } else {
                                     var653 = true;
@@ -1504,12 +1484,7 @@ class TreasureChest extends en.Interactive {
                         } else {
                             var var978: SpotFlags;
                             var978 = var967.fastSpots[var972];
-                            if (var978 != null) {
-                                var var982: Int = (var969 > 31 ? var978.high : var978.low);
-                                var975 = var982 & 1 << var969 != 0;
-                            } else {
-                                var975 = false;
-                            }
+                            if (var978 != null && (var969 > 31 ? var978.high : var978.low) & 1 << var969 != 0) { var975 = true; } else { var975 = false; }
                         }
                     } else {
                         var975 = true;
@@ -1582,12 +1557,7 @@ class TreasureChest extends en.Interactive {
                             } else {
                                 var var1092: SpotFlags;
                                 var1092 = var1081.fastSpots[var1086];
-                                if (var1092 != null) {
-                                    var var1096: Int = (var1083 > 31 ? var1092.high : var1092.low);
-                                    var1089 = var1096 & 1 << var1083 != 0;
-                                } else {
-                                    var1089 = false;
-                                }
+                                if (var1092 != null && (var1083 > 31 ? var1092.high : var1092.low) & 1 << var1083 != 0) { var1089 = true; } else { var1089 = false; }
                             }
                         } else {
                             var1089 = true;
@@ -1739,12 +1709,7 @@ class TreasureChest extends en.Interactive {
                                         fastSpots4 = cast var1225.fastSpots;
                                         var var1235: SpotFlags;
                                         var1235 = var1225.fastSpots[var1230];
-                                        if (var1235 != null) {
-                                            var var1239: Int = (var1227 > 31 ? var1235.high : var1235.low);
-                                            var85 = var1239 & 1 << var1227 != 0;
-                                        } else {
-                                            var85 = false;
-                                        }
+                                        if (var1235 != null && (var1227 > 31 ? var1235.high : var1235.low) & 1 << var1227 != 0) { var85 = true; } else { var85 = false; }
                                     }
                                 } else {
                                     var85 = true;
@@ -1861,12 +1826,7 @@ class TreasureChest extends en.Interactive {
                                         fastSpots5 = cast var1347.fastSpots;
                                         var var1358: SpotFlags;
                                         var1358 = var1347.fastSpots[var1352];
-                                        if (var1358 != null) {
-                                            var var1362: Int = (var1349 > 31 ? var1358.high : var1358.low);
-                                            var1355 = var1362 & 1 << var1349 != 0;
-                                        } else {
-                                            var1355 = false;
-                                        }
+                                        if (var1358 != null && (var1349 > 31 ? var1358.high : var1358.low) & 1 << var1349 != 0) { var1355 = true; } else { var1355 = false; }
                                     }
                                 } else {
                                     var1355 = true;
@@ -2102,12 +2062,7 @@ class TreasureChest extends en.Interactive {
                             } else {
                                 var var1663: SpotFlags;
                                 var1663 = var1652.fastSpots[var1657];
-                                if (var1663 != null) {
-                                    var var1667: Int = (var1654 > 31 ? var1663.high : var1663.low);
-                                    var1660 = var1667 & 1 << var1654 != 0;
-                                } else {
-                                    var1660 = false;
-                                }
+                                if (var1663 != null && (var1654 > 31 ? var1663.high : var1663.low) & 1 << var1654 != 0) { var1660 = true; } else { var1660 = false; }
                             }
                         } else {
                             var1660 = true;
@@ -2180,12 +2135,7 @@ class TreasureChest extends en.Interactive {
                                 } else {
                                     var var1777: SpotFlags;
                                     var1777 = var1766.fastSpots[var1771];
-                                    if (var1777 != null) {
-                                        var var1781: Int = (var1768 > 31 ? var1777.high : var1777.low);
-                                        var1774 = var1781 & 1 << var1768 != 0;
-                                    } else {
-                                        var1774 = false;
-                                    }
+                                    if (var1777 != null && (var1768 > 31 ? var1777.high : var1777.low) & 1 << var1768 != 0) { var1774 = true; } else { var1774 = false; }
                                 }
                             } else {
                                 var1774 = true;
@@ -2337,12 +2287,7 @@ class TreasureChest extends en.Interactive {
                                             fastSpots6 = cast var1910.fastSpots;
                                             var var1920: SpotFlags;
                                             var1920 = var1910.fastSpots[var1915];
-                                            if (var1920 != null) {
-                                                var var1924: Int = (var1912 > 31 ? var1920.high : var1920.low);
-                                                var99 = var1924 & 1 << var1912 != 0;
-                                            } else {
-                                                var99 = false;
-                                            }
+                                            if (var1920 != null && (var1912 > 31 ? var1920.high : var1920.low) & 1 << var1912 != 0) { var99 = true; } else { var99 = false; }
                                         }
                                     } else {
                                         var99 = true;
@@ -2459,12 +2404,7 @@ class TreasureChest extends en.Interactive {
                                             fastSpots7 = cast var2032.fastSpots;
                                             var var2043: SpotFlags;
                                             var2043 = var2032.fastSpots[var2037];
-                                            if (var2043 != null) {
-                                                var var2047: Int = (var2034 > 31 ? var2043.high : var2043.low);
-                                                var2040 = var2047 & 1 << var2034 != 0;
-                                            } else {
-                                                var2040 = false;
-                                            }
+                                            if (var2043 != null && (var2034 > 31 ? var2043.high : var2043.low) & 1 << var2034 != 0) { var2040 = true; } else { var2040 = false; }
                                         }
                                     } else {
                                         var2040 = true;

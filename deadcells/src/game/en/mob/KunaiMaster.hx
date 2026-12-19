@@ -611,17 +611,7 @@ class KunaiMaster extends en.Mob {
                 } else {
                     var var43: SpotFlags;
                     var43 = var277.fastSpots[var282];
-                    if (var43 != null) {
-                        var var290: Int;
-                        if (var279 > 31) {
-                            var290 = var43.high;
-                        } else {
-                            var290 = var43.low;
-                        }
-                        var42 = var290 & 1 << var279 != 0;
-                    } else {
-                        var42 = false;
-                    }
+                    if (var43 != null && (var279 > 31 ? var43.high : var43.low) & 1 << var279 != 0) { var42 = true; } else { var42 = false; }
                 }
             } else {
                 var42 = true;
@@ -704,17 +694,7 @@ class KunaiMaster extends en.Mob {
                     } else {
                         var var397: SpotFlags;
                         var397 = var387.fastSpots[var392];
-                        if (var397 != null) {
-                            var var401: Int;
-                            if (var389 > 31) {
-                                var401 = var397.high;
-                            } else {
-                                var401 = var397.low;
-                            }
-                            var45 = var401 & 1 << var389 != 0;
-                        } else {
-                            var45 = false;
-                        }
+                        if (var397 != null && (var389 > 31 ? var397.high : var397.low) & 1 << var389 != 0) { var45 = true; } else { var45 = false; }
                     }
                 } else {
                     var45 = true;
@@ -850,17 +830,7 @@ class KunaiMaster extends en.Mob {
                         } else {
                             var var526: SpotFlags;
                             var526 = var516.fastSpots[var521];
-                            if (var526 != null) {
-                                var var530: Int;
-                                if (var518 > 31) {
-                                    var530 = var526.high;
-                                } else {
-                                    var530 = var526.low;
-                                }
-                                var60 = var530 & 1 << var518 != 0;
-                            } else {
-                                var60 = false;
-                            }
+                            if (var526 != null && (var518 > 31 ? var526.high : var526.low) & 1 << var518 != 0) { var60 = true; } else { var60 = false; }
                         }
                     } else {
                         var60 = true;
@@ -973,17 +943,7 @@ class KunaiMaster extends en.Mob {
                         } else {
                             var var649: SpotFlags;
                             var649 = var638.fastSpots[var643];
-                            if (var649 != null) {
-                                var var653: Int;
-                                if (var640 > 31) {
-                                    var653 = var649.high;
-                                } else {
-                                    var653 = var649.low;
-                                }
-                                var646 = var653 & 1 << var640 != 0;
-                            } else {
-                                var646 = false;
-                            }
+                            if (var649 != null && (var640 > 31 ? var649.high : var649.low) & 1 << var640 != 0) { var646 = true; } else { var646 = false; }
                         }
                     } else {
                         var646 = true;

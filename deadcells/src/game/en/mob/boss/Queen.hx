@@ -1203,16 +1203,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         var41 = false;
                     } else {
                         var42 = var226.fastSpots[var231];
-                        if (var42 != null) {
-                            if (var228 > 31) {
-                                var236 = var42.high;
-                            } else {
-                                var236 = var42.low;
-                            }
-                            var41 = var236 & 1 << var228 != 0;
-                        } else {
-                            var41 = false;
-                        }
+                        if (var42 != null && (var228 > 31 ? var42.high : var42.low) & 1 << var228 != 0) { var41 = true; } else { var41 = false; }
                     }
                 } else {
                     var41 = true;
@@ -1286,16 +1277,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             langT = false;
                         } else {
                             var343 = langT2.fastSpots[var338];
-                            if (var343 != null) {
-                                if (var335 > 31) {
-                                    var347 = var343.high;
-                                } else {
-                                    var347 = var343.low;
-                                }
-                                langT = var347 & 1 << var335 != 0;
-                            } else {
-                                langT = false;
-                            }
+                            if (var343 != null && (var335 > 31 ? var343.high : var343.low) & 1 << var335 != 0) { langT = true; } else { langT = false; }
                         }
                     } else {
                         langT = true;
@@ -1416,16 +1398,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                     var61 = false;
                                 } else {
                                     var472 = var462.fastSpots[var467];
-                                    if (var472 != null) {
-                                        if (var464 > 31) {
-                                            var476 = var472.high;
-                                        } else {
-                                            var476 = var472.low;
-                                        }
-                                        var61 = var476 & 1 << var464 != 0;
-                                    } else {
-                                        var61 = false;
-                                    }
+                                    if (var472 != null && (var464 > 31 ? var472.high : var472.low) & 1 << var464 != 0) { var61 = true; } else { var61 = false; }
                                 }
                             } else {
                                 var61 = true;
@@ -1524,16 +1497,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                     var592 = false;
                                 } else {
                                     var595 = var584.fastSpots[var589];
-                                    if (var595 != null) {
-                                        if (var586 > 31) {
-                                            var599 = var595.high;
-                                        } else {
-                                            var599 = var595.low;
-                                        }
-                                        var592 = var599 & 1 << var586 != 0;
-                                    } else {
-                                        var592 = false;
-                                    }
+                                    if (var595 != null && (var586 > 31 ? var595.high : var595.low) & 1 << var586 != 0) { var592 = true; } else { var592 = false; }
                                 }
                             } else {
                                 var592 = true;
@@ -2214,16 +2178,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         var41 = false;
                     } else {
                         var42 = var226.fastSpots[var231];
-                        if (var42 != null) {
-                            if (var228 > 31) {
-                                var236 = var42.high;
-                            } else {
-                                var236 = var42.low;
-                            }
-                            var41 = var236 & 1 << var228 != 0;
-                        } else {
-                            var41 = false;
-                        }
+                        if (var42 != null && (var228 > 31 ? var42.high : var42.low) & 1 << var228 != 0) { var41 = true; } else { var41 = false; }
                     }
                 } else {
                     var41 = true;
@@ -2297,16 +2252,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             langT = false;
                         } else {
                             var343 = langT2.fastSpots[var338];
-                            if (var343 != null) {
-                                if (var335 > 31) {
-                                    var347 = var343.high;
-                                } else {
-                                    var347 = var343.low;
-                                }
-                                langT = var347 & 1 << var335 != 0;
-                            } else {
-                                langT = false;
-                            }
+                            if (var343 != null && (var335 > 31 ? var343.high : var343.low) & 1 << var335 != 0) { langT = true; } else { langT = false; }
                         }
                     } else {
                         langT = true;
@@ -2427,16 +2373,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                     var61 = false;
                                 } else {
                                     var472 = var462.fastSpots[var467];
-                                    if (var472 != null) {
-                                        if (var464 > 31) {
-                                            var476 = var472.high;
-                                        } else {
-                                            var476 = var472.low;
-                                        }
-                                        var61 = var476 & 1 << var464 != 0;
-                                    } else {
-                                        var61 = false;
-                                    }
+                                    if (var472 != null && (var464 > 31 ? var472.high : var472.low) & 1 << var464 != 0) { var61 = true; } else { var61 = false; }
                                 }
                             } else {
                                 var61 = true;
@@ -2535,16 +2472,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                     var592 = false;
                                 } else {
                                     var595 = var584.fastSpots[var589];
-                                    if (var595 != null) {
-                                        if (var586 > 31) {
-                                            var599 = var595.high;
-                                        } else {
-                                            var599 = var595.low;
-                                        }
-                                        var592 = var599 & 1 << var586 != 0;
-                                    } else {
-                                        var592 = false;
-                                    }
+                                    if (var595 != null && (var586 > 31 ? var595.high : var595.low) & 1 << var586 != 0) { var592 = true; } else { var592 = false; }
                                 }
                             } else {
                                 var592 = true;
@@ -4034,16 +3962,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         var41 = false;
                     } else {
                         var42 = var231.fastSpots[var236];
-                        if (var42 != null) {
-                            if (var233 > 31) {
-                                var241 = var42.high;
-                            } else {
-                                var241 = var42.low;
-                            }
-                            var41 = var241 & 1 << var233 != 0;
-                        } else {
-                            var41 = false;
-                        }
+                        if (var42 != null && (var233 > 31 ? var42.high : var42.low) & 1 << var233 != 0) { var41 = true; } else { var41 = false; }
                     }
                 } else {
                     var41 = true;
@@ -4117,16 +4036,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             var46 = false;
                         } else {
                             var348 = var338.fastSpots[dispellAOESkill3];
-                            if (var348 != null) {
-                                if (var340 > 31) {
-                                    var352 = var348.high;
-                                } else {
-                                    var352 = var348.low;
-                                }
-                                var46 = var352 & 1 << var340 != 0;
-                            } else {
-                                var46 = false;
-                            }
+                            if (var348 != null && (var340 > 31 ? var348.high : var348.low) & 1 << var340 != 0) { var46 = true; } else { var46 = false; }
                         }
                     } else {
                         var46 = true;
@@ -4247,16 +4157,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                     var61 = false;
                                 } else {
                                     var477 = var467.fastSpots[var472];
-                                    if (var477 != null) {
-                                        if (var469 > 31) {
-                                            var481 = var477.high;
-                                        } else {
-                                            var481 = var477.low;
-                                        }
-                                        var61 = var481 & 1 << var469 != 0;
-                                    } else {
-                                        var61 = false;
-                                    }
+                                    if (var477 != null && (var469 > 31 ? var477.high : var477.low) & 1 << var469 != 0) { var61 = true; } else { var61 = false; }
                                 }
                             } else {
                                 var61 = true;
@@ -4355,16 +4256,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                     var597 = false;
                                 } else {
                                     var600 = var589.fastSpots[var594];
-                                    if (var600 != null) {
-                                        if (var591 > 31) {
-                                            var604 = var600.high;
-                                        } else {
-                                            var604 = var600.low;
-                                        }
-                                        var597 = var604 & 1 << var591 != 0;
-                                    } else {
-                                        var597 = false;
-                                    }
+                                    if (var600 != null && (var591 > 31 ? var600.high : var600.low) & 1 << var591 != 0) { var597 = true; } else { var597 = false; }
                                 }
                             } else {
                                 var597 = true;
@@ -12173,12 +12065,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     } else {
                         var var42: SpotFlags;
                         var42 = var235.fastSpots[var240];
-                        if (var42 != null) {
-                            var var245: Int = (var237 > 31 ? var42.high : var42.low);
-                            var41 = var245 & 1 << var237 != 0;
-                        } else {
-                            var41 = false;
-                        }
+                        if (var42 != null && (var237 > 31 ? var42.high : var42.low) & 1 << var237 != 0) { var41 = true; } else { var41 = false; }
                     }
                 } else {
                     var41 = true;
@@ -12251,12 +12138,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         } else {
                             var var352: SpotFlags;
                             var352 = var342.fastSpots[var347];
-                            if (var352 != null) {
-                                var var356: Int = (var344 > 31 ? var352.high : var352.low);
-                                var46 = var356 & 1 << var344 != 0;
-                            } else {
-                                var46 = false;
-                            }
+                            if (var352 != null && (var344 > 31 ? var352.high : var352.low) & 1 << var344 != 0) { var46 = true; } else { var46 = false; }
                         }
                     } else {
                         var46 = true;
@@ -12394,12 +12276,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                 } else {
                                     var var481: SpotFlags;
                                     var481 = var471.fastSpots[var476];
-                                    if (var481 != null) {
-                                        var var485: Int = (var473 > 31 ? var481.high : var481.low);
-                                        var61 = var485 & 1 << var473 != 0;
-                                    } else {
-                                        var61 = false;
-                                    }
+                                    if (var481 != null && (var473 > 31 ? var481.high : var481.low) & 1 << var473 != 0) { var61 = true; } else { var61 = false; }
                                 }
                             } else {
                                 var61 = true;
@@ -12502,12 +12379,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                 } else {
                                     var var604: SpotFlags;
                                     var604 = var593.fastSpots[var598];
-                                    if (var604 != null) {
-                                        var var608: Int = (var595 > 31 ? var604.high : var604.low);
-                                        var601 = var608 & 1 << var595 != 0;
-                                    } else {
-                                        var601 = false;
-                                    }
+                                    if (var604 != null && (var595 > 31 ? var604.high : var604.low) & 1 << var595 != 0) { var601 = true; } else { var601 = false; }
                                 }
                             } else {
                                 var601 = true;

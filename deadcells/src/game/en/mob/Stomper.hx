@@ -751,17 +751,7 @@ class Stomper extends en.Mob {
                             } else {
                                 var var52: SpotFlags;
                                 var52 = var282.fastSpots[var287];
-                                if (var52 != null) {
-                                    var var292: Int;
-                                    if (var284 > 31) {
-                                        var292 = var52.high;
-                                    } else {
-                                        var292 = var52.low;
-                                    }
-                                    var51 = var292 & 1 << var284 != 0;
-                                } else {
-                                    var51 = false;
-                                }
+                                if (var52 != null && (var284 > 31 ? var52.high : var52.low) & 1 << var284 != 0) { var51 = true; } else { var51 = false; }
                             }
                         } else {
                             var51 = true;
@@ -844,17 +834,7 @@ class Stomper extends en.Mob {
                                 } else {
                                     var var399: SpotFlags;
                                     var399 = var389.fastSpots[var394];
-                                    if (var399 != null) {
-                                        var var403: Int;
-                                        if (var391 > 31) {
-                                            var403 = var399.high;
-                                        } else {
-                                            var403 = var399.low;
-                                        }
-                                        var55 = var403 & 1 << var391 != 0;
-                                    } else {
-                                        var55 = false;
-                                    }
+                                    if (var399 != null && (var391 > 31 ? var399.high : var399.low) & 1 << var391 != 0) { var55 = true; } else { var55 = false; }
                                 }
                             } else {
                                 var55 = true;
@@ -1004,17 +984,7 @@ class Stomper extends en.Mob {
                                             fastSpots2 = cast var518.fastSpots;
                                             var var528: SpotFlags;
                                             var528 = var518.fastSpots[var523];
-                                            if (var528 != null) {
-                                                var var532: Int;
-                                                if (var520 > 31) {
-                                                    var532 = var528.high;
-                                                } else {
-                                                    var532 = var528.low;
-                                                }
-                                                var70 = var532 & 1 << var520 != 0;
-                                            } else {
-                                                var70 = false;
-                                            }
+                                            if (var528 != null && (var520 > 31 ? var528.high : var528.low) & 1 << var520 != 0) { var70 = true; } else { var70 = false; }
                                         }
                                     } else {
                                         var70 = true;
@@ -1129,17 +1099,7 @@ class Stomper extends en.Mob {
                                             fastSpots3 = cast var640.fastSpots;
                                             var var651: SpotFlags;
                                             var651 = var640.fastSpots[var645];
-                                            if (var651 != null) {
-                                                var var655: Int;
-                                                if (var642 > 31) {
-                                                    var655 = var651.high;
-                                                } else {
-                                                    var655 = var651.low;
-                                                }
-                                                var648 = var655 & 1 << var642 != 0;
-                                            } else {
-                                                var648 = false;
-                                            }
+                                            if (var651 != null && (var642 > 31 ? var651.high : var651.low) & 1 << var642 != 0) { var648 = true; } else { var648 = false; }
                                         }
                                     } else {
                                         var648 = true;

@@ -205,16 +205,8 @@ class Jump extends tool.Cooldown.HeroMainSkill {
             var10 = false;
         } else {
             var var11: SpotFlags = map2.fastSpots[var24];
-            if (var11 != null) {
-                if (31 < 1) {
-                    var29 = var11.high;
-                } else {
-                    var29 = var11.low;
-                }
-                var10 = var29 & 1 << 1 != 0;
-            } else {
-                var10 = false;
-            }
+            var spotK: Int = 1;
+            if (var11 != null && (spotK > 31 ? var11.high : var11.low) & 1 << spotK != 0) { var10 = true; } else { var10 = false; }
         }
         if (var10) {
             this.hero.exitLadderTop(this.hero.cy - 3);

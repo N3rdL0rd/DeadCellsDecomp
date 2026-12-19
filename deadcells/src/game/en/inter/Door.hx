@@ -1507,16 +1507,7 @@ class Door extends en.Interactive {
                             } else {
                                 fastSpots2 = var316.fastSpots;
                                 var53 = var316.fastSpots[var321];
-                                if (var53 != null) {
-                                    if (var318 > 31) {
-                                        var329 = var53.high;
-                                    } else {
-                                        var329 = var53.low;
-                                    }
-                                    var52 = var329 & 1 << var318 != 0;
-                                } else {
-                                    var52 = false;
-                                }
+                                if (var53 != null && (var318 > 31 ? var53.high : var53.low) & 1 << var318 != 0) { var52 = true; } else { var52 = false; }
                             }
                         } else {
                             var52 = true;
@@ -1603,16 +1594,7 @@ class Door extends en.Interactive {
                                 } else {
                                     fastSpots3 = var426.fastSpots;
                                     var436 = var426.fastSpots[var431];
-                                    if (var436 != null) {
-                                        if (var428 > 31) {
-                                            var440 = var436.high;
-                                        } else {
-                                            var440 = var436.low;
-                                        }
-                                        var55 = var440 & 1 << var428 != 0;
-                                    } else {
-                                        var55 = false;
-                                    }
+                                    if (var436 != null && (var428 > 31 ? var436.high : var436.low) & 1 << var428 != 0) { var55 = true; } else { var55 = false; }
                                 }
                             } else {
                                 var55 = true;
@@ -1734,16 +1716,7 @@ class Door extends en.Interactive {
                                         } else {
                                             fastSpots4 = var555.fastSpots;
                                             var565 = var555.fastSpots[var560];
-                                            if (var565 != null) {
-                                                if (var557 > 31) {
-                                                    var569 = var565.high;
-                                                } else {
-                                                    var569 = var565.low;
-                                                }
-                                                var70 = var569 & 1 << var557 != 0;
-                                            } else {
-                                                var70 = false;
-                                            }
+                                            if (var565 != null && (var557 > 31 ? var565.high : var565.low) & 1 << var557 != 0) { var70 = true; } else { var70 = false; }
                                         }
                                     } else {
                                         var70 = true;
@@ -1843,16 +1816,7 @@ class Door extends en.Interactive {
                                         } else {
                                             fastSpots5 = var677.fastSpots;
                                             var688 = var677.fastSpots[var682];
-                                            if (var688 != null) {
-                                                if (var679 > 31) {
-                                                    var692 = var688.high;
-                                                } else {
-                                                    var692 = var688.low;
-                                                }
-                                                var685 = var692 & 1 << var679 != 0;
-                                            } else {
-                                                var685 = false;
-                                            }
+                                            if (var688 != null && (var679 > 31 ? var688.high : var688.low) & 1 << var679 != 0) { var685 = true; } else { var685 = false; }
                                         }
                                     } else {
                                         var685 = true;
@@ -2604,16 +2568,8 @@ class Door extends en.Interactive {
                 var16 = false;
             } else {
                 var19 = map2.fastSpots[var66];
-                if (var19 != null) {
-                    if (31 < 19) {
-                        var71 = var19.high;
-                    } else {
-                        var71 = var19.low;
-                    }
-                    var16 = var71 & 1 << 19 != 0;
-                } else {
-                    var16 = false;
-                }
+                var spotK: Int = 19;
+                if (var19 != null && (spotK > 31 ? var19.high : var19.low) & 1 << spotK != 0) { var16 = true; } else { var16 = false; }
             }
             var76 = !var16;
         } else {
@@ -2629,16 +2585,8 @@ class Door extends en.Interactive {
                     var113 = false;
                 } else {
                     var116 = map3.fastSpots[var110];
-                    if (var116 != null) {
-                        if (31 < 19) {
-                            var120 = var116.high;
-                        } else {
-                            var120 = var116.low;
-                        }
-                        var113 = var120 & 1 << 19 != 0;
-                    } else {
-                        var113 = false;
-                    }
+                    var spotK2: Int = 19;
+                    if (var116 != null && (spotK2 > 31 ? var116.high : var116.low) & 1 << spotK2 != 0) { var113 = true; } else { var113 = false; }
                 }
             } else {
                 var113 = false;
@@ -2654,16 +2602,8 @@ class Door extends en.Interactive {
                 var159 = false;
             } else {
                 var162 = map4.fastSpots[var156];
-                if (var162 != null) {
-                    if (31 < 20) {
-                        var166 = var162.high;
-                    } else {
-                        var166 = var162.low;
-                    }
-                    var159 = var166 & 1 << 20 != 0;
-                } else {
-                    var159 = false;
-                }
+                var spotK3: Int = 20;
+                if (var162 != null && (spotK3 > 31 ? var162.high : var162.low) & 1 << spotK3 != 0) { var159 = true; } else { var159 = false; }
             }
             var171 = !var159;
         } else {
@@ -2679,16 +2619,8 @@ class Door extends en.Interactive {
                     var209 = false;
                 } else {
                     var212 = map5.fastSpots[var206];
-                    if (var212 != null) {
-                        if (31 < 20) {
-                            var216 = var212.high;
-                        } else {
-                            var216 = var212.low;
-                        }
-                        var209 = var216 & 1 << 20 != 0;
-                    } else {
-                        var209 = false;
-                    }
+                    var spotK4: Int = 20;
+                    if (var212 != null && (spotK4 > 31 ? var212.high : var212.low) & 1 << spotK4 != 0) { var209 = true; } else { var209 = false; }
                 }
             } else {
                 var209 = false;

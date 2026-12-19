@@ -226,12 +226,7 @@ class ThrowingAxeEntity extends Entity {
                                 var var26: SpotFlags;
                                 var26 = var219.fastSpots[var224];
                                 var var235: Bool;
-                                if (var26 != null) {
-                                    var var230: Int = (var221 > 31 ? var26.high : var26.low);
-                                    var235 = var230 & 1 << var221 != 0;
-                                } else {
-                                    var235 = false;
-                                }
+                                if (var26 != null && (var221 > 31 ? var26.high : var26.low) & 1 << var221 != 0) { var235 = true; } else { var235 = false; }
                                 var130 = var235;
                             }
                         } else {
@@ -307,12 +302,7 @@ class ThrowingAxeEntity extends Entity {
                                     var var347: SpotFlags;
                                     var347 = var336.fastSpots[var341];
                                     var var356: Bool;
-                                    if (var347 != null) {
-                                        var var351: Int = (var338 > 31 ? var347.high : var347.low);
-                                        var356 = var351 & 1 << var338 != 0;
-                                    } else {
-                                        var356 = false;
-                                    }
+                                    if (var347 != null && (var338 > 31 ? var347.high : var347.low) & 1 << var338 != 0) { var356 = true; } else { var356 = false; }
                                     var242 = var356;
                                 }
                             } else {
@@ -442,12 +432,7 @@ class ThrowingAxeEntity extends Entity {
                                             var var484: SpotFlags;
                                             var484 = var473.fastSpots[var478];
                                             var var493: Bool;
-                                            if (var484 != null) {
-                                                var var488: Int = (var475 > 31 ? var484.high : var484.low);
-                                                var493 = var488 & 1 << var475 != 0;
-                                            } else {
-                                                var493 = false;
-                                            }
+                                            if (var484 != null && (var475 > 31 ? var484.high : var484.low) & 1 << var475 != 0) { var493 = true; } else { var493 = false; }
                                             var38 = var493;
                                         }
                                     } else {
@@ -537,12 +522,7 @@ class ThrowingAxeEntity extends Entity {
                                             var var615: SpotFlags;
                                             var615 = var604.fastSpots[var609];
                                             var var624: Bool;
-                                            if (var615 != null) {
-                                                var var619: Int = (var606 > 31 ? var615.high : var615.low);
-                                                var624 = var619 & 1 << var606 != 0;
-                                            } else {
-                                                var624 = false;
-                                            }
+                                            if (var615 != null && (var606 > 31 ? var615.high : var615.low) & 1 << var606 != 0) { var624 = true; } else { var624 = false; }
                                             var509 = var624;
                                         }
                                     } else {
@@ -798,16 +778,7 @@ class ThrowingAxeEntity extends Entity {
                             var40 = false;
                         } else {
                             var41 = var215.fastSpots[var220];
-                            if (var41 != null) {
-                                if (var217 > 31) {
-                                    var225 = var41.high;
-                                } else {
-                                    var225 = var41.low;
-                                }
-                                var40 = var225 & 1 << var217 != 0;
-                            } else {
-                                var40 = false;
-                            }
+                            if (var41 != null && (var217 > 31 ? var41.high : var41.low) & 1 << var217 != 0) { var40 = true; } else { var40 = false; }
                         }
                     } else {
                         var40 = true;
@@ -881,16 +852,7 @@ class ThrowingAxeEntity extends Entity {
                                 var45 = false;
                             } else {
                                 var332 = var322.fastSpots[var327];
-                                if (var332 != null) {
-                                    if (var324 > 31) {
-                                        var336 = var332.high;
-                                    } else {
-                                        var336 = var332.low;
-                                    }
-                                    var45 = var336 & 1 << var324 != 0;
-                                } else {
-                                    var45 = false;
-                                }
+                                if (var332 != null && (var324 > 31 ? var332.high : var332.low) & 1 << var324 != 0) { var45 = true; } else { var45 = false; }
                             }
                         } else {
                             var45 = true;
@@ -1011,16 +973,7 @@ class ThrowingAxeEntity extends Entity {
                                         var60 = false;
                                     } else {
                                         var461 = var451.fastSpots[var456];
-                                        if (var461 != null) {
-                                            if (var453 > 31) {
-                                                var465 = var461.high;
-                                            } else {
-                                                var465 = var461.low;
-                                            }
-                                            var60 = var465 & 1 << var453 != 0;
-                                        } else {
-                                            var60 = false;
-                                        }
+                                        if (var461 != null && (var453 > 31 ? var461.high : var461.low) & 1 << var453 != 0) { var60 = true; } else { var60 = false; }
                                     }
                                 } else {
                                     var60 = true;
@@ -1119,16 +1072,7 @@ class ThrowingAxeEntity extends Entity {
                                         var581 = false;
                                     } else {
                                         var584 = var573.fastSpots[var578];
-                                        if (var584 != null) {
-                                            if (var575 > 31) {
-                                                var588 = var584.high;
-                                            } else {
-                                                var588 = var584.low;
-                                            }
-                                            var581 = var588 & 1 << var575 != 0;
-                                        } else {
-                                            var581 = false;
-                                        }
+                                        if (var584 != null && (var575 > 31 ? var584.high : var584.low) & 1 << var575 != 0) { var581 = true; } else { var581 = false; }
                                     }
                                 } else {
                                     var581 = true;

@@ -181,16 +181,8 @@ class Teleport extends en.Interactive {
             var9 = false;
         } else {
             var var10: SpotFlags = map2.fastSpots[var24];
-            if (var10 != null) {
-                if (31 < 24) {
-                    var29 = var10.high;
-                } else {
-                    var29 = var10.low;
-                }
-                var9 = var29 & 1 << 24 != 0;
-            } else {
-                var9 = false;
-            }
+            var spotK: Int = 24;
+            if (var10 != null && (spotK > 31 ? var10.high : var10.low) & 1 << spotK != 0) { var9 = true; } else { var9 = false; }
         }
         if (var9) {
             return;
@@ -645,12 +637,7 @@ class Teleport extends en.Interactive {
                                         fastSpots2 = cast var284.fastSpots;
                                         var var51: SpotFlags;
                                         var51 = var284.fastSpots[var289];
-                                        if (var51 != null) {
-                                            var var296: Int = (var286 > 31 ? var51.high : var51.low);
-                                            var50 = var296 & 1 << var286 != 0;
-                                        } else {
-                                            var50 = false;
-                                        }
+                                        if (var51 != null && (var286 > 31 ? var51.high : var51.low) & 1 << var286 != 0) { var50 = true; } else { var50 = false; }
                                     }
                                 } else {
                                     var50 = true;
@@ -741,12 +728,7 @@ class Teleport extends en.Interactive {
                                             fastSpots3 = cast var393.fastSpots;
                                             var var403: SpotFlags;
                                             var403 = var393.fastSpots[var398];
-                                            if (var403 != null) {
-                                                var var407: Int = (var395 > 31 ? var403.high : var403.low);
-                                                var53 = var407 & 1 << var395 != 0;
-                                            } else {
-                                                var53 = false;
-                                            }
+                                            if (var403 != null && (var395 > 31 ? var403.high : var403.low) & 1 << var395 != 0) { var53 = true; } else { var53 = false; }
                                         }
                                     } else {
                                         var53 = true;
@@ -886,12 +868,7 @@ class Teleport extends en.Interactive {
                                                     fastSpots4 = cast var522.fastSpots;
                                                     var var532: SpotFlags;
                                                     var532 = var522.fastSpots[var527];
-                                                    if (var532 != null) {
-                                                        var var536: Int = (var524 > 31 ? var532.high : var532.low);
-                                                        var68 = var536 & 1 << var524 != 0;
-                                                    } else {
-                                                        var68 = false;
-                                                    }
+                                                    if (var532 != null && (var524 > 31 ? var532.high : var532.low) & 1 << var524 != 0) { var68 = true; } else { var68 = false; }
                                                 }
                                             } else {
                                                 var68 = true;
@@ -996,12 +973,7 @@ class Teleport extends en.Interactive {
                                                     fastSpots5 = cast var644.fastSpots;
                                                     var var655: SpotFlags;
                                                     var655 = var644.fastSpots[var649];
-                                                    if (var655 != null) {
-                                                        var var659: Int = (var646 > 31 ? var655.high : var655.low);
-                                                        var652 = var659 & 1 << var646 != 0;
-                                                    } else {
-                                                        var652 = false;
-                                                    }
+                                                    if (var655 != null && (var646 > 31 ? var655.high : var655.low) & 1 << var646 != 0) { var652 = true; } else { var652 = false; }
                                                 }
                                             } else {
                                                 var652 = true;

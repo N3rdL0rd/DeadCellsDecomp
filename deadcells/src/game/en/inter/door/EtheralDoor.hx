@@ -634,16 +634,8 @@ class EtheralDoor extends en.inter.Door {
                     var16 = false;
                 } else {
                     var20 = map3.fastSpots[var94];
-                    if (var20 != null) {
-                        if (31 < 19) {
-                            var99 = var20.high;
-                        } else {
-                            var99 = var20.low;
-                        }
-                        var16 = var99 & 1 << 19 != 0;
-                    } else {
-                        var16 = false;
-                    }
+                    var spotK: Int = 19;
+                    if (var20 != null && (spotK > 31 ? var20.high : var20.low) & 1 << spotK != 0) { var16 = true; } else { var16 = false; }
                 }
                 var104 = !var16;
             } else {
@@ -659,16 +651,8 @@ class EtheralDoor extends en.inter.Door {
                         var141 = false;
                     } else {
                         var144 = map4.fastSpots[var138];
-                        if (var144 != null) {
-                            if (31 < 19) {
-                                var148 = var144.high;
-                            } else {
-                                var148 = var144.low;
-                            }
-                            var141 = var148 & 1 << 19 != 0;
-                        } else {
-                            var141 = false;
-                        }
+                        var spotK2: Int = 19;
+                        if (var144 != null && (spotK2 > 31 ? var144.high : var144.low) & 1 << spotK2 != 0) { var141 = true; } else { var141 = false; }
                     }
                 } else {
                     var141 = false;
@@ -684,16 +668,8 @@ class EtheralDoor extends en.inter.Door {
                     var187 = false;
                 } else {
                     var190 = map5.fastSpots[var184];
-                    if (var190 != null) {
-                        if (31 < 20) {
-                            var194 = var190.high;
-                        } else {
-                            var194 = var190.low;
-                        }
-                        var187 = var194 & 1 << 20 != 0;
-                    } else {
-                        var187 = false;
-                    }
+                    var spotK3: Int = 20;
+                    if (var190 != null && (spotK3 > 31 ? var190.high : var190.low) & 1 << spotK3 != 0) { var187 = true; } else { var187 = false; }
                 }
                 var199 = !var187;
             } else {
@@ -709,16 +685,8 @@ class EtheralDoor extends en.inter.Door {
                         var237 = false;
                     } else {
                         var240 = map6.fastSpots[var234];
-                        if (var240 != null) {
-                            if (31 < 20) {
-                                var244 = var240.high;
-                            } else {
-                                var244 = var240.low;
-                            }
-                            var237 = var244 & 1 << 20 != 0;
-                        } else {
-                            var237 = false;
-                        }
+                        var spotK4: Int = 20;
+                        if (var240 != null && (spotK4 > 31 ? var240.high : var240.low) & 1 << spotK4 != 0) { var237 = true; } else { var237 = false; }
                     }
                 } else {
                     var237 = false;
@@ -737,16 +705,8 @@ class EtheralDoor extends en.inter.Door {
                     var278 = false;
                 } else {
                     var281 = map7.fastSpots[var275];
-                    if (var281 != null) {
-                        if (31 < 23) {
-                            var285 = var281.high;
-                        } else {
-                            var285 = var281.low;
-                        }
-                        var278 = var285 & 1 << 23 != 0;
-                    } else {
-                        var278 = false;
-                    }
+                    var spotK5: Int = 23;
+                    if (var281 != null && (spotK5 > 31 ? var281.high : var281.low) & 1 << spotK5 != 0) { var278 = true; } else { var278 = false; }
                 }
                 var291 = !var278;
             } else {
@@ -762,16 +722,8 @@ class EtheralDoor extends en.inter.Door {
                         var313 = false;
                     } else {
                         var316 = map8.fastSpots[var310];
-                        if (var316 != null) {
-                            if (31 < 23) {
-                                var320 = var316.high;
-                            } else {
-                                var320 = var316.low;
-                            }
-                            var313 = var320 & 1 << 23 != 0;
-                        } else {
-                            var313 = false;
-                        }
+                        var spotK6: Int = 23;
+                        if (var316 != null && (spotK6 > 31 ? var316.high : var316.low) & 1 << spotK6 != 0) { var313 = true; } else { var313 = false; }
                     }
                 } else {
                     var313 = false;

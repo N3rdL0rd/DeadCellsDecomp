@@ -796,16 +796,7 @@ class TentacleWhip extends tool.Cooldown.Weapon {
                     var50 = false;
                 } else {
                     var51 = var891.fastSpots[var896];
-                    if (var51 != null) {
-                        if (var893 > 31) {
-                            var904 = var51.high;
-                        } else {
-                            var904 = var51.low;
-                        }
-                        var50 = var904 & 1 << var893 != 0;
-                    } else {
-                        var50 = false;
-                    }
+                    if (var51 != null && (var893 > 31 ? var51.high : var51.low) & 1 << var893 != 0) { var50 = true; } else { var50 = false; }
                 }
             } else {
                 var50 = true;
@@ -879,16 +870,7 @@ class TentacleWhip extends tool.Cooldown.Weapon {
                         var53 = false;
                     } else {
                         var1011 = var1001.fastSpots[var1006];
-                        if (var1011 != null) {
-                            if (var1003 > 31) {
-                                var1015 = var1011.high;
-                            } else {
-                                var1015 = var1011.low;
-                            }
-                            var53 = var1015 & 1 << var1003 != 0;
-                        } else {
-                            var53 = false;
-                        }
+                        if (var1011 != null && (var1003 > 31 ? var1011.high : var1011.low) & 1 << var1003 != 0) { var53 = true; } else { var53 = false; }
                     }
                 } else {
                     var53 = true;
@@ -1010,16 +992,7 @@ class TentacleWhip extends tool.Cooldown.Weapon {
                         } else {
                             fastSpots2 = var1130.fastSpots;
                             var1140 = var1130.fastSpots[var1135];
-                            if (var1140 != null) {
-                                if (var1132 > 31) {
-                                    var1144 = var1140.high;
-                                } else {
-                                    var1144 = var1140.low;
-                                }
-                                var68 = var1144 & 1 << var1132 != 0;
-                            } else {
-                                var68 = false;
-                            }
+                            if (var1140 != null && (var1132 > 31 ? var1140.high : var1140.low) & 1 << var1132 != 0) { var68 = true; } else { var68 = false; }
                         }
                     } else {
                         var68 = true;
@@ -1119,16 +1092,7 @@ class TentacleWhip extends tool.Cooldown.Weapon {
                         } else {
                             fastSpots3 = var1252.fastSpots;
                             var1263 = var1252.fastSpots[var1257];
-                            if (var1263 != null) {
-                                if (var1254 > 31) {
-                                    var1267 = var1263.high;
-                                } else {
-                                    var1267 = var1263.low;
-                                }
-                                var1260 = var1267 & 1 << var1254 != 0;
-                            } else {
-                                var1260 = false;
-                            }
+                            if (var1263 != null && (var1254 > 31 ? var1263.high : var1263.low) & 1 << var1254 != 0) { var1260 = true; } else { var1260 = false; }
                         }
                     } else {
                         var1260 = true;

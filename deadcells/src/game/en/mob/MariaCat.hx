@@ -173,12 +173,8 @@ class MariaCat extends en.Mob {
             } else {
                 var var23: SpotFlags;
                 var23 = var16.fastSpots[var63];
-                if (var23 != null) {
-                    var var70: Int = (31 < 5 ? var23.high : var23.low);
-                    var22 = var70 & 1 << 5 != 0;
-                } else {
-                    var22 = false;
-                }
+                var spotK: Int = 5;
+                if (var23 != null && (spotK > 31 ? var23.high : var23.low) & 1 << spotK != 0) { var22 = true; } else { var22 = false; }
             }
             var var92: Bool;
             if (!var22) {

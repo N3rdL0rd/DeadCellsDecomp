@@ -296,16 +296,7 @@ class MobSkill extends tool.skill.Skill {
                             var43 = false;
                         } else {
                             var44 = var234.fastSpots[var239];
-                            if (var44 != null) {
-                                if (var236 > 31) {
-                                    var244 = var44.high;
-                                } else {
-                                    var244 = var44.low;
-                                }
-                                var43 = var244 & 1 << var236 != 0;
-                            } else {
-                                var43 = false;
-                            }
+                            if (var44 != null && (var236 > 31 ? var44.high : var44.low) & 1 << var236 != 0) { var43 = true; } else { var43 = false; }
                         }
                     } else {
                         var43 = true;
@@ -379,16 +370,7 @@ class MobSkill extends tool.skill.Skill {
                                 var47 = false;
                             } else {
                                 var351 = var341.fastSpots[var346];
-                                if (var351 != null) {
-                                    if (var343 > 31) {
-                                        var355 = var351.high;
-                                    } else {
-                                        var355 = var351.low;
-                                    }
-                                    var47 = var355 & 1 << var343 != 0;
-                                } else {
-                                    var47 = false;
-                                }
+                                if (var351 != null && (var343 > 31 ? var351.high : var351.low) & 1 << var343 != 0) { var47 = true; } else { var47 = false; }
                             }
                         } else {
                             var47 = true;
@@ -509,16 +491,7 @@ class MobSkill extends tool.skill.Skill {
                                         var62 = false;
                                     } else {
                                         var480 = var470.fastSpots[var475];
-                                        if (var480 != null) {
-                                            if (var472 > 31) {
-                                                var484 = var480.high;
-                                            } else {
-                                                var484 = var480.low;
-                                            }
-                                            var62 = var484 & 1 << var472 != 0;
-                                        } else {
-                                            var62 = false;
-                                        }
+                                        if (var480 != null && (var472 > 31 ? var480.high : var480.low) & 1 << var472 != 0) { var62 = true; } else { var62 = false; }
                                     }
                                 } else {
                                     var62 = true;
@@ -617,16 +590,7 @@ class MobSkill extends tool.skill.Skill {
                                         var600 = false;
                                     } else {
                                         var603 = var592.fastSpots[var597];
-                                        if (var603 != null) {
-                                            if (var594 > 31) {
-                                                var607 = var603.high;
-                                            } else {
-                                                var607 = var603.low;
-                                            }
-                                            var600 = var607 & 1 << var594 != 0;
-                                        } else {
-                                            var600 = false;
-                                        }
+                                        if (var603 != null && (var594 > 31 ? var603.high : var603.low) & 1 << var594 != 0) { var600 = true; } else { var600 = false; }
                                     }
                                 } else {
                                     var600 = true;

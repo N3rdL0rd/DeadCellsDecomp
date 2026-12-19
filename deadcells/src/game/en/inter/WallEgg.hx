@@ -1454,12 +1454,7 @@ class WallEgg extends en.Interactive {
                                 fastSpots2 = cast var295.fastSpots;
                                 var var51: SpotFlags;
                                 var51 = var295.fastSpots[var300];
-                                if (var51 != null) {
-                                    var var307: Int = (var297 > 31 ? var51.high : var51.low);
-                                    var50 = var307 & 1 << var297 != 0;
-                                } else {
-                                    var50 = false;
-                                }
+                                if (var51 != null && (var297 > 31 ? var51.high : var51.low) & 1 << var297 != 0) { var50 = true; } else { var50 = false; }
                             }
                         } else {
                             var50 = true;
@@ -1562,12 +1557,7 @@ class WallEgg extends en.Interactive {
                                     fastSpots3 = cast var404.fastSpots;
                                     var var414: SpotFlags;
                                     var414 = var404.fastSpots[var409];
-                                    if (var414 != null) {
-                                        var var418: Int = (var406 > 31 ? var414.high : var414.low);
-                                        var53 = var418 & 1 << var406 != 0;
-                                    } else {
-                                        var53 = false;
-                                    }
+                                    if (var414 != null && (var406 > 31 ? var414.high : var414.low) & 1 << var406 != 0) { var53 = true; } else { var53 = false; }
                                 }
                             } else {
                                 var53 = true;
@@ -1719,12 +1709,7 @@ class WallEgg extends en.Interactive {
                                             fastSpots4 = cast var533.fastSpots;
                                             var var543: SpotFlags;
                                             var543 = var533.fastSpots[var538];
-                                            if (var543 != null) {
-                                                var var547: Int = (var535 > 31 ? var543.high : var543.low);
-                                                var68 = var547 & 1 << var535 != 0;
-                                            } else {
-                                                var68 = false;
-                                            }
+                                            if (var543 != null && (var535 > 31 ? var543.high : var543.low) & 1 << var535 != 0) { var68 = true; } else { var68 = false; }
                                         }
                                     } else {
                                         var68 = true;
@@ -1841,12 +1826,7 @@ class WallEgg extends en.Interactive {
                                             fastSpots5 = cast var655.fastSpots;
                                             var var666: SpotFlags;
                                             var666 = var655.fastSpots[var660];
-                                            if (var666 != null) {
-                                                var var670: Int = (var657 > 31 ? var666.high : var666.low);
-                                                var663 = var670 & 1 << var657 != 0;
-                                            } else {
-                                                var663 = false;
-                                            }
+                                            if (var666 != null && (var657 > 31 ? var666.high : var666.low) & 1 << var657 != 0) { var663 = true; } else { var663 = false; }
                                         }
                                     } else {
                                         var663 = true;
@@ -2266,12 +2246,7 @@ class WallEgg extends en.Interactive {
                                 } else {
                                     var var50: SpotFlags;
                                     var50 = var266.fastSpots[var271];
-                                    if (var50 != null) {
-                                        var var278: Int = (var268 > 31 ? var50.high : var50.low);
-                                        var49 = var278 & 1 << var268 != 0;
-                                    } else {
-                                        var49 = false;
-                                    }
+                                    if (var50 != null && (var268 > 31 ? var50.high : var50.low) & 1 << var268 != 0) { var49 = true; } else { var49 = false; }
                                 }
                             } else {
                                 var49 = true;
@@ -2360,12 +2335,7 @@ class WallEgg extends en.Interactive {
                                     } else {
                                         var var385: SpotFlags;
                                         var385 = var375.fastSpots[var380];
-                                        if (var385 != null) {
-                                            var var389: Int = (var377 > 31 ? var385.high : var385.low);
-                                            var52 = var389 & 1 << var377 != 0;
-                                        } else {
-                                            var52 = false;
-                                        }
+                                        if (var385 != null && (var377 > 31 ? var385.high : var385.low) & 1 << var377 != 0) { var52 = true; } else { var52 = false; }
                                     }
                                 } else {
                                     var52 = true;
@@ -2503,12 +2473,7 @@ class WallEgg extends en.Interactive {
                                             } else {
                                                 var var514: SpotFlags;
                                                 var514 = var504.fastSpots[var509];
-                                                if (var514 != null) {
-                                                    var var518: Int = (var506 > 31 ? var514.high : var514.low);
-                                                    var67 = var518 & 1 << var506 != 0;
-                                                } else {
-                                                    var67 = false;
-                                                }
+                                                if (var514 != null && (var506 > 31 ? var514.high : var514.low) & 1 << var506 != 0) { var67 = true; } else { var67 = false; }
                                             }
                                         } else {
                                             var67 = true;
@@ -2611,12 +2576,7 @@ class WallEgg extends en.Interactive {
                                             } else {
                                                 var var637: SpotFlags;
                                                 var637 = var626.fastSpots[var631];
-                                                if (var637 != null) {
-                                                    var var641: Int = (var628 > 31 ? var637.high : var637.low);
-                                                    var634 = var641 & 1 << var628 != 0;
-                                                } else {
-                                                    var634 = false;
-                                                }
+                                                if (var637 != null && (var628 > 31 ? var637.high : var637.low) & 1 << var628 != 0) { var634 = true; } else { var634 = false; }
                                             }
                                         } else {
                                             var634 = true;

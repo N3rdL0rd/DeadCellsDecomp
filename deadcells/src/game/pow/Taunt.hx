@@ -988,12 +988,7 @@ class Taunt extends Power {
                                 fastSpots2 = cast var362.fastSpots;
                                 var var67: SpotFlags;
                                 var67 = var362.fastSpots[var367];
-                                if (var67 != null) {
-                                    var var374: Int = (var364 > 31 ? var67.high : var67.low);
-                                    var66 = var374 & 1 << var364 != 0;
-                                } else {
-                                    var66 = false;
-                                }
+                                if (var67 != null && (var364 > 31 ? var67.high : var67.low) & 1 << var364 != 0) { var66 = true; } else { var66 = false; }
                             }
                         } else {
                             var66 = true;
@@ -1084,12 +1079,7 @@ class Taunt extends Power {
                                     fastSpots3 = cast var471.fastSpots;
                                     var var481: SpotFlags;
                                     var481 = var471.fastSpots[var476];
-                                    if (var481 != null) {
-                                        var var485: Int = (var473 > 31 ? var481.high : var481.low);
-                                        var69 = var485 & 1 << var473 != 0;
-                                    } else {
-                                        var69 = false;
-                                    }
+                                    if (var481 != null && (var473 > 31 ? var481.high : var481.low) & 1 << var473 != 0) { var69 = true; } else { var69 = false; }
                                 }
                             } else {
                                 var69 = true;
@@ -1229,12 +1219,7 @@ class Taunt extends Power {
                                             fastSpots4 = cast var600.fastSpots;
                                             var var610: SpotFlags;
                                             var610 = var600.fastSpots[var605];
-                                            if (var610 != null) {
-                                                var var614: Int = (var602 > 31 ? var610.high : var610.low);
-                                                var84 = var614 & 1 << var602 != 0;
-                                            } else {
-                                                var84 = false;
-                                            }
+                                            if (var610 != null && (var602 > 31 ? var610.high : var610.low) & 1 << var602 != 0) { var84 = true; } else { var84 = false; }
                                         }
                                     } else {
                                         var84 = true;
@@ -1339,12 +1324,7 @@ class Taunt extends Power {
                                             fastSpots5 = cast var722.fastSpots;
                                             var var733: SpotFlags;
                                             var733 = var722.fastSpots[var727];
-                                            if (var733 != null) {
-                                                var var737: Int = (var724 > 31 ? var733.high : var733.low);
-                                                var730 = var737 & 1 << var724 != 0;
-                                            } else {
-                                                var730 = false;
-                                            }
+                                            if (var733 != null && (var724 > 31 ? var733.high : var733.low) & 1 << var724 != 0) { var730 = true; } else { var730 = false; }
                                         }
                                     } else {
                                         var730 = true;

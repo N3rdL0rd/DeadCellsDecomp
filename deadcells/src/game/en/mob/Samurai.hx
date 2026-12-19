@@ -593,16 +593,7 @@ class Samurai extends en.Mob {
                             } else {
                                 fastSpots2 = var321.fastSpots;
                                 var69 = var321.fastSpots[var326];
-                                if (var69 != null) {
-                                    if (var323 > 31) {
-                                        var331 = var69.high;
-                                    } else {
-                                        var331 = var69.low;
-                                    }
-                                    var68 = var331 & 1 << var323 != 0;
-                                } else {
-                                    var68 = false;
-                                }
+                                if (var69 != null && (var323 > 31 ? var69.high : var69.low) & 1 << var323 != 0) { var68 = true; } else { var68 = false; }
                             }
                         } else {
                             var68 = true;
@@ -689,16 +680,7 @@ class Samurai extends en.Mob {
                                 } else {
                                     fastSpots3 = var428.fastSpots;
                                     var438 = var428.fastSpots[var433];
-                                    if (var438 != null) {
-                                        if (var430 > 31) {
-                                            var442 = var438.high;
-                                        } else {
-                                            var442 = var438.low;
-                                        }
-                                        var73 = var442 & 1 << var430 != 0;
-                                    } else {
-                                        var73 = false;
-                                    }
+                                    if (var438 != null && (var430 > 31 ? var438.high : var438.low) & 1 << var430 != 0) { var73 = true; } else { var73 = false; }
                                 }
                             } else {
                                 var73 = true;
@@ -820,16 +802,7 @@ class Samurai extends en.Mob {
                                         } else {
                                             fastSpots4 = var557.fastSpots;
                                             var567 = var557.fastSpots[var562];
-                                            if (var567 != null) {
-                                                if (var559 > 31) {
-                                                    var571 = var567.high;
-                                                } else {
-                                                    var571 = var567.low;
-                                                }
-                                                var88 = var571 & 1 << var559 != 0;
-                                            } else {
-                                                var88 = false;
-                                            }
+                                            if (var567 != null && (var559 > 31 ? var567.high : var567.low) & 1 << var559 != 0) { var88 = true; } else { var88 = false; }
                                         }
                                     } else {
                                         var88 = true;
@@ -929,16 +902,7 @@ class Samurai extends en.Mob {
                                         } else {
                                             fastSpots5 = var679.fastSpots;
                                             var690 = var679.fastSpots[var684];
-                                            if (var690 != null) {
-                                                if (var681 > 31) {
-                                                    var694 = var690.high;
-                                                } else {
-                                                    var694 = var690.low;
-                                                }
-                                                var687 = var694 & 1 << var681 != 0;
-                                            } else {
-                                                var687 = false;
-                                            }
+                                            if (var690 != null && (var681 > 31 ? var690.high : var690.low) & 1 << var681 != 0) { var687 = true; } else { var687 = false; }
                                         }
                                     } else {
                                         var687 = true;

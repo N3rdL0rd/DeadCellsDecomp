@@ -38,12 +38,8 @@ class PrisonFountain extends en.Deco {
             } else {
                 var var23: SpotFlags;
                 var23 = var37.fastSpots[var17];
-                if (var23 != null) {
-                    var var43: Int = (31 < 5 ? var23.high : var23.low);
-                    var22 = var43 & 1 << 5 != 0;
-                } else {
-                    var22 = false;
-                }
+                var spotK: Int = 5;
+                if (var23 != null && (spotK > 31 ? var23.high : var23.low) & 1 << spotK != 0) { var22 = true; } else { var22 = false; }
             }
             if (var22) {
                 var var20: LevelMap = (this._level == null ? null : this._level.map);

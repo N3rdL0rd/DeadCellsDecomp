@@ -3602,16 +3602,7 @@ class FlyingSword extends en.Pet {
                             } else {
                                 fastSpots2 = cast var392.fastSpots;
                                 var64 = var392.fastSpots[var397];
-                                if (var64 != null) {
-                                    if (var394 > 31) {
-                                        var405 = var64.high;
-                                    } else {
-                                        var405 = var64.low;
-                                    }
-                                    var63 = var405 & 1 << var394 != 0;
-                                } else {
-                                    var63 = false;
-                                }
+                                if (var64 != null && (var394 > 31 ? var64.high : var64.low) & 1 << var394 != 0) { var63 = true; } else { var63 = false; }
                             }
                         } else {
                             var63 = true;
@@ -3698,16 +3689,7 @@ class FlyingSword extends en.Pet {
                                 } else {
                                     fastSpots3 = cast var502.fastSpots;
                                     var512 = var502.fastSpots[var507];
-                                    if (var512 != null) {
-                                        if (var504 > 31) {
-                                            var516 = var512.high;
-                                        } else {
-                                            var516 = var512.low;
-                                        }
-                                        var66 = var516 & 1 << var504 != 0;
-                                    } else {
-                                        var66 = false;
-                                    }
+                                    if (var512 != null && (var504 > 31 ? var512.high : var512.low) & 1 << var504 != 0) { var66 = true; } else { var66 = false; }
                                 }
                             } else {
                                 var66 = true;
@@ -3829,16 +3811,7 @@ class FlyingSword extends en.Pet {
                                         } else {
                                             fastSpots4 = cast var631.fastSpots;
                                             var641 = var631.fastSpots[var636];
-                                            if (var641 != null) {
-                                                if (var633 > 31) {
-                                                    var645 = var641.high;
-                                                } else {
-                                                    var645 = var641.low;
-                                                }
-                                                var81 = var645 & 1 << var633 != 0;
-                                            } else {
-                                                var81 = false;
-                                            }
+                                            if (var641 != null && (var633 > 31 ? var641.high : var641.low) & 1 << var633 != 0) { var81 = true; } else { var81 = false; }
                                         }
                                     } else {
                                         var81 = true;
@@ -3938,16 +3911,7 @@ class FlyingSword extends en.Pet {
                                         } else {
                                             fastSpots5 = cast var753.fastSpots;
                                             var764 = var753.fastSpots[var758];
-                                            if (var764 != null) {
-                                                if (var755 > 31) {
-                                                    var768 = var764.high;
-                                                } else {
-                                                    var768 = var764.low;
-                                                }
-                                                var761 = var768 & 1 << var755 != 0;
-                                            } else {
-                                                var761 = false;
-                                            }
+                                            if (var764 != null && (var755 > 31 ? var764.high : var764.low) & 1 << var755 != 0) { var761 = true; } else { var761 = false; }
                                         }
                                     } else {
                                         var761 = true;

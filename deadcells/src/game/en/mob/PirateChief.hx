@@ -623,16 +623,7 @@ class PirateChief extends en.Mob {
                             var43 = false;
                         } else {
                             var44 = var218.fastSpots[var223];
-                            if (var44 != null) {
-                                if (var220 > 31) {
-                                    var228 = var44.high;
-                                } else {
-                                    var228 = var44.low;
-                                }
-                                var43 = var228 & 1 << var220 != 0;
-                            } else {
-                                var43 = false;
-                            }
+                            if (var44 != null && (var220 > 31 ? var44.high : var44.low) & 1 << var220 != 0) { var43 = true; } else { var43 = false; }
                         }
                     } else {
                         var43 = true;
@@ -706,16 +697,7 @@ class PirateChief extends en.Mob {
                                 var48 = false;
                             } else {
                                 var335 = var325.fastSpots[var330];
-                                if (var335 != null) {
-                                    if (var327 > 31) {
-                                        var339 = var335.high;
-                                    } else {
-                                        var339 = var335.low;
-                                    }
-                                    var48 = var339 & 1 << var327 != 0;
-                                } else {
-                                    var48 = false;
-                                }
+                                if (var335 != null && (var327 > 31 ? var335.high : var335.low) & 1 << var327 != 0) { var48 = true; } else { var48 = false; }
                             }
                         } else {
                             var48 = true;
@@ -836,16 +818,7 @@ class PirateChief extends en.Mob {
                                         var63 = false;
                                     } else {
                                         var464 = var454.fastSpots[var459];
-                                        if (var464 != null) {
-                                            if (var456 > 31) {
-                                                var468 = var464.high;
-                                            } else {
-                                                var468 = var464.low;
-                                            }
-                                            var63 = var468 & 1 << var456 != 0;
-                                        } else {
-                                            var63 = false;
-                                        }
+                                        if (var464 != null && (var456 > 31 ? var464.high : var464.low) & 1 << var456 != 0) { var63 = true; } else { var63 = false; }
                                     }
                                 } else {
                                     var63 = true;
@@ -944,16 +917,7 @@ class PirateChief extends en.Mob {
                                         var584 = false;
                                     } else {
                                         var587 = var576.fastSpots[var581];
-                                        if (var587 != null) {
-                                            if (var578 > 31) {
-                                                var591 = var587.high;
-                                            } else {
-                                                var591 = var587.low;
-                                            }
-                                            var584 = var591 & 1 << var578 != 0;
-                                        } else {
-                                            var584 = false;
-                                        }
+                                        if (var587 != null && (var578 > 31 ? var587.high : var587.low) & 1 << var578 != 0) { var584 = true; } else { var584 = false; }
                                     }
                                 } else {
                                     var584 = true;
@@ -1263,16 +1227,7 @@ class PirateChief extends en.Mob {
                             var41 = false;
                         } else {
                             var42 = var248.fastSpots[var253];
-                            if (var42 != null) {
-                                if (var250 > 31) {
-                                    var258 = var42.high;
-                                } else {
-                                    var258 = var42.low;
-                                }
-                                var41 = var258 & 1 << var250 != 0;
-                            } else {
-                                var41 = false;
-                            }
+                            if (var42 != null && (var250 > 31 ? var42.high : var42.low) & 1 << var250 != 0) { var41 = true; } else { var41 = false; }
                         }
                     } else {
                         var41 = true;
@@ -1346,16 +1301,7 @@ class PirateChief extends en.Mob {
                                 var46 = false;
                             } else {
                                 var365 = var355.fastSpots[var360];
-                                if (var365 != null) {
-                                    if (var357 > 31) {
-                                        var369 = var365.high;
-                                    } else {
-                                        var369 = var365.low;
-                                    }
-                                    var46 = var369 & 1 << var357 != 0;
-                                } else {
-                                    var46 = false;
-                                }
+                                if (var365 != null && (var357 > 31 ? var365.high : var365.low) & 1 << var357 != 0) { var46 = true; } else { var46 = false; }
                             }
                         } else {
                             var46 = true;
@@ -1476,16 +1422,7 @@ class PirateChief extends en.Mob {
                                         var61 = false;
                                     } else {
                                         var494 = var484.fastSpots[var489];
-                                        if (var494 != null) {
-                                            if (var486 > 31) {
-                                                var498 = var494.high;
-                                            } else {
-                                                var498 = var494.low;
-                                            }
-                                            var61 = var498 & 1 << var486 != 0;
-                                        } else {
-                                            var61 = false;
-                                        }
+                                        if (var494 != null && (var486 > 31 ? var494.high : var494.low) & 1 << var486 != 0) { var61 = true; } else { var61 = false; }
                                     }
                                 } else {
                                     var61 = true;
@@ -1584,16 +1521,7 @@ class PirateChief extends en.Mob {
                                         var614 = false;
                                     } else {
                                         var617 = var606.fastSpots[var611];
-                                        if (var617 != null) {
-                                            if (var608 > 31) {
-                                                var621 = var617.high;
-                                            } else {
-                                                var621 = var617.low;
-                                            }
-                                            var614 = var621 & 1 << var608 != 0;
-                                        } else {
-                                            var614 = false;
-                                        }
+                                        if (var617 != null && (var608 > 31 ? var617.high : var617.low) & 1 << var608 != 0) { var614 = true; } else { var614 = false; }
                                     }
                                 } else {
                                     var614 = true;
@@ -1905,12 +1833,7 @@ class PirateChief extends en.Mob {
                                 fastSpots2 = cast var314.fastSpots;
                                 var var53: SpotFlags;
                                 var53 = var314.fastSpots[var319];
-                                if (var53 != null) {
-                                    var var324: Int = (var316 > 31 ? var53.high : var53.low);
-                                    var52 = var324 & 1 << var316 != 0;
-                                } else {
-                                    var52 = false;
-                                }
+                                if (var53 != null && (var316 > 31 ? var53.high : var53.low) & 1 << var316 != 0) { var52 = true; } else { var52 = false; }
                             }
                         } else {
                             var52 = true;
@@ -2001,12 +1924,7 @@ class PirateChief extends en.Mob {
                                     fastSpots3 = cast var421.fastSpots;
                                     var var431: SpotFlags;
                                     var431 = var421.fastSpots[var426];
-                                    if (var431 != null) {
-                                        var var435: Int = (var423 > 31 ? var431.high : var431.low);
-                                        var57 = var435 & 1 << var423 != 0;
-                                    } else {
-                                        var57 = false;
-                                    }
+                                    if (var431 != null && (var423 > 31 ? var431.high : var431.low) & 1 << var423 != 0) { var57 = true; } else { var57 = false; }
                                 }
                             } else {
                                 var57 = true;
@@ -2146,12 +2064,7 @@ class PirateChief extends en.Mob {
                                             fastSpots4 = cast var550.fastSpots;
                                             var var560: SpotFlags;
                                             var560 = var550.fastSpots[var555];
-                                            if (var560 != null) {
-                                                var var564: Int = (var552 > 31 ? var560.high : var560.low);
-                                                var72 = var564 & 1 << var552 != 0;
-                                            } else {
-                                                var72 = false;
-                                            }
+                                            if (var560 != null && (var552 > 31 ? var560.high : var560.low) & 1 << var552 != 0) { var72 = true; } else { var72 = false; }
                                         }
                                     } else {
                                         var72 = true;
@@ -2256,12 +2169,7 @@ class PirateChief extends en.Mob {
                                             fastSpots5 = cast var672.fastSpots;
                                             var var683: SpotFlags;
                                             var683 = var672.fastSpots[var677];
-                                            if (var683 != null) {
-                                                var var687: Int = (var674 > 31 ? var683.high : var683.low);
-                                                var680 = var687 & 1 << var674 != 0;
-                                            } else {
-                                                var680 = false;
-                                            }
+                                            if (var683 != null && (var674 > 31 ? var683.high : var683.low) & 1 << var674 != 0) { var680 = true; } else { var680 = false; }
                                         }
                                     } else {
                                         var680 = true;
@@ -3442,12 +3350,7 @@ class PirateChief extends en.Mob {
                                 fastSpots2 = cast var948.fastSpots;
                                 var var68: SpotFlags;
                                 var68 = var948.fastSpots[var953];
-                                if (var68 != null) {
-                                    var var961: Int = (var950 > 31 ? var68.high : var68.low);
-                                    var67 = var961 & 1 << var950 != 0;
-                                } else {
-                                    var67 = false;
-                                }
+                                if (var68 != null && (var950 > 31 ? var68.high : var68.low) & 1 << var950 != 0) { var67 = true; } else { var67 = false; }
                             }
                         } else {
                             var67 = true;
@@ -3550,12 +3453,7 @@ class PirateChief extends en.Mob {
                                     fastSpots3 = cast var1058.fastSpots;
                                     var var1068: SpotFlags;
                                     var1068 = var1058.fastSpots[var1063];
-                                    if (var1068 != null) {
-                                        var var1072: Int = (var1060 > 31 ? var1068.high : var1068.low);
-                                        var70 = var1072 & 1 << var1060 != 0;
-                                    } else {
-                                        var70 = false;
-                                    }
+                                    if (var1068 != null && (var1060 > 31 ? var1068.high : var1068.low) & 1 << var1060 != 0) { var70 = true; } else { var70 = false; }
                                 }
                             } else {
                                 var70 = true;
@@ -3707,12 +3605,7 @@ class PirateChief extends en.Mob {
                                             fastSpots4 = cast var1187.fastSpots;
                                             var var1197: SpotFlags;
                                             var1197 = var1187.fastSpots[var1192];
-                                            if (var1197 != null) {
-                                                var var1201: Int = (var1189 > 31 ? var1197.high : var1197.low);
-                                                var85 = var1201 & 1 << var1189 != 0;
-                                            } else {
-                                                var85 = false;
-                                            }
+                                            if (var1197 != null && (var1189 > 31 ? var1197.high : var1197.low) & 1 << var1189 != 0) { var85 = true; } else { var85 = false; }
                                         }
                                     } else {
                                         var85 = true;
@@ -3829,12 +3722,7 @@ class PirateChief extends en.Mob {
                                             fastSpots5 = cast var1309.fastSpots;
                                             var var1320: SpotFlags;
                                             var1320 = var1309.fastSpots[var1314];
-                                            if (var1320 != null) {
-                                                var var1324: Int = (var1311 > 31 ? var1320.high : var1320.low);
-                                                var1317 = var1324 & 1 << var1311 != 0;
-                                            } else {
-                                                var1317 = false;
-                                            }
+                                            if (var1320 != null && (var1311 > 31 ? var1320.high : var1320.low) & 1 << var1311 != 0) { var1317 = true; } else { var1317 = false; }
                                         }
                                     } else {
                                         var1317 = true;
@@ -4153,12 +4041,7 @@ class PirateChief extends en.Mob {
                             } else {
                                 var var55: SpotFlags;
                                 var55 = var323.fastSpots[var328];
-                                if (var55 != null) {
-                                    var var333: Int = (var325 > 31 ? var55.high : var55.low);
-                                    var54 = var333 & 1 << var325 != 0;
-                                } else {
-                                    var54 = false;
-                                }
+                                if (var55 != null && (var325 > 31 ? var55.high : var55.low) & 1 << var325 != 0) { var54 = true; } else { var54 = false; }
                             }
                         } else {
                             var54 = true;
@@ -4231,12 +4114,7 @@ class PirateChief extends en.Mob {
                                 } else {
                                     var var440: SpotFlags;
                                     var440 = var430.fastSpots[var435];
-                                    if (var440 != null) {
-                                        var var444: Int = (var432 > 31 ? var440.high : var440.low);
-                                        var58 = var444 & 1 << var432 != 0;
-                                    } else {
-                                        var58 = false;
-                                    }
+                                    if (var440 != null && (var432 > 31 ? var440.high : var440.low) & 1 << var432 != 0) { var58 = true; } else { var58 = false; }
                                 }
                             } else {
                                 var58 = true;
@@ -4388,12 +4266,7 @@ class PirateChief extends en.Mob {
                                             fastSpots2 = cast var559.fastSpots;
                                             var var569: SpotFlags;
                                             var569 = var559.fastSpots[var564];
-                                            if (var569 != null) {
-                                                var var573: Int = (var561 > 31 ? var569.high : var569.low);
-                                                var73 = var573 & 1 << var561 != 0;
-                                            } else {
-                                                var73 = false;
-                                            }
+                                            if (var569 != null && (var561 > 31 ? var569.high : var569.low) & 1 << var561 != 0) { var73 = true; } else { var73 = false; }
                                         }
                                     } else {
                                         var73 = true;
@@ -4510,12 +4383,7 @@ class PirateChief extends en.Mob {
                                             fastSpots3 = cast var681.fastSpots;
                                             var var692: SpotFlags;
                                             var692 = var681.fastSpots[var686];
-                                            if (var692 != null) {
-                                                var var696: Int = (var683 > 31 ? var692.high : var692.low);
-                                                var689 = var696 & 1 << var683 != 0;
-                                            } else {
-                                                var689 = false;
-                                            }
+                                            if (var692 != null && (var683 > 31 ? var692.high : var692.low) & 1 << var683 != 0) { var689 = true; } else { var689 = false; }
                                         }
                                     } else {
                                         var689 = true;

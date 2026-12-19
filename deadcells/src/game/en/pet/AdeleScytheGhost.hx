@@ -994,16 +994,7 @@ class AdeleScytheGhost extends en.Mob {
                             var45 = false;
                         } else {
                             var46 = var269.fastSpots[var274];
-                            if (var46 != null) {
-                                if (var271 > 31) {
-                                    var279 = var46.high;
-                                } else {
-                                    var279 = var46.low;
-                                }
-                                var45 = var279 & 1 << var271 != 0;
-                            } else {
-                                var45 = false;
-                            }
+                            if (var46 != null && (var271 > 31 ? var46.high : var46.low) & 1 << var271 != 0) { var45 = true; } else { var45 = false; }
                         }
                     } else {
                         var45 = true;
@@ -1069,16 +1060,7 @@ class AdeleScytheGhost extends en.Mob {
                                 var50 = false;
                             } else {
                                 var386 = var376.fastSpots[var381];
-                                if (var386 != null) {
-                                    if (var378 > 31) {
-                                        var390 = var386.high;
-                                    } else {
-                                        var390 = var386.low;
-                                    }
-                                    var50 = var390 & 1 << var378 != 0;
-                                } else {
-                                    var50 = false;
-                                }
+                                if (var386 != null && (var378 > 31 ? var386.high : var386.low) & 1 << var378 != 0) { var50 = true; } else { var50 = false; }
                             }
                         } else {
                             var50 = true;
@@ -1200,16 +1182,7 @@ class AdeleScytheGhost extends en.Mob {
                                     } else {
                                         fastSpots2 = var505.fastSpots;
                                         var515 = var505.fastSpots[var510];
-                                        if (var515 != null) {
-                                            if (var507 > 31) {
-                                                var519 = var515.high;
-                                            } else {
-                                                var519 = var515.low;
-                                            }
-                                            var65 = var519 & 1 << var507 != 0;
-                                        } else {
-                                            var65 = false;
-                                        }
+                                        if (var515 != null && (var507 > 31 ? var515.high : var515.low) & 1 << var507 != 0) { var65 = true; } else { var65 = false; }
                                     }
                                 } else {
                                     var65 = true;
@@ -1309,16 +1282,7 @@ class AdeleScytheGhost extends en.Mob {
                                     } else {
                                         fastSpots3 = var627.fastSpots;
                                         var638 = var627.fastSpots[var632];
-                                        if (var638 != null) {
-                                            if (var629 > 31) {
-                                                var642 = var638.high;
-                                            } else {
-                                                var642 = var638.low;
-                                            }
-                                            var635 = var642 & 1 << var629 != 0;
-                                        } else {
-                                            var635 = false;
-                                        }
+                                        if (var638 != null && (var629 > 31 ? var638.high : var638.low) & 1 << var629 != 0) { var635 = true; } else { var635 = false; }
                                     }
                                 } else {
                                     var635 = true;
@@ -1497,16 +1461,7 @@ class AdeleScytheGhost extends en.Mob {
                                 var900 = false;
                             } else {
                                 var903 = var892.fastSpots[var897];
-                                if (var903 != null) {
-                                    if (var894 > 31) {
-                                        var907 = var903.high;
-                                    } else {
-                                        var907 = var903.low;
-                                    }
-                                    var900 = var907 & 1 << var894 != 0;
-                                } else {
-                                    var900 = false;
-                                }
+                                if (var903 != null && (var894 > 31 ? var903.high : var903.low) & 1 << var894 != 0) { var900 = true; } else { var900 = false; }
                             }
                         } else {
                             var900 = true;
@@ -1572,16 +1527,7 @@ class AdeleScytheGhost extends en.Mob {
                                     var1014 = false;
                                 } else {
                                     var1017 = var1006.fastSpots[var1011];
-                                    if (var1017 != null) {
-                                        if (var1008 > 31) {
-                                            var1021 = var1017.high;
-                                        } else {
-                                            var1021 = var1017.low;
-                                        }
-                                        var1014 = var1021 & 1 << var1008 != 0;
-                                    } else {
-                                        var1014 = false;
-                                    }
+                                    if (var1017 != null && (var1008 > 31 ? var1017.high : var1017.low) & 1 << var1008 != 0) { var1014 = true; } else { var1014 = false; }
                                 }
                             } else {
                                 var1014 = true;
@@ -1703,16 +1649,7 @@ class AdeleScytheGhost extends en.Mob {
                                         } else {
                                             fastSpots4 = var1150.fastSpots;
                                             var1160 = var1150.fastSpots[var1155];
-                                            if (var1160 != null) {
-                                                if (var1152 > 31) {
-                                                    var1164 = var1160.high;
-                                                } else {
-                                                    var1164 = var1160.low;
-                                                }
-                                                var67 = var1164 & 1 << var1152 != 0;
-                                            } else {
-                                                var67 = false;
-                                            }
+                                            if (var1160 != null && (var1152 > 31 ? var1160.high : var1160.low) & 1 << var1152 != 0) { var67 = true; } else { var67 = false; }
                                         }
                                     } else {
                                         var67 = true;
@@ -1812,16 +1749,7 @@ class AdeleScytheGhost extends en.Mob {
                                         } else {
                                             fastSpots5 = var1272.fastSpots;
                                             var1283 = var1272.fastSpots[var1277];
-                                            if (var1283 != null) {
-                                                if (var1274 > 31) {
-                                                    var1287 = var1283.high;
-                                                } else {
-                                                    var1287 = var1283.low;
-                                                }
-                                                var1280 = var1287 & 1 << var1274 != 0;
-                                            } else {
-                                                var1280 = false;
-                                            }
+                                            if (var1283 != null && (var1274 > 31 ? var1283.high : var1283.low) & 1 << var1274 != 0) { var1280 = true; } else { var1280 = false; }
                                         }
                                     } else {
                                         var1280 = true;
@@ -2262,16 +2190,7 @@ class AdeleScytheGhost extends en.Mob {
                                         } else {
                                             var243 = cast var30.fastSpots;
                                             var48 = var243[var240];
-                                            if (var48 != null) {
-                                                if (var238 > 31) {
-                                                    var248 = var48.high;
-                                                } else {
-                                                    var248 = var48.low;
-                                                }
-                                                var47 = var248 & 1 << var238 != 0;
-                                            } else {
-                                                var47 = false;
-                                            }
+                                            if (var48 != null && (var238 > 31 ? var48.high : var48.low) & 1 << var238 != 0) { var47 = true; } else { var47 = false; }
                                         }
                                     } else {
                                         var47 = true;
@@ -2293,16 +2212,7 @@ class AdeleScytheGhost extends en.Mob {
                                 } else {
                                     var243 = cast var30.fastSpots;
                                     var48 = var243[var240];
-                                    if (var48 != null) {
-                                        if (var238 > 31) {
-                                            var248 = var48.high;
-                                        } else {
-                                            var248 = var48.low;
-                                        }
-                                        var47 = var248 & 1 << var238 != 0;
-                                    } else {
-                                        var47 = false;
-                                    }
+                                    if (var48 != null && (var238 > 31 ? var48.high : var48.low) & 1 << var238 != 0) { var47 = true; } else { var47 = false; }
                                 }
                             }
                             var var308: Bool;
@@ -2342,16 +2252,7 @@ class AdeleScytheGhost extends en.Mob {
                                             } else {
                                                 var297 = cast var46.fastSpots;
                                                 var299 = var297[var294];
-                                                if (var299 != null) {
-                                                    if (var291 > 31) {
-                                                        var303 = var299.high;
-                                                    } else {
-                                                        var303 = var299.low;
-                                                    }
-                                                    var50 = var303 & 1 << var291 != 0;
-                                                } else {
-                                                    var50 = false;
-                                                }
+                                                if (var299 != null && (var291 > 31 ? var299.high : var299.low) & 1 << var291 != 0) { var50 = true; } else { var50 = false; }
                                             }
                                         } else {
                                             var50 = true;
@@ -2373,16 +2274,7 @@ class AdeleScytheGhost extends en.Mob {
                                     } else {
                                         var297 = cast var46.fastSpots;
                                         var299 = var297[var294];
-                                        if (var299 != null) {
-                                            if (var291 > 31) {
-                                                var303 = var299.high;
-                                            } else {
-                                                var303 = var299.low;
-                                            }
-                                            var50 = var303 & 1 << var291 != 0;
-                                        } else {
-                                            var50 = false;
-                                        }
+                                        if (var299 != null && (var291 > 31 ? var299.high : var299.low) & 1 << var291 != 0) { var50 = true; } else { var50 = false; }
                                     }
                                 }
                                 var308 = !var50;
@@ -2471,16 +2363,7 @@ class AdeleScytheGhost extends en.Mob {
                                                     } else {
                                                         var369 = cast var362.fastSpots;
                                                         var371 = var369[var366];
-                                                        if (var371 != null) {
-                                                            if (var364 > 31) {
-                                                                var375 = var371.high;
-                                                            } else {
-                                                                var375 = var371.low;
-                                                            }
-                                                            var64 = var375 & 1 << var364 != 0;
-                                                        } else {
-                                                            var64 = false;
-                                                        }
+                                                        if (var371 != null && (var364 > 31 ? var371.high : var371.low) & 1 << var364 != 0) { var64 = true; } else { var64 = false; }
                                                     }
                                                 } else {
                                                     var64 = true;
@@ -2502,16 +2385,7 @@ class AdeleScytheGhost extends en.Mob {
                                             } else {
                                                 var369 = cast var362.fastSpots;
                                                 var371 = var369[var366];
-                                                if (var371 != null) {
-                                                    if (var364 > 31) {
-                                                        var375 = var371.high;
-                                                    } else {
-                                                        var375 = var371.low;
-                                                    }
-                                                    var64 = var375 & 1 << var364 != 0;
-                                                } else {
-                                                    var64 = false;
-                                                }
+                                                if (var371 != null && (var364 > 31 ? var371.high : var371.low) & 1 << var364 != 0) { var64 = true; } else { var64 = false; }
                                             }
                                         }
                                         if (!var64) {
@@ -2565,16 +2439,7 @@ class AdeleScytheGhost extends en.Mob {
                                                     } else {
                                                         var435 = cast var426.fastSpots;
                                                         var437 = var435[var431];
-                                                        if (var437 != null) {
-                                                            if (var428 > 31) {
-                                                                var441 = var437.high;
-                                                            } else {
-                                                                var441 = var437.low;
-                                                            }
-                                                            var434 = var441 & 1 << var428 != 0;
-                                                        } else {
-                                                            var434 = false;
-                                                        }
+                                                        if (var437 != null && (var428 > 31 ? var437.high : var437.low) & 1 << var428 != 0) { var434 = true; } else { var434 = false; }
                                                     }
                                                 } else {
                                                     var434 = true;
@@ -2596,16 +2461,7 @@ class AdeleScytheGhost extends en.Mob {
                                             } else {
                                                 var435 = cast var426.fastSpots;
                                                 var437 = var435[var431];
-                                                if (var437 != null) {
-                                                    if (var428 > 31) {
-                                                        var441 = var437.high;
-                                                    } else {
-                                                        var441 = var437.low;
-                                                    }
-                                                    var434 = var441 & 1 << var428 != 0;
-                                                } else {
-                                                    var434 = false;
-                                                }
+                                                if (var437 != null && (var428 > 31 ? var437.high : var437.low) & 1 << var428 != 0) { var434 = true; } else { var434 = false; }
                                             }
                                         }
                                         if (!var434) {
@@ -2888,12 +2744,7 @@ class AdeleScytheGhost extends en.Mob {
                                     fastSpots2 = cast var687.fastSpots;
                                     var var698: SpotFlags;
                                     var698 = var687.fastSpots[var692];
-                                    if (var698 != null) {
-                                        var var702: Int = (var689 > 31 ? var698.high : var698.low);
-                                        var695 = var702 & 1 << var689 != 0;
-                                    } else {
-                                        var695 = false;
-                                    }
+                                    if (var698 != null && (var689 > 31 ? var698.high : var698.low) & 1 << var689 != 0) { var695 = true; } else { var695 = false; }
                                 }
                             } else {
                                 var695 = true;
@@ -2988,12 +2839,7 @@ class AdeleScytheGhost extends en.Mob {
                                         fastSpots3 = cast var801.fastSpots;
                                         var var812: SpotFlags;
                                         var812 = var801.fastSpots[var806];
-                                        if (var812 != null) {
-                                            var var816: Int = (var803 > 31 ? var812.high : var812.low);
-                                            var809 = var816 & 1 << var803 != 0;
-                                        } else {
-                                            var809 = false;
-                                        }
+                                        if (var812 != null && (var803 > 31 ? var812.high : var812.low) & 1 << var803 != 0) { var809 = true; } else { var809 = false; }
                                     }
                                 } else {
                                     var809 = true;
@@ -3137,12 +2983,7 @@ class AdeleScytheGhost extends en.Mob {
                                                 fastSpots4 = cast var942.fastSpots;
                                                 var var952: SpotFlags;
                                                 var952 = var942.fastSpots[var947];
-                                                if (var952 != null) {
-                                                    var var956: Int = (var944 > 31 ? var952.high : var952.low);
-                                                    var69 = var956 & 1 << var944 != 0;
-                                                } else {
-                                                    var69 = false;
-                                                }
+                                                if (var952 != null && (var944 > 31 ? var952.high : var952.low) & 1 << var944 != 0) { var69 = true; } else { var69 = false; }
                                             }
                                         } else {
                                             var69 = true;
@@ -3251,12 +3092,7 @@ class AdeleScytheGhost extends en.Mob {
                                                 fastSpots5 = cast var1064.fastSpots;
                                                 var var1075: SpotFlags;
                                                 var1075 = var1064.fastSpots[var1069];
-                                                if (var1075 != null) {
-                                                    var var1079: Int = (var1066 > 31 ? var1075.high : var1075.low);
-                                                    var1072 = var1079 & 1 << var1066 != 0;
-                                                } else {
-                                                    var1072 = false;
-                                                }
+                                                if (var1075 != null && (var1066 > 31 ? var1075.high : var1075.low) & 1 << var1066 != 0) { var1072 = true; } else { var1072 = false; }
                                             }
                                         } else {
                                             var1072 = true;

@@ -479,12 +479,8 @@ class RichterDodge extends tool.mainSkills.Dodge {
             } else {
                 var var72: SpotFlags;
                 var72 = map2.fastSpots[var652];
-                if (var72 != null) {
-                    var var660: Int = (31 < 1 ? var72.high : var72.low);
-                    var655 = var660 & 1 << 1 != 0;
-                } else {
-                    var655 = false;
-                }
+                var spotK: Int = 1;
+                if (var72 != null && (spotK > 31 ? var72.high : var72.low) & 1 << spotK != 0) { var655 = true; } else { var655 = false; }
             }
             if (var655) {
                 var hero8: en.Hero;
@@ -501,12 +497,8 @@ class RichterDodge extends tool.mainSkills.Dodge {
             } else {
                 var var689: SpotFlags;
                 var689 = map3.fastSpots[var683];
-                if (var689 != null) {
-                    var var693: Int = (31 < 1 ? var689.high : var689.low);
-                    var686 = var693 & 1 << 1 != 0;
-                } else {
-                    var686 = false;
-                }
+                var spotK2: Int = 1;
+                if (var689 != null && (spotK2 > 31 ? var689.high : var689.low) & 1 << spotK2 != 0) { var686 = true; } else { var686 = false; }
             }
             if (var686) {
                 var hero9: en.Hero;

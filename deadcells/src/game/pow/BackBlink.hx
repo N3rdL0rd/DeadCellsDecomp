@@ -342,12 +342,7 @@ class BackBlink extends Power {
                                     fastSpots2 = cast var367.fastSpots;
                                     var var72: SpotFlags;
                                     var72 = var367.fastSpots[var372];
-                                    if (var72 != null) {
-                                        var var380: Int = (var369 > 31 ? var72.high : var72.low);
-                                        var71 = var380 & 1 << var369 != 0;
-                                    } else {
-                                        var71 = false;
-                                    }
+                                    if (var72 != null && (var369 > 31 ? var72.high : var72.low) & 1 << var369 != 0) { var71 = true; } else { var71 = false; }
                                 }
                             } else {
                                 var71 = true;
@@ -450,12 +445,7 @@ class BackBlink extends Power {
                                         fastSpots3 = cast var477.fastSpots;
                                         var var487: SpotFlags;
                                         var487 = var477.fastSpots[var482];
-                                        if (var487 != null) {
-                                            var var491: Int = (var479 > 31 ? var487.high : var487.low);
-                                            var74 = var491 & 1 << var479 != 0;
-                                        } else {
-                                            var74 = false;
-                                        }
+                                        if (var487 != null && (var479 > 31 ? var487.high : var487.low) & 1 << var479 != 0) { var74 = true; } else { var74 = false; }
                                     }
                                 } else {
                                     var74 = true;
@@ -607,12 +597,7 @@ class BackBlink extends Power {
                                                 fastSpots4 = cast var606.fastSpots;
                                                 var var616: SpotFlags;
                                                 var616 = var606.fastSpots[var611];
-                                                if (var616 != null) {
-                                                    var var620: Int = (var608 > 31 ? var616.high : var616.low);
-                                                    var89 = var620 & 1 << var608 != 0;
-                                                } else {
-                                                    var89 = false;
-                                                }
+                                                if (var616 != null && (var608 > 31 ? var616.high : var616.low) & 1 << var608 != 0) { var89 = true; } else { var89 = false; }
                                             }
                                         } else {
                                             var89 = true;
@@ -729,12 +714,7 @@ class BackBlink extends Power {
                                                 fastSpots5 = cast var728.fastSpots;
                                                 var var739: SpotFlags;
                                                 var739 = var728.fastSpots[var733];
-                                                if (var739 != null) {
-                                                    var var743: Int = (var730 > 31 ? var739.high : var739.low);
-                                                    var736 = var743 & 1 << var730 != 0;
-                                                } else {
-                                                    var736 = false;
-                                                }
+                                                if (var739 != null && (var730 > 31 ? var739.high : var739.low) & 1 << var730 != 0) { var736 = true; } else { var736 = false; }
                                             }
                                         } else {
                                             var736 = true;

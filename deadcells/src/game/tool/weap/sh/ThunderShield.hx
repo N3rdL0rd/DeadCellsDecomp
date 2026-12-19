@@ -278,17 +278,7 @@ class ThunderShield extends tool.weap.BaseShield {
                                 fastSpots2 = cast var254.fastSpots;
                                 var var51: SpotFlags;
                                 var51 = var254.fastSpots[var259];
-                                if (var51 != null) {
-                                    var var264: Int;
-                                    if (var256 > 31) {
-                                        var264 = var51.high;
-                                    } else {
-                                        var264 = var51.low;
-                                    }
-                                    var50 = var264 & 1 << var256 != 0;
-                                } else {
-                                    var50 = false;
-                                }
+                                if (var51 != null && (var256 > 31 ? var51.high : var51.low) & 1 << var256 != 0) { var50 = true; } else { var50 = false; }
                             }
                         } else {
                             var50 = true;
@@ -393,17 +383,7 @@ class ThunderShield extends tool.weap.BaseShield {
                                     fastSpots3 = cast var361.fastSpots;
                                     var var371: SpotFlags;
                                     var371 = var361.fastSpots[var366];
-                                    if (var371 != null) {
-                                        var var375: Int;
-                                        if (var363 > 31) {
-                                            var375 = var371.high;
-                                        } else {
-                                            var375 = var371.low;
-                                        }
-                                        var55 = var375 & 1 << var363 != 0;
-                                    } else {
-                                        var55 = false;
-                                    }
+                                    if (var371 != null && (var363 > 31 ? var371.high : var371.low) & 1 << var363 != 0) { var55 = true; } else { var55 = false; }
                                 }
                             } else {
                                 var55 = true;
@@ -557,17 +537,7 @@ class ThunderShield extends tool.weap.BaseShield {
                                             fastSpots4 = cast var490.fastSpots;
                                             var var500: SpotFlags;
                                             var500 = var490.fastSpots[var495];
-                                            if (var500 != null) {
-                                                var var504: Int;
-                                                if (var492 > 31) {
-                                                    var504 = var500.high;
-                                                } else {
-                                                    var504 = var500.low;
-                                                }
-                                                var70 = var504 & 1 << var492 != 0;
-                                            } else {
-                                                var70 = false;
-                                            }
+                                            if (var500 != null && (var492 > 31 ? var500.high : var500.low) & 1 << var492 != 0) { var70 = true; } else { var70 = false; }
                                         }
                                     } else {
                                         var70 = true;
@@ -686,17 +656,7 @@ class ThunderShield extends tool.weap.BaseShield {
                                             fastSpots5 = cast var612.fastSpots;
                                             var var623: SpotFlags;
                                             var623 = var612.fastSpots[var617];
-                                            if (var623 != null) {
-                                                var var627: Int;
-                                                if (var614 > 31) {
-                                                    var627 = var623.high;
-                                                } else {
-                                                    var627 = var623.low;
-                                                }
-                                                var620 = var627 & 1 << var614 != 0;
-                                            } else {
-                                                var620 = false;
-                                            }
+                                            if (var623 != null && (var614 > 31 ? var623.high : var623.low) & 1 << var614 != 0) { var620 = true; } else { var620 = false; }
                                         }
                                     } else {
                                         var620 = true;
@@ -2130,12 +2090,7 @@ class ThunderShield extends tool.weap.BaseShield {
                                     fastSpots2 = cast var980.fastSpots;
                                     var var87: SpotFlags;
                                     var87 = var980.fastSpots[var985];
-                                    if (var87 != null) {
-                                        var var993: Int = (var982 > 31 ? var87.high : var87.low);
-                                        var86 = var993 & 1 << var982 != 0;
-                                    } else {
-                                        var86 = false;
-                                    }
+                                    if (var87 != null && (var982 > 31 ? var87.high : var87.low) & 1 << var982 != 0) { var86 = true; } else { var86 = false; }
                                 }
                             } else {
                                 var86 = true;
@@ -2238,12 +2193,7 @@ class ThunderShield extends tool.weap.BaseShield {
                                         fastSpots3 = cast var1090.fastSpots;
                                         var var1100: SpotFlags;
                                         var1100 = var1090.fastSpots[var1095];
-                                        if (var1100 != null) {
-                                            var var1104: Int = (var1092 > 31 ? var1100.high : var1100.low);
-                                            var89 = var1104 & 1 << var1092 != 0;
-                                        } else {
-                                            var89 = false;
-                                        }
+                                        if (var1100 != null && (var1092 > 31 ? var1100.high : var1100.low) & 1 << var1092 != 0) { var89 = true; } else { var89 = false; }
                                     }
                                 } else {
                                     var89 = true;
@@ -2395,12 +2345,7 @@ class ThunderShield extends tool.weap.BaseShield {
                                                 fastSpots4 = cast var1219.fastSpots;
                                                 var var1229: SpotFlags;
                                                 var1229 = var1219.fastSpots[var1224];
-                                                if (var1229 != null) {
-                                                    var var1233: Int = (var1221 > 31 ? var1229.high : var1229.low);
-                                                    var104 = var1233 & 1 << var1221 != 0;
-                                                } else {
-                                                    var104 = false;
-                                                }
+                                                if (var1229 != null && (var1221 > 31 ? var1229.high : var1229.low) & 1 << var1221 != 0) { var104 = true; } else { var104 = false; }
                                             }
                                         } else {
                                             var104 = true;
@@ -2517,12 +2462,7 @@ class ThunderShield extends tool.weap.BaseShield {
                                                 fastSpots5 = cast var1341.fastSpots;
                                                 var var1352: SpotFlags;
                                                 var1352 = var1341.fastSpots[var1346];
-                                                if (var1352 != null) {
-                                                    var var1356: Int = (var1343 > 31 ? var1352.high : var1352.low);
-                                                    var1349 = var1356 & 1 << var1343 != 0;
-                                                } else {
-                                                    var1349 = false;
-                                                }
+                                                if (var1352 != null && (var1343 > 31 ? var1352.high : var1352.low) & 1 << var1343 != 0) { var1349 = true; } else { var1349 = false; }
                                             }
                                         } else {
                                             var1349 = true;

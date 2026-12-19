@@ -333,12 +333,7 @@ class RedTeleporter extends en.Interactive {
                 } else {
                     var var40: SpotFlags;
                     var40 = var213.fastSpots[var218];
-                    if (var40 != null) {
-                        var var223: Int = (var215 > 31 ? var40.high : var40.low);
-                        var39 = var223 & 1 << var215 != 0;
-                    } else {
-                        var39 = false;
-                    }
+                    if (var40 != null && (var215 > 31 ? var40.high : var40.low) & 1 << var215 != 0) { var39 = true; } else { var39 = false; }
                 }
             } else {
                 var39 = true;
@@ -411,12 +406,7 @@ class RedTeleporter extends en.Interactive {
                     } else {
                         var var330: SpotFlags;
                         var330 = var320.fastSpots[var325];
-                        if (var330 != null) {
-                            var var334: Int = (var322 > 31 ? var330.high : var330.low);
-                            var43 = var334 & 1 << var322 != 0;
-                        } else {
-                            var43 = false;
-                        }
+                        if (var330 != null && (var322 > 31 ? var330.high : var330.low) & 1 << var322 != 0) { var43 = true; } else { var43 = false; }
                     }
                 } else {
                     var43 = true;
@@ -542,12 +532,7 @@ class RedTeleporter extends en.Interactive {
                         } else {
                             var var459: SpotFlags;
                             var459 = var449.fastSpots[var454];
-                            if (var459 != null) {
-                                var var463: Int = (var451 > 31 ? var459.high : var459.low);
-                                var58 = var463 & 1 << var451 != 0;
-                            } else {
-                                var58 = false;
-                            }
+                            if (var459 != null && (var451 > 31 ? var459.high : var459.low) & 1 << var451 != 0) { var58 = true; } else { var58 = false; }
                         }
                     } else {
                         var58 = true;
@@ -650,12 +635,7 @@ class RedTeleporter extends en.Interactive {
                         } else {
                             var var582: SpotFlags;
                             var582 = var571.fastSpots[var576];
-                            if (var582 != null) {
-                                var var586: Int = (var573 > 31 ? var582.high : var582.low);
-                                var579 = var586 & 1 << var573 != 0;
-                            } else {
-                                var579 = false;
-                            }
+                            if (var582 != null && (var573 > 31 ? var582.high : var582.low) & 1 << var573 != 0) { var579 = true; } else { var579 = false; }
                         }
                     } else {
                         var579 = true;

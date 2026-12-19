@@ -1290,16 +1290,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                                 } else {
                                     fastSpots2 = var320.fastSpots;
                                     var49 = var320.fastSpots[var325];
-                                    if (var49 != null) {
-                                        if (var322 > 31) {
-                                            var330 = var49.high;
-                                        } else {
-                                            var330 = var49.low;
-                                        }
-                                        var48 = var330 & 1 << var322 != 0;
-                                    } else {
-                                        var48 = false;
-                                    }
+                                    if (var49 != null && (var322 > 31 ? var49.high : var49.low) & 1 << var322 != 0) { var48 = true; } else { var48 = false; }
                                 }
                             } else {
                                 var48 = true;
@@ -1386,16 +1377,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                                     } else {
                                         fastSpots3 = var427.fastSpots;
                                         var437 = var427.fastSpots[var432];
-                                        if (var437 != null) {
-                                            if (var429 > 31) {
-                                                var441 = var437.high;
-                                            } else {
-                                                var441 = var437.low;
-                                            }
-                                            var53 = var441 & 1 << var429 != 0;
-                                        } else {
-                                            var53 = false;
-                                        }
+                                        if (var437 != null && (var429 > 31 ? var437.high : var437.low) & 1 << var429 != 0) { var53 = true; } else { var53 = false; }
                                     }
                                 } else {
                                     var53 = true;
@@ -1517,16 +1499,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                                             } else {
                                                 fastSpots4 = var556.fastSpots;
                                                 var566 = var556.fastSpots[var561];
-                                                if (var566 != null) {
-                                                    if (var558 > 31) {
-                                                        var570 = var566.high;
-                                                    } else {
-                                                        var570 = var566.low;
-                                                    }
-                                                    var68 = var570 & 1 << var558 != 0;
-                                                } else {
-                                                    var68 = false;
-                                                }
+                                                if (var566 != null && (var558 > 31 ? var566.high : var566.low) & 1 << var558 != 0) { var68 = true; } else { var68 = false; }
                                             }
                                         } else {
                                             var68 = true;
@@ -1626,16 +1599,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                                             } else {
                                                 fastSpots5 = var678.fastSpots;
                                                 var689 = var678.fastSpots[var683];
-                                                if (var689 != null) {
-                                                    if (var680 > 31) {
-                                                        var693 = var689.high;
-                                                    } else {
-                                                        var693 = var689.low;
-                                                    }
-                                                    var686 = var693 & 1 << var680 != 0;
-                                                } else {
-                                                    var686 = false;
-                                                }
+                                                if (var689 != null && (var680 > 31 ? var689.high : var689.low) & 1 << var680 != 0) { var686 = true; } else { var686 = false; }
                                             }
                                         } else {
                                             var686 = true;

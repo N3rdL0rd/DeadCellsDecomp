@@ -672,17 +672,8 @@ class Screamer extends en.Mob {
                         var var34: SpotFlags;
                         var34 = var100.fastSpots[var107];
                         var var121: Bool;
-                        if (var34 != null) {
-                            var var116: Int;
-                            if (31 < 17) {
-                                var116 = var34.high;
-                            } else {
-                                var116 = var34.low;
-                            }
-                            var121 = var116 & 1 << 17 != 0;
-                        } else {
-                            var121 = false;
-                        }
+                        var spotK: Int = 17;
+                        if (var34 != null && (spotK > 31 ? var34.high : var34.low) & 1 << spotK != 0) { var121 = true; } else { var121 = false; }
                         var110 = var121;
                     }
                 } else {

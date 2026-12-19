@@ -1073,12 +1073,7 @@ class PureNail extends tool.Cooldown.Weapon {
                                     fastSpots2 = cast var905.fastSpots;
                                     var var60: SpotFlags;
                                     var60 = var905.fastSpots[var910];
-                                    if (var60 != null) {
-                                        var var918: Int = (var907 > 31 ? var60.high : var60.low);
-                                        var59 = var918 & 1 << var907 != 0;
-                                    } else {
-                                        var59 = false;
-                                    }
+                                    if (var60 != null && (var907 > 31 ? var60.high : var60.low) & 1 << var907 != 0) { var59 = true; } else { var59 = false; }
                                 }
                             } else {
                                 var59 = true;
@@ -1181,12 +1176,7 @@ class PureNail extends tool.Cooldown.Weapon {
                                         fastSpots3 = cast var1015.fastSpots;
                                         var var1025: SpotFlags;
                                         var1025 = var1015.fastSpots[var1020];
-                                        if (var1025 != null) {
-                                            var var1029: Int = (var1017 > 31 ? var1025.high : var1025.low);
-                                            var62 = var1029 & 1 << var1017 != 0;
-                                        } else {
-                                            var62 = false;
-                                        }
+                                        if (var1025 != null && (var1017 > 31 ? var1025.high : var1025.low) & 1 << var1017 != 0) { var62 = true; } else { var62 = false; }
                                     }
                                 } else {
                                     var62 = true;
@@ -1338,12 +1328,7 @@ class PureNail extends tool.Cooldown.Weapon {
                                                 fastSpots4 = cast var1144.fastSpots;
                                                 var var1154: SpotFlags;
                                                 var1154 = var1144.fastSpots[var1149];
-                                                if (var1154 != null) {
-                                                    var var1158: Int = (var1146 > 31 ? var1154.high : var1154.low);
-                                                    var77 = var1158 & 1 << var1146 != 0;
-                                                } else {
-                                                    var77 = false;
-                                                }
+                                                if (var1154 != null && (var1146 > 31 ? var1154.high : var1154.low) & 1 << var1146 != 0) { var77 = true; } else { var77 = false; }
                                             }
                                         } else {
                                             var77 = true;
@@ -1460,12 +1445,7 @@ class PureNail extends tool.Cooldown.Weapon {
                                                 fastSpots5 = cast var1266.fastSpots;
                                                 var var1277: SpotFlags;
                                                 var1277 = var1266.fastSpots[var1271];
-                                                if (var1277 != null) {
-                                                    var var1281: Int = (var1268 > 31 ? var1277.high : var1277.low);
-                                                    var1274 = var1281 & 1 << var1268 != 0;
-                                                } else {
-                                                    var1274 = false;
-                                                }
+                                                if (var1277 != null && (var1268 > 31 ? var1277.high : var1277.low) & 1 << var1268 != 0) { var1274 = true; } else { var1274 = false; }
                                             }
                                         } else {
                                             var1274 = true;
@@ -2091,12 +2071,7 @@ class PureNail extends tool.Cooldown.Weapon {
                 } else {
                     var var56: SpotFlags;
                     var56 = var893.fastSpots[var898];
-                    if (var56 != null) {
-                        var var906: Int = (var895 > 31 ? var56.high : var56.low);
-                        var55 = var906 & 1 << var895 != 0;
-                    } else {
-                        var55 = false;
-                    }
+                    if (var56 != null && (var895 > 31 ? var56.high : var56.low) & 1 << var895 != 0) { var55 = true; } else { var55 = false; }
                 }
             } else {
                 var55 = true;
@@ -2169,12 +2144,7 @@ class PureNail extends tool.Cooldown.Weapon {
                     } else {
                         var var1013: SpotFlags;
                         var1013 = var1003.fastSpots[var1008];
-                        if (var1013 != null) {
-                            var var1017: Int = (var1005 > 31 ? var1013.high : var1013.low);
-                            var58 = var1017 & 1 << var1005 != 0;
-                        } else {
-                            var58 = false;
-                        }
+                        if (var1013 != null && (var1005 > 31 ? var1013.high : var1013.low) & 1 << var1005 != 0) { var58 = true; } else { var58 = false; }
                     }
                 } else {
                     var58 = true;
@@ -2314,12 +2284,7 @@ class PureNail extends tool.Cooldown.Weapon {
                             fastSpots2 = cast var1132.fastSpots;
                             var var1142: SpotFlags;
                             var1142 = var1132.fastSpots[var1137];
-                            if (var1142 != null) {
-                                var var1146: Int = (var1134 > 31 ? var1142.high : var1142.low);
-                                var73 = var1146 & 1 << var1134 != 0;
-                            } else {
-                                var73 = false;
-                            }
+                            if (var1142 != null && (var1134 > 31 ? var1142.high : var1142.low) & 1 << var1134 != 0) { var73 = true; } else { var73 = false; }
                         }
                     } else {
                         var73 = true;
@@ -2436,12 +2401,7 @@ class PureNail extends tool.Cooldown.Weapon {
                             fastSpots3 = cast var1254.fastSpots;
                             var var1265: SpotFlags;
                             var1265 = var1254.fastSpots[var1259];
-                            if (var1265 != null) {
-                                var var1269: Int = (var1256 > 31 ? var1265.high : var1265.low);
-                                var1262 = var1269 & 1 << var1256 != 0;
-                            } else {
-                                var1262 = false;
-                            }
+                            if (var1265 != null && (var1256 > 31 ? var1265.high : var1265.low) & 1 << var1256 != 0) { var1262 = true; } else { var1262 = false; }
                         }
                     } else {
                         var1262 = true;

@@ -1498,17 +1498,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                         fastSpots2 = cast var1041.fastSpots;
                                         var var115: SpotFlags;
                                         var115 = var1041.fastSpots[var1046];
-                                        if (var115 != null) {
-                                            var var1053: Int;
-                                            if (var1043 > 31) {
-                                                var1053 = var115.high;
-                                            } else {
-                                                var1053 = var115.low;
-                                            }
-                                            var114 = var1053 & 1 << var1043 != 0;
-                                        } else {
-                                            var114 = false;
-                                        }
+                                        if (var115 != null && (var1043 > 31 ? var115.high : var115.low) & 1 << var1043 != 0) { var114 = true; } else { var114 = false; }
                                     }
                                 } else {
                                     var114 = true;
@@ -1629,17 +1619,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                             fastSpots3 = cast var1150.fastSpots;
                                             var var1160: SpotFlags;
                                             var1160 = var1150.fastSpots[var1155];
-                                            if (var1160 != null) {
-                                                var var1164: Int;
-                                                if (var1152 > 31) {
-                                                    var1164 = var1160.high;
-                                                } else {
-                                                    var1164 = var1160.low;
-                                                }
-                                                var117 = var1164 & 1 << var1152 != 0;
-                                            } else {
-                                                var117 = false;
-                                            }
+                                            if (var1160 != null && (var1152 > 31 ? var1160.high : var1160.low) & 1 << var1152 != 0) { var117 = true; } else { var117 = false; }
                                         }
                                     } else {
                                         var117 = true;
@@ -1801,17 +1781,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                                     fastSpots4 = cast var1279.fastSpots;
                                                     var var1289: SpotFlags;
                                                     var1289 = var1279.fastSpots[var1284];
-                                                    if (var1289 != null) {
-                                                        var var1293: Int;
-                                                        if (var1281 > 31) {
-                                                            var1293 = var1289.high;
-                                                        } else {
-                                                            var1293 = var1289.low;
-                                                        }
-                                                        var132 = var1293 & 1 << var1281 != 0;
-                                                    } else {
-                                                        var132 = false;
-                                                    }
+                                                    if (var1289 != null && (var1281 > 31 ? var1289.high : var1289.low) & 1 << var1281 != 0) { var132 = true; } else { var132 = false; }
                                                 }
                                             } else {
                                                 var132 = true;
@@ -1938,17 +1908,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                                     fastSpots5 = cast var1401.fastSpots;
                                                     var var1412: SpotFlags;
                                                     var1412 = var1401.fastSpots[var1406];
-                                                    if (var1412 != null) {
-                                                        var var1416: Int;
-                                                        if (var1403 > 31) {
-                                                            var1416 = var1412.high;
-                                                        } else {
-                                                            var1416 = var1412.low;
-                                                        }
-                                                        var1409 = var1416 & 1 << var1403 != 0;
-                                                    } else {
-                                                        var1409 = false;
-                                                    }
+                                                    if (var1412 != null && (var1403 > 31 ? var1412.high : var1412.low) & 1 << var1403 != 0) { var1409 = true; } else { var1409 = false; }
                                                 }
                                             } else {
                                                 var1409 = true;
@@ -2375,17 +2335,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                             fastSpots6 = cast var1735.fastSpots;
                                             var var1746: SpotFlags;
                                             var1746 = var1735.fastSpots[var1740];
-                                            if (var1746 != null) {
-                                                var var1750: Int;
-                                                if (var1737 > 31) {
-                                                    var1750 = var1746.high;
-                                                } else {
-                                                    var1750 = var1746.low;
-                                                }
-                                                var1743 = var1750 & 1 << var1737 != 0;
-                                            } else {
-                                                var1743 = false;
-                                            }
+                                            if (var1746 != null && (var1737 > 31 ? var1746.high : var1746.low) & 1 << var1737 != 0) { var1743 = true; } else { var1743 = false; }
                                         }
                                     } else {
                                         var1743 = true;
@@ -2506,17 +2456,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                                 fastSpots7 = cast var1849.fastSpots;
                                                 var var1860: SpotFlags;
                                                 var1860 = var1849.fastSpots[var1854];
-                                                if (var1860 != null) {
-                                                    var var1864: Int;
-                                                    if (var1851 > 31) {
-                                                        var1864 = var1860.high;
-                                                    } else {
-                                                        var1864 = var1860.low;
-                                                    }
-                                                    var1857 = var1864 & 1 << var1851 != 0;
-                                                } else {
-                                                    var1857 = false;
-                                                }
+                                                if (var1860 != null && (var1851 > 31 ? var1860.high : var1860.low) & 1 << var1851 != 0) { var1857 = true; } else { var1857 = false; }
                                             }
                                         } else {
                                             var1857 = true;
@@ -2678,17 +2618,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                                         fastSpots8 = cast var1992.fastSpots;
                                                         var var2002: SpotFlags;
                                                         var2002 = var1992.fastSpots[var1997];
-                                                        if (var2002 != null) {
-                                                            var var2006: Int;
-                                                            if (var1994 > 31) {
-                                                                var2006 = var2002.high;
-                                                            } else {
-                                                                var2006 = var2002.low;
-                                                            }
-                                                            var138 = var2006 & 1 << var1994 != 0;
-                                                        } else {
-                                                            var138 = false;
-                                                        }
+                                                        if (var2002 != null && (var1994 > 31 ? var2002.high : var2002.low) & 1 << var1994 != 0) { var138 = true; } else { var138 = false; }
                                                     }
                                                 } else {
                                                     var138 = true;
@@ -2815,17 +2745,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                                         fastSpots9 = cast var2114.fastSpots;
                                                         var var2125: SpotFlags;
                                                         var2125 = var2114.fastSpots[var2119];
-                                                        if (var2125 != null) {
-                                                            var var2129: Int;
-                                                            if (var2116 > 31) {
-                                                                var2129 = var2125.high;
-                                                            } else {
-                                                                var2129 = var2125.low;
-                                                            }
-                                                            var2122 = var2129 & 1 << var2116 != 0;
-                                                        } else {
-                                                            var2122 = false;
-                                                        }
+                                                        if (var2125 != null && (var2116 > 31 ? var2125.high : var2125.low) & 1 << var2116 != 0) { var2122 = true; } else { var2122 = false; }
                                                     }
                                                 } else {
                                                     var2122 = true;
@@ -3234,17 +3154,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                                 fastSpots10 = cast var2438.fastSpots;
                                                 var var2449: SpotFlags;
                                                 var2449 = var2438.fastSpots[var2443];
-                                                if (var2449 != null) {
-                                                    var var2453: Int;
-                                                    if (var2440 > 31) {
-                                                        var2453 = var2449.high;
-                                                    } else {
-                                                        var2453 = var2449.low;
-                                                    }
-                                                    var2446 = var2453 & 1 << var2440 != 0;
-                                                } else {
-                                                    var2446 = false;
-                                                }
+                                                if (var2449 != null && (var2440 > 31 ? var2449.high : var2449.low) & 1 << var2440 != 0) { var2446 = true; } else { var2446 = false; }
                                             }
                                         } else {
                                             var2446 = true;
@@ -3365,17 +3275,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                                     fastSpots11 = cast var2552.fastSpots;
                                                     var var2563: SpotFlags;
                                                     var2563 = var2552.fastSpots[var2557];
-                                                    if (var2563 != null) {
-                                                        var var2567: Int;
-                                                        if (var2554 > 31) {
-                                                            var2567 = var2563.high;
-                                                        } else {
-                                                            var2567 = var2563.low;
-                                                        }
-                                                        var2560 = var2567 & 1 << var2554 != 0;
-                                                    } else {
-                                                        var2560 = false;
-                                                    }
+                                                    if (var2563 != null && (var2554 > 31 ? var2563.high : var2563.low) & 1 << var2554 != 0) { var2560 = true; } else { var2560 = false; }
                                                 }
                                             } else {
                                                 var2560 = true;
@@ -3537,17 +3437,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                                             fastSpots12 = cast var2695.fastSpots;
                                                             var var2705: SpotFlags;
                                                             var2705 = var2695.fastSpots[var2700];
-                                                            if (var2705 != null) {
-                                                                var var2709: Int;
-                                                                if (var2697 > 31) {
-                                                                    var2709 = var2705.high;
-                                                                } else {
-                                                                    var2709 = var2705.low;
-                                                                }
-                                                                var142 = var2709 & 1 << var2697 != 0;
-                                                            } else {
-                                                                var142 = false;
-                                                            }
+                                                            if (var2705 != null && (var2697 > 31 ? var2705.high : var2705.low) & 1 << var2697 != 0) { var142 = true; } else { var142 = false; }
                                                         }
                                                     } else {
                                                         var142 = true;
@@ -3674,17 +3564,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                                             fastSpots13 = cast var2817.fastSpots;
                                                             var var2828: SpotFlags;
                                                             var2828 = var2817.fastSpots[var2822];
-                                                            if (var2828 != null) {
-                                                                var var2832: Int;
-                                                                if (var2819 > 31) {
-                                                                    var2832 = var2828.high;
-                                                                } else {
-                                                                    var2832 = var2828.low;
-                                                                }
-                                                                var2825 = var2832 & 1 << var2819 != 0;
-                                                            } else {
-                                                                var2825 = false;
-                                                            }
+                                                            if (var2828 != null && (var2819 > 31 ? var2828.high : var2828.low) & 1 << var2819 != 0) { var2825 = true; } else { var2825 = false; }
                                                         }
                                                     } else {
                                                         var2825 = true;
@@ -4093,17 +3973,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                                     fastSpots14 = cast var3140.fastSpots;
                                                     var var3151: SpotFlags;
                                                     var3151 = var3140.fastSpots[var3145];
-                                                    if (var3151 != null) {
-                                                        var var3155: Int;
-                                                        if (var3142 > 31) {
-                                                            var3155 = var3151.high;
-                                                        } else {
-                                                            var3155 = var3151.low;
-                                                        }
-                                                        var3148 = var3155 & 1 << var3142 != 0;
-                                                    } else {
-                                                        var3148 = false;
-                                                    }
+                                                    if (var3151 != null && (var3142 > 31 ? var3151.high : var3151.low) & 1 << var3142 != 0) { var3148 = true; } else { var3148 = false; }
                                                 }
                                             } else {
                                                 var3148 = true;
@@ -4224,17 +4094,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                                         fastSpots15 = cast var3254.fastSpots;
                                                         var var3265: SpotFlags;
                                                         var3265 = var3254.fastSpots[var3259];
-                                                        if (var3265 != null) {
-                                                            var var3269: Int;
-                                                            if (var3256 > 31) {
-                                                                var3269 = var3265.high;
-                                                            } else {
-                                                                var3269 = var3265.low;
-                                                            }
-                                                            var3262 = var3269 & 1 << var3256 != 0;
-                                                        } else {
-                                                            var3262 = false;
-                                                        }
+                                                        if (var3265 != null && (var3256 > 31 ? var3265.high : var3265.low) & 1 << var3256 != 0) { var3262 = true; } else { var3262 = false; }
                                                     }
                                                 } else {
                                                     var3262 = true;
@@ -4396,17 +4256,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                                                 fastSpots16 = cast var3397.fastSpots;
                                                                 var var3407: SpotFlags;
                                                                 var3407 = var3397.fastSpots[var3402];
-                                                                if (var3407 != null) {
-                                                                    var var3411: Int;
-                                                                    if (var3399 > 31) {
-                                                                        var3411 = var3407.high;
-                                                                    } else {
-                                                                        var3411 = var3407.low;
-                                                                    }
-                                                                    var145 = var3411 & 1 << var3399 != 0;
-                                                                } else {
-                                                                    var145 = false;
-                                                                }
+                                                                if (var3407 != null && (var3399 > 31 ? var3407.high : var3407.low) & 1 << var3399 != 0) { var145 = true; } else { var145 = false; }
                                                             }
                                                         } else {
                                                             var145 = true;
@@ -4533,17 +4383,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                                                 fastSpots17 = cast var3519.fastSpots;
                                                                 var var3530: SpotFlags;
                                                                 var3530 = var3519.fastSpots[var3524];
-                                                                if (var3530 != null) {
-                                                                    var var3534: Int;
-                                                                    if (var3521 > 31) {
-                                                                        var3534 = var3530.high;
-                                                                    } else {
-                                                                        var3534 = var3530.low;
-                                                                    }
-                                                                    var3527 = var3534 & 1 << var3521 != 0;
-                                                                } else {
-                                                                    var3527 = false;
-                                                                }
+                                                                if (var3530 != null && (var3521 > 31 ? var3530.high : var3530.low) & 1 << var3521 != 0) { var3527 = true; } else { var3527 = false; }
                                                             }
                                                         } else {
                                                             var3527 = true;
@@ -5086,17 +4926,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                                                         fastSpots18 = cast var3938.fastSpots;
                                                                         var var3949: SpotFlags;
                                                                         var3949 = var3938.fastSpots[var3943];
-                                                                        if (var3949 != null) {
-                                                                            var var3953: Int;
-                                                                            if (var3940 > 31) {
-                                                                                var3953 = var3949.high;
-                                                                            } else {
-                                                                                var3953 = var3949.low;
-                                                                            }
-                                                                            var3946 = var3953 & 1 << var3940 != 0;
-                                                                        } else {
-                                                                            var3946 = false;
-                                                                        }
+                                                                        if (var3949 != null && (var3940 > 31 ? var3949.high : var3949.low) & 1 << var3940 != 0) { var3946 = true; } else { var3946 = false; }
                                                                     }
                                                                 } else {
                                                                     var3946 = true;
@@ -5217,17 +5047,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                                                             fastSpots19 = cast var4052.fastSpots;
                                                                             var var4062: SpotFlags;
                                                                             var4062 = var4052.fastSpots[var4057];
-                                                                            if (var4062 != null) {
-                                                                                var var4066: Int;
-                                                                                if (var4054 > 31) {
-                                                                                    var4066 = var4062.high;
-                                                                                } else {
-                                                                                    var4066 = var4062.low;
-                                                                                }
-                                                                                var150 = var4066 & 1 << var4054 != 0;
-                                                                            } else {
-                                                                                var150 = false;
-                                                                            }
+                                                                            if (var4062 != null && (var4054 > 31 ? var4062.high : var4062.low) & 1 << var4054 != 0) { var150 = true; } else { var150 = false; }
                                                                         }
                                                                     } else {
                                                                         var150 = true;
@@ -5389,17 +5209,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                                                                     fastSpots20 = cast var4193.fastSpots;
                                                                                     var var4203: SpotFlags;
                                                                                     var4203 = var4193.fastSpots[var4198];
-                                                                                    if (var4203 != null) {
-                                                                                        var var4207: Int;
-                                                                                        if (var4195 > 31) {
-                                                                                            var4207 = var4203.high;
-                                                                                        } else {
-                                                                                            var4207 = var4203.low;
-                                                                                        }
-                                                                                        var153 = var4207 & 1 << var4195 != 0;
-                                                                                    } else {
-                                                                                        var153 = false;
-                                                                                    }
+                                                                                    if (var4203 != null && (var4195 > 31 ? var4203.high : var4203.low) & 1 << var4195 != 0) { var153 = true; } else { var153 = false; }
                                                                                 }
                                                                             } else {
                                                                                 var153 = true;
@@ -5526,17 +5336,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                                                                     fastSpots21 = cast var4315.fastSpots;
                                                                                     var var4326: SpotFlags;
                                                                                     var4326 = var4315.fastSpots[var4320];
-                                                                                    if (var4326 != null) {
-                                                                                        var var4330: Int;
-                                                                                        if (var4317 > 31) {
-                                                                                            var4330 = var4326.high;
-                                                                                        } else {
-                                                                                            var4330 = var4326.low;
-                                                                                        }
-                                                                                        var4323 = var4330 & 1 << var4317 != 0;
-                                                                                    } else {
-                                                                                        var4323 = false;
-                                                                                    }
+                                                                                    if (var4326 != null && (var4317 > 31 ? var4326.high : var4326.low) & 1 << var4317 != 0) { var4323 = true; } else { var4323 = false; }
                                                                                 }
                                                                             } else {
                                                                                 var4323 = true;

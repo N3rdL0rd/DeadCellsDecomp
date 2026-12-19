@@ -126,12 +126,8 @@ class MoreMobs extends pr.InfectionRule {
                     } else {
                         var var33: SpotFlags;
                         var33 = var86.fastSpots[var90];
-                        if (var33 != null) {
-                            var var98: Int = (31 < 11 ? var33.high : var33.low);
-                            var32 = var98 & 1 << 11 != 0;
-                        } else {
-                            var32 = false;
-                        }
+                        var spotK: Int = 11;
+                        if (var33 != null && (spotK > 31 ? var33.high : var33.low) & 1 << spotK != 0) { var32 = true; } else { var32 = false; }
                     }
                     var103 = !var32;
                 } else {
@@ -156,12 +152,8 @@ class MoreMobs extends pr.InfectionRule {
                     } else {
                         var var141: SpotFlags;
                         var141 = var128.fastSpots[var135];
-                        if (var141 != null) {
-                            var var145: Int = (31 < 26 ? var141.high : var141.low);
-                            var138 = var145 & 1 << 26 != 0;
-                        } else {
-                            var138 = false;
-                        }
+                        var spotK2: Int = 26;
+                        if (var141 != null && (spotK2 > 31 ? var141.high : var141.low) & 1 << spotK2 != 0) { var138 = true; } else { var138 = false; }
                     }
                     var var150: Bool;
                     var150 = !var138;
@@ -188,12 +180,8 @@ class MoreMobs extends pr.InfectionRule {
                     } else {
                         var var190: SpotFlags;
                         var190 = var177.fastSpots[var184];
-                        if (var190 != null) {
-                            var var194: Int = (31 < 17 ? var190.high : var190.low);
-                            var187 = var194 & 1 << 17 != 0;
-                        } else {
-                            var187 = false;
-                        }
+                        var spotK3: Int = 17;
+                        if (var190 != null && (spotK3 > 31 ? var190.high : var190.low) & 1 << spotK3 != 0) { var187 = true; } else { var187 = false; }
                     }
                     var var199: Bool;
                     var199 = !var187;

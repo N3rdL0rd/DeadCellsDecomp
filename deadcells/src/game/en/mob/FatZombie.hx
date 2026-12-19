@@ -996,12 +996,7 @@ class FatZombie extends en.Mob {
                                 fastSpots2 = var506.fastSpots;
                                 var var70: SpotFlags;
                                 var70 = var506.fastSpots[var511];
-                                if (var70 != null) {
-                                    var var519: Int = (var508 > 31 ? var70.high : var70.low);
-                                    var69 = var519 & 1 << var508 != 0;
-                                } else {
-                                    var69 = false;
-                                }
+                                if (var70 != null && (var508 > 31 ? var70.high : var70.low) & 1 << var508 != 0) { var69 = true; } else { var69 = false; }
                             }
                         } else {
                             var69 = true;
@@ -1092,12 +1087,7 @@ class FatZombie extends en.Mob {
                                     fastSpots3 = var616.fastSpots;
                                     var var626: SpotFlags;
                                     var626 = var616.fastSpots[var621];
-                                    if (var626 != null) {
-                                        var var630: Int = (var618 > 31 ? var626.high : var626.low);
-                                        var72 = var630 & 1 << var618 != 0;
-                                    } else {
-                                        var72 = false;
-                                    }
+                                    if (var626 != null && (var618 > 31 ? var626.high : var626.low) & 1 << var618 != 0) { var72 = true; } else { var72 = false; }
                                 }
                             } else {
                                 var72 = true;
@@ -1237,12 +1227,7 @@ class FatZombie extends en.Mob {
                                             fastSpots4 = var745.fastSpots;
                                             var var755: SpotFlags;
                                             var755 = var745.fastSpots[var750];
-                                            if (var755 != null) {
-                                                var var759: Int = (var747 > 31 ? var755.high : var755.low);
-                                                var87 = var759 & 1 << var747 != 0;
-                                            } else {
-                                                var87 = false;
-                                            }
+                                            if (var755 != null && (var747 > 31 ? var755.high : var755.low) & 1 << var747 != 0) { var87 = true; } else { var87 = false; }
                                         }
                                     } else {
                                         var87 = true;
@@ -1347,12 +1332,7 @@ class FatZombie extends en.Mob {
                                             fastSpots5 = var867.fastSpots;
                                             var var878: SpotFlags;
                                             var878 = var867.fastSpots[var872];
-                                            if (var878 != null) {
-                                                var var882: Int = (var869 > 31 ? var878.high : var878.low);
-                                                var875 = var882 & 1 << var869 != 0;
-                                            } else {
-                                                var875 = false;
-                                            }
+                                            if (var878 != null && (var869 > 31 ? var878.high : var878.low) & 1 << var869 != 0) { var875 = true; } else { var875 = false; }
                                         }
                                     } else {
                                         var875 = true;

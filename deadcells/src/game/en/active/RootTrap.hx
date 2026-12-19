@@ -435,12 +435,7 @@ class RootTrap extends en.Active {
                                         fastSpots2 = cast var357.fastSpots;
                                         var var51: SpotFlags;
                                         var51 = var357.fastSpots[var362];
-                                        if (var51 != null) {
-                                            var var370: Int = (var359 > 31 ? var51.high : var51.low);
-                                            var50 = var370 & 1 << var359 != 0;
-                                        } else {
-                                            var50 = false;
-                                        }
+                                        if (var51 != null && (var359 > 31 ? var51.high : var51.low) & 1 << var359 != 0) { var50 = true; } else { var50 = false; }
                                     }
                                 } else {
                                     var50 = true;
@@ -543,12 +538,7 @@ class RootTrap extends en.Active {
                                             fastSpots3 = cast var467.fastSpots;
                                             var var477: SpotFlags;
                                             var477 = var467.fastSpots[var472];
-                                            if (var477 != null) {
-                                                var var481: Int = (var469 > 31 ? var477.high : var477.low);
-                                                var53 = var481 & 1 << var469 != 0;
-                                            } else {
-                                                var53 = false;
-                                            }
+                                            if (var477 != null && (var469 > 31 ? var477.high : var477.low) & 1 << var469 != 0) { var53 = true; } else { var53 = false; }
                                         }
                                     } else {
                                         var53 = true;
@@ -703,12 +693,7 @@ class RootTrap extends en.Active {
                                                     fastSpots4 = cast var593.fastSpots;
                                                     var var603: SpotFlags;
                                                     var603 = var593.fastSpots[var598];
-                                                    if (var603 != null) {
-                                                        var var607: Int = (var595 > 31 ? var603.high : var603.low);
-                                                        var68 = var607 & 1 << var595 != 0;
-                                                    } else {
-                                                        var68 = false;
-                                                    }
+                                                    if (var603 != null && (var595 > 31 ? var603.high : var603.low) & 1 << var595 != 0) { var68 = true; } else { var68 = false; }
                                                 }
                                             } else {
                                                 var68 = true;
@@ -825,12 +810,7 @@ class RootTrap extends en.Active {
                                                     fastSpots5 = cast var715.fastSpots;
                                                     var var726: SpotFlags;
                                                     var726 = var715.fastSpots[var720];
-                                                    if (var726 != null) {
-                                                        var var730: Int = (var717 > 31 ? var726.high : var726.low);
-                                                        var723 = var730 & 1 << var717 != 0;
-                                                    } else {
-                                                        var723 = false;
-                                                    }
+                                                    if (var726 != null && (var717 > 31 ? var726.high : var726.low) & 1 << var717 != 0) { var723 = true; } else { var723 = false; }
                                                 }
                                             } else {
                                                 var723 = true;

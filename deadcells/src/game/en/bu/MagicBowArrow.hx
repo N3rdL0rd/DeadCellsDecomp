@@ -272,12 +272,7 @@ class MagicBowArrow extends en.Bullet {
                                 fastSpots2 = cast var227.fastSpots;
                                 var var46: SpotFlags;
                                 var46 = var227.fastSpots[var232];
-                                if (var46 != null) {
-                                    var var239: Int = (var229 > 31 ? var46.high : var46.low);
-                                    var45 = var239 & 1 << var229 != 0;
-                                } else {
-                                    var45 = false;
-                                }
+                                if (var46 != null && (var229 > 31 ? var46.high : var46.low) & 1 << var229 != 0) { var45 = true; } else { var45 = false; }
                             }
                         } else {
                             var45 = true;
@@ -368,12 +363,7 @@ class MagicBowArrow extends en.Bullet {
                                     fastSpots3 = cast var336.fastSpots;
                                     var var346: SpotFlags;
                                     var346 = var336.fastSpots[var341];
-                                    if (var346 != null) {
-                                        var var350: Int = (var338 > 31 ? var346.high : var346.low);
-                                        var48 = var350 & 1 << var338 != 0;
-                                    } else {
-                                        var48 = false;
-                                    }
+                                    if (var346 != null && (var338 > 31 ? var346.high : var346.low) & 1 << var338 != 0) { var48 = true; } else { var48 = false; }
                                 }
                             } else {
                                 var48 = true;
@@ -513,12 +503,7 @@ class MagicBowArrow extends en.Bullet {
                                             fastSpots4 = cast var465.fastSpots;
                                             var var475: SpotFlags;
                                             var475 = var465.fastSpots[var470];
-                                            if (var475 != null) {
-                                                var var479: Int = (var467 > 31 ? var475.high : var475.low);
-                                                var63 = var479 & 1 << var467 != 0;
-                                            } else {
-                                                var63 = false;
-                                            }
+                                            if (var475 != null && (var467 > 31 ? var475.high : var475.low) & 1 << var467 != 0) { var63 = true; } else { var63 = false; }
                                         }
                                     } else {
                                         var63 = true;
@@ -623,12 +608,7 @@ class MagicBowArrow extends en.Bullet {
                                             fastSpots5 = cast var587.fastSpots;
                                             var var598: SpotFlags;
                                             var598 = var587.fastSpots[var592];
-                                            if (var598 != null) {
-                                                var var602: Int = (var589 > 31 ? var598.high : var598.low);
-                                                var595 = var602 & 1 << var589 != 0;
-                                            } else {
-                                                var595 = false;
-                                            }
+                                            if (var598 != null && (var589 > 31 ? var598.high : var598.low) & 1 << var589 != 0) { var595 = true; } else { var595 = false; }
                                         }
                                     } else {
                                         var595 = true;

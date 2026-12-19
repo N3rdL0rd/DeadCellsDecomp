@@ -915,16 +915,7 @@ class Blowgunner extends en.Mob {
                     var44 = false;
                 } else {
                     var45 = var311.fastSpots[var316];
-                    if (var45 != null) {
-                        if (var313 > 31) {
-                            var321 = var45.high;
-                        } else {
-                            var321 = var45.low;
-                        }
-                        var44 = var321 & 1 << var313 != 0;
-                    } else {
-                        var44 = false;
-                    }
+                    if (var45 != null && (var313 > 31 ? var45.high : var45.low) & 1 << var313 != 0) { var44 = true; } else { var44 = false; }
                 }
             } else {
                 var44 = true;
@@ -990,16 +981,7 @@ class Blowgunner extends en.Mob {
                         var48 = false;
                     } else {
                         var428 = var418.fastSpots[var423];
-                        if (var428 != null) {
-                            if (var420 > 31) {
-                                var432 = var428.high;
-                            } else {
-                                var432 = var428.low;
-                            }
-                            var48 = var432 & 1 << var420 != 0;
-                        } else {
-                            var48 = false;
-                        }
+                        if (var428 != null && (var420 > 31 ? var428.high : var428.low) & 1 << var420 != 0) { var48 = true; } else { var48 = false; }
                     }
                 } else {
                     var48 = true;
@@ -1112,16 +1094,7 @@ class Blowgunner extends en.Mob {
                             var63 = false;
                         } else {
                             var557 = var547.fastSpots[var552];
-                            if (var557 != null) {
-                                if (var549 > 31) {
-                                    var561 = var557.high;
-                                } else {
-                                    var561 = var557.low;
-                                }
-                                var63 = var561 & 1 << var549 != 0;
-                            } else {
-                                var63 = false;
-                            }
+                            if (var557 != null && (var549 > 31 ? var557.high : var557.low) & 1 << var549 != 0) { var63 = true; } else { var63 = false; }
                         }
                     } else {
                         var63 = true;
@@ -1212,16 +1185,7 @@ class Blowgunner extends en.Mob {
                             var677 = false;
                         } else {
                             var680 = var669.fastSpots[var674];
-                            if (var680 != null) {
-                                if (var671 > 31) {
-                                    var684 = var680.high;
-                                } else {
-                                    var684 = var680.low;
-                                }
-                                var677 = var684 & 1 << var671 != 0;
-                            } else {
-                                var677 = false;
-                            }
+                            if (var680 != null && (var671 > 31 ? var680.high : var680.low) & 1 << var671 != 0) { var677 = true; } else { var677 = false; }
                         }
                     } else {
                         var677 = true;
@@ -1471,17 +1435,7 @@ class Blowgunner extends en.Mob {
                 } else {
                     var var42: SpotFlags;
                     var42 = var276.fastSpots[var281];
-                    if (var42 != null) {
-                        var var289: Int;
-                        if (var278 > 31) {
-                            var289 = var42.high;
-                        } else {
-                            var289 = var42.low;
-                        }
-                        var41 = var289 & 1 << var278 != 0;
-                    } else {
-                        var41 = false;
-                    }
+                    if (var42 != null && (var278 > 31 ? var42.high : var42.low) & 1 << var278 != 0) { var41 = true; } else { var41 = false; }
                 }
             } else {
                 var41 = true;
@@ -1556,17 +1510,7 @@ class Blowgunner extends en.Mob {
                     } else {
                         var var396: SpotFlags;
                         var396 = var386.fastSpots[var391];
-                        if (var396 != null) {
-                            var var400: Int;
-                            if (var388 > 31) {
-                                var400 = var396.high;
-                            } else {
-                                var400 = var396.low;
-                            }
-                            var44 = var400 & 1 << var388 != 0;
-                        } else {
-                            var44 = false;
-                        }
+                        if (var396 != null && (var388 > 31 ? var396.high : var396.low) & 1 << var388 != 0) { var44 = true; } else { var44 = false; }
                     }
                 } else {
                     var44 = true;
@@ -1694,17 +1638,7 @@ class Blowgunner extends en.Mob {
                         } else {
                             var var525: SpotFlags;
                             var525 = var515.fastSpots[var520];
-                            if (var525 != null) {
-                                var var529: Int;
-                                if (var517 > 31) {
-                                    var529 = var525.high;
-                                } else {
-                                    var529 = var525.low;
-                                }
-                                var59 = var529 & 1 << var517 != 0;
-                            } else {
-                                var59 = false;
-                            }
+                            if (var525 != null && (var517 > 31 ? var525.high : var525.low) & 1 << var517 != 0) { var59 = true; } else { var59 = false; }
                         }
                     } else {
                         var59 = true;
@@ -1809,17 +1743,7 @@ class Blowgunner extends en.Mob {
                         } else {
                             var var648: SpotFlags;
                             var648 = var637.fastSpots[var642];
-                            if (var648 != null) {
-                                var var652: Int;
-                                if (var639 > 31) {
-                                    var652 = var648.high;
-                                } else {
-                                    var652 = var648.low;
-                                }
-                                var645 = var652 & 1 << var639 != 0;
-                            } else {
-                                var645 = false;
-                            }
+                            if (var648 != null && (var639 > 31 ? var648.high : var648.low) & 1 << var639 != 0) { var645 = true; } else { var645 = false; }
                         }
                     } else {
                         var645 = true;
@@ -2177,12 +2101,7 @@ class Blowgunner extends en.Mob {
                             } else {
                                 var var63: SpotFlags;
                                 var63 = var341.fastSpots[var346];
-                                if (var63 != null) {
-                                    var var353: Int = (var343 > 31 ? var63.high : var63.low);
-                                    var62 = var353 & 1 << var343 != 0;
-                                } else {
-                                    var62 = false;
-                                }
+                                if (var63 != null && (var343 > 31 ? var63.high : var63.low) & 1 << var343 != 0) { var62 = true; } else { var62 = false; }
                             }
                         } else {
                             var62 = true;
@@ -2271,12 +2190,7 @@ class Blowgunner extends en.Mob {
                                 } else {
                                     var var460: SpotFlags;
                                     var460 = var450.fastSpots[var455];
-                                    if (var460 != null) {
-                                        var var464: Int = (var452 > 31 ? var460.high : var460.low);
-                                        var66 = var464 & 1 << var452 != 0;
-                                    } else {
-                                        var66 = false;
-                                    }
+                                    if (var460 != null && (var452 > 31 ? var460.high : var460.low) & 1 << var452 != 0) { var66 = true; } else { var66 = false; }
                                 }
                             } else {
                                 var66 = true;
@@ -2414,12 +2328,7 @@ class Blowgunner extends en.Mob {
                                         } else {
                                             var var589: SpotFlags;
                                             var589 = var579.fastSpots[var584];
-                                            if (var589 != null) {
-                                                var var593: Int = (var581 > 31 ? var589.high : var589.low);
-                                                var81 = var593 & 1 << var581 != 0;
-                                            } else {
-                                                var81 = false;
-                                            }
+                                            if (var589 != null && (var581 > 31 ? var589.high : var589.low) & 1 << var581 != 0) { var81 = true; } else { var81 = false; }
                                         }
                                     } else {
                                         var81 = true;
@@ -2522,12 +2431,7 @@ class Blowgunner extends en.Mob {
                                         } else {
                                             var var712: SpotFlags;
                                             var712 = var701.fastSpots[var706];
-                                            if (var712 != null) {
-                                                var var716: Int = (var703 > 31 ? var712.high : var712.low);
-                                                var709 = var716 & 1 << var703 != 0;
-                                            } else {
-                                                var709 = false;
-                                            }
+                                            if (var712 != null && (var703 > 31 ? var712.high : var712.low) & 1 << var703 != 0) { var709 = true; } else { var709 = false; }
                                         }
                                     } else {
                                         var709 = true;
@@ -3072,12 +2976,7 @@ class Blowgunner extends en.Mob {
                                 } else {
                                     var var59: SpotFlags;
                                     var59 = var422.fastSpots[var427];
-                                    if (var59 != null) {
-                                        var var432: Int = (var424 > 31 ? var59.high : var59.low);
-                                        var58 = var432 & 1 << var424 != 0;
-                                    } else {
-                                        var58 = false;
-                                    }
+                                    if (var59 != null && (var424 > 31 ? var59.high : var59.low) & 1 << var424 != 0) { var58 = true; } else { var58 = false; }
                                 }
                             } else {
                                 var58 = true;
@@ -3142,12 +3041,7 @@ class Blowgunner extends en.Mob {
                                     } else {
                                         var var539: SpotFlags;
                                         var539 = var529.fastSpots[var534];
-                                        if (var539 != null) {
-                                            var var543: Int = (var531 > 31 ? var539.high : var539.low);
-                                            var62 = var543 & 1 << var531 != 0;
-                                        } else {
-                                            var62 = false;
-                                        }
+                                        if (var539 != null && (var531 > 31 ? var539.high : var539.low) & 1 << var531 != 0) { var62 = true; } else { var62 = false; }
                                     }
                                 } else {
                                     var62 = true;
@@ -3279,12 +3173,7 @@ class Blowgunner extends en.Mob {
                                                 fastSpots2 = cast var658.fastSpots;
                                                 var var668: SpotFlags;
                                                 var668 = var658.fastSpots[var663];
-                                                if (var668 != null) {
-                                                    var var672: Int = (var660 > 31 ? var668.high : var668.low);
-                                                    var77 = var672 & 1 << var660 != 0;
-                                                } else {
-                                                    var77 = false;
-                                                }
+                                                if (var668 != null && (var660 > 31 ? var668.high : var668.low) & 1 << var660 != 0) { var77 = true; } else { var77 = false; }
                                             }
                                         } else {
                                             var77 = true;
@@ -3381,12 +3270,7 @@ class Blowgunner extends en.Mob {
                                                 fastSpots3 = cast var780.fastSpots;
                                                 var var791: SpotFlags;
                                                 var791 = var780.fastSpots[var785];
-                                                if (var791 != null) {
-                                                    var var795: Int = (var782 > 31 ? var791.high : var791.low);
-                                                    var788 = var795 & 1 << var782 != 0;
-                                                } else {
-                                                    var788 = false;
-                                                }
+                                                if (var791 != null && (var782 > 31 ? var791.high : var791.low) & 1 << var782 != 0) { var788 = true; } else { var788 = false; }
                                             }
                                         } else {
                                             var788 = true;

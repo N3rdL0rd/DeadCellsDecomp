@@ -1113,12 +1113,7 @@ class Mimic extends en.Mob {
                                 fastSpots2 = var295.fastSpots;
                                 var var57: SpotFlags;
                                 var57 = var295.fastSpots[var300];
-                                if (var57 != null) {
-                                    var var305: Int = (var297 > 31 ? var57.high : var57.low);
-                                    var56 = var305 & 1 << var297 != 0;
-                                } else {
-                                    var56 = false;
-                                }
+                                if (var57 != null && (var297 > 31 ? var57.high : var57.low) & 1 << var297 != 0) { var56 = true; } else { var56 = false; }
                             }
                         } else {
                             var56 = true;
@@ -1209,12 +1204,7 @@ class Mimic extends en.Mob {
                                     fastSpots3 = var402.fastSpots;
                                     var var412: SpotFlags;
                                     var412 = var402.fastSpots[var407];
-                                    if (var412 != null) {
-                                        var var416: Int = (var404 > 31 ? var412.high : var412.low);
-                                        var61 = var416 & 1 << var404 != 0;
-                                    } else {
-                                        var61 = false;
-                                    }
+                                    if (var412 != null && (var404 > 31 ? var412.high : var412.low) & 1 << var404 != 0) { var61 = true; } else { var61 = false; }
                                 }
                             } else {
                                 var61 = true;
@@ -1354,12 +1344,7 @@ class Mimic extends en.Mob {
                                             fastSpots4 = var531.fastSpots;
                                             var var541: SpotFlags;
                                             var541 = var531.fastSpots[var536];
-                                            if (var541 != null) {
-                                                var var545: Int = (var533 > 31 ? var541.high : var541.low);
-                                                var76 = var545 & 1 << var533 != 0;
-                                            } else {
-                                                var76 = false;
-                                            }
+                                            if (var541 != null && (var533 > 31 ? var541.high : var541.low) & 1 << var533 != 0) { var76 = true; } else { var76 = false; }
                                         }
                                     } else {
                                         var76 = true;
@@ -1464,12 +1449,7 @@ class Mimic extends en.Mob {
                                             fastSpots5 = var653.fastSpots;
                                             var var664: SpotFlags;
                                             var664 = var653.fastSpots[var658];
-                                            if (var664 != null) {
-                                                var var668: Int = (var655 > 31 ? var664.high : var664.low);
-                                                var661 = var668 & 1 << var655 != 0;
-                                            } else {
-                                                var661 = false;
-                                            }
+                                            if (var664 != null && (var655 > 31 ? var664.high : var664.low) & 1 << var655 != 0) { var661 = true; } else { var661 = false; }
                                         }
                                     } else {
                                         var661 = true;

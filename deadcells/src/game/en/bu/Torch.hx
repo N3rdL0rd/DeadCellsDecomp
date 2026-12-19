@@ -119,16 +119,8 @@ class Torch extends en.Bullet {
                 var11 = false;
             } else {
                 var12 = map2.fastSpots[var42];
-                if (var12 != null) {
-                    if (31 < 5) {
-                        var47 = var12.high;
-                    } else {
-                        var47 = var12.low;
-                    }
-                    var11 = var47 & 1 << 5 != 0;
-                } else {
-                    var11 = false;
-                }
+                var spotK: Int = 5;
+                if (var12 != null && (spotK > 31 ? var12.high : var12.low) & 1 << spotK != 0) { var11 = true; } else { var11 = false; }
             }
             if (var11) {
                 this._level.fx.fireWatered(this);
@@ -306,16 +298,7 @@ class Torch extends en.Bullet {
                         var15 = false;
                     } else {
                         var27 = var145.fastSpots[var150];
-                        if (var27 != null) {
-                            if (var147 > 31) {
-                                var156 = var27.high;
-                            } else {
-                                var156 = var27.low;
-                            }
-                            var161 = var156 & 1 << var147 != 0;
-                        } else {
-                            var161 = false;
-                        }
+                        if (var27 != null && (var147 > 31 ? var27.high : var27.low) & 1 << var147 != 0) { var161 = true; } else { var161 = false; }
                         var15 = var161;
                     }
                 } else {
@@ -403,16 +386,7 @@ class Torch extends en.Bullet {
                             var168 = false;
                         } else {
                             var273 = var262.fastSpots[var267];
-                            if (var273 != null) {
-                                if (var264 > 31) {
-                                    var277 = var273.high;
-                                } else {
-                                    var277 = var273.low;
-                                }
-                                var282 = var277 & 1 << var264 != 0;
-                            } else {
-                                var282 = false;
-                            }
+                            if (var273 != null && (var264 > 31 ? var273.high : var273.low) & 1 << var264 != 0) { var282 = true; } else { var282 = false; }
                             var168 = var282;
                         }
                     } else {
@@ -536,16 +510,7 @@ class Torch extends en.Bullet {
                                     var39 = false;
                                 } else {
                                     var409 = var398.fastSpots[var403];
-                                    if (var409 != null) {
-                                        if (var400 > 31) {
-                                            var413 = var409.high;
-                                        } else {
-                                            var413 = var409.low;
-                                        }
-                                        var418 = var413 & 1 << var400 != 0;
-                                    } else {
-                                        var418 = false;
-                                    }
+                                    if (var409 != null && (var400 > 31 ? var409.high : var409.low) & 1 << var400 != 0) { var418 = true; } else { var418 = false; }
                                     var39 = var418;
                                 }
                             } else {
@@ -646,16 +611,7 @@ class Torch extends en.Bullet {
                                     var434 = false;
                                 } else {
                                     var540 = var529.fastSpots[var534];
-                                    if (var540 != null) {
-                                        if (var531 > 31) {
-                                            var544 = var540.high;
-                                        } else {
-                                            var544 = var540.low;
-                                        }
-                                        var549 = var544 & 1 << var531 != 0;
-                                    } else {
-                                        var549 = false;
-                                    }
+                                    if (var540 != null && (var531 > 31 ? var540.high : var540.low) & 1 << var531 != 0) { var549 = true; } else { var549 = false; }
                                     var434 = var549;
                                 }
                             } else {

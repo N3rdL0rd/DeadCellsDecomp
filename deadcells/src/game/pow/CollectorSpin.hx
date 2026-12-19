@@ -2383,12 +2383,7 @@ class CollectorSpin extends Power {
                                     fastSpots2 = cast var1016.fastSpots;
                                     var var77: SpotFlags;
                                     var77 = var1016.fastSpots[var1021];
-                                    if (var77 != null) {
-                                        var var1029: Int = (var1018 > 31 ? var77.high : var77.low);
-                                        var76 = var1029 & 1 << var1018 != 0;
-                                    } else {
-                                        var76 = false;
-                                    }
+                                    if (var77 != null && (var1018 > 31 ? var77.high : var77.low) & 1 << var1018 != 0) { var76 = true; } else { var76 = false; }
                                 }
                             } else {
                                 var76 = true;
@@ -2491,12 +2486,7 @@ class CollectorSpin extends Power {
                                         fastSpots3 = cast var1126.fastSpots;
                                         var var1136: SpotFlags;
                                         var1136 = var1126.fastSpots[var1131];
-                                        if (var1136 != null) {
-                                            var var1140: Int = (var1128 > 31 ? var1136.high : var1136.low);
-                                            var79 = var1140 & 1 << var1128 != 0;
-                                        } else {
-                                            var79 = false;
-                                        }
+                                        if (var1136 != null && (var1128 > 31 ? var1136.high : var1136.low) & 1 << var1128 != 0) { var79 = true; } else { var79 = false; }
                                     }
                                 } else {
                                     var79 = true;
@@ -2648,12 +2638,7 @@ class CollectorSpin extends Power {
                                                 fastSpots4 = cast var1255.fastSpots;
                                                 var var1265: SpotFlags;
                                                 var1265 = var1255.fastSpots[var1260];
-                                                if (var1265 != null) {
-                                                    var var1269: Int = (var1257 > 31 ? var1265.high : var1265.low);
-                                                    var94 = var1269 & 1 << var1257 != 0;
-                                                } else {
-                                                    var94 = false;
-                                                }
+                                                if (var1265 != null && (var1257 > 31 ? var1265.high : var1265.low) & 1 << var1257 != 0) { var94 = true; } else { var94 = false; }
                                             }
                                         } else {
                                             var94 = true;
@@ -2770,12 +2755,7 @@ class CollectorSpin extends Power {
                                                 fastSpots5 = cast var1377.fastSpots;
                                                 var var1388: SpotFlags;
                                                 var1388 = var1377.fastSpots[var1382];
-                                                if (var1388 != null) {
-                                                    var var1392: Int = (var1379 > 31 ? var1388.high : var1388.low);
-                                                    var1385 = var1392 & 1 << var1379 != 0;
-                                                } else {
-                                                    var1385 = false;
-                                                }
+                                                if (var1388 != null && (var1379 > 31 ? var1388.high : var1388.low) & 1 << var1379 != 0) { var1385 = true; } else { var1385 = false; }
                                             }
                                         } else {
                                             var1385 = true;

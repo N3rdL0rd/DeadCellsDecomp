@@ -249,12 +249,7 @@ class FireTurret extends en.active.Turret {
                             } else {
                                 var var46: SpotFlags;
                                 var46 = var260.fastSpots[var265];
-                                if (var46 != null) {
-                                    var var273: Int = (var262 > 31 ? var46.high : var46.low);
-                                    var45 = var273 & 1 << var262 != 0;
-                                } else {
-                                    var45 = false;
-                                }
+                                if (var46 != null && (var262 > 31 ? var46.high : var46.low) & 1 << var262 != 0) { var45 = true; } else { var45 = false; }
                             }
                         } else {
                             var45 = true;
@@ -343,12 +338,7 @@ class FireTurret extends en.active.Turret {
                                 } else {
                                     var var380: SpotFlags;
                                     var380 = var370.fastSpots[var375];
-                                    if (var380 != null) {
-                                        var var384: Int = (var372 > 31 ? var380.high : var380.low);
-                                        var48 = var384 & 1 << var372 != 0;
-                                    } else {
-                                        var48 = false;
-                                    }
+                                    if (var380 != null && (var372 > 31 ? var380.high : var380.low) & 1 << var372 != 0) { var48 = true; } else { var48 = false; }
                                 }
                             } else {
                                 var48 = true;
@@ -486,12 +476,7 @@ class FireTurret extends en.active.Turret {
                                         } else {
                                             var var509: SpotFlags;
                                             var509 = var499.fastSpots[var504];
-                                            if (var509 != null) {
-                                                var var513: Int = (var501 > 31 ? var509.high : var509.low);
-                                                var63 = var513 & 1 << var501 != 0;
-                                            } else {
-                                                var63 = false;
-                                            }
+                                            if (var509 != null && (var501 > 31 ? var509.high : var509.low) & 1 << var501 != 0) { var63 = true; } else { var63 = false; }
                                         }
                                     } else {
                                         var63 = true;
@@ -594,12 +579,7 @@ class FireTurret extends en.active.Turret {
                                         } else {
                                             var var632: SpotFlags;
                                             var632 = var621.fastSpots[var626];
-                                            if (var632 != null) {
-                                                var var636: Int = (var623 > 31 ? var632.high : var632.low);
-                                                var629 = var636 & 1 << var623 != 0;
-                                            } else {
-                                                var629 = false;
-                                            }
+                                            if (var632 != null && (var623 > 31 ? var632.high : var632.low) & 1 << var623 != 0) { var629 = true; } else { var629 = false; }
                                         }
                                     } else {
                                         var629 = true;

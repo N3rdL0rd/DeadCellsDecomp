@@ -368,16 +368,7 @@ class QuickFists extends tool.Cooldown.Weapon {
                         typeof2 = false;
                     } else {
                         var47 = var254.fastSpots[var259];
-                        if (var47 != null) {
-                            if (var256 > 31) {
-                                var264 = var47.high;
-                            } else {
-                                var264 = var47.low;
-                            }
-                            typeof2 = var264 & 1 << var256 != 0;
-                        } else {
-                            typeof2 = false;
-                        }
+                        if (var47 != null && (var256 > 31 ? var47.high : var47.low) & 1 << var256 != 0) { typeof2 = true; } else { typeof2 = false; }
                     }
                 } else {
                     typeof2 = true;
@@ -443,16 +434,7 @@ class QuickFists extends tool.Cooldown.Weapon {
                             var51 = false;
                         } else {
                             var371 = var361.fastSpots[var366];
-                            if (var371 != null) {
-                                if (var363 > 31) {
-                                    var375 = var371.high;
-                                } else {
-                                    var375 = var371.low;
-                                }
-                                var51 = var375 & 1 << var363 != 0;
-                            } else {
-                                var51 = false;
-                            }
+                            if (var371 != null && (var363 > 31 ? var371.high : var371.low) & 1 << var363 != 0) { var51 = true; } else { var51 = false; }
                         }
                     } else {
                         var51 = true;
@@ -565,16 +547,7 @@ class QuickFists extends tool.Cooldown.Weapon {
                                     var66 = false;
                                 } else {
                                     var500 = var490.fastSpots[var495];
-                                    if (var500 != null) {
-                                        if (var492 > 31) {
-                                            var504 = var500.high;
-                                        } else {
-                                            var504 = var500.low;
-                                        }
-                                        var66 = var504 & 1 << var492 != 0;
-                                    } else {
-                                        var66 = false;
-                                    }
+                                    if (var500 != null && (var492 > 31 ? var500.high : var500.low) & 1 << var492 != 0) { var66 = true; } else { var66 = false; }
                                 }
                             } else {
                                 var66 = true;
@@ -665,16 +638,7 @@ class QuickFists extends tool.Cooldown.Weapon {
                                     var620 = false;
                                 } else {
                                     var623 = var612.fastSpots[var617];
-                                    if (var623 != null) {
-                                        if (var614 > 31) {
-                                            var627 = var623.high;
-                                        } else {
-                                            var627 = var623.low;
-                                        }
-                                        var620 = var627 & 1 << var614 != 0;
-                                    } else {
-                                        var620 = false;
-                                    }
+                                    if (var623 != null && (var614 > 31 ? var623.high : var623.low) & 1 << var614 != 0) { var620 = true; } else { var620 = false; }
                                 }
                             } else {
                                 var620 = true;

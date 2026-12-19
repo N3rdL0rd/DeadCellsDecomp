@@ -768,12 +768,7 @@ class WiggleWhip extends tool.Cooldown.Weapon {
                     } else {
                         var var44: SpotFlags;
                         var44 = var217.fastSpots[var222];
-                        if (var44 != null) {
-                            var var227: Int = (var219 > 31 ? var44.high : var44.low);
-                            var43 = var227 & 1 << var219 != 0;
-                        } else {
-                            var43 = false;
-                        }
+                        if (var44 != null && (var219 > 31 ? var44.high : var44.low) & 1 << var219 != 0) { var43 = true; } else { var43 = false; }
                     }
                 } else {
                     var43 = true;
@@ -846,12 +841,7 @@ class WiggleWhip extends tool.Cooldown.Weapon {
                         } else {
                             var var334: SpotFlags;
                             var334 = var324.fastSpots[var329];
-                            if (var334 != null) {
-                                var var338: Int = (var326 > 31 ? var334.high : var334.low);
-                                var48 = var338 & 1 << var326 != 0;
-                            } else {
-                                var48 = false;
-                            }
+                            if (var334 != null && (var326 > 31 ? var334.high : var334.low) & 1 << var326 != 0) { var48 = true; } else { var48 = false; }
                         }
                     } else {
                         var48 = true;
@@ -989,12 +979,7 @@ class WiggleWhip extends tool.Cooldown.Weapon {
                                 } else {
                                     var var463: SpotFlags;
                                     var463 = var453.fastSpots[var458];
-                                    if (var463 != null) {
-                                        var var467: Int = (var455 > 31 ? var463.high : var463.low);
-                                        var63 = var467 & 1 << var455 != 0;
-                                    } else {
-                                        var63 = false;
-                                    }
+                                    if (var463 != null && (var455 > 31 ? var463.high : var463.low) & 1 << var455 != 0) { var63 = true; } else { var63 = false; }
                                 }
                             } else {
                                 var63 = true;
@@ -1097,12 +1082,7 @@ class WiggleWhip extends tool.Cooldown.Weapon {
                                 } else {
                                     var var586: SpotFlags;
                                     var586 = var575.fastSpots[var580];
-                                    if (var586 != null) {
-                                        var var590: Int = (var577 > 31 ? var586.high : var586.low);
-                                        var583 = var590 & 1 << var577 != 0;
-                                    } else {
-                                        var583 = false;
-                                    }
+                                    if (var586 != null && (var577 > 31 ? var586.high : var586.low) & 1 << var577 != 0) { var583 = true; } else { var583 = false; }
                                 }
                             } else {
                                 var583 = true;

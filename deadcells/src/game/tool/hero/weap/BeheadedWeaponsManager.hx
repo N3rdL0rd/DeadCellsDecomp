@@ -1461,12 +1461,7 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                                     fastSpots2 = cast var963.fastSpots;
                                     var var62: SpotFlags;
                                     var62 = var963.fastSpots[var968];
-                                    if (var62 != null) {
-                                        var var976: Int = (var965 > 31 ? var62.high : var62.low);
-                                        var61 = var976 & 1 << var965 != 0;
-                                    } else {
-                                        var61 = false;
-                                    }
+                                    if (var62 != null && (var965 > 31 ? var62.high : var62.low) & 1 << var965 != 0) { var61 = true; } else { var61 = false; }
                                 }
                             } else {
                                 var61 = true;
@@ -1569,12 +1564,7 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                                         fastSpots3 = cast var1073.fastSpots;
                                         var var1083: SpotFlags;
                                         var1083 = var1073.fastSpots[var1078];
-                                        if (var1083 != null) {
-                                            var var1087: Int = (var1075 > 31 ? var1083.high : var1083.low);
-                                            var64 = var1087 & 1 << var1075 != 0;
-                                        } else {
-                                            var64 = false;
-                                        }
+                                        if (var1083 != null && (var1075 > 31 ? var1083.high : var1083.low) & 1 << var1075 != 0) { var64 = true; } else { var64 = false; }
                                     }
                                 } else {
                                     var64 = true;
@@ -1726,12 +1716,7 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                                                 fastSpots4 = cast var1202.fastSpots;
                                                 var var1212: SpotFlags;
                                                 var1212 = var1202.fastSpots[var1207];
-                                                if (var1212 != null) {
-                                                    var var1216: Int = (var1204 > 31 ? var1212.high : var1212.low);
-                                                    var79 = var1216 & 1 << var1204 != 0;
-                                                } else {
-                                                    var79 = false;
-                                                }
+                                                if (var1212 != null && (var1204 > 31 ? var1212.high : var1212.low) & 1 << var1204 != 0) { var79 = true; } else { var79 = false; }
                                             }
                                         } else {
                                             var79 = true;
@@ -1848,12 +1833,7 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                                                 fastSpots5 = cast var1324.fastSpots;
                                                 var var1335: SpotFlags;
                                                 var1335 = var1324.fastSpots[var1329];
-                                                if (var1335 != null) {
-                                                    var var1339: Int = (var1326 > 31 ? var1335.high : var1335.low);
-                                                    var1332 = var1339 & 1 << var1326 != 0;
-                                                } else {
-                                                    var1332 = false;
-                                                }
+                                                if (var1335 != null && (var1326 > 31 ? var1335.high : var1335.low) & 1 << var1326 != 0) { var1332 = true; } else { var1332 = false; }
                                             }
                                         } else {
                                             var1332 = true;

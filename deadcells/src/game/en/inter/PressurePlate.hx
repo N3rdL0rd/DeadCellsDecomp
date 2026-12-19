@@ -639,12 +639,7 @@ class PressurePlate extends en.Interactive {
                                     fastSpots2 = cast var295.fastSpots;
                                     var var54: SpotFlags;
                                     var54 = var295.fastSpots[var300];
-                                    if (var54 != null) {
-                                        var var307: Int = (var297 > 31 ? var54.high : var54.low);
-                                        var53 = var307 & 1 << var297 != 0;
-                                    } else {
-                                        var53 = false;
-                                    }
+                                    if (var54 != null && (var297 > 31 ? var54.high : var54.low) & 1 << var297 != 0) { var53 = true; } else { var53 = false; }
                                 }
                             } else {
                                 var53 = true;
@@ -747,12 +742,7 @@ class PressurePlate extends en.Interactive {
                                         fastSpots3 = cast var404.fastSpots;
                                         var var414: SpotFlags;
                                         var414 = var404.fastSpots[var409];
-                                        if (var414 != null) {
-                                            var var418: Int = (var406 > 31 ? var414.high : var414.low);
-                                            var56 = var418 & 1 << var406 != 0;
-                                        } else {
-                                            var56 = false;
-                                        }
+                                        if (var414 != null && (var406 > 31 ? var414.high : var414.low) & 1 << var406 != 0) { var56 = true; } else { var56 = false; }
                                     }
                                 } else {
                                     var56 = true;
@@ -904,12 +894,7 @@ class PressurePlate extends en.Interactive {
                                                 fastSpots4 = cast var533.fastSpots;
                                                 var var543: SpotFlags;
                                                 var543 = var533.fastSpots[var538];
-                                                if (var543 != null) {
-                                                    var var547: Int = (var535 > 31 ? var543.high : var543.low);
-                                                    var71 = var547 & 1 << var535 != 0;
-                                                } else {
-                                                    var71 = false;
-                                                }
+                                                if (var543 != null && (var535 > 31 ? var543.high : var543.low) & 1 << var535 != 0) { var71 = true; } else { var71 = false; }
                                             }
                                         } else {
                                             var71 = true;
@@ -1026,12 +1011,7 @@ class PressurePlate extends en.Interactive {
                                                 fastSpots5 = cast var655.fastSpots;
                                                 var var666: SpotFlags;
                                                 var666 = var655.fastSpots[var660];
-                                                if (var666 != null) {
-                                                    var var670: Int = (var657 > 31 ? var666.high : var666.low);
-                                                    var663 = var670 & 1 << var657 != 0;
-                                                } else {
-                                                    var663 = false;
-                                                }
+                                                if (var666 != null && (var657 > 31 ? var666.high : var666.low) & 1 << var657 != 0) { var663 = true; } else { var663 = false; }
                                             }
                                         } else {
                                             var663 = true;
@@ -1418,12 +1398,7 @@ class PressurePlate extends en.Interactive {
                                     fastSpots6 = cast var993.fastSpots;
                                     var var1004: SpotFlags;
                                     var1004 = var993.fastSpots[var998];
-                                    if (var1004 != null) {
-                                        var var1008: Int = (var995 > 31 ? var1004.high : var1004.low);
-                                        var1001 = var1008 & 1 << var995 != 0;
-                                    } else {
-                                        var1001 = false;
-                                    }
+                                    if (var1004 != null && (var995 > 31 ? var1004.high : var1004.low) & 1 << var995 != 0) { var1001 = true; } else { var1001 = false; }
                                 }
                             } else {
                                 var1001 = true;
@@ -1526,12 +1501,7 @@ class PressurePlate extends en.Interactive {
                                         fastSpots7 = cast var1107.fastSpots;
                                         var var1118: SpotFlags;
                                         var1118 = var1107.fastSpots[var1112];
-                                        if (var1118 != null) {
-                                            var var1122: Int = (var1109 > 31 ? var1118.high : var1118.low);
-                                            var1115 = var1122 & 1 << var1109 != 0;
-                                        } else {
-                                            var1115 = false;
-                                        }
+                                        if (var1118 != null && (var1109 > 31 ? var1118.high : var1118.low) & 1 << var1109 != 0) { var1115 = true; } else { var1115 = false; }
                                     }
                                 } else {
                                     var1115 = true;
@@ -1683,12 +1653,7 @@ class PressurePlate extends en.Interactive {
                                                 fastSpots8 = cast var1251.fastSpots;
                                                 var var1262: SpotFlags;
                                                 var1262 = var1251.fastSpots[var1256];
-                                                if (var1262 != null) {
-                                                    var var1266: Int = (var1253 > 31 ? var1262.high : var1262.low);
-                                                    var1259 = var1266 & 1 << var1253 != 0;
-                                                } else {
-                                                    var1259 = false;
-                                                }
+                                                if (var1262 != null && (var1253 > 31 ? var1262.high : var1262.low) & 1 << var1253 != 0) { var1259 = true; } else { var1259 = false; }
                                             }
                                         } else {
                                             var1259 = true;
@@ -1805,12 +1770,7 @@ class PressurePlate extends en.Interactive {
                                                 fastSpots9 = cast var1374.fastSpots;
                                                 var var1385: SpotFlags;
                                                 var1385 = var1374.fastSpots[var1379];
-                                                if (var1385 != null) {
-                                                    var var1389: Int = (var1376 > 31 ? var1385.high : var1385.low);
-                                                    var1382 = var1389 & 1 << var1376 != 0;
-                                                } else {
-                                                    var1382 = false;
-                                                }
+                                                if (var1385 != null && (var1376 > 31 ? var1385.high : var1385.low) & 1 << var1376 != 0) { var1382 = true; } else { var1382 = false; }
                                             }
                                         } else {
                                             var1382 = true;
@@ -2196,12 +2156,7 @@ class PressurePlate extends en.Interactive {
                                     fastSpots10 = cast var1729.fastSpots;
                                     var var1740: SpotFlags;
                                     var1740 = var1729.fastSpots[var1734];
-                                    if (var1740 != null) {
-                                        var var1744: Int = (var1731 > 31 ? var1740.high : var1740.low);
-                                        var1737 = var1744 & 1 << var1731 != 0;
-                                    } else {
-                                        var1737 = false;
-                                    }
+                                    if (var1740 != null && (var1731 > 31 ? var1740.high : var1740.low) & 1 << var1731 != 0) { var1737 = true; } else { var1737 = false; }
                                 }
                             } else {
                                 var1737 = true;
@@ -2304,12 +2259,7 @@ class PressurePlate extends en.Interactive {
                                         fastSpots11 = cast var1843.fastSpots;
                                         var var1854: SpotFlags;
                                         var1854 = var1843.fastSpots[var1848];
-                                        if (var1854 != null) {
-                                            var var1858: Int = (var1845 > 31 ? var1854.high : var1854.low);
-                                            var1851 = var1858 & 1 << var1845 != 0;
-                                        } else {
-                                            var1851 = false;
-                                        }
+                                        if (var1854 != null && (var1845 > 31 ? var1854.high : var1854.low) & 1 << var1845 != 0) { var1851 = true; } else { var1851 = false; }
                                     }
                                 } else {
                                     var1851 = true;
@@ -2461,12 +2411,7 @@ class PressurePlate extends en.Interactive {
                                                 fastSpots12 = cast var1987.fastSpots;
                                                 var var1998: SpotFlags;
                                                 var1998 = var1987.fastSpots[var1992];
-                                                if (var1998 != null) {
-                                                    var var2002: Int = (var1989 > 31 ? var1998.high : var1998.low);
-                                                    var1995 = var2002 & 1 << var1989 != 0;
-                                                } else {
-                                                    var1995 = false;
-                                                }
+                                                if (var1998 != null && (var1989 > 31 ? var1998.high : var1998.low) & 1 << var1989 != 0) { var1995 = true; } else { var1995 = false; }
                                             }
                                         } else {
                                             var1995 = true;
@@ -2583,12 +2528,7 @@ class PressurePlate extends en.Interactive {
                                                 fastSpots13 = cast var2110.fastSpots;
                                                 var var2121: SpotFlags;
                                                 var2121 = var2110.fastSpots[var2115];
-                                                if (var2121 != null) {
-                                                    var var2125: Int = (var2112 > 31 ? var2121.high : var2121.low);
-                                                    var2118 = var2125 & 1 << var2112 != 0;
-                                                } else {
-                                                    var2118 = false;
-                                                }
+                                                if (var2121 != null && (var2112 > 31 ? var2121.high : var2121.low) & 1 << var2112 != 0) { var2118 = true; } else { var2118 = false; }
                                             }
                                         } else {
                                             var2118 = true;

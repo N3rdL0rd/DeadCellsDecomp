@@ -372,17 +372,8 @@ class LootGen {
             } else {
                 var var24: SpotFlags;
                 var24 = pfLMap6.fastSpots[var106];
-                if (var24 != null) {
-                    var var113: Int;
-                    if (31 < 5) {
-                        var113 = var24.high;
-                    } else {
-                        var113 = var24.low;
-                    }
-                    var23 = var113 & 1 << 5 != 0;
-                } else {
-                    var23 = false;
-                }
+                var spotK: Int = 5;
+                if (var24 != null && (spotK > 31 ? var24.high : var24.low) & 1 << spotK != 0) { var23 = true; } else { var23 = false; }
             }
             var var27: Bool;
             if (!var23) {
@@ -395,17 +386,8 @@ class LootGen {
                 } else {
                     var var129: SpotFlags;
                     var129 = pfLMap3.fastSpots[var124];
-                    if (var129 != null) {
-                        var var133: Int;
-                        if (31 < 5) {
-                            var133 = var129.high;
-                        } else {
-                            var133 = var129.low;
-                        }
-                        var27 = var133 & 1 << 5 != 0;
-                    } else {
-                        var27 = false;
-                    }
+                    var spotK2: Int = 5;
+                    if (var129 != null && (spotK2 > 31 ? var129.high : var129.low) & 1 << spotK2 != 0) { var27 = true; } else { var27 = false; }
                 }
             } else {
                 var27 = true;
@@ -421,17 +403,8 @@ class LootGen {
                 } else {
                     var var153: SpotFlags;
                     var153 = pfLMap7.fastSpots[var148];
-                    if (var153 != null) {
-                        var var157: Int;
-                        if (31 < 5) {
-                            var157 = var153.high;
-                        } else {
-                            var157 = var153.low;
-                        }
-                        var29 = var157 & 1 << 5 != 0;
-                    } else {
-                        var29 = false;
-                    }
+                    var spotK3: Int = 5;
+                    if (var153 != null && (spotK3 > 31 ? var153.high : var153.low) & 1 << spotK3 != 0) { var29 = true; } else { var29 = false; }
                 }
             } else {
                 var29 = true;
@@ -447,17 +420,8 @@ class LootGen {
                 } else {
                     var var179: SpotFlags;
                     var179 = pfLMap8.fastSpots[var174];
-                    if (var179 != null) {
-                        var var183: Int;
-                        if (31 < 5) {
-                            var183 = var179.high;
-                        } else {
-                            var183 = var179.low;
-                        }
-                        var30 = var183 & 1 << 5 != 0;
-                    } else {
-                        var30 = false;
-                    }
+                    var spotK4: Int = 5;
+                    if (var179 != null && (spotK4 > 31 ? var179.high : var179.low) & 1 << spotK4 != 0) { var30 = true; } else { var30 = false; }
                 }
             } else {
                 var30 = true;
@@ -501,17 +465,8 @@ class LootGen {
                         } else {
                             var var254: SpotFlags;
                             var254 = pfLMap9.fastSpots[var249];
-                            if (var254 != null) {
-                                var var258: Int;
-                                if (31 < 25) {
-                                    var258 = var254.high;
-                                } else {
-                                    var258 = var254.low;
-                                }
-                                var43 = var258 & 1 << 25 != 0;
-                            } else {
-                                var43 = false;
-                            }
+                            var spotK5: Int = 25;
+                            if (var254 != null && (spotK5 > 31 ? var254.high : var254.low) & 1 << spotK5 != 0) { var43 = true; } else { var43 = false; }
                         }
                         var var47: Bool;
                         if (!var43) {
@@ -524,17 +479,8 @@ class LootGen {
                             } else {
                                 var var270: SpotFlags;
                                 var270 = pfLMap4.fastSpots[var265];
-                                if (var270 != null) {
-                                    var var274: Int;
-                                    if (31 < 17) {
-                                        var274 = var270.high;
-                                    } else {
-                                        var274 = var270.low;
-                                    }
-                                    var47 = var274 & 1 << 17 != 0;
-                                } else {
-                                    var47 = false;
-                                }
+                                var spotK6: Int = 17;
+                                if (var270 != null && (spotK6 > 31 ? var270.high : var270.low) & 1 << spotK6 != 0) { var47 = true; } else { var47 = false; }
                             }
                         } else {
                             var47 = true;
@@ -550,17 +496,8 @@ class LootGen {
                             } else {
                                 var var289: SpotFlags;
                                 var289 = pfLMap10.fastSpots[var284];
-                                if (var289 != null) {
-                                    var var293: Int;
-                                    if (31 < 27) {
-                                        var293 = var289.high;
-                                    } else {
-                                        var293 = var289.low;
-                                    }
-                                    var49 = var293 & 1 << 27 != 0;
-                                } else {
-                                    var49 = false;
-                                }
+                                var spotK7: Int = 27;
+                                if (var289 != null && (spotK7 > 31 ? var289.high : var289.low) & 1 << spotK7 != 0) { var49 = true; } else { var49 = false; }
                             }
                         } else {
                             var49 = true;
@@ -9166,12 +9103,8 @@ class LootGen {
                 } else {
                     var var27: SpotFlags;
                     var27 = rMap6.fastSpots[var22];
-                    if (var27 != null) {
-                        var var84: Int = (31 < 17 ? var27.high : var27.low);
-                        var26 = var84 & 1 << 17 != 0;
-                    } else {
-                        var26 = false;
-                    }
+                    var spotK8: Int = 17;
+                    if (var27 != null && (spotK8 > 31 ? var27.high : var27.low) & 1 << spotK8 != 0) { var26 = true; } else { var26 = false; }
                 }
                 if (var26) {
                     continue;
@@ -9188,12 +9121,8 @@ class LootGen {
                 } else {
                     var var96: SpotFlags;
                     var96 = rMap.fastSpots[var91];
-                    if (var96 != null) {
-                        var var100: Int = (31 < 23 ? var96.high : var96.low);
-                        var31 = var100 & 1 << 23 != 0;
-                    } else {
-                        var31 = false;
-                    }
+                    var spotK9: Int = 23;
+                    if (var96 != null && (spotK9 > 31 ? var96.high : var96.low) & 1 << spotK9 != 0) { var31 = true; } else { var31 = false; }
                 }
                 var var35: Bool;
                 if (!var31) {
@@ -9206,12 +9135,8 @@ class LootGen {
                     } else {
                         var var112: SpotFlags;
                         var112 = rMap2.fastSpots[var107];
-                        if (var112 != null) {
-                            var var116: Int = (31 < 23 ? var112.high : var112.low);
-                            var35 = var116 & 1 << 23 != 0;
-                        } else {
-                            var35 = false;
-                        }
+                        var spotK10: Int = 23;
+                        if (var112 != null && (spotK10 > 31 ? var112.high : var112.low) & 1 << spotK10 != 0) { var35 = true; } else { var35 = false; }
                     }
                 } else {
                     var35 = true;
@@ -9229,12 +9154,8 @@ class LootGen {
                 } else {
                     var var131: SpotFlags;
                     var131 = rMap7.fastSpots[var126];
-                    if (var131 != null) {
-                        var var135: Int = (31 < 22 ? var131.high : var131.low);
-                        var37 = var135 & 1 << 22 != 0;
-                    } else {
-                        var37 = false;
-                    }
+                    var spotK11: Int = 22;
+                    if (var131 != null && (spotK11 > 31 ? var131.high : var131.low) & 1 << spotK11 != 0) { var37 = true; } else { var37 = false; }
                 }
                 if (var37) {
                     continue;
@@ -9249,12 +9170,8 @@ class LootGen {
                 } else {
                     var var147: SpotFlags;
                     var147 = rMap3.fastSpots[var142];
-                    if (var147 != null) {
-                        var var151: Int = (31 < 25 ? var147.high : var147.low);
-                        var40 = var151 & 1 << 25 != 0;
-                    } else {
-                        var40 = false;
-                    }
+                    var spotK12: Int = 25;
+                    if (var147 != null && (spotK12 > 31 ? var147.high : var147.low) & 1 << spotK12 != 0) { var40 = true; } else { var40 = false; }
                 }
                 var var44: Bool;
                 if (!var40) {
@@ -9267,12 +9184,8 @@ class LootGen {
                     } else {
                         var var163: SpotFlags;
                         var163 = rMap4.fastSpots[var158];
-                        if (var163 != null) {
-                            var var167: Int = (31 < 25 ? var163.high : var163.low);
-                            var44 = var167 & 1 << 25 != 0;
-                        } else {
-                            var44 = false;
-                        }
+                        var spotK13: Int = 25;
+                        if (var163 != null && (spotK13 > 31 ? var163.high : var163.low) & 1 << spotK13 != 0) { var44 = true; } else { var44 = false; }
                     }
                 } else {
                     var44 = true;
@@ -9290,12 +9203,8 @@ class LootGen {
                 } else {
                     var var182: SpotFlags;
                     var182 = rMap8.fastSpots[var177];
-                    if (var182 != null) {
-                        var var186: Int = (31 < 2 ? var182.high : var182.low);
-                        var46 = var186 & 1 << 2 != 0;
-                    } else {
-                        var46 = false;
-                    }
+                    var spotK14: Int = 2;
+                    if (var182 != null && (spotK14 > 31 ? var182.high : var182.low) & 1 << spotK14 != 0) { var46 = true; } else { var46 = false; }
                 }
                 var var48: Bool;
                 if (!var46) {
@@ -9308,12 +9217,8 @@ class LootGen {
                     } else {
                         var var198: SpotFlags;
                         var198 = rMap5.fastSpots[var193];
-                        if (var198 != null) {
-                            var var202: Int = (31 < 1 ? var198.high : var198.low);
-                            var48 = var202 & 1 << 1 != 0;
-                        } else {
-                            var48 = false;
-                        }
+                        var spotK15: Int = 1;
+                        if (var198 != null && (spotK15 > 31 ? var198.high : var198.low) & 1 << spotK15 != 0) { var48 = true; } else { var48 = false; }
                     }
                 } else {
                     var48 = true;
@@ -11634,12 +11539,8 @@ class LootGen {
                             } else {
                                 var var54: SpotFlags;
                                 var54 = pfLMap.fastSpots[var244];
-                                if (var54 != null) {
-                                    var var251: Int = (31 < 25 ? var54.high : var54.low);
-                                    var53 = var251 & 1 << 25 != 0;
-                                } else {
-                                    var53 = false;
-                                }
+                                var spotK16: Int = 25;
+                                if (var54 != null && (spotK16 > 31 ? var54.high : var54.low) & 1 << spotK16 != 0) { var53 = true; } else { var53 = false; }
                             }
                         } else {
                             var53 = true;

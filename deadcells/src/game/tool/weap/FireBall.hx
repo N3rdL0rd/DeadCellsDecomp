@@ -253,12 +253,7 @@ class FireBall extends tool.Cooldown.Weapon {
                         var var27: SpotFlags;
                         var27 = var142.fastSpots[var147];
                         var var158: Bool;
-                        if (var27 != null) {
-                            var var153: Int = (var144 > 31 ? var27.high : var27.low);
-                            var158 = var153 & 1 << var144 != 0;
-                        } else {
-                            var158 = false;
-                        }
+                        if (var27 != null && (var144 > 31 ? var27.high : var27.low) & 1 << var144 != 0) { var158 = true; } else { var158 = false; }
                         var15 = var158;
                     }
                 } else {
@@ -342,12 +337,7 @@ class FireBall extends tool.Cooldown.Weapon {
                             var var270: SpotFlags;
                             var270 = var259.fastSpots[var264];
                             var var279: Bool;
-                            if (var270 != null) {
-                                var var274: Int = (var261 > 31 ? var270.high : var270.low);
-                                var279 = var274 & 1 << var261 != 0;
-                            } else {
-                                var279 = false;
-                            }
+                            if (var270 != null && (var261 > 31 ? var270.high : var270.low) & 1 << var261 != 0) { var279 = true; } else { var279 = false; }
                             var165 = var279;
                         }
                     } else {
@@ -471,12 +461,7 @@ class FireBall extends tool.Cooldown.Weapon {
                                     var var406: SpotFlags;
                                     var406 = var395.fastSpots[var400];
                                     var var415: Bool;
-                                    if (var406 != null) {
-                                        var var410: Int = (var397 > 31 ? var406.high : var406.low);
-                                        var415 = var410 & 1 << var397 != 0;
-                                    } else {
-                                        var415 = false;
-                                    }
+                                    if (var406 != null && (var397 > 31 ? var406.high : var406.low) & 1 << var397 != 0) { var415 = true; } else { var415 = false; }
                                     var39 = var415;
                                 }
                             } else {
@@ -574,12 +559,7 @@ class FireBall extends tool.Cooldown.Weapon {
                                     var var537: SpotFlags;
                                     var537 = var526.fastSpots[var531];
                                     var var546: Bool;
-                                    if (var537 != null) {
-                                        var var541: Int = (var528 > 31 ? var537.high : var537.low);
-                                        var546 = var541 & 1 << var528 != 0;
-                                    } else {
-                                        var546 = false;
-                                    }
+                                    if (var537 != null && (var528 > 31 ? var537.high : var537.low) & 1 << var528 != 0) { var546 = true; } else { var546 = false; }
                                     var431 = var546;
                                 }
                             } else {

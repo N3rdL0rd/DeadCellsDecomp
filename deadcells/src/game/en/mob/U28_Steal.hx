@@ -1415,17 +1415,7 @@ class U28_Steal extends en.Mob {
                             } else {
                                 var var81: SpotFlags;
                                 var81 = var663.fastSpots[var668];
-                                if (var81 != null) {
-                                    var var676: Int;
-                                    if (var665 > 31) {
-                                        var676 = var81.high;
-                                    } else {
-                                        var676 = var81.low;
-                                    }
-                                    var80 = var676 & 1 << var665 != 0;
-                                } else {
-                                    var80 = false;
-                                }
+                                if (var81 != null && (var665 > 31 ? var81.high : var81.low) & 1 << var665 != 0) { var80 = true; } else { var80 = false; }
                             }
                         } else {
                             var80 = true;
@@ -1508,17 +1498,7 @@ class U28_Steal extends en.Mob {
                                 } else {
                                     var var783: SpotFlags;
                                     var783 = var773.fastSpots[var778];
-                                    if (var783 != null) {
-                                        var var787: Int;
-                                        if (var775 > 31) {
-                                            var787 = var783.high;
-                                        } else {
-                                            var787 = var783.low;
-                                        }
-                                        var83 = var787 & 1 << var775 != 0;
-                                    } else {
-                                        var83 = false;
-                                    }
+                                    if (var783 != null && (var775 > 31 ? var783.high : var783.low) & 1 << var775 != 0) { var83 = true; } else { var83 = false; }
                                 }
                             } else {
                                 var83 = true;
@@ -1680,17 +1660,7 @@ class U28_Steal extends en.Mob {
                                             fastSpots2 = cast var902.fastSpots;
                                             var var912: SpotFlags;
                                             var912 = var902.fastSpots[var907];
-                                            if (var912 != null) {
-                                                var var916: Int;
-                                                if (var904 > 31) {
-                                                    var916 = var912.high;
-                                                } else {
-                                                    var916 = var912.low;
-                                                }
-                                                var98 = var916 & 1 << var904 != 0;
-                                            } else {
-                                                var98 = false;
-                                            }
+                                            if (var912 != null && (var904 > 31 ? var912.high : var912.low) & 1 << var904 != 0) { var98 = true; } else { var98 = false; }
                                         }
                                     } else {
                                         var98 = true;
@@ -1817,17 +1787,7 @@ class U28_Steal extends en.Mob {
                                             fastSpots3 = cast var1024.fastSpots;
                                             var var1035: SpotFlags;
                                             var1035 = var1024.fastSpots[var1029];
-                                            if (var1035 != null) {
-                                                var var1039: Int;
-                                                if (var1026 > 31) {
-                                                    var1039 = var1035.high;
-                                                } else {
-                                                    var1039 = var1035.low;
-                                                }
-                                                var1032 = var1039 & 1 << var1026 != 0;
-                                            } else {
-                                                var1032 = false;
-                                            }
+                                            if (var1035 != null && (var1026 > 31 ? var1035.high : var1035.low) & 1 << var1026 != 0) { var1032 = true; } else { var1032 = false; }
                                         }
                                     } else {
                                         var1032 = true;

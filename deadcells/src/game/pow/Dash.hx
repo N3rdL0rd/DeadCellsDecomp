@@ -357,12 +357,8 @@ class Dash extends Power {
             } else {
                 var var53: SpotFlags;
                 var53 = var311.fastSpots[var321];
-                if (var53 != null) {
-                    var var329: Int = (31 < 3 ? var53.high : var53.low);
-                    var324 = var329 & 1 << 3 != 0;
-                } else {
-                    var324 = false;
-                }
+                var spotK: Int = 3;
+                if (var53 != null && (spotK > 31 ? var53.high : var53.low) & 1 << spotK != 0) { var324 = true; } else { var324 = false; }
             }
             var var59: Bool;
             if (!var324) {

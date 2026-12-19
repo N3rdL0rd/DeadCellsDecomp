@@ -228,12 +228,7 @@ class Pokecharge extends Power {
                                 fastSpots2 = cast var307.fastSpots;
                                 var var54: SpotFlags;
                                 var54 = var307.fastSpots[var312];
-                                if (var54 != null) {
-                                    var var320: Int = (var309 > 31 ? var54.high : var54.low);
-                                    var53 = var320 & 1 << var309 != 0;
-                                } else {
-                                    var53 = false;
-                                }
+                                if (var54 != null && (var309 > 31 ? var54.high : var54.low) & 1 << var309 != 0) { var53 = true; } else { var53 = false; }
                             }
                         } else {
                             var53 = true;
@@ -336,12 +331,7 @@ class Pokecharge extends Power {
                                     fastSpots3 = cast var417.fastSpots;
                                     var var427: SpotFlags;
                                     var427 = var417.fastSpots[var422];
-                                    if (var427 != null) {
-                                        var var431: Int = (var419 > 31 ? var427.high : var427.low);
-                                        var56 = var431 & 1 << var419 != 0;
-                                    } else {
-                                        var56 = false;
-                                    }
+                                    if (var427 != null && (var419 > 31 ? var427.high : var427.low) & 1 << var419 != 0) { var56 = true; } else { var56 = false; }
                                 }
                             } else {
                                 var56 = true;
@@ -493,12 +483,7 @@ class Pokecharge extends Power {
                                             fastSpots4 = cast var546.fastSpots;
                                             var var556: SpotFlags;
                                             var556 = var546.fastSpots[var551];
-                                            if (var556 != null) {
-                                                var var560: Int = (var548 > 31 ? var556.high : var556.low);
-                                                var71 = var560 & 1 << var548 != 0;
-                                            } else {
-                                                var71 = false;
-                                            }
+                                            if (var556 != null && (var548 > 31 ? var556.high : var556.low) & 1 << var548 != 0) { var71 = true; } else { var71 = false; }
                                         }
                                     } else {
                                         var71 = true;
@@ -615,12 +600,7 @@ class Pokecharge extends Power {
                                             fastSpots5 = cast var668.fastSpots;
                                             var var679: SpotFlags;
                                             var679 = var668.fastSpots[var673];
-                                            if (var679 != null) {
-                                                var var683: Int = (var670 > 31 ? var679.high : var679.low);
-                                                var676 = var683 & 1 << var670 != 0;
-                                            } else {
-                                                var676 = false;
-                                            }
+                                            if (var679 != null && (var670 > 31 ? var679.high : var679.low) & 1 << var670 != 0) { var676 = true; } else { var676 = false; }
                                         }
                                     } else {
                                         var676 = true;

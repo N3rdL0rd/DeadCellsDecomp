@@ -887,12 +887,7 @@ class Rampager extends en.Mob {
                         } else {
                             var var45: SpotFlags;
                             var45 = var249.fastSpots[var254];
-                            if (var45 != null) {
-                                var var262: Int = (var251 > 31 ? var45.high : var45.low);
-                                var44 = var262 & 1 << var251 != 0;
-                            } else {
-                                var44 = false;
-                            }
+                            if (var45 != null && (var251 > 31 ? var45.high : var45.low) & 1 << var251 != 0) { var44 = true; } else { var44 = false; }
                         }
                     } else {
                         var44 = true;
@@ -965,12 +960,7 @@ class Rampager extends en.Mob {
                             } else {
                                 var var369: SpotFlags;
                                 var369 = var359.fastSpots[var364];
-                                if (var369 != null) {
-                                    var var373: Int = (var361 > 31 ? var369.high : var369.low);
-                                    var47 = var373 & 1 << var361 != 0;
-                                } else {
-                                    var47 = false;
-                                }
+                                if (var369 != null && (var361 > 31 ? var369.high : var369.low) & 1 << var361 != 0) { var47 = true; } else { var47 = false; }
                             }
                         } else {
                             var47 = true;
@@ -1108,12 +1098,7 @@ class Rampager extends en.Mob {
                                     } else {
                                         var var498: SpotFlags;
                                         var498 = var488.fastSpots[var493];
-                                        if (var498 != null) {
-                                            var var502: Int = (var490 > 31 ? var498.high : var498.low);
-                                            var62 = var502 & 1 << var490 != 0;
-                                        } else {
-                                            var62 = false;
-                                        }
+                                        if (var498 != null && (var490 > 31 ? var498.high : var498.low) & 1 << var490 != 0) { var62 = true; } else { var62 = false; }
                                     }
                                 } else {
                                     var62 = true;
@@ -1216,12 +1201,7 @@ class Rampager extends en.Mob {
                                     } else {
                                         var var621: SpotFlags;
                                         var621 = var610.fastSpots[var615];
-                                        if (var621 != null) {
-                                            var var625: Int = (var612 > 31 ? var621.high : var621.low);
-                                            var618 = var625 & 1 << var612 != 0;
-                                        } else {
-                                            var618 = false;
-                                        }
+                                        if (var621 != null && (var612 > 31 ? var621.high : var621.low) & 1 << var612 != 0) { var618 = true; } else { var618 = false; }
                                     }
                                 } else {
                                     var618 = true;

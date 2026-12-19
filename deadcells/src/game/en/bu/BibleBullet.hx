@@ -360,12 +360,7 @@ class BibleBullet extends en.Bullet {
                 } else {
                     var var43: SpotFlags;
                     var43 = var224.fastSpots[var229];
-                    if (var43 != null) {
-                        var var234: Int = (var226 > 31 ? var43.high : var43.low);
-                        var42 = var234 & 1 << var226 != 0;
-                    } else {
-                        var42 = false;
-                    }
+                    if (var43 != null && (var226 > 31 ? var43.high : var43.low) & 1 << var226 != 0) { var42 = true; } else { var42 = false; }
                 }
             } else {
                 var42 = true;
@@ -438,12 +433,7 @@ class BibleBullet extends en.Bullet {
                     } else {
                         var var341: SpotFlags;
                         var341 = var331.fastSpots[var336];
-                        if (var341 != null) {
-                            var var345: Int = (var333 > 31 ? var341.high : var341.low);
-                            var46 = var345 & 1 << var333 != 0;
-                        } else {
-                            var46 = false;
-                        }
+                        if (var341 != null && (var333 > 31 ? var341.high : var341.low) & 1 << var333 != 0) { var46 = true; } else { var46 = false; }
                     }
                 } else {
                     var46 = true;
@@ -569,12 +559,7 @@ class BibleBullet extends en.Bullet {
                         } else {
                             var var470: SpotFlags;
                             var470 = var460.fastSpots[var465];
-                            if (var470 != null) {
-                                var var474: Int = (var462 > 31 ? var470.high : var470.low);
-                                var61 = var474 & 1 << var462 != 0;
-                            } else {
-                                var61 = false;
-                            }
+                            if (var470 != null && (var462 > 31 ? var470.high : var470.low) & 1 << var462 != 0) { var61 = true; } else { var61 = false; }
                         }
                     } else {
                         var61 = true;
@@ -677,12 +662,7 @@ class BibleBullet extends en.Bullet {
                         } else {
                             var var593: SpotFlags;
                             var593 = var582.fastSpots[var587];
-                            if (var593 != null) {
-                                var var597: Int = (var584 > 31 ? var593.high : var593.low);
-                                var590 = var597 & 1 << var584 != 0;
-                            } else {
-                                var590 = false;
-                            }
+                            if (var593 != null && (var584 > 31 ? var593.high : var593.low) & 1 << var584 != 0) { var590 = true; } else { var590 = false; }
                         }
                     } else {
                         var590 = true;

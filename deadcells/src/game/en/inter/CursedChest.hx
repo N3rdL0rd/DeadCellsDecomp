@@ -1265,12 +1265,7 @@ class CursedChest extends en.Interactive {
                         } else {
                             var var48: SpotFlags;
                             var48 = var309.fastSpots[var314];
-                            if (var48 != null) {
-                                var var319: Int = (var311 > 31 ? var48.high : var48.low);
-                                var47 = var319 & 1 << var311 != 0;
-                            } else {
-                                var47 = false;
-                            }
+                            if (var48 != null && (var311 > 31 ? var48.high : var48.low) & 1 << var311 != 0) { var47 = true; } else { var47 = false; }
                         }
                     } else {
                         var47 = true;
@@ -1343,12 +1338,7 @@ class CursedChest extends en.Interactive {
                             } else {
                                 var var426: SpotFlags;
                                 var426 = var416.fastSpots[var421];
-                                if (var426 != null) {
-                                    var var430: Int = (var418 > 31 ? var426.high : var426.low);
-                                    var52 = var430 & 1 << var418 != 0;
-                                } else {
-                                    var52 = false;
-                                }
+                                if (var426 != null && (var418 > 31 ? var426.high : var426.low) & 1 << var418 != 0) { var52 = true; } else { var52 = false; }
                             }
                         } else {
                             var52 = true;
@@ -1500,12 +1490,7 @@ class CursedChest extends en.Interactive {
                                         fastSpots2 = cast var545.fastSpots;
                                         var var555: SpotFlags;
                                         var555 = var545.fastSpots[var550];
-                                        if (var555 != null) {
-                                            var var559: Int = (var547 > 31 ? var555.high : var555.low);
-                                            var67 = var559 & 1 << var547 != 0;
-                                        } else {
-                                            var67 = false;
-                                        }
+                                        if (var555 != null && (var547 > 31 ? var555.high : var555.low) & 1 << var547 != 0) { var67 = true; } else { var67 = false; }
                                     }
                                 } else {
                                     var67 = true;
@@ -1622,12 +1607,7 @@ class CursedChest extends en.Interactive {
                                         fastSpots3 = cast var667.fastSpots;
                                         var var678: SpotFlags;
                                         var678 = var667.fastSpots[var672];
-                                        if (var678 != null) {
-                                            var var682: Int = (var669 > 31 ? var678.high : var678.low);
-                                            var675 = var682 & 1 << var669 != 0;
-                                        } else {
-                                            var675 = false;
-                                        }
+                                        if (var678 != null && (var669 > 31 ? var678.high : var678.low) & 1 << var669 != 0) { var675 = true; } else { var675 = false; }
                                     }
                                 } else {
                                     var675 = true;
@@ -1863,12 +1843,7 @@ class CursedChest extends en.Interactive {
                         } else {
                             var var1021: SpotFlags;
                             var1021 = var1010.fastSpots[var1015];
-                            if (var1021 != null) {
-                                var var1025: Int = (var1012 > 31 ? var1021.high : var1021.low);
-                                var1018 = var1025 & 1 << var1012 != 0;
-                            } else {
-                                var1018 = false;
-                            }
+                            if (var1021 != null && (var1012 > 31 ? var1021.high : var1021.low) & 1 << var1012 != 0) { var1018 = true; } else { var1018 = false; }
                         }
                     } else {
                         var1018 = true;
@@ -1941,12 +1916,7 @@ class CursedChest extends en.Interactive {
                             } else {
                                 var var1135: SpotFlags;
                                 var1135 = var1124.fastSpots[var1129];
-                                if (var1135 != null) {
-                                    var var1139: Int = (var1126 > 31 ? var1135.high : var1135.low);
-                                    var1132 = var1139 & 1 << var1126 != 0;
-                                } else {
-                                    var1132 = false;
-                                }
+                                if (var1135 != null && (var1126 > 31 ? var1135.high : var1135.low) & 1 << var1126 != 0) { var1132 = true; } else { var1132 = false; }
                             }
                         } else {
                             var1132 = true;
@@ -2098,12 +2068,7 @@ class CursedChest extends en.Interactive {
                                         fastSpots4 = cast var1268.fastSpots;
                                         var var1278: SpotFlags;
                                         var1278 = var1268.fastSpots[var1273];
-                                        if (var1278 != null) {
-                                            var var1282: Int = (var1270 > 31 ? var1278.high : var1278.low);
-                                            var99 = var1282 & 1 << var1270 != 0;
-                                        } else {
-                                            var99 = false;
-                                        }
+                                        if (var1278 != null && (var1270 > 31 ? var1278.high : var1278.low) & 1 << var1270 != 0) { var99 = true; } else { var99 = false; }
                                     }
                                 } else {
                                     var99 = true;
@@ -2220,12 +2185,7 @@ class CursedChest extends en.Interactive {
                                         fastSpots5 = cast var1390.fastSpots;
                                         var var1401: SpotFlags;
                                         var1401 = var1390.fastSpots[var1395];
-                                        if (var1401 != null) {
-                                            var var1405: Int = (var1392 > 31 ? var1401.high : var1401.low);
-                                            var1398 = var1405 & 1 << var1392 != 0;
-                                        } else {
-                                            var1398 = false;
-                                        }
+                                        if (var1401 != null && (var1392 > 31 ? var1401.high : var1401.low) & 1 << var1392 != 0) { var1398 = true; } else { var1398 = false; }
                                     }
                                 } else {
                                     var1398 = true;
@@ -2461,12 +2421,7 @@ class CursedChest extends en.Interactive {
                             } else {
                                 var var1707: SpotFlags;
                                 var1707 = var1696.fastSpots[var1701];
-                                if (var1707 != null) {
-                                    var var1711: Int = (var1698 > 31 ? var1707.high : var1707.low);
-                                    var1704 = var1711 & 1 << var1698 != 0;
-                                } else {
-                                    var1704 = false;
-                                }
+                                if (var1707 != null && (var1698 > 31 ? var1707.high : var1707.low) & 1 << var1698 != 0) { var1704 = true; } else { var1704 = false; }
                             }
                         } else {
                             var1704 = true;
@@ -2539,12 +2494,7 @@ class CursedChest extends en.Interactive {
                                 } else {
                                     var var1821: SpotFlags;
                                     var1821 = var1810.fastSpots[var1815];
-                                    if (var1821 != null) {
-                                        var var1825: Int = (var1812 > 31 ? var1821.high : var1821.low);
-                                        var1818 = var1825 & 1 << var1812 != 0;
-                                    } else {
-                                        var1818 = false;
-                                    }
+                                    if (var1821 != null && (var1812 > 31 ? var1821.high : var1821.low) & 1 << var1812 != 0) { var1818 = true; } else { var1818 = false; }
                                 }
                             } else {
                                 var1818 = true;
@@ -2696,12 +2646,7 @@ class CursedChest extends en.Interactive {
                                             fastSpots6 = cast var1954.fastSpots;
                                             var var1964: SpotFlags;
                                             var1964 = var1954.fastSpots[var1959];
-                                            if (var1964 != null) {
-                                                var var1968: Int = (var1956 > 31 ? var1964.high : var1964.low);
-                                                var112 = var1968 & 1 << var1956 != 0;
-                                            } else {
-                                                var112 = false;
-                                            }
+                                            if (var1964 != null && (var1956 > 31 ? var1964.high : var1964.low) & 1 << var1956 != 0) { var112 = true; } else { var112 = false; }
                                         }
                                     } else {
                                         var112 = true;
@@ -2818,12 +2763,7 @@ class CursedChest extends en.Interactive {
                                             fastSpots7 = cast var2076.fastSpots;
                                             var var2087: SpotFlags;
                                             var2087 = var2076.fastSpots[var2081];
-                                            if (var2087 != null) {
-                                                var var2091: Int = (var2078 > 31 ? var2087.high : var2087.low);
-                                                var2084 = var2091 & 1 << var2078 != 0;
-                                            } else {
-                                                var2084 = false;
-                                            }
+                                            if (var2087 != null && (var2078 > 31 ? var2087.high : var2087.low) & 1 << var2078 != 0) { var2084 = true; } else { var2084 = false; }
                                         }
                                     } else {
                                         var2084 = true;

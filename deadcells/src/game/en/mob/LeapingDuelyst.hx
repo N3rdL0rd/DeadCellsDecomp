@@ -893,16 +893,7 @@ class LeapingDuelyst extends en.Mob {
                             } else {
                                 fastSpots2 = var288.fastSpots;
                                 var49 = var288.fastSpots[var293];
-                                if (var49 != null) {
-                                    if (var290 > 31) {
-                                        var298 = var49.high;
-                                    } else {
-                                        var298 = var49.low;
-                                    }
-                                    var48 = var298 & 1 << var290 != 0;
-                                } else {
-                                    var48 = false;
-                                }
+                                if (var49 != null && (var290 > 31 ? var49.high : var49.low) & 1 << var290 != 0) { var48 = true; } else { var48 = false; }
                             }
                         } else {
                             var48 = true;
@@ -989,16 +980,7 @@ class LeapingDuelyst extends en.Mob {
                                 } else {
                                     fastSpots3 = var395.fastSpots;
                                     var405 = var395.fastSpots[var400];
-                                    if (var405 != null) {
-                                        if (var397 > 31) {
-                                            var409 = var405.high;
-                                        } else {
-                                            var409 = var405.low;
-                                        }
-                                        var53 = var409 & 1 << var397 != 0;
-                                    } else {
-                                        var53 = false;
-                                    }
+                                    if (var405 != null && (var397 > 31 ? var405.high : var405.low) & 1 << var397 != 0) { var53 = true; } else { var53 = false; }
                                 }
                             } else {
                                 var53 = true;
@@ -1120,16 +1102,7 @@ class LeapingDuelyst extends en.Mob {
                                         } else {
                                             fastSpots4 = var524.fastSpots;
                                             var534 = var524.fastSpots[var529];
-                                            if (var534 != null) {
-                                                if (var526 > 31) {
-                                                    var538 = var534.high;
-                                                } else {
-                                                    var538 = var534.low;
-                                                }
-                                                lib3 = var538 & 1 << var526 != 0;
-                                            } else {
-                                                lib3 = false;
-                                            }
+                                            if (var534 != null && (var526 > 31 ? var534.high : var534.low) & 1 << var526 != 0) { lib3 = true; } else { lib3 = false; }
                                         }
                                     } else {
                                         lib3 = true;
@@ -1229,16 +1202,7 @@ class LeapingDuelyst extends en.Mob {
                                         } else {
                                             fastSpots5 = var646.fastSpots;
                                             var657 = var646.fastSpots[var651];
-                                            if (var657 != null) {
-                                                if (var648 > 31) {
-                                                    var661 = var657.high;
-                                                } else {
-                                                    var661 = var657.low;
-                                                }
-                                                var654 = var661 & 1 << var648 != 0;
-                                            } else {
-                                                var654 = false;
-                                            }
+                                            if (var657 != null && (var648 > 31 ? var657.high : var657.low) & 1 << var648 != 0) { var654 = true; } else { var654 = false; }
                                         }
                                     } else {
                                         var654 = true;

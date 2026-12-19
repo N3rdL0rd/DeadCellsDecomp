@@ -211,12 +211,7 @@ class SmallBlacksmith extends en.inter.Npc {
                         } else {
                             var var45: SpotFlags;
                             var45 = var225.fastSpots[var230];
-                            if (var45 != null) {
-                                var var235: Int = (var227 > 31 ? var45.high : var45.low);
-                                var44 = var235 & 1 << var227 != 0;
-                            } else {
-                                var44 = false;
-                            }
+                            if (var45 != null && (var227 > 31 ? var45.high : var45.low) & 1 << var227 != 0) { var44 = true; } else { var44 = false; }
                         }
                     } else {
                         var44 = true;
@@ -289,12 +284,7 @@ class SmallBlacksmith extends en.inter.Npc {
                             } else {
                                 var var342: SpotFlags;
                                 var342 = var332.fastSpots[var337];
-                                if (var342 != null) {
-                                    var var346: Int = (var334 > 31 ? var342.high : var342.low);
-                                    var49 = var346 & 1 << var334 != 0;
-                                } else {
-                                    var49 = false;
-                                }
+                                if (var342 != null && (var334 > 31 ? var342.high : var342.low) & 1 << var334 != 0) { var49 = true; } else { var49 = false; }
                             }
                         } else {
                             var49 = true;
@@ -446,12 +436,7 @@ class SmallBlacksmith extends en.inter.Npc {
                                         fastSpots2 = cast var461.fastSpots;
                                         var var471: SpotFlags;
                                         var471 = var461.fastSpots[var466];
-                                        if (var471 != null) {
-                                            var var475: Int = (var463 > 31 ? var471.high : var471.low);
-                                            var64 = var475 & 1 << var463 != 0;
-                                        } else {
-                                            var64 = false;
-                                        }
+                                        if (var471 != null && (var463 > 31 ? var471.high : var471.low) & 1 << var463 != 0) { var64 = true; } else { var64 = false; }
                                     }
                                 } else {
                                     var64 = true;
@@ -568,12 +553,7 @@ class SmallBlacksmith extends en.inter.Npc {
                                         fastSpots3 = cast var583.fastSpots;
                                         var var594: SpotFlags;
                                         var594 = var583.fastSpots[var588];
-                                        if (var594 != null) {
-                                            var var598: Int = (var585 > 31 ? var594.high : var594.low);
-                                            var591 = var598 & 1 << var585 != 0;
-                                        } else {
-                                            var591 = false;
-                                        }
+                                        if (var594 != null && (var585 > 31 ? var594.high : var594.low) & 1 << var585 != 0) { var591 = true; } else { var591 = false; }
                                     }
                                 } else {
                                     var591 = true;
@@ -882,12 +862,7 @@ class SmallBlacksmith extends en.inter.Npc {
                         } else {
                             var var1000: SpotFlags;
                             var1000 = var989.fastSpots[var994];
-                            if (var1000 != null) {
-                                var var1004: Int = (var991 > 31 ? var1000.high : var1000.low);
-                                var997 = var1004 & 1 << var991 != 0;
-                            } else {
-                                var997 = false;
-                            }
+                            if (var1000 != null && (var991 > 31 ? var1000.high : var1000.low) & 1 << var991 != 0) { var997 = true; } else { var997 = false; }
                         }
                     } else {
                         var997 = true;
@@ -960,12 +935,7 @@ class SmallBlacksmith extends en.inter.Npc {
                             } else {
                                 var var1114: SpotFlags;
                                 var1114 = var1103.fastSpots[var1108];
-                                if (var1114 != null) {
-                                    var var1118: Int = (var1105 > 31 ? var1114.high : var1114.low);
-                                    var1111 = var1118 & 1 << var1105 != 0;
-                                } else {
-                                    var1111 = false;
-                                }
+                                if (var1114 != null && (var1105 > 31 ? var1114.high : var1114.low) & 1 << var1105 != 0) { var1111 = true; } else { var1111 = false; }
                             }
                         } else {
                             var1111 = true;
@@ -1117,12 +1087,7 @@ class SmallBlacksmith extends en.inter.Npc {
                                         fastSpots4 = cast var1245.fastSpots;
                                         var var1255: SpotFlags;
                                         var1255 = var1245.fastSpots[var1250];
-                                        if (var1255 != null) {
-                                            var var1259: Int = (var1247 > 31 ? var1255.high : var1255.low);
-                                            var73 = var1259 & 1 << var1247 != 0;
-                                        } else {
-                                            var73 = false;
-                                        }
+                                        if (var1255 != null && (var1247 > 31 ? var1255.high : var1255.low) & 1 << var1247 != 0) { var73 = true; } else { var73 = false; }
                                     }
                                 } else {
                                     var73 = true;
@@ -1239,12 +1204,7 @@ class SmallBlacksmith extends en.inter.Npc {
                                         fastSpots5 = cast var1367.fastSpots;
                                         var var1378: SpotFlags;
                                         var1378 = var1367.fastSpots[var1372];
-                                        if (var1378 != null) {
-                                            var var1382: Int = (var1369 > 31 ? var1378.high : var1378.low);
-                                            var1375 = var1382 & 1 << var1369 != 0;
-                                        } else {
-                                            var1375 = false;
-                                        }
+                                        if (var1378 != null && (var1369 > 31 ? var1378.high : var1378.low) & 1 << var1369 != 0) { var1375 = true; } else { var1375 = false; }
                                     }
                                 } else {
                                     var1375 = true;

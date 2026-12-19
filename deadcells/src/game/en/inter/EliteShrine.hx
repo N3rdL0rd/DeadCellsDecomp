@@ -505,12 +505,7 @@ class EliteShrine extends en.Interactive {
                                 } else {
                                     var var48: SpotFlags;
                                     var48 = var254.fastSpots[var259];
-                                    if (var48 != null) {
-                                        var var266: Int = (var256 > 31 ? var48.high : var48.low);
-                                        var47 = var266 & 1 << var256 != 0;
-                                    } else {
-                                        var47 = false;
-                                    }
+                                    if (var48 != null && (var256 > 31 ? var48.high : var48.low) & 1 << var256 != 0) { var47 = true; } else { var47 = false; }
                                 }
                             } else {
                                 var47 = true;
@@ -599,12 +594,7 @@ class EliteShrine extends en.Interactive {
                                     } else {
                                         var var373: SpotFlags;
                                         var373 = var363.fastSpots[var368];
-                                        if (var373 != null) {
-                                            var var377: Int = (var365 > 31 ? var373.high : var373.low);
-                                            var50 = var377 & 1 << var365 != 0;
-                                        } else {
-                                            var50 = false;
-                                        }
+                                        if (var373 != null && (var365 > 31 ? var373.high : var373.low) & 1 << var365 != 0) { var50 = true; } else { var50 = false; }
                                     }
                                 } else {
                                     var50 = true;
@@ -742,12 +732,7 @@ class EliteShrine extends en.Interactive {
                                             } else {
                                                 var var502: SpotFlags;
                                                 var502 = var492.fastSpots[var497];
-                                                if (var502 != null) {
-                                                    var var506: Int = (var494 > 31 ? var502.high : var502.low);
-                                                    var65 = var506 & 1 << var494 != 0;
-                                                } else {
-                                                    var65 = false;
-                                                }
+                                                if (var502 != null && (var494 > 31 ? var502.high : var502.low) & 1 << var494 != 0) { var65 = true; } else { var65 = false; }
                                             }
                                         } else {
                                             var65 = true;
@@ -850,12 +835,7 @@ class EliteShrine extends en.Interactive {
                                             } else {
                                                 var var625: SpotFlags;
                                                 var625 = var614.fastSpots[var619];
-                                                if (var625 != null) {
-                                                    var var629: Int = (var616 > 31 ? var625.high : var625.low);
-                                                    var622 = var629 & 1 << var616 != 0;
-                                                } else {
-                                                    var622 = false;
-                                                }
+                                                if (var625 != null && (var616 > 31 ? var625.high : var625.low) & 1 << var616 != 0) { var622 = true; } else { var622 = false; }
                                             }
                                         } else {
                                             var622 = true;
@@ -1139,12 +1119,7 @@ class EliteShrine extends en.Interactive {
                             } else {
                                 var var48: SpotFlags;
                                 var48 = var226.fastSpots[var231];
-                                if (var48 != null) {
-                                    var var238: Int = (var228 > 31 ? var48.high : var48.low);
-                                    var47 = var238 & 1 << var228 != 0;
-                                } else {
-                                    var47 = false;
-                                }
+                                if (var48 != null && (var228 > 31 ? var48.high : var48.low) & 1 << var228 != 0) { var47 = true; } else { var47 = false; }
                             }
                         } else {
                             var47 = true;
@@ -1233,12 +1208,7 @@ class EliteShrine extends en.Interactive {
                                 } else {
                                     var var345: SpotFlags;
                                     var345 = var335.fastSpots[var340];
-                                    if (var345 != null) {
-                                        var var349: Int = (var337 > 31 ? var345.high : var345.low);
-                                        var50 = var349 & 1 << var337 != 0;
-                                    } else {
-                                        var50 = false;
-                                    }
+                                    if (var345 != null && (var337 > 31 ? var345.high : var345.low) & 1 << var337 != 0) { var50 = true; } else { var50 = false; }
                                 }
                             } else {
                                 var50 = true;
@@ -1376,12 +1346,7 @@ class EliteShrine extends en.Interactive {
                                         } else {
                                             var var474: SpotFlags;
                                             var474 = var464.fastSpots[var469];
-                                            if (var474 != null) {
-                                                var var478: Int = (var466 > 31 ? var474.high : var474.low);
-                                                var65 = var478 & 1 << var466 != 0;
-                                            } else {
-                                                var65 = false;
-                                            }
+                                            if (var474 != null && (var466 > 31 ? var474.high : var474.low) & 1 << var466 != 0) { var65 = true; } else { var65 = false; }
                                         }
                                     } else {
                                         var65 = true;
@@ -1484,12 +1449,7 @@ class EliteShrine extends en.Interactive {
                                         } else {
                                             var var597: SpotFlags;
                                             var597 = var586.fastSpots[var591];
-                                            if (var597 != null) {
-                                                var var601: Int = (var588 > 31 ? var597.high : var597.low);
-                                                var594 = var601 & 1 << var588 != 0;
-                                            } else {
-                                                var594 = false;
-                                            }
+                                            if (var597 != null && (var588 > 31 ? var597.high : var597.low) & 1 << var588 != 0) { var594 = true; } else { var594 = false; }
                                         }
                                     } else {
                                         var594 = true;

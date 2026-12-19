@@ -215,12 +215,7 @@ class ShieldPylon extends en.Interactive {
                         } else {
                             var var42: SpotFlags;
                             var42 = var227.fastSpots[var232];
-                            if (var42 != null) {
-                                var var237: Int = (var229 > 31 ? var42.high : var42.low);
-                                var41 = var237 & 1 << var229 != 0;
-                            } else {
-                                var41 = false;
-                            }
+                            if (var42 != null && (var229 > 31 ? var42.high : var42.low) & 1 << var229 != 0) { var41 = true; } else { var41 = false; }
                         }
                     } else {
                         var41 = true;
@@ -293,12 +288,7 @@ class ShieldPylon extends en.Interactive {
                             } else {
                                 var var344: SpotFlags;
                                 var344 = var334.fastSpots[var339];
-                                if (var344 != null) {
-                                    var var348: Int = (var336 > 31 ? var344.high : var344.low);
-                                    var46 = var348 & 1 << var336 != 0;
-                                } else {
-                                    var46 = false;
-                                }
+                                if (var344 != null && (var336 > 31 ? var344.high : var344.low) & 1 << var336 != 0) { var46 = true; } else { var46 = false; }
                             }
                         } else {
                             var46 = true;
@@ -436,12 +426,7 @@ class ShieldPylon extends en.Interactive {
                                     } else {
                                         var var473: SpotFlags;
                                         var473 = var463.fastSpots[var468];
-                                        if (var473 != null) {
-                                            var var477: Int = (var465 > 31 ? var473.high : var473.low);
-                                            var61 = var477 & 1 << var465 != 0;
-                                        } else {
-                                            var61 = false;
-                                        }
+                                        if (var473 != null && (var465 > 31 ? var473.high : var473.low) & 1 << var465 != 0) { var61 = true; } else { var61 = false; }
                                     }
                                 } else {
                                     var61 = true;
@@ -544,12 +529,7 @@ class ShieldPylon extends en.Interactive {
                                     } else {
                                         var var596: SpotFlags;
                                         var596 = var585.fastSpots[var590];
-                                        if (var596 != null) {
-                                            var var600: Int = (var587 > 31 ? var596.high : var596.low);
-                                            var593 = var600 & 1 << var587 != 0;
-                                        } else {
-                                            var593 = false;
-                                        }
+                                        if (var596 != null && (var587 > 31 ? var596.high : var596.low) & 1 << var587 != 0) { var593 = true; } else { var593 = false; }
                                     }
                                 } else {
                                     var593 = true;

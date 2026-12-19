@@ -99,12 +99,8 @@ class FloatingPlatform extends en.Interactive {
             } else {
                 var var14: SpotFlags;
                 var14 = var6.fastSpots[var47];
-                if (var14 != null) {
-                    var var52: Int = (31 < 15 ? var14.high : var14.low);
-                    var13 = var52 & 1 << 15 != 0;
-                } else {
-                    var13 = false;
-                }
+                var spotK: Int = 15;
+                if (var14 != null && (spotK > 31 ? var14.high : var14.low) & 1 << spotK != 0) { var13 = true; } else { var13 = false; }
             }
             if (!var13) {
                 var var11: LevelMap = (this._level == null ? null : this._level.map);
@@ -119,12 +115,8 @@ class FloatingPlatform extends en.Interactive {
             } else {
                 var var77: SpotFlags;
                 var77 = var65.fastSpots[var72];
-                if (var77 != null) {
-                    var var81: Int = (31 < 14 ? var77.high : var77.low);
-                    var22 = var81 & 1 << 14 != 0;
-                } else {
-                    var22 = false;
-                }
+                var spotK2: Int = 14;
+                if (var77 != null && (spotK2 > 31 ? var77.high : var77.low) & 1 << spotK2 != 0) { var22 = true; } else { var22 = false; }
             }
             if (!var22) {
                 var var21: LevelMap = (this._level == null ? null : this._level.map);
@@ -139,12 +131,8 @@ class FloatingPlatform extends en.Interactive {
             } else {
                 var var108: SpotFlags;
                 var108 = var95.fastSpots[var103];
-                if (var108 != null) {
-                    var var112: Int = (31 < 20 ? var108.high : var108.low);
-                    var26 = var112 & 1 << 20 != 0;
-                } else {
-                    var26 = false;
-                }
+                var spotK3: Int = 20;
+                if (var108 != null && (spotK3 > 31 ? var108.high : var108.low) & 1 << spotK3 != 0) { var26 = true; } else { var26 = false; }
             }
             if (!var26) {
                 var var25: LevelMap = (this._level == null ? null : this._level.map);
@@ -159,12 +147,8 @@ class FloatingPlatform extends en.Interactive {
             } else {
                 var var139: SpotFlags;
                 var139 = var127.fastSpots[var134];
-                if (var139 != null) {
-                    var var143: Int = (31 < 19 ? var139.high : var139.low);
-                    var30 = var143 & 1 << 19 != 0;
-                } else {
-                    var30 = false;
-                }
+                var spotK4: Int = 19;
+                if (var139 != null && (spotK4 > 31 ? var139.high : var139.low) & 1 << spotK4 != 0) { var30 = true; } else { var30 = false; }
             }
             if (!var30) {
                 var var29: LevelMap = (this._level == null ? null : this._level.map);
@@ -195,12 +179,8 @@ class FloatingPlatform extends en.Interactive {
             var199 = false;
         } else {
             var var202: SpotFlags = var186.fastSpots[var196];
-            if (var202 != null) {
-                var var206: Int = (31 < 15 ? var202.high : var202.low);
-                var199 = var206 & 1 << 15 != 0;
-            } else {
-                var199 = false;
-            }
+            var spotK5: Int = 15;
+            if (var202 != null && (spotK5 > 31 ? var202.high : var202.low) & 1 << spotK5 != 0) { var199 = true; } else { var199 = false; }
         }
         if (!var199) {
             var var212: LevelMap = (this._level == null ? null : this._level.map);
@@ -213,12 +193,8 @@ class FloatingPlatform extends en.Interactive {
             var236 = false;
         } else {
             var var239: SpotFlags = var224.fastSpots[var233];
-            if (var239 != null) {
-                var var243: Int = (31 < 14 ? var239.high : var239.low);
-                var236 = var243 & 1 << 14 != 0;
-            } else {
-                var236 = false;
-            }
+            var spotK6: Int = 14;
+            if (var239 != null && (spotK6 > 31 ? var239.high : var239.low) & 1 << spotK6 != 0) { var236 = true; } else { var236 = false; }
         }
         if (!var236) {
             var var249: LevelMap = (this._level == null ? null : this._level.map);
@@ -231,12 +207,8 @@ class FloatingPlatform extends en.Interactive {
             var273 = false;
         } else {
             var var276: SpotFlags = var259.fastSpots[var270];
-            if (var276 != null) {
-                var var280: Int = (31 < 20 ? var276.high : var276.low);
-                var273 = var280 & 1 << 20 != 0;
-            } else {
-                var273 = false;
-            }
+            var spotK7: Int = 20;
+            if (var276 != null && (spotK7 > 31 ? var276.high : var276.low) & 1 << spotK7 != 0) { var273 = true; } else { var273 = false; }
         }
         if (!var273) {
             var var286: LevelMap = (this._level == null ? null : this._level.map);
@@ -249,12 +221,8 @@ class FloatingPlatform extends en.Interactive {
             var310 = false;
         } else {
             var var313: SpotFlags = var298.fastSpots[var307];
-            if (var313 != null) {
-                var var317: Int = (31 < 19 ? var313.high : var313.low);
-                var310 = var317 & 1 << 19 != 0;
-            } else {
-                var310 = false;
-            }
+            var spotK8: Int = 19;
+            if (var313 != null && (spotK8 > 31 ? var313.high : var313.low) & 1 << spotK8 != 0) { var310 = true; } else { var310 = false; }
         }
         if (!var310) {
             var var323: LevelMap = (this._level == null ? null : this._level.map);
@@ -287,16 +255,8 @@ class FloatingPlatform extends en.Interactive {
                         var17 = false;
                     } else {
                         var18 = var11.fastSpots[var30];
-                        if (var18 != null) {
-                            if (31 < 23) {
-                                var35 = var18.high;
-                            } else {
-                                var35 = var18.low;
-                            }
-                            var17 = var35 & 1 << 23 != 0;
-                        } else {
-                            var17 = false;
-                        }
+                        var spotK9: Int = 23;
+                        if (var18 != null && (spotK9 > 31 ? var18.high : var18.low) & 1 << spotK9 != 0) { var17 = true; } else { var17 = false; }
                     }
                     var40 = !var17;
                 } else {

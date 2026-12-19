@@ -398,16 +398,8 @@ class Duelist extends en.Mob {
                     var27 = false;
                 } else {
                     var28 = var23.fastSpots[var132];
-                    if (var28 != null) {
-                        if (31 < 17) {
-                            var137 = var28.high;
-                        } else {
-                            var137 = var28.low;
-                        }
-                        var27 = var137 & 1 << 17 != 0;
-                    } else {
-                        var27 = false;
-                    }
+                    var spotK: Int = 17;
+                    if (var28 != null && (spotK > 31 ? var28.high : var28.low) & 1 << spotK != 0) { var27 = true; } else { var27 = false; }
                 }
                 var142 = !var27;
             } else {
@@ -427,16 +419,8 @@ class Duelist extends en.Mob {
                 var166 = false;
             } else {
                 var169 = var146.fastSpots[var163];
-                if (var169 != null) {
-                    if (31 < 17) {
-                        var173 = var169.high;
-                    } else {
-                        var173 = var169.low;
-                    }
-                    var166 = var173 & 1 << 17 != 0;
-                } else {
-                    var166 = false;
-                }
+                var spotK2: Int = 17;
+                if (var169 != null && (spotK2 > 31 ? var169.high : var169.low) & 1 << spotK2 != 0) { var166 = true; } else { var166 = false; }
             }
             return !var166;
         }

@@ -580,12 +580,8 @@ class KingsFinger extends en.Mob {
                 } else {
                     var var17: SpotFlags;
                     var17 = var9.fastSpots[var64];
-                    if (var17 != null) {
-                        var var69: Int = (31 < 17 ? var17.high : var17.low);
-                        var16 = var69 & 1 << 17 != 0;
-                    } else {
-                        var16 = false;
-                    }
+                    var spotK: Int = 17;
+                    if (var17 != null && (spotK > 31 ? var17.high : var17.low) & 1 << spotK != 0) { var16 = true; } else { var16 = false; }
                 }
                 var var22: Bool;
                 if (!var16) {
@@ -597,12 +593,8 @@ class KingsFinger extends en.Mob {
                     } else {
                         var var88: SpotFlags;
                         var88 = var14.fastSpots[var83];
-                        if (var88 != null) {
-                            var var92: Int = (31 < 17 ? var88.high : var88.low);
-                            var22 = var92 & 1 << 17 != 0;
-                        } else {
-                            var22 = false;
-                        }
+                        var spotK2: Int = 17;
+                        if (var88 != null && (spotK2 > 31 ? var88.high : var88.low) & 1 << spotK2 != 0) { var22 = true; } else { var22 = false; }
                     }
                 } else {
                     var22 = true;
@@ -617,12 +609,8 @@ class KingsFinger extends en.Mob {
                     } else {
                         var var114: SpotFlags;
                         var114 = var98.fastSpots[var109];
-                        if (var114 != null) {
-                            var var118: Int = (31 < 17 ? var114.high : var114.low);
-                            var23 = var118 & 1 << 17 != 0;
-                        } else {
-                            var23 = false;
-                        }
+                        var spotK3: Int = 17;
+                        if (var114 != null && (spotK3 > 31 ? var114.high : var114.low) & 1 << spotK3 != 0) { var23 = true; } else { var23 = false; }
                     }
                 } else {
                     var23 = true;
@@ -637,12 +625,8 @@ class KingsFinger extends en.Mob {
                     } else {
                         var var142: SpotFlags;
                         var142 = var124.fastSpots[var137];
-                        if (var142 != null) {
-                            var var146: Int = (31 < 17 ? var142.high : var142.low);
-                            var24 = var146 & 1 << 17 != 0;
-                        } else {
-                            var24 = false;
-                        }
+                        var spotK4: Int = 17;
+                        if (var142 != null && (spotK4 > 31 ? var142.high : var142.low) & 1 << spotK4 != 0) { var24 = true; } else { var24 = false; }
                     }
                 } else {
                     var24 = true;

@@ -631,16 +631,8 @@ class Runner extends en.Mob {
                             var39 = false;
                         } else {
                             var40 = var143.fastSpots[var150];
-                            if (var40 != null) {
-                                if (31 < 17) {
-                                    var157 = var40.high;
-                                } else {
-                                    var157 = var40.low;
-                                }
-                                var39 = var157 & 1 << 17 != 0;
-                            } else {
-                                var39 = false;
-                            }
+                            var spotK: Int = 17;
+                            if (var40 != null && (spotK > 31 ? var40.high : var40.low) & 1 << spotK != 0) { var39 = true; } else { var39 = false; }
                         }
                         var162 = !var39;
                     } else {

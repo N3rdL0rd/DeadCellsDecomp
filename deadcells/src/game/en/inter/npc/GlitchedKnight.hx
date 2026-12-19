@@ -316,12 +316,7 @@ class GlitchedKnight extends en.inter.Npc {
                         } else {
                             var var45: SpotFlags;
                             var45 = var252.fastSpots[var257];
-                            if (var45 != null) {
-                                var var262: Int = (var254 > 31 ? var45.high : var45.low);
-                                var44 = var262 & 1 << var254 != 0;
-                            } else {
-                                var44 = false;
-                            }
+                            if (var45 != null && (var254 > 31 ? var45.high : var45.low) & 1 << var254 != 0) { var44 = true; } else { var44 = false; }
                         }
                     } else {
                         var44 = true;
@@ -394,12 +389,7 @@ class GlitchedKnight extends en.inter.Npc {
                             } else {
                                 var var369: SpotFlags;
                                 var369 = var359.fastSpots[var364];
-                                if (var369 != null) {
-                                    var var373: Int = (var361 > 31 ? var369.high : var369.low);
-                                    var49 = var373 & 1 << var361 != 0;
-                                } else {
-                                    var49 = false;
-                                }
+                                if (var369 != null && (var361 > 31 ? var369.high : var369.low) & 1 << var361 != 0) { var49 = true; } else { var49 = false; }
                             }
                         } else {
                             var49 = true;
@@ -537,12 +527,7 @@ class GlitchedKnight extends en.inter.Npc {
                                     } else {
                                         var var498: SpotFlags;
                                         var498 = var488.fastSpots[var493];
-                                        if (var498 != null) {
-                                            var var502: Int = (var490 > 31 ? var498.high : var498.low);
-                                            var64 = var502 & 1 << var490 != 0;
-                                        } else {
-                                            var64 = false;
-                                        }
+                                        if (var498 != null && (var490 > 31 ? var498.high : var498.low) & 1 << var490 != 0) { var64 = true; } else { var64 = false; }
                                     }
                                 } else {
                                     var64 = true;
@@ -645,12 +630,7 @@ class GlitchedKnight extends en.inter.Npc {
                                     } else {
                                         var var621: SpotFlags;
                                         var621 = var610.fastSpots[var615];
-                                        if (var621 != null) {
-                                            var var625: Int = (var612 > 31 ? var621.high : var621.low);
-                                            var618 = var625 & 1 << var612 != 0;
-                                        } else {
-                                            var618 = false;
-                                        }
+                                        if (var621 != null && (var612 > 31 ? var621.high : var621.low) & 1 << var612 != 0) { var618 = true; } else { var618 = false; }
                                     }
                                 } else {
                                     var618 = true;

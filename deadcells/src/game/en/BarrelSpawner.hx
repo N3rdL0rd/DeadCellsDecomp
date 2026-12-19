@@ -194,12 +194,7 @@ class BarrelSpawner extends Entity {
                                     } else {
                                         var var56: SpotFlags;
                                         var56 = var345.fastSpots[var350];
-                                        if (var56 != null) {
-                                            var var355: Int = (var347 > 31 ? var56.high : var56.low);
-                                            var55 = var355 & 1 << var347 != 0;
-                                        } else {
-                                            var55 = false;
-                                        }
+                                        if (var56 != null && (var347 > 31 ? var56.high : var56.low) & 1 << var347 != 0) { var55 = true; } else { var55 = false; }
                                     }
                                 } else {
                                     var55 = true;
@@ -272,12 +267,7 @@ class BarrelSpawner extends Entity {
                                         } else {
                                             var var462: SpotFlags;
                                             var462 = var452.fastSpots[var457];
-                                            if (var462 != null) {
-                                                var var466: Int = (var454 > 31 ? var462.high : var462.low);
-                                                var60 = var466 & 1 << var454 != 0;
-                                            } else {
-                                                var60 = false;
-                                            }
+                                            if (var462 != null && (var454 > 31 ? var462.high : var462.low) & 1 << var454 != 0) { var60 = true; } else { var60 = false; }
                                         }
                                     } else {
                                         var60 = true;
@@ -415,12 +405,7 @@ class BarrelSpawner extends Entity {
                                                 } else {
                                                     var var591: SpotFlags;
                                                     var591 = var581.fastSpots[var586];
-                                                    if (var591 != null) {
-                                                        var var595: Int = (var583 > 31 ? var591.high : var591.low);
-                                                        var75 = var595 & 1 << var583 != 0;
-                                                    } else {
-                                                        var75 = false;
-                                                    }
+                                                    if (var591 != null && (var583 > 31 ? var591.high : var591.low) & 1 << var583 != 0) { var75 = true; } else { var75 = false; }
                                                 }
                                             } else {
                                                 var75 = true;
@@ -523,12 +508,7 @@ class BarrelSpawner extends Entity {
                                                 } else {
                                                     var var714: SpotFlags;
                                                     var714 = var703.fastSpots[var708];
-                                                    if (var714 != null) {
-                                                        var var718: Int = (var705 > 31 ? var714.high : var714.low);
-                                                        var711 = var718 & 1 << var705 != 0;
-                                                    } else {
-                                                        var711 = false;
-                                                    }
+                                                    if (var714 != null && (var705 > 31 ? var714.high : var714.low) & 1 << var705 != 0) { var711 = true; } else { var711 = false; }
                                                 }
                                             } else {
                                                 var711 = true;

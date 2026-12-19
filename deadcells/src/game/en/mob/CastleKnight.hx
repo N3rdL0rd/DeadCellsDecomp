@@ -1173,12 +1173,7 @@ class CastleKnight extends en.Mob {
                                         fastSpots2 = cast var905.fastSpots;
                                         var var62: SpotFlags;
                                         var62 = var905.fastSpots[var910];
-                                        if (var62 != null) {
-                                            var var918: Int = (var907 > 31 ? var62.high : var62.low);
-                                            var61 = var918 & 1 << var907 != 0;
-                                        } else {
-                                            var61 = false;
-                                        }
+                                        if (var62 != null && (var907 > 31 ? var62.high : var62.low) & 1 << var907 != 0) { var61 = true; } else { var61 = false; }
                                     }
                                 } else {
                                     var61 = true;
@@ -1281,12 +1276,7 @@ class CastleKnight extends en.Mob {
                                             fastSpots3 = cast var1015.fastSpots;
                                             var var1025: SpotFlags;
                                             var1025 = var1015.fastSpots[var1020];
-                                            if (var1025 != null) {
-                                                var var1029: Int = (var1017 > 31 ? var1025.high : var1025.low);
-                                                var64 = var1029 & 1 << var1017 != 0;
-                                            } else {
-                                                var64 = false;
-                                            }
+                                            if (var1025 != null && (var1017 > 31 ? var1025.high : var1025.low) & 1 << var1017 != 0) { var64 = true; } else { var64 = false; }
                                         }
                                     } else {
                                         var64 = true;
@@ -1438,12 +1428,7 @@ class CastleKnight extends en.Mob {
                                                     fastSpots4 = cast var1144.fastSpots;
                                                     var var1154: SpotFlags;
                                                     var1154 = var1144.fastSpots[var1149];
-                                                    if (var1154 != null) {
-                                                        var var1158: Int = (var1146 > 31 ? var1154.high : var1154.low);
-                                                        var79 = var1158 & 1 << var1146 != 0;
-                                                    } else {
-                                                        var79 = false;
-                                                    }
+                                                    if (var1154 != null && (var1146 > 31 ? var1154.high : var1154.low) & 1 << var1146 != 0) { var79 = true; } else { var79 = false; }
                                                 }
                                             } else {
                                                 var79 = true;
@@ -1560,12 +1545,7 @@ class CastleKnight extends en.Mob {
                                                     fastSpots5 = cast var1266.fastSpots;
                                                     var var1277: SpotFlags;
                                                     var1277 = var1266.fastSpots[var1271];
-                                                    if (var1277 != null) {
-                                                        var var1281: Int = (var1268 > 31 ? var1277.high : var1277.low);
-                                                        var1274 = var1281 & 1 << var1268 != 0;
-                                                    } else {
-                                                        var1274 = false;
-                                                    }
+                                                    if (var1277 != null && (var1268 > 31 ? var1277.high : var1277.low) & 1 << var1268 != 0) { var1274 = true; } else { var1274 = false; }
                                                 }
                                             } else {
                                                 var1274 = true;

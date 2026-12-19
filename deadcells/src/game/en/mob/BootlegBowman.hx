@@ -517,12 +517,7 @@ class BootlegBowman extends en.mob.BootlegBase {
                                     var var46: SpotFlags;
                                     var46 = var286.fastSpots[var291];
                                     var var305: Bool;
-                                    if (var46 != null) {
-                                        var var300: Int = (var288 > 31 ? var46.high : var46.low);
-                                        var305 = var300 & 1 << var288 != 0;
-                                    } else {
-                                        var305 = false;
-                                    }
+                                    if (var46 != null && (var288 > 31 ? var46.high : var46.low) & 1 << var288 != 0) { var305 = true; } else { var305 = false; }
                                     var196 = var305;
                                 }
                             } else {
@@ -616,12 +611,7 @@ class BootlegBowman extends en.mob.BootlegBase {
                                         var var417: SpotFlags;
                                         var417 = var406.fastSpots[var411];
                                         var var426: Bool;
-                                        if (var417 != null) {
-                                            var var421: Int = (var408 > 31 ? var417.high : var417.low);
-                                            var426 = var421 & 1 << var408 != 0;
-                                        } else {
-                                            var426 = false;
-                                        }
+                                        if (var417 != null && (var408 > 31 ? var417.high : var417.low) & 1 << var408 != 0) { var426 = true; } else { var426 = false; }
                                         var312 = var426;
                                     }
                                 } else {
@@ -769,12 +759,7 @@ class BootlegBowman extends en.mob.BootlegBase {
                                                 var var554: SpotFlags;
                                                 var554 = var543.fastSpots[var548];
                                                 var var563: Bool;
-                                                if (var554 != null) {
-                                                    var var558: Int = (var545 > 31 ? var554.high : var554.low);
-                                                    var563 = var558 & 1 << var545 != 0;
-                                                } else {
-                                                    var563 = false;
-                                                }
+                                                if (var554 != null && (var545 > 31 ? var554.high : var554.low) & 1 << var545 != 0) { var563 = true; } else { var563 = false; }
                                                 var55 = var563;
                                             }
                                         } else {
@@ -882,12 +867,7 @@ class BootlegBowman extends en.mob.BootlegBase {
                                                 var var685: SpotFlags;
                                                 var685 = var674.fastSpots[var679];
                                                 var var694: Bool;
-                                                if (var685 != null) {
-                                                    var var689: Int = (var676 > 31 ? var685.high : var685.low);
-                                                    var694 = var689 & 1 << var676 != 0;
-                                                } else {
-                                                    var694 = false;
-                                                }
+                                                if (var685 != null && (var676 > 31 ? var685.high : var685.low) & 1 << var676 != 0) { var694 = true; } else { var694 = false; }
                                                 var579 = var694;
                                             }
                                         } else {

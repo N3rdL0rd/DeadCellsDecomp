@@ -795,12 +795,7 @@ class Indulgence extends Power {
                                     fastSpots2 = cast var247.fastSpots;
                                     var var51: SpotFlags;
                                     var51 = var247.fastSpots[var252];
-                                    if (var51 != null) {
-                                        var var260: Int = (var249 > 31 ? var51.high : var51.low);
-                                        var50 = var260 & 1 << var249 != 0;
-                                    } else {
-                                        var50 = false;
-                                    }
+                                    if (var51 != null && (var249 > 31 ? var51.high : var51.low) & 1 << var249 != 0) { var50 = true; } else { var50 = false; }
                                 }
                             } else {
                                 var50 = true;
@@ -895,12 +890,7 @@ class Indulgence extends Power {
                                         fastSpots3 = cast var357.fastSpots;
                                         var var367: SpotFlags;
                                         var367 = var357.fastSpots[var362];
-                                        if (var367 != null) {
-                                            var var371: Int = (var359 > 31 ? var367.high : var367.low);
-                                            var53 = var371 & 1 << var359 != 0;
-                                        } else {
-                                            var53 = false;
-                                        }
+                                        if (var367 != null && (var359 > 31 ? var367.high : var367.low) & 1 << var359 != 0) { var53 = true; } else { var53 = false; }
                                     }
                                 } else {
                                     var53 = true;
@@ -1044,12 +1034,7 @@ class Indulgence extends Power {
                                                 fastSpots4 = cast var486.fastSpots;
                                                 var var496: SpotFlags;
                                                 var496 = var486.fastSpots[var491];
-                                                if (var496 != null) {
-                                                    var var500: Int = (var488 > 31 ? var496.high : var496.low);
-                                                    var68 = var500 & 1 << var488 != 0;
-                                                } else {
-                                                    var68 = false;
-                                                }
+                                                if (var496 != null && (var488 > 31 ? var496.high : var496.low) & 1 << var488 != 0) { var68 = true; } else { var68 = false; }
                                             }
                                         } else {
                                             var68 = true;
@@ -1158,12 +1143,7 @@ class Indulgence extends Power {
                                                 fastSpots5 = cast var608.fastSpots;
                                                 var var619: SpotFlags;
                                                 var619 = var608.fastSpots[var613];
-                                                if (var619 != null) {
-                                                    var var623: Int = (var610 > 31 ? var619.high : var619.low);
-                                                    var616 = var623 & 1 << var610 != 0;
-                                                } else {
-                                                    var616 = false;
-                                                }
+                                                if (var619 != null && (var610 > 31 ? var619.high : var619.low) & 1 << var610 != 0) { var616 = true; } else { var616 = false; }
                                             }
                                         } else {
                                             var616 = true;

@@ -592,12 +592,7 @@ class ZDoor extends en.Interactive {
                                 } else {
                                     var var53: SpotFlags;
                                     var53 = var290.fastSpots[var295];
-                                    if (var53 != null) {
-                                        var var302: Int = (var292 > 31 ? var53.high : var53.low);
-                                        var52 = var302 & 1 << var292 != 0;
-                                    } else {
-                                        var52 = false;
-                                    }
+                                    if (var53 != null && (var292 > 31 ? var53.high : var53.low) & 1 << var292 != 0) { var52 = true; } else { var52 = false; }
                                 }
                             } else {
                                 var52 = true;
@@ -686,12 +681,7 @@ class ZDoor extends en.Interactive {
                                     } else {
                                         var var409: SpotFlags;
                                         var409 = var399.fastSpots[var404];
-                                        if (var409 != null) {
-                                            var var413: Int = (var401 > 31 ? var409.high : var409.low);
-                                            var55 = var413 & 1 << var401 != 0;
-                                        } else {
-                                            var55 = false;
-                                        }
+                                        if (var409 != null && (var401 > 31 ? var409.high : var409.low) & 1 << var401 != 0) { var55 = true; } else { var55 = false; }
                                     }
                                 } else {
                                     var55 = true;
@@ -829,12 +819,7 @@ class ZDoor extends en.Interactive {
                                             } else {
                                                 var var538: SpotFlags;
                                                 var538 = var528.fastSpots[var533];
-                                                if (var538 != null) {
-                                                    var var542: Int = (var530 > 31 ? var538.high : var538.low);
-                                                    var70 = var542 & 1 << var530 != 0;
-                                                } else {
-                                                    var70 = false;
-                                                }
+                                                if (var538 != null && (var530 > 31 ? var538.high : var538.low) & 1 << var530 != 0) { var70 = true; } else { var70 = false; }
                                             }
                                         } else {
                                             var70 = true;
@@ -937,12 +922,7 @@ class ZDoor extends en.Interactive {
                                             } else {
                                                 var var661: SpotFlags;
                                                 var661 = var650.fastSpots[var655];
-                                                if (var661 != null) {
-                                                    var var665: Int = (var652 > 31 ? var661.high : var661.low);
-                                                    var658 = var665 & 1 << var652 != 0;
-                                                } else {
-                                                    var658 = false;
-                                                }
+                                                if (var661 != null && (var652 > 31 ? var661.high : var661.low) & 1 << var652 != 0) { var658 = true; } else { var658 = false; }
                                             }
                                         } else {
                                             var658 = true;

@@ -276,12 +276,7 @@ class Examinable extends en.Interactive {
                 } else {
                     var var47: SpotFlags;
                     var47 = var284.fastSpots[var289];
-                    if (var47 != null) {
-                        var var294: Int = (var286 > 31 ? var47.high : var47.low);
-                        var46 = var294 & 1 << var286 != 0;
-                    } else {
-                        var46 = false;
-                    }
+                    if (var47 != null && (var286 > 31 ? var47.high : var47.low) & 1 << var286 != 0) { var46 = true; } else { var46 = false; }
                 }
             } else {
                 var46 = true;
@@ -354,12 +349,7 @@ class Examinable extends en.Interactive {
                     } else {
                         var var401: SpotFlags;
                         var401 = var391.fastSpots[var396];
-                        if (var401 != null) {
-                            var var405: Int = (var393 > 31 ? var401.high : var401.low);
-                            var50 = var405 & 1 << var393 != 0;
-                        } else {
-                            var50 = false;
-                        }
+                        if (var401 != null && (var393 > 31 ? var401.high : var401.low) & 1 << var393 != 0) { var50 = true; } else { var50 = false; }
                     }
                 } else {
                     var50 = true;
@@ -485,12 +475,7 @@ class Examinable extends en.Interactive {
                         } else {
                             var var530: SpotFlags;
                             var530 = var520.fastSpots[var525];
-                            if (var530 != null) {
-                                var var534: Int = (var522 > 31 ? var530.high : var530.low);
-                                var65 = var534 & 1 << var522 != 0;
-                            } else {
-                                var65 = false;
-                            }
+                            if (var530 != null && (var522 > 31 ? var530.high : var530.low) & 1 << var522 != 0) { var65 = true; } else { var65 = false; }
                         }
                     } else {
                         var65 = true;
@@ -593,12 +578,7 @@ class Examinable extends en.Interactive {
                         } else {
                             var var653: SpotFlags;
                             var653 = var642.fastSpots[var647];
-                            if (var653 != null) {
-                                var var657: Int = (var644 > 31 ? var653.high : var653.low);
-                                var650 = var657 & 1 << var644 != 0;
-                            } else {
-                                var650 = false;
-                            }
+                            if (var653 != null && (var644 > 31 ? var653.high : var653.low) & 1 << var644 != 0) { var650 = true; } else { var650 = false; }
                         }
                     } else {
                         var650 = true;
@@ -957,12 +937,7 @@ class Examinable extends en.Interactive {
                                 } else {
                                     var var51: SpotFlags;
                                     var51 = var264.fastSpots[var269];
-                                    if (var51 != null) {
-                                        var var276: Int = (var266 > 31 ? var51.high : var51.low);
-                                        var50 = var276 & 1 << var266 != 0;
-                                    } else {
-                                        var50 = false;
-                                    }
+                                    if (var51 != null && (var266 > 31 ? var51.high : var51.low) & 1 << var266 != 0) { var50 = true; } else { var50 = false; }
                                 }
                             } else {
                                 var50 = true;
@@ -1051,12 +1026,7 @@ class Examinable extends en.Interactive {
                                     } else {
                                         var var383: SpotFlags;
                                         var383 = var373.fastSpots[var378];
-                                        if (var383 != null) {
-                                            var var387: Int = (var375 > 31 ? var383.high : var383.low);
-                                            var53 = var387 & 1 << var375 != 0;
-                                        } else {
-                                            var53 = false;
-                                        }
+                                        if (var383 != null && (var375 > 31 ? var383.high : var383.low) & 1 << var375 != 0) { var53 = true; } else { var53 = false; }
                                     }
                                 } else {
                                     var53 = true;
@@ -1194,12 +1164,7 @@ class Examinable extends en.Interactive {
                                             } else {
                                                 var var512: SpotFlags;
                                                 var512 = var502.fastSpots[var507];
-                                                if (var512 != null) {
-                                                    var var516: Int = (var504 > 31 ? var512.high : var512.low);
-                                                    var68 = var516 & 1 << var504 != 0;
-                                                } else {
-                                                    var68 = false;
-                                                }
+                                                if (var512 != null && (var504 > 31 ? var512.high : var512.low) & 1 << var504 != 0) { var68 = true; } else { var68 = false; }
                                             }
                                         } else {
                                             var68 = true;
@@ -1302,12 +1267,7 @@ class Examinable extends en.Interactive {
                                             } else {
                                                 var var635: SpotFlags;
                                                 var635 = var624.fastSpots[var629];
-                                                if (var635 != null) {
-                                                    var var639: Int = (var626 > 31 ? var635.high : var635.low);
-                                                    var632 = var639 & 1 << var626 != 0;
-                                                } else {
-                                                    var632 = false;
-                                                }
+                                                if (var635 != null && (var626 > 31 ? var635.high : var635.low) & 1 << var626 != 0) { var632 = true; } else { var632 = false; }
                                             }
                                         } else {
                                             var632 = true;

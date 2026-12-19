@@ -943,12 +943,7 @@ class Pulley extends en.LevelTrap {
                         } else {
                             var var51: SpotFlags;
                             var51 = var855.fastSpots[var860];
-                            if (var51 != null) {
-                                var var868: Int = (var857 > 31 ? var51.high : var51.low);
-                                var50 = var868 & 1 << var857 != 0;
-                            } else {
-                                var50 = false;
-                            }
+                            if (var51 != null && (var857 > 31 ? var51.high : var51.low) & 1 << var857 != 0) { var50 = true; } else { var50 = false; }
                         }
                     } else {
                         var50 = true;
@@ -1021,12 +1016,7 @@ class Pulley extends en.LevelTrap {
                             } else {
                                 var var975: SpotFlags;
                                 var975 = var965.fastSpots[var970];
-                                if (var975 != null) {
-                                    var var979: Int = (var967 > 31 ? var975.high : var975.low);
-                                    var53 = var979 & 1 << var967 != 0;
-                                } else {
-                                    var53 = false;
-                                }
+                                if (var975 != null && (var967 > 31 ? var975.high : var975.low) & 1 << var967 != 0) { var53 = true; } else { var53 = false; }
                             }
                         } else {
                             var53 = true;
@@ -1166,12 +1156,7 @@ class Pulley extends en.LevelTrap {
                                         fastSpots2 = cast var1094.fastSpots;
                                         var var1104: SpotFlags;
                                         var1104 = var1094.fastSpots[var1099];
-                                        if (var1104 != null) {
-                                            var var1108: Int = (var1096 > 31 ? var1104.high : var1104.low);
-                                            var68 = var1108 & 1 << var1096 != 0;
-                                        } else {
-                                            var68 = false;
-                                        }
+                                        if (var1104 != null && (var1096 > 31 ? var1104.high : var1104.low) & 1 << var1096 != 0) { var68 = true; } else { var68 = false; }
                                     }
                                 } else {
                                     var68 = true;
@@ -1276,12 +1261,7 @@ class Pulley extends en.LevelTrap {
                                         fastSpots3 = cast var1216.fastSpots;
                                         var var1227: SpotFlags;
                                         var1227 = var1216.fastSpots[var1221];
-                                        if (var1227 != null) {
-                                            var var1231: Int = (var1218 > 31 ? var1227.high : var1227.low);
-                                            var1224 = var1231 & 1 << var1218 != 0;
-                                        } else {
-                                            var1224 = false;
-                                        }
+                                        if (var1227 != null && (var1218 > 31 ? var1227.high : var1227.low) & 1 << var1218 != 0) { var1224 = true; } else { var1224 = false; }
                                     }
                                 } else {
                                     var1224 = true;

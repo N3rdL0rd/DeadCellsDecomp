@@ -580,12 +580,7 @@ class ChallengeZDoor extends en.inter.ZDoor {
                         } else {
                             var var49: SpotFlags;
                             var49 = var261.fastSpots[var266];
-                            if (var49 != null) {
-                                var var273: Int = (var263 > 31 ? var49.high : var49.low);
-                                var48 = var273 & 1 << var263 != 0;
-                            } else {
-                                var48 = false;
-                            }
+                            if (var49 != null && (var263 > 31 ? var49.high : var49.low) & 1 << var263 != 0) { var48 = true; } else { var48 = false; }
                         }
                     } else {
                         var48 = true;
@@ -658,12 +653,7 @@ class ChallengeZDoor extends en.inter.ZDoor {
                             } else {
                                 var var380: SpotFlags;
                                 var380 = var370.fastSpots[var375];
-                                if (var380 != null) {
-                                    var var384: Int = (var372 > 31 ? var380.high : var380.low);
-                                    var52 = var384 & 1 << var372 != 0;
-                                } else {
-                                    var52 = false;
-                                }
+                                if (var380 != null && (var372 > 31 ? var380.high : var380.low) & 1 << var372 != 0) { var52 = true; } else { var52 = false; }
                             }
                         } else {
                             var52 = true;
@@ -801,12 +791,7 @@ class ChallengeZDoor extends en.inter.ZDoor {
                                     } else {
                                         var var509: SpotFlags;
                                         var509 = var499.fastSpots[var504];
-                                        if (var509 != null) {
-                                            var var513: Int = (var501 > 31 ? var509.high : var509.low);
-                                            var67 = var513 & 1 << var501 != 0;
-                                        } else {
-                                            var67 = false;
-                                        }
+                                        if (var509 != null && (var501 > 31 ? var509.high : var509.low) & 1 << var501 != 0) { var67 = true; } else { var67 = false; }
                                     }
                                 } else {
                                     var67 = true;
@@ -909,12 +894,7 @@ class ChallengeZDoor extends en.inter.ZDoor {
                                     } else {
                                         var var632: SpotFlags;
                                         var632 = var621.fastSpots[var626];
-                                        if (var632 != null) {
-                                            var var636: Int = (var623 > 31 ? var632.high : var632.low);
-                                            var629 = var636 & 1 << var623 != 0;
-                                        } else {
-                                            var629 = false;
-                                        }
+                                        if (var632 != null && (var623 > 31 ? var632.high : var632.low) & 1 << var623 != 0) { var629 = true; } else { var629 = false; }
                                     }
                                 } else {
                                     var629 = true;

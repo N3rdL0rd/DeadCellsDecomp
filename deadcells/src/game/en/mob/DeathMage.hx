@@ -933,12 +933,7 @@ class DeathMage extends en.Mob {
                             } else {
                                 var var49: SpotFlags;
                                 var49 = var293.fastSpots[var298];
-                                if (var49 != null) {
-                                    var var303: Int = (var295 > 31 ? var49.high : var49.low);
-                                    var48 = var303 & 1 << var295 != 0;
-                                } else {
-                                    var48 = false;
-                                }
+                                if (var49 != null && (var295 > 31 ? var49.high : var49.low) & 1 << var295 != 0) { var48 = true; } else { var48 = false; }
                             }
                         } else {
                             var48 = true;
@@ -1011,12 +1006,7 @@ class DeathMage extends en.Mob {
                                 } else {
                                     var var410: SpotFlags;
                                     var410 = var400.fastSpots[var405];
-                                    if (var410 != null) {
-                                        var var414: Int = (var402 > 31 ? var410.high : var410.low);
-                                        var52 = var414 & 1 << var402 != 0;
-                                    } else {
-                                        var52 = false;
-                                    }
+                                    if (var410 != null && (var402 > 31 ? var410.high : var410.low) & 1 << var402 != 0) { var52 = true; } else { var52 = false; }
                                 }
                             } else {
                                 var52 = true;
@@ -1156,12 +1146,7 @@ class DeathMage extends en.Mob {
                                             fastSpots2 = cast var529.fastSpots;
                                             var var539: SpotFlags;
                                             var539 = var529.fastSpots[var534];
-                                            if (var539 != null) {
-                                                var var543: Int = (var531 > 31 ? var539.high : var539.low);
-                                                var67 = var543 & 1 << var531 != 0;
-                                            } else {
-                                                var67 = false;
-                                            }
+                                            if (var539 != null && (var531 > 31 ? var539.high : var539.low) & 1 << var531 != 0) { var67 = true; } else { var67 = false; }
                                         }
                                     } else {
                                         var67 = true;
@@ -1266,12 +1251,7 @@ class DeathMage extends en.Mob {
                                             fastSpots3 = cast var651.fastSpots;
                                             var var662: SpotFlags;
                                             var662 = var651.fastSpots[var656];
-                                            if (var662 != null) {
-                                                var var666: Int = (var653 > 31 ? var662.high : var662.low);
-                                                var659 = var666 & 1 << var653 != 0;
-                                            } else {
-                                                var659 = false;
-                                            }
+                                            if (var662 != null && (var653 > 31 ? var662.high : var662.low) & 1 << var653 != 0) { var659 = true; } else { var659 = false; }
                                         }
                                     } else {
                                         var659 = true;

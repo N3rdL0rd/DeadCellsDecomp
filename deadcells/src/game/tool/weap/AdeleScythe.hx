@@ -638,12 +638,7 @@ class AdeleScythe extends tool.Cooldown.Weapon {
                             } else {
                                 var var65: SpotFlags;
                                 var65 = var928.fastSpots[var933];
-                                if (var65 != null) {
-                                    var var941: Int = (var930 > 31 ? var65.high : var65.low);
-                                    var64 = var941 & 1 << var930 != 0;
-                                } else {
-                                    var64 = false;
-                                }
+                                if (var65 != null && (var930 > 31 ? var65.high : var65.low) & 1 << var930 != 0) { var64 = true; } else { var64 = false; }
                             }
                         } else {
                             var64 = true;
@@ -716,12 +711,7 @@ class AdeleScythe extends tool.Cooldown.Weapon {
                                 } else {
                                     var var1048: SpotFlags;
                                     var1048 = var1038.fastSpots[var1043];
-                                    if (var1048 != null) {
-                                        var var1052: Int = (var1040 > 31 ? var1048.high : var1048.low);
-                                        var67 = var1052 & 1 << var1040 != 0;
-                                    } else {
-                                        var67 = false;
-                                    }
+                                    if (var1048 != null && (var1040 > 31 ? var1048.high : var1048.low) & 1 << var1040 != 0) { var67 = true; } else { var67 = false; }
                                 }
                             } else {
                                 var67 = true;
@@ -873,12 +863,7 @@ class AdeleScythe extends tool.Cooldown.Weapon {
                                             fastSpots2 = cast var1167.fastSpots;
                                             var var1177: SpotFlags;
                                             var1177 = var1167.fastSpots[var1172];
-                                            if (var1177 != null) {
-                                                var var1181: Int = (var1169 > 31 ? var1177.high : var1177.low);
-                                                var82 = var1181 & 1 << var1169 != 0;
-                                            } else {
-                                                var82 = false;
-                                            }
+                                            if (var1177 != null && (var1169 > 31 ? var1177.high : var1177.low) & 1 << var1169 != 0) { var82 = true; } else { var82 = false; }
                                         }
                                     } else {
                                         var82 = true;
@@ -995,12 +980,7 @@ class AdeleScythe extends tool.Cooldown.Weapon {
                                             fastSpots3 = cast var1289.fastSpots;
                                             var var1300: SpotFlags;
                                             var1300 = var1289.fastSpots[var1294];
-                                            if (var1300 != null) {
-                                                var var1304: Int = (var1291 > 31 ? var1300.high : var1300.low);
-                                                var1297 = var1304 & 1 << var1291 != 0;
-                                            } else {
-                                                var1297 = false;
-                                            }
+                                            if (var1300 != null && (var1291 > 31 ? var1300.high : var1300.low) & 1 << var1291 != 0) { var1297 = true; } else { var1297 = false; }
                                         }
                                     } else {
                                         var1297 = true;

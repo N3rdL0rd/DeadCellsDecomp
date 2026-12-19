@@ -850,12 +850,7 @@ class CrossbowMan extends en.Mob {
                             } else {
                                 var var69: SpotFlags;
                                 var69 = var327.fastSpots[var332];
-                                if (var69 != null) {
-                                    var var337: Int = (var329 > 31 ? var69.high : var69.low);
-                                    var68 = var337 & 1 << var329 != 0;
-                                } else {
-                                    var68 = false;
-                                }
+                                if (var69 != null && (var329 > 31 ? var69.high : var69.low) & 1 << var329 != 0) { var68 = true; } else { var68 = false; }
                             }
                         } else {
                             var68 = true;
@@ -944,12 +939,7 @@ class CrossbowMan extends en.Mob {
                                 } else {
                                     var var444: SpotFlags;
                                     var444 = var434.fastSpots[var439];
-                                    if (var444 != null) {
-                                        var var448: Int = (var436 > 31 ? var444.high : var444.low);
-                                        var72 = var448 & 1 << var436 != 0;
-                                    } else {
-                                        var72 = false;
-                                    }
+                                    if (var444 != null && (var436 > 31 ? var444.high : var444.low) & 1 << var436 != 0) { var72 = true; } else { var72 = false; }
                                 }
                             } else {
                                 var72 = true;
@@ -1087,12 +1077,7 @@ class CrossbowMan extends en.Mob {
                                         } else {
                                             var var573: SpotFlags;
                                             var573 = var563.fastSpots[var568];
-                                            if (var573 != null) {
-                                                var var577: Int = (var565 > 31 ? var573.high : var573.low);
-                                                var87 = var577 & 1 << var565 != 0;
-                                            } else {
-                                                var87 = false;
-                                            }
+                                            if (var573 != null && (var565 > 31 ? var573.high : var573.low) & 1 << var565 != 0) { var87 = true; } else { var87 = false; }
                                         }
                                     } else {
                                         var87 = true;
@@ -1195,12 +1180,7 @@ class CrossbowMan extends en.Mob {
                                         } else {
                                             var var696: SpotFlags;
                                             var696 = var685.fastSpots[var690];
-                                            if (var696 != null) {
-                                                var var700: Int = (var687 > 31 ? var696.high : var696.low);
-                                                var693 = var700 & 1 << var687 != 0;
-                                            } else {
-                                                var693 = false;
-                                            }
+                                            if (var696 != null && (var687 > 31 ? var696.high : var696.low) & 1 << var687 != 0) { var693 = true; } else { var693 = false; }
                                         }
                                     } else {
                                         var693 = true;
@@ -1515,17 +1495,7 @@ class CrossbowMan extends en.Mob {
                 } else {
                     var var43: SpotFlags;
                     var43 = var277.fastSpots[var282];
-                    if (var43 != null) {
-                        var var290: Int;
-                        if (var279 > 31) {
-                            var290 = var43.high;
-                        } else {
-                            var290 = var43.low;
-                        }
-                        var42 = var290 & 1 << var279 != 0;
-                    } else {
-                        var42 = false;
-                    }
+                    if (var43 != null && (var279 > 31 ? var43.high : var43.low) & 1 << var279 != 0) { var42 = true; } else { var42 = false; }
                 }
             } else {
                 var42 = true;
@@ -1608,17 +1578,7 @@ class CrossbowMan extends en.Mob {
                     } else {
                         var var397: SpotFlags;
                         var397 = var387.fastSpots[var392];
-                        if (var397 != null) {
-                            var var401: Int;
-                            if (var389 > 31) {
-                                var401 = var397.high;
-                            } else {
-                                var401 = var397.low;
-                            }
-                            var45 = var401 & 1 << var389 != 0;
-                        } else {
-                            var45 = false;
-                        }
+                        if (var397 != null && (var389 > 31 ? var397.high : var397.low) & 1 << var389 != 0) { var45 = true; } else { var45 = false; }
                     }
                 } else {
                     var45 = true;
@@ -1754,17 +1714,7 @@ class CrossbowMan extends en.Mob {
                         } else {
                             var var526: SpotFlags;
                             var526 = var516.fastSpots[var521];
-                            if (var526 != null) {
-                                var var530: Int;
-                                if (var518 > 31) {
-                                    var530 = var526.high;
-                                } else {
-                                    var530 = var526.low;
-                                }
-                                var60 = var530 & 1 << var518 != 0;
-                            } else {
-                                var60 = false;
-                            }
+                            if (var526 != null && (var518 > 31 ? var526.high : var526.low) & 1 << var518 != 0) { var60 = true; } else { var60 = false; }
                         }
                     } else {
                         var60 = true;
@@ -1877,17 +1827,7 @@ class CrossbowMan extends en.Mob {
                         } else {
                             var var649: SpotFlags;
                             var649 = var638.fastSpots[var643];
-                            if (var649 != null) {
-                                var var653: Int;
-                                if (var640 > 31) {
-                                    var653 = var649.high;
-                                } else {
-                                    var653 = var649.low;
-                                }
-                                var646 = var653 & 1 << var640 != 0;
-                            } else {
-                                var646 = false;
-                            }
+                            if (var649 != null && (var640 > 31 ? var649.high : var649.low) & 1 << var640 != 0) { var646 = true; } else { var646 = false; }
                         }
                     } else {
                         var646 = true;

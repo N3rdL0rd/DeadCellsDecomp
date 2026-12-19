@@ -219,17 +219,7 @@ class Architect extends en.inter.Npc {
                         } else {
                             var var47: SpotFlags;
                             var47 = var280.fastSpots[var285];
-                            if (var47 != null) {
-                                var var290: Int;
-                                if (var282 > 31) {
-                                    var290 = var47.high;
-                                } else {
-                                    var290 = var47.low;
-                                }
-                                var46 = var290 & 1 << var282 != 0;
-                            } else {
-                                var46 = false;
-                            }
+                            if (var47 != null && (var282 > 31 ? var47.high : var47.low) & 1 << var282 != 0) { var46 = true; } else { var46 = false; }
                         }
                     } else {
                         var46 = true;
@@ -312,17 +302,7 @@ class Architect extends en.inter.Npc {
                             } else {
                                 var var397: SpotFlags;
                                 var397 = var387.fastSpots[var392];
-                                if (var397 != null) {
-                                    var var401: Int;
-                                    if (var389 > 31) {
-                                        var401 = var397.high;
-                                    } else {
-                                        var401 = var397.low;
-                                    }
-                                    var51 = var401 & 1 << var389 != 0;
-                                } else {
-                                    var51 = false;
-                                }
+                                if (var397 != null && (var389 > 31 ? var397.high : var397.low) & 1 << var389 != 0) { var51 = true; } else { var51 = false; }
                             }
                         } else {
                             var51 = true;
@@ -470,17 +450,7 @@ class Architect extends en.inter.Npc {
                                     } else {
                                         var var526: SpotFlags;
                                         var526 = var516.fastSpots[var521];
-                                        if (var526 != null) {
-                                            var var530: Int;
-                                            if (var518 > 31) {
-                                                var530 = var526.high;
-                                            } else {
-                                                var530 = var526.low;
-                                            }
-                                            var66 = var530 & 1 << var518 != 0;
-                                        } else {
-                                            var66 = false;
-                                        }
+                                        if (var526 != null && (var518 > 31 ? var526.high : var526.low) & 1 << var518 != 0) { var66 = true; } else { var66 = false; }
                                     }
                                 } else {
                                     var66 = true;
@@ -593,17 +563,7 @@ class Architect extends en.inter.Npc {
                                     } else {
                                         var var649: SpotFlags;
                                         var649 = var638.fastSpots[var643];
-                                        if (var649 != null) {
-                                            var var653: Int;
-                                            if (var640 > 31) {
-                                                var653 = var649.high;
-                                            } else {
-                                                var653 = var649.low;
-                                            }
-                                            var646 = var653 & 1 << var640 != 0;
-                                        } else {
-                                            var646 = false;
-                                        }
+                                        if (var649 != null && (var640 > 31 ? var649.high : var649.low) & 1 << var640 != 0) { var646 = true; } else { var646 = false; }
                                     }
                                 } else {
                                     var646 = true;

@@ -608,12 +608,7 @@ class DamageAura extends Power {
                                 fastSpots2 = cast var311.fastSpots;
                                 var var51: SpotFlags;
                                 var51 = var311.fastSpots[var316];
-                                if (var51 != null) {
-                                    var var321: Int = (var313 > 31 ? var51.high : var51.low);
-                                    var50 = var321 & 1 << var313 != 0;
-                                } else {
-                                    var50 = false;
-                                }
+                                if (var51 != null && (var313 > 31 ? var51.high : var51.low) & 1 << var313 != 0) { var50 = true; } else { var50 = false; }
                             }
                         } else {
                             var50 = true;
@@ -716,12 +711,7 @@ class DamageAura extends Power {
                                     fastSpots3 = cast var418.fastSpots;
                                     var var428: SpotFlags;
                                     var428 = var418.fastSpots[var423];
-                                    if (var428 != null) {
-                                        var var432: Int = (var420 > 31 ? var428.high : var428.low);
-                                        var55 = var432 & 1 << var420 != 0;
-                                    } else {
-                                        var55 = false;
-                                    }
+                                    if (var428 != null && (var420 > 31 ? var428.high : var428.low) & 1 << var420 != 0) { var55 = true; } else { var55 = false; }
                                 }
                             } else {
                                 var55 = true;
@@ -873,12 +863,7 @@ class DamageAura extends Power {
                                             fastSpots4 = cast var547.fastSpots;
                                             var var557: SpotFlags;
                                             var557 = var547.fastSpots[var552];
-                                            if (var557 != null) {
-                                                var var561: Int = (var549 > 31 ? var557.high : var557.low);
-                                                var70 = var561 & 1 << var549 != 0;
-                                            } else {
-                                                var70 = false;
-                                            }
+                                            if (var557 != null && (var549 > 31 ? var557.high : var557.low) & 1 << var549 != 0) { var70 = true; } else { var70 = false; }
                                         }
                                     } else {
                                         var70 = true;
@@ -995,12 +980,7 @@ class DamageAura extends Power {
                                             fastSpots5 = cast var669.fastSpots;
                                             var var680: SpotFlags;
                                             var680 = var669.fastSpots[var674];
-                                            if (var680 != null) {
-                                                var var684: Int = (var671 > 31 ? var680.high : var680.low);
-                                                var677 = var684 & 1 << var671 != 0;
-                                            } else {
-                                                var677 = false;
-                                            }
+                                            if (var680 != null && (var671 > 31 ? var680.high : var680.low) & 1 << var671 != 0) { var677 = true; } else { var677 = false; }
                                         }
                                     } else {
                                         var677 = true;

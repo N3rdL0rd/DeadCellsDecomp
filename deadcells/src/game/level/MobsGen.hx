@@ -379,12 +379,8 @@ class MobsGen {
                             } else {
                                 var var42: SpotFlags;
                                 var42 = map.fastSpots[var128];
-                                if (var42 != null) {
-                                    var var135: Int = (31 < 5 ? var42.high : var42.low);
-                                    var41 = var135 & 1 << 5 != 0;
-                                } else {
-                                    var41 = false;
-                                }
+                                var spotK4: Int = 5;
+                                if (var42 != null && (spotK4 > 31 ? var42.high : var42.low) & 1 << spotK4 != 0) { var41 = true; } else { var41 = false; }
                             }
                         } else {
                             var41 = false;
@@ -400,12 +396,8 @@ class MobsGen {
                         } else {
                             var var150: SpotFlags;
                             var150 = map.fastSpots[var145];
-                            if (var150 != null) {
-                                var var154: Int = (31 < 26 ? var150.high : var150.low);
-                                var44 = var154 & 1 << 26 != 0;
-                            } else {
-                                var44 = false;
-                            }
+                            var spotK5: Int = 26;
+                            if (var150 != null && (spotK5 > 31 ? var150.high : var150.low) & 1 << spotK5 != 0) { var44 = true; } else { var44 = false; }
                         }
                         if (var44) {
                             continue;
@@ -1804,17 +1796,8 @@ class MobsGen {
                     } else {
                         var var44: SpotFlags;
                         var44 = pfLMap3.fastSpots[var140];
-                        if (var44 != null) {
-                            var var146: Int;
-                            if (31 < 17) {
-                                var146 = var44.high;
-                            } else {
-                                var146 = var44.low;
-                            }
-                            var43 = var146 & 1 << 17 != 0;
-                        } else {
-                            var43 = false;
-                        }
+                        var spotK6: Int = 17;
+                        if (var44 != null && (spotK6 > 31 ? var44.high : var44.low) & 1 << spotK6 != 0) { var43 = true; } else { var43 = false; }
                     }
                 } else {
                     var43 = true;
@@ -1868,17 +1851,8 @@ class MobsGen {
             } else {
                 var var233: SpotFlags;
                 var233 = roomMap.fastSpots[var227];
-                if (var233 != null) {
-                    var var237: Int;
-                    if (31 < 29) {
-                        var237 = var233.high;
-                    } else {
-                        var237 = var233.low;
-                    }
-                    var230 = var237 & 1 << 29 != 0;
-                } else {
-                    var230 = false;
-                }
+                var spotK7: Int = 29;
+                if (var233 != null && (spotK7 > 31 ? var233.high : var233.low) & 1 << spotK7 != 0) { var230 = true; } else { var230 = false; }
             }
             if (lm.cdbProps.inDoor != var230) {
                 return false;

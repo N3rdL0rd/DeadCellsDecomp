@@ -2223,17 +2223,7 @@ class ItemDrop extends en.Interactive {
                             } else {
                                 var var48: SpotFlags;
                                 var48 = var305.fastSpots[var310];
-                                if (var48 != null) {
-                                    var var315: Int;
-                                    if (var307 > 31) {
-                                        var315 = var48.high;
-                                    } else {
-                                        var315 = var48.low;
-                                    }
-                                    var47 = var315 & 1 << var307 != 0;
-                                } else {
-                                    var47 = false;
-                                }
+                                if (var48 != null && (var307 > 31 ? var48.high : var48.low) & 1 << var307 != 0) { var47 = true; } else { var47 = false; }
                             }
                         } else {
                             var47 = true;
@@ -2316,17 +2306,7 @@ class ItemDrop extends en.Interactive {
                                 } else {
                                     var var422: SpotFlags;
                                     var422 = var412.fastSpots[var417];
-                                    if (var422 != null) {
-                                        var var426: Int;
-                                        if (var414 > 31) {
-                                            var426 = var422.high;
-                                        } else {
-                                            var426 = var422.low;
-                                        }
-                                        var52 = var426 & 1 << var414 != 0;
-                                    } else {
-                                        var52 = false;
-                                    }
+                                    if (var422 != null && (var414 > 31 ? var422.high : var422.low) & 1 << var414 != 0) { var52 = true; } else { var52 = false; }
                                 }
                             } else {
                                 var52 = true;
@@ -2474,17 +2454,7 @@ class ItemDrop extends en.Interactive {
                                         } else {
                                             var var551: SpotFlags;
                                             var551 = var541.fastSpots[var546];
-                                            if (var551 != null) {
-                                                var var555: Int;
-                                                if (var543 > 31) {
-                                                    var555 = var551.high;
-                                                } else {
-                                                    var555 = var551.low;
-                                                }
-                                                var67 = var555 & 1 << var543 != 0;
-                                            } else {
-                                                var67 = false;
-                                            }
+                                            if (var551 != null && (var543 > 31 ? var551.high : var551.low) & 1 << var543 != 0) { var67 = true; } else { var67 = false; }
                                         }
                                     } else {
                                         var67 = true;
@@ -2597,17 +2567,7 @@ class ItemDrop extends en.Interactive {
                                         } else {
                                             var var674: SpotFlags;
                                             var674 = var663.fastSpots[var668];
-                                            if (var674 != null) {
-                                                var var678: Int;
-                                                if (var665 > 31) {
-                                                    var678 = var674.high;
-                                                } else {
-                                                    var678 = var674.low;
-                                                }
-                                                var671 = var678 & 1 << var665 != 0;
-                                            } else {
-                                                var671 = false;
-                                            }
+                                            if (var674 != null && (var665 > 31 ? var674.high : var674.low) & 1 << var665 != 0) { var671 = true; } else { var671 = false; }
                                         }
                                     } else {
                                         var671 = true;
@@ -4109,16 +4069,8 @@ class ItemDrop extends en.Interactive {
             var916 = false;
         } else {
             var var88: SpotFlags = var904.fastSpots[var913];
-            if (var88 != null) {
-                if (31 < 12) {
-                    var922 = var88.high;
-                } else {
-                    var922 = var88.low;
-                }
-                var916 = var922 & 1 << 12 != 0;
-            } else {
-                var916 = false;
-            }
+            var spotK: Int = 12;
+            if (var88 != null && (spotK > 31 ? var88.high : var88.low) & 1 << spotK != 0) { var916 = true; } else { var916 = false; }
         }
         if (var916) {
             var dh1: tool.DecisionHelper = new tool.DecisionHelper((cast Bresenham.getDisc(this.lastStablePt.cx, this.lastStablePt.cy, 8) : Array<Dynamic>));

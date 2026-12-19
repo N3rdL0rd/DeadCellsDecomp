@@ -648,12 +648,7 @@ class PetMob extends en.Mob {
                         } else {
                             var var42: SpotFlags;
                             var42 = var256.fastSpots[var261];
-                            if (var42 != null) {
-                                var var266: Int = (var258 > 31 ? var42.high : var42.low);
-                                var41 = var266 & 1 << var258 != 0;
-                            } else {
-                                var41 = false;
-                            }
+                            if (var42 != null && (var258 > 31 ? var42.high : var42.low) & 1 << var258 != 0) { var41 = true; } else { var41 = false; }
                         }
                     } else {
                         var41 = true;
@@ -718,12 +713,7 @@ class PetMob extends en.Mob {
                             } else {
                                 var var373: SpotFlags;
                                 var373 = var363.fastSpots[var368];
-                                if (var373 != null) {
-                                    var var377: Int = (var365 > 31 ? var373.high : var373.low);
-                                    var46 = var377 & 1 << var365 != 0;
-                                } else {
-                                    var46 = false;
-                                }
+                                if (var373 != null && (var365 > 31 ? var373.high : var373.low) & 1 << var365 != 0) { var46 = true; } else { var46 = false; }
                             }
                         } else {
                             var46 = true;
@@ -853,12 +843,7 @@ class PetMob extends en.Mob {
                                     } else {
                                         var var502: SpotFlags;
                                         var502 = var492.fastSpots[var497];
-                                        if (var502 != null) {
-                                            var var506: Int = (var494 > 31 ? var502.high : var502.low);
-                                            var61 = var506 & 1 << var494 != 0;
-                                        } else {
-                                            var61 = false;
-                                        }
+                                        if (var502 != null && (var494 > 31 ? var502.high : var502.low) & 1 << var494 != 0) { var61 = true; } else { var61 = false; }
                                     }
                                 } else {
                                     var61 = true;
@@ -953,12 +938,7 @@ class PetMob extends en.Mob {
                                     } else {
                                         var var625: SpotFlags;
                                         var625 = var614.fastSpots[var619];
-                                        if (var625 != null) {
-                                            var var629: Int = (var616 > 31 ? var625.high : var625.low);
-                                            var622 = var629 & 1 << var616 != 0;
-                                        } else {
-                                            var622 = false;
-                                        }
+                                        if (var625 != null && (var616 > 31 ? var625.high : var625.low) & 1 << var616 != 0) { var622 = true; } else { var622 = false; }
                                     }
                                 } else {
                                     var622 = true;

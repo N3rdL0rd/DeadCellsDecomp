@@ -980,16 +980,7 @@ class Active extends Entity {
                             } else {
                                 fastSpots2 = var335.fastSpots;
                                 var54 = var335.fastSpots[var340];
-                                if (var54 != null) {
-                                    if (var337 > 31) {
-                                        var345 = var54.high;
-                                    } else {
-                                        var345 = var54.low;
-                                    }
-                                    var53 = var345 & 1 << var337 != 0;
-                                } else {
-                                    var53 = false;
-                                }
+                                if (var54 != null && (var337 > 31 ? var54.high : var54.low) & 1 << var337 != 0) { var53 = true; } else { var53 = false; }
                             }
                         } else {
                             var53 = true;
@@ -1076,16 +1067,7 @@ class Active extends Entity {
                                 } else {
                                     fastSpots3 = var442.fastSpots;
                                     cy11 = var442.fastSpots[e1Cx8];
-                                    if (cy11 != null) {
-                                        if (cx12 > 31) {
-                                            var456 = cy11.high;
-                                        } else {
-                                            var456 = cy11.low;
-                                        }
-                                        var58 = var456 & 1 << cx12 != 0;
-                                    } else {
-                                        var58 = false;
-                                    }
+                                    if (cy11 != null && (cx12 > 31 ? cy11.high : cy11.low) & 1 << cx12 != 0) { var58 = true; } else { var58 = false; }
                                 }
                             } else {
                                 var58 = true;
@@ -1207,16 +1189,7 @@ class Active extends Entity {
                                         } else {
                                             fastSpots4 = var571.fastSpots;
                                             var581 = var571.fastSpots[wid18];
-                                            if (var581 != null) {
-                                                if (var573 > 31) {
-                                                    var585 = var581.high;
-                                                } else {
-                                                    var585 = var581.low;
-                                                }
-                                                is2 = var585 & 1 << var573 != 0;
-                                            } else {
-                                                is2 = false;
-                                            }
+                                            if (var581 != null && (var573 > 31 ? var581.high : var581.low) & 1 << var573 != 0) { is2 = true; } else { is2 = false; }
                                         }
                                     } else {
                                         is2 = true;
@@ -1316,16 +1289,7 @@ class Active extends Entity {
                                         } else {
                                             fastSpots5 = var693.fastSpots;
                                             var704 = var693.fastSpots[var698];
-                                            if (var704 != null) {
-                                                if (var695 > 31) {
-                                                    var708 = var704.high;
-                                                } else {
-                                                    var708 = var704.low;
-                                                }
-                                                var701 = var708 & 1 << var695 != 0;
-                                            } else {
-                                                var701 = false;
-                                            }
+                                            if (var704 != null && (var695 > 31 ? var704.high : var704.low) & 1 << var695 != 0) { var701 = true; } else { var701 = false; }
                                         }
                                     } else {
                                         var701 = true;
@@ -1875,12 +1839,7 @@ class Active extends Entity {
                                     fastSpots6 = cast var641.fastSpots;
                                     var var91: SpotFlags;
                                     var91 = var641.fastSpots[var646];
-                                    if (var91 != null) {
-                                        var var654: Int = (var643 > 31 ? var91.high : var91.low);
-                                        var90 = var654 & 1 << var643 != 0;
-                                    } else {
-                                        var90 = false;
-                                    }
+                                    if (var91 != null && (var643 > 31 ? var91.high : var91.low) & 1 << var643 != 0) { var90 = true; } else { var90 = false; }
                                 }
                             } else {
                                 var90 = true;
@@ -1984,16 +1943,7 @@ class Active extends Entity {
                                         var fastSpots7: Array<SpotFlags>;
                                         fastSpots7 = cast var751.fastSpots;
                                         var761 = var751.fastSpots[var756];
-                                        if (var761 != null) {
-                                            if (var753 > 31) {
-                                                var765 = var761.high;
-                                            } else {
-                                                var765 = var761.low;
-                                            }
-                                            var93 = var765 & 1 << var753 != 0;
-                                        } else {
-                                            var93 = false;
-                                        }
+                                        if (var761 != null && (var753 > 31 ? var761.high : var761.low) & 1 << var753 != 0) { var93 = true; } else { var93 = false; }
                                     }
                                 } else {
                                     var93 = true;
@@ -2147,12 +2097,7 @@ class Active extends Entity {
                                                 fastSpots8 = cast var880.fastSpots;
                                                 var var890: SpotFlags;
                                                 var890 = var880.fastSpots[var885];
-                                                if (var890 != null) {
-                                                    var var894: Int = (var882 > 31 ? var890.high : var890.low);
-                                                    var108 = var894 & 1 << var882 != 0;
-                                                } else {
-                                                    var108 = false;
-                                                }
+                                                if (var890 != null && (var882 > 31 ? var890.high : var890.low) & 1 << var882 != 0) { var108 = true; } else { var108 = false; }
                                             }
                                         } else {
                                             var108 = true;
@@ -2267,12 +2212,7 @@ class Active extends Entity {
                                                 fastSpots9 = cast var1002.fastSpots;
                                                 var var1013: SpotFlags;
                                                 var1013 = var1002.fastSpots[var1007];
-                                                if (var1013 != null) {
-                                                    var var1017: Int = (var1004 > 31 ? var1013.high : var1013.low);
-                                                    var1010 = var1017 & 1 << var1004 != 0;
-                                                } else {
-                                                    var1010 = false;
-                                                }
+                                                if (var1013 != null && (var1004 > 31 ? var1013.high : var1013.low) & 1 << var1004 != 0) { var1010 = true; } else { var1010 = false; }
                                             }
                                         } else {
                                             var1010 = true;

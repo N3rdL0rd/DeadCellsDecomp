@@ -460,12 +460,7 @@ class Katana extends tool.Cooldown.Weapon {
                                 fastSpots2 = cast var290.fastSpots;
                                 var var64: SpotFlags;
                                 var64 = var290.fastSpots[var295];
-                                if (var64 != null) {
-                                    var var300: Int = (var292 > 31 ? var64.high : var64.low);
-                                    var63 = var300 & 1 << var292 != 0;
-                                } else {
-                                    var63 = false;
-                                }
+                                if (var64 != null && (var292 > 31 ? var64.high : var64.low) & 1 << var292 != 0) { var63 = true; } else { var63 = false; }
                             }
                         } else {
                             var63 = true;
@@ -556,12 +551,7 @@ class Katana extends tool.Cooldown.Weapon {
                                     fastSpots3 = cast var397.fastSpots;
                                     var var407: SpotFlags;
                                     var407 = var397.fastSpots[var402];
-                                    if (var407 != null) {
-                                        var var411: Int = (var399 > 31 ? var407.high : var407.low);
-                                        var68 = var411 & 1 << var399 != 0;
-                                    } else {
-                                        var68 = false;
-                                    }
+                                    if (var407 != null && (var399 > 31 ? var407.high : var407.low) & 1 << var399 != 0) { var68 = true; } else { var68 = false; }
                                 }
                             } else {
                                 var68 = true;
@@ -701,12 +691,7 @@ class Katana extends tool.Cooldown.Weapon {
                                             fastSpots4 = cast var526.fastSpots;
                                             var var536: SpotFlags;
                                             var536 = var526.fastSpots[var531];
-                                            if (var536 != null) {
-                                                var var540: Int = (var528 > 31 ? var536.high : var536.low);
-                                                var83 = var540 & 1 << var528 != 0;
-                                            } else {
-                                                var83 = false;
-                                            }
+                                            if (var536 != null && (var528 > 31 ? var536.high : var536.low) & 1 << var528 != 0) { var83 = true; } else { var83 = false; }
                                         }
                                     } else {
                                         var83 = true;
@@ -811,12 +796,7 @@ class Katana extends tool.Cooldown.Weapon {
                                             fastSpots5 = cast var648.fastSpots;
                                             var var659: SpotFlags;
                                             var659 = var648.fastSpots[var653];
-                                            if (var659 != null) {
-                                                var var663: Int = (var650 > 31 ? var659.high : var659.low);
-                                                var656 = var663 & 1 << var650 != 0;
-                                            } else {
-                                                var656 = false;
-                                            }
+                                            if (var659 != null && (var650 > 31 ? var659.high : var659.low) & 1 << var650 != 0) { var656 = true; } else { var656 = false; }
                                         }
                                     } else {
                                         var656 = true;

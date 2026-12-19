@@ -249,17 +249,7 @@ class S_Fly extends en.Mob {
                 } else {
                     var var42: SpotFlags;
                     var42 = var249.fastSpots[var254];
-                    if (var42 != null) {
-                        var var259: Int;
-                        if (var251 > 31) {
-                            var259 = var42.high;
-                        } else {
-                            var259 = var42.low;
-                        }
-                        var41 = var259 & 1 << var251 != 0;
-                    } else {
-                        var41 = false;
-                    }
+                    if (var42 != null && (var251 > 31 ? var42.high : var42.low) & 1 << var251 != 0) { var41 = true; } else { var41 = false; }
                 }
             } else {
                 var41 = true;
@@ -342,17 +332,7 @@ class S_Fly extends en.Mob {
                     } else {
                         var var366: SpotFlags;
                         var366 = var356.fastSpots[var361];
-                        if (var366 != null) {
-                            var var370: Int;
-                            if (var358 > 31) {
-                                var370 = var366.high;
-                            } else {
-                                var370 = var366.low;
-                            }
-                            var45 = var370 & 1 << var358 != 0;
-                        } else {
-                            var45 = false;
-                        }
+                        if (var366 != null && (var358 > 31 ? var366.high : var366.low) & 1 << var358 != 0) { var45 = true; } else { var45 = false; }
                     }
                 } else {
                     var45 = true;
@@ -488,17 +468,7 @@ class S_Fly extends en.Mob {
                         } else {
                             var var495: SpotFlags;
                             var495 = var485.fastSpots[var490];
-                            if (var495 != null) {
-                                var var499: Int;
-                                if (var487 > 31) {
-                                    var499 = var495.high;
-                                } else {
-                                    var499 = var495.low;
-                                }
-                                var60 = var499 & 1 << var487 != 0;
-                            } else {
-                                var60 = false;
-                            }
+                            if (var495 != null && (var487 > 31 ? var495.high : var495.low) & 1 << var487 != 0) { var60 = true; } else { var60 = false; }
                         }
                     } else {
                         var60 = true;
@@ -611,17 +581,7 @@ class S_Fly extends en.Mob {
                         } else {
                             var var618: SpotFlags;
                             var618 = var607.fastSpots[var612];
-                            if (var618 != null) {
-                                var var622: Int;
-                                if (var609 > 31) {
-                                    var622 = var618.high;
-                                } else {
-                                    var622 = var618.low;
-                                }
-                                var615 = var622 & 1 << var609 != 0;
-                            } else {
-                                var615 = false;
-                            }
+                            if (var618 != null && (var609 > 31 ? var618.high : var618.low) & 1 << var609 != 0) { var615 = true; } else { var615 = false; }
                         }
                     } else {
                         var615 = true;

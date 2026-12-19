@@ -968,12 +968,7 @@ class Demon extends en.Mob {
                                 var var28: SpotFlags;
                                 var28 = var152.fastSpots[var157];
                                 var var168: Bool;
-                                if (var28 != null) {
-                                    var var163: Int = (var154 > 31 ? var28.high : var28.low);
-                                    var168 = var163 & 1 << var154 != 0;
-                                } else {
-                                    var168 = false;
-                                }
+                                if (var28 != null && (var154 > 31 ? var28.high : var28.low) & 1 << var154 != 0) { var168 = true; } else { var168 = false; }
                                 var16 = var168;
                             }
                         } else {
@@ -1073,12 +1068,7 @@ class Demon extends en.Mob {
                                     var var280: SpotFlags;
                                     var280 = var269.fastSpots[var274];
                                     var var289: Bool;
-                                    if (var280 != null) {
-                                        var var284: Int = (var271 > 31 ? var280.high : var280.low);
-                                        var289 = var284 & 1 << var271 != 0;
-                                    } else {
-                                        var289 = false;
-                                    }
+                                    if (var280 != null && (var271 > 31 ? var280.high : var280.low) & 1 << var271 != 0) { var289 = true; } else { var289 = false; }
                                     var175 = var289;
                                 }
                             } else {
@@ -1232,12 +1222,7 @@ class Demon extends en.Mob {
                                             var var417: SpotFlags;
                                             var417 = var406.fastSpots[var411];
                                             var var426: Bool;
-                                            if (var417 != null) {
-                                                var var421: Int = (var408 > 31 ? var417.high : var417.low);
-                                                var426 = var421 & 1 << var408 != 0;
-                                            } else {
-                                                var426 = false;
-                                            }
+                                            if (var417 != null && (var408 > 31 ? var417.high : var417.low) & 1 << var408 != 0) { var426 = true; } else { var426 = false; }
                                             var40 = var426;
                                         }
                                     } else {
@@ -1351,12 +1336,7 @@ class Demon extends en.Mob {
                                             var var548: SpotFlags;
                                             var548 = var537.fastSpots[var542];
                                             var var557: Bool;
-                                            if (var548 != null) {
-                                                var var552: Int = (var539 > 31 ? var548.high : var548.low);
-                                                var557 = var552 & 1 << var539 != 0;
-                                            } else {
-                                                var557 = false;
-                                            }
+                                            if (var548 != null && (var539 > 31 ? var548.high : var548.low) & 1 << var539 != 0) { var557 = true; } else { var557 = false; }
                                             var442 = var557;
                                         }
                                     } else {

@@ -2926,16 +2926,7 @@ class Mob extends Entity {
                                     } else {
                                         fastSpots2 = var471.fastSpots;
                                         var62 = var471.fastSpots[var476];
-                                        if (var62 != null) {
-                                            if (var473 > 31) {
-                                                var483 = var62.high;
-                                            } else {
-                                                var483 = var62.low;
-                                            }
-                                            var61 = var483 & 1 << var473 != 0;
-                                        } else {
-                                            var61 = false;
-                                        }
+                                        if (var62 != null && (var473 > 31 ? var62.high : var62.low) & 1 << var473 != 0) { var61 = true; } else { var61 = false; }
                                     }
                                 } else {
                                     var61 = true;
@@ -3030,16 +3021,7 @@ class Mob extends Entity {
                                         } else {
                                             fastSpots3 = var580.fastSpots;
                                             var590 = var580.fastSpots[var585];
-                                            if (var590 != null) {
-                                                if (var582 > 31) {
-                                                    var594 = var590.high;
-                                                } else {
-                                                    var594 = var590.low;
-                                                }
-                                                var65 = var594 & 1 << var582 != 0;
-                                            } else {
-                                                var65 = false;
-                                            }
+                                            if (var590 != null && (var582 > 31 ? var590.high : var590.low) & 1 << var582 != 0) { var65 = true; } else { var65 = false; }
                                         }
                                     } else {
                                         var65 = true;
@@ -3169,16 +3151,7 @@ class Mob extends Entity {
                                                 } else {
                                                     fastSpots4 = var709.fastSpots;
                                                     var719 = var709.fastSpots[var714];
-                                                    if (var719 != null) {
-                                                        if (var711 > 31) {
-                                                            var723 = var719.high;
-                                                        } else {
-                                                            var723 = var719.low;
-                                                        }
-                                                        var80 = var723 & 1 << var711 != 0;
-                                                    } else {
-                                                        var80 = false;
-                                                    }
+                                                    if (var719 != null && (var711 > 31 ? var719.high : var719.low) & 1 << var711 != 0) { var80 = true; } else { var80 = false; }
                                                 }
                                             } else {
                                                 var80 = true;
@@ -3286,16 +3259,7 @@ class Mob extends Entity {
                                                 } else {
                                                     fastSpots5 = var831.fastSpots;
                                                     var842 = var831.fastSpots[var836];
-                                                    if (var842 != null) {
-                                                        if (var833 > 31) {
-                                                            var846 = var842.high;
-                                                        } else {
-                                                            var846 = var842.low;
-                                                        }
-                                                        var839 = var846 & 1 << var833 != 0;
-                                                    } else {
-                                                        var839 = false;
-                                                    }
+                                                    if (var842 != null && (var833 > 31 ? var842.high : var842.low) & 1 << var833 != 0) { var839 = true; } else { var839 = false; }
                                                 }
                                             } else {
                                                 var839 = true;
@@ -4206,16 +4170,7 @@ class Mob extends Entity {
                                             var65 = false;
                                         } else {
                                             var66 = var1102.fastSpots[var1107];
-                                            if (var66 != null) {
-                                                if (var1104 > 31) {
-                                                    var1114 = var66.high;
-                                                } else {
-                                                    var1114 = var66.low;
-                                                }
-                                                var65 = var1114 & 1 << var1104 != 0;
-                                            } else {
-                                                var65 = false;
-                                            }
+                                            if (var66 != null && (var1104 > 31 ? var66.high : var66.low) & 1 << var1104 != 0) { var65 = true; } else { var65 = false; }
                                         }
                                     } else {
                                         var65 = true;
@@ -4289,16 +4244,7 @@ class Mob extends Entity {
                                                 var69 = false;
                                             } else {
                                                 var1221 = var1211.fastSpots[var1216];
-                                                if (var1221 != null) {
-                                                    if (var1213 > 31) {
-                                                        var1225 = var1221.high;
-                                                    } else {
-                                                        var1225 = var1221.low;
-                                                    }
-                                                    var69 = var1225 & 1 << var1213 != 0;
-                                                } else {
-                                                    var69 = false;
-                                                }
+                                                if (var1221 != null && (var1213 > 31 ? var1221.high : var1221.low) & 1 << var1213 != 0) { var69 = true; } else { var69 = false; }
                                             }
                                         } else {
                                             var69 = true;
@@ -4428,16 +4374,7 @@ class Mob extends Entity {
                                                     } else {
                                                         fastSpots2 = var1340.fastSpots;
                                                         var1350 = var1340.fastSpots[var1345];
-                                                        if (var1350 != null) {
-                                                            if (var1342 > 31) {
-                                                                var1354 = var1350.high;
-                                                            } else {
-                                                                var1354 = var1350.low;
-                                                            }
-                                                            var84 = var1354 & 1 << var1342 != 0;
-                                                        } else {
-                                                            var84 = false;
-                                                        }
+                                                        if (var1350 != null && (var1342 > 31 ? var1350.high : var1350.low) & 1 << var1342 != 0) { var84 = true; } else { var84 = false; }
                                                     }
                                                 } else {
                                                     var84 = true;
@@ -4545,16 +4482,7 @@ class Mob extends Entity {
                                                     } else {
                                                         fastSpots3 = var1462.fastSpots;
                                                         var1473 = var1462.fastSpots[var1467];
-                                                        if (var1473 != null) {
-                                                            if (var1464 > 31) {
-                                                                var1477 = var1473.high;
-                                                            } else {
-                                                                var1477 = var1473.low;
-                                                            }
-                                                            var1470 = var1477 & 1 << var1464 != 0;
-                                                        } else {
-                                                            var1470 = false;
-                                                        }
+                                                        if (var1473 != null && (var1464 > 31 ? var1473.high : var1473.low) & 1 << var1464 != 0) { var1470 = true; } else { var1470 = false; }
                                                     }
                                                 } else {
                                                     var1470 = true;
@@ -5724,12 +5652,8 @@ class Mob extends Entity {
                 } else {
                     var var37: SpotFlags;
                     var37 = map2.fastSpots[var78];
-                    if (var37 != null) {
-                        var var86: Int = (31 < 24 ? var37.high : var37.low);
-                        var36 = var86 & 1 << 24 != 0;
-                    } else {
-                        var36 = false;
-                    }
+                    var spotK: Int = 24;
+                    if (var37 != null && (spotK > 31 ? var37.high : var37.low) & 1 << spotK != 0) { var36 = true; } else { var36 = false; }
                 }
                 var91 = !var36;
             } else {
@@ -9223,12 +9147,7 @@ class Mob extends Entity {
                                         fastSpots2 = cast var466.fastSpots;
                                         var var70: SpotFlags;
                                         var70 = var466.fastSpots[var471];
-                                        if (var70 != null) {
-                                            var var478: Int = (var468 > 31 ? var70.high : var70.low);
-                                            var69 = var478 & 1 << var468 != 0;
-                                        } else {
-                                            var69 = false;
-                                        }
+                                        if (var70 != null && (var468 > 31 ? var70.high : var70.low) & 1 << var468 != 0) { var69 = true; } else { var69 = false; }
                                     }
                                 } else {
                                     var69 = true;
@@ -9319,12 +9238,7 @@ class Mob extends Entity {
                                             fastSpots3 = cast var575.fastSpots;
                                             var var585: SpotFlags;
                                             var585 = var575.fastSpots[var580];
-                                            if (var585 != null) {
-                                                var var589: Int = (var577 > 31 ? var585.high : var585.low);
-                                                var72 = var589 & 1 << var577 != 0;
-                                            } else {
-                                                var72 = false;
-                                            }
+                                            if (var585 != null && (var577 > 31 ? var585.high : var585.low) & 1 << var577 != 0) { var72 = true; } else { var72 = false; }
                                         }
                                     } else {
                                         var72 = true;
@@ -9464,12 +9378,7 @@ class Mob extends Entity {
                                                     fastSpots4 = cast var704.fastSpots;
                                                     var var714: SpotFlags;
                                                     var714 = var704.fastSpots[var709];
-                                                    if (var714 != null) {
-                                                        var var718: Int = (var706 > 31 ? var714.high : var714.low);
-                                                        var87 = var718 & 1 << var706 != 0;
-                                                    } else {
-                                                        var87 = false;
-                                                    }
+                                                    if (var714 != null && (var706 > 31 ? var714.high : var714.low) & 1 << var706 != 0) { var87 = true; } else { var87 = false; }
                                                 }
                                             } else {
                                                 var87 = true;
@@ -9574,12 +9483,7 @@ class Mob extends Entity {
                                                     fastSpots5 = cast var826.fastSpots;
                                                     var var837: SpotFlags;
                                                     var837 = var826.fastSpots[var831];
-                                                    if (var837 != null) {
-                                                        var var841: Int = (var828 > 31 ? var837.high : var837.low);
-                                                        var834 = var841 & 1 << var828 != 0;
-                                                    } else {
-                                                        var834 = false;
-                                                    }
+                                                    if (var837 != null && (var828 > 31 ? var837.high : var837.low) & 1 << var828 != 0) { var834 = true; } else { var834 = false; }
                                                 }
                                             } else {
                                                 var834 = true;
@@ -10525,12 +10429,7 @@ class Mob extends Entity {
                             } else {
                                 var var51: SpotFlags;
                                 var51 = var274.fastSpots[var279];
-                                if (var51 != null) {
-                                    var var286: Int = (var276 > 31 ? var51.high : var51.low);
-                                    var50 = var286 & 1 << var276 != 0;
-                                } else {
-                                    var50 = false;
-                                }
+                                if (var51 != null && (var276 > 31 ? var51.high : var51.low) & 1 << var276 != 0) { var50 = true; } else { var50 = false; }
                             }
                         } else {
                             var50 = true;
@@ -10619,12 +10518,7 @@ class Mob extends Entity {
                                 } else {
                                     var var393: SpotFlags;
                                     var393 = var383.fastSpots[var388];
-                                    if (var393 != null) {
-                                        var var397: Int = (var385 > 31 ? var393.high : var393.low);
-                                        var53 = var397 & 1 << var385 != 0;
-                                    } else {
-                                        var53 = false;
-                                    }
+                                    if (var393 != null && (var385 > 31 ? var393.high : var393.low) & 1 << var385 != 0) { var53 = true; } else { var53 = false; }
                                 }
                             } else {
                                 var53 = true;
@@ -10762,12 +10656,7 @@ class Mob extends Entity {
                                         } else {
                                             var var522: SpotFlags;
                                             var522 = var512.fastSpots[var517];
-                                            if (var522 != null) {
-                                                var var526: Int = (var514 > 31 ? var522.high : var522.low);
-                                                var68 = var526 & 1 << var514 != 0;
-                                            } else {
-                                                var68 = false;
-                                            }
+                                            if (var522 != null && (var514 > 31 ? var522.high : var522.low) & 1 << var514 != 0) { var68 = true; } else { var68 = false; }
                                         }
                                     } else {
                                         var68 = true;
@@ -10870,12 +10759,7 @@ class Mob extends Entity {
                                         } else {
                                             var var645: SpotFlags;
                                             var645 = var634.fastSpots[var639];
-                                            if (var645 != null) {
-                                                var var649: Int = (var636 > 31 ? var645.high : var645.low);
-                                                var642 = var649 & 1 << var636 != 0;
-                                            } else {
-                                                var642 = false;
-                                            }
+                                            if (var645 != null && (var636 > 31 ? var645.high : var645.low) & 1 << var636 != 0) { var642 = true; } else { var642 = false; }
                                         }
                                     } else {
                                         var642 = true;
@@ -11954,16 +11838,8 @@ class Mob extends Entity {
                     var18 = false;
                 } else {
                     var19 = var11.fastSpots[var35];
-                    if (var19 != null) {
-                        if (31 < 17) {
-                            var40 = var19.high;
-                        } else {
-                            var40 = var19.low;
-                        }
-                        var18 = var40 & 1 << 17 != 0;
-                    } else {
-                        var18 = false;
-                    }
+                    var spotK2: Int = 17;
+                    if (var19 != null && (spotK2 > 31 ? var19.high : var19.low) & 1 << spotK2 != 0) { var18 = true; } else { var18 = false; }
                 }
                 if (var18) {
                     return true;
@@ -13004,17 +12880,7 @@ class Mob extends Entity {
                         } else {
                             var var48: SpotFlags;
                             var48 = var267.fastSpots[var272];
-                            if (var48 != null) {
-                                var var280: Int;
-                                if (var269 > 31) {
-                                    var280 = var48.high;
-                                } else {
-                                    var280 = var48.low;
-                                }
-                                var47 = var280 & 1 << var269 != 0;
-                            } else {
-                                var47 = false;
-                            }
+                            if (var48 != null && (var269 > 31 ? var48.high : var48.low) & 1 << var269 != 0) { var47 = true; } else { var47 = false; }
                         }
                     } else {
                         var47 = true;
@@ -13097,17 +12963,7 @@ class Mob extends Entity {
                             } else {
                                 var var387: SpotFlags;
                                 var387 = var377.fastSpots[var382];
-                                if (var387 != null) {
-                                    var var391: Int;
-                                    if (var379 > 31) {
-                                        var391 = var387.high;
-                                    } else {
-                                        var391 = var387.low;
-                                    }
-                                    var50 = var391 & 1 << var379 != 0;
-                                } else {
-                                    var50 = false;
-                                }
+                                if (var387 != null && (var379 > 31 ? var387.high : var387.low) & 1 << var379 != 0) { var50 = true; } else { var50 = false; }
                             }
                         } else {
                             var50 = true;
@@ -13255,17 +13111,7 @@ class Mob extends Entity {
                                     } else {
                                         var var516: SpotFlags;
                                         var516 = var506.fastSpots[var511];
-                                        if (var516 != null) {
-                                            var var520: Int;
-                                            if (var508 > 31) {
-                                                var520 = var516.high;
-                                            } else {
-                                                var520 = var516.low;
-                                            }
-                                            var65 = var520 & 1 << var508 != 0;
-                                        } else {
-                                            var65 = false;
-                                        }
+                                        if (var516 != null && (var508 > 31 ? var516.high : var516.low) & 1 << var508 != 0) { var65 = true; } else { var65 = false; }
                                     }
                                 } else {
                                     var65 = true;
@@ -13378,17 +13224,7 @@ class Mob extends Entity {
                                     } else {
                                         var var639: SpotFlags;
                                         var639 = var628.fastSpots[var633];
-                                        if (var639 != null) {
-                                            var var643: Int;
-                                            if (var630 > 31) {
-                                                var643 = var639.high;
-                                            } else {
-                                                var643 = var639.low;
-                                            }
-                                            var636 = var643 & 1 << var630 != 0;
-                                        } else {
-                                            var636 = false;
-                                        }
+                                        if (var639 != null && (var630 > 31 ? var639.high : var639.low) & 1 << var630 != 0) { var636 = true; } else { var636 = false; }
                                     }
                                 } else {
                                     var636 = true;
@@ -16064,12 +15900,7 @@ class Mob extends Entity {
                                 fastSpots2 = var342.fastSpots;
                                 var var53: SpotFlags;
                                 var53 = var342.fastSpots[var347];
-                                if (var53 != null) {
-                                    var var355: Int = (var344 > 31 ? var53.high : var53.low);
-                                    var52 = var355 & 1 << var344 != 0;
-                                } else {
-                                    var52 = false;
-                                }
+                                if (var53 != null && (var344 > 31 ? var53.high : var53.low) & 1 << var344 != 0) { var52 = true; } else { var52 = false; }
                             }
                         } else {
                             var52 = true;
@@ -16172,12 +16003,7 @@ class Mob extends Entity {
                                     fastSpots3 = var452.fastSpots;
                                     var var462: SpotFlags;
                                     var462 = var452.fastSpots[var457];
-                                    if (var462 != null) {
-                                        var var466: Int = (var454 > 31 ? var462.high : var462.low);
-                                        var55 = var466 & 1 << var454 != 0;
-                                    } else {
-                                        var55 = false;
-                                    }
+                                    if (var462 != null && (var454 > 31 ? var462.high : var462.low) & 1 << var454 != 0) { var55 = true; } else { var55 = false; }
                                 }
                             } else {
                                 var55 = true;
@@ -16329,12 +16155,7 @@ class Mob extends Entity {
                                             fastSpots4 = var581.fastSpots;
                                             var var591: SpotFlags;
                                             var591 = var581.fastSpots[var586];
-                                            if (var591 != null) {
-                                                var var595: Int = (var583 > 31 ? var591.high : var591.low);
-                                                var70 = var595 & 1 << var583 != 0;
-                                            } else {
-                                                var70 = false;
-                                            }
+                                            if (var591 != null && (var583 > 31 ? var591.high : var591.low) & 1 << var583 != 0) { var70 = true; } else { var70 = false; }
                                         }
                                     } else {
                                         var70 = true;
@@ -16451,12 +16272,7 @@ class Mob extends Entity {
                                             fastSpots5 = var703.fastSpots;
                                             var var714: SpotFlags;
                                             var714 = var703.fastSpots[var708];
-                                            if (var714 != null) {
-                                                var var718: Int = (var705 > 31 ? var714.high : var714.low);
-                                                var711 = var718 & 1 << var705 != 0;
-                                            } else {
-                                                var711 = false;
-                                            }
+                                            if (var714 != null && (var705 > 31 ? var714.high : var714.low) & 1 << var705 != 0) { var711 = true; } else { var711 = false; }
                                         }
                                     } else {
                                         var711 = true;
@@ -17021,12 +16837,7 @@ class Mob extends Entity {
                                 } else {
                                     var var48: SpotFlags;
                                     var48 = var271.fastSpots[var276];
-                                    if (var48 != null) {
-                                        var var281: Int = (var273 > 31 ? var48.high : var48.low);
-                                        var47 = var281 & 1 << var273 != 0;
-                                    } else {
-                                        var47 = false;
-                                    }
+                                    if (var48 != null && (var273 > 31 ? var48.high : var48.low) & 1 << var273 != 0) { var47 = true; } else { var47 = false; }
                                 }
                             } else {
                                 var47 = true;
@@ -17115,12 +16926,7 @@ class Mob extends Entity {
                                     } else {
                                         var var388: SpotFlags;
                                         var388 = var378.fastSpots[var383];
-                                        if (var388 != null) {
-                                            var var392: Int = (var380 > 31 ? var388.high : var388.low);
-                                            var52 = var392 & 1 << var380 != 0;
-                                        } else {
-                                            var52 = false;
-                                        }
+                                        if (var388 != null && (var380 > 31 ? var388.high : var388.low) & 1 << var380 != 0) { var52 = true; } else { var52 = false; }
                                     }
                                 } else {
                                     var52 = true;
@@ -17258,12 +17064,7 @@ class Mob extends Entity {
                                             } else {
                                                 var var517: SpotFlags;
                                                 var517 = var507.fastSpots[var512];
-                                                if (var517 != null) {
-                                                    var var521: Int = (var509 > 31 ? var517.high : var517.low);
-                                                    var67 = var521 & 1 << var509 != 0;
-                                                } else {
-                                                    var67 = false;
-                                                }
+                                                if (var517 != null && (var509 > 31 ? var517.high : var517.low) & 1 << var509 != 0) { var67 = true; } else { var67 = false; }
                                             }
                                         } else {
                                             var67 = true;
@@ -17366,12 +17167,7 @@ class Mob extends Entity {
                                             } else {
                                                 var var640: SpotFlags;
                                                 var640 = var629.fastSpots[var634];
-                                                if (var640 != null) {
-                                                    var var644: Int = (var631 > 31 ? var640.high : var640.low);
-                                                    var637 = var644 & 1 << var631 != 0;
-                                                } else {
-                                                    var637 = false;
-                                                }
+                                                if (var640 != null && (var631 > 31 ? var640.high : var640.low) & 1 << var631 != 0) { var637 = true; } else { var637 = false; }
                                             }
                                         } else {
                                             var637 = true;

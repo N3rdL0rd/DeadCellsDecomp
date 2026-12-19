@@ -465,12 +465,7 @@ class Starfury extends tool.Cooldown.Weapon {
                                 fastSpots2 = cast var284.fastSpots;
                                 var var58: SpotFlags;
                                 var58 = var284.fastSpots[var289];
-                                if (var58 != null) {
-                                    var var296: Int = (var286 > 31 ? var58.high : var58.low);
-                                    var57 = var296 & 1 << var286 != 0;
-                                } else {
-                                    var57 = false;
-                                }
+                                if (var58 != null && (var286 > 31 ? var58.high : var58.low) & 1 << var286 != 0) { var57 = true; } else { var57 = false; }
                             }
                         } else {
                             var57 = true;
@@ -553,12 +548,7 @@ class Starfury extends tool.Cooldown.Weapon {
                                     fastSpots3 = cast var393.fastSpots;
                                     var var403: SpotFlags;
                                     var403 = var393.fastSpots[var398];
-                                    if (var403 != null) {
-                                        var var407: Int = (var395 > 31 ? var403.high : var403.low);
-                                        var60 = var407 & 1 << var395 != 0;
-                                    } else {
-                                        var60 = false;
-                                    }
+                                    if (var403 != null && (var395 > 31 ? var403.high : var403.low) & 1 << var395 != 0) { var60 = true; } else { var60 = false; }
                                 }
                             } else {
                                 var60 = true;
@@ -690,12 +680,7 @@ class Starfury extends tool.Cooldown.Weapon {
                                             fastSpots4 = cast var522.fastSpots;
                                             var var532: SpotFlags;
                                             var532 = var522.fastSpots[var527];
-                                            if (var532 != null) {
-                                                var var536: Int = (var524 > 31 ? var532.high : var532.low);
-                                                var75 = var536 & 1 << var524 != 0;
-                                            } else {
-                                                var75 = false;
-                                            }
+                                            if (var532 != null && (var524 > 31 ? var532.high : var532.low) & 1 << var524 != 0) { var75 = true; } else { var75 = false; }
                                         }
                                     } else {
                                         var75 = true;
@@ -792,12 +777,7 @@ class Starfury extends tool.Cooldown.Weapon {
                                             fastSpots5 = cast var644.fastSpots;
                                             var var655: SpotFlags;
                                             var655 = var644.fastSpots[var649];
-                                            if (var655 != null) {
-                                                var var659: Int = (var646 > 31 ? var655.high : var655.low);
-                                                var652 = var659 & 1 << var646 != 0;
-                                            } else {
-                                                var652 = false;
-                                            }
+                                            if (var655 != null && (var646 > 31 ? var655.high : var655.low) & 1 << var646 != 0) { var652 = true; } else { var652 = false; }
                                         }
                                     } else {
                                         var652 = true;

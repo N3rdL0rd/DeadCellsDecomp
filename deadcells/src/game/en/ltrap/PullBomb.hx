@@ -433,12 +433,7 @@ class PullBomb extends en.LevelTrap {
                                     } else {
                                         var var47: SpotFlags;
                                         var47 = var238.fastSpots[var243];
-                                        if (var47 != null) {
-                                            var var251: Int = (var240 > 31 ? var47.high : var47.low);
-                                            var46 = var251 & 1 << var240 != 0;
-                                        } else {
-                                            var46 = false;
-                                        }
+                                        if (var47 != null && (var240 > 31 ? var47.high : var47.low) & 1 << var240 != 0) { var46 = true; } else { var46 = false; }
                                     }
                                 } else {
                                     var46 = true;
@@ -527,12 +522,7 @@ class PullBomb extends en.LevelTrap {
                                         } else {
                                             var var358: SpotFlags;
                                             var358 = var348.fastSpots[var353];
-                                            if (var358 != null) {
-                                                var var362: Int = (var350 > 31 ? var358.high : var358.low);
-                                                var49 = var362 & 1 << var350 != 0;
-                                            } else {
-                                                var49 = false;
-                                            }
+                                            if (var358 != null && (var350 > 31 ? var358.high : var358.low) & 1 << var350 != 0) { var49 = true; } else { var49 = false; }
                                         }
                                     } else {
                                         var49 = true;
@@ -670,12 +660,7 @@ class PullBomb extends en.LevelTrap {
                                                 } else {
                                                     var var487: SpotFlags;
                                                     var487 = var477.fastSpots[var482];
-                                                    if (var487 != null) {
-                                                        var var491: Int = (var479 > 31 ? var487.high : var487.low);
-                                                        var64 = var491 & 1 << var479 != 0;
-                                                    } else {
-                                                        var64 = false;
-                                                    }
+                                                    if (var487 != null && (var479 > 31 ? var487.high : var487.low) & 1 << var479 != 0) { var64 = true; } else { var64 = false; }
                                                 }
                                             } else {
                                                 var64 = true;
@@ -778,12 +763,7 @@ class PullBomb extends en.LevelTrap {
                                                 } else {
                                                     var var610: SpotFlags;
                                                     var610 = var599.fastSpots[var604];
-                                                    if (var610 != null) {
-                                                        var var614: Int = (var601 > 31 ? var610.high : var610.low);
-                                                        var607 = var614 & 1 << var601 != 0;
-                                                    } else {
-                                                        var607 = false;
-                                                    }
+                                                    if (var610 != null && (var601 > 31 ? var610.high : var610.low) & 1 << var601 != 0) { var607 = true; } else { var607 = false; }
                                                 }
                                             } else {
                                                 var607 = true;

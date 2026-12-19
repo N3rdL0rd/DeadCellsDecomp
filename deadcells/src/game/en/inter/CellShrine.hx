@@ -585,17 +585,7 @@ class CellShrine extends en.Interactive {
                 } else {
                     var var51: SpotFlags;
                     var51 = var370.fastSpots[var375];
-                    if (var51 != null) {
-                        var var380: Int;
-                        if (var372 > 31) {
-                            var380 = var51.high;
-                        } else {
-                            var380 = var51.low;
-                        }
-                        var50 = var380 & 1 << var372 != 0;
-                    } else {
-                        var50 = false;
-                    }
+                    if (var51 != null && (var372 > 31 ? var51.high : var51.low) & 1 << var372 != 0) { var50 = true; } else { var50 = false; }
                 }
             } else {
                 var50 = true;
@@ -678,17 +668,7 @@ class CellShrine extends en.Interactive {
                     } else {
                         var var487: SpotFlags;
                         var487 = var477.fastSpots[var482];
-                        if (var487 != null) {
-                            var var491: Int;
-                            if (var479 > 31) {
-                                var491 = var487.high;
-                            } else {
-                                var491 = var487.low;
-                            }
-                            var54 = var491 & 1 << var479 != 0;
-                        } else {
-                            var54 = false;
-                        }
+                        if (var487 != null && (var479 > 31 ? var487.high : var487.low) & 1 << var479 != 0) { var54 = true; } else { var54 = false; }
                     }
                 } else {
                     var54 = true;
@@ -824,17 +804,7 @@ class CellShrine extends en.Interactive {
                         } else {
                             var var616: SpotFlags;
                             var616 = var606.fastSpots[var611];
-                            if (var616 != null) {
-                                var var620: Int;
-                                if (var608 > 31) {
-                                    var620 = var616.high;
-                                } else {
-                                    var620 = var616.low;
-                                }
-                                var69 = var620 & 1 << var608 != 0;
-                            } else {
-                                var69 = false;
-                            }
+                            if (var616 != null && (var608 > 31 ? var616.high : var616.low) & 1 << var608 != 0) { var69 = true; } else { var69 = false; }
                         }
                     } else {
                         var69 = true;
@@ -947,17 +917,7 @@ class CellShrine extends en.Interactive {
                         } else {
                             var var739: SpotFlags;
                             var739 = var728.fastSpots[var733];
-                            if (var739 != null) {
-                                var var743: Int;
-                                if (var730 > 31) {
-                                    var743 = var739.high;
-                                } else {
-                                    var743 = var739.low;
-                                }
-                                var736 = var743 & 1 << var730 != 0;
-                            } else {
-                                var736 = false;
-                            }
+                            if (var739 != null && (var730 > 31 ? var739.high : var739.low) & 1 << var730 != 0) { var736 = true; } else { var736 = false; }
                         }
                     } else {
                         var736 = true;

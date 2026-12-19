@@ -727,17 +727,7 @@ class ItemAltar extends en.Interactive {
                 } else {
                     var var48: SpotFlags;
                     var48 = var302.fastSpots[var307];
-                    if (var48 != null) {
-                        var var312: Int;
-                        if (var304 > 31) {
-                            var312 = var48.high;
-                        } else {
-                            var312 = var48.low;
-                        }
-                        var47 = var312 & 1 << var304 != 0;
-                    } else {
-                        var47 = false;
-                    }
+                    if (var48 != null && (var304 > 31 ? var48.high : var48.low) & 1 << var304 != 0) { var47 = true; } else { var47 = false; }
                 }
             } else {
                 var47 = true;
@@ -820,17 +810,7 @@ class ItemAltar extends en.Interactive {
                     } else {
                         var var419: SpotFlags;
                         var419 = var409.fastSpots[var414];
-                        if (var419 != null) {
-                            var var423: Int;
-                            if (var411 > 31) {
-                                var423 = var419.high;
-                            } else {
-                                var423 = var419.low;
-                            }
-                            var51 = var423 & 1 << var411 != 0;
-                        } else {
-                            var51 = false;
-                        }
+                        if (var419 != null && (var411 > 31 ? var419.high : var419.low) & 1 << var411 != 0) { var51 = true; } else { var51 = false; }
                     }
                 } else {
                     var51 = true;
@@ -966,17 +946,7 @@ class ItemAltar extends en.Interactive {
                         } else {
                             var var548: SpotFlags;
                             var548 = var538.fastSpots[var543];
-                            if (var548 != null) {
-                                var var552: Int;
-                                if (var540 > 31) {
-                                    var552 = var548.high;
-                                } else {
-                                    var552 = var548.low;
-                                }
-                                var66 = var552 & 1 << var540 != 0;
-                            } else {
-                                var66 = false;
-                            }
+                            if (var548 != null && (var540 > 31 ? var548.high : var548.low) & 1 << var540 != 0) { var66 = true; } else { var66 = false; }
                         }
                     } else {
                         var66 = true;
@@ -1089,17 +1059,7 @@ class ItemAltar extends en.Interactive {
                         } else {
                             var var671: SpotFlags;
                             var671 = var660.fastSpots[var665];
-                            if (var671 != null) {
-                                var var675: Int;
-                                if (var662 > 31) {
-                                    var675 = var671.high;
-                                } else {
-                                    var675 = var671.low;
-                                }
-                                var668 = var675 & 1 << var662 != 0;
-                            } else {
-                                var668 = false;
-                            }
+                            if (var671 != null && (var662 > 31 ? var671.high : var671.low) & 1 << var662 != 0) { var668 = true; } else { var668 = false; }
                         }
                     } else {
                         var668 = true;

@@ -1404,16 +1404,7 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                                 } else {
                                     fastSpots2 = cast var671.fastSpots;
                                     var99 = var671.fastSpots[var676];
-                                    if (var99 != null) {
-                                        if (var673 > 31) {
-                                            var683 = var99.high;
-                                        } else {
-                                            var683 = var99.low;
-                                        }
-                                        var98 = var683 & 1 << var673 != 0;
-                                    } else {
-                                        var98 = false;
-                                    }
+                                    if (var99 != null && (var673 > 31 ? var99.high : var99.low) & 1 << var673 != 0) { var98 = true; } else { var98 = false; }
                                 }
                             } else {
                                 var98 = true;
@@ -1508,16 +1499,7 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                                     } else {
                                         fastSpots3 = cast var780.fastSpots;
                                         var790 = var780.fastSpots[var785];
-                                        if (var790 != null) {
-                                            if (var782 > 31) {
-                                                var794 = var790.high;
-                                            } else {
-                                                var794 = var790.low;
-                                            }
-                                            var101 = var794 & 1 << var782 != 0;
-                                        } else {
-                                            var101 = false;
-                                        }
+                                        if (var790 != null && (var782 > 31 ? var790.high : var790.low) & 1 << var782 != 0) { var101 = true; } else { var101 = false; }
                                     }
                                 } else {
                                     var101 = true;
@@ -1647,16 +1629,7 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                                             } else {
                                                 fastSpots4 = cast var909.fastSpots;
                                                 var919 = var909.fastSpots[var914];
-                                                if (var919 != null) {
-                                                    if (var911 > 31) {
-                                                        var923 = var919.high;
-                                                    } else {
-                                                        var923 = var919.low;
-                                                    }
-                                                    var116 = var923 & 1 << var911 != 0;
-                                                } else {
-                                                    var116 = false;
-                                                }
+                                                if (var919 != null && (var911 > 31 ? var919.high : var919.low) & 1 << var911 != 0) { var116 = true; } else { var116 = false; }
                                             }
                                         } else {
                                             var116 = true;
@@ -1764,16 +1737,7 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                                             } else {
                                                 fastSpots5 = cast var1031.fastSpots;
                                                 var1042 = var1031.fastSpots[var1036];
-                                                if (var1042 != null) {
-                                                    if (var1033 > 31) {
-                                                        var1046 = var1042.high;
-                                                    } else {
-                                                        var1046 = var1042.low;
-                                                    }
-                                                    var1039 = var1046 & 1 << var1033 != 0;
-                                                } else {
-                                                    var1039 = false;
-                                                }
+                                                if (var1042 != null && (var1033 > 31 ? var1042.high : var1042.low) & 1 << var1033 != 0) { var1039 = true; } else { var1039 = false; }
                                             }
                                         } else {
                                             var1039 = true;
@@ -2082,16 +2046,7 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                             } else {
                                 fastSpots6 = cast var1347.fastSpots;
                                 var1358 = var1347.fastSpots[var1352];
-                                if (var1358 != null) {
-                                    if (var1349 > 31) {
-                                        var1362 = var1358.high;
-                                    } else {
-                                        var1362 = var1358.low;
-                                    }
-                                    var1355 = var1362 & 1 << var1349 != 0;
-                                } else {
-                                    var1355 = false;
-                                }
+                                if (var1358 != null && (var1349 > 31 ? var1358.high : var1358.low) & 1 << var1349 != 0) { var1355 = true; } else { var1355 = false; }
                             }
                         } else {
                             var1355 = true;
@@ -2186,16 +2141,7 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                                 } else {
                                     fastSpots7 = cast var1461.fastSpots;
                                     var1472 = var1461.fastSpots[var1466];
-                                    if (var1472 != null) {
-                                        if (var1463 > 31) {
-                                            var1476 = var1472.high;
-                                        } else {
-                                            var1476 = var1472.low;
-                                        }
-                                        var1469 = var1476 & 1 << var1463 != 0;
-                                    } else {
-                                        var1469 = false;
-                                    }
+                                    if (var1472 != null && (var1463 > 31 ? var1472.high : var1472.low) & 1 << var1463 != 0) { var1469 = true; } else { var1469 = false; }
                                 }
                             } else {
                                 var1469 = true;
@@ -2325,16 +2271,7 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                                         } else {
                                             fastSpots8 = cast var1605.fastSpots;
                                             var1615 = var1605.fastSpots[var1610];
-                                            if (var1615 != null) {
-                                                if (var1607 > 31) {
-                                                    var1619 = var1615.high;
-                                                } else {
-                                                    var1619 = var1615.low;
-                                                }
-                                                var126 = var1619 & 1 << var1607 != 0;
-                                            } else {
-                                                var126 = false;
-                                            }
+                                            if (var1615 != null && (var1607 > 31 ? var1615.high : var1615.low) & 1 << var1607 != 0) { var126 = true; } else { var126 = false; }
                                         }
                                     } else {
                                         var126 = true;
@@ -2442,16 +2379,7 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                                         } else {
                                             fastSpots9 = cast var1727.fastSpots;
                                             var1738 = var1727.fastSpots[var1732];
-                                            if (var1738 != null) {
-                                                if (var1729 > 31) {
-                                                    var1742 = var1738.high;
-                                                } else {
-                                                    var1742 = var1738.low;
-                                                }
-                                                var1735 = var1742 & 1 << var1729 != 0;
-                                            } else {
-                                                var1735 = false;
-                                            }
+                                            if (var1738 != null && (var1729 > 31 ? var1738.high : var1738.low) & 1 << var1729 != 0) { var1735 = true; } else { var1735 = false; }
                                         }
                                     } else {
                                         var1735 = true;

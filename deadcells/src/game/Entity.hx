@@ -1422,12 +1422,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                         var var25: SpotFlags;
                         var25 = var132.fastSpots[var137];
                         var var148: Bool;
-                        if (var25 != null) {
-                            var var143: Int = (var134 > 31 ? var25.high : var25.low);
-                            var148 = var143 & 1 << var134 != 0;
-                        } else {
-                            var148 = false;
-                        }
+                        if (var25 != null && (var134 > 31 ? var25.high : var25.low) & 1 << var134 != 0) { var148 = true; } else { var148 = false; }
                         var13 = var148;
                     }
                 } else {
@@ -1511,12 +1506,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                             var var260: SpotFlags;
                             var260 = var249.fastSpots[var254];
                             var var269: Bool;
-                            if (var260 != null) {
-                                var var264: Int = (var251 > 31 ? var260.high : var260.low);
-                                var269 = var264 & 1 << var251 != 0;
-                            } else {
-                                var269 = false;
-                            }
+                            if (var260 != null && (var251 > 31 ? var260.high : var260.low) & 1 << var251 != 0) { var269 = true; } else { var269 = false; }
                             var155 = var269;
                         }
                     } else {
@@ -1635,12 +1625,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                                 var var396: SpotFlags;
                                 var396 = var385.fastSpots[var390];
                                 var var405: Bool;
-                                if (var396 != null) {
-                                    var var400: Int = (var387 > 31 ? var396.high : var396.low);
-                                    var405 = var400 & 1 << var387 != 0;
-                                } else {
-                                    var405 = false;
-                                }
+                                if (var396 != null && (var387 > 31 ? var396.high : var396.low) & 1 << var387 != 0) { var405 = true; } else { var405 = false; }
                                 var36 = var405;
                             }
                         } else {
@@ -1737,12 +1722,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                                 var var527: SpotFlags;
                                 var527 = var516.fastSpots[var521];
                                 var var536: Bool;
-                                if (var527 != null) {
-                                    var var531: Int = (var518 > 31 ? var527.high : var527.low);
-                                    var536 = var531 & 1 << var518 != 0;
-                                } else {
-                                    var536 = false;
-                                }
+                                if (var527 != null && (var518 > 31 ? var527.high : var527.low) & 1 << var518 != 0) { var536 = true; } else { var536 = false; }
                                 var421 = var536;
                             }
                         } else {
@@ -5166,16 +5146,8 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             var9 = false;
         } else {
             var var10: SpotFlags = var1.fastSpots[var18];
-            if (var10 != null) {
-                if (31 < 12) {
-                    var23 = var10.high;
-                } else {
-                    var23 = var10.low;
-                }
-                var9 = var23 & 1 << 12 != 0;
-            } else {
-                var9 = false;
-            }
+            var spotK: Int = 12;
+            if (var10 != null && (spotK > 31 ? var10.high : var10.low) & 1 << spotK != 0) { var9 = true; } else { var9 = false; }
         }
         if (var9 && !this.cd.fastCheck.exists(264241152)) {
             this.onFatalFallStart();
@@ -5692,16 +5664,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                                         var48 = false;
                                     } else {
                                         var49 = var300.fastSpots[var305];
-                                        if (var49 != null) {
-                                            if (var302 > 31) {
-                                                var313 = var49.high;
-                                            } else {
-                                                var313 = var49.low;
-                                            }
-                                            var48 = var313 & 1 << var302 != 0;
-                                        } else {
-                                            var48 = false;
-                                        }
+                                        if (var49 != null && (var302 > 31 ? var49.high : var49.low) & 1 << var302 != 0) { var48 = true; } else { var48 = false; }
                                     }
                                 } else {
                                     var48 = true;
@@ -5775,16 +5738,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                                             var51 = false;
                                         } else {
                                             var420 = var410.fastSpots[var415];
-                                            if (var420 != null) {
-                                                if (var412 > 31) {
-                                                    var424 = var420.high;
-                                                } else {
-                                                    var424 = var420.low;
-                                                }
-                                                var51 = var424 & 1 << var412 != 0;
-                                            } else {
-                                                var51 = false;
-                                            }
+                                            if (var420 != null && (var412 > 31 ? var420.high : var420.low) & 1 << var412 != 0) { var51 = true; } else { var51 = false; }
                                         }
                                     } else {
                                         var51 = true;
@@ -5911,16 +5865,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                                                 } else {
                                                     var547 = cast var539.fastSpots;
                                                     var549 = var547[var544];
-                                                    if (var549 != null) {
-                                                        if (var541 > 31) {
-                                                            var553 = var549.high;
-                                                        } else {
-                                                            var553 = var549.low;
-                                                        }
-                                                        var66 = var553 & 1 << var541 != 0;
-                                                    } else {
-                                                        var66 = false;
-                                                    }
+                                                    if (var549 != null && (var541 > 31 ? var549.high : var549.low) & 1 << var541 != 0) { var66 = true; } else { var66 = false; }
                                                 }
                                             } else {
                                                 var66 = true;
@@ -6025,16 +5970,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                                                 } else {
                                                     var670 = cast var661.fastSpots;
                                                     var672 = var670[var666];
-                                                    if (var672 != null) {
-                                                        if (var663 > 31) {
-                                                            var676 = var672.high;
-                                                        } else {
-                                                            var676 = var672.low;
-                                                        }
-                                                        var669 = var676 & 1 << var663 != 0;
-                                                    } else {
-                                                        var669 = false;
-                                                    }
+                                                    if (var672 != null && (var663 > 31 ? var672.high : var672.low) & 1 << var663 != 0) { var669 = true; } else { var669 = false; }
                                                 }
                                             } else {
                                                 var669 = true;
@@ -6246,16 +6182,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                                     var48 = false;
                                 } else {
                                     var49 = var300.fastSpots[var305];
-                                    if (var49 != null) {
-                                        if (var302 > 31) {
-                                            var313 = var49.high;
-                                        } else {
-                                            var313 = var49.low;
-                                        }
-                                        var48 = var313 & 1 << var302 != 0;
-                                    } else {
-                                        var48 = false;
-                                    }
+                                    if (var49 != null && (var302 > 31 ? var49.high : var49.low) & 1 << var302 != 0) { var48 = true; } else { var48 = false; }
                                 }
                             } else {
                                 var48 = true;
@@ -6329,16 +6256,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                                         var51 = false;
                                     } else {
                                         var420 = var410.fastSpots[var415];
-                                        if (var420 != null) {
-                                            if (var412 > 31) {
-                                                var424 = var420.high;
-                                            } else {
-                                                var424 = var420.low;
-                                            }
-                                            var51 = var424 & 1 << var412 != 0;
-                                        } else {
-                                            var51 = false;
-                                        }
+                                        if (var420 != null && (var412 > 31 ? var420.high : var420.low) & 1 << var412 != 0) { var51 = true; } else { var51 = false; }
                                     }
                                 } else {
                                     var51 = true;
@@ -6465,16 +6383,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                                             } else {
                                                 var547 = cast var539.fastSpots;
                                                 var549 = var547[var544];
-                                                if (var549 != null) {
-                                                    if (var541 > 31) {
-                                                        var553 = var549.high;
-                                                    } else {
-                                                        var553 = var549.low;
-                                                    }
-                                                    var66 = var553 & 1 << var541 != 0;
-                                                } else {
-                                                    var66 = false;
-                                                }
+                                                if (var549 != null && (var541 > 31 ? var549.high : var549.low) & 1 << var541 != 0) { var66 = true; } else { var66 = false; }
                                             }
                                         } else {
                                             var66 = true;
@@ -6579,16 +6488,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                                             } else {
                                                 var670 = cast var661.fastSpots;
                                                 var672 = var670[var666];
-                                                if (var672 != null) {
-                                                    if (var663 > 31) {
-                                                        var676 = var672.high;
-                                                    } else {
-                                                        var676 = var672.low;
-                                                    }
-                                                    var669 = var676 & 1 << var663 != 0;
-                                                } else {
-                                                    var669 = false;
-                                                }
+                                                if (var672 != null && (var663 > 31 ? var672.high : var672.low) & 1 << var663 != 0) { var669 = true; } else { var669 = false; }
                                             }
                                         } else {
                                             var669 = true;
@@ -8187,17 +8087,8 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                             fastSpots2 = cast var1780.fastSpots;
                             var var50: SpotFlags;
                             var50 = var1780.fastSpots[var1789];
-                            if (var50 != null) {
-                                var var1798: Int;
-                                if (31 < 0) {
-                                    var1798 = var50.high;
-                                } else {
-                                    var1798 = var50.low;
-                                }
-                                var1792 = var1798 & 1 << 0 != 0;
-                            } else {
-                                var1792 = false;
-                            }
+                            var spotK2: Int = 0;
+                            if (var50 != null && (spotK2 > 31 ? var50.high : var50.low) & 1 << spotK2 != 0) { var1792 = true; } else { var1792 = false; }
                         }
                         var1804 = !var1792;
                     } else {
@@ -10393,16 +10284,8 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 var90 = false;
             } else {
                 var91 = var1202.fastSpots[var1208];
-                if (var91 != null) {
-                    if (31 < 23) {
-                        var1216 = var91.high;
-                    } else {
-                        var1216 = var91.low;
-                    }
-                    var90 = var1216 & 1 << 23 != 0;
-                } else {
-                    var90 = false;
-                }
+                var spotK3: Int = 23;
+                if (var91 != null && (spotK3 > 31 ? var91.high : var91.low) & 1 << spotK3 != 0) { var90 = true; } else { var90 = false; }
             }
             var1221 = !var90;
         } else {
@@ -10442,16 +10325,8 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 var1329 = false;
             } else {
                 var1332 = var1319.fastSpots[var1326];
-                if (var1332 != null) {
-                    if (31 < 5) {
-                        var1336 = var1332.high;
-                    } else {
-                        var1336 = var1332.low;
-                    }
-                    var1329 = var1336 & 1 << 5 != 0;
-                } else {
-                    var1329 = false;
-                }
+                var spotK4: Int = 5;
+                if (var1332 != null && (spotK4 > 31 ? var1332.high : var1332.low) & 1 << spotK4 != 0) { var1329 = true; } else { var1329 = false; }
             }
             if (var1329) {
                 if (this._level == null) {
@@ -10475,16 +10350,8 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                         var97 = false;
                     } else {
                         var1382 = var1368.fastSpots[var1377];
-                        if (var1382 != null) {
-                            if (31 < 5) {
-                                var1386 = var1382.high;
-                            } else {
-                                var1386 = var1382.low;
-                            }
-                            var97 = var1386 & 1 << 5 != 0;
-                        } else {
-                            var97 = false;
-                        }
+                        var spotK5: Int = 5;
+                        if (var1382 != null && (spotK5 > 31 ? var1382.high : var1382.low) & 1 << spotK5 != 0) { var97 = true; } else { var97 = false; }
                     }
                     if (var97) {
                         cd32 = this.cd;

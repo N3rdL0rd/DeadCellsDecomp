@@ -1045,12 +1045,7 @@ class LightningRod extends Power {
                                     fastSpots2 = cast var672.fastSpots;
                                     var var106: SpotFlags;
                                     var106 = var672.fastSpots[var677];
-                                    if (var106 != null) {
-                                        var var684: Int = (var674 > 31 ? var106.high : var106.low);
-                                        var105 = var684 & 1 << var674 != 0;
-                                    } else {
-                                        var105 = false;
-                                    }
+                                    if (var106 != null && (var674 > 31 ? var106.high : var106.low) & 1 << var674 != 0) { var105 = true; } else { var105 = false; }
                                 }
                             } else {
                                 var105 = true;
@@ -1153,12 +1148,7 @@ class LightningRod extends Power {
                                         fastSpots3 = cast var781.fastSpots;
                                         var var791: SpotFlags;
                                         var791 = var781.fastSpots[var786];
-                                        if (var791 != null) {
-                                            var var795: Int = (var783 > 31 ? var791.high : var791.low);
-                                            var108 = var795 & 1 << var783 != 0;
-                                        } else {
-                                            var108 = false;
-                                        }
+                                        if (var791 != null && (var783 > 31 ? var791.high : var791.low) & 1 << var783 != 0) { var108 = true; } else { var108 = false; }
                                     }
                                 } else {
                                     var108 = true;
@@ -1310,12 +1300,7 @@ class LightningRod extends Power {
                                                 fastSpots4 = cast var910.fastSpots;
                                                 var var920: SpotFlags;
                                                 var920 = var910.fastSpots[var915];
-                                                if (var920 != null) {
-                                                    var var924: Int = (var912 > 31 ? var920.high : var920.low);
-                                                    var123 = var924 & 1 << var912 != 0;
-                                                } else {
-                                                    var123 = false;
-                                                }
+                                                if (var920 != null && (var912 > 31 ? var920.high : var920.low) & 1 << var912 != 0) { var123 = true; } else { var123 = false; }
                                             }
                                         } else {
                                             var123 = true;
@@ -1432,12 +1417,7 @@ class LightningRod extends Power {
                                                 fastSpots5 = cast var1032.fastSpots;
                                                 var var1043: SpotFlags;
                                                 var1043 = var1032.fastSpots[var1037];
-                                                if (var1043 != null) {
-                                                    var var1047: Int = (var1034 > 31 ? var1043.high : var1043.low);
-                                                    var1040 = var1047 & 1 << var1034 != 0;
-                                                } else {
-                                                    var1040 = false;
-                                                }
+                                                if (var1043 != null && (var1034 > 31 ? var1043.high : var1043.low) & 1 << var1034 != 0) { var1040 = true; } else { var1040 = false; }
                                             }
                                         } else {
                                             var1040 = true;
@@ -2847,12 +2827,7 @@ class LightningRod extends Power {
                         } else {
                             var var47: SpotFlags;
                             var47 = var256.fastSpots[var261];
-                            if (var47 != null) {
-                                var var266: Int = (var258 > 31 ? var47.high : var47.low);
-                                var46 = var266 & 1 << var258 != 0;
-                            } else {
-                                var46 = false;
-                            }
+                            if (var47 != null && (var258 > 31 ? var47.high : var47.low) & 1 << var258 != 0) { var46 = true; } else { var46 = false; }
                         }
                     } else {
                         var46 = true;
@@ -2925,12 +2900,7 @@ class LightningRod extends Power {
                             } else {
                                 var var373: SpotFlags;
                                 var373 = var363.fastSpots[var368];
-                                if (var373 != null) {
-                                    var var377: Int = (var365 > 31 ? var373.high : var373.low);
-                                    var51 = var377 & 1 << var365 != 0;
-                                } else {
-                                    var51 = false;
-                                }
+                                if (var373 != null && (var365 > 31 ? var373.high : var373.low) & 1 << var365 != 0) { var51 = true; } else { var51 = false; }
                             }
                         } else {
                             var51 = true;
@@ -3082,12 +3052,7 @@ class LightningRod extends Power {
                                         fastSpots2 = var492.fastSpots;
                                         var var502: SpotFlags;
                                         var502 = var492.fastSpots[var497];
-                                        if (var502 != null) {
-                                            var var506: Int = (var494 > 31 ? var502.high : var502.low);
-                                            var66 = var506 & 1 << var494 != 0;
-                                        } else {
-                                            var66 = false;
-                                        }
+                                        if (var502 != null && (var494 > 31 ? var502.high : var502.low) & 1 << var494 != 0) { var66 = true; } else { var66 = false; }
                                     }
                                 } else {
                                     var66 = true;
@@ -3204,12 +3169,7 @@ class LightningRod extends Power {
                                         fastSpots3 = var614.fastSpots;
                                         var var625: SpotFlags;
                                         var625 = var614.fastSpots[var619];
-                                        if (var625 != null) {
-                                            var var629: Int = (var616 > 31 ? var625.high : var625.low);
-                                            var622 = var629 & 1 << var616 != 0;
-                                        } else {
-                                            var622 = false;
-                                        }
+                                        if (var625 != null && (var616 > 31 ? var625.high : var625.low) & 1 << var616 != 0) { var622 = true; } else { var622 = false; }
                                     }
                                 } else {
                                     var622 = true;

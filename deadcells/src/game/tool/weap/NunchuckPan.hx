@@ -507,12 +507,7 @@ class NunchuckPan extends tool.Cooldown.Weapon {
                             } else {
                                 var var69: SpotFlags;
                                 var69 = var926.fastSpots[var931];
-                                if (var69 != null) {
-                                    var var939: Int = (var928 > 31 ? var69.high : var69.low);
-                                    var68 = var939 & 1 << var928 != 0;
-                                } else {
-                                    var68 = false;
-                                }
+                                if (var69 != null && (var928 > 31 ? var69.high : var69.low) & 1 << var928 != 0) { var68 = true; } else { var68 = false; }
                             }
                         } else {
                             var68 = true;
@@ -585,12 +580,7 @@ class NunchuckPan extends tool.Cooldown.Weapon {
                                 } else {
                                     var var1046: SpotFlags;
                                     var1046 = var1036.fastSpots[var1041];
-                                    if (var1046 != null) {
-                                        var var1050: Int = (var1038 > 31 ? var1046.high : var1046.low);
-                                        var71 = var1050 & 1 << var1038 != 0;
-                                    } else {
-                                        var71 = false;
-                                    }
+                                    if (var1046 != null && (var1038 > 31 ? var1046.high : var1046.low) & 1 << var1038 != 0) { var71 = true; } else { var71 = false; }
                                 }
                             } else {
                                 var71 = true;
@@ -742,12 +732,7 @@ class NunchuckPan extends tool.Cooldown.Weapon {
                                             fastSpots2 = cast var1165.fastSpots;
                                             var var1175: SpotFlags;
                                             var1175 = var1165.fastSpots[var1170];
-                                            if (var1175 != null) {
-                                                var var1179: Int = (var1167 > 31 ? var1175.high : var1175.low);
-                                                var86 = var1179 & 1 << var1167 != 0;
-                                            } else {
-                                                var86 = false;
-                                            }
+                                            if (var1175 != null && (var1167 > 31 ? var1175.high : var1175.low) & 1 << var1167 != 0) { var86 = true; } else { var86 = false; }
                                         }
                                     } else {
                                         var86 = true;
@@ -864,12 +849,7 @@ class NunchuckPan extends tool.Cooldown.Weapon {
                                             fastSpots3 = cast var1287.fastSpots;
                                             var var1298: SpotFlags;
                                             var1298 = var1287.fastSpots[var1292];
-                                            if (var1298 != null) {
-                                                var var1302: Int = (var1289 > 31 ? var1298.high : var1298.low);
-                                                var1295 = var1302 & 1 << var1289 != 0;
-                                            } else {
-                                                var1295 = false;
-                                            }
+                                            if (var1298 != null && (var1289 > 31 ? var1298.high : var1298.low) & 1 << var1289 != 0) { var1295 = true; } else { var1295 = false; }
                                         }
                                     } else {
                                         var1295 = true;

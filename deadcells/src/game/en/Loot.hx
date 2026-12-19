@@ -584,12 +584,7 @@ class Loot extends Entity {
                                 fastSpots2 = cast var257.fastSpots;
                                 var var47: SpotFlags;
                                 var47 = var257.fastSpots[var262];
-                                if (var47 != null) {
-                                    var var269: Int = (var259 > 31 ? var47.high : var47.low);
-                                    var46 = var269 & 1 << var259 != 0;
-                                } else {
-                                    var46 = false;
-                                }
+                                if (var47 != null && (var259 > 31 ? var47.high : var47.low) & 1 << var259 != 0) { var46 = true; } else { var46 = false; }
                             }
                         } else {
                             var46 = true;
@@ -692,12 +687,7 @@ class Loot extends Entity {
                                     fastSpots3 = cast var366.fastSpots;
                                     var var376: SpotFlags;
                                     var376 = var366.fastSpots[var371];
-                                    if (var376 != null) {
-                                        var var380: Int = (var368 > 31 ? var376.high : var376.low);
-                                        var49 = var380 & 1 << var368 != 0;
-                                    } else {
-                                        var49 = false;
-                                    }
+                                    if (var376 != null && (var368 > 31 ? var376.high : var376.low) & 1 << var368 != 0) { var49 = true; } else { var49 = false; }
                                 }
                             } else {
                                 var49 = true;
@@ -849,12 +839,7 @@ class Loot extends Entity {
                                             fastSpots4 = cast var495.fastSpots;
                                             var var505: SpotFlags;
                                             var505 = var495.fastSpots[var500];
-                                            if (var505 != null) {
-                                                var var509: Int = (var497 > 31 ? var505.high : var505.low);
-                                                var64 = var509 & 1 << var497 != 0;
-                                            } else {
-                                                var64 = false;
-                                            }
+                                            if (var505 != null && (var497 > 31 ? var505.high : var505.low) & 1 << var497 != 0) { var64 = true; } else { var64 = false; }
                                         }
                                     } else {
                                         var64 = true;
@@ -971,12 +956,7 @@ class Loot extends Entity {
                                             fastSpots5 = cast var617.fastSpots;
                                             var var628: SpotFlags;
                                             var628 = var617.fastSpots[var622];
-                                            if (var628 != null) {
-                                                var var632: Int = (var619 > 31 ? var628.high : var628.low);
-                                                var625 = var632 & 1 << var619 != 0;
-                                            } else {
-                                                var625 = false;
-                                            }
+                                            if (var628 != null && (var619 > 31 ? var628.high : var628.low) & 1 << var619 != 0) { var625 = true; } else { var625 = false; }
                                         }
                                     } else {
                                         var625 = true;
@@ -1321,12 +1301,7 @@ class Loot extends Entity {
                                 fastSpots6 = cast var926.fastSpots;
                                 var var937: SpotFlags;
                                 var937 = var926.fastSpots[var931];
-                                if (var937 != null) {
-                                    var var941: Int = (var928 > 31 ? var937.high : var937.low);
-                                    var934 = var941 & 1 << var928 != 0;
-                                } else {
-                                    var934 = false;
-                                }
+                                if (var937 != null && (var928 > 31 ? var937.high : var937.low) & 1 << var928 != 0) { var934 = true; } else { var934 = false; }
                             }
                         } else {
                             var934 = true;
@@ -1429,12 +1404,7 @@ class Loot extends Entity {
                                     fastSpots7 = cast var1040.fastSpots;
                                     var var1051: SpotFlags;
                                     var1051 = var1040.fastSpots[var1045];
-                                    if (var1051 != null) {
-                                        var var1055: Int = (var1042 > 31 ? var1051.high : var1051.low);
-                                        var1048 = var1055 & 1 << var1042 != 0;
-                                    } else {
-                                        var1048 = false;
-                                    }
+                                    if (var1051 != null && (var1042 > 31 ? var1051.high : var1051.low) & 1 << var1042 != 0) { var1048 = true; } else { var1048 = false; }
                                 }
                             } else {
                                 var1048 = true;
@@ -1586,12 +1556,7 @@ class Loot extends Entity {
                                             fastSpots8 = cast var1184.fastSpots;
                                             var var1195: SpotFlags;
                                             var1195 = var1184.fastSpots[var1189];
-                                            if (var1195 != null) {
-                                                var var1199: Int = (var1186 > 31 ? var1195.high : var1195.low);
-                                                var1192 = var1199 & 1 << var1186 != 0;
-                                            } else {
-                                                var1192 = false;
-                                            }
+                                            if (var1195 != null && (var1186 > 31 ? var1195.high : var1195.low) & 1 << var1186 != 0) { var1192 = true; } else { var1192 = false; }
                                         }
                                     } else {
                                         var1192 = true;
@@ -1708,12 +1673,7 @@ class Loot extends Entity {
                                             fastSpots9 = cast var1307.fastSpots;
                                             var var1318: SpotFlags;
                                             var1318 = var1307.fastSpots[var1312];
-                                            if (var1318 != null) {
-                                                var var1322: Int = (var1309 > 31 ? var1318.high : var1318.low);
-                                                var1315 = var1322 & 1 << var1309 != 0;
-                                            } else {
-                                                var1315 = false;
-                                            }
+                                            if (var1318 != null && (var1309 > 31 ? var1318.high : var1318.low) & 1 << var1309 != 0) { var1315 = true; } else { var1315 = false; }
                                         }
                                     } else {
                                         var1315 = true;

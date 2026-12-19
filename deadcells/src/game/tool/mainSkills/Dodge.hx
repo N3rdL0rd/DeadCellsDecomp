@@ -621,16 +621,7 @@ class Dodge extends tool.Cooldown.HeroMainSkill {
                                 var55 = false;
                             } else {
                                 var56 = var320.fastSpots[var325];
-                                if (var56 != null) {
-                                    if (var322 > 31) {
-                                        groundY2 = var56.high;
-                                    } else {
-                                        groundY2 = var56.low;
-                                    }
-                                    var55 = groundY2 & 1 << var322 != 0;
-                                } else {
-                                    var55 = false;
-                                }
+                                if (var56 != null && (var322 > 31 ? var56.high : var56.low) & 1 << var322 != 0) { var55 = true; } else { var55 = false; }
                             }
                         } else {
                             var55 = true;
@@ -716,16 +707,7 @@ class Dodge extends tool.Cooldown.HeroMainSkill {
                                     tacticTier3 = false;
                                 } else {
                                     var437 = var427.fastSpots[hero8];
-                                    if (var437 != null) {
-                                        if (var429 > 31) {
-                                            propsDuration4 = var437.high;
-                                        } else {
-                                            propsDuration4 = var437.low;
-                                        }
-                                        tacticTier3 = propsDuration4 & 1 << var429 != 0;
-                                    } else {
-                                        tacticTier3 = false;
-                                    }
+                                    if (var437 != null && (var429 > 31 ? var437.high : var437.low) & 1 << var429 != 0) { tacticTier3 = true; } else { tacticTier3 = false; }
                                 }
                             } else {
                                 tacticTier3 = true;
@@ -846,16 +828,7 @@ class Dodge extends tool.Cooldown.HeroMainSkill {
                                             var74 = false;
                                         } else {
                                             var566 = var556.fastSpots[var561];
-                                            if (var566 != null) {
-                                                if (var558 > 31) {
-                                                    var570 = var566.high;
-                                                } else {
-                                                    var570 = var566.low;
-                                                }
-                                                var74 = var570 & 1 << var558 != 0;
-                                            } else {
-                                                var74 = false;
-                                            }
+                                            if (var566 != null && (var558 > 31 ? var566.high : var566.low) & 1 << var558 != 0) { var74 = true; } else { var74 = false; }
                                         }
                                     } else {
                                         var74 = true;
@@ -954,16 +927,7 @@ class Dodge extends tool.Cooldown.HeroMainSkill {
                                             var686 = false;
                                         } else {
                                             var689 = var678.fastSpots[var683];
-                                            if (var689 != null) {
-                                                if (var680 > 31) {
-                                                    var693 = var689.high;
-                                                } else {
-                                                    var693 = var689.low;
-                                                }
-                                                var686 = var693 & 1 << var680 != 0;
-                                            } else {
-                                                var686 = false;
-                                            }
+                                            if (var689 != null && (var680 > 31 ? var689.high : var689.low) & 1 << var680 != 0) { var686 = true; } else { var686 = false; }
                                         }
                                     } else {
                                         var686 = true;

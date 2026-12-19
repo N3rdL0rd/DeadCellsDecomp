@@ -533,16 +533,7 @@ class Blobby extends en.Mob {
                         var41 = false;
                     } else {
                         var42 = var238.fastSpots[var243];
-                        if (var42 != null) {
-                            if (var240 > 31) {
-                                var248 = var42.high;
-                            } else {
-                                var248 = var42.low;
-                            }
-                            var41 = var248 & 1 << var240 != 0;
-                        } else {
-                            var41 = false;
-                        }
+                        if (var42 != null && (var240 > 31 ? var42.high : var42.low) & 1 << var240 != 0) { var41 = true; } else { var41 = false; }
                     }
                 } else {
                     var41 = true;
@@ -616,16 +607,7 @@ class Blobby extends en.Mob {
                             var46 = false;
                         } else {
                             var355 = var345.fastSpots[var350];
-                            if (var355 != null) {
-                                if (var347 > 31) {
-                                    var359 = var355.high;
-                                } else {
-                                    var359 = var355.low;
-                                }
-                                var46 = var359 & 1 << var347 != 0;
-                            } else {
-                                var46 = false;
-                            }
+                            if (var355 != null && (var347 > 31 ? var355.high : var355.low) & 1 << var347 != 0) { var46 = true; } else { var46 = false; }
                         }
                     } else {
                         var46 = true;
@@ -746,16 +728,7 @@ class Blobby extends en.Mob {
                                     var61 = false;
                                 } else {
                                     var484 = var474.fastSpots[var479];
-                                    if (var484 != null) {
-                                        if (var476 > 31) {
-                                            var488 = var484.high;
-                                        } else {
-                                            var488 = var484.low;
-                                        }
-                                        var61 = var488 & 1 << var476 != 0;
-                                    } else {
-                                        var61 = false;
-                                    }
+                                    if (var484 != null && (var476 > 31 ? var484.high : var484.low) & 1 << var476 != 0) { var61 = true; } else { var61 = false; }
                                 }
                             } else {
                                 var61 = true;
@@ -854,16 +827,7 @@ class Blobby extends en.Mob {
                                     var604 = false;
                                 } else {
                                     var607 = var596.fastSpots[var601];
-                                    if (var607 != null) {
-                                        if (var598 > 31) {
-                                            var611 = var607.high;
-                                        } else {
-                                            var611 = var607.low;
-                                        }
-                                        var604 = var611 & 1 << var598 != 0;
-                                    } else {
-                                        var604 = false;
-                                    }
+                                    if (var607 != null && (var598 > 31 ? var607.high : var607.low) & 1 << var598 != 0) { var604 = true; } else { var604 = false; }
                                 }
                             } else {
                                 var604 = true;
@@ -1211,12 +1175,8 @@ class Blobby extends en.Mob {
                     } else {
                         var var41: SpotFlags;
                         var41 = map2.fastSpots[var200];
-                        if (var41 != null) {
-                            var var208: Int = (31 < 5 ? var41.high : var41.low);
-                            var40 = var208 & 1 << 5 != 0;
-                        } else {
-                            var40 = false;
-                        }
+                        var spotK: Int = 5;
+                        if (var41 != null && (spotK > 31 ? var41.high : var41.low) & 1 << spotK != 0) { var40 = true; } else { var40 = false; }
                     }
                     var213 = !var40;
                 } else {
@@ -1398,12 +1358,8 @@ class Blobby extends en.Mob {
                     fastSpots2 = var22.fastSpots;
                     var var29: SpotFlags;
                     var29 = var22.fastSpots[var110];
-                    if (var29 != null) {
-                        var var118: Int = (31 < 17 ? var29.high : var29.low);
-                        var28 = var118 & 1 << 17 != 0;
-                    } else {
-                        var28 = false;
-                    }
+                    var spotK2: Int = 17;
+                    if (var29 != null && (spotK2 > 31 ? var29.high : var29.low) & 1 << spotK2 != 0) { var28 = true; } else { var28 = false; }
                 }
                 var var142: Bool;
                 if (!var28) {
@@ -1656,12 +1612,7 @@ class Blobby extends en.Mob {
                                 var var385: SpotFlags;
                                 var385 = var374.fastSpots[var379];
                                 var var394: Bool;
-                                if (var385 != null) {
-                                    var var389: Int = (var376 > 31 ? var385.high : var385.low);
-                                    var394 = var389 & 1 << var376 != 0;
-                                } else {
-                                    var394 = false;
-                                }
+                                if (var385 != null && (var376 > 31 ? var385.high : var385.low) & 1 << var376 != 0) { var394 = true; } else { var394 = false; }
                                 var281 = var394;
                             }
                         } else {
@@ -1775,12 +1726,7 @@ class Blobby extends en.Mob {
                                     var var507: SpotFlags;
                                     var507 = var496.fastSpots[var501];
                                     var var516: Bool;
-                                    if (var507 != null) {
-                                        var var511: Int = (var498 > 31 ? var507.high : var507.low);
-                                        var516 = var511 & 1 << var498 != 0;
-                                    } else {
-                                        var516 = false;
-                                    }
+                                    if (var507 != null && (var498 > 31 ? var507.high : var507.low) & 1 << var498 != 0) { var516 = true; } else { var516 = false; }
                                     var401 = var516;
                                 }
                             } else {
@@ -1948,12 +1894,7 @@ class Blobby extends en.Mob {
                                             var var645: SpotFlags;
                                             var645 = var634.fastSpots[var639];
                                             var var654: Bool;
-                                            if (var645 != null) {
-                                                var var649: Int = (var636 > 31 ? var645.high : var645.low);
-                                                var654 = var649 & 1 << var636 != 0;
-                                            } else {
-                                                var654 = false;
-                                            }
+                                            if (var645 != null && (var636 > 31 ? var645.high : var645.low) & 1 << var636 != 0) { var654 = true; } else { var654 = false; }
                                             var52 = var654;
                                         }
                                     } else {
@@ -2081,12 +2022,7 @@ class Blobby extends en.Mob {
                                             var var776: SpotFlags;
                                             var776 = var765.fastSpots[var770];
                                             var var785: Bool;
-                                            if (var776 != null) {
-                                                var var780: Int = (var767 > 31 ? var776.high : var776.low);
-                                                var785 = var780 & 1 << var767 != 0;
-                                            } else {
-                                                var785 = false;
-                                            }
+                                            if (var776 != null && (var767 > 31 ? var776.high : var776.low) & 1 << var767 != 0) { var785 = true; } else { var785 = false; }
                                             var670 = var785;
                                         }
                                     } else {

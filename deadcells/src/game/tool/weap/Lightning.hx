@@ -265,12 +265,8 @@ class Lightning extends tool.Cooldown.Weapon {
                         } else {
                             var var71: SpotFlags;
                             var71 = map3.fastSpots[var408];
-                            if (var71 != null) {
-                                var var416: Int = (31 < 30 ? var71.high : var71.low);
-                                var70 = var416 & 1 << 30 != 0;
-                            } else {
-                                var70 = false;
-                            }
+                            var spotK: Int = 30;
+                            if (var71 != null && (spotK > 31 ? var71.high : var71.low) & 1 << spotK != 0) { var70 = true; } else { var70 = false; }
                         }
                     } else {
                         var70 = true;

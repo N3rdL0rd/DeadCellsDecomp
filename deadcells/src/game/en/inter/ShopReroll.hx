@@ -245,16 +245,7 @@ class ShopReroll extends en.Interactive {
                             var39 = false;
                         } else {
                             var40 = var217.fastSpots[var222];
-                            if (var40 != null) {
-                                if (var219 > 31) {
-                                    var227 = var40.high;
-                                } else {
-                                    var227 = var40.low;
-                                }
-                                var39 = var227 & 1 << var219 != 0;
-                            } else {
-                                var39 = false;
-                            }
+                            if (var40 != null && (var219 > 31 ? var40.high : var40.low) & 1 << var219 != 0) { var39 = true; } else { var39 = false; }
                         }
                     } else {
                         var39 = true;
@@ -328,16 +319,7 @@ class ShopReroll extends en.Interactive {
                                 var44 = false;
                             } else {
                                 var334 = var324.fastSpots[var329];
-                                if (var334 != null) {
-                                    if (var326 > 31) {
-                                        var338 = var334.high;
-                                    } else {
-                                        var338 = var334.low;
-                                    }
-                                    var44 = var338 & 1 << var326 != 0;
-                                } else {
-                                    var44 = false;
-                                }
+                                if (var334 != null && (var326 > 31 ? var334.high : var334.low) & 1 << var326 != 0) { var44 = true; } else { var44 = false; }
                             }
                         } else {
                             var44 = true;
@@ -458,16 +440,7 @@ class ShopReroll extends en.Interactive {
                                         var59 = false;
                                     } else {
                                         var463 = var453.fastSpots[var458];
-                                        if (var463 != null) {
-                                            if (var455 > 31) {
-                                                var467 = var463.high;
-                                            } else {
-                                                var467 = var463.low;
-                                            }
-                                            var59 = var467 & 1 << var455 != 0;
-                                        } else {
-                                            var59 = false;
-                                        }
+                                        if (var463 != null && (var455 > 31 ? var463.high : var463.low) & 1 << var455 != 0) { var59 = true; } else { var59 = false; }
                                     }
                                 } else {
                                     var59 = true;
@@ -566,16 +539,7 @@ class ShopReroll extends en.Interactive {
                                         var583 = false;
                                     } else {
                                         var586 = var575.fastSpots[var580];
-                                        if (var586 != null) {
-                                            if (var577 > 31) {
-                                                var590 = var586.high;
-                                            } else {
-                                                var590 = var586.low;
-                                            }
-                                            var583 = var590 & 1 << var577 != 0;
-                                        } else {
-                                            var583 = false;
-                                        }
+                                        if (var586 != null && (var577 > 31 ? var586.high : var586.low) & 1 << var577 != 0) { var583 = true; } else { var583 = false; }
                                     }
                                 } else {
                                     var583 = true;

@@ -285,12 +285,7 @@ class TeslaCoil extends en.active.Turret {
                             } else {
                                 var var46: SpotFlags;
                                 var46 = var261.fastSpots[var266];
-                                if (var46 != null) {
-                                    var var274: Int = (var263 > 31 ? var46.high : var46.low);
-                                    var45 = var274 & 1 << var263 != 0;
-                                } else {
-                                    var45 = false;
-                                }
+                                if (var46 != null && (var263 > 31 ? var46.high : var46.low) & 1 << var263 != 0) { var45 = true; } else { var45 = false; }
                             }
                         } else {
                             var45 = true;
@@ -379,12 +374,7 @@ class TeslaCoil extends en.active.Turret {
                                 } else {
                                     var var381: SpotFlags;
                                     var381 = var371.fastSpots[var376];
-                                    if (var381 != null) {
-                                        var var385: Int = (var373 > 31 ? var381.high : var381.low);
-                                        var48 = var385 & 1 << var373 != 0;
-                                    } else {
-                                        var48 = false;
-                                    }
+                                    if (var381 != null && (var373 > 31 ? var381.high : var381.low) & 1 << var373 != 0) { var48 = true; } else { var48 = false; }
                                 }
                             } else {
                                 var48 = true;
@@ -522,12 +512,7 @@ class TeslaCoil extends en.active.Turret {
                                         } else {
                                             var var510: SpotFlags;
                                             var510 = var500.fastSpots[var505];
-                                            if (var510 != null) {
-                                                var var514: Int = (var502 > 31 ? var510.high : var510.low);
-                                                var63 = var514 & 1 << var502 != 0;
-                                            } else {
-                                                var63 = false;
-                                            }
+                                            if (var510 != null && (var502 > 31 ? var510.high : var510.low) & 1 << var502 != 0) { var63 = true; } else { var63 = false; }
                                         }
                                     } else {
                                         var63 = true;
@@ -630,12 +615,7 @@ class TeslaCoil extends en.active.Turret {
                                         } else {
                                             var var633: SpotFlags;
                                             var633 = var622.fastSpots[var627];
-                                            if (var633 != null) {
-                                                var var637: Int = (var624 > 31 ? var633.high : var633.low);
-                                                var630 = var637 & 1 << var624 != 0;
-                                            } else {
-                                                var630 = false;
-                                            }
+                                            if (var633 != null && (var624 > 31 ? var633.high : var633.low) & 1 << var624 != 0) { var630 = true; } else { var630 = false; }
                                         }
                                     } else {
                                         var630 = true;

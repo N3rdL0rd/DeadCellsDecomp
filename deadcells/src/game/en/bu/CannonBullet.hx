@@ -305,12 +305,7 @@ class CannonBullet extends en.Bullet {
                                 fastSpots2 = cast var331.fastSpots;
                                 var var63: SpotFlags;
                                 var63 = var331.fastSpots[var336];
-                                if (var63 != null) {
-                                    var var341: Int = (var333 > 31 ? var63.high : var63.low);
-                                    var62 = var341 & 1 << var333 != 0;
-                                } else {
-                                    var62 = false;
-                                }
+                                if (var63 != null && (var333 > 31 ? var63.high : var63.low) & 1 << var333 != 0) { var62 = true; } else { var62 = false; }
                             }
                         } else {
                             var62 = true;
@@ -401,12 +396,7 @@ class CannonBullet extends en.Bullet {
                                     fastSpots3 = cast var438.fastSpots;
                                     var var448: SpotFlags;
                                     var448 = var438.fastSpots[var443];
-                                    if (var448 != null) {
-                                        var var452: Int = (var440 > 31 ? var448.high : var448.low);
-                                        var67 = var452 & 1 << var440 != 0;
-                                    } else {
-                                        var67 = false;
-                                    }
+                                    if (var448 != null && (var440 > 31 ? var448.high : var448.low) & 1 << var440 != 0) { var67 = true; } else { var67 = false; }
                                 }
                             } else {
                                 var67 = true;
@@ -546,12 +536,7 @@ class CannonBullet extends en.Bullet {
                                             fastSpots4 = cast var567.fastSpots;
                                             var var577: SpotFlags;
                                             var577 = var567.fastSpots[var572];
-                                            if (var577 != null) {
-                                                var var581: Int = (var569 > 31 ? var577.high : var577.low);
-                                                var82 = var581 & 1 << var569 != 0;
-                                            } else {
-                                                var82 = false;
-                                            }
+                                            if (var577 != null && (var569 > 31 ? var577.high : var577.low) & 1 << var569 != 0) { var82 = true; } else { var82 = false; }
                                         }
                                     } else {
                                         var82 = true;
@@ -656,12 +641,7 @@ class CannonBullet extends en.Bullet {
                                             fastSpots5 = cast var689.fastSpots;
                                             var var700: SpotFlags;
                                             var700 = var689.fastSpots[var694];
-                                            if (var700 != null) {
-                                                var var704: Int = (var691 > 31 ? var700.high : var700.low);
-                                                var697 = var704 & 1 << var691 != 0;
-                                            } else {
-                                                var697 = false;
-                                            }
+                                            if (var700 != null && (var691 > 31 ? var700.high : var700.low) & 1 << var691 != 0) { var697 = true; } else { var697 = false; }
                                         }
                                     } else {
                                         var697 = true;

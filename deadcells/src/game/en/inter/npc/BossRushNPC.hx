@@ -754,12 +754,7 @@ class BossRushNPC extends en.inter.Npc {
                         } else {
                             var var47: SpotFlags;
                             var47 = var277.fastSpots[var282];
-                            if (var47 != null) {
-                                var var287: Int = (var279 > 31 ? var47.high : var47.low);
-                                var46 = var287 & 1 << var279 != 0;
-                            } else {
-                                var46 = false;
-                            }
+                            if (var47 != null && (var279 > 31 ? var47.high : var47.low) & 1 << var279 != 0) { var46 = true; } else { var46 = false; }
                         }
                     } else {
                         var46 = true;
@@ -832,12 +827,7 @@ class BossRushNPC extends en.inter.Npc {
                             } else {
                                 var var394: SpotFlags;
                                 var394 = var384.fastSpots[var389];
-                                if (var394 != null) {
-                                    var var398: Int = (var386 > 31 ? var394.high : var394.low);
-                                    var51 = var398 & 1 << var386 != 0;
-                                } else {
-                                    var51 = false;
-                                }
+                                if (var394 != null && (var386 > 31 ? var394.high : var394.low) & 1 << var386 != 0) { var51 = true; } else { var51 = false; }
                             }
                         } else {
                             var51 = true;
@@ -975,12 +965,7 @@ class BossRushNPC extends en.inter.Npc {
                                     } else {
                                         var var523: SpotFlags;
                                         var523 = var513.fastSpots[var518];
-                                        if (var523 != null) {
-                                            var var527: Int = (var515 > 31 ? var523.high : var523.low);
-                                            var66 = var527 & 1 << var515 != 0;
-                                        } else {
-                                            var66 = false;
-                                        }
+                                        if (var523 != null && (var515 > 31 ? var523.high : var523.low) & 1 << var515 != 0) { var66 = true; } else { var66 = false; }
                                     }
                                 } else {
                                     var66 = true;
@@ -1083,12 +1068,7 @@ class BossRushNPC extends en.inter.Npc {
                                     } else {
                                         var var646: SpotFlags;
                                         var646 = var635.fastSpots[var640];
-                                        if (var646 != null) {
-                                            var var650: Int = (var637 > 31 ? var646.high : var646.low);
-                                            var643 = var650 & 1 << var637 != 0;
-                                        } else {
-                                            var643 = false;
-                                        }
+                                        if (var646 != null && (var637 > 31 ? var646.high : var646.low) & 1 << var637 != 0) { var643 = true; } else { var643 = false; }
                                     }
                                 } else {
                                     var643 = true;

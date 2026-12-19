@@ -1060,12 +1060,8 @@ class LevelMap implements hxbit.Serializable {
                                             fastSpots2 = cast this.fastSpots;
                                             var var1476: SpotFlags;
                                             var1476 = this.fastSpots[var1471];
-                                            if (var1476 != null) {
-                                                var var1480: Int = (31 < 17 ? var1476.high : var1476.low);
-                                                var1473 = var1480 & 1 << 17 != 0;
-                                            } else {
-                                                var1473 = false;
-                                            }
+                                            var spotK: Int = 17;
+                                            if (var1476 != null && (spotK > 31 ? var1476.high : var1476.low) & 1 << spotK != 0) { var1473 = true; } else { var1473 = false; }
                                         }
                                         if (var1473) {
                                             var mCx28: Int;
@@ -1170,12 +1166,8 @@ class LevelMap implements hxbit.Serializable {
                                 fastSpots3 = cast this.fastSpots;
                                 var var1598: SpotFlags;
                                 var1598 = this.fastSpots[var1592];
-                                if (var1598 != null) {
-                                    var var1602: Int = (31 < 0 ? var1598.high : var1598.low);
-                                    var1595 = var1602 & 1 << 0 != 0;
-                                } else {
-                                    var1595 = false;
-                                }
+                                var spotK2: Int = 0;
+                                if (var1598 != null && (spotK2 > 31 ? var1598.high : var1598.low) & 1 << spotK2 != 0) { var1595 = true; } else { var1595 = false; }
                             }
                             var1608 = !var1595;
                         } else {
@@ -1195,12 +1187,8 @@ class LevelMap implements hxbit.Serializable {
                                 fastSpots4 = cast this.fastSpots;
                                 var var1621: SpotFlags;
                                 var1621 = this.fastSpots[var1615];
-                                if (var1621 != null) {
-                                    var var1625: Int = (31 < 3 ? var1621.high : var1621.low);
-                                    var1618 = var1625 & 1 << 3 != 0;
-                                } else {
-                                    var1618 = false;
-                                }
+                                var spotK3: Int = 3;
+                                if (var1621 != null && (spotK3 > 31 ? var1621.high : var1621.low) & 1 << spotK3 != 0) { var1618 = true; } else { var1618 = false; }
                             }
                             var1631 = !var1618;
                         } else {
@@ -2730,16 +2718,8 @@ class LevelMap implements hxbit.Serializable {
                 } else {
                     fastSpots2 = cast this.fastSpots;
                     var37 = this.fastSpots[var1393];
-                    if (var37 != null) {
-                        if (31 < 12) {
-                            var1402 = var37.high;
-                        } else {
-                            var1402 = var37.low;
-                        }
-                        var1396 = var1402 & 1 << 12 != 0;
-                    } else {
-                        var1396 = false;
-                    }
+                    var spotK4: Int = 12;
+                    if (var37 != null && (spotK4 > 31 ? var37.high : var37.low) & 1 << spotK4 != 0) { var1396 = true; } else { var1396 = false; }
                 }
                 if (var1396) {
                     wid58 = this.wid;
@@ -2749,16 +2729,8 @@ class LevelMap implements hxbit.Serializable {
                     } else {
                         fastSpots3 = cast this.fastSpots;
                         var1418 = this.fastSpots[var1412];
-                        if (var1418 != null) {
-                            if (31 < 12) {
-                                var1422 = var1418.high;
-                            } else {
-                                var1422 = var1418.low;
-                            }
-                            var1415 = var1422 & 1 << 12 != 0;
-                        } else {
-                            var1415 = false;
-                        }
+                        var spotK5: Int = 12;
+                        if (var1418 != null && (spotK5 > 31 ? var1418.high : var1418.low) & 1 << spotK5 != 0) { var1415 = true; } else { var1415 = false; }
                     }
                     var1428 = !var1415;
                 } else {
@@ -3128,16 +3100,8 @@ class LevelMap implements hxbit.Serializable {
                                     var24 = false;
                                 } else {
                                     var28 = this.fastSpots[var236];
-                                    if (var28 != null) {
-                                        if (31 < 3) {
-                                            var243 = var28.high;
-                                        } else {
-                                            var243 = var28.low;
-                                        }
-                                        var24 = var243 & 1 << 3 != 0;
-                                    } else {
-                                        var24 = false;
-                                    }
+                                    var spotK6: Int = 3;
+                                    if (var28 != null && (spotK6 > 31 ? var28.high : var28.low) & 1 << spotK6 != 0) { var24 = true; } else { var24 = false; }
                                 }
                             } else {
                                 var24 = true;
@@ -3182,16 +3146,8 @@ class LevelMap implements hxbit.Serializable {
                                 var24 = false;
                             } else {
                                 var28 = this.fastSpots[var236];
-                                if (var28 != null) {
-                                    if (31 < 3) {
-                                        var243 = var28.high;
-                                    } else {
-                                        var243 = var28.low;
-                                    }
-                                    var24 = var243 & 1 << 3 != 0;
-                                } else {
-                                    var24 = false;
-                                }
+                                var spotK7: Int = 3;
+                                if (var28 != null && (spotK7 > 31 ? var28.high : var28.low) & 1 << spotK7 != 0) { var24 = true; } else { var24 = false; }
                             }
                         } else {
                             var24 = true;
@@ -3351,16 +3307,8 @@ class LevelMap implements hxbit.Serializable {
                                     var30 = false;
                                 } else {
                                     var35 = this.fastSpots[var304];
-                                    if (var35 != null) {
-                                        if (31 < 3) {
-                                            var311 = var35.high;
-                                        } else {
-                                            var311 = var35.low;
-                                        }
-                                        var30 = var311 & 1 << 3 != 0;
-                                    } else {
-                                        var30 = false;
-                                    }
+                                    var spotK8: Int = 3;
+                                    if (var35 != null && (spotK8 > 31 ? var35.high : var35.low) & 1 << spotK8 != 0) { var30 = true; } else { var30 = false; }
                                 }
                             } else {
                                 var30 = true;
@@ -3410,16 +3358,8 @@ class LevelMap implements hxbit.Serializable {
                                 var30 = false;
                             } else {
                                 var35 = this.fastSpots[var304];
-                                if (var35 != null) {
-                                    if (31 < 3) {
-                                        var311 = var35.high;
-                                    } else {
-                                        var311 = var35.low;
-                                    }
-                                    var30 = var311 & 1 << 3 != 0;
-                                } else {
-                                    var30 = false;
-                                }
+                                var spotK9: Int = 3;
+                                if (var35 != null && (spotK9 > 31 ? var35.high : var35.low) & 1 << spotK9 != 0) { var30 = true; } else { var30 = false; }
                             }
                         } else {
                             var30 = true;
@@ -4082,12 +4022,8 @@ class LevelMap implements hxbit.Serializable {
                 } else {
                     var var21: SpotFlags;
                     var21 = this.fastSpots[var153];
-                    if (var21 != null) {
-                        var var158: Int = (31 < 3 ? var21.high : var21.low);
-                        var16 = var158 & 1 << 3 != 0;
-                    } else {
-                        var16 = false;
-                    }
+                    var spotK12: Int = 3;
+                    if (var21 != null && (spotK12 > 31 ? var21.high : var21.low) & 1 << spotK12 != 0) { var16 = true; } else { var16 = false; }
                 }
                 var164 = !var16;
             } else {
@@ -4113,12 +4049,8 @@ class LevelMap implements hxbit.Serializable {
             } else {
                 var var184: SpotFlags;
                 var184 = this.fastSpots[var178];
-                if (var184 != null) {
-                    var var188: Int = (31 < 5 ? var184.high : var184.low);
-                    var181 = var188 & 1 << 5 != 0;
-                } else {
-                    var181 = false;
-                }
+                var spotK13: Int = 5;
+                if (var184 != null && (spotK13 > 31 ? var184.high : var184.low) & 1 << spotK13 != 0) { var181 = true; } else { var181 = false; }
             }
             if (var181) {
                 pf.addOccupation(cx2, null);

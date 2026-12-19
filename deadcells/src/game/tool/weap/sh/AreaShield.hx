@@ -262,12 +262,7 @@ class AreaShield extends tool.weap.BaseShield {
                                 fastSpots2 = cast var300.fastSpots;
                                 var var60: SpotFlags;
                                 var60 = var300.fastSpots[var305];
-                                if (var60 != null) {
-                                    var var310: Int = (var302 > 31 ? var60.high : var60.low);
-                                    var59 = var310 & 1 << var302 != 0;
-                                } else {
-                                    var59 = false;
-                                }
+                                if (var60 != null && (var302 > 31 ? var60.high : var60.low) & 1 << var302 != 0) { var59 = true; } else { var59 = false; }
                             }
                         } else {
                             var59 = true;
@@ -358,12 +353,7 @@ class AreaShield extends tool.weap.BaseShield {
                                     fastSpots3 = cast var407.fastSpots;
                                     var var417: SpotFlags;
                                     var417 = var407.fastSpots[var412];
-                                    if (var417 != null) {
-                                        var var421: Int = (var409 > 31 ? var417.high : var417.low);
-                                        var64 = var421 & 1 << var409 != 0;
-                                    } else {
-                                        var64 = false;
-                                    }
+                                    if (var417 != null && (var409 > 31 ? var417.high : var417.low) & 1 << var409 != 0) { var64 = true; } else { var64 = false; }
                                 }
                             } else {
                                 var64 = true;
@@ -503,12 +493,7 @@ class AreaShield extends tool.weap.BaseShield {
                                             fastSpots4 = cast var536.fastSpots;
                                             var var546: SpotFlags;
                                             var546 = var536.fastSpots[var541];
-                                            if (var546 != null) {
-                                                var var550: Int = (var538 > 31 ? var546.high : var546.low);
-                                                var79 = var550 & 1 << var538 != 0;
-                                            } else {
-                                                var79 = false;
-                                            }
+                                            if (var546 != null && (var538 > 31 ? var546.high : var546.low) & 1 << var538 != 0) { var79 = true; } else { var79 = false; }
                                         }
                                     } else {
                                         var79 = true;
@@ -613,12 +598,7 @@ class AreaShield extends tool.weap.BaseShield {
                                             fastSpots5 = cast var658.fastSpots;
                                             var var669: SpotFlags;
                                             var669 = var658.fastSpots[var663];
-                                            if (var669 != null) {
-                                                var var673: Int = (var660 > 31 ? var669.high : var669.low);
-                                                var666 = var673 & 1 << var660 != 0;
-                                            } else {
-                                                var666 = false;
-                                            }
+                                            if (var669 != null && (var660 > 31 ? var669.high : var669.low) & 1 << var660 != 0) { var666 = true; } else { var666 = false; }
                                         }
                                     } else {
                                         var666 = true;

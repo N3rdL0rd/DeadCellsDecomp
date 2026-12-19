@@ -300,12 +300,7 @@ class OldMobSkill extends OldSkill {
                         } else {
                             var var43: SpotFlags;
                             var43 = var236.fastSpots[var241];
-                            if (var43 != null) {
-                                var var246: Int = (var238 > 31 ? var43.high : var43.low);
-                                var42 = var246 & 1 << var238 != 0;
-                            } else {
-                                var42 = false;
-                            }
+                            if (var43 != null && (var238 > 31 ? var43.high : var43.low) & 1 << var238 != 0) { var42 = true; } else { var42 = false; }
                         }
                     } else {
                         var42 = true;
@@ -378,12 +373,7 @@ class OldMobSkill extends OldSkill {
                             } else {
                                 var var353: SpotFlags;
                                 var353 = var343.fastSpots[var348];
-                                if (var353 != null) {
-                                    var var357: Int = (var345 > 31 ? var353.high : var353.low);
-                                    var46 = var357 & 1 << var345 != 0;
-                                } else {
-                                    var46 = false;
-                                }
+                                if (var353 != null && (var345 > 31 ? var353.high : var353.low) & 1 << var345 != 0) { var46 = true; } else { var46 = false; }
                             }
                         } else {
                             var46 = true;
@@ -535,12 +525,7 @@ class OldMobSkill extends OldSkill {
                                         fastSpots2 = cast var472.fastSpots;
                                         var var482: SpotFlags;
                                         var482 = var472.fastSpots[var477];
-                                        if (var482 != null) {
-                                            var var486: Int = (var474 > 31 ? var482.high : var482.low);
-                                            var61 = var486 & 1 << var474 != 0;
-                                        } else {
-                                            var61 = false;
-                                        }
+                                        if (var482 != null && (var474 > 31 ? var482.high : var482.low) & 1 << var474 != 0) { var61 = true; } else { var61 = false; }
                                     }
                                 } else {
                                     var61 = true;
@@ -657,12 +642,7 @@ class OldMobSkill extends OldSkill {
                                         fastSpots3 = cast var594.fastSpots;
                                         var var605: SpotFlags;
                                         var605 = var594.fastSpots[var599];
-                                        if (var605 != null) {
-                                            var var609: Int = (var596 > 31 ? var605.high : var605.low);
-                                            var602 = var609 & 1 << var596 != 0;
-                                        } else {
-                                            var602 = false;
-                                        }
+                                        if (var605 != null && (var596 > 31 ? var605.high : var605.low) & 1 << var596 != 0) { var602 = true; } else { var602 = false; }
                                     }
                                 } else {
                                     var602 = true;

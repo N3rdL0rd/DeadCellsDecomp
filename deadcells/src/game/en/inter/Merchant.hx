@@ -454,12 +454,7 @@ class Merchant extends en.Interactive {
                         } else {
                             var var44: SpotFlags;
                             var44 = var258.fastSpots[var263];
-                            if (var44 != null) {
-                                var var268: Int = (var260 > 31 ? var44.high : var44.low);
-                                var43 = var268 & 1 << var260 != 0;
-                            } else {
-                                var43 = false;
-                            }
+                            if (var44 != null && (var260 > 31 ? var44.high : var44.low) & 1 << var260 != 0) { var43 = true; } else { var43 = false; }
                         }
                     } else {
                         var43 = true;
@@ -532,12 +527,7 @@ class Merchant extends en.Interactive {
                             } else {
                                 var var375: SpotFlags;
                                 var375 = var365.fastSpots[var370];
-                                if (var375 != null) {
-                                    var var379: Int = (var367 > 31 ? var375.high : var375.low);
-                                    var48 = var379 & 1 << var367 != 0;
-                                } else {
-                                    var48 = false;
-                                }
+                                if (var375 != null && (var367 > 31 ? var375.high : var375.low) & 1 << var367 != 0) { var48 = true; } else { var48 = false; }
                             }
                         } else {
                             var48 = true;
@@ -689,12 +679,7 @@ class Merchant extends en.Interactive {
                                         fastSpots2 = cast var494.fastSpots;
                                         var var504: SpotFlags;
                                         var504 = var494.fastSpots[var499];
-                                        if (var504 != null) {
-                                            var var508: Int = (var496 > 31 ? var504.high : var504.low);
-                                            var63 = var508 & 1 << var496 != 0;
-                                        } else {
-                                            var63 = false;
-                                        }
+                                        if (var504 != null && (var496 > 31 ? var504.high : var504.low) & 1 << var496 != 0) { var63 = true; } else { var63 = false; }
                                     }
                                 } else {
                                     var63 = true;
@@ -811,12 +796,7 @@ class Merchant extends en.Interactive {
                                         fastSpots3 = cast var616.fastSpots;
                                         var var627: SpotFlags;
                                         var627 = var616.fastSpots[var621];
-                                        if (var627 != null) {
-                                            var var631: Int = (var618 > 31 ? var627.high : var627.low);
-                                            var624 = var631 & 1 << var618 != 0;
-                                        } else {
-                                            var624 = false;
-                                        }
+                                        if (var627 != null && (var618 > 31 ? var627.high : var627.low) & 1 << var618 != 0) { var624 = true; } else { var624 = false; }
                                     }
                                 } else {
                                     var624 = true;
@@ -1055,12 +1035,7 @@ class Merchant extends en.Interactive {
                         } else {
                             var var957: SpotFlags;
                             var957 = var946.fastSpots[var951];
-                            if (var957 != null) {
-                                var var961: Int = (var948 > 31 ? var957.high : var957.low);
-                                var954 = var961 & 1 << var948 != 0;
-                            } else {
-                                var954 = false;
-                            }
+                            if (var957 != null && (var948 > 31 ? var957.high : var957.low) & 1 << var948 != 0) { var954 = true; } else { var954 = false; }
                         }
                     } else {
                         var954 = true;
@@ -1133,12 +1108,7 @@ class Merchant extends en.Interactive {
                             } else {
                                 var var1071: SpotFlags;
                                 var1071 = var1060.fastSpots[var1065];
-                                if (var1071 != null) {
-                                    var var1075: Int = (var1062 > 31 ? var1071.high : var1071.low);
-                                    var1068 = var1075 & 1 << var1062 != 0;
-                                } else {
-                                    var1068 = false;
-                                }
+                                if (var1071 != null && (var1062 > 31 ? var1071.high : var1071.low) & 1 << var1062 != 0) { var1068 = true; } else { var1068 = false; }
                             }
                         } else {
                             var1068 = true;
@@ -1290,12 +1260,7 @@ class Merchant extends en.Interactive {
                                         fastSpots4 = cast var1204.fastSpots;
                                         var var1214: SpotFlags;
                                         var1214 = var1204.fastSpots[var1209];
-                                        if (var1214 != null) {
-                                            var var1218: Int = (var1206 > 31 ? var1214.high : var1214.low);
-                                            var66 = var1218 & 1 << var1206 != 0;
-                                        } else {
-                                            var66 = false;
-                                        }
+                                        if (var1214 != null && (var1206 > 31 ? var1214.high : var1214.low) & 1 << var1206 != 0) { var66 = true; } else { var66 = false; }
                                     }
                                 } else {
                                     var66 = true;
@@ -1412,12 +1377,7 @@ class Merchant extends en.Interactive {
                                         fastSpots5 = cast var1326.fastSpots;
                                         var var1337: SpotFlags;
                                         var1337 = var1326.fastSpots[var1331];
-                                        if (var1337 != null) {
-                                            var var1341: Int = (var1328 > 31 ? var1337.high : var1337.low);
-                                            var1334 = var1341 & 1 << var1328 != 0;
-                                        } else {
-                                            var1334 = false;
-                                        }
+                                        if (var1337 != null && (var1328 > 31 ? var1337.high : var1337.low) & 1 << var1328 != 0) { var1334 = true; } else { var1334 = false; }
                                     }
                                 } else {
                                     var1334 = true;

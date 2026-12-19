@@ -2624,16 +2624,7 @@ class Owl extends en.Pet {
                             } else {
                                 fastSpots2 = cast var313.fastSpots;
                                 var64 = var313.fastSpots[var318];
-                                if (var64 != null) {
-                                    if (var315 > 31) {
-                                        var326 = var64.high;
-                                    } else {
-                                        var326 = var64.low;
-                                    }
-                                    var63 = var326 & 1 << var315 != 0;
-                                } else {
-                                    var63 = false;
-                                }
+                                if (var64 != null && (var315 > 31 ? var64.high : var64.low) & 1 << var315 != 0) { var63 = true; } else { var63 = false; }
                             }
                         } else {
                             var63 = true;
@@ -2720,16 +2711,7 @@ class Owl extends en.Pet {
                                 } else {
                                     fastSpots3 = cast var423.fastSpots;
                                     var433 = var423.fastSpots[var428];
-                                    if (var433 != null) {
-                                        if (var425 > 31) {
-                                            var437 = var433.high;
-                                        } else {
-                                            var437 = var433.low;
-                                        }
-                                        var66 = var437 & 1 << var425 != 0;
-                                    } else {
-                                        var66 = false;
-                                    }
+                                    if (var433 != null && (var425 > 31 ? var433.high : var433.low) & 1 << var425 != 0) { var66 = true; } else { var66 = false; }
                                 }
                             } else {
                                 var66 = true;
@@ -2851,16 +2833,7 @@ class Owl extends en.Pet {
                                         } else {
                                             fastSpots4 = cast var552.fastSpots;
                                             var562 = var552.fastSpots[var557];
-                                            if (var562 != null) {
-                                                if (var554 > 31) {
-                                                    var566 = var562.high;
-                                                } else {
-                                                    var566 = var562.low;
-                                                }
-                                                var81 = var566 & 1 << var554 != 0;
-                                            } else {
-                                                var81 = false;
-                                            }
+                                            if (var562 != null && (var554 > 31 ? var562.high : var562.low) & 1 << var554 != 0) { var81 = true; } else { var81 = false; }
                                         }
                                     } else {
                                         var81 = true;
@@ -2960,16 +2933,7 @@ class Owl extends en.Pet {
                                         } else {
                                             fastSpots5 = cast var674.fastSpots;
                                             var685 = var674.fastSpots[var679];
-                                            if (var685 != null) {
-                                                if (var676 > 31) {
-                                                    var689 = var685.high;
-                                                } else {
-                                                    var689 = var685.low;
-                                                }
-                                                var682 = var689 & 1 << var676 != 0;
-                                            } else {
-                                                var682 = false;
-                                            }
+                                            if (var685 != null && (var676 > 31 ? var685.high : var685.low) & 1 << var676 != 0) { var682 = true; } else { var682 = false; }
                                         }
                                     } else {
                                         var682 = true;
@@ -3578,16 +3542,7 @@ class Owl extends en.Pet {
                                 var57 = false;
                             } else {
                                 var58 = var311.fastSpots[var316];
-                                if (var58 != null) {
-                                    if (var313 > 31) {
-                                        var322 = var58.high;
-                                    } else {
-                                        var322 = var58.low;
-                                    }
-                                    var57 = var322 & 1 << var313 != 0;
-                                } else {
-                                    var57 = false;
-                                }
+                                if (var58 != null && (var313 > 31 ? var58.high : var58.low) & 1 << var313 != 0) { var57 = true; } else { var57 = false; }
                             }
                         } else {
                             var57 = true;
@@ -3661,16 +3616,7 @@ class Owl extends en.Pet {
                                     var61 = false;
                                 } else {
                                     var429 = var419.fastSpots[var424];
-                                    if (var429 != null) {
-                                        if (var421 > 31) {
-                                            var433 = var429.high;
-                                        } else {
-                                            var433 = var429.low;
-                                        }
-                                        var61 = var433 & 1 << var421 != 0;
-                                    } else {
-                                        var61 = false;
-                                    }
+                                    if (var429 != null && (var421 > 31 ? var429.high : var429.low) & 1 << var421 != 0) { var61 = true; } else { var61 = false; }
                                 }
                             } else {
                                 var61 = true;
@@ -3800,16 +3746,7 @@ class Owl extends en.Pet {
                                         } else {
                                             fastSpots2 = cast var548.fastSpots;
                                             var558 = var548.fastSpots[var553];
-                                            if (var558 != null) {
-                                                if (var550 > 31) {
-                                                    var562 = var558.high;
-                                                } else {
-                                                    var562 = var558.low;
-                                                }
-                                                var76 = var562 & 1 << var550 != 0;
-                                            } else {
-                                                var76 = false;
-                                            }
+                                            if (var558 != null && (var550 > 31 ? var558.high : var558.low) & 1 << var550 != 0) { var76 = true; } else { var76 = false; }
                                         }
                                     } else {
                                         var76 = true;
@@ -3917,16 +3854,7 @@ class Owl extends en.Pet {
                                         } else {
                                             fastSpots3 = cast var670.fastSpots;
                                             var681 = var670.fastSpots[var675];
-                                            if (var681 != null) {
-                                                if (var672 > 31) {
-                                                    var685 = var681.high;
-                                                } else {
-                                                    var685 = var681.low;
-                                                }
-                                                var678 = var685 & 1 << var672 != 0;
-                                            } else {
-                                                var678 = false;
-                                            }
+                                            if (var681 != null && (var672 > 31 ? var681.high : var681.low) & 1 << var672 != 0) { var678 = true; } else { var678 = false; }
                                         }
                                     } else {
                                         var678 = true;
@@ -4688,16 +4616,7 @@ class Owl extends en.Pet {
                                 var1522 = false;
                             } else {
                                 var1525 = var1514.fastSpots[var1519];
-                                if (var1525 != null) {
-                                    if (var1516 > 31) {
-                                        var1529 = var1525.high;
-                                    } else {
-                                        var1529 = var1525.low;
-                                    }
-                                    var1522 = var1529 & 1 << var1516 != 0;
-                                } else {
-                                    var1522 = false;
-                                }
+                                if (var1525 != null && (var1516 > 31 ? var1525.high : var1525.low) & 1 << var1516 != 0) { var1522 = true; } else { var1522 = false; }
                             }
                         } else {
                             var1522 = true;
@@ -4771,16 +4690,7 @@ class Owl extends en.Pet {
                                     var1636 = false;
                                 } else {
                                     var1639 = var1628.fastSpots[var1633];
-                                    if (var1639 != null) {
-                                        if (var1630 > 31) {
-                                            var1643 = var1639.high;
-                                        } else {
-                                            var1643 = var1639.low;
-                                        }
-                                        var1636 = var1643 & 1 << var1630 != 0;
-                                    } else {
-                                        var1636 = false;
-                                    }
+                                    if (var1639 != null && (var1630 > 31 ? var1639.high : var1639.low) & 1 << var1630 != 0) { var1636 = true; } else { var1636 = false; }
                                 }
                             } else {
                                 var1636 = true;
@@ -4910,16 +4820,7 @@ class Owl extends en.Pet {
                                         } else {
                                             fastSpots4 = cast var1771.fastSpots;
                                             var1781 = var1771.fastSpots[var1776];
-                                            if (var1781 != null) {
-                                                if (var1773 > 31) {
-                                                    var1785 = var1781.high;
-                                                } else {
-                                                    var1785 = var1781.low;
-                                                }
-                                                var104 = var1785 & 1 << var1773 != 0;
-                                            } else {
-                                                var104 = false;
-                                            }
+                                            if (var1781 != null && (var1773 > 31 ? var1781.high : var1781.low) & 1 << var1773 != 0) { var104 = true; } else { var104 = false; }
                                         }
                                     } else {
                                         var104 = true;
@@ -5027,16 +4928,7 @@ class Owl extends en.Pet {
                                         } else {
                                             fastSpots5 = cast var1893.fastSpots;
                                             var1904 = var1893.fastSpots[var1898];
-                                            if (var1904 != null) {
-                                                if (var1895 > 31) {
-                                                    var1908 = var1904.high;
-                                                } else {
-                                                    var1908 = var1904.low;
-                                                }
-                                                var1901 = var1908 & 1 << var1895 != 0;
-                                            } else {
-                                                var1901 = false;
-                                            }
+                                            if (var1904 != null && (var1895 > 31 ? var1904.high : var1904.low) & 1 << var1895 != 0) { var1901 = true; } else { var1901 = false; }
                                         }
                                     } else {
                                         var1901 = true;

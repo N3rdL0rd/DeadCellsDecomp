@@ -367,16 +367,7 @@ class KingScepter extends tool.Cooldown.Weapon {
                             var44 = false;
                         } else {
                             var45 = var275.fastSpots[var280];
-                            if (var45 != null) {
-                                if (var277 > 31) {
-                                    var285 = var45.high;
-                                } else {
-                                    var285 = var45.low;
-                                }
-                                var44 = var285 & 1 << var277 != 0;
-                            } else {
-                                var44 = false;
-                            }
+                            if (var45 != null && (var277 > 31 ? var45.high : var45.low) & 1 << var277 != 0) { var44 = true; } else { var44 = false; }
                         }
                     } else {
                         var44 = true;
@@ -450,16 +441,7 @@ class KingScepter extends tool.Cooldown.Weapon {
                                 var49 = false;
                             } else {
                                 var392 = var382.fastSpots[var387];
-                                if (var392 != null) {
-                                    if (var384 > 31) {
-                                        var396 = var392.high;
-                                    } else {
-                                        var396 = var392.low;
-                                    }
-                                    var49 = var396 & 1 << var384 != 0;
-                                } else {
-                                    var49 = false;
-                                }
+                                if (var392 != null && (var384 > 31 ? var392.high : var392.low) & 1 << var384 != 0) { var49 = true; } else { var49 = false; }
                             }
                         } else {
                             var49 = true;
@@ -580,16 +562,7 @@ class KingScepter extends tool.Cooldown.Weapon {
                                         var64 = false;
                                     } else {
                                         var521 = var511.fastSpots[var516];
-                                        if (var521 != null) {
-                                            if (var513 > 31) {
-                                                var525 = var521.high;
-                                            } else {
-                                                var525 = var521.low;
-                                            }
-                                            var64 = var525 & 1 << var513 != 0;
-                                        } else {
-                                            var64 = false;
-                                        }
+                                        if (var521 != null && (var513 > 31 ? var521.high : var521.low) & 1 << var513 != 0) { var64 = true; } else { var64 = false; }
                                     }
                                 } else {
                                     var64 = true;
@@ -688,16 +661,7 @@ class KingScepter extends tool.Cooldown.Weapon {
                                         var641 = false;
                                     } else {
                                         var644 = var633.fastSpots[var638];
-                                        if (var644 != null) {
-                                            if (var635 > 31) {
-                                                var648 = var644.high;
-                                            } else {
-                                                var648 = var644.low;
-                                            }
-                                            var641 = var648 & 1 << var635 != 0;
-                                        } else {
-                                            var641 = false;
-                                        }
+                                        if (var644 != null && (var635 > 31 ? var644.high : var644.low) & 1 << var635 != 0) { var641 = true; } else { var641 = false; }
                                     }
                                 } else {
                                     var641 = true;

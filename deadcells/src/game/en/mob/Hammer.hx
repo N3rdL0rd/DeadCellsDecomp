@@ -729,17 +729,7 @@ class Hammer extends en.Mob {
                 } else {
                     var var42: SpotFlags;
                     var42 = var247.fastSpots[var252];
-                    if (var42 != null) {
-                        var var257: Int;
-                        if (var249 > 31) {
-                            var257 = var42.high;
-                        } else {
-                            var257 = var42.low;
-                        }
-                        var41 = var257 & 1 << var249 != 0;
-                    } else {
-                        var41 = false;
-                    }
+                    if (var42 != null && (var249 > 31 ? var42.high : var42.low) & 1 << var249 != 0) { var41 = true; } else { var41 = false; }
                 }
             } else {
                 var41 = true;
@@ -822,17 +812,7 @@ class Hammer extends en.Mob {
                     } else {
                         var var364: SpotFlags;
                         var364 = var354.fastSpots[var359];
-                        if (var364 != null) {
-                            var var368: Int;
-                            if (var356 > 31) {
-                                var368 = var364.high;
-                            } else {
-                                var368 = var364.low;
-                            }
-                            var45 = var368 & 1 << var356 != 0;
-                        } else {
-                            var45 = false;
-                        }
+                        if (var364 != null && (var356 > 31 ? var364.high : var364.low) & 1 << var356 != 0) { var45 = true; } else { var45 = false; }
                     }
                 } else {
                     var45 = true;
@@ -968,17 +948,7 @@ class Hammer extends en.Mob {
                         } else {
                             var var493: SpotFlags;
                             var493 = var483.fastSpots[var488];
-                            if (var493 != null) {
-                                var var497: Int;
-                                if (var485 > 31) {
-                                    var497 = var493.high;
-                                } else {
-                                    var497 = var493.low;
-                                }
-                                var60 = var497 & 1 << var485 != 0;
-                            } else {
-                                var60 = false;
-                            }
+                            if (var493 != null && (var485 > 31 ? var493.high : var493.low) & 1 << var485 != 0) { var60 = true; } else { var60 = false; }
                         }
                     } else {
                         var60 = true;
@@ -1091,17 +1061,7 @@ class Hammer extends en.Mob {
                         } else {
                             var var616: SpotFlags;
                             var616 = var605.fastSpots[var610];
-                            if (var616 != null) {
-                                var var620: Int;
-                                if (var607 > 31) {
-                                    var620 = var616.high;
-                                } else {
-                                    var620 = var616.low;
-                                }
-                                var613 = var620 & 1 << var607 != 0;
-                            } else {
-                                var613 = false;
-                            }
+                            if (var616 != null && (var607 > 31 ? var616.high : var616.low) & 1 << var607 != 0) { var613 = true; } else { var613 = false; }
                         }
                     } else {
                         var613 = true;
@@ -1347,17 +1307,7 @@ class Hammer extends en.Mob {
                             } else {
                                 var var47: SpotFlags;
                                 var47 = var273.fastSpots[var278];
-                                if (var47 != null) {
-                                    var var283: Int;
-                                    if (var275 > 31) {
-                                        var283 = var47.high;
-                                    } else {
-                                        var283 = var47.low;
-                                    }
-                                    var46 = var283 & 1 << var275 != 0;
-                                } else {
-                                    var46 = false;
-                                }
+                                if (var47 != null && (var275 > 31 ? var47.high : var47.low) & 1 << var275 != 0) { var46 = true; } else { var46 = false; }
                             }
                         } else {
                             var46 = true;
@@ -1440,17 +1390,7 @@ class Hammer extends en.Mob {
                                 } else {
                                     var var390: SpotFlags;
                                     var390 = var380.fastSpots[var385];
-                                    if (var390 != null) {
-                                        var var394: Int;
-                                        if (var382 > 31) {
-                                            var394 = var390.high;
-                                        } else {
-                                            var394 = var390.low;
-                                        }
-                                        var50 = var394 & 1 << var382 != 0;
-                                    } else {
-                                        var50 = false;
-                                    }
+                                    if (var390 != null && (var382 > 31 ? var390.high : var390.low) & 1 << var382 != 0) { var50 = true; } else { var50 = false; }
                                 }
                             } else {
                                 var50 = true;
@@ -1598,17 +1538,7 @@ class Hammer extends en.Mob {
                                         } else {
                                             var var519: SpotFlags;
                                             var519 = var509.fastSpots[var514];
-                                            if (var519 != null) {
-                                                var var523: Int;
-                                                if (var511 > 31) {
-                                                    var523 = var519.high;
-                                                } else {
-                                                    var523 = var519.low;
-                                                }
-                                                var65 = var523 & 1 << var511 != 0;
-                                            } else {
-                                                var65 = false;
-                                            }
+                                            if (var519 != null && (var511 > 31 ? var519.high : var519.low) & 1 << var511 != 0) { var65 = true; } else { var65 = false; }
                                         }
                                     } else {
                                         var65 = true;
@@ -1721,17 +1651,7 @@ class Hammer extends en.Mob {
                                         } else {
                                             var var642: SpotFlags;
                                             var642 = var631.fastSpots[var636];
-                                            if (var642 != null) {
-                                                var var646: Int;
-                                                if (var633 > 31) {
-                                                    var646 = var642.high;
-                                                } else {
-                                                    var646 = var642.low;
-                                                }
-                                                var639 = var646 & 1 << var633 != 0;
-                                            } else {
-                                                var639 = false;
-                                            }
+                                            if (var642 != null && (var633 > 31 ? var642.high : var642.low) & 1 << var633 != 0) { var639 = true; } else { var639 = false; }
                                         }
                                     } else {
                                         var639 = true;

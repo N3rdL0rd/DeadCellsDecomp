@@ -3440,12 +3440,8 @@ class Homunculus extends Entity {
                 } else {
                     var var132: SpotFlags;
                     var132 = var4093.fastSpots[var4102];
-                    if (var132 != null) {
-                        var var4111: Int = (31 < 0 ? var132.high : var132.low);
-                        var4105 = var4111 & 1 << 0 != 0;
-                    } else {
-                        var4105 = false;
-                    }
+                    var spotK: Int = 0;
+                    if (var132 != null && (spotK > 31 ? var132.high : var132.low) & 1 << spotK != 0) { var4105 = true; } else { var4105 = false; }
                 }
                 if (var4105) {
                     this.cx += -1;
@@ -3460,12 +3456,8 @@ class Homunculus extends Entity {
                 } else {
                     var var4133: SpotFlags;
                     var4133 = var4120.fastSpots[var4127];
-                    if (var4133 != null) {
-                        var var4137: Int = (31 < 0 ? var4133.high : var4133.low);
-                        var4130 = var4137 & 1 << 0 != 0;
-                    } else {
-                        var4130 = false;
-                    }
+                    var spotK2: Int = 0;
+                    if (var4133 != null && (spotK2 > 31 ? var4133.high : var4133.low) & 1 << spotK2 != 0) { var4130 = true; } else { var4130 = false; }
                 }
                 if (var4130) {
                     this.cx += 0;
@@ -3480,12 +3472,8 @@ class Homunculus extends Entity {
                 } else {
                     var var4160: SpotFlags;
                     var4160 = var76.fastSpots[var4154];
-                    if (var4160 != null) {
-                        var var4164: Int = (31 < 0 ? var4160.high : var4160.low);
-                        var4157 = var4164 & 1 << 0 != 0;
-                    } else {
-                        var4157 = false;
-                    }
+                    var spotK3: Int = 0;
+                    if (var4160 != null && (spotK3 > 31 ? var4160.high : var4160.low) & 1 << spotK3 != 0) { var4157 = true; } else { var4157 = false; }
                 }
                 if (var4157) {
                     this.cx += 1;
@@ -3627,12 +3615,8 @@ class Homunculus extends Entity {
                 } else {
                     var var4399: SpotFlags;
                     var4399 = var4384.fastSpots[var4393];
-                    if (var4399 != null) {
-                        var var4403: Int = (31 < 1 ? var4399.high : var4399.low);
-                        var4396 = var4403 & 1 << 1 != 0;
-                    } else {
-                        var4396 = false;
-                    }
+                    var spotK4: Int = 1;
+                    if (var4399 != null && (spotK4 > 31 ? var4399.high : var4399.low) & 1 << spotK4 != 0) { var4396 = true; } else { var4396 = false; }
                 }
                 if (var4396) {
                     this.cx += -1;
@@ -3675,12 +3659,8 @@ class Homunculus extends Entity {
                 } else {
                     var var4455: SpotFlags;
                     var4455 = var4442.fastSpots[var4449];
-                    if (var4455 != null) {
-                        var var4459: Int = (31 < 1 ? var4455.high : var4455.low);
-                        var4452 = var4459 & 1 << 1 != 0;
-                    } else {
-                        var4452 = false;
-                    }
+                    var spotK5: Int = 1;
+                    if (var4455 != null && (spotK5 > 31 ? var4455.high : var4455.low) & 1 << spotK5 != 0) { var4452 = true; } else { var4452 = false; }
                 }
                 if (var4452) {
                     this.cx += 0;
@@ -3723,12 +3703,8 @@ class Homunculus extends Entity {
                 } else {
                     var var4513: SpotFlags;
                     var4513 = var4498.fastSpots[var4507];
-                    if (var4513 != null) {
-                        var var4517: Int = (31 < 1 ? var4513.high : var4513.low);
-                        var4510 = var4517 & 1 << 1 != 0;
-                    } else {
-                        var4510 = false;
-                    }
+                    var spotK6: Int = 1;
+                    if (var4513 != null && (spotK6 > 31 ? var4513.high : var4513.low) & 1 << spotK6 != 0) { var4510 = true; } else { var4510 = false; }
                 }
                 if (var4510) {
                     this.cx += 1;
@@ -3773,12 +3749,8 @@ class Homunculus extends Entity {
                 } else {
                     var var4572: SpotFlags;
                     var4572 = var4557.fastSpots[var4566];
-                    if (var4572 != null) {
-                        var var4576: Int = (31 < 1 ? var4572.high : var4572.low);
-                        var4569 = var4576 & 1 << 1 != 0;
-                    } else {
-                        var4569 = false;
-                    }
+                    var spotK7: Int = 1;
+                    if (var4572 != null && (spotK7 > 31 ? var4572.high : var4572.low) & 1 << spotK7 != 0) { var4569 = true; } else { var4569 = false; }
                 }
             } else {
                 var4569 = false;
@@ -3924,12 +3896,8 @@ class Homunculus extends Entity {
                 } else {
                     var var4806: SpotFlags;
                     var4806 = var4793.fastSpots[var4800];
-                    if (var4806 != null) {
-                        var var4810: Int = (31 < 0 ? var4806.high : var4806.low);
-                        var4803 = var4810 & 1 << 0 != 0;
-                    } else {
-                        var4803 = false;
-                    }
+                    var spotK8: Int = 0;
+                    if (var4806 != null && (spotK8 > 31 ? var4806.high : var4806.low) & 1 << spotK8 != 0) { var4803 = true; } else { var4803 = false; }
                 }
             } else {
                 var4803 = false;
@@ -3959,12 +3927,8 @@ class Homunculus extends Entity {
                         } else {
                             var var4881: SpotFlags;
                             var4881 = var4868.fastSpots[var4875];
-                            if (var4881 != null) {
-                                var var4885: Int = (31 < 0 ? var4881.high : var4881.low);
-                                var4878 = var4885 & 1 << 0 != 0;
-                            } else {
-                                var4878 = false;
-                            }
+                            var spotK9: Int = 0;
+                            if (var4881 != null && (spotK9 > 31 ? var4881.high : var4881.low) & 1 << spotK9 != 0) { var4878 = true; } else { var4878 = false; }
                         }
                     } else {
                         var4878 = true;
@@ -4721,12 +4685,8 @@ class Homunculus extends Entity {
                         } else {
                             var var6187: SpotFlags;
                             var6187 = var6174.fastSpots[var6181];
-                            if (var6187 != null) {
-                                var var6191: Int = (31 < 0 ? var6187.high : var6187.low);
-                                var6184 = var6191 & 1 << 0 != 0;
-                            } else {
-                                var6184 = false;
-                            }
+                            var spotK10: Int = 0;
+                            if (var6187 != null && (spotK10 > 31 ? var6187.high : var6187.low) & 1 << spotK10 != 0) { var6184 = true; } else { var6184 = false; }
                         }
                     } else {
                         var6184 = true;
@@ -6760,12 +6720,7 @@ class Homunculus extends Entity {
                         } else {
                             var var48: SpotFlags;
                             var48 = var299.fastSpots[var304];
-                            if (var48 != null) {
-                                var var309: Int = (var301 > 31 ? var48.high : var48.low);
-                                var47 = var309 & 1 << var301 != 0;
-                            } else {
-                                var47 = false;
-                            }
+                            if (var48 != null && (var301 > 31 ? var48.high : var48.low) & 1 << var301 != 0) { var47 = true; } else { var47 = false; }
                         }
                     } else {
                         var47 = true;
@@ -6838,12 +6793,7 @@ class Homunculus extends Entity {
                             } else {
                                 var var416: SpotFlags;
                                 var416 = var406.fastSpots[var411];
-                                if (var416 != null) {
-                                    var var420: Int = (var408 > 31 ? var416.high : var416.low);
-                                    var51 = var420 & 1 << var408 != 0;
-                                } else {
-                                    var51 = false;
-                                }
+                                if (var416 != null && (var408 > 31 ? var416.high : var416.low) & 1 << var408 != 0) { var51 = true; } else { var51 = false; }
                             }
                         } else {
                             var51 = true;
@@ -6981,12 +6931,7 @@ class Homunculus extends Entity {
                                     } else {
                                         var var545: SpotFlags;
                                         var545 = var535.fastSpots[var540];
-                                        if (var545 != null) {
-                                            var var549: Int = (var537 > 31 ? var545.high : var545.low);
-                                            var66 = var549 & 1 << var537 != 0;
-                                        } else {
-                                            var66 = false;
-                                        }
+                                        if (var545 != null && (var537 > 31 ? var545.high : var545.low) & 1 << var537 != 0) { var66 = true; } else { var66 = false; }
                                     }
                                 } else {
                                     var66 = true;
@@ -7089,12 +7034,7 @@ class Homunculus extends Entity {
                                     } else {
                                         var var668: SpotFlags;
                                         var668 = var657.fastSpots[var662];
-                                        if (var668 != null) {
-                                            var var672: Int = (var659 > 31 ? var668.high : var668.low);
-                                            var665 = var672 & 1 << var659 != 0;
-                                        } else {
-                                            var665 = false;
-                                        }
+                                        if (var668 != null && (var659 > 31 ? var668.high : var668.low) & 1 << var659 != 0) { var665 = true; } else { var665 = false; }
                                     }
                                 } else {
                                     var665 = true;
@@ -7905,17 +7845,8 @@ class Homunculus extends Entity {
                 } else {
                     var var67: SpotFlags;
                     var67 = var808.fastSpots[var815];
-                    if (var67 != null) {
-                        var var820: Int;
-                        if (31 < 0) {
-                            var820 = var67.high;
-                        } else {
-                            var820 = var67.low;
-                        }
-                        var66 = var820 & 1 << 0 != 0;
-                    } else {
-                        var66 = false;
-                    }
+                    var spotK11: Int = 0;
+                    if (var67 != null && (spotK11 > 31 ? var67.high : var67.low) & 1 << spotK11 != 0) { var66 = true; } else { var66 = false; }
                 }
                 var825 = !var66;
             } else {
@@ -7957,17 +7888,8 @@ class Homunculus extends Entity {
                 } else {
                     var var867: SpotFlags;
                     var867 = var855.fastSpots[var862];
-                    if (var867 != null) {
-                        var var871: Int;
-                        if (31 < 0) {
-                            var871 = var867.high;
-                        } else {
-                            var871 = var867.low;
-                        }
-                        var70 = var871 & 1 << 0 != 0;
-                    } else {
-                        var70 = false;
-                    }
+                    var spotK12: Int = 0;
+                    if (var867 != null && (spotK12 > 31 ? var867.high : var867.low) & 1 << spotK12 != 0) { var70 = true; } else { var70 = false; }
                 }
                 var876 = !var70;
             } else {
@@ -7989,17 +7911,8 @@ class Homunculus extends Entity {
             } else {
                 var var892: SpotFlags;
                 var892 = var879.fastSpots[var886];
-                if (var892 != null) {
-                    var var896: Int;
-                    if (31 < 0) {
-                        var896 = var892.high;
-                    } else {
-                        var896 = var892.low;
-                    }
-                    var889 = var896 & 1 << 0 != 0;
-                } else {
-                    var889 = false;
-                }
+                var spotK13: Int = 0;
+                if (var892 != null && (spotK13 > 31 ? var892.high : var892.low) & 1 << spotK13 != 0) { var889 = true; } else { var889 = false; }
             }
             var var73: Bool;
             if (var889 && this.wallClimbing || this.ignoreGround != null) {
@@ -8426,17 +8339,8 @@ class Homunculus extends Entity {
                 } else {
                     var var1584: SpotFlags;
                     var1584 = var1571.fastSpots[var1578];
-                    if (var1584 != null) {
-                        var var1588: Int;
-                        if (31 < 15) {
-                            var1588 = var1584.high;
-                        } else {
-                            var1588 = var1584.low;
-                        }
-                        var1581 = var1588 & 1 << 15 != 0;
-                    } else {
-                        var1581 = false;
-                    }
+                    var spotK14: Int = 15;
+                    if (var1584 != null && (spotK14 > 31 ? var1584.high : var1584.low) & 1 << spotK14 != 0) { var1581 = true; } else { var1581 = false; }
                 }
                 var var1607: Bool;
                 if (var1581) {
@@ -8453,17 +8357,8 @@ class Homunculus extends Entity {
                     } else {
                         var var1610: SpotFlags;
                         var1610 = var105.fastSpots[var1604];
-                        if (var1610 != null) {
-                            var var1614: Int;
-                            if (31 < 7) {
-                                var1614 = var1610.high;
-                            } else {
-                                var1614 = var1610.low;
-                            }
-                            var1607 = var1614 & 1 << 7 != 0;
-                        } else {
-                            var1607 = false;
-                        }
+                        var spotK15: Int = 7;
+                        if (var1610 != null && (spotK15 > 31 ? var1610.high : var1610.low) & 1 << spotK15 != 0) { var1607 = true; } else { var1607 = false; }
                     }
                 } else {
                     var1607 = false;
@@ -8482,17 +8377,8 @@ class Homunculus extends Entity {
                     } else {
                         var var1632: SpotFlags;
                         var1632 = var1620.fastSpots[var1627];
-                        if (var1632 != null) {
-                            var var1636: Int;
-                            if (31 < 14) {
-                                var1636 = var1632.high;
-                            } else {
-                                var1636 = var1632.low;
-                            }
-                            var107 = var1636 & 1 << 14 != 0;
-                        } else {
-                            var107 = false;
-                        }
+                        var spotK16: Int = 14;
+                        if (var1632 != null && (spotK16 > 31 ? var1632.high : var1632.low) & 1 << spotK16 != 0) { var107 = true; } else { var107 = false; }
                     }
                     if (var107) {
                         var var106: LevelMap;
@@ -8509,17 +8395,8 @@ class Homunculus extends Entity {
                             var var1658: SpotFlags;
                             var1658 = var106.fastSpots[var1652];
                             var var1667: Bool;
-                            if (var1658 != null) {
-                                var var1662: Int;
-                                if (31 < 8) {
-                                    var1662 = var1658.high;
-                                } else {
-                                    var1662 = var1658.low;
-                                }
-                                var1667 = var1662 & 1 << 8 != 0;
-                            } else {
-                                var1667 = false;
-                            }
+                            var spotK17: Int = 8;
+                            if (var1658 != null && (spotK17 > 31 ? var1658.high : var1658.low) & 1 << spotK17 != 0) { var1667 = true; } else { var1667 = false; }
                             var1655 = var1667;
                         }
                     } else {
@@ -8691,17 +8568,8 @@ class Homunculus extends Entity {
                     } else {
                         var var1951: SpotFlags;
                         var1951 = var1936.fastSpots[var1945];
-                        if (var1951 != null) {
-                            var var1955: Int;
-                            if (31 < 7) {
-                                var1955 = var1951.high;
-                            } else {
-                                var1955 = var1951.low;
-                            }
-                            var1948 = var1955 & 1 << 7 != 0;
-                        } else {
-                            var1948 = false;
-                        }
+                        var spotK18: Int = 7;
+                        if (var1951 != null && (spotK18 > 31 ? var1951.high : var1951.low) & 1 << spotK18 != 0) { var1948 = true; } else { var1948 = false; }
                     }
                 } else {
                     var1948 = false;
@@ -8862,17 +8730,8 @@ class Homunculus extends Entity {
                     } else {
                         var var2227: SpotFlags;
                         var2227 = var2212.fastSpots[var2221];
-                        if (var2227 != null) {
-                            var var2231: Int;
-                            if (31 < 8) {
-                                var2231 = var2227.high;
-                            } else {
-                                var2231 = var2227.low;
-                            }
-                            var2224 = var2231 & 1 << 8 != 0;
-                        } else {
-                            var2224 = false;
-                        }
+                        var spotK19: Int = 8;
+                        if (var2227 != null && (spotK19 > 31 ? var2227.high : var2227.low) & 1 << spotK19 != 0) { var2224 = true; } else { var2224 = false; }
                     }
                 } else {
                     var2224 = false;
@@ -9260,17 +9119,7 @@ class Homunculus extends Entity {
                                         fastSpots2 = cast var2834.fastSpots;
                                         var var2845: SpotFlags;
                                         var2845 = var2834.fastSpots[var2839];
-                                        if (var2845 != null) {
-                                            var var2849: Int;
-                                            if (var2836 > 31) {
-                                                var2849 = var2845.high;
-                                            } else {
-                                                var2849 = var2845.low;
-                                            }
-                                            var2842 = var2849 & 1 << var2836 != 0;
-                                        } else {
-                                            var2842 = false;
-                                        }
+                                        if (var2845 != null && (var2836 > 31 ? var2845.high : var2845.low) & 1 << var2836 != 0) { var2842 = true; } else { var2842 = false; }
                                     }
                                 } else {
                                     var2842 = true;
@@ -9383,17 +9232,7 @@ class Homunculus extends Entity {
                                             fastSpots3 = cast var2948.fastSpots;
                                             var var2959: SpotFlags;
                                             var2959 = var2948.fastSpots[var2953];
-                                            if (var2959 != null) {
-                                                var var2963: Int;
-                                                if (var2950 > 31) {
-                                                    var2963 = var2959.high;
-                                                } else {
-                                                    var2963 = var2959.low;
-                                                }
-                                                var2956 = var2963 & 1 << var2950 != 0;
-                                            } else {
-                                                var2956 = false;
-                                            }
+                                            if (var2959 != null && (var2950 > 31 ? var2959.high : var2959.low) & 1 << var2950 != 0) { var2956 = true; } else { var2956 = false; }
                                         }
                                     } else {
                                         var2956 = true;
@@ -9554,17 +9393,7 @@ class Homunculus extends Entity {
                                                     fastSpots4 = cast var3081.fastSpots;
                                                     var var3092: SpotFlags;
                                                     var3092 = var3081.fastSpots[var3086];
-                                                    if (var3092 != null) {
-                                                        var var3096: Int;
-                                                        if (var3083 > 31) {
-                                                            var3096 = var3092.high;
-                                                        } else {
-                                                            var3096 = var3092.low;
-                                                        }
-                                                        var3089 = var3096 & 1 << var3083 != 0;
-                                                    } else {
-                                                        var3089 = false;
-                                                    }
+                                                    if (var3092 != null && (var3083 > 31 ? var3092.high : var3092.low) & 1 << var3083 != 0) { var3089 = true; } else { var3089 = false; }
                                                 }
                                             } else {
                                                 var3089 = true;
@@ -9691,17 +9520,7 @@ class Homunculus extends Entity {
                                                     fastSpots5 = cast var3204.fastSpots;
                                                     var var3215: SpotFlags;
                                                     var3215 = var3204.fastSpots[var3209];
-                                                    if (var3215 != null) {
-                                                        var var3219: Int;
-                                                        if (var3206 > 31) {
-                                                            var3219 = var3215.high;
-                                                        } else {
-                                                            var3219 = var3215.low;
-                                                        }
-                                                        var3212 = var3219 & 1 << var3206 != 0;
-                                                    } else {
-                                                        var3212 = false;
-                                                    }
+                                                    if (var3215 != null && (var3206 > 31 ? var3215.high : var3215.low) & 1 << var3206 != 0) { var3212 = true; } else { var3212 = false; }
                                                 }
                                             } else {
                                                 var3212 = true;
@@ -10172,16 +9991,7 @@ class Homunculus extends Entity {
                                 var40 = false;
                             } else {
                                 var41 = var237.fastSpots[var242];
-                                if (var41 != null) {
-                                    if (var239 > 31) {
-                                        var247 = var41.high;
-                                    } else {
-                                        var247 = var41.low;
-                                    }
-                                    var40 = var247 & 1 << var239 != 0;
-                                } else {
-                                    var40 = false;
-                                }
+                                if (var41 != null && (var239 > 31 ? var41.high : var41.low) & 1 << var239 != 0) { var40 = true; } else { var40 = false; }
                             }
                         } else {
                             var40 = true;
@@ -10255,16 +10065,7 @@ class Homunculus extends Entity {
                                     var45 = false;
                                 } else {
                                     var354 = var344.fastSpots[var349];
-                                    if (var354 != null) {
-                                        if (var346 > 31) {
-                                            var358 = var354.high;
-                                        } else {
-                                            var358 = var354.low;
-                                        }
-                                        var45 = var358 & 1 << var346 != 0;
-                                    } else {
-                                        var45 = false;
-                                    }
+                                    if (var354 != null && (var346 > 31 ? var354.high : var354.low) & 1 << var346 != 0) { var45 = true; } else { var45 = false; }
                                 }
                             } else {
                                 var45 = true;
@@ -10385,16 +10186,7 @@ class Homunculus extends Entity {
                                             groundYr3 = false;
                                         } else {
                                             var483 = var473.fastSpots[var478];
-                                            if (var483 != null) {
-                                                if (var475 > 31) {
-                                                    var487 = var483.high;
-                                                } else {
-                                                    var487 = var483.low;
-                                                }
-                                                groundYr3 = var487 & 1 << var475 != 0;
-                                            } else {
-                                                groundYr3 = false;
-                                            }
+                                            if (var483 != null && (var475 > 31 ? var483.high : var483.low) & 1 << var475 != 0) { groundYr3 = true; } else { groundYr3 = false; }
                                         }
                                     } else {
                                         groundYr3 = true;
@@ -10493,16 +10285,7 @@ class Homunculus extends Entity {
                                             var603 = false;
                                         } else {
                                             var606 = var595.fastSpots[var600];
-                                            if (var606 != null) {
-                                                if (var597 > 31) {
-                                                    var610 = var606.high;
-                                                } else {
-                                                    var610 = var606.low;
-                                                }
-                                                var603 = var610 & 1 << var597 != 0;
-                                            } else {
-                                                var603 = false;
-                                            }
+                                            if (var606 != null && (var597 > 31 ? var606.high : var606.low) & 1 << var597 != 0) { var603 = true; } else { var603 = false; }
                                         }
                                     } else {
                                         var603 = true;

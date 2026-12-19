@@ -304,12 +304,7 @@ class TriggerTorch extends en.Deco {
                         } else {
                             var var45: SpotFlags;
                             var45 = var258.fastSpots[var263];
-                            if (var45 != null) {
-                                var var268: Int = (var260 > 31 ? var45.high : var45.low);
-                                var44 = var268 & 1 << var260 != 0;
-                            } else {
-                                var44 = false;
-                            }
+                            if (var45 != null && (var260 > 31 ? var45.high : var45.low) & 1 << var260 != 0) { var44 = true; } else { var44 = false; }
                         }
                     } else {
                         var44 = true;
@@ -382,12 +377,7 @@ class TriggerTorch extends en.Deco {
                             } else {
                                 var var375: SpotFlags;
                                 var375 = var365.fastSpots[var370];
-                                if (var375 != null) {
-                                    var var379: Int = (var367 > 31 ? var375.high : var375.low);
-                                    var49 = var379 & 1 << var367 != 0;
-                                } else {
-                                    var49 = false;
-                                }
+                                if (var375 != null && (var367 > 31 ? var375.high : var375.low) & 1 << var367 != 0) { var49 = true; } else { var49 = false; }
                             }
                         } else {
                             var49 = true;
@@ -525,12 +515,7 @@ class TriggerTorch extends en.Deco {
                                     } else {
                                         var var504: SpotFlags;
                                         var504 = var494.fastSpots[var499];
-                                        if (var504 != null) {
-                                            var var508: Int = (var496 > 31 ? var504.high : var504.low);
-                                            var64 = var508 & 1 << var496 != 0;
-                                        } else {
-                                            var64 = false;
-                                        }
+                                        if (var504 != null && (var496 > 31 ? var504.high : var504.low) & 1 << var496 != 0) { var64 = true; } else { var64 = false; }
                                     }
                                 } else {
                                     var64 = true;
@@ -633,12 +618,7 @@ class TriggerTorch extends en.Deco {
                                     } else {
                                         var var627: SpotFlags;
                                         var627 = var616.fastSpots[var621];
-                                        if (var627 != null) {
-                                            var var631: Int = (var618 > 31 ? var627.high : var627.low);
-                                            var624 = var631 & 1 << var618 != 0;
-                                        } else {
-                                            var624 = false;
-                                        }
+                                        if (var627 != null && (var618 > 31 ? var627.high : var627.low) & 1 << var618 != 0) { var624 = true; } else { var624 = false; }
                                     }
                                 } else {
                                     var624 = true;

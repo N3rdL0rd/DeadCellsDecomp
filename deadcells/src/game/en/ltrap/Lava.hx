@@ -524,12 +524,8 @@ class Lava extends en.LevelTrap {
                     } else {
                         var var32: SpotFlags;
                         var32 = var126.fastSpots[var133];
-                        if (var32 != null) {
-                            var var141: Int = (31 < 27 ? var32.high : var32.low);
-                            var31 = var141 & 1 << 27 != 0;
-                        } else {
-                            var31 = false;
-                        }
+                        var spotK: Int = 27;
+                        if (var32 != null && (spotK > 31 ? var32.high : var32.low) & 1 << spotK != 0) { var31 = true; } else { var31 = false; }
                     }
                     var146 = !var31;
                 } else {

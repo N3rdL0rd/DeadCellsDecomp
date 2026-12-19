@@ -815,16 +815,7 @@ class Enforcer extends en.Mob {
                                 var57 = false;
                             } else {
                                 var58 = var267.fastSpots[var272];
-                                if (var58 != null) {
-                                    if (var269 > 31) {
-                                        var277 = var58.high;
-                                    } else {
-                                        var277 = var58.low;
-                                    }
-                                    var57 = var277 & 1 << var269 != 0;
-                                } else {
-                                    var57 = false;
-                                }
+                                if (var58 != null && (var269 > 31 ? var58.high : var58.low) & 1 << var269 != 0) { var57 = true; } else { var57 = false; }
                             }
                         } else {
                             var57 = true;
@@ -910,16 +901,7 @@ class Enforcer extends en.Mob {
                                     var62 = false;
                                 } else {
                                     var384 = var374.fastSpots[var379];
-                                    if (var384 != null) {
-                                        if (var376 > 31) {
-                                            var388 = var384.high;
-                                        } else {
-                                            var388 = var384.low;
-                                        }
-                                        var62 = var388 & 1 << var376 != 0;
-                                    } else {
-                                        var62 = false;
-                                    }
+                                    if (var384 != null && (var376 > 31 ? var384.high : var384.low) & 1 << var376 != 0) { var62 = true; } else { var62 = false; }
                                 }
                             } else {
                                 var62 = true;
@@ -1040,16 +1022,7 @@ class Enforcer extends en.Mob {
                                             var77 = false;
                                         } else {
                                             var513 = var503.fastSpots[var508];
-                                            if (var513 != null) {
-                                                if (var505 > 31) {
-                                                    var517 = var513.high;
-                                                } else {
-                                                    var517 = var513.low;
-                                                }
-                                                var77 = var517 & 1 << var505 != 0;
-                                            } else {
-                                                var77 = false;
-                                            }
+                                            if (var513 != null && (var505 > 31 ? var513.high : var513.low) & 1 << var505 != 0) { var77 = true; } else { var77 = false; }
                                         }
                                     } else {
                                         var77 = true;
@@ -1148,16 +1121,7 @@ class Enforcer extends en.Mob {
                                             var633 = false;
                                         } else {
                                             var636 = var625.fastSpots[var630];
-                                            if (var636 != null) {
-                                                if (var627 > 31) {
-                                                    var640 = var636.high;
-                                                } else {
-                                                    var640 = var636.low;
-                                                }
-                                                var633 = var640 & 1 << var627 != 0;
-                                            } else {
-                                                var633 = false;
-                                            }
+                                            if (var636 != null && (var627 > 31 ? var636.high : var636.low) & 1 << var627 != 0) { var633 = true; } else { var633 = false; }
                                         }
                                     } else {
                                         var633 = true;
@@ -1841,12 +1805,7 @@ class Enforcer extends en.Mob {
                     } else {
                         var var42: SpotFlags;
                         var42 = var229.fastSpots[var234];
-                        if (var42 != null) {
-                            var var239: Int = (var231 > 31 ? var42.high : var42.low);
-                            var41 = var239 & 1 << var231 != 0;
-                        } else {
-                            var41 = false;
-                        }
+                        if (var42 != null && (var231 > 31 ? var42.high : var42.low) & 1 << var231 != 0) { var41 = true; } else { var41 = false; }
                     }
                 } else {
                     var41 = true;
@@ -1919,12 +1878,7 @@ class Enforcer extends en.Mob {
                         } else {
                             var var346: SpotFlags;
                             var346 = var336.fastSpots[var341];
-                            if (var346 != null) {
-                                var var350: Int = (var338 > 31 ? var346.high : var346.low);
-                                var46 = var350 & 1 << var338 != 0;
-                            } else {
-                                var46 = false;
-                            }
+                            if (var346 != null && (var338 > 31 ? var346.high : var346.low) & 1 << var338 != 0) { var46 = true; } else { var46 = false; }
                         }
                     } else {
                         var46 = true;
@@ -2062,12 +2016,7 @@ class Enforcer extends en.Mob {
                                 } else {
                                     var var475: SpotFlags;
                                     var475 = var465.fastSpots[var470];
-                                    if (var475 != null) {
-                                        var var479: Int = (var467 > 31 ? var475.high : var475.low);
-                                        var61 = var479 & 1 << var467 != 0;
-                                    } else {
-                                        var61 = false;
-                                    }
+                                    if (var475 != null && (var467 > 31 ? var475.high : var475.low) & 1 << var467 != 0) { var61 = true; } else { var61 = false; }
                                 }
                             } else {
                                 var61 = true;
@@ -2170,12 +2119,7 @@ class Enforcer extends en.Mob {
                                 } else {
                                     var var598: SpotFlags;
                                     var598 = var587.fastSpots[var592];
-                                    if (var598 != null) {
-                                        var var602: Int = (var589 > 31 ? var598.high : var598.low);
-                                        var595 = var602 & 1 << var589 != 0;
-                                    } else {
-                                        var595 = false;
-                                    }
+                                    if (var598 != null && (var589 > 31 ? var598.high : var598.low) & 1 << var589 != 0) { var595 = true; } else { var595 = false; }
                                 }
                             } else {
                                 var595 = true;

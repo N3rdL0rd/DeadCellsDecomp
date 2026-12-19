@@ -245,12 +245,7 @@ class BatKamikaze extends en.mob.BatKamikazeTemplate {
                                 fastSpots2 = cast var262.fastSpots;
                                 var var49: SpotFlags;
                                 var49 = var262.fastSpots[var267];
-                                if (var49 != null) {
-                                    var var272: Int = (var264 > 31 ? var49.high : var49.low);
-                                    var48 = var272 & 1 << var264 != 0;
-                                } else {
-                                    var48 = false;
-                                }
+                                if (var49 != null && (var264 > 31 ? var49.high : var49.low) & 1 << var264 != 0) { var48 = true; } else { var48 = false; }
                             }
                         } else {
                             var48 = true;
@@ -341,12 +336,7 @@ class BatKamikaze extends en.mob.BatKamikazeTemplate {
                                     fastSpots3 = cast var369.fastSpots;
                                     var var379: SpotFlags;
                                     var379 = var369.fastSpots[var374];
-                                    if (var379 != null) {
-                                        var var383: Int = (var371 > 31 ? var379.high : var379.low);
-                                        var53 = var383 & 1 << var371 != 0;
-                                    } else {
-                                        var53 = false;
-                                    }
+                                    if (var379 != null && (var371 > 31 ? var379.high : var379.low) & 1 << var371 != 0) { var53 = true; } else { var53 = false; }
                                 }
                             } else {
                                 var53 = true;
@@ -486,12 +476,7 @@ class BatKamikaze extends en.mob.BatKamikazeTemplate {
                                             fastSpots4 = cast var498.fastSpots;
                                             var var508: SpotFlags;
                                             var508 = var498.fastSpots[var503];
-                                            if (var508 != null) {
-                                                var var512: Int = (var500 > 31 ? var508.high : var508.low);
-                                                var68 = var512 & 1 << var500 != 0;
-                                            } else {
-                                                var68 = false;
-                                            }
+                                            if (var508 != null && (var500 > 31 ? var508.high : var508.low) & 1 << var500 != 0) { var68 = true; } else { var68 = false; }
                                         }
                                     } else {
                                         var68 = true;
@@ -596,12 +581,7 @@ class BatKamikaze extends en.mob.BatKamikazeTemplate {
                                             fastSpots5 = cast var620.fastSpots;
                                             var var631: SpotFlags;
                                             var631 = var620.fastSpots[var625];
-                                            if (var631 != null) {
-                                                var var635: Int = (var622 > 31 ? var631.high : var631.low);
-                                                var628 = var635 & 1 << var622 != 0;
-                                            } else {
-                                                var628 = false;
-                                            }
+                                            if (var631 != null && (var622 > 31 ? var631.high : var631.low) & 1 << var622 != 0) { var628 = true; } else { var628 = false; }
                                         }
                                     } else {
                                         var628 = true;

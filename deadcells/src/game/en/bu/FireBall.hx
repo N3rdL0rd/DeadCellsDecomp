@@ -193,16 +193,7 @@ class FireBall extends en.Bullet {
                         get2 = false;
                     } else {
                         var25 = var140.fastSpots[var145];
-                        if (var25 != null) {
-                            if (var142 > 31) {
-                                var151 = var25.high;
-                            } else {
-                                var151 = var25.low;
-                            }
-                            var156 = var151 & 1 << var142 != 0;
-                        } else {
-                            var156 = false;
-                        }
+                        if (var25 != null && (var142 > 31 ? var25.high : var25.low) & 1 << var142 != 0) { var156 = true; } else { var156 = false; }
                         get2 = var156;
                     }
                 } else {
@@ -290,16 +281,7 @@ class FireBall extends en.Bullet {
                             var163 = false;
                         } else {
                             var268 = var257.fastSpots[var262];
-                            if (var268 != null) {
-                                if (var259 > 31) {
-                                    var272 = var268.high;
-                                } else {
-                                    var272 = var268.low;
-                                }
-                                var277 = var272 & 1 << var259 != 0;
-                            } else {
-                                var277 = false;
-                            }
+                            if (var268 != null && (var259 > 31 ? var268.high : var268.low) & 1 << var259 != 0) { var277 = true; } else { var277 = false; }
                             var163 = var277;
                         }
                     } else {
@@ -423,16 +405,7 @@ class FireBall extends en.Bullet {
                                     var37 = false;
                                 } else {
                                     var404 = var393.fastSpots[var398];
-                                    if (var404 != null) {
-                                        if (var395 > 31) {
-                                            var408 = var404.high;
-                                        } else {
-                                            var408 = var404.low;
-                                        }
-                                        var413 = var408 & 1 << var395 != 0;
-                                    } else {
-                                        var413 = false;
-                                    }
+                                    if (var404 != null && (var395 > 31 ? var404.high : var404.low) & 1 << var395 != 0) { var413 = true; } else { var413 = false; }
                                     var37 = var413;
                                 }
                             } else {
@@ -533,16 +506,7 @@ class FireBall extends en.Bullet {
                                     var429 = false;
                                 } else {
                                     var535 = var524.fastSpots[var529];
-                                    if (var535 != null) {
-                                        if (var526 > 31) {
-                                            var539 = var535.high;
-                                        } else {
-                                            var539 = var535.low;
-                                        }
-                                        var544 = var539 & 1 << var526 != 0;
-                                    } else {
-                                        var544 = false;
-                                    }
+                                    if (var535 != null && (var526 > 31 ? var535.high : var535.low) & 1 << var526 != 0) { var544 = true; } else { var544 = false; }
                                     var429 = var544;
                                 }
                             } else {

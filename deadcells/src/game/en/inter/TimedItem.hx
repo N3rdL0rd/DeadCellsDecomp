@@ -647,17 +647,7 @@ class TimedItem extends en.Interactive {
                     } else {
                         var var48: SpotFlags;
                         var48 = var283.fastSpots[var288];
-                        if (var48 != null) {
-                            var var293: Int;
-                            if (var285 > 31) {
-                                var293 = var48.high;
-                            } else {
-                                var293 = var48.low;
-                            }
-                            var47 = var293 & 1 << var285 != 0;
-                        } else {
-                            var47 = false;
-                        }
+                        if (var48 != null && (var285 > 31 ? var48.high : var48.low) & 1 << var285 != 0) { var47 = true; } else { var47 = false; }
                     }
                 } else {
                     var47 = true;
@@ -740,17 +730,7 @@ class TimedItem extends en.Interactive {
                         } else {
                             var var400: SpotFlags;
                             var400 = var390.fastSpots[var395];
-                            if (var400 != null) {
-                                var var404: Int;
-                                if (var392 > 31) {
-                                    var404 = var400.high;
-                                } else {
-                                    var404 = var400.low;
-                                }
-                                var51 = var404 & 1 << var392 != 0;
-                            } else {
-                                var51 = false;
-                            }
+                            if (var400 != null && (var392 > 31 ? var400.high : var400.low) & 1 << var392 != 0) { var51 = true; } else { var51 = false; }
                         }
                     } else {
                         var51 = true;
@@ -898,17 +878,7 @@ class TimedItem extends en.Interactive {
                                 } else {
                                     var var529: SpotFlags;
                                     var529 = var519.fastSpots[var524];
-                                    if (var529 != null) {
-                                        var var533: Int;
-                                        if (var521 > 31) {
-                                            var533 = var529.high;
-                                        } else {
-                                            var533 = var529.low;
-                                        }
-                                        var66 = var533 & 1 << var521 != 0;
-                                    } else {
-                                        var66 = false;
-                                    }
+                                    if (var529 != null && (var521 > 31 ? var529.high : var529.low) & 1 << var521 != 0) { var66 = true; } else { var66 = false; }
                                 }
                             } else {
                                 var66 = true;
@@ -1021,17 +991,7 @@ class TimedItem extends en.Interactive {
                                 } else {
                                     var var652: SpotFlags;
                                     var652 = var641.fastSpots[var646];
-                                    if (var652 != null) {
-                                        var var656: Int;
-                                        if (var643 > 31) {
-                                            var656 = var652.high;
-                                        } else {
-                                            var656 = var652.low;
-                                        }
-                                        var649 = var656 & 1 << var643 != 0;
-                                    } else {
-                                        var649 = false;
-                                    }
+                                    if (var652 != null && (var643 > 31 ? var652.high : var652.low) & 1 << var643 != 0) { var649 = true; } else { var649 = false; }
                                 }
                             } else {
                                 var649 = true;
@@ -1625,12 +1585,7 @@ class TimedItem extends en.Interactive {
                                     fastSpots2 = cast var317.fastSpots;
                                     var var58: SpotFlags;
                                     var58 = var317.fastSpots[var322];
-                                    if (var58 != null) {
-                                        var var329: Int = (var319 > 31 ? var58.high : var58.low);
-                                        var57 = var329 & 1 << var319 != 0;
-                                    } else {
-                                        var57 = false;
-                                    }
+                                    if (var58 != null && (var319 > 31 ? var58.high : var58.low) & 1 << var319 != 0) { var57 = true; } else { var57 = false; }
                                 }
                             } else {
                                 var57 = true;
@@ -1721,12 +1676,7 @@ class TimedItem extends en.Interactive {
                                         fastSpots3 = cast var426.fastSpots;
                                         var var436: SpotFlags;
                                         var436 = var426.fastSpots[var431];
-                                        if (var436 != null) {
-                                            var var440: Int = (var428 > 31 ? var436.high : var436.low);
-                                            var60 = var440 & 1 << var428 != 0;
-                                        } else {
-                                            var60 = false;
-                                        }
+                                        if (var436 != null && (var428 > 31 ? var436.high : var436.low) & 1 << var428 != 0) { var60 = true; } else { var60 = false; }
                                     }
                                 } else {
                                     var60 = true;
@@ -1866,12 +1816,7 @@ class TimedItem extends en.Interactive {
                                                 fastSpots4 = cast var555.fastSpots;
                                                 var var565: SpotFlags;
                                                 var565 = var555.fastSpots[var560];
-                                                if (var565 != null) {
-                                                    var var569: Int = (var557 > 31 ? var565.high : var565.low);
-                                                    var75 = var569 & 1 << var557 != 0;
-                                                } else {
-                                                    var75 = false;
-                                                }
+                                                if (var565 != null && (var557 > 31 ? var565.high : var565.low) & 1 << var557 != 0) { var75 = true; } else { var75 = false; }
                                             }
                                         } else {
                                             var75 = true;
@@ -1976,12 +1921,7 @@ class TimedItem extends en.Interactive {
                                                 fastSpots5 = cast var677.fastSpots;
                                                 var var688: SpotFlags;
                                                 var688 = var677.fastSpots[var682];
-                                                if (var688 != null) {
-                                                    var var692: Int = (var679 > 31 ? var688.high : var688.low);
-                                                    var685 = var692 & 1 << var679 != 0;
-                                                } else {
-                                                    var685 = false;
-                                                }
+                                                if (var688 != null && (var679 > 31 ? var688.high : var688.low) & 1 << var679 != 0) { var685 = true; } else { var685 = false; }
                                             }
                                         } else {
                                             var685 = true;

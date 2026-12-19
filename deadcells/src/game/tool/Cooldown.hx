@@ -8046,12 +8046,7 @@ class Weapon {
                         } else {
                             var var53: SpotFlags;
                             var53 = var889.fastSpots[var894];
-                            if (var53 != null) {
-                                var var902: Int = (var891 > 31 ? var53.high : var53.low);
-                                var52 = var902 & 1 << var891 != 0;
-                            } else {
-                                var52 = false;
-                            }
+                            if (var53 != null && (var891 > 31 ? var53.high : var53.low) & 1 << var891 != 0) { var52 = true; } else { var52 = false; }
                         }
                     } else {
                         var52 = true;
@@ -8124,12 +8119,7 @@ class Weapon {
                             } else {
                                 var var1009: SpotFlags;
                                 var1009 = var999.fastSpots[var1004];
-                                if (var1009 != null) {
-                                    var var1013: Int = (var1001 > 31 ? var1009.high : var1009.low);
-                                    var55 = var1013 & 1 << var1001 != 0;
-                                } else {
-                                    var55 = false;
-                                }
+                                if (var1009 != null && (var1001 > 31 ? var1009.high : var1009.low) & 1 << var1001 != 0) { var55 = true; } else { var55 = false; }
                             }
                         } else {
                             var55 = true;
@@ -8281,12 +8271,7 @@ class Weapon {
                                         fastSpots2 = cast var1128.fastSpots;
                                         var var1138: SpotFlags;
                                         var1138 = var1128.fastSpots[var1133];
-                                        if (var1138 != null) {
-                                            var var1142: Int = (var1130 > 31 ? var1138.high : var1138.low);
-                                            var70 = var1142 & 1 << var1130 != 0;
-                                        } else {
-                                            var70 = false;
-                                        }
+                                        if (var1138 != null && (var1130 > 31 ? var1138.high : var1138.low) & 1 << var1130 != 0) { var70 = true; } else { var70 = false; }
                                     }
                                 } else {
                                     var70 = true;
@@ -8403,12 +8388,7 @@ class Weapon {
                                         fastSpots3 = cast var1250.fastSpots;
                                         var var1261: SpotFlags;
                                         var1261 = var1250.fastSpots[var1255];
-                                        if (var1261 != null) {
-                                            var var1265: Int = (var1252 > 31 ? var1261.high : var1261.low);
-                                            var1258 = var1265 & 1 << var1252 != 0;
-                                        } else {
-                                            var1258 = false;
-                                        }
+                                        if (var1261 != null && (var1252 > 31 ? var1261.high : var1261.low) & 1 << var1252 != 0) { var1258 = true; } else { var1258 = false; }
                                     }
                                 } else {
                                     var1258 = true;
@@ -9695,12 +9675,7 @@ class Weapon {
                         } else {
                             var var81: SpotFlags;
                             var81 = var378.fastSpots[var383];
-                            if (var81 != null) {
-                                var var391: Int = (var380 > 31 ? var81.high : var81.low);
-                                var80 = var391 & 1 << var380 != 0;
-                            } else {
-                                var80 = false;
-                            }
+                            if (var81 != null && (var380 > 31 ? var81.high : var81.low) & 1 << var380 != 0) { var80 = true; } else { var80 = false; }
                         }
                     } else {
                         var80 = true;
@@ -9773,12 +9748,7 @@ class Weapon {
                             } else {
                                 var var498: SpotFlags;
                                 var498 = var488.fastSpots[var493];
-                                if (var498 != null) {
-                                    var var502: Int = (var490 > 31 ? var498.high : var498.low);
-                                    var83 = var502 & 1 << var490 != 0;
-                                } else {
-                                    var83 = false;
-                                }
+                                if (var498 != null && (var490 > 31 ? var498.high : var498.low) & 1 << var490 != 0) { var83 = true; } else { var83 = false; }
                             }
                         } else {
                             var83 = true;
@@ -9930,12 +9900,7 @@ class Weapon {
                                         fastSpots2 = cast var617.fastSpots;
                                         var var627: SpotFlags;
                                         var627 = var617.fastSpots[var622];
-                                        if (var627 != null) {
-                                            var var631: Int = (var619 > 31 ? var627.high : var627.low);
-                                            var98 = var631 & 1 << var619 != 0;
-                                        } else {
-                                            var98 = false;
-                                        }
+                                        if (var627 != null && (var619 > 31 ? var627.high : var627.low) & 1 << var619 != 0) { var98 = true; } else { var98 = false; }
                                     }
                                 } else {
                                     var98 = true;
@@ -10052,12 +10017,7 @@ class Weapon {
                                         fastSpots3 = cast var739.fastSpots;
                                         var var750: SpotFlags;
                                         var750 = var739.fastSpots[var744];
-                                        if (var750 != null) {
-                                            var var754: Int = (var741 > 31 ? var750.high : var750.low);
-                                            var747 = var754 & 1 << var741 != 0;
-                                        } else {
-                                            var747 = false;
-                                        }
+                                        if (var750 != null && (var741 > 31 ? var750.high : var750.low) & 1 << var741 != 0) { var747 = true; } else { var747 = false; }
                                     }
                                 } else {
                                     var747 = true;
@@ -10349,12 +10309,7 @@ class Weapon {
                         } else {
                             var var1173: SpotFlags;
                             var1173 = var1162.fastSpots[var1167];
-                            if (var1173 != null) {
-                                var var1177: Int = (var1164 > 31 ? var1173.high : var1173.low);
-                                var1170 = var1177 & 1 << var1164 != 0;
-                            } else {
-                                var1170 = false;
-                            }
+                            if (var1173 != null && (var1164 > 31 ? var1173.high : var1173.low) & 1 << var1164 != 0) { var1170 = true; } else { var1170 = false; }
                         }
                     } else {
                         var1170 = true;
@@ -10427,12 +10382,7 @@ class Weapon {
                             } else {
                                 var var1287: SpotFlags;
                                 var1287 = var1276.fastSpots[var1281];
-                                if (var1287 != null) {
-                                    var var1291: Int = (var1278 > 31 ? var1287.high : var1287.low);
-                                    var1284 = var1291 & 1 << var1278 != 0;
-                                } else {
-                                    var1284 = false;
-                                }
+                                if (var1287 != null && (var1278 > 31 ? var1287.high : var1287.low) & 1 << var1278 != 0) { var1284 = true; } else { var1284 = false; }
                             }
                         } else {
                             var1284 = true;
@@ -10584,12 +10534,7 @@ class Weapon {
                                         fastSpots4 = cast var1420.fastSpots;
                                         var var1430: SpotFlags;
                                         var1430 = var1420.fastSpots[var1425];
-                                        if (var1430 != null) {
-                                            var var1434: Int = (var1422 > 31 ? var1430.high : var1430.low);
-                                            var102 = var1434 & 1 << var1422 != 0;
-                                        } else {
-                                            var102 = false;
-                                        }
+                                        if (var1430 != null && (var1422 > 31 ? var1430.high : var1430.low) & 1 << var1422 != 0) { var102 = true; } else { var102 = false; }
                                     }
                                 } else {
                                     var102 = true;
@@ -10706,12 +10651,7 @@ class Weapon {
                                         fastSpots5 = cast var1542.fastSpots;
                                         var var1553: SpotFlags;
                                         var1553 = var1542.fastSpots[var1547];
-                                        if (var1553 != null) {
-                                            var var1557: Int = (var1544 > 31 ? var1553.high : var1553.low);
-                                            var1550 = var1557 & 1 << var1544 != 0;
-                                        } else {
-                                            var1550 = false;
-                                        }
+                                        if (var1553 != null && (var1544 > 31 ? var1553.high : var1553.low) & 1 << var1544 != 0) { var1550 = true; } else { var1550 = false; }
                                     }
                                 } else {
                                     var1550 = true;
@@ -10999,12 +10939,7 @@ class Weapon {
                         } else {
                             var var1976: SpotFlags;
                             var1976 = var1965.fastSpots[var1970];
-                            if (var1976 != null) {
-                                var var1980: Int = (var1967 > 31 ? var1976.high : var1976.low);
-                                var1973 = var1980 & 1 << var1967 != 0;
-                            } else {
-                                var1973 = false;
-                            }
+                            if (var1976 != null && (var1967 > 31 ? var1976.high : var1976.low) & 1 << var1967 != 0) { var1973 = true; } else { var1973 = false; }
                         }
                     } else {
                         var1973 = true;
@@ -11077,12 +11012,7 @@ class Weapon {
                             } else {
                                 var var2090: SpotFlags;
                                 var2090 = var2079.fastSpots[var2084];
-                                if (var2090 != null) {
-                                    var var2094: Int = (var2081 > 31 ? var2090.high : var2090.low);
-                                    var2087 = var2094 & 1 << var2081 != 0;
-                                } else {
-                                    var2087 = false;
-                                }
+                                if (var2090 != null && (var2081 > 31 ? var2090.high : var2090.low) & 1 << var2081 != 0) { var2087 = true; } else { var2087 = false; }
                             }
                         } else {
                             var2087 = true;
@@ -11234,12 +11164,7 @@ class Weapon {
                                         fastSpots6 = cast var2223.fastSpots;
                                         var var2233: SpotFlags;
                                         var2233 = var2223.fastSpots[var2228];
-                                        if (var2233 != null) {
-                                            var var2237: Int = (var2225 > 31 ? var2233.high : var2233.low);
-                                            var103 = var2237 & 1 << var2225 != 0;
-                                        } else {
-                                            var103 = false;
-                                        }
+                                        if (var2233 != null && (var2225 > 31 ? var2233.high : var2233.low) & 1 << var2225 != 0) { var103 = true; } else { var103 = false; }
                                     }
                                 } else {
                                     var103 = true;
@@ -11356,12 +11281,7 @@ class Weapon {
                                         fastSpots7 = cast var2345.fastSpots;
                                         var var2356: SpotFlags;
                                         var2356 = var2345.fastSpots[var2350];
-                                        if (var2356 != null) {
-                                            var var2360: Int = (var2347 > 31 ? var2356.high : var2356.low);
-                                            var2353 = var2360 & 1 << var2347 != 0;
-                                        } else {
-                                            var2353 = false;
-                                        }
+                                        if (var2356 != null && (var2347 > 31 ? var2356.high : var2356.low) & 1 << var2347 != 0) { var2353 = true; } else { var2353 = false; }
                                     }
                                 } else {
                                     var2353 = true;

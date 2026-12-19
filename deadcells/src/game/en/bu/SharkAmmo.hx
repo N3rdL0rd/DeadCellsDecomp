@@ -381,17 +381,7 @@ class SharkAmmo extends en.loot.Ammo {
                         } else {
                             var var42: SpotFlags;
                             var42 = var219.fastSpots[var224];
-                            if (var42 != null) {
-                                var var229: Int;
-                                if (var221 > 31) {
-                                    var229 = var42.high;
-                                } else {
-                                    var229 = var42.low;
-                                }
-                                var41 = var229 & 1 << var221 != 0;
-                            } else {
-                                var41 = false;
-                            }
+                            if (var42 != null && (var221 > 31 ? var42.high : var42.low) & 1 << var221 != 0) { var41 = true; } else { var41 = false; }
                         }
                     } else {
                         var41 = true;
@@ -474,17 +464,7 @@ class SharkAmmo extends en.loot.Ammo {
                             } else {
                                 var var336: SpotFlags;
                                 var336 = var326.fastSpots[var331];
-                                if (var336 != null) {
-                                    var var340: Int;
-                                    if (var328 > 31) {
-                                        var340 = var336.high;
-                                    } else {
-                                        var340 = var336.low;
-                                    }
-                                    var46 = var340 & 1 << var328 != 0;
-                                } else {
-                                    var46 = false;
-                                }
+                                if (var336 != null && (var328 > 31 ? var336.high : var336.low) & 1 << var328 != 0) { var46 = true; } else { var46 = false; }
                             }
                         } else {
                             var46 = true;
@@ -632,17 +612,7 @@ class SharkAmmo extends en.loot.Ammo {
                                     } else {
                                         var var465: SpotFlags;
                                         var465 = var455.fastSpots[var460];
-                                        if (var465 != null) {
-                                            var var469: Int;
-                                            if (var457 > 31) {
-                                                var469 = var465.high;
-                                            } else {
-                                                var469 = var465.low;
-                                            }
-                                            var61 = var469 & 1 << var457 != 0;
-                                        } else {
-                                            var61 = false;
-                                        }
+                                        if (var465 != null && (var457 > 31 ? var465.high : var465.low) & 1 << var457 != 0) { var61 = true; } else { var61 = false; }
                                     }
                                 } else {
                                     var61 = true;
@@ -755,17 +725,7 @@ class SharkAmmo extends en.loot.Ammo {
                                     } else {
                                         var var588: SpotFlags;
                                         var588 = var577.fastSpots[var582];
-                                        if (var588 != null) {
-                                            var var592: Int;
-                                            if (var579 > 31) {
-                                                var592 = var588.high;
-                                            } else {
-                                                var592 = var588.low;
-                                            }
-                                            var585 = var592 & 1 << var579 != 0;
-                                        } else {
-                                            var585 = false;
-                                        }
+                                        if (var588 != null && (var579 > 31 ? var588.high : var588.low) & 1 << var579 != 0) { var585 = true; } else { var585 = false; }
                                     }
                                 } else {
                                     var585 = true;

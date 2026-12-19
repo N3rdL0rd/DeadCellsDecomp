@@ -278,12 +278,7 @@ class ChallengeGuy extends en.inter.Npc {
                         } else {
                             var var44: SpotFlags;
                             var44 = var246.fastSpots[var251];
-                            if (var44 != null) {
-                                var var256: Int = (var248 > 31 ? var44.high : var44.low);
-                                var43 = var256 & 1 << var248 != 0;
-                            } else {
-                                var43 = false;
-                            }
+                            if (var44 != null && (var248 > 31 ? var44.high : var44.low) & 1 << var248 != 0) { var43 = true; } else { var43 = false; }
                         }
                     } else {
                         var43 = true;
@@ -356,12 +351,7 @@ class ChallengeGuy extends en.inter.Npc {
                             } else {
                                 var var363: SpotFlags;
                                 var363 = var353.fastSpots[var358];
-                                if (var363 != null) {
-                                    var var367: Int = (var355 > 31 ? var363.high : var363.low);
-                                    var48 = var367 & 1 << var355 != 0;
-                                } else {
-                                    var48 = false;
-                                }
+                                if (var363 != null && (var355 > 31 ? var363.high : var363.low) & 1 << var355 != 0) { var48 = true; } else { var48 = false; }
                             }
                         } else {
                             var48 = true;
@@ -499,12 +489,7 @@ class ChallengeGuy extends en.inter.Npc {
                                     } else {
                                         var var492: SpotFlags;
                                         var492 = var482.fastSpots[var487];
-                                        if (var492 != null) {
-                                            var var496: Int = (var484 > 31 ? var492.high : var492.low);
-                                            var63 = var496 & 1 << var484 != 0;
-                                        } else {
-                                            var63 = false;
-                                        }
+                                        if (var492 != null && (var484 > 31 ? var492.high : var492.low) & 1 << var484 != 0) { var63 = true; } else { var63 = false; }
                                     }
                                 } else {
                                     var63 = true;
@@ -607,12 +592,7 @@ class ChallengeGuy extends en.inter.Npc {
                                     } else {
                                         var var615: SpotFlags;
                                         var615 = var604.fastSpots[var609];
-                                        if (var615 != null) {
-                                            var var619: Int = (var606 > 31 ? var615.high : var615.low);
-                                            var612 = var619 & 1 << var606 != 0;
-                                        } else {
-                                            var612 = false;
-                                        }
+                                        if (var615 != null && (var606 > 31 ? var615.high : var615.low) & 1 << var606 != 0) { var612 = true; } else { var612 = false; }
                                     }
                                 } else {
                                     var612 = true;

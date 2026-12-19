@@ -1037,12 +1037,8 @@ class AmazonSurvival extends en.mob.AmazonBase {
                     } else {
                         var var41: SpotFlags;
                         var41 = var412.fastSpots[var421];
-                        if (var41 != null) {
-                            var var430: Int = (31 < 23 ? var41.high : var41.low);
-                            var424 = var430 & 1 << 23 != 0;
-                        } else {
-                            var424 = false;
-                        }
+                        var spotK: Int = 23;
+                        if (var41 != null && (spotK > 31 ? var41.high : var41.low) & 1 << spotK != 0) { var424 = true; } else { var424 = false; }
                     }
                 } else {
                     var424 = false;

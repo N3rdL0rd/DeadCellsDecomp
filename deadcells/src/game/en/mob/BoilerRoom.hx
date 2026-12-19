@@ -1548,12 +1548,7 @@ class BoilerRoom extends en.Mob {
                                         fastSpots2 = cast var944.fastSpots;
                                         var var65: SpotFlags;
                                         var65 = var944.fastSpots[var949];
-                                        if (var65 != null) {
-                                            var var957: Int = (var946 > 31 ? var65.high : var65.low);
-                                            var64 = var957 & 1 << var946 != 0;
-                                        } else {
-                                            var64 = false;
-                                        }
+                                        if (var65 != null && (var946 > 31 ? var65.high : var65.low) & 1 << var946 != 0) { var64 = true; } else { var64 = false; }
                                     }
                                 } else {
                                     var64 = true;
@@ -1656,12 +1651,7 @@ class BoilerRoom extends en.Mob {
                                             fastSpots3 = cast var1054.fastSpots;
                                             var var1064: SpotFlags;
                                             var1064 = var1054.fastSpots[var1059];
-                                            if (var1064 != null) {
-                                                var var1068: Int = (var1056 > 31 ? var1064.high : var1064.low);
-                                                var67 = var1068 & 1 << var1056 != 0;
-                                            } else {
-                                                var67 = false;
-                                            }
+                                            if (var1064 != null && (var1056 > 31 ? var1064.high : var1064.low) & 1 << var1056 != 0) { var67 = true; } else { var67 = false; }
                                         }
                                     } else {
                                         var67 = true;
@@ -1813,12 +1803,7 @@ class BoilerRoom extends en.Mob {
                                                     fastSpots4 = cast var1183.fastSpots;
                                                     var var1193: SpotFlags;
                                                     var1193 = var1183.fastSpots[var1188];
-                                                    if (var1193 != null) {
-                                                        var var1197: Int = (var1185 > 31 ? var1193.high : var1193.low);
-                                                        var82 = var1197 & 1 << var1185 != 0;
-                                                    } else {
-                                                        var82 = false;
-                                                    }
+                                                    if (var1193 != null && (var1185 > 31 ? var1193.high : var1193.low) & 1 << var1185 != 0) { var82 = true; } else { var82 = false; }
                                                 }
                                             } else {
                                                 var82 = true;
@@ -1935,12 +1920,7 @@ class BoilerRoom extends en.Mob {
                                                     fastSpots5 = cast var1305.fastSpots;
                                                     var var1316: SpotFlags;
                                                     var1316 = var1305.fastSpots[var1310];
-                                                    if (var1316 != null) {
-                                                        var var1320: Int = (var1307 > 31 ? var1316.high : var1316.low);
-                                                        var1313 = var1320 & 1 << var1307 != 0;
-                                                    } else {
-                                                        var1313 = false;
-                                                    }
+                                                    if (var1316 != null && (var1307 > 31 ? var1316.high : var1316.low) & 1 << var1307 != 0) { var1313 = true; } else { var1313 = false; }
                                                 }
                                             } else {
                                                 var1313 = true;
@@ -2225,12 +2205,7 @@ class BoilerRoom extends en.Mob {
                                         fastSpots6 = cast var1568.fastSpots;
                                         var var1579: SpotFlags;
                                         var1579 = var1568.fastSpots[var1573];
-                                        if (var1579 != null) {
-                                            var var1583: Int = (var1570 > 31 ? var1579.high : var1579.low);
-                                            var1576 = var1583 & 1 << var1570 != 0;
-                                        } else {
-                                            var1576 = false;
-                                        }
+                                        if (var1579 != null && (var1570 > 31 ? var1579.high : var1579.low) & 1 << var1570 != 0) { var1576 = true; } else { var1576 = false; }
                                     }
                                 } else {
                                     var1576 = true;
@@ -2325,12 +2300,7 @@ class BoilerRoom extends en.Mob {
                                             fastSpots7 = cast var1682.fastSpots;
                                             var var1693: SpotFlags;
                                             var1693 = var1682.fastSpots[var1687];
-                                            if (var1693 != null) {
-                                                var var1697: Int = (var1684 > 31 ? var1693.high : var1693.low);
-                                                var1690 = var1697 & 1 << var1684 != 0;
-                                            } else {
-                                                var1690 = false;
-                                            }
+                                            if (var1693 != null && (var1684 > 31 ? var1693.high : var1693.low) & 1 << var1684 != 0) { var1690 = true; } else { var1690 = false; }
                                         }
                                     } else {
                                         var1690 = true;
@@ -2474,12 +2444,7 @@ class BoilerRoom extends en.Mob {
                                                     fastSpots8 = cast var1826.fastSpots;
                                                     var var1837: SpotFlags;
                                                     var1837 = var1826.fastSpots[var1831];
-                                                    if (var1837 != null) {
-                                                        var var1841: Int = (var1828 > 31 ? var1837.high : var1837.low);
-                                                        var1834 = var1841 & 1 << var1828 != 0;
-                                                    } else {
-                                                        var1834 = false;
-                                                    }
+                                                    if (var1837 != null && (var1828 > 31 ? var1837.high : var1837.low) & 1 << var1828 != 0) { var1834 = true; } else { var1834 = false; }
                                                 }
                                             } else {
                                                 var1834 = true;
@@ -2588,12 +2553,7 @@ class BoilerRoom extends en.Mob {
                                                     fastSpots9 = cast var1949.fastSpots;
                                                     var var1960: SpotFlags;
                                                     var1960 = var1949.fastSpots[var1954];
-                                                    if (var1960 != null) {
-                                                        var var1964: Int = (var1951 > 31 ? var1960.high : var1960.low);
-                                                        var1957 = var1964 & 1 << var1951 != 0;
-                                                    } else {
-                                                        var1957 = false;
-                                                    }
+                                                    if (var1960 != null && (var1951 > 31 ? var1960.high : var1960.low) & 1 << var1951 != 0) { var1957 = true; } else { var1957 = false; }
                                                 }
                                             } else {
                                                 var1957 = true;
@@ -3571,12 +3531,7 @@ class BoilerRoom extends en.Mob {
                                         fastSpots10 = cast var2858.fastSpots;
                                         var var2869: SpotFlags;
                                         var2869 = var2858.fastSpots[var2863];
-                                        if (var2869 != null) {
-                                            var var2873: Int = (var2860 > 31 ? var2869.high : var2869.low);
-                                            var2866 = var2873 & 1 << var2860 != 0;
-                                        } else {
-                                            var2866 = false;
-                                        }
+                                        if (var2869 != null && (var2860 > 31 ? var2869.high : var2869.low) & 1 << var2860 != 0) { var2866 = true; } else { var2866 = false; }
                                     }
                                 } else {
                                     var2866 = true;
@@ -3679,12 +3634,7 @@ class BoilerRoom extends en.Mob {
                                             fastSpots11 = cast var2972.fastSpots;
                                             var var2983: SpotFlags;
                                             var2983 = var2972.fastSpots[var2977];
-                                            if (var2983 != null) {
-                                                var var2987: Int = (var2974 > 31 ? var2983.high : var2983.low);
-                                                var2980 = var2987 & 1 << var2974 != 0;
-                                            } else {
-                                                var2980 = false;
-                                            }
+                                            if (var2983 != null && (var2974 > 31 ? var2983.high : var2983.low) & 1 << var2974 != 0) { var2980 = true; } else { var2980 = false; }
                                         }
                                     } else {
                                         var2980 = true;
@@ -3836,12 +3786,7 @@ class BoilerRoom extends en.Mob {
                                                     fastSpots12 = cast var3114.fastSpots;
                                                     var var3124: SpotFlags;
                                                     var3124 = var3114.fastSpots[var3119];
-                                                    if (var3124 != null) {
-                                                        var var3128: Int = (var3116 > 31 ? var3124.high : var3124.low);
-                                                        var87 = var3128 & 1 << var3116 != 0;
-                                                    } else {
-                                                        var87 = false;
-                                                    }
+                                                    if (var3124 != null && (var3116 > 31 ? var3124.high : var3124.low) & 1 << var3116 != 0) { var87 = true; } else { var87 = false; }
                                                 }
                                             } else {
                                                 var87 = true;
@@ -3958,12 +3903,7 @@ class BoilerRoom extends en.Mob {
                                                     fastSpots13 = cast var3236.fastSpots;
                                                     var var3247: SpotFlags;
                                                     var3247 = var3236.fastSpots[var3241];
-                                                    if (var3247 != null) {
-                                                        var var3251: Int = (var3238 > 31 ? var3247.high : var3247.low);
-                                                        var3244 = var3251 & 1 << var3238 != 0;
-                                                    } else {
-                                                        var3244 = false;
-                                                    }
+                                                    if (var3247 != null && (var3238 > 31 ? var3247.high : var3247.low) & 1 << var3238 != 0) { var3244 = true; } else { var3244 = false; }
                                                 }
                                             } else {
                                                 var3244 = true;
@@ -4249,12 +4189,7 @@ class BoilerRoom extends en.Mob {
                                         fastSpots14 = cast var3500.fastSpots;
                                         var var3511: SpotFlags;
                                         var3511 = var3500.fastSpots[var3505];
-                                        if (var3511 != null) {
-                                            var var3515: Int = (var3502 > 31 ? var3511.high : var3511.low);
-                                            var3508 = var3515 & 1 << var3502 != 0;
-                                        } else {
-                                            var3508 = false;
-                                        }
+                                        if (var3511 != null && (var3502 > 31 ? var3511.high : var3511.low) & 1 << var3502 != 0) { var3508 = true; } else { var3508 = false; }
                                     }
                                 } else {
                                     var3508 = true;
@@ -4349,12 +4284,7 @@ class BoilerRoom extends en.Mob {
                                             fastSpots15 = cast var3614.fastSpots;
                                             var var3625: SpotFlags;
                                             var3625 = var3614.fastSpots[var3619];
-                                            if (var3625 != null) {
-                                                var var3629: Int = (var3616 > 31 ? var3625.high : var3625.low);
-                                                var3622 = var3629 & 1 << var3616 != 0;
-                                            } else {
-                                                var3622 = false;
-                                            }
+                                            if (var3625 != null && (var3616 > 31 ? var3625.high : var3625.low) & 1 << var3616 != 0) { var3622 = true; } else { var3622 = false; }
                                         }
                                     } else {
                                         var3622 = true;
@@ -4498,12 +4428,7 @@ class BoilerRoom extends en.Mob {
                                                     fastSpots16 = cast var3758.fastSpots;
                                                     var var3769: SpotFlags;
                                                     var3769 = var3758.fastSpots[var3763];
-                                                    if (var3769 != null) {
-                                                        var var3773: Int = (var3760 > 31 ? var3769.high : var3769.low);
-                                                        var3766 = var3773 & 1 << var3760 != 0;
-                                                    } else {
-                                                        var3766 = false;
-                                                    }
+                                                    if (var3769 != null && (var3760 > 31 ? var3769.high : var3769.low) & 1 << var3760 != 0) { var3766 = true; } else { var3766 = false; }
                                                 }
                                             } else {
                                                 var3766 = true;
@@ -4612,12 +4537,7 @@ class BoilerRoom extends en.Mob {
                                                     fastSpots17 = cast var3881.fastSpots;
                                                     var var3892: SpotFlags;
                                                     var3892 = var3881.fastSpots[var3886];
-                                                    if (var3892 != null) {
-                                                        var var3896: Int = (var3883 > 31 ? var3892.high : var3892.low);
-                                                        var3889 = var3896 & 1 << var3883 != 0;
-                                                    } else {
-                                                        var3889 = false;
-                                                    }
+                                                    if (var3892 != null && (var3883 > 31 ? var3892.high : var3892.low) & 1 << var3883 != 0) { var3889 = true; } else { var3889 = false; }
                                                 }
                                             } else {
                                                 var3889 = true;
@@ -5525,16 +5445,8 @@ class BoilerRoom extends en.Mob {
                 var27 = false;
             } else {
                 var28 = var59.fastSpots[var63];
-                if (var28 != null) {
-                    if (31 < 17) {
-                        var70 = var28.high;
-                    } else {
-                        var70 = var28.low;
-                    }
-                    var27 = var70 & 1 << 17 != 0;
-                } else {
-                    var27 = false;
-                }
+                var spotK: Int = 17;
+                if (var28 != null && (spotK > 31 ? var28.high : var28.low) & 1 << spotK != 0) { var27 = true; } else { var27 = false; }
             }
             if (var27) {
                 continue;

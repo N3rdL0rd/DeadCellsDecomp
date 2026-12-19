@@ -1061,12 +1061,7 @@ class FlameThrower extends tool.Cooldown.Weapon {
                                     fastSpots2 = cast var1008.fastSpots;
                                     var var77: SpotFlags;
                                     var77 = var1008.fastSpots[var1013];
-                                    if (var77 != null) {
-                                        var var1021: Int = (var1010 > 31 ? var77.high : var77.low);
-                                        var76 = var1021 & 1 << var1010 != 0;
-                                    } else {
-                                        var76 = false;
-                                    }
+                                    if (var77 != null && (var1010 > 31 ? var77.high : var77.low) & 1 << var1010 != 0) { var76 = true; } else { var76 = false; }
                                 }
                             } else {
                                 var76 = true;
@@ -1169,12 +1164,7 @@ class FlameThrower extends tool.Cooldown.Weapon {
                                         fastSpots3 = cast var1118.fastSpots;
                                         var var1128: SpotFlags;
                                         var1128 = var1118.fastSpots[var1123];
-                                        if (var1128 != null) {
-                                            var var1132: Int = (var1120 > 31 ? var1128.high : var1128.low);
-                                            var79 = var1132 & 1 << var1120 != 0;
-                                        } else {
-                                            var79 = false;
-                                        }
+                                        if (var1128 != null && (var1120 > 31 ? var1128.high : var1128.low) & 1 << var1120 != 0) { var79 = true; } else { var79 = false; }
                                     }
                                 } else {
                                     var79 = true;
@@ -1326,12 +1316,7 @@ class FlameThrower extends tool.Cooldown.Weapon {
                                                 fastSpots4 = cast var1247.fastSpots;
                                                 var var1257: SpotFlags;
                                                 var1257 = var1247.fastSpots[var1252];
-                                                if (var1257 != null) {
-                                                    var var1261: Int = (var1249 > 31 ? var1257.high : var1257.low);
-                                                    var94 = var1261 & 1 << var1249 != 0;
-                                                } else {
-                                                    var94 = false;
-                                                }
+                                                if (var1257 != null && (var1249 > 31 ? var1257.high : var1257.low) & 1 << var1249 != 0) { var94 = true; } else { var94 = false; }
                                             }
                                         } else {
                                             var94 = true;
@@ -1448,12 +1433,7 @@ class FlameThrower extends tool.Cooldown.Weapon {
                                                 fastSpots5 = cast var1369.fastSpots;
                                                 var var1380: SpotFlags;
                                                 var1380 = var1369.fastSpots[var1374];
-                                                if (var1380 != null) {
-                                                    var var1384: Int = (var1371 > 31 ? var1380.high : var1380.low);
-                                                    var1377 = var1384 & 1 << var1371 != 0;
-                                                } else {
-                                                    var1377 = false;
-                                                }
+                                                if (var1380 != null && (var1371 > 31 ? var1380.high : var1380.low) & 1 << var1371 != 0) { var1377 = true; } else { var1377 = false; }
                                             }
                                         } else {
                                             var1377 = true;

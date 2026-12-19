@@ -524,12 +524,7 @@ class ThrowableMushroom extends en.Mob {
                         } else {
                             var var42: SpotFlags;
                             var42 = var256.fastSpots[var261];
-                            if (var42 != null) {
-                                var var266: Int = (var258 > 31 ? var42.high : var42.low);
-                                var41 = var266 & 1 << var258 != 0;
-                            } else {
-                                var41 = false;
-                            }
+                            if (var42 != null && (var258 > 31 ? var42.high : var42.low) & 1 << var258 != 0) { var41 = true; } else { var41 = false; }
                         }
                     } else {
                         var41 = true;
@@ -594,12 +589,7 @@ class ThrowableMushroom extends en.Mob {
                             } else {
                                 var var373: SpotFlags;
                                 var373 = var363.fastSpots[var368];
-                                if (var373 != null) {
-                                    var var377: Int = (var365 > 31 ? var373.high : var373.low);
-                                    var46 = var377 & 1 << var365 != 0;
-                                } else {
-                                    var46 = false;
-                                }
+                                if (var373 != null && (var365 > 31 ? var373.high : var373.low) & 1 << var365 != 0) { var46 = true; } else { var46 = false; }
                             }
                         } else {
                             var46 = true;
@@ -729,12 +719,7 @@ class ThrowableMushroom extends en.Mob {
                                     } else {
                                         var var502: SpotFlags;
                                         var502 = var492.fastSpots[var497];
-                                        if (var502 != null) {
-                                            var var506: Int = (var494 > 31 ? var502.high : var502.low);
-                                            var61 = var506 & 1 << var494 != 0;
-                                        } else {
-                                            var61 = false;
-                                        }
+                                        if (var502 != null && (var494 > 31 ? var502.high : var502.low) & 1 << var494 != 0) { var61 = true; } else { var61 = false; }
                                     }
                                 } else {
                                     var61 = true;
@@ -829,12 +814,7 @@ class ThrowableMushroom extends en.Mob {
                                     } else {
                                         var var625: SpotFlags;
                                         var625 = var614.fastSpots[var619];
-                                        if (var625 != null) {
-                                            var var629: Int = (var616 > 31 ? var625.high : var625.low);
-                                            var622 = var629 & 1 << var616 != 0;
-                                        } else {
-                                            var622 = false;
-                                        }
+                                        if (var625 != null && (var616 > 31 ? var625.high : var625.low) & 1 << var616 != 0) { var622 = true; } else { var622 = false; }
                                     }
                                 } else {
                                     var622 = true;
@@ -1261,16 +1241,7 @@ class ThrowableMushroom extends en.Mob {
                         var39 = false;
                     } else {
                         var40 = var225.fastSpots[var230];
-                        if (var40 != null) {
-                            if (var227 > 31) {
-                                var235 = var40.high;
-                            } else {
-                                var235 = var40.low;
-                            }
-                            var39 = var235 & 1 << var227 != 0;
-                        } else {
-                            var39 = false;
-                        }
+                        if (var40 != null && (var227 > 31 ? var40.high : var40.low) & 1 << var227 != 0) { var39 = true; } else { var39 = false; }
                     }
                 } else {
                     var39 = true;
@@ -1336,16 +1307,7 @@ class ThrowableMushroom extends en.Mob {
                             var44 = false;
                         } else {
                             var342 = var332.fastSpots[var337];
-                            if (var342 != null) {
-                                if (var334 > 31) {
-                                    var346 = var342.high;
-                                } else {
-                                    var346 = var342.low;
-                                }
-                                var44 = var346 & 1 << var334 != 0;
-                            } else {
-                                var44 = false;
-                            }
+                            if (var342 != null && (var334 > 31 ? var342.high : var342.low) & 1 << var334 != 0) { var44 = true; } else { var44 = false; }
                         }
                     } else {
                         var44 = true;
@@ -1458,16 +1420,7 @@ class ThrowableMushroom extends en.Mob {
                                     var59 = false;
                                 } else {
                                     var471 = var461.fastSpots[var466];
-                                    if (var471 != null) {
-                                        if (var463 > 31) {
-                                            var475 = var471.high;
-                                        } else {
-                                            var475 = var471.low;
-                                        }
-                                        var59 = var475 & 1 << var463 != 0;
-                                    } else {
-                                        var59 = false;
-                                    }
+                                    if (var471 != null && (var463 > 31 ? var471.high : var471.low) & 1 << var463 != 0) { var59 = true; } else { var59 = false; }
                                 }
                             } else {
                                 var59 = true;
@@ -1558,16 +1511,7 @@ class ThrowableMushroom extends en.Mob {
                                     var591 = false;
                                 } else {
                                     var594 = var583.fastSpots[var588];
-                                    if (var594 != null) {
-                                        if (var585 > 31) {
-                                            var598 = var594.high;
-                                        } else {
-                                            var598 = var594.low;
-                                        }
-                                        var591 = var598 & 1 << var585 != 0;
-                                    } else {
-                                        var591 = false;
-                                    }
+                                    if (var594 != null && (var585 > 31 ? var594.high : var594.low) & 1 << var585 != 0) { var591 = true; } else { var591 = false; }
                                 }
                             } else {
                                 var591 = true;
@@ -1791,12 +1735,7 @@ class ThrowableMushroom extends en.Mob {
                         } else {
                             var var48: SpotFlags;
                             var48 = var256.fastSpots[var261];
-                            if (var48 != null) {
-                                var var266: Int = (var258 > 31 ? var48.high : var48.low);
-                                var47 = var266 & 1 << var258 != 0;
-                            } else {
-                                var47 = false;
-                            }
+                            if (var48 != null && (var258 > 31 ? var48.high : var48.low) & 1 << var258 != 0) { var47 = true; } else { var47 = false; }
                         }
                     } else {
                         var47 = true;
@@ -1861,12 +1800,7 @@ class ThrowableMushroom extends en.Mob {
                             } else {
                                 var var373: SpotFlags;
                                 var373 = var363.fastSpots[var368];
-                                if (var373 != null) {
-                                    var var377: Int = (var365 > 31 ? var373.high : var373.low);
-                                    var51 = var377 & 1 << var365 != 0;
-                                } else {
-                                    var51 = false;
-                                }
+                                if (var373 != null && (var365 > 31 ? var373.high : var373.low) & 1 << var365 != 0) { var51 = true; } else { var51 = false; }
                             }
                         } else {
                             var51 = true;
@@ -1996,12 +1930,7 @@ class ThrowableMushroom extends en.Mob {
                                     } else {
                                         var var502: SpotFlags;
                                         var502 = var492.fastSpots[var497];
-                                        if (var502 != null) {
-                                            var var506: Int = (var494 > 31 ? var502.high : var502.low);
-                                            var66 = var506 & 1 << var494 != 0;
-                                        } else {
-                                            var66 = false;
-                                        }
+                                        if (var502 != null && (var494 > 31 ? var502.high : var502.low) & 1 << var494 != 0) { var66 = true; } else { var66 = false; }
                                     }
                                 } else {
                                     var66 = true;
@@ -2096,12 +2025,7 @@ class ThrowableMushroom extends en.Mob {
                                     } else {
                                         var var625: SpotFlags;
                                         var625 = var614.fastSpots[var619];
-                                        if (var625 != null) {
-                                            var var629: Int = (var616 > 31 ? var625.high : var625.low);
-                                            var622 = var629 & 1 << var616 != 0;
-                                        } else {
-                                            var622 = false;
-                                        }
+                                        if (var625 != null && (var616 > 31 ? var625.high : var625.low) & 1 << var616 != 0) { var622 = true; } else { var622 = false; }
                                     }
                                 } else {
                                     var622 = true;

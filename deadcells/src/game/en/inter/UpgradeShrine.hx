@@ -1155,16 +1155,7 @@ class UpgradeShrine extends en.Interactive {
                         var48 = false;
                     } else {
                         var49 = var345.fastSpots[var350];
-                        if (var49 != null) {
-                            if (var347 > 31) {
-                                var355 = var49.high;
-                            } else {
-                                var355 = var49.low;
-                            }
-                            var48 = var355 & 1 << var347 != 0;
-                        } else {
-                            var48 = false;
-                        }
+                        if (var49 != null && (var347 > 31 ? var49.high : var49.low) & 1 << var347 != 0) { var48 = true; } else { var48 = false; }
                     }
                 } else {
                     var48 = true;
@@ -1238,16 +1229,7 @@ class UpgradeShrine extends en.Interactive {
                             var53 = false;
                         } else {
                             var462 = var452.fastSpots[var457];
-                            if (var462 != null) {
-                                if (var454 > 31) {
-                                    var466 = var462.high;
-                                } else {
-                                    var466 = var462.low;
-                                }
-                                var53 = var466 & 1 << var454 != 0;
-                            } else {
-                                var53 = false;
-                            }
+                            if (var462 != null && (var454 > 31 ? var462.high : var462.low) & 1 << var454 != 0) { var53 = true; } else { var53 = false; }
                         }
                     } else {
                         var53 = true;
@@ -1368,16 +1350,7 @@ class UpgradeShrine extends en.Interactive {
                                     var68 = false;
                                 } else {
                                     var591 = var581.fastSpots[var586];
-                                    if (var591 != null) {
-                                        if (var583 > 31) {
-                                            var595 = var591.high;
-                                        } else {
-                                            var595 = var591.low;
-                                        }
-                                        var68 = var595 & 1 << var583 != 0;
-                                    } else {
-                                        var68 = false;
-                                    }
+                                    if (var591 != null && (var583 > 31 ? var591.high : var591.low) & 1 << var583 != 0) { var68 = true; } else { var68 = false; }
                                 }
                             } else {
                                 var68 = true;
@@ -1476,16 +1449,7 @@ class UpgradeShrine extends en.Interactive {
                                     var711 = false;
                                 } else {
                                     var714 = var703.fastSpots[var708];
-                                    if (var714 != null) {
-                                        if (var705 > 31) {
-                                            var718 = var714.high;
-                                        } else {
-                                            var718 = var714.low;
-                                        }
-                                        var711 = var718 & 1 << var705 != 0;
-                                    } else {
-                                        var711 = false;
-                                    }
+                                    if (var714 != null && (var705 > 31 ? var714.high : var714.low) & 1 << var705 != 0) { var711 = true; } else { var711 = false; }
                                 }
                             } else {
                                 var711 = true;

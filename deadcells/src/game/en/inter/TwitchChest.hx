@@ -675,12 +675,7 @@ class TwitchChest extends en.Interactive {
                             } else {
                                 var var50: SpotFlags;
                                 var50 = var269.fastSpots[var274];
-                                if (var50 != null) {
-                                    var var279: Int = (var271 > 31 ? var50.high : var50.low);
-                                    var49 = var279 & 1 << var271 != 0;
-                                } else {
-                                    var49 = false;
-                                }
+                                if (var50 != null && (var271 > 31 ? var50.high : var50.low) & 1 << var271 != 0) { var49 = true; } else { var49 = false; }
                             }
                         } else {
                             var49 = true;
@@ -769,12 +764,7 @@ class TwitchChest extends en.Interactive {
                                 } else {
                                     var var386: SpotFlags;
                                     var386 = var376.fastSpots[var381];
-                                    if (var386 != null) {
-                                        var var390: Int = (var378 > 31 ? var386.high : var386.low);
-                                        var54 = var390 & 1 << var378 != 0;
-                                    } else {
-                                        var54 = false;
-                                    }
+                                    if (var386 != null && (var378 > 31 ? var386.high : var386.low) & 1 << var378 != 0) { var54 = true; } else { var54 = false; }
                                 }
                             } else {
                                 var54 = true;
@@ -912,12 +902,7 @@ class TwitchChest extends en.Interactive {
                                         } else {
                                             var var515: SpotFlags;
                                             var515 = var505.fastSpots[var510];
-                                            if (var515 != null) {
-                                                var var519: Int = (var507 > 31 ? var515.high : var515.low);
-                                                var69 = var519 & 1 << var507 != 0;
-                                            } else {
-                                                var69 = false;
-                                            }
+                                            if (var515 != null && (var507 > 31 ? var515.high : var515.low) & 1 << var507 != 0) { var69 = true; } else { var69 = false; }
                                         }
                                     } else {
                                         var69 = true;
@@ -1020,12 +1005,7 @@ class TwitchChest extends en.Interactive {
                                         } else {
                                             var var638: SpotFlags;
                                             var638 = var627.fastSpots[var632];
-                                            if (var638 != null) {
-                                                var var642: Int = (var629 > 31 ? var638.high : var638.low);
-                                                var635 = var642 & 1 << var629 != 0;
-                                            } else {
-                                                var635 = false;
-                                            }
+                                            if (var638 != null && (var629 > 31 ? var638.high : var638.low) & 1 << var629 != 0) { var635 = true; } else { var635 = false; }
                                         }
                                     } else {
                                         var635 = true;

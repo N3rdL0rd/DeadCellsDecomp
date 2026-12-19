@@ -1046,16 +1046,7 @@ class TimeKeeperBot extends en.Mob {
                             var44 = false;
                         } else {
                             var45 = var229.fastSpots[var234];
-                            if (var45 != null) {
-                                if (var231 > 31) {
-                                    var239 = var45.high;
-                                } else {
-                                    var239 = var45.low;
-                                }
-                                var44 = var239 & 1 << var231 != 0;
-                            } else {
-                                var44 = false;
-                            }
+                            if (var45 != null && (var231 > 31 ? var45.high : var45.low) & 1 << var231 != 0) { var44 = true; } else { var44 = false; }
                         }
                     } else {
                         var44 = true;
@@ -1129,16 +1120,7 @@ class TimeKeeperBot extends en.Mob {
                                 var49 = false;
                             } else {
                                 var346 = var336.fastSpots[var341];
-                                if (var346 != null) {
-                                    if (var338 > 31) {
-                                        var350 = var346.high;
-                                    } else {
-                                        var350 = var346.low;
-                                    }
-                                    var49 = var350 & 1 << var338 != 0;
-                                } else {
-                                    var49 = false;
-                                }
+                                if (var346 != null && (var338 > 31 ? var346.high : var346.low) & 1 << var338 != 0) { var49 = true; } else { var49 = false; }
                             }
                         } else {
                             var49 = true;
@@ -1259,16 +1241,7 @@ class TimeKeeperBot extends en.Mob {
                                         var64 = false;
                                     } else {
                                         var475 = var465.fastSpots[var470];
-                                        if (var475 != null) {
-                                            if (var467 > 31) {
-                                                var479 = var475.high;
-                                            } else {
-                                                var479 = var475.low;
-                                            }
-                                            var64 = var479 & 1 << var467 != 0;
-                                        } else {
-                                            var64 = false;
-                                        }
+                                        if (var475 != null && (var467 > 31 ? var475.high : var475.low) & 1 << var467 != 0) { var64 = true; } else { var64 = false; }
                                     }
                                 } else {
                                     var64 = true;
@@ -1367,16 +1340,7 @@ class TimeKeeperBot extends en.Mob {
                                         var595 = false;
                                     } else {
                                         var598 = var587.fastSpots[var592];
-                                        if (var598 != null) {
-                                            if (var589 > 31) {
-                                                var602 = var598.high;
-                                            } else {
-                                                var602 = var598.low;
-                                            }
-                                            var595 = var602 & 1 << var589 != 0;
-                                        } else {
-                                            var595 = false;
-                                        }
+                                        if (var598 != null && (var589 > 31 ? var598.high : var598.low) & 1 << var589 != 0) { var595 = true; } else { var595 = false; }
                                     }
                                 } else {
                                     var595 = true;

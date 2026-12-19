@@ -941,12 +941,8 @@ class Prison extends BiomeDisp {
                 } else {
                     var var17: SpotFlags;
                     var17 = lmap2.fastSpots[var9];
-                    if (var17 != null) {
-                        var var39: Int = (31 < 5 ? var17.high : var17.low);
-                        var16 = var39 & 1 << 5 != 0;
-                    } else {
-                        var16 = false;
-                    }
+                    var spotK: Int = 5;
+                    if (var17 != null && (spotK > 31 ? var17.high : var17.low) & 1 << spotK != 0) { var16 = true; } else { var16 = false; }
                 }
             } else {
                 var16 = true;

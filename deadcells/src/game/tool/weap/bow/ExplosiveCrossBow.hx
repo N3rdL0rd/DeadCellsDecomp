@@ -292,12 +292,7 @@ class ExplosiveCrossBow extends tool.weap.BaseBow {
                                 fastSpots2 = cast var365.fastSpots;
                                 var var65: SpotFlags;
                                 var65 = var365.fastSpots[var370];
-                                if (var65 != null) {
-                                    var var375: Int = (var367 > 31 ? var65.high : var65.low);
-                                    var64 = var375 & 1 << var367 != 0;
-                                } else {
-                                    var64 = false;
-                                }
+                                if (var65 != null && (var367 > 31 ? var65.high : var65.low) & 1 << var367 != 0) { var64 = true; } else { var64 = false; }
                             }
                         } else {
                             var64 = true;
@@ -388,12 +383,7 @@ class ExplosiveCrossBow extends tool.weap.BaseBow {
                                     fastSpots3 = cast var472.fastSpots;
                                     var var482: SpotFlags;
                                     var482 = var472.fastSpots[var477];
-                                    if (var482 != null) {
-                                        var var486: Int = (var474 > 31 ? var482.high : var482.low);
-                                        var68 = var486 & 1 << var474 != 0;
-                                    } else {
-                                        var68 = false;
-                                    }
+                                    if (var482 != null && (var474 > 31 ? var482.high : var482.low) & 1 << var474 != 0) { var68 = true; } else { var68 = false; }
                                 }
                             } else {
                                 var68 = true;
@@ -533,12 +523,7 @@ class ExplosiveCrossBow extends tool.weap.BaseBow {
                                             fastSpots4 = cast var601.fastSpots;
                                             var var611: SpotFlags;
                                             var611 = var601.fastSpots[var606];
-                                            if (var611 != null) {
-                                                var var615: Int = (var603 > 31 ? var611.high : var611.low);
-                                                var83 = var615 & 1 << var603 != 0;
-                                            } else {
-                                                var83 = false;
-                                            }
+                                            if (var611 != null && (var603 > 31 ? var611.high : var611.low) & 1 << var603 != 0) { var83 = true; } else { var83 = false; }
                                         }
                                     } else {
                                         var83 = true;
@@ -643,12 +628,7 @@ class ExplosiveCrossBow extends tool.weap.BaseBow {
                                             fastSpots5 = cast var723.fastSpots;
                                             var var734: SpotFlags;
                                             var734 = var723.fastSpots[var728];
-                                            if (var734 != null) {
-                                                var var738: Int = (var725 > 31 ? var734.high : var734.low);
-                                                var731 = var738 & 1 << var725 != 0;
-                                            } else {
-                                                var731 = false;
-                                            }
+                                            if (var734 != null && (var725 > 31 ? var734.high : var734.low) & 1 << var725 != 0) { var731 = true; } else { var731 = false; }
                                         }
                                     } else {
                                         var731 = true;

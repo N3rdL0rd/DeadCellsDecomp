@@ -277,16 +277,8 @@ class Pitcher extends en.Mob {
                 var13 = false;
             } else {
                 var14 = var20.fastSpots[var22];
-                if (var14 != null) {
-                    if (31 < 17) {
-                        var27 = var14.high;
-                    } else {
-                        var27 = var14.low;
-                    }
-                    var13 = var27 & 1 << 17 != 0;
-                } else {
-                    var13 = false;
-                }
+                var spotK: Int = 17;
+                if (var14 != null && (spotK > 31 ? var14.high : var14.low) & 1 << spotK != 0) { var13 = true; } else { var13 = false; }
             }
             if (var13) {
                 return true;
@@ -427,12 +419,8 @@ class Pitcher extends en.Mob {
                     } else {
                         var var41: SpotFlags;
                         var41 = var143.fastSpots[var150];
-                        if (var41 != null) {
-                            var var159: Int = (31 < 11 ? var41.high : var41.low);
-                            var153 = var159 & 1 << 11 != 0;
-                        } else {
-                            var153 = false;
-                        }
+                        var spotK2: Int = 11;
+                        if (var41 != null && (spotK2 > 31 ? var41.high : var41.low) & 1 << spotK2 != 0) { var153 = true; } else { var153 = false; }
                     }
                     var164 = !var153;
                 } else {

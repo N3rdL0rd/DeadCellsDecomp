@@ -300,12 +300,8 @@ class Club extends tool.Cooldown.Weapon {
             } else {
                 var var51: SpotFlags;
                 var51 = map2.fastSpots[var327];
-                if (var51 != null) {
-                    var var332: Int = (31 < 11 ? var51.high : var51.low);
-                    var50 = var332 & 1 << 11 != 0;
-                } else {
-                    var50 = false;
-                }
+                var spotK: Int = 11;
+                if (var51 != null && (spotK > 31 ? var51.high : var51.low) & 1 << spotK != 0) { var50 = true; } else { var50 = false; }
             }
             if (var50) {
                 this.owner._level.delayer.addS(null, () -> __anon_36172(__ClosureCtx_22777.Ctx(this, var319, cy)), 0.0);
@@ -320,12 +316,8 @@ class Club extends tool.Cooldown.Weapon {
             } else {
                 var var359: SpotFlags;
                 var359 = map3.fastSpots[var353];
-                if (var359 != null) {
-                    var var363: Int = (31 < 11 ? var359.high : var359.low);
-                    var356 = var363 & 1 << 11 != 0;
-                } else {
-                    var356 = false;
-                }
+                var spotK2: Int = 11;
+                if (var359 != null && (spotK2 > 31 ? var359.high : var359.low) & 1 << spotK2 != 0) { var356 = true; } else { var356 = false; }
             }
             if (var356) {
                 this.owner._level.delayer.addS(null, () -> __anon_36173(__ClosureCtx_22777.Ctx(this, var345, cy)), 0.05);
@@ -340,12 +332,8 @@ class Club extends tool.Cooldown.Weapon {
             } else {
                 var var395: SpotFlags;
                 var395 = map4.fastSpots[var389];
-                if (var395 != null) {
-                    var var399: Int = (31 < 11 ? var395.high : var395.low);
-                    var392 = var399 & 1 << 11 != 0;
-                } else {
-                    var392 = false;
-                }
+                var spotK3: Int = 11;
+                if (var395 != null && (spotK3 > 31 ? var395.high : var395.low) & 1 << spotK3 != 0) { var392 = true; } else { var392 = false; }
             }
             if (var392) {
                 this.owner._level.delayer.addS(null, () -> this.owner._level.fx.landSmoke(var381, cy, 20), 0.1);

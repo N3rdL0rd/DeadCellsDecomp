@@ -2285,12 +2285,7 @@ class WeakHomunculusHead extends Entity {
                                         fastSpots2 = cast var447.fastSpots;
                                         var var67: SpotFlags;
                                         var67 = var447.fastSpots[var452];
-                                        if (var67 != null) {
-                                            var var460: Int = (var449 > 31 ? var67.high : var67.low);
-                                            var66 = var460 & 1 << var449 != 0;
-                                        } else {
-                                            var66 = false;
-                                        }
+                                        if (var67 != null && (var449 > 31 ? var67.high : var67.low) & 1 << var449 != 0) { var66 = true; } else { var66 = false; }
                                     }
                                 } else {
                                     var66 = true;
@@ -2393,12 +2388,7 @@ class WeakHomunculusHead extends Entity {
                                             fastSpots3 = cast var557.fastSpots;
                                             var var567: SpotFlags;
                                             var567 = var557.fastSpots[var562];
-                                            if (var567 != null) {
-                                                var var571: Int = (var559 > 31 ? var567.high : var567.low);
-                                                var69 = var571 & 1 << var559 != 0;
-                                            } else {
-                                                var69 = false;
-                                            }
+                                            if (var567 != null && (var559 > 31 ? var567.high : var567.low) & 1 << var559 != 0) { var69 = true; } else { var69 = false; }
                                         }
                                     } else {
                                         var69 = true;
@@ -2550,12 +2540,7 @@ class WeakHomunculusHead extends Entity {
                                                     fastSpots4 = cast var686.fastSpots;
                                                     var var696: SpotFlags;
                                                     var696 = var686.fastSpots[var691];
-                                                    if (var696 != null) {
-                                                        var var700: Int = (var688 > 31 ? var696.high : var696.low);
-                                                        var84 = var700 & 1 << var688 != 0;
-                                                    } else {
-                                                        var84 = false;
-                                                    }
+                                                    if (var696 != null && (var688 > 31 ? var696.high : var696.low) & 1 << var688 != 0) { var84 = true; } else { var84 = false; }
                                                 }
                                             } else {
                                                 var84 = true;
@@ -2672,12 +2657,7 @@ class WeakHomunculusHead extends Entity {
                                                     fastSpots5 = cast var808.fastSpots;
                                                     var var819: SpotFlags;
                                                     var819 = var808.fastSpots[var813];
-                                                    if (var819 != null) {
-                                                        var var823: Int = (var810 > 31 ? var819.high : var819.low);
-                                                        var816 = var823 & 1 << var810 != 0;
-                                                    } else {
-                                                        var816 = false;
-                                                    }
+                                                    if (var819 != null && (var810 > 31 ? var819.high : var819.low) & 1 << var810 != 0) { var816 = true; } else { var816 = false; }
                                                 }
                                             } else {
                                                 var816 = true;

@@ -762,16 +762,7 @@ class Knight extends en.inter.Npc {
                             var45 = false;
                         } else {
                             var46 = var251.fastSpots[var256];
-                            if (var46 != null) {
-                                if (var253 > 31) {
-                                    var261 = var46.high;
-                                } else {
-                                    var261 = var46.low;
-                                }
-                                var45 = var261 & 1 << var253 != 0;
-                            } else {
-                                var45 = false;
-                            }
+                            if (var46 != null && (var253 > 31 ? var46.high : var46.low) & 1 << var253 != 0) { var45 = true; } else { var45 = false; }
                         }
                     } else {
                         var45 = true;
@@ -845,16 +836,7 @@ class Knight extends en.inter.Npc {
                                 var50 = false;
                             } else {
                                 var368 = var358.fastSpots[var363];
-                                if (var368 != null) {
-                                    if (var360 > 31) {
-                                        var372 = var368.high;
-                                    } else {
-                                        var372 = var368.low;
-                                    }
-                                    var50 = var372 & 1 << var360 != 0;
-                                } else {
-                                    var50 = false;
-                                }
+                                if (var368 != null && (var360 > 31 ? var368.high : var368.low) & 1 << var360 != 0) { var50 = true; } else { var50 = false; }
                             }
                         } else {
                             var50 = true;
@@ -975,16 +957,7 @@ class Knight extends en.inter.Npc {
                                         var65 = false;
                                     } else {
                                         var497 = var487.fastSpots[var492];
-                                        if (var497 != null) {
-                                            if (var489 > 31) {
-                                                var501 = var497.high;
-                                            } else {
-                                                var501 = var497.low;
-                                            }
-                                            var65 = var501 & 1 << var489 != 0;
-                                        } else {
-                                            var65 = false;
-                                        }
+                                        if (var497 != null && (var489 > 31 ? var497.high : var497.low) & 1 << var489 != 0) { var65 = true; } else { var65 = false; }
                                     }
                                 } else {
                                     var65 = true;
@@ -1083,16 +1056,7 @@ class Knight extends en.inter.Npc {
                                         var617 = false;
                                     } else {
                                         var620 = var609.fastSpots[var614];
-                                        if (var620 != null) {
-                                            if (var611 > 31) {
-                                                var624 = var620.high;
-                                            } else {
-                                                var624 = var620.low;
-                                            }
-                                            var617 = var624 & 1 << var611 != 0;
-                                        } else {
-                                            var617 = false;
-                                        }
+                                        if (var620 != null && (var611 > 31 ? var620.high : var620.low) & 1 << var611 != 0) { var617 = true; } else { var617 = false; }
                                     }
                                 } else {
                                     var617 = true;

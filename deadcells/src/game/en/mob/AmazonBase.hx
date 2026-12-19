@@ -329,12 +329,8 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
                     } else {
                         var var33: SpotFlags;
                         var33 = var106.fastSpots[var111];
-                        if (var33 != null) {
-                            var var117: Int = (31 < 23 ? var33.high : var33.low);
-                            var32 = var117 & 1 << 23 != 0;
-                        } else {
-                            var32 = false;
-                        }
+                        var spotK: Int = 23;
+                        if (var33 != null && (spotK > 31 ? var33.high : var33.low) & 1 << spotK != 0) { var32 = true; } else { var32 = false; }
                     }
                     var122 = !var32;
                 } else {
@@ -834,17 +830,8 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
                     } else {
                         var var28: SpotFlags;
                         var28 = var117.fastSpots[var127];
-                        if (var28 != null) {
-                            var var132: Int;
-                            if (31 < 23) {
-                                var132 = var28.high;
-                            } else {
-                                var132 = var28.low;
-                            }
-                            var27 = var132 & 1 << 23 != 0;
-                        } else {
-                            var27 = false;
-                        }
+                        var spotK2: Int = 23;
+                        if (var28 != null && (spotK2 > 31 ? var28.high : var28.low) & 1 << spotK2 != 0) { var27 = true; } else { var27 = false; }
                     }
                     var137 = !var27;
                 } else {

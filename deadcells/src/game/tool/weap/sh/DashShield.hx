@@ -1078,12 +1078,7 @@ class DashShield extends tool.weap.BaseShield {
                                     fastSpots2 = cast var1018.fastSpots;
                                     var var68: SpotFlags;
                                     var68 = var1018.fastSpots[var1023];
-                                    if (var68 != null) {
-                                        var var1031: Int = (var1020 > 31 ? var68.high : var68.low);
-                                        var67 = var1031 & 1 << var1020 != 0;
-                                    } else {
-                                        var67 = false;
-                                    }
+                                    if (var68 != null && (var1020 > 31 ? var68.high : var68.low) & 1 << var1020 != 0) { var67 = true; } else { var67 = false; }
                                 }
                             } else {
                                 var67 = true;
@@ -1186,12 +1181,7 @@ class DashShield extends tool.weap.BaseShield {
                                         fastSpots3 = cast var1128.fastSpots;
                                         var var1138: SpotFlags;
                                         var1138 = var1128.fastSpots[var1133];
-                                        if (var1138 != null) {
-                                            var var1142: Int = (var1130 > 31 ? var1138.high : var1138.low);
-                                            var70 = var1142 & 1 << var1130 != 0;
-                                        } else {
-                                            var70 = false;
-                                        }
+                                        if (var1138 != null && (var1130 > 31 ? var1138.high : var1138.low) & 1 << var1130 != 0) { var70 = true; } else { var70 = false; }
                                     }
                                 } else {
                                     var70 = true;
@@ -1343,12 +1333,7 @@ class DashShield extends tool.weap.BaseShield {
                                                 fastSpots4 = cast var1257.fastSpots;
                                                 var var1267: SpotFlags;
                                                 var1267 = var1257.fastSpots[var1262];
-                                                if (var1267 != null) {
-                                                    var var1271: Int = (var1259 > 31 ? var1267.high : var1267.low);
-                                                    var85 = var1271 & 1 << var1259 != 0;
-                                                } else {
-                                                    var85 = false;
-                                                }
+                                                if (var1267 != null && (var1259 > 31 ? var1267.high : var1267.low) & 1 << var1259 != 0) { var85 = true; } else { var85 = false; }
                                             }
                                         } else {
                                             var85 = true;
@@ -1465,12 +1450,7 @@ class DashShield extends tool.weap.BaseShield {
                                                 fastSpots5 = cast var1379.fastSpots;
                                                 var var1390: SpotFlags;
                                                 var1390 = var1379.fastSpots[var1384];
-                                                if (var1390 != null) {
-                                                    var var1394: Int = (var1381 > 31 ? var1390.high : var1390.low);
-                                                    var1387 = var1394 & 1 << var1381 != 0;
-                                                } else {
-                                                    var1387 = false;
-                                                }
+                                                if (var1390 != null && (var1381 > 31 ? var1390.high : var1390.low) & 1 << var1381 != 0) { var1387 = true; } else { var1387 = false; }
                                             }
                                         } else {
                                             var1387 = true;

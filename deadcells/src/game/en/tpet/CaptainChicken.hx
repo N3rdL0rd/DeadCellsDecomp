@@ -1209,17 +1209,7 @@ class CaptainChicken extends en.TwitchPet {
                                         fastSpots2 = cast var838.fastSpots;
                                         var var78: SpotFlags;
                                         var78 = var838.fastSpots[var843];
-                                        if (var78 != null) {
-                                            var var850: Int;
-                                            if (var840 > 31) {
-                                                var850 = var78.high;
-                                            } else {
-                                                var850 = var78.low;
-                                            }
-                                            var77 = var850 & 1 << var840 != 0;
-                                        } else {
-                                            var77 = false;
-                                        }
+                                        if (var78 != null && (var840 > 31 ? var78.high : var78.low) & 1 << var840 != 0) { var77 = true; } else { var77 = false; }
                                     }
                                 } else {
                                     var77 = true;
@@ -1332,17 +1322,7 @@ class CaptainChicken extends en.TwitchPet {
                                             fastSpots3 = cast var947.fastSpots;
                                             var var957: SpotFlags;
                                             var957 = var947.fastSpots[var952];
-                                            if (var957 != null) {
-                                                var var961: Int;
-                                                if (var949 > 31) {
-                                                    var961 = var957.high;
-                                                } else {
-                                                    var961 = var957.low;
-                                                }
-                                                var81 = var961 & 1 << var949 != 0;
-                                            } else {
-                                                var81 = false;
-                                            }
+                                            if (var957 != null && (var949 > 31 ? var957.high : var957.low) & 1 << var949 != 0) { var81 = true; } else { var81 = false; }
                                         }
                                     } else {
                                         var81 = true;
@@ -1504,17 +1484,7 @@ class CaptainChicken extends en.TwitchPet {
                                                     fastSpots4 = cast var1076.fastSpots;
                                                     var var1086: SpotFlags;
                                                     var1086 = var1076.fastSpots[var1081];
-                                                    if (var1086 != null) {
-                                                        var var1090: Int;
-                                                        if (var1078 > 31) {
-                                                            var1090 = var1086.high;
-                                                        } else {
-                                                            var1090 = var1086.low;
-                                                        }
-                                                        var96 = var1090 & 1 << var1078 != 0;
-                                                    } else {
-                                                        var96 = false;
-                                                    }
+                                                    if (var1086 != null && (var1078 > 31 ? var1086.high : var1086.low) & 1 << var1078 != 0) { var96 = true; } else { var96 = false; }
                                                 }
                                             } else {
                                                 var96 = true;
@@ -1641,17 +1611,7 @@ class CaptainChicken extends en.TwitchPet {
                                                     fastSpots5 = cast var1198.fastSpots;
                                                     var var1209: SpotFlags;
                                                     var1209 = var1198.fastSpots[var1203];
-                                                    if (var1209 != null) {
-                                                        var var1213: Int;
-                                                        if (var1200 > 31) {
-                                                            var1213 = var1209.high;
-                                                        } else {
-                                                            var1213 = var1209.low;
-                                                        }
-                                                        var1206 = var1213 & 1 << var1200 != 0;
-                                                    } else {
-                                                        var1206 = false;
-                                                    }
+                                                    if (var1209 != null && (var1200 > 31 ? var1209.high : var1209.low) & 1 << var1200 != 0) { var1206 = true; } else { var1206 = false; }
                                                 }
                                             } else {
                                                 var1206 = true;

@@ -314,16 +314,8 @@ class EntityLight {
                     var55 = false;
                 } else {
                     var352 = levelMap3.fastSpots[var347];
-                    if (var352 != null) {
-                        if (31 < 0) {
-                            var356 = var352.high;
-                        } else {
-                            var356 = var352.low;
-                        }
-                        var55 = var356 & 1 << 0 != 0;
-                    } else {
-                        var55 = false;
-                    }
+                    var spotK: Int = 0;
+                    if (var352 != null && (spotK > 31 ? var352.high : var352.low) & 1 << spotK != 0) { var55 = true; } else { var55 = false; }
                 }
             } else {
                 var55 = true;

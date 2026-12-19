@@ -459,16 +459,7 @@ class AggressiveZombie extends en.Mob {
                         var41 = false;
                     } else {
                         var42 = var226.fastSpots[var231];
-                        if (var42 != null) {
-                            if (var228 > 31) {
-                                var236 = var42.high;
-                            } else {
-                                var236 = var42.low;
-                            }
-                            var41 = var236 & 1 << var228 != 0;
-                        } else {
-                            var41 = false;
-                        }
+                        if (var42 != null && (var228 > 31 ? var42.high : var42.low) & 1 << var228 != 0) { var41 = true; } else { var41 = false; }
                     }
                 } else {
                     var41 = true;
@@ -542,16 +533,7 @@ class AggressiveZombie extends en.Mob {
                             var46 = false;
                         } else {
                             var343 = var333.fastSpots[var338];
-                            if (var343 != null) {
-                                if (var335 > 31) {
-                                    var347 = var343.high;
-                                } else {
-                                    var347 = var343.low;
-                                }
-                                var46 = var347 & 1 << var335 != 0;
-                            } else {
-                                var46 = false;
-                            }
+                            if (var343 != null && (var335 > 31 ? var343.high : var343.low) & 1 << var335 != 0) { var46 = true; } else { var46 = false; }
                         }
                     } else {
                         var46 = true;
@@ -672,16 +654,7 @@ class AggressiveZombie extends en.Mob {
                                     var61 = false;
                                 } else {
                                     var472 = var462.fastSpots[var467];
-                                    if (var472 != null) {
-                                        if (var464 > 31) {
-                                            var476 = var472.high;
-                                        } else {
-                                            var476 = var472.low;
-                                        }
-                                        var61 = var476 & 1 << var464 != 0;
-                                    } else {
-                                        var61 = false;
-                                    }
+                                    if (var472 != null && (var464 > 31 ? var472.high : var472.low) & 1 << var464 != 0) { var61 = true; } else { var61 = false; }
                                 }
                             } else {
                                 var61 = true;
@@ -780,16 +753,7 @@ class AggressiveZombie extends en.Mob {
                                     var592 = false;
                                 } else {
                                     var595 = var584.fastSpots[var589];
-                                    if (var595 != null) {
-                                        if (var586 > 31) {
-                                            var599 = var595.high;
-                                        } else {
-                                            var599 = var595.low;
-                                        }
-                                        var592 = var599 & 1 << var586 != 0;
-                                    } else {
-                                        var592 = false;
-                                    }
+                                    if (var595 != null && (var586 > 31 ? var595.high : var595.low) & 1 << var586 != 0) { var592 = true; } else { var592 = false; }
                                 }
                             } else {
                                 var592 = true;
@@ -1131,16 +1095,7 @@ class AggressiveZombie extends en.Mob {
                         var41 = false;
                     } else {
                         var42 = var226.fastSpots[var231];
-                        if (var42 != null) {
-                            if (var228 > 31) {
-                                var236 = var42.high;
-                            } else {
-                                var236 = var42.low;
-                            }
-                            var41 = var236 & 1 << var228 != 0;
-                        } else {
-                            var41 = false;
-                        }
+                        if (var42 != null && (var228 > 31 ? var42.high : var42.low) & 1 << var228 != 0) { var41 = true; } else { var41 = false; }
                     }
                 } else {
                     var41 = true;
@@ -1214,16 +1169,7 @@ class AggressiveZombie extends en.Mob {
                             var46 = false;
                         } else {
                             var343 = var333.fastSpots[var338];
-                            if (var343 != null) {
-                                if (var335 > 31) {
-                                    var347 = var343.high;
-                                } else {
-                                    var347 = var343.low;
-                                }
-                                var46 = var347 & 1 << var335 != 0;
-                            } else {
-                                var46 = false;
-                            }
+                            if (var343 != null && (var335 > 31 ? var343.high : var343.low) & 1 << var335 != 0) { var46 = true; } else { var46 = false; }
                         }
                     } else {
                         var46 = true;
@@ -1344,16 +1290,7 @@ class AggressiveZombie extends en.Mob {
                                     var61 = false;
                                 } else {
                                     var472 = var462.fastSpots[var467];
-                                    if (var472 != null) {
-                                        if (var464 > 31) {
-                                            var476 = var472.high;
-                                        } else {
-                                            var476 = var472.low;
-                                        }
-                                        var61 = var476 & 1 << var464 != 0;
-                                    } else {
-                                        var61 = false;
-                                    }
+                                    if (var472 != null && (var464 > 31 ? var472.high : var472.low) & 1 << var464 != 0) { var61 = true; } else { var61 = false; }
                                 }
                             } else {
                                 var61 = true;
@@ -1452,16 +1389,7 @@ class AggressiveZombie extends en.Mob {
                                     var592 = false;
                                 } else {
                                     var595 = var584.fastSpots[var589];
-                                    if (var595 != null) {
-                                        if (var586 > 31) {
-                                            var599 = var595.high;
-                                        } else {
-                                            var599 = var595.low;
-                                        }
-                                        var592 = var599 & 1 << var586 != 0;
-                                    } else {
-                                        var592 = false;
-                                    }
+                                    if (var595 != null && (var586 > 31 ? var595.high : var595.low) & 1 << var586 != 0) { var592 = true; } else { var592 = false; }
                                 }
                             } else {
                                 var592 = true;
@@ -1803,16 +1731,7 @@ class AggressiveZombie extends en.Mob {
                         var41 = false;
                     } else {
                         var42 = var226.fastSpots[var231];
-                        if (var42 != null) {
-                            if (var228 > 31) {
-                                var236 = var42.high;
-                            } else {
-                                var236 = var42.low;
-                            }
-                            var41 = var236 & 1 << var228 != 0;
-                        } else {
-                            var41 = false;
-                        }
+                        if (var42 != null && (var228 > 31 ? var42.high : var42.low) & 1 << var228 != 0) { var41 = true; } else { var41 = false; }
                     }
                 } else {
                     var41 = true;
@@ -1886,16 +1805,7 @@ class AggressiveZombie extends en.Mob {
                             var46 = false;
                         } else {
                             var343 = var333.fastSpots[var338];
-                            if (var343 != null) {
-                                if (var335 > 31) {
-                                    var347 = var343.high;
-                                } else {
-                                    var347 = var343.low;
-                                }
-                                var46 = var347 & 1 << var335 != 0;
-                            } else {
-                                var46 = false;
-                            }
+                            if (var343 != null && (var335 > 31 ? var343.high : var343.low) & 1 << var335 != 0) { var46 = true; } else { var46 = false; }
                         }
                     } else {
                         var46 = true;
@@ -2016,16 +1926,7 @@ class AggressiveZombie extends en.Mob {
                                     var61 = false;
                                 } else {
                                     var472 = var462.fastSpots[var467];
-                                    if (var472 != null) {
-                                        if (var464 > 31) {
-                                            var476 = var472.high;
-                                        } else {
-                                            var476 = var472.low;
-                                        }
-                                        var61 = var476 & 1 << var464 != 0;
-                                    } else {
-                                        var61 = false;
-                                    }
+                                    if (var472 != null && (var464 > 31 ? var472.high : var472.low) & 1 << var464 != 0) { var61 = true; } else { var61 = false; }
                                 }
                             } else {
                                 var61 = true;
@@ -2124,16 +2025,7 @@ class AggressiveZombie extends en.Mob {
                                     var592 = false;
                                 } else {
                                     var595 = var584.fastSpots[var589];
-                                    if (var595 != null) {
-                                        if (var586 > 31) {
-                                            var599 = var595.high;
-                                        } else {
-                                            var599 = var595.low;
-                                        }
-                                        var592 = var599 & 1 << var586 != 0;
-                                    } else {
-                                        var592 = false;
-                                    }
+                                    if (var595 != null && (var586 > 31 ? var595.high : var595.low) & 1 << var586 != 0) { var592 = true; } else { var592 = false; }
                                 }
                             } else {
                                 var592 = true;
@@ -2496,16 +2388,7 @@ class AggressiveZombie extends en.Mob {
                         var41 = false;
                     } else {
                         var42 = var226.fastSpots[var231];
-                        if (var42 != null) {
-                            if (var228 > 31) {
-                                var236 = var42.high;
-                            } else {
-                                var236 = var42.low;
-                            }
-                            var41 = var236 & 1 << var228 != 0;
-                        } else {
-                            var41 = false;
-                        }
+                        if (var42 != null && (var228 > 31 ? var42.high : var42.low) & 1 << var228 != 0) { var41 = true; } else { var41 = false; }
                     }
                 } else {
                     var41 = true;
@@ -2579,16 +2462,7 @@ class AggressiveZombie extends en.Mob {
                             var46 = false;
                         } else {
                             var343 = var333.fastSpots[var338];
-                            if (var343 != null) {
-                                if (var335 > 31) {
-                                    var347 = var343.high;
-                                } else {
-                                    var347 = var343.low;
-                                }
-                                var46 = var347 & 1 << var335 != 0;
-                            } else {
-                                var46 = false;
-                            }
+                            if (var343 != null && (var335 > 31 ? var343.high : var343.low) & 1 << var335 != 0) { var46 = true; } else { var46 = false; }
                         }
                     } else {
                         var46 = true;
@@ -2709,16 +2583,7 @@ class AggressiveZombie extends en.Mob {
                                     var61 = false;
                                 } else {
                                     var472 = var462.fastSpots[var467];
-                                    if (var472 != null) {
-                                        if (var464 > 31) {
-                                            var476 = var472.high;
-                                        } else {
-                                            var476 = var472.low;
-                                        }
-                                        var61 = var476 & 1 << var464 != 0;
-                                    } else {
-                                        var61 = false;
-                                    }
+                                    if (var472 != null && (var464 > 31 ? var472.high : var472.low) & 1 << var464 != 0) { var61 = true; } else { var61 = false; }
                                 }
                             } else {
                                 var61 = true;
@@ -2817,16 +2682,7 @@ class AggressiveZombie extends en.Mob {
                                     var592 = false;
                                 } else {
                                     var595 = var584.fastSpots[var589];
-                                    if (var595 != null) {
-                                        if (var586 > 31) {
-                                            var599 = var595.high;
-                                        } else {
-                                            var599 = var595.low;
-                                        }
-                                        var592 = var599 & 1 << var586 != 0;
-                                    } else {
-                                        var592 = false;
-                                    }
+                                    if (var595 != null && (var586 > 31 ? var595.high : var595.low) & 1 << var586 != 0) { var592 = true; } else { var592 = false; }
                                 }
                             } else {
                                 var592 = true;

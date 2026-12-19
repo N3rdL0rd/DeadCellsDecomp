@@ -665,12 +665,7 @@ class Shockwave extends Power {
                                     fastSpots2 = cast var485.fastSpots;
                                     var var86: SpotFlags;
                                     var86 = var485.fastSpots[var490];
-                                    if (var86 != null) {
-                                        var var496: Int = (var487 > 31 ? var86.high : var86.low);
-                                        var85 = var496 & 1 << var487 != 0;
-                                    } else {
-                                        var85 = false;
-                                    }
+                                    if (var86 != null && (var487 > 31 ? var86.high : var86.low) & 1 << var487 != 0) { var85 = true; } else { var85 = false; }
                                 }
                             } else {
                                 var85 = true;
@@ -773,12 +768,7 @@ class Shockwave extends Power {
                                         fastSpots3 = cast var593.fastSpots;
                                         var var603: SpotFlags;
                                         var603 = var593.fastSpots[var598];
-                                        if (var603 != null) {
-                                            var var607: Int = (var595 > 31 ? var603.high : var603.low);
-                                            var89 = var607 & 1 << var595 != 0;
-                                        } else {
-                                            var89 = false;
-                                        }
+                                        if (var603 != null && (var595 > 31 ? var603.high : var603.low) & 1 << var595 != 0) { var89 = true; } else { var89 = false; }
                                     }
                                 } else {
                                     var89 = true;
@@ -930,12 +920,7 @@ class Shockwave extends Power {
                                                 fastSpots4 = cast var722.fastSpots;
                                                 var var732: SpotFlags;
                                                 var732 = var722.fastSpots[var727];
-                                                if (var732 != null) {
-                                                    var var736: Int = (var724 > 31 ? var732.high : var732.low);
-                                                    var104 = var736 & 1 << var724 != 0;
-                                                } else {
-                                                    var104 = false;
-                                                }
+                                                if (var732 != null && (var724 > 31 ? var732.high : var732.low) & 1 << var724 != 0) { var104 = true; } else { var104 = false; }
                                             }
                                         } else {
                                             var104 = true;
@@ -1052,12 +1037,7 @@ class Shockwave extends Power {
                                                 fastSpots5 = cast var844.fastSpots;
                                                 var var855: SpotFlags;
                                                 var855 = var844.fastSpots[var849];
-                                                if (var855 != null) {
-                                                    var var859: Int = (var846 > 31 ? var855.high : var855.low);
-                                                    var852 = var859 & 1 << var846 != 0;
-                                                } else {
-                                                    var852 = false;
-                                                }
+                                                if (var855 != null && (var846 > 31 ? var855.high : var855.low) & 1 << var846 != 0) { var852 = true; } else { var852 = false; }
                                             }
                                         } else {
                                             var852 = true;

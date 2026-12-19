@@ -192,17 +192,7 @@ class AnathemaProjectile extends Entity {
                         var var24: SpotFlags;
                         var24 = var141.fastSpots[var146];
                         var var157: Bool;
-                        if (var24 != null) {
-                            var var152: Int;
-                            if (var143 > 31) {
-                                var152 = var24.high;
-                            } else {
-                                var152 = var24.low;
-                            }
-                            var157 = var152 & 1 << var143 != 0;
-                        } else {
-                            var157 = false;
-                        }
+                        if (var24 != null && (var143 > 31 ? var24.high : var24.low) & 1 << var143 != 0) { var157 = true; } else { var157 = false; }
                         var11 = var157;
                     }
                 } else {
@@ -293,17 +283,7 @@ class AnathemaProjectile extends Entity {
                             var var269: SpotFlags;
                             var269 = var258.fastSpots[var263];
                             var var278: Bool;
-                            if (var269 != null) {
-                                var var273: Int;
-                                if (var260 > 31) {
-                                    var273 = var269.high;
-                                } else {
-                                    var273 = var269.low;
-                                }
-                                var278 = var273 & 1 << var260 != 0;
-                            } else {
-                                var278 = false;
-                            }
+                            if (var269 != null && (var260 > 31 ? var269.high : var269.low) & 1 << var260 != 0) { var278 = true; } else { var278 = false; }
                             var164 = var278;
                         }
                     } else {
@@ -466,17 +446,7 @@ class AnathemaProjectile extends Entity {
                                     var var406: SpotFlags;
                                     var406 = var395.fastSpots[var400];
                                     var var415: Bool;
-                                    if (var406 != null) {
-                                        var var410: Int;
-                                        if (var397 > 31) {
-                                            var410 = var406.high;
-                                        } else {
-                                            var410 = var406.low;
-                                        }
-                                        var415 = var410 & 1 << var397 != 0;
-                                    } else {
-                                        var415 = false;
-                                    }
+                                    if (var406 != null && (var397 > 31 ? var406.high : var406.low) & 1 << var397 != 0) { var415 = true; } else { var415 = false; }
                                     var36 = var415;
                                 }
                             } else {
@@ -611,17 +581,7 @@ class AnathemaProjectile extends Entity {
                                     var var537: SpotFlags;
                                     var537 = var526.fastSpots[var531];
                                     var var546: Bool;
-                                    if (var537 != null) {
-                                        var var541: Int;
-                                        if (var528 > 31) {
-                                            var541 = var537.high;
-                                        } else {
-                                            var541 = var537.low;
-                                        }
-                                        var546 = var541 & 1 << var528 != 0;
-                                    } else {
-                                        var546 = false;
-                                    }
+                                    if (var537 != null && (var528 > 31 ? var537.high : var537.low) & 1 << var528 != 0) { var546 = true; } else { var546 = false; }
                                     var431 = var546;
                                 }
                             } else {
@@ -740,17 +700,7 @@ class AnathemaProjectile extends Entity {
                                 var var674: SpotFlags;
                                 var674 = var663.fastSpots[var668];
                                 var var683: Bool;
-                                if (var674 != null) {
-                                    var var678: Int;
-                                    if (var665 > 31) {
-                                        var678 = var674.high;
-                                    } else {
-                                        var678 = var674.low;
-                                    }
-                                    var683 = var678 & 1 << var665 != 0;
-                                } else {
-                                    var683 = false;
-                                }
+                                if (var674 != null && (var665 > 31 ? var674.high : var674.low) & 1 << var665 != 0) { var683 = true; } else { var683 = false; }
                                 var568 = var683;
                             }
                         } else {
@@ -841,17 +791,7 @@ class AnathemaProjectile extends Entity {
                                     var var796: SpotFlags;
                                     var796 = var785.fastSpots[var790];
                                     var var805: Bool;
-                                    if (var796 != null) {
-                                        var var800: Int;
-                                        if (var787 > 31) {
-                                            var800 = var796.high;
-                                        } else {
-                                            var800 = var796.low;
-                                        }
-                                        var805 = var800 & 1 << var787 != 0;
-                                    } else {
-                                        var805 = false;
-                                    }
+                                    if (var796 != null && (var787 > 31 ? var796.high : var796.low) & 1 << var787 != 0) { var805 = true; } else { var805 = false; }
                                     var690 = var805;
                                 }
                             } else {
@@ -1026,17 +966,7 @@ class AnathemaProjectile extends Entity {
                                             var var943: SpotFlags;
                                             var943 = var932.fastSpots[var937];
                                             var var952: Bool;
-                                            if (var943 != null) {
-                                                var var947: Int;
-                                                if (var934 > 31) {
-                                                    var947 = var943.high;
-                                                } else {
-                                                    var947 = var943.low;
-                                                }
-                                                var952 = var947 & 1 << var934 != 0;
-                                            } else {
-                                                var952 = false;
-                                            }
+                                            if (var943 != null && (var934 > 31 ? var943.high : var943.low) & 1 << var934 != 0) { var952 = true; } else { var952 = false; }
                                             var47 = var952;
                                         }
                                     } else {
@@ -1171,17 +1101,7 @@ class AnathemaProjectile extends Entity {
                                             var var1074: SpotFlags;
                                             var1074 = var1063.fastSpots[var1068];
                                             var var1083: Bool;
-                                            if (var1074 != null) {
-                                                var var1078: Int;
-                                                if (var1065 > 31) {
-                                                    var1078 = var1074.high;
-                                                } else {
-                                                    var1078 = var1074.low;
-                                                }
-                                                var1083 = var1078 & 1 << var1065 != 0;
-                                            } else {
-                                                var1083 = false;
-                                            }
+                                            if (var1074 != null && (var1065 > 31 ? var1074.high : var1074.low) & 1 << var1065 != 0) { var1083 = true; } else { var1083 = false; }
                                             var968 = var1083;
                                         }
                                     } else {
@@ -1455,16 +1375,7 @@ class AnathemaProjectile extends Entity {
                             var40 = false;
                         } else {
                             var41 = var215.fastSpots[var220];
-                            if (var41 != null) {
-                                if (var217 > 31) {
-                                    var225 = var41.high;
-                                } else {
-                                    var225 = var41.low;
-                                }
-                                var40 = var225 & 1 << var217 != 0;
-                            } else {
-                                var40 = false;
-                            }
+                            if (var41 != null && (var217 > 31 ? var41.high : var41.low) & 1 << var217 != 0) { var40 = true; } else { var40 = false; }
                         }
                     } else {
                         var40 = true;
@@ -1538,16 +1449,7 @@ class AnathemaProjectile extends Entity {
                                 var45 = false;
                             } else {
                                 var332 = var322.fastSpots[var327];
-                                if (var332 != null) {
-                                    if (var324 > 31) {
-                                        var336 = var332.high;
-                                    } else {
-                                        var336 = var332.low;
-                                    }
-                                    var45 = var336 & 1 << var324 != 0;
-                                } else {
-                                    var45 = false;
-                                }
+                                if (var332 != null && (var324 > 31 ? var332.high : var332.low) & 1 << var324 != 0) { var45 = true; } else { var45 = false; }
                             }
                         } else {
                             var45 = true;
@@ -1668,16 +1570,7 @@ class AnathemaProjectile extends Entity {
                                         var60 = false;
                                     } else {
                                         var461 = var451.fastSpots[var456];
-                                        if (var461 != null) {
-                                            if (var453 > 31) {
-                                                var465 = var461.high;
-                                            } else {
-                                                var465 = var461.low;
-                                            }
-                                            var60 = var465 & 1 << var453 != 0;
-                                        } else {
-                                            var60 = false;
-                                        }
+                                        if (var461 != null && (var453 > 31 ? var461.high : var461.low) & 1 << var453 != 0) { var60 = true; } else { var60 = false; }
                                     }
                                 } else {
                                     var60 = true;
@@ -1776,16 +1669,7 @@ class AnathemaProjectile extends Entity {
                                         var581 = false;
                                     } else {
                                         var584 = var573.fastSpots[var578];
-                                        if (var584 != null) {
-                                            if (var575 > 31) {
-                                                var588 = var584.high;
-                                            } else {
-                                                var588 = var584.low;
-                                            }
-                                            var581 = var588 & 1 << var575 != 0;
-                                        } else {
-                                            var581 = false;
-                                        }
+                                        if (var584 != null && (var575 > 31 ? var584.high : var584.low) & 1 << var575 != 0) { var581 = true; } else { var581 = false; }
                                     }
                                 } else {
                                     var581 = true;

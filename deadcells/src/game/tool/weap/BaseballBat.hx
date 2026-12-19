@@ -879,12 +879,7 @@ class BaseballBat extends tool.Cooldown.Weapon {
                                 fastSpots2 = cast var866.fastSpots;
                                 var var53: SpotFlags;
                                 var53 = var866.fastSpots[var871];
-                                if (var53 != null) {
-                                    var var879: Int = (var868 > 31 ? var53.high : var53.low);
-                                    var52 = var879 & 1 << var868 != 0;
-                                } else {
-                                    var52 = false;
-                                }
+                                if (var53 != null && (var868 > 31 ? var53.high : var53.low) & 1 << var868 != 0) { var52 = true; } else { var52 = false; }
                             }
                         } else {
                             var52 = true;
@@ -987,12 +982,7 @@ class BaseballBat extends tool.Cooldown.Weapon {
                                     fastSpots3 = cast var976.fastSpots;
                                     var var986: SpotFlags;
                                     var986 = var976.fastSpots[var981];
-                                    if (var986 != null) {
-                                        var var990: Int = (var978 > 31 ? var986.high : var986.low);
-                                        var55 = var990 & 1 << var978 != 0;
-                                    } else {
-                                        var55 = false;
-                                    }
+                                    if (var986 != null && (var978 > 31 ? var986.high : var986.low) & 1 << var978 != 0) { var55 = true; } else { var55 = false; }
                                 }
                             } else {
                                 var55 = true;
@@ -1144,12 +1134,7 @@ class BaseballBat extends tool.Cooldown.Weapon {
                                             fastSpots4 = cast var1105.fastSpots;
                                             var var1115: SpotFlags;
                                             var1115 = var1105.fastSpots[var1110];
-                                            if (var1115 != null) {
-                                                var var1119: Int = (var1107 > 31 ? var1115.high : var1115.low);
-                                                var70 = var1119 & 1 << var1107 != 0;
-                                            } else {
-                                                var70 = false;
-                                            }
+                                            if (var1115 != null && (var1107 > 31 ? var1115.high : var1115.low) & 1 << var1107 != 0) { var70 = true; } else { var70 = false; }
                                         }
                                     } else {
                                         var70 = true;
@@ -1266,12 +1251,7 @@ class BaseballBat extends tool.Cooldown.Weapon {
                                             fastSpots5 = cast var1227.fastSpots;
                                             var var1238: SpotFlags;
                                             var1238 = var1227.fastSpots[var1232];
-                                            if (var1238 != null) {
-                                                var var1242: Int = (var1229 > 31 ? var1238.high : var1238.low);
-                                                var1235 = var1242 & 1 << var1229 != 0;
-                                            } else {
-                                                var1235 = false;
-                                            }
+                                            if (var1238 != null && (var1229 > 31 ? var1238.high : var1238.low) & 1 << var1229 != 0) { var1235 = true; } else { var1235 = false; }
                                         }
                                     } else {
                                         var1235 = true;

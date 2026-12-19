@@ -816,12 +816,8 @@ import ui.hud.MiniMap;
                     } else {
                         var var33: SpotFlags;
                         var33 = map2.fastSpots[var112];
-                        if (var33 != null) {
-                            var var120: Int = (31 < 29 ? var33.high : var33.low);
-                            var32 = var120 & 1 << 29 != 0;
-                        } else {
-                            var32 = false;
-                        }
+                        var spotK: Int = 29;
+                        if (var33 != null && (spotK > 31 ? var33.high : var33.low) & 1 << spotK != 0) { var32 = true; } else { var32 = false; }
                     }
                     var125 = !var32;
                 } else {
@@ -885,12 +881,8 @@ import ui.hud.MiniMap;
             } else {
                 var var22: SpotFlags;
                 var22 = map3.fastSpots[var58];
-                if (var22 != null) {
-                    var var63: Int = (31 < 4 ? var22.high : var22.low);
-                    var21 = var63 & 1 << 4 != 0;
-                } else {
-                    var21 = false;
-                }
+                var spotK2: Int = 4;
+                if (var22 != null && (spotK2 > 31 ? var22.high : var22.low) & 1 << spotK2 != 0) { var21 = true; } else { var21 = false; }
             }
             var68 = !var21;
         } else {
@@ -915,12 +907,8 @@ import ui.hud.MiniMap;
                 } else {
                     var var105: SpotFlags;
                     var105 = map4.fastSpots[var99];
-                    if (var105 != null) {
-                        var var109: Int = (31 < 4 ? var105.high : var105.low);
-                        var102 = var109 & 1 << 4 != 0;
-                    } else {
-                        var102 = false;
-                    }
+                    var spotK3: Int = 4;
+                    if (var105 != null && (spotK3 > 31 ? var105.high : var105.low) & 1 << spotK3 != 0) { var102 = true; } else { var102 = false; }
                 }
                 var114 = !var102;
             } else {
@@ -954,12 +942,8 @@ import ui.hud.MiniMap;
                         } else {
                             var var158: SpotFlags;
                             var158 = map6.fastSpots[var152];
-                            if (var158 != null) {
-                                var var162: Int = (31 < 22 ? var158.high : var158.low);
-                                var155 = var162 & 1 << 22 != 0;
-                            } else {
-                                var155 = false;
-                            }
+                            var spotK4: Int = 22;
+                            if (var158 != null && (spotK4 > 31 ? var158.high : var158.low) & 1 << spotK4 != 0) { var155 = true; } else { var155 = false; }
                         }
                     } else {
                         var155 = false;
@@ -982,12 +966,8 @@ import ui.hud.MiniMap;
                         } else {
                             var var200: SpotFlags;
                             var200 = map7.fastSpots[var194];
-                            if (var200 != null) {
-                                var var204: Int = (31 < 23 ? var200.high : var200.low);
-                                var197 = var204 & 1 << 23 != 0;
-                            } else {
-                                var197 = false;
-                            }
+                            var spotK5: Int = 23;
+                            if (var200 != null && (spotK5 > 31 ? var200.high : var200.low) & 1 << spotK5 != 0) { var197 = true; } else { var197 = false; }
                         }
                     } else {
                         var197 = false;
@@ -1203,12 +1183,8 @@ import ui.hud.MiniMap;
                 } else {
                     var var26: SpotFlags;
                     var26 = map2.fastSpots[var93];
-                    if (var26 != null) {
-                        var var100: Int = (31 < 26 ? var26.high : var26.low);
-                        var25 = var100 & 1 << 26 != 0;
-                    } else {
-                        var25 = false;
-                    }
+                    var spotK6: Int = 26;
+                    if (var26 != null && (spotK6 > 31 ? var26.high : var26.low) & 1 << spotK6 != 0) { var25 = true; } else { var25 = false; }
                 }
                 if (var25) {
                     continue;
@@ -1909,12 +1885,8 @@ import ui.hud.MiniMap;
                 } else {
                     var var20: SpotFlags;
                     var20 = map2.fastSpots[var36];
-                    if (var20 != null) {
-                        var var44: Int = (31 < 5 ? var20.high : var20.low);
-                        var19 = var44 & 1 << 5 != 0;
-                    } else {
-                        var19 = false;
-                    }
+                    var spotK7: Int = 5;
+                    if (var20 != null && (spotK7 > 31 ? var20.high : var20.low) & 1 << spotK7 != 0) { var19 = true; } else { var19 = false; }
                 }
             } else {
                 var19 = false;
@@ -1933,12 +1905,8 @@ import ui.hud.MiniMap;
                     } else {
                         var var61: SpotFlags;
                         var61 = map3.fastSpots[var56];
-                        if (var61 != null) {
-                            var var65: Int = (31 < 5 ? var61.high : var61.low);
-                            var21 = var65 & 1 << 5 != 0;
-                        } else {
-                            var21 = false;
-                        }
+                        var spotK8: Int = 5;
+                        if (var61 != null && (spotK8 > 31 ? var61.high : var61.low) & 1 << spotK8 != 0) { var21 = true; } else { var21 = false; }
                     }
                 } else {
                     var21 = false;
@@ -2334,12 +2302,8 @@ import ui.hud.MiniMap;
                     } else {
                         var var29: SpotFlags;
                         var29 = map2.fastSpots[var67];
-                        if (var29 != null) {
-                            var var74: Int = (31 < 11 ? var29.high : var29.low);
-                            var28 = var74 & 1 << 11 != 0;
-                        } else {
-                            var28 = false;
-                        }
+                        var spotK9: Int = 11;
+                        if (var29 != null && (spotK9 > 31 ? var29.high : var29.low) & 1 << spotK9 != 0) { var28 = true; } else { var28 = false; }
                     }
                     var79 = !var28;
                 } else {
@@ -3455,12 +3419,8 @@ import ui.hud.MiniMap;
                             } else {
                                 var var40: SpotFlags;
                                 var40 = map4.fastSpots[var152];
-                                if (var40 != null) {
-                                    var var160: Int = (31 < 25 ? var40.high : var40.low);
-                                    var154 = var160 & 1 << 25 != 0;
-                                } else {
-                                    var154 = false;
-                                }
+                                var spotK10: Int = 25;
+                                if (var40 != null && (spotK10 > 31 ? var40.high : var40.low) & 1 << spotK10 != 0) { var154 = true; } else { var154 = false; }
                             }
                             var165 = !var154;
                         } else {
@@ -3597,12 +3557,8 @@ import ui.hud.MiniMap;
                             } else {
                                 var var436: SpotFlags;
                                 var436 = map5.fastSpots[var431];
-                                if (var436 != null) {
-                                    var var440: Int = (31 < 25 ? var436.high : var436.low);
-                                    var433 = var440 & 1 << 25 != 0;
-                                } else {
-                                    var433 = false;
-                                }
+                                var spotK11: Int = 25;
+                                if (var436 != null && (spotK11 > 31 ? var436.high : var436.low) & 1 << spotK11 != 0) { var433 = true; } else { var433 = false; }
                             }
                             var446 = !var433;
                         }
@@ -3648,12 +3604,8 @@ import ui.hud.MiniMap;
                         } else {
                             var var516: SpotFlags;
                             var516 = map6.fastSpots[var510];
-                            if (var516 != null) {
-                                var var520: Int = (31 < 0 ? var516.high : var516.low);
-                                var513 = var520 & 1 << 0 != 0;
-                            } else {
-                                var513 = false;
-                            }
+                            var spotK12: Int = 0;
+                            if (var516 != null && (spotK12 > 31 ? var516.high : var516.low) & 1 << spotK12 != 0) { var513 = true; } else { var513 = false; }
                         }
                         if (!var513) {
                             var map2: LevelMap;
@@ -3666,12 +3618,8 @@ import ui.hud.MiniMap;
                                 var var537: SpotFlags;
                                 var537 = map2.fastSpots[var530];
                                 var var546: Bool;
-                                if (var537 != null) {
-                                    var var541: Int = (31 < 1 ? var537.high : var537.low);
-                                    var546 = var541 & 1 << 1 != 0;
-                                } else {
-                                    var546 = false;
-                                }
+                                var spotK13: Int = 1;
+                                if (var537 != null && (spotK13 > 31 ? var537.high : var537.low) & 1 << spotK13 != 0) { var546 = true; } else { var546 = false; }
                                 var534 = var546;
                             }
                         } else {

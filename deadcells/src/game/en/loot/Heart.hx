@@ -330,12 +330,7 @@ class Heart extends en.Loot {
                             } else {
                                 var var50: SpotFlags;
                                 var50 = var288.fastSpots[var293];
-                                if (var50 != null) {
-                                    var var300: Int = (var290 > 31 ? var50.high : var50.low);
-                                    var49 = var300 & 1 << var290 != 0;
-                                } else {
-                                    var49 = false;
-                                }
+                                if (var50 != null && (var290 > 31 ? var50.high : var50.low) & 1 << var290 != 0) { var49 = true; } else { var49 = false; }
                             }
                         } else {
                             var49 = true;
@@ -424,12 +419,7 @@ class Heart extends en.Loot {
                                 } else {
                                     var var407: SpotFlags;
                                     var407 = var397.fastSpots[var402];
-                                    if (var407 != null) {
-                                        var var411: Int = (var399 > 31 ? var407.high : var407.low);
-                                        var52 = var411 & 1 << var399 != 0;
-                                    } else {
-                                        var52 = false;
-                                    }
+                                    if (var407 != null && (var399 > 31 ? var407.high : var407.low) & 1 << var399 != 0) { var52 = true; } else { var52 = false; }
                                 }
                             } else {
                                 var52 = true;
@@ -567,12 +557,7 @@ class Heart extends en.Loot {
                                         } else {
                                             var var536: SpotFlags;
                                             var536 = var526.fastSpots[var531];
-                                            if (var536 != null) {
-                                                var var540: Int = (var528 > 31 ? var536.high : var536.low);
-                                                var67 = var540 & 1 << var528 != 0;
-                                            } else {
-                                                var67 = false;
-                                            }
+                                            if (var536 != null && (var528 > 31 ? var536.high : var536.low) & 1 << var528 != 0) { var67 = true; } else { var67 = false; }
                                         }
                                     } else {
                                         var67 = true;
@@ -675,12 +660,7 @@ class Heart extends en.Loot {
                                         } else {
                                             var var659: SpotFlags;
                                             var659 = var648.fastSpots[var653];
-                                            if (var659 != null) {
-                                                var var663: Int = (var650 > 31 ? var659.high : var659.low);
-                                                var656 = var663 & 1 << var650 != 0;
-                                            } else {
-                                                var656 = false;
-                                            }
+                                            if (var659 != null && (var650 > 31 ? var659.high : var659.low) & 1 << var650 != 0) { var656 = true; } else { var656 = false; }
                                         }
                                     } else {
                                         var656 = true;

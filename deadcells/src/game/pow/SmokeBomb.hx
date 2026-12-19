@@ -1102,12 +1102,7 @@ class SmokeBomb extends Power {
                                     fastSpots2 = cast var1026.fastSpots;
                                     var var84: SpotFlags;
                                     var84 = var1026.fastSpots[var1031];
-                                    if (var84 != null) {
-                                        var var1039: Int = (var1028 > 31 ? var84.high : var84.low);
-                                        var83 = var1039 & 1 << var1028 != 0;
-                                    } else {
-                                        var83 = false;
-                                    }
+                                    if (var84 != null && (var1028 > 31 ? var84.high : var84.low) & 1 << var1028 != 0) { var83 = true; } else { var83 = false; }
                                 }
                             } else {
                                 var83 = true;
@@ -1210,12 +1205,7 @@ class SmokeBomb extends Power {
                                         fastSpots3 = cast var1136.fastSpots;
                                         var var1146: SpotFlags;
                                         var1146 = var1136.fastSpots[var1141];
-                                        if (var1146 != null) {
-                                            var var1150: Int = (var1138 > 31 ? var1146.high : var1146.low);
-                                            var86 = var1150 & 1 << var1138 != 0;
-                                        } else {
-                                            var86 = false;
-                                        }
+                                        if (var1146 != null && (var1138 > 31 ? var1146.high : var1146.low) & 1 << var1138 != 0) { var86 = true; } else { var86 = false; }
                                     }
                                 } else {
                                     var86 = true;
@@ -1367,12 +1357,7 @@ class SmokeBomb extends Power {
                                                 fastSpots4 = cast var1265.fastSpots;
                                                 var var1275: SpotFlags;
                                                 var1275 = var1265.fastSpots[var1270];
-                                                if (var1275 != null) {
-                                                    var var1279: Int = (var1267 > 31 ? var1275.high : var1275.low);
-                                                    var101 = var1279 & 1 << var1267 != 0;
-                                                } else {
-                                                    var101 = false;
-                                                }
+                                                if (var1275 != null && (var1267 > 31 ? var1275.high : var1275.low) & 1 << var1267 != 0) { var101 = true; } else { var101 = false; }
                                             }
                                         } else {
                                             var101 = true;
@@ -1489,12 +1474,7 @@ class SmokeBomb extends Power {
                                                 fastSpots5 = cast var1387.fastSpots;
                                                 var var1398: SpotFlags;
                                                 var1398 = var1387.fastSpots[var1392];
-                                                if (var1398 != null) {
-                                                    var var1402: Int = (var1389 > 31 ? var1398.high : var1398.low);
-                                                    var1395 = var1402 & 1 << var1389 != 0;
-                                                } else {
-                                                    var1395 = false;
-                                                }
+                                                if (var1398 != null && (var1389 > 31 ? var1398.high : var1398.low) & 1 << var1389 != 0) { var1395 = true; } else { var1395 = false; }
                                             }
                                         } else {
                                             var1395 = true;

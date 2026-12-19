@@ -318,16 +318,7 @@ class Spiker extends en.Mob {
                                 var44 = false;
                             } else {
                                 var45 = var272.fastSpots[var277];
-                                if (var45 != null) {
-                                    if (var274 > 31) {
-                                        var282 = var45.high;
-                                    } else {
-                                        var282 = var45.low;
-                                    }
-                                    var44 = var282 & 1 << var274 != 0;
-                                } else {
-                                    var44 = false;
-                                }
+                                if (var45 != null && (var274 > 31 ? var45.high : var45.low) & 1 << var274 != 0) { var44 = true; } else { var44 = false; }
                             }
                         } else {
                             var44 = true;
@@ -401,16 +392,7 @@ class Spiker extends en.Mob {
                                     var48 = false;
                                 } else {
                                     var389 = var379.fastSpots[var384];
-                                    if (var389 != null) {
-                                        if (var381 > 31) {
-                                            var393 = var389.high;
-                                        } else {
-                                            var393 = var389.low;
-                                        }
-                                        var48 = var393 & 1 << var381 != 0;
-                                    } else {
-                                        var48 = false;
-                                    }
+                                    if (var389 != null && (var381 > 31 ? var389.high : var389.low) & 1 << var381 != 0) { var48 = true; } else { var48 = false; }
                                 }
                             } else {
                                 var48 = true;
@@ -531,16 +513,7 @@ class Spiker extends en.Mob {
                                             var63 = false;
                                         } else {
                                             var518 = var508.fastSpots[var513];
-                                            if (var518 != null) {
-                                                if (var510 > 31) {
-                                                    var522 = var518.high;
-                                                } else {
-                                                    var522 = var518.low;
-                                                }
-                                                var63 = var522 & 1 << var510 != 0;
-                                            } else {
-                                                var63 = false;
-                                            }
+                                            if (var518 != null && (var510 > 31 ? var518.high : var518.low) & 1 << var510 != 0) { var63 = true; } else { var63 = false; }
                                         }
                                     } else {
                                         var63 = true;
@@ -639,16 +612,7 @@ class Spiker extends en.Mob {
                                             var638 = false;
                                         } else {
                                             var641 = var630.fastSpots[var635];
-                                            if (var641 != null) {
-                                                if (var632 > 31) {
-                                                    var645 = var641.high;
-                                                } else {
-                                                    var645 = var641.low;
-                                                }
-                                                var638 = var645 & 1 << var632 != 0;
-                                            } else {
-                                                var638 = false;
-                                            }
+                                            if (var641 != null && (var632 > 31 ? var641.high : var641.low) & 1 << var632 != 0) { var638 = true; } else { var638 = false; }
                                         }
                                     } else {
                                         var638 = true;

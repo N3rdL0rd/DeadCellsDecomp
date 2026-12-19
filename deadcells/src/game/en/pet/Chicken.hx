@@ -1893,16 +1893,7 @@ class Chicken extends en.Pet {
                                 var61 = false;
                             } else {
                                 var62 = var292.fastSpots[var297];
-                                if (var62 != null) {
-                                    if (var294 > 31) {
-                                        var303 = var62.high;
-                                    } else {
-                                        var303 = var62.low;
-                                    }
-                                    var61 = var303 & 1 << var294 != 0;
-                                } else {
-                                    var61 = false;
-                                }
+                                if (var62 != null && (var294 > 31 ? var62.high : var62.low) & 1 << var294 != 0) { var61 = true; } else { var61 = false; }
                             }
                         } else {
                             var61 = true;
@@ -1988,16 +1979,7 @@ class Chicken extends en.Pet {
                                     var65 = false;
                                 } else {
                                     var410 = var400.fastSpots[var405];
-                                    if (var410 != null) {
-                                        if (var402 > 31) {
-                                            var414 = var410.high;
-                                        } else {
-                                            var414 = var410.low;
-                                        }
-                                        var65 = var414 & 1 << var402 != 0;
-                                    } else {
-                                        var65 = false;
-                                    }
+                                    if (var410 != null && (var402 > 31 ? var410.high : var410.low) & 1 << var402 != 0) { var65 = true; } else { var65 = false; }
                                 }
                             } else {
                                 var65 = true;
@@ -2118,16 +2100,7 @@ class Chicken extends en.Pet {
                                             var80 = false;
                                         } else {
                                             var539 = var529.fastSpots[var534];
-                                            if (var539 != null) {
-                                                if (var531 > 31) {
-                                                    var543 = var539.high;
-                                                } else {
-                                                    var543 = var539.low;
-                                                }
-                                                var80 = var543 & 1 << var531 != 0;
-                                            } else {
-                                                var80 = false;
-                                            }
+                                            if (var539 != null && (var531 > 31 ? var539.high : var539.low) & 1 << var531 != 0) { var80 = true; } else { var80 = false; }
                                         }
                                     } else {
                                         var80 = true;
@@ -2226,16 +2199,7 @@ class Chicken extends en.Pet {
                                             var659 = false;
                                         } else {
                                             var662 = var651.fastSpots[var656];
-                                            if (var662 != null) {
-                                                if (var653 > 31) {
-                                                    var666 = var662.high;
-                                                } else {
-                                                    var666 = var662.low;
-                                                }
-                                                var659 = var666 & 1 << var653 != 0;
-                                            } else {
-                                                var659 = false;
-                                            }
+                                            if (var662 != null && (var653 > 31 ? var662.high : var662.low) & 1 << var653 != 0) { var659 = true; } else { var659 = false; }
                                         }
                                     } else {
                                         var659 = true;
@@ -3129,16 +3093,7 @@ class Chicken extends en.Pet {
                                 var82 = false;
                             } else {
                                 var83 = var541.fastSpots[var546];
-                                if (var83 != null) {
-                                    if (var543 > 31) {
-                                        var552 = var83.high;
-                                    } else {
-                                        var552 = var83.low;
-                                    }
-                                    var82 = var552 & 1 << var543 != 0;
-                                } else {
-                                    var82 = false;
-                                }
+                                if (var83 != null && (var543 > 31 ? var83.high : var83.low) & 1 << var543 != 0) { var82 = true; } else { var82 = false; }
                             }
                         } else {
                             var82 = true;
@@ -3212,16 +3167,7 @@ class Chicken extends en.Pet {
                                     var86 = false;
                                 } else {
                                     var659 = var649.fastSpots[var654];
-                                    if (var659 != null) {
-                                        if (var651 > 31) {
-                                            var663 = var659.high;
-                                        } else {
-                                            var663 = var659.low;
-                                        }
-                                        var86 = var663 & 1 << var651 != 0;
-                                    } else {
-                                        var86 = false;
-                                    }
+                                    if (var659 != null && (var651 > 31 ? var659.high : var659.low) & 1 << var651 != 0) { var86 = true; } else { var86 = false; }
                                 }
                             } else {
                                 var86 = true;
@@ -3351,16 +3297,7 @@ class Chicken extends en.Pet {
                                         } else {
                                             fastSpots2 = cast var778.fastSpots;
                                             var788 = var778.fastSpots[var783];
-                                            if (var788 != null) {
-                                                if (var780 > 31) {
-                                                    var792 = var788.high;
-                                                } else {
-                                                    var792 = var788.low;
-                                                }
-                                                var101 = var792 & 1 << var780 != 0;
-                                            } else {
-                                                var101 = false;
-                                            }
+                                            if (var788 != null && (var780 > 31 ? var788.high : var788.low) & 1 << var780 != 0) { var101 = true; } else { var101 = false; }
                                         }
                                     } else {
                                         var101 = true;
@@ -3468,16 +3405,7 @@ class Chicken extends en.Pet {
                                         } else {
                                             fastSpots3 = cast var900.fastSpots;
                                             var911 = var900.fastSpots[var905];
-                                            if (var911 != null) {
-                                                if (var902 > 31) {
-                                                    var915 = var911.high;
-                                                } else {
-                                                    var915 = var911.low;
-                                                }
-                                                var908 = var915 & 1 << var902 != 0;
-                                            } else {
-                                                var908 = false;
-                                            }
+                                            if (var911 != null && (var902 > 31 ? var911.high : var911.low) & 1 << var902 != 0) { var908 = true; } else { var908 = false; }
                                         }
                                     } else {
                                         var908 = true;
@@ -4398,16 +4326,7 @@ class Chicken extends en.Pet {
                                 var1891 = false;
                             } else {
                                 var1894 = var1883.fastSpots[var1888];
-                                if (var1894 != null) {
-                                    if (var1885 > 31) {
-                                        var1898 = var1894.high;
-                                    } else {
-                                        var1898 = var1894.low;
-                                    }
-                                    var1891 = var1898 & 1 << var1885 != 0;
-                                } else {
-                                    var1891 = false;
-                                }
+                                if (var1894 != null && (var1885 > 31 ? var1894.high : var1894.low) & 1 << var1885 != 0) { var1891 = true; } else { var1891 = false; }
                             }
                         } else {
                             var1891 = true;
@@ -4481,16 +4400,7 @@ class Chicken extends en.Pet {
                                     var2005 = false;
                                 } else {
                                     var2008 = var1997.fastSpots[var2002];
-                                    if (var2008 != null) {
-                                        if (var1999 > 31) {
-                                            var2012 = var2008.high;
-                                        } else {
-                                            var2012 = var2008.low;
-                                        }
-                                        var2005 = var2012 & 1 << var1999 != 0;
-                                    } else {
-                                        var2005 = false;
-                                    }
+                                    if (var2008 != null && (var1999 > 31 ? var2008.high : var2008.low) & 1 << var1999 != 0) { var2005 = true; } else { var2005 = false; }
                                 }
                             } else {
                                 var2005 = true;
@@ -4620,16 +4530,7 @@ class Chicken extends en.Pet {
                                         } else {
                                             fastSpots4 = cast var2140.fastSpots;
                                             var2150 = var2140.fastSpots[var2145];
-                                            if (var2150 != null) {
-                                                if (var2142 > 31) {
-                                                    var2154 = var2150.high;
-                                                } else {
-                                                    var2154 = var2150.low;
-                                                }
-                                                var115 = var2154 & 1 << var2142 != 0;
-                                            } else {
-                                                var115 = false;
-                                            }
+                                            if (var2150 != null && (var2142 > 31 ? var2150.high : var2150.low) & 1 << var2142 != 0) { var115 = true; } else { var115 = false; }
                                         }
                                     } else {
                                         var115 = true;
@@ -4737,16 +4638,7 @@ class Chicken extends en.Pet {
                                         } else {
                                             fastSpots5 = cast var2262.fastSpots;
                                             var2273 = var2262.fastSpots[var2267];
-                                            if (var2273 != null) {
-                                                if (var2264 > 31) {
-                                                    var2277 = var2273.high;
-                                                } else {
-                                                    var2277 = var2273.low;
-                                                }
-                                                var2270 = var2277 & 1 << var2264 != 0;
-                                            } else {
-                                                var2270 = false;
-                                            }
+                                            if (var2273 != null && (var2264 > 31 ? var2273.high : var2273.low) & 1 << var2264 != 0) { var2270 = true; } else { var2270 = false; }
                                         }
                                     } else {
                                         var2270 = true;

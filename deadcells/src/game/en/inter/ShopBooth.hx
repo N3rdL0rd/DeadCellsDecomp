@@ -187,12 +187,7 @@ class ShopBooth extends en.Interactive {
                 } else {
                     var var41: SpotFlags;
                     var41 = var214.fastSpots[var219];
-                    if (var41 != null) {
-                        var var224: Int = (var216 > 31 ? var41.high : var41.low);
-                        var40 = var224 & 1 << var216 != 0;
-                    } else {
-                        var40 = false;
-                    }
+                    if (var41 != null && (var216 > 31 ? var41.high : var41.low) & 1 << var216 != 0) { var40 = true; } else { var40 = false; }
                 }
             } else {
                 var40 = true;
@@ -265,12 +260,7 @@ class ShopBooth extends en.Interactive {
                     } else {
                         var var331: SpotFlags;
                         var331 = var321.fastSpots[var326];
-                        if (var331 != null) {
-                            var var335: Int = (var323 > 31 ? var331.high : var331.low);
-                            var44 = var335 & 1 << var323 != 0;
-                        } else {
-                            var44 = false;
-                        }
+                        if (var331 != null && (var323 > 31 ? var331.high : var331.low) & 1 << var323 != 0) { var44 = true; } else { var44 = false; }
                     }
                 } else {
                     var44 = true;
@@ -396,12 +386,7 @@ class ShopBooth extends en.Interactive {
                         } else {
                             var var460: SpotFlags;
                             var460 = var450.fastSpots[var455];
-                            if (var460 != null) {
-                                var var464: Int = (var452 > 31 ? var460.high : var460.low);
-                                var59 = var464 & 1 << var452 != 0;
-                            } else {
-                                var59 = false;
-                            }
+                            if (var460 != null && (var452 > 31 ? var460.high : var460.low) & 1 << var452 != 0) { var59 = true; } else { var59 = false; }
                         }
                     } else {
                         var59 = true;
@@ -504,12 +489,7 @@ class ShopBooth extends en.Interactive {
                         } else {
                             var var583: SpotFlags;
                             var583 = var572.fastSpots[var577];
-                            if (var583 != null) {
-                                var var587: Int = (var574 > 31 ? var583.high : var583.low);
-                                var580 = var587 & 1 << var574 != 0;
-                            } else {
-                                var580 = false;
-                            }
+                            if (var583 != null && (var574 > 31 ? var583.high : var583.low) & 1 << var574 != 0) { var580 = true; } else { var580 = false; }
                         }
                     } else {
                         var580 = true;
