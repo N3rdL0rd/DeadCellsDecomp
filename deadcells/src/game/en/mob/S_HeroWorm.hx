@@ -24,9 +24,6 @@ class S_HeroWorm extends en.Mob {
     public var teleport: OldSkill;
 
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
-        var cdInst: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
-        var cdInst3: tool.Cooldown.CdInst;
         this.maxParentDist = -1.0;
         super(lvl, x, y, "S_HeroWorm", dmgTier, lifeTier);
         this.baseWeight = 5.0;
@@ -35,66 +32,12 @@ class S_HeroWorm extends en.Mob {
         super.set_team(this._level.teamHero);
         this.distort = 0.0;
         var cd2: tool.Cooldown = this.cd;
-        var var44: Float = Math.ffloor(Math.random() * 1.5 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(138412032);
-        if (get2 == null || !(var44 < get2.frames) || !false) {
-            if (var44 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var44;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(138412032, var44);
-                    cd2.fastCheck.set(138412032, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(138412032, Math.random() * 1.5 * this.cd.baseFps, false);
         this.ratSpeed = 0.8 + Math.random() * 0.3999999999999999;
         var cd3: tool.Cooldown = this.cd;
-        var var71: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(132120576);
-        if (get3 == null || !(var71 < get3.frames) || !false) {
-            if (var71 <= 0.0 && get3 != null) {
-                if (get3 != null) {
-                    cd3.cdList.remove(get3);
-                    get3.frames = 0.0;
-                    cd3.fastCheck.remove(get3.k);
-                }
-            } else {
-                if (get3 != null) {
-                    get3.frames = var71;
-                } else {
-                    cdInst2 = new tool.Cooldown.CdInst(132120576, var71);
-                    cd3.fastCheck.set(132120576, cdInst2);
-                    cd3.cdList.push(cdInst2);
-                }
-            }
-        }
+        cd3._setF(132120576, 99999.0 * this.cd.baseFps, false);
         var cd4: tool.Cooldown = this.cd;
-        var var104: Float = Math.ffloor((1.0 + Math.random() * 7.0) * this.cd.baseFps * 1000.0) / 1000.0;
-        var get4: tool.Cooldown.CdInst = cd4.fastCheck.get(140509184);
-        if (get4 == null || !(var104 < get4.frames) || !false) {
-            if (var104 <= 0.0 && get4 != null) {
-                if (get4 != null) {
-                    cd4.cdList.remove(get4);
-                    get4.frames = 0.0;
-                    cd4.fastCheck.remove(get4.k);
-                }
-            } else {
-                if (get4 != null) {
-                    get4.frames = var104;
-                } else {
-                    cdInst3 = new tool.Cooldown.CdInst(140509184, var104);
-                    cd4.fastCheck.set(140509184, cdInst3);
-                    cd4.cdList.push(cdInst3);
-                }
-            }
-        }
+        cd4._setF(140509184, (1.0 + Math.random() * 7.0) * this.cd.baseFps, false);
         super.setAffectS(5, 1.0);
         this.dontStopBullets = true;
         this.colLayer = 32;
@@ -113,27 +56,8 @@ class S_HeroWorm extends en.Mob {
     public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.S_HeroWorm);
 
     public function setDurationS(t: Float): Void {
-        var cdInst: tool.Cooldown.CdInst;
         var cd2: tool.Cooldown = this.cd;
-        var var18: Float = Math.ffloor(t * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(132120576);
-        if (get2 == null || !(var18 < get2.frames) || !false) {
-            if (var18 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var18;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(132120576, var18);
-                    cd2.fastCheck.set(132120576, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(132120576, t * this.cd.baseFps, false);
     }
 
     public override function initGfx(): Void {
@@ -156,8 +80,6 @@ class S_HeroWorm extends en.Mob {
     };
         atk.dynOnChargeComplete = function(): Void { atk.playReleaseSfx(null, null, false, 0.0, null); };
         atk.dynOnAttackAnim = function() {
-        var var10: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         var var78: Int;
         var var86: Float;
         var var88: Float;
@@ -165,33 +87,7 @@ class S_HeroWorm extends en.Mob {
         var var94: Int;
         var pf: Platform;
         var var101: Float;
-        var arg0Cd: tool.Cooldown = this.cd;
-        var var43: Float = (2.0 + Math.random() * 6.0) * this.cd.baseFps;
-        if (arg0Cd.fastCheck.exists(1728053248)) {
-            var10 = true;
-        } else {
-            var var47: Float = Math.ffloor(var43 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(1728053248);
-            if (get2 == null || !(var47 < get2.frames) || !false) {
-                if (var47 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        arg0Cd.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        arg0Cd.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var47;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(1728053248, var47);
-                        arg0Cd.fastCheck.set(1728053248, cdInst);
-                        arg0Cd.cdList.push(cdInst);
-                    }
-                }
-            }
-            var10 = false;
-        }
-        if (!var10) {
+        if (!this.cd._hasSetF(1728053248, (2.0 + Math.random() * 6.0) * this.cd.baseFps, false)) {
             var var69: Float = this.dir * (0.1 + Math.random() * 0.1);
             var var74: Float = 0.2 + Math.random() * 0.09999999999999998;
             if (this.life > 0 && !this.destroyed) {
@@ -270,69 +166,14 @@ class S_HeroWorm extends en.Mob {
     }
 
     public override function onHorizontalStep(): Void {
-        var cdInst: tool.Cooldown.CdInst;
         super.onHorizontalStep();
         var cd2: tool.Cooldown = this.cd;
-        var var18: Float = Math.ffloor(0.2 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(222298112);
-        if (get2 == null || !(var18 < get2.frames) || !false) {
-            if (var18 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var18;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(222298112, var18);
-                    cd2.fastCheck.set(222298112, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(222298112, 0.2 * this.cd.baseFps, false);
     }
 
     public override function postUpdate(): Void {
-        var var9: Bool;
-        var var35: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var51: Bool;
         super.postUpdate();
-        if (this.cd.fastCheck.exists(1730150400)) {
-            var cd2: tool.Cooldown = this.cd;
-            var var29: Float = 0.06 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(2097152000)) {
-                var9 = true;
-            } else {
-                var35 = Math.ffloor(var29 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(2097152000);
-                if (get2 == null || !(var35 < get2.frames) || !false) {
-                    if (var35 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var35;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(2097152000, var35);
-                            cd2.fastCheck.set(2097152000, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var9 = false;
-            }
-            var51 = !var9;
-        } else {
-            var51 = false;
-        }
-        if (var51) {
+        if (this.cd.fastCheck.exists(1730150400) && !this.cd._hasSetF(2097152000, 0.06 * this.cd.baseFps, false)) {
             var fx2: Fx = this._level.fx;
             var var56: Float = this.cx + this.xr;
             var var62: Float = this.cy + this.yr;
@@ -414,8 +255,6 @@ class S_HeroWorm extends en.Mob {
         var var43: Float;
         var var49: Float;
         var var62: Float;
-        var cdInst: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var h: tool.DecisionHelper;
         var hElementsCount: Int;
         var item2: tool.CPoint;
@@ -427,12 +266,6 @@ class S_HeroWorm extends en.Mob {
         var hElementsCount2: Int;
         var var194: tool.DecisionHelper.DecisionElement;
         var best: tool.CPoint;
-        var cd4: tool.Cooldown;
-        var var215: Float;
-        var var35: Bool;
-        var var223: Float;
-        var get4: tool.Cooldown.CdInst;
-        var cdInst3: tool.Cooldown.CdInst;
         var move2: tool.AutoMove;
         var var254: Int;
         var left2: Int;
@@ -453,13 +286,7 @@ class S_HeroWorm extends en.Mob {
         var var322: Float;
         var propsFrict: Null<Float>;
         var cd5: tool.Cooldown;
-        var var345: Float;
-        var get5: tool.Cooldown.CdInst;
-        var cdInst4: tool.Cooldown.CdInst;
         var cd6: tool.Cooldown;
-        var var376: Float;
-        var get6: tool.Cooldown.CdInst;
-        var cdInst5: tool.Cooldown.CdInst;
         var move3: tool.AutoMove;
         var pf4: Platform;
         var var404: Int;
@@ -493,45 +320,9 @@ class S_HeroWorm extends en.Mob {
         }
         if (var5 >= 3.0 && !this.cd.fastCheck.exists(138412032)) {
             var cd2: tool.Cooldown = this.cd;
-            var var77: Float = Math.ffloor(2.0 * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1730150400);
-            if (get2 == null || !(var77 < get2.frames) || !false) {
-                if (var77 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var77;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(1730150400, var77);
-                        cd2.fastCheck.set(1730150400, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(1730150400, 2.0 * this.cd.baseFps, false);
             var cd3: tool.Cooldown = this.cd;
-            var var106: Float = Math.ffloor((2.0 + Math.random() * 2.0) * this.cd.baseFps * 1000.0) / 1000.0;
-            var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(138412032);
-            if (get3 == null || !(var106 < get3.frames) || !false) {
-                if (var106 <= 0.0 && get3 != null) {
-                    if (get3 != null) {
-                        cd3.cdList.remove(get3);
-                        get3.frames = 0.0;
-                        cd3.fastCheck.remove(get3.k);
-                    }
-                } else {
-                    if (get3 != null) {
-                        get3.frames = var106;
-                    } else {
-                        cdInst2 = new tool.Cooldown.CdInst(138412032, var106);
-                        cd3.fastCheck.set(138412032, cdInst2);
-                        cd3.cdList.push(cdInst2);
-                    }
-                }
-            }
+            cd3._setF(138412032, (2.0 + Math.random() * 2.0) * this.cd.baseFps, false);
         }
         if (t == null) {
             super.behaviour_platformPatrol();
@@ -565,33 +356,7 @@ class S_HeroWorm extends en.Mob {
                     }
                 } else {
                     if (t.get_pf() != null && t.get_pf() == super.get_pf()) {
-                        cd4 = this.cd;
-                        var215 = (1.0 + Math.random()) * this.cd.baseFps;
-                        if (cd4.fastCheck.exists(1732247552)) {
-                            var35 = true;
-                        } else {
-                            var223 = Math.ffloor(var215 * 1000.0) / 1000.0;
-                            get4 = cd4.fastCheck.get(1732247552);
-                            if (get4 == null || !(var223 < get4.frames) || !false) {
-                                if (var223 <= 0.0 && get4 != null) {
-                                    if (get4 != null) {
-                                        cd4.cdList.remove(get4);
-                                        get4.frames = 0.0;
-                                        cd4.fastCheck.remove(get4.k);
-                                    }
-                                } else {
-                                    if (get4 != null) {
-                                        get4.frames = var223;
-                                    } else {
-                                        cdInst3 = new tool.Cooldown.CdInst(1732247552, var223);
-                                        cd4.fastCheck.set(1732247552, cdInst3);
-                                        cd4.cdList.push(cdInst3);
-                                    }
-                                }
-                            }
-                            var35 = false;
-                        }
-                        if (!var35) {
+                        if (!this.cd._hasSetF(1732247552, (1.0 + Math.random()) * this.cd.baseFps, false)) {
                             move2 = this.move;
                             var254 = t.cx + Std.random(4 + 1) * (Std.random(2) * 2 - 1);
                             left2 = super.get_pf().left;
@@ -644,45 +409,9 @@ class S_HeroWorm extends en.Mob {
                     propsFrict = inf.props.frict;
                     this.frict = cast(propsFrict, Float);
                     cd5 = this.cd;
-                    var345 = Math.ffloor(inf.coolDown * (0.8 + Math.random() * 0.3999999999999999) * this.cd.baseFps * 1000.0) / 1000.0;
-                    get5 = cd5.fastCheck.get(140509184);
-                    if (get5 == null || !(var345 < get5.frames) || !false) {
-                        if (var345 <= 0.0 && get5 != null) {
-                            if (get5 != null) {
-                                cd5.cdList.remove(get5);
-                                get5.frames = 0.0;
-                                cd5.fastCheck.remove(get5.k);
-                            }
-                        } else {
-                            if (get5 != null) {
-                                get5.frames = var345;
-                            } else {
-                                cdInst4 = new tool.Cooldown.CdInst(140509184, var345);
-                                cd5.fastCheck.set(140509184, cdInst4);
-                                cd5.cdList.push(cdInst4);
-                            }
-                        }
-                    }
+                    cd5._setF(140509184, inf.coolDown * (0.8 + Math.random() * 0.3999999999999999) * this.cd.baseFps, false);
                     cd6 = this.cd;
-                    var376 = Math.ffloor(cast(inf.props.duration, Float) * this.cd.baseFps * 1000.0) / 1000.0;
-                    get6 = cd6.fastCheck.get(1226833920);
-                    if (get6 == null || !(var376 < get6.frames) || !false) {
-                        if (var376 <= 0.0 && get6 != null) {
-                            if (get6 != null) {
-                                cd6.cdList.remove(get6);
-                                get6.frames = 0.0;
-                                cd6.fastCheck.remove(get6.k);
-                            }
-                        } else {
-                            if (get6 != null) {
-                                get6.frames = var376;
-                            } else {
-                                cdInst5 = new tool.Cooldown.CdInst(1226833920, var376);
-                                cd6.fastCheck.set(1226833920, cdInst5);
-                                cd6.cdList.push(cdInst5);
-                            }
-                        }
-                    }
+                    cd6._setF(1226833920, cast(inf.props.duration, Float) * this.cd.baseFps, false);
                 } else {
                     if (this.cx < t.cx) {
                         move3 = this.move;
@@ -717,12 +446,7 @@ class S_HeroWorm extends en.Mob {
         super.onLand(floors);
         if (this.cd.fastCheck.exists(1226833920)) {
             var cd2: tool.Cooldown = this.cd;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1226833920);
-            if (get2 != null) {
-                cd2.cdList.remove(get2);
-                get2.frames = 0.0;
-                cd2.fastCheck.remove(get2.k);
-            }
+            cd2._unsetK(1226833920);
             this.frict = 0.3;
         }
     }

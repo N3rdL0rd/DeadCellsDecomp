@@ -44,46 +44,11 @@ class CollectorFlask extends tool.mainSkills.Heal {
     }
 
     public override function onEnd(): Void {
-        var var28: Bool;
-        var var80: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var heroCd: tool.Cooldown = this.hero.cd;
-        var get2: tool.Cooldown.CdInst = heroCd.fastCheck.get(819986432);
-        if (get2 != null) {
-            heroCd.cdList.remove(get2);
-            get2.frames = 0.0;
-            heroCd.fastCheck.remove(get2.k);
-        }
+        heroCd._unsetK(819986432);
         this.hero._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/hero/use_potion.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
         if (this.hero._level.game.user.br_hasInfection() && this.hero._level.game.data.heroInfection > 0.0 && (this.hero._level.game.data.cgData == null || !this.hero._level.game.data.cgData.potionHealInfectionDisabled)) {
-            var cd2: tool.Cooldown = this.cd;
-            var var74: Float = 1.5 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(1245708288)) {
-                var28 = true;
-            } else {
-                var80 = Math.ffloor(var74 * 1000.0) / 1000.0;
-                get3 = cd2.fastCheck.get(1245708288);
-                if (get3 == null || !(var80 < get3.frames) || !false) {
-                    if (var80 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            cd2.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            cd2.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var80;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(1245708288, var80);
-                            cd2.fastCheck.set(1245708288, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var28 = false;
-            }
-            if (!var28) {
+            if (!this.cd._hasSetF(1245708288, 1.5 * this.cd.baseFps, false)) {
                 this.hero.removeInfection(cast(this.skillInfos.props.count, Int), null, null);
             }
         }
@@ -105,8 +70,6 @@ class CollectorFlask extends tool.mainSkills.Heal {
 
     public override function onCancel(): Void {
         var f: Int;
-        var var29: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         super.onCancel();
         if (this.hero.spr.groupName == "drink") {
             f = this.hero.spr.frame;
@@ -122,73 +85,17 @@ class CollectorFlask extends tool.mainSkills.Heal {
             playCustomSequence2.stack[playCustomSequence2.stack.length - 1].speed = 2.0;
         }
         playCustomSequence2.playCustomSequence("drink", 14, 0, true);
-        var cd2: tool.Cooldown = this.cd;
-        var var70: Float = 3.0 * this.cd.baseFps;
-        if (cd2.fastCheck.exists(1254096896)) {
-            var29 = true;
-        } else {
-            var var77: Float = Math.ffloor(var70 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1254096896);
-            if (get2 == null || !(var77 < get2.frames) || !false) {
-                if (var77 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var77;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(1254096896, var77);
-                        cd2.fastCheck.set(1254096896, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
-            var29 = false;
-        }
-        if (!var29) {
+        if (!this.cd._hasSetF(1254096896, 3.0 * this.cd.baseFps, false)) {
             this.hero.popText(GetText.inlineL113(Lang.t, "Maintenir pour se soigner", null), 16757504);
         }
     }
 
     public override function prepare(): Bool {
-        var var11: Bool;
-        var var41: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         if (super.isActive()) {
             return false;
         }
         if (super.get_healings() <= 0) {
-            var cd2: tool.Cooldown = this.cd;
-            var var36: Float = 0.65 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(1249902592)) {
-                var11 = true;
-            } else {
-                var41 = Math.ffloor(var36 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(1249902592);
-                if (get2 == null || !(var41 < get2.frames) || !false) {
-                    if (var41 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var41;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(1249902592, var41);
-                            cd2.fastCheck.set(1249902592, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var11 = false;
-            }
-            if (!var11) {
+            if (!this.cd._hasSetF(1249902592, 0.65 * this.cd.baseFps, false)) {
                 this.hero._level.fx.flaskDepleted(this.hero, 16711680);
             }
             return false;

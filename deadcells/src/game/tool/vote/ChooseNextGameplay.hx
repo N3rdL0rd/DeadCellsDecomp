@@ -229,9 +229,6 @@ class ChooseNextGameplay extends tool.Cooldown.TwitchVote {
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         var var8: haxe.ds.StringMap<GameplayMod>;
-        var input3: haxe.io.Bytes;
-        var inPos3: Int;
-        var var26: Int;
         var var28: Int;
         var k0: String;
         var v0: GameplayMod;

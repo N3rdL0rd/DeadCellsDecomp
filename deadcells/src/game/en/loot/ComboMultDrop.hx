@@ -91,11 +91,6 @@ class ComboMultDrop extends en.Loot {
         var var77: LevelMap;
         var var79: Int;
         var var80: Int;
-        var var27: Bool;
-        var var102: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var118: Bool;
         var var124: Float;
         var var132: Float;
         super.postUpdate();
@@ -172,38 +167,7 @@ class ComboMultDrop extends en.Loot {
         } else {
             var21 = false;
         }
-        if (var21) {
-            var cd2: tool.Cooldown = this.cd;
-            var var97: Float = 0.1 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(146800640)) {
-                var27 = true;
-            } else {
-                var102 = Math.ffloor(var97 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(146800640);
-                if (get2 == null || !(var102 < get2.frames) || !false) {
-                    if (var102 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var102;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(146800640, var102);
-                            cd2.fastCheck.set(146800640, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var27 = false;
-            }
-            var118 = !var27;
-        } else {
-            var118 = false;
-        }
-        if (var118 && this.visible) {
+        if (var21 && !this.cd._hasSetF(146800640, 0.1 * this.cd.baseFps, false) && this.visible) {
             var fx2: Fx = this._level.fx;
             if (this.spr != null) {
                 var124 = this.spr.x;

@@ -9375,7 +9375,6 @@ class Fx extends Process {
     public function landSmoke(x: Float, y: Float, n: Null<Int> = 24): Void {
         var assetsFxTile: tool.FxTileCache;
         var p: HParticle;
-        var var69: Float;
         if (this.level.lDisp.customFxLandSmoke != null) {
             this.level.lDisp.customFxLandSmoke(x, y, cast(n, Int));
             return;
@@ -27313,10 +27312,6 @@ class Fx extends Process {
 
     public function _slimeExplosion(p: HParticle): Void {
         var var20: Bool;
-        var pScaleX: Float;
-        var var131: Float;
-        var pScaleY: Float;
-        var var138: Float;
         var var3: Bool = Math.isNaN(p.data0);
         if (var3) {
             p.data0 = p.scaleX;
@@ -60479,10 +60474,6 @@ class Fx extends Process {
     public static function __anon_8198(x: __ClosureCtx_5463, wid: Process): Void {
         var var112: Array<Dynamic>;
         var tw2: Tweenie;
-        var var22: (Void -> Dynamic);
-        var var23: (Void -> Float);
-        var var24: ((Dynamic) -> Void);
-        var var25: ((Float) -> Void);
         var _tween: Tween;
         var var125: Bool;
         var var128: Array<Dynamic>;
@@ -60547,10 +60538,6 @@ class Fx extends Process {
         var var229: Bool;
         var var232: Array<Dynamic>;
         var tw3: Tweenie;
-        var var240: (Void -> Dynamic);
-        var var241: (Void -> Float);
-        var var242: ((Dynamic) -> Void);
-        var var243: ((Float) -> Void);
         var t: Float = Sys.time();
         if ((switch (x) { case __ClosureCtx_5463.Ctx(_, _, _, _, _, _, _, _, _, __param, _, _, _, _): __param; }) < t) {
             wid.destroyed = true;

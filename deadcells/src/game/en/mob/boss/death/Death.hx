@@ -749,25 +749,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         this.currentAction = en.mob.boss.death.DeathAction.None;
         var cd3: tool.Cooldown = this.cd;
-        var var85: Float = Math.ffloor(0.6 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(748683264);
-        if (get3 == null || !(var85 < get3.frames) || !false) {
-            if (var85 <= 0.0 && get3 != null) {
-                if (get3 != null) {
-                    cd3.cdList.remove(get3);
-                    get3.frames = 0.0;
-                    cd3.fastCheck.remove(get3.k);
-                }
-            } else {
-                if (get3 != null) {
-                    get3.frames = var85;
-                } else {
-                    cdInst2 = new tool.Cooldown.CdInst(748683264, var85);
-                    cd3.fastCheck.set(748683264, cdInst2);
-                    cd3.cdList.push(cdInst2);
-                }
-            }
-        }
+        cd3._setF(748683264, 0.6 * this.cd.baseFps, false);
         FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 7625956, inf5.radius * 24.0 * 1.3, 2.5, 1.5, null);
         var fx2: Fx = this._level.fx;
         var var143: Float = this.cx + this.xr;
@@ -924,25 +906,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         fxUlti.set_lifeF(this.spr.get_anim().getDurationF());
         var cd2: tool.Cooldown = this.cd;
-        var var84: Float = Math.ffloor(this.spr.get_anim().getDurationF() * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(748683264);
-        if (get2 == null || !(var84 < get2.frames) || !false) {
-            if (var84 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var84;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(748683264, var84);
-                    cd2.fastCheck.set(748683264, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(748683264, this.spr.get_anim().getDurationF(), false);
         this.resetSoulLevel();
         return;
     };
@@ -955,32 +919,9 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.currentAction = en.mob.boss.death.DeathAction.None;
         this.lockAiS(2.5);
         var arg0Cd: tool.Cooldown = this.cd;
-        var var79: Float = Math.ffloor(0.6 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(748683264);
-        if (get2 == null || !(var79 < get2.frames) || !false) {
-            if (var79 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    arg0Cd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    arg0Cd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var79;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(748683264, var79);
-                    arg0Cd.fastCheck.set(748683264, cdInst);
-                    arg0Cd.cdList.push(cdInst);
-                }
-            }
-        }
+        arg0Cd._setF(748683264, 0.6 * this.cd.baseFps, false);
         var arg0Cd2: tool.Cooldown = this.cd;
-        var get3: tool.Cooldown.CdInst = arg0Cd2.fastCheck.get(717225984);
-        if (get3 != null) {
-            arg0Cd2.cdList.remove(get3);
-            get3.frames = 0.0;
-            arg0Cd2.fastCheck.remove(get3.k);
-        }
+        arg0Cd2._unsetK(717225984);
         this.endHeroChoke();
         var arg0UltiDarkness: h2d.Graphics = this.ultiDarkness;
         if (arg0UltiDarkness != null && arg0UltiDarkness.parent != null) {
@@ -1036,25 +977,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
         }
         var heroCd: tool.Cooldown = this._level.game.hero.cd;
-        var var263: Float = Math.ffloor(0.5 * this._level.game.hero.cd.baseFps * 1000.0) / 1000.0;
-        var get4: tool.Cooldown.CdInst = heroCd.fastCheck.get(765460480);
-        if (get4 == null || !(var263 < get4.frames) || !false) {
-            if (var263 <= 0.0 && get4 != null) {
-                if (get4 != null) {
-                    heroCd.cdList.remove(get4);
-                    get4.frames = 0.0;
-                    heroCd.fastCheck.remove(get4.k);
-                }
-            } else {
-                if (get4 != null) {
-                    get4.frames = var263;
-                } else {
-                    cdInst2 = new tool.Cooldown.CdInst(765460480, var263);
-                    heroCd.fastCheck.set(765460480, cdInst2);
-                    heroCd.cdList.push(cdInst2);
-                }
-            }
-        }
+        heroCd._setF(765460480, 0.5 * this._level.game.hero.cd.baseFps, false);
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(null, this._level.game.hero.maxLife * 0.9, null);
         if (this._level.game.hero.life < cast(atk.baseDmg, Float) * this._level.game.hero.getDamageReduction(atk) * this._level.game.hero.inventory.getDamageReduction()) {
             this._level.game.hero.kill();
@@ -1209,51 +1132,20 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public override function initMove(): Void {
         this.move = new tool.mv.MvFly(this);
         super.get_mvFly().onTargetReached = function() {
-        var cdInst: tool.Cooldown.CdInst;
         var arg0Cd3: tool.Cooldown;
-        var var113: Float;
-        var get4: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var arg0Cd4: tool.Cooldown;
-        var var163: Float;
-        var get5: tool.Cooldown.CdInst;
-        var cdInst3: tool.Cooldown.CdInst;
-        var cdInst4: tool.Cooldown.CdInst;
         if (this.moveDest != null) {
             this.setPosPixel(this.moveDest.x, this.moveDest.y + (this.cy + this.yr) * 24.0 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5));
         }
         this.resetMove();
         if (this.phases[this.bossLevel] == 0) {
             var arg0Cd: tool.Cooldown = this.cd;
-            var var69: Float = Math.ffloor((1.0 + Math.random() * 2.0) * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(748683264);
-            if (get2 == null || !(var69 < get2.frames) || !false) {
-                if (var69 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        arg0Cd.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        arg0Cd.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var69;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(748683264, var69);
-                        arg0Cd.fastCheck.set(748683264, cdInst);
-                        arg0Cd.cdList.push(cdInst);
-                    }
-                }
-            }
+            arg0Cd._setF(748683264, (1.0 + Math.random() * 2.0) * this.cd.baseFps, false);
             return;
         }
         if (this.cd.fastCheck.exists(752877568)) {
             var arg0Cd2: tool.Cooldown = this.cd;
-            var get3: tool.Cooldown.CdInst = arg0Cd2.fastCheck.get(752877568);
-            if (get3 != null) {
-                arg0Cd2.cdList.remove(get3);
-                get3.frames = 0.0;
-                arg0Cd2.fastCheck.remove(get3.k);
-            }
+            arg0Cd2._unsetK(752877568);
             this.unlockAi();
             if (this.scytheComboFx != null) {
                 this.scytheComboFx.kill();
@@ -1262,25 +1154,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (this.scytheThrow.isReady() && Math.random() < 0.5) {
                 this.lockAiS(0.1);
                 arg0Cd3 = this.cd;
-                var113 = Math.ffloor(0.15 * this.cd.baseFps * 1000.0) / 1000.0;
-                get4 = arg0Cd3.fastCheck.get(748683264);
-                if (get4 == null || !(var113 < get4.frames) || !false) {
-                    if (var113 <= 0.0 && get4 != null) {
-                        if (get4 != null) {
-                            arg0Cd3.cdList.remove(get4);
-                            get4.frames = 0.0;
-                            arg0Cd3.fastCheck.remove(get4.k);
-                        }
-                    } else {
-                        if (get4 != null) {
-                            get4.frames = var113;
-                        } else {
-                            cdInst2 = new tool.Cooldown.CdInst(748683264, var113);
-                            arg0Cd3.fastCheck.set(748683264, cdInst2);
-                            arg0Cd3.cdList.push(cdInst2);
-                        }
-                    }
-                }
+                arg0Cd3._setF(748683264, 0.15 * this.cd.baseFps, false);
             } else {
                 this.currentAction = en.mob.boss.death.DeathAction.None;
                 this.spr.get_anim().play("hacheMenu_deleteSythe", null, null);
@@ -1289,75 +1163,20 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this.lockAiAdaptedS(0.8 + Math.random() * 0.5);
                 this.resetAffectResist();
                 arg0Cd4 = this.cd;
-                var163 = Math.ffloor(0.1 * this.cd.baseFps * 1000.0) / 1000.0;
-                get5 = arg0Cd4.fastCheck.get(748683264);
-                if (get5 == null || !(var163 < get5.frames) || !false) {
-                    if (var163 <= 0.0 && get5 != null) {
-                        if (get5 != null) {
-                            arg0Cd4.cdList.remove(get5);
-                            get5.frames = 0.0;
-                            arg0Cd4.fastCheck.remove(get5.k);
-                        }
-                    } else {
-                        if (get5 != null) {
-                            get5.frames = var163;
-                        } else {
-                            cdInst3 = new tool.Cooldown.CdInst(748683264, var163);
-                            arg0Cd4.fastCheck.set(748683264, cdInst3);
-                            arg0Cd4.cdList.push(cdInst3);
-                        }
-                    }
-                }
+                arg0Cd4._setF(748683264, 0.1 * this.cd.baseFps, false);
             }
             return;
         }
         this.lockAiAdaptedS(0.4);
         var arg0Cd5: tool.Cooldown = this.cd;
-        var var193: Float = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get6: tool.Cooldown.CdInst = arg0Cd5.fastCheck.get(748683264);
-        if (get6 == null || !(var193 < get6.frames) || !false) {
-            if (var193 <= 0.0 && get6 != null) {
-                if (get6 != null) {
-                    arg0Cd5.cdList.remove(get6);
-                    get6.frames = 0.0;
-                    arg0Cd5.fastCheck.remove(get6.k);
-                }
-            } else {
-                if (get6 != null) {
-                    get6.frames = var193;
-                } else {
-                    cdInst4 = new tool.Cooldown.CdInst(748683264, var193);
-                    arg0Cd5.fastCheck.set(748683264, cdInst4);
-                    arg0Cd5.cdList.push(cdInst4);
-                }
-            }
-        }
+        arg0Cd5._setF(748683264, 0.5 * this.cd.baseFps, false);
     };
     }
 
     public override function setReady(): Void {
-        var cdInst: tool.Cooldown.CdInst;
         super.setReady();
         var cd2: tool.Cooldown = this.cd;
-        var var16: Float = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(717225984);
-        if (get2 == null || !(var16 < get2.frames) || !false) {
-            if (var16 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var16;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(717225984, var16);
-                    cd2.fastCheck.set(717225984, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(717225984, this.cd.baseFps, false);
         this.initMove();
     }
 
@@ -1368,32 +1187,15 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var88: Int;
         var var117: Float;
         var var30: Bool;
-        var var130: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var var146: Bool;
         var var152: Int;
-        var var184: Bool;
-        var var189: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var shootAng: Float;
         var a: tool.atk.AttackData;
         var b: en.bu.HomingSoul;
         var bSpr: HSprite;
         var cd5: tool.Cooldown;
-        var var303: Float;
-        var get4: tool.Cooldown.CdInst;
-        var cdInst3: tool.Cooldown.CdInst;
         var cd6: tool.Cooldown;
-        var get5: tool.Cooldown.CdInst;
         var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
-        var cd7: tool.Cooldown;
-        var var343: Float;
-        var var347: Bool;
-        var var352: Float;
-        var get6: tool.Cooldown.CdInst;
-        var cdInst4: tool.Cooldown.CdInst;
         var e: tool.Team.TeamIterator;
         var var372: tool.Team;
         var e1: Entity;
@@ -1401,9 +1203,6 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var382: Int;
         var cdBaseFps: Float;
         var var60: Bool;
-        var var390: Float;
-        var get7: tool.Cooldown.CdInst;
-        var cdInst5: tool.Cooldown.CdInst;
         var var407: Bool;
         var anim: AnimManager;
         var var433: Bool;
@@ -1446,25 +1245,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (cd3.fastCheck.exists(717225984)) {
                 var30 = true;
             } else {
-                var130 = Math.ffloor(var123 * 1000.0) / 1000.0;
-                get2 = cd3.fastCheck.get(717225984);
-                if (get2 == null || !(var130 < get2.frames) || !false) {
-                    if (var130 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd3.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd3.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var130;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(717225984, var130);
-                            cd3.fastCheck.set(717225984, cdInst);
-                            cd3.cdList.push(cdInst);
-                        }
-                    }
-                }
+                cd3._setF(717225984, var123, false);
                 var30 = false;
             }
             var146 = !var30;
@@ -1489,33 +1270,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
             return;
         }
         if (this.cd.fastCheck.exists(763363328)) {
-            var cd4: tool.Cooldown = this.cd;
-            var var180: Float = 0.19 / this.speedMul * this.cd.baseFps;
-            if (cd4.fastCheck.exists(1600126976)) {
-                var184 = true;
-            } else {
-                var189 = Math.ffloor(var180 * 1000.0) / 1000.0;
-                get3 = cd4.fastCheck.get(1600126976);
-                if (get3 == null || !(var189 < get3.frames) || !false) {
-                    if (var189 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            cd4.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            cd4.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var189;
-                        } else {
-                            cdInst2 = new tool.Cooldown.CdInst(1600126976, var189);
-                            cd4.fastCheck.set(1600126976, cdInst2);
-                            cd4.cdList.push(cdInst2);
-                        }
-                    }
-                }
-                var184 = false;
-            }
-            if (!var184) {
+            if (!this.cd._hasSetF(1600126976, 0.19 / this.speedMul * this.cd.baseFps, false)) {
                 if (this.dir > 0) {
                     shootAng = Math.PI / 8.0 - this.shotSouls * Math.PI / 12.0;
                 } else {
@@ -1547,63 +1302,14 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this.resetMove();
                 this.lockAiAdaptedS(0.5);
                 cd5 = this.cd;
-                var303 = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
-                get4 = cd5.fastCheck.get(748683264);
-                if (get4 == null || !(var303 < get4.frames) || !false) {
-                    if (var303 <= 0.0 && get4 != null) {
-                        if (get4 != null) {
-                            cd5.cdList.remove(get4);
-                            get4.frames = 0.0;
-                            cd5.fastCheck.remove(get4.k);
-                        }
-                    } else {
-                        if (get4 != null) {
-                            get4.frames = var303;
-                        } else {
-                            cdInst3 = new tool.Cooldown.CdInst(748683264, var303);
-                            cd5.fastCheck.set(748683264, cdInst3);
-                            cd5.cdList.push(cdInst3);
-                        }
-                    }
-                }
+                cd5._setF(748683264, 0.3 * this.cd.baseFps, false);
                 cd6 = this.cd;
-                get5 = cd6.fastCheck.get(752877568);
-                if (get5 != null) {
-                    cd6.cdList.remove(get5);
-                    get5.frames = 0.0;
-                    cd6.fastCheck.remove(get5.k);
-                }
+                cd6._unsetK(752877568);
                 this.resetAffectResist();
                 return;
             }
             inf = this.scytheCombo.infos;
-            cd7 = this.cd;
-            var343 = cast(inf.props.tick, Float) / this.speedMul * this.cd.baseFps;
-            if (cd7.fastCheck.exists(754974720)) {
-                var347 = true;
-            } else {
-                var352 = Math.ffloor(var343 * 1000.0) / 1000.0;
-                get6 = cd7.fastCheck.get(754974720);
-                if (get6 == null || !(var352 < get6.frames) || !false) {
-                    if (var352 <= 0.0 && get6 != null) {
-                        if (get6 != null) {
-                            cd7.cdList.remove(get6);
-                            get6.frames = 0.0;
-                            cd7.fastCheck.remove(get6.k);
-                        }
-                    } else {
-                        if (get6 != null) {
-                            get6.frames = var352;
-                        } else {
-                            cdInst4 = new tool.Cooldown.CdInst(754974720, var352);
-                            cd7.fastCheck.set(754974720, cdInst4);
-                            cd7.cdList.push(cdInst4);
-                        }
-                    }
-                }
-                var347 = false;
-            }
-            if (!var347) {
+            if (!this.cd._hasSetF(754974720, cast(inf.props.tick, Float) / this.speedMul * this.cd.baseFps, false)) {
                 if (this._team == null) {
                     e = null;
                 } else {
@@ -1619,25 +1325,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         if (cd8.fastCheck.exists(var382)) {
                             var60 = true;
                         } else {
-                            var390 = Math.ffloor(cdBaseFps * 1000.0) / 1000.0;
-                            get7 = cd8.fastCheck.get(var382);
-                            if (get7 == null || !(var390 < get7.frames) || !false) {
-                                if (var390 <= 0.0 && get7 != null) {
-                                    if (get7 != null) {
-                                        cd8.cdList.remove(get7);
-                                        get7.frames = 0.0;
-                                        cd8.fastCheck.remove(get7.k);
-                                    }
-                                } else {
-                                    if (get7 != null) {
-                                        get7.frames = var390;
-                                    } else {
-                                        cdInst5 = new tool.Cooldown.CdInst(var382, var390);
-                                        cd8.fastCheck.set(var382, cdInst5);
-                                        cd8.cdList.push(cdInst5);
-                                    }
-                                }
-                            }
+                            cd8._setF(var382, cdBaseFps, false);
                             var60 = false;
                         }
                         var407 = !var60;
@@ -1744,7 +1432,6 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public override function onScream(): Void {
-        var cdInst: tool.Cooldown.CdInst;
         super.onScream();
         this._level.viewport.shakeS(0.0, 1.0, 3.0);
         this._level.fx.scream(super.get_headX() + 20 * this.dir, super.get_headY() + 35.0, this.dir, 1.2, 8);
@@ -1753,36 +1440,13 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var loaderTmp1 = hxd.Res.get_loader();
         audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/enm/purpleDLC_Death_interphaseScream.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
         var cd2: tool.Cooldown = this.cd;
-        var var55: Float = Math.ffloor(2.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1602224128);
-        if (get2 == null || !(var55 < get2.frames) || !false) {
-            if (var55 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var55;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1602224128, var55);
-                    cd2.fastCheck.set(1602224128, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(1602224128, 2.0 * this.cd.baseFps, false);
         this.setAffectS(28, 2.0);
         this.destroySickles();
     }
 
     public override function onCooldownEnd(k: String, idx: Int): Void {
-        var cdInst: tool.Cooldown.CdInst;
         var cd3: tool.Cooldown;
-        var var151: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
-        var cdInst3: tool.Cooldown.CdInst;
         super.onCooldownEnd(k, idx);
         switch (k) {
             case "bsadDeleteScytheFx":
@@ -1798,72 +1462,18 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this.moveSpeed = 7.0;
                 this.moveMode = en.mob.boss.death.DeathMoveMode.Constant;
                 var cd2: tool.Cooldown = this.cd;
-                var var126: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-                var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(186646528);
-                if (get2 == null || !(var126 < get2.frames) || !false) {
-                    if (var126 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var126;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(186646528, var126);
-                            cd2.fastCheck.set(186646528, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
+                cd2._setF(186646528, 99999.0 * this.cd.baseFps, false);
             case "shootingSouls":
                 if (this.currentAction != en.mob.boss.death.DeathAction.ScytheThrow && this.currentAction != en.mob.boss.death.DeathAction.ScytheCombo) {
                     this.lockAiAdaptedS(0.6);
                 } else {
                     cd3 = this.cd;
-                    var151 = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
-                    get3 = cd3.fastCheck.get(184549376);
-                    if (get3 == null || !(var151 < get3.frames) || !false) {
-                        if (var151 <= 0.0 && get3 != null) {
-                            if (get3 != null) {
-                                cd3.cdList.remove(get3);
-                                get3.frames = 0.0;
-                                cd3.fastCheck.remove(get3.k);
-                            }
-                        } else {
-                            if (get3 != null) {
-                                get3.frames = var151;
-                            } else {
-                                cdInst2 = new tool.Cooldown.CdInst(184549376, var151);
-                                cd3.fastCheck.set(184549376, cdInst2);
-                                cd3.cdList.push(cdInst2);
-                            }
-                        }
-                    }
+                    cd3._setF(184549376, 0.5 * this.cd.baseFps, false);
                     this.lockAiS(0.6);
                 }
                 this.currentAction = en.mob.boss.death.DeathAction.None;
                 var cd4: tool.Cooldown = this.cd;
-                var var183: Float = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
-                var get4: tool.Cooldown.CdInst = cd4.fastCheck.get(748683264);
-                if (get4 == null || !(var183 < get4.frames) || !false) {
-                    if (var183 <= 0.0 && get4 != null) {
-                        if (get4 != null) {
-                            cd4.cdList.remove(get4);
-                            get4.frames = 0.0;
-                            cd4.fastCheck.remove(get4.k);
-                        }
-                    } else {
-                        if (get4 != null) {
-                            get4.frames = var183;
-                        } else {
-                            cdInst3 = new tool.Cooldown.CdInst(748683264, var183);
-                            cd4.fastCheck.set(748683264, cdInst3);
-                            cd4.cdList.push(cdInst3);
-                        }
-                    }
-                }
+                cd4._setF(748683264, 0.3 * this.cd.baseFps, false);
                 this.shotSouls = 0;
                 this.resetAffectResist();
         }
@@ -1894,19 +1504,9 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.scythe = null;
         }
         var cd2: tool.Cooldown = this.cd;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(184549376);
-        if (get2 != null) {
-            cd2.cdList.remove(get2);
-            get2.frames = 0.0;
-            cd2.fastCheck.remove(get2.k);
-        }
+        cd2._unsetK(184549376);
         var cd3: tool.Cooldown = this.cd;
-        var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(186646528);
-        if (get3 != null) {
-            cd3.cdList.remove(get3);
-            get3.frames = 0.0;
-            cd3.fastCheck.remove(get3.k);
-        }
+        cd3._unsetK(186646528);
         if (this.scytheComboFx != null) {
             this.scytheComboFx.kill();
             this.scytheComboFx = null;
@@ -2016,8 +1616,6 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public override function tryToPreventDeath(a: tool.atk.AttackData, prevLife: Float): Bool {
-        var cdInst2: tool.Cooldown.CdInst;
-        var cdInst3: tool.Cooldown.CdInst;
         var sourceItemKind2: tool.InventItemKind;
         var var45: Bool;
         super.tryToPreventDeath(a, prevLife);
@@ -2033,19 +1631,9 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.scythe = null;
         }
         var cd2: tool.Cooldown = this.cd;
-        var get3: tool.Cooldown.CdInst = cd2.fastCheck.get(184549376);
-        if (get3 != null) {
-            cd2.cdList.remove(get3);
-            get3.frames = 0.0;
-            cd2.fastCheck.remove(get3.k);
-        }
+        cd2._unsetK(184549376);
         var cd3: tool.Cooldown = this.cd;
-        var get4: tool.Cooldown.CdInst = cd3.fastCheck.get(186646528);
-        if (get4 != null) {
-            cd3.cdList.remove(get4);
-            get4.frames = 0.0;
-            cd3.fastCheck.remove(get4.k);
-        }
+        cd3._unsetK(186646528);
         this.sicklesEnabled = false;
         this.destroySickles();
         for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 3370) : Array<en.bu.HomingSoul>)) {
@@ -2058,45 +1646,9 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this._level.viewport.track(this, null);
         this.lockAiS(99999.0);
         var cd4: tool.Cooldown = this.cd;
-        var var89: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get5: tool.Cooldown.CdInst = cd4.fastCheck.get(748683264);
-        if (get5 == null || !(var89 < get5.frames) || !false) {
-            if (var89 <= 0.0 && get5 != null) {
-                if (get5 != null) {
-                    cd4.cdList.remove(get5);
-                    get5.frames = 0.0;
-                    cd4.fastCheck.remove(get5.k);
-                }
-            } else {
-                if (get5 != null) {
-                    get5.frames = var89;
-                } else {
-                    cdInst2 = new tool.Cooldown.CdInst(748683264, var89);
-                    cd4.fastCheck.set(748683264, cdInst2);
-                    cd4.cdList.push(cdInst2);
-                }
-            }
-        }
+        cd4._setF(748683264, 99999.0 * this.cd.baseFps, false);
         var cd5: tool.Cooldown = this.cd;
-        var var114: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get6: tool.Cooldown.CdInst = cd5.fastCheck.get(1595932672);
-        if (get6 == null || !(var114 < get6.frames) || !false) {
-            if (var114 <= 0.0 && get6 != null) {
-                if (get6 != null) {
-                    cd5.cdList.remove(get6);
-                    get6.frames = 0.0;
-                    cd5.fastCheck.remove(get6.k);
-                }
-            } else {
-                if (get6 != null) {
-                    get6.frames = var114;
-                } else {
-                    cdInst3 = new tool.Cooldown.CdInst(1595932672, var114);
-                    cd5.fastCheck.set(1595932672, cdInst3);
-                    cd5.cdList.push(cdInst3);
-                }
-            }
-        }
+        cd5._setF(1595932672, 99999.0 * this.cd.baseFps, false);
         this.resetMove();
         var var32: String = null;
         var bossSpot: Marker = this.bossRoom.getMarker("BossSpot", null, false);
@@ -2207,27 +1759,8 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         return;
     }, 0, null);
         gc.cm.__add(function() {
-        var cdInst: tool.Cooldown.CdInst;
         var arg0Cd: tool.Cooldown = this.cd;
-        var var18: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(1598029824);
-        if (get2 == null || !(var18 < get2.frames) || !false) {
-            if (var18 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    arg0Cd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    arg0Cd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var18;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1598029824, var18);
-                    arg0Cd.fastCheck.set(1598029824, cdInst);
-                    arg0Cd.cdList.push(cdInst);
-                }
-            }
-        }
+        arg0Cd._setF(1598029824, 99999.0 * this.cd.baseFps, false);
     }, 0, null);
         gc.cm.__add(() -> __anon_30162(__ClosureCtx_15302.Ctx(this, gc)), 0, null);
         gc.cm.__add(() -> this.move.gotoPixel(moveDestX * 24, moveDestY * 24, true), 0, null);
@@ -2312,41 +1845,17 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public override function onTouch(e: Entity): Void {
-        var cdInst: tool.Cooldown.CdInst;
         super.onTouch(e);
         if (e == this.scythe && this.cd.fastCheck.exists(186646528)) {
             var cd2: tool.Cooldown = this.cd;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(186646528);
-            if (get2 != null) {
-                cd2.cdList.remove(get2);
-                get2.frames = 0.0;
-                cd2.fastCheck.remove(get2.k);
-            }
+            cd2._unsetK(186646528);
             this.scythe.destroy();
             this.scythe = null;
             this.resetMove();
             this.currentAction = en.mob.boss.death.DeathAction.None;
             this.lockAiAdaptedS(1.5 + Math.random());
             var cd3: tool.Cooldown = this.cd;
-            var var35: Float = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
-            var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(748683264);
-            if (get3 == null || !(var35 < get3.frames) || !false) {
-                if (var35 <= 0.0 && get3 != null) {
-                    if (get3 != null) {
-                        cd3.cdList.remove(get3);
-                        get3.frames = 0.0;
-                        cd3.fastCheck.remove(get3.k);
-                    }
-                } else {
-                    if (get3 != null) {
-                        get3.frames = var35;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(748683264, var35);
-                        cd3.fastCheck.set(748683264, cdInst);
-                        cd3.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd3._setF(748683264, 0.3 * this.cd.baseFps, false);
         }
     }
 
@@ -2677,7 +2186,6 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var dirToHero: Int;
         var xDest: Float;
         var gameHero2: en.Hero;
-        var cdInst: tool.Cooldown.CdInst;
         var gameHero9: en.Hero;
         if (this.forcedAction != en.mob.boss.death.DeathAction.None) {
             this.nextAction = this.forcedAction;
@@ -2757,25 +2265,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
             case 4:
                 this.lockAiS(0.2);
                 var cd2: tool.Cooldown = this.cd;
-                var var224: Float = Math.ffloor(0.25 * this.cd.baseFps * 1000.0) / 1000.0;
-                var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(748683264);
-                if (get2 == null || !(var224 < get2.frames) || !false) {
-                    if (var224 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var224;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(748683264, var224);
-                            cd2.fastCheck.set(748683264, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
+                cd2._setF(748683264, 0.25 * this.cd.baseFps, false);
                 this.resetMove();
             case 5:
                 var gameHero7: en.Hero = this._level.game.hero;
@@ -2863,7 +2353,6 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public function onHeroCaughtByChain(): Bool {
         var dirToHero: Int;
-        var cdInst: tool.Cooldown.CdInst;
         if (this.nextAction == en.mob.boss.death.DeathAction.SoulUltimate || this.currentAction == en.mob.boss.death.DeathAction.SoulUltimate) {
             return false;
         }
@@ -2887,25 +2376,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.moveSpeed = 0.7;
         this.destroySickles();
         var cd2: tool.Cooldown = this.cd;
-        var var110: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(717225984);
-        if (get2 == null || !(var110 < get2.frames) || !false) {
-            if (var110 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var110;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(717225984, var110);
-                    cd2.fastCheck.set(717225984, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(717225984, 99999.0 * this.cd.baseFps, false);
         var gameHero3: en.Hero = this._level.game.hero;
         var gameHero4: en.Hero = this._level.game.hero;
         var var137: Int = ((xDest < (gameHero4.cx + gameHero4.xr) * 24.0 ? -1 : 1) >= 0 ? 1 : -1);
@@ -3464,33 +2935,13 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public static function __anon_30114(arg0: __ClosureCtx_15279): Void {
-        var cdInst: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var play2: AnimManager = (switch (arg0) { case __ClosureCtx_15279.Ctx(__param, _): __param; }).spr.get_anim().play((switch (arg0) { case __ClosureCtx_15279.Ctx(_, __param): __param; }).execAnim, null, null);
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = cast((switch (arg0) { case __ClosureCtx_15279.Ctx(_, __param): __param; }).execAnimSpd, Float);
         }
         if (!(switch (arg0) { case __ClosureCtx_15279.Ctx(__param, _): __param; }).bigScytheAtkUp.isReady()) {
             var cd2: tool.Cooldown = (switch (arg0) { case __ClosureCtx_15279.Ctx(__param, _): __param; }).cd;
-            var var59: Float = Math.ffloor(((switch (arg0) { case __ClosureCtx_15279.Ctx(__param, _): __param; }).spr.get_anim().getDurationF() - 1.0) * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(759169024);
-            if (get2 == null || !(var59 < get2.frames) || !false) {
-                if (var59 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var59;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(759169024, var59);
-                        cd2.fastCheck.set(759169024, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(759169024, ((switch (arg0) { case __ClosureCtx_15279.Ctx(__param, _): __param; }).spr.get_anim().getDurationF() - 1.0), false);
         }
         var xFx: Float = ((switch (arg0) { case __ClosureCtx_15279.Ctx(__param, _): __param; }).cx + (switch (arg0) { case __ClosureCtx_15279.Ctx(__param, _): __param; }).xr) * 24.0 + (switch (arg0) { case __ClosureCtx_15279.Ctx(__param, _): __param; }).dir * cast((switch (arg0) { case __ClosureCtx_15279.Ctx(_, __param): __param; }).props.x, Float);
         var yFx: Float = ((switch (arg0) { case __ClosureCtx_15279.Ctx(__param, _): __param; }).cy + (switch (arg0) { case __ClosureCtx_15279.Ctx(__param, _): __param; }).yr) * 24.0 + cast((switch (arg0) { case __ClosureCtx_15279.Ctx(_, __param): __param; }).props.y, Float);
@@ -3503,29 +2954,10 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
     };
         var cd4: tool.Cooldown = (switch (arg0) { case __ClosureCtx_15279.Ctx(__param, _): __param; }).cd;
         var cd3: tool.Cooldown = (switch (arg0) { case __ClosureCtx_15279.Ctx(__param, _): __param; }).cd;
-        var var126: Float = Math.ffloor(((switch (arg0) { case __ClosureCtx_15279.Ctx(__param, _): __param; }).spr.get_anim().getDurationS(60.0) + 0.15) * cd3.baseFps * 1000.0) / 1000.0;
-        var get3: tool.Cooldown.CdInst = cd4.fastCheck.get(748683264);
-        if (get3 == null || !(var126 < get3.frames) || !false) {
-            if (var126 <= 0.0 && get3 != null) {
-                if (get3 != null) {
-                    cd4.cdList.remove(get3);
-                    get3.frames = 0.0;
-                    cd4.fastCheck.remove(get3.k);
-                }
-            } else {
-                if (get3 != null) {
-                    get3.frames = var126;
-                } else {
-                    cdInst2 = new tool.Cooldown.CdInst(748683264, var126);
-                    cd4.fastCheck.set(748683264, cdInst2);
-                    cd4.cdList.push(cdInst2);
-                }
-            }
-        }
+        cd4._setF(748683264, ((switch (arg0) { case __ClosureCtx_15279.Ctx(__param, _): __param; }).spr.get_anim().getDurationS(60.0) + 0.15) * cd3.baseFps, false);
     }
 
     public static function __anon_30116(arg0: __ClosureCtx_15276, preshotFxOffsetX: Float): Void {
-        var cdInst: tool.Cooldown.CdInst;
         (switch (arg0) { case __ClosureCtx_15276.Ctx(__param, _, _, _): __param; }).bigScytheAtkDown.playReleaseSfx(null, null, false, 0.0, null);
         (switch (arg0) { case __ClosureCtx_15276.Ctx(__param, _, _, _): __param; }).scythePreshotFx_exec((switch (arg0) { case __ClosureCtx_15276.Ctx(_, __param, _, _): __param; }), (switch (arg0) { case __ClosureCtx_15276.Ctx(_, _, __param, _): __param; }), (switch (arg0) { case __ClosureCtx_15276.Ctx(_, _, _, __param): __param; }));
         if ((switch (arg0) { case __ClosureCtx_15276.Ctx(__param, _, _, _): __param; }).bigScytheAtkUp.isReady()) {
@@ -3535,25 +2967,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var var35: Float = 1.2 + Math.random() * 1.3;
             (switch (arg0) { case __ClosureCtx_15276.Ctx(__param, _, _, _): __param; }).lockAiAdaptedS(var35);
             var cd2: tool.Cooldown = (switch (arg0) { case __ClosureCtx_15276.Ctx(__param, _, _, _): __param; }).cd;
-            var var43: Float = Math.ffloor((switch (arg0) { case __ClosureCtx_15276.Ctx(__param, _, _, _): __param; }).cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(748683264);
-            if (get2 == null || !(var43 < get2.frames) || !false) {
-                if (var43 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var43;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(748683264, var43);
-                        cd2.fastCheck.set(748683264, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(748683264, (switch (arg0) { case __ClosureCtx_15276.Ctx(__param, _, _, _): __param; }).cd.baseFps, false);
         }
         var w: Float = (switch (arg0) { case __ClosureCtx_15276.Ctx(_, _, _, __param): __param; }).radius * 24.0;
         var h: Float = cast((switch (arg0) { case __ClosureCtx_15276.Ctx(_, _, _, __param): __param; }).props.height, Float) * 24.0;
@@ -3562,32 +2976,13 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public static function __anon_30121(arg0: __ClosureCtx_15276, preshotFxOffsetX: Float): Void {
-        var cdInst: tool.Cooldown.CdInst;
         (switch (arg0) { case __ClosureCtx_15276.Ctx(__param, _, _, _): __param; }).bigScytheAtkUp.playReleaseSfx(null, null, false, 0.0, null);
         (switch (arg0) { case __ClosureCtx_15276.Ctx(__param, _, _, _): __param; }).scythePreshotFx_exec((switch (arg0) { case __ClosureCtx_15276.Ctx(_, __param, _, _): __param; }), (switch (arg0) { case __ClosureCtx_15276.Ctx(_, _, __param, _): __param; }), (switch (arg0) { case __ClosureCtx_15276.Ctx(_, _, _, __param): __param; }));
         (switch (arg0) { case __ClosureCtx_15276.Ctx(__param, _, _, _): __param; }).currentAction = en.mob.boss.death.DeathAction.None;
         var var32: Float = 1.2 + Math.random() * 1.3;
         (switch (arg0) { case __ClosureCtx_15276.Ctx(__param, _, _, _): __param; }).lockAiAdaptedS(var32);
         var cd2: tool.Cooldown = (switch (arg0) { case __ClosureCtx_15276.Ctx(__param, _, _, _): __param; }).cd;
-        var var40: Float = Math.ffloor((switch (arg0) { case __ClosureCtx_15276.Ctx(__param, _, _, _): __param; }).cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(748683264);
-        if (get2 == null || !(var40 < get2.frames) || !false) {
-            if (var40 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var40;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(748683264, var40);
-                    cd2.fastCheck.set(748683264, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(748683264, (switch (arg0) { case __ClosureCtx_15276.Ctx(__param, _, _, _): __param; }).cd.baseFps, false);
         var w: Float = (switch (arg0) { case __ClosureCtx_15276.Ctx(_, _, _, __param): __param; }).radius * 24.0;
         var h: Float = cast((switch (arg0) { case __ClosureCtx_15276.Ctx(_, _, _, __param): __param; }).props.height, Float) * 24.0;
         var a: tool.Area = new tool.Area(w, h);
@@ -3659,8 +3054,6 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public static function __anon_30127(arg0: __ClosureCtx_15279, inf: Float): Void {
         var var37: Int;
-        var cdInst: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         (switch (arg0) { case __ClosureCtx_15279.Ctx(__param, _): __param; }).scytheThrow.playReleaseSfx(null, null, false, 0.0, null);
         var gameHero: en.Hero = (switch (arg0) { case __ClosureCtx_15279.Ctx(__param, _): __param; })._level.game.hero;
         var dir2: Int = (switch (arg0) { case __ClosureCtx_15279.Ctx(__param, _): __param; }).dir;
@@ -3683,47 +3076,11 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if ((switch (arg0) { case __ClosureCtx_15279.Ctx(__param, _): __param; }).soulShot.isReady()) {
             (switch (arg0) { case __ClosureCtx_15279.Ctx(__param, _): __param; }).lockAiS(0.3);
             var cd2: tool.Cooldown = (switch (arg0) { case __ClosureCtx_15279.Ctx(__param, _): __param; }).cd;
-            var var99: Float = Math.ffloor(0.3 * (switch (arg0) { case __ClosureCtx_15279.Ctx(__param, _): __param; }).cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(748683264);
-            if (get2 == null || !(var99 < get2.frames) || !false) {
-                if (var99 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var99;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(748683264, var99);
-                        cd2.fastCheck.set(748683264, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(748683264, 0.3 * (switch (arg0) { case __ClosureCtx_15279.Ctx(__param, _): __param; }).cd.baseFps, false);
         } else {
             (switch (arg0) { case __ClosureCtx_15279.Ctx(__param, _): __param; }).lockAiS(1.1);
             var cd3: tool.Cooldown = (switch (arg0) { case __ClosureCtx_15279.Ctx(__param, _): __param; }).cd;
-            var var126: Float = Math.ffloor((switch (arg0) { case __ClosureCtx_15279.Ctx(__param, _): __param; }).cd.baseFps * 1000.0) / 1000.0;
-            var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(184549376);
-            if (get3 == null || !(var126 < get3.frames) || !false) {
-                if (var126 <= 0.0 && get3 != null) {
-                    if (get3 != null) {
-                        cd3.cdList.remove(get3);
-                        get3.frames = 0.0;
-                        cd3.fastCheck.remove(get3.k);
-                    }
-                } else {
-                    if (get3 != null) {
-                        get3.frames = var126;
-                    } else {
-                        cdInst2 = new tool.Cooldown.CdInst(184549376, var126);
-                        cd3.fastCheck.set(184549376, cdInst2);
-                        cd3.cdList.push(cdInst2);
-                    }
-                }
-            }
+            cd3._setF(184549376, (switch (arg0) { case __ClosureCtx_15279.Ctx(__param, _): __param; }).cd.baseFps, false);
             (switch (arg0) { case __ClosureCtx_15279.Ctx(__param, _): __param; }).resetAffectResist();
         }
         (switch (arg0) { case __ClosureCtx_15279.Ctx(__param, _): __param; }).scytheThrow.chargeMul = 1.0;
@@ -3783,12 +3140,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         (switch (arg0) { case __ClosureCtx_15302.Ctx(__param, _): __param; }).get_mvFly().onTargetReached = function() {
         (switch (arg0) { case __ClosureCtx_15302.Ctx(_, __param): __param; }).cm.signal("targetReached");
         var cd2: tool.Cooldown = (switch (arg0) { case __ClosureCtx_15302.Ctx(__param, _): __param; }).cd;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1598029824);
-        if (get2 != null) {
-            cd2.cdList.remove(get2);
-            get2.frames = 0.0;
-            cd2.fastCheck.remove(get2.k);
-        }
+        cd2._unsetK(1598029824);
     };
     }
 

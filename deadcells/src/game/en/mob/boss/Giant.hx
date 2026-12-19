@@ -858,12 +858,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         super.interruptSkills();
         if (this.cd != null) {
             var cd2: tool.Cooldown = this.cd;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1077936128);
-            if (get2 != null) {
-                cd2.cdList.remove(get2);
-                get2.frames = 0.0;
-                cd2.fastCheck.remove(get2.k);
-            }
+            cd2._unsetK(1077936128);
         }
         if (this.delayer != null) {
             this.delayer.cancelById("popAdds");
@@ -874,13 +869,6 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var e: tool.Team.TeamIterator;
         var var74: Float;
         var d: Float;
-        var e1Cd: tool.Cooldown;
-        var cdBaseFps: Float;
-        var var34: Bool;
-        var var130: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var146: Bool;
         var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
         var a: tool.atk.AttackData;
         var toY: Int = this.combatZoneCYMax * 24;
@@ -913,38 +901,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 dir = (dist > 0.0 ? 1 : -1);
                 var strength: Float = Math.max(Math.abs(dist / 24.0), 2.0);
                 e1.bump(dir * strength / 30.0 * 2.0, 0.0, null);
-                if (e1.life > 0 && !e1.destroyed && e1.canBeHitBy(this)) {
-                    e1Cd = e1.cd;
-                    cdBaseFps = e1.cd.baseFps;
-                    if (e1Cd.fastCheck.exists(1654652928)) {
-                        var34 = true;
-                    } else {
-                        var130 = Math.ffloor(cdBaseFps * 1000.0) / 1000.0;
-                        get2 = e1Cd.fastCheck.get(1654652928);
-                        if (get2 == null || !(var130 < get2.frames) || !false) {
-                            if (var130 <= 0.0 && get2 != null) {
-                                if (get2 != null) {
-                                    e1Cd.cdList.remove(get2);
-                                    get2.frames = 0.0;
-                                    e1Cd.fastCheck.remove(get2.k);
-                                }
-                            } else {
-                                if (get2 != null) {
-                                    get2.frames = var130;
-                                } else {
-                                    cdInst = new tool.Cooldown.CdInst(1654652928, var130);
-                                    e1Cd.fastCheck.set(1654652928, cdInst);
-                                    e1Cd.cdList.push(cdInst);
-                                }
-                            }
-                        }
-                        var34 = false;
-                    }
-                    var146 = !var34;
-                } else {
-                    var146 = false;
-                }
-                if (var146) {
+                if (e1.life > 0 && !e1.destroyed && e1.canBeHitBy(this) && !e1.cd._hasSetF(1654652928, e1.cd.baseFps, false)) {
                     inf = super.getOldSkillInfos("laserVise");
                     a = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
                     tool.atk.AttackUtils.hit(a, e1);
@@ -954,28 +911,15 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public override function postUpdate(): Void {
-        var var11: Bool;
-        var var83: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var cd3: tool.Cooldown;
         var var123: Float;
         var var19: Bool;
-        var var129: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var sayTime: Float;
         var openRate: Float;
         var cd4: tool.Cooldown;
-        var var210: Float;
-        var get4: tool.Cooldown.CdInst;
-        var cdInst3: tool.Cooldown.CdInst;
         var var241: Float;
         var var2243: Float;
         var cd5: tool.Cooldown;
-        var var554: Float;
-        var get5: tool.Cooldown.CdInst;
-        var cdInst4: tool.Cooldown.CdInst;
         var spr5: HSprite;
         var pivot2: SpritePivot;
         var lib3: SpriteLib;
@@ -1139,43 +1083,13 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var2070: FrameData;
         var r: Float;
         var var2174: Float;
-        var var2188: Bool;
-        var var2193: Float;
-        var get6: tool.Cooldown.CdInst;
-        var cdInst5: tool.Cooldown.CdInst;
         super.postUpdate();
         this.time += super.get_tmod();
         if (this.lastGroundedHand != null) {
             this.weakenedTime += super.get_tmod() / 60.0;
         }
         if (this.cd.fastCheck.exists(1602224128)) {
-            var cd2: tool.Cooldown = this.cd;
-            var var76: Float = 0.05 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(-1625292800)) {
-                var11 = true;
-            } else {
-                var83 = Math.ffloor(var76 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(-1625292800);
-                if (get2 == null || !(var83 < get2.frames) || !false) {
-                    if (var83 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var83;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(-1625292800, var83);
-                            cd2.fastCheck.set(-1625292800, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var11 = false;
-            }
-            if (!var11) {
+            if (!this.cd._hasSetF(-1625292800, 0.05 * this.cd.baseFps, false)) {
                 this.jawsOffsetX = (2.0 + Math.random() * 2.0) * (Std.random(2) * 2 - 1);
             }
             var rate: Float = this.cd._getRatio(1602224128);
@@ -1189,25 +1103,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     if (cd3.fastCheck.exists(-1623195648)) {
                         var19 = true;
                     } else {
-                        var129 = Math.ffloor(var123 * 1000.0) / 1000.0;
-                        get3 = cd3.fastCheck.get(-1623195648);
-                        if (get3 == null || !(var129 < get3.frames) || !false) {
-                            if (var129 <= 0.0 && get3 != null) {
-                                if (get3 != null) {
-                                    cd3.cdList.remove(get3);
-                                    get3.frames = 0.0;
-                                    cd3.fastCheck.remove(get3.k);
-                                }
-                            } else {
-                                if (get3 != null) {
-                                    get3.frames = var129;
-                                } else {
-                                    cdInst2 = new tool.Cooldown.CdInst(-1623195648, var129);
-                                    cd3.fastCheck.set(-1623195648, cdInst2);
-                                    cd3.cdList.push(cdInst2);
-                                }
-                            }
-                        }
+                        cd3._setF(-1623195648, var123, false);
                         var19 = false;
                     }
                     if (!var19 && this.screamFx) {
@@ -1227,25 +1123,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this.jawsOffsetX = 0.0;
                 this.jawsOffsetY = openRate * 8.0 + 2.0 * Math.sin(sayTime * 8.0 * Math.PI) * openRate;
                 cd4 = this.cd;
-                var210 = Math.ffloor(0.2 * this.cd.baseFps * 1000.0) / 1000.0;
-                get4 = cd4.fastCheck.get(-1621098496);
-                if (get4 == null || !(var210 < get4.frames) || !false) {
-                    if (var210 <= 0.0 && get4 != null) {
-                        if (get4 != null) {
-                            cd4.cdList.remove(get4);
-                            get4.frames = 0.0;
-                            cd4.fastCheck.remove(get4.k);
-                        }
-                    } else {
-                        if (get4 != null) {
-                            get4.frames = var210;
-                        } else {
-                            cdInst3 = new tool.Cooldown.CdInst(-1621098496, var210);
-                            cd4.fastCheck.set(-1621098496, cdInst3);
-                            cd4.cdList.push(cdInst3);
-                        }
-                    }
-                }
+                cd4._setF(-1621098496, 0.2 * this.cd.baseFps, false);
             } else {
                 if (this.cd.fastCheck.exists(-1621098496)) {
                     this.jawsOffsetX = 0.0;
@@ -1395,25 +1273,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
             if (this.lastGroundedHand != null) {
                 cd5 = this.cd;
-                var554 = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
-                get5 = cd5.fastCheck.get(-1619001344);
-                if (get5 == null || !(var554 < get5.frames) || !false) {
-                    if (var554 <= 0.0 && get5 != null) {
-                        if (get5 != null) {
-                            cd5.cdList.remove(get5);
-                            get5.frames = 0.0;
-                            cd5.fastCheck.remove(get5.k);
-                        }
-                    } else {
-                        if (get5 != null) {
-                            get5.frames = var554;
-                        } else {
-                            cdInst4 = new tool.Cooldown.CdInst(-1619001344, var554);
-                            cd5.fastCheck.set(-1619001344, cdInst4);
-                            cd5.cdList.push(cdInst4);
-                        }
-                    }
-                }
+                cd5._setF(-1619001344, this.cd.baseFps, false);
             }
             if (this.cd.fastCheck.exists(-1619001344) && this.lastGroundedHand != null) {
                 this.jaws.set_visible(true);
@@ -2577,33 +2437,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 r = (var2174 < 0.0 ? 0.0 : (var2174 > 1.0 ? 1.0 : var2174));
             }
             var toY: Int = this.combatZoneCYMax * 24;
-            var cd6: tool.Cooldown = this.cd;
-            var var2184: Float = 0.03 * this.cd.baseFps;
-            if (cd6.fastCheck.exists(1656750080)) {
-                var2188 = true;
-            } else {
-                var2193 = Math.ffloor(var2184 * 1000.0) / 1000.0;
-                get6 = cd6.fastCheck.get(1656750080);
-                if (get6 == null || !(var2193 < get6.frames) || !false) {
-                    if (var2193 <= 0.0 && get6 != null) {
-                        if (get6 != null) {
-                            cd6.cdList.remove(get6);
-                            get6.frames = 0.0;
-                            cd6.fastCheck.remove(get6.k);
-                        }
-                    } else {
-                        if (get6 != null) {
-                            get6.frames = var2193;
-                        } else {
-                            cdInst5 = new tool.Cooldown.CdInst(1656750080, var2193);
-                            cd6.fastCheck.set(1656750080, cdInst5);
-                            cd6.cdList.push(cdInst5);
-                        }
-                    }
-                }
-                var2188 = false;
-            }
-            if (!var2188) {
+            if (!this.cd._hasSetF(1656750080, 0.03 * this.cd.baseFps, false)) {
                 this._level.fx.chargeGiantEye(r, this.leftEyePoint.x, this.leftEyePoint.y, 15229200);
                 this._level.fx.chargeGiantEye(r, this.rightEyePoint.x, this.rightEyePoint.y, 15229200);
                 this._level.fx.warnGiantLaserBeam(r, this.leftEyePoint.x, this.leftEyePoint.y, this.leftEyeTargetX, toY, 15229200);
@@ -2630,7 +2464,6 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var v: Float;
         var var19: (Void -> Void);
         var var127: (Void -> Void);
-        var cdInst: tool.Cooldown.CdInst;
         var NOISE_FREQS: Array<Float> = [1.0, 2.0, 4.0, 8.0, 16.0, 32.0];
         var NOISE_WEIGHTS: Array<Float> = [0.2, 0.5, 1.0, 0.7, 0.5, 0.4];
         var wid: Int = this.combatZoneCXMax - this.combatZoneCXMin >> 1;
@@ -2647,25 +2480,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.delayer.addS(null, var127, 3.0 + v * 2.0);
         }
         var cd2: tool.Cooldown = this.cd;
-        var var140: Float = Math.ffloor(3.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1633681408);
-        if (get2 == null || !(var140 < get2.frames) || !false) {
-            if (var140 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var140;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(-1633681408, var140);
-                    cd2.fastCheck.set(-1633681408, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(-1633681408, 3.0 * this.cd.baseFps, false);
         var oldSkill: OldSkill = super.getOldSkill("laserVise");
         var secToFrames2: Float = oldSkill.secToFrames(10.0);
         oldSkill.coolDownF = secToFrames2;
@@ -2743,30 +2558,10 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public override function onScream(): Void {
-        var cdInst: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         super.onScream();
         this._level.viewport.shakeS(3.0, 3.0, 3.0);
         var cd2: tool.Cooldown = this.cd;
-        var var43: Float = Math.ffloor(2.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1602224128);
-        if (get2 == null || !(var43 < get2.frames) || !false) {
-            if (var43 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var43;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1602224128, var43);
-                    cd2.fastCheck.set(1602224128, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(1602224128, 2.0 * this.cd.baseFps, false);
         var audioTmp2 = this._level.lAudio;
         var loaderTmp2 = hxd.Res.get_loader();
         audioTmp2.playEvent((cast loaderTmp2.loadCache("sfx/cine/rtc_giant_shout.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
@@ -2779,25 +2574,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 viewport2.set_zoom(cast(var1, Float));
             }, null, 1.1, null, 1500.0).update(viewport2.updateSizes);
             var cd3: tool.Cooldown = this.cd;
-            var var75: Float = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
-            var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(1837105152);
-            if (get3 == null || !(var75 < get3.frames) || !false) {
-                if (var75 <= 0.0 && get3 != null) {
-                    if (get3 != null) {
-                        cd3.cdList.remove(get3);
-                        get3.frames = 0.0;
-                        cd3.fastCheck.remove(get3.k);
-                    }
-                } else {
-                    if (get3 != null) {
-                        get3.frames = var75;
-                    } else {
-                        cdInst2 = new tool.Cooldown.CdInst(1837105152, var75);
-                        cd3.fastCheck.set(1837105152, cdInst2);
-                        cd3.cdList.push(cdInst2);
-                    }
-                }
-            }
+            cd3._setF(1837105152, 0.5 * this.cd.baseFps, false);
         }
     }
 
@@ -3104,32 +2881,13 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public function fxChargeBulletGrid(uid: Int, x: Float, y: Float, radius: Float, ratio: Float, c: Int): Void {
         var var17: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         var cd2: tool.Cooldown = this.cd;
         var var47: Int = -1631584256 | (uid & 2097151);
         var var48: Float = 0.02 * this.cd.baseFps;
         if (cd2.fastCheck.exists(var47)) {
             var17 = true;
         } else {
-            var var51: Float = Math.ffloor(var48 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(var47);
-            if (get2 == null || !(var51 < get2.frames) || !false) {
-                if (var51 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var51;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(var47, var51);
-                        cd2.fastCheck.set(var47, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(var47, var48, false);
             var17 = false;
         }
         if (var17) {
@@ -4676,29 +4434,10 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public static function __anon_29550(inf: __ClosureCtx_14883, atk: Float): Void {
-        var cdInst: tool.Cooldown.CdInst;
         var cd2: tool.Cooldown = (switch (inf) { case __ClosureCtx_14883.Ctx(_, _, __param): __param; }).cd;
         var var5: Float = cast((switch (inf) { case __ClosureCtx_14883.Ctx(__param, _, _): __param; }).props.duration, Float);
         var5 *= (switch (inf) { case __ClosureCtx_14883.Ctx(_, _, __param): __param; }).cd.baseFps;
-        var var37: Float = Math.ffloor(var5 * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1077936128);
-        if (get2 == null || !(var37 < get2.frames) || !false) {
-            if (var37 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var37;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1077936128, var37);
-                    cd2.fastCheck.set(1077936128, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(1077936128, var5, false);
         (switch (inf) { case __ClosureCtx_14883.Ctx(_, __param, _): __param; }).playReleaseSfx(null, null, false, 0.0, null);
         var e: Event = (switch (inf) { case __ClosureCtx_14883.Ctx(_, _, __param): __param; })._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_giant_laser_loop.wav", hxd.res.Sound) : hxd.res.Sound), 0.5, null, null);
         e.holdWhile((switch (inf) { case __ClosureCtx_14883.Ctx(_, _, __param): __param; }).isLasering, true, 0.2, null);

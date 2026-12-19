@@ -204,7 +204,6 @@ class GenericCell extends en.Loot {
 
     public override function pickUp(h: en.Hero): Void {
         var var48: Null<Int>;
-        var var82: CdInst;
         super.pickUp(h);
         h.addCells(this.value, this.disableStats);
         (cast this.magnetedTo : en.Hero).setHeadMode(tool.HeadMode.Electric(this.cell.coreColor, this.cell.outColor), 0.5, null);
@@ -220,36 +219,7 @@ class GenericCell extends en.Loot {
         super.destroy();
         if (!this._level.cd.fastCheck.exists(130023424)) {
             var cd2: Cooldown = this._level.cd;
-            var var61: Float = Math.ffloor(0.1 * this._level.cd.baseFps * 1000.0) / 1000.0;
-            var var25: CdInst = cd2._getCdObject(130023424);
-            if (var25 == null || !(var61 < var25.frames) || !false) {
-                if (var61 <= 0.0) {
-                    if (var25 != null) {
-                        cd2.cdList.remove(var25);
-                        var25.frames = 0.0;
-                        var25.cb = null;
-                        cd2.fastCheck.remove(var25.k);
-                    }
-                } else {
-                    cd2.fastCheck.set(130023424, true);
-                    if (var25 != null) {
-                        var25.frames = var61;
-                    } else {
-                        cd2.cdList.push(new CdInst(130023424, var61));
-                    }
-                }
-                if (null != null) {
-                    if (var61 <= 0.0) {
-                        (null : () -> Dynamic)();
-                    } else {
-                        var82 = cd2._getCdObject(130023424);
-                        if (var82 == null) {
-                            throw 'cannot bind onComplete(${130023424}): cooldown ${130023424} isn\'t running';
-                        }
-                        var82.cb = null;
-                    }
-                }
-            }
+            cd2._setCd(130023424, 0.1 * this._level.cd.baseFps, null);
             var audioRecv = Audio.ME;
             var loader: hxd.res.Loader = hxd.Res.get_loader();
             audioRecv.playUIEvent((cast loader.loadCache("sfx/inter/absorb.wav", hxd.res.Sound) : hxd.res.Sound), null);
@@ -296,8 +266,6 @@ class GenericCell extends en.Loot {
     }
 
     public override function postUpdate(): Void {
-        var var16: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         super.postUpdate();
         if (!this.magneting) {
             var spr2: HSprite = this.spr;
@@ -315,33 +283,7 @@ class GenericCell extends en.Loot {
         var cell3: UpgradeCell = this.cell;
         cell3.posChanged = true;
         cell3.y = this.spr.y - this.hei * 0.5;
-        var cd2: tool.Cooldown = this.cd;
-        var var64: Float = 0.06 * this.cd.baseFps;
-        if (cd2.fastCheck.exists(417333248)) {
-            var16 = true;
-        } else {
-            var var71: Float = Math.ffloor(var64 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(417333248);
-            if (get2 == null || !(var71 < get2.frames) || !false) {
-                if (var71 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var71;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(417333248, var71);
-                        cd2.fastCheck.set(417333248, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
-            var16 = false;
-        }
-        if (!var16) {
+        if (!this.cd._hasSetF(417333248, 0.06 * this.cd.baseFps, false)) {
             var var89: Float = this.dx + this.bdx;
             var var92: Float = this.dy + this.bdy;
             this._level.fx.cell(this.cell.x, this.cell.y, (var89 < 0.0 ? -var89 : var89) + (var92 < 0.0 ? -var92 : var92), this.smokeColor, (pr.Level.inlineL41(this._level.entitiesByClass, 58390) : Array<Dynamic>).length >= 4);

@@ -344,44 +344,8 @@ class Scorpio extends en.Mob {
     }
 
     public override function postUpdate(): Void {
-        var var9: Bool;
-        var var27: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var43: Bool;
         super.postUpdate();
-        if (this.cd.fastCheck.exists(262144000)) {
-            var cd2: tool.Cooldown = this.cd;
-            var var21: Float = 0.06 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(507510784)) {
-                var9 = true;
-            } else {
-                var27 = Math.ffloor(var21 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(507510784);
-                if (get2 == null || !(var27 < get2.frames) || !false) {
-                    if (var27 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var27;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(507510784, var27);
-                            cd2.fastCheck.set(507510784, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var9 = false;
-            }
-            var43 = !var9;
-        } else {
-            var43 = false;
-        }
-        if (var43) {
+        if (this.cd.fastCheck.exists(262144000) && !this.cd._hasSetF(507510784, 0.06 * this.cd.baseFps, false)) {
             this._level.fx.riseFromGround((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.cd._getRatio(262144000), null);
         }
     }

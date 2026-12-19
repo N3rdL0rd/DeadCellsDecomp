@@ -19,7 +19,6 @@ class SpeedRunner extends en.Pet {
         var kind2: tool.InventItemKind;
         var var17: String = "";
         var var20: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; };
-        var cdInst: tool.Cooldown.CdInst;
         this.color = 2415519;
         super(lvl, x, y, p, i);
         super.disableAllPhysics();
@@ -68,25 +67,7 @@ class SpeedRunner extends en.Pet {
         var propsFrict: Null<Float> = var20.props.frict;
         this.frict = cast(propsFrict, Float);
         var cd2: tool.Cooldown = this.cd;
-        var var63: Float = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(689963008);
-        if (get2 == null || !(var63 < get2.frames) || !false) {
-            if (var63 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var63;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(689963008, var63);
-                    cd2.fastCheck.set(689963008, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(689963008, 0.5 * this.cd.baseFps, false);
     }
 
     public override function initGfx(): Void {
@@ -114,11 +95,6 @@ class SpeedRunner extends en.Pet {
 
     public override function postUpdate(): Void {
         var c: Int;
-        var var22: Bool;
-        var var68: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var84: Bool;
         super.postUpdate();
         var spr2: HSprite = this.spr;
         spr2.posChanged = true;
@@ -137,38 +113,7 @@ class SpeedRunner extends en.Pet {
             c = this.color;
         }
         this._level.fx.tailLine(this, c, 0.2, 1.0, 1.0, cast 0, this.hei * 0.5);
-        if (this.isBuffingHero()) {
-            var cd2: tool.Cooldown = this.cd;
-            var var62: Float = 0.03 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(692060160)) {
-                var22 = true;
-            } else {
-                var68 = Math.ffloor(var62 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(692060160);
-                if (get2 == null || !(var68 < get2.frames) || !false) {
-                    if (var68 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var68;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(692060160, var68);
-                            cd2.fastCheck.set(692060160, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var22 = false;
-            }
-            var84 = !var22;
-        } else {
-            var84 = false;
-        }
-        if (var84) {
+        if (this.isBuffingHero() && !this.cd._hasSetF(692060160, 0.03 * this.cd.baseFps, false)) {
             this._level.fx.powerLink((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (cast this.parent : en.Hero).get_headX(), (cast this.parent : en.Hero).get_headY(), 0.0, 6895050, 0.35);
         }
     }
@@ -206,7 +151,6 @@ class SpeedRunner extends en.Pet {
         var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind5: tool.InventItemKind;
         var var164: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; };
-        var cdInst: tool.Cooldown.CdInst;
         this._level.fx.smallIceExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 6895050);
         this._level.fx.powerLink((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (cast this.parent : en.Hero).get_headX(), (cast this.parent : en.Hero).get_headY(), 0.0, 6895050, 0.8);
         var cd2: tool.Cooldown = this.cd;
@@ -389,25 +333,7 @@ class SpeedRunner extends en.Pet {
                 var73 = this._baseInfCache;
             }
         }
-        var var178: Float = Math.ffloor(Const.scaleHeroValueToTier(var73.props.duration, (cast this.parent : en.Hero).getRelevantTierFor(this.item)) * cd3.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(666894336);
-        if (get2 == null || !(var178 < get2.frames) || !false) {
-            if (var178 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var178;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(666894336, var178);
-                    cd2.fastCheck.set(666894336, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(666894336, Const.scaleHeroValueToTier(var73.props.duration, (cast this.parent : en.Hero).getRelevantTierFor(this.item)) * cd3.baseFps, false);
     }
 
     public function isBuffingHero(): Bool {
@@ -415,10 +341,6 @@ class SpeedRunner extends en.Pet {
     }
 
     public override function fixedUpdate(): Void {
-        var var9: Bool;
-        var var51: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var parent2: Entity;
         var var74: Float;
         var parent3: Entity;
@@ -521,33 +443,7 @@ class SpeedRunner extends en.Pet {
         var var602: Float;
         super.fixedUpdate();
         if (!super.aiLocked()) {
-            var cd2: tool.Cooldown = this.cd;
-            var var48: Float = 0.2 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(694157312)) {
-                var9 = true;
-            } else {
-                var51 = Math.ffloor(var48 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(694157312);
-                if (get2 == null || !(var51 < get2.frames) || !false) {
-                    if (var51 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var51;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(694157312, var51);
-                            cd2.fastCheck.set(694157312, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var9 = false;
-            }
-            if (!var9) {
+            if (!this.cd._hasSetF(694157312, 0.2 * this.cd.baseFps, false)) {
                 parent2 = this.parent;
                 var74 = (parent2.cx + parent2.xr) * 24.0 - this.parent.dir * 25;
                 parent3 = this.parent;

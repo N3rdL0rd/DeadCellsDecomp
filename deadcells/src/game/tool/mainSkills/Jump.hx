@@ -213,7 +213,6 @@ class Jump extends tool.Cooldown.HeroMainSkill {
         var var10: Bool;
         var var29: Int;
         var heroCd: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
         super.onStart();
         var map2: LevelMap = this.hero._level.map;
         var var24: Int = this.hero.cx + (this.hero.cy - 3) * map2.wid;
@@ -237,12 +236,7 @@ class Jump extends tool.Cooldown.HeroMainSkill {
         } else {
             if (this.hero.affects[14].length <= 0) {
                 heroCd = this.hero.cd;
-                get2 = heroCd.fastCheck.get(734003200);
-                if (get2 != null) {
-                    heroCd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    heroCd.fastCheck.remove(get2.k);
-                }
+                heroCd._unsetK(734003200);
                 this.normalJump();
             } else {
                 super.cancel();
@@ -252,7 +246,6 @@ class Jump extends tool.Cooldown.HeroMainSkill {
 
     public function normalJump(): Void {
         var var8: User;
-        var cdInst: tool.Cooldown.CdInst;
         this.hero.heroSignals.jumpSignal.dispatch(false);
         var hero2: en.Hero = this.hero;
         if (hero2._level == null) {
@@ -266,25 +259,7 @@ class Jump extends tool.Cooldown.HeroMainSkill {
         if (Main.ME.options.holdToJump) {
             this.blackboard.isHoldJumpLock = true;
             var cd2: tool.Cooldown = this.cd;
-            var var38: Float = Math.ffloor(this.holdNormalJumpLock * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1174405120);
-            if (get2 == null || !(var38 < get2.frames) || !false) {
-                if (var38 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var38;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(1174405120, var38);
-                        cd2.fastCheck.set(1174405120, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(1174405120, this.holdNormalJumpLock * this.cd.baseFps, false);
         }
     }
 

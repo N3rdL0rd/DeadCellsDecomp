@@ -28,29 +28,10 @@ class RetractableSpikesChallenge extends en.ltrap.RetractableSpikes {
     }
 
     public override function onHitHero(): Void {
-        var cdInst: tool.Cooldown.CdInst;
         super.onHitHero();
         var challengeRoom: en.MIChallengeRoom = (pr.Level.inlineL41(this._level.entitiesByClass, 37352) : Array<Dynamic>)[0];
         var cd2: tool.Cooldown = this.cd;
-        var var25: Float = Math.ffloor(0.25 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(952107008);
-        if (get2 == null || !(var25 < get2.frames) || !false) {
-            if (var25 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var25;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(952107008, var25);
-                    cd2.fastCheck.set(952107008, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(952107008, 0.25 * this.cd.baseFps, false);
         if (challengeRoom != null) {
             challengeRoom.endChallenge();
         }
@@ -64,9 +45,6 @@ class RetractableSpikesChallenge extends en.ltrap.RetractableSpikes {
     public override function postUpdate(): Void {
         var var49: Bool;
         var var9: Bool;
-        var var33: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         super.postUpdate();
         if (!this.cd.fastCheck.exists(165675008) && this.inGround) {
             var49 = false;
@@ -76,25 +54,7 @@ class RetractableSpikesChallenge extends en.ltrap.RetractableSpikes {
             if (cd2.fastCheck.exists(954204160)) {
                 var9 = true;
             } else {
-                var33 = Math.ffloor(var27 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(954204160);
-                if (get2 == null || !(var33 < get2.frames) || !false) {
-                    if (var33 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var33;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(954204160, var33);
-                            cd2.fastCheck.set(954204160, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
+                cd2._setF(954204160, var27, false);
                 var9 = false;
             }
             var49 = !var9;

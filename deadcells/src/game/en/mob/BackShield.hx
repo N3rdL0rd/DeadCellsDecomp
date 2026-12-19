@@ -356,44 +356,11 @@ class BackShield extends en.Mob {
     }
 
     public override function applyAttackResult(a: tool.atk.AttackData): Void {
-        var var12: Bool;
-        var var46: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var var111: Null<Float>;
         var cd3: tool.Cooldown;
-        var var142: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         super.applyAttackResult(a);
         if (a.hitResult == HitResult.Block) {
-            var cd2: tool.Cooldown = this.cd;
-            var var43: Float = 0.2 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(515899392)) {
-                var12 = true;
-            } else {
-                var46 = Math.ffloor(var43 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(515899392);
-                if (get2 == null || !(var46 < get2.frames) || !false) {
-                    if (var46 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var46;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(515899392, var46);
-                            cd2.fastCheck.set(515899392, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var12 = false;
-            }
-            if (!var12) {
+            if (!this.cd._hasSetF(515899392, 0.2 * this.cd.baseFps, false)) {
                 this._level.fx.hitLines((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, -this.dir, 16777215, null);
             }
             var audioTmp1 = this._level.lAudio;
@@ -415,25 +382,7 @@ class BackShield extends en.Mob {
                     this.delayedVolte = null;
                 }
                 cd3 = this.cd;
-                var142 = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
-                get3 = cd3.fastCheck.get(2134900736);
-                if (get3 == null || !(var142 < get3.frames) || !false) {
-                    if (var142 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            cd3.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            cd3.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var142;
-                        } else {
-                            cdInst2 = new tool.Cooldown.CdInst(2134900736, var142);
-                            cd3.fastCheck.set(2134900736, cdInst2);
-                            cd3.cdList.push(cdInst2);
-                        }
-                    }
-                }
+                cd3._setF(2134900736, this.cd.baseFps, false);
                 super.lockAiS(0.3);
             }
         }
@@ -448,30 +397,11 @@ class BackShield extends en.Mob {
     }
 
     public function ccRepel(e: Entity): Void {
-        var cdInst: tool.Cooldown.CdInst;
         e.removeAllAffects(3);
         e.cancelVelocities();
         e.bump(-e.dir * 0.3, 0.0, null);
         var cd2: tool.Cooldown = this.cd;
-        var var26: Float = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(591396864);
-        if (get2 == null || !(var26 < get2.frames) || !false) {
-            if (var26 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var26;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(591396864, var26);
-                    cd2.fastCheck.set(591396864, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(591396864, 0.5 * this.cd.baseFps, false);
     }
 
     public override function behaviourAi(): Void {
@@ -496,13 +426,6 @@ class BackShield extends en.Mob {
         var pf: Platform;
         var var130: Float;
         var d: Int;
-        var cd2: tool.Cooldown;
-        var var134: Float;
-        var var35: Bool;
-        var var141: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var157: Bool;
         var mvWalk: tool.mv.MobWalk;
         var aTarget2: Entity;
         var var160: Int;
@@ -608,38 +531,7 @@ class BackShield extends en.Mob {
                             var115 = (var130 < 0.0 ? -var130 : var130);
                         }
                         d = Std.int(var115);
-                        if (d < minDist) {
-                            cd2 = this.cd;
-                            var134 = 1.2 * this.cd.baseFps;
-                            if (cd2.fastCheck.exists(2136997888)) {
-                                var35 = true;
-                            } else {
-                                var141 = Math.ffloor(var134 * 1000.0) / 1000.0;
-                                get2 = cd2.fastCheck.get(2136997888);
-                                if (get2 == null || !(var141 < get2.frames) || !false) {
-                                    if (var141 <= 0.0 && get2 != null) {
-                                        if (get2 != null) {
-                                            cd2.cdList.remove(get2);
-                                            get2.frames = 0.0;
-                                            cd2.fastCheck.remove(get2.k);
-                                        }
-                                    } else {
-                                        if (get2 != null) {
-                                            get2.frames = var141;
-                                        } else {
-                                            cdInst = new tool.Cooldown.CdInst(2136997888, var141);
-                                            cd2.fastCheck.set(2136997888, cdInst);
-                                            cd2.cdList.push(cdInst);
-                                        }
-                                    }
-                                }
-                                var35 = false;
-                            }
-                            var157 = !var35;
-                        } else {
-                            var157 = false;
-                        }
-                        if (var157 && !super.hasSkillCharging()) {
+                        if (d < minDist && !this.cd._hasSetF(2136997888, 1.2 * this.cd.baseFps, false) && !super.hasSkillCharging()) {
                             mvWalk = super.get_mvWalk();
                             aTarget2 = this.aTarget;
                             if (aTarget2 == null) {

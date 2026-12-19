@@ -238,9 +238,6 @@ class JumpCastlevania extends tool.mainSkills.Jump {
         var hero4: en.Hero;
         var dy2: Float;
         var eDy: Float;
-        var cdInst: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
-        var cdInst3: tool.Cooldown.CdInst;
         super.normalJump();
         var hero2: en.Hero = this.hero;
         if (hero2.collisionMode == CollisionMode.Ladder || hero2.collisionMode == CollisionMode.WallGrab) {
@@ -371,67 +368,13 @@ class JumpCastlevania extends tool.mainSkills.Jump {
         }
         this.hero._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/hero/jump.wav", hxd.res.Sound) : hxd.res.Sound), 0.5, null, null);
         var cd2: tool.Cooldown = this.cd;
-        var var290: Float = Math.ffloor(0.85 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1226833920);
-        if (get2 == null || !(var290 < get2.frames) || !false) {
-            if (var290 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var290;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1226833920, var290);
-                    cd2.fastCheck.set(1226833920, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(1226833920, 0.85 * this.cd.baseFps, false);
         if (!isNeutral) {
             this.hero.tempFrict = 1.0;
             var heroCd: tool.Cooldown = this.hero.cd;
-            var var321: Float = Math.ffloor(0.85 * this.hero.cd.baseFps * 1000.0) / 1000.0;
-            var get3: tool.Cooldown.CdInst = heroCd.fastCheck.get(1231028224);
-            if (get3 == null || !(var321 < get3.frames) || !false) {
-                if (var321 <= 0.0 && get3 != null) {
-                    if (get3 != null) {
-                        heroCd.cdList.remove(get3);
-                        get3.frames = 0.0;
-                        heroCd.fastCheck.remove(get3.k);
-                    }
-                } else {
-                    if (get3 != null) {
-                        get3.frames = var321;
-                    } else {
-                        cdInst2 = new tool.Cooldown.CdInst(1231028224, var321);
-                        heroCd.fastCheck.set(1231028224, cdInst2);
-                        heroCd.cdList.push(cdInst2);
-                    }
-                }
-            }
+            heroCd._setF(1231028224, 0.85 * this.hero.cd.baseFps, false);
             var heroCd2: tool.Cooldown = this.hero.cd;
-            var var352: Float = Math.ffloor(0.85 * this.hero.cd.baseFps * 1000.0) / 1000.0;
-            var get4: tool.Cooldown.CdInst = heroCd2.fastCheck.get(1233125376);
-            if (get4 == null || !(var352 < get4.frames) || !false) {
-                if (var352 <= 0.0 && get4 != null) {
-                    if (get4 != null) {
-                        heroCd2.cdList.remove(get4);
-                        get4.frames = 0.0;
-                        heroCd2.fastCheck.remove(get4.k);
-                    }
-                } else {
-                    if (get4 != null) {
-                        get4.frames = var352;
-                    } else {
-                        cdInst3 = new tool.Cooldown.CdInst(1233125376, var352);
-                        heroCd2.fastCheck.set(1233125376, cdInst3);
-                        heroCd2.cdList.push(cdInst3);
-                    }
-                }
-            }
+            heroCd2._setF(1233125376, 0.85 * this.hero.cd.baseFps, false);
         }
     }
 
@@ -450,31 +393,13 @@ class JumpCastlevania extends tool.mainSkills.Jump {
         var anim: AnimManager;
         var var128: Bool;
         var heroCd3: tool.Cooldown;
-        var var143: Float;
-        var get5: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var cd2: tool.Cooldown = this.cd;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1226833920);
-        if (get2 != null) {
-            cd2.cdList.remove(get2);
-            get2.frames = 0.0;
-            cd2.fastCheck.remove(get2.k);
-        }
+        cd2._unsetK(1226833920);
         this.hero.tempFrict = -1.0;
         var heroCd: tool.Cooldown = this.hero.cd;
-        var get3: tool.Cooldown.CdInst = heroCd.fastCheck.get(1231028224);
-        if (get3 != null) {
-            heroCd.cdList.remove(get3);
-            get3.frames = 0.0;
-            heroCd.fastCheck.remove(get3.k);
-        }
+        heroCd._unsetK(1231028224);
         var heroCd2: tool.Cooldown = this.hero.cd;
-        var get4: tool.Cooldown.CdInst = heroCd2.fastCheck.get(1233125376);
-        if (get4 != null) {
-            heroCd2.cdList.remove(get4);
-            get4.frames = 0.0;
-            heroCd2.fastCheck.remove(get4.k);
-        }
+        heroCd2._unsetK(1233125376);
         if (this.hero.spr != null) {
             var hero2: en.Hero = this.hero;
             if (hero2._level != null) {
@@ -544,25 +469,7 @@ class JumpCastlevania extends tool.mainSkills.Jump {
             if (var128) {
                 this.hero.spr.get_anim().play("richterMode_backflip_end", null, null);
                 heroCd3 = this.hero.cd;
-                var143 = Math.ffloor(0.2 * this.hero.cd.baseFps * 1000.0) / 1000.0;
-                get5 = heroCd3.fastCheck.get(1233125376);
-                if (get5 == null || !(var143 < get5.frames) || !false) {
-                    if (var143 <= 0.0 && get5 != null) {
-                        if (get5 != null) {
-                            heroCd3.cdList.remove(get5);
-                            get5.frames = 0.0;
-                            heroCd3.fastCheck.remove(get5.k);
-                        }
-                    } else {
-                        if (get5 != null) {
-                            get5.frames = var143;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(1233125376, var143);
-                            heroCd3.fastCheck.set(1233125376, cdInst);
-                            heroCd3.cdList.push(cdInst);
-                        }
-                    }
-                }
+                heroCd3._setF(1233125376, 0.2 * this.hero.cd.baseFps, false);
             }
         }
     }

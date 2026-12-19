@@ -1991,7 +1991,6 @@ class AnathemaProjectile extends Entity {
     public override function postUpdate(): Void {
         var spr4: HSprite;
         var var11: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         super.postUpdate();
         if (this.dx != 0.0 || this.dy != 0.0) {
             var spr2: HSprite = this.spr;
@@ -2012,25 +2011,7 @@ class AnathemaProjectile extends Entity {
         if (cd2.fastCheck.exists(377487360)) {
             var11 = true;
         } else {
-            var var41: Float = Math.ffloor(var36 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(377487360);
-            if (get2 == null || !(var41 < get2.frames) || !false) {
-                if (var41 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var41;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(377487360, var41);
-                        cd2.fastCheck.set(377487360, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(377487360, var36, false);
             var11 = false;
         }
         if (!var11 && this.canTouch) {

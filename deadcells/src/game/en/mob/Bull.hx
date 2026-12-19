@@ -287,7 +287,6 @@ class Bull extends en.Mob {
         atk.addFrontRect(50.0, 3.0, null, null, null);
         atk.canUseOn = (e) -> this.get_pf() != null && e.get_pf() == this.get_pf();
         atk.dynOnExecute = function(this_) {
-        var cdInst: tool.Cooldown.CdInst;
         var play2: AnimManager = this.spr.get_anim().play("atkB", null, null);
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = 0.5;
@@ -302,25 +301,7 @@ class Bull extends en.Mob {
         fx.animYr = 0.7;
         this.get_mvWalk().hJump(this.dir * (cast(this.infCharge.props.distance, Float) + 50.0), 0.0, 2.5, false);
         var cd2: tool.Cooldown = this.cd;
-        var var123: Float = Math.ffloor(2.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(134217728);
-        if (get2 == null || !(var123 < get2.frames) || !false) {
-            if (var123 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var123;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(134217728, var123);
-                    cd2.fastCheck.set(134217728, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(134217728, 2.0 * this.cd.baseFps, false);
         return;
     };
         atk.dynOnChargeStart = function(): Void {
@@ -330,12 +311,7 @@ class Bull extends en.Mob {
 
     public function interruptCharge(): Void {
         var cd2: tool.Cooldown = this.cd;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(134217728);
-        if (get2 != null) {
-            cd2.cdList.remove(get2);
-            get2.frames = 0.0;
-            cd2.fastCheck.remove(get2.k);
-        }
+        cd2._unsetK(134217728);
         this.currentTarget = null;
         super.get_mvWalk().cancelJump();
     }
@@ -357,19 +333,13 @@ class Bull extends en.Mob {
 
     public override function fixedUpdate(): Void {
         var cd2: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
         var var12: LevelMap;
         var colData: Int;
         super.fixedUpdate();
         if (this.cd.fastCheck.exists(134217728)) {
             if (this.dx >= -0.1 && this.dx <= 0.1) {
                 cd2 = this.cd;
-                get2 = cd2.fastCheck.get(134217728);
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
+                cd2._unsetK(134217728);
                 if (this.currentTarget != null) {
                     if (this._level == null) {
                         var12 = null;

@@ -22,7 +22,6 @@ class RandomLoopPainting extends en.deco.paintings.AnimatedPaintingBase {
 
     public function randomAnimCheck(): Void {
         var var22: Float;
-        var cdInst: tool.Cooldown.CdInst;
         if (this.cd.fastCheck.exists(828375040)) {
             return;
         }
@@ -40,25 +39,7 @@ class RandomLoopPainting extends en.deco.paintings.AnimatedPaintingBase {
         }
         var delay: Float = minDelayS2 + var39 * var22;
         var cd2: tool.Cooldown = this.cd;
-        var var47: Float = Math.ffloor(delay * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(828375040);
-        if (get2 == null || !(var47 < get2.frames) || !false) {
-            if (var47 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var47;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(828375040, var47);
-                    cd2.fastCheck.set(828375040, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(828375040, delay * this.cd.baseFps, false);
     }
 
     public override function getCLID(): Int {

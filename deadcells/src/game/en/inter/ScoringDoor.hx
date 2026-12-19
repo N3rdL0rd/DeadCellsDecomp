@@ -326,9 +326,6 @@ class ScoringDoor extends en.Interactive {
         var byCd2: tool.Cooldown;
         var get2: tool.Cooldown.CdInst;
         var var269: Float;
-        var var281: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         super.onActivate(by, longPress);
         if (this._level == null) {
             var6 = null;
@@ -604,25 +601,7 @@ class ScoringDoor extends en.Interactive {
                     } else {
                         var269 = get2.frames;
                     }
-                    var281 = Math.ffloor(var269 / by.cd.baseFps * 0.7 * byCd2.baseFps * 1000.0) / 1000.0;
-                    get3 = byCd.fastCheck.get(226492416);
-                    if (get3 == null || !(var281 < get3.frames) || !false) {
-                        if (var281 <= 0.0 && get3 != null) {
-                            if (get3 != null) {
-                                byCd.cdList.remove(get3);
-                                get3.frames = 0.0;
-                                byCd.fastCheck.remove(get3.k);
-                            }
-                        } else {
-                            if (get3 != null) {
-                                get3.frames = var281;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(226492416, var281);
-                                byCd.fastCheck.set(226492416, cdInst);
-                                byCd.cdList.push(cdInst);
-                            }
-                        }
-                    }
+                    byCd._setF(226492416, var269 / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
                     by.lastSay.hideBg();
                     by.lastSay.tf.set_textColor(16777215);
                 }

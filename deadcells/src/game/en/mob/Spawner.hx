@@ -400,8 +400,6 @@ class Spawner extends en.Mob {
     }
 
     public override function fixedUpdate(): Void {
-        var var13: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         var var24: Bool;
         var all: Array<tool.CPoint>;
         var pf: Platform;
@@ -430,9 +428,6 @@ class Spawner extends en.Mob {
         var var277: Float;
         var var281: Bool;
         var cd3: tool.Cooldown;
-        var var290: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var dh2: tool.DecisionHelper;
         var elementsCount2: Int;
         var var325: Float;
@@ -446,19 +441,10 @@ class Spawner extends en.Mob {
         var var382: tool.DecisionHelper.DecisionElement;
         var maxChildren: Int;
         var cd4: tool.Cooldown;
-        var var418: Float;
-        var get4: tool.Cooldown.CdInst;
-        var cdInst3: tool.Cooldown.CdInst;
         var pt: tool.CPoint;
         var cd5: tool.Cooldown;
         var var449: Int;
-        var var458: Float;
-        var get5: tool.Cooldown.CdInst;
-        var cdInst4: tool.Cooldown.CdInst;
         var cd6: tool.Cooldown;
-        var var488: Float;
-        var get6: tool.Cooldown.CdInst;
-        var cdInst5: tool.Cooldown.CdInst;
         var tx: Float;
         var ty: Int;
         var dr2: Float;
@@ -470,33 +456,7 @@ class Spawner extends en.Mob {
         var sprScaleX: Float = this.spr.scaleX;
         spr2.posChanged = true;
         spr2.scaleX = (sprScaleX < 0.0 ? -sprScaleX : sprScaleX);
-        var cd2: tool.Cooldown = this.cd;
-        var var73: Float = 0.1 * this.cd.baseFps;
-        if (cd2.fastCheck.exists(1002438656)) {
-            var13 = true;
-        } else {
-            var var78: Float = Math.ffloor(var73 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1002438656);
-            if (get2 == null || !(var78 < get2.frames) || !false) {
-                if (var78 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var78;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(1002438656, var78);
-                        cd2.fastCheck.set(1002438656, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
-            var13 = false;
-        }
-        if (!var13) {
+        if (!this.cd._hasSetF(1002438656, 0.1 * this.cd.baseFps, false)) {
             var life2: Int = this.life;
             if (this._infos == null) {
                 this._infos = Data.mob.byId.get(this.type);
@@ -577,25 +537,7 @@ class Spawner extends en.Mob {
                             closest = e1;
                         }
                         cd3 = this.cd;
-                        var290 = Math.ffloor(5.0 * this.cd.baseFps * 1000.0) / 1000.0;
-                        get3 = cd3.fastCheck.get(-2082471936);
-                        if (get3 == null || !(var290 < get3.frames) || !false) {
-                            if (var290 <= 0.0 && get3 != null) {
-                                if (get3 != null) {
-                                    cd3.cdList.remove(get3);
-                                    get3.frames = 0.0;
-                                    cd3.fastCheck.remove(get3.k);
-                                }
-                            } else {
-                                if (get3 != null) {
-                                    get3.frames = var290;
-                                } else {
-                                    cdInst2 = new tool.Cooldown.CdInst(-2082471936, var290);
-                                    cd3.fastCheck.set(-2082471936, cdInst2);
-                                    cd3.cdList.push(cdInst2);
-                                }
-                            }
-                        }
+                        cd3._setF(-2082471936, 5.0 * this.cd.baseFps, false);
                         dh2 = this.dh;
                         elementsCount2 = dh2.elementsCount;
                         for (var59 in 0...elementsCount2) {
@@ -632,70 +574,16 @@ class Spawner extends en.Mob {
                 maxChildren = (this.cd.fastCheck.exists(-2082471936) ? 3 : 1);
                 if (children >= maxChildren) {
                     cd4 = this.cd;
-                    var418 = Math.ffloor((1.0 + Math.random() * 0.5) * this.cd.baseFps * 1000.0) / 1000.0;
-                    get4 = cd4.fastCheck.get(-2080374784);
-                    if (get4 == null || !(var418 < get4.frames) || !false) {
-                        if (var418 <= 0.0 && get4 != null) {
-                            if (get4 != null) {
-                                cd4.cdList.remove(get4);
-                                get4.frames = 0.0;
-                                cd4.fastCheck.remove(get4.k);
-                            }
-                        } else {
-                            if (get4 != null) {
-                                get4.frames = var418;
-                            } else {
-                                cdInst3 = new tool.Cooldown.CdInst(-2080374784, var418);
-                                cd4.fastCheck.set(-2080374784, cdInst3);
-                                cd4.cdList.push(cdInst3);
-                            }
-                        }
-                    }
+                    cd4._setF(-2080374784, (1.0 + Math.random() * 0.5) * this.cd.baseFps, false);
                 } else {
                     if (!this.cd.fastCheck.exists(-2080374784)) {
                         pt = this.dh.getBest();
                         if (pt != null) {
                             cd5 = this.cd;
                             var449 = 436207616 | (pt.cx & 2097151);
-                            var458 = Math.ffloor(5.0 * this.cd.baseFps * 1000.0) / 1000.0;
-                            get5 = cd5.fastCheck.get(var449);
-                            if (get5 == null || !(var458 < get5.frames) || !false) {
-                                if (var458 <= 0.0 && get5 != null) {
-                                    if (get5 != null) {
-                                        cd5.cdList.remove(get5);
-                                        get5.frames = 0.0;
-                                        cd5.fastCheck.remove(get5.k);
-                                    }
-                                } else {
-                                    if (get5 != null) {
-                                        get5.frames = var458;
-                                    } else {
-                                        cdInst4 = new tool.Cooldown.CdInst(var449, var458);
-                                        cd5.fastCheck.set(var449, cdInst4);
-                                        cd5.cdList.push(cdInst4);
-                                    }
-                                }
-                            }
+                            cd5._setF(var449, 5.0 * this.cd.baseFps, false);
                             cd6 = this.cd;
-                            var488 = Math.ffloor((0.4 + Math.random() * 0.4) * this.cd.baseFps * 1000.0) / 1000.0;
-                            get6 = cd6.fastCheck.get(-2080374784);
-                            if (get6 == null || !(var488 < get6.frames) || !false) {
-                                if (var488 <= 0.0 && get6 != null) {
-                                    if (get6 != null) {
-                                        cd6.cdList.remove(get6);
-                                        get6.frames = 0.0;
-                                        cd6.fastCheck.remove(get6.k);
-                                    }
-                                } else {
-                                    if (get6 != null) {
-                                        get6.frames = var488;
-                                    } else {
-                                        cdInst5 = new tool.Cooldown.CdInst(-2080374784, var488);
-                                        cd6.fastCheck.set(-2080374784, cdInst5);
-                                        cd6.cdList.push(cdInst5);
-                                    }
-                                }
-                            }
+                            cd6._setF(-2080374784, (0.4 + Math.random() * 0.4) * this.cd.baseFps, false);
                             tx = (pt.cx + 0.5) * 24.0;
                             ty = (pt.cy + 1) * 24;
                             this._level.fx.liquidLine((this.cx + this.xr) * 24.0 + 33 * (tx < (this.cx + this.xr) * 24.0 ? -1 : 1), (this.cy + this.yr) * 24.0 - 51.0, tx, ty, 16088594, 10634812);

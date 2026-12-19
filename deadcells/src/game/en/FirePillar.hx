@@ -13,7 +13,6 @@ class FirePillar extends Entity {
     public var pillarHei: Float;
 
     public function new(dooku: en.mob.boss.DookuBeast, skillName: String, cx: Int, cy: Int, pillarWid: Float, pillarHei: Float, delay: Float, dookuPf: en.inter.DookuBreakableFloor) {
-        var cdInst: tool.Cooldown.CdInst;
         super(dooku._level, cx, cy);
         this.xr = 0.0;
         this.dooku = dooku;
@@ -23,25 +22,7 @@ class FirePillar extends Entity {
         super.disableAllPhysics();
         this.isAlwaysUpdated = true;
         var cd2: tool.Cooldown = this.cd;
-        var var28: Float = Math.ffloor(delay * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1633681408);
-        if (get2 == null || !(var28 < get2.frames) || !false) {
-            if (var28 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var28;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1633681408, var28);
-                    cd2.fastCheck.set(1633681408, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(1633681408, delay * this.cd.baseFps, false);
         if (dookuPf != null) {
             this.dookuPf = dookuPf;
         }

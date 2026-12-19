@@ -920,29 +920,10 @@ class BatKamikazeTemplate extends en.mob.Bat {
     }
 
     public override function behaviourAi(): Void {
-        var cdInst: tool.Cooldown.CdInst;
         this.offAng += 0.25 * this.offAngDir;
         if (!this.cd.fastCheck.exists(2122317824)) {
             var cd2: tool.Cooldown = this.cd;
-            var var33: Float = Math.ffloor((1.0 + Math.random() * 0.5) * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(2122317824);
-            if (get2 == null || !(var33 < get2.frames) || !false) {
-                if (var33 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var33;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(2122317824, var33);
-                        cd2.fastCheck.set(2122317824, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(2122317824, (1.0 + Math.random() * 0.5) * this.cd.baseFps, false);
             this.offAngDir = Std.random(2) * 2 - 1;
         }
         if (this.aTarget != null && this.awake) {
@@ -953,11 +934,6 @@ class BatKamikazeTemplate extends en.mob.Bat {
     }
 
     public override function fixedUpdate(): Void {
-        var var9: Bool;
-        var var46: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var62: Bool;
         var var75: Float;
         var var81: Float;
         var var90: Float;
@@ -976,38 +952,7 @@ class BatKamikazeTemplate extends en.mob.Bat {
             this.dx *= 0.5;
             this.dy *= 0.5;
         }
-        if (!this.awake) {
-            var cd2: tool.Cooldown = this.cd;
-            var var42: Float = 0.1 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(2124414976)) {
-                var9 = true;
-            } else {
-                var46 = Math.ffloor(var42 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(2124414976);
-                if (get2 == null || !(var46 < get2.frames) || !false) {
-                    if (var46 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var46;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(2124414976, var46);
-                            cd2.fastCheck.set(2124414976, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var9 = false;
-            }
-            var62 = !var9;
-        } else {
-            var62 = false;
-        }
-        if (var62) {
+        if (!this.awake && !this.cd._hasSetF(2124414976, 0.1 * this.cd.baseFps, false)) {
             for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 12619) : Array<en.mob.BatKamikazeTemplate>)) {
                 if (e != this && e.life > 0 && !e.destroyed && !e.awake) {
                     if (e == null) {

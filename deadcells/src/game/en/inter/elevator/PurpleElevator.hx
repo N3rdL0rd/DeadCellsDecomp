@@ -147,7 +147,6 @@ class PurpleElevator extends SimpleElevator {
     public function cineShake(): Void {
         var var5: (Void -> Float);
         var var7: ((Float) -> Void);
-        var cdInst: tool.Cooldown.CdInst;
         var tw2: Tweenie = this.tw;
         var var4: (Void -> Dynamic) = () -> this.cineRotation;
         if (var4 == null) {
@@ -159,25 +158,7 @@ class PurpleElevator extends SimpleElevator {
         var7 = var6;
         var _tween: Tween = tw2.create_(var5, var7, null, 0.03, TType.TShakeBoth, cast 1000);
         var cd2: tool.Cooldown = this.cd;
-        var var28: Float = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1138753536);
-        if (get2 == null || !(var28 < get2.frames) || !false) {
-            if (var28 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var28;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1138753536, var28);
-                    cd2.fastCheck.set(1138753536, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(1138753536, this.cd.baseFps, false);
     }
 
     public override function postUpdate(): Void {

@@ -33,9 +33,6 @@ class Freeze extends tool.Cooldown.Weapon {
         var e1: Entity;
         var a: tool.atk.AttackData;
         var e1Cd: tool.Cooldown;
-        var var163: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         super.onExecute();
         super.playReleaseSfx(null, null, false, null, null);
         var d: Int = 0;
@@ -90,25 +87,7 @@ class Freeze extends tool.Cooldown.Weapon {
                 e1.setAffectS(23, var153);
                 if (f > 0.0) {
                     e1Cd = e1.cd;
-                    var163 = Math.ffloor(18.0 * e1.cd.baseFps * 1000.0) / 1000.0;
-                    get2 = e1Cd.fastCheck.get(1465909248);
-                    if (get2 == null || !(var163 < get2.frames) || !false) {
-                        if (var163 <= 0.0 && get2 != null) {
-                            if (get2 != null) {
-                                e1Cd.cdList.remove(get2);
-                                get2.frames = 0.0;
-                                e1Cd.fastCheck.remove(get2.k);
-                            }
-                        } else {
-                            if (get2 != null) {
-                                get2.frames = var163;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(1465909248, var163);
-                                e1Cd.fastCheck.set(1465909248, cdInst);
-                                e1Cd.cdList.push(cdInst);
-                            }
-                        }
-                    }
+                    e1Cd._setF(1465909248, 18.0 * e1.cd.baseFps, false);
                 } else {
                     e1.popText(GetText.inlineL113(Lang.t, "Résiste", null), 16748823);
                 }

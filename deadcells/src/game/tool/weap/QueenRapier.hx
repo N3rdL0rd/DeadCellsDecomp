@@ -146,34 +146,13 @@ class QueenRapier extends tool.Cooldown.Weapon {
 
     public function queenStrike(target: Entity, x: Float, y: Float, angle: Float): Void {
         var var14: Bool;
-        var var108: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         if (target != null && target.life > 0 && !target.destroyed) {
             var targetCd: tool.Cooldown = target.cd;
             var var103: Float = 0.1 * target.cd.baseFps;
             if (targetCd.fastCheck.exists(1390411776)) {
                 var14 = true;
             } else {
-                var108 = Math.ffloor(var103 * 1000.0) / 1000.0;
-                get2 = targetCd.fastCheck.get(1390411776);
-                if (get2 == null || !(var108 < get2.frames) || !false) {
-                    if (var108 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            targetCd.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            targetCd.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var108;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(1390411776, var108);
-                            targetCd.fastCheck.set(1390411776, cdInst);
-                            targetCd.cdList.push(cdInst);
-                        }
-                    }
-                }
+                targetCd._setF(1390411776, var103, false);
                 var14 = false;
             }
         } else {

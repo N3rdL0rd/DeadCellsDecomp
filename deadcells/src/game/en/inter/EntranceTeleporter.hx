@@ -91,38 +91,8 @@ class EntranceTeleporter extends en.Interactive {
     }
 
     public override function postUpdate(): Void {
-        var var9: Bool;
-        var cdInst: tool.Cooldown.CdInst;
-        var var21: Float;
-        var get2: tool.Cooldown.CdInst;
         super.postUpdate();
-        var cd2: tool.Cooldown = this.cd;
-        var var18: Float = 0.06 * this.cd.baseFps;
-        if (cd2.fastCheck.exists(423624704)) {
-            var9 = true;
-        } else {
-            var21 = Math.ffloor(var18 * 1000.0) / 1000.0;
-            get2 = cd2.fastCheck.get(423624704);
-            if (get2 == null || !(var21 < get2.frames) || !false) {
-                if (var21 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var21;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(423624704, var21);
-                        cd2.fastCheck.set(423624704, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
-            var9 = false;
-        }
-        if (!var9) {
+        if (!this.cd._hasSetF(423624704, 0.06 * this.cd.baseFps, false)) {
             this._level.fx.entranceTeleporter((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - 31.200000000000003, 16763904);
         }
     }
@@ -132,9 +102,6 @@ class EntranceTeleporter extends en.Interactive {
         var hCd2: tool.Cooldown;
         var get2: tool.Cooldown.CdInst;
         var var19: Float;
-        var var38: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var var26: String = GetText.inlineL113(Lang.t, "Ca ne semble pas fonctionner.", null);
         if (h.life > 0 && !h.destroyed) {
             h.say(var26, null, null, null);
@@ -147,25 +114,7 @@ class EntranceTeleporter extends en.Interactive {
                 } else {
                     var19 = get2.frames;
                 }
-                var38 = Math.ffloor(var19 / h.cd.baseFps * 0.7 * hCd2.baseFps * 1000.0) / 1000.0;
-                get3 = hCd.fastCheck.get(226492416);
-                if (get3 == null || !(var38 < get3.frames) || !false) {
-                    if (var38 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            hCd.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            hCd.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var38;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(226492416, var38);
-                            hCd.fastCheck.set(226492416, cdInst);
-                            hCd.cdList.push(cdInst);
-                        }
-                    }
-                }
+                hCd._setF(226492416, var19 / h.cd.baseFps * 0.7 * hCd2.baseFps, false);
                 h.lastSay.hideBg();
                 h.lastSay.tf.set_textColor(16777215);
             }

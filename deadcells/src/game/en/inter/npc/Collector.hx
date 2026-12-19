@@ -65,9 +65,6 @@ class Collector extends en.inter.npc.CollectorPanelNpc {
         var cd3: tool.Cooldown;
         var get2: tool.Cooldown.CdInst;
         var var20: Float;
-        var var41: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         super.onGreet(h);
         super.lookAt(h);
         if (this.progress == 0) {
@@ -85,25 +82,7 @@ class Collector extends en.inter.npc.CollectorPanelNpc {
                     } else {
                         var20 = get2.frames;
                     }
-                    var41 = Math.ffloor(var20 / this.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
-                    get3 = cd2.fastCheck.get(226492416);
-                    if (get3 == null || !(var41 < get3.frames) || !false) {
-                        if (var41 <= 0.0 && get3 != null) {
-                            if (get3 != null) {
-                                cd2.cdList.remove(get3);
-                                get3.frames = 0.0;
-                                cd2.fastCheck.remove(get3.k);
-                            }
-                        } else {
-                            if (get3 != null) {
-                                get3.frames = var41;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(226492416, var41);
-                                cd2.fastCheck.set(226492416, cdInst);
-                                cd2.cdList.push(cdInst);
-                            }
-                        }
-                    }
+                    cd2._setF(226492416, var20 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                     this.lastSay.hideBg();
                     this.lastSay.tf.set_textColor(16777215);
                 }
@@ -114,7 +93,6 @@ class Collector extends en.inter.npc.CollectorPanelNpc {
     public override function fixedUpdate(): Void {
         var var10: User;
         var cd2: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
         super.fixedUpdate();
         if (this.cd.fastCheck.exists(524288000) && !this._level.game.hasCinematic()) {
             if (this._level == null) {
@@ -124,12 +102,7 @@ class Collector extends en.inter.npc.CollectorPanelNpc {
             }
             if (var10.story.getNpcProgress(this.npcId) == 1) {
                 cd2 = this.cd;
-                get2 = cd2.fastCheck.get(524288000);
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
+                cd2._unsetK(524288000);
                 new LeaveCollector(this._level.game.hero, this);
             }
         }

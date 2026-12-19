@@ -267,7 +267,6 @@ class Hand extends en.mob.boss.giant.HandBase {
         var var239: Bool;
         var var47: (Void -> Void);
         var cd2: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
         var oldSkill3: OldSkill;
         this.hasGravity = false;
         if (this.cd.fastCheck.exists(1084227584)) {
@@ -363,12 +362,7 @@ class Hand extends en.mob.boss.giant.HandBase {
                 this._level.viewport.shakeS(0.0, 3.0, 2.0);
                 this._level.viewport.bumpAng(1.57, 6.0);
                 cd2 = this.cd;
-                get2 = cd2.fastCheck.get(1080033280);
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
+                cd2._unsetK(1080033280);
                 super.lockAiS(inf.lockAiAfter);
                 super.cancelVelocities();
                 this.delayer.addS("resetAction", this.resetAction, inf.lockAiAfter);
@@ -406,18 +400,13 @@ class Hand extends en.mob.boss.giant.HandBase {
         var var206: (Void -> Void);
         var oldSkill: OldSkill;
         var cd2: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
         var dlen: Float;
         var targetX: Float;
         var var283: Float;
         var var289: Float;
         var var298: Float;
         var cd3: tool.Cooldown;
-        var var313: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var cd4: tool.Cooldown;
-        var get4: tool.Cooldown.CdInst;
         this.hasGravity = false;
         var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("stompHell");
         if (this.cd.fastCheck.exists(142606336)) {
@@ -495,12 +484,7 @@ class Hand extends en.mob.boss.giant.HandBase {
                     }
                     Std.downcast(oldSkill, tool.skill.OldMobSkill).playHitSfx(null, null, false, 0.0, null);
                     cd2 = this.cd;
-                    get2 = cd2.fastCheck.get(144703488);
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
+                    cd2._unsetK(144703488);
                     super.cancelVelocities();
                     this.consecutiveStompCount--;
                 }
@@ -514,36 +498,13 @@ class Hand extends en.mob.boss.giant.HandBase {
                     var298 = (this.giant.combatZoneCYMax - 1 - 8) * 24;
                     if (Math.sqrt((var283 - targetX) * (var283 - targetX) + (var289 - var298) * (var289 - var298)) < 2.0) {
                         cd3 = this.cd;
-                        var313 = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-                        get3 = cd3.fastCheck.get(144703488);
-                        if (get3 == null || !(var313 < get3.frames) || !false) {
-                            if (var313 <= 0.0 && get3 != null) {
-                                if (get3 != null) {
-                                    cd3.cdList.remove(get3);
-                                    get3.frames = 0.0;
-                                    cd3.fastCheck.remove(get3.k);
-                                }
-                            } else {
-                                if (get3 != null) {
-                                    get3.frames = var313;
-                                } else {
-                                    cdInst = new tool.Cooldown.CdInst(144703488, var313);
-                                    cd3.fastCheck.set(144703488, cdInst);
-                                    cd3.cdList.push(cdInst);
-                                }
-                            }
-                        }
+                        cd3._setF(144703488, 99999.0 * this.cd.baseFps, false);
                     }
                 } else {
                     super.lockAiS(inf.lockAiAfter);
                     this.delayer.addS("resetAction", this.resetAction, inf.lockAiAfter);
                     cd4 = this.cd;
-                    get4 = cd4.fastCheck.get(142606336);
-                    if (get4 != null) {
-                        cd4.cdList.remove(get4);
-                        get4.frames = 0.0;
-                        cd4.fastCheck.remove(get4.k);
-                    }
+                    cd4._unsetK(142606336);
                 }
             }
         }
@@ -797,28 +758,9 @@ class Hand extends en.mob.boss.giant.HandBase {
     }
 
     public override function doSuperCharge(inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, atk: tool.skill.OldMobSkill): Void {
-        var cdInst: tool.Cooldown.CdInst;
         this.superCharges++;
         var cd2: tool.Cooldown = this.cd;
-        var var30: Float = Math.ffloor(inf.lockAiAfter * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(20971520);
-        if (get2 == null || !(var30 < get2.frames) || !false) {
-            if (var30 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var30;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(20971520, var30);
-                    cd2.fastCheck.set(20971520, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(20971520, inf.lockAiAfter * this.cd.baseFps, false);
         this.delayer.addS("resetAction", this.resetAction, inf.lockAiAfter);
         this.giant.updateSuperCharges(this.right, this.superCharges);
         atk.playReleaseSfx(null, null, false, 0.0, null);
@@ -831,60 +773,22 @@ class Hand extends en.mob.boss.giant.HandBase {
     }
 
     public override function doStompHell(inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, atk: tool.skill.OldMobSkill): Void {
-        var cdInst: tool.Cooldown.CdInst;
         super.stopMove();
         this.superCharges = 0;
         this.giant.updateSuperCharges(this.right, this.superCharges);
         this.consecutiveStompCount = en.mob.boss.giant.Hand.N_CONSECUTIVE_STOMPS;
         var cd2: tool.Cooldown = this.cd;
-        var var25: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(142606336);
-        if (get2 == null || !(var25 < get2.frames) || !false) {
-            if (var25 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var25;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(142606336, var25);
-                    cd2.fastCheck.set(142606336, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(142606336, 99999.0 * this.cd.baseFps, false);
     }
 
     public override function startAction(action: en.mob.boss.giant.GHAction): Void {
-        var cdInst: tool.Cooldown.CdInst;
         var var16: en.mob.boss.giant.Hand;
         switch (action) {
             case GH_Grounded:
                 this.giant.onHandGrounded(this);
             case GH_Stomp:
                 var cd2: tool.Cooldown = this.cd;
-                var var21: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-                var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1088421888);
-                if (get2 == null || !(var21 < get2.frames) || !false) {
-                    if (var21 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var21;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(1088421888, var21);
-                            cd2.fastCheck.set(1088421888, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
+                cd2._setF(1088421888, 99999.0 * this.cd.baseFps, false);
             case GH_ShootGrid:
                 if (this.laserViseOnlyOnNextShoot) {
                     if (this.right) {
@@ -906,12 +810,7 @@ class Hand extends en.mob.boss.giant.HandBase {
         }
         Std.downcast(oldSkill, tool.skill.OldMobSkill).prepareOnOwnerTarget(null, null);
         var cd2: tool.Cooldown = this.cd;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1088421888);
-        if (get2 != null) {
-            cd2.cdList.remove(get2);
-            get2.frames = 0.0;
-            cd2.fastCheck.remove(get2.k);
-        }
+        cd2._unsetK(1088421888);
     }
 
     public override function interruptSkills(): Void {

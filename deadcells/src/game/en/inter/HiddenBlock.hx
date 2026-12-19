@@ -258,8 +258,6 @@ class HiddenBlock extends en.Interactive {
         var var37: String = "";
         var var173: Bool;
         var var49: h2d.Tile = cast null;
-        var cdInst: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var var80: LibGroup;
         var var311: String;
         var pivot2: SpritePivot;
@@ -394,47 +392,11 @@ class HiddenBlock extends en.Interactive {
         var e1: en.inter.ItemDrop = new en.inter.ItemDrop(this._level, this.cx, this.cy, this.item, true, false);
         e1.init();
         var e1Cd: tool.Cooldown = e1.cd;
-        var var255: Float = Math.ffloor(0.2 * e1.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = e1Cd.fastCheck.get(425721856);
-        if (get2 == null || !(var255 < get2.frames) || !false) {
-            if (var255 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    e1Cd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    e1Cd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var255;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(425721856, var255);
-                    e1Cd.fastCheck.set(425721856, cdInst);
-                    e1Cd.cdList.push(cdInst);
-                }
-            }
-        }
+        e1Cd._setF(425721856, 0.2 * e1.cd.baseFps, false);
         e1.xr = (this.dir == 1 ? 0.6 : 0.4);
         e1.yr = 1.0;
         var e1Cd2: tool.Cooldown = e1.cd;
-        var var284: Float = Math.ffloor(99999.0 * e1.cd.baseFps * 1000.0) / 1000.0;
-        var get3: tool.Cooldown.CdInst = e1Cd2.fastCheck.get(234881024);
-        if (get3 == null || !(var284 < get3.frames) || !false) {
-            if (var284 <= 0.0 && get3 != null) {
-                if (get3 != null) {
-                    e1Cd2.cdList.remove(get3);
-                    get3.frames = 0.0;
-                    e1Cd2.fastCheck.remove(get3.k);
-                }
-            } else {
-                if (get3 != null) {
-                    get3.frames = var284;
-                } else {
-                    cdInst2 = new tool.Cooldown.CdInst(234881024, var284);
-                    e1Cd2.fastCheck.set(234881024, cdInst2);
-                    e1Cd2.cdList.push(cdInst2);
-                }
-            }
-        }
+        e1Cd2._setF(234881024, 99999.0 * e1.cd.baseFps, false);
         e1.minimapTracking();
         e1.cancelVelocities();
         var spr2: HSprite = this.spr;
@@ -526,12 +488,7 @@ class HiddenBlock extends en.Interactive {
         }
         if (var399) {
             var heroCd: tool.Cooldown = this._level.game.hero.cd;
-            var get4: tool.Cooldown.CdInst = heroCd.fastCheck.get(427819008);
-            if (get4 != null) {
-                heroCd.cdList.remove(get4);
-                get4.frames = 0.0;
-                heroCd.fastCheck.remove(get4.k);
-            }
+            heroCd._unsetK(427819008);
         }
         if (this.outlineShader != null) {
             this.outlineShader.color__.w = 0.0;
@@ -610,11 +567,6 @@ class HiddenBlock extends en.Interactive {
     }
 
     public override function postUpdate(): Void {
-        var var14: Bool;
-        var var96: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var112: Bool;
         var e: tool.Team.TeamIterator;
         var var114: tool.Team;
         var e1: Entity;
@@ -636,21 +588,11 @@ class HiddenBlock extends en.Interactive {
         var var309: Room;
         var var311: LevelMap;
         var heroCd: tool.Cooldown;
-        var var333: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var gameHero2: en.Hero;
         var var362: Float;
         var var364: Float;
         var var374: Float;
         var var389: Float;
-        var cd3: tool.Cooldown;
-        var var399: Float;
-        var var48: Bool;
-        var var407: Float;
-        var get4: tool.Cooldown.CdInst;
-        var cdInst3: tool.Cooldown.CdInst;
-        var var427: Bool;
         super.postUpdate();
         var spr2: HSprite = this.spr;
         spr2.posChanged = true;
@@ -672,38 +614,7 @@ class HiddenBlock extends en.Interactive {
         var back3: HSprite = this.back;
         back3.posChanged = true;
         back3.scaleX = this.spr.scaleX;
-        if (this.item != null) {
-            var cd2: tool.Cooldown = this.cd;
-            var var90: Float = 0.1 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(396361728)) {
-                var14 = true;
-            } else {
-                var96 = Math.ffloor(var90 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(396361728);
-                if (get2 == null || !(var96 < get2.frames) || !false) {
-                    if (var96 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var96;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(396361728, var96);
-                            cd2.fastCheck.set(396361728, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var14 = false;
-            }
-            var112 = !var14;
-        } else {
-            var112 = false;
-        }
-        if (var112) {
+        if (this.item != null && !this.cd._hasSetF(396361728, 0.1 * this.cd.baseFps, false)) {
             var int: Float = 0.0;
             var max: Int = 9;
             if (this._team == null) {
@@ -807,25 +718,7 @@ class HiddenBlock extends en.Interactive {
                             }
                             if (var309.rType != "TubeEntrance") {
                                 heroCd = this._level.game.hero.cd;
-                                var333 = Math.ffloor((cast 25) * this._level.game.hero.cd.baseFps * 1000.0) / 1000.0;
-                                get3 = heroCd.fastCheck.get(427819008);
-                                if (get3 == null || !(var333 < get3.frames) || !false) {
-                                    if (var333 <= 0.0 && get3 != null) {
-                                        if (get3 != null) {
-                                            heroCd.cdList.remove(get3);
-                                            get3.frames = 0.0;
-                                            heroCd.fastCheck.remove(get3.k);
-                                        }
-                                    } else {
-                                        if (get3 != null) {
-                                            get3.frames = var333;
-                                        } else {
-                                            cdInst2 = new tool.Cooldown.CdInst(427819008, var333);
-                                            heroCd.fastCheck.set(427819008, cdInst2);
-                                            heroCd.cdList.push(cdInst2);
-                                        }
-                                    }
-                                }
+                                heroCd._setF(427819008, (cast 25) * this._level.game.hero.cd.baseFps, false);
                             }
                         }
                     }
@@ -844,38 +737,7 @@ class HiddenBlock extends en.Interactive {
                         }
                         var362 = Math.sqrt(var364);
                     }
-                    if (var362 <= 6.0) {
-                        cd3 = this.cd;
-                        var399 = 2.0 * this.cd.baseFps;
-                        if (cd3.fastCheck.exists(398458880)) {
-                            var48 = true;
-                        } else {
-                            var407 = Math.ffloor(var399 * 1000.0) / 1000.0;
-                            get4 = cd3.fastCheck.get(398458880);
-                            if (get4 == null || !(var407 < get4.frames) || !false) {
-                                if (var407 <= 0.0 && get4 != null) {
-                                    if (get4 != null) {
-                                        cd3.cdList.remove(get4);
-                                        get4.frames = 0.0;
-                                        cd3.fastCheck.remove(get4.k);
-                                    }
-                                } else {
-                                    if (get4 != null) {
-                                        get4.frames = var407;
-                                    } else {
-                                        cdInst3 = new tool.Cooldown.CdInst(398458880, var407);
-                                        cd3.fastCheck.set(398458880, cdInst3);
-                                        cd3.cdList.push(cdInst3);
-                                    }
-                                }
-                            }
-                            var48 = false;
-                        }
-                        var427 = !var48;
-                    } else {
-                        var427 = false;
-                    }
-                    if (var427) {
+                    if (var362 <= 6.0 && !this.cd._hasSetF(398458880, 2.0 * this.cd.baseFps, false)) {
                         this._level.fx.secretHint(this.rune.x, this.rune.y, 33023, 1.0);
                     }
                 }
@@ -949,11 +811,6 @@ class HiddenBlock extends en.Interactive {
     }
 
     public override function fixedUpdate(): Void {
-        var var25: Bool;
-        var var46: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var64: Bool;
         super.fixedUpdate();
         if (this.cachedLights != null && this.cachedLights.length > 0) {
             var var5: tool.EntityLight = this.cachedLights[0];
@@ -961,38 +818,7 @@ class HiddenBlock extends en.Interactive {
             var5.invalidateDebug = true;
             var5.l.shader.decayStart__ = var36;
         }
-        if (Main.ME != null && Main.ME.options != null && this.foodKind != FoodKind.Random) {
-            var cd2: tool.Cooldown = this.cd;
-            var cdBaseFps: Float = this.cd.baseFps;
-            if (cd2.fastCheck.exists(452984832)) {
-                var25 = true;
-            } else {
-                var46 = Math.ffloor(cdBaseFps * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(452984832);
-                if (get2 == null || !(var46 < get2.frames) || !false) {
-                    if (var46 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var46;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(452984832, var46);
-                            cd2.fastCheck.set(452984832, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var25 = false;
-            }
-            var64 = !var25;
-        } else {
-            var64 = false;
-        }
-        if (var64) {
+        if (Main.ME != null && Main.ME.options != null && this.foodKind != FoodKind.Random && !this.cd._hasSetF(452984832, this.cd.baseFps, false)) {
             this.patchUsingOptions();
         }
     }

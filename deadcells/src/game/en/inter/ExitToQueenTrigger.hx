@@ -33,7 +33,6 @@ class ExitToQueenTrigger extends en.Interactive {
     }
 
     public function trigger(by: Entity): Void {
-        var cdInst: tool.Cooldown.CdInst;
         if (this._level.game.hasCinematic()) {
             return;
         }
@@ -41,25 +40,7 @@ class ExitToQueenTrigger extends en.Interactive {
             this.used = true;
             new ExitToQueen(this._level.game, this._level.game.hero, this.levelId);
             var cd2: tool.Cooldown = this.cd;
-            var var28: Float = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(52428800);
-            if (get2 == null || !(var28 < get2.frames) || !false) {
-                if (var28 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var28;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(52428800, var28);
-                        cd2.fastCheck.set(52428800, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(52428800, this.cd.baseFps, false);
         }
     }
 

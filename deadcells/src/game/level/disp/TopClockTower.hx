@@ -695,9 +695,6 @@ class TopClockTower extends BiomeDisp {
 
     public override function postUpdate(): Void {
         var var14: Bool;
-        var var83: Float;
-        var var17: CdInst;
-        var var96: CdInst;
         var var106: Bool;
         var var29: (Void -> Float);
         var var31: ((Float) -> Void);
@@ -753,36 +750,7 @@ class TopClockTower extends BiomeDisp {
             if (cd2.fastCheck.exists(452984832)) {
                 var14 = true;
             } else {
-                var83 = Math.ffloor(var78 * 1000.0) / 1000.0;
-                var17 = cd2._getCdObject(452984832);
-                if (var17 == null || !(var83 < var17.frames) || !false) {
-                    if (var83 <= 0.0) {
-                        if (var17 != null) {
-                            cd2.cdList.remove(var17);
-                            var17.frames = 0.0;
-                            var17.cb = null;
-                            cd2.fastCheck.remove(var17.k);
-                        }
-                    } else {
-                        cd2.fastCheck.set(452984832, true);
-                        if (var17 != null) {
-                            var17.frames = var83;
-                        } else {
-                            cd2.cdList.push(new CdInst(452984832, var83));
-                        }
-                    }
-                    if (null != null) {
-                        if (var83 <= 0.0) {
-                            (null : () -> Dynamic)();
-                        } else {
-                            var96 = cd2._getCdObject(452984832);
-                            if (var96 == null) {
-                                throw 'cannot bind onComplete(${452984832}): cooldown ${452984832} isn\'t running';
-                            }
-                            var96.cb = null;
-                        }
-                    }
-                }
+                cd2._setCd(452984832, var78, null);
                 var14 = false;
             }
             var106 = !var14;

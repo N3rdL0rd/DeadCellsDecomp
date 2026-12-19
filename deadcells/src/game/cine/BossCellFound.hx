@@ -180,12 +180,7 @@ class BossCellFound extends GameCinematic {
     }, 0, null);
         this.cm.__add(function() {
         var cCd: tool.Cooldown = c.cd;
-        var get2: tool.Cooldown.CdInst = cCd.fastCheck.get(413138944);
-        if (get2 != null) {
-            cCd.cdList.remove(get2);
-            get2.frames = 0.0;
-            cCd.fastCheck.remove(get2.k);
-        }
+        cCd._unsetK(413138944);
     }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.fx.majorItemCharge((hero.cx + hero.xr) * 24.0, (hero.cy + hero.yr) * 24.0, 13708850, 0.9);

@@ -165,54 +165,13 @@ class Shocker extends en.Mob {
     }
 
     public override function postUpdate(): Void {
-        var var10: Bool;
-        var var43: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var59: Bool;
         super.postUpdate();
-        if (this.cd.fastCheck.exists(-2116026368)) {
-            var cd2: tool.Cooldown = this.cd;
-            var var36: Float = (0.1 + Math.random() * 0.1) * this.cd.baseFps;
-            if (cd2.fastCheck.exists(-2111832064)) {
-                var10 = true;
-            } else {
-                var43 = Math.ffloor(var36 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(-2111832064);
-                if (get2 == null || !(var43 < get2.frames) || !false) {
-                    if (var43 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var43;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(-2111832064, var43);
-                            cd2.fastCheck.set(-2111832064, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var10 = false;
-            }
-            var59 = !var10;
-        } else {
-            var59 = false;
-        }
-        if (var59) {
+        if (this.cd.fastCheck.exists(-2116026368) && !this.cd._hasSetF(-2111832064, (0.1 + Math.random() * 0.1) * this.cd.baseFps, false)) {
             FlashLight.create(this._level, (this.cx + this.xr) * 24.0 + Math.random() * 20.0 * (Std.random(2) * 2 - 1), (this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.random() * 20.0 * (Std.random(2) * 2 - 1), 11742535, 24.0 * (8.0 + Math.random() * 3.0), 1.0 + Math.random(), 0.1 + Math.random() * 0.19999999999999998, null);
         }
         if (!this.cd.fastCheck.exists(-2116026368) && !super.hasSkillCharging() && this.cd.fastCheck.exists(-2113929216)) {
             var cd3: tool.Cooldown = this.cd;
-            var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(-2113929216);
-            if (get3 != null) {
-                cd3.cdList.remove(get3);
-                get3.frames = 0.0;
-                cd3.fastCheck.remove(get3.k);
-            }
+            cd3._unsetK(-2113929216);
             if (this._infos == null) {
                 this._infos = Data.mob.byId.get(this.type);
             }
@@ -222,10 +181,6 @@ class Shocker extends en.Mob {
 
     public override function fixedUpdate(): Void {
         var var73: Bool;
-        var var15: Bool;
-        var var86: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var e: tool.Team.TeamIterator;
         var var105: tool.Team;
         var e1: Entity;
@@ -522,14 +477,7 @@ class Shocker extends en.Mob {
         var var779: Int;
         var tacticTier2: Int;
         var a: tool.atk.AttackData;
-        var var799: Bool;
-        var var804: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var cd4: tool.Cooldown;
-        var var864: Float;
-        var get4: tool.Cooldown.CdInst;
-        var cdInst3: tool.Cooldown.CdInst;
         var propsDistance: Float;
         var var890: Array<h2d.col.IPoint>;
         var var56: LevelMap;
@@ -599,33 +547,7 @@ class Shocker extends en.Mob {
         }
         if (this.cd.fastCheck.exists(-2116026368)) {
             var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("shock");
-            var cd2: tool.Cooldown = this.cd;
-            var var80: Float = 0.25 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(-2109734912)) {
-                var15 = true;
-            } else {
-                var86 = Math.ffloor(var80 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(-2109734912);
-                if (get2 == null || !(var86 < get2.frames) || !false) {
-                    if (var86 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var86;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(-2109734912, var86);
-                            cd2.fastCheck.set(-2109734912, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var15 = false;
-            }
-            if (!var15) {
+            if (!this.cd._hasSetF(-2109734912, 0.25 * this.cd.baseFps, false)) {
                 if (ui.Console.ME.flags.exists("area")) {
                     this._level.fx.debugArea(this.hitArea, null);
                 }
@@ -1076,56 +998,12 @@ class Shocker extends en.Mob {
                     }
                 }
             }
-            var cd3: tool.Cooldown = this.cd;
-            var var795: Float = 0.2 * this.cd.baseFps;
-            if (cd3.fastCheck.exists(-2107637760)) {
-                var799 = true;
-            } else {
-                var804 = Math.ffloor(var795 * 1000.0) / 1000.0;
-                get3 = cd3.fastCheck.get(-2107637760);
-                if (get3 == null || !(var804 < get3.frames) || !false) {
-                    if (var804 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            cd3.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            cd3.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var804;
-                        } else {
-                            cdInst2 = new tool.Cooldown.CdInst(-2107637760, var804);
-                            cd3.fastCheck.set(-2107637760, cdInst2);
-                            cd3.cdList.push(cdInst2);
-                        }
-                    }
-                }
-                var799 = false;
-            }
-            if (!var799) {
+            if (!this.cd._hasSetF(-2107637760, 0.2 * this.cd.baseFps, false)) {
                 this._level.fx.shocker((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, cast(inf.props.distance, Float) * 24.0, 15536702, 6770608);
             }
             if (!this.cd.fastCheck.exists(-2105540608)) {
                 cd4 = this.cd;
-                var864 = Math.ffloor((0.08 + Math.random() * 0.039999999999999994) * this.cd.baseFps * 1000.0) / 1000.0;
-                get4 = cd4.fastCheck.get(-2105540608);
-                if (get4 == null || !(var864 < get4.frames) || !false) {
-                    if (var864 <= 0.0 && get4 != null) {
-                        if (get4 != null) {
-                            cd4.cdList.remove(get4);
-                            get4.frames = 0.0;
-                            cd4.fastCheck.remove(get4.k);
-                        }
-                    } else {
-                        if (get4 != null) {
-                            get4.frames = var864;
-                        } else {
-                            cdInst3 = new tool.Cooldown.CdInst(-2105540608, var864);
-                            cd4.fastCheck.set(-2105540608, cdInst3);
-                            cd4.cdList.push(cdInst3);
-                        }
-                    }
-                }
+                cd4._setF(-2105540608, (0.08 + Math.random() * 0.039999999999999994) * this.cd.baseFps, false);
                 if (this.pts == null) {
                     propsDistance = cast(inf.props.distance, Float);
                     var890 = ([] : Array<h2d.col.IPoint>);
@@ -1270,28 +1148,9 @@ class Shocker extends en.Mob {
     }
 
     public static function __anon_28692(inf: __ClosureCtx_14046, atk: Float): Void {
-        var cdInst: tool.Cooldown.CdInst;
         (switch (inf) { case __ClosureCtx_14046.Ctx(_, _, __param): __param; }).spr.get_anim().stopWithStateAnims();
         (switch (inf) { case __ClosureCtx_14046.Ctx(_, __param, _): __param; }).playReleaseSfx(null, null, false, 0.0, null);
         var cd2: tool.Cooldown = (switch (inf) { case __ClosureCtx_14046.Ctx(_, _, __param): __param; }).cd;
-        var var33: Float = Math.ffloor(cast((switch (inf) { case __ClosureCtx_14046.Ctx(__param, _, _): __param; }).props.duration, Float) * (switch (inf) { case __ClosureCtx_14046.Ctx(_, _, __param): __param; }).cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-2116026368);
-        if (get2 == null || !(var33 < get2.frames) || !false) {
-            if (var33 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var33;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(-2116026368, var33);
-                    cd2.fastCheck.set(-2116026368, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(-2116026368, cast((switch (inf) { case __ClosureCtx_14046.Ctx(__param, _, _): __param; }).props.duration, Float) * (switch (inf) { case __ClosureCtx_14046.Ctx(_, _, __param): __param; }).cd.baseFps, false);
     }
 }

@@ -63,7 +63,6 @@ class TickScytheLeft extends tool.weap.dual.TickScythe {
         var owner11: en.Hero;
         var owner2: en.Hero;
         var e: tool.Team.TeamIterator;
-        var cdInst: tool.Cooldown.CdInst;
         var atk: tool.atk.AttackData;
         var dirBump: Int;
         var var378: Float;
@@ -252,25 +251,7 @@ class TickScytheLeft extends tool.weap.dual.TickScythe {
             anyHit = true;
             if (Std.is(e1, en.Mob)) {
                 var ownerCd: tool.Cooldown = this.owner.cd;
-                var var332: Float = Math.ffloor(cast(this.itemInf.props.duration2, Float) * this.owner.cd.baseFps * 1000.0) / 1000.0;
-                var get2: tool.Cooldown.CdInst = ownerCd.fastCheck.get(1300234240);
-                if (get2 == null || !(var332 < get2.frames) || !false) {
-                    if (var332 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            ownerCd.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            ownerCd.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var332;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(1300234240, var332);
-                            ownerCd.fastCheck.set(1300234240, cdInst);
-                            ownerCd.cdList.push(cdInst);
-                        }
-                    }
-                }
+                ownerCd._setF(1300234240, cast(this.itemInf.props.duration2, Float) * this.owner.cd.baseFps, false);
             }
             atk = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
             atk.setTag(2, this.owner.cd.fastCheck.exists(1298137088));
@@ -310,12 +291,7 @@ class TickScytheLeft extends tool.weap.dual.TickScythe {
             }
         }
         var ownerCd2: tool.Cooldown = this.owner.cd;
-        var get3: tool.Cooldown.CdInst = ownerCd2.fastCheck.get(1298137088);
-        if (get3 != null) {
-            ownerCd2.cdList.remove(get3);
-            get3.frames = 0.0;
-            ownerCd2.fastCheck.remove(get3.k);
-        }
+        ownerCd2._unsetK(1298137088);
         return anyHit;
     }
 

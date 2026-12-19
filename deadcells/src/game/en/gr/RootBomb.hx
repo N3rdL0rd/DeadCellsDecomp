@@ -29,7 +29,6 @@ class RootBomb extends en.gr.GrenadeSkill {
     public override function postUpdate(): Void {
         var var4: Float;
         var var32: Float;
-        var cdInst: tool.Cooldown.CdInst;
         super.postUpdate();
         var fx2: Fx = this._level.fx;
         if (this.spr != null) {
@@ -47,25 +46,7 @@ class RootBomb extends en.gr.GrenadeSkill {
         if (this.prevDir != this.dir) {
             this.prevDir = this.dir;
             var cd2: tool.Cooldown = this.cd;
-            var var45: Float = Math.ffloor(0.05 * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(364904448);
-            if (get2 == null || !(var45 < get2.frames) || !false) {
-                if (var45 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var45;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(364904448, var45);
-                        cd2.fastCheck.set(364904448, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(364904448, 0.05 * this.cd.baseFps, false);
         }
         if (!this.cd.fastCheck.exists(364904448)) {
             this._level.fx.tailLine(this, 11665199, 0.75, 2.0, 0.75, this.radius * this.dir, -this.radius);

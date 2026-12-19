@@ -123,8 +123,6 @@ class ThrowingSpearWeapon extends tool.Cooldown.Weapon {
         var dirToAmmo: Int;
         var map4: LevelMap;
         var var188: Int;
-        var var268: CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var targetAmmo: en.loot.Ammo = null;
         for (a in (cast pr.Level.inlineL41(this.owner._level.entitiesByClass, 60619) : Array<en.loot.Ammo>)) {
             if (a.item == this.item && a._team == pr.Game.ME.hero._team) {
@@ -196,36 +194,7 @@ class ThrowingSpearWeapon extends tool.Cooldown.Weapon {
         this.owner._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/weapon/weapon_throwingspear_tp.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
         var viewport2: Viewport = this.owner._level.viewport;
         var cd2: Pkg_libs_Cooldown = viewport2.cd;
-        var var248: Float = Math.ffloor(0.5 * viewport2.cd.baseFps * 1000.0) / 1000.0;
-        var var64: CdInst = cd2._getCdObject(226492416);
-        if (var64 == null || !(var248 < var64.frames) || !false) {
-            if (var248 <= 0.0) {
-                if (var64 != null) {
-                    cd2.cdList.remove(var64);
-                    var64.frames = 0.0;
-                    var64.cb = null;
-                    cd2.fastCheck.remove(var64.k);
-                }
-            } else {
-                cd2.fastCheck.set(226492416, true);
-                if (var64 != null) {
-                    var64.frames = var248;
-                } else {
-                    cd2.cdList.push(new CdInst(226492416, var248));
-                }
-            }
-            if (null != null) {
-                if (var248 <= 0.0) {
-                    (null : () -> Dynamic)();
-                } else {
-                    var268 = cd2._getCdObject(226492416);
-                    if (var268 == null) {
-                        throw 'cannot bind onComplete(${226492416}): cooldown ${226492416} isn\'t running';
-                    }
-                    var268.cb = null;
-                }
-            }
-        }
+        cd2._setCd(226492416, 0.5 * viewport2.cd.baseFps, null);
         if (!this.owner.safeTpTo(tcx, tcy, txr, 1.0, true)) {
             return;
         }
@@ -238,30 +207,11 @@ class ThrowingSpearWeapon extends tool.Cooldown.Weapon {
         targetAmmo.startMagnet(this.owner);
         targetAmmo.unlock();
         var ownerCd: tool.Cooldown = this.owner.cd;
-        var var327: Float = Math.ffloor(0.2 * this.owner.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = ownerCd.fastCheck.get(1449132032);
-        if (get2 == null || !(var327 < get2.frames) || !false) {
-            if (var327 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    ownerCd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    ownerCd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var327;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1449132032, var327);
-                    ownerCd.fastCheck.set(1449132032, cdInst);
-                    ownerCd.cdList.push(cdInst);
-                }
-            }
-        }
+        ownerCd._setF(1449132032, 0.2 * this.owner.cd.baseFps, false);
     }
 
     public override function onExecute(): Bool {
         var var12: String;
-        var cdInst: tool.Cooldown.CdInst;
         super.onExecute();
         super.consumeAmmo();
         var range: Float = (cast 11) * 0.66;
@@ -320,25 +270,7 @@ class ThrowingSpearWeapon extends tool.Cooldown.Weapon {
         b.onBulletHit = (__lam0: Entity, __lam1: tool.atk.AttackData) -> __anon_36285(__ClosureCtx_23214.Ctx(inf, b, this), __lam0, __lam1);
         if (this.cd.fastCheck.exists(1522532352)) {
             var bCd: tool.Cooldown = b.cd;
-            var var109: Float = Math.ffloor(99999.0 * b.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = bCd.fastCheck.get(1512046592);
-            if (get2 == null || !(var109 < get2.frames) || !false) {
-                if (var109 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        bCd.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        bCd.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var109;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(1512046592, var109);
-                        bCd.fastCheck.set(1512046592, cdInst);
-                        bCd.cdList.push(cdInst);
-                    }
-                }
-            }
+            bCd._setF(1512046592, 99999.0 * b.cd.baseFps, false);
         }
         this.owner._level.fx.shoot(super.get_shootX(), this.get_shootY(), ang, b.getTailColor());
         FlashLight.create(this.owner._level, super.get_shootX(), this.get_shootY(), cast(c, Int), 48.0, 0.8, null, null);

@@ -241,29 +241,10 @@ class StompSkeleton extends en.Mob {
         this.stompGroundXStart = this.cx;
     };
         this.hellStomp.dynOnExecute = function(_arg: Float) {
-        var cdInst: tool.Cooldown.CdInst;
         this.stopMove();
         this.consecutiveStompCount = en.mob.StompSkeleton.N_CONSECUTIVE_STOMPS;
         var arg0Cd: tool.Cooldown = this.cd;
-        var var32: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(142606336);
-        if (get2 == null || !(var32 < get2.frames) || !false) {
-            if (var32 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    arg0Cd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    arg0Cd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var32;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(142606336, var32);
-                    arg0Cd.fastCheck.set(142606336, cdInst);
-                    arg0Cd.cdList.push(cdInst);
-                }
-            }
-        }
+        arg0Cd._setF(142606336, 99999.0 * this.cd.baseFps, false);
         var play2: AnimManager = this.spr.get_anim().play("atkLoad", null, null);
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = 0.5;
@@ -304,7 +285,6 @@ class StompSkeleton extends en.Mob {
         var var181: Bool;
         var var198: (Void -> Void);
         var cd2: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
         var play2: AnimManager;
         var anim: AnimManager;
         var targetX: Float;
@@ -312,9 +292,6 @@ class StompSkeleton extends en.Mob {
         var var306: Float;
         var var312: Float;
         var cd3: tool.Cooldown;
-        var var328: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         this.moveToStep();
         super.fixedUpdate();
         if (this.aTarget != null) {
@@ -400,12 +377,7 @@ class StompSkeleton extends en.Mob {
                     this._level.viewport.bumpAng(1.57, 2.0);
                     this.hellStomp.playHitSfx(null, null, false, 0.0, null);
                     cd2 = this.cd;
-                    get2 = cd2.fastCheck.get(144703488);
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
+                    cd2._unsetK(144703488);
                     super.cancelVelocities();
                     this.consecutiveStompCount--;
                     play2 = this.spr.get_anim().play("atkLand", null, null);
@@ -432,25 +404,7 @@ class StompSkeleton extends en.Mob {
                         if (Math.sqrt((var306 - targetX) * (var306 - targetX) + (var312 - chargeY) * (var312 - chargeY)) < 2.0) {
                             this.stopMove();
                             cd3 = this.cd;
-                            var328 = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-                            get3 = cd3.fastCheck.get(144703488);
-                            if (get3 == null || !(var328 < get3.frames) || !false) {
-                                if (var328 <= 0.0 && get3 != null) {
-                                    if (get3 != null) {
-                                        cd3.cdList.remove(get3);
-                                        get3.frames = 0.0;
-                                        cd3.fastCheck.remove(get3.k);
-                                    }
-                                } else {
-                                    if (get3 != null) {
-                                        get3.frames = var328;
-                                    } else {
-                                        cdInst = new tool.Cooldown.CdInst(144703488, var328);
-                                        cd3.fastCheck.set(144703488, cdInst);
-                                        cd3.cdList.push(cdInst);
-                                    }
-                                }
-                            }
+                            cd3._setF(144703488, 99999.0 * this.cd.baseFps, false);
                             super.setAffectS(63, 99999.0);
                         }
                     } else {
@@ -464,44 +418,8 @@ class StompSkeleton extends en.Mob {
     }
 
     public override function postUpdate(): Void {
-        var var9: Bool;
-        var var31: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var47: Bool;
         super.postUpdate();
-        if (this.cd.fastCheck.exists(144703488)) {
-            var cd2: tool.Cooldown = this.cd;
-            var var6: Float = 0.03 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(597688320)) {
-                var9 = true;
-            } else {
-                var31 = Math.ffloor(var6 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(597688320);
-                if (get2 == null || !(var31 < get2.frames) || !false) {
-                    if (var31 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var31;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(597688320, var31);
-                            cd2.fastCheck.set(597688320, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var9 = false;
-            }
-            var47 = !var9;
-        } else {
-            var47 = false;
-        }
-        if (var47) {
+        if (this.cd.fastCheck.exists(144703488) && !this.cd._hasSetF(597688320, 0.03 * this.cd.baseFps, false)) {
             tool.OnionSkin.fromEntity(this, null, 16737860, 0.4, 0.5);
         }
     }
@@ -524,19 +442,9 @@ class StompSkeleton extends en.Mob {
         super.unlockAi();
         super.lockAiS(this.hellStompInf.lockAiAfter);
         var cd2: tool.Cooldown = this.cd;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(142606336);
-        if (get2 != null) {
-            cd2.cdList.remove(get2);
-            get2.frames = 0.0;
-            cd2.fastCheck.remove(get2.k);
-        }
+        cd2._unsetK(142606336);
         var cd3: tool.Cooldown = this.cd;
-        var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(144703488);
-        if (get3 != null) {
-            cd3.cdList.remove(get3);
-            get3.frames = 0.0;
-            cd3.fastCheck.remove(get3.k);
-        }
+        cd3._unsetK(144703488);
         this.hasGravity = true;
         this.stopMove();
         this.spr.get_anim().stopWithStateAnims();
@@ -550,9 +458,6 @@ class StompSkeleton extends en.Mob {
         var var38: Float;
         var var46: Float;
         var var25: Bool;
-        var var64: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var var77: Bool;
         this._level.fx.behemothAttack(x, y);
         if (this._team == null) {
@@ -572,25 +477,7 @@ class StompSkeleton extends en.Mob {
                 if (e1Cd.fastCheck.exists(var56)) {
                     var25 = true;
                 } else {
-                    var64 = Math.ffloor(var59 * 1000.0) / 1000.0;
-                    get2 = e1Cd.fastCheck.get(var56);
-                    if (get2 == null || !(var64 < get2.frames) || !false) {
-                        if (var64 <= 0.0 && get2 != null) {
-                            if (get2 != null) {
-                                e1Cd.cdList.remove(get2);
-                                get2.frames = 0.0;
-                                e1Cd.fastCheck.remove(get2.k);
-                            }
-                        } else {
-                            if (get2 != null) {
-                                get2.frames = var64;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(var56, var64);
-                                e1Cd.fastCheck.set(var56, cdInst);
-                                e1Cd.cdList.push(cdInst);
-                            }
-                        }
-                    }
+                    e1Cd._setF(var56, var59, false);
                     var25 = false;
                 }
                 var77 = !var25;
@@ -837,7 +724,6 @@ class StompSkeleton extends en.Mob {
 
     public static function __anon_28797(arg0: __ClosureCtx_14183, inf: Float): Void {
         var var14: Int;
-        var cdInst: tool.Cooldown.CdInst;
         (switch (arg0) { case __ClosureCtx_14183.Ctx(_, _, __param): __param; }).playReleaseSfx(null, null, false, 0.0, null);
         var mvWalk: tool.mv.MobWalk = (switch (arg0) { case __ClosureCtx_14183.Ctx(__param, _, _): __param; }).get_mvWalk();
         var aTarget2: Entity = (switch (arg0) { case __ClosureCtx_14183.Ctx(__param, _, _): __param; }).aTarget;
@@ -850,25 +736,7 @@ class StompSkeleton extends en.Mob {
         var propsDistance: Float = cast((switch (arg0) { case __ClosureCtx_14183.Ctx(_, __param, _): __param; }).props.distance, Float);
         mvWalk.hJump(-var14 * propsDistance, 0.5, 1.2, false);
         var cd2: tool.Cooldown = (switch (arg0) { case __ClosureCtx_14183.Ctx(__param, _, _): __param; }).cd;
-        var var59: Float = Math.ffloor(2.0 * (switch (arg0) { case __ClosureCtx_14183.Ctx(__param, _, _): __param; }).cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(562036736);
-        if (get2 == null || !(var59 < get2.frames) || !false) {
-            if (var59 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var59;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(562036736, var59);
-                    cd2.fastCheck.set(562036736, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(562036736, 2.0 * (switch (arg0) { case __ClosureCtx_14183.Ctx(__param, _, _): __param; }).cd.baseFps, false);
         (switch (arg0) { case __ClosureCtx_14183.Ctx(__param, _, _): __param; })._level.fx.landSmoke(((switch (arg0) { case __ClosureCtx_14183.Ctx(__param, _, _): __param; }).cx + (switch (arg0) { case __ClosureCtx_14183.Ctx(__param, _, _): __param; }).xr) * 24.0, ((switch (arg0) { case __ClosureCtx_14183.Ctx(__param, _, _): __param; }).cy + (switch (arg0) { case __ClosureCtx_14183.Ctx(__param, _, _): __param; }).yr) * 24.0, null);
     }
 

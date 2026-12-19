@@ -46,31 +46,12 @@ class SecretTip extends tool.Cooldown.TwitchVote {
     }
 
     public override function onVote(m: tool.TwitchMessage, v: { var aliasOf: String; var cmdId: String; var count: Int; var label: String; var value: Dynamic; }, alias: String): Void {
-        var cdInst: tool.Cooldown.CdInst;
         super.onVote(m, v, alias);
         if (!this.cd.fastCheck.exists(436207616)) {
             this.recentCount = 0;
         }
         var cd2: tool.Cooldown = this.cd;
-        var var30: Float = Math.ffloor(30.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(436207616);
-        if (get2 == null || !(var30 < get2.frames) || !false) {
-            if (var30 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var30;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(436207616, var30);
-                    cd2.fastCheck.set(436207616, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(436207616, 30.0 * this.cd.baseFps, false);
         this.recentCount++;
         var recentCount2: Int = this.recentCount;
         switch (recentCount2) {
@@ -84,8 +65,6 @@ class SecretTip extends tool.Cooldown.TwitchVote {
     }
 
     public override function update(): Void {
-        var var17: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         var t2: Float;
         super.update();
         for (v in this.userVotesTimer) {
@@ -96,33 +75,7 @@ class SecretTip extends tool.Cooldown.TwitchVote {
                 }
             }
         }
-        var cd2: tool.Cooldown = this.cd;
-        var var35: Float = tool.vote.SecretTip.GC_S * this.cd.baseFps;
-        if (cd2.fastCheck.exists(440401920)) {
-            var17 = true;
-        } else {
-            var var40: Float = Math.ffloor(var35 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(440401920);
-            if (get2 == null || !(var40 < get2.frames) || !false) {
-                if (var40 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var40;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(440401920, var40);
-                        cd2.fastCheck.set(440401920, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
-            var17 = false;
-        }
-        if (!var17) {
+        if (!this.cd._hasSetF(440401920, tool.vote.SecretTip.GC_S * this.cd.baseFps, false)) {
             var i: Int = 0;
             while (i < this.userVotesTimer.length) {
                 t2 = this.userVotesTimer[i].t;
@@ -360,16 +313,10 @@ class SecretTip extends tool.Cooldown.TwitchVote {
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         var var8: Array<{ var t: Float; var u: String; }>;
-        var input3: haxe.io.Bytes;
-        var inPos3: Int;
-        var var13: Int;
         var var38: Int;
         var e0: { var t: Float; var u: String; };
         var var17: String;
         var float: Float;
-        var input4: haxe.io.Bytes;
-        var inPos4: Int;
-        var var57: Int;
         var var59: Int;
         var var21: String;
         super.unserialize(__ctx);

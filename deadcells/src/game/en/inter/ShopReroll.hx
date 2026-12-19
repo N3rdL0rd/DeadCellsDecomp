@@ -19,7 +19,6 @@ class ShopReroll extends en.Interactive {
     public var remainUses: Int;
 
     public function new(lvl: pr.Level, x: Int, y: Int, bx: Int) {
-        var cdInst: tool.Cooldown.CdInst;
         super(lvl, x, y);
         this.boothX = bx;
         this.xr = 0.5;
@@ -28,25 +27,7 @@ class ShopReroll extends en.Interactive {
         this.needsLongPress = true;
         super.setAffectS(31, 99999.0);
         var cd2: tool.Cooldown = this.cd;
-        var var28: Float = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(622854144);
-        if (get2 == null || !(var28 < get2.frames) || !false) {
-            if (var28 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var28;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(622854144, var28);
-                    cd2.fastCheck.set(622854144, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(622854144, 0.5 * this.cd.baseFps, false);
         this.remainUses = Std.int(cast 4);
     }
 
@@ -703,8 +684,6 @@ class ShopReroll extends en.Interactive {
     }
 
     public override function postUpdate(): Void {
-        var var12: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         var var84: Int;
         super.postUpdate();
         var icon2: h2d.Bitmap = this.icon;
@@ -720,33 +699,7 @@ class ShopReroll extends en.Interactive {
                 this.permanentLT.hide();
             }
         }
-        var cd2: tool.Cooldown = this.cd;
-        var var58: Float = 0.5 * this.cd.baseFps;
-        if (cd2.fastCheck.exists(624951296)) {
-            var12 = true;
-        } else {
-            var var63: Float = Math.ffloor(var58 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(624951296);
-            if (get2 == null || !(var63 < get2.frames) || !false) {
-                if (var63 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var63;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(624951296, var63);
-                        cd2.fastCheck.set(624951296, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
-            var12 = false;
-        }
-        if (!var12) {
+        if (!this.cd._hasSetF(624951296, 0.5 * this.cd.baseFps, false)) {
             var pText2: Text = this.pText;
             if (this._level.game.data.money >= Std.int(cast 0)) {
                 var84 = cast(Text.COLORS.get("GO"), Int);

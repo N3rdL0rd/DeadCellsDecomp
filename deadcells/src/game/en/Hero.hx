@@ -291,30 +291,11 @@ class Hero extends Entity {
     }
 
     public function reduceDarkness(factor: Float): Void {
-        var cdInst: tool.Cooldown.CdInst;
         if (this.life <= 0 || this.destroyed) {
             return;
         }
         var cd2: tool.Cooldown = this.cd;
-        var var20: Float = Math.ffloor(0.25 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(450887680);
-        if (get2 == null || !(var20 < get2.frames) || !false) {
-            if (var20 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var20;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(450887680, var20);
-                    cd2.fastCheck.set(450887680, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(450887680, 0.25 * this.cd.baseFps, false);
         this.darknessCounter *= 1.0 - factor;
     }
 
@@ -585,7 +566,6 @@ class Hero extends Entity {
     }
 
     public override function init(): Void {
-        var cdInst: tool.Cooldown.CdInst;
         var var29: LevelMap;
         var var38: Bool;
         var var54: User;
@@ -601,25 +581,7 @@ class Hero extends Entity {
         }
         this.speedComboRun = 0.4;
         var cd2: tool.Cooldown = this.cd;
-        var var67: Float = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(773849088);
-        if (get2 == null || !(var67 < get2.frames) || !false) {
-            if (var67 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var67;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(773849088, var67);
-                    cd2.fastCheck.set(773849088, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(773849088, this.cd.baseFps, false);
         this.controller = Boot.ME.controller.createAccess("hero", null);
         this.controller.rightDeadZone = cast 0;
         this.onEquipedItemsChange(false, true);
@@ -1070,11 +1032,6 @@ class Hero extends Entity {
 
     public function setInfection(n: Float, notify: Null<Bool> = true): Void {
         var var40: Float;
-        var var21: Bool;
-        var var62: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var78: Bool;
         if (n == this._level.game.data.heroInfection) {
             return;
         }
@@ -1094,38 +1051,7 @@ class Hero extends Entity {
         var tierInfectionValue: Float = this.getInfectionMax() / this.getTierInfectionCount();
         this._level.game.data.infectionTier = Std.int(this._level.game.data.heroInfection / tierInfectionValue);
         this.refreshInfectionHud();
-        if (oldTier < this._level.game.data.infectionTier) {
-            var cd2: tool.Cooldown = this.cd;
-            var var58: Float = 5.0 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(247463936)) {
-                var21 = true;
-            } else {
-                var62 = Math.ffloor(var58 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(247463936);
-                if (get2 == null || !(var62 < get2.frames) || !false) {
-                    if (var62 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var62;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(247463936, var62);
-                            cd2.fastCheck.set(247463936, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var21 = false;
-            }
-            var78 = !var21;
-        } else {
-            var78 = false;
-        }
-        if (var78) {
+        if (oldTier < this._level.game.data.infectionTier && !this.cd._hasSetF(247463936, 5.0 * this.cd.baseFps, false)) {
             var audioRecv = this._level.lAudio;
             var loader: hxd.res.Loader = hxd.Res.get_loader();
             audioRecv.playEvent((cast loader.loadCache("sfx/gpfeedback/malaise_tier.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
@@ -1139,34 +1065,13 @@ class Hero extends Entity {
 
     public function notifyAboutInfectionTier(notify: Bool): Void {
         var var17: Bool;
-        var var49: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         if (notify && this.life > 0 && !this.destroyed) {
             var cd2: tool.Cooldown = this.cd;
             var var44: Float = cast((cast Data.truelle.byId.get("InfectionTierAnnounceCD") : { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; }).value0, Float) * this.cd.baseFps;
             if (cd2.fastCheck.exists(249561088)) {
                 var17 = true;
             } else {
-                var49 = Math.ffloor(var44 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(249561088);
-                if (get2 == null || !(var49 < get2.frames) || !false) {
-                    if (var49 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var49;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(249561088, var49);
-                            cd2.fastCheck.set(249561088, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
+                cd2._setF(249561088, var44, false);
                 var17 = false;
             }
         } else {
@@ -1353,12 +1258,7 @@ class Hero extends Entity {
         this.weaponsManager.onMobDeath(mob);
         if (this.cd.fastCheck.exists(671088640) && !mob.cd.fastCheck.exists(668991488)) {
             var cd2: tool.Cooldown = this.cd;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(671088640);
-            if (get2 != null) {
-                cd2.cdList.remove(get2);
-                get2.frames = 0.0;
-                cd2.fastCheck.remove(get2.k);
-            }
+            cd2._unsetK(671088640);
             Audio.ME.fadeModalEffect(0.0);
             this._level.lAudio.playEvent(GetAudio.inlineL62(Audio.a, "damned_vigor_success", SoundType.GpFeedback), null, null, null);
         }
@@ -1824,7 +1724,6 @@ class Hero extends Entity {
     }
 
     public function addGoldCombo(v: Int): Void {
-        var cdInst: tool.Cooldown.CdInst;
         if (v < 0) {
             tool.log.LogUtils.logWarning("Try to add negative gold combo amount " + v, cast { fileName: "src/en/Hero.hx", lineNumber: 1133, className: "en.Hero", methodName: "addGoldCombo" });
             return;
@@ -1832,25 +1731,7 @@ class Hero extends Entity {
         var cd2: tool.Cooldown = this.cd;
         var cdBaseFps: Float = this.cd.baseFps;
         if (!cd2.fastCheck.exists(469762048)) {
-            var var38: Float = Math.ffloor(cdBaseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(469762048);
-            if (get2 == null || !(var38 < get2.frames) || !false) {
-                if (var38 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var38;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(469762048, var38);
-                        cd2.fastCheck.set(469762048, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(469762048, cdBaseFps, false);
         }
         this.goldCombo += v;
         var gameHud: HUD = this._level.game.hud;
@@ -2039,12 +1920,7 @@ class Hero extends Entity {
             }
         } else {
             var heroCd: tool.Cooldown = this._level.game.hero.cd;
-            var get2: tool.Cooldown.CdInst = heroCd.fastCheck.get(67108864);
-            if (get2 != null) {
-                heroCd.cdList.remove(get2);
-                get2.frames = 0.0;
-                heroCd.fastCheck.remove(get2.k);
-            }
+            heroCd._unsetK(67108864);
             this.hasRepelling = true;
             this._level.game.hero.removeAllAffects(5);
             this._level.game.hero.setAffectS(5, 0.3);
@@ -5690,9 +5566,6 @@ this.applyHudLockFade();
         var aRawFinalDmg: Float;
         var f: Float;
         var cd7: tool.Cooldown;
-        var var404: Float;
-        var get7: tool.Cooldown.CdInst;
-        var cdInst5: tool.Cooldown.CdInst;
         var var425: Entity;
         var var434: Entity;
         var var447: Int;
@@ -5858,12 +5731,7 @@ this.applyHudLockFade();
             }
         }
         var cd6: tool.Cooldown = this.cd;
-        var get6: tool.Cooldown.CdInst = cd6.fastCheck.get(494927872);
-        if (get6 != null) {
-            cd6.cdList.remove(get6);
-            get6.frames = 0.0;
-            cd6.fastCheck.remove(get6.k);
-        }
+        cd6._unsetK(494927872);
         this.tailUpdate = function() {
         if (this.cd.fastCheck.exists(377487360) && !this.cd.fastCheck.exists(494927872)) {
             this._level.fx.tailLine(this, 16755712, 0.5 * (0.1 + 0.9 * this.cd._getRatio(377487360)), 4.0, null);
@@ -5900,25 +5768,7 @@ this.applyHudLockFade();
                     }
                 }
                 cd7 = this.cd;
-                var404 = Math.ffloor(2.0 * this.cd.baseFps * 1000.0) / 1000.0;
-                get7 = cd7.fastCheck.get(1589641216);
-                if (get7 == null || !(var404 < get7.frames) || !false) {
-                    if (var404 <= 0.0 && get7 != null) {
-                        if (get7 != null) {
-                            cd7.cdList.remove(get7);
-                            get7.frames = 0.0;
-                            cd7.fastCheck.remove(get7.k);
-                        }
-                    } else {
-                        if (get7 != null) {
-                            get7.frames = var404;
-                        } else {
-                            cdInst5 = new tool.Cooldown.CdInst(1589641216, var404);
-                            cd7.fastCheck.set(1589641216, cdInst5);
-                            cd7.cdList.push(cdInst5);
-                        }
-                    }
-                }
+                cd7._setF(1589641216, 2.0 * this.cd.baseFps, false);
             }
             if (a.carrier != null) {
                 var425 = a.carrier;
@@ -6023,47 +5873,9 @@ this.applyHudLockFade();
     }
 
     public function checkCursedWeaponHit(a: tool.atk.AttackData): Void {
-        var cd2: tool.Cooldown;
-        var var48: Float;
-        var var22: Bool;
-        var var54: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var72: Bool;
         if (a.isSuccess() && a.dmgType != DamageType.DarkMatter && !a.hasTag(11)) {
             if (this.affects[32].length > 0 || this.hasWeaponEquipped("EvilSword") || this.hasWeaponEquippedInBackpack("EvilSword")) {
-                if (this._level.game.data.cgData != null && this._level.game.data.cgData.curseHitOnePercent && this.oldLife >= this.maxLife * 0.25) {
-                    cd2 = this.cd;
-                    var48 = (cast 45) * this.cd.baseFps;
-                    if (cd2.fastCheck.exists(765460480)) {
-                        var22 = true;
-                    } else {
-                        var54 = Math.ffloor(var48 * 1000.0) / 1000.0;
-                        get2 = cd2.fastCheck.get(765460480);
-                        if (get2 == null || !(var54 < get2.frames) || !false) {
-                            if (var54 <= 0.0 && get2 != null) {
-                                if (get2 != null) {
-                                    cd2.cdList.remove(get2);
-                                    get2.frames = 0.0;
-                                    cd2.fastCheck.remove(get2.k);
-                                }
-                            } else {
-                                if (get2 != null) {
-                                    get2.frames = var54;
-                                } else {
-                                    cdInst = new tool.Cooldown.CdInst(765460480, var54);
-                                    cd2.fastCheck.set(765460480, cdInst);
-                                    cd2.cdList.push(cdInst);
-                                }
-                            }
-                        }
-                        var22 = false;
-                    }
-                    var72 = !var22;
-                } else {
-                    var72 = false;
-                }
-                if (var72) {
+                if (this._level.game.data.cgData != null && this._level.game.data.cgData.curseHitOnePercent && this.oldLife >= this.maxLife * 0.25 && !this.cd._hasSetF(765460480, (cast 45) * this.cd.baseFps, false)) {
                     this.life = 1;
                     this.oneHitProtectionTrigger();
                     return;
@@ -6330,7 +6142,6 @@ this.applyHudLockFade();
 
     public function endCurse(): Void {
         var var61: String;
-        var cdInst: tool.Cooldown.CdInst;
         var var39: User;
         var count: Int;
         var max: Int;
@@ -6353,25 +6164,7 @@ this.applyHudLockFade();
             audioRecv.playJingle((cast loader.loadCache("sfx/gpfeedback/curse_end.wav", hxd.res.Sound) : hxd.res.Sound));
         }
         var cd2: tool.Cooldown = this.cd;
-        var var83: Float = Math.ffloor(15.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(681574400);
-        if (get2 == null || !(var83 < get2.frames) || !false) {
-            if (var83 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var83;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(681574400, var83);
-                    cd2.fastCheck.set(681574400, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(681574400, 15.0 * this.cd.baseFps, false);
         super.removeAllAffects(32);
         Achievements.setAchievement(EAchievement.FEAT_SURVIVE_CURSE);
         if (this._level == null) {
@@ -6446,50 +6239,12 @@ this.applyHudLockFade();
     }
 
     public function applyDamnedVigorEffect(): Void {
-        var cdInst: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var inf: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; } = Data.item.byId.get("P_DamnedVigor");
         this.life = 1;
         var cd2: tool.Cooldown = this.cd;
-        var var43: Float = Math.ffloor(cast(inf.props.duration, Float) * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(671088640);
-        if (get2 == null || !(var43 < get2.frames) || !false) {
-            if (var43 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var43;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(671088640, var43);
-                    cd2.fastCheck.set(671088640, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(671088640, cast(inf.props.duration, Float) * this.cd.baseFps, false);
         var cd3: tool.Cooldown = this.cd;
-        var var67: Float = Math.ffloor(0.1 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(1583349760);
-        if (get3 == null || !(var67 < get3.frames) || !false) {
-            if (var67 <= 0.0 && get3 != null) {
-                if (get3 != null) {
-                    cd3.cdList.remove(get3);
-                    get3.frames = 0.0;
-                    cd3.fastCheck.remove(get3.k);
-                }
-            } else {
-                if (get3 != null) {
-                    get3.frames = var67;
-                } else {
-                    cdInst2 = new tool.Cooldown.CdInst(1583349760, var67);
-                    cd3.fastCheck.set(1583349760, cdInst2);
-                    cd3.cdList.push(cdInst2);
-                }
-            }
-        }
+        cd3._setF(1583349760, 0.1 * this.cd.baseFps, false);
         this.setPerkCooldownS(null, "P_DamnedVigor", 99999.0);
         this._level.game.log.text(Lang.t.get(inf.name, null), null, Assets.getItem(inf.id), null);
         Audio.ME.fadeModalEffect(1.0);
@@ -6502,17 +6257,10 @@ this.applyHudLockFade();
         var cd2: tool.Cooldown;
         var var95: Float;
         var var21: Bool;
-        var var102: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var var141: Bool;
         var cd3: tool.Cooldown;
-        var var160: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var heroDeathChannel: hxd.snd.Channel;
         var cd4: tool.Cooldown;
-        var get4: tool.Cooldown.CdInst;
         if (a.dmgType == DamageType.Poison) {
             this.life = 1;
             super.removeAllAffects(90);
@@ -6540,25 +6288,7 @@ this.applyHudLockFade();
                 if (cd2.fastCheck.exists(765460480)) {
                     var21 = true;
                 } else {
-                    var102 = Math.ffloor(var95 * 1000.0) / 1000.0;
-                    get2 = cd2.fastCheck.get(765460480);
-                    if (get2 == null || !(var102 < get2.frames) || !false) {
-                        if (var102 <= 0.0 && get2 != null) {
-                            if (get2 != null) {
-                                cd2.cdList.remove(get2);
-                                get2.frames = 0.0;
-                                cd2.fastCheck.remove(get2.k);
-                            }
-                        } else {
-                            if (get2 != null) {
-                                get2.frames = var102;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(765460480, var102);
-                                cd2.fastCheck.set(765460480, cdInst);
-                                cd2.cdList.push(cdInst);
-                            }
-                        }
-                    }
+                    cd2._setF(765460480, var95, false);
                     var21 = false;
                 }
                 var120 = !var21;
@@ -6586,35 +6316,12 @@ this.applyHudLockFade();
                 super.cleanDOT();
                 super.removeAllAffects(28);
                 cd3 = this.cd;
-                var160 = Math.ffloor(1.0 * 1000.0) / 1000.0;
-                get3 = cd3.fastCheck.get(767557632);
-                if (get3 == null || !(var160 < get3.frames) || !false) {
-                    if (var160 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            cd3.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            cd3.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var160;
-                        } else {
-                            cdInst2 = new tool.Cooldown.CdInst(767557632, var160);
-                            cd3.fastCheck.set(767557632, cdInst2);
-                            cd3.cdList.push(cdInst2);
-                        }
-                    }
-                }
+                cd3._setF(767557632, 1.0, false);
                 heroDeathChannel = Audio.ME.playUIEvent(hxd.Res.load(this.get_infos().sounds.death).toSound(), null);
                 new cine.FakeHeroDeath(this, (cast this._level.boss : en.mob.boss.Queen), this.cd.fastCheck.exists(264241152), this._level.boss.getOldSkillInfos("grabHero"), heroDeathChannel);
                 HUD.ME.hide(null);
                 cd4 = this.cd;
-                get4 = cd4.fastCheck.get(1063256064);
-                if (get4 != null) {
-                    cd4.cdList.remove(get4);
-                    get4.frames = 0.0;
-                    cd4.fastCheck.remove(get4.k);
-                }
+                cd4._unsetK(1063256064);
                 return true;
             }
         }
@@ -6639,30 +6346,11 @@ this.applyHudLockFade();
     }
 
     public function deathRespawn(): Void {
-        var cdInst: tool.Cooldown.CdInst;
         if (this.cd.fastCheck.exists(264241152)) {
             this.respawnOnLastStable(false, 0.0);
             this.spr.get_anim().stopWithStateAnims();
             var cd2: tool.Cooldown = this.cd;
-            var var35: Float = Math.ffloor(1.0 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(767557632);
-            if (get2 == null || !(var35 < get2.frames) || !false) {
-                if (var35 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var35;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(767557632, var35);
-                        cd2.fastCheck.set(767557632, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(767557632, 1.0, false);
         }
         this.life = 1;
         this.clearFocus();
@@ -6678,7 +6366,6 @@ this.applyHudLockFade();
     }
 
     public function checkContinueMode(a: tool.atk.AttackData): Bool {
-        var cdInst: tool.Cooldown.CdInst;
         if (this._level.game != null && this._level.game.isBossRush()) {
             return false;
         }
@@ -6690,36 +6377,13 @@ this.applyHudLockFade();
             super.removeAllAffects(28);
             a.addTag(11);
             var cd2: tool.Cooldown = this.cd;
-            var var29: Float = Math.ffloor(99999.0 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(767557632);
-            if (get2 == null || !(var29 < get2.frames) || !false) {
-                if (var29 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var29;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(767557632, var29);
-                        cd2.fastCheck.set(767557632, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(767557632, 99999.0, false);
         } else {
             return false;
         }
         this.onDieDone = true;
         var cd3: tool.Cooldown = this.cd;
-        var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(671088640);
-        if (get3 != null) {
-            cd3.cdList.remove(get3);
-            get3.frames = 0.0;
-            cd3.fastCheck.remove(get3.k);
-        }
+        cd3._unsetK(671088640);
         new HeroDeathContinue(this, this.cd.fastCheck.exists(264241152));
         HUD.ME.hide(null);
         return true;
@@ -8390,8 +8054,6 @@ this.applyHudLockFade();
     }
 
     public override function applyAttackResult(a: tool.atk.AttackData): Void {
-        var cdInst: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var dir: Int;
         var trueDamage: Float;
         var propsUnrallyableDamage: Float;
@@ -8406,49 +8068,13 @@ this.applyHudLockFade();
         }
         this.lastHitTimer = 36.0;
         var cd2: tool.Cooldown = this.cd;
-        var var60: Float = Math.ffloor(this.get_infos().props.rallyLossTick * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1832910848);
-        if (get2 == null || !(var60 < get2.frames) || !false) {
-            if (var60 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var60;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(-1832910848, var60);
-                    cd2.fastCheck.set(-1832910848, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(-1832910848, this.get_infos().props.rallyLossTick * this.cd.baseFps, false);
         var prevLife: Int = this.life;
         super.applyAttackResult(a);
         var preventDeathThreshold: Float = this.maxLife * 0.25;
         if (this.life > 0 && !this.cd.fastCheck.exists(765460480) && this.life < preventDeathThreshold && prevLife >= preventDeathThreshold) {
             var cd3: tool.Cooldown = this.cd;
-            var var88: Float = Math.ffloor(0.6 * this.cd.baseFps * 1000.0) / 1000.0;
-            var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(-1759510528);
-            if (get3 == null || !(var88 < get3.frames) || !false) {
-                if (var88 <= 0.0 && get3 != null) {
-                    if (get3 != null) {
-                        cd3.cdList.remove(get3);
-                        get3.frames = 0.0;
-                        cd3.fastCheck.remove(get3.k);
-                    }
-                } else {
-                    if (get3 != null) {
-                        get3.frames = var88;
-                    } else {
-                        cdInst2 = new tool.Cooldown.CdInst(-1759510528, var88);
-                        cd3.fastCheck.set(-1759510528, cdInst2);
-                        cd3.cdList.push(cdInst2);
-                    }
-                }
-            }
+            cd3._setF(-1759510528, 0.6 * this.cd.baseFps, false);
         }
         this.heroSignals.attackReceivedSignal.dispatch(a);
         if (a.hitResult == HitResult.Block) {
@@ -8697,31 +8323,12 @@ this.applyHudLockFade();
     }
 
     public function landStun(sec: Float, stun: Bool): Void {
-        var cdInst: tool.Cooldown.CdInst;
         if (this.affects[63].length > 0) {
             return;
         }
         this.setAffectS(0, sec);
         var cd2: tool.Cooldown = this.cd;
-        var var41: Float = Math.ffloor((sec + 0.05) * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(65011712);
-        if (get2 == null || !(var41 < get2.frames) || !false) {
-            if (var41 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var41;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(65011712, var41);
-                    cd2.fastCheck.set(65011712, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(65011712, (sec + 0.05) * this.cd.baseFps, false);
         if (stun) {
             this.setAffectS(8, sec);
             this._level.lAudio.playEvent(hxd.Res.load(this.get_infos().sounds.stun).toSound(), null, null, null);
@@ -8794,19 +8401,9 @@ this.applyHudLockFade();
         this.diminishingReturns[0] = 0;
         this.diminishingReturnsTimers[0] = 0.0;
         var cd2: tool.Cooldown = this.cd;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(736100352);
-        if (get2 != null) {
-            cd2.cdList.remove(get2);
-            get2.frames = 0.0;
-            cd2.fastCheck.remove(get2.k);
-        }
+        cd2._unsetK(736100352);
         var cd3: tool.Cooldown = this.cd;
-        var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(-1845493760);
-        if (get3 != null) {
-            cd3.cdList.remove(get3);
-            get3.frames = 0.0;
-            cd3.fastCheck.remove(get3.k);
-        }
+        cd3._unsetK(-1845493760);
         if (this.affects[23].length <= 0) {
             var anim: AnimManager = this.spr.get_anim();
             if (!anim.destroyed && anim.stack.length > 0) {
@@ -9212,7 +8809,6 @@ this.applyHudLockFade();
 
     public override function onFatalFallDamage(): Void {
         var var37: LevelMap;
-        var cdInst: tool.Cooldown.CdInst;
         super.onFatalFallDamage();
         this._level.fx.outOfScreenDeath(this, 16735067);
         super.removeAllAffects(22);
@@ -9232,25 +8828,7 @@ this.applyHudLockFade();
         }
         if (this.life > 0 && !this.cd.fastCheck.exists(767557632)) {
             var cd2: tool.Cooldown = this.cd;
-            var var54: Float = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1753219072);
-            if (get2 == null || !(var54 < get2.frames) || !false) {
-                if (var54 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var54;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(-1753219072, var54);
-                        cd2.fastCheck.set(-1753219072, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(-1753219072, 0.5 * this.cd.baseFps, false);
         } else {
             this._level.fx.outOfScreenDeath(this, 16711680);
         }
@@ -10050,12 +9628,7 @@ this.applyHudLockFade();
             }
         }
         var cd2: tool.Cooldown = this.cd;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(264241152);
-        if (get2 != null) {
-            cd2.cdList.remove(get2);
-            get2.frames = 0.0;
-            cd2.fastCheck.remove(get2.k);
-        }
+        cd2._unsetK(264241152);
         this.unlockControls();
         this.ignoreGround = null;
         super.cancelVelocities();
@@ -10136,12 +9709,6 @@ this.applyHudLockFade();
         var var79: Int;
         var var96: Float;
         var var30: Bool;
-        var cd2: tool.Cooldown;
-        var var195: Float;
-        var var34: Bool;
-        var var202: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 27931) : Array<en.Grenade>)) {
             if (e.parent != null && e.life > 0 && !e.destroyed) {
                 if (e._level != null) {
@@ -10210,33 +9777,7 @@ this.applyHudLockFade();
                     var30 = true;
                 }
                 if (var30 && (e.cy + e.yr) * 24.0 - e.hei * 0.5 >= (this.cy + this.yr) * 24.0 - this.hei && (this.cy + this.yr) * 24.0 >= (e.cy + e.yr) * 24.0 - e.hei * 0.5 && (this.dir == -1 && (e.cx + e.xr) * 24.0 >= (this.cx + this.xr) * 24.0 - 30.0 && (this.cx + this.xr) * 24.0 + 10.0 >= (e.cx + e.xr) * 24.0 || this.dir == 1 && (e.cx + e.xr) * 24.0 >= (this.cx + this.xr) * 24.0 - 10.0 && (this.cx + this.xr) * 24.0 + 30.0 >= (e.cx + e.xr) * 24.0)) {
-                    cd2 = this.cd;
-                    var195 = 0.2 * this.cd.baseFps;
-                    if (cd2.fastCheck.exists(362807296)) {
-                        var34 = true;
-                    } else {
-                        var202 = Math.ffloor(var195 * 1000.0) / 1000.0;
-                        get2 = cd2.fastCheck.get(362807296);
-                        if (get2 == null || !(var202 < get2.frames) || !false) {
-                            if (var202 <= 0.0 && get2 != null) {
-                                if (get2 != null) {
-                                    cd2.cdList.remove(get2);
-                                    get2.frames = 0.0;
-                                    cd2.fastCheck.remove(get2.k);
-                                }
-                            } else {
-                                if (get2 != null) {
-                                    get2.frames = var202;
-                                } else {
-                                    cdInst = new tool.Cooldown.CdInst(362807296, var202);
-                                    cd2.fastCheck.set(362807296, cdInst);
-                                    cd2.cdList.push(cdInst);
-                                }
-                            }
-                        }
-                        var34 = false;
-                    }
-                    if (!var34) {
+                    if (!this.cd._hasSetF(362807296, 0.2 * this.cd.baseFps, false)) {
                         if (Std.is(e.parent, en.Mob)) {
                             this.weaponsManager.tryToCounterGrenade(e);
                         } else {
@@ -10296,7 +9837,6 @@ this.applyHudLockFade();
         var itemKind: tool.InventItemKind;
         var var36: String = "";
         var var689: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         var hasRepelled: Bool = false;
         for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 27931) : Array<en.Grenade>)) {
             if (e.parent != null && e.life > 0 && !e.destroyed && !Std.is(e.parent, en.Hero)) {
@@ -10534,25 +10074,7 @@ this.applyHudLockFade();
         }
         if (hasRepelled) {
             var cd2: tool.Cooldown = this.cd;
-            var var709: Float = Math.ffloor(0.2 * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(362807296);
-            if (get2 == null || !(var709 < get2.frames) || !false) {
-                if (var709 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var709;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(362807296, var709);
-                        cd2.fastCheck.set(362807296, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(362807296, 0.2 * this.cd.baseFps, false);
         }
     }
 
@@ -10591,28 +10113,9 @@ this.applyHudLockFade();
     }
 
     public function setHeadMode(m: tool.HeadMode, durationS: Float, id: Null<Int>): Void {
-        var cdInst: tool.Cooldown.CdInst;
         this.heroHead.pushHeadMode(m, durationS, id);
         var cd2: tool.Cooldown = this.cd;
-        var var21: Float = Math.ffloor(durationS * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(360710144);
-        if (get2 == null || !(var21 < get2.frames) || !false) {
-        if (var21 <= 0.0 && get2 != null) {
-            if (get2 != null) {
-                cd2.cdList.remove(get2);
-                get2.frames = 0.0;
-                cd2.fastCheck.remove(get2.k);
-            }
-        } else {
-            if (get2 != null) {
-                get2.frames = var21;
-            } else {
-                cdInst = new tool.Cooldown.CdInst(360710144, var21);
-                cd2.fastCheck.set(360710144, cdInst);
-                cd2.cdList.push(cdInst);
-            }
-        }
-        }
+        cd2._setF(360710144, durationS * this.cd.baseFps, false);
 
     }
 
@@ -10708,9 +10211,6 @@ this.applyHudLockFade();
         var var528: Int;
         var var529: Int;
         var cd5: tool.Cooldown;
-        var var572: Float;
-        var get5: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var controller4: tool.Controller.ControllerAccess;
         var var616: Float;
         var var634: Float;
@@ -10735,9 +10235,6 @@ this.applyHudLockFade();
         var var77: Bool;
         var var838: Bool;
         var cd6: tool.Cooldown;
-        var var852: Float;
-        var get6: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var controller9: tool.Controller.ControllerAccess;
         var parent4: tool.Controller;
         var var919: Int;
@@ -10764,14 +10261,8 @@ this.applyHudLockFade();
         var var1150: Float;
         var var1168: Float;
         var cd7: tool.Cooldown;
-        var var1183: Float;
-        var get7: tool.Cooldown.CdInst;
-        var cdInst3: tool.Cooldown.CdInst;
         var controller14: tool.Controller.ControllerAccess;
         var cd8: tool.Cooldown;
-        var var1236: Float;
-        var get8: tool.Cooldown.CdInst;
-        var cdInst4: tool.Cooldown.CdInst;
         var bpItem: tool.InventItem;
         var var81: User;
         var maxDist: Int = 72;
@@ -10956,12 +10447,7 @@ this.applyHudLockFade();
             }
             this.spr.get_anim().stopWithStateAnims();
             var cd2: tool.Cooldown = this.cd;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1860173824);
-            if (get2 != null) {
-                cd2.cdList.remove(get2);
-                get2.frames = 0.0;
-                cd2.fastCheck.remove(get2.k);
-            }
+            cd2._unsetK(-1860173824);
         }
         var controller7: tool.Controller.ControllerAccess = this.controller;
         if (!controller7.manualLock && !controller7.parent.isLocked && (controller7.parent.exclusiveId == null || controller7.parent.exclusiveId == controller7.id) && !(Sys.time() < controller7.parent.suspendTimer)) {
@@ -11006,19 +10492,9 @@ this.applyHudLockFade();
                 this.focused.onInterruptLongPress();
             }
             var cd3: tool.Cooldown = this.cd;
-            var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(-1855979520);
-            if (get3 != null) {
-                cd3.cdList.remove(get3);
-                get3.frames = 0.0;
-                cd3.fastCheck.remove(get3.k);
-            }
+            cd3._unsetK(-1855979520);
             var cd4: tool.Cooldown = this.cd;
-            var get4: tool.Cooldown.CdInst = cd4.fastCheck.get(-1860173824);
-            if (get4 != null) {
-                cd4.cdList.remove(get4);
-                get4.frames = 0.0;
-                cd4.fastCheck.remove(get4.k);
-            }
+            cd4._unsetK(-1860173824);
         }
         if (this.focused != null) {
             if (!this.needReleaseActivate) {
@@ -11112,25 +10588,7 @@ this.applyHudLockFade();
                                 this.spr.get_anim().play("Petting", null, null).loop(null);
                             }
                             cd5 = this.cd;
-                            var572 = Math.ffloor(99.0 * this.cd.baseFps * 1000.0) / 1000.0;
-                            get5 = cd5.fastCheck.get(-1860173824);
-                            if (get5 == null || !(var572 < get5.frames) || !false) {
-                                if (var572 <= 0.0 && get5 != null) {
-                                    if (get5 != null) {
-                                        cd5.cdList.remove(get5);
-                                        get5.frames = 0.0;
-                                        cd5.fastCheck.remove(get5.k);
-                                    }
-                                } else {
-                                    if (get5 != null) {
-                                        get5.frames = var572;
-                                    } else {
-                                        cdInst = new tool.Cooldown.CdInst(-1860173824, var572);
-                                        cd5.fastCheck.set(-1860173824, cdInst);
-                                        cd5.cdList.push(cdInst);
-                                    }
-                                }
-                            }
+                            cd5._setF(-1860173824, 99.0 * this.cd.baseFps, false);
                             this.focused.onBeginLongPress();
                         }
                         controller4 = this.controller;
@@ -11268,25 +10726,7 @@ this.applyHudLockFade();
                         }
                         if (var838) {
                             cd6 = this.cd;
-                            var852 = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-                            get6 = cd6.fastCheck.get(-1855979520);
-                            if (get6 == null || !(var852 < get6.frames) || !false) {
-                                if (var852 <= 0.0 && get6 != null) {
-                                    if (get6 != null) {
-                                        cd6.cdList.remove(get6);
-                                        get6.frames = 0.0;
-                                        cd6.fastCheck.remove(get6.k);
-                                    }
-                                } else {
-                                    if (get6 != null) {
-                                        get6.frames = var852;
-                                    } else {
-                                        cdInst2 = new tool.Cooldown.CdInst(-1855979520, var852);
-                                        cd6.fastCheck.set(-1855979520, cdInst2);
-                                        cd6.cdList.push(cdInst2);
-                                    }
-                                }
-                            }
+                            cd6._setF(-1855979520, 99999.0 * this.cd.baseFps, false);
                             this.activateFocus(true);
                         }
                     } else {
@@ -11418,49 +10858,13 @@ this.applyHudLockFade();
                         fx3.longPress(this, 0.0, var1150, 15641617);
                     }
                     cd7 = this.cd;
-                    var1183 = Math.ffloor(99.0 * this.cd.baseFps * 1000.0) / 1000.0;
-                    get7 = cd7.fastCheck.get(-1860173824);
-                    if (get7 == null || !(var1183 < get7.frames) || !false) {
-                        if (var1183 <= 0.0 && get7 != null) {
-                            if (get7 != null) {
-                                cd7.cdList.remove(get7);
-                                get7.frames = 0.0;
-                                cd7.fastCheck.remove(get7.k);
-                            }
-                        } else {
-                            if (get7 != null) {
-                                get7.frames = var1183;
-                            } else {
-                                cdInst3 = new tool.Cooldown.CdInst(-1860173824, var1183);
-                                cd7.fastCheck.set(-1860173824, cdInst3);
-                                cd7.cdList.push(cdInst3);
-                            }
-                        }
-                    }
+                    cd7._setF(-1860173824, 99.0 * this.cd.baseFps, false);
                 }
                 controller14 = this.controller;
                 if (!controller14.manualLock && !controller14.parent.isLocked && (controller14.parent.exclusiveId == null || controller14.parent.exclusiveId == controller14.id) && !(Sys.time() < controller14.parent.suspendTimer)) {
                     if (controller14.parent.framePresses[6] == 2 && !this._level.game.hasCinematic()) {
                         cd8 = this.cd;
-                        var1236 = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-                        get8 = cd8.fastCheck.get(-1855979520);
-                        if (get8 == null || !(var1236 < get8.frames) || !false) {
-                            if (var1236 <= 0.0 && get8 != null) {
-                                if (get8 != null) {
-                                    cd8.cdList.remove(get8);
-                                    get8.frames = 0.0;
-                                    cd8.fastCheck.remove(get8.k);
-                                }
-                            } else {
-                                if (get8 != null) {
-                                    get8.frames = var1236;
-                                } else {
-                                    cdInst4 = new tool.Cooldown.CdInst(-1855979520, var1236);
-                                    cd8.fastCheck.set(-1855979520, cdInst4);
-                                    cd8.cdList.push(cdInst4);
-                                }
-                            }
-                        }
+                        cd8._setF(-1855979520, 99999.0 * this.cd.baseFps, false);
                         bpItem = this.dropAndUpdateItem(this.inventory.getBackpackWeapon());
                         if (this._level == null) {
                             var81 = null;
@@ -11557,12 +10961,7 @@ this.applyHudLockFade();
 
     public function cancelSkillControlLock(): Void {
         var cd2: tool.Cooldown = this.cd;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(174063616);
-        if (get2 != null) {
-            cd2.cdList.remove(get2);
-            get2.frames = 0.0;
-            cd2.fastCheck.remove(get2.k);
-        }
+        cd2._unsetK(174063616);
     }
 
     public function applyHudLockFade(): Void {
@@ -11665,12 +11064,7 @@ this.applyHudLockFade();
         var103.consecutiveCompletedRuns = 0;
         this.clearFocus();
         var cd2: tool.Cooldown = this.cd;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(671088640);
-        if (get2 != null) {
-            cd2.cdList.remove(get2);
-            get2.frames = 0.0;
-            cd2.fastCheck.remove(get2.k);
-        }
+        cd2._unsetK(671088640);
         this.startDeathCine();
         HUD.ME.hide(null);
         this._level.game.killTwitchVotes(null);
@@ -11827,27 +11221,8 @@ this.applyHudLockFade();
     }
 
     public function blink(frames: Float): Void {
-        var cdInst: tool.Cooldown.CdInst;
         var cd2: tool.Cooldown = this.cd;
-        var var15: Float = Math.ffloor(frames * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1514143744);
-        if (get2 == null || !(var15 < get2.frames) || !false) {
-        if (var15 <= 0.0 && get2 != null) {
-            if (get2 != null) {
-                cd2.cdList.remove(get2);
-                get2.frames = 0.0;
-                cd2.fastCheck.remove(get2.k);
-            }
-        } else {
-            if (get2 != null) {
-                get2.frames = var15;
-            } else {
-                cdInst = new tool.Cooldown.CdInst(1514143744, var15);
-                cd2.fastCheck.set(1514143744, cdInst);
-                cd2.cdList.push(cdInst);
-            }
-        }
-        }
+        cd2._setF(1514143744, frames, false);
 
     }
 
@@ -11983,9 +11358,6 @@ this.applyHudLockFade();
         var var145: Int;
         var var146: Int;
         var cd2: tool.Cooldown;
-        var var170: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         if (this.affects[1].length <= 0) {
             if (this._level != null) {
                 if (this._level == null) {
@@ -12114,25 +11486,7 @@ this.applyHudLockFade();
             }
             if (var163) {
                 cd2 = this.cd;
-                var170 = Math.ffloor(0.13 * this.cd.baseFps * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(-1835008000);
-                if (get2 == null || !(var170 < get2.frames) || !false) {
-                    if (var170 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var170;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(-1835008000, var170);
-                            cd2.fastCheck.set(-1835008000, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
+                cd2._setF(-1835008000, 0.13 * this.cd.baseFps, false);
             }
             this.smallHitbox = false;
             if (!this.cd.fastCheck.exists(-1835008000)) {
@@ -14316,28 +13670,9 @@ this.applyHudLockFade();
     }
 
     public function _setPerkCooldownS(item: tool.InventItem, s: Float): Void {
-        var cdInst: tool.Cooldown.CdInst;
         var cd2: tool.Cooldown = this.cd;
         var var19: Int = 239075328 | (item.permanentId & 2097151);
-        var var23: Float = Math.ffloor(s * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(var19);
-        if (get2 == null || !(var23 < get2.frames) || !false) {
-        if (var23 <= 0.0 && get2 != null) {
-            if (get2 != null) {
-                cd2.cdList.remove(get2);
-                get2.frames = 0.0;
-                cd2.fastCheck.remove(get2.k);
-            }
-        } else {
-            if (get2 != null) {
-                get2.frames = var23;
-            } else {
-                cdInst = new tool.Cooldown.CdInst(var19, var23);
-                cd2.fastCheck.set(var19, cdInst);
-                cd2.cdList.push(cdInst);
-            }
-        }
-        }
+        cd2._setF(var19, s * this.cd.baseFps, false);
 
     }
 
@@ -14754,12 +14089,7 @@ this.applyHudLockFade();
         if (this.hasPerkCooldownFor(null, "P_Disengage") && !sub) {
             var cd2: tool.Cooldown = this.cd;
             var var20: Int = 239075328 | (this.inventory.findItemKindOrTransformed("P_Disengage", null).permanentId & 2097151);
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(var20);
-            if (get2 != null) {
-                cd2.cdList.remove(get2);
-                get2.frames = 0.0;
-                cd2.fastCheck.remove(get2.k);
-            }
+            cd2._unsetK(var20);
             this.hudUpdatePerkStock();
         }
     }
@@ -14985,12 +14315,7 @@ this.applyHudLockFade();
     public function unlockControls(): Void {
         if (this.life > 0 && !this.destroyed) {
             var cd2: tool.Cooldown = this.cd;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(255852544);
-            if (get2 != null) {
-                cd2.cdList.remove(get2);
-                get2.frames = 0.0;
-                cd2.fastCheck.remove(get2.k);
-            }
+            cd2._unsetK(255852544);
         }
     }
 
@@ -16013,38 +15338,18 @@ this.applyHudLockFade();
     }
 
     public function onInvisibilityBreakingAction(): Void {
-        var cdInst: tool.Cooldown.CdInst;
         this.invisibilityTimer = 0.0;
         if (this.affects[48].length > 0 && !this.cd.fastCheck.exists(218103808)) {
             this._level.fx.invisiblityEnd((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 12175323);
             super.removeAllAffects(48);
             super.removeAllAffects(123);
             var cd2: tool.Cooldown = this.cd;
-            var var44: Float = Math.ffloor(1.0 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(220200960);
-            if (get2 == null || !(var44 < get2.frames) || !false) {
-                if (var44 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var44;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(220200960, var44);
-                        cd2.fastCheck.set(220200960, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(220200960, 1.0, false);
         }
     }
 
     public function onCombatAction(): Void {
         var cdInst: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var cd2: tool.Cooldown = this.cd;
         var var18: Float = Math.ffloor(5.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(44040192);
@@ -16067,30 +15372,11 @@ this.applyHudLockFade();
         }
         this.invisibilityTimer = 0.0;
         var cd3: tool.Cooldown = this.cd;
-        var var40: Float = Math.ffloor(5.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(1587544064);
-        if (get3 == null || !(var40 < get3.frames) || !false) {
-            if (var40 <= 0.0 && get3 != null) {
-                if (get3 != null) {
-                    cd3.cdList.remove(get3);
-                    get3.frames = 0.0;
-                    cd3.fastCheck.remove(get3.k);
-                }
-            } else {
-                if (get3 != null) {
-                    get3.frames = var40;
-                } else {
-                    cdInst2 = new tool.Cooldown.CdInst(1587544064, var40);
-                    cd3.fastCheck.set(1587544064, cdInst2);
-                    cd3.cdList.push(cdInst2);
-                }
-            }
-        }
+        cd3._setF(1587544064, 5.0 * this.cd.baseFps, false);
     }
 
     public function inCombat(): Bool {
         var var12: Float;
-        var cdInst: tool.Cooldown.CdInst;
         var any: Bool;
         var e: tool.Team.TeamIterator;
         var var67: tool.Team;
@@ -16100,7 +15386,6 @@ this.applyHudLockFade();
         var var30: Bool;
         var var104: Bool;
         var var113: Float;
-        var cdInst2: tool.Cooldown.CdInst;
         var cdInst3: tool.Cooldown.CdInst;
         if ((this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab) && this.cd.fastCheck.exists(44040192)) {
             var cd3: tool.Cooldown = this.cd;
@@ -16111,25 +15396,7 @@ this.applyHudLockFade();
             } else {
                 var12 = get2.frames;
             }
-            var var46: Float = Math.ffloor(var12 / this.cd.baseFps * 0.6 * cd2.baseFps * 1000.0) / 1000.0;
-            var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(44040192);
-            if (get3 == null || !(var46 < get3.frames) || !false) {
-                if (var46 <= 0.0 && get3 != null) {
-                    if (get3 != null) {
-                        cd3.cdList.remove(get3);
-                        get3.frames = 0.0;
-                        cd3.fastCheck.remove(get3.k);
-                    }
-                } else {
-                    if (get3 != null) {
-                        get3.frames = var46;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(44040192, var46);
-                        cd3.fastCheck.set(44040192, cdInst);
-                        cd3.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd3._setF(44040192, var12 / this.cd.baseFps * 0.6 * cd2.baseFps, false);
         }
         if (this.cd.fastCheck.exists(44040192)) {
             any = false;
@@ -16176,25 +15443,7 @@ this.applyHudLockFade();
             } else {
                 var113 = get4.frames;
             }
-            var var125: Float = Math.ffloor(var113 / this.cd.baseFps * 0.8 * cd5.baseFps * 1000.0) / 1000.0;
-            var get5: tool.Cooldown.CdInst = cd4.fastCheck.get(44040192);
-            if (get5 == null || !(var125 < get5.frames) || !false) {
-                if (var125 <= 0.0 && get5 != null) {
-                    if (get5 != null) {
-                        cd4.cdList.remove(get5);
-                        get5.frames = 0.0;
-                        cd4.fastCheck.remove(get5.k);
-                    }
-                } else {
-                    if (get5 != null) {
-                        get5.frames = var125;
-                    } else {
-                        cdInst2 = new tool.Cooldown.CdInst(44040192, var125);
-                        cd4.fastCheck.set(44040192, cdInst2);
-                        cd4.cdList.push(cdInst2);
-                    }
-                }
-            }
+            cd4._setF(44040192, var113 / this.cd.baseFps * 0.8 * cd5.baseFps, false);
         } else {
             var cd6: tool.Cooldown = this.cd;
             var var154: Float = Math.ffloor(5.0 * this.cd.baseFps * 1000.0) / 1000.0;
@@ -16221,59 +15470,16 @@ this.applyHudLockFade();
     }
 
     public function commonCliffGrabEffect(): Void {
-        var cdInst: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var cd2: tool.Cooldown = this.cd;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(377487360);
-        if (get2 != null) {
-            cd2.cdList.remove(get2);
-            get2.frames = 0.0;
-            cd2.fastCheck.remove(get2.k);
-        }
+        cd2._unsetK(377487360);
         super.removeAllAffects(45);
         var cd3: tool.Cooldown = this.cd;
         var var32: Int = 1256194048 | (this.dir & 2097151);
-        var var38: Float = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(var32);
-        if (get3 == null || !(var38 < get3.frames) || !false) {
-            if (var38 <= 0.0 && get3 != null) {
-                if (get3 != null) {
-                    cd3.cdList.remove(get3);
-                    get3.frames = 0.0;
-                    cd3.fastCheck.remove(get3.k);
-                }
-            } else {
-                if (get3 != null) {
-                    get3.frames = var38;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(var32, var38);
-                    cd3.fastCheck.set(var32, cdInst);
-                    cd3.cdList.push(cdInst);
-                }
-            }
-        }
+        cd3._setF(var32, 0.3 * this.cd.baseFps, false);
         if (!this.cd.fastCheck.exists(-1824522240) && this.edgeClimbSounds.length > 0) {
             this._level.lAudio.playEvent(this.edgeClimbSounds[Std.random(this.edgeClimbSounds.length)], 0.25, null, null);
             var cd4: tool.Cooldown = this.cd;
-            var var76: Float = Math.ffloor(0.1 * this.cd.baseFps * 1000.0) / 1000.0;
-            var get4: tool.Cooldown.CdInst = cd4.fastCheck.get(-1824522240);
-            if (get4 == null || !(var76 < get4.frames) || !false) {
-                if (var76 <= 0.0 && get4 != null) {
-                    if (get4 != null) {
-                        cd4.cdList.remove(get4);
-                        get4.frames = 0.0;
-                        cd4.fastCheck.remove(get4.k);
-                    }
-                } else {
-                    if (get4 != null) {
-                        get4.frames = var76;
-                    } else {
-                        cdInst2 = new tool.Cooldown.CdInst(-1824522240, var76);
-                        cd4.fastCheck.set(-1824522240, cdInst2);
-                        cd4.cdList.push(cdInst2);
-                    }
-                }
-            }
+            cd4._setF(-1824522240, 0.1 * this.cd.baseFps, false);
         }
     }
 
@@ -16305,12 +15511,6 @@ this.applyHudLockFade();
         var var190: Int;
         var var29: Null<Float>;
         var play2: AnimManager;
-        var cd2: tool.Cooldown;
-        var var252: Float;
-        var var44: Bool;
-        var var258: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var play3: AnimManager;
         var var338: LevelMap;
         var var345: Int;
@@ -16321,9 +15521,6 @@ this.applyHudLockFade();
         var var365: Null<Float>;
         var play4: AnimManager;
         var cd3: tool.Cooldown;
-        var var419: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         if (!this.isFallingTooFast() && this.ignoreGround == null) {
             if (this.affects[68].length <= 0) {
                 y = this.cy;
@@ -16445,33 +15642,7 @@ this.applyHudLockFade();
                             this.setAffectS(5, 0.08);
                             super.disableRepellingForS(0.8, null);
                         } else {
-                            cd2 = this.cd;
-                            var252 = 0.3 * this.cd.baseFps;
-                            if (cd2.fastCheck.exists(-1822425088)) {
-                                var44 = true;
-                            } else {
-                                var258 = Math.ffloor(var252 * 1000.0) / 1000.0;
-                                get2 = cd2.fastCheck.get(-1822425088);
-                                if (get2 == null || !(var258 < get2.frames) || !false) {
-                                    if (var258 <= 0.0 && get2 != null) {
-                                        if (get2 != null) {
-                                            cd2.cdList.remove(get2);
-                                            get2.frames = 0.0;
-                                            cd2.fastCheck.remove(get2.k);
-                                        }
-                                    } else {
-                                        if (get2 != null) {
-                                            get2.frames = var258;
-                                        } else {
-                                            cdInst = new tool.Cooldown.CdInst(-1822425088, var258);
-                                            cd2.fastCheck.set(-1822425088, cdInst);
-                                            cd2.cdList.push(cdInst);
-                                        }
-                                    }
-                                }
-                                var44 = false;
-                            }
-                            if (!var44) {
+                            if (!this.cd._hasSetF(-1822425088, 0.3 * this.cd.baseFps, false)) {
                                 this.dx = this.dir * 0.2;
                                 this.dy = -0.4;
                                 this._level.fx.grabJump((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir);
@@ -16529,25 +15700,7 @@ this.applyHudLockFade();
                                 play4.stack[play4.stack.length - 1].speed = 0.7;
                             }
                             cd3 = this.cd;
-                            var419 = Math.ffloor(0.25 * this.cd.baseFps * 1000.0) / 1000.0;
-                            get3 = cd3.fastCheck.get(1373634560);
-                            if (get3 == null || !(var419 < get3.frames) || !false) {
-                                if (var419 <= 0.0 && get3 != null) {
-                                    if (get3 != null) {
-                                        cd3.cdList.remove(get3);
-                                        get3.frames = 0.0;
-                                        cd3.fastCheck.remove(get3.k);
-                                    }
-                                } else {
-                                    if (get3 != null) {
-                                        get3.frames = var419;
-                                    } else {
-                                        cdInst2 = new tool.Cooldown.CdInst(1373634560, var419);
-                                        cd3.fastCheck.set(1373634560, cdInst2);
-                                        cd3.cdList.push(cdInst2);
-                                    }
-                                }
-                            }
+                            cd3._setF(1373634560, 0.25 * this.cd.baseFps, false);
                             this.lockControlsS(0.25);
                             this.setAffectS(5, 0.23);
                             super.disableRepellingForS(0.8, null);
@@ -16633,19 +15786,13 @@ this.applyHudLockFade();
     }
 
     public function startHoldPull(): Void {
-        var cdInst: tool.Cooldown.CdInst;
         if (this.collisionMode == CollisionMode.Pully) {
             return;
         }
         this.interruptHeroSkills();
         this.heroSignals.startHoldPullSignal.dispatch();
         var cd2: tool.Cooldown = this.cd;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(377487360);
-        if (get2 != null) {
-            cd2.cdList.remove(get2);
-            get2.frames = 0.0;
-            cd2.fastCheck.remove(get2.k);
-        }
+        cd2._unsetK(377487360);
         this.cancelMainSkills(null);
         super.cancelVelocities();
         this.ignoreGround = null;
@@ -16653,25 +15800,7 @@ this.applyHudLockFade();
         super.disableRepellingForS(0.3, true);
         this.climbPushDir = 0;
         var cd3: tool.Cooldown = this.cd;
-        var var39: Float = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(538968064);
-        if (get3 == null || !(var39 < get3.frames) || !false) {
-            if (var39 <= 0.0 && get3 != null) {
-                if (get3 != null) {
-                    cd3.cdList.remove(get3);
-                    get3.frames = 0.0;
-                    cd3.fastCheck.remove(get3.k);
-                }
-            } else {
-                if (get3 != null) {
-                    get3.frames = var39;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(538968064, var39);
-                    cd3.fastCheck.set(538968064, cdInst);
-                    cd3.cdList.push(cdInst);
-                }
-            }
-        }
+        cd3._setF(538968064, 0.5 * this.cd.baseFps, false);
         this.collisionMode = CollisionMode.Pully;
         this.setAffectS(80, 2.5);
         this.lockControlsS(0.5);
@@ -16691,19 +15820,13 @@ this.applyHudLockFade();
         var var105: LevelMap;
         var var107: Int;
         var var108: Int;
-        var cdInst2: tool.Cooldown.CdInst;
         var var151: CollisionMode;
         if (this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab) {
             return;
         }
         this.heroSignals.startClimbingSignal.dispatch(onLadder);
         var cd2: tool.Cooldown = this.cd;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(377487360);
-        if (get2 != null) {
-            cd2.cdList.remove(get2);
-            get2.frames = 0.0;
-            cd2.fastCheck.remove(get2.k);
-        }
+        cd2._unsetK(377487360);
         this.cancelMainSkills(null);
         if (onLadder) {
             super.cancelVelocities();
@@ -16798,25 +15921,7 @@ this.applyHudLockFade();
         }
         if (var34) {
             var cd4: tool.Cooldown = this.cd;
-            var var131: Float = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
-            var get4: tool.Cooldown.CdInst = cd4.fastCheck.get(-1843396608);
-            if (get4 == null || !(var131 < get4.frames) || !false) {
-                if (var131 <= 0.0 && get4 != null) {
-                    if (get4 != null) {
-                        cd4.cdList.remove(get4);
-                        get4.frames = 0.0;
-                        cd4.fastCheck.remove(get4.k);
-                    }
-                } else {
-                    if (get4 != null) {
-                        get4.frames = var131;
-                    } else {
-                        cdInst2 = new tool.Cooldown.CdInst(-1843396608, var131);
-                        cd4.fastCheck.set(-1843396608, cdInst2);
-                        cd4.cdList.push(cdInst2);
-                    }
-                }
-            }
+            cd4._setF(-1843396608, 0.3 * this.cd.baseFps, false);
         }
         if (onLadder) {
             var151 = CollisionMode.Ladder;
@@ -16833,7 +15938,6 @@ this.applyHudLockFade();
     }
 
     public function stopClimbing(): Void {
-        var cdInst: tool.Cooldown.CdInst;
         if (this.collisionMode != CollisionMode.Ladder && this.collisionMode != CollisionMode.WallGrab) {
             return;
         }
@@ -16842,32 +15946,9 @@ this.applyHudLockFade();
         this.hasGravity = true;
         this.spr.get_anim().stopWithStateAnims();
         var cd2: tool.Cooldown = this.cd;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(734003200);
-        if (get2 != null) {
-            cd2.cdList.remove(get2);
-            get2.frames = 0.0;
-            cd2.fastCheck.remove(get2.k);
-        }
+        cd2._unsetK(734003200);
         var cd3: tool.Cooldown = this.cd;
-        var var34: Float = Math.ffloor(0.25 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(736100352);
-        if (get3 == null || !(var34 < get3.frames) || !false) {
-            if (var34 <= 0.0 && get3 != null) {
-                if (get3 != null) {
-                    cd3.cdList.remove(get3);
-                    get3.frames = 0.0;
-                    cd3.fastCheck.remove(get3.k);
-                }
-            } else {
-                if (get3 != null) {
-                    get3.frames = var34;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(736100352, var34);
-                    cd3.fastCheck.set(736100352, cdInst);
-                    cd3.cdList.push(cdInst);
-                }
-            }
-        }
+        cd3._setF(736100352, 0.25 * this.cd.baseFps, false);
         this.heroSignals.stopClimbingSignal.dispatch();
     }
 
@@ -16960,7 +16041,6 @@ this.applyHudLockFade();
         var var542: Int;
         var var546: Int;
         var var550: Int;
-        var cdInst: tool.Cooldown.CdInst;
         var isInPoison: Bool = forcePoison;
         if (this.affects[90].length > 0) {
             super.removeAllAffects(90);
@@ -17223,25 +16303,7 @@ this.applyHudLockFade();
             }
             new pow.Heal(this, var546, dur, tick);
             var cd2: tool.Cooldown = this.cd;
-            var var563: Float = Math.ffloor(dur * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1809842176);
-            if (get2 == null || !(var563 < get2.frames) || !false) {
-                if (var563 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var563;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(-1809842176, var563);
-                        cd2.fastCheck.set(-1809842176, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(-1809842176, dur * this.cd.baseFps, false);
         }
     }
 
@@ -17313,9 +16375,6 @@ this.applyHudLockFade();
         var var589: Float;
         var var593: Float;
         var cd2: tool.Cooldown;
-        var var604: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var controller6: tool.Controller.ControllerAccess;
         var var627: Int;
         var movementSticks3: Array<Int>;
@@ -17913,9 +16972,6 @@ this.applyHudLockFade();
         var play2: AnimManager;
         var d1: Float;
         var cd5: tool.Cooldown;
-        var var5320: Float;
-        var get5: tool.Cooldown.CdInst;
-        var cdInst4: tool.Cooldown.CdInst;
         var parent52: tool.Controller;
         var var5378: Int;
         var var5388: Bool;
@@ -18025,9 +17081,6 @@ this.applyHudLockFade();
         var var6195: Bool;
         var var6229: Bool;
         var cd6: tool.Cooldown;
-        var var6239: Float;
-        var get6: tool.Cooldown.CdInst;
-        var cdInst5: tool.Cooldown.CdInst;
         var var6263: LevelMap;
         var var6273: Bool;
         var var6276: SpotFlags;
@@ -18516,25 +17569,7 @@ this.applyHudLockFade();
                     if (var44 < 0.7) {
                         cd2 = this.cd;
                         var44 = 3.0;
-                        var604 = Math.ffloor(3.0 * 1000.0) / 1000.0;
-                        get2 = cd2.fastCheck.get(222298112);
-                        if (get2 == null || !(var604 < get2.frames) || !false) {
-                            if (var604 <= 0.0 && get2 != null) {
-                                if (get2 != null) {
-                                    cd2.cdList.remove(get2);
-                                    get2.frames = 0.0;
-                                    cd2.fastCheck.remove(get2.k);
-                                }
-                            } else {
-                                if (get2 != null) {
-                                    get2.frames = var604;
-                                } else {
-                                    cdInst = new tool.Cooldown.CdInst(222298112, var604);
-                                    cd2.fastCheck.set(222298112, cdInst);
-                                    cd2.cdList.push(cdInst);
-                                }
-                            }
-                        }
+                        cd2._setF(222298112, 3.0, false);
                     }
                 }
                 controller6 = this.controller;
@@ -21353,25 +20388,7 @@ this.applyHudLockFade();
                     this.xr = 0.5 - this.dir * 0.2;
                     this.dx = 0.0;
                     cd5 = this.cd;
-                    var5320 = Math.ffloor(d1 * 1000.0) / 1000.0;
-                    get5 = cd5.fastCheck.get(-1839202304);
-                    if (get5 == null || !(var5320 < get5.frames) || !false) {
-                        if (var5320 <= 0.0 && get5 != null) {
-                            if (get5 != null) {
-                                cd5.cdList.remove(get5);
-                                get5.frames = 0.0;
-                                cd5.fastCheck.remove(get5.k);
-                            }
-                        } else {
-                            if (get5 != null) {
-                                get5.frames = var5320;
-                            } else {
-                                cdInst4 = new tool.Cooldown.CdInst(-1839202304, var5320);
-                                cd5.fastCheck.set(-1839202304, cdInst4);
-                                cd5.cdList.push(cdInst4);
-                            }
-                        }
-                    }
+                    cd5._setF(-1839202304, d1, false);
                     super.disableRepellingForS(0.6, true);
                     this.spr.get_anim().onEnd(function() {
         var var3: LevelMap;
@@ -21890,25 +20907,7 @@ this.applyHudLockFade();
             if (var6229) {
                 this.stopClimbing();
                 cd6 = this.cd;
-                var6239 = Math.ffloor(0.7 * this.cd.baseFps * 1000.0) / 1000.0;
-                get6 = cd6.fastCheck.get(736100352);
-                if (get6 == null || !(var6239 < get6.frames) || !false) {
-                    if (var6239 <= 0.0 && get6 != null) {
-                        if (get6 != null) {
-                            cd6.cdList.remove(get6);
-                            get6.frames = 0.0;
-                            cd6.fastCheck.remove(get6.k);
-                        }
-                    } else {
-                        if (get6 != null) {
-                            get6.frames = var6239;
-                        } else {
-                            cdInst5 = new tool.Cooldown.CdInst(736100352, var6239);
-                            cd6.fastCheck.set(736100352, cdInst5);
-                            cd6.cdList.push(cdInst5);
-                        }
-                    }
-                }
+                cd6._setF(736100352, 0.7 * this.cd.baseFps, false);
                 this.dy = 0.2;
             }
         }
@@ -22897,16 +21896,7 @@ this.applyHudLockFade();
         var anim4: AnimManager;
         var var183: Bool;
         var spr3: HSprite;
-        var var33: Bool;
-        var var227: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var var263: Bool;
-        var var42: Bool;
-        var var283: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
-        var var298: Bool;
         var var310: Float;
         var var47: Float;
         var var316: Float;
@@ -22924,11 +21914,6 @@ this.applyHudLockFade();
         var var364: Float;
         var var365: Float;
         var var366: Float;
-        var var401: Bool;
-        var var406: Float;
-        var get4: tool.Cooldown.CdInst;
-        var cdInst3: tool.Cooldown.CdInst;
-        var var421: Bool;
         var var74: LevelMap;
         var var428: Bool;
         var var82: LevelMap;
@@ -23003,18 +21988,8 @@ this.applyHudLockFade();
         var var973: Float;
         var var1004: Int;
         var cd5: tool.Cooldown;
-        var var1018: Float;
-        var get5: tool.Cooldown.CdInst;
-        var cdInst4: tool.Cooldown.CdInst;
         var var1046: Float;
         var var1050: Bool;
-        var cd6: tool.Cooldown;
-        var var1055: Float;
-        var var120: Bool;
-        var var1061: Float;
-        var get6: tool.Cooldown.CdInst;
-        var cdInst5: tool.Cooldown.CdInst;
-        var var1079: Bool;
         var var1083: Null<Float>;
         var var1086: Null<Float>;
         var var1099: { var h: Float; var l: Float; var s: Float; };
@@ -23096,32 +22071,7 @@ this.applyHudLockFade();
             maxAlpha = var210;
         }
         if (this.cd.fastCheck.exists(1514143744)) {
-            var cd2: tool.Cooldown = this.cd;
-            if (cd2.fastCheck.exists(1568669696)) {
-                var33 = true;
-            } else {
-                var227 = Math.ffloor(2.0 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(1568669696);
-                if (get2 == null || !(var227 < get2.frames) || !false) {
-                    if (var227 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var227;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(1568669696, var227);
-                            cd2.fastCheck.set(1568669696, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var33 = false;
-            }
-            if (!var33) {
+            if (!this.cd._hasSetF(1568669696, 2.0, false)) {
                 this.spr.alpha = (this.spr.alpha == maxAlpha ? maxAlpha * 0.3 : maxAlpha);
             }
         } else {
@@ -23151,38 +22101,7 @@ this.applyHudLockFade();
                 this.spr.get_anim().stopWithStateAnims();
             }
         }
-        if (this.cd.fastCheck.exists(805306368)) {
-            var cd3: tool.Cooldown = this.cd;
-            var var276: Float = 0.03 * this.cd.baseFps;
-            if (cd3.fastCheck.exists(1570766848)) {
-                var42 = true;
-            } else {
-                var283 = Math.ffloor(var276 * 1000.0) / 1000.0;
-                get3 = cd3.fastCheck.get(1570766848);
-                if (get3 == null || !(var283 < get3.frames) || !false) {
-                    if (var283 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            cd3.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            cd3.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var283;
-                        } else {
-                            cdInst2 = new tool.Cooldown.CdInst(1570766848, var283);
-                            cd3.fastCheck.set(1570766848, cdInst2);
-                            cd3.cdList.push(cdInst2);
-                        }
-                    }
-                }
-                var42 = false;
-            }
-            var298 = !var42;
-        } else {
-            var298 = false;
-        }
-        if (var298) {
+        if (this.cd.fastCheck.exists(805306368) && !this.cd._hasSetF(1570766848, 0.03 * this.cd.baseFps, false)) {
             var fx2: Fx = this._level.fx;
             var homonculusMainColor2: Int = this.homonculusMainColor;
             var var303: Float = (homonculusMainColor2 >> 16 & 255) / 255.0;
@@ -23281,38 +22200,7 @@ this.applyHudLockFade();
             this.tailUpdate();
         }
         this.heroHead.postUpdate();
-        if (this.affects[44].length > 0) {
-            var cd4: tool.Cooldown = this.cd;
-            var var398: Float = 0.06 * this.cd.baseFps;
-            if (cd4.fastCheck.exists(423624704)) {
-                var401 = true;
-            } else {
-                var406 = Math.ffloor(var398 * 1000.0) / 1000.0;
-                get4 = cd4.fastCheck.get(423624704);
-                if (get4 == null || !(var406 < get4.frames) || !false) {
-                    if (var406 <= 0.0 && get4 != null) {
-                        if (get4 != null) {
-                            cd4.cdList.remove(get4);
-                            get4.frames = 0.0;
-                            cd4.fastCheck.remove(get4.k);
-                        }
-                    } else {
-                        if (get4 != null) {
-                            get4.frames = var406;
-                        } else {
-                            cdInst3 = new tool.Cooldown.CdInst(423624704, var406);
-                            cd4.fastCheck.set(423624704, cdInst3);
-                            cd4.cdList.push(cdInst3);
-                        }
-                    }
-                }
-                var401 = false;
-            }
-            var421 = !var401;
-        } else {
-            var421 = false;
-        }
-        if (var421) {
+        if (this.affects[44].length > 0 && !this.cd._hasSetF(423624704, 0.06 * this.cd.baseFps, false)) {
             this._level.fx.superPower(this, 6607075, 3);
         }
         this.updateLifeBar();
@@ -23711,25 +22599,7 @@ this.applyHudLockFade();
                 }
                 fx3.firework(var908 * 24.0, var920, var942 << 16 | var941 << 8 | var940, var1004);
                 cd5 = this.cd;
-                var1018 = Math.ffloor((0.4 + Math.random() * 0.19999999999999996) * this.cd.baseFps * 1000.0) / 1000.0;
-                get5 = cd5.fastCheck.get(1572864000);
-                if (get5 == null || !(var1018 < get5.frames) || !false) {
-                    if (var1018 <= 0.0 && get5 != null) {
-                        if (get5 != null) {
-                            cd5.cdList.remove(get5);
-                            get5.frames = 0.0;
-                            cd5.fastCheck.remove(get5.k);
-                        }
-                    } else {
-                        if (get5 != null) {
-                            get5.frames = var1018;
-                        } else {
-                            cdInst4 = new tool.Cooldown.CdInst(1572864000, var1018);
-                            cd5.fastCheck.set(1572864000, cdInst4);
-                            cd5.cdList.push(cdInst4);
-                        }
-                    }
-                }
+                cd5._setF(1572864000, (0.4 + Math.random() * 0.19999999999999996) * this.cd.baseFps, false);
             }
             var var1040: Float = this.dx + this.bdx;
             if (!((var1040 < 0.0 ? -var1040 : var1040) >= 0.1)) {
@@ -23738,38 +22608,7 @@ this.applyHudLockFade();
             } else {
                 var1050 = true;
             }
-            if (var1050) {
-                cd6 = this.cd;
-                var1055 = 0.06 * this.cd.baseFps;
-                if (cd6.fastCheck.exists(1574961152)) {
-                    var120 = true;
-                } else {
-                    var1061 = Math.ffloor(var1055 * 1000.0) / 1000.0;
-                    get6 = cd6.fastCheck.get(1574961152);
-                    if (get6 == null || !(var1061 < get6.frames) || !false) {
-                        if (var1061 <= 0.0 && get6 != null) {
-                            if (get6 != null) {
-                                cd6.cdList.remove(get6);
-                                get6.frames = 0.0;
-                                cd6.fastCheck.remove(get6.k);
-                            }
-                        } else {
-                            if (get6 != null) {
-                                get6.frames = var1061;
-                            } else {
-                                cdInst5 = new tool.Cooldown.CdInst(1574961152, var1061);
-                                cd6.fastCheck.set(1574961152, cdInst5);
-                                cd6.cdList.push(cdInst5);
-                            }
-                        }
-                    }
-                    var120 = false;
-                }
-                var1079 = !var120;
-            } else {
-                var1079 = false;
-            }
-            if (var1079) {
+            if (var1050 && !this.cd._hasSetF(1574961152, 0.06 * this.cd.baseFps, false)) {
                 var1083 = cast 1;
                 var1086 = cast 1;
                 if (var1086 == null) {
@@ -23872,9 +22711,6 @@ this.applyHudLockFade();
         var eCd: tool.Cooldown;
         var var138: Float;
         var var34: Bool;
-        var var145: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var var161: Bool;
         var inf: { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; };
         var brutalityTier2: Int;
@@ -23965,25 +22801,7 @@ this.applyHudLockFade();
                     if (eCd.fastCheck.exists(-1751121920)) {
                         var34 = true;
                     } else {
-                        var145 = Math.ffloor(var138 * 1000.0) / 1000.0;
-                        get2 = eCd.fastCheck.get(-1751121920);
-                        if (get2 == null || !(var145 < get2.frames) || !false) {
-                            if (var145 <= 0.0 && get2 != null) {
-                                if (get2 != null) {
-                                    eCd.cdList.remove(get2);
-                                    get2.frames = 0.0;
-                                    eCd.fastCheck.remove(get2.k);
-                                }
-                            } else {
-                                if (get2 != null) {
-                                    get2.frames = var145;
-                                } else {
-                                    cdInst = new tool.Cooldown.CdInst(-1751121920, var145);
-                                    eCd.fastCheck.set(-1751121920, cdInst);
-                                    eCd.cdList.push(cdInst);
-                                }
-                            }
-                        }
+                        eCd._setF(-1751121920, var138, false);
                         var34 = false;
                     }
                     var161 = !var34;
@@ -24555,9 +23373,6 @@ this.applyHudLockFade();
         var var2883: Int;
         var cd19: tool.Cooldown;
         var var2904: Float;
-        var var2909: Float;
-        var get17: tool.Cooldown.CdInst;
-        var cdInst15: tool.Cooldown.CdInst;
         var var2928: pr.Level;
         var cy10: Int;
         var var2934: Float;
@@ -24569,11 +23384,6 @@ this.applyHudLockFade();
         var propsDuration: Float;
         var propsDps2: Null<Int>;
         var var2949: Int;
-        var var2970: Bool;
-        var var2975: Float;
-        var get18: tool.Cooldown.CdInst;
-        var cdInst16: tool.Cooldown.CdInst;
-        var var2991: Bool;
         var var3000: Float;
         var typeof2: Type.ValueType;
         var var3023: String;
@@ -24681,11 +23491,6 @@ this.applyHudLockFade();
         var var3984: LevelMap;
         var var4007: LevelMap;
         var var4011: Bool;
-        var var4035: Bool;
-        var var4039: Float;
-        var get22: tool.Cooldown.CdInst;
-        var cdInst20: tool.Cooldown.CdInst;
-        var var4054: Bool;
         var game3: pr.Game;
         var var4221: Float;
         var outlineColor4: h3d.Vector;
@@ -24701,8 +23506,6 @@ this.applyHudLockFade();
         var outlineColor3: h3d.Vector;
         var var4180: Null<Float>;
         var var4190: Int;
-        var var4317: Bool;
-        var cdInst21: tool.Cooldown.CdInst;
         var e: tool.Team.TeamIterator;
         var var4342: tool.Team;
         var e3: Entity;
@@ -24877,17 +23680,9 @@ this.applyHudLockFade();
         var var4981: Bool;
         var var4983: Int;
         var var4987: Bool;
-        var var5009: Bool;
-        var var5014: Float;
-        var get24: tool.Cooldown.CdInst;
-        var cdInst22: tool.Cooldown.CdInst;
-        var var5035: Bool;
         var var5055: tool.Cooldown;
         var var5059: Float;
         var var5063: Bool;
-        var var5068: Float;
-        var var5072: tool.Cooldown.CdInst;
-        var var5082: tool.Cooldown.CdInst;
         var var5089: Bool;
         var var5100: LevelMap;
         var var5120: Bool;
@@ -24895,24 +23690,10 @@ this.applyHudLockFade();
         var var5179: Bool;
         var var5180: Bool;
         var cd35: tool.Cooldown;
-        var var5199: Float;
-        var get25: tool.Cooldown.CdInst;
-        var cdInst23: tool.Cooldown.CdInst;
         var cd36: tool.Cooldown;
-        var var5228: Float;
-        var get26: tool.Cooldown.CdInst;
-        var cdInst24: tool.Cooldown.CdInst;
         var cd37: tool.Cooldown;
         var cdBaseFps: Float;
-        var var5262: Float;
-        var get27: tool.Cooldown.CdInst;
-        var cdInst25: tool.Cooldown.CdInst;
         var var5291: LevelMap;
-        var var5359: Bool;
-        var var5364: Float;
-        var get29: tool.Cooldown.CdInst;
-        var cdInst26: tool.Cooldown.CdInst;
-        var var5384: Bool;
         var var5392: tool.Team;
         var var5396: Float;
         var var5398: Float;
@@ -25124,22 +23905,9 @@ this.applyHudLockFade();
         var var6153: Float;
         var cdInst27: tool.Cooldown.CdInst;
         var var6235: LevelMap;
-        var cd41: tool.Cooldown;
-        var var6246: Float;
-        var var6250: Bool;
-        var var6255: Float;
-        var get31: tool.Cooldown.CdInst;
-        var cdInst28: tool.Cooldown.CdInst;
         var dps: Float;
         var var6290: LevelMap;
         var var6302: Bool;
-        var cd42: tool.Cooldown;
-        var var6345: Float;
-        var var6349: Bool;
-        var var6354: Float;
-        var get32: tool.Cooldown.CdInst;
-        var cdInst29: tool.Cooldown.CdInst;
-        var var6375: Bool;
         var var6385: Float;
         var overflowRatio: Float;
         var dmg: Float;
@@ -27609,25 +26377,7 @@ this.applyHudLockFade();
                 if (cd19.fastCheck.exists(-1818230784)) {
                     var126 = true;
                 } else {
-                    var2909 = Math.ffloor(var2904 * 1000.0) / 1000.0;
-                    get17 = cd19.fastCheck.get(-1818230784);
-                    if (get17 == null || !(var2909 < get17.frames) || !false) {
-                        if (var2909 <= 0.0 && get17 != null) {
-                            if (get17 != null) {
-                                cd19.cdList.remove(get17);
-                                get17.frames = 0.0;
-                                cd19.fastCheck.remove(get17.k);
-                            }
-                        } else {
-                            if (get17 != null) {
-                                get17.frames = var2909;
-                            } else {
-                                cdInst15 = new tool.Cooldown.CdInst(-1818230784, var2909);
-                                cd19.fastCheck.set(-1818230784, cdInst15);
-                                cd19.cdList.push(cdInst15);
-                            }
-                        }
-                    }
+                    cd19._setF(-1818230784, var2904, false);
                     var126 = false;
                 }
                 var126 = !var126;
@@ -27659,38 +26409,7 @@ this.applyHudLockFade();
                 var2928.addAreaAffectS(var5, cy10, var2942, 88, propsDuration, Const.scaleHeroValueToTier(propsDps2, var2949), null);
             }
         }
-        if (this.inventory.hasItem("P_DmgPlantedArrow")) {
-            var cd20: tool.Cooldown = this.cd;
-            var var2967: Float = cast((cast Data.item.byId.get("P_DmgPlantedArrow") : { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; }).props.tick, Float) * this.cd.baseFps;
-            if (cd20.fastCheck.exists(-1816133632)) {
-                var2970 = true;
-            } else {
-                var2975 = Math.ffloor(var2967 * 1000.0) / 1000.0;
-                get18 = cd20.fastCheck.get(-1816133632);
-                if (get18 == null || !(var2975 < get18.frames) || !false) {
-                    if (var2975 <= 0.0 && get18 != null) {
-                        if (get18 != null) {
-                            cd20.cdList.remove(get18);
-                            get18.frames = 0.0;
-                            cd20.fastCheck.remove(get18.k);
-                        }
-                    } else {
-                        if (get18 != null) {
-                            get18.frames = var2975;
-                        } else {
-                            cdInst16 = new tool.Cooldown.CdInst(-1816133632, var2975);
-                            cd20.fastCheck.set(-1816133632, cdInst16);
-                            cd20.cdList.push(cdInst16);
-                        }
-                    }
-                }
-                var2970 = false;
-            }
-            var2991 = !var2970;
-        } else {
-            var2991 = false;
-        }
-        if (var2991) {
+        if (this.inventory.hasItem("P_DmgPlantedArrow") && !this.cd._hasSetF(-1816133632, cast((cast Data.item.byId.get("P_DmgPlantedArrow") : { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; }).props.tick, Float) * this.cd.baseFps, false)) {
             inf1 = Data.item.byId.get("P_DmgPlantedArrow");
             var propsDps3: Dynamic = inf1.props.dps;
             if (propsDps3 == null) {
@@ -28632,38 +27351,7 @@ this.applyHudLockFade();
         if (var4011 && this.cd.fastCheck.exists(10485760)) {
             this.setAffectS(75, 99999.0);
         }
-        if (super.getLifeRatio() <= 0.33) {
-            var cd32: tool.Cooldown = this.cd;
-            var var4032: Float = (0.1 + Math.random() * 0.19999999999999998) * this.cd.baseFps;
-            if (cd32.fastCheck.exists(-1807745024)) {
-                var4035 = true;
-            } else {
-                var4039 = Math.ffloor(var4032 * 1000.0) / 1000.0;
-                get22 = cd32.fastCheck.get(-1807745024);
-                if (get22 == null || !(var4039 < get22.frames) || !false) {
-                    if (var4039 <= 0.0 && get22 != null) {
-                        if (get22 != null) {
-                            cd32.cdList.remove(get22);
-                            get22.frames = 0.0;
-                            cd32.fastCheck.remove(get22.k);
-                        }
-                    } else {
-                        if (get22 != null) {
-                            get22.frames = var4039;
-                        } else {
-                            cdInst20 = new tool.Cooldown.CdInst(-1807745024, var4039);
-                            cd32.fastCheck.set(-1807745024, cdInst20);
-                            cd32.cdList.push(cdInst20);
-                        }
-                    }
-                }
-                var4035 = false;
-            }
-            var4054 = !var4035;
-        } else {
-            var4054 = false;
-        }
-        if (var4054 && this.visible) {
+        if (super.getLifeRatio() <= 0.33 && !this.cd._hasSetF(-1807745024, (0.1 + Math.random() * 0.19999999999999998) * this.cd.baseFps, false) && this.visible) {
             if (this.inventory.hasItem("P_U28_PerkGoldPerDamage")) {
                 this._level.fx.bloodDrop(this, (this.cx + this.xr) * 24.0 + Math.random() * 9.0 * (Std.random(2) * 2 - 1), (this.cy + this.yr) * 24.0 - this.hei * 0.5 + (-20.0 + Math.random() * 30.0), 15843890, 12554240);
             } else {
@@ -28724,33 +27412,7 @@ this.applyHudLockFade();
                 }
             }
         }
-        var cd33: tool.Cooldown = this.cd;
-        var var4313: Float = 0.1 * this.cd.baseFps;
-        if (cd33.fastCheck.exists(-1805647872)) {
-            var4317 = true;
-        } else {
-            var var4322: Float = Math.ffloor(var4313 * 1000.0) / 1000.0;
-            var get23: tool.Cooldown.CdInst = cd33.fastCheck.get(-1805647872);
-            if (get23 == null || !(var4322 < get23.frames) || !false) {
-                if (var4322 <= 0.0 && get23 != null) {
-                    if (get23 != null) {
-                        cd33.cdList.remove(get23);
-                        get23.frames = 0.0;
-                        cd33.fastCheck.remove(get23.k);
-                    }
-                } else {
-                    if (get23 != null) {
-                        get23.frames = var4322;
-                    } else {
-                        cdInst21 = new tool.Cooldown.CdInst(-1805647872, var4322);
-                        cd33.fastCheck.set(-1805647872, cdInst21);
-                        cd33.cdList.push(cdInst21);
-                    }
-                }
-            }
-            var4317 = false;
-        }
-        if (!var4317) {
+        if (!this.cd._hasSetF(-1805647872, 0.1 * this.cd.baseFps, false)) {
             if (this._team == null) {
                 e = null;
             } else {
@@ -29403,38 +28065,7 @@ this.applyHudLockFade();
             }
         }
         this.cleanupSidekicks();
-        if (this.affects[86].length > 0) {
-            var cd34: tool.Cooldown = this.cd;
-            var var5005: Float = 0.06 * this.cd.baseFps;
-            if (cd34.fastCheck.exists(-1803550720)) {
-                var5009 = true;
-            } else {
-                var5014 = Math.ffloor(var5005 * 1000.0) / 1000.0;
-                get24 = cd34.fastCheck.get(-1803550720);
-                if (get24 == null || !(var5014 < get24.frames) || !false) {
-                    if (var5014 <= 0.0 && get24 != null) {
-                        if (get24 != null) {
-                            cd34.cdList.remove(get24);
-                            get24.frames = 0.0;
-                            cd34.fastCheck.remove(get24.k);
-                        }
-                    } else {
-                        if (get24 != null) {
-                            get24.frames = var5014;
-                        } else {
-                            cdInst22 = new tool.Cooldown.CdInst(-1803550720, var5014);
-                            cd34.fastCheck.set(-1803550720, cdInst22);
-                            cd34.cdList.push(cdInst22);
-                        }
-                    }
-                }
-                var5009 = false;
-            }
-            var5035 = !var5009;
-        } else {
-            var5035 = false;
-        }
-        if (var5035) {
+        if (this.affects[86].length > 0 && !this.cd._hasSetF(-1803550720, 0.06 * this.cd.baseFps, false)) {
             this._level.fx.adeleScytheShield(this);
         }
         if (this.affects[96].length <= 0) {
@@ -29444,25 +28075,7 @@ this.applyHudLockFade();
                 if (var5055.fastCheck.exists(-1801453568)) {
                     var5063 = true;
                 } else {
-                    var5068 = Math.ffloor(var5059 * 1000.0) / 1000.0;
-                    var5072 = var5055.fastCheck.get(-1801453568);
-                    if (var5072 == null || !(var5068 < var5072.frames) || !false) {
-                        if (var5068 <= 0.0 && var5072 != null) {
-                            if (var5072 != null) {
-                                var5055.cdList.remove(var5072);
-                                var5072.frames = 0.0;
-                                var5055.fastCheck.remove(var5072.k);
-                            }
-                        } else {
-                            if (var5072 != null) {
-                                var5072.frames = var5068;
-                            } else {
-                                var5082 = new tool.Cooldown.CdInst(-1801453568, var5068);
-                                var5055.fastCheck.set(-1801453568, var5082);
-                                var5055.cdList.push(var5082);
-                            }
-                        }
-                    }
+                    var5055._setF(-1801453568, var5059, false);
                     var5063 = false;
                 }
                 var5089 = !var5063;
@@ -29475,25 +28088,7 @@ this.applyHudLockFade();
             if (var5055.fastCheck.exists(-1801453568)) {
                 var5063 = true;
             } else {
-                var5068 = Math.ffloor(var5059 * 1000.0) / 1000.0;
-                var5072 = var5055.fastCheck.get(-1801453568);
-                if (var5072 == null || !(var5068 < var5072.frames) || !false) {
-                    if (var5068 <= 0.0 && var5072 != null) {
-                        if (var5072 != null) {
-                            var5055.cdList.remove(var5072);
-                            var5072.frames = 0.0;
-                            var5055.fastCheck.remove(var5072.k);
-                        }
-                    } else {
-                        if (var5072 != null) {
-                            var5072.frames = var5068;
-                        } else {
-                            var5082 = new tool.Cooldown.CdInst(-1801453568, var5068);
-                            var5055.fastCheck.set(-1801453568, var5082);
-                            var5055.cdList.push(var5082);
-                        }
-                    }
-                }
+                var5055._setF(-1801453568, var5059, false);
                 var5063 = false;
             }
             var5089 = !var5063;
@@ -29541,45 +28136,9 @@ this.applyHudLockFade();
         if (var5180 && !this.mainSkillsManager.canPreventStuckInWall(this.cx, this.cy)) {
             if (!this.cd.fastCheck.exists(333447168)) {
                 cd35 = this.cd;
-                var5199 = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-                get25 = cd35.fastCheck.get(333447168);
-                if (get25 == null || !(var5199 < get25.frames) || !false) {
-                    if (var5199 <= 0.0 && get25 != null) {
-                        if (get25 != null) {
-                            cd35.cdList.remove(get25);
-                            get25.frames = 0.0;
-                            cd35.fastCheck.remove(get25.k);
-                        }
-                    } else {
-                        if (get25 != null) {
-                            get25.frames = var5199;
-                        } else {
-                            cdInst23 = new tool.Cooldown.CdInst(333447168, var5199);
-                            cd35.fastCheck.set(333447168, cdInst23);
-                            cd35.cdList.push(cdInst23);
-                        }
-                    }
-                }
+                cd35._setF(333447168, 99999.0 * this.cd.baseFps, false);
                 cd36 = this.cd;
-                var5228 = Math.ffloor(0.1 * this.cd.baseFps * 1000.0) / 1000.0;
-                get26 = cd36.fastCheck.get(335544320);
-                if (get26 == null || !(var5228 < get26.frames) || !false) {
-                    if (var5228 <= 0.0 && get26 != null) {
-                        if (get26 != null) {
-                            cd36.cdList.remove(get26);
-                            get26.frames = 0.0;
-                            cd36.fastCheck.remove(get26.k);
-                        }
-                    } else {
-                        if (get26 != null) {
-                            get26.frames = var5228;
-                        } else {
-                            cdInst24 = new tool.Cooldown.CdInst(335544320, var5228);
-                            cd36.fastCheck.set(335544320, cdInst24);
-                            cd36.cdList.push(cdInst24);
-                        }
-                    }
-                }
+                cd36._setF(335544320, 0.1 * this.cd.baseFps, false);
             }
             if (!this.cd.fastCheck.exists(335544320)) {
                 cd37 = this.cd;
@@ -29587,25 +28146,7 @@ this.applyHudLockFade();
                 if (cd37.fastCheck.exists(337641472)) {
                     var224 = true;
                 } else {
-                    var5262 = Math.ffloor(cdBaseFps * 1000.0) / 1000.0;
-                    get27 = cd37.fastCheck.get(337641472);
-                    if (get27 == null || !(var5262 < get27.frames) || !false) {
-                        if (var5262 <= 0.0 && get27 != null) {
-                            if (get27 != null) {
-                                cd37.cdList.remove(get27);
-                                get27.frames = 0.0;
-                                cd37.fastCheck.remove(get27.k);
-                            }
-                        } else {
-                            if (get27 != null) {
-                                get27.frames = var5262;
-                            } else {
-                                cdInst25 = new tool.Cooldown.CdInst(337641472, var5262);
-                                cd37.fastCheck.set(337641472, cdInst25);
-                                cd37.cdList.push(cdInst25);
-                            }
-                        }
-                    }
+                    cd37._setF(337641472, cdBaseFps, false);
                     var224 = false;
                 }
                 var224 = !var224;
@@ -29630,49 +28171,13 @@ this.applyHudLockFade();
         }
         if (var224) {
             var cd38: tool.Cooldown = this.cd;
-            var get28: tool.Cooldown.CdInst = cd38.fastCheck.get(333447168);
-            if (get28 != null) {
-                cd38.cdList.remove(get28);
-                get28.frames = 0.0;
-                cd38.fastCheck.remove(get28.k);
-            }
+            cd38._unsetK(333447168);
         }
         if (!this.cd.fastCheck.exists(1589641216)) {
             this.diminishingReturns[1] = 0;
             this.diminishingReturnsTimers[1] = 0.0;
         }
-        if (this.affects[114].length > 0) {
-            var cd39: tool.Cooldown = this.cd;
-            var var5356: Float = cast((cast Data.affix.byId.get("LightningAoe") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.coolDown, Float) * this.cd.baseFps;
-            if (cd39.fastCheck.exists(-1799356416)) {
-                var5359 = true;
-            } else {
-                var5364 = Math.ffloor(var5356 * 1000.0) / 1000.0;
-                get29 = cd39.fastCheck.get(-1799356416);
-                if (get29 == null || !(var5364 < get29.frames) || !false) {
-                    if (var5364 <= 0.0 && get29 != null) {
-                        if (get29 != null) {
-                            cd39.cdList.remove(get29);
-                            get29.frames = 0.0;
-                            cd39.fastCheck.remove(get29.k);
-                        }
-                    } else {
-                        if (get29 != null) {
-                            get29.frames = var5364;
-                        } else {
-                            cdInst26 = new tool.Cooldown.CdInst(-1799356416, var5364);
-                            cd39.fastCheck.set(-1799356416, cdInst26);
-                            cd39.cdList.push(cdInst26);
-                        }
-                    }
-                }
-                var5359 = false;
-            }
-            var5384 = !var5359;
-        } else {
-            var5384 = false;
-        }
-        if (var5384) {
+        if (this.affects[114].length > 0 && !this.cd._hasSetF(-1799356416, cast((cast Data.affix.byId.get("LightningAoe") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.coolDown, Float) * this.cd.baseFps, false)) {
             inf = Data.affix.byId.get("LightningAoe");
             var n: Int = 0;
             if (this._team == null) {
@@ -30439,33 +28944,7 @@ this.applyHudLockFade();
             }
             var group2: Int = (cast levelById.get(var6235.id) : { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<Dynamic>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<Dynamic>; var name: String; var nextLevels: Array<Dynamic>; var parallax: Array<Dynamic>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<Dynamic>; var specificSubBiome: Array<Dynamic>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; }).group;
             if (group2 != 1) {
-                cd41 = this.cd;
-                var6246 = this.modBloodthirstDamageDelay * this.cd.baseFps;
-                if (cd41.fastCheck.exists(-1797259264)) {
-                    var6250 = true;
-                } else {
-                    var6255 = Math.ffloor(var6246 * 1000.0) / 1000.0;
-                    get31 = cd41.fastCheck.get(-1797259264);
-                    if (get31 == null || !(var6255 < get31.frames) || !false) {
-                        if (var6255 <= 0.0 && get31 != null) {
-                            if (get31 != null) {
-                                cd41.cdList.remove(get31);
-                                get31.frames = 0.0;
-                                cd41.fastCheck.remove(get31.k);
-                            }
-                        } else {
-                            if (get31 != null) {
-                                get31.frames = var6255;
-                            } else {
-                                cdInst28 = new tool.Cooldown.CdInst(-1797259264, var6255);
-                                cd41.fastCheck.set(-1797259264, cdInst28);
-                                cd41.cdList.push(cdInst28);
-                            }
-                        }
-                    }
-                    var6250 = false;
-                }
-                if (!var6250) {
+                if (!this.cd._hasSetF(-1797259264, this.modBloodthirstDamageDelay * this.cd.baseFps, false)) {
                     dps = this.maxLife * this.modBloodthirstDamageValue;
                     atk = tool.atk.AttackUtils.createFromMob(null, this.modBloodthirstDamageDelay * dps, null);
                     atk.addTag(7);
@@ -30503,38 +28982,7 @@ this.applyHudLockFade();
             }
         }
         if (var6302 || pr.Game.ME != null && pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) && var6290.infos.group != 3 && var6290.infos.group != 1) {
-            if (this.darknessCounter >= this.get_darknessCounterMax()) {
-                cd42 = this.cd;
-                var6345 = 0.33 * this.cd.baseFps;
-                if (cd42.fastCheck.exists(-1795162112)) {
-                    var6349 = true;
-                } else {
-                    var6354 = Math.ffloor(var6345 * 1000.0) / 1000.0;
-                    get32 = cd42.fastCheck.get(-1795162112);
-                    if (get32 == null || !(var6354 < get32.frames) || !false) {
-                        if (var6354 <= 0.0 && get32 != null) {
-                            if (get32 != null) {
-                                cd42.cdList.remove(get32);
-                                get32.frames = 0.0;
-                                cd42.fastCheck.remove(get32.k);
-                            }
-                        } else {
-                            if (get32 != null) {
-                                get32.frames = var6354;
-                            } else {
-                                cdInst29 = new tool.Cooldown.CdInst(-1795162112, var6354);
-                                cd42.fastCheck.set(-1795162112, cdInst29);
-                                cd42.cdList.push(cdInst29);
-                            }
-                        }
-                    }
-                    var6349 = false;
-                }
-                var6375 = !var6349;
-            } else {
-                var6375 = false;
-            }
-            if (var6375) {
+            if (this.darknessCounter >= this.get_darknessCounterMax() && !this.cd._hasSetF(-1795162112, 0.33 * this.cd.baseFps, false)) {
                 var6385 = (this.darknessCounter / this.get_darknessCounterMax() - 1.0) / (this.darknessHitPowerMaxRatio - 1.0);
                 overflowRatio = (var6385 < 0.0 ? 0.0 : (var6385 > 1.0 ? 1.0 : var6385));
                 dmg = this.darknessHitPowerMin + overflowRatio * (this.darknessHitPowerMax - this.darknessHitPowerMin);
@@ -30720,12 +29168,7 @@ this.applyHudLockFade();
         super.heal(v);
         if (!wasMax && this.life == this.maxLife) {
             var cd2: tool.Cooldown = this.cd;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(765460480);
-            if (get2 != null) {
-                cd2.cdList.remove(get2);
-                get2.frames = 0.0;
-                cd2.fastCheck.remove(get2.k);
-            }
+            cd2._unsetK(765460480);
         }
     }
 
@@ -31032,36 +29475,16 @@ this.applyHudLockFade();
     }
 
     public function createGrenadeFromAffix(item: tool.InventItem): Void {
-        var cdInst: tool.Cooldown.CdInst;
         var pivot2: SpritePivot;
         var var32: LibGroup;
         var var98: LibGroup;
         var var36: FrameData;
-        var cdInst2: tool.Cooldown.CdInst;
         if (this.cd.fastCheck.exists(1107296256)) {
             return;
         }
         var inf: { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; } = Data.affix.byId.get("Grenade");
         var cd2: tool.Cooldown = this.cd;
-        var var51: Float = Math.ffloor(cast(inf.props.coolDown, Float) * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1107296256);
-        if (get2 == null || !(var51 < get2.frames) || !false) {
-            if (var51 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var51;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1107296256, var51);
-                    cd2.fastCheck.set(1107296256, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(1107296256, cast(inf.props.coolDown, Float) * this.cd.baseFps, false);
         var g: en.Grenade = new en.Grenade(this, 3.0);
         g.init();
         g.color = 13674063;
@@ -31128,25 +29551,7 @@ this.applyHudLockFade();
         }
         g.isMinorGrenade = true;
         var gCd: tool.Cooldown = g.cd;
-        var var147: Float = Math.ffloor(cast(inf.props.duration, Float) * g.cd.baseFps * 1000.0) / 1000.0;
-        var get3: tool.Cooldown.CdInst = gCd.fastCheck.get(369098752);
-        if (get3 == null || !(var147 < get3.frames) || !false) {
-            if (var147 <= 0.0 && get3 != null) {
-                if (get3 != null) {
-                    gCd.cdList.remove(get3);
-                    get3.frames = 0.0;
-                    gCd.fastCheck.remove(get3.k);
-                }
-            } else {
-                if (get3 != null) {
-                    get3.frames = var147;
-                } else {
-                    cdInst2 = new tool.Cooldown.CdInst(369098752, var147);
-                    gCd.fastCheck.set(369098752, cdInst2);
-                    gCd.cdList.push(cdInst2);
-                }
-            }
-        }
+        gCd._setF(369098752, cast(inf.props.duration, Float) * g.cd.baseFps, false);
         g.triggerOnTouchOpponent = true;
         g.throwClassic(true);
         g.onTrigger = function() {var e: tool.Team.TeamIterator;
@@ -32983,9 +31388,6 @@ if (!(0.0 >= var793) && g._level != null) {
         var var40: Array<Entity>;
         var e0: Entity;
         var var233: Array<String>;
-        var input12: haxe.io.Bytes;
-        var inPos12: Int;
-        var var243: Int;
         var var245: Int;
         var e01: String;
         var var311: Array<Entity>;

@@ -18,7 +18,6 @@ class Chicken extends en.Pet {
     public var shoot: OldSkill;
 
     public function new(lvl: pr.Level, x: Int, y: Int, p: Entity, i: tool.InventItem) {
-        var cdInst: tool.Cooldown.CdInst;
         this.delayedDirVal = 0;
         this.color = 2415519;
         super(lvl, x, y, p, i);
@@ -26,25 +25,7 @@ class Chicken extends en.Pet {
         this.tx = (this.cx + this.xr) * 24.0;
         this.ty = (this.cy + this.yr) * 24.0;
         var cd2: tool.Cooldown = this.cd;
-        var var37: Float = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(689963008);
-        if (get2 == null || !(var37 < get2.frames) || !false) {
-            if (var37 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var37;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(689963008, var37);
-                    cd2.fastCheck.set(689963008, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(689963008, 0.5 * this.cd.baseFps, false);
         this.stopFlight();
     }
 
@@ -1225,31 +1206,12 @@ class Chicken extends en.Pet {
     }
 
     public function startFlight(): Void {
-        var cdInst: tool.Cooldown.CdInst;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind2: tool.InventItemKind;
         var var21: String = "";
         var var23: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; };
         var cd2: tool.Cooldown = this.cd;
-        var var31: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(838860800);
-        if (get2 == null || !(var31 < get2.frames) || !false) {
-            if (var31 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var31;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(838860800, var31);
-                    cd2.fastCheck.set(838860800, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(838860800, 99999.0 * this.cd.baseFps, false);
         this.hasGravity = false;
         this.collisionMode = CollisionMode.None;
         if (this._baseInfCache == null) {
@@ -1301,12 +1263,7 @@ class Chicken extends en.Pet {
 
     public function stopFlight(): Void {
         var cd2: tool.Cooldown = this.cd;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(838860800);
-        if (get2 != null) {
-            cd2.cdList.remove(get2);
-            get2.frames = 0.0;
-            cd2.fastCheck.remove(get2.k);
-        }
+        cd2._unsetK(838860800);
         this.hasGravity = true;
         this.collisionMode = CollisionMode.Normal;
         this.frict = 0.3;
@@ -1410,31 +1367,12 @@ class Chicken extends en.Pet {
     }
 
     public function delayedDir(d: Int): Void {
-        var cdInst: tool.Cooldown.CdInst;
         if (this.dir == d || d == this.delayedDirVal || d == 0) {
             return;
         }
         this.delayedDirVal = d;
         var cd2: tool.Cooldown = this.cd;
-        var var21: Float = Math.ffloor(0.1 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1218445312);
-        if (get2 == null || !(var21 < get2.frames) || !false) {
-            if (var21 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var21;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1218445312, var21);
-                    cd2.fastCheck.set(1218445312, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(1218445312, 0.1 * this.cd.baseFps, false);
     }
 
     public override function onCooldownEnd(k: String, subIndex: Int): Void {
@@ -1460,7 +1398,6 @@ class Chicken extends en.Pet {
     }
 
     public override function onBuff(buffItem: tool.InventItem): Void {
-        var cdInst: tool.Cooldown.CdInst;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind2: tool.InventItemKind;
         var var24: String = "";
@@ -1469,25 +1406,7 @@ class Chicken extends en.Pet {
         var kind3: tool.InventItemKind;
         var var37: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; };
         var cd2: tool.Cooldown = this.cd;
-        var var45: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(134217728);
-        if (get2 == null || !(var45 < get2.frames) || !false) {
-            if (var45 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var45;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(134217728, var45);
-                    cd2.fastCheck.set(134217728, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(134217728, 99999.0 * this.cd.baseFps, false);
         var parent2: en.Hero = (cast this.parent : en.Hero);
         var item3: tool.InventItem = this.item;
         if (this._baseInfCache == null) {
@@ -2615,9 +2534,6 @@ class Chicken extends en.Pet {
         var var1061: Bool;
         var cd2: tool.Cooldown;
         var var1066: Bool;
-        var var1071: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var parent8: Entity;
         var parent9: Entity;
         var var1137: Float;
@@ -3713,25 +3629,7 @@ class Chicken extends en.Pet {
                         if (cd2.fastCheck.exists(694157312)) {
                             var1066 = true;
                         } else {
-                            var1071 = Math.ffloor(var7 * 1000.0) / 1000.0;
-                            get2 = cd2.fastCheck.get(694157312);
-                            if (get2 == null || !(var1071 < get2.frames) || !false) {
-                                if (var1071 <= 0.0 && get2 != null) {
-                                    if (get2 != null) {
-                                        cd2.cdList.remove(get2);
-                                        get2.frames = 0.0;
-                                        cd2.fastCheck.remove(get2.k);
-                                    }
-                                } else {
-                                    if (get2 != null) {
-                                        get2.frames = var1071;
-                                    } else {
-                                        cdInst = new tool.Cooldown.CdInst(694157312, var1071);
-                                        cd2.fastCheck.set(694157312, cdInst);
-                                        cd2.cdList.push(cdInst);
-                                    }
-                                }
-                            }
+                            cd2._setF(694157312, var7, false);
                             var1066 = false;
                         }
                         if (!var1066) {

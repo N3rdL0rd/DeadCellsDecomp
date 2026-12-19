@@ -21,7 +21,6 @@ class GoldOre extends en.Loot {
     public var fromCombo: Bool;
 
     public function new(lvl: pr.Level, x: Int, y: Int, val: Null<Int> = 1, combo: Bool = false) {
-        var cdInst: tool.Cooldown.CdInst;
         this.fromCombo = false;
         super(lvl, x, y);
         this.fromCombo = combo;
@@ -32,25 +31,7 @@ class GoldOre extends en.Loot {
         this.detectsWater = false;
         this._level.fx.lootSpawn(this, 0.5, 1, cast(this.tailColor, Int));
         var cd2: tool.Cooldown = this.cd;
-        var var41: Float = Math.ffloor((0.2 + Math.random() * 0.2) * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(455081984);
-        if (get2 == null || !(var41 < get2.frames) || !false) {
-            if (var41 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var41;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(455081984, var41);
-                    cd2.fastCheck.set(455081984, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(455081984, (0.2 + Math.random() * 0.2) * this.cd.baseFps, false);
         this.canBePickedByEntity = true;
     }
 
@@ -152,29 +133,10 @@ class GoldOre extends en.Loot {
     }
 
     public override function postUpdate(): Void {
-        var cdInst: tool.Cooldown.CdInst;
         super.postUpdate();
         if (!this.cd.fastCheck.exists(455081984)) {
             var cd2: tool.Cooldown = this.cd;
-            var var26: Float = Math.ffloor((0.2 + Math.random() * 0.2) * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(455081984);
-            if (get2 == null || !(var26 < get2.frames) || !false) {
-                if (var26 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var26;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(455081984, var26);
-                        cd2.fastCheck.set(455081984, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(455081984, (0.2 + Math.random() * 0.2) * this.cd.baseFps, false);
             this._level.fx.moneyShine((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
         }
     }

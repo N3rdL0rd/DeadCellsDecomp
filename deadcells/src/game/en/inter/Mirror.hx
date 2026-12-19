@@ -150,8 +150,6 @@ class Mirror extends en.Interactive {
         var get2: tool.Cooldown.CdInst;
         var var21: Float;
         var var40: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var gameHero: en.Hero = this._level.game.hero;
         var var28: String = GetText.inlineL113(Lang.t, "C'est comme si je devais encore faire quelque chose avec cette créature...", null);
         if (gameHero.life > 0 && !gameHero.destroyed) {
@@ -165,25 +163,7 @@ class Mirror extends en.Interactive {
                 } else {
                     var21 = get2.frames;
                 }
-                var40 = Math.ffloor(var21 / gameHero.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
-                get3 = cd2.fastCheck.get(226492416);
-                if (get3 == null || !(var40 < get3.frames) || !false) {
-                    if (var40 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            cd2.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            cd2.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var40;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(226492416, var40);
-                            cd2.fastCheck.set(226492416, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
+                cd2._setF(226492416, var21 / gameHero.cd.baseFps * 0.7 * cd3.baseFps, false);
                 gameHero.lastSay.hideBg();
                 gameHero.lastSay.tf.set_textColor(16777215);
             }
@@ -277,9 +257,6 @@ class Mirror extends en.Interactive {
         var byCd2: tool.Cooldown;
         var get2: tool.Cooldown.CdInst;
         var var29: Float;
-        var var58: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         super.onActivate(by, longPress);
         var gameUser: User = this._level.game.user;
         if (this._level == null) {
@@ -305,25 +282,7 @@ class Mirror extends en.Interactive {
                     } else {
                         var29 = get2.frames;
                     }
-                    var58 = Math.ffloor(var29 / by.cd.baseFps * 0.7 * byCd2.baseFps * 1000.0) / 1000.0;
-                    get3 = byCd.fastCheck.get(226492416);
-                    if (get3 == null || !(var58 < get3.frames) || !false) {
-                        if (var58 <= 0.0 && get3 != null) {
-                            if (get3 != null) {
-                                byCd.cdList.remove(get3);
-                                get3.frames = 0.0;
-                                byCd.fastCheck.remove(get3.k);
-                            }
-                        } else {
-                            if (get3 != null) {
-                                get3.frames = var58;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(226492416, var58);
-                                byCd.fastCheck.set(226492416, cdInst);
-                                byCd.cdList.push(cdInst);
-                            }
-                        }
-                    }
+                    byCd._setF(226492416, var29 / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
                     by.lastSay.hideBg();
                     by.lastSay.tf.set_textColor(16777215);
                 }

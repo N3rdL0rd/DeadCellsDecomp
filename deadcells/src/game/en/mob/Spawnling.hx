@@ -15,7 +15,6 @@ class Spawnling extends en.Mob {
     public var volteAnim: Float;
 
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
-        var cdInst: tool.Cooldown.CdInst;
         var var56: Float;
         this.volteAnim = 1.0;
         this.oldDir = 0;
@@ -24,25 +23,7 @@ class Spawnling extends en.Mob {
         this.hei = 30.0;
         this.radius = 16.799999999999997;
         var cd2: tool.Cooldown = this.cd;
-        var var36: Float = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(125829120);
-        if (get2 == null || !(var36 < get2.frames) || !false) {
-            if (var36 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var36;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(125829120, var36);
-                    cd2.fastCheck.set(125829120, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(125829120, 0.3 * this.cd.baseFps, false);
         var get3: tool.Cooldown.CdInst = this.cd.fastCheck.get(125829120);
         if (get3 == null) {
             var56 = 0.0;

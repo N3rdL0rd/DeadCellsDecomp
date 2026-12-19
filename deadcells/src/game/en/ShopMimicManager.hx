@@ -56,9 +56,6 @@ class ShopMimicManager extends Entity {
         var var98: Room;
         var var100: LevelMap;
         var e2Cd: tool.Cooldown;
-        var var127: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 65409) : Array<en.inter.ShopBooth>)) {
             if (e._level == null) {
                 var13 = null;
@@ -136,25 +133,7 @@ class ShopMimicManager extends Entity {
                 var loader: hxd.res.Loader = hxd.Res.get_loader();
                 audioRecv.playEventAt((cast loader.loadCache("sfx/enm/enm_shopmimic_transform.wav", hxd.res.Sound) : hxd.res.Sound), (e2.cx + e2.xr) * 24.0, (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5, null, null, null);
                 e2Cd = e2.cd;
-                var127 = Math.ffloor(99999.0 * e2.cd.baseFps * 1000.0) / 1000.0;
-                get2 = e2Cd.fastCheck.get(616562688);
-                if (get2 == null || !(var127 < get2.frames) || !false) {
-                    if (var127 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            e2Cd.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            e2Cd.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var127;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(616562688, var127);
-                            e2Cd.fastCheck.set(616562688, cdInst);
-                            e2Cd.cdList.push(cdInst);
-                        }
-                    }
-                }
+                e2Cd._setF(616562688, 99999.0 * e2.cd.baseFps, false);
                 this._level.fx.attackAnnounceFree(e2.cx * 24, e2.cy * 24, null);
                 this._level.fx.dispShockWave(e2.cx * 24, e2.cy * 24, 36.0, cast 1, 0.15);
                 this.delayer.addS(null, () -> {

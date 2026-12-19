@@ -22,27 +22,8 @@ class TwitchPet extends Entity {
     }
 
     public function lockAiS(sec: Float): Void {
-        var cdInst: tool.Cooldown.CdInst;
         var cd2: tool.Cooldown = this.cd;
-        var var18: Float = Math.ffloor(sec * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(486539264);
-        if (get2 == null || !(var18 < get2.frames) || !false) {
-        if (var18 <= 0.0 && get2 != null) {
-            if (get2 != null) {
-                cd2.cdList.remove(get2);
-                get2.frames = 0.0;
-                cd2.fastCheck.remove(get2.k);
-            }
-        } else {
-            if (get2 != null) {
-                get2.frames = var18;
-            } else {
-                cdInst = new tool.Cooldown.CdInst(486539264, var18);
-                cd2.fastCheck.set(486539264, cdInst);
-                cd2.cdList.push(cdInst);
-            }
-        }
-        }
+        cd2._setF(486539264, sec * this.cd.baseFps, false);
 
     }
 
@@ -63,13 +44,6 @@ class TwitchPet extends Entity {
     public override function fixedUpdate(): Void {
         var var22: Bool;
         var var28: Bool;
-        var cd2: tool.Cooldown;
-        var var34: Float;
-        var var13: Bool;
-        var var40: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var56: Bool;
         super.fixedUpdate();
         if (this.parent != null) {
             var parent2: Entity = this.parent;
@@ -91,38 +65,7 @@ class TwitchPet extends Entity {
             this.target = null;
         }
         if (!this.cd.fastCheck.exists(486539264)) {
-            if (this.target == null) {
-                cd2 = this.cd;
-                var34 = 0.1 * this.cd.baseFps;
-                if (cd2.fastCheck.exists(488636416)) {
-                    var13 = true;
-                } else {
-                    var40 = Math.ffloor(var34 * 1000.0) / 1000.0;
-                    get2 = cd2.fastCheck.get(488636416);
-                    if (get2 == null || !(var40 < get2.frames) || !false) {
-                        if (var40 <= 0.0 && get2 != null) {
-                            if (get2 != null) {
-                                cd2.cdList.remove(get2);
-                                get2.frames = 0.0;
-                                cd2.fastCheck.remove(get2.k);
-                            }
-                        } else {
-                            if (get2 != null) {
-                                get2.frames = var40;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(488636416, var40);
-                                cd2.fastCheck.set(488636416, cdInst);
-                                cd2.cdList.push(cdInst);
-                            }
-                        }
-                    }
-                    var13 = false;
-                }
-                var56 = !var13;
-            } else {
-                var56 = false;
-            }
-            if (var56) {
+            if (this.target == null && !this.cd._hasSetF(488636416, 0.1 * this.cd.baseFps, false)) {
                 this.initTarget();
             }
         }

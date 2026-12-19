@@ -2434,25 +2434,7 @@ class Comboter extends en.Mob {
             inf.bump(var685 * 0.2, 0.3, null);
             var infCd: tool.Cooldown = inf.cd;
             var var711: Int = -2084569088 | (this.__uid & 2097151);
-            var var719: Float = Math.ffloor(0.5 * inf.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = infCd.fastCheck.get(var711);
-            if (get2 == null || !(var719 < get2.frames) || !false) {
-                if (var719 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        infCd.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        infCd.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var719;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(var711, var719);
-                        infCd.fastCheck.set(var711, cdInst);
-                        infCd.cdList.push(cdInst);
-                    }
-                }
-            }
+            infCd._setF(var711, 0.5 * inf.cd.baseFps, false);
         }
         return;
     };

@@ -33,7 +33,6 @@ class ScreamerSword extends Entity {
     }
 
     public function prepare(xp: Float): Void {
-        var cdInst: tool.Cooldown.CdInst;
         this.cy = this.scr.cy;
         this.yr = this.scr.yr;
         super.setPosPixel(xp, (this.cy + this.yr) * 24.0);
@@ -45,25 +44,7 @@ class ScreamerSword extends Entity {
         var t: Tween = _tween;
         _tween.onUpdate = function(): Void { this.area.heiPx = this.sprScaleY * cast(this.inf.props.height, Float) * 24.0; };
         var cd2: tool.Cooldown = this.cd;
-        var var54: Float = Math.ffloor((cast(this.inf.props.duration, Float) + cast(this.inf.props.stayDuration, Float)) * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(652214272);
-        if (get2 == null || !(var54 < get2.frames) || !false) {
-            if (var54 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var54;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(652214272, var54);
-                    cd2.fastCheck.set(652214272, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(652214272, (cast(this.inf.props.duration, Float) + cast(this.inf.props.stayDuration, Float)) * this.cd.baseFps, false);
         this.isActivated = true;
     }
 
@@ -77,7 +58,6 @@ class ScreamerSword extends Entity {
     }
 
     public override function onCooldownEnd(k: String, idx: Int): Void {
-        var cdInst: tool.Cooldown.CdInst;
         super.onCooldownEnd(k, idx);
         if (k == "goBackIn") {
             var _tween: Tween = Tweenie.inlineL357(this.tw, function(): Dynamic {
@@ -88,25 +68,7 @@ class ScreamerSword extends Entity {
             var t: Tween = _tween;
             _tween.onUpdate = function(): Void { this.area.heiPx = this.sprScaleY * cast(this.inf.props.height, Float) * 24.0; };
             var cd2: tool.Cooldown = this.cd;
-            var var44: Float = Math.ffloor((cast(this.inf.props.duration, Float) + 0.1) * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(658505728);
-            if (get2 == null || !(var44 < get2.frames) || !false) {
-                if (var44 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var44;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(658505728, var44);
-                        cd2.fastCheck.set(658505728, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(658505728, (cast(this.inf.props.duration, Float) + 0.1) * this.cd.baseFps, false);
         }
         if (k == "disable") {
             this.isActivated = false;
@@ -159,11 +121,6 @@ class ScreamerSword extends Entity {
         var var601: Float;
         var relativeTo21: Entity;
         var relativeTo22: Entity;
-        var var663: Bool;
-        var var668: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var687: Bool;
         super.fixedUpdate();
         if (!this.isActivated) {
             return;
@@ -357,38 +314,7 @@ class ScreamerSword extends Entity {
             } else {
                 var41 = false;
             }
-            if (var41) {
-                var e1Cd: tool.Cooldown = e1.cd;
-                var var660: Float = 0.5 * e1.cd.baseFps;
-                if (e1Cd.fastCheck.exists(660602880)) {
-                    var663 = true;
-                } else {
-                    var668 = Math.ffloor(var660 * 1000.0) / 1000.0;
-                    get2 = e1Cd.fastCheck.get(660602880);
-                    if (get2 == null || !(var668 < get2.frames) || !false) {
-                        if (var668 <= 0.0 && get2 != null) {
-                            if (get2 != null) {
-                                e1Cd.cdList.remove(get2);
-                                get2.frames = 0.0;
-                                e1Cd.fastCheck.remove(get2.k);
-                            }
-                        } else {
-                            if (get2 != null) {
-                                get2.frames = var668;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(660602880, var668);
-                                e1Cd.fastCheck.set(660602880, cdInst);
-                                e1Cd.cdList.push(cdInst);
-                            }
-                        }
-                    }
-                    var663 = false;
-                }
-                var687 = !var663;
-            } else {
-                var687 = false;
-            }
-            if (var687) {
+            if (var41 && !e1.cd._hasSetF(660602880, 0.5 * e1.cd.baseFps, false)) {
                 var scr2: en.mob.Screamer = this.scr;
                 var ad: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this.scr, this.inf.power, Std.int((scr2.brutalityTier + scr2.survivalTier + scr2.tacticTier) / 3.0));
                 ad.addTag(7);
@@ -2713,37 +2639,16 @@ class ScreamerSword extends Entity {
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         var v0: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
-        var input5: haxe.io.Bytes;
-        var inPos5: Int;
-        var var114: Int;
         var var116: Int;
         var var27: String;
-        var input6: haxe.io.Bytes;
-        var inPos6: Int;
-        var var134: Int;
         var float: Float;
-        var input8: haxe.io.Bytes;
-        var inPos8: Int;
-        var var160: Int;
         var var162: Int;
         var var172: String;
-        var input9: haxe.io.Bytes;
-        var inPos9: Int;
-        var var184: Int;
         var float2: Float;
-        var input10: haxe.io.Bytes;
-        var inPos10: Int;
-        var var200: Int;
         var var202: Int;
         var var212: String;
-        var input12: haxe.io.Bytes;
-        var inPos12: Int;
-        var var235: Int;
         var var237: Int;
         var var245: String;
-        var input15: haxe.io.Bytes;
-        var inPos15: Int;
-        var var277: Int;
         var var279: Int;
         var fbits1: Int;
         var y: Null<Float>;
@@ -2777,160 +2682,45 @@ class ScreamerSword extends Entity {
         var canCancelOtherSkills: Null<Bool>;
         var bump: Null<Float>;
         var ang: Null<Float>;
-        var input16: haxe.io.Bytes;
-        var inPos16: Int;
-        var var293: Int;
         var float3: Float;
-        var input17: haxe.io.Bytes;
-        var inPos17: Int;
-        var var308: Int;
         var float4: Float;
-        var input18: haxe.io.Bytes;
-        var inPos18: Int;
-        var var325: Int;
         var get2: Int;
-        var input19: haxe.io.Bytes;
-        var inPos19: Int;
-        var input20: haxe.io.Bytes;
-        var inPos20: Int;
-        var var341: Int;
         var get3: Int;
-        var input21: haxe.io.Bytes;
-        var inPos21: Int;
-        var input22: haxe.io.Bytes;
-        var inPos22: Int;
-        var var359: Int;
         var float5: Float;
-        var input23: haxe.io.Bytes;
-        var inPos23: Int;
-        var var376: Int;
         var get4: Int;
-        var input24: haxe.io.Bytes;
-        var inPos24: Int;
-        var var382: Int;
         var var384: Int;
-        var input25: haxe.io.Bytes;
-        var inPos25: Int;
-        var var397: Int;
         var float6: Float;
-        var input26: haxe.io.Bytes;
-        var inPos26: Int;
-        var var414: Int;
         var float7: Float;
-        var input27: haxe.io.Bytes;
-        var inPos27: Int;
-        var var431: Int;
         var get5: Int;
-        var input28: haxe.io.Bytes;
-        var inPos28: Int;
-        var var438: Int;
         var var440: Int;
-        var input29: haxe.io.Bytes;
-        var inPos29: Int;
-        var var454: Int;
         var float8: Float;
-        var input30: haxe.io.Bytes;
-        var inPos30: Int;
-        var var471: Int;
         var float9: Float;
-        var input31: haxe.io.Bytes;
-        var inPos31: Int;
-        var var488: Int;
         var float10: Float;
-        var input32: haxe.io.Bytes;
-        var inPos32: Int;
-        var var505: Int;
         var float11: Float;
-        var input33: haxe.io.Bytes;
-        var inPos33: Int;
-        var var522: Int;
         var float12: Float;
-        var input34: haxe.io.Bytes;
-        var inPos34: Int;
-        var var539: Int;
         var float13: Float;
-        var input35: haxe.io.Bytes;
-        var inPos35: Int;
-        var var556: Int;
         var float14: Float;
-        var input36: haxe.io.Bytes;
-        var inPos36: Int;
-        var var573: Int;
         var get6: Int;
-        var input37: haxe.io.Bytes;
-        var inPos37: Int;
-        var var580: Int;
         var var582: Int;
-        var input38: haxe.io.Bytes;
-        var inPos38: Int;
-        var var596: Int;
         var var598: Int;
         var var29: String;
-        var input39: haxe.io.Bytes;
-        var inPos39: Int;
-        var var618: Int;
         var float15: Float;
-        var input40: haxe.io.Bytes;
-        var inPos40: Int;
-        var var638: Int;
         var get7: Int;
-        var input41: haxe.io.Bytes;
-        var inPos41: Int;
-        var var645: Int;
         var var647: Int;
-        var input42: haxe.io.Bytes;
-        var inPos42: Int;
-        var var661: Int;
         var float16: Float;
-        var input43: haxe.io.Bytes;
-        var inPos43: Int;
-        var var678: Int;
         var float17: Float;
-        var input44: haxe.io.Bytes;
-        var inPos44: Int;
-        var var695: Int;
         var float18: Float;
-        var input45: haxe.io.Bytes;
-        var inPos45: Int;
-        var var712: Int;
         var float19: Float;
-        var input46: haxe.io.Bytes;
-        var inPos46: Int;
-        var var729: Int;
         var float20: Float;
-        var input47: haxe.io.Bytes;
-        var inPos47: Int;
-        var var746: Int;
         var float21: Float;
-        var input48: haxe.io.Bytes;
-        var inPos48: Int;
-        var var763: Int;
         var float22: Float;
-        var input49: haxe.io.Bytes;
-        var inPos49: Int;
-        var var780: Int;
         var float23: Float;
-        var input50: haxe.io.Bytes;
-        var inPos50: Int;
-        var var797: Int;
         var float24: Float;
-        var input51: haxe.io.Bytes;
-        var inPos51: Int;
-        var var814: Int;
         var float25: Float;
-        var input52: haxe.io.Bytes;
-        var inPos52: Int;
-        var var837: Int;
         var var839: Int;
         var var849: String;
-        var input53: haxe.io.Bytes;
-        var inPos53: Int;
-        var var861: Int;
         var var863: Int;
         var var873: String;
-        var input54: haxe.io.Bytes;
-        var inPos54: Int;
-        var var885: Int;
         var var887: Int;
         var var897: String;
         super.unserialize(__ctx);

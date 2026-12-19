@@ -58,29 +58,10 @@ class BossCell extends en.Loot {
     }
 
     public override function onTouchGround(): Void {
-        var cdInst: tool.Cooldown.CdInst;
         var dy2: Float = this.dy;
         this.dy = -(dy2 < 0.0 ? -dy2 : dy2) * 0.7;
         var cd2: tool.Cooldown = this.cd;
-        var var24: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(631242752);
-        if (get2 == null || !(var24 < get2.frames) || !false) {
-            if (var24 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var24;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(631242752, var24);
-                    cd2.fastCheck.set(631242752, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(631242752, 99999.0 * this.cd.baseFps, false);
     }
 
     public override function initGfx(): Void {
@@ -727,11 +708,6 @@ class BossCell extends en.Loot {
     }
 
     public override function fixedUpdate(): Void {
-        var var12: Bool;
-        var var78: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var94: Bool;
         var var10: Float;
         var var121: CdInst;
         var var35: LevelMap;
@@ -751,7 +727,6 @@ class BossCell extends en.Loot {
         var var51: SpotFlags;
         var var241: Int;
         var var246: Bool;
-        var cdInst2: tool.Cooldown.CdInst;
         var item2: h2d.col.IPoint;
         var var297: LevelMap;
         var x2: Int;
@@ -776,38 +751,7 @@ class BossCell extends en.Loot {
         var item4: h2d.col.IPoint;
         var var439: tool.DecisionHelper.DecisionElement;
         super.fixedUpdate();
-        if (this.cd.fastCheck.exists(631242752) && !pr.Game.ME.hasCinematic()) {
-            var cd2: tool.Cooldown = this.cd;
-            var var72: Float = 99999.0 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(633339904)) {
-                var12 = true;
-            } else {
-                var78 = Math.ffloor(var72 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(633339904);
-                if (get2 == null || !(var78 < get2.frames) || !false) {
-                    if (var78 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var78;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(633339904, var78);
-                            cd2.fastCheck.set(633339904, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var12 = false;
-            }
-            var94 = !var12;
-        } else {
-            var94 = false;
-        }
-        if (var94) {
+        if (this.cd.fastCheck.exists(631242752) && !pr.Game.ME.hasCinematic() && !this.cd._hasSetF(633339904, 99999.0 * this.cd.baseFps, false)) {
             var gc: GameCinematic = new GameCinematic();
             var hero: en.Hero = pr.Game.ME.hero;
             var gcCd: Cooldown = gc.cd;
@@ -948,25 +892,7 @@ class BossCell extends en.Loot {
         }
         if (var236) {
             var cd3: tool.Cooldown = this.cd;
-            var var258: Float = Math.ffloor(3.0 * this.cd.baseFps * 1000.0) / 1000.0;
-            var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(465567744);
-            if (get3 == null || !(var258 < get3.frames) || !false) {
-                if (var258 <= 0.0 && get3 != null) {
-                    if (get3 != null) {
-                        cd3.cdList.remove(get3);
-                        get3.frames = 0.0;
-                        cd3.fastCheck.remove(get3.k);
-                    }
-                } else {
-                    if (get3 != null) {
-                        get3.frames = var258;
-                    } else {
-                        cdInst2 = new tool.Cooldown.CdInst(465567744, var258);
-                        cd3.fastCheck.set(465567744, cdInst2);
-                        cd3.cdList.push(cdInst2);
-                    }
-                }
-            }
+            cd3._setF(465567744, 3.0 * this.cd.baseFps, false);
             var dh: tool.DecisionHelper = new tool.DecisionHelper((cast Bresenham.getDisc(this.cx, this.cy, 8) : Array<Dynamic>));
             var dhElementsCount: Int = dh.elementsCount;
             for (var284 in 0...dhElementsCount) {

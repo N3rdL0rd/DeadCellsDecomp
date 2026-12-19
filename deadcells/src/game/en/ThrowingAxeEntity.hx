@@ -1378,9 +1378,6 @@ class ThrowingAxeEntity extends Entity {
 
     public function onTouchValidEntity(e: Entity): Void {
         var var17: Bool;
-        var var45: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var var58: Bool;
         if (e != null && e.isOpponent(this.parent) && e.life > 0 && !e.destroyed && e._targetable) {
             var cd2: tool.Cooldown = this.cd;
@@ -1389,25 +1386,7 @@ class ThrowingAxeEntity extends Entity {
             if (cd2.fastCheck.exists(var40)) {
                 var17 = true;
             } else {
-                var45 = Math.ffloor(var41 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(var40);
-                if (get2 == null || !(var45 < get2.frames) || !false) {
-                    if (var45 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var45;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(var40, var45);
-                            cd2.fastCheck.set(var40, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
+                cd2._setF(var40, var41, false);
                 var17 = false;
             }
             var58 = !var17;

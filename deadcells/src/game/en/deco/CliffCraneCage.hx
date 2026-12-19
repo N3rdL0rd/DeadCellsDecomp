@@ -259,7 +259,6 @@ class CliffCraneCage extends en.deco.Pendulum {
     public override function initTingle(dir: Int, fromHero: Bool): Void {
         var var29: Float;
         var var68: Float;
-        var cdInst: tool.Cooldown.CdInst;
         super.initTingle(dir, fromHero);
         if (en.deco.CliffCraneCage.tingleSounds == null) {
             en.deco.CliffCraneCage.tingleSounds = [(cast hxd.Res.get_loader().loadCache("sfx/env/chain_cage1.wav", hxd.res.Sound) : hxd.res.Sound), (cast hxd.Res.get_loader().loadCache("sfx/env/chain_cage2.wav", hxd.res.Sound) : hxd.res.Sound), (cast hxd.Res.get_loader().loadCache("sfx/env/chain_cage3.wav", hxd.res.Sound) : hxd.res.Sound), (cast hxd.Res.get_loader().loadCache("sfx/env/chain_cage4.wav", hxd.res.Sound) : hxd.res.Sound)];
@@ -279,25 +278,7 @@ class CliffCraneCage extends en.deco.Pendulum {
             }
             lAudio2.playEventAt(var59, var29, var68, null, null, null);
             var cd2: tool.Cooldown = this.cd;
-            var var82: Float = Math.ffloor(0.2 * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(832569344);
-            if (get2 == null || !(var82 < get2.frames) || !false) {
-                if (var82 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var82;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(832569344, var82);
-                        cd2.fastCheck.set(832569344, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(832569344, 0.2 * this.cd.baseFps, false);
         }
     }
 

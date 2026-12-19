@@ -11,30 +11,11 @@ class Pokebomb extends en.gr.GrenadeSkill {
     public var prevDir: Int;
 
     public function new(h: en.Hero, i: tool.InventItem) {
-        var cdInst: tool.Cooldown.CdInst;
         this.prevDir = 0;
         super(h, i);
         this.triggerOnTouchOpponent = true;
         var cd2: tool.Cooldown = this.cd;
-        var var25: Float = Math.ffloor(1.5 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(369098752);
-        if (get2 == null || !(var25 < get2.frames) || !false) {
-            if (var25 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var25;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(369098752, var25);
-                    cd2.fastCheck.set(369098752, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(369098752, 1.5 * this.cd.baseFps, false);
         this.color = null;
     }
 
@@ -66,30 +47,11 @@ class Pokebomb extends en.gr.GrenadeSkill {
     }
 
     public override function postUpdate(): Void {
-        var cdInst: tool.Cooldown.CdInst;
         super.postUpdate();
         if (this.prevDir != this.dir) {
             this.prevDir = this.dir;
             var cd2: tool.Cooldown = this.cd;
-            var var20: Float = Math.ffloor(0.05 * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(364904448);
-            if (get2 == null || !(var20 < get2.frames) || !false) {
-                if (var20 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var20;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(364904448, var20);
-                        cd2.fastCheck.set(364904448, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(364904448, 0.05 * this.cd.baseFps, false);
         }
     }
 

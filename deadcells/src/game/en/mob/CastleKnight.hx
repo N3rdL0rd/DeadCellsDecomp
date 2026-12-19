@@ -217,12 +217,7 @@ class CastleKnight extends en.Mob {
     public function stopSpin(): Void {
         this.spinning = false;
         var cd2: tool.Cooldown = this.cd;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(25165824);
-        if (get2 != null) {
-            cd2.cdList.remove(get2);
-            get2.frames = 0.0;
-            cd2.fastCheck.remove(get2.k);
-        }
+        cd2._unsetK(25165824);
         this._level.fx.spinnerEnd(this);
         super.removeAllAffects(6);
         this.diminishingReturns[2] = 0;
@@ -2698,43 +2693,13 @@ class CastleKnight extends en.Mob {
     }
 
     public override function postUpdate(): Void {
-        var var10: Bool;
-        var var32: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         super.postUpdate();
         if (this.isSpinning()) {
             var spr2: HSprite = this.spr;
             spr2.posChanged = true;
             spr2.scaleX = -1.0;
             this.spin += super.get_tmod();
-            var cd2: tool.Cooldown = this.cd;
-            var var28: Float = 0.03 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(-1937768448)) {
-                var10 = true;
-            } else {
-                var32 = Math.ffloor(var28 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(-1937768448);
-                if (get2 == null || !(var32 < get2.frames) || !false) {
-                    if (var32 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var32;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(-1937768448, var32);
-                            cd2.fastCheck.set(-1937768448, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var10 = false;
-            }
-            if (!var10) {
+            if (!this.cd._hasSetF(-1937768448, 0.03 * this.cd.baseFps, false)) {
                 this._level.fx.tornadoCK(this, super.getOldSkillInfos("spin").radius * 24.0, this.hitArea.heiPx / 24.0 * 24.0, 0.0, 13224393, 15465860);
             }
         } else {
@@ -2783,30 +2748,11 @@ class CastleKnight extends en.Mob {
     }
 
     public static function __anon_27672(inf: __ClosureCtx_12672, atk: Float): Void {
-        var cdInst: tool.Cooldown.CdInst;
         (switch (inf) { case __ClosureCtx_12672.Ctx(_, _, __param): __param; }).spr.get_anim().stopWithStateAnims();
         var cd2: tool.Cooldown = (switch (inf) { case __ClosureCtx_12672.Ctx(_, _, __param): __param; }).cd;
         var var7: Float = cast((switch (inf) { case __ClosureCtx_12672.Ctx(__param, _, _): __param; }).props.duration, Float) + 0.01;
         var7 *= (switch (inf) { case __ClosureCtx_12672.Ctx(_, _, __param): __param; }).cd.baseFps;
-        var var34: Float = Math.ffloor(var7 * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(25165824);
-        if (get2 == null || !(var34 < get2.frames) || !false) {
-            if (var34 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var34;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(25165824, var34);
-                    cd2.fastCheck.set(25165824, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(25165824, var7, false);
         var get3: tool.Cooldown.CdInst = (switch (inf) { case __ClosureCtx_12672.Ctx(_, _, __param): __param; }).cd.fastCheck.get(25165824);
         var var51: en.mob.CastleKnight = (switch (inf) { case __ClosureCtx_12672.Ctx(_, _, __param): __param; });
         if (get3 == null) {

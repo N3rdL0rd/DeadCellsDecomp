@@ -734,28 +734,9 @@ class MvWalk extends tool.AutoMove {
     }
 
     public function updateWalk(): Void {
-        var cdInst: tool.Cooldown.CdInst;
         if (!this.parent.cd.fastCheck.exists(1686110208) && !this.parent.cd.fastCheck.exists(-1537212416)) {
             var parentCd: tool.Cooldown = this.parent.cd;
-            var var29: Float = Math.ffloor((15 + Std.random(3)) * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = parentCd.fastCheck.get(-1537212416);
-            if (get2 == null || !(var29 < get2.frames) || !false) {
-                if (var29 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        parentCd.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        parentCd.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var29;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(-1537212416, var29);
-                        parentCd.fastCheck.set(-1537212416, cdInst);
-                        parentCd.cdList.push(cdInst);
-                    }
-                }
-            }
+            parentCd._setF(-1537212416, (15 + Std.random(3)), false);
             this.onStep();
         }
         if (this.parent.cd.fastCheck.exists(-1537212416) && (this.parent.cx < this.t.cx || this.t.cx < this.parent.cx)) {

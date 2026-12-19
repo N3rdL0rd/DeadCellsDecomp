@@ -146,7 +146,6 @@ class Window extends Process {
 
     public function close(): Void {
         var var9: Bool;
-        var var61: CdInst;
         var var75: Int;
         var var81: Int;
         var var31: (Void -> Float);
@@ -156,37 +155,7 @@ class Window extends Process {
         if (cd2.fastCheck.exists(750780416)) {
             var9 = true;
         } else {
-            var var42: Float = Math.ffloor(var39 * 1000.0) / 1000.0;
-            var var13: CdInst = cd2._getCdObject(750780416);
-            if (var13 == null || !(var42 < var13.frames) || !false) {
-                if (var42 <= 0.0) {
-                    if (var13 != null) {
-                        cd2.cdList.remove(var13);
-                        var13.frames = 0.0;
-                        var13.cb = null;
-                        cd2.fastCheck.remove(var13.k);
-                    }
-                } else {
-                    cd2.fastCheck.set(750780416, true);
-                    if (var13 != null) {
-                        var13.frames = var42;
-                    } else {
-                        cd2.cdList.push(new CdInst(750780416, var42));
-                    }
-                }
-                var zzCb0: (Void -> Dynamic) = null;
-                if (zzCb0 != null) {
-                    if (var42 <= 0.0) {
-                        (zzCb0 : () -> Dynamic)();
-                    } else {
-                        var61 = cd2._getCdObject(750780416);
-                        if (var61 == null) {
-                            throw 'cannot bind onComplete(${750780416}): cooldown ${750780416} isn\'t running';
-                        }
-                        var61.cb = null;
-                    }
-                }
-            }
+            cd2._setCd(750780416, var39, null);
             var9 = false;
         }
         if (!var9) {

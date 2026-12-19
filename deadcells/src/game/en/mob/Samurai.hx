@@ -413,7 +413,6 @@ class Samurai extends en.Mob {
         var var948: Int;
         var var954: Float;
         var var965: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         this.isSlashing = true;
         var fx2: Fx = this._level.fx;
         var castSpeed: Float = atk.getCastSpeed();
@@ -1120,25 +1119,7 @@ class Samurai extends en.Mob {
         }
         if (var965) {
             var cd2: tool.Cooldown = this.cd;
-            var var976: Float = Math.ffloor(inf.lockAiAfter * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1937768448);
-            if (get2 == null || !(var976 < get2.frames) || !false) {
-                if (var976 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var976;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(1937768448, var976);
-                        cd2.fastCheck.set(1937768448, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(1937768448, inf.lockAiAfter * this.cd.baseFps, false);
             var oldSkill: OldSkill = this.getOldSkill(followUp);
             if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
                 throw "Not a OldMobSkill: " + followUp;

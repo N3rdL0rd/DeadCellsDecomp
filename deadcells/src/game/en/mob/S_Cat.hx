@@ -223,9 +223,6 @@ class S_Cat extends en.pet.PetMob {
         var cd3: tool.Cooldown;
         var get2: tool.Cooldown.CdInst;
         var var25: Float;
-        var var61: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         super.setPosCase(this.parent.cx + this.parent.dir * 2, this.parent.cy, null, null);
         this.spr.get_anim().play("Petting", null, null);
         var var46: String = GetText.inlineL113(Lang.t, "DLCP_CAT_PET", null);
@@ -240,25 +237,7 @@ class S_Cat extends en.pet.PetMob {
                 } else {
                     var25 = get2.frames;
                 }
-                var61 = Math.ffloor(var25 / this.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
-                get3 = cd2.fastCheck.get(226492416);
-                if (get3 == null || !(var61 < get3.frames) || !false) {
-                    if (var61 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            cd2.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            cd2.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var61;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(226492416, var61);
-                            cd2.fastCheck.set(226492416, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
+                cd2._setF(226492416, var25 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                 this.lastSay.hideBg();
                 this.lastSay.tf.set_textColor(16777215);
             }
@@ -588,7 +567,6 @@ class S_Cat extends en.pet.PetMob {
         var furyChargeParabola: ((Float) -> Float) = (ratio) -> 4.0 * (1.0 - ratio) * ratio;
         this.furySkill.dynOnChargeStart = () -> {
         var var18: String = "";
-        var cdInst: tool.Cooldown.CdInst;
         var totalDuration: Float = cast(this.furySkillInf.props.duration, Float) + this.furySkillInf.charge;
         this.detach();
         this.lockAiS(totalDuration);
@@ -629,25 +607,7 @@ class S_Cat extends en.pet.PetMob {
         }
         parent3.startCooldownForItem(itemEquipped, itemEquipped._itemData.props.cooldown);
         var cd2: tool.Cooldown = this.cd;
-        var var79: Float = Math.ffloor(this.furySkillInf.charge * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1205862400);
-        if (get2 == null || !(var79 < get2.frames) || !false) {
-            if (var79 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var79;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1205862400, var79);
-                    cd2.fastCheck.set(1205862400, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(1205862400, this.furySkillInf.charge * this.cd.baseFps, false);
         this.spr.get_anim().play("AtkSpecialLaunch", null, null);
         this.setAffectS(4, totalDuration, true);
         var var37: Array<Float> = catInitPosX;
@@ -742,13 +702,8 @@ class S_Cat extends en.pet.PetMob {
 
     public override function behaviourAi(): Void {
         var cd3: tool.Cooldown;
-        var var78: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var cd2: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
         var cd4: tool.Cooldown;
-        var get4: tool.Cooldown.CdInst;
         var e: tool.Team.TeamIterator;
         var var120: tool.Team;
         var e1: Entity;
@@ -1302,45 +1257,17 @@ class S_Cat extends en.pet.PetMob {
             if (this.aTarget != null && this.aTarget.get_pf() == super.get_pf()) {
                 if (!this.cd.fastCheck.exists(1212153856)) {
                     cd3 = this.cd;
-                    var78 = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
-                    get3 = cd3.fastCheck.get(1212153856);
-                    if (get3 == null || !(var78 < get3.frames) || !false) {
-                        if (var78 <= 0.0 && get3 != null) {
-                            if (get3 != null) {
-                                cd3.cdList.remove(get3);
-                                get3.frames = 0.0;
-                                cd3.fastCheck.remove(get3.k);
-                            }
-                        } else {
-                            if (get3 != null) {
-                                get3.frames = var78;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(1212153856, var78);
-                                cd3.fastCheck.set(1212153856, cdInst);
-                                cd3.cdList.push(cdInst);
-                            }
-                        }
-                    }
+                    cd3._setF(1212153856, this.cd.baseFps, false);
                 }
             } else {
                 cd2 = this.cd;
-                get2 = cd2.fastCheck.get(1212153856);
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
+                cd2._unsetK(1212153856);
                 this.teleJump.prepare(null);
             }
         } else {
             if (this.parent.get_pf() == super.get_pf()) {
                 cd4 = this.cd;
-                get4 = cd4.fastCheck.get(1212153856);
-                if (get4 != null) {
-                    cd4.cdList.remove(get4);
-                    get4.frames = 0.0;
-                    cd4.fastCheck.remove(get4.k);
-                }
+                cd4._unsetK(1212153856);
             }
         }
         if (this.parent.affects[48].length <= 0) {
@@ -2495,7 +2422,6 @@ class S_Cat extends en.pet.PetMob {
         var relativeTo21: Entity;
         var relativeTo22: Entity;
         var var814: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind2: tool.InventItemKind;
         var var869: Int;
@@ -2763,25 +2689,7 @@ class S_Cat extends en.pet.PetMob {
             }
             if (!var814 && !target1.cd.fastCheck.exists(1214251008)) {
                 var target1Cd: tool.Cooldown = target1.cd;
-                var var827: Float = Math.ffloor(cast(this.furySkillInf.props.tick, Float) * target1.cd.baseFps * 1000.0) / 1000.0;
-                var get2: tool.Cooldown.CdInst = target1Cd.fastCheck.get(1214251008);
-                if (get2 == null || !(var827 < get2.frames) || !false) {
-                    if (var827 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            target1Cd.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            target1Cd.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var827;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(1214251008, var827);
-                            target1Cd.fastCheck.set(1214251008, cdInst);
-                            target1Cd.cdList.push(cdInst);
-                        }
-                    }
-                }
+                target1Cd._setF(1214251008, cast(this.furySkillInf.props.tick, Float) * target1.cd.baseFps, false);
                 attackData.setTag(2, Std.is(target1, en.Mob));
                 var attackDataCritMul: Float = attackData.critMul;
                 var item3: tool.InventItem = this.item;
@@ -2881,9 +2789,6 @@ class S_Cat extends en.pet.PetMob {
         var cd3: tool.Cooldown;
         var get2: tool.Cooldown.CdInst;
         var var20: Float;
-        var var39: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var parent2: en.Hero = (cast this.parent : en.Hero);
         var var27: String = GetText.inlineL113(Lang.t, "DLCP_CAT_NOPET", null);
         if (parent2.life > 0 && !parent2.destroyed) {
@@ -2897,25 +2802,7 @@ class S_Cat extends en.pet.PetMob {
                 } else {
                     var20 = get2.frames;
                 }
-                var39 = Math.ffloor(var20 / parent2.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
-                get3 = cd2.fastCheck.get(226492416);
-                if (get3 == null || !(var39 < get3.frames) || !false) {
-                    if (var39 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            cd2.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            cd2.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var39;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(226492416, var39);
-                            cd2.fastCheck.set(226492416, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
+                cd2._setF(226492416, var20 / parent2.cd.baseFps * 0.7 * cd3.baseFps, false);
                 parent2.lastSay.hideBg();
                 parent2.lastSay.tf.set_textColor(16777215);
             }
@@ -2927,9 +2814,6 @@ class S_Cat extends en.pet.PetMob {
         var cd3: tool.Cooldown;
         var get2: tool.Cooldown.CdInst;
         var var21: Float;
-        var var52: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         this.spr.get_anim().play("Petting", null, null);
         var var39: String = GetText.inlineL113(Lang.t, "DLCP_CAT_PET", null);
         if (this.life > 0 && !this.destroyed) {
@@ -2943,25 +2827,7 @@ class S_Cat extends en.pet.PetMob {
                 } else {
                     var21 = get2.frames;
                 }
-                var52 = Math.ffloor(var21 / this.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
-                get3 = cd2.fastCheck.get(226492416);
-                if (get3 == null || !(var52 < get3.frames) || !false) {
-                    if (var52 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            cd2.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            cd2.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var52;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(226492416, var52);
-                            cd2.fastCheck.set(226492416, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
+                cd2._setF(226492416, var21 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                 this.lastSay.hideBg();
                 this.lastSay.tf.set_textColor(16777215);
             }
@@ -3042,7 +2908,6 @@ class S_Cat extends en.pet.PetMob {
         var var139: Float;
         var e: tool.Team.TeamIterator;
         var e1: Entity;
-        var cdInst: tool.Cooldown.CdInst;
         var item2: tool.InventItem = (switch (arg0) { case __ClosureCtx_13756.Ctx(__param, _): __param; }).item;
         var power2: Dynamic = (switch (arg0) { case __ClosureCtx_13756.Ctx(_, __param): __param; }).power;
         if (power2 == null) {
@@ -3125,25 +2990,7 @@ class S_Cat extends en.pet.PetMob {
         (cast ((switch (arg0) { case __ClosureCtx_13756.Ctx(__param, _): __param; }).parent) : en.Hero).onInvisibilityBreakingAction();
         (switch (arg0) { case __ClosureCtx_13756.Ctx(__param, _): __param; }).randomClawSkillFollowUp.prepare(null);
         var cd2: tool.Cooldown = (switch (arg0) { case __ClosureCtx_13756.Ctx(__param, _): __param; }).cd;
-        var var190: Float = Math.ffloor(0.5 * (switch (arg0) { case __ClosureCtx_13756.Ctx(__param, _): __param; }).cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1207959552);
-        if (get2 == null || !(var190 < get2.frames) || !false) {
-            if (var190 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var190;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1207959552, var190);
-                    cd2.fastCheck.set(1207959552, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(1207959552, 0.5 * (switch (arg0) { case __ClosureCtx_13756.Ctx(__param, _): __param; }).cd.baseFps, false);
     }
 
     public static function __anon_28491(arg0: __ClosureCtx_13756, randomClawSkillFollowUpInf: Float): Void {
@@ -3385,27 +3232,8 @@ class S_Cat extends en.pet.PetMob {
     }
 
     public static function __anon_28499(arg0: __ClosureCtx_13763, catTargetPosX: Float): Void {
-        var cdInst: tool.Cooldown.CdInst;
         (switch (arg0) { case __ClosureCtx_13763.Ctx(__param, _, _): __param; }).setPosPixel((switch (arg0) { case __ClosureCtx_13763.Ctx(_, __param, _): __param; })[0], (switch (arg0) { case __ClosureCtx_13763.Ctx(_, _, __param): __param; })[0]);
         var cd2: tool.Cooldown = (switch (arg0) { case __ClosureCtx_13763.Ctx(__param, _, _): __param; }).cd;
-        var var39: Float = Math.ffloor(cast((switch (arg0) { case __ClosureCtx_13763.Ctx(__param, _, _): __param; }).furySkillInf.props.duration, Float) * (switch (arg0) { case __ClosureCtx_13763.Ctx(__param, _, _): __param; }).cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1203765248);
-        if (get2 == null || !(var39 < get2.frames) || !false) {
-            if (var39 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var39;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1203765248, var39);
-                    cd2.fastCheck.set(1203765248, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(1203765248, cast((switch (arg0) { case __ClosureCtx_13763.Ctx(__param, _, _): __param; }).furySkillInf.props.duration, Float) * (switch (arg0) { case __ClosureCtx_13763.Ctx(__param, _, _): __param; }).cd.baseFps, false);
     }
 }

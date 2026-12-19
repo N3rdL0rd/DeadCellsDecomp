@@ -464,8 +464,6 @@ class CureMachine extends en.Interactive {
     }
 
     public override function postUpdate(): Void {
-        var var9: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         var cScale: Float;
         var var85: Float;
         var cC: UpgradeCell;
@@ -473,54 +471,8 @@ class CureMachine extends en.Interactive {
         var cC2: UpgradeCell;
         var var109: Float;
         var cC3: UpgradeCell;
-        var var33: Bool;
-        var var136: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
-        var var206: Bool;
-        var var211: Float;
-        var get4: tool.Cooldown.CdInst;
-        var cdInst3: tool.Cooldown.CdInst;
-        var var325: Bool;
-        var var330: Float;
-        var get5: tool.Cooldown.CdInst;
-        var cdInst4: tool.Cooldown.CdInst;
-        var var350: Bool;
-        var var364: Bool;
-        var cdInst5: tool.Cooldown.CdInst;
-        var cdInst6: tool.Cooldown.CdInst;
-        var var46: Bool;
-        var var442: Float;
-        var get8: tool.Cooldown.CdInst;
-        var cdInst7: tool.Cooldown.CdInst;
         super.postUpdate();
-        var cd2: tool.Cooldown = this.cd;
-        var var48: Float = 0.03 * this.cd.baseFps;
-        if (cd2.fastCheck.exists(541065216)) {
-            var9 = true;
-        } else {
-            var var51: Float = Math.ffloor(var48 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(541065216);
-            if (get2 == null || !(var51 < get2.frames) || !false) {
-                if (var51 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var51;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(541065216, var51);
-                        cd2.fastCheck.set(541065216, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
-            var9 = false;
-        }
-        if (!var9) {
+        if (!this.cd._hasSetF(541065216, 0.03 * this.cd.baseFps, false)) {
             this._level.fx.runeTubeCureMachine(this.cellsContainer.x, this.cellsContainer.y, this.cellsContainer.width, this.cellsContainer.height, Math.random());
         }
         for (c in this.cells) {
@@ -546,64 +498,12 @@ class CureMachine extends en.Interactive {
             }
         }
         if (this.state == en.inter.CMState.ShakeSteam || this.state == en.inter.CMState.EmptyBigTank) {
-            var cd4: tool.Cooldown = this.cd;
-            var var128: Float = 0.3 * this.cd.baseFps;
-            if (cd4.fastCheck.exists(543162368)) {
-                var33 = true;
-            } else {
-                var136 = Math.ffloor(var128 * 1000.0) / 1000.0;
-                get3 = cd4.fastCheck.get(543162368);
-                if (get3 == null || !(var136 < get3.frames) || !false) {
-                    if (var136 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            cd4.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            cd4.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var136;
-                        } else {
-                            cdInst2 = new tool.Cooldown.CdInst(543162368, var136);
-                            cd4.fastCheck.set(543162368, cdInst2);
-                            cd4.cdList.push(cdInst2);
-                        }
-                    }
-                }
-                var33 = false;
-            }
-            if (!var33) {
+            if (!this.cd._hasSetF(543162368, 0.3 * this.cd.baseFps, false)) {
                 this._level.fx.lightningBolt((this.cx + this.xr) * 24.0 + (-10.0 + Math.random() * 90.0), (this.cy + this.yr) * 24.0, super.get_headX() + (-10.0 + Math.random() * 90.0), super.get_headY() + 10.0, 10.0, cast(Text.COLORS.get("CE"), Int), 2740223, cast 1, true, false);
             }
         }
         if (this.state == en.inter.CMState.EmptyBigTank || this.state == en.inter.CMState.Wait1) {
-            var cd5: tool.Cooldown = this.cd;
-            var var202: Float = 0.4 * this.cd.baseFps;
-            if (cd5.fastCheck.exists(545259520)) {
-                var206 = true;
-            } else {
-                var211 = Math.ffloor(var202 * 1000.0) / 1000.0;
-                get4 = cd5.fastCheck.get(545259520);
-                if (get4 == null || !(var211 < get4.frames) || !false) {
-                    if (var211 <= 0.0 && get4 != null) {
-                        if (get4 != null) {
-                            cd5.cdList.remove(get4);
-                            get4.frames = 0.0;
-                            cd5.fastCheck.remove(get4.k);
-                        }
-                    } else {
-                        if (get4 != null) {
-                            get4.frames = var211;
-                        } else {
-                            cdInst3 = new tool.Cooldown.CdInst(545259520, var211);
-                            cd5.fastCheck.set(545259520, cdInst3);
-                            cd5.cdList.push(cdInst3);
-                        }
-                    }
-                }
-                var206 = false;
-            }
-            if (!var206) {
+            if (!this.cd._hasSetF(545259520, 0.4 * this.cd.baseFps, false)) {
                 this._level.fx.lightningBolt((this.cx + this.xr) * 24.0 + (-155.0 + Math.random() * 30.0), (this.cy + this.yr) * 24.0 - 90.0, (this.cx + this.xr) * 24.0 + (-155.0 + Math.random() * 30.0), (this.cy + this.yr) * 24.0 - 90.0 - 65.0 * (this.smallTankFill.scaleY / 61.0), 5.0, cast(Text.COLORS.get("CE"), Int), 2740223, cast 1, true, false);
             }
         }
@@ -612,116 +512,15 @@ class CureMachine extends en.Interactive {
             smallTankFill2.posChanged = true;
             smallTankFill2.scaleY = 61.0 * (1.0 - this.cells.length / this.maxCells);
         }
-        if (this.state == en.inter.CMState.EmptyLittleTank && this.cd.fastCheck.exists(536870912)) {
-            var cd6: tool.Cooldown = this.cd;
-            var var321: Float = (0.01 + Math.random() * 0.019999999999999997) * this.cd.baseFps;
-            if (cd6.fastCheck.exists(547356672)) {
-                var325 = true;
-            } else {
-                var330 = Math.ffloor(var321 * 1000.0) / 1000.0;
-                get5 = cd6.fastCheck.get(547356672);
-                if (get5 == null || !(var330 < get5.frames) || !false) {
-                    if (var330 <= 0.0 && get5 != null) {
-                        if (get5 != null) {
-                            cd6.cdList.remove(get5);
-                            get5.frames = 0.0;
-                            cd6.fastCheck.remove(get5.k);
-                        }
-                    } else {
-                        if (get5 != null) {
-                            get5.frames = var330;
-                        } else {
-                            cdInst4 = new tool.Cooldown.CdInst(547356672, var330);
-                            cd6.fastCheck.set(547356672, cdInst4);
-                            cd6.cdList.push(cdInst4);
-                        }
-                    }
-                }
-                var325 = false;
-            }
-            var350 = !var325;
-        } else {
-            var350 = false;
-        }
-        if (var350) {
+        if (this.state == en.inter.CMState.EmptyLittleTank && this.cd.fastCheck.exists(536870912) && !this.cd._hasSetF(547356672, (0.01 + Math.random() * 0.019999999999999997) * this.cd.baseFps, false)) {
             this.dropFall();
         }
-        var cd7: tool.Cooldown = this.cd;
-        var var360: Float = (5.0 + Math.random() * 5.0) * this.cd.baseFps;
-        if (cd7.fastCheck.exists(549453824)) {
-            var364 = true;
-        } else {
-            var var369: Float = Math.ffloor(var360 * 1000.0) / 1000.0;
-            var get6: tool.Cooldown.CdInst = cd7.fastCheck.get(549453824);
-            if (get6 == null || !(var369 < get6.frames) || !false) {
-                if (var369 <= 0.0 && get6 != null) {
-                    if (get6 != null) {
-                        cd7.cdList.remove(get6);
-                        get6.frames = 0.0;
-                        cd7.fastCheck.remove(get6.k);
-                    }
-                } else {
-                    if (get6 != null) {
-                        get6.frames = var369;
-                    } else {
-                        cdInst5 = new tool.Cooldown.CdInst(549453824, var369);
-                        cd7.fastCheck.set(549453824, cdInst5);
-                        cd7.cdList.push(cdInst5);
-                    }
-                }
-            }
-            var364 = false;
-        }
-        if (!var364) {
+        if (!this.cd._hasSetF(549453824, (5.0 + Math.random() * 5.0) * this.cd.baseFps, false)) {
             var cd3: tool.Cooldown = this.cd;
-            var var400: Float = Math.ffloor((1.0 + Math.random() * 2.0) * this.cd.baseFps * 1000.0) / 1000.0;
-            var get7: tool.Cooldown.CdInst = cd3.fastCheck.get(551550976);
-            if (get7 == null || !(var400 < get7.frames) || !false) {
-                if (var400 <= 0.0 && get7 != null) {
-                    if (get7 != null) {
-                        cd3.cdList.remove(get7);
-                        get7.frames = 0.0;
-                        cd3.fastCheck.remove(get7.k);
-                    }
-                } else {
-                    if (get7 != null) {
-                        get7.frames = var400;
-                    } else {
-                        cdInst6 = new tool.Cooldown.CdInst(551550976, var400);
-                        cd3.fastCheck.set(551550976, cdInst6);
-                        cd3.cdList.push(cdInst6);
-                    }
-                }
-            }
+            cd3._setF(551550976, (1.0 + Math.random() * 2.0) * this.cd.baseFps, false);
         }
         if (this.state == en.inter.CMState.ShakeSteam || this.state == en.inter.CMState.EmptyBigTank || this.state == en.inter.CMState.EmptyLittleTank || this.cd.fastCheck.exists(551550976)) {
-            var cd8: tool.Cooldown = this.cd;
-            var var434: Float = 0.01 * this.cd.baseFps;
-            if (cd8.fastCheck.exists(553648128)) {
-                var46 = true;
-            } else {
-                var442 = Math.ffloor(var434 * 1000.0) / 1000.0;
-                get8 = cd8.fastCheck.get(553648128);
-                if (get8 == null || !(var442 < get8.frames) || !false) {
-                    if (var442 <= 0.0 && get8 != null) {
-                        if (get8 != null) {
-                            cd8.cdList.remove(get8);
-                            get8.frames = 0.0;
-                            cd8.fastCheck.remove(get8.k);
-                        }
-                    } else {
-                        if (get8 != null) {
-                            get8.frames = var442;
-                        } else {
-                            cdInst7 = new tool.Cooldown.CdInst(553648128, var442);
-                            cd8.fastCheck.set(553648128, cdInst7);
-                            cd8.cdList.push(cdInst7);
-                        }
-                    }
-                }
-                var46 = false;
-            }
-            if (!var46) {
+            if (!this.cd._hasSetF(553648128, 0.01 * this.cd.baseFps, false)) {
                 this._level.fx.steamCureMachine(super.get_headX() + 61.0 - (this.wid >> 1), super.get_headY() + 87.0, -Math.PI * 3.0 / 4.0, (Std.random(2) == 0 ? 16777215 : 11974326));
                 this._level.fx.steamCureMachine(super.get_headX() + 311.0 - (this.wid >> 1), super.get_headY() + 204.0, -Math.PI / 4.0, (Std.random(2) == 0 ? 16777215 : 11974326));
                 this._level.fx.steamCureMachine(super.get_headX() + 130.0 - (this.wid >> 1), super.get_headY() + 227.0, Math.PI / 4.0, (Std.random(2) == 0 ? 16777215 : 11974326));

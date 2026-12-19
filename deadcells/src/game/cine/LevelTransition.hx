@@ -471,12 +471,7 @@ class LevelTransition extends GameCinematic {
 
         this.hideBars(function() {
         var cd2: tool.Cooldown = hero1.cd;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(815792128);
-        if (get2 != null) {
-            cd2.cdList.remove(get2);
-            get2.frames = 0.0;
-            cd2.fastCheck.remove(get2.k);
-        }
+        cd2._unsetK(815792128);
         pr.Game.ME.hud.show(null);
         pr.Game.ME.curLevel.viewport.track(hero1, null);
         if (this.onEnteredLevel != null) {

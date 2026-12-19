@@ -7,7 +7,6 @@ class GrenadeSkill extends en.Grenade {
     public var item: tool.InventItem;
 
     public function new(h: en.Hero, i: tool.InventItem) {
-        var cdInst: tool.Cooldown.CdInst;
         super(h, null);
         super.addAllAffixesFrom(i);
         this.item = i;
@@ -17,25 +16,7 @@ class GrenadeSkill extends en.Grenade {
         super.setTacticTier(relevantTierFor);
         this.triggerOnGround = true;
         var cd2: tool.Cooldown = this.cd;
-        var var23: Float = Math.ffloor(2.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(369098752);
-        if (get2 == null || !(var23 < get2.frames) || !false) {
-            if (var23 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var23;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(369098752, var23);
-                    cd2.fastCheck.set(369098752, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(369098752, 2.0 * this.cd.baseFps, false);
         this.dmgMul = 1.0 + this.item.getDamageBonus();
     }
 

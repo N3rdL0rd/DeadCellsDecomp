@@ -584,9 +584,6 @@ class Elevator extends en.Interactive {
         var var21: Bool;
         var isSnapped: Bool;
         var eCd: tool.Cooldown;
-        var var114: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var var135: Dynamic;
         var var29: LevelMap;
         var a: tool.atk.AttackData;
@@ -626,25 +623,7 @@ class Elevator extends en.Interactive {
                     continue;
                 }
                 eCd = e.cd;
-                var114 = Math.ffloor(2.0 * e.cd.baseFps * 1000.0) / 1000.0;
-                get2 = eCd.fastCheck.get(-1593835520);
-                if (get2 == null || !(var114 < get2.frames) || !false) {
-                    if (var114 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            eCd.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            eCd.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var114;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(-1593835520, var114);
-                            eCd.fastCheck.set(-1593835520, cdInst);
-                            eCd.cdList.push(cdInst);
-                        }
-                    }
-                }
+                eCd._setF(-1593835520, 2.0 * e.cd.baseFps, false);
                 if (Std.is(e, en.Hero)) {
                     var135 = 25;
                     if (this._level == null) {
@@ -711,11 +690,6 @@ class Elevator extends en.Interactive {
         var ftime4: Float;
         var var247: Float;
         var var249: Float;
-        var var28: Bool;
-        var var283: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var299: Bool;
         if (this.spr != null) {
             oldY = this.spr.y;
         } else {
@@ -826,38 +800,7 @@ class Elevator extends en.Interactive {
             this.bgShakeAmp *= Math.pow(0.97, super.get_tmod());
             this.mainShakeAmp *= Math.pow(0.96, super.get_tmod());
         }
-        if ((this.cy + this.yr) * 24.0 != this.ty) {
-            var cd2: tool.Cooldown = this.cd;
-            var var276: Float = 0.03 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(423624704)) {
-                var28 = true;
-            } else {
-                var283 = Math.ffloor(var276 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(423624704);
-                if (get2 == null || !(var283 < get2.frames) || !false) {
-                    if (var283 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var283;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(423624704, var283);
-                            cd2.fastCheck.set(423624704, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var28 = false;
-            }
-            var299 = !var28;
-        } else {
-            var299 = false;
-        }
-        if (var299) {
+        if ((this.cy + this.yr) * 24.0 != this.ty && !this.cd._hasSetF(423624704, 0.03 * this.cd.baseFps, false)) {
             this._level.fx.elevator(this);
         }
     }
@@ -879,9 +822,6 @@ class Elevator extends en.Interactive {
         var var23: Bool;
         var viewport2: Viewport;
         var cd2: Cooldown;
-        var var110: Float;
-        var var28: CdInst;
-        var var129: CdInst;
         var d: Int;
         var cx: Int;
         var var38: LevelMap;
@@ -926,36 +866,7 @@ class Elevator extends en.Interactive {
                     if (Std.is(e, en.Hero)) {
                         viewport2 = this._level.viewport;
                         cd2 = viewport2.cd;
-                        var110 = Math.ffloor(0.06 * viewport2.cd.baseFps * 1000.0) / 1000.0;
-                        var28 = cd2._getCdObject(226492416);
-                        if (var28 == null || !(var110 < var28.frames) || !false) {
-                            if (var110 <= 0.0) {
-                                if (var28 != null) {
-                                    cd2.cdList.remove(var28);
-                                    var28.frames = 0.0;
-                                    var28.cb = null;
-                                    cd2.fastCheck.remove(var28.k);
-                                }
-                            } else {
-                                cd2.fastCheck.set(226492416, true);
-                                if (var28 != null) {
-                                    var28.frames = var110;
-                                } else {
-                                    cd2.cdList.push(new CdInst(226492416, var110));
-                                }
-                            }
-                            if (null != null) {
-                                if (var110 <= 0.0) {
-                                    (null : () -> Dynamic)();
-                                } else {
-                                    var129 = cd2._getCdObject(226492416);
-                                    if (var129 == null) {
-                                        throw 'cannot bind onComplete(${226492416}): cooldown ${226492416} isn\'t running';
-                                    }
-                                    var129.cb = null;
-                                }
-                            }
-                        }
+                        cd2._setCd(226492416, 0.06 * viewport2.cd.baseFps, null);
                     }
                     this.snappeds[i] = e;
                     i++;

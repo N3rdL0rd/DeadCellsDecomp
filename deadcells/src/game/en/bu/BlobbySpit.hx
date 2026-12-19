@@ -241,8 +241,6 @@ class BlobbySpit extends en.Bullet {
         var var34: Float;
         var var42: Float;
         var var56: Float;
-        var var17: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         super.postUpdate();
         this.rotation += (this.dx + this.bdx) * 0.2 * super.get_tmod();
         var spr2: HSprite = this.spr;
@@ -267,33 +265,7 @@ class BlobbySpit extends en.Bullet {
             sub.posChanged = true;
             sub.rotation = var56;
         }
-        var cd2: tool.Cooldown = this.cd;
-        var var64: Float = (0.03 + Math.random() * 0.03) * this.cd.baseFps;
-        if (cd2.fastCheck.exists(1526726656)) {
-            var17 = true;
-        } else {
-            var var70: Float = Math.ffloor(var64 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1526726656);
-            if (get2 == null || !(var70 < get2.frames) || !false) {
-                if (var70 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var70;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(1526726656, var70);
-                        cd2.fastCheck.set(1526726656, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
-            var17 = false;
-        }
-        if (!var17) {
+        if (!this.cd._hasSetF(1526726656, (0.03 + Math.random() * 0.03) * this.cd.baseFps, false)) {
             this._level.fx.slimeTrail((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, -this.dir, this.trailColor1, this.trailColor2);
         }
     }

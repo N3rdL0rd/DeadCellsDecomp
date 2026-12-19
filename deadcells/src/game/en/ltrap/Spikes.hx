@@ -316,9 +316,6 @@ class Spikes extends en.LevelTrap {
         var cd: Float;
         var a: tool.atk.AttackData;
         var eCd: tool.Cooldown;
-        var var361: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var spr2: HSprite;
         var bloodySprite: String;
         var pivot2: SpritePivot;
@@ -472,25 +469,7 @@ class Spikes extends en.LevelTrap {
                 e.setAffectS(8, 0.5);
             }
             eCd = e.cd;
-            var361 = Math.ffloor((cd + (Main.ME.options.assistMode.easyTrap ? cd : 0.0)) * e.cd.baseFps * 1000.0) / 1000.0;
-            get2 = eCd.fastCheck.get(1826619392);
-            if (get2 == null || !(var361 < get2.frames) || !false) {
-                if (var361 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        eCd.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        eCd.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var361;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(1826619392, var361);
-                        eCd.fastCheck.set(1826619392, cdInst);
-                        eCd.cdList.push(cdInst);
-                    }
-                }
-            }
+            eCd._setF(1826619392, (cd + (Main.ME.options.assistMode.easyTrap ? cd : 0.0)) * e.cd.baseFps, false);
             this.blood = true;
             if (Main.ME != null && Main.ME.options.noBlood == false) {
                 spr2 = this.spr;

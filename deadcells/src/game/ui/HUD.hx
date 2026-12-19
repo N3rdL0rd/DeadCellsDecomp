@@ -812,14 +812,6 @@ class HUD extends Process {
     }
 
     public function hideRightAndPerks(instant: Null<Bool> = false): Void {
-        var var9: (Void -> Float);
-        var var11: ((Float) -> Void);
-        var var29: (Void -> Float);
-        var var31: ((Float) -> Void);
-        var var40: (Void -> Float);
-        var var42: ((Float) -> Void);
-        var var51: (Void -> Float);
-        var var53: ((Float) -> Void);
         this.tw.completeAll();
         if (cast(instant, Bool)) {
             this.rightFlow.alpha = 0.0;
@@ -875,14 +867,6 @@ class HUD extends Process {
     }
 
     public function showRightAndPerks(instant: Null<Bool> = false): Void {
-        var var9: (Void -> Float);
-        var var11: ((Float) -> Void);
-        var var29: (Void -> Float);
-        var var31: ((Float) -> Void);
-        var var40: (Void -> Float);
-        var var42: ((Float) -> Void);
-        var var51: (Void -> Float);
-        var var53: ((Float) -> Void);
         this.tw.completeAll();
         if (cast(instant, Bool)) {
             this.rightFlow.alpha = this.get_maxAlpha();
@@ -2259,9 +2243,6 @@ class HUD extends Process {
         var oldStateLife4: Float;
         var oldStateLife5: Float;
         var var36: Bool;
-        var var151: Float;
-        var var38: CdInst;
-        var var172: CdInst;
         var gameTime2: Text;
         var var199: String;
         var bossCellBG4: UIBox;
@@ -2272,9 +2253,6 @@ class HUD extends Process {
         var bossCellBG3: UIBox;
         var var226: Float;
         var var261: Bool;
-        var var267: Float;
-        var var270: CdInst;
-        var var291: CdInst;
         var curSeed2: Text;
         var text2: String;
         var game2: pr.Game;
@@ -2348,37 +2326,7 @@ class HUD extends Process {
             if (cd2.fastCheck.exists(725614592)) {
                 var36 = true;
             } else {
-                var151 = Math.ffloor(var146 * 1000.0) / 1000.0;
-                var38 = cd2._getCdObject(725614592);
-                if (var38 == null || !(var151 < var38.frames) || !false) {
-                    if (var151 <= 0.0) {
-                        if (var38 != null) {
-                            cd2.cdList.remove(var38);
-                            var38.frames = 0.0;
-                            var38.cb = null;
-                            cd2.fastCheck.remove(var38.k);
-                        }
-                    } else {
-                        cd2.fastCheck.set(725614592, true);
-                        if (var38 != null) {
-                            var38.frames = var151;
-                        } else {
-                            cd2.cdList.push(new CdInst(725614592, var151));
-                        }
-                    }
-                    var zzCb0: (Void -> Dynamic) = null;
-                    if (zzCb0 != null) {
-                        if (var151 <= 0.0) {
-                            (zzCb0 : () -> Dynamic)();
-                        } else {
-                            var172 = cd2._getCdObject(725614592);
-                            if (var172 == null) {
-                                throw 'cannot bind onComplete(${725614592}): cooldown ${725614592} isn\'t running';
-                            }
-                            var172.cb = null;
-                        }
-                    }
-                }
+                cd2._setCd(725614592, var146, null);
                 var36 = false;
             }
             if (!var36) {
@@ -2417,37 +2365,7 @@ class HUD extends Process {
             if (var31) {
                 var261 = true;
             } else {
-                var267 = Math.ffloor(cdBaseFps * 1000.0) / 1000.0;
-                var270 = cd3._getCdObject(729808896);
-                if (var270 == null || !(var267 < var270.frames) || !false) {
-                    if (var267 <= 0.0) {
-                        if (var270 != null) {
-                            cd3.cdList.remove(var270);
-                            var270.frames = 0.0;
-                            var270.cb = null;
-                            cd3.fastCheck.remove(var270.k);
-                        }
-                    } else {
-                        cd3.fastCheck.set(729808896, true);
-                        if (var270 != null) {
-                            var270.frames = var267;
-                        } else {
-                            cd3.cdList.push(new CdInst(729808896, var267));
-                        }
-                    }
-                    var zzCb1: (Void -> Dynamic) = null;
-                    if (zzCb1 != null) {
-                        if (var267 <= 0.0) {
-                            (zzCb1 : () -> Dynamic)();
-                        } else {
-                            var291 = cd3._getCdObject(729808896);
-                            if (var291 == null) {
-                                throw 'cannot bind onComplete(${729808896}): cooldown ${729808896} isn\'t running';
-                            }
-                            var291.cb = null;
-                        }
-                    }
-                }
+                cd3._setCd(729808896, cdBaseFps, null);
                 var261 = false;
             }
             if (!var261 && this.game.curLevel != null) {

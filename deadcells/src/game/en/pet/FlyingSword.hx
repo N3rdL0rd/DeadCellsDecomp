@@ -61,7 +61,6 @@ class FlyingSword extends en.Pet {
         var kind2: tool.InventItemKind;
         var var16: String = "";
         var var19: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; };
-        var cdInst: tool.Cooldown.CdInst;
         var item4: tool.InventItem;
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind3: tool.InventItemKind;
@@ -114,25 +113,7 @@ class FlyingSword extends en.Pet {
         var propsFrict: Null<Float> = var19.props.frict;
         this.frict = cast(propsFrict, Float);
         var cd2: tool.Cooldown = this.cd;
-        var var54: Float = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(689963008);
-        if (get2 == null || !(var54 < get2.frames) || !false) {
-            if (var54 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var54;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(689963008, var54);
-                    cd2.fastCheck.set(689963008, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(689963008, 0.5 * this.cd.baseFps, false);
         if (!this.item.hasAffix("DurabilityUp")) {
             if (this._baseInfCache == null) {
                 item4 = this.item;
@@ -592,10 +573,6 @@ class FlyingSword extends en.Pet {
     public override function init(): Void {
         var var9: String = "";
         var cd2: tool.Cooldown;
-        var var133: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         super.init();
         this.initAreas();
         this.initSayDeck();
@@ -658,25 +635,7 @@ class FlyingSword extends en.Pet {
                     this.attackList[this.currentAttackId].prepare(null);
                     this.currentPetToKill = pet;
                     cd2 = this.cd;
-                    var133 = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
-                    get2 = cd2.fastCheck.get(1319108608);
-                    if (get2 == null || !(var133 < get2.frames) || !false) {
-                        if (var133 <= 0.0 && get2 != null) {
-                            if (get2 != null) {
-                                cd2.cdList.remove(get2);
-                                get2.frames = 0.0;
-                                cd2.fastCheck.remove(get2.k);
-                            }
-                        } else {
-                            if (get2 != null) {
-                                get2.frames = var133;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(1319108608, var133);
-                                cd2.fastCheck.set(1319108608, cdInst);
-                                cd2.cdList.push(cdInst);
-                            }
-                        }
-                    }
+                    cd2._setF(1319108608, 0.5 * this.cd.baseFps, false);
                 }
                 break;
             }
@@ -685,25 +644,7 @@ class FlyingSword extends en.Pet {
             this.swordSay(this.appearDeck);
         } else {
             var cd3: tool.Cooldown = this.cd;
-            var var161: Float = Math.ffloor(10.0 * this.cd.baseFps * 1000.0) / 1000.0;
-            var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(1321205760);
-            if (get3 == null || !(var161 < get3.frames) || !false) {
-                if (var161 <= 0.0 && get3 != null) {
-                    if (get3 != null) {
-                        cd3.cdList.remove(get3);
-                        get3.frames = 0.0;
-                        cd3.fastCheck.remove(get3.k);
-                    }
-                } else {
-                    if (get3 != null) {
-                        get3.frames = var161;
-                    } else {
-                        cdInst2 = new tool.Cooldown.CdInst(1321205760, var161);
-                        cd3.fastCheck.set(1321205760, cdInst2);
-                        cd3.cdList.push(cdInst2);
-                    }
-                }
-            }
+            cd3._setF(1321205760, 10.0 * this.cd.baseFps, false);
         }
     }
 
@@ -2631,12 +2572,7 @@ class FlyingSword extends en.Pet {
     public function unsetDepopTimer(): Void {
         if (this.cd != null) {
             var cd2: tool.Cooldown = this.cd;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1268776960);
-            if (get2 != null) {
-                cd2.cdList.remove(get2);
-                get2.frames = 0.0;
-                cd2.fastCheck.remove(get2.k);
-            }
+            cd2._unsetK(1268776960);
         }
     }
 
@@ -2992,10 +2928,6 @@ class FlyingSword extends en.Pet {
         var cd2: tool.Cooldown;
         var get2: tool.Cooldown.CdInst;
         var var27: Float;
-        var var57: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         if (this.cd == null || this.cd.fastCheck.exists(1321205760) && !forced) {
             return;
         }
@@ -3016,25 +2948,7 @@ class FlyingSword extends en.Pet {
                 } else {
                     var27 = get2.frames;
                 }
-                var57 = Math.ffloor(var27 / this.cd.baseFps * 0.7 * cd2.baseFps * 1000.0) / 1000.0;
-                get3 = cd3.fastCheck.get(226492416);
-                if (get3 == null || !(var57 < get3.frames) || !false) {
-                    if (var57 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            cd3.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            cd3.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var57;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(226492416, var57);
-                            cd3.fastCheck.set(226492416, cdInst);
-                            cd3.cdList.push(cdInst);
-                        }
-                    }
-                }
+                cd3._setF(226492416, var27 / this.cd.baseFps * 0.7 * cd2.baseFps, false);
                 this.lastSay.hideBg();
                 this.lastSay.tf.set_textColor(cast(var19, Int));
             }
@@ -3042,25 +2956,7 @@ class FlyingSword extends en.Pet {
         this.lastSay.forceSfxPlay = true;
         this.lastSay.speechVolume = 0.5;
         var cd4: tool.Cooldown = this.cd;
-        var var95: Float = Math.ffloor((5.0 + Math.random() * 5.0) * this.cd.baseFps * 1000.0) / 1000.0;
-        var get4: tool.Cooldown.CdInst = cd4.fastCheck.get(1317011456);
-        if (get4 == null || !(var95 < get4.frames) || !false) {
-            if (var95 <= 0.0 && get4 != null) {
-                if (get4 != null) {
-                    cd4.cdList.remove(get4);
-                    get4.frames = 0.0;
-                    cd4.fastCheck.remove(get4.k);
-                }
-            } else {
-                if (get4 != null) {
-                    get4.frames = var95;
-                } else {
-                    cdInst2 = new tool.Cooldown.CdInst(1317011456, var95);
-                    cd4.fastCheck.set(1317011456, cdInst2);
-                    cd4.cdList.push(cdInst2);
-                }
-            }
-        }
+        cd4._setF(1317011456, (5.0 + Math.random() * 5.0) * this.cd.baseFps, false);
     }
 
     public override function onTargetLost(): Void {
@@ -3077,13 +2973,7 @@ class FlyingSword extends en.Pet {
         var var80: Int;
         var var91: Int;
         var cd2: tool.Cooldown;
-        var var102: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var cd3: tool.Cooldown;
-        var var128: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var lAudio2: LevelAudio;
         var loadCache2: hxd.res.Sound;
         var currentPetToKill3: Entity;
@@ -3121,45 +3011,9 @@ class FlyingSword extends en.Pet {
                     this.dir = var91;
                     this.move.stop();
                     cd2 = this.cd;
-                    var102 = Math.ffloor(1.5 * this.cd.baseFps * 1000.0) / 1000.0;
-                    get2 = cd2.fastCheck.get(1549795328);
-                    if (get2 == null || !(var102 < get2.frames) || !false) {
-                        if (var102 <= 0.0 && get2 != null) {
-                            if (get2 != null) {
-                                cd2.cdList.remove(get2);
-                                get2.frames = 0.0;
-                                cd2.fastCheck.remove(get2.k);
-                            }
-                        } else {
-                            if (get2 != null) {
-                                get2.frames = var102;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(1549795328, var102);
-                                cd2.fastCheck.set(1549795328, cdInst);
-                                cd2.cdList.push(cdInst);
-                            }
-                        }
-                    }
+                    cd2._setF(1549795328, 1.5 * this.cd.baseFps, false);
                     cd3 = this.cd;
-                    var128 = Math.ffloor(1.5 * this.cd.baseFps * 1000.0) / 1000.0;
-                    get3 = cd3.fastCheck.get(486539264);
-                    if (get3 == null || !(var128 < get3.frames) || !false) {
-                        if (var128 <= 0.0 && get3 != null) {
-                            if (get3 != null) {
-                                cd3.cdList.remove(get3);
-                                get3.frames = 0.0;
-                                cd3.fastCheck.remove(get3.k);
-                            }
-                        } else {
-                            if (get3 != null) {
-                                get3.frames = var128;
-                            } else {
-                                cdInst2 = new tool.Cooldown.CdInst(486539264, var128);
-                                cd3.fastCheck.set(486539264, cdInst2);
-                                cd3.cdList.push(cdInst2);
-                            }
-                        }
-                    }
+                    cd3._setF(486539264, 1.5 * this.cd.baseFps, false);
                 }
                 return;
             case "petDie":
@@ -4852,37 +4706,13 @@ class FlyingSword extends en.Pet {
     }
 
     public override function buff(buffItem: tool.InventItem): Void {
-        var cdInst: tool.Cooldown.CdInst;
         if (this.cd != null && this.cd.fastCheck.exists(230686720)) {
             var cd2: tool.Cooldown = this.cd;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(230686720);
-            if (get2 != null) {
-                cd2.cdList.remove(get2);
-                get2.frames = 0.0;
-                cd2.fastCheck.remove(get2.k);
-            }
+            cd2._unsetK(230686720);
             this.onDebuff(buffItem);
         } else {
             var cd3: tool.Cooldown = this.cd;
-            var var29: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-            var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(230686720);
-            if (get3 == null || !(var29 < get3.frames) || !false) {
-                if (var29 <= 0.0 && get3 != null) {
-                    if (get3 != null) {
-                        cd3.cdList.remove(get3);
-                        get3.frames = 0.0;
-                        cd3.fastCheck.remove(get3.k);
-                    }
-                } else {
-                    if (get3 != null) {
-                        get3.frames = var29;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(230686720, var29);
-                        cd3.fastCheck.set(230686720, cdInst);
-                        cd3.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd3._setF(230686720, 99999.0 * this.cd.baseFps, false);
             this.onBuff(buffItem);
         }
     }
@@ -5166,9 +4996,6 @@ class FlyingSword extends en.Pet {
         var cd3: tool.Cooldown;
         var get2: tool.Cooldown.CdInst;
         var var18: Float;
-        var var37: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var var25: String = GetText.inlineL113(Lang.t, "U30_SERENADE_NOPAT", null);
         if (this.life > 0 && !this.destroyed) {
             super.say(var25, null, null, null);
@@ -5181,25 +5008,7 @@ class FlyingSword extends en.Pet {
                 } else {
                     var18 = get2.frames;
                 }
-                var37 = Math.ffloor(var18 / this.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
-                get3 = cd2.fastCheck.get(226492416);
-                if (get3 == null || !(var37 < get3.frames) || !false) {
-                    if (var37 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            cd2.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            cd2.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var37;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(226492416, var37);
-                            cd2.fastCheck.set(226492416, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
+                cd2._setF(226492416, var18 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                 this.lastSay.hideBg();
                 this.lastSay.tf.set_textColor(16777215);
             }
@@ -5207,54 +5016,26 @@ class FlyingSword extends en.Pet {
     }
 
     public override function petReaction(): Void {
-        var cdInst2: tool.Cooldown.CdInst;
         var cd3: tool.Cooldown;
         var cd4: tool.Cooldown;
         var get5: tool.Cooldown.CdInst;
         var var62: Float;
-        var var74: Float;
-        var get6: tool.Cooldown.CdInst;
-        var cdInst3: tool.Cooldown.CdInst;
         var var103: String;
         var cd5: tool.Cooldown;
         var cd6: tool.Cooldown;
         var get7: tool.Cooldown.CdInst;
         var var118: Float;
-        var var130: Float;
-        var get8: tool.Cooldown.CdInst;
-        var cdInst4: tool.Cooldown.CdInst;
         var var159: String;
         var cd7: tool.Cooldown;
         var cd8: tool.Cooldown;
         var get9: tool.Cooldown.CdInst;
         var var174: Float;
-        var var186: Float;
-        var get10: tool.Cooldown.CdInst;
-        var cdInst5: tool.Cooldown.CdInst;
         var parent2: Entity;
         var var211: Int;
         var var225: Int;
         this._level.fx.attackAnnounce(this);
         var cd2: tool.Cooldown = this.cd;
-        var var37: Float = Math.ffloor(2.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get4: tool.Cooldown.CdInst = cd2.fastCheck.get(1321205760);
-        if (get4 == null || !(var37 < get4.frames) || !false) {
-            if (var37 <= 0.0 && get4 != null) {
-                if (get4 != null) {
-                    cd2.cdList.remove(get4);
-                    get4.frames = 0.0;
-                    cd2.fastCheck.remove(get4.k);
-                }
-            } else {
-                if (get4 != null) {
-                    get4.frames = var37;
-                } else {
-                    cdInst2 = new tool.Cooldown.CdInst(1321205760, var37);
-                    cd2.fastCheck.set(1321205760, cdInst2);
-                    cd2.cdList.push(cdInst2);
-                }
-            }
-        }
+        cd2._setF(1321205760, 2.0 * this.cd.baseFps, false);
         if (this.petCount == 0) {
             var var52: String = GetText.inlineL113(Lang.t, "U30_SERENADE_PAT_1", null);
             if (this.life > 0 && !this.destroyed) {
@@ -5268,25 +5049,7 @@ class FlyingSword extends en.Pet {
                     } else {
                         var62 = get5.frames;
                     }
-                    var74 = Math.ffloor(var62 / this.cd.baseFps * 0.7 * cd4.baseFps * 1000.0) / 1000.0;
-                    get6 = cd3.fastCheck.get(226492416);
-                    if (get6 == null || !(var74 < get6.frames) || !false) {
-                        if (var74 <= 0.0 && get6 != null) {
-                            if (get6 != null) {
-                                cd3.cdList.remove(get6);
-                                get6.frames = 0.0;
-                                cd3.fastCheck.remove(get6.k);
-                            }
-                        } else {
-                            if (get6 != null) {
-                                get6.frames = var74;
-                            } else {
-                                cdInst3 = new tool.Cooldown.CdInst(226492416, var74);
-                                cd3.fastCheck.set(226492416, cdInst3);
-                                cd3.cdList.push(cdInst3);
-                            }
-                        }
-                    }
+                    cd3._setF(226492416, var62 / this.cd.baseFps * 0.7 * cd4.baseFps, false);
                     this.lastSay.hideBg();
                     this.lastSay.tf.set_textColor(16777215);
                 }
@@ -5305,25 +5068,7 @@ class FlyingSword extends en.Pet {
                         } else {
                             var118 = get7.frames;
                         }
-                        var130 = Math.ffloor(var118 / this.cd.baseFps * 0.7 * cd6.baseFps * 1000.0) / 1000.0;
-                        get8 = cd5.fastCheck.get(226492416);
-                        if (get8 == null || !(var130 < get8.frames) || !false) {
-                            if (var130 <= 0.0 && get8 != null) {
-                                if (get8 != null) {
-                                    cd5.cdList.remove(get8);
-                                    get8.frames = 0.0;
-                                    cd5.fastCheck.remove(get8.k);
-                                }
-                            } else {
-                                if (get8 != null) {
-                                    get8.frames = var130;
-                                } else {
-                                    cdInst4 = new tool.Cooldown.CdInst(226492416, var130);
-                                    cd5.fastCheck.set(226492416, cdInst4);
-                                    cd5.cdList.push(cdInst4);
-                                }
-                            }
-                        }
+                        cd5._setF(226492416, var118 / this.cd.baseFps * 0.7 * cd6.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -5341,25 +5086,7 @@ class FlyingSword extends en.Pet {
                         } else {
                             var174 = get9.frames;
                         }
-                        var186 = Math.ffloor(var174 / this.cd.baseFps * 0.7 * cd8.baseFps * 1000.0) / 1000.0;
-                        get10 = cd7.fastCheck.get(226492416);
-                        if (get10 == null || !(var186 < get10.frames) || !false) {
-                            if (var186 <= 0.0 && get10 != null) {
-                                if (get10 != null) {
-                                    cd7.cdList.remove(get10);
-                                    get10.frames = 0.0;
-                                    cd7.fastCheck.remove(get10.k);
-                                }
-                            } else {
-                                if (get10 != null) {
-                                    get10.frames = var186;
-                                } else {
-                                    cdInst5 = new tool.Cooldown.CdInst(226492416, var186);
-                                    cd7.fastCheck.set(226492416, cdInst5);
-                                    cd7.cdList.push(cdInst5);
-                                }
-                            }
-                        }
+                        cd7._setF(226492416, var174 / this.cd.baseFps * 0.7 * cd8.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -5380,9 +5107,6 @@ class FlyingSword extends en.Pet {
         var arg0Cd2: tool.Cooldown;
         var get2: tool.Cooldown.CdInst;
         var var24: Float;
-        var var84: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, 1, null);
         atk.addTags([3, 7, 8, 9, 6, 10, 11, 12, 16]);
         tool.atk.AttackUtils.hit(atk, (cast this.parent : en.Hero));
@@ -5398,25 +5122,7 @@ class FlyingSword extends en.Pet {
                 } else {
                     var24 = get2.frames;
                 }
-                var84 = Math.ffloor(var24 / this.cd.baseFps * 0.7 * arg0Cd2.baseFps * 1000.0) / 1000.0;
-                get3 = arg0Cd.fastCheck.get(226492416);
-                if (get3 == null || !(var84 < get3.frames) || !false) {
-                    if (var84 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            arg0Cd.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            arg0Cd.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var84;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(226492416, var84);
-                            arg0Cd.fastCheck.set(226492416, cdInst);
-                            arg0Cd.cdList.push(cdInst);
-                        }
-                    }
-                }
+                arg0Cd._setF(226492416, var24 / this.cd.baseFps * 0.7 * arg0Cd2.baseFps, false);
                 this.lastSay.hideBg();
                 this.lastSay.tf.set_textColor(16777215);
             }

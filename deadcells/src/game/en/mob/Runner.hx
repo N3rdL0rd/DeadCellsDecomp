@@ -840,31 +840,12 @@ class Runner extends en.Mob {
     }
 
     public override function fixedUpdate(): Void {
-        var cdInst: tool.Cooldown.CdInst;
         super.fixedUpdate();
         if (!super.aiLocked() && !super.hasSkillCharging() && this.spr.groupName == "atkLoad") {
             this.spr.get_anim().stopWithStateAnims();
         }
         var cd2: tool.Cooldown = this.cd;
-        var var24: Float = Math.ffloor(10.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(316669952);
-        if (get2 == null || !(var24 < get2.frames) || !false) {
-            if (var24 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var24;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(316669952, var24);
-                    cd2.fastCheck.set(316669952, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(316669952, 10.0 * this.cd.baseFps, false);
     }
 
     public override function getEntityCLIDS(): Array<Int> {

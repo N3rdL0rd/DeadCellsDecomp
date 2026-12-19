@@ -1290,82 +1290,19 @@ class Richter extends en.Hero {
 
     public override function postUpdate(): Void {
         var cd3: tool.Cooldown;
-        var var30: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var15: Bool;
-        var var14: Float;
-        var get4: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
-        var var78: Bool;
         var var85: Float;
         super.postUpdate();
         var isRunning: Bool = super.isPlayingRunAnim();
         if (!isRunning) {
             var cd2: tool.Cooldown = this.cd;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1793064960);
-            if (get2 != null) {
-                cd2.cdList.remove(get2);
-                get2.frames = 0.0;
-                cd2.fastCheck.remove(get2.k);
-            }
+            cd2._unsetK(-1793064960);
         } else {
             if (!this.wasRunning) {
                 cd3 = this.cd;
-                var30 = Math.ffloor(1.5 * this.cd.baseFps * 1000.0) / 1000.0;
-                get3 = cd3.fastCheck.get(-1793064960);
-                if (get3 == null || !(var30 < get3.frames) || !false) {
-                    if (var30 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            cd3.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            cd3.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var30;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(-1793064960, var30);
-                            cd3.fastCheck.set(-1793064960, cdInst);
-                            cd3.cdList.push(cdInst);
-                        }
-                    }
-                }
+                cd3._setF(-1793064960, 1.5 * this.cd.baseFps, false);
             }
         }
-        if (this.cd.fastCheck.exists(-1793064960)) {
-            var cd4: tool.Cooldown = this.cd;
-            var var55: Float = 0.06 * this.cd.baseFps;
-            if (cd4.fastCheck.exists(1577058304)) {
-                var15 = true;
-            } else {
-                var14 = Math.ffloor(var55 * 1000.0);
-                var14 /= 1000.0;
-                get4 = cd4.fastCheck.get(1577058304);
-                if (get4 == null || !(var14 < get4.frames) || !false) {
-                    if (var14 <= 0.0 && get4 != null) {
-                        if (get4 != null) {
-                            cd4.cdList.remove(get4);
-                            get4.frames = 0.0;
-                            cd4.fastCheck.remove(get4.k);
-                        }
-                    } else {
-                        if (get4 != null) {
-                            get4.frames = var14;
-                        } else {
-                            cdInst2 = new tool.Cooldown.CdInst(1577058304, var14);
-                            cd4.fastCheck.set(1577058304, cdInst2);
-                            cd4.cdList.push(cdInst2);
-                        }
-                    }
-                }
-                var15 = false;
-            }
-            var78 = !var15;
-        } else {
-            var78 = false;
-        }
-        if (var78) {
+        if (this.cd.fastCheck.exists(-1793064960) && !this.cd._hasSetF(1577058304, 0.06 * this.cd.baseFps, false)) {
             var get5: tool.Cooldown.CdInst = this.cd.fastCheck.get(-1793064960);
             if (get5 == null) {
                 var85 = 0.0;
@@ -1400,28 +1337,9 @@ class Richter extends en.Hero {
     }
 
     public override function landStun(sec: Float, stun: Bool): Void {
-        var cdInst: tool.Cooldown.CdInst;
         super.setAffectS(0, 0.016666666666666666);
         var cd2: tool.Cooldown = this.cd;
-        var var20: Float = Math.ffloor(1.0 * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(65011712);
-        if (get2 == null || !(var20 < get2.frames) || !false) {
-            if (var20 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var20;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(65011712, var20);
-                    cd2.fastCheck.set(65011712, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(65011712, 1.0, false);
     }
 
     public override function canJumpThroughUp(): Bool {

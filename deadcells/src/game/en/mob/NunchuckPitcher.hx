@@ -46,7 +46,6 @@ class NunchuckPitcher extends en.mob.Pitcher {
 
     public override function reveal(): Void {
         var var5: Int;
-        var cdInst: tool.Cooldown.CdInst;
         if (!this.hidden) {
             return;
         }
@@ -68,25 +67,7 @@ class NunchuckPitcher extends en.mob.Pitcher {
         }
         super.lockAiS(this.revealDurationS);
         var cd2: tool.Cooldown = this.cd;
-        var var63: Float = Math.ffloor(this.revealDurationS * 0.75 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(260046848);
-        if (get2 == null || !(var63 < get2.frames) || !false) {
-            if (var63 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var63;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(260046848, var63);
-                    cd2.fastCheck.set(260046848, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(260046848, this.revealDurationS * 0.75 * this.cd.baseFps, false);
         var play2: AnimManager = this.spr.get_anim().play("rise", null, null);
         var var83: Float = 0.6 + Math.random() * 0.09999999999999998;
         if (!play2.destroyed && play2.stack.length > 0) {

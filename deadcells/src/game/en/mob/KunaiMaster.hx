@@ -425,27 +425,8 @@ class KunaiMaster extends en.Mob {
         this.fleeSkill.dynOnExecute = (inf) -> {
         var cdInst: tool.Cooldown.CdInst;
         var var50: Int;
-        var cdInst2: tool.Cooldown.CdInst;
         var cd2: tool.Cooldown = this.cd;
-        var var34: Float = Math.ffloor(cast(inf3.props.duration, Float) * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(559939584);
-        if (get2 == null || !(var34 < get2.frames) || !false) {
-            if (var34 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var34;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(559939584, var34);
-                    cd2.fastCheck.set(559939584, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(559939584, cast(inf3.props.duration, Float) * this.cd.baseFps, false);
         var mvWalk: tool.mv.MobWalk = this.get_mvWalk();
         var aTarget2: Entity = this.aTarget;
         if (aTarget2 == null) {
@@ -457,25 +438,7 @@ class KunaiMaster extends en.Mob {
         var propsDistance: Float = cast(inf3.props.distance, Float);
         mvWalk.hJump(-var50 * propsDistance, 0.5, cast(inf3.props.speed, Float), false);
         var cd3: tool.Cooldown = this.cd;
-        var var90: Float = Math.ffloor(2.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(562036736);
-        if (get3 == null || !(var90 < get3.frames) || !false) {
-            if (var90 <= 0.0 && get3 != null) {
-                if (get3 != null) {
-                    cd3.cdList.remove(get3);
-                    get3.frames = 0.0;
-                    cd3.fastCheck.remove(get3.k);
-                }
-            } else {
-                if (get3 != null) {
-                    get3.frames = var90;
-                } else {
-                    cdInst2 = new tool.Cooldown.CdInst(562036736, var90);
-                    cd3.fastCheck.set(562036736, cdInst2);
-                    cd3.cdList.push(cdInst2);
-                }
-            }
-        }
+        cd3._setF(562036736, 2.0 * this.cd.baseFps, false);
         this._level.fx.landSmoke((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null);
         this.fleeSkill.playReleaseSfx(null, null, false, 0.0, null);
         this.flewOnce = true;
@@ -1534,44 +1497,8 @@ class KunaiMaster extends en.Mob {
     }
 
     public override function postUpdate(): Void {
-        var var9: Bool;
-        var var31: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var47: Bool;
         super.postUpdate();
-        if (this.cd.fastCheck.exists(559939584)) {
-            var cd2: tool.Cooldown = this.cd;
-            var var6: Float = 0.03 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(589299712)) {
-                var9 = true;
-            } else {
-                var31 = Math.ffloor(var6 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(589299712);
-                if (get2 == null || !(var31 < get2.frames) || !false) {
-                    if (var31 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var31;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(589299712, var31);
-                            cd2.fastCheck.set(589299712, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var9 = false;
-            }
-            var47 = !var9;
-        } else {
-            var47 = false;
-        }
-        if (var47 && !super.invisibilitySuspended()) {
+        if (this.cd.fastCheck.exists(559939584) && !this.cd._hasSetF(589299712, 0.03 * this.cd.baseFps, false) && !super.invisibilitySuspended()) {
             tool.OnionSkin.fromEntity(this, null, 1472999, 0.6);
         }
     }

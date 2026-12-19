@@ -222,41 +222,11 @@ class TeleportExit extends en.inter.Exit {
     }
 
     public override function postUpdate(): Void {
-        var var13: Bool;
-        var var49: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         super.postUpdate();
         this.root.set_visible(this.visible);
         if (this.visible) {
             this.floatingY = Math.cos(Std.int(pr.Game.ME.ftime) / 30.0) * 5.0;
-            var cd2: tool.Cooldown = this.cd;
-            var var44: Float = 0.03 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(897581056)) {
-                var13 = true;
-            } else {
-                var49 = Math.ffloor(var44 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(897581056);
-                if (get2 == null || !(var49 < get2.frames) || !false) {
-                    if (var49 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var49;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(897581056, var49);
-                            cd2.fastCheck.set(897581056, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var13 = false;
-            }
-            if (!var13) {
+            if (!this.cd._hasSetF(897581056, 0.03 * this.cd.baseFps, false)) {
                 this._level.fx.portalPart((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 + this.floatingY, 8450041);
             }
         }

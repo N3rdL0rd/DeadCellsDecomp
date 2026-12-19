@@ -413,8 +413,6 @@ class ChallengeZDoor extends en.inter.ZDoor {
         var var68: Float;
         var var82: Float;
         var var96: Float;
-        var var15: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         super.postUpdate();
         var hsIndicator2: HSprite = this.hsIndicator;
         hsIndicator2.posChanged = true;
@@ -467,33 +465,7 @@ class ChallengeZDoor extends en.inter.ZDoor {
             var96 = (this.cy + this.yr) * 24.0;
         }
         hsDoor2.y = var96;
-        var cd2: tool.Cooldown = this.cd;
-        var var104: Float = 0.06 * this.cd.baseFps;
-        if (cd2.fastCheck.exists(918552576)) {
-            var15 = true;
-        } else {
-            var var109: Float = Math.ffloor(var104 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(918552576);
-            if (get2 == null || !(var109 < get2.frames) || !false) {
-                if (var109 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var109;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(918552576, var109);
-                        cd2.fastCheck.set(918552576, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
-            var15 = false;
-        }
-        if (!var15) {
+        if (!this.cd._hasSetF(918552576, 0.06 * this.cd.baseFps, false)) {
             if (this.state == 0) {
                 this._level.fx.challengeDoorBrasero((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - 84.0, 6650264);
             } else {
@@ -524,9 +496,6 @@ class ChallengeZDoor extends en.inter.ZDoor {
 
     public override function fixedUpdate(): Void {
         var var11: Bool;
-        var var77: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var var27: Bool;
         var var26: LevelMap;
         var hCx: Int;
@@ -642,25 +611,7 @@ class ChallengeZDoor extends en.inter.ZDoor {
                 if (cd2.fastCheck.exists(-1484783616)) {
                     var11 = true;
                 } else {
-                    var77 = Math.ffloor(var73 * 1000.0) / 1000.0;
-                    get2 = cd2.fastCheck.get(-1484783616);
-                    if (get2 == null || !(var77 < get2.frames) || !false) {
-                        if (var77 <= 0.0 && get2 != null) {
-                            if (get2 != null) {
-                                cd2.cdList.remove(get2);
-                                get2.frames = 0.0;
-                                cd2.fastCheck.remove(get2.k);
-                            }
-                        } else {
-                            if (get2 != null) {
-                                get2.frames = var77;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(-1484783616, var77);
-                                cd2.fastCheck.set(-1484783616, cdInst);
-                                cd2.cdList.push(cdInst);
-                            }
-                        }
-                    }
+                    cd2._setF(-1484783616, var73, false);
                     var11 = false;
                 }
                 if (!var11 && this.state == 0) {

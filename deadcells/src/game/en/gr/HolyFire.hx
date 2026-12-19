@@ -13,7 +13,6 @@ class HolyFire extends Entity {
 
     public function new(parent: Entity, item: tool.InventItem, lvl: pr.Level, px: Float, py: Float) {
         var var17: String = "";
-        var cdInst: tool.Cooldown.CdInst;
         super(lvl, Std.int(px * 0.041666666666666664), Std.int(py * 0.041666666666666664));
         this.item = item;
         this.parent = parent;
@@ -56,25 +55,7 @@ class HolyFire extends Entity {
         super.setPosPixel(px, py);
         super.set_team(parent._team);
         var cd2: tool.Cooldown = this.cd;
-        var var76: Float = Math.ffloor(cast(itemInf.props.duration, Float) * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(52428800);
-        if (get2 == null || !(var76 < get2.frames) || !false) {
-            if (var76 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var76;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(52428800, var76);
-                    cd2.fastCheck.set(52428800, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(52428800, cast(itemInf.props.duration, Float) * this.cd.baseFps, false);
         var audioRecv = this._level.lAudio;
         var loader: hxd.res.Loader = hxd.Res.get_loader();
         audioRecv.playEventAt((cast loader.loadCache("sfx/weapon/purpleDLC_HolyWater_Loop.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null).holdWhile(() -> this.destroyed == false, true, 0.0, null);
@@ -125,7 +106,6 @@ class HolyFire extends Entity {
 
     public override function initGfx(): Void {
         var var9: String = "";
-        var cdInst: tool.Cooldown.CdInst;
         super.initGfx();
         var item3: tool.InventItem = this.item;
         if (item3._itemData == null) {
@@ -168,25 +148,7 @@ class HolyFire extends Entity {
         super.set_sprAlpha(0.5);
         var endDuration: Float = (this.spr.lib.groups.get("fxHolyWaterFireEnd") : LibGroup).anim.length / 30.0;
         var cd2: tool.Cooldown = this.cd;
-        var var78: Float = Math.ffloor((cast(itemInf.props.duration, Float) - endDuration) * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1872756736);
-        if (get2 == null || !(var78 < get2.frames) || !false) {
-            if (var78 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var78;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(-1872756736, var78);
-                    cd2.fastCheck.set(-1872756736, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(-1872756736, (cast(itemInf.props.duration, Float) - endDuration) * this.cd.baseFps, false);
     }
 
     public override function onCooldownEnd(k: String, subIndex: Int): Void {
@@ -207,9 +169,6 @@ class HolyFire extends Entity {
         var var79: Float;
         var fastCheck2: haxe.ds.IntMap<tool.Cooldown.CdInst>;
         var var39: Bool;
-        var var83: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var dotDmg: Float;
         super.fixedUpdate();
         var item3: tool.InventItem = this.item;
@@ -269,25 +228,7 @@ class HolyFire extends Entity {
             if (eCd.fastCheck.exists(-1870659584)) {
                 var39 = true;
             } else {
-                var83 = Math.ffloor(var79 * 1000.0) / 1000.0;
-                get2 = eCd.fastCheck.get(-1870659584);
-                if (get2 == null || !(var83 < get2.frames) || !false) {
-                    if (var83 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            eCd.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            eCd.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var83;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(-1870659584, var83);
-                            eCd.fastCheck.set(-1870659584, cdInst);
-                            eCd.cdList.push(cdInst);
-                        }
-                    }
-                }
+                eCd._setF(-1870659584, var79, false);
                 var39 = false;
             }
             if (!var39) {
@@ -298,36 +239,8 @@ class HolyFire extends Entity {
     }
 
     public override function postUpdate(): Void {
-        var var9: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         super.postUpdate();
-        var cd2: tool.Cooldown = this.cd;
-        var var18: Float = this.tickRate * this.cd.baseFps;
-        if (cd2.fastCheck.exists(-1868562432)) {
-            var9 = true;
-        } else {
-            var var21: Float = Math.ffloor(var18 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1868562432);
-            if (get2 == null || !(var21 < get2.frames) || !false) {
-                if (var21 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var21;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(-1868562432, var21);
-                        cd2.fastCheck.set(-1868562432, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
-            var9 = false;
-        }
-        if (!var9) {
+        if (!this.cd._hasSetF(-1868562432, this.tickRate * this.cd.baseFps, false)) {
             this._level.fx.holyFire((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.hei);
         }
     }

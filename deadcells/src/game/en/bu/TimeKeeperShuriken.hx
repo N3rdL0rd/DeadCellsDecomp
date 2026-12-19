@@ -77,7 +77,6 @@ class TimeKeeperShuriken extends en.Bullet {
         var var64: Float;
         var var72: Float;
         var var13: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         var spPivot: SpritePivot;
         var be3: en.mob.boss.TimeKeeper;
         var glowInnerColor2: Null<Int>;
@@ -115,25 +114,7 @@ class TimeKeeperShuriken extends en.Bullet {
         if (cd2.fastCheck.exists(1769996288)) {
             var13 = true;
         } else {
-            var var84: Float = Math.ffloor(var79 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1769996288);
-            if (get2 == null || !(var84 < get2.frames) || !false) {
-                if (var84 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var84;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(1769996288, var84);
-                        cd2.fastCheck.set(1769996288, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(1769996288, var79, false);
             var13 = false;
         }
         if (!var13 && this.spr.alpha > 0.0) {

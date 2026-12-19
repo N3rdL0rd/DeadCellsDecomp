@@ -48,11 +48,6 @@ class TickWall extends en.inter.ForceField {
     public override function fixedUpdate(): Void {
         var animState: spine.AnimationState;
         var var16: spine.AnimationState.TrackEntry;
-        var var23: Bool;
-        var var61: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var79: Bool;
         var playing: Bool = false;
         for (arm in this.arms) {
             arm.update();
@@ -72,38 +67,7 @@ class TickWall extends en.inter.ForceField {
                 playing = true;
             }
         }
-        if (playing) {
-            var cd2: tool.Cooldown = this.cd;
-            var var55: Float = 0.2 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(1801453568)) {
-                var23 = true;
-            } else {
-                var61 = Math.ffloor(var55 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(1801453568);
-                if (get2 == null || !(var61 < get2.frames) || !false) {
-                    if (var61 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var61;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(1801453568, var61);
-                            cd2.fastCheck.set(1801453568, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var23 = false;
-            }
-            var79 = !var23;
-        } else {
-            var79 = false;
-        }
-        if (var79) {
+        if (playing && !this.cd._hasSetF(1801453568, 0.2 * this.cd.baseFps, false)) {
             this._level.fx.waterHeavyHit((this.cx + this.xr) * 24.0 + (Math.random() * 0.8 - 0.4) * 24.0, (this.cy + this.yr) * 24.0 - 12.0, false);
         }
     }

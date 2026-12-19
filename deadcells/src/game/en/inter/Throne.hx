@@ -555,33 +555,12 @@ class Throne extends en.Interactive {
         var spr2: HSprite;
         var var65: Float;
         var var74: Float;
-        var cd2: tool.Cooldown;
-        var var84: Float;
-        var var16: Bool;
-        var var90: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var106: Bool;
         var fx2: Fx;
         var var111: Float;
         var var123: Float;
         var var28: LevelMap;
-        var cd3: tool.Cooldown;
-        var var139: Float;
-        var var143: Bool;
-        var var148: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
-        var var168: Bool;
         var xs: Array<Int>;
         var x: Int;
-        var cd4: tool.Cooldown;
-        var var377: Float;
-        var var381: Bool;
-        var var386: Float;
-        var get4: tool.Cooldown.CdInst;
-        var cdInst3: tool.Cooldown.CdInst;
-        var var406: Bool;
         var fx3: Fx;
         var var421: Float;
         var var427: Float;
@@ -614,38 +593,7 @@ class Throne extends en.Interactive {
                 var74 = (this.cy + this.yr) * 24.0;
             }
             glow2.y = var74;
-            if (this.kingIsDead()) {
-                cd2 = this.cd;
-                var84 = (this.inBossBattle() ? 1.0 : 0.1) * this.cd.baseFps;
-                if (cd2.fastCheck.exists(417333248)) {
-                    var16 = true;
-                } else {
-                    var90 = Math.ffloor(var84 * 1000.0) / 1000.0;
-                    get2 = cd2.fastCheck.get(417333248);
-                    if (get2 == null || !(var90 < get2.frames) || !false) {
-                        if (var90 <= 0.0 && get2 != null) {
-                            if (get2 != null) {
-                                cd2.cdList.remove(get2);
-                                get2.frames = 0.0;
-                                cd2.fastCheck.remove(get2.k);
-                            }
-                        } else {
-                            if (get2 != null) {
-                                get2.frames = var90;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(417333248, var90);
-                                cd2.fastCheck.set(417333248, cdInst);
-                                cd2.cdList.push(cdInst);
-                            }
-                        }
-                    }
-                    var16 = false;
-                }
-                var106 = !var16;
-            } else {
-                var106 = false;
-            }
-            if (var106) {
+            if (this.kingIsDead() && !this.cd._hasSetF(417333248, (this.inBossBattle() ? 1.0 : 0.1) * this.cd.baseFps, false)) {
                 fx2 = this._level.fx;
                 var111 = this.cx + this.xr;
                 var123 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
@@ -656,38 +604,7 @@ class Throne extends en.Interactive {
                 }
                 fx2.throneSmoke(var111 * 24.0, var123, cast(var28.infos.props.wind, Float), 790036);
             }
-            if (this.affects[28].length > 0) {
-                cd3 = this.cd;
-                var139 = 0.03 * this.cd.baseFps;
-                if (cd3.fastCheck.exists(1176502272)) {
-                    var143 = true;
-                } else {
-                    var148 = Math.ffloor(var139 * 1000.0) / 1000.0;
-                    get3 = cd3.fastCheck.get(1176502272);
-                    if (get3 == null || !(var148 < get3.frames) || !false) {
-                        if (var148 <= 0.0 && get3 != null) {
-                            if (get3 != null) {
-                                cd3.cdList.remove(get3);
-                                get3.frames = 0.0;
-                                cd3.fastCheck.remove(get3.k);
-                            }
-                        } else {
-                            if (get3 != null) {
-                                get3.frames = var148;
-                            } else {
-                                cdInst2 = new tool.Cooldown.CdInst(1176502272, var148);
-                                cd3.fastCheck.set(1176502272, cdInst2);
-                                cd3.cdList.push(cdInst2);
-                            }
-                        }
-                    }
-                    var143 = false;
-                }
-                var168 = !var143;
-            } else {
-                var168 = false;
-            }
-            if (var168) {
+            if (this.affects[28].length > 0 && !this.cd._hasSetF(1176502272, 0.03 * this.cd.baseFps, false)) {
                 this._level.fx.throneShield((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 15.0, 50.0, 70.0, 9263335);
             }
             if (this.fireSpots == null && this.kingIsDead()) {
@@ -725,38 +642,7 @@ class Throne extends en.Interactive {
                 x = (cast xs.splice(Std.random(xs.length), 1) : Array<Int>)[0];
                 this.fireSpots.push(new tool.CPoint(x, this.cy));
             }
-            if (this.fireSpots != null) {
-                cd4 = this.cd;
-                var377 = (this.inBossBattle() ? 0.5 : 0.1) * this.cd.baseFps;
-                if (cd4.fastCheck.exists(1178599424)) {
-                    var381 = true;
-                } else {
-                    var386 = Math.ffloor(var377 * 1000.0) / 1000.0;
-                    get4 = cd4.fastCheck.get(1178599424);
-                    if (get4 == null || !(var386 < get4.frames) || !false) {
-                        if (var386 <= 0.0 && get4 != null) {
-                            if (get4 != null) {
-                                cd4.cdList.remove(get4);
-                                get4.frames = 0.0;
-                                cd4.fastCheck.remove(get4.k);
-                            }
-                        } else {
-                            if (get4 != null) {
-                                get4.frames = var386;
-                            } else {
-                                cdInst3 = new tool.Cooldown.CdInst(1178599424, var386);
-                                cd4.fastCheck.set(1178599424, cdInst3);
-                                cd4.cdList.push(cdInst3);
-                            }
-                        }
-                    }
-                    var381 = false;
-                }
-                var406 = !var381;
-            } else {
-                var406 = false;
-            }
-            if (var406) {
+            if (this.fireSpots != null && !this.cd._hasSetF(1178599424, (this.inBossBattle() ? 0.5 : 0.1) * this.cd.baseFps, false)) {
                 for (pt in this.fireSpots) {
                     fx3 = this._level.fx;
                     var421 = (pt.cx + 0.5) * 24.0;

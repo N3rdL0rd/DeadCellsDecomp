@@ -16,7 +16,6 @@ class Sickle extends en.Bullet {
     public var animationTracks: haxe.ds.StringMap<haxe.ds.StringMap<Dynamic>>;
 
     public function new(_from: Entity, a: tool.atk.AttackData, ang: Float, spd: Float = 1.0) {
-        var cdInst: tool.Cooldown.CdInst;
         super(_from, a, ang, spd, null);
         this.from = (cast _from : en.mob.boss.GardenerBoss);
         this.inf = this.from.getOldSkillInfos("sickle");
@@ -28,25 +27,7 @@ class Sickle extends en.Bullet {
         this.ignoreTrashMobs = true;
         this.hasEntityTouchChecks = false;
         var cd2: tool.Cooldown = this.cd;
-        var var45: Float = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1967128576);
-        if (get2 == null || !(var45 < get2.frames) || !false) {
-            if (var45 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var45;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1967128576, var45);
-                    cd2.fastCheck.set(1967128576, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(1967128576, 0.5 * this.cd.baseFps, false);
     }
 
     public override function init(): Void {
@@ -55,28 +36,9 @@ class Sickle extends en.Bullet {
     }
 
     public override function initGfx(): Void {
-        var cdInst: tool.Cooldown.CdInst;
         super.initGfx();
         var cd2: tool.Cooldown = this.cd;
-        var var43: Float = Math.ffloor(2.5 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1969225728);
-        if (get2 == null || !(var43 < get2.frames) || !false) {
-            if (var43 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var43;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1969225728, var43);
-                    cd2.fastCheck.set(1969225728, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(1969225728, 2.5 * this.cd.baseFps, false);
         var get3: SpriteLib = Assets.lib.get("atlas/Gardener_Sickle_Bullet.atlas");
         var loader: hxd.res.Loader = hxd.Res.get_loader();
         super.initSprite(get3, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/Gardener_Sickle_Bullet0_n.png", hxd.res.Image) : hxd.res.Image)));
@@ -756,10 +718,6 @@ class Sickle extends en.Bullet {
         var var86: LevelMap;
         var var88: Int;
         var var89: Int;
-        var var27: Bool;
-        var var28: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var onion: tool.OnionSkin;
         var from2: en.mob.boss.GardenerBoss;
         var glowInnerColor2: Int;
@@ -836,34 +794,7 @@ class Sickle extends en.Bullet {
             var21 = false;
         }
         if (!var21) {
-            var cd2: tool.Cooldown = this.cd;
-            var var105: Float = 0.2 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(597688320)) {
-                var27 = true;
-            } else {
-                var28 = Math.ffloor(var105 * 1000.0);
-                var28 /= 1000.0;
-                get2 = cd2.fastCheck.get(597688320);
-                if (get2 == null || !(var28 < get2.frames) || !false) {
-                    if (var28 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var28;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(597688320, var28);
-                            cd2.fastCheck.set(597688320, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var27 = false;
-            }
-            if (var27) {
+            if (this.cd._hasSetF(597688320, 0.2 * this.cd.baseFps, false)) {
                 onion = tool.OnionSkin.fromEntity(this, null, 8545535, 0.2, 0.3, false);
                 from2 = this.from;
                 if (from2._infos == null) {

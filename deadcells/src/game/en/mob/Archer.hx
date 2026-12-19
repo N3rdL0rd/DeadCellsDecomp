@@ -967,13 +967,6 @@ class Archer extends en.Mob {
         var var156: Int;
         var pf2: Platform;
         var var165: Float;
-        var cd2: tool.Cooldown;
-        var var171: Float;
-        var var38: Bool;
-        var var178: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var194: Bool;
         var aTarget2: Entity;
         var dodge2: OldSkill;
         var var196: Int;
@@ -991,13 +984,6 @@ class Archer extends en.Mob {
         var var269: Float;
         var var282: Float;
         var var48: Bool;
-        var cd3: tool.Cooldown;
-        var var292: Float;
-        var var49: Bool;
-        var var300: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
-        var var320: Bool;
         var aTarget7: Entity;
         var swap2: OldSkill;
         var var325: Int;
@@ -1118,38 +1104,7 @@ class Archer extends en.Mob {
                         var165 = var152 - var156;
                         var148 = (var165 < 0.0 ? -var165 : var165);
                     }
-                    if (var148 >= 2.0) {
-                        cd2 = this.cd;
-                        var171 = 0.6 * this.cd.baseFps;
-                        if (cd2.fastCheck.exists(-2120220672)) {
-                            var38 = true;
-                        } else {
-                            var178 = Math.ffloor(var171 * 1000.0) / 1000.0;
-                            get2 = cd2.fastCheck.get(-2120220672);
-                            if (get2 == null || !(var178 < get2.frames) || !false) {
-                                if (var178 <= 0.0 && get2 != null) {
-                                    if (get2 != null) {
-                                        cd2.cdList.remove(get2);
-                                        get2.frames = 0.0;
-                                        cd2.fastCheck.remove(get2.k);
-                                    }
-                                } else {
-                                    if (get2 != null) {
-                                        get2.frames = var178;
-                                    } else {
-                                        cdInst = new tool.Cooldown.CdInst(-2120220672, var178);
-                                        cd2.fastCheck.set(-2120220672, cdInst);
-                                        cd2.cdList.push(cdInst);
-                                    }
-                                }
-                            }
-                            var38 = false;
-                        }
-                        var194 = !var38;
-                    } else {
-                        var194 = false;
-                    }
-                    if (var194) {
+                    if (var148 >= 2.0 && !this.cd._hasSetF(-2120220672, 0.6 * this.cd.baseFps, false)) {
                         aTarget2 = this.aTarget;
                         dodge2 = this.dodge;
                         if (aTarget2 == null) {
@@ -1201,38 +1156,7 @@ class Archer extends en.Mob {
                         } else {
                             var48 = false;
                         }
-                        if (var48) {
-                            cd3 = this.cd;
-                            var292 = 3.5 * this.cd.baseFps;
-                            if (cd3.fastCheck.exists(-2118123520)) {
-                                var49 = true;
-                            } else {
-                                var300 = Math.ffloor(var292 * 1000.0) / 1000.0;
-                                get3 = cd3.fastCheck.get(-2118123520);
-                                if (get3 == null || !(var300 < get3.frames) || !false) {
-                                    if (var300 <= 0.0 && get3 != null) {
-                                        if (get3 != null) {
-                                            cd3.cdList.remove(get3);
-                                            get3.frames = 0.0;
-                                            cd3.fastCheck.remove(get3.k);
-                                        }
-                                    } else {
-                                        if (get3 != null) {
-                                            get3.frames = var300;
-                                        } else {
-                                            cdInst2 = new tool.Cooldown.CdInst(-2118123520, var300);
-                                            cd3.fastCheck.set(-2118123520, cdInst2);
-                                            cd3.cdList.push(cdInst2);
-                                        }
-                                    }
-                                }
-                                var49 = false;
-                            }
-                            var320 = !var49;
-                        } else {
-                            var320 = false;
-                        }
-                        if (var320 && !super.moveBlocked()) {
+                        if (var48 && !this.cd._hasSetF(-2118123520, 3.5 * this.cd.baseFps, false) && !super.moveBlocked()) {
                             aTarget7 = this.aTarget;
                             swap2 = this.swap;
                             if (aTarget7 == null) {
@@ -1354,28 +1278,9 @@ class Archer extends en.Mob {
         (switch (inf) { case __ClosureCtx_12219.Ctx(_, __param, _): __param; }).playReleaseSfx(null, null, false, 0.0, null);
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob((switch (inf) { case __ClosureCtx_12219.Ctx(_, _, __param): __param; }), (switch (inf) { case __ClosureCtx_12219.Ctx(__param, _, _): __param; }).power, null);
         a.onHit = function(atk: Entity, this_: Entity) {
-        var cdInst: tool.Cooldown.CdInst;
         var this_Cd: tool.Cooldown = this_.cd;
         var var20: Int = 1690304512 | ((switch (inf) { case __ClosureCtx_12219.Ctx(_, _, __param): __param; }).__uid & 2097151);
-        var var23: Float = Math.ffloor(this_.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = this_Cd.fastCheck.get(var20);
-        if (get2 == null || !(var23 < get2.frames) || !false) {
-            if (var23 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    this_Cd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    this_Cd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var23;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(var20, var23);
-                    this_Cd.fastCheck.set(var20, cdInst);
-                    this_Cd.cdList.push(cdInst);
-                }
-            }
-        }
+        this_Cd._setF(var20, this_.cd.baseFps, false);
     };
         var ang: Float = ((switch (inf) { case __ClosureCtx_12219.Ctx(_, _, __param): __param; }).dir == 1 ? 0.0 : 3.14);
         var var40: Int = ((switch (inf) { case __ClosureCtx_12219.Ctx(_, _, __param): __param; }).elite ? 2 : 1);

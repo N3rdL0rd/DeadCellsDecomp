@@ -84,7 +84,6 @@ class OffHandRanged extends tool.weap.BaseBow {
         var dataItem7: cdb.Types.IndexId<Dynamic, Dynamic>;
         var mainItemKind11: tool.InventItemKind;
         var var326: Float;
-        var cdInst: tool.Cooldown.CdInst;
         var mainItem: tool.InventItem = this.getMainWeapon().item;
         if (mainItem == null) {
             return false;
@@ -518,25 +517,7 @@ class OffHandRanged extends tool.weap.BaseBow {
             } else {
                 var326 = 0.0;
             }
-            var var331: Float = Math.ffloor(var326 * ownerCd2.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = ownerCd.fastCheck.get(var222);
-            if (get2 == null || !(var331 < get2.frames) || !false) {
-                if (var331 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        ownerCd.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        ownerCd.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var331;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(var222, var331);
-                        ownerCd.fastCheck.set(var222, cdInst);
-                        ownerCd.cdList.push(cdInst);
-                    }
-                }
-            }
+            ownerCd._setF(var222, var326 * ownerCd2.baseFps, false);
         }
         this.updateAmmoHud();
         return true;

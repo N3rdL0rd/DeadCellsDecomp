@@ -48,35 +48,7 @@ class GoldenBatKamikaze extends en.mob.BatKamikazeTemplate {
         return;
     };
         atk.dynOnCharging = function(r: Float) {
-        var var10: Bool;
-        var cdInst: tool.Cooldown.CdInst;
-        var arg0Cd: tool.Cooldown = this.cd;
-        var var20: Float = 0.1 * this.cd.baseFps;
-        if (arg0Cd.fastCheck.exists(1734344704)) {
-            var10 = true;
-        } else {
-            var var23: Float = Math.ffloor(var20 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(1734344704);
-            if (get2 == null || !(var23 < get2.frames) || !false) {
-                if (var23 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        arg0Cd.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        arg0Cd.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var23;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(1734344704, var23);
-                        arg0Cd.fastCheck.set(1734344704, cdInst);
-                        arg0Cd.cdList.push(cdInst);
-                    }
-                }
-            }
-            var10 = false;
-        }
-        if (!var10) {
+        if (!this.cd._hasSetF(1734344704, 0.1 * this.cd.baseFps, false)) {
             this.colorBlink(16769588, cast 1, 0.1);
         }
     };

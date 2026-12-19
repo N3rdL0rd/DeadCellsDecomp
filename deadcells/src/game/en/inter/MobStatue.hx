@@ -362,28 +362,9 @@ class MobStatue extends Entity {
         var _tween: Tween = Tweenie.inlineL357(arg0Tw, var4, var6, null, 0.0, 200.0);
     }, 0, null);
         this._level.cm.__add(() -> {
-        var cdInst: tool.Cooldown.CdInst;
         this.isReleased = true;
         var cd2: tool.Cooldown = this.cd;
-        var var27: Float = Math.ffloor(0.2 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(52428800);
-        if (get2 == null || !(var27 < get2.frames) || !false) {
-            if (var27 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var27;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(52428800, var27);
-                    cd2.fastCheck.set(52428800, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(52428800, 0.2 * this.cd.baseFps, false);
         var attachMob2: en.Mob = this._level.attachMob(this.lMob);
         var var45: Int = (this.dir >= 0 ? 1 : -1);
         if (attachMob2.onDirChange != null && attachMob2.dir != var45) {

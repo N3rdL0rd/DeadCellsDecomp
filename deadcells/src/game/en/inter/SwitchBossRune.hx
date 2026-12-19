@@ -681,7 +681,6 @@ class SwitchBossRune extends en.Interactive {
     public override function onActivate(by: en.Hero, lp: Bool): Void {
         var var15: (Void -> Float);
         var var17: ((Float) -> Void);
-        var cdInst: tool.Cooldown.CdInst;
         super.onActivate(by, lp);
         if (this.isLocked) {
             return;
@@ -706,25 +705,7 @@ class SwitchBossRune extends en.Interactive {
         this._level.game.hero.spr.get_anim().play("remain", null, null).loop(null);
         this.controller = Boot.ME.controller.createAccess("switchBossRune", true);
         var cd2: tool.Cooldown = this.cd;
-        var var81: Float = Math.ffloor(0.2 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(891289600);
-        if (get2 == null || !(var81 < get2.frames) || !false) {
-            if (var81 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var81;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(891289600, var81);
-                    cd2.fastCheck.set(891289600, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(891289600, 0.2 * this.cd.baseFps, false);
         this.delayer.addS(null, () -> this.ttbr = new en.inter.SwitchBossRune.ToolTipBossRune(this), 0.2);
     }
 
@@ -2378,8 +2359,6 @@ class SwitchBossRune extends en.Interactive {
         var baseScale2: Float;
         var var159: Float;
         var var162: Float;
-        var var45: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         var var49: User;
         super.postUpdate();
         if (this.summary != null && this._level.game.hero != null) {
@@ -2459,33 +2438,7 @@ class SwitchBossRune extends en.Interactive {
             cRoot2.scaleY = var162;
             i++;
         }
-        var cd2: tool.Cooldown = this.cd;
-        var var167: Float = 0.03 * this.cd.baseFps;
-        if (cd2.fastCheck.exists(541065216)) {
-            var45 = true;
-        } else {
-            var var174: Float = Math.ffloor(var167 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(541065216);
-            if (get2 == null || !(var174 < get2.frames) || !false) {
-                if (var174 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var174;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(541065216, var174);
-                        cd2.fastCheck.set(541065216, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
-            var45 = false;
-        }
-        if (!var45) {
+        if (!this.cd._hasSetF(541065216, 0.03 * this.cd.baseFps, false)) {
             var fx2: Fx = this._level.fx;
             var var196: Float = this.cx + this.xr;
             var var204: Float = this.cy + this.yr;

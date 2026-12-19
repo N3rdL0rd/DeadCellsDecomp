@@ -84,44 +84,8 @@ class LockedDoor extends en.inter.Door {
     }
 
     public override function postUpdate(): Void {
-        var var9: Bool;
-        var var25: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var41: Bool;
         super.postUpdate();
-        if (this._closed && this.locked) {
-            var cd2: tool.Cooldown = this.cd;
-            var var4: Float = 1.6 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(146800640)) {
-                var9 = true;
-            } else {
-                var25 = Math.ffloor(var4 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(146800640);
-                if (get2 == null || !(var25 < get2.frames) || !false) {
-                    if (var25 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var25;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(146800640, var25);
-                            cd2.fastCheck.set(146800640, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var9 = false;
-            }
-            var41 = !var9;
-        } else {
-            var41 = false;
-        }
-        if (var41) {
+        if (this._closed && this.locked && !this.cd._hasSetF(146800640, 1.6 * this.cd.baseFps, false)) {
             this._level.fx.doorShine(this, 3342335, 0.8, 1.0);
         }
     }

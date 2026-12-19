@@ -86,12 +86,7 @@ class PerfectHalberd extends tool.Cooldown.Weapon {
         tool.atk.AttackUtils.hit(atk, e);
         if (e.life <= 0 && this.owner.cd.fastCheck.exists(1293942784)) {
             var ownerCd: tool.Cooldown = this.owner.cd;
-            var get2: tool.Cooldown.CdInst = ownerCd.fastCheck.get(1293942784);
-            if (get2 != null) {
-                ownerCd.cdList.remove(get2);
-                get2.frames = 0.0;
-                ownerCd.fastCheck.remove(get2.k);
-            }
+            ownerCd._unsetK(1293942784);
         }
     }
 
@@ -111,9 +106,6 @@ class PerfectHalberd extends tool.Cooldown.Weapon {
         var var137: Float;
         var almostPerfectDelay: Float;
         var ownerCd: tool.Cooldown;
-        var var171: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         if (a.isSuccess()) {
             if (this.item.hasAffix("AlmostPerfect")) {
                 propsPrct2 = (cast Data.affix.byId.get("DevilMayComb") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.prct2;
@@ -182,25 +174,7 @@ class PerfectHalberd extends tool.Cooldown.Weapon {
                 }
                 almostPerfectDelay = var15 + 0.5;
                 ownerCd = this.owner.cd;
-                var171 = Math.ffloor(almostPerfectDelay * this.owner.cd.baseFps * 1000.0) / 1000.0;
-                get2 = ownerCd.fastCheck.get(1293942784);
-                if (get2 == null || !(var171 < get2.frames) || !false) {
-                    if (var171 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            ownerCd.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            ownerCd.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var171;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(1293942784, var171);
-                            ownerCd.fastCheck.set(1293942784, cdInst);
-                            ownerCd.cdList.push(cdInst);
-                        }
-                    }
-                }
+                ownerCd._setF(1293942784, almostPerfectDelay * this.owner.cd.baseFps, false);
             } else {
                 this.stopCrit();
             }
@@ -224,12 +198,7 @@ class PerfectHalberd extends tool.Cooldown.Weapon {
         }
         if (var9) {
             var ownerCd: tool.Cooldown = this.owner.cd;
-            var get3: tool.Cooldown.CdInst = ownerCd.fastCheck.get(1293942784);
-            if (get3 != null) {
-                ownerCd.cdList.remove(get3);
-                get3.frames = 0.0;
-                ownerCd.fastCheck.remove(get3.k);
-            }
+            ownerCd._unsetK(1293942784);
             this.stopCrit();
         }
         if (!this.owner.cd.fastCheck.exists(1296039936)) {
@@ -238,27 +207,8 @@ class PerfectHalberd extends tool.Cooldown.Weapon {
     }
 
     public function stopCrit(): Void {
-        var cdInst: tool.Cooldown.CdInst;
         var ownerCd: tool.Cooldown = this.owner.cd;
-        var var23: Float = Math.ffloor(cast(this.itemInf.props.lock, Float) * this.owner.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = ownerCd.fastCheck.get(1296039936);
-        if (get2 == null || !(var23 < get2.frames) || !false) {
-            if (var23 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    ownerCd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    ownerCd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var23;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1296039936, var23);
-                    ownerCd.fastCheck.set(1296039936, cdInst);
-                    ownerCd.cdList.push(cdInst);
-                }
-            }
-        }
+        ownerCd._setF(1296039936, cast(this.itemInf.props.lock, Float) * this.owner.cd.baseFps, false);
         super.stopCritFeedback();
     }
 }

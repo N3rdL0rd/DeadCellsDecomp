@@ -80,49 +80,11 @@ class SnakeSwordBase extends tool.Cooldown.Weapon {
     }
 
     public function swapWeapon(): Void {
-        var cdInst: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var ownerCd: tool.Cooldown = this.owner.cd;
         var var23: Int = 1310720000 | (super.get_cycle() & 2097151);
-        var var29: Float = Math.ffloor(99999.0 * this.owner.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = ownerCd.fastCheck.get(var23);
-        if (get2 == null || !(var29 < get2.frames) || !false) {
-            if (var29 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    ownerCd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    ownerCd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var29;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(var23, var29);
-                    ownerCd.fastCheck.set(var23, cdInst);
-                    ownerCd.cdList.push(cdInst);
-                }
-            }
-        }
+        ownerCd._setF(var23, 99999.0 * this.owner.cd.baseFps, false);
         var ownerCd2: tool.Cooldown = this.owner.cd;
-        var var51: Float = Math.ffloor(cast(this.itemInf.props.duration, Float) * this.owner.cd.baseFps * 1000.0) / 1000.0;
-        var get3: tool.Cooldown.CdInst = ownerCd2.fastCheck.get(1312817152);
-        if (get3 == null || !(var51 < get3.frames) || !false) {
-            if (var51 <= 0.0 && get3 != null) {
-                if (get3 != null) {
-                    ownerCd2.cdList.remove(get3);
-                    get3.frames = 0.0;
-                    ownerCd2.fastCheck.remove(get3.k);
-                }
-            } else {
-                if (get3 != null) {
-                    get3.frames = var51;
-                } else {
-                    cdInst2 = new tool.Cooldown.CdInst(1312817152, var51);
-                    ownerCd2.fastCheck.set(1312817152, cdInst2);
-                    ownerCd2.cdList.push(cdInst2);
-                }
-            }
-        }
+        ownerCd2._setF(1312817152, cast(this.itemInf.props.duration, Float) * this.owner.cd.baseFps, false);
         this.owner.transformInventoryItem(this.item, this.item.altItem);
         this.item.altItem.setPairedItem(this.item.get_pairedItem());
     }
@@ -153,7 +115,6 @@ class SnakeSwordBase extends tool.Cooldown.Weapon {
 
     public override function onExecute(): Bool {
         var var51: Null<Float>;
-        var cdInst: tool.Cooldown.CdInst;
         var e: tool.Team.TeamIterator;
         var e1: Entity;
         super.playReleaseSfx(null, null, false, null, null);
@@ -173,25 +134,7 @@ class SnakeSwordBase extends tool.Cooldown.Weapon {
         }
         var critDuration: Float = cast(var51, Float) + super.get_curSkillInf().lockCtrlAfter;
         var cd2: tool.Cooldown = this.cd;
-        var var59: Float = Math.ffloor(critDuration * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1350565888);
-        if (get2 == null || !(var59 < get2.frames) || !false) {
-            if (var59 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var59;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1350565888, var59);
-                    cd2.fastCheck.set(1350565888, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(1350565888, critDuration * this.cd.baseFps, false);
         this.owner.tryToPlayAtkSound();
         var anyHit: Bool = false;
         var owner2: en.Hero = this.owner;

@@ -74,44 +74,8 @@ class HauntedArmorAxe extends Entity {
     }
 
     public override function onTouch(e: Entity): Void {
-        var var12: Bool;
-        var var28: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var44: Bool;
         super.onTouch(e);
-        if (e != null && e.isOpponent(this.parent) && e.life > 0 && !e.destroyed && e._targetable) {
-            var cd2: tool.Cooldown = this.cd;
-            var var23: Float = this.tick * this.cd.baseFps;
-            if (cd2.fastCheck.exists(1698693120)) {
-                var12 = true;
-            } else {
-                var28 = Math.ffloor(var23 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(1698693120);
-                if (get2 == null || !(var28 < get2.frames) || !false) {
-                    if (var28 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var28;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(1698693120, var28);
-                            cd2.fastCheck.set(1698693120, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var12 = false;
-            }
-            var44 = !var12;
-        } else {
-            var44 = false;
-        }
-        if (var44) {
+        if (e != null && e.isOpponent(this.parent) && e.life > 0 && !e.destroyed && e._targetable && !this.cd._hasSetF(1698693120, this.tick * this.cd.baseFps, false)) {
             tool.atk.AttackUtils.hit(this.attackData, e);
         }
     }

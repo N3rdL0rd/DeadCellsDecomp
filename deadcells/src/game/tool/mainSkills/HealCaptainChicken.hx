@@ -81,47 +81,12 @@ class HealCaptainChicken extends tool.mainSkills.Heal {
     }
 
     public function triggerHeal(): Void {
-        var var28: Bool;
-        var var94: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var pct: Null<Float>;
         var heroCd: tool.Cooldown = this.hero.cd;
-        var get2: tool.Cooldown.CdInst = heroCd.fastCheck.get(819986432);
-        if (get2 != null) {
-            heroCd.cdList.remove(get2);
-            get2.frames = 0.0;
-            heroCd.fastCheck.remove(get2.k);
-        }
+        heroCd._unsetK(819986432);
         this.hero._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/hero/use_potion.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
         if (this.hero._level.game.user.br_hasInfection() && this.hero._level.game.data.heroInfection > 0.0 && (this.hero._level.game.data.cgData == null || !this.hero._level.game.data.cgData.potionHealInfectionDisabled)) {
-            var cd2: tool.Cooldown = this.cd;
-            var var88: Float = 1.5 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(1245708288)) {
-                var28 = true;
-            } else {
-                var94 = Math.ffloor(var88 * 1000.0) / 1000.0;
-                get3 = cd2.fastCheck.get(1245708288);
-                if (get3 == null || !(var94 < get3.frames) || !false) {
-                    if (var94 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            cd2.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            cd2.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var94;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(1245708288, var94);
-                            cd2.fastCheck.set(1245708288, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var28 = false;
-            }
-            if (!var28) {
+            if (!this.cd._hasSetF(1245708288, 1.5 * this.cd.baseFps, false)) {
                 this.hero.removeInfection(cast(this.skillInfos.props.count, Int), null, null);
             }
         }
@@ -167,43 +132,8 @@ class HealCaptainChicken extends tool.mainSkills.Heal {
     }
 
     public override function prepare(): Bool {
-        var var10: Bool;
-        var var31: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var72: Bool;
-        var var77: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
-        var var97: Bool;
         if (super.get_healings() <= 0) {
-            var cd2: tool.Cooldown = this.cd;
-            var var27: Float = 0.65 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(1249902592)) {
-                var10 = true;
-            } else {
-                var31 = Math.ffloor(var27 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(1249902592);
-                if (get2 == null || !(var31 < get2.frames) || !false) {
-                    if (var31 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var31;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(1249902592, var31);
-                            cd2.fastCheck.set(1249902592, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var10 = false;
-            }
-            if (!var10) {
+            if (!this.cd._hasSetF(1249902592, 0.65 * this.cd.baseFps, false)) {
                 this.hero._level.fx.flaskDepleted(this.hero, 16711680);
             }
             return false;
@@ -213,38 +143,7 @@ class HealCaptainChicken extends tool.mainSkills.Heal {
             this.hero.popError(GetText.inlineL113(Lang.t, "Pas besoin de soin", null), null);
             return false;
         }
-        if (this.hero._level.game.data.twitchChicken) {
-            var cd3: tool.Cooldown = this.cd;
-            var var68: Float = 5.0 * this.cd.baseFps;
-            if (cd3.fastCheck.exists(1251999744)) {
-                var72 = true;
-            } else {
-                var77 = Math.ffloor(var68 * 1000.0) / 1000.0;
-                get3 = cd3.fastCheck.get(1251999744);
-                if (get3 == null || !(var77 < get3.frames) || !false) {
-                    if (var77 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            cd3.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            cd3.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var77;
-                        } else {
-                            cdInst2 = new tool.Cooldown.CdInst(1251999744, var77);
-                            cd3.fastCheck.set(1251999744, cdInst2);
-                            cd3.cdList.push(cdInst2);
-                        }
-                    }
-                }
-                var72 = false;
-            }
-            var97 = !var72;
-        } else {
-            var97 = false;
-        }
-        if (var97) {
+        if (this.hero._level.game.data.twitchChicken && !this.cd._hasSetF(1251999744, 5.0 * this.cd.baseFps, false)) {
             super.start();
             return true;
         }

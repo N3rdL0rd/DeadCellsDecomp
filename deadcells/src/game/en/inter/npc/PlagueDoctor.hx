@@ -29,9 +29,6 @@ class PlagueDoctor extends en.inter.Npc {
         var cd2: tool.Cooldown;
         var get2: tool.Cooldown.CdInst;
         var var20: Float;
-        var var47: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         super.onActivate(by, lp);
         if (this.cd.fastCheck.exists(878706688)) {
             this.playCuring();
@@ -50,25 +47,7 @@ class PlagueDoctor extends en.inter.Npc {
                     } else {
                         var20 = get2.frames;
                     }
-                    var47 = Math.ffloor(var20 / this.cd.baseFps * 0.7 * cd2.baseFps * 1000.0) / 1000.0;
-                    get3 = cd3.fastCheck.get(226492416);
-                    if (get3 == null || !(var47 < get3.frames) || !false) {
-                        if (var47 <= 0.0 && get3 != null) {
-                            if (get3 != null) {
-                                cd3.cdList.remove(get3);
-                                get3.frames = 0.0;
-                                cd3.fastCheck.remove(get3.k);
-                            }
-                        } else {
-                            if (get3 != null) {
-                                get3.frames = var47;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(226492416, var47);
-                                cd3.fastCheck.set(226492416, cdInst);
-                                cd3.cdList.push(cdInst);
-                            }
-                        }
-                    }
+                    cd3._setF(226492416, var20 / this.cd.baseFps * 0.7 * cd2.baseFps, false);
                     this.lastSay.hideBg();
                     this.lastSay.tf.set_textColor(16777215);
                 }
@@ -80,7 +59,6 @@ class PlagueDoctor extends en.inter.Npc {
     }
 
     public function playGreetings(): Void {
-        var cdInst: tool.Cooldown.CdInst;
         if (this.progress == 0) {
             var gc: GameCinematic = new GameCinematic();
             gc.cm.__beginNewQueue();
@@ -124,29 +102,10 @@ class PlagueDoctor extends en.inter.Npc {
             gc.cm.__add(function() { gc.destroyed = true; }, 0, null);
         }
         var cd2: tool.Cooldown = this.cd;
-        var var136: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(878706688);
-        if (get2 == null || !(var136 < get2.frames) || !false) {
-            if (var136 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var136;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(878706688, var136);
-                    cd2.fastCheck.set(878706688, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(878706688, 99999.0 * this.cd.baseFps, false);
     }
 
     public function playCuring(): Void {
-        var cdInst: tool.Cooldown.CdInst;
         var gc: GameCinematic = new GameCinematic();
         gc.cm.__beginNewQueue();
         gc.cm.__add(() -> this._level.viewport.track(this, null), 0, null);
@@ -168,25 +127,7 @@ class PlagueDoctor extends en.inter.Npc {
         gc.cm.__add(function() {}, 0, "");
         gc.cm.__add(function() { gc.destroyed = true; }, 0, null);
         var cd2: tool.Cooldown = this.cd;
-        var var92: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(882900992);
-        if (get2 == null || !(var92 < get2.frames) || !false) {
-            if (var92 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var92;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(882900992, var92);
-                    cd2.fastCheck.set(882900992, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(882900992, 99999.0 * this.cd.baseFps, false);
     }
 
     public override function postUpdate(): Void {

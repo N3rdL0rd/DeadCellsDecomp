@@ -117,36 +117,8 @@ class MagicBall extends en.Bullet {
     }
 
     public override function postUpdate(): Void {
-        var var9: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         super.postUpdate();
-        var cd2: tool.Cooldown = this.cd;
-        var var20: Float = 0.03 * this.cd.baseFps;
-        if (cd2.fastCheck.exists(423624704)) {
-            var9 = true;
-        } else {
-            var var23: Float = Math.ffloor(var20 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(423624704);
-            if (get2 == null || !(var23 < get2.frames) || !false) {
-                if (var23 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var23;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(423624704, var23);
-                        cd2.fastCheck.set(423624704, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
-            var9 = false;
-        }
-        if (!var9) {
+        if (!this.cd._hasSetF(423624704, 0.03 * this.cd.baseFps, false)) {
             this._level.fx.magicBallElectric(this, Math.atan2(this.dy + this.bdy, this.dx + this.bdx), this.color, 12847369);
         }
     }

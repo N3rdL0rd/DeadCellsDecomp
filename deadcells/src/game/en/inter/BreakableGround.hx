@@ -417,27 +417,8 @@ class BreakableGround extends en.Interactive {
     }
 
     public function refuse(): Void {
-        var cdInst: tool.Cooldown.CdInst;
         var cd2: tool.Cooldown = this.cd;
-        var var21: Float = Math.ffloor(1.5 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(394264576);
-        if (get2 == null || !(var21 < get2.frames) || !false) {
-            if (var21 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var21;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(394264576, var21);
-                    cd2.fastCheck.set(394264576, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(394264576, 1.5 * this.cd.baseFps, false);
         var cwid2: Int = this.cwid;
         for (x in 0...cwid2) {
             this.shakes.set(x, 0.5 + Math.random() * 0.5);
@@ -459,11 +440,6 @@ class BreakableGround extends en.Interactive {
         var var93: Int;
         var var34: HSprite;
         var var140: Float;
-        var var244: Bool;
-        var var249: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var267: Bool;
         var var281: Float;
         var var290: Float;
         var var303: Float;
@@ -478,13 +454,6 @@ class BreakableGround extends en.Interactive {
         var var474: Float;
         var var484: Float;
         var var499: Float;
-        var cd3: tool.Cooldown;
-        var var509: Float;
-        var var513: Bool;
-        var var518: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
-        var var538: Bool;
         super.postUpdate();
         if (this._level == null) {
             var4 = null;
@@ -594,38 +563,7 @@ class BreakableGround extends en.Interactive {
             runeColor.z = (var208 & 255) / 255.0;
             runeColor.w = (var208 >>> 24) / 255.0;
         }
-        if (!this.cd.fastCheck.exists(394264576)) {
-            var cd2: tool.Cooldown = this.cd;
-            var var240: Float = 0.1 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(396361728)) {
-                var244 = true;
-            } else {
-                var249 = Math.ffloor(var240 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(396361728);
-                if (get2 == null || !(var249 < get2.frames) || !false) {
-                    if (var249 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var249;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(396361728, var249);
-                            cd2.fastCheck.set(396361728, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var244 = false;
-            }
-            var267 = !var244;
-        } else {
-            var267 = false;
-        }
-        if (var267) {
+        if (!this.cd.fastCheck.exists(394264576) && !this.cd._hasSetF(396361728, 0.1 * this.cd.baseFps, false)) {
             var max: Int = 9;
             this.int = 0.0;
             for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 60929) : Array<en.Hero>)) {
@@ -697,38 +635,7 @@ class BreakableGround extends en.Interactive {
                 }
                 var472 = Math.sqrt(var474);
             }
-            if (var472 <= 4.0) {
-                cd3 = this.cd;
-                var509 = 2.0 * this.cd.baseFps;
-                if (cd3.fastCheck.exists(398458880)) {
-                    var513 = true;
-                } else {
-                    var518 = Math.ffloor(var509 * 1000.0) / 1000.0;
-                    get3 = cd3.fastCheck.get(398458880);
-                    if (get3 == null || !(var518 < get3.frames) || !false) {
-                        if (var518 <= 0.0 && get3 != null) {
-                            if (get3 != null) {
-                                cd3.cdList.remove(get3);
-                                get3.frames = 0.0;
-                                cd3.fastCheck.remove(get3.k);
-                            }
-                        } else {
-                            if (get3 != null) {
-                                get3.frames = var518;
-                            } else {
-                                cdInst2 = new tool.Cooldown.CdInst(398458880, var518);
-                                cd3.fastCheck.set(398458880, cdInst2);
-                                cd3.cdList.push(cdInst2);
-                            }
-                        }
-                    }
-                    var513 = false;
-                }
-                var538 = !var513;
-            } else {
-                var538 = false;
-            }
-            if (var538) {
+            if (var472 <= 4.0 && !this.cd._hasSetF(398458880, 2.0 * this.cd.baseFps, false)) {
                 this._level.fx.secretHint(this.rune.x, this.rune.y, 16754176, 1.0);
             }
         }

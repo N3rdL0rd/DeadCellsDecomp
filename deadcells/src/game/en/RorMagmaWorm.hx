@@ -174,53 +174,15 @@ class RorMagmaWorm extends Entity {
     }
 
     public override function fixedUpdate(): Void {
-        var var13: Bool;
-        var var36: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var52: Bool;
         super.fixedUpdate();
         var gameHero: en.Hero = this._level.game.hero;
         var var26: Float = gameHero.cy + gameHero.yr - (this.cy + this.yr);
-        if ((var26 < 0.0 ? -var26 : var26) < 23.0) {
-            var cd2: tool.Cooldown = this.cd;
-            var var32: Float = 4.0 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(851443712)) {
-                var13 = true;
-            } else {
-                var36 = Math.ffloor(var32 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(851443712);
-                if (get2 == null || !(var36 < get2.frames) || !false) {
-                    if (var36 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var36;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(851443712, var36);
-                            cd2.fastCheck.set(851443712, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var13 = false;
-            }
-            var52 = !var13;
-        } else {
-            var52 = false;
-        }
-        if (var52) {
+        if ((var26 < 0.0 ? -var26 : var26) < 23.0 && !this.cd._hasSetF(851443712, 4.0 * this.cd.baseFps, false)) {
             this._level.viewport.shakeS(1.5, 2.4, 5.5);
         }
     }
 
     public override function postUpdate(): Void {
-        var var9: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         var bodySprFrameData: FrameData;
         var realX2: Float;
         var realY2: Float;
@@ -274,33 +236,7 @@ class RorMagmaWorm extends Entity {
         var rawTileHeight5: Float;
         var rightY: Float;
         super.postUpdate();
-        var cd2: tool.Cooldown = this.cd;
-        var var47: Float = 0.1 * this.cd.baseFps;
-        if (cd2.fastCheck.exists(283115520)) {
-            var9 = true;
-        } else {
-            var var50: Float = Math.ffloor(var47 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(283115520);
-            if (get2 == null || !(var50 < get2.frames) || !false) {
-                if (var50 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var50;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(283115520, var50);
-                        cd2.fastCheck.set(283115520, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
-            var9 = false;
-        }
-        if (!var9) {
+        if (!this.cd._hasSetF(283115520, 0.1 * this.cd.baseFps, false)) {
             var bodyHeight: Int = 0;
             for (bodySpr in this.bodySprites) {
                 if (!bodySpr.destroyed && bodySpr.lib != null && bodySpr.groupName != null && bodySpr.frameData != null) {

@@ -69,27 +69,9 @@ class PiercedPolygon {
     }
 
     public function getDiagonals(): Array<Segment> {
-        var var18: Array<Bool>;
-        var sample2: Int;
-        var var22: Array<Bool>;
-        var sample3: Int;
-        var var24: ((Dynamic, Dynamic) -> Int);
-        var var74: ((Dynamic, Dynamic) -> Int);
-        var var76: ((Dynamic, Dynamic) -> Int);
-        var vEndsLength: Int;
         var vEnd: Vertex;
         var valid: Bool;
-        var edges1Length: Int;
         var edge: Segment;
-        var var140: Array<Bool>;
-        var sample4: Int;
-        var var159: Array<Bool>;
-        var sample5: Int;
-        var var167: ((Dynamic, Dynamic) -> Int);
-        var var169: ((Dynamic, Dynamic) -> Int);
-        var var171: ((Dynamic, Dynamic) -> Int);
-        var vEndsLength2: Int;
-        var edgesLength: Int;
         if (PiercedPolygon.HDIAG_START_MATRIX == null) {
             PiercedPolygon.initDiagMatrices();
         }
@@ -247,30 +229,18 @@ class PiercedPolygon {
         var interY: Int;
         var var36: Int;
         var var196: Int;
-        var sOutsideVal: Int;
         var var39: Int;
-        var var209: Int;
-        var var210: Int;
         var var225: Bool;
         var var226: Int;
         var var227: Int;
-        var sOutsideVal2: Int;
         var var48: Int;
-        var var243: Int;
-        var var245: Int;
         var var260: Bool;
         var var263: Int;
-        var sOutsideVal3: Int;
         var var266: Int;
-        var var280: Int;
-        var var282: Int;
         var var297: Bool;
         var var300: Int;
         var var302: Int;
-        var sOutsideVal4: Int;
         var var57: Int;
-        var var318: Int;
-        var var320: Int;
         var newSeg: Segment;
         var segs: Array<Segment> = this.getEdges();
         var var6: Array<Vertex> = ([] : Array<Vertex>);

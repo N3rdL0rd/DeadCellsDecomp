@@ -139,36 +139,12 @@ class Npc extends en.Interactive {
 
     public function stopTalking(): Void {
         var cd2: tool.Cooldown = this.cd;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(228589568);
-        if (get2 != null) {
-            cd2.cdList.remove(get2);
-            get2.frames = 0.0;
-            cd2.fastCheck.remove(get2.k);
-        }
+        cd2._unsetK(228589568);
     }
 
     public function talkFor(s: Float): Void {
-        var cdInst: tool.Cooldown.CdInst;
         var cd2: tool.Cooldown = this.cd;
-        var var18: Float = Math.ffloor(s * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(228589568);
-        if (get2 == null || !(var18 < get2.frames) || !false) {
-            if (var18 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var18;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(228589568, var18);
-                    cd2.fastCheck.set(228589568, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(228589568, s * this.cd.baseFps, false);
     }
 
     public override function say(str: String, bgCol: Null<Int>, offsetX: Null<Int>, offsetY: Null<Int>): Void {
@@ -311,11 +287,6 @@ class Npc extends en.Interactive {
         var var681: Int;
         var var687: Int;
         var var691: Int;
-        var var705: Bool;
-        var var710: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var729: Bool;
         if (!this._level.game.hasCinematic()) {
             var gameHero: en.Hero = this._level.game.hero;
             if (gameHero == null) {
@@ -852,38 +823,7 @@ class Npc extends en.Interactive {
         } else {
             var130 = false;
         }
-        if (var130 && this.canGreet(this._level.game.hero)) {
-            var cd2: tool.Cooldown = this.cd;
-            var var702: Float = 99999.0 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(520093696)) {
-                var705 = true;
-            } else {
-                var710 = Math.ffloor(var702 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(520093696);
-                if (get2 == null || !(var710 < get2.frames) || !false) {
-                    if (var710 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var710;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(520093696, var710);
-                            cd2.fastCheck.set(520093696, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var705 = false;
-            }
-            var729 = !var705;
-        } else {
-            var729 = false;
-        }
-        if (var729) {
+        if (var130 && this.canGreet(this._level.game.hero) && !this.cd._hasSetF(520093696, 99999.0 * this.cd.baseFps, false)) {
             this.onGreet(this._level.game.hero);
         }
     }
@@ -1001,11 +941,6 @@ class Npc extends en.Interactive {
         var var681: Int;
         var var687: Int;
         var var691: Int;
-        var var705: Bool;
-        var var710: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var729: Bool;
         super.fixedUpdate();
         if (!this._level.game.hasCinematic()) {
             var gameHero: en.Hero = this._level.game.hero;
@@ -1543,38 +1478,7 @@ class Npc extends en.Interactive {
         } else {
             var130 = false;
         }
-        if (var130 && this.canGreet(this._level.game.hero)) {
-            var cd2: tool.Cooldown = this.cd;
-            var var702: Float = 99999.0 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(520093696)) {
-                var705 = true;
-            } else {
-                var710 = Math.ffloor(var702 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(520093696);
-                if (get2 == null || !(var710 < get2.frames) || !false) {
-                    if (var710 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var710;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(520093696, var710);
-                            cd2.fastCheck.set(520093696, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var705 = false;
-            }
-            var729 = !var705;
-        } else {
-            var729 = false;
-        }
-        if (var729) {
+        if (var130 && this.canGreet(this._level.game.hero) && !this.cd._hasSetF(520093696, 99999.0 * this.cd.baseFps, false)) {
             this.onGreet(this._level.game.hero);
         }
         this.checkCanGreet();

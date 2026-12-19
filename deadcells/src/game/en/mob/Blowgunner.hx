@@ -1984,7 +1984,6 @@ class Blowgunner extends en.Mob {
         var var106: Int;
         var pf: Platform;
         var var113: Float;
-        var cdInst: tool.Cooldown.CdInst;
         var e: tool.Team.TeamIterator;
         var var145: Float;
         var var147: Float;
@@ -2173,25 +2172,7 @@ class Blowgunner extends en.Mob {
         }
         this.abortTelejump();
         var cd2: tool.Cooldown = this.cd;
-        var var124: Float = Math.ffloor(this.teleJumpInf.lockAiAfter * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(65011712);
-        if (get2 == null || !(var124 < get2.frames) || !false) {
-            if (var124 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var124;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(65011712, var124);
-                    cd2.fastCheck.set(65011712, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(65011712, this.teleJumpInf.lockAiAfter * this.cd.baseFps, false);
         if (this._team == null) {
             e = null;
         } else {
@@ -2833,12 +2814,7 @@ class Blowgunner extends en.Mob {
 
     public function abortTelejump(): Void {
         var cd2: tool.Cooldown = this.cd;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(73400320);
-        if (get2 != null) {
-            cd2.cdList.remove(get2);
-            get2.frames = 0.0;
-            cd2.fastCheck.remove(get2.k);
-        }
+        cd2._unsetK(73400320);
         super.setDepth(Const.DP_ROOM_MAIN);
         this.collisionMode = CollisionMode.Normal;
         this.hasGravity = true;

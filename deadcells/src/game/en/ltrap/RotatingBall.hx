@@ -256,11 +256,6 @@ class RotatingBall extends en.LevelTrap {
         var e: tool.Team.TeamIterator;
         var e1: Entity;
         var var94: Float;
-        var var19: Bool;
-        var var107: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var123: Bool;
         var var140: Float;
         var var143: Float;
         var var150: Float;
@@ -273,15 +268,9 @@ class RotatingBall extends en.LevelTrap {
         var hero: en.Hero;
         var var235: Int;
         var cd2: tool.Cooldown;
-        var var265: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var cd3: tool.Cooldown;
         var var289: Float;
         var var293: Bool;
-        var var298: Float;
-        var get4: tool.Cooldown.CdInst;
-        var cdInst3: tool.Cooldown.CdInst;
         super.fixedUpdate();
         if (this._team == null) {
             e = null;
@@ -296,38 +285,7 @@ class RotatingBall extends en.LevelTrap {
             var var79: Float = (e1.cx + e1.xr) * 24.0;
             var var87: Float = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
             var94 = Math.sqrt((var79 - var59) * (var79 - var59) + (var87 - var73) * (var87 - var73));
-            if (this.bRadius + e1.radius >= var94) {
-                var e1Cd: tool.Cooldown = e1.cd;
-                var var101: Float = (cast 1) * e1.cd.baseFps;
-                if (e1Cd.fastCheck.exists(926941184)) {
-                    var19 = true;
-                } else {
-                    var107 = Math.ffloor(var101 * 1000.0) / 1000.0;
-                    get2 = e1Cd.fastCheck.get(926941184);
-                    if (get2 == null || !(var107 < get2.frames) || !false) {
-                        if (var107 <= 0.0 && get2 != null) {
-                            if (get2 != null) {
-                                e1Cd.cdList.remove(get2);
-                                get2.frames = 0.0;
-                                e1Cd.fastCheck.remove(get2.k);
-                            }
-                        } else {
-                            if (get2 != null) {
-                                get2.frames = var107;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(926941184, var107);
-                                e1Cd.fastCheck.set(926941184, cdInst);
-                                e1Cd.cdList.push(cdInst);
-                            }
-                        }
-                    }
-                    var19 = false;
-                }
-                var123 = !var19;
-            } else {
-                var123 = false;
-            }
-            if (var123) {
+            if (this.bRadius + e1.radius >= var94 && !e1.cd._hasSetF(926941184, (cast 1) * e1.cd.baseFps, false)) {
                 var var25: Array<Float> = [15.0];
                 if (var25.length == 1) {
                     if (Cdb.NO_RANDOM) {
@@ -383,49 +341,13 @@ class RotatingBall extends en.LevelTrap {
                     if (Std.is(e1, en.Hero)) {
                         Boot.ME.slowMo(0.4, 0.3, null, null);
                         cd2 = this.cd;
-                        var265 = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
-                        get3 = cd2.fastCheck.get(931135488);
-                        if (get3 == null || !(var265 < get3.frames) || !false) {
-                            if (var265 <= 0.0 && get3 != null) {
-                                if (get3 != null) {
-                                    cd2.cdList.remove(get3);
-                                    get3.frames = 0.0;
-                                    cd2.fastCheck.remove(get3.k);
-                                }
-                            } else {
-                                if (get3 != null) {
-                                    get3.frames = var265;
-                                } else {
-                                    cdInst2 = new tool.Cooldown.CdInst(931135488, var265);
-                                    cd2.fastCheck.set(931135488, cdInst2);
-                                    cd2.cdList.push(cdInst2);
-                                }
-                            }
-                        }
+                        cd2._setF(931135488, this.cd.baseFps, false);
                         cd3 = this.cd;
                         var289 = 99999.0 * this.cd.baseFps;
                         if (cd3.fastCheck.exists(1000341504)) {
                             var293 = true;
                         } else {
-                            var298 = Math.ffloor(var289 * 1000.0) / 1000.0;
-                            get4 = cd3.fastCheck.get(1000341504);
-                            if (get4 == null || !(var298 < get4.frames) || !false) {
-                                if (var298 <= 0.0 && get4 != null) {
-                                    if (get4 != null) {
-                                        cd3.cdList.remove(get4);
-                                        get4.frames = 0.0;
-                                        cd3.fastCheck.remove(get4.k);
-                                    }
-                                } else {
-                                    if (get4 != null) {
-                                        get4.frames = var298;
-                                    } else {
-                                        cdInst3 = new tool.Cooldown.CdInst(1000341504, var298);
-                                        cd3.fastCheck.set(1000341504, cdInst3);
-                                        cd3.cdList.push(cdInst3);
-                                    }
-                                }
-                            }
+                            cd3._setF(1000341504, var289, false);
                             var293 = false;
                         }
                         if (!var293 && Main.ME != null && Main.ME.options.noBlood == false) {

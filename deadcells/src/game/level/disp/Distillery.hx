@@ -1042,9 +1042,6 @@ class Distillery extends BiomeDisp {
         var var64: Float;
         var var20: Bool;
         var var94: Bool;
-        var var98: Float;
-        var var30: CdInst;
-        var var118: CdInst;
         var var130: Bool;
         super.updateBiomeFx();
         var onScreen: Array<{ var r: Float; var x: Float; var y: Float; }> = ([] : Array<{ var r: Float; var x: Float; var y: Float; }>);
@@ -1074,36 +1071,7 @@ class Distillery extends BiomeDisp {
             if (cd2.fastCheck.exists(448790528)) {
                 var94 = true;
             } else {
-                var98 = Math.ffloor(var92 * 1000.0) / 1000.0;
-                var30 = cd2._getCdObject(448790528);
-                if (var30 == null || !(var98 < var30.frames) || !false) {
-                    if (var98 <= 0.0) {
-                        if (var30 != null) {
-                            cd2.cdList.remove(var30);
-                            var30.frames = 0.0;
-                            var30.cb = null;
-                            cd2.fastCheck.remove(var30.k);
-                        }
-                    } else {
-                        cd2.fastCheck.set(448790528, true);
-                        if (var30 != null) {
-                            var30.frames = var98;
-                        } else {
-                            cd2.cdList.push(new CdInst(448790528, var98));
-                        }
-                    }
-                    if (null != null) {
-                        if (var98 <= 0.0) {
-                            (null : () -> Dynamic)();
-                        } else {
-                            var118 = cd2._getCdObject(448790528);
-                            if (var118 == null) {
-                                throw 'cannot bind onComplete(${448790528}): cooldown ${448790528} isn\'t running';
-                            }
-                            var118.cb = null;
-                        }
-                    }
-                }
+                cd2._setCd(448790528, var92, null);
                 var94 = false;
             }
             var130 = !var94;

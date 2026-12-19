@@ -328,8 +328,6 @@ class Lava extends en.LevelTrap {
         var var215: Float;
         var var224: Float;
         var var254: h2d.col.IPoint;
-        var var29: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         var var354: Float;
         var var362: Float;
         var var37: LevelMap;
@@ -475,33 +473,7 @@ class Lava extends en.LevelTrap {
         surface4.rawTile.dy = var254.y;
         surface3.posChanged = true;
         surface3.scaleX = var233 / surface4.rawTile.width;
-        var cd2: tool.Cooldown = this.cd;
-        var var329: Float = 0.1 * this.cd.baseFps;
-        if (cd2.fastCheck.exists(968884224)) {
-            var29 = true;
-        } else {
-            var var336: Float = Math.ffloor(var329 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(968884224);
-            if (get2 == null || !(var336 < get2.frames) || !false) {
-                if (var336 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var336;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(968884224, var336);
-                        cd2.fastCheck.set(968884224, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
-            var29 = false;
-        }
-        if (!var29) {
+        if (!this.cd._hasSetF(968884224, 0.1 * this.cd.baseFps, false)) {
             var fx2: Fx = this._level.fx;
             if (this.spr != null) {
                 var354 = this.spr.x;

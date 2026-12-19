@@ -152,7 +152,6 @@ class Pointer extends Process {
         var var117: Float;
         var var130: Float;
         var var35: Bool;
-        var var279: CdInst;
         var e5: Entity;
         var e2: Entity;
         var e6: Entity;
@@ -271,37 +270,7 @@ class Pointer extends Process {
         if (cd2.fastCheck.exists(188743680)) {
             var35 = true;
         } else {
-            var var260: Float = Math.ffloor(var253 * 1000.0) / 1000.0;
-            var var37: CdInst = cd2._getCdObject(188743680);
-            if (var37 == null || !(var260 < var37.frames) || !false) {
-                if (var260 <= 0.0) {
-                    if (var37 != null) {
-                        cd2.cdList.remove(var37);
-                        var37.frames = 0.0;
-                        var37.cb = null;
-                        cd2.fastCheck.remove(var37.k);
-                    }
-                } else {
-                    cd2.fastCheck.set(188743680, true);
-                    if (var37 != null) {
-                        var37.frames = var260;
-                    } else {
-                        cd2.cdList.push(new CdInst(188743680, var260));
-                    }
-                }
-                var zzCb0: (Void -> Dynamic) = null;
-                if (zzCb0 != null) {
-                    if (var260 <= 0.0) {
-                        (zzCb0 : () -> Dynamic)();
-                    } else {
-                        var279 = cd2._getCdObject(188743680);
-                        if (var279 == null) {
-                            throw 'cannot bind onComplete(${188743680}): cooldown ${188743680} isn\'t running';
-                        }
-                        var279.cb = null;
-                    }
-                }
-            }
+            cd2._setCd(188743680, var253, null);
             var35 = false;
         }
         if (!var35) {

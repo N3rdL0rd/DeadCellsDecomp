@@ -40,31 +40,12 @@ class Card extends en.Bullet {
 
     public override function createAmmoDrop(): en.loot.Ammo {
         var ammo: en.bu.CardAmmo;
-        var cdInst: tool.Cooldown.CdInst;
         if (this.fromWeapon != null && !this.isGoingBackToHero) {
             ammo = new en.bu.CardAmmo(this._level, this.cx, this.cy, this.itemAmmoRef, this.fromWeapon);
             ammo.init();
             this.ammoDropped = true;
             var ammoCd: tool.Cooldown = ammo.cd;
-            var var26: Float = Math.ffloor(99999.0 * ammo.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = ammoCd.fastCheck.get(371195904);
-            if (get2 == null || !(var26 < get2.frames) || !false) {
-                if (var26 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        ammoCd.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        ammoCd.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var26;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(371195904, var26);
-                        ammoCd.fastCheck.set(371195904, cdInst);
-                        ammoCd.cdList.push(cdInst);
-                    }
-                }
-            }
+            ammoCd._setF(371195904, 99999.0 * ammo.cd.baseFps, false);
         } else {
             return null;
         }
@@ -138,28 +119,9 @@ class Card extends en.Bullet {
     }
 
     public override dynamic function onBulletHit(e: Entity, atk: tool.atk.AttackData): Void {
-        var cdInst: tool.Cooldown.CdInst;
         if (Std.is(e, en.mob.boss.Queen) && e.cd.fastCheck.exists(1405091840)) {
             var eCd: tool.Cooldown = e.cd;
-            var var23: Float = Math.ffloor(99999.0 * e.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = eCd.fastCheck.get(1407188992);
-            if (get2 == null || !(var23 < get2.frames) || !false) {
-                if (var23 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        eCd.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        eCd.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var23;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(1407188992, var23);
-                        eCd.fastCheck.set(1407188992, cdInst);
-                        eCd.cdList.push(cdInst);
-                    }
-                }
-            }
+            eCd._setF(1407188992, 99999.0 * e.cd.baseFps, false);
         }
     }
 }

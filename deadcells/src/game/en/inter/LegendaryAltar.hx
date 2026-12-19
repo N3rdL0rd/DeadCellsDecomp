@@ -1270,19 +1270,6 @@ class LegendaryAltar extends en.Interactive {
     }
 
     public override function postUpdate(): Void {
-        var var16: Bool;
-        var var52: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var24: Bool;
-        var var84: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
-        var var122: Bool;
-        var var127: Float;
-        var get4: tool.Cooldown.CdInst;
-        var cdInst3: tool.Cooldown.CdInst;
-        var var148: Bool;
         super.postUpdate();
         if (this.icon != null) {
             var icon2: Icon = this.icon;
@@ -1295,97 +1282,14 @@ class LegendaryAltar extends en.Interactive {
             this.icon.alpha = (this.locked ? 0.5 : 1.0);
         }
         if (this.item != null && !this.locked) {
-            var cd2: tool.Cooldown = this.cd;
-            var var45: Float = 0.09 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(608174080)) {
-                var16 = true;
-            } else {
-                var52 = Math.ffloor(var45 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(608174080);
-                if (get2 == null || !(var52 < get2.frames) || !false) {
-                    if (var52 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var52;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(608174080, var52);
-                            cd2.fastCheck.set(608174080, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var16 = false;
-            }
-            if (!var16) {
+            if (!this.cd._hasSetF(608174080, 0.09 * this.cd.baseFps, false)) {
                 this._level.fx.itemTierAura(this.icon.x, this.icon.y, this.item);
             }
-            var cd3: tool.Cooldown = this.cd;
-            var var76: Float = 0.03 * this.cd.baseFps;
-            if (cd3.fastCheck.exists(610271232)) {
-                var24 = true;
-            } else {
-                var84 = Math.ffloor(var76 * 1000.0) / 1000.0;
-                get3 = cd3.fastCheck.get(610271232);
-                if (get3 == null || !(var84 < get3.frames) || !false) {
-                    if (var84 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            cd3.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            cd3.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var84;
-                        } else {
-                            cdInst2 = new tool.Cooldown.CdInst(610271232, var84);
-                            cd3.fastCheck.set(610271232, cdInst2);
-                            cd3.cdList.push(cdInst2);
-                        }
-                    }
-                }
-                var24 = false;
-            }
-            if (!var24) {
+            if (!this.cd._hasSetF(610271232, 0.03 * this.cd.baseFps, false)) {
                 this._level.fx.itemUpgradeAura(this, this.icon.x, this.icon.y + 24.0, this.item);
             }
         }
-        if (this.locked) {
-            var cd4: tool.Cooldown = this.cd;
-            var var118: Float = 0.06 * this.cd.baseFps;
-            if (cd4.fastCheck.exists(612368384)) {
-                var122 = true;
-            } else {
-                var127 = Math.ffloor(var118 * 1000.0) / 1000.0;
-                get4 = cd4.fastCheck.get(612368384);
-                if (get4 == null || !(var127 < get4.frames) || !false) {
-                    if (var127 <= 0.0 && get4 != null) {
-                        if (get4 != null) {
-                            cd4.cdList.remove(get4);
-                            get4.frames = 0.0;
-                            cd4.fastCheck.remove(get4.k);
-                        }
-                    } else {
-                        if (get4 != null) {
-                            get4.frames = var127;
-                        } else {
-                            cdInst3 = new tool.Cooldown.CdInst(612368384, var127);
-                            cd4.fastCheck.set(612368384, cdInst3);
-                            cd4.cdList.push(cdInst3);
-                        }
-                    }
-                }
-                var122 = false;
-            }
-            var148 = !var122;
-        } else {
-            var148 = false;
-        }
-        if (var148) {
+        if (this.locked && !this.cd._hasSetF(612368384, 0.06 * this.cd.baseFps, false)) {
             this._level.fx.legendaryAltarBubble(super.get_headX(), super.get_headY() - 8.0, 16641932, 24.0);
         }
     }

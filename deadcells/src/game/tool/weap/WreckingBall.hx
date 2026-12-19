@@ -276,7 +276,6 @@ class WreckingBall extends tool.Cooldown.Weapon {
         var x: Float;
         var owner5: en.Hero;
         var y: Float;
-        var cdInst: tool.Cooldown.CdInst;
         var e: tool.Team.TeamIterator;
         var e1: Entity;
         super.onExecute();
@@ -337,25 +336,7 @@ class WreckingBall extends tool.Cooldown.Weapon {
         if (propsLimit > 0.0 && !this.item.hasAffix("SpeedBall")) {
             this.owner.weaponsManager.addWeaponLock("wreckingBall", this.item.posID);
             var cd2: tool.Cooldown = this.cd;
-            var var159: Float = Math.ffloor(cast(super.get_curSkillInf().props.limit, Float) * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1394606080);
-            if (get2 == null || !(var159 < get2.frames) || !false) {
-                if (var159 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var159;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(1394606080, var159);
-                        cd2.fastCheck.set(1394606080, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(1394606080, cast(super.get_curSkillInf().props.limit, Float) * this.cd.baseFps, false);
         }
         var anyHit: Bool = false;
         var owner6: en.Hero = this.owner;
@@ -395,9 +376,6 @@ class WreckingBall extends tool.Cooldown.Weapon {
 
     public override function hitFromWeapon(e: Entity, _cycle: Int = -1): Void {
         var eCd: tool.Cooldown;
-        var var44: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var props3: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; };
         var propsBump: Null<Float>;
         var owner2: en.Hero;
@@ -412,25 +390,7 @@ class WreckingBall extends tool.Cooldown.Weapon {
         if (atk.isSuccess()) {
             if (super.get_cycle() == 2 && e.life > 0 && !e.destroyed) {
                 eCd = e.cd;
-                var44 = Math.ffloor(0.5 * e.cd.baseFps * 1000.0) / 1000.0;
-                get2 = eCd.fastCheck.get(1392508928);
-                if (get2 == null || !(var44 < get2.frames) || !false) {
-                    if (var44 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            eCd.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            eCd.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var44;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(1392508928, var44);
-                            eCd.fastCheck.set(1392508928, cdInst);
-                            eCd.cdList.push(cdInst);
-                        }
-                    }
-                }
+                eCd._setF(1392508928, 0.5 * e.cd.baseFps, false);
             }
             var props2: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; } = super.get_curSkillInf().props;
             if (props2.bump != null) {

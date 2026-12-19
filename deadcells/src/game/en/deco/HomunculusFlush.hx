@@ -137,40 +137,10 @@ class HomunculusFlush extends en.Deco {
             emit2.hei = cast(null, Float);
         }
         this.emit.onUpdate = function() {
-        var var57: CdInst;
         if (!this.emit.cd.fastCheck.exists(465567744)) {
             var emitCd2: Cooldown = this.emit.cd;
             var emitCd: Cooldown = this.emit.cd;
-            var var38: Float = Math.ffloor((0.2 + Math.random() * 1.8) * emitCd.baseFps * 1000.0) / 1000.0;
-            var var12: CdInst = emitCd2._getCdObject(465567744);
-            if (var12 == null || !(var38 < var12.frames) || !false) {
-                if (var38 <= 0.0) {
-                    if (var12 != null) {
-                        emitCd2.cdList.remove(var12);
-                        var12.frames = 0.0;
-                        var12.cb = null;
-                        emitCd2.fastCheck.remove(var12.k);
-                    }
-                } else {
-                    emitCd2.fastCheck.set(465567744, true);
-                    if (var12 != null) {
-                        var12.frames = var38;
-                    } else {
-                        emitCd2.cdList.push(new CdInst(465567744, var38));
-                    }
-                }
-                if (null != null) {
-                    if (var38 <= 0.0) {
-                        (null : () -> Dynamic)();
-                    } else {
-                        var57 = emitCd2._getCdObject(465567744);
-                        if (var57 == null) {
-                            throw 'cannot bind onComplete(${465567744}): cooldown ${465567744} isn\'t running';
-                        }
-                        var57.cb = null;
-                    }
-                }
-            }
+            emitCd2._setCd(465567744, (0.2 + Math.random() * 1.8) * emitCd.baseFps, null);
             this._level.fx.drips(this.emit.x + Math.random() * 10.0 * (Std.random(2) * 2 - 1), this.emit.y, 1 + Std.random(4), (Std.random(3) == 0 ? 13144360 : 6849710), null, null);
         }
     };
@@ -229,9 +199,6 @@ class HomunculusFlush extends en.Deco {
         var var75: Int;
         var var21: Bool;
         var cd2: tool.Cooldown;
-        var var81: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var var110: Int;
         var var112: LevelMap;
         var e1Cx: Int;
@@ -243,14 +210,6 @@ class HomunculusFlush extends en.Deco {
         var cy3: Int;
         var var146: Int;
         var cd3: tool.Cooldown;
-        var var157: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
-        var var193: Bool;
-        var var197: Float;
-        var get4: tool.Cooldown.CdInst;
-        var cdInst3: tool.Cooldown.CdInst;
-        var var217: Bool;
         var var223: pr.Level;
         var var227: Float;
         var var234: Float;
@@ -311,25 +270,7 @@ class HomunculusFlush extends en.Deco {
             }
             if (var21) {
                 cd2 = this.cd;
-                var81 = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(721420288);
-                if (get2 == null || !(var81 < get2.frames) || !false) {
-                    if (var81 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var81;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(721420288, var81);
-                            cd2.fastCheck.set(721420288, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
+                cd2._setF(721420288, this.cd.baseFps, false);
                 break;
             }
         }
@@ -370,60 +311,11 @@ class HomunculusFlush extends en.Deco {
             }
             if (var110 == var131) {
                 cd3 = this.cd;
-                var157 = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
-                get3 = cd3.fastCheck.get(721420288);
-                if (get3 == null || !(var157 < get3.frames) || !false) {
-                    if (var157 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            cd3.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            cd3.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var157;
-                        } else {
-                            cdInst2 = new tool.Cooldown.CdInst(721420288, var157);
-                            cd3.fastCheck.set(721420288, cdInst2);
-                            cd3.cdList.push(cdInst2);
-                        }
-                    }
-                }
+                cd3._setF(721420288, this.cd.baseFps, false);
                 break;
             }
         }
-        if (this.cd.fastCheck.exists(721420288)) {
-            var cd4: tool.Cooldown = this.cd;
-            var var189: Float = (1.0 + Math.random() * 3.0) * this.cd.baseFps;
-            if (cd4.fastCheck.exists(893386752)) {
-                var193 = true;
-            } else {
-                var197 = Math.ffloor(var189 * 1000.0) / 1000.0;
-                get4 = cd4.fastCheck.get(893386752);
-                if (get4 == null || !(var197 < get4.frames) || !false) {
-                    if (var197 <= 0.0 && get4 != null) {
-                        if (get4 != null) {
-                            cd4.cdList.remove(get4);
-                            get4.frames = 0.0;
-                            cd4.fastCheck.remove(get4.k);
-                        }
-                    } else {
-                        if (get4 != null) {
-                            get4.frames = var197;
-                        } else {
-                            cdInst3 = new tool.Cooldown.CdInst(893386752, var197);
-                            cd4.fastCheck.set(893386752, cdInst3);
-                            cd4.cdList.push(cdInst3);
-                        }
-                    }
-                }
-                var193 = false;
-            }
-            var217 = !var193;
-        } else {
-            var217 = false;
-        }
-        if (var217) {
+        if (this.cd.fastCheck.exists(721420288) && !this.cd._hasSetF(893386752, (1.0 + Math.random() * 3.0) * this.cd.baseFps, false)) {
             var i: Int = 0;
             var var222: Int = 1 + Std.random(2);
             while (i < var222) {

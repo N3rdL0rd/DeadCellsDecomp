@@ -442,12 +442,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
             }
         } else {
             var cd3: tool.Cooldown = this.cd;
-            var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(1044381696);
-            if (get3 != null) {
-                cd3.cdList.remove(get3);
-                get3.frames = 0.0;
-                cd3.fastCheck.remove(get3.k);
-            }
+            cd3._unsetK(1044381696);
         }
         if (this.inBossRoom()) {
             this.addAfterImage((this.teleportTo.cx + 4 * this.dir * -1) * 24, (this.teleportTo.cy - 4) * 24, this.dir);
@@ -544,12 +539,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
         }
         if (this.cd.fastCheck.exists(1056964608)) {
             var cd2: tool.Cooldown = this.cd;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1056964608);
-            if (get2 != null) {
-                cd2.cdList.remove(get2);
-                get2.frames = 0.0;
-                cd2.fastCheck.remove(get2.k);
-            }
+            cd2._unsetK(1056964608);
         }
         var aTarget2: Entity = this.aTarget;
         if (aTarget2 == null) {
@@ -870,25 +860,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
                 this.spr.get_anim().play("atkD", null, null).play("atkDEnd", 99999, true);
         }
         var cd2: tool.Cooldown = this.cd;
-        var var66: Float = Math.ffloor(1.5 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1698693120);
-        if (get2 == null || !(var66 < get2.frames) || !false) {
-            if (var66 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var66;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(-1698693120, var66);
-                    cd2.fastCheck.set(-1698693120, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(-1698693120, 1.5 * this.cd.baseFps, false);
         a.playReleaseSfx(null, null, false, 0.0, null);
         return;
     };
@@ -923,25 +895,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
             }
             this.unlockAi();
             var arg0Cd: tool.Cooldown = this.cd;
-            var var44: Float = Math.ffloor(1.2 * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(-1696595968);
-            if (get2 == null || !(var44 < get2.frames) || !false) {
-                if (var44 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        arg0Cd.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        arg0Cd.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var44;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(-1696595968, var44);
-                        arg0Cd.fastCheck.set(-1696595968, cdInst);
-                        arg0Cd.cdList.push(cdInst);
-                    }
-                }
-            }
+            arg0Cd._setF(-1696595968, 1.2 * this.cd.baseFps, false);
         }
     };
     }
@@ -1357,13 +1311,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
         var var77: Int;
         var forcePullProba: Array<Float>;
         var cd2: tool.Cooldown;
-        var var133: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var cd3: tool.Cooldown;
-        var var177: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         this.atkType = _atkType;
         var shouldBePulledBack: Bool = false;
         switch (_atkType) {
@@ -1411,48 +1359,12 @@ class AmazonSurvival extends en.mob.AmazonBase {
                     this.spr.get_anim().play("atkBPull", null, null).stopOnLastFrame();
                     this.bump(this.dir * cast(super.getOldSkillInfos("wreckingBallThrow").props.speed, Float) * 5.0, 0.0, null);
                     cd2 = this.cd;
-                    var133 = Math.ffloor(0.4 * this.cd.baseFps * 1000.0) / 1000.0;
-                    get2 = cd2.fastCheck.get(-1692401664);
-                    if (get2 == null || !(var133 < get2.frames) || !false) {
-                        if (var133 <= 0.0 && get2 != null) {
-                            if (get2 != null) {
-                                cd2.cdList.remove(get2);
-                                get2.frames = 0.0;
-                                cd2.fastCheck.remove(get2.k);
-                            }
-                        } else {
-                            if (get2 != null) {
-                                get2.frames = var133;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(-1692401664, var133);
-                                cd2.fastCheck.set(-1692401664, cdInst);
-                                cd2.cdList.push(cdInst);
-                            }
-                        }
-                    }
+                    cd2._setF(-1692401664, 0.4 * this.cd.baseFps, false);
                 case 1:
                     this.spr.get_anim().play("atkCPull", null, null).stopOnLastFrame();
                     this.bump(0.0, cast(super.getOldSkillInfos("wreckingBallThrow").props.speed, Float) * 2.5 * -1.0, null);
                     cd3 = this.cd;
-                    var177 = Math.ffloor(0.4 * this.cd.baseFps * 1000.0) / 1000.0;
-                    get3 = cd3.fastCheck.get(-1692401664);
-                    if (get3 == null || !(var177 < get3.frames) || !false) {
-                        if (var177 <= 0.0 && get3 != null) {
-                            if (get3 != null) {
-                                cd3.cdList.remove(get3);
-                                get3.frames = 0.0;
-                                cd3.fastCheck.remove(get3.k);
-                            }
-                        } else {
-                            if (get3 != null) {
-                                get3.frames = var177;
-                            } else {
-                                cdInst2 = new tool.Cooldown.CdInst(-1692401664, var177);
-                                cd3.fastCheck.set(-1692401664, cdInst2);
-                                cd3.cdList.push(cdInst2);
-                            }
-                        }
-                    }
+                    cd3._setF(-1692401664, 0.4 * this.cd.baseFps, false);
                 case 2:
                     this.spr.get_anim().play("atkDPull", null, null).stopOnLastFrame();
             }
@@ -1564,9 +1476,6 @@ class AmazonSurvival extends en.mob.AmazonBase {
         var var856: Float;
         var var866: Int;
         var cd5: tool.Cooldown;
-        var var878: Float;
-        var get5: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var pickedAttack: String;
         var oldSkill3: OldSkill;
         if (this.cd.fastCheck.exists(618659840)) {
@@ -1664,26 +1573,11 @@ class AmazonSurvival extends en.mob.AmazonBase {
         }
         if (var41 && !this.cd.fastCheck.exists(-1732247552) && (this.cd.fastCheck.exists(-1744830464) || this.cd.fastCheck.exists(-1746927616) || this.cd.fastCheck.exists(1048576000)) && !this.cd.fastCheck.exists(1061158912)) {
             var cd2: tool.Cooldown = this.cd;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1744830464);
-            if (get2 != null) {
-                cd2.cdList.remove(get2);
-                get2.frames = 0.0;
-                cd2.fastCheck.remove(get2.k);
-            }
+            cd2._unsetK(-1744830464);
             var cd3: tool.Cooldown = this.cd;
-            var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(-1746927616);
-            if (get3 != null) {
-                cd3.cdList.remove(get3);
-                get3.frames = 0.0;
-                cd3.fastCheck.remove(get3.k);
-            }
+            cd3._unsetK(-1746927616);
             var cd4: tool.Cooldown = this.cd;
-            var get4: tool.Cooldown.CdInst = cd4.fastCheck.get(1048576000);
-            if (get4 != null) {
-                cd4.cdList.remove(get4);
-                get4.frames = 0.0;
-                cd4.fastCheck.remove(get4.k);
-            }
+            cd4._unsetK(1048576000);
         }
         if (this.cd.fastCheck.exists(-1746927616) && !this.cd.fastCheck.exists(-1734344704)) {
             var anim2: AnimManager = this.spr.get_anim();
@@ -2065,25 +1959,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
                                 }
                                 this.dir = var866;
                                 cd5 = this.cd;
-                                var878 = Math.ffloor(cast(super.getOldSkillInfos("wreckingBallThrow").props.triggerDelay, Float) * this.cd.baseFps * 1000.0) / 1000.0;
-                                get5 = cd5.fastCheck.get(618659840);
-                                if (get5 == null || !(var878 < get5.frames) || !false) {
-                                    if (var878 <= 0.0 && get5 != null) {
-                                        if (get5 != null) {
-                                            cd5.cdList.remove(get5);
-                                            get5.frames = 0.0;
-                                            cd5.fastCheck.remove(get5.k);
-                                        }
-                                    } else {
-                                        if (get5 != null) {
-                                            get5.frames = var878;
-                                        } else {
-                                            cdInst = new tool.Cooldown.CdInst(618659840, var878);
-                                            cd5.fastCheck.set(618659840, cdInst);
-                                            cd5.cdList.push(cdInst);
-                                        }
-                                    }
-                                }
+                                cd5._setF(618659840, cast(super.getOldSkillInfos("wreckingBallThrow").props.triggerDelay, Float) * this.cd.baseFps, false);
                                 return;
                             }
                         }
@@ -2373,7 +2249,6 @@ class AmazonSurvival extends en.mob.AmazonBase {
 
     public override function postUpdate(): Void {
         var cd2: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
         super.postUpdate();
         if (this.cd.fastCheck.exists(511705088) && !this.playingDeathAnim && !this.playingPotionAnim) {
             this.teleJump.updateJump();
@@ -2389,12 +2264,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
             this.needResetFromPos = true;
             if (super.inBossRoom()) {
                 cd2 = this.cd;
-                get2 = cd2.fastCheck.get(73400320);
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
+                cd2._unsetK(73400320);
             }
         }
         if (this.chainLeft != null) {
@@ -2444,19 +2314,9 @@ class AmazonSurvival extends en.mob.AmazonBase {
         var var46: Room;
         var var156: LevelMap;
         var cd4: tool.Cooldown;
-        var var169: Float;
-        var get5: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var cd5: tool.Cooldown;
-        var var197: Float;
-        var get6: tool.Cooldown.CdInst;
-        var cdInst3: tool.Cooldown.CdInst;
         var cd6: tool.Cooldown;
-        var var226: Float;
-        var get7: tool.Cooldown.CdInst;
-        var cdInst4: tool.Cooldown.CdInst;
         var amazonTacticCd2: tool.Cooldown;
-        var get8: tool.Cooldown.CdInst;
         var oldSkill2: OldSkill;
         var oldSkill3: OldSkill;
         var amazonTacticCx: Float;
@@ -2486,19 +2346,9 @@ class AmazonSurvival extends en.mob.AmazonBase {
         super.setAffectS(80, 99999.0);
         super.setAffectS(76, 99999.0);
         var cd2: tool.Cooldown = this.cd;
-        var get3: tool.Cooldown.CdInst = cd2.fastCheck.get(1044381696);
-        if (get3 != null) {
-            cd2.cdList.remove(get3);
-            get3.frames = 0.0;
-            cd2.fastCheck.remove(get3.k);
-        }
+        cd2._unsetK(1044381696);
         var cd3: tool.Cooldown = this.cd;
-        var get4: tool.Cooldown.CdInst = cd3.fastCheck.get(1046478848);
-        if (get4 != null) {
-            cd3.cdList.remove(get4);
-            get4.frames = 0.0;
-            cd3.fastCheck.remove(get4.k);
-        }
+        cd3._unsetK(1046478848);
         Boot.ME.slowMo(1.5, 0.3, true, false);
         if (this.inSecondBossFight) {
             var gameHero: en.Hero = this._level.game.hero;
@@ -2564,72 +2414,13 @@ class AmazonSurvival extends en.mob.AmazonBase {
                 }
                 this.teleportTo.cy = markerBehindDoorCy + var46.y;
                 cd4 = this.cd;
-                var169 = Math.ffloor(3.0 * this.cd.baseFps * 1000.0) / 1000.0;
-                get5 = cd4.fastCheck.get(-1732247552);
-                if (get5 == null || !(var169 < get5.frames) || !false) {
-                    if (var169 <= 0.0 && get5 != null) {
-                        if (get5 != null) {
-                            cd4.cdList.remove(get5);
-                            get5.frames = 0.0;
-                            cd4.fastCheck.remove(get5.k);
-                        }
-                    } else {
-                        if (get5 != null) {
-                            get5.frames = var169;
-                        } else {
-                            cdInst2 = new tool.Cooldown.CdInst(-1732247552, var169);
-                            cd4.fastCheck.set(-1732247552, cdInst2);
-                            cd4.cdList.push(cdInst2);
-                        }
-                    }
-                }
+                cd4._setF(-1732247552, 3.0 * this.cd.baseFps, false);
                 cd5 = this.cd;
-                var197 = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-                get6 = cd5.fastCheck.get(-1746927616);
-                if (get6 == null || !(var197 < get6.frames) || !false) {
-                    if (var197 <= 0.0 && get6 != null) {
-                        if (get6 != null) {
-                            cd5.cdList.remove(get6);
-                            get6.frames = 0.0;
-                            cd5.fastCheck.remove(get6.k);
-                        }
-                    } else {
-                        if (get6 != null) {
-                            get6.frames = var197;
-                        } else {
-                            cdInst3 = new tool.Cooldown.CdInst(-1746927616, var197);
-                            cd5.fastCheck.set(-1746927616, cdInst3);
-                            cd5.cdList.push(cdInst3);
-                        }
-                    }
-                }
+                cd5._setF(-1746927616, 99999.0 * this.cd.baseFps, false);
                 cd6 = this.cd;
-                var226 = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-                get7 = cd6.fastCheck.get(-1744830464);
-                if (get7 == null || !(var226 < get7.frames) || !false) {
-                    if (var226 <= 0.0 && get7 != null) {
-                        if (get7 != null) {
-                            cd6.cdList.remove(get7);
-                            get7.frames = 0.0;
-                            cd6.fastCheck.remove(get7.k);
-                        }
-                    } else {
-                        if (get7 != null) {
-                            get7.frames = var226;
-                        } else {
-                            cdInst4 = new tool.Cooldown.CdInst(-1744830464, var226);
-                            cd6.fastCheck.set(-1744830464, cdInst4);
-                            cd6.cdList.push(cdInst4);
-                        }
-                    }
-                }
+                cd6._setF(-1744830464, 99999.0 * this.cd.baseFps, false);
                 amazonTacticCd2 = this.manager.amazonTactic.cd;
-                get8 = amazonTacticCd2.fastCheck.get(1042284544);
-                if (get8 != null) {
-                    amazonTacticCd2.cdList.remove(get8);
-                    get8.frames = 0.0;
-                    amazonTacticCd2.fastCheck.remove(get8.k);
-                }
+                amazonTacticCd2._unsetK(1042284544);
                 super.interruptSkills();
                 this.unlockAi();
                 oldSkill2 = super.getOldSkill("teleport");
@@ -2675,25 +2466,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
             gc.cm.__add(function() {
         var cdInst: tool.Cooldown.CdInst;
         var arg0Cd: tool.Cooldown = this.cd;
-        var var18: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(-1744830464);
-        if (get2 == null || !(var18 < get2.frames) || !false) {
-            if (var18 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    arg0Cd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    arg0Cd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var18;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(-1744830464, var18);
-                    arg0Cd.fastCheck.set(-1744830464, cdInst);
-                    arg0Cd.cdList.push(cdInst);
-                }
-            }
-        }
+        arg0Cd._setF(-1744830464, 99999.0 * this.cd.baseFps, false);
     }, 0, null);
             gc.cm.__add(() -> this.tpAwayFromHeroBool = false, 0, null);
             if (this.manager.activeAmazon.length == 1) {
@@ -2743,12 +2516,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
                     gc.cm.__add(() -> this.manager.amazonTactic.unlockAi(), 0, null);
                     gc.cm.__add(function() {
         var amazonTacticCd: tool.Cooldown = this.manager.amazonTactic.cd;
-        var get2: tool.Cooldown.CdInst = amazonTacticCd.fastCheck.get(-1746927616);
-        if (get2 != null) {
-            amazonTacticCd.cdList.remove(get2);
-            get2.frames = 0.0;
-            amazonTacticCd.fastCheck.remove(get2.k);
-        }
+        amazonTacticCd._unsetK(-1746927616);
     }, 0, null);
                     gc.cm.__add(() -> this.manager.amazonTactic.endBossFight(0.1), 0, null);
                 }
@@ -2757,25 +2525,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
             gc.cm.__add(function() {
         var cdInst: tool.Cooldown.CdInst;
         var managerCd: tool.Cooldown = this.manager.cd;
-        var var20: Float = Math.ffloor(3.0 * this.manager.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = managerCd.fastCheck.get(-1723858944);
-        if (get2 == null || !(var20 < get2.frames) || !false) {
-            if (var20 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    managerCd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    managerCd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var20;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(-1723858944, var20);
-                    managerCd.fastCheck.set(-1723858944, cdInst);
-                    managerCd.cdList.push(cdInst);
-                }
-            }
-        }
+        managerCd._setF(-1723858944, 3.0 * this.manager.cd.baseFps, false);
     }, 0, null);
             if (this.inSecondBossFight) {
                 gc.cm.__add(() -> this.secondBossFightPotionTaken = true, 0, null);
@@ -2817,7 +2567,6 @@ class AmazonSurvival extends en.mob.AmazonBase {
     }
 
     public override function onDie(): Void {
-        var cdInst: tool.Cooldown.CdInst;
         super.onDie();
         this._level.fx.heavyMobDeath(this, 6785688);
         en.BodyPart.fromEntity(this, [5669022], 2.0, null, null, null, null, null, null);
@@ -2825,25 +2574,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
         Boot.ME.slowMo(1.5, 0.35, true, false);
         if (this._level.game.hero != null) {
             var heroCd: tool.Cooldown = this._level.game.hero.cd;
-            var var67: Float = Math.ffloor(this._level.game.hero.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = heroCd.fastCheck.get(1809842176);
-            if (get2 == null || !(var67 < get2.frames) || !false) {
-                if (var67 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        heroCd.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        heroCd.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var67;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(1809842176, var67);
-                        heroCd.fastCheck.set(1809842176, cdInst);
-                        heroCd.cdList.push(cdInst);
-                    }
-                }
-            }
+            heroCd._setF(1809842176, this._level.game.hero.cd.baseFps, false);
         }
     }
 
@@ -3263,31 +2994,16 @@ class AmazonSurvival extends en.mob.AmazonBase {
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         var var14: haxe.ds.StringMap<haxe.ds.StringMap<Dynamic>>;
-        var input4: haxe.io.Bytes;
-        var inPos5: Int;
-        var var68: Int;
         var var70: Int;
         var k0: String;
-        var input5: haxe.io.Bytes;
-        var inPos6: Int;
-        var var85: Int;
         var var87: Int;
         var var94: Int;
         var v0: haxe.ds.StringMap<Array<Int>>;
-        var input6: haxe.io.Bytes;
-        var inPos7: Int;
-        var var98: Int;
         var var100: Int;
         var var25: String;
-        var input7: haxe.io.Bytes;
-        var inPos8: Int;
-        var var116: Int;
         var var118: Int;
         var var29: Array<Int>;
         var var126: Int;
-        var input8: haxe.io.Bytes;
-        var inPos2: Int;
-        var var33: Int;
         var var134: Int;
         super.unserialize(__ctx);
         this.jumpData = (cast __ctx.getRef(tool.skill.mobSkill.TeleJump.TeleJumpData, tool.skill.mobSkill.TeleJump.TeleJumpData.__clid) : tool.skill.mobSkill.TeleJump.TeleJumpData);
@@ -3448,9 +3164,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
     }
 
     public static function __anon_27110(arg0: __ClosureCtx_12073, shockWaveHit: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, inf: tool.skill.OldMobSkill, atk: Bool, cc2: Float): Void {
-        var cdInst: tool.Cooldown.CdInst;
         var bossRushModifiers3: { var enabled: Bool; var modifiersEnabled: Bool; };
-        var cdInst2: tool.Cooldown.CdInst;
         var var170: en.mob.AmazonSurvival;
         var cx2: Int;
         var cx: Int;
@@ -3493,25 +3207,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
         var shockDir: Int = (switch (arg0) { case __ClosureCtx_12073.Ctx(__param, _): __param; }).dir;
         (switch (arg0) { case __ClosureCtx_12073.Ctx(__param, _): __param; })._level.fx.dispLine(((switch (arg0) { case __ClosureCtx_12073.Ctx(__param, _): __param; }).cx + (switch (arg0) { case __ClosureCtx_12073.Ctx(__param, _): __param; }).xr) * 24.0, ((switch (arg0) { case __ClosureCtx_12073.Ctx(__param, _): __param; }).cy + (switch (arg0) { case __ClosureCtx_12073.Ctx(__param, _): __param; }).yr) * 24.0 - (switch (arg0) { case __ClosureCtx_12073.Ctx(__param, _): __param; }).hei * 0.5, (shockDir == 1 ? 0.85 : 2.29), 96.0);
         var cd2: tool.Cooldown = (switch (arg0) { case __ClosureCtx_12073.Ctx(__param, _): __param; }).cd;
-        var var115: Float = Math.ffloor(0.8 * (switch (arg0) { case __ClosureCtx_12073.Ctx(__param, _): __param; }).cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1696595968);
-        if (get2 == null || !(var115 < get2.frames) || !false) {
-            if (var115 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var115;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(-1696595968, var115);
-                    cd2.fastCheck.set(-1696595968, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(-1696595968, 0.8 * (switch (arg0) { case __ClosureCtx_12073.Ctx(__param, _): __param; }).cd.baseFps, false);
         if (!atk) {
             var bossRushModifiers2: { var enabled: Bool; var modifiersEnabled: Bool; } = (switch (arg0) { case __ClosureCtx_12073.Ctx(__param, _): __param; }).bossRushModifiers;
             if (bossRushModifiers2.enabled) {
@@ -3521,25 +3217,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
                 }
             }
             var cd3: tool.Cooldown = (switch (arg0) { case __ClosureCtx_12073.Ctx(__param, _): __param; }).cd;
-            var var145: Float = Math.ffloor(0.1 * (switch (arg0) { case __ClosureCtx_12073.Ctx(__param, _): __param; }).cd.baseFps * 1000.0) / 1000.0;
-            var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(-1694498816);
-            if (get3 == null || !(var145 < get3.frames) || !false) {
-                if (var145 <= 0.0 && get3 != null) {
-                    if (get3 != null) {
-                        cd3.cdList.remove(get3);
-                        get3.frames = 0.0;
-                        cd3.fastCheck.remove(get3.k);
-                    }
-                } else {
-                    if (get3 != null) {
-                        get3.frames = var145;
-                    } else {
-                        cdInst2 = new tool.Cooldown.CdInst(-1694498816, var145);
-                        cd3.fastCheck.set(-1694498816, cdInst2);
-                        cd3.cdList.push(cdInst2);
-                    }
-                }
-            }
+            cd3._setF(-1694498816, 0.1 * (switch (arg0) { case __ClosureCtx_12073.Ctx(__param, _): __param; }).cd.baseFps, false);
             return;
         }
         var frontDist: Int = Std.int(cast(shockWaveHit.props.distance, Float));

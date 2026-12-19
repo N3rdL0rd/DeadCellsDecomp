@@ -33,29 +33,10 @@ class CardLockedDoor extends en.inter.door.LockedDoor {
     }
 
     public override function applyAttackResult(a: tool.atk.AttackData): Void {
-        var cdInst: tool.Cooldown.CdInst;
         super.applyAttackResult(a);
         if (this._closed && !this._breakable && a.sourceWeapon != null && Std.is(a.sourceWeapon, tool.weap.ThrowingSpearWeapon)) {
             var cd2: tool.Cooldown = this.cd;
-            var var24: Float = Math.ffloor(0.2 * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(635437056);
-            if (get2 == null || !(var24 < get2.frames) || !false) {
-                if (var24 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var24;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(635437056, var24);
-                        cd2.fastCheck.set(635437056, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(635437056, 0.2 * this.cd.baseFps, false);
         }
     }
 

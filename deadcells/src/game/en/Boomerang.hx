@@ -25,7 +25,6 @@ class Boomerang extends Entity {
 
     public function new(from: Entity, i: tool.InventItem, ang: Float) {
         var var16: String = "";
-        var cdInst: tool.Cooldown.CdInst;
         this.backHits = 0;
         super(from._level, 0, 0);
         this.item = i;
@@ -94,25 +93,7 @@ class Boomerang extends Entity {
         var19 *= 3.0;
         this.dy = var19;
         var cd2: tool.Cooldown = this.cd;
-        var var116: Float = Math.ffloor(cast(this.inf.props.duration, Float) * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1400897536);
-        if (get2 == null || !(var116 < get2.frames) || !false) {
-            if (var116 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var116;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1400897536, var116);
-                    cd2.fastCheck.set(1400897536, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(1400897536, cast(this.inf.props.duration, Float) * this.cd.baseFps, false);
         var audioRecv = this._level.lAudio;
         var loader: hxd.res.Loader = hxd.Res.get_loader();
         var e: Event = audioRecv.playEventAt((cast loader.loadCache("sfx/weapon/weapon_boomerang_loop.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 0.4, null, null);
@@ -316,8 +297,6 @@ class Boomerang extends Entity {
 
     public override function onTouch(e: Entity): Void {
         var var17: Bool;
-        var cdInst: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var var92: Int;
         super.onTouch(e);
         if (this.cd.fastCheck.exists(956301312 | (e.__uid & 2097151)) || !e._targetable || !super.isOpponent(e)) {
@@ -329,48 +308,12 @@ class Boomerang extends Entity {
         if (cd2.fastCheck.exists(var37)) {
             var17 = true;
         } else {
-            var var43: Float = Math.ffloor(var38 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(var37);
-            if (get2 == null || !(var43 < get2.frames) || !false) {
-                if (var43 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var43;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(var37, var43);
-                        cd2.fastCheck.set(var37, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(var37, var38, false);
             var17 = false;
         }
         if (!var17 && this.onTouchTarget(e)) {
             var cd3: tool.Cooldown = this.cd;
-            var var65: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-            var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(1000341504);
-            if (get3 == null || !(var65 < get3.frames) || !false) {
-                if (var65 <= 0.0 && get3 != null) {
-                    if (get3 != null) {
-                        cd3.cdList.remove(get3);
-                        get3.frames = 0.0;
-                        cd3.fastCheck.remove(get3.k);
-                    }
-                } else {
-                    if (get3 != null) {
-                        get3.frames = var65;
-                    } else {
-                        cdInst2 = new tool.Cooldown.CdInst(1000341504, var65);
-                        cd3.fastCheck.set(1000341504, cdInst2);
-                        cd3.cdList.push(cdInst2);
-                    }
-                }
-            }
+            cd3._setF(1000341504, 99999.0 * this.cd.baseFps, false);
             this.updateSkin();
             var parent2: Entity = this.parent;
             var var91: Float = this.backHits / cast(this.inf.props.count, Int);
@@ -394,7 +337,6 @@ class Boomerang extends Entity {
 
     public function retrieve(): Void {
         var var9: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         var var66: Bool;
         var var28: Bool;
         var kind2: tool.InventItemKind;
@@ -410,25 +352,7 @@ class Boomerang extends Entity {
         if (cd2.fastCheck.exists(1358954496)) {
             var9 = true;
         } else {
-            var var48: Float = Math.ffloor(var45 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1358954496);
-            if (get2 == null || !(var48 < get2.frames) || !false) {
-                if (var48 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var48;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(1358954496, var48);
-                        cd2.fastCheck.set(1358954496, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(1358954496, var45, false);
             var9 = false;
         }
         if (!var9 && this.parent != null) {
@@ -535,44 +459,7 @@ class Boomerang extends Entity {
     }
 
     public function comeBack(causedByObstacle: Bool): Void {
-        var var10: Bool;
-        var var26: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var42: Bool;
-        var cdInst2: tool.Cooldown.CdInst;
-        if (causedByObstacle) {
-            var cd2: tool.Cooldown = this.cd;
-            var var23: Float = 99999.0 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(1518338048)) {
-                var10 = true;
-            } else {
-                var26 = Math.ffloor(var23 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(1518338048);
-                if (get2 == null || !(var26 < get2.frames) || !false) {
-                    if (var26 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var26;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(1518338048, var26);
-                            cd2.fastCheck.set(1518338048, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var10 = false;
-            }
-            var42 = !var10;
-        } else {
-            var42 = false;
-        }
-        if (var42) {
+        if (causedByObstacle && !this.cd._hasSetF(1518338048, 99999.0 * this.cd.baseFps, false)) {
             this._level.fx.boomerangSparks(this, 16762368);
             this.onObstacle();
             this.dx = 0.0;
@@ -582,25 +469,7 @@ class Boomerang extends Entity {
         if (!this.comingBack) {
             this.comingBack = true;
             var cd3: tool.Cooldown = this.cd;
-            var var91: Float = Math.ffloor(0.23 * this.cd.baseFps * 1000.0) / 1000.0;
-            var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(1520435200);
-            if (get3 == null || !(var91 < get3.frames) || !false) {
-                if (var91 <= 0.0 && get3 != null) {
-                    if (get3 != null) {
-                        cd3.cdList.remove(get3);
-                        get3.frames = 0.0;
-                        cd3.fastCheck.remove(get3.k);
-                    }
-                } else {
-                    if (get3 != null) {
-                        get3.frames = var91;
-                    } else {
-                        cdInst2 = new tool.Cooldown.CdInst(1520435200, var91);
-                        cd3.fastCheck.set(1520435200, cdInst2);
-                        cd3.cdList.push(cdInst2);
-                    }
-                }
-            }
+            cd3._setF(1520435200, 0.23 * this.cd.baseFps, false);
             this.ang += 3.14 + (0.2 + Math.random() * 0.09999999999999998) * (Std.random(2) * 2 - 1);
         }
     }
@@ -610,41 +479,13 @@ class Boomerang extends Entity {
     }
 
     public override function postUpdate(): Void {
-        var var12: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         super.postUpdate();
         this.onPostUpdate();
         var spr2: HSprite = this.spr;
         var var24: Float = spr2.rotation + 0.25 * this.dir * super.get_tmod();
         spr2.posChanged = true;
         spr2.rotation = var24;
-        var cd2: tool.Cooldown = this.cd;
-        var var27: Float = 0.03 * this.cd.baseFps;
-        if (cd2.fastCheck.exists(-1679818752)) {
-            var12 = true;
-        } else {
-            var var33: Float = Math.ffloor(var27 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1679818752);
-            if (get2 == null || !(var33 < get2.frames) || !false) {
-                if (var33 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var33;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(-1679818752, var33);
-                        cd2.fastCheck.set(-1679818752, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
-            var12 = false;
-        }
-        if (!var12) {
+        if (!this.cd._hasSetF(-1679818752, 0.03 * this.cd.baseFps, false)) {
             this._level.fx.tailBoomerang(this, this.isPowerful, (this.isPowerful ? 16755712 : 8166321));
         }
     }
@@ -655,18 +496,8 @@ class Boomerang extends Entity {
         var var116: Float;
         var var29: LevelMap;
         var var37: Bool;
-        var var41: Bool;
-        var var240: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var256: Bool;
         var var33: LevelMap;
         var var283: Bool;
-        var var48: Bool;
-        var var296: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
-        var var316: Bool;
         var var353: Float;
         var var355: Float;
         var var365: Float;
@@ -768,38 +599,7 @@ class Boomerang extends Entity {
         } else {
             var37 = false;
         }
-        if (var37 && (this.dir == -1 && this.xr <= 0.6 || this.dir == 1 && this.xr >= 0.4)) {
-            var cd2: tool.Cooldown = this.cd;
-            var var233: Float = 99999.0 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(-1677721600)) {
-                var41 = true;
-            } else {
-                var240 = Math.ffloor(var233 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(-1677721600);
-                if (get2 == null || !(var240 < get2.frames) || !false) {
-                    if (var240 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var240;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(-1677721600, var240);
-                            cd2.fastCheck.set(-1677721600, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var41 = false;
-            }
-            var256 = !var41;
-        } else {
-            var256 = false;
-        }
-        if (var256) {
+        if ((var37 && (this.dir == -1 && this.xr <= 0.6 || this.dir == 1 && this.xr >= 0.4)) && !this.cd._hasSetF(-1677721600, 99999.0 * this.cd.baseFps, false)) {
             this.comeBack(true);
         }
         if (this._level == null) {
@@ -815,38 +615,7 @@ class Boomerang extends Entity {
         } else {
             var283 = false;
         }
-        if (var283) {
-            var cd3: tool.Cooldown = this.cd;
-            var var288: Float = 99999.0 * this.cd.baseFps;
-            if (cd3.fastCheck.exists(-1677721600)) {
-                var48 = true;
-            } else {
-                var296 = Math.ffloor(var288 * 1000.0) / 1000.0;
-                get3 = cd3.fastCheck.get(-1677721600);
-                if (get3 == null || !(var296 < get3.frames) || !false) {
-                    if (var296 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            cd3.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            cd3.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var296;
-                        } else {
-                            cdInst2 = new tool.Cooldown.CdInst(-1677721600, var296);
-                            cd3.fastCheck.set(-1677721600, cdInst2);
-                            cd3.cdList.push(cdInst2);
-                        }
-                    }
-                }
-                var48 = false;
-            }
-            var316 = !var48;
-        } else {
-            var316 = false;
-        }
-        if (var316) {
+        if (var283 && !this.cd._hasSetF(-1677721600, 99999.0 * this.cd.baseFps, false)) {
             this.comeBack(true);
         }
         this.dx += Math.cos(this.ang) * cast(this.inf.props.speed, Float) * (this.cd.fastCheck.exists(127926272) ? 0.5 : 1.0);

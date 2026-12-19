@@ -134,33 +134,13 @@ class DookuManager extends Entity {
     }
 
     public function startBeastPhase(dooku: en.mob.boss.DookuBeast, noParralax: Bool = false): Void {
-        var cdInst: tool.Cooldown.CdInst;
-        var var94: CdInst;
         this.ambiantChannel = this._level.lAudio.addAmbientLoop((cast hxd.Res.get_loader().loadCache("sfx/env/purpleDLC_amb_DookuBeastArena.wav", hxd.res.Sound) : hxd.res.Sound), 1.0);
         if (dooku == null) {
             return;
         }
         if (this.hero != null && this.hero.cd != null) {
             var heroCd: tool.Cooldown = this.hero.cd;
-            var var50: Float = Math.ffloor(99999.0 * this.hero.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = heroCd.fastCheck.get(182452224);
-            if (get2 == null || !(var50 < get2.frames) || !false) {
-                if (var50 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        heroCd.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        heroCd.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var50;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(182452224, var50);
-                        heroCd.fastCheck.set(182452224, cdInst);
-                        heroCd.cdList.push(cdInst);
-                    }
-                }
-            }
+            heroCd._setF(182452224, 99999.0 * this.hero.cd.baseFps, false);
         }
         this.phase = 1;
         this.hero.lockMap = true;
@@ -168,45 +148,11 @@ class DookuManager extends Entity {
         var lvlDisp: DookuArena = (cast this._level.lDisp : DookuArena);
         lvlDisp.startPhase(this.phase, noParralax);
         var lvlDispCd: Cooldown = lvlDisp.cd;
-        var var74: Float = Math.ffloor(10.0 * lvlDisp.cd.baseFps * 1000.0) / 1000.0;
-        var var33: CdInst = lvlDispCd._getCdObject(650117120);
-        if (var33 == null || !(var74 < var33.frames) || !false) {
-            if (var74 <= 0.0) {
-                if (var33 != null) {
-                    lvlDispCd.cdList.remove(var33);
-                    var33.frames = 0.0;
-                    var33.cb = null;
-                    lvlDispCd.fastCheck.remove(var33.k);
-                }
-            } else {
-                lvlDispCd.fastCheck.set(650117120, true);
-                if (var33 != null) {
-                    var33.frames = var74;
-                } else {
-                    lvlDispCd.cdList.push(new CdInst(650117120, var74));
-                }
-            }
-            if (null != null) {
-                if (var74 <= 0.0) {
-                    (null : () -> Dynamic)();
-                } else {
-                    var94 = lvlDispCd._getCdObject(650117120);
-                    if (var94 == null) {
-                        throw 'cannot bind onComplete(${650117120}): cooldown ${650117120} isn\'t running';
-                    }
-                    var94.cb = null;
-                }
-            }
-        }
+        lvlDispCd._setCd(650117120, 10.0 * lvlDisp.cd.baseFps, null);
         dooku.anchorPoint = lvlDisp.getParallax("DBA_moon");
     }
 
     public override function fixedUpdate(): Void {
-        var var12: Bool;
-        var var32: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var48: Bool;
         super.fixedUpdate();
         if (this.dookuMainTex != null) {
             this.dookuMainTex.preventAutoDispose();
@@ -214,38 +160,7 @@ class DookuManager extends Entity {
         if (this.dookuHeadTex != null) {
             this.dookuHeadTex.preventAutoDispose();
         }
-        if (this.cd.fastCheck.exists(1665138688) && this.roomMiddle != null) {
-            var cd2: tool.Cooldown = this.cd;
-            var var26: Float = 0.15 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(1667235840)) {
-                var12 = true;
-            } else {
-                var32 = Math.ffloor(var26 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(1667235840);
-                if (get2 == null || !(var32 < get2.frames) || !false) {
-                    if (var32 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var32;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(1667235840, var32);
-                            cd2.fastCheck.set(1667235840, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var12 = false;
-            }
-            var48 = !var12;
-        } else {
-            var48 = false;
-        }
-        if (var48) {
+        if (this.cd.fastCheck.exists(1665138688) && this.roomMiddle != null && !this.cd._hasSetF(1667235840, 0.15 * this.cd.baseFps, false)) {
             this._level.fx.fallingRocks(this.roomMiddle.cx * 24, this.roomMiddle.cy * 24, 0.1);
         }
     }
@@ -351,9 +266,6 @@ class DookuManager extends Entity {
 
     public override function onCooldownEnd(k: String, idx: Int): Void {
         var cd2: tool.Cooldown;
-        var var35: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         super.onCooldownEnd(k, idx);
         if (k == "dookuNextPhase") {
             new FakeKillDooku(this.hero, this);
@@ -364,25 +276,7 @@ class DookuManager extends Entity {
                 if (k == "startShake") {
                     this.prepareDookuBeast(0);
                     cd2 = this.cd;
-                    var35 = Math.ffloor(10.0 * this.cd.baseFps * 1000.0) / 1000.0;
-                    get2 = cd2.fastCheck.get(1665138688);
-                    if (get2 == null || !(var35 < get2.frames) || !false) {
-                        if (var35 <= 0.0 && get2 != null) {
-                            if (get2 != null) {
-                                cd2.cdList.remove(get2);
-                                get2.frames = 0.0;
-                                cd2.fastCheck.remove(get2.k);
-                            }
-                        } else {
-                            if (get2 != null) {
-                                get2.frames = var35;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(1665138688, var35);
-                                cd2.fastCheck.set(1665138688, cdInst);
-                                cd2.cdList.push(cdInst);
-                            }
-                        }
-                    }
+                    cd2._setF(1665138688, 10.0 * this.cd.baseFps, false);
                     this._level.game.delayer.addS(null, function() {
         this.prepareDookuBeast(1);
         this._level.game.delayer.addS(null, function() {

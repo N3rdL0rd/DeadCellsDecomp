@@ -375,7 +375,6 @@ class LevelAreaAffect implements hxbit.Serializable {
     public static var __clid: Int = hxbit.Serializer.registerClass(tool.LevelAreaAffect);
 
     public function init(x: Int, y: Int, durationS: Float, a: Int, aDurationS: Float, aValue: Float, affixes: Array<String>): Void {
-        var var105: CdInst;
         if (this.frames > 0.0 && this.cx + this.cy * this.level.map.wid < this.level.fastAoeAccess.length) {
             var levelFastAoeAccess: Array<tool.LevelAreaAffect> = cast this.level.fastAoeAccess;
             var var47: Int = this.cx + this.cy * this.level.map.wid;
@@ -397,36 +396,7 @@ class LevelAreaAffect implements hxbit.Serializable {
         }
         var levelCd: Pkg_libs_Cooldown = this.level.cd;
         var var83: Int = 0 | (this.cx + this.cy * this.level.map.wid & 4194303);
-        var var91: Float = Math.ffloor(0.1 * this.level.cd.baseFps * 1000.0) / 1000.0;
-        var var25: CdInst = levelCd._getCdObject(var83);
-        if (var25 == null || !(var91 < var25.frames) || !false) {
-            if (var91 <= 0.0) {
-                if (var25 != null) {
-                    levelCd.cdList.remove(var25);
-                    var25.frames = 0.0;
-                    var25.cb = null;
-                    levelCd.fastCheck.remove(var25.k);
-                }
-            } else {
-                levelCd.fastCheck.set(var83, true);
-                if (var25 != null) {
-                    var25.frames = var91;
-                } else {
-                    levelCd.cdList.push(new CdInst(var83, var91));
-                }
-            }
-            if (null != null) {
-                if (var91 <= 0.0) {
-                    (null : () -> Dynamic)();
-                } else {
-                    var105 = levelCd._getCdObject(var83);
-                    if (var105 == null) {
-                        throw 'cannot bind onComplete($var83): cooldown $var83 isn\'t running';
-                    }
-                    var105.cb = null;
-                }
-            }
-        }
+        levelCd._setCd(var83, 0.1 * this.level.cd.baseFps, null);
     }
 
     public function applyAnotherAffect(aoeDurationS: Float, a: Int, aDurationS: Float, aValue: Float, affixes: Array<String>): Void {
@@ -570,21 +540,9 @@ class LevelAreaAffect implements hxbit.Serializable {
         var var19: SpotFlags;
         var var53: Int;
         var tick: Float;
-        var eCd: tool.Cooldown;
-        var var13: Float;
-        var var25: Bool;
-        var var26: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var atk: tool.atk.AttackData;
         var eCd2: tool.Cooldown;
         var var97: Int;
-        var var22: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
-        var cdInst3: tool.Cooldown.CdInst;
-        var cdInst4: tool.Cooldown.CdInst;
-        var cdInst5: tool.Cooldown.CdInst;
         if (this.affixes != null) {
             for (affix in this.affixes) {
                 e.addReceivedAffix(affix);
@@ -615,34 +573,7 @@ class LevelAreaAffect implements hxbit.Serializable {
                 }
                 if (var18) {
                     tick = 0.15;
-                    eCd = e.cd;
-                    var13 = tick * e.cd.baseFps;
-                    if (eCd.fastCheck.exists(350224384)) {
-                        var25 = true;
-                    } else {
-                        var26 = Math.ffloor(var13 * 1000.0);
-                        var26 /= 1000.0;
-                        get2 = eCd.fastCheck.get(350224384);
-                        if (get2 == null || !(var26 < get2.frames) || !false) {
-                            if (var26 <= 0.0 && get2 != null) {
-                                if (get2 != null) {
-                                    eCd.cdList.remove(get2);
-                                    get2.frames = 0.0;
-                                    eCd.fastCheck.remove(get2.k);
-                                }
-                            } else {
-                                if (get2 != null) {
-                                    get2.frames = var26;
-                                } else {
-                                    cdInst = new tool.Cooldown.CdInst(350224384, var26);
-                                    eCd.fastCheck.set(350224384, cdInst);
-                                    eCd.cdList.push(cdInst);
-                                }
-                            }
-                        }
-                        var25 = false;
-                    }
-                    if (!var25) {
+                    if (!e.cd._hasSetF(350224384, tick * e.cd.baseFps, false)) {
                         if (e._team == this.level.teamMob) {
                             atk = tool.atk.AttackUtils.createFromHero(null, this.aValue * tick * 2.0, null);
                         } else {
@@ -662,100 +593,25 @@ class LevelAreaAffect implements hxbit.Serializable {
                     e.setAffectS(this.a, this.aDurationS, this.aValue, null);
                     eCd2 = e.cd;
                     var97 = 348127232 | (this.a & 2097151);
-                    var22 = Math.ffloor(0.7 * e.cd.baseFps * 1000.0);
-                    var22 /= 1000.0;
-                    get3 = eCd2.fastCheck.get(var97);
-                    if (get3 == null || !(var22 < get3.frames) || !false) {
-                        if (var22 <= 0.0 && get3 != null) {
-                            if (get3 != null) {
-                                eCd2.cdList.remove(get3);
-                                get3.frames = 0.0;
-                                eCd2.fastCheck.remove(get3.k);
-                            }
-                        } else {
-                            if (get3 != null) {
-                                get3.frames = var22;
-                            } else {
-                                cdInst2 = new tool.Cooldown.CdInst(var97, var22);
-                                eCd2.fastCheck.set(var97, cdInst2);
-                                eCd2.cdList.push(cdInst2);
-                            }
-                        }
-                    }
+                    eCd2._setF(var97, 0.7 * e.cd.baseFps, false);
                 }
             case 89, 90, 93, 94, 137:
                 e.setAffectS(this.a, this.aDurationS, this.aValue, null);
                 var eCd3: tool.Cooldown = e.cd;
                 var var123: Int = 348127232 | (this.a & 2097151);
-                var26 = Math.ffloor(0.7 * e.cd.baseFps * 1000.0);
-                var26 /= 1000.0;
-                var get4: tool.Cooldown.CdInst = eCd3.fastCheck.get(var123);
-                if (get4 == null || !(var26 < get4.frames) || !false) {
-                    if (var26 <= 0.0 && get4 != null) {
-                        if (get4 != null) {
-                            eCd3.cdList.remove(get4);
-                            get4.frames = 0.0;
-                            eCd3.fastCheck.remove(get4.k);
-                        }
-                    } else {
-                        if (get4 != null) {
-                            get4.frames = var26;
-                        } else {
-                            cdInst3 = new tool.Cooldown.CdInst(var123, var26);
-                            eCd3.fastCheck.set(var123, cdInst3);
-                            eCd3.cdList.push(cdInst3);
-                        }
-                    }
-                }
+                eCd3._setF(var123, 0.7 * e.cd.baseFps, false);
             case 92:
                 e.setAffectS(15, 0.4);
                 var eCd4: tool.Cooldown = e.cd;
                 var var148: Int = 348127232 | (this.a & 2097151);
-                var26 = Math.ffloor(0.2 * e.cd.baseFps * 1000.0);
-                var26 /= 1000.0;
-                var get5: tool.Cooldown.CdInst = eCd4.fastCheck.get(var148);
-                if (get5 == null || !(var26 < get5.frames) || !false) {
-                    if (var26 <= 0.0 && get5 != null) {
-                        if (get5 != null) {
-                            eCd4.cdList.remove(get5);
-                            get5.frames = 0.0;
-                            eCd4.fastCheck.remove(get5.k);
-                        }
-                    } else {
-                        if (get5 != null) {
-                            get5.frames = var26;
-                        } else {
-                            cdInst4 = new tool.Cooldown.CdInst(var148, var26);
-                            eCd4.fastCheck.set(var148, cdInst4);
-                            eCd4.cdList.push(cdInst4);
-                        }
-                    }
-                }
+                eCd4._setF(var148, 0.2 * e.cd.baseFps, false);
             case 119:
                 e.setAffectS(this.a, this.aDurationS, this.aValue, null);
                 e.setAffectS(89, this.aDurationS, this.aValue, null);
                 e.setAffectS(90, this.aDurationS, this.aValue, null);
                 var eCd5: tool.Cooldown = e.cd;
                 var var182: Int = 348127232 | (this.a & 2097151);
-                var var189: Float = Math.ffloor(1.4 * e.cd.baseFps * 1000.0) / 1000.0;
-                var get6: tool.Cooldown.CdInst = eCd5.fastCheck.get(var182);
-                if (get6 == null || !(var189 < get6.frames) || !false) {
-                    if (var189 <= 0.0 && get6 != null) {
-                        if (get6 != null) {
-                            eCd5.cdList.remove(get6);
-                            get6.frames = 0.0;
-                            eCd5.fastCheck.remove(get6.k);
-                        }
-                    } else {
-                        if (get6 != null) {
-                            get6.frames = var189;
-                        } else {
-                            cdInst5 = new tool.Cooldown.CdInst(var182, var189);
-                            eCd5.fastCheck.set(var182, cdInst5);
-                            eCd5.cdList.push(cdInst5);
-                        }
-                    }
-                }
+                eCd5._setF(var182, 1.4 * e.cd.baseFps, false);
         }
     }
 
@@ -1092,9 +948,6 @@ class LevelAreaAffect implements hxbit.Serializable {
     public function unserialize(__ctx: hxbit.Serializer): Void {
         var v0: Int;
         var var19: Array<String>;
-        var input8: haxe.io.Bytes;
-        var inPos2: Int;
-        var var24: Int;
         var var116: Int;
         var e0: String;
         this.level = (cast __ctx.getRef(pr.Level, pr.Level.__clid) : pr.Level);

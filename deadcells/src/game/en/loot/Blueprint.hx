@@ -775,9 +775,6 @@ class Blueprint extends en.Loot {
         var var84: Room;
         var var86: LevelMap;
         var gameCd: Cooldown;
-        var var102: Float;
-        var var45: CdInst;
-        var var121: CdInst;
         super.pickUp(h);
         h.setHeadMode(tool.HeadMode.Electric(15834369, 2462669), 0.5, null);
         this._level.fx.pickUpUpgrade(h, 15834369, null);
@@ -823,36 +820,7 @@ class Blueprint extends en.Loot {
             }
             if (var84.rType == "Boss") {
                 gameCd = this._level.game.cd;
-                var102 = Math.ffloor(3.0 * this._level.game.cd.baseFps * 1000.0) / 1000.0;
-                var45 = gameCd._getCdObject(125829120);
-                if (var45 == null || !(var102 < var45.frames) || !false) {
-                    if (var102 <= 0.0) {
-                        if (var45 != null) {
-                            gameCd.cdList.remove(var45);
-                            var45.frames = 0.0;
-                            var45.cb = null;
-                            gameCd.fastCheck.remove(var45.k);
-                        }
-                    } else {
-                        gameCd.fastCheck.set(125829120, true);
-                        if (var45 != null) {
-                            var45.frames = var102;
-                        } else {
-                            gameCd.cdList.push(new CdInst(125829120, var102));
-                        }
-                    }
-                    if (null != null) {
-                        if (var102 <= 0.0) {
-                            (null : () -> Dynamic)();
-                        } else {
-                            var121 = gameCd._getCdObject(125829120);
-                            if (var121 == null) {
-                                throw 'cannot bind onComplete(${125829120}): cooldown ${125829120} isn\'t running';
-                            }
-                            var121.cb = null;
-                        }
-                    }
-                }
+                gameCd._setCd(125829120, 3.0 * this._level.game.cd.baseFps, null);
             }
         }
         super.destroy();
@@ -871,11 +839,6 @@ class Blueprint extends en.Loot {
         var var98: LevelMap;
         var var100: Int;
         var var101: Int;
-        var var30: Bool;
-        var var124: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var140: Bool;
         var chance2: Float;
         var var169: Int;
         super.postUpdate();
@@ -961,38 +924,7 @@ class Blueprint extends en.Loot {
         } else {
             var24 = false;
         }
-        if (var24) {
-            var cd2: tool.Cooldown = this.cd;
-            var var118: Float = 0.06 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(146800640)) {
-                var30 = true;
-            } else {
-                var124 = Math.ffloor(var118 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(146800640);
-                if (get2 == null || !(var124 < get2.frames) || !false) {
-                    if (var124 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var124;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(146800640, var124);
-                            cd2.fastCheck.set(146800640, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var30 = false;
-            }
-            var140 = !var30;
-        } else {
-            var140 = false;
-        }
-        if (var140) {
+        if (var24 && !this.cd._hasSetF(146800640, 0.06 * this.cd.baseFps, false)) {
             var fx2: Fx = this._level.fx;
             var var146: Float = this.cx + this.xr;
             var var158: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
@@ -1040,11 +972,6 @@ class Blueprint extends en.Loot {
         var var306: LevelMap;
         var var308: Int;
         var var309: Int;
-        var var50: Bool;
-        var var338: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
-        var var358: Bool;
         var var376: LevelMap;
         var var379: LevelMap;
         var eCx: Int;
@@ -1057,9 +984,6 @@ class Blueprint extends en.Loot {
         var var421: Int;
         var var439: Bool;
         var eCd: tool.Cooldown;
-        var var468: Float;
-        var get4: tool.Cooldown.CdInst;
-        var cdInst3: tool.Cooldown.CdInst;
         var cd4: tool.Cooldown;
         var var497: Float;
         var get5: tool.Cooldown.CdInst;
@@ -1242,38 +1166,7 @@ class Blueprint extends en.Loot {
         } else {
             var326 = false;
         }
-        if (var326) {
-            var cd3: tool.Cooldown = this.cd;
-            var var330: Float = 0.35 * this.cd.baseFps;
-            if (cd3.fastCheck.exists(467664896)) {
-                var50 = true;
-            } else {
-                var338 = Math.ffloor(var330 * 1000.0) / 1000.0;
-                get3 = cd3.fastCheck.get(467664896);
-                if (get3 == null || !(var338 < get3.frames) || !false) {
-                    if (var338 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            cd3.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            cd3.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var338;
-                        } else {
-                            cdInst2 = new tool.Cooldown.CdInst(467664896, var338);
-                            cd3.fastCheck.set(467664896, cdInst2);
-                            cd3.cdList.push(cdInst2);
-                        }
-                    }
-                }
-                var50 = false;
-            }
-            var358 = !var50;
-        } else {
-            var358 = false;
-        }
-        if (var358) {
+        if (var326 && !this.cd._hasSetF(467664896, 0.35 * this.cd.baseFps, false)) {
             for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 47977) : Array<en.Interactive>)) {
                 if (this.cx == e.cx && this.cy == e.cy) {
                     if (e._level != null) {
@@ -1345,25 +1238,7 @@ class Blueprint extends en.Loot {
                     }
                     super.bump(this.dir * 0.25 * (0.9 + Math.random() * 0.20000000000000007), -0.15, null);
                     eCd = e.cd;
-                    var468 = Math.ffloor(0.4 * e.cd.baseFps * 1000.0) / 1000.0;
-                    get4 = eCd.fastCheck.get(467664896);
-                    if (get4 == null || !(var468 < get4.frames) || !false) {
-                        if (var468 <= 0.0 && get4 != null) {
-                            if (get4 != null) {
-                                eCd.cdList.remove(get4);
-                                get4.frames = 0.0;
-                                eCd.fastCheck.remove(get4.k);
-                            }
-                        } else {
-                            if (get4 != null) {
-                                get4.frames = var468;
-                            } else {
-                                cdInst3 = new tool.Cooldown.CdInst(467664896, var468);
-                                eCd.fastCheck.set(467664896, cdInst3);
-                                eCd.cdList.push(cdInst3);
-                            }
-                        }
-                    }
+                    eCd._setF(467664896, 0.4 * e.cd.baseFps, false);
                     cd4 = this.cd;
                     var497 = Math.ffloor(0.1 * this.cd.baseFps * 1000.0) / 1000.0;
                     get5 = cd4.fastCheck.get(467664896);

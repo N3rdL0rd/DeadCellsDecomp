@@ -24,36 +24,8 @@ class WorkInProgress extends en.Interactive {
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
-        var var10: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         super.onActivate(by, lp);
-        var cd2: tool.Cooldown = this.cd;
-        var cdBaseFps: Float = this.cd.baseFps;
-        if (cd2.fastCheck.exists(1182793728)) {
-            var10 = true;
-        } else {
-            var var23: Float = Math.ffloor(cdBaseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1182793728);
-            if (get2 == null || !(var23 < get2.frames) || !false) {
-                if (var23 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var23;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(1182793728, var23);
-                        cd2.fastCheck.set(1182793728, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
-            var10 = false;
-        }
-        if (!var10) {
+        if (!this.cd._hasSetF(1182793728, this.cd.baseFps, false)) {
             super.say(this.text, null, null, null);
         }
     }

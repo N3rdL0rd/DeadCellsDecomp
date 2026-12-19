@@ -484,7 +484,6 @@ class ReplaceItemWithDual extends Process {
     }
 
     public function onValidate(): Void {
-        var var84: CdInst;
         var offDesc: NewItemDesc;
         var var38: Bool;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
@@ -503,37 +502,7 @@ class ReplaceItemWithDual extends Process {
         var var217: ((Float) -> Void);
         var var223: Int;
         var cd2: Cooldown = this.cd;
-        var var68: Float = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
-        var var8: CdInst = cd2._getCdObject(33554432);
-        if (var8 == null || !(var68 < var8.frames) || !false) {
-            if (var68 <= 0.0) {
-                if (var8 != null) {
-                    cd2.cdList.remove(var8);
-                    var8.frames = 0.0;
-                    var8.cb = null;
-                    cd2.fastCheck.remove(var8.k);
-                }
-            } else {
-                cd2.fastCheck.set(33554432, true);
-                if (var8 != null) {
-                    var8.frames = var68;
-                } else {
-                    cd2.cdList.push(new CdInst(33554432, var68));
-                }
-            }
-            var zzCb0: (Void -> Dynamic) = null;
-            if (zzCb0 != null) {
-                if (var68 <= 0.0) {
-                    (zzCb0 : () -> Dynamic)();
-                } else {
-                    var84 = cd2._getCdObject(33554432);
-                    if (var84 == null) {
-                        throw 'cannot bind onComplete(${33554432}): cooldown ${33554432} isn\'t running';
-                    }
-                    var84.cb = null;
-                }
-            }
-        }
+        cd2._setCd(33554432, 0.3 * this.cd.baseFps, null);
         this.select(this.curDesc, true);
         this.item.posID = (this.curDesc == this.liDesc ? 0 : 1);
         if (this.curDesc.ii != null) {
@@ -694,7 +663,6 @@ class ReplaceItemWithDual extends Process {
     }
 
     public function onSwap(): Void {
-        var var85: CdInst;
         var var25: (Void -> Float);
         var var27: ((Float) -> Void);
         var var102: (Void -> Float);
@@ -708,37 +676,7 @@ class ReplaceItemWithDual extends Process {
         var var218: (Void -> Float);
         var var220: ((Float) -> Void);
         var cd2: Cooldown = this.cd;
-        var var69: Float = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
-        var var8: CdInst = cd2._getCdObject(33554432);
-        if (var8 == null || !(var69 < var8.frames) || !false) {
-            if (var69 <= 0.0) {
-                if (var8 != null) {
-                    cd2.cdList.remove(var8);
-                    var8.frames = 0.0;
-                    var8.cb = null;
-                    cd2.fastCheck.remove(var8.k);
-                }
-            } else {
-                cd2.fastCheck.set(33554432, true);
-                if (var8 != null) {
-                    var8.frames = var69;
-                } else {
-                    cd2.cdList.push(new CdInst(33554432, var69));
-                }
-            }
-            var zzCb1: (Void -> Dynamic) = null;
-            if (zzCb1 != null) {
-                if (var69 <= 0.0) {
-                    (zzCb1 : () -> Dynamic)();
-                } else {
-                    var85 = cd2._getCdObject(33554432);
-                    if (var85 == null) {
-                        throw 'cannot bind onComplete(${33554432}): cooldown ${33554432} isn\'t running';
-                    }
-                    var85.cb = null;
-                }
-            }
-        }
+        cd2._setCd(33554432, 0.3 * this.cd.baseFps, null);
         var leftIsSelected: Bool = this.curDesc == this.liDesc;
         var xLeft: Float = this.liDesc.x;
         var xRight: Float = this.riDesc.x;
@@ -1076,7 +1014,6 @@ class ReplaceItemWithDual extends Process {
     }
 
     public function showArrow(): Void {
-        var var63: CdInst;
         var var96: (Void -> Float);
         var var33: ((Float) -> Void);
         var var104: (Void -> Float);
@@ -1090,37 +1027,7 @@ class ReplaceItemWithDual extends Process {
             return;
         }
         var cd2: Cooldown = this.cd;
-        var var47: Float = Math.ffloor(ReplaceItemWithDual.tArrow * this.cd.baseFps * 1000.0) / 1000.0;
-        var var11: CdInst = cd2._getCdObject(197132288);
-        if (var11 == null || !(var47 < var11.frames) || !false) {
-            if (var47 <= 0.0) {
-                if (var11 != null) {
-                    cd2.cdList.remove(var11);
-                    var11.frames = 0.0;
-                    var11.cb = null;
-                    cd2.fastCheck.remove(var11.k);
-                }
-            } else {
-                cd2.fastCheck.set(197132288, true);
-                if (var11 != null) {
-                    var11.frames = var47;
-                } else {
-                    cd2.cdList.push(new CdInst(197132288, var47));
-                }
-            }
-            var zzCb2: (Void -> Dynamic) = null;
-            if (zzCb2 != null) {
-                if (var47 <= 0.0) {
-                    (zzCb2 : () -> Dynamic)();
-                } else {
-                    var63 = cd2._getCdObject(197132288);
-                    if (var63 == null) {
-                        throw 'cannot bind onComplete(${197132288}): cooldown ${197132288} isn\'t running';
-                    }
-                    var63.cb = null;
-                }
-            }
-        }
+        cd2._setCd(197132288, ReplaceItemWithDual.tArrow * this.cd.baseFps, null);
         var m: Int = 15;
         var arrowDown2: HSprite = this.arrowDown;
         arrowDown2.posChanged = true;
@@ -1197,43 +1104,12 @@ class ReplaceItemWithDual extends Process {
 
     public function noValidationFeedback(): Void {
         var var10: Bool;
-        var var48: CdInst;
         var cd2: Cooldown = this.cd;
         var var26: Float = 0.5 * this.cd.baseFps;
         if (cd2.fastCheck.exists(201326592)) {
             var10 = true;
         } else {
-            var var29: Float = Math.ffloor(var26 * 1000.0) / 1000.0;
-            var var14: CdInst = cd2._getCdObject(201326592);
-            if (var14 == null || !(var29 < var14.frames) || !false) {
-                if (var29 <= 0.0) {
-                    if (var14 != null) {
-                        cd2.cdList.remove(var14);
-                        var14.frames = 0.0;
-                        var14.cb = null;
-                        cd2.fastCheck.remove(var14.k);
-                    }
-                } else {
-                    cd2.fastCheck.set(201326592, true);
-                    if (var14 != null) {
-                        var14.frames = var29;
-                    } else {
-                        cd2.cdList.push(new CdInst(201326592, var29));
-                    }
-                }
-                var zzCb3: (Void -> Dynamic) = null;
-                if (zzCb3 != null) {
-                    if (var29 <= 0.0) {
-                        (zzCb3 : () -> Dynamic)();
-                    } else {
-                        var48 = cd2._getCdObject(201326592);
-                        if (var48 == null) {
-                            throw 'cannot bind onComplete(${201326592}): cooldown ${201326592} isn\'t running';
-                        }
-                        var48.cb = null;
-                    }
-                }
-            }
+            cd2._setCd(201326592, var26, null);
             var10 = false;
         }
         if (var10) {

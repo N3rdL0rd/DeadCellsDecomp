@@ -163,22 +163,10 @@ class Pendulum extends en.Deco {
 
     public override function postUpdate(): Void {
         var var5: Float;
-        var var17: Bool;
-        var var69: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var85: Bool;
         var var90: Int;
         var var113: Float;
         var var123: Float;
         var var137: Float;
-        var cd3: tool.Cooldown;
-        var var146: Float;
-        var var150: Bool;
-        var var155: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
-        var var174: Bool;
         var var176: Int;
         var n1: Float;
         var var289: Float;
@@ -193,38 +181,7 @@ class Pendulum extends en.Deco {
             var var56: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero.cy + gameHero.yr - 0.020833333333333332 * gameHero.hei);
             var5 = var43 * var43 + var56 * var56;
         }
-        if (var5 < 2.25) {
-            var cd2: tool.Cooldown = this.cd;
-            var var63: Float = 0.75 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(830472192)) {
-                var17 = true;
-            } else {
-                var69 = Math.ffloor(var63 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(830472192);
-                if (get2 == null || !(var69 < get2.frames) || !false) {
-                    if (var69 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var69;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(830472192, var69);
-                            cd2.fastCheck.set(830472192, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var17 = false;
-            }
-            var85 = !var17;
-        } else {
-            var85 = false;
-        }
-        if (var85) {
+        if (var5 < 2.25 && !this.cd._hasSetF(830472192, 0.75 * this.cd.baseFps, false)) {
             var gameHero2: en.Hero = this._level.game.hero;
             if (gameHero2 == null) {
                 var90 = this.dir;
@@ -242,38 +199,7 @@ class Pendulum extends en.Deco {
                     var137 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
                     var113 = var123 * var123 + var137 * var137;
                 }
-                if (var113 < 2.25) {
-                    cd3 = this.cd;
-                    var146 = 0.75 * this.cd.baseFps;
-                    if (cd3.fastCheck.exists(830472192)) {
-                        var150 = true;
-                    } else {
-                        var155 = Math.ffloor(var146 * 1000.0) / 1000.0;
-                        get3 = cd3.fastCheck.get(830472192);
-                        if (get3 == null || !(var155 < get3.frames) || !false) {
-                            if (var155 <= 0.0 && get3 != null) {
-                                if (get3 != null) {
-                                    cd3.cdList.remove(get3);
-                                    get3.frames = 0.0;
-                                    cd3.fastCheck.remove(get3.k);
-                                }
-                            } else {
-                                if (get3 != null) {
-                                    get3.frames = var155;
-                                } else {
-                                    cdInst2 = new tool.Cooldown.CdInst(830472192, var155);
-                                    cd3.fastCheck.set(830472192, cdInst2);
-                                    cd3.cdList.push(cdInst2);
-                                }
-                            }
-                        }
-                        var150 = false;
-                    }
-                    var174 = !var150;
-                } else {
-                    var174 = false;
-                }
-                if (var174) {
+                if (var113 < 2.25 && !this.cd._hasSetF(830472192, 0.75 * this.cd.baseFps, false)) {
                     if (e == null) {
                         var176 = this.dir;
                     } else {

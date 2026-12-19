@@ -384,10 +384,6 @@ class Fountain extends en.Interactive {
         var byCd2: tool.Cooldown;
         var get2: tool.Cooldown.CdInst;
         var var48: Float;
-        var var59: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         super.onActivate(by, lp);
         if (!this._level.game.hero.canUseInteractive(this)) {
             var gameHero: en.Hero = this._level.game.hero;
@@ -408,25 +404,7 @@ class Fountain extends en.Interactive {
                     } else {
                         var48 = get2.frames;
                     }
-                    var59 = Math.ffloor(var48 / by.cd.baseFps * 0.7 * byCd2.baseFps * 1000.0) / 1000.0;
-                    get3 = byCd.fastCheck.get(226492416);
-                    if (get3 == null || !(var59 < get3.frames) || !false) {
-                        if (var59 <= 0.0 && get3 != null) {
-                            if (get3 != null) {
-                                byCd.cdList.remove(get3);
-                                get3.frames = 0.0;
-                                byCd.fastCheck.remove(get3.k);
-                            }
-                        } else {
-                            if (get3 != null) {
-                                get3.frames = var59;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(226492416, var59);
-                                byCd.fastCheck.set(226492416, cdInst);
-                                byCd.cdList.push(cdInst);
-                            }
-                        }
-                    }
+                    byCd._setF(226492416, var48 / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
                     by.lastSay.hideBg();
                     by.lastSay.tf.set_textColor(16777215);
                 }
@@ -437,25 +415,7 @@ class Fountain extends en.Interactive {
             this.used = true;
             new HealFountain(by, this);
             var cd2: tool.Cooldown = this.cd;
-            var var91: Float = Math.ffloor(4.0 * this.cd.baseFps * 1000.0) / 1000.0;
-            var get4: tool.Cooldown.CdInst = cd2.fastCheck.get(903872512);
-            if (get4 == null || !(var91 < get4.frames) || !false) {
-                if (var91 <= 0.0 && get4 != null) {
-                    if (get4 != null) {
-                        cd2.cdList.remove(get4);
-                        get4.frames = 0.0;
-                        cd2.fastCheck.remove(get4.k);
-                    }
-                } else {
-                    if (get4 != null) {
-                        get4.frames = var91;
-                    } else {
-                        cdInst2 = new tool.Cooldown.CdInst(903872512, var91);
-                        cd2.fastCheck.set(903872512, cdInst2);
-                        cd2.cdList.push(cdInst2);
-                    }
-                }
-            }
+            cd2._setF(903872512, 4.0 * this.cd.baseFps, false);
             var l: tool.EntityLight = super.createConfLight("FountainEmpty");
             l.offX = -96.0;
         } else {

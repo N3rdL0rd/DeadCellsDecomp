@@ -86,7 +86,6 @@ class LanternRanged extends tool.weap.BaseBow {
         var var21: Bool;
         var var26: Int;
         var var25: Int;
-        var cdInst: tool.Cooldown.CdInst;
         if ((pr.Game.ME == null || pr.Game.ME.data.cgData == null || !pr.Game.ME.data.cgData.unlimitedAmmo) && this.item.ammo >= this.item.getMaxAmmo()) {
             return;
         }
@@ -183,25 +182,7 @@ class LanternRanged extends tool.weap.BaseBow {
         super.updateAmmoHud();
         var newSoul: en.SmallSoul = this.createSoulFrom(e);
         var newSoulCd: tool.Cooldown = newSoul.cd;
-        var var96: Float = Math.ffloor(newSoul.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = newSoulCd.fastCheck.get(1438646272);
-        if (get2 == null || !(var96 < get2.frames) || !false) {
-            if (var96 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    newSoulCd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    newSoulCd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var96;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1438646272, var96);
-                    newSoulCd.fastCheck.set(1438646272, cdInst);
-                    newSoulCd.cdList.push(cdInst);
-                }
-            }
-        }
+        newSoulCd._setF(1438646272, newSoul.cd.baseFps, false);
         newSoul.bumpAwayFrom(this.owner, 3.0, null);
     }
 
@@ -518,7 +499,6 @@ class LanternRanged extends tool.weap.BaseBow {
 
     public function shootSingleSoul(index: Int, total: Int, targeted: Array<Entity>): en.Bullet {
         var var13: String;
-        var cdInst: tool.Cooldown.CdInst;
         var e: Entity;
         var owner2: en.Hero;
         var var136: Float;
@@ -528,7 +508,6 @@ class LanternRanged extends tool.weap.BaseBow {
         var var182: Float;
         var var187: Float;
         var var50: Bool;
-        var cdInst2: tool.Cooldown.CdInst;
         var item3: tool.InventItem = this.item;
         if (item3._itemData == null) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
@@ -568,25 +547,7 @@ class LanternRanged extends tool.weap.BaseBow {
         this.owner._level.viewport.bumpDir(this.owner.dir, 0.8);
         this.bulletSoul = this.consumeSoul();
         var bulletSoulCd: tool.Cooldown = this.bulletSoul.cd;
-        var var91: Float = Math.ffloor(0.5 * this.bulletSoul.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = bulletSoulCd.fastCheck.get(1442840576);
-        if (get2 == null || !(var91 < get2.frames) || !false) {
-            if (var91 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    bulletSoulCd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    bulletSoulCd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var91;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1442840576, var91);
-                    bulletSoulCd.fastCheck.set(1442840576, cdInst);
-                    bulletSoulCd.cdList.push(cdInst);
-                }
-            }
-        }
+        bulletSoulCd._setF(1442840576, 0.5 * this.bulletSoul.cd.baseFps, false);
         var owner3: en.Hero = this.owner;
         var th: tool.TargetHelper = owner3._team.get_targetHelper().init(owner3);
         th.filterOnlyInFront();
@@ -635,25 +596,7 @@ class LanternRanged extends tool.weap.BaseBow {
         }
         if (var50) {
             var ownerCd: tool.Cooldown = this.owner.cd;
-            var var287: Float = Math.ffloor(0.5 * this.owner.cd.baseFps * 1000.0) / 1000.0;
-            var get3: tool.Cooldown.CdInst = ownerCd.fastCheck.get(1444937728);
-            if (get3 == null || !(var287 < get3.frames) || !false) {
-                if (var287 <= 0.0 && get3 != null) {
-                    if (get3 != null) {
-                        ownerCd.cdList.remove(get3);
-                        get3.frames = 0.0;
-                        ownerCd.fastCheck.remove(get3.k);
-                    }
-                } else {
-                    if (get3 != null) {
-                        get3.frames = var287;
-                    } else {
-                        cdInst2 = new tool.Cooldown.CdInst(1444937728, var287);
-                        ownerCd.fastCheck.set(1444937728, cdInst2);
-                        ownerCd.cdList.push(cdInst2);
-                    }
-                }
-            }
+            ownerCd._setF(1444937728, 0.5 * this.owner.cd.baseFps, false);
             var recentPos2: tool.FPoint = this.recentPos;
             recentPos2.x = (e.cx + e.xr) * 24.0;
             recentPos2.y = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
@@ -817,12 +760,8 @@ class LanternRanged extends tool.weap.BaseBow {
         var var92: en.SmallSoul;
         var var97: Bool;
         var cd2: tool.Cooldown;
-        var var128: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var var153: en.SmallSoul;
         var cd3: tool.Cooldown;
-        var get3: tool.Cooldown.CdInst;
         var var212: en.SmallSoul;
         var var227: en.SmallSoul;
         var newSpotX: Float;
@@ -861,25 +800,7 @@ class LanternRanged extends tool.weap.BaseBow {
                 this.souls[i].charged = true;
                 this.souls[i].overrideColor(16739840, null);
                 cd2 = this.souls[i].cd;
-                var128 = Math.ffloor(99999.0 * this.souls[i].cd.baseFps * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(1438646272);
-                if (get2 == null || !(var128 < get2.frames) || !false) {
-                    if (var128 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var128;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(1438646272, var128);
-                            cd2.fastCheck.set(1438646272, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
+                cd2._setF(1438646272, 99999.0 * this.souls[i].cd.baseFps, false);
                 this.souls[i].followFactor = 3.0;
                 var153 = this.souls[i];
                 var153.sprScaleX = var153.sprScaleY = 1.0;
@@ -889,12 +810,7 @@ class LanternRanged extends tool.weap.BaseBow {
                     this.souls[i].charged = false;
                     this.souls[i].overrideColor(5583871, null);
                     cd3 = this.souls[i].cd;
-                    get3 = cd3.fastCheck.get(1438646272);
-                    if (get3 != null) {
-                        cd3.cdList.remove(get3);
-                        get3.frames = 0.0;
-                        cd3.fastCheck.remove(get3.k);
-                    }
+                    cd3._unsetK(1438646272);
                     this.souls[i].followFactor = 1.0;
                     var212 = this.souls[i];
                     var212.sprScaleX = var212.sprScaleY = 0.4;

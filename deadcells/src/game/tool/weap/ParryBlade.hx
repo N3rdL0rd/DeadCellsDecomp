@@ -2150,28 +2150,9 @@ class ParryBlade extends tool.Cooldown.Weapon {
     }
 
     public function activateCrits(): Void {
-        var cdInst: tool.Cooldown.CdInst;
         var ownerCd: tool.Cooldown = this.owner.cd;
         var var22: Int = 1453326336 | (this.item.permanentId & 2097151);
-        var var28: Float = Math.ffloor(cast(this.itemInf.props.duration, Float) * this.owner.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = ownerCd.fastCheck.get(var22);
-        if (get2 == null || !(var28 < get2.frames) || !false) {
-            if (var28 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    ownerCd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    ownerCd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var28;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(var22, var28);
-                    ownerCd.fastCheck.set(var22, cdInst);
-                    ownerCd.cdList.push(cdInst);
-                }
-            }
-        }
+        ownerCd._setF(var22, cast(this.itemInf.props.duration, Float) * this.owner.cd.baseFps, false);
         super.setCritFeedback(this.itemInf.props.duration);
     }
 }

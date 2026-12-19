@@ -225,7 +225,6 @@ class Zombie extends en.Mob {
         atk1.addFrontRect(cast(inf1.props.distance, Float), 3.0, cast 3, null, null);
         atk1.canUseOn = (e) -> this.get_pf() != null && e.get_pf() == this.get_pf();
         atk1.dynOnExecute = (inf) -> {
-        var cdInst: tool.Cooldown.CdInst;
         var play2: AnimManager = this.spr.get_anim().play("atkB", null, null);
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = 0.5;
@@ -242,25 +241,7 @@ class Zombie extends en.Mob {
             this.get_mvWalk().hJump(this.dir * (cast(inf1.props.distance, Float) + 3.0), 1.2, 2.5, false);
         }
         var cd2: tool.Cooldown = this.cd;
-        var var125: Float = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1226833920);
-        if (get2 == null || !(var125 < get2.frames) || !false) {
-            if (var125 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var125;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1226833920, var125);
-                    cd2.fastCheck.set(1226833920, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(1226833920, this.cd.baseFps, false);
         atk1.playReleaseSfx(null, null, false, 0.0, null);
         return;
     };
@@ -280,12 +261,7 @@ class Zombie extends en.Mob {
         if (this.cd.fastCheck.exists(1226833920)) {
             this.applyJumpHit();
             var cd2: tool.Cooldown = this.cd;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1226833920);
-            if (get2 != null) {
-                cd2.cdList.remove(get2);
-                get2.frames = 0.0;
-                cd2.fastCheck.remove(get2.k);
-            }
+            cd2._unsetK(1226833920);
             var get3: tool.Cooldown.CdInst = this.cd.fastCheck.get(65011712);
             if (get3 == null) {
                 var24 = 0.0;
@@ -296,12 +272,7 @@ class Zombie extends en.Mob {
         }
         if (this.cd.fastCheck.exists(-2015363072)) {
             var cd3: tool.Cooldown = this.cd;
-            var get4: tool.Cooldown.CdInst = cd3.fastCheck.get(-2015363072);
-            if (get4 != null) {
-                cd3.cdList.remove(get4);
-                get4.frames = 0.0;
-                cd3.fastCheck.remove(get4.k);
-            }
+            cd3._unsetK(-2015363072);
             var get5: tool.Cooldown.CdInst = this.cd.fastCheck.get(65011712);
             if (get5 == null) {
                 var49 = 0.0;
@@ -315,7 +286,6 @@ class Zombie extends en.Mob {
     public override function fixedUpdate(): Void {
         var var8: LevelMap;
         var cd2: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
         super.fixedUpdate();
         if (this.cd.fastCheck.exists(1226833920)) {
             var lastStablePt2: tool.CPoint = this.lastStablePt;
@@ -331,12 +301,7 @@ class Zombie extends en.Mob {
             this._level.fx.tailLine(this, 16711680, 0.7, 3.0, null);
             if (super.isUnconscious() || super.moveBlocked()) {
                 cd2 = this.cd;
-                get2 = cd2.fastCheck.get(1226833920);
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
+                cd2._unsetK(1226833920);
             }
             this.applyJumpHit();
         }
@@ -389,16 +354,11 @@ class Zombie extends en.Mob {
         var relativeTo21: Entity;
         var relativeTo22: Entity;
         var var673: Bool;
-        var var678: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var var694: Bool;
         var var698: Int;
         var a: tool.atk.AttackData;
         var cd3: tool.Cooldown;
-        var get3: tool.Cooldown.CdInst;
         var cd4: tool.Cooldown;
-        var get4: tool.Cooldown.CdInst;
         if (this.jumpHit == null) {
             return;
         }
@@ -602,25 +562,7 @@ class Zombie extends en.Mob {
                 if (cd2.fastCheck.exists(var670)) {
                     var673 = true;
                 } else {
-                    var678 = Math.ffloor(cdBaseFps * 1000.0) / 1000.0;
-                    get2 = cd2.fastCheck.get(var670);
-                    if (get2 == null || !(var678 < get2.frames) || !false) {
-                        if (var678 <= 0.0 && get2 != null) {
-                            if (get2 != null) {
-                                cd2.cdList.remove(get2);
-                                get2.frames = 0.0;
-                                cd2.fastCheck.remove(get2.k);
-                            }
-                        } else {
-                            if (get2 != null) {
-                                get2.frames = var678;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(var670, var678);
-                                cd2.fastCheck.set(var670, cdInst);
-                                cd2.cdList.push(cdInst);
-                            }
-                        }
-                    }
+                    cd2._setF(var670, cdBaseFps, false);
                     var673 = false;
                 }
                 var694 = !var673;
@@ -639,23 +581,13 @@ class Zombie extends en.Mob {
                     if (a.isSuccess()) {
                         if (Std.is(e1, en.Hero)) {
                             cd3 = this.cd;
-                            get3 = cd3.fastCheck.get(1226833920);
-                            if (get3 != null) {
-                                cd3.cdList.remove(get3);
-                                get3.frames = 0.0;
-                                cd3.fastCheck.remove(get3.k);
-                            }
+                            cd3._unsetK(1226833920);
                         }
                         e1.bump(this.dir * 0.6, -0.04, null);
                     } else {
                         if (a.hitResult == HitResult.Block) {
                             cd4 = this.cd;
-                            get4 = cd4.fastCheck.get(1226833920);
-                            if (get4 != null) {
-                                cd4.cdList.remove(get4);
-                                get4.frames = 0.0;
-                                cd4.fastCheck.remove(get4.k);
-                            }
+                            cd4._unsetK(1226833920);
                             super.get_mvWalk().cancelJump();
                             e1.bump(this.dir * 0.03, 0.0, null);
                         }

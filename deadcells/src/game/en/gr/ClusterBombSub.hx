@@ -13,31 +13,12 @@ class ClusterBombSub extends en.gr.GrenadeSkill {
     public static var __eclids: Array<Int> = [52826, 27854, 27931, 38538];
 
     public function new(h: en.Hero, i: tool.InventItem, t: Float) {
-        var cdInst: tool.Cooldown.CdInst;
         super(h, i);
         this.triggerOnTouchOpponent = false;
         this.triggerOnGround = false;
         this.isMinorGrenade = true;
         var cd2: tool.Cooldown = this.cd;
-        var var26: Float = Math.ffloor(t * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(369098752);
-        if (get2 == null || !(var26 < get2.frames) || !false) {
-            if (var26 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var26;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(369098752, var26);
-                    cd2.fastCheck.set(369098752, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(369098752, t * this.cd.baseFps, false);
     }
 
     public override function init(): Void {

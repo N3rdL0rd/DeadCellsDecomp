@@ -246,9 +246,6 @@ class GoldNugget extends en.Interactive {
         var exists2: Bool;
         var cd2: tool.Cooldown;
         var var240: Int;
-        var var252: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         super.postUpdate();
         var spr2: HSprite = this.spr;
         var var36: Float = spr2.x + Math.cos(pr.Game.ME.ftime * 0.023);
@@ -346,25 +343,7 @@ class GoldNugget extends en.Interactive {
             if (!exists2) {
                 cd2 = this.cd;
                 var240 = 868220928 | (i & 2097151);
-                var252 = Math.ffloor((0.3 + Math.random() * 0.3) * this.cd.baseFps * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(var240);
-                if (get2 == null || !(var252 < get2.frames) || !false) {
-                    if (var252 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var252;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(var240, var252);
-                            cd2.fastCheck.set(var240, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
+                cd2._setF(var240, (0.3 + Math.random() * 0.3) * this.cd.baseFps, false);
                 this._level.fx.oreShine(s.x, s.y);
             }
             i++;

@@ -468,28 +468,9 @@ class Harpy extends en.Mob {
     }
 
     public function onFlee(r: Float): Void {
-        var cdInst: tool.Cooldown.CdInst;
         var var42: Float;
         var cd2: tool.Cooldown = this.cd;
-        var var28: Float = Math.ffloor((1.2 + Math.random() * 1.0000000000000002) * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(559939584);
-        if (get2 == null || !(var28 < get2.frames) || !false) {
-            if (var28 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var28;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(559939584, var28);
-                    cd2.fastCheck.set(559939584, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(559939584, (1.2 + Math.random() * 1.0000000000000002) * this.cd.baseFps, false);
         super.cancelVelocities();
         var aTarget2: Entity = this.aTarget;
         if (aTarget2 == null) {
@@ -1163,44 +1144,8 @@ class Harpy extends en.Mob {
     }
 
     public override function onDamage(a: tool.atk.AttackData): Void {
-        var var12: Bool;
-        var var40: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var56: Bool;
         super.onDamage(a);
-        if (a.dmgType != DamageType.Fire && a.dmgType != DamageType.Bleed && a.dmgType != DamageType.Poison && a.dmgType != DamageType.Electricity) {
-            var cd2: tool.Cooldown = this.cd;
-            var var37: Float = 0.3 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(1715470336)) {
-                var12 = true;
-            } else {
-                var40 = Math.ffloor(var37 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(1715470336);
-                if (get2 == null || !(var40 < get2.frames) || !false) {
-                    if (var40 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var40;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(1715470336, var40);
-                            cd2.fastCheck.set(1715470336, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var12 = false;
-            }
-            var56 = !var12;
-        } else {
-            var56 = false;
-        }
-        if (var56) {
+        if (a.dmgType != DamageType.Fire && a.dmgType != DamageType.Bleed && a.dmgType != DamageType.Poison && a.dmgType != DamageType.Electricity && !this.cd._hasSetF(1715470336, 0.3 * this.cd.baseFps, false)) {
             this._level.fx.harpyHit((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir);
         }
         for (e in this._team.asMobs) {
@@ -1217,9 +1162,6 @@ class Harpy extends en.Mob {
         var aTarget2: en.Hero;
         var var18: Bool;
         var cd2: tool.Cooldown;
-        var var112: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var aTarget5: Entity;
         var var141: Float;
         var a: Float;
@@ -1230,17 +1172,10 @@ class Harpy extends en.Mob {
         var var203: Float;
         var aTarget4: Entity;
         var cd3: tool.Cooldown;
-        var var230: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var aTarget6: Entity;
         var aTarget7: Entity;
         var cd4: tool.Cooldown;
-        var get4: tool.Cooldown.CdInst;
         var cd5: tool.Cooldown;
-        var var335: Float;
-        var get5: tool.Cooldown.CdInst;
-        var cdInst3: tool.Cooldown.CdInst;
         var var359: Int;
         var var363: Float;
         var cs: Array<h2d.col.IPoint>;
@@ -1301,25 +1236,7 @@ class Harpy extends en.Mob {
             }
             if (var18 && !this.cd.fastCheck.exists(648019968)) {
                 cd2 = this.cd;
-                var112 = Math.ffloor((1.0 + Math.random() * 0.5) * this.cd.baseFps * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(648019968);
-                if (get2 == null || !(var112 < get2.frames) || !false) {
-                    if (var112 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var112;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(648019968, var112);
-                            cd2.fastCheck.set(648019968, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
+                cd2._setF(648019968, (1.0 + Math.random() * 0.5) * this.cd.baseFps, false);
                 if (Std.random(100) < 40) {
                     this.tryToFlee();
                 }
@@ -1345,25 +1262,7 @@ class Harpy extends en.Mob {
                     } else {
                         if (!this.cd.fastCheck.exists(650117120)) {
                             cd3 = this.cd;
-                            var230 = Math.ffloor((2.0 + Math.random()) * this.cd.baseFps * 1000.0) / 1000.0;
-                            get3 = cd3.fastCheck.get(650117120);
-                            if (get3 == null || !(var230 < get3.frames) || !false) {
-                                if (var230 <= 0.0 && get3 != null) {
-                                    if (get3 != null) {
-                                        cd3.cdList.remove(get3);
-                                        get3.frames = 0.0;
-                                        cd3.fastCheck.remove(get3.k);
-                                    }
-                                } else {
-                                    if (get3 != null) {
-                                        get3.frames = var230;
-                                    } else {
-                                        cdInst2 = new tool.Cooldown.CdInst(650117120, var230);
-                                        cd3.fastCheck.set(650117120, cdInst2);
-                                        cd3.cdList.push(cdInst2);
-                                    }
-                                }
-                            }
+                            cd3._setF(650117120, (2.0 + Math.random()) * this.cd.baseFps, false);
                             this.side = Std.random(2) * 2 - 1;
                         }
                         super.get_mvFly().speed = super.getMoveSpeedMul();
@@ -1376,34 +1275,11 @@ class Harpy extends en.Mob {
                 if (this.attach == null) {
                     this.attach = new tool.FPoint((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
                     cd4 = this.cd;
-                    get4 = cd4.fastCheck.get(645922816);
-                    if (get4 != null) {
-                        cd4.cdList.remove(get4);
-                        get4.frames = 0.0;
-                        cd4.fastCheck.remove(get4.k);
-                    }
+                    cd4._unsetK(645922816);
                 }
                 if (!this.cd.fastCheck.exists(645922816)) {
                     cd5 = this.cd;
-                    var335 = Math.ffloor((1.2 + Math.random() * 1.3) * this.cd.baseFps * 1000.0) / 1000.0;
-                    get5 = cd5.fastCheck.get(645922816);
-                    if (get5 == null || !(var335 < get5.frames) || !false) {
-                        if (var335 <= 0.0 && get5 != null) {
-                            if (get5 != null) {
-                                cd5.cdList.remove(get5);
-                                get5.frames = 0.0;
-                                cd5.fastCheck.remove(get5.k);
-                            }
-                        } else {
-                            if (get5 != null) {
-                                get5.frames = var335;
-                            } else {
-                                cdInst3 = new tool.Cooldown.CdInst(645922816, var335);
-                                cd5.fastCheck.set(645922816, cdInst3);
-                                cd5.cdList.push(cdInst3);
-                            }
-                        }
-                    }
+                    cd5._setF(645922816, (1.2 + Math.random() * 1.3) * this.cd.baseFps, false);
                     var359 = Std.int(this.attach.x / 24.0);
                     var363 = this.attach.y / 24.0;
                     cs = ([] : Array<h2d.col.IPoint>);
@@ -1540,32 +1416,13 @@ class Harpy extends en.Mob {
     }
 
     public function stopCharge(): Void {
-        var cdInst: tool.Cooldown.CdInst;
         if (!this.charging) {
             return;
         }
         this.spr.get_anim().stopWithStateAnims();
         this.charging = false;
         var cd2: tool.Cooldown = this.cd;
-        var var21: Float = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1719664640);
-        if (get2 == null || !(var21 < get2.frames) || !false) {
-            if (var21 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var21;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1719664640, var21);
-                    cd2.fastCheck.set(1719664640, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(1719664640, 0.3 * this.cd.baseFps, false);
         this.dx *= 0.7;
         this.dy *= 0.7;
     }
@@ -1579,9 +1436,6 @@ class Harpy extends en.Mob {
         var var63: Float;
         var var71: Float;
         var var23: Bool;
-        var var96: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var var109: Bool;
         super.onStep();
         if (!this.charging) {
@@ -1616,25 +1470,7 @@ class Harpy extends en.Mob {
                 if (cd2.fastCheck.exists(var87)) {
                     var23 = true;
                 } else {
-                    var96 = Math.ffloor(var90 * 1000.0) / 1000.0;
-                    get2 = cd2.fastCheck.get(var87);
-                    if (get2 == null || !(var96 < get2.frames) || !false) {
-                        if (var96 <= 0.0 && get2 != null) {
-                            if (get2 != null) {
-                                cd2.cdList.remove(get2);
-                                get2.frames = 0.0;
-                                cd2.fastCheck.remove(get2.k);
-                            }
-                        } else {
-                            if (get2 != null) {
-                                get2.frames = var96;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(var87, var96);
-                                cd2.fastCheck.set(var87, cdInst);
-                                cd2.cdList.push(cdInst);
-                            }
-                        }
-                    }
+                    cd2._setF(var87, var90, false);
                     var23 = false;
                 }
                 var109 = !var23;

@@ -294,14 +294,8 @@ class Taunt extends tool.Cooldown.TwitchVote {
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         var var8: haxe.ds.StringMap<String>;
-        var input3: haxe.io.Bytes;
-        var inPos3: Int;
-        var var29: Int;
         var var31: Int;
         var k0: String;
-        var input4: haxe.io.Bytes;
-        var inPos4: Int;
-        var var46: Int;
         var var48: Int;
         var v0: String;
         super.unserialize(__ctx);

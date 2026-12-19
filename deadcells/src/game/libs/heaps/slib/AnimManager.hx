@@ -119,7 +119,6 @@ class AnimManager {
         var g: LibGroup;
         var sprLib2: SpriteLib;
         var animInstance: AnimInstance;
-        var var78: Int;
         var sprLib: SpriteLib = this.spr.lib;
         if (group == null) {
             g = sprLib.currentGroup;
@@ -179,7 +178,6 @@ class AnimManager {
         var g: LibGroup;
         var sprLib2: SpriteLib;
         var animInstance: AnimInstance;
-        var var73: Int;
         var sprLib: SpriteLib = this.spr.lib;
         if (group == null) {
             g = sprLib.currentGroup;
@@ -229,7 +227,6 @@ class AnimManager {
     }
 
     public function playOverlap(g: String, spd: Null<Float> = 1.0): Void {
-        var var35: Int;
         var sprLib: SpriteLib = this.spr.lib;
         var zero: Int = 0;
         if (g == null || zero < 0 || !sprLib.groups.exists(g) || !(zero < (sprLib.groups.get(g) : LibGroup).frames.length)) {
@@ -286,8 +283,6 @@ class AnimManager {
 
     public function reverse(): AnimManager {
         var var40: AnimInstance;
-        var frames2: Array<Int>;
-        var var46: Int;
         var var47: Int;
         if (!this.destroyed && this.stack.length > 0) {
             this.stack[this.stack.length - 1].reverse = true;
@@ -565,8 +560,6 @@ class AnimManager {
     }
 
     public function _update(dt: Float): Void {
-        var aFrames: Array<Int>;
-        var var66: Int;
         var var67: Int;
         var stack4: Array<AnimInstance>;
         var var27: Int;
@@ -575,8 +568,6 @@ class AnimManager {
         var animInstance: AnimInstance;
         var stack5: Array<AnimInstance>;
         var var161: AnimInstance;
-        var frames2: Array<Int>;
-        var var169: Int;
         var var170: Int;
         var aOnEachLoop: (Void -> Void);
         var stack3: Array<AnimInstance>;
@@ -592,12 +583,8 @@ class AnimManager {
         var stack6: Array<AnimInstance>;
         var stack7: Array<AnimInstance>;
         var var227: AnimInstance;
-        var frames3: Array<Int>;
-        var var235: Int;
         var var236: Int;
         var overlap6: AnimInstance;
-        var frames4: Array<Int>;
-        var var261: Int;
         var var262: Int;
         if (this.suspended) {
             this.suspendF -= dt;

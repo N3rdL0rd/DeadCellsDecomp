@@ -134,25 +134,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         super.init();
         this.curFrontAttk = 0;
         var cd2: tool.Cooldown = this.cd;
-        var var31: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(171966464);
-        if (get2 == null || !(var31 < get2.frames) || !false) {
-            if (var31 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var31;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(171966464, var31);
-                    cd2.fastCheck.set(171966464, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(171966464, 99999.0 * this.cd.baseFps, false);
         this.needLevelUp = false;
         this.isDashing = false;
         this.animationTracks = Assets.getAnimationTracks(hxd.Res.get_loader().loadCache("atlas/timeKeeper_tracks.json", hxd.res.Resource));
@@ -1329,7 +1311,6 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var levelUpRadiusArea2: tool.Area;
         var cd2: tool.Cooldown;
         var cd3: tool.Cooldown;
-        var var148: Float;
         var get2: tool.Cooldown.CdInst;
         var cdInst: tool.Cooldown.CdInst;
         if (this.get_pf() != null) {
@@ -1359,25 +1340,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
                 cd2 = this.cd;
                 cd3 = this.cd;
-                var148 = Math.ffloor(cast(inf3.props.stayDuration, Float) * (0.8 + Math.random() * 0.3999999999999999) * cd3.baseFps * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(1759510528);
-                if (get2 == null || !(var148 < get2.frames) || !false) {
-                    if (var148 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var148;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(1759510528, var148);
-                            cd2.fastCheck.set(1759510528, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
+                cd2._setF(1759510528, cast(inf3.props.stayDuration, Float) * (0.8 + Math.random() * 0.3999999999999999) * cd3.baseFps, false);
             }
             this._level.fx.berserkEndSmokeBomb((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 96.0, 15457044);
             this.spr.get_anim().stopWithStateAnims();
@@ -1515,12 +1478,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
             return;
         }
         var cd2: tool.Cooldown = this.cd;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1759510528);
-        if (get2 != null) {
-            cd2.cdList.remove(get2);
-            get2.frames = 0.0;
-            cd2.fastCheck.remove(get2.k);
-        }
+        cd2._unsetK(1759510528);
         var i: Int = 0;
         for (sp in this.radiusSwords) {
             ang = 6.28 / this.radiusSwords.length * i;
@@ -1560,30 +1518,11 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function endFrontAttk(): Void {
-        var cdInst: tool.Cooldown.CdInst;
         this.frontAttk.startCooldown(null);
         this.curFrontAttk = null;
         var duration: Float = this.adaptLockDuration(super.getOldSkillInfos("front").lockAiAfter);
         var cd2: tool.Cooldown = this.cd;
-        var var23: Float = Math.ffloor(duration * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1765801984);
-        if (get2 == null || !(var23 < get2.frames) || !false) {
-            if (var23 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var23;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1765801984, var23);
-                    cd2.fastCheck.set(1765801984, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(1765801984, duration * this.cd.baseFps, false);
         super.lockAiS(duration);
     }
 
@@ -1636,12 +1575,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         super.removeAllAffects(8);
         super.setAffectResist(8, 1.0);
         var cd2: tool.Cooldown = this.cd;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1759510528);
-        if (get2 != null) {
-            cd2.cdList.remove(get2);
-            get2.frames = 0.0;
-            cd2.fastCheck.remove(get2.k);
-        }
+        cd2._unsetK(1759510528);
         if (this.levelUpRadiusAttk != null) {
             this.levelUpRadiusAttk.prepare(null);
         }
@@ -1650,12 +1584,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public function endLevelUp(): Void {
         this.shootCircleShuriken();
         var cd2: tool.Cooldown = this.cd;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1761607680);
-        if (get2 != null) {
-            cd2.cdList.remove(get2);
-            get2.frames = 0.0;
-            cd2.fastCheck.remove(get2.k);
-        }
+        cd2._unsetK(1761607680);
         super.unlockAi();
         this.initSkills();
         this.levelUpRadiusAttk.playReleaseSfx(null, null, false, 0.0, null);
@@ -1764,9 +1693,6 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var689: Float;
         var var723: tool.Cooldown;
         var var728: Int;
-        var var736: Float;
-        var var31: tool.Cooldown.CdInst;
-        var var32: tool.Cooldown.CdInst;
         var atk: tool.atk.AttackData;
         var var704: Float;
         var var712: Float;
@@ -1976,25 +1902,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             if (var689 + this.dir * 5 < var681) {
                                 var723 = e1.cd;
                                 var728 = 1772093440 | (this.__uid & 2097151);
-                                var736 = Math.ffloor(0.5 * e1.cd.baseFps * 1000.0) / 1000.0;
-                                var31 = var723.fastCheck.get(var728);
-                                if (var31 == null || !(var736 < var31.frames) || !false) {
-                                    if (var736 <= 0.0 && var31 != null) {
-                                        if (var31 != null) {
-                                            var723.cdList.remove(var31);
-                                            var31.frames = 0.0;
-                                            var723.fastCheck.remove(var31.k);
-                                        }
-                                    } else {
-                                        if (var31 != null) {
-                                            var31.frames = var736;
-                                        } else {
-                                            var32 = new tool.Cooldown.CdInst(var728, var736);
-                                            var723.fastCheck.set(var728, var32);
-                                            var723.cdList.push(var32);
-                                        }
-                                    }
-                                }
+                                var723._setF(var728, 0.5 * e1.cd.baseFps, false);
                                 e1.cancelVelocities();
                                 atk = tool.atk.AttackUtils.createFromMob(this, super.getOldSkillInfos("dash").power, this.brutalityTier);
                                 tool.atk.AttackUtils.hit(atk, e1);
@@ -2024,25 +1932,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             if (var704 < var712 + this.dir * 5) {
                                 var723 = e1.cd;
                                 var728 = 1772093440 | (this.__uid & 2097151);
-                                var736 = Math.ffloor(0.5 * e1.cd.baseFps * 1000.0) / 1000.0;
-                                var31 = var723.fastCheck.get(var728);
-                                if (var31 == null || !(var736 < var31.frames) || !false) {
-                                    if (var736 <= 0.0 && var31 != null) {
-                                        if (var31 != null) {
-                                            var723.cdList.remove(var31);
-                                            var31.frames = 0.0;
-                                            var723.fastCheck.remove(var31.k);
-                                        }
-                                    } else {
-                                        if (var31 != null) {
-                                            var31.frames = var736;
-                                        } else {
-                                            var32 = new tool.Cooldown.CdInst(var728, var736);
-                                            var723.fastCheck.set(var728, var32);
-                                            var723.cdList.push(var32);
-                                        }
-                                    }
-                                }
+                                var723._setF(var728, 0.5 * e1.cd.baseFps, false);
                                 e1.cancelVelocities();
                                 atk = tool.atk.AttackUtils.createFromMob(this, super.getOldSkillInfos("dash").power, this.brutalityTier);
                                 tool.atk.AttackUtils.hit(atk, e1);
@@ -2825,25 +2715,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             gc.cm.__add(function() {
         var cdInst: tool.Cooldown.CdInst;
         var arg0Cd: tool.Cooldown = this.cd;
-        var var18: Float = Math.ffloor(5.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(423624704);
-        if (get2 == null || !(var18 < get2.frames) || !false) {
-            if (var18 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    arg0Cd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    arg0Cd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var18;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(423624704, var18);
-                    arg0Cd.fastCheck.set(423624704, cdInst);
-                    arg0Cd.cdList.push(cdInst);
-                }
-            }
-        }
+        arg0Cd._setF(423624704, 5.0 * this.cd.baseFps, false);
     }, 0, null);
                         }
                         gc.cm.__add(__anon_30031, 2000, null);
@@ -2866,25 +2738,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         gc.cm.__add(function() {
         var cdInst: tool.Cooldown.CdInst;
         var arg0Cd: tool.Cooldown = this.cd;
-        var var16: Float = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(1763704832);
-        if (get2 == null || !(var16 < get2.frames) || !false) {
-            if (var16 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    arg0Cd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    arg0Cd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var16;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1763704832, var16);
-                    arg0Cd.fastCheck.set(1763704832, cdInst);
-                    arg0Cd.cdList.push(cdInst);
-                }
-            }
-        }
+        arg0Cd._setF(1763704832, this.cd.baseFps, false);
     }, 0, null);
                         gc.cm.__add(() -> gc.destroyed = true, 0, null);
                     }
@@ -2894,25 +2748,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var duration: Int = 3;
         new pow.Heal(this, Std.int((this.maxLife - this.life) * this.bossRushModifiers.heal), (duration : Float), null);
         var arg0Cd: tool.Cooldown = this.cd;
-        var var30: Float = Math.ffloor(duration * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(1767899136);
-        if (get2 == null || !(var30 < get2.frames) || !false) {
-            if (var30 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    arg0Cd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    arg0Cd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var30;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1767899136, var30);
-                    arg0Cd.fastCheck.set(1767899136, cdInst);
-                    arg0Cd.cdList.push(cdInst);
-                }
-            }
-        }
+        arg0Cd._setF(1767899136, duration * this.cd.baseFps, false);
     }, 5.0);
                     }
                     this.offsetCamY = -100;
@@ -3092,12 +2928,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         gc.cm.__add(__anon_30078, 600, null);
         gc.cm.__add(function() {
         var arg0Cd: tool.Cooldown = this.cd;
-        var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(1776287744);
-        if (get2 != null) {
-            arg0Cd.cdList.remove(get2);
-            get2.frames = 0.0;
-            arg0Cd.fastCheck.remove(get2.k);
-        }
+        arg0Cd._unsetK(1776287744);
     }, 0, null);
         gc.cm.__add(() -> this.cameraTrackingDisabled = true, 0, null);
         gc.cm.__add(() -> portal[0].close(), 0, null);
@@ -3142,12 +2973,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
             sp.hide();
         }
         var cd2: tool.Cooldown = this.cd;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1759510528);
-        if (get2 != null) {
-            cd2.cdList.remove(get2);
-            get2.frames = 0.0;
-            cd2.fastCheck.remove(get2.k);
-        }
+        cd2._unsetK(1759510528);
     }
 
     public override function dispose(): Void {
@@ -3468,12 +3294,6 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var800: Float;
         var fastCheck2: haxe.ds.IntMap<tool.Cooldown.CdInst>;
         var var803: Bool;
-        var var808: Float;
-        var fastCheck3: haxe.ds.IntMap<tool.Cooldown.CdInst>;
-        var get2: tool.Cooldown.CdInst;
-        var cdList2: Array<tool.Cooldown.CdInst>;
-        var cdInst: tool.Cooldown.CdInst;
-        var fastCheck4: haxe.ds.IntMap<tool.Cooldown.CdInst>;
         var var824: Bool;
         var brutalityTier2: Int;
         var a: tool.atk.AttackData;
@@ -3482,18 +3302,8 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var oldSkillInfos: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
         var var842: Float;
         var var846: Bool;
-        var var851: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var var872: Bool;
         var bs: en.mob.boss.TimeKeeperSword;
-        var cd6: tool.Cooldown;
-        var var895: Float;
-        var var899: Bool;
-        var var904: Float;
-        var get4: tool.Cooldown.CdInst;
-        var cdInst3: tool.Cooldown.CdInst;
-        var var925: Bool;
         var rndX: Int;
         var bs1: en.mob.boss.TimeKeeperSword;
         var var956: Room;
@@ -3990,28 +3800,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         if (cd3.fastCheck.exists(var797)) {
                             var803 = true;
                         } else {
-                            var808 = Math.ffloor(var800 * 1000.0) / 1000.0;
-                            fastCheck3 = cd3.fastCheck;
-                            get2 = cd3.fastCheck.get(var797);
-                            if (get2 == null || !(var808 < get2.frames) || !false) {
-                                if (var808 <= 0.0 && get2 != null) {
-                                    if (get2 != null) {
-                                        cdList2 = cast cd3.cdList;
-                                        cd3.cdList.remove(get2);
-                                        get2.frames = 0.0;
-                                        cd3.fastCheck.remove(get2.k);
-                                    }
-                                } else {
-                                    if (get2 != null) {
-                                        get2.frames = var808;
-                                    } else {
-                                        cdInst = new tool.Cooldown.CdInst(var797, var808);
-                                        fastCheck4 = cd3.fastCheck;
-                                        cd3.fastCheck.set(var797, cdInst);
-                                        cd3.cdList.push(cdInst);
-                                    }
-                                }
-                            }
+                            cd3._setF(var797, var800, false);
                             var803 = false;
                         }
                         var824 = !var803;
@@ -4034,25 +3823,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         if (cd4.fastCheck.exists(1788870656)) {
                             var846 = true;
                         } else {
-                            var851 = Math.ffloor(var842 * 1000.0) / 1000.0;
-                            get3 = cd4.fastCheck.get(1788870656);
-                            if (get3 == null || !(var851 < get3.frames) || !false) {
-                                if (var851 <= 0.0 && get3 != null) {
-                                    if (get3 != null) {
-                                        cd4.cdList.remove(get3);
-                                        get3.frames = 0.0;
-                                        cd4.fastCheck.remove(get3.k);
-                                    }
-                                } else {
-                                    if (get3 != null) {
-                                        get3.frames = var851;
-                                    } else {
-                                        cdInst2 = new tool.Cooldown.CdInst(1788870656, var851);
-                                        cd4.fastCheck.set(1788870656, cdInst2);
-                                        cd4.cdList.push(cdInst2);
-                                    }
-                                }
-                            }
+                            cd4._setF(1788870656, var842, false);
                             var846 = false;
                         }
                         var872 = !var846;
@@ -4064,38 +3835,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         bs.init();
                         this._level.lAudio.playEventOn(hxd.Res.load(super.getOldSkillInfos("swordRain").sfxRelease).toSound(), bs, null, null, null);
                     }
-                    if (super.get_pf() != null) {
-                        cd6 = this.cd;
-                        var895 = (3.0 + Math.random() * 2.0) * this.cd.baseFps;
-                        if (cd6.fastCheck.exists(1790967808)) {
-                            var899 = true;
-                        } else {
-                            var904 = Math.ffloor(var895 * 1000.0) / 1000.0;
-                            get4 = cd6.fastCheck.get(1790967808);
-                            if (get4 == null || !(var904 < get4.frames) || !false) {
-                                if (var904 <= 0.0 && get4 != null) {
-                                    if (get4 != null) {
-                                        cd6.cdList.remove(get4);
-                                        get4.frames = 0.0;
-                                        cd6.fastCheck.remove(get4.k);
-                                    }
-                                } else {
-                                    if (get4 != null) {
-                                        get4.frames = var904;
-                                    } else {
-                                        cdInst3 = new tool.Cooldown.CdInst(1790967808, var904);
-                                        cd6.fastCheck.set(1790967808, cdInst3);
-                                        cd6.cdList.push(cdInst3);
-                                    }
-                                }
-                            }
-                            var899 = false;
-                        }
-                        var925 = !var899;
-                    } else {
-                        var925 = false;
-                    }
-                    if (var925) {
+                    if (super.get_pf() != null && !this.cd._hasSetF(1790967808, (3.0 + Math.random() * 2.0) * this.cd.baseFps, false)) {
                         rndX = this.bossRoom.x + this.battleZone.cx + 1 + Std.random(this.battleZone.width - 1 - 1 + 1);
                         bs1 = new en.mob.boss.TimeKeeperSword(this, this._level, rndX, super.get_pf().walkY - 10);
                         bs1.init();
@@ -4163,22 +3903,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var141: FrameData;
         var var176: Float;
         var var185: Float;
-        var var57: Bool;
-        var var228: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var246: Bool;
         var var252: Float;
-        var var270: Bool;
-        var var275: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
-        var var295: Bool;
-        var var343: Bool;
-        var var348: Float;
-        var get4: tool.Cooldown.CdInst;
-        var cdInst3: tool.Cooldown.CdInst;
-        var var368: Bool;
         super.postUpdate();
         for (ps in this.radiusSwords) {
             ps.postUpdate(super.get_tmod());
@@ -4309,38 +4034,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (this.isDashing && this.dx != 0.0) {
             this._level.fx.tailLine(this, 15637265, 1.0, 4.0, 0.5);
         }
-        if (this.isDashing && this.dx != 0.0) {
-            var cd2: tool.Cooldown = this.cd;
-            var var222: Float = 0.01 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(1795162112)) {
-                var57 = true;
-            } else {
-                var228 = Math.ffloor(var222 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(1795162112);
-                if (get2 == null || !(var228 < get2.frames) || !false) {
-                    if (var228 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var228;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(1795162112, var228);
-                            cd2.fastCheck.set(1795162112, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var57 = false;
-            }
-            var246 = !var57;
-        } else {
-            var246 = false;
-        }
-        if (var246) {
+        if (this.isDashing && this.dx != 0.0 && !this.cd._hasSetF(1795162112, 0.01 * this.cd.baseFps, false)) {
             this._level.fx.timeKeeperDashSpark(this);
             if (this.spr != null) {
                 var252 = this.spr.x;
@@ -4349,73 +4043,11 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
             this.prevSprX = var252;
         }
-        if (this.cd.fastCheck.exists(1776287744)) {
-            var cd3: tool.Cooldown = this.cd;
-            var var266: Float = 0.2 * this.cd.baseFps;
-            if (cd3.fastCheck.exists(1797259264)) {
-                var270 = true;
-            } else {
-                var275 = Math.ffloor(var266 * 1000.0) / 1000.0;
-                get3 = cd3.fastCheck.get(1797259264);
-                if (get3 == null || !(var275 < get3.frames) || !false) {
-                    if (var275 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            cd3.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            cd3.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var275;
-                        } else {
-                            cdInst2 = new tool.Cooldown.CdInst(1797259264, var275);
-                            cd3.fastCheck.set(1797259264, cdInst2);
-                            cd3.cdList.push(cdInst2);
-                        }
-                    }
-                }
-                var270 = false;
-            }
-            var295 = !var270;
-        } else {
-            var295 = false;
-        }
-        if (var295) {
+        if (this.cd.fastCheck.exists(1776287744) && !this.cd._hasSetF(1797259264, 0.2 * this.cd.baseFps, false)) {
             var destY: Int = this._level.map.getCeilY(this.cx, this.cy, null, null) * 24;
             this._level.fx.lightningBolt((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 82.0, (this.cx + this.xr) * 24.0, destY, 5.0 + Math.random() * 5.0, 14477078, 15209749, null, true, null);
         }
-        if (this.cd.fastCheck.exists(1767899136)) {
-            var cd4: tool.Cooldown = this.cd;
-            var var339: Float = 0.5 * this.cd.baseFps;
-            if (cd4.fastCheck.exists(1799356416)) {
-                var343 = true;
-            } else {
-                var348 = Math.ffloor(var339 * 1000.0) / 1000.0;
-                get4 = cd4.fastCheck.get(1799356416);
-                if (get4 == null || !(var348 < get4.frames) || !false) {
-                    if (var348 <= 0.0 && get4 != null) {
-                        if (get4 != null) {
-                            cd4.cdList.remove(get4);
-                            get4.frames = 0.0;
-                            cd4.fastCheck.remove(get4.k);
-                        }
-                    } else {
-                        if (get4 != null) {
-                            get4.frames = var348;
-                        } else {
-                            cdInst3 = new tool.Cooldown.CdInst(1799356416, var348);
-                            cd4.fastCheck.set(1799356416, cdInst3);
-                            cd4.cdList.push(cdInst3);
-                        }
-                    }
-                }
-                var343 = false;
-            }
-            var368 = !var343;
-        } else {
-            var368 = false;
-        }
-        if (var368) {
+        if (this.cd.fastCheck.exists(1767899136) && !this.cd._hasSetF(1799356416, 0.5 * this.cd.baseFps, false)) {
             this._level.fx.healing(this, 16777215);
             this._level.fx.healing(this, 16777215);
             this._level.fx.healing(this, 16777215);
@@ -4936,7 +4568,6 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var156: Float;
         var var161: Array<Float>;
         var var204: Float;
-        var cdInst: tool.Cooldown.CdInst;
         var p: HSprite = (switch (inf) { case __ClosureCtx_15191.Ctx(_, _, __param): __param; })._level.fx.playTimeKeeperAttack((switch (inf) { case __ClosureCtx_15191.Ctx(_, _, __param): __param; }), "fxThrowShuriken", 1, 16773535, 16530435);
         var anim: AnimManager = p.get_anim();
         var var46: Float = 0.5 * (switch (inf) { case __ClosureCtx_15191.Ctx(_, _, __param): __param; }).shurikenShootAttk.getCastSpeed();
@@ -5041,25 +4672,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var duration: Float = (switch (inf) { case __ClosureCtx_15191.Ctx(_, _, __param): __param; }).adaptLockDuration((switch (inf) { case __ClosureCtx_15191.Ctx(__param, _, _): __param; }).lockAiAfter);
             (switch (inf) { case __ClosureCtx_15191.Ctx(_, _, __param): __param; }).lockAiS(duration);
             var cd2: tool.Cooldown = (switch (inf) { case __ClosureCtx_15191.Ctx(_, _, __param): __param; }).cd;
-            var var217: Float = Math.ffloor(duration * (switch (inf) { case __ClosureCtx_15191.Ctx(_, _, __param): __param; }).cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1757413376);
-            if (get2 == null || !(var217 < get2.frames) || !false) {
-                if (var217 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var217;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(1757413376, var217);
-                        cd2.fastCheck.set(1757413376, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(1757413376, duration * (switch (inf) { case __ClosureCtx_15191.Ctx(_, _, __param): __param; }).cd.baseFps, false);
         }
     }
 
@@ -5411,27 +5024,8 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public static function __anon_30072(arg0: en.mob.boss.TimeKeeper): Void {
-        var cdInst: tool.Cooldown.CdInst;
         var arg0Cd: tool.Cooldown = arg0.cd;
-        var var18: Float = Math.ffloor(99999.0 * arg0.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(1776287744);
-        if (get2 == null || !(var18 < get2.frames) || !false) {
-            if (var18 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    arg0Cd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    arg0Cd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var18;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1776287744, var18);
-                    arg0Cd.fastCheck.set(1776287744, cdInst);
-                    arg0Cd.cdList.push(cdInst);
-                }
-            }
-        }
+        arg0Cd._setF(1776287744, 99999.0 * arg0.cd.baseFps, false);
     }
 
     public static function __anon_30073(): Void {
@@ -5540,7 +5134,6 @@ private class RadiusSword {
         var var54: Float;
         var var68: Float;
         var var17: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         var spPivot: SpritePivot;
         var be5: en.mob.boss.TimeKeeper;
         var be6: en.mob.boss.TimeKeeper;
@@ -5578,25 +5171,7 @@ private class RadiusSword {
         if (beCd.fastCheck.exists(var92)) {
             var17 = true;
         } else {
-            var var101: Float = Math.ffloor(var96 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = beCd.fastCheck.get(var92);
-            if (get2 == null || !(var101 < get2.frames) || !false) {
-                if (var101 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        beCd.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        beCd.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var101;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(var92, var101);
-                        beCd.fastCheck.set(var92, cdInst);
-                        beCd.cdList.push(cdInst);
-                    }
-                }
-            }
+            beCd._setF(var92, var96, false);
             var17 = false;
         }
         if (!var17 && !this.isHidden) {

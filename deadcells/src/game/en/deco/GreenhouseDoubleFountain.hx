@@ -270,8 +270,6 @@ class GreenhouseDoubleFountain extends en.Deco {
         var var161: h2d.col.IPoint;
         var var34: pr.Game;
         var ftime2: Float;
-        var var40: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         var widFx: Float;
         var nb: Int;
         var x: Float;
@@ -367,33 +365,7 @@ class GreenhouseDoubleFountain extends en.Deco {
             ftime2 = var34.ftime;
             w.water.tile.setPosition(0, Std.int(var34.ftime * -w.speed));
         }
-        var cd2: tool.Cooldown = this.cd;
-        var var240: Float = 0.15 * this.cd.baseFps;
-        if (cd2.fastCheck.exists(411041792)) {
-            var40 = true;
-        } else {
-            var var247: Float = Math.ffloor(var240 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(411041792);
-            if (get2 == null || !(var247 < get2.frames) || !false) {
-                if (var247 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var247;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(411041792, var247);
-                        cd2.fastCheck.set(411041792, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
-            var40 = false;
-        }
-        if (!var40) {
+        if (!this.cd._hasSetF(411041792, 0.15 * this.cd.baseFps, false)) {
             for (l in this.lines) {
                 this._level.fx.waterFoutainSurface(baseX + l[0], baseX + l[1], baseY + l[2], true);
             }

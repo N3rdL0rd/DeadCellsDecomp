@@ -922,7 +922,6 @@ class TPSword extends tool.Cooldown.Weapon {
         var e: tool.Team.TeamIterator;
         var e1: Entity;
         var var46: Float;
-        var cdInst: tool.Cooldown.CdInst;
         super.onExecute();
         super.playReleaseSfx(null, null, false, null, null);
         var anyHit: Bool = false;
@@ -949,25 +948,7 @@ class TPSword extends tool.Cooldown.Weapon {
         } else {
             var46 = cast 1;
         }
-        var var53: Float = Math.ffloor(var46 * cd3.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1325400064);
-        if (get2 == null || !(var53 < get2.frames) || !false) {
-            if (var53 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var53;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1325400064, var53);
-                    cd2.fastCheck.set(1325400064, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(1325400064, var46 * cd3.baseFps, false);
         return anyHit;
     }
 
@@ -1169,7 +1150,6 @@ class TPSword extends tool.Cooldown.Weapon {
         var eCy: Int;
         var var36: Bool;
         var var231: Bool;
-        var var271: CdInst;
         var x: Float = (e.cx + e.xr) * 24.0;
         if (e.hei > 288.0) {
             y = (e.cy + e.yr) * 24.0 - e.hei * 0.5 - 2.4000000000000004;
@@ -1244,36 +1224,7 @@ class TPSword extends tool.Cooldown.Weapon {
         }
         viewport2.customSlowSpeed = cast(var41, Float);
         var cd2: Pkg_libs_Cooldown = viewport2.cd;
-        var var253: Float = Math.ffloor(viewport2.cd.baseFps * 1000.0) / 1000.0;
-        var var46: CdInst = cd2._getCdObject(159383552);
-        if (var46 == null || !(var253 < var46.frames) || !false) {
-            if (var253 <= 0.0) {
-                if (var46 != null) {
-                    cd2.cdList.remove(var46);
-                    var46.frames = 0.0;
-                    var46.cb = null;
-                    cd2.fastCheck.remove(var46.k);
-                }
-            } else {
-                cd2.fastCheck.set(159383552, true);
-                if (var46 != null) {
-                    var46.frames = var253;
-                } else {
-                    cd2.cdList.push(new CdInst(159383552, var253));
-                }
-            }
-            if (null != null) {
-                if (var253 <= 0.0) {
-                    (null : () -> Dynamic)();
-                } else {
-                    var271 = cd2._getCdObject(159383552);
-                    if (var271 == null) {
-                        throw 'cannot bind onComplete(${159383552}): cooldown ${159383552} isn\'t running';
-                    }
-                    var271.cb = null;
-                }
-            }
-        }
+        cd2._setCd(159383552, viewport2.cd.baseFps, null);
         this.tpOnion((tcx + txr) * 24.0, (tcy + tyr) * 24.0);
         var previousEyeX: Float = this.owner.get_headX() + this.owner.dir * 24 * 1.0;
         var previousEyeY: Float = this.owner.get_headY();

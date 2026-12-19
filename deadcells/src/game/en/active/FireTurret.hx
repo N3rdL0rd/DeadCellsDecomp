@@ -813,7 +813,6 @@ class FireTurret extends en.active.Turret {
     }
 
     public override function shoot(e: Entity): Void {
-        var cdInst: tool.Cooldown.CdInst;
         super.shoot(e);
         if (!this.isFiring()) {
             var audioRecv1 = this._level.lAudio;
@@ -825,25 +824,7 @@ class FireTurret extends en.active.Turret {
             e1.holdWhile(this.isFiring, true, 0.2, null);
         }
         var cd2: tool.Cooldown = this.cd;
-        var var48: Float = Math.ffloor(0.6 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1900019712);
-        if (get2 == null || !(var48 < get2.frames) || !false) {
-            if (var48 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var48;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(-1900019712, var48);
-                    cd2.fastCheck.set(-1900019712, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(-1900019712, 0.6 * this.cd.baseFps, false);
     }
 
     public override function postUpdate(): Void {
@@ -865,11 +846,6 @@ class FireTurret extends en.active.Turret {
         var groupName5: String;
         var var163: LibGroup;
         var var166: FrameData;
-        var var35: Bool;
-        var var224: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var242: Bool;
         super.postUpdate();
         if (this.cd.fastCheck.exists(-1900019712)) {
             if (this.spr.groupName == "turretFlame") {
@@ -1004,38 +980,7 @@ class FireTurret extends en.active.Turret {
                 }
             }
         }
-        if (this.cd.fastCheck.exists(-1900019712)) {
-            var cd2: tool.Cooldown = this.cd;
-            var var218: Float = 0.03 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(-1885339648)) {
-                var35 = true;
-            } else {
-                var224 = Math.ffloor(var218 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(-1885339648);
-                if (get2 == null || !(var224 < get2.frames) || !false) {
-                    if (var224 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var224;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(-1885339648, var224);
-                            cd2.fastCheck.set(-1885339648, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var35 = false;
-            }
-            var242 = !var35;
-        } else {
-            var242 = false;
-        }
-        if (var242) {
+        if (this.cd.fastCheck.exists(-1900019712) && !this.cd._hasSetF(-1885339648, 0.03 * this.cd.baseFps, false)) {
             var fx2: Fx = this._level.fx;
             var shootX: Float = this.get_shootX();
             var shootY2: Float = this.get_shootY();
@@ -1137,8 +1082,6 @@ class FireTurret extends en.active.Turret {
         var item8: tool.InventItem;
         var dataItem5: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind6: tool.InventItemKind;
-        var var235: Bool;
-        var cdInst2: tool.Cooldown.CdInst;
         super.fixedUpdate();
         if (this.cd.fastCheck.exists(-1900019712)) {
             var cd2: tool.Cooldown = this.cd;
@@ -1390,33 +1333,7 @@ class FireTurret extends en.active.Turret {
                 }
             }
         }
-        var cd3: tool.Cooldown = this.cd;
-        var var231: Float = 0.33 * this.cd.baseFps;
-        if (cd3.fastCheck.exists(-1883242496)) {
-            var235 = true;
-        } else {
-            var var240: Float = Math.ffloor(var231 * 1000.0) / 1000.0;
-            var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(-1883242496);
-            if (get3 == null || !(var240 < get3.frames) || !false) {
-                if (var240 <= 0.0 && get3 != null) {
-                    if (get3 != null) {
-                        cd3.cdList.remove(get3);
-                        get3.frames = 0.0;
-                        cd3.fastCheck.remove(get3.k);
-                    }
-                } else {
-                    if (get3 != null) {
-                        get3.frames = var240;
-                    } else {
-                        cdInst2 = new tool.Cooldown.CdInst(-1883242496, var240);
-                        cd3.fastCheck.set(-1883242496, cdInst2);
-                        cd3.cdList.push(cdInst2);
-                    }
-                }
-            }
-            var235 = false;
-        }
-        if (!var235) {
+        if (!this.cd._hasSetF(-1883242496, 0.33 * this.cd.baseFps, false)) {
             this.updateBounds();
         }
     }

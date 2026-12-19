@@ -26,43 +26,12 @@ class ModalPopUp extends Process {
     public var controlIcon: ControlLabel;
 
     public function new(pause: Bool = true, bgCol: Null<Int> = 2237002) {
-        var var76: CdInst;
         this.closing = false;
         super(Main.ME);
         ModalPopUp.ME = this;
         this.controller = Boot.ME.controller.createAccess("modal", true);
         var cd2: Cooldown = this.cd;
-        var var59: Float = Math.ffloor(0.15 * this.cd.baseFps * 1000.0) / 1000.0;
-        var var22: CdInst = cd2._getCdObject(33554432);
-        if (var22 == null || !(var59 < var22.frames) || !false) {
-            if (var59 <= 0.0) {
-                if (var22 != null) {
-                    cd2.cdList.remove(var22);
-                    var22.frames = 0.0;
-                    var22.cb = null;
-                    cd2.fastCheck.remove(var22.k);
-                }
-            } else {
-                cd2.fastCheck.set(33554432, true);
-                if (var22 != null) {
-                    var22.frames = var59;
-                } else {
-                    cd2.cdList.push(new CdInst(33554432, var59));
-                }
-            }
-            var zzCb0: (Void -> Dynamic) = null;
-            if (zzCb0 != null) {
-                if (var59 <= 0.0) {
-                    (zzCb0 : () -> Dynamic)();
-                } else {
-                    var76 = cd2._getCdObject(33554432);
-                    if (var76 == null) {
-                        throw 'cannot bind onComplete(${33554432}): cooldown ${33554432} isn\'t running';
-                    }
-                    var76.cb = null;
-                }
-            }
-        }
+        cd2._setCd(33554432, 0.15 * this.cd.baseFps, null);
         if (pr.Game.ME != null) {
             if (pause) {
                 pr.Game.ME.modalPause();

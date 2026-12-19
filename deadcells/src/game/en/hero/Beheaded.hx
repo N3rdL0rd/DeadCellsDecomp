@@ -1408,15 +1408,9 @@ class Beheaded extends en.Hero {
         var var406: Float;
         var var415: Float;
         var var468: Bool;
-        var cdInst2: tool.Cooldown.CdInst;
         var var500: Float;
         var var518: Float;
         var var527: Float;
-        var var580: Bool;
-        var var585: Float;
-        var get4: tool.Cooldown.CdInst;
-        var cdInst3: tool.Cooldown.CdInst;
-        var var605: Bool;
         super.postUpdate();
         if (super.hasAnySpeedBuff() && !super.isChargingSkill()) {
             var3 = this.dx + this.bdx;
@@ -1624,25 +1618,7 @@ class Beheaded extends en.Hero {
         if (cd3.fastCheck.exists(1577058304)) {
             var468 = true;
         } else {
-            var var473: Float = Math.ffloor(var464 * 1000.0) / 1000.0;
-            var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(1577058304);
-            if (get3 == null || !(var473 < get3.frames) || !false) {
-                if (var473 <= 0.0 && get3 != null) {
-                    if (get3 != null) {
-                        cd3.cdList.remove(get3);
-                        get3.frames = 0.0;
-                        cd3.fastCheck.remove(get3.k);
-                    }
-                } else {
-                    if (get3 != null) {
-                        get3.frames = var473;
-                    } else {
-                        cdInst2 = new tool.Cooldown.CdInst(1577058304, var473);
-                        cd3.fastCheck.set(1577058304, cdInst2);
-                        cd3.cdList.push(cdInst2);
-                    }
-                }
-            }
+            cd3._setF(1577058304, var464, false);
             var468 = false;
         }
         if (!var468 && super.hasAnySpeedBuff()) {
@@ -1675,38 +1651,7 @@ class Beheaded extends en.Hero {
                 tool.OnionSkin.fromEntity(this, null, 6984927, 0.25);
             }
         }
-        if (this.cd.fastCheck.exists(1260388352)) {
-            var cd4: tool.Cooldown = this.cd;
-            var var576: Float = 0.06 * this.cd.baseFps;
-            if (cd4.fastCheck.exists(1579155456)) {
-                var580 = true;
-            } else {
-                var585 = Math.ffloor(var576 * 1000.0) / 1000.0;
-                get4 = cd4.fastCheck.get(1579155456);
-                if (get4 == null || !(var585 < get4.frames) || !false) {
-                    if (var585 <= 0.0 && get4 != null) {
-                        if (get4 != null) {
-                            cd4.cdList.remove(get4);
-                            get4.frames = 0.0;
-                            cd4.fastCheck.remove(get4.k);
-                        }
-                    } else {
-                        if (get4 != null) {
-                            get4.frames = var585;
-                        } else {
-                            cdInst3 = new tool.Cooldown.CdInst(1579155456, var585);
-                            cd4.fastCheck.set(1579155456, cdInst3);
-                            cd4.cdList.push(cdInst3);
-                        }
-                    }
-                }
-                var580 = false;
-            }
-            var605 = !var580;
-        } else {
-            var605 = false;
-        }
-        if (var605) {
+        if (this.cd.fastCheck.exists(1260388352) && !this.cd._hasSetF(1579155456, 0.06 * this.cd.baseFps, false)) {
             tool.OnionSkin.fromEntity(this, null, 13138521);
         }
     }

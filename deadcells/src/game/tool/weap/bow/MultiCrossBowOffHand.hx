@@ -218,10 +218,6 @@ class MultiCrossBowOffHand extends tool.weap.dual.OffHandRanged {
     }
 
     public static function __anon_36345(rootDuration: __ClosureCtx_23431, shouldRoot: Entity, atk: Entity): Void {
-        var var22: Bool;
-        var var56: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         if ((switch (rootDuration) { case __ClosureCtx_23431.Ctx(_, __param, _, _): __param; }) && (switch (rootDuration) { case __ClosureCtx_23431.Ctx(_, _, __param, _): __param; }).isSuccess() && Std.is(atk, en.Mob) && atk.life > 0) {
             var array2: hl.NativeArray<Dynamic> = (@:privateAccess (cast (switch (rootDuration) { case __ClosureCtx_23431.Ctx(__param, _, _, _): __param; }) : hl.types.ArrayObj<Dynamic>).array);
             var var12: Float = cast(array2[0], Float);
@@ -230,33 +226,7 @@ class MultiCrossBowOffHand extends tool.weap.dual.OffHandRanged {
             var var50: Float = cast((switch (rootDuration) { case __ClosureCtx_23431.Ctx(__param, _, _, _): __param; })[0], Float);
             atk.setAffectS(15, var50);
             var trueRootDuration: Float = atk.getHighestAffectDurationS(15);
-            var atkCd: tool.Cooldown = atk.cd;
-            var cdBaseFps: Float = atk.cd.baseFps;
-            if (atkCd.fastCheck.exists(1524629504)) {
-                var22 = true;
-            } else {
-                var56 = Math.ffloor(cdBaseFps * 1000.0) / 1000.0;
-                get2 = atkCd.fastCheck.get(1524629504);
-                if (get2 == null || !(var56 < get2.frames) || !false) {
-                    if (var56 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            atkCd.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            atkCd.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var56;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(1524629504, var56);
-                            atkCd.fastCheck.set(1524629504, cdInst);
-                            atkCd.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var22 = false;
-            }
-            if (!var22) {
+            if (!atk.cd._hasSetF(1524629504, atk.cd.baseFps, false)) {
                 (switch (rootDuration) { case __ClosureCtx_23431.Ctx(_, _, _, __param): __param; }).owner._level.fx.groundRoot((atk.cx + atk.xr) * 24.0, (atk.cy + atk.yr) * 24.0 - atk.hei * 0.5, 5211568, trueRootDuration);
             }
             var dpsValue: Float = Const.scaleHeroValueToTier((switch (rootDuration) { case __ClosureCtx_23431.Ctx(_, _, _, __param): __param; }).itemInf.props.dps, (switch (rootDuration) { case __ClosureCtx_23431.Ctx(_, _, _, __param): __param; }).owner.getRelevantTierFor((switch (rootDuration) { case __ClosureCtx_23431.Ctx(_, _, _, __param): __param; }).item)) * (1.0 + (switch (rootDuration) { case __ClosureCtx_23431.Ctx(_, _, _, __param): __param; }).item.getDamageBonus());

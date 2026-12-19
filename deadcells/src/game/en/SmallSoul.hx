@@ -132,11 +132,6 @@ class SmallSoul extends Entity {
     }
 
     public override function postUpdate(): Void {
-        var var10: Bool;
-        var var109: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var125: Bool;
         var p: HParticle;
         var var173: Float;
         var var91: Float;
@@ -170,38 +165,7 @@ class SmallSoul extends Entity {
         var grav: Float;
         var var520: Float;
         super.postUpdate();
-        if (this.visible && this.spr != null && this.spr.visible) {
-            var cd2: tool.Cooldown = this.cd;
-            var var105: Float = 0.15 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(1902116864)) {
-                var10 = true;
-            } else {
-                var109 = Math.ffloor(var105 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(1902116864);
-                if (get2 == null || !(var109 < get2.frames) || !false) {
-                    if (var109 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var109;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(1902116864, var109);
-                            cd2.fastCheck.set(1902116864, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var10 = false;
-            }
-            var125 = !var10;
-        } else {
-            var125 = false;
-        }
-        if (var125) {
+        if (this.visible && this.spr != null && this.spr.visible && !this.cd._hasSetF(1902116864, 0.15 * this.cd.baseFps, false)) {
             var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
             var sqrt: ((Float) -> Float) = Math.sqrt;
             var sin: ((Float) -> Float) = Math.sin;

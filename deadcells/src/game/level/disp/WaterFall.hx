@@ -108,9 +108,6 @@ class WaterFall extends Process {
 
     public override function postUpdate(): Void {
         var var18: Bool;
-        var var117: Float;
-        var var20: CdInst;
-        var var136: CdInst;
         var var148: Bool;
         super.postUpdate();
         var var2: Float = this.cx * 24;
@@ -127,36 +124,7 @@ class WaterFall extends Process {
             if (cd2.fastCheck.exists(239075328)) {
                 var18 = true;
             } else {
-                var117 = Math.ffloor(var110 * 1000.0) / 1000.0;
-                var20 = cd2._getCdObject(239075328);
-                if (var20 == null || !(var117 < var20.frames) || !false) {
-                    if (var117 <= 0.0) {
-                        if (var20 != null) {
-                            cd2.cdList.remove(var20);
-                            var20.frames = 0.0;
-                            var20.cb = null;
-                            cd2.fastCheck.remove(var20.k);
-                        }
-                    } else {
-                        cd2.fastCheck.set(239075328, true);
-                        if (var20 != null) {
-                            var20.frames = var117;
-                        } else {
-                            cd2.cdList.push(new CdInst(239075328, var117));
-                        }
-                    }
-                    if (null != null) {
-                        if (var117 <= 0.0) {
-                            (null : () -> Dynamic)();
-                        } else {
-                            var136 = cd2._getCdObject(239075328);
-                            if (var136 == null) {
-                                throw 'cannot bind onComplete(${239075328}): cooldown ${239075328} isn\'t running';
-                            }
-                            var136.cb = null;
-                        }
-                    }
-                }
+                cd2._setCd(239075328, var110, null);
                 var18 = false;
             }
             var148 = !var18;

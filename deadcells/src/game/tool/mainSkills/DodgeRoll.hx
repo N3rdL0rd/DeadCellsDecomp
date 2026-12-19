@@ -121,9 +121,6 @@ class DodgeRoll extends tool.mainSkills.Dodge {
         var var631: Int;
         var var632: Int;
         var var651: tool.Cooldown;
-        var var661: Float;
-        var var665: tool.Cooldown.CdInst;
-        var var675: tool.Cooldown.CdInst;
         var var687: AnimManager;
         var device2: hxd.Pad;
         var device3: hxd.Pad;
@@ -518,25 +515,7 @@ class DodgeRoll extends tool.mainSkills.Dodge {
                         }
                         if (var649) {
                             var651 = this.hero.cd;
-                            var661 = Math.ffloor(0.3 * this.hero.cd.baseFps * 1000.0) / 1000.0;
-                            var665 = var651.fastCheck.get(1264582656);
-                            if (var665 == null || !(var661 < var665.frames) || !false) {
-                                if (var661 <= 0.0 && var665 != null) {
-                                    if (var665 != null) {
-                                        var651.cdList.remove(var665);
-                                        var665.frames = 0.0;
-                                        var651.fastCheck.remove(var665.k);
-                                    }
-                                } else {
-                                    if (var665 != null) {
-                                        var665.frames = var661;
-                                    } else {
-                                        var675 = new tool.Cooldown.CdInst(1264582656, var661);
-                                        var651.fastCheck.set(1264582656, var675);
-                                        var651.cdList.push(var675);
-                                    }
-                                }
-                            }
+                            var651._setF(1264582656, 0.3 * this.hero.cd.baseFps, false);
                             var687 = this.hero.spr.get_anim().play("rollRun", null, null);
                             if (!var687.destroyed && var687.stack.length > 0) {
                                 var687.stack[var687.stack.length - 1].speed = 0.6;
@@ -935,25 +914,7 @@ class DodgeRoll extends tool.mainSkills.Dodge {
                         }
                         if (var649) {
                             var651 = this.hero.cd;
-                            var661 = Math.ffloor(0.3 * this.hero.cd.baseFps * 1000.0) / 1000.0;
-                            var665 = var651.fastCheck.get(1264582656);
-                            if (var665 == null || !(var661 < var665.frames) || !false) {
-                                if (var661 <= 0.0 && var665 != null) {
-                                    if (var665 != null) {
-                                        var651.cdList.remove(var665);
-                                        var665.frames = 0.0;
-                                        var651.fastCheck.remove(var665.k);
-                                    }
-                                } else {
-                                    if (var665 != null) {
-                                        var665.frames = var661;
-                                    } else {
-                                        var675 = new tool.Cooldown.CdInst(1264582656, var661);
-                                        var651.fastCheck.set(1264582656, var675);
-                                        var651.cdList.push(var675);
-                                    }
-                                }
-                            }
+                            var651._setF(1264582656, 0.3 * this.hero.cd.baseFps, false);
                             var687 = this.hero.spr.get_anim().play("rollRun", null, null);
                             if (!var687.destroyed && var687.stack.length > 0) {
                                 var687.stack[var687.stack.length - 1].speed = 0.6;
@@ -1109,44 +1070,8 @@ class DodgeRoll extends tool.mainSkills.Dodge {
     }
 
     public override function postUpdate(): Void {
-        var var9: Bool;
-        var var31: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var47: Bool;
         super.postUpdate();
-        if (this.cd.fastCheck.exists(738197504)) {
-            var cd2: tool.Cooldown = this.cd;
-            var var6: Float = 0.05 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(1266679808)) {
-                var9 = true;
-            } else {
-                var31 = Math.ffloor(var6 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(1266679808);
-                if (get2 == null || !(var31 < get2.frames) || !false) {
-                    if (var31 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var31;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(1266679808, var31);
-                            cd2.fastCheck.set(1266679808, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var9 = false;
-            }
-            var47 = !var9;
-        } else {
-            var47 = false;
-        }
-        if (var47) {
+        if (this.cd.fastCheck.exists(738197504) && !this.cd._hasSetF(1266679808, 0.05 * this.cd.baseFps, false)) {
             tool.OnionSkin.fromEntity(this.hero, null, 16724787, 0.7, 0.3, true);
         }
     }
@@ -1199,13 +1124,8 @@ class DodgeRoll extends tool.mainSkills.Dodge {
         var var379: Int;
         var cdInst: tool.Cooldown.CdInst;
         var cd4: tool.Cooldown;
-        var var456: Float;
-        var get4: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var cd5: tool.Cooldown;
-        var get5: tool.Cooldown.CdInst;
         var cdInst3: tool.Cooldown.CdInst;
-        var cdInst4: tool.Cooldown.CdInst;
         var pfLMap: LevelMap;
         var var581: Int;
         var pfWalkY: Int;
@@ -1243,12 +1163,7 @@ class DodgeRoll extends tool.mainSkills.Dodge {
             hero5.tutoTip.hide();
         }
         var cd2: tool.Cooldown = this.cd;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1241513984);
-        if (get2 != null) {
-            cd2.cdList.remove(get2);
-            get2.frames = 0.0;
-            cd2.fastCheck.remove(get2.k);
-        }
+        cd2._unsetK(1241513984);
         var hero6: en.Hero = this.hero;
         if (hero6.collisionMode != CollisionMode.Ladder && hero6.collisionMode != CollisionMode.WallGrab) {
             var248 = false;
@@ -1477,33 +1392,10 @@ class DodgeRoll extends tool.mainSkills.Dodge {
             }
             if (cast(var416, Float) > 0.0) {
                 cd4 = hero12.cd;
-                var456 = Math.ffloor(cast(var416, Float) * hero12.cd.baseFps * 1000.0) / 1000.0;
-                get4 = cd4.fastCheck.get(494927872);
-                if (get4 == null || !(var456 < get4.frames) || !false) {
-                    if (var456 <= 0.0 && get4 != null) {
-                        if (get4 != null) {
-                            cd4.cdList.remove(get4);
-                            get4.frames = 0.0;
-                            cd4.fastCheck.remove(get4.k);
-                        }
-                    } else {
-                        if (get4 != null) {
-                            get4.frames = var456;
-                        } else {
-                            cdInst2 = new tool.Cooldown.CdInst(494927872, var456);
-                            cd4.fastCheck.set(494927872, cdInst2);
-                            cd4.cdList.push(cdInst2);
-                        }
-                    }
-                }
+                cd4._setF(494927872, cast(var416, Float) * hero12.cd.baseFps, false);
             } else {
                 cd5 = hero12.cd;
-                get5 = cd5.fastCheck.get(494927872);
-                if (get5 != null) {
-                    cd5.cdList.remove(get5);
-                    get5.frames = 0.0;
-                    cd5.fastCheck.remove(get5.k);
-                }
+                cd5._unsetK(494927872);
             }
             hero12.tailUpdate = () -> __anon_35992(hero12);
         } else {
@@ -1529,12 +1421,7 @@ class DodgeRoll extends tool.mainSkills.Dodge {
                 }
             }
             var cd7: tool.Cooldown = hero13.cd;
-            var get7: tool.Cooldown.CdInst = cd7.fastCheck.get(494927872);
-            if (get7 != null) {
-                cd7.cdList.remove(get7);
-                get7.frames = 0.0;
-                cd7.fastCheck.remove(get7.k);
-            }
+            cd7._unsetK(494927872);
             hero13.tailUpdate = () -> __anon_35993(hero13);
         }
         this.hero.removeAllAffects(100);
@@ -1542,25 +1429,7 @@ class DodgeRoll extends tool.mainSkills.Dodge {
         this.hero.removeAllAffects(96);
         this.hero.disableRepellingForS(this.duration, true);
         var cd8: tool.Cooldown = this.cd;
-        var var549: Float = Math.ffloor(this.duration * this.getNoDodgeCancelRatio() * this.cd.baseFps * 1000.0) / 1000.0;
-        var get8: tool.Cooldown.CdInst = cd8.fastCheck.get(1262485504);
-        if (get8 == null || !(var549 < get8.frames) || !false) {
-            if (var549 <= 0.0 && get8 != null) {
-                if (get8 != null) {
-                    cd8.cdList.remove(get8);
-                    get8.frames = 0.0;
-                    cd8.fastCheck.remove(get8.k);
-                }
-            } else {
-                if (get8 != null) {
-                    get8.frames = var549;
-                } else {
-                    cdInst4 = new tool.Cooldown.CdInst(1262485504, var549);
-                    cd8.fastCheck.set(1262485504, cdInst4);
-                    cd8.cdList.push(cdInst4);
-                }
-            }
-        }
+        cd8._setF(1262485504, this.duration * this.getNoDodgeCancelRatio() * this.cd.baseFps, false);
         this.stopDodgeOnCliff = false;
         var pf: Platform = this.hero.get_pf();
         if (pf != null) {
@@ -1826,21 +1695,11 @@ class DodgeRoll extends tool.mainSkills.Dodge {
             return;
         }
         var heroCd: tool.Cooldown = this.hero.cd;
-        var get2: tool.Cooldown.CdInst = heroCd.fastCheck.get(377487360);
-        if (get2 != null) {
-            heroCd.cdList.remove(get2);
-            get2.frames = 0.0;
-            heroCd.fastCheck.remove(get2.k);
-        }
+        heroCd._unsetK(377487360);
         var hero2: en.Hero = this.hero;
         hero2.dx *= 0.5;
         var heroCd2: tool.Cooldown = this.hero.cd;
-        var get3: tool.Cooldown.CdInst = heroCd2.fastCheck.get(0);
-        if (get3 != null) {
-            heroCd2.cdList.remove(get3);
-            get3.frames = 0.0;
-            heroCd2.fastCheck.remove(get3.k);
-        }
+        heroCd2._unsetK(0);
     }
 
     public override function onCancelOtherSkill(heroSkill: tool.Cooldown.HeroMainSkill): Void {
@@ -2010,74 +1869,17 @@ class DodgeRoll extends tool.mainSkills.Dodge {
     }
 
     public function extendDodgeRoll(sec: Float): Void {
-        var cdInst: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         this.hero.setAffectS(3, sec);
         var cd2: tool.Cooldown = this.cd;
-        var var21: Float = Math.ffloor(sec * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(721420288);
-        if (get2 == null || !(var21 < get2.frames) || !false) {
-            if (var21 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var21;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(721420288, var21);
-                    cd2.fastCheck.set(721420288, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(721420288, sec * this.cd.baseFps, false);
         var cd3: tool.Cooldown = this.cd;
-        var var43: Float = Math.ffloor(sec * this.cd.baseFps * 1000.0) / 1000.0;
-        var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(719323136);
-        if (get3 == null || !(var43 < get3.frames) || !false) {
-            if (var43 <= 0.0 && get3 != null) {
-                if (get3 != null) {
-                    cd3.cdList.remove(get3);
-                    get3.frames = 0.0;
-                    cd3.fastCheck.remove(get3.k);
-                }
-            } else {
-                if (get3 != null) {
-                    get3.frames = var43;
-                } else {
-                    cdInst2 = new tool.Cooldown.CdInst(719323136, var43);
-                    cd3.fastCheck.set(719323136, cdInst2);
-                    cd3.cdList.push(cdInst2);
-                }
-            }
-        }
+        cd3._setF(719323136, sec * this.cd.baseFps, false);
         this.hero.disableRepellingForS(sec, null);
     }
 
     public function onBackpackWeaponHit(weapon: tool.Cooldown.Weapon, target: Entity): Void {
-        var cdInst: tool.Cooldown.CdInst;
         var targetCd: tool.Cooldown = target.cd;
-        var var20: Float = Math.ffloor(this.cooldown * target.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = targetCd.fastCheck.get(1237319680);
-        if (get2 == null || !(var20 < get2.frames) || !false) {
-            if (var20 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    targetCd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    targetCd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var20;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1237319680, var20);
-                    targetCd.fastCheck.set(1237319680, cdInst);
-                    targetCd.cdList.push(cdInst);
-                }
-            }
-        }
+        targetCd._setF(1237319680, this.cooldown * target.cd.baseFps, false);
     }
 
     public override function onAffectChange(x: Int, isActive: Bool): Void {

@@ -172,37 +172,9 @@ class RiskOfRainRoom extends LoreManager {
     }
 
     public override function postUpdate(dt: Float): Void {
-        var var13: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         super.postUpdate(dt);
         this.tw.update(dt);
-        var cd2: tool.Cooldown = this.cd;
-        var var30: Float = 0.1 * this.cd.baseFps;
-        if (cd2.fastCheck.exists(853540864)) {
-            var13 = true;
-        } else {
-            var var33: Float = Math.ffloor(var30 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(853540864);
-            if (get2 == null || !(var33 < get2.frames) || !false) {
-                if (var33 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var33;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(853540864, var33);
-                        cd2.fastCheck.set(853540864, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
-            var13 = false;
-        }
-        if (!var13) {
+        if (!this.cd._hasSetF(853540864, 0.1 * this.cd.baseFps, false)) {
             var var60: Float = this.droneLightSpr.alpha + Math.random() * 0.5 * (Std.random(2) * 2 - 1);
             this.droneLightSpr.alpha = (var60 < 0.0 ? 0.0 : (var60 > 1.0 ? 1.0 : var60));
         }

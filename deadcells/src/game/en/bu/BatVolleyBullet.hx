@@ -23,7 +23,6 @@ class BatVolleyBullet extends en.Bullet {
     public var alphaTween: Tween;
 
     public function new(from: en.Hero, atk: tool.atk.AttackData, ang: Float, spd: Float, dir: Int, bigBrains: Bool = false) {
-        var cdInst: tool.Cooldown.CdInst;
         this.hitWallCount = 0;
         this.theta = 0.0;
         this.hasHit = false;
@@ -38,25 +37,7 @@ class BatVolleyBullet extends en.Bullet {
         this.dir = var41;
         super.initOrigin(from.get_shootX(), from.get_shootY());
         var cd2: tool.Cooldown = this.cd;
-        var var53: Float = Math.ffloor(cast(this.itemInf.props.duration, Float) * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1035993088);
-        if (get2 == null || !(var53 < get2.frames) || !false) {
-            if (var53 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var53;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1035993088, var53);
-                    cd2.fastCheck.set(1035993088, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(1035993088, cast(this.itemInf.props.duration, Float) * this.cd.baseFps, false);
         this.isAlwaysUpdated = true;
         this.bigBrains = bigBrains;
         this.hitSound = (cast hxd.Res.get_loader().loadCache("sfx/enm/enm_zmb_dmg.wav", hxd.res.Sound) : hxd.res.Sound);

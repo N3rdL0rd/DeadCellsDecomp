@@ -160,52 +160,13 @@ class TimedDoor extends en.inter.Door {
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
-        var var15: Bool;
-        var var46: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var62: Bool;
         var byCd: tool.Cooldown;
         var byCd2: tool.Cooldown;
         var get3: tool.Cooldown.CdInst;
         var var84: Float;
-        var var96: Float;
-        var get4: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         super.onActivate(by, lp);
         var var38: Float = this.limitS - this._level.game.data.gameTimeS;
-        if ((var38 < 0.0 ? 0.0 : var38) <= 0.0) {
-            var cd2: tool.Cooldown = this.cd;
-            var var43: Float = 0.4 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(1115684864)) {
-                var15 = true;
-            } else {
-                var46 = Math.ffloor(var43 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(1115684864);
-                if (get2 == null || !(var46 < get2.frames) || !false) {
-                    if (var46 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var46;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(1115684864, var46);
-                            cd2.fastCheck.set(1115684864, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var15 = false;
-            }
-            var62 = !var15;
-        } else {
-            var62 = false;
-        }
-        if (var62 && !this.cd.fastCheck.exists(1117782016)) {
+        if ((var38 < 0.0 ? 0.0 : var38) <= 0.0 && !this.cd._hasSetF(1115684864, 0.4 * this.cd.baseFps, false) && !this.cd.fastCheck.exists(1117782016)) {
             var var75: String = GetText.inlineL113(Lang.t, "Cette porte a été condamnée il y a ::time::. Dommage...", { _time: Lang.ftime(this._level.game.data.gameTimeS - this.limitS, true, null) });
             if (by.life > 0 && !by.destroyed) {
                 by.say(var75, null, null, null);
@@ -218,25 +179,7 @@ class TimedDoor extends en.inter.Door {
                     } else {
                         var84 = get3.frames;
                     }
-                    var96 = Math.ffloor(var84 / by.cd.baseFps * 0.7 * byCd2.baseFps * 1000.0) / 1000.0;
-                    get4 = byCd.fastCheck.get(226492416);
-                    if (get4 == null || !(var96 < get4.frames) || !false) {
-                        if (var96 <= 0.0 && get4 != null) {
-                            if (get4 != null) {
-                                byCd.cdList.remove(get4);
-                                get4.frames = 0.0;
-                                byCd.fastCheck.remove(get4.k);
-                            }
-                        } else {
-                            if (get4 != null) {
-                                get4.frames = var96;
-                            } else {
-                                cdInst2 = new tool.Cooldown.CdInst(226492416, var96);
-                                byCd.fastCheck.set(226492416, cdInst2);
-                                byCd.cdList.push(cdInst2);
-                            }
-                        }
-                    }
+                    byCd._setF(226492416, var84 / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
                     by.lastSay.hideBg();
                     by.lastSay.tf.set_textColor(16777215);
                 }
@@ -590,41 +533,20 @@ class TimedDoor extends en.inter.Door {
     }
 
     public override function fixedUpdate(): Void {
-        var cd2: tool.Cooldown;
-        var var80: Float;
-        var var21: Bool;
-        var var84: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var tw2: Tweenie;
         var var30: (Void -> Dynamic);
         var var31: (Void -> Float);
         var var32: ((Dynamic) -> Void);
         var var33: ((Float) -> Void);
         var _tween: Tween;
-        var cd3: tool.Cooldown;
-        var var109: Float;
-        var var39: Bool;
-        var var116: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var var164: Bool;
         var var173: Float;
         var var175: Float;
         var var184: Float;
         var var197: Float;
         var cd4: tool.Cooldown;
-        var var257: Float;
-        var get4: tool.Cooldown.CdInst;
-        var cdInst3: tool.Cooldown.CdInst;
         var cd5: tool.Cooldown;
-        var var285: Float;
-        var get5: tool.Cooldown.CdInst;
-        var cdInst4: tool.Cooldown.CdInst;
         var cd6: tool.Cooldown;
-        var var314: Float;
-        var get6: tool.Cooldown.CdInst;
-        var cdInst5: tool.Cooldown.CdInst;
         super.fixedUpdate();
         this.permanentLT.offY = -40.0 * this._level.scroller.scaleY;
         var var66: Float = this.limitS - this._level.game.data.gameTimeS;
@@ -634,33 +556,7 @@ class TimedDoor extends en.inter.Door {
             this.pText.set_textColor(9226015);
         } else {
             if (this._level.game.data.gameTimeS >= this.limitS) {
-                cd2 = this.cd;
-                var80 = 99999.0 * this.cd.baseFps;
-                if (cd2.fastCheck.exists(796917760)) {
-                    var21 = true;
-                } else {
-                    var84 = Math.ffloor(var80 * 1000.0) / 1000.0;
-                    get2 = cd2.fastCheck.get(796917760);
-                    if (get2 == null || !(var84 < get2.frames) || !false) {
-                        if (var84 <= 0.0 && get2 != null) {
-                            if (get2 != null) {
-                                cd2.cdList.remove(get2);
-                                get2.frames = 0.0;
-                                cd2.fastCheck.remove(get2.k);
-                            }
-                        } else {
-                            if (get2 != null) {
-                                get2.frames = var84;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(796917760, var84);
-                                cd2.fastCheck.set(796917760, cdInst);
-                                cd2.cdList.push(cdInst);
-                            }
-                        }
-                    }
-                    var21 = false;
-                }
-                if (!var21) {
+                if (!this.cd._hasSetF(796917760, 99999.0 * this.cd.baseFps, false)) {
                     tw2 = this.tw;
                     var30 = () -> this.fxOpenFactor;
                     if (var30 == null) {
@@ -674,33 +570,7 @@ class TimedDoor extends en.inter.Door {
                     this._level.fx.timedDoorCondemned(this);
                     this.updateDoorLights();
                 }
-                cd3 = this.cd;
-                var109 = 0.03 * this.cd.baseFps;
-                if (cd3.fastCheck.exists(1119879168)) {
-                    var39 = true;
-                } else {
-                    var116 = Math.ffloor(var109 * 1000.0) / 1000.0;
-                    get3 = cd3.fastCheck.get(1119879168);
-                    if (get3 == null || !(var116 < get3.frames) || !false) {
-                        if (var116 <= 0.0 && get3 != null) {
-                            if (get3 != null) {
-                                cd3.cdList.remove(get3);
-                                get3.frames = 0.0;
-                                cd3.fastCheck.remove(get3.k);
-                            }
-                        } else {
-                            if (get3 != null) {
-                                get3.frames = var116;
-                            } else {
-                                cdInst2 = new tool.Cooldown.CdInst(1119879168, var116);
-                                cd3.fastCheck.set(1119879168, cdInst2);
-                                cd3.cdList.push(cdInst2);
-                            }
-                        }
-                    }
-                    var39 = false;
-                }
-                if (!var39) {
+                if (!this.cd._hasSetF(1119879168, 0.03 * this.cd.baseFps, false)) {
                     this._level.fx.timedDoorCondemnedState(this);
                 }
                 this.pText.set_text(Lang.t.untranslated(""));
@@ -736,65 +606,11 @@ class TimedDoor extends en.inter.Door {
                     audioRecv.playEventAt((cast loader.loadCache("sfx/inter/door_speed.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
                     this.frozenTime = this.limitS - this._level.game.data.gameTimeS + 1.0;
                     cd4 = this.cd;
-                    var257 = Math.ffloor(0.8 * this.cd.baseFps * 1000.0) / 1000.0;
-                    get4 = cd4.fastCheck.get(1121976320);
-                    if (get4 == null || !(var257 < get4.frames) || !false) {
-                        if (var257 <= 0.0 && get4 != null) {
-                            if (get4 != null) {
-                                cd4.cdList.remove(get4);
-                                get4.frames = 0.0;
-                                cd4.fastCheck.remove(get4.k);
-                            }
-                        } else {
-                            if (get4 != null) {
-                                get4.frames = var257;
-                            } else {
-                                cdInst3 = new tool.Cooldown.CdInst(1121976320, var257);
-                                cd4.fastCheck.set(1121976320, cdInst3);
-                                cd4.cdList.push(cdInst3);
-                            }
-                        }
-                    }
+                    cd4._setF(1121976320, 0.8 * this.cd.baseFps, false);
                     cd5 = this.cd;
-                    var285 = Math.ffloor(1.2 * this.cd.baseFps * 1000.0) / 1000.0;
-                    get5 = cd5.fastCheck.get(914358272);
-                    if (get5 == null || !(var285 < get5.frames) || !false) {
-                        if (var285 <= 0.0 && get5 != null) {
-                            if (get5 != null) {
-                                cd5.cdList.remove(get5);
-                                get5.frames = 0.0;
-                                cd5.fastCheck.remove(get5.k);
-                            }
-                        } else {
-                            if (get5 != null) {
-                                get5.frames = var285;
-                            } else {
-                                cdInst4 = new tool.Cooldown.CdInst(914358272, var285);
-                                cd5.fastCheck.set(914358272, cdInst4);
-                                cd5.cdList.push(cdInst4);
-                            }
-                        }
-                    }
+                    cd5._setF(914358272, 1.2 * this.cd.baseFps, false);
                     cd6 = this.cd;
-                    var314 = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-                    get6 = cd6.fastCheck.get(1117782016);
-                    if (get6 == null || !(var314 < get6.frames) || !false) {
-                        if (var314 <= 0.0 && get6 != null) {
-                            if (get6 != null) {
-                                cd6.cdList.remove(get6);
-                                get6.frames = 0.0;
-                                cd6.fastCheck.remove(get6.k);
-                            }
-                        } else {
-                            if (get6 != null) {
-                                get6.frames = var314;
-                            } else {
-                                cdInst5 = new tool.Cooldown.CdInst(1117782016, var314);
-                                cd6.fastCheck.set(1117782016, cdInst5);
-                                cd6.cdList.push(cdInst5);
-                            }
-                        }
-                    }
+                    cd6._setF(1117782016, 99999.0 * this.cd.baseFps, false);
                     if (this._level.game.data._twitchMode && Main.ME.options.twitchCommentary) {
                         new tool.vote.Praise(GetText.inlineL113(Lang.t, "Porte minutée ouverte !", null));
                     }

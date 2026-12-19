@@ -34,7 +34,6 @@ class PureNail extends tool.Cooldown.Weapon {
         var owner4: en.Hero;
         var ownerBdy: Float;
         var owner5: en.Hero;
-        var cdInst: tool.Cooldown.CdInst;
         super.onExecute();
         this.owner._level.viewport.bumpDir(this.owner.dir, 0.3);
         var anyHit: Bool = false;
@@ -87,25 +86,7 @@ class PureNail extends tool.Cooldown.Weapon {
         }
         var ownerCd: tool.Cooldown = this.owner.cd;
         var ownerCd2: tool.Cooldown = this.owner.cd;
-        var var91: Float = Math.ffloor(super.get_curSkillInf().lockCtrlAfter * ownerCd2.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = ownerCd.fastCheck.get(1421869056);
-        if (get2 == null || !(var91 < get2.frames) || !false) {
-            if (var91 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    ownerCd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    ownerCd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var91;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1421869056, var91);
-                    ownerCd.fastCheck.set(1421869056, cdInst);
-                    ownerCd.cdList.push(cdInst);
-                }
-            }
-        }
+        ownerCd._setF(1421869056, super.get_curSkillInf().lockCtrlAfter * ownerCd2.baseFps, false);
         return anyHit;
     }
 

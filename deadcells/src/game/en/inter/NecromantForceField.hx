@@ -66,8 +66,6 @@ class NecromantForceField extends en.Interactive {
         var var13: LevelMap;
         var cx2: Int;
         var var37: Int;
-        var cdInst: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         super(lvl, x, y);
         this.closed = false;
         this.radius = 12.0;
@@ -93,45 +91,9 @@ class NecromantForceField extends en.Interactive {
         super.disableAllPhysics();
         this.applyCollisions();
         var cd2: tool.Cooldown = this.cd;
-        var var63: Float = Math.ffloor(lifeDuration * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1895825408);
-        if (get2 == null || !(var63 < get2.frames) || !false) {
-            if (var63 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var63;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1895825408, var63);
-                    cd2.fastCheck.set(1895825408, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(1895825408, lifeDuration * this.cd.baseFps, false);
         var cd3: tool.Cooldown = this.cd;
-        var var86: Float = Math.ffloor(invulnerabilityDuration * this.cd.baseFps * 1000.0) / 1000.0;
-        var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(1897922560);
-        if (get3 == null || !(var86 < get3.frames) || !false) {
-            if (var86 <= 0.0 && get3 != null) {
-                if (get3 != null) {
-                    cd3.cdList.remove(get3);
-                    get3.frames = 0.0;
-                    cd3.fastCheck.remove(get3.k);
-                }
-            } else {
-                if (get3 != null) {
-                    get3.frames = var86;
-                } else {
-                    cdInst2 = new tool.Cooldown.CdInst(1897922560, var86);
-                    cd3.fastCheck.set(1897922560, cdInst2);
-                    cd3.cdList.push(cdInst2);
-                }
-            }
-        }
+        cd3._setF(1897922560, invulnerabilityDuration * this.cd.baseFps, false);
         super.initLife(99999.0, null);
         super.setAffectS(25, 99999.0);
         super.setAffectS(26, 99999.0);
@@ -540,11 +502,6 @@ class NecromantForceField extends en.Interactive {
         var var3: Bool;
         var var8: Bool;
         var var12: Bool;
-        var var17: Bool;
-        var var176: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var192: Bool;
         var p: HParticle;
         var var235: Float;
         var var241: Float;
@@ -658,38 +615,7 @@ class NecromantForceField extends en.Interactive {
             this.open();
             this.destroy();
         }
-        if (this.closed) {
-            var cd2: tool.Cooldown = this.cd;
-            var var169: Float = 0.04 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(1006632960)) {
-                var17 = true;
-            } else {
-                var176 = Math.ffloor(var169 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(1006632960);
-                if (get2 == null || !(var176 < get2.frames) || !false) {
-                    if (var176 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var176;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(1006632960, var176);
-                            cd2.fastCheck.set(1006632960, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var17 = false;
-            }
-            var192 = !var17;
-        } else {
-            var192 = false;
-        }
-        if (var192) {
+        if (this.closed && !this.cd._hasSetF(1006632960, 0.04 * this.cd.baseFps, false)) {
             var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
             var sqrt: ((Float) -> Float) = Math.sqrt;
             var sin: ((Float) -> Float) = Math.sin;

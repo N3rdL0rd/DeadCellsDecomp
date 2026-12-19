@@ -173,7 +173,6 @@ class EliteShrine extends en.Interactive {
         var r: Room;
         var var66: String;
         var overrideMusic: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         var var51: (Void -> Float);
         var var53: ((Float) -> Void);
         this.used = true;
@@ -224,25 +223,7 @@ class EliteShrine extends en.Interactive {
         }
         this._level.fx.eliteShrineSpawn((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 13132599, 1.6);
         var cd2: tool.Cooldown = this.cd;
-        var var113: Float = Math.ffloor(1.6 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(874512384);
-        if (get2 == null || !(var113 < get2.frames) || !false) {
-            if (var113 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var113;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(874512384, var113);
-                    cd2.fastCheck.set(874512384, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(874512384, 1.6 * this.cd.baseFps, false);
         super.removeAllLights(false);
         this._level.viewport.shakeS(0.3, 0.3, 1.6);
         FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 16711680, 360.0, cast 4, cast 3, null);

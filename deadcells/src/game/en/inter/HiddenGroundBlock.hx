@@ -192,7 +192,6 @@ class HiddenGroundBlock extends en.Interactive {
         var var100: Bool;
         var var29: h2d.Tile = cast null;
         var var181: Int;
-        var cdInst: tool.Cooldown.CdInst;
         var var64: LibGroup;
         var var225: String;
         var pivot2: SpritePivot;
@@ -296,25 +295,7 @@ class HiddenGroundBlock extends en.Interactive {
         e.dx = var179 * var181;
         e.dy = -(0.6 + Math.random() * 0.09999999999999998);
         var eCd: tool.Cooldown = e.cd;
-        var var202: Float = Math.ffloor(99999.0 * e.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = eCd.fastCheck.get(234881024);
-        if (get2 == null || !(var202 < get2.frames) || !false) {
-            if (var202 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    eCd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    eCd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var202;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(234881024, var202);
-                    eCd.fastCheck.set(234881024, cdInst);
-                    eCd.cdList.push(cdInst);
-                }
-            }
-        }
+        eCd._setF(234881024, 99999.0 * e.cd.baseFps, false);
         e.minimapTracking();
         var spr2: HSprite = this.spr;
         var slib2: SpriteLib = this._level.slib;
@@ -405,12 +386,7 @@ class HiddenGroundBlock extends en.Interactive {
         }
         if (var313) {
             var heroCd: tool.Cooldown = this._level.game.hero.cd;
-            var get3: tool.Cooldown.CdInst = heroCd.fastCheck.get(427819008);
-            if (get3 != null) {
-                heroCd.cdList.remove(get3);
-                get3.frames = 0.0;
-                heroCd.fastCheck.remove(get3.k);
-            }
+            heroCd._unsetK(427819008);
         }
         if (this.outlineShader != null) {
             this.outlineShader.color__.w = 0.0;
@@ -489,11 +465,6 @@ class HiddenGroundBlock extends en.Interactive {
     }
 
     public override function postUpdate(): Void {
-        var var14: Bool;
-        var var93: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var109: Bool;
         var e: tool.Team.TeamIterator;
         var var111: tool.Team;
         var e1: Entity;
@@ -509,21 +480,11 @@ class HiddenGroundBlock extends en.Interactive {
         var gameHero: en.Hero;
         var var181: Bool;
         var heroCd: tool.Cooldown;
-        var var198: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var gameHero2: en.Hero;
         var var334: Float;
         var var336: Float;
         var var346: Float;
         var var361: Float;
-        var cd3: tool.Cooldown;
-        var var371: Float;
-        var var45: Bool;
-        var var379: Float;
-        var get4: tool.Cooldown.CdInst;
-        var cdInst3: tool.Cooldown.CdInst;
-        var var399: Bool;
         super.postUpdate();
         var spr2: HSprite = this.spr;
         spr2.posChanged = true;
@@ -545,38 +506,7 @@ class HiddenGroundBlock extends en.Interactive {
         var back3: HSprite = this.back;
         back3.posChanged = true;
         back3.scaleX = this.spr.scaleX;
-        if (this.item != null) {
-            var cd2: tool.Cooldown = this.cd;
-            var var87: Float = 0.1 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(396361728)) {
-                var14 = true;
-            } else {
-                var93 = Math.ffloor(var87 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(396361728);
-                if (get2 == null || !(var93 < get2.frames) || !false) {
-                    if (var93 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var93;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(396361728, var93);
-                            cd2.fastCheck.set(396361728, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var14 = false;
-            }
-            var109 = !var14;
-        } else {
-            var109 = false;
-        }
-        if (var109) {
+        if (this.item != null && !this.cd._hasSetF(396361728, 0.1 * this.cd.baseFps, false)) {
             var int: Float = 0.0;
             var max: Int = 9;
             if (this._team == null) {
@@ -624,25 +554,7 @@ class HiddenGroundBlock extends en.Interactive {
             }
             if (var181) {
                 heroCd = this._level.game.hero.cd;
-                var198 = Math.ffloor((cast 25) * this._level.game.hero.cd.baseFps * 1000.0) / 1000.0;
-                get3 = heroCd.fastCheck.get(427819008);
-                if (get3 == null || !(var198 < get3.frames) || !false) {
-                    if (var198 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            heroCd.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            heroCd.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var198;
-                        } else {
-                            cdInst2 = new tool.Cooldown.CdInst(427819008, var198);
-                            heroCd.fastCheck.set(427819008, cdInst2);
-                            heroCd.cdList.push(cdInst2);
-                        }
-                    }
-                }
+                heroCd._setF(427819008, (cast 25) * this._level.game.hero.cd.baseFps, false);
             }
             var var223: Float = Math.cos(pr.Game.ME.ftime * 0.12 * int);
             this.rune.alpha = 0.4 * int + var223 * int * 0.1;
@@ -680,38 +592,7 @@ class HiddenGroundBlock extends en.Interactive {
                     }
                     var334 = Math.sqrt(var336);
                 }
-                if (var334 <= 6.0) {
-                    cd3 = this.cd;
-                    var371 = 2.0 * this.cd.baseFps;
-                    if (cd3.fastCheck.exists(398458880)) {
-                        var45 = true;
-                    } else {
-                        var379 = Math.ffloor(var371 * 1000.0) / 1000.0;
-                        get4 = cd3.fastCheck.get(398458880);
-                        if (get4 == null || !(var379 < get4.frames) || !false) {
-                            if (var379 <= 0.0 && get4 != null) {
-                                if (get4 != null) {
-                                    cd3.cdList.remove(get4);
-                                    get4.frames = 0.0;
-                                    cd3.fastCheck.remove(get4.k);
-                                }
-                            } else {
-                                if (get4 != null) {
-                                    get4.frames = var379;
-                                } else {
-                                    cdInst3 = new tool.Cooldown.CdInst(398458880, var379);
-                                    cd3.fastCheck.set(398458880, cdInst3);
-                                    cd3.cdList.push(cdInst3);
-                                }
-                            }
-                        }
-                        var45 = false;
-                    }
-                    var399 = !var45;
-                } else {
-                    var399 = false;
-                }
-                if (var399) {
+                if (var334 <= 6.0 && !this.cd._hasSetF(398458880, 2.0 * this.cd.baseFps, false)) {
                     this._level.fx.secretHint(this.rune.x, this.rune.y, 33023, 1.0);
                 }
             }
@@ -727,8 +608,6 @@ class HiddenGroundBlock extends en.Interactive {
     }
 
     public override function fixedUpdate(): Void {
-        var var20: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         super.fixedUpdate();
         if (this.cachedLights != null && this.cachedLights.length > 0) {
             var var5: tool.EntityLight = this.cachedLights[0];
@@ -736,33 +615,7 @@ class HiddenGroundBlock extends en.Interactive {
             var5.invalidateDebug = true;
             var5.l.shader.decayStart__ = var30;
         }
-        var cd2: tool.Cooldown = this.cd;
-        var cdBaseFps: Float = this.cd.baseFps;
-        if (cd2.fastCheck.exists(452984832)) {
-            var20 = true;
-        } else {
-            var var38: Float = Math.ffloor(cdBaseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(452984832);
-            if (get2 == null || !(var38 < get2.frames) || !false) {
-                if (var38 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var38;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(452984832, var38);
-                        cd2.fastCheck.set(452984832, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
-            var20 = false;
-        }
-        if (!var20) {
+        if (!this.cd._hasSetF(452984832, this.cd.baseFps, false)) {
             this.patchUsingOptions();
         }
     }

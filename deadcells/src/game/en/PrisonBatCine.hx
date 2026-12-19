@@ -13,7 +13,6 @@ class PrisonBatCine extends Entity {
 
     public function new(lvl: pr.Level, x: Int, y: Int, dir: Int, big: Bool = true) {
         var var26: Float;
-        var cdInst: tool.Cooldown.CdInst;
         super(lvl, x, y);
         this.baseWeight = 0.0;
         super.disableAllPhysics(true);
@@ -32,25 +31,7 @@ class PrisonBatCine extends Entity {
         this.speed = var26;
         this.isAlwaysUpdated = true;
         var cd2: tool.Cooldown = this.cd;
-        var var36: Float = Math.ffloor(10.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1035993088);
-        if (get2 == null || !(var36 < get2.frames) || !false) {
-            if (var36 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var36;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1035993088, var36);
-                    cd2.fastCheck.set(1035993088, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(1035993088, 10.0 * this.cd.baseFps, false);
         this.colLayer = 32;
     }
 
@@ -97,9 +78,6 @@ class PrisonBatCine extends Entity {
 
     public override function onTouch(e: Entity): Void {
         var var16: Bool;
-        var var35: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var var48: Bool;
         var var53: Int;
         super.onTouch(e);
@@ -110,25 +88,7 @@ class PrisonBatCine extends Entity {
             if (cd2.fastCheck.exists(var30)) {
                 var16 = true;
             } else {
-                var35 = Math.ffloor(var31 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(var30);
-                if (get2 == null || !(var35 < get2.frames) || !false) {
-                    if (var35 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var35;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(var30, var35);
-                            cd2.fastCheck.set(var30, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
+                cd2._setF(var30, var31, false);
                 var16 = false;
             }
             var48 = !var16;

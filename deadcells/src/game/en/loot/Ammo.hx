@@ -171,7 +171,6 @@ class Ammo extends en.Loot {
     }
 
     public function stickToEntity(b: en.Bullet, e: Entity): Void {
-        var cdInst: tool.Cooldown.CdInst;
         var var40: Float = Math.atan2(b.dy + b.bdy, b.dx + b.bdx);
         var var41: Float = 0.0;
         while (var41 < -3.141592653589793) {
@@ -216,25 +215,7 @@ class Ammo extends en.Loot {
         this.dr = Math.random() * 0.1 * (Std.random(2) * 2 - 1);
         this.snappedEnt = e;
         var cd2: tool.Cooldown = this.cd;
-        var var163: Float = Math.ffloor((cast 12) * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(958398464);
-        if (get2 == null || !(var163 < get2.frames) || !false) {
-            if (var163 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var163;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(958398464, var163);
-                    cd2.fastCheck.set(958398464, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(958398464, (cast 12) * this.cd.baseFps, false);
         this.snapOff = { ox: (this.cx + this.xr) * 24.0 - (e.cx + e.xr) * 24.0, oy: (this.cy + this.yr) * 24.0 - (e.cy + e.yr) * 24.0, dir: e.dir };
         this._level.scroller.addChildAt(this.spr, Const.DP_ROOM_BACK);
         super.disableAllPhysics();
@@ -502,12 +483,7 @@ class Ammo extends en.Loot {
     public override function onOutOfGameChange(): Void {
         super.onOutOfGameChange();
         var cd2: tool.Cooldown = this.cd;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1889533952);
-        if (get2 != null) {
-            cd2.cdList.remove(get2);
-            get2.frames = 0.0;
-            cd2.fastCheck.remove(get2.k);
-        }
+        cd2._unsetK(1889533952);
     }
 
     public override function onFatalFallStart(delay: Float = 1.0): Void {
@@ -549,8 +525,6 @@ class Ammo extends en.Loot {
     }
 
     public override function postUpdate(): Void {
-        var var12: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         var snappedEnt4: Entity;
         var snappedEnt2: Entity;
         var var97: Float;
@@ -558,13 +532,6 @@ class Ammo extends en.Loot {
         var var116: Float;
         var snappedEnt3: Entity;
         var var28: Bool;
-        var cd3: tool.Cooldown;
-        var var134: Float;
-        var var30: Bool;
-        var var142: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
-        var var162: Bool;
         var ang2: Float;
         var var182: Float;
         var var189: Float;
@@ -578,33 +545,7 @@ class Ammo extends en.Loot {
         var sprScaleX: Float = this.spr.scaleX;
         spr2.posChanged = true;
         spr2.scaleX = (sprScaleX < 0.0 ? -sprScaleX : sprScaleX);
-        var cd2: tool.Cooldown = this.cd;
-        var var48: Float = 0.06 * this.cd.baseFps;
-        if (cd2.fastCheck.exists(-1688207360)) {
-            var12 = true;
-        } else {
-            var var53: Float = Math.ffloor(var48 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1688207360);
-            if (get2 == null || !(var53 < get2.frames) || !false) {
-                if (var53 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var53;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(-1688207360, var53);
-                        cd2.fastCheck.set(-1688207360, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
-            var12 = false;
-        }
-        if (!var12) {
+        if (!this.cd._hasSetF(-1688207360, 0.06 * this.cd.baseFps, false)) {
             this.doCustomFx();
         }
         if (this.magneting) {
@@ -633,38 +574,7 @@ class Ammo extends en.Loot {
                 } else {
                     var28 = true;
                 }
-                if (var28) {
-                    cd3 = this.cd;
-                    var134 = (0.1 + Math.random() * 0.1) * this.cd.baseFps;
-                    if (cd3.fastCheck.exists(413138944)) {
-                        var30 = true;
-                    } else {
-                        var142 = Math.ffloor(var134 * 1000.0) / 1000.0;
-                        get3 = cd3.fastCheck.get(413138944);
-                        if (get3 == null || !(var142 < get3.frames) || !false) {
-                            if (var142 <= 0.0 && get3 != null) {
-                                if (get3 != null) {
-                                    cd3.cdList.remove(get3);
-                                    get3.frames = 0.0;
-                                    cd3.fastCheck.remove(get3.k);
-                                }
-                            } else {
-                                if (get3 != null) {
-                                    get3.frames = var142;
-                                } else {
-                                    cdInst2 = new tool.Cooldown.CdInst(413138944, var142);
-                                    cd3.fastCheck.set(413138944, cdInst2);
-                                    cd3.cdList.push(cdInst2);
-                                }
-                            }
-                        }
-                        var30 = false;
-                    }
-                    var162 = !var30;
-                } else {
-                    var162 = false;
-                }
-                if (var162) {
+                if (var28 && !this.cd._hasSetF(413138944, (0.1 + Math.random() * 0.1) * this.cd.baseFps, false)) {
                     this.dr = Math.random() * 0.1 * (Std.random(2) * 2 - 1);
                     this.shakeRotSpd = 0.07;
                 }

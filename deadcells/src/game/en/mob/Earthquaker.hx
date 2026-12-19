@@ -307,13 +307,6 @@ class Earthquaker extends en.Mob {
         var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>;
         var glowShader: GlowKey;
         var cd2: tool.Cooldown;
-        var var54: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var27: Bool;
-        var var81: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var aSource2: Entity;
         var aSource: Entity;
         var var135: Int;
@@ -326,53 +319,9 @@ class Earthquaker extends en.Mob {
                 glowShader = (cast this.spr.getShader(GlowKey) : GlowKey);
                 glowShader.setGlowDatas(colorsData);
                 cd2 = this.cd;
-                var54 = Math.ffloor(0.06 * this.cd.baseFps * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(2088763392);
-                if (get2 == null || !(var54 < get2.frames) || !false) {
-                    if (var54 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var54;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(2088763392, var54);
-                            cd2.fastCheck.set(2088763392, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
+                cd2._setF(2088763392, 0.06 * this.cd.baseFps, false);
             }
-            var cd3: tool.Cooldown = this.cd;
-            var var74: Float = 0.1 * this.cd.baseFps;
-            if (cd3.fastCheck.exists(2090860544)) {
-                var27 = true;
-            } else {
-                var81 = Math.ffloor(var74 * 1000.0) / 1000.0;
-                get3 = cd3.fastCheck.get(2090860544);
-                if (get3 == null || !(var81 < get3.frames) || !false) {
-                    if (var81 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            cd3.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            cd3.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var81;
-                        } else {
-                            cdInst2 = new tool.Cooldown.CdInst(2090860544, var81);
-                            cd3.fastCheck.set(2090860544, cdInst2);
-                            cd3.cdList.push(cdInst2);
-                        }
-                    }
-                }
-                var27 = false;
-            }
-            if (!var27) {
+            if (!this.cd._hasSetF(2090860544, 0.1 * this.cd.baseFps, false)) {
                 super.colorBlink(16777215, 0.45, 0.1);
             }
             if (a.source != null && Std.is(a.source, en.Hero)) {
@@ -3585,9 +3534,6 @@ class Earthquaker extends en.Mob {
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         var var8: Array<Int>;
-        var input3: haxe.io.Bytes;
-        var inPos3: Int;
-        var var12: Int;
         var e0: Int;
         super.unserialize(__ctx);
         var var16: Int = __ctx.input.get(__ctx.inPos++);

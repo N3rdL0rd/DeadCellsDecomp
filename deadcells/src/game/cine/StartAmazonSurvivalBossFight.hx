@@ -132,26 +132,11 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
         var servante4: en.mob.AmazonSurvival = this.servante;
         pr.Game.ME.curLevel.fx.smokeBomb((servante9.cx + servante9.xr) * 24.0, (servante4.cy + servante4.yr) * 24.0 - servante4.hei * 0.5, 72.0, 16777215, null, null);
         var servanteCd3: tool.Cooldown = this.servante.cd;
-        var get4: tool.Cooldown.CdInst = servanteCd3.fastCheck.get(1044381696);
-        if (get4 != null) {
-            servanteCd3.cdList.remove(get4);
-            get4.frames = 0.0;
-            servanteCd3.fastCheck.remove(get4.k);
-        }
+        servanteCd3._unsetK(1044381696);
         var servanteCd4: tool.Cooldown = this.servante.cd;
-        var get5: tool.Cooldown.CdInst = servanteCd4.fastCheck.get(1046478848);
-        if (get5 != null) {
-            servanteCd4.cdList.remove(get5);
-            get5.frames = 0.0;
-            servanteCd4.fastCheck.remove(get5.k);
-        }
+        servanteCd4._unsetK(1046478848);
         var servanteCd5: tool.Cooldown = this.servante.cd;
-        var get6: tool.Cooldown.CdInst = servanteCd5.fastCheck.get(1048576000);
-        if (get6 != null) {
-            servanteCd5.cdList.remove(get6);
-            get6.frames = 0.0;
-            servanteCd5.fastCheck.remove(get6.k);
-        }
+        servanteCd5._unsetK(1048576000);
         this.servante.didIntroduce = true;
         var servante10: en.mob.AmazonSurvival = this.servante;
         var servante5: en.mob.AmazonSurvival = this.servante;
@@ -655,12 +640,7 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
     }, 0, null);
         this.cm.__add(function() {
         var servanteCd: tool.Cooldown = this.servante.cd;
-        var get2: tool.Cooldown.CdInst = servanteCd.fastCheck.get(1042284544);
-        if (get2 != null) {
-            servanteCd.cdList.remove(get2);
-            get2.frames = 0.0;
-            servanteCd.fastCheck.remove(get2.k);
-        }
+        servanteCd._unsetK(1042284544);
     }, 0, null);
         this.cm.__add(function() {
         var var7: (Void -> Float);

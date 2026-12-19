@@ -39,7 +39,6 @@ class KingScepter extends tool.Cooldown.Weapon {
     }
 
     public override function onExecute(): Bool {
-        var cdInst: tool.Cooldown.CdInst;
         super.onExecute();
         this.reset();
         this.owner.dy = 0.0;
@@ -49,26 +48,7 @@ class KingScepter extends tool.Cooldown.Weapon {
         play2.onEnd(() -> this.owner.spr.get_anim().play("AtkKingScepterLoop", null, null).loop(null));
         this.owner.bump(this.owner.dir * (cast(super.get_curSkillInf().props.bump, Float) * 0.6), 0.0, null);
         var ownerCd: tool.Cooldown = this.owner.cd;
-        var var14: Float = Math.ffloor(0.5 * this.owner.cd.baseFps * 1000.0);
-        var14 /= 1000.0;
-        var get2: tool.Cooldown.CdInst = ownerCd.fastCheck.get(69206016);
-        if (get2 == null || !(var14 < get2.frames) || !false) {
-            if (var14 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    ownerCd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    ownerCd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var14;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(69206016, var14);
-                    ownerCd.fastCheck.set(69206016, cdInst);
-                    ownerCd.cdList.push(cdInst);
-                }
-            }
-        }
+        ownerCd._setF(69206016, 0.5 * this.owner.cd.baseFps, false);
         this.owner.ignoreGround = null;
         this.owner.unlockControls();
         this.owner.lockControlsS(0.3);
@@ -95,28 +75,8 @@ class KingScepter extends tool.Cooldown.Weapon {
     }
 
     public function jumpAndStartSpin(e: Entity): Void {
-        var cdInst: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var ownerCd: tool.Cooldown = this.owner.cd;
-        var var37: Float = Math.ffloor(0.5 * this.owner.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = ownerCd.fastCheck.get(69206016);
-        if (get2 == null || !(var37 < get2.frames) || !false) {
-            if (var37 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    ownerCd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    ownerCd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var37;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(69206016, var37);
-                    ownerCd.fastCheck.set(69206016, cdInst);
-                    ownerCd.cdList.push(cdInst);
-                }
-            }
-        }
+        ownerCd._setF(69206016, 0.5 * this.owner.cd.baseFps, false);
         this.reset();
         this.owner.mainSkillsManager.cancelMainSkills(tool.mainSkills.Dodge);
         this.owner.mainSkillsManager.cancelMainSkills(tool.mainSkills.DiveAttack);
@@ -126,25 +86,7 @@ class KingScepter extends tool.Cooldown.Weapon {
         this.owner.spr.get_anim().play("AtkKingScepterSpin", null, null).loop(null);
         this.owner.setAffectS(13, 10.0);
         var ownerCd2: tool.Cooldown = this.owner.cd;
-        var var78: Float = Math.ffloor(10.0 * this.owner.cd.baseFps * 1000.0) / 1000.0;
-        var get3: tool.Cooldown.CdInst = ownerCd2.fastCheck.get(1264582656);
-        if (get3 == null || !(var78 < get3.frames) || !false) {
-            if (var78 <= 0.0 && get3 != null) {
-                if (get3 != null) {
-                    ownerCd2.cdList.remove(get3);
-                    get3.frames = 0.0;
-                    ownerCd2.fastCheck.remove(get3.k);
-                }
-            } else {
-                if (get3 != null) {
-                    get3.frames = var78;
-                } else {
-                    cdInst2 = new tool.Cooldown.CdInst(1264582656, var78);
-                    ownerCd2.fastCheck.set(1264582656, cdInst2);
-                    ownerCd2.cdList.push(cdInst2);
-                }
-            }
-        }
+        ownerCd2._setF(1264582656, 10.0 * this.owner.cd.baseFps, false);
         this.onOwnerTouch(e);
     }
 
@@ -153,12 +95,7 @@ class KingScepter extends tool.Cooldown.Weapon {
         this.reset();
         this.owner.removeAllAffects(13);
         var ownerCd: tool.Cooldown = this.owner.cd;
-        var get2: tool.Cooldown.CdInst = ownerCd.fastCheck.get(1264582656);
-        if (get2 != null) {
-            ownerCd.cdList.remove(get2);
-            get2.frames = 0.0;
-            ownerCd.fastCheck.remove(get2.k);
-        }
+        ownerCd._unsetK(1264582656);
     }
 
     public function onOwnerTouchGround(): Void {
@@ -169,9 +106,6 @@ class KingScepter extends tool.Cooldown.Weapon {
 
     public function onOwnerTouch(e: Entity): Void {
         var var14: Bool;
-        var var49: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var var62: Bool;
         if (Std.is(e, en.Mob) && this.owner.isOpponent(e) && e._targetable && e.canBeHitBy(this.owner) && this.spinning && this.spinCount > 0) {
             var ownerCd: tool.Cooldown = this.owner.cd;
@@ -180,25 +114,7 @@ class KingScepter extends tool.Cooldown.Weapon {
             if (ownerCd.fastCheck.exists(var45)) {
                 var14 = true;
             } else {
-                var49 = Math.ffloor(var10 * 1000.0) / 1000.0;
-                get2 = ownerCd.fastCheck.get(var45);
-                if (get2 == null || !(var49 < get2.frames) || !false) {
-                    if (var49 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            ownerCd.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            ownerCd.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var49;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(var45, var49);
-                            ownerCd.fastCheck.set(var45, cdInst);
-                            ownerCd.cdList.push(cdInst);
-                        }
-                    }
-                }
+                ownerCd._setF(var45, var10, false);
                 var14 = false;
             }
             var62 = !var14;
@@ -338,9 +254,6 @@ class KingScepter extends tool.Cooldown.Weapon {
         var var714: Int;
         var var718: Float;
         var var720: Bool;
-        var var725: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         if (e.canBeHitBy(this.owner)) {
             var owner2: en.Hero = this.owner;
             if (e == null) {
@@ -890,25 +803,7 @@ class KingScepter extends tool.Cooldown.Weapon {
                 if (ownerCd.fastCheck.exists(var714)) {
                     var720 = true;
                 } else {
-                    var725 = Math.ffloor(var718 * 1000.0) / 1000.0;
-                    get2 = ownerCd.fastCheck.get(var714);
-                    if (get2 == null || !(var725 < get2.frames) || !false) {
-                        if (var725 <= 0.0 && get2 != null) {
-                            if (get2 != null) {
-                                ownerCd.cdList.remove(get2);
-                                get2.frames = 0.0;
-                                ownerCd.fastCheck.remove(get2.k);
-                            }
-                        } else {
-                            if (get2 != null) {
-                                get2.frames = var725;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(var714, var725);
-                                ownerCd.fastCheck.set(var714, cdInst);
-                                ownerCd.cdList.push(cdInst);
-                            }
-                        }
-                    }
+                    ownerCd._setF(var714, var718, false);
                     var720 = false;
                 }
                 if (!var720) {
@@ -919,11 +814,6 @@ class KingScepter extends tool.Cooldown.Weapon {
     }
 
     public override function fixedUpdate(): Void {
-        var var17: Bool;
-        var var58: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var74: Bool;
         var e: tool.Team.TeamIterator;
         var var93: tool.Team;
         var e1: Entity;
@@ -939,38 +829,7 @@ class KingScepter extends tool.Cooldown.Weapon {
             var owner2: en.Hero = this.owner;
             owner2.dy *= cast(this.itemInf.props.speed, Float);
         }
-        if (this.spinning) {
-            var cd2: tool.Cooldown = this.cd;
-            var var9: Float = cast(this.itemInf.props.tick, Float) * this.cd.baseFps;
-            if (cd2.fastCheck.exists(1375731712)) {
-                var17 = true;
-            } else {
-                var58 = Math.ffloor(var9 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(1375731712);
-                if (get2 == null || !(var58 < get2.frames) || !false) {
-                    if (var58 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var58;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(1375731712, var58);
-                            cd2.fastCheck.set(1375731712, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var17 = false;
-            }
-            var74 = !var17;
-        } else {
-            var74 = false;
-        }
-        if (var74) {
+        if (this.spinning && !this.cd._hasSetF(1375731712, cast(this.itemInf.props.tick, Float) * this.cd.baseFps, false)) {
             if (this.item.hasAffix("SpinToWin")) {
                 this.owner.setAffectS(5, cast(this.itemInf.props.tick, Float) * 2.0);
             }

@@ -361,29 +361,10 @@ class Tick extends en.Mob {
     }
 
     public override function onLand(floors: Float): Void {
-        var cdInst: tool.Cooldown.CdInst;
         super.onLand(floors);
         this.spr.get_anim().stopWithStateAnims();
         var cd2: tool.Cooldown = this.cd;
-        var var21: Float = Math.ffloor(0.1 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(65011712);
-        if (get2 == null || !(var21 < get2.frames) || !false) {
-            if (var21 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var21;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(65011712, var21);
-                    cd2.fastCheck.set(65011712, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(65011712, 0.1 * this.cd.baseFps, false);
     }
 
     public override function onAffectChange(x: Int, isActive: Bool): Void {
@@ -422,39 +403,15 @@ class Tick extends en.Mob {
         return;
     };
         atk.dynOnChargeComplete = () -> {
-        var cdInst: tool.Cooldown.CdInst;
         this.get_mvWalk().hJump(this.dir * cast(inf.props.distance, Float), cast(inf.props.height, Float), cast(inf.props.speed, Float), false);
         var cd2: tool.Cooldown = this.cd;
-        var var39: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1956642816);
-        if (get2 == null || !(var39 < get2.frames) || !false) {
-            if (var39 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var39;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1956642816, var39);
-                    cd2.fastCheck.set(1956642816, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(1956642816, 99999.0 * this.cd.baseFps, false);
         this.nextShot = this.shotRatio;
         return;
     };
         atk.dynOnInterrupt = function(_arg: Float) {
         var arg0Cd: tool.Cooldown = this.cd;
-        var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(1956642816);
-        if (get2 != null) {
-            arg0Cd.cdList.remove(get2);
-            get2.frames = 0.0;
-            arg0Cd.fastCheck.remove(get2.k);
-        }
+        arg0Cd._unsetK(1956642816);
     };
         atk.canUse = () -> {
         var var3: Float;
@@ -492,12 +449,7 @@ class Tick extends en.Mob {
     public override function onTouchGround(): Void {
         super.onTouchGround();
         var cd2: tool.Cooldown = this.cd;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1956642816);
-        if (get2 != null) {
-            cd2.cdList.remove(get2);
-            get2.frames = 0.0;
-            cd2.fastCheck.remove(get2.k);
-        }
+        cd2._unsetK(1956642816);
     }
 
     public override function fixedUpdate(): Void {
@@ -545,7 +497,6 @@ class Tick extends en.Mob {
     public override function reveal(): Void {
         var var5: Int;
         var var58: Float;
-        var cdInst: tool.Cooldown.CdInst;
         if (!this.hidden) {
             return;
         }
@@ -577,25 +528,7 @@ class Tick extends en.Mob {
         } else {
             var58 = get2.frames;
         }
-        var var70: Float = Math.ffloor(var58 / this.cd.baseFps * 0.75 * cd3.baseFps * 1000.0) / 1000.0;
-        var get3: tool.Cooldown.CdInst = cd2.fastCheck.get(260046848);
-        if (get3 == null || !(var70 < get3.frames) || !false) {
-            if (var70 <= 0.0 && get3 != null) {
-                if (get3 != null) {
-                    cd2.cdList.remove(get3);
-                    get3.frames = 0.0;
-                    cd2.fastCheck.remove(get3.k);
-                }
-            } else {
-                if (get3 != null) {
-                    get3.frames = var70;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(260046848, var70);
-                    cd2.fastCheck.set(260046848, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(260046848, var58 / this.cd.baseFps * 0.75 * cd3.baseFps, false);
     }
 
     public override function onDetectRevealer(h: en.Hero): Void {

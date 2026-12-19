@@ -333,29 +333,10 @@ class Stomper extends en.Mob {
     }
 
     public override function applyAttackResult(a: tool.atk.AttackData): Void {
-        var cdInst: tool.Cooldown.CdInst;
         super.applyAttackResult(a);
         if (a.hitResult == HitResult.Block) {
             var cd2: tool.Cooldown = this.cd;
-            var var21: Float = Math.ffloor(0.1 * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-2065694720);
-            if (get2 == null || !(var21 < get2.frames) || !false) {
-                if (var21 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var21;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(-2065694720, var21);
-                        cd2.fastCheck.set(-2065694720, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(-2065694720, 0.1 * this.cd.baseFps, false);
         }
     }
 
@@ -494,7 +475,6 @@ class Stomper extends en.Mob {
         s.dynOnExecute = (inf) -> {
         var var9: Float;
         var d: Float;
-        var cdInst: tool.Cooldown.CdInst;
         var propsDistance: Float = cast(inf1.props.distance, Float);
         if (this.aTarget == null) {
             var9 = 999.0;
@@ -509,25 +489,7 @@ class Stomper extends en.Mob {
         }
         this.get_mvWalk().hJump(this.dir * d, cast(inf1.props.height, Float), cast(inf1.props.speed, Float), false);
         var cd2: tool.Cooldown = this.cd;
-        var var61: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1226833920);
-        if (get2 == null || !(var61 < get2.frames) || !false) {
-            if (var61 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var61;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1226833920, var61);
-                    cd2.fastCheck.set(1226833920, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(1226833920, 99999.0 * this.cd.baseFps, false);
         this.spr.get_anim().stopWithStateAnims();
         s.playReleaseSfx(null, null, false, 0.0, null);
         return;
@@ -545,40 +507,16 @@ class Stomper extends en.Mob {
     }
 
     public override function onLand(floors: Float): Void {
-        var cdInst: tool.Cooldown.CdInst;
         super.onLand(floors);
         if (this.cd.fastCheck.exists(1226833920)) {
             this._level.viewport.bumpAng(1.57, cast 2);
             this._level.viewport.shakeS(0.0, 0.3, 1.0);
             var cd2: tool.Cooldown = this.cd;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1226833920);
-            if (get2 != null) {
-                cd2.cdList.remove(get2);
-                get2.frames = 0.0;
-                cd2.fastCheck.remove(get2.k);
-            }
+            cd2._unsetK(1226833920);
             super.getOldSkill("jump").playHitSfx(null, null, false, 0.0, null);
             var t: Float = this.jumpInf.lockAiAfter;
             var cd3: tool.Cooldown = this.cd;
-            var var46: Float = Math.ffloor(t * this.cd.baseFps * 1000.0) / 1000.0;
-            var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(-2063597568);
-            if (get3 == null || !(var46 < get3.frames) || !false) {
-                if (var46 <= 0.0 && get3 != null) {
-                    if (get3 != null) {
-                        cd3.cdList.remove(get3);
-                        get3.frames = 0.0;
-                        cd3.fastCheck.remove(get3.k);
-                    }
-                } else {
-                    if (get3 != null) {
-                        get3.frames = var46;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(-2063597568, var46);
-                        cd3.fastCheck.set(-2063597568, cdInst);
-                        cd3.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd3._setF(-2063597568, t * this.cd.baseFps, false);
             super.lockAiS(t);
         }
     }
@@ -613,32 +551,11 @@ class Stomper extends en.Mob {
 
     public override function onTouch(e: Entity): Void {
         var eCd: tool.Cooldown;
-        var var39: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         super.onTouch(e);
         if (e.canBeHitBy(this) && super.isOpponent(e) && this.cd.fastCheck.exists(1226833920) && !e.cd.fastCheck.exists(-2061500416)) {
             if (e.affects[3].length <= 0 && !Std.is(e, en.Interactive)) {
                 eCd = e.cd;
-                var39 = Math.ffloor(cast(this.jumpInf.props.effectCD, Float) * e.cd.baseFps * 1000.0) / 1000.0;
-                get2 = eCd.fastCheck.get(-2061500416);
-                if (get2 == null || !(var39 < get2.frames) || !false) {
-                    if (var39 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            eCd.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            eCd.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var39;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(-2061500416, var39);
-                            eCd.fastCheck.set(-2061500416, cdInst);
-                            eCd.cdList.push(cdInst);
-                        }
-                    }
-                }
+                eCd._setF(-2061500416, cast(this.jumpInf.props.effectCD, Float) * e.cd.baseFps, false);
                 e.setAffectS(8, cast(this.jumpInf.props.stunTime, Float));
                 e.bump(this.dir * cast(this.jumpInf.props.bump, Float), -0.1, null);
             }
@@ -1578,9 +1495,7 @@ class Stomper extends en.Mob {
         var var92: LevelMap;
         var var94: Int;
         var var95: Int;
-        var cdInst: tool.Cooldown.CdInst;
         var var151: Float;
-        var cdInst2: tool.Cooldown.CdInst;
         var e: tool.Team.TeamIterator;
         var var215: tool.Team;
         var e1: Entity;
@@ -1596,12 +1511,7 @@ class Stomper extends en.Mob {
         var var288: Int;
         if (this.cd.fastCheck.exists(1226833920) && (super.isUnconscious() || super.moveBlocked())) {
             var cd2: tool.Cooldown = this.cd;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1226833920);
-            if (get2 != null) {
-                cd2.cdList.remove(get2);
-                get2.frames = 0.0;
-                cd2.fastCheck.remove(get2.k);
-            }
+            cd2._unsetK(1226833920);
         }
         super.fixedUpdate();
         if (this.aTarget == null) {
@@ -1668,25 +1578,7 @@ class Stomper extends en.Mob {
         }
         if (var27 && this.life > 0 && !this.destroyed && !this.cd.fastCheck.exists(-2059403264)) {
             var cd3: tool.Cooldown = this.cd;
-            var var126: Float = Math.ffloor((2.0 + Math.random()) * this.cd.baseFps * 1000.0) / 1000.0;
-            var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(-2067791872);
-            if (get3 == null || !(var126 < get3.frames) || !false) {
-                if (var126 <= 0.0 && get3 != null) {
-                    if (get3 != null) {
-                        cd3.cdList.remove(get3);
-                        get3.frames = 0.0;
-                        cd3.fastCheck.remove(get3.k);
-                    }
-                } else {
-                    if (get3 != null) {
-                        get3.frames = var126;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(-2067791872, var126);
-                        cd3.fastCheck.set(-2067791872, cdInst);
-                        cd3.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd3._setF(-2067791872, (2.0 + Math.random()) * this.cd.baseFps, false);
             var cd4: tool.Cooldown = this.cd;
             var cd5: tool.Cooldown = this.cd;
             var get4: tool.Cooldown.CdInst = this.cd.fastCheck.get(-2067791872);
@@ -1695,25 +1587,7 @@ class Stomper extends en.Mob {
             } else {
                 var151 = get4.frames;
             }
-            var var166: Float = Math.ffloor((var151 / this.cd.baseFps + (4.0 + Math.random() * 4.0)) * cd5.baseFps * 1000.0) / 1000.0;
-            var get5: tool.Cooldown.CdInst = cd4.fastCheck.get(-2059403264);
-            if (get5 == null || !(var166 < get5.frames) || !false) {
-                if (var166 <= 0.0 && get5 != null) {
-                    if (get5 != null) {
-                        cd4.cdList.remove(get5);
-                        get5.frames = 0.0;
-                        cd4.fastCheck.remove(get5.k);
-                    }
-                } else {
-                    if (get5 != null) {
-                        get5.frames = var166;
-                    } else {
-                        cdInst2 = new tool.Cooldown.CdInst(-2059403264, var166);
-                        cd4.fastCheck.set(-2059403264, cdInst2);
-                        cd4.cdList.push(cdInst2);
-                    }
-                }
-            }
+            cd4._setF(-2059403264, (var151 / this.cd.baseFps + (4.0 + Math.random() * 4.0)) * cd5.baseFps, false);
             this.move.stop();
             this.useIdleA = Std.random(2) == 0;
         }

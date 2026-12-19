@@ -10,7 +10,6 @@ class PerfectDodgeCollision extends Entity {
     public var canceled: Bool;
 
     public function new(sourceSkill: tool.mainSkills.Dodge, lvl: pr.Level, x: Int, y: Int, hero: en.Hero, duration: Float) {
-        var cdInst: tool.Cooldown.CdInst;
         this.canceled = false;
         super(lvl, x, y);
         this.hero = hero;
@@ -48,50 +47,13 @@ class PerfectDodgeCollision extends Entity {
         this.bumpResistance = 1.0;
         super.disableAllPhysics();
         var cd2: tool.Cooldown = this.cd;
-        var var85: Float = Math.ffloor(duration * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(52428800);
-        if (get2 == null || !(var85 < get2.frames) || !false) {
-            if (var85 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var85;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(52428800, var85);
-                    cd2.fastCheck.set(52428800, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(52428800, duration * this.cd.baseFps, false);
     }
 
     public override function applyAttackResult(attackData: tool.atk.AttackData): Void {
-        var cdInst: tool.Cooldown.CdInst;
         this.attackData = attackData;
         var cd2: tool.Cooldown = this.cd;
-        var var16: Float = Math.ffloor(1.0 * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(742391808);
-        if (get2 == null || !(var16 < get2.frames) || !false) {
-        if (var16 <= 0.0 && get2 != null) {
-            if (get2 != null) {
-                cd2.cdList.remove(get2);
-                get2.frames = 0.0;
-                cd2.fastCheck.remove(get2.k);
-            }
-        } else {
-            if (get2 != null) {
-                get2.frames = var16;
-            } else {
-                cdInst = new tool.Cooldown.CdInst(742391808, var16);
-                cd2.fastCheck.set(742391808, cdInst);
-                cd2.cdList.push(cdInst);
-            }
-        }
-        }
+        cd2._setF(742391808, 1.0, false);
 
     }
 

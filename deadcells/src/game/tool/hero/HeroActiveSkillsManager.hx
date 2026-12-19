@@ -570,9 +570,6 @@ class HeroActiveSkillsManager extends tool.HeroManager {
         var var126: Bool;
         var heroCd: tool.Cooldown;
         var var131: Int;
-        var var137: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var hero2: en.Hero;
         var heroCd2: tool.Cooldown;
         var var159: Int;
@@ -583,9 +580,6 @@ class HeroActiveSkillsManager extends tool.HeroManager {
         var var186: Int;
         var var191: Float;
         var var45: Bool;
-        var var197: Float;
-        var get4: tool.Cooldown.CdInst;
-        var cdInst3: tool.Cooldown.CdInst;
         var activeSkillsLength: Int = this.activeSkills.length;
         for (slot in 0...activeSkillsLength) {
             as = this.activeSkills[slot];
@@ -658,25 +652,7 @@ class HeroActiveSkillsManager extends tool.HeroManager {
                 if (var126) {
                     heroCd = this.hero.cd;
                     var131 = -1849688064 | (slot & 2097151);
-                    var137 = Math.ffloor(this.hero.cd.baseFps * 1000.0) / 1000.0;
-                    get2 = heroCd.fastCheck.get(var131);
-                    if (get2 == null || !(var137 < get2.frames) || !false) {
-                        if (var137 <= 0.0 && get2 != null) {
-                            if (get2 != null) {
-                                heroCd.cdList.remove(get2);
-                                get2.frames = 0.0;
-                                heroCd.fastCheck.remove(get2.k);
-                            }
-                        } else {
-                            if (get2 != null) {
-                                get2.frames = var137;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(var131, var137);
-                                heroCd.fastCheck.set(var131, cdInst);
-                                heroCd.cdList.push(cdInst);
-                            }
-                        }
-                    }
+                    heroCd._setF(var131, this.hero.cd.baseFps, false);
                     as.skill.prepare(null);
                     hero2 = this.hero;
                     if (hero2.collisionMode == CollisionMode.Ladder || hero2.collisionMode == CollisionMode.WallGrab) {
@@ -711,25 +687,7 @@ class HeroActiveSkillsManager extends tool.HeroManager {
                     if (heroCd3.fastCheck.exists(var186)) {
                         var45 = true;
                     } else {
-                        var197 = Math.ffloor(var191 * 1000.0) / 1000.0;
-                        get4 = heroCd3.fastCheck.get(var186);
-                        if (get4 == null || !(var197 < get4.frames) || !false) {
-                            if (var197 <= 0.0 && get4 != null) {
-                                if (get4 != null) {
-                                    heroCd3.cdList.remove(get4);
-                                    get4.frames = 0.0;
-                                    heroCd3.fastCheck.remove(get4.k);
-                                }
-                            } else {
-                                if (get4 != null) {
-                                    get4.frames = var197;
-                                } else {
-                                    cdInst3 = new tool.Cooldown.CdInst(var186, var197);
-                                    heroCd3.fastCheck.set(var186, cdInst3);
-                                    heroCd3.cdList.push(cdInst3);
-                                }
-                            }
-                        }
+                        heroCd3._setF(var186, var191, false);
                         var45 = false;
                     }
                     if (!var45) {
@@ -1030,13 +988,9 @@ class HeroActiveSkillsManager extends tool.HeroManager {
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var newItemKind: tool.InventItemKind;
         var var25: String;
-        var cdInst: tool.Cooldown.CdInst;
         var heroCd5: tool.Cooldown;
         var var138: Int;
         var heroCd6: tool.Cooldown;
-        var var149: Float;
-        var get6: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         if (this.hero.cd.fastCheck.exists(251658240 | (oldItem.permanentId & 2097151))) {
             var heroCd2: tool.Cooldown = this.hero.cd;
             var get2: tool.Cooldown.CdInst = heroCd2.fastCheck.get(251658240 | (oldItem.permanentId & 2097151));
@@ -1107,49 +1061,13 @@ class HeroActiveSkillsManager extends tool.HeroManager {
                 }
                 newItem._itemData = dataItem.byId.get(var25);
             }
-            var var115: Float = Math.ffloor(cast(newItem._itemData.commonProps.autoTransformAfter, Float) * heroCd.baseFps * 1000.0) / 1000.0;
-            var get5: tool.Cooldown.CdInst = heroCd4.fastCheck.get(var89);
-            if (get5 == null || !(var115 < get5.frames) || !false) {
-                if (var115 <= 0.0 && get5 != null) {
-                    if (get5 != null) {
-                        heroCd4.cdList.remove(get5);
-                        get5.frames = 0.0;
-                        heroCd4.fastCheck.remove(get5.k);
-                    }
-                } else {
-                    if (get5 != null) {
-                        get5.frames = var115;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(var89, var115);
-                        heroCd4.fastCheck.set(var89, cdInst);
-                        heroCd4.cdList.push(cdInst);
-                    }
-                }
-            }
+            heroCd4._setF(var89, cast(newItem._itemData.commonProps.autoTransformAfter, Float) * heroCd.baseFps, false);
             var s: OldSkill = this.getOldSkill(newItem);
             if (s != null) {
                 heroCd5 = this.hero.cd;
                 var138 = 253755392 | (newItem.permanentId & 2097151);
                 heroCd6 = this.hero.cd;
-                var149 = Math.ffloor(s.framesToSec(s.coolDownF) * heroCd6.baseFps * 1000.0) / 1000.0;
-                get6 = heroCd5.fastCheck.get(var138);
-                if (get6 == null || !(var149 < get6.frames) || !false) {
-                    if (var149 <= 0.0 && get6 != null) {
-                        if (get6 != null) {
-                            heroCd5.cdList.remove(get6);
-                            get6.frames = 0.0;
-                            heroCd5.fastCheck.remove(get6.k);
-                        }
-                    } else {
-                        if (get6 != null) {
-                            get6.frames = var149;
-                        } else {
-                            cdInst2 = new tool.Cooldown.CdInst(var138, var149);
-                            heroCd5.fastCheck.set(var138, cdInst2);
-                            heroCd5.cdList.push(cdInst2);
-                        }
-                    }
-                }
+                heroCd5._setF(var138, s.framesToSec(s.coolDownF) * heroCd6.baseFps, false);
                 s.resetCoolDown();
             }
         }
@@ -1294,7 +1212,6 @@ class HeroActiveSkillsManager extends tool.HeroManager {
     }
 
     public function onSkillSuccess(i: tool.InventItem, id: Int): Void {
-        var cdInst: tool.Cooldown.CdInst;
         var a: tool.atk.AttackData;
         var hero2: Entity;
         var var131: Float;
@@ -1345,35 +1262,12 @@ class HeroActiveSkillsManager extends tool.HeroManager {
         var var508: Float;
         var var514: Float;
         var heroCd: tool.Cooldown = this.hero.cd;
-        var get2: tool.Cooldown.CdInst = heroCd.fastCheck.get(482344960);
-        if (get2 != null) {
-            heroCd.cdList.remove(get2);
-            get2.frames = 0.0;
-            heroCd.fastCheck.remove(get2.k);
-        }
+        heroCd._unsetK(482344960);
         this.hero.triggerOnUseAffixes(i);
         if (i.hasAffix("ArrowSalve") && !this.hero.cd.fastCheck.exists(484442112)) {
             var inf: { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; } = Data.affix.byId.get("ArrowSalve");
             var heroCd2: tool.Cooldown = this.hero.cd;
-            var var102: Float = Math.ffloor(cast(inf.props.coolDown, Float) * this.hero.cd.baseFps * 1000.0) / 1000.0;
-            var get3: tool.Cooldown.CdInst = heroCd2.fastCheck.get(484442112);
-            if (get3 == null || !(var102 < get3.frames) || !false) {
-                if (var102 <= 0.0 && get3 != null) {
-                    if (get3 != null) {
-                        heroCd2.cdList.remove(get3);
-                        get3.frames = 0.0;
-                        heroCd2.fastCheck.remove(get3.k);
-                    }
-                } else {
-                    if (get3 != null) {
-                        get3.frames = var102;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(484442112, var102);
-                        heroCd2.fastCheck.set(484442112, cdInst);
-                        heroCd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            heroCd2._setF(484442112, cast(inf.props.coolDown, Float) * this.hero.cd.baseFps, false);
             var h: Int = 20;
             var n: Null<Int> = inf.props.count;
             for (j in 0...cast(n, Int)) {

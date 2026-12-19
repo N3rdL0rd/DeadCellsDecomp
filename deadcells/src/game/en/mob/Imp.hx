@@ -19,7 +19,6 @@ class Imp extends en.Mob {
     public var teleJump: tool.skill.mobSkill.TeleJump;
 
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
-        var cdInst: tool.Cooldown.CdInst;
         super(lvl, x, y, "Imp", dmgTier, lifeTier);
         this.hei = 44.400000000000006;
         this.radius = 18.240000000000002;
@@ -30,25 +29,7 @@ class Imp extends en.Mob {
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
         }
-        var var38: Float = Math.ffloor(cast(this._infos.props.duration, Float) * cd3.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(176160768);
-        if (get2 == null || !(var38 < get2.frames) || !false) {
-            if (var38 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var38;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(176160768, var38);
-                    cd2.fastCheck.set(176160768, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(176160768, cast(this._infos.props.duration, Float) * cd3.baseFps, false);
     }
 
     public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.Imp);
@@ -474,28 +455,9 @@ class Imp extends en.Mob {
     }
 
     public override function fixedUpdate(): Void {
-        var cdInst: tool.Cooldown.CdInst;
         super.fixedUpdate();
         var cd2: tool.Cooldown = this.cd;
-        var var18: Float = Math.ffloor(10.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(316669952);
-        if (get2 == null || !(var18 < get2.frames) || !false) {
-            if (var18 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var18;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(316669952, var18);
-                    cd2.fastCheck.set(316669952, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(316669952, 10.0 * this.cd.baseFps, false);
     }
 
     public override function postUpdate(): Void {

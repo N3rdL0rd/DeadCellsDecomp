@@ -433,8 +433,6 @@ class TwitchChest extends en.Interactive {
 
     public function voteHit(m: tool.TwitchMessage): Bool {
         var var31: Bool;
-        var var20: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         if (this._level.game.hero != null) {
             var gameHero: en.Hero = this._level.game.hero;
             var31 = !(gameHero.life > 0 && !gameHero.destroyed);
@@ -451,33 +449,7 @@ class TwitchChest extends en.Interactive {
             tool.atk.AttackUtils.hit(a, this);
         }
         this.hitNearbyMobs(25.0);
-        var cd2: tool.Cooldown = this.cd;
-        var var38: Float = 0.06 * this.cd.baseFps;
-        if (cd2.fastCheck.exists(908066816)) {
-            var20 = true;
-        } else {
-            var var43: Float = Math.ffloor(var38 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(908066816);
-            if (get2 == null || !(var43 < get2.frames) || !false) {
-                if (var43 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var43;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(908066816, var43);
-                        cd2.fastCheck.set(908066816, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
-            var20 = false;
-        }
-        if (!var20) {
+        if (!this.cd._hasSetF(908066816, 0.06 * this.cd.baseFps, false)) {
             super.popText(Std.string(m.displayName), 10333390);
         }
         return this.items.length == 0;
@@ -1310,36 +1282,8 @@ class TwitchChest extends en.Interactive {
     }
 
     public override function onActivate(by: en.Hero, longPress: Bool): Void {
-        var var11: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         super.onActivate(by, longPress);
-        var cd2: tool.Cooldown = this.cd;
-        var var35: Float = 99999.0 * this.cd.baseFps;
-        if (cd2.fastCheck.exists(905969664)) {
-            var11 = true;
-        } else {
-            var var38: Float = Math.ffloor(var35 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(905969664);
-            if (get2 == null || !(var38 < get2.frames) || !false) {
-                if (var38 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var38;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(905969664, var38);
-                        cd2.fastCheck.set(905969664, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
-            var11 = false;
-        }
-        if (!var11) {
+        if (!this.cd._hasSetF(905969664, 99999.0 * this.cd.baseFps, false)) {
             var u: Int = this._level.game.twitch.countRecentActiveUsers();
             if (u <= 5) {
                 super.initLife(en.inter.TwitchChest.DMG_PER_VOTE * 10, null);
@@ -1379,15 +1323,6 @@ class TwitchChest extends en.Interactive {
         var var46: Float;
         var var59: Float;
         var var66: Float;
-        var var30: Bool;
-        var var167: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var213: Bool;
-        var var218: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
-        var var238: Bool;
         var godRays2: HSpriteBE;
         var godRaysA: Float;
         super.postUpdate();
@@ -1431,68 +1366,11 @@ class TwitchChest extends en.Interactive {
         this.rune.set_visible(this.runeGlow.set_visible(!this.isOpen));
         if (!this.isOpen) {
             this._level.fx.bigChestDust((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this._level.map.getCeilY(this.cx, this.cy, null, null) * 24, 16762368);
-            var cd2: tool.Cooldown = this.cd;
-            var var159: Float = (0.1 + Math.random() * 0.1) * this.cd.baseFps;
-            if (cd2.fastCheck.exists(146800640)) {
-                var30 = true;
-            } else {
-                var167 = Math.ffloor(var159 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(146800640);
-                if (get2 == null || !(var167 < get2.frames) || !false) {
-                    if (var167 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var167;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(146800640, var167);
-                            cd2.fastCheck.set(146800640, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var30 = false;
-            }
-            if (!var30) {
+            if (!this.cd._hasSetF(146800640, (0.1 + Math.random() * 0.1) * this.cd.baseFps, false)) {
                 this._level.fx.bigChestShine((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 80.4, 62.400000000000006);
             }
         }
-        if (this.cd.fastCheck.exists(855638016)) {
-            var cd3: tool.Cooldown = this.cd;
-            var var209: Float = 0.06 * this.cd.baseFps;
-            if (cd3.fastCheck.exists(910163968)) {
-                var213 = true;
-            } else {
-                var218 = Math.ffloor(var209 * 1000.0) / 1000.0;
-                get3 = cd3.fastCheck.get(910163968);
-                if (get3 == null || !(var218 < get3.frames) || !false) {
-                    if (var218 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            cd3.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            cd3.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var218;
-                        } else {
-                            cdInst2 = new tool.Cooldown.CdInst(910163968, var218);
-                            cd3.fastCheck.set(910163968, cdInst2);
-                            cd3.cdList.push(cdInst2);
-                        }
-                    }
-                }
-                var213 = false;
-            }
-            var238 = !var213;
-        } else {
-            var238 = false;
-        }
-        if (var238) {
+        if (this.cd.fastCheck.exists(855638016) && !this.cd._hasSetF(910163968, 0.06 * this.cd.baseFps, false)) {
             this._level.fx.chestOpenShine((this.cx + this.xr) * 24.0 - 14.0, (this.cy + this.yr) * 24.0 - 35.0, 64.80000000000001, 391826);
             this._level.fx.chestOpenShine((this.cx + this.xr) * 24.0 - 14.0, (this.cy + this.yr) * 24.0 - 34.0, 72.0, 8936388);
         }

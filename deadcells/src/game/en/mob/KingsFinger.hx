@@ -455,25 +455,7 @@ class KingsFinger extends en.Mob {
         }
         if (var12) {
             var cd2: tool.Cooldown = this.cd;
-            var var96: Float = Math.ffloor(cast(inf2.props.duration, Float) * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(2067791872);
-            if (get2 == null || !(var96 < get2.frames) || !false) {
-                if (var96 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var96;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(2067791872, var96);
-                        cd2.fastCheck.set(2067791872, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(2067791872, cast(inf2.props.duration, Float) * this.cd.baseFps, false);
             this.lookAt(this.aTarget);
             var play2: AnimManager = this.spr.get_anim().play(inf2.chargeAnim, null, null);
             if (!play2.destroyed && play2.stack.length > 0) {
@@ -551,13 +533,6 @@ class KingsFinger extends en.Mob {
     public function stompHit(inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, scx: Float, scy: Int): Void {
         var e: tool.Team.TeamIterator;
         var e1: Entity;
-        var e1Cd: tool.Cooldown;
-        var var109: Float;
-        var var36: Bool;
-        var var115: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var131: Bool;
         var a: tool.atk.AttackData;
         var var138: Int;
         if (inf.props.distance != null) {
@@ -579,38 +554,7 @@ class KingsFinger extends en.Mob {
             e1 = e.next();
             if (e1.life > 0 && !e1.destroyed && e1.canBeHitBy(this) && !(e1.cy + e1.yr < scy - (cast(inf.props.height, Float) - 1.0)) && scy >= e1.cy) {
                 var var101: Float = (e1.cx + e1.xr) * 24.0 - scx * 24.0;
-                if ((var101 < 0.0 ? -var101 : var101) <= 48.0) {
-                    e1Cd = e1.cd;
-                    var109 = cast(inf.props.effectCD, Float) * e1.cd.baseFps;
-                    if (e1Cd.fastCheck.exists(1386217472)) {
-                        var36 = true;
-                    } else {
-                        var115 = Math.ffloor(var109 * 1000.0) / 1000.0;
-                        get2 = e1Cd.fastCheck.get(1386217472);
-                        if (get2 == null || !(var115 < get2.frames) || !false) {
-                            if (var115 <= 0.0 && get2 != null) {
-                                if (get2 != null) {
-                                    e1Cd.cdList.remove(get2);
-                                    get2.frames = 0.0;
-                                    e1Cd.fastCheck.remove(get2.k);
-                                }
-                            } else {
-                                if (get2 != null) {
-                                    get2.frames = var115;
-                                } else {
-                                    cdInst = new tool.Cooldown.CdInst(1386217472, var115);
-                                    e1Cd.fastCheck.set(1386217472, cdInst);
-                                    e1Cd.cdList.push(cdInst);
-                                }
-                            }
-                        }
-                        var36 = false;
-                    }
-                    var131 = !var36;
-                } else {
-                    var131 = false;
-                }
-                if (var131) {
+                if ((var101 < 0.0 ? -var101 : var101) <= 48.0 && !e1.cd._hasSetF(1386217472, cast(inf.props.effectCD, Float) * e1.cd.baseFps, false)) {
                     a = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
                     a.addTag(7);
                     a.addTag(9);
@@ -658,7 +602,6 @@ class KingsFinger extends en.Mob {
         var var156: Int;
         var var26: Bool;
         var cd2: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
         var e: tool.Team.TeamIterator;
         var var191: tool.Team;
         var e1: Entity;
@@ -666,12 +609,6 @@ class KingsFinger extends en.Mob {
         var var200: Int;
         var var223: Float;
         var var227: Bool;
-        var e1Cd: tool.Cooldown;
-        var var241: Float;
-        var var245: Bool;
-        var var249: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var a: tool.atk.AttackData;
         var cd3: tool.Cooldown;
         var var303: Float;
@@ -680,14 +617,8 @@ class KingsFinger extends en.Mob {
         var var337: Int;
         var cd4: tool.Cooldown;
         var var357: Float;
-        var var365: Float;
-        var get5: tool.Cooldown.CdInst;
-        var cdInst3: tool.Cooldown.CdInst;
         var var435: Bool;
         var var409: Bool;
-        var var414: Float;
-        var get6: tool.Cooldown.CdInst;
-        var cdInst4: tool.Cooldown.CdInst;
         var var455: LevelMap;
         var stompLeft2: Int;
         var stompY2: Int;
@@ -823,12 +754,7 @@ class KingsFinger extends en.Mob {
                 }
                 if (var26) {
                     cd2 = this.cd;
-                    get2 = cd2.fastCheck.get(134217728);
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
+                    cd2._unsetK(134217728);
                     this.dx /= 2.0;
                 } else {
                     this.dx += cast(inf.props.speed, Float) * this.dir * super.getMoveSpeedMul();
@@ -860,33 +786,7 @@ class KingsFinger extends en.Mob {
                     var227 = false;
                 }
                 if (var227 && e1.cy >= this.cy - 2 && this.cy + 1 >= e1.cy) {
-                    e1Cd = e1.cd;
-                    var241 = cast(inf.props.effectCD, Float) * e1.cd.baseFps;
-                    if (e1Cd.fastCheck.exists(1887436800)) {
-                        var245 = true;
-                    } else {
-                        var249 = Math.ffloor(var241 * 1000.0) / 1000.0;
-                        get3 = e1Cd.fastCheck.get(1887436800);
-                        if (get3 == null || !(var249 < get3.frames) || !false) {
-                            if (var249 <= 0.0 && get3 != null) {
-                                if (get3 != null) {
-                                    e1Cd.cdList.remove(get3);
-                                    get3.frames = 0.0;
-                                    e1Cd.fastCheck.remove(get3.k);
-                                }
-                            } else {
-                                if (get3 != null) {
-                                    get3.frames = var249;
-                                } else {
-                                    cdInst = new tool.Cooldown.CdInst(1887436800, var249);
-                                    e1Cd.fastCheck.set(1887436800, cdInst);
-                                    e1Cd.cdList.push(cdInst);
-                                }
-                            }
-                        }
-                        var245 = false;
-                    }
-                    if (!var245) {
+                    if (!e1.cd._hasSetF(1887436800, cast(inf.props.effectCD, Float) * e1.cd.baseFps, false)) {
                         a = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
                         tool.atk.AttackUtils.hit(a, e1);
                         if (a.isSuccess()) {
@@ -937,25 +837,7 @@ class KingsFinger extends en.Mob {
                 cd4 = this.cd;
                 var357 = cast(inf.props.stayDuration, Float) * this.cd.baseFps;
                 if (!cd4.fastCheck.exists(2071986176)) {
-                    var365 = Math.ffloor(var357 * 1000.0) / 1000.0;
-                    get5 = cd4.fastCheck.get(2071986176);
-                    if (get5 == null || !(var365 < get5.frames) || !false) {
-                        if (var365 <= 0.0 && get5 != null) {
-                            if (get5 != null) {
-                                cd4.cdList.remove(get5);
-                                get5.frames = 0.0;
-                                cd4.fastCheck.remove(get5.k);
-                            }
-                        } else {
-                            if (get5 != null) {
-                                get5.frames = var365;
-                            } else {
-                                cdInst3 = new tool.Cooldown.CdInst(2071986176, var365);
-                                cd4.fastCheck.set(2071986176, cdInst3);
-                                cd4.cdList.push(cdInst3);
-                            }
-                        }
-                    }
+                    cd4._setF(2071986176, var357, false);
                 }
             }
         } else {
@@ -975,25 +857,7 @@ class KingsFinger extends en.Mob {
             if (cd5.fastCheck.exists(1384120320)) {
                 var409 = true;
             } else {
-                var414 = Math.ffloor(var405 * 1000.0) / 1000.0;
-                get6 = cd5.fastCheck.get(1384120320);
-                if (get6 == null || !(var414 < get6.frames) || !false) {
-                    if (var414 <= 0.0 && get6 != null) {
-                        if (get6 != null) {
-                            cd5.cdList.remove(get6);
-                            get6.frames = 0.0;
-                            cd5.fastCheck.remove(get6.k);
-                        }
-                    } else {
-                        if (get6 != null) {
-                            get6.frames = var414;
-                        } else {
-                            cdInst4 = new tool.Cooldown.CdInst(1384120320, var414);
-                            cd5.fastCheck.set(1384120320, cdInst4);
-                            cd5.cdList.push(cdInst4);
-                        }
-                    }
-                }
+                cd5._setF(1384120320, var405, false);
                 var409 = false;
             }
             var435 = !var409;
@@ -1068,22 +932,13 @@ class KingsFinger extends en.Mob {
         switch (k) {
             case "dodgedCharge":
                 var cd2: tool.Cooldown = this.cd;
-                var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(134217728);
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
+                cd2._unsetK(134217728);
             case "toIdle":
                 this.spr.get_anim().stopWithStateAnims();
         }
     }
 
     public override function postUpdate(): Void {
-        var var16: Bool;
-        var var53: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         super.postUpdate();
         if (this.affects[96].length > 0) {
             if (this.cd.fastCheck.exists(134217728) && !this.cd.fastCheck.exists(1845493760)) {
@@ -1092,38 +947,7 @@ class KingsFinger extends en.Mob {
                 this._level.fx.khFrontShield(this, 12.0, (super.isChargingSkill("shieldCharge") ? 16089098 : 3115216));
             }
         }
-        if (this.cd.fastCheck.exists(134217728) && !this.cd.fastCheck.exists(1845493760)) {
-            var cd2: tool.Cooldown = this.cd;
-            var var47: Float = 0.03 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(1876951040)) {
-                var16 = true;
-            } else {
-                var53 = Math.ffloor(var47 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(1876951040);
-                if (get2 == null || !(var53 < get2.frames) || !false) {
-                    if (var53 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var53;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(1876951040, var53);
-                            cd2.fastCheck.set(1876951040, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var16 = false;
-            }
-            var16 = !var16;
-        } else {
-            var16 = false;
-        }
-        if (var16) {
+        if (this.cd.fastCheck.exists(134217728) && !this.cd.fastCheck.exists(1845493760) && !this.cd._hasSetF(1876951040, 0.03 * this.cd.baseFps, false)) {
             this._level.fx.khSparkTrail(this);
         }
     }

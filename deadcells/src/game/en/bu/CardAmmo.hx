@@ -18,30 +18,11 @@ class CardAmmo extends en.loot.Ammo {
     public static var __eclids: Array<Int> = [53977, 60619, 35645, 38538];
 
     public override function init(): Void {
-        var cdInst: tool.Cooldown.CdInst;
         super.init();
         if (this.fromWeapon != null) {
             this.fromWeapon.registerCardAmmo(this);
             var cd2: tool.Cooldown = this.cd;
-            var var24: Float = Math.ffloor(cast(this.fromWeapon.itemInf.props.duration, Float) * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1400897536);
-            if (get2 == null || !(var24 < get2.frames) || !false) {
-                if (var24 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var24;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(1400897536, var24);
-                        cd2.fastCheck.set(1400897536, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(1400897536, cast(this.fromWeapon.itemInf.props.duration, Float) * this.cd.baseFps, false);
         }
     }
 

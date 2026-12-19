@@ -59,9 +59,6 @@ class BankATMButton extends en.Interactive {
         var cd3: tool.Cooldown;
         var get2: tool.Cooldown.CdInst;
         var var40: Float;
-        var var95: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         if (this.locked) {
             return;
         }
@@ -108,25 +105,7 @@ class BankATMButton extends en.Interactive {
                 } else {
                     var40 = get2.frames;
                 }
-                var95 = Math.ffloor(var40 / this.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
-                get3 = cd2.fastCheck.get(226492416);
-                if (get3 == null || !(var95 < get3.frames) || !false) {
-                    if (var95 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            cd2.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            cd2.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var95;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(226492416, var95);
-                            cd2.fastCheck.set(226492416, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
+                cd2._setF(226492416, var40 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                 this.lastSay.hideBg();
                 this.lastSay.tf.set_textColor(cast(var76, Int));
             }
@@ -209,76 +188,32 @@ class BankATMButton extends en.Interactive {
     }
 
     public function giveMoney(): Void {
-        var var9: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         var var57: String;
         var cd4: tool.Cooldown;
         var cd3: tool.Cooldown;
         var get3: tool.Cooldown.CdInst;
         var var65: Float;
-        var var77: Float;
-        var get4: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var var104: String;
         var cd5: tool.Cooldown;
         var cd6: tool.Cooldown;
         var get5: tool.Cooldown.CdInst;
         var var119: Float;
-        var var131: Float;
-        var get6: tool.Cooldown.CdInst;
-        var cdInst3: tool.Cooldown.CdInst;
         var var160: String;
         var cd7: tool.Cooldown;
         var cd8: tool.Cooldown;
         var get7: tool.Cooldown.CdInst;
         var var175: Float;
-        var var187: Float;
-        var get8: tool.Cooldown.CdInst;
-        var cdInst4: tool.Cooldown.CdInst;
         var var216: String;
         var cd9: tool.Cooldown;
         var cd10: tool.Cooldown;
         var get9: tool.Cooldown.CdInst;
         var var231: Float;
-        var var243: Float;
-        var get10: tool.Cooldown.CdInst;
-        var cdInst5: tool.Cooldown.CdInst;
         var var272: String;
         var cd11: tool.Cooldown;
         var cd12: tool.Cooldown;
         var get11: tool.Cooldown.CdInst;
         var var287: Float;
-        var var299: Float;
-        var get12: tool.Cooldown.CdInst;
-        var cdInst6: tool.Cooldown.CdInst;
-        var cdInst7: tool.Cooldown.CdInst;
-        var cd2: tool.Cooldown = this.cd;
-        var var35: Float = 0.3 * this.cd.baseFps;
-        if (cd2.fastCheck.exists(618659840)) {
-            var9 = true;
-        } else {
-            var var38: Float = Math.ffloor(var35 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(618659840);
-            if (get2 == null || !(var38 < get2.frames) || !false) {
-                if (var38 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var38;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(618659840, var38);
-                        cd2.fastCheck.set(618659840, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
-            var9 = false;
-        }
-        if (!var9) {
+        if (!this.cd._hasSetF(618659840, 0.3 * this.cd.baseFps, false)) {
             var random2: Int = Std.random(4);
             switch (random2) {
                 case 0:
@@ -294,25 +229,7 @@ class BankATMButton extends en.Interactive {
                             } else {
                                 var119 = get5.frames;
                             }
-                            var131 = Math.ffloor(var119 / this.cd.baseFps * 0.7 * cd6.baseFps * 1000.0) / 1000.0;
-                            get6 = cd5.fastCheck.get(226492416);
-                            if (get6 == null || !(var131 < get6.frames) || !false) {
-                                if (var131 <= 0.0 && get6 != null) {
-                                    if (get6 != null) {
-                                        cd5.cdList.remove(get6);
-                                        get6.frames = 0.0;
-                                        cd5.fastCheck.remove(get6.k);
-                                    }
-                                } else {
-                                    if (get6 != null) {
-                                        get6.frames = var131;
-                                    } else {
-                                        cdInst3 = new tool.Cooldown.CdInst(226492416, var131);
-                                        cd5.fastCheck.set(226492416, cdInst3);
-                                        cd5.cdList.push(cdInst3);
-                                    }
-                                }
-                            }
+                            cd5._setF(226492416, var119 / this.cd.baseFps * 0.7 * cd6.baseFps, false);
                             this.lastSay.hideBg();
                             this.lastSay.tf.set_textColor(16777215);
                         }
@@ -330,25 +247,7 @@ class BankATMButton extends en.Interactive {
                             } else {
                                 var175 = get7.frames;
                             }
-                            var187 = Math.ffloor(var175 / this.cd.baseFps * 0.7 * cd8.baseFps * 1000.0) / 1000.0;
-                            get8 = cd7.fastCheck.get(226492416);
-                            if (get8 == null || !(var187 < get8.frames) || !false) {
-                                if (var187 <= 0.0 && get8 != null) {
-                                    if (get8 != null) {
-                                        cd7.cdList.remove(get8);
-                                        get8.frames = 0.0;
-                                        cd7.fastCheck.remove(get8.k);
-                                    }
-                                } else {
-                                    if (get8 != null) {
-                                        get8.frames = var187;
-                                    } else {
-                                        cdInst4 = new tool.Cooldown.CdInst(226492416, var187);
-                                        cd7.fastCheck.set(226492416, cdInst4);
-                                        cd7.cdList.push(cdInst4);
-                                    }
-                                }
-                            }
+                            cd7._setF(226492416, var175 / this.cd.baseFps * 0.7 * cd8.baseFps, false);
                             this.lastSay.hideBg();
                             this.lastSay.tf.set_textColor(16777215);
                         }
@@ -366,25 +265,7 @@ class BankATMButton extends en.Interactive {
                             } else {
                                 var231 = get9.frames;
                             }
-                            var243 = Math.ffloor(var231 / this.cd.baseFps * 0.7 * cd10.baseFps * 1000.0) / 1000.0;
-                            get10 = cd9.fastCheck.get(226492416);
-                            if (get10 == null || !(var243 < get10.frames) || !false) {
-                                if (var243 <= 0.0 && get10 != null) {
-                                    if (get10 != null) {
-                                        cd9.cdList.remove(get10);
-                                        get10.frames = 0.0;
-                                        cd9.fastCheck.remove(get10.k);
-                                    }
-                                } else {
-                                    if (get10 != null) {
-                                        get10.frames = var243;
-                                    } else {
-                                        cdInst5 = new tool.Cooldown.CdInst(226492416, var243);
-                                        cd9.fastCheck.set(226492416, cdInst5);
-                                        cd9.cdList.push(cdInst5);
-                                    }
-                                }
-                            }
+                            cd9._setF(226492416, var231 / this.cd.baseFps * 0.7 * cd10.baseFps, false);
                             this.lastSay.hideBg();
                             this.lastSay.tf.set_textColor(16777215);
                         }
@@ -402,25 +283,7 @@ class BankATMButton extends en.Interactive {
                             } else {
                                 var287 = get11.frames;
                             }
-                            var299 = Math.ffloor(var287 / this.cd.baseFps * 0.7 * cd12.baseFps * 1000.0) / 1000.0;
-                            get12 = cd11.fastCheck.get(226492416);
-                            if (get12 == null || !(var299 < get12.frames) || !false) {
-                                if (var299 <= 0.0 && get12 != null) {
-                                    if (get12 != null) {
-                                        cd11.cdList.remove(get12);
-                                        get12.frames = 0.0;
-                                        cd11.fastCheck.remove(get12.k);
-                                    }
-                                } else {
-                                    if (get12 != null) {
-                                        get12.frames = var299;
-                                    } else {
-                                        cdInst6 = new tool.Cooldown.CdInst(226492416, var299);
-                                        cd11.fastCheck.set(226492416, cdInst6);
-                                        cd11.cdList.push(cdInst6);
-                                    }
-                                }
-                            }
+                            cd11._setF(226492416, var287 / this.cd.baseFps * 0.7 * cd12.baseFps, false);
                             this.lastSay.hideBg();
                             this.lastSay.tf.set_textColor(16777215);
                         }
@@ -438,25 +301,7 @@ class BankATMButton extends en.Interactive {
                             } else {
                                 var65 = get3.frames;
                             }
-                            var77 = Math.ffloor(var65 / this.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
-                            get4 = cd4.fastCheck.get(226492416);
-                            if (get4 == null || !(var77 < get4.frames) || !false) {
-                                if (var77 <= 0.0 && get4 != null) {
-                                    if (get4 != null) {
-                                        cd4.cdList.remove(get4);
-                                        get4.frames = 0.0;
-                                        cd4.fastCheck.remove(get4.k);
-                                    }
-                                } else {
-                                    if (get4 != null) {
-                                        get4.frames = var77;
-                                    } else {
-                                        cdInst2 = new tool.Cooldown.CdInst(226492416, var77);
-                                        cd4.fastCheck.set(226492416, cdInst2);
-                                        cd4.cdList.push(cdInst2);
-                                    }
-                                }
-                            }
+                            cd4._setF(226492416, var65 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                             this.lastSay.hideBg();
                             this.lastSay.tf.set_textColor(16777215);
                         }
@@ -469,25 +314,7 @@ class BankATMButton extends en.Interactive {
         if (!this.cd.fastCheck.exists(620756992)) {
             this.spr.get_anim().play("givingMachineActive", null, null);
             var cd13: tool.Cooldown = this.cd;
-            var var345: Float = Math.ffloor(this.spr.get_anim().getDurationF() * 1000.0) / 1000.0;
-            var get13: tool.Cooldown.CdInst = cd13.fastCheck.get(620756992);
-            if (get13 == null || !(var345 < get13.frames) || !false) {
-                if (var345 <= 0.0 && get13 != null) {
-                    if (get13 != null) {
-                        cd13.cdList.remove(get13);
-                        get13.frames = 0.0;
-                        cd13.fastCheck.remove(get13.k);
-                    }
-                } else {
-                    if (get13 != null) {
-                        get13.frames = var345;
-                    } else {
-                        cdInst7 = new tool.Cooldown.CdInst(620756992, var345);
-                        cd13.fastCheck.set(620756992, cdInst7);
-                        cd13.cdList.push(cdInst7);
-                    }
-                }
-            }
+            cd13._setF(620756992, this.spr.get_anim().getDurationF(), false);
         }
     }
 

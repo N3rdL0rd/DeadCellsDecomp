@@ -93,46 +93,10 @@ class HeroDeadCorpse extends Entity {
     }
 
     public override function postUpdate(): Void {
-        var cd2: tool.Cooldown;
-        var var9: Bool;
-        var var29: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var45: Bool;
         super.postUpdate();
         if (this.cd.fastCheck.exists(1585446912)) {
             var r: Float = this.cd._getRatio(1585446912);
-            if (r > 0.1) {
-                cd2 = this.cd;
-                if (cd2.fastCheck.exists(1591738368)) {
-                    var9 = true;
-                } else {
-                    var29 = Math.ffloor(1.0 * 1000.0) / 1000.0;
-                    get2 = cd2.fastCheck.get(1591738368);
-                    if (get2 == null || !(var29 < get2.frames) || !false) {
-                        if (var29 <= 0.0 && get2 != null) {
-                            if (get2 != null) {
-                                cd2.cdList.remove(get2);
-                                get2.frames = 0.0;
-                                cd2.fastCheck.remove(get2.k);
-                            }
-                        } else {
-                            if (get2 != null) {
-                                get2.frames = var29;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(1591738368, var29);
-                                cd2.fastCheck.set(1591738368, cdInst);
-                                cd2.cdList.push(cdInst);
-                            }
-                        }
-                    }
-                    var9 = false;
-                }
-                var45 = !var9;
-            } else {
-                var45 = false;
-            }
-            if (var45) {
+            if (r > 0.1 && !this.cd._hasSetF(1591738368, 1.0, false)) {
                 this._level.fx.heroCorpseConsume(this.spr.x, this.spr.y, r, this.dir);
                 this._level.fx.heroCorpseConsume(this.spr.x, this.spr.y, r, this.dir);
                 this._level.fx.heroCorpseConsume(this.spr.x, this.spr.y, r, this.dir);
@@ -424,32 +388,13 @@ class HeroDeadCorpse extends Entity {
     }
 
     public function consume(): Void {
-        var cdInst: tool.Cooldown.CdInst;
         if (this.destroyed) {
             return;
         }
         this.consumeFx = new Consume(this.spr, true);
         this.consumeFx.consume(tool.ConsumeDir.Left, 12, 0.8, 1.5);
         var cd2: tool.Cooldown = this.cd;
-        var var26: Float = Math.ffloor(0.8 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1585446912);
-        if (get2 == null || !(var26 < get2.frames) || !false) {
-            if (var26 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var26;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1585446912, var26);
-                    cd2.fastCheck.set(1585446912, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(1585446912, 0.8 * this.cd.baseFps, false);
         super.disableAllPhysics();
         super.cancelVelocities();
     }

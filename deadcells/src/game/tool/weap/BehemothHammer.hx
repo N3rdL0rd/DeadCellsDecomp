@@ -80,41 +80,11 @@ class BehemothHammer extends tool.Cooldown.Weapon {
     }
 
     public function dynamicChargeExecute(): Void {
-        var var50: CdInst;
         var var81: (Void -> Void);
         this.owner.lockControlFromSkill(super.get_curSkillInf().lockCtrlAfter);
         var cd2: Pkg_libs_Cooldown = super.get_curSkill().cd;
         var cd3: Pkg_libs_Cooldown = super.get_curSkill().cd;
-        var var33: Float = Math.ffloor(super.get_curSkillInf().hitFrame / 30.0 * cd3.baseFps * 1000.0) / 1000.0;
-        var var12: CdInst = cd2._getCdObject(524288000);
-        if (var12 == null || !(var33 < var12.frames) || !false) {
-            if (var33 <= 0.0) {
-                if (var12 != null) {
-                    cd2.cdList.remove(var12);
-                    var12.frames = 0.0;
-                    var12.cb = null;
-                    cd2.fastCheck.remove(var12.k);
-                }
-            } else {
-                cd2.fastCheck.set(524288000, true);
-                if (var12 != null) {
-                    var12.frames = var33;
-                } else {
-                    cd2.cdList.push(new CdInst(524288000, var33));
-                }
-            }
-            if (null != null) {
-                if (var33 <= 0.0) {
-                    (null : () -> Dynamic)();
-                } else {
-                    var50 = cd2._getCdObject(524288000);
-                    if (var50 == null) {
-                        throw 'cannot bind onComplete(${524288000}): cooldown ${524288000} isn\'t running';
-                    }
-                    var50.cb = null;
-                }
-            }
-        }
+        cd2._setCd(524288000, super.get_curSkillInf().hitFrame / 30.0 * cd3.baseFps, null);
         var var65: CdInst = super.get_curSkill().cd._getCdObject(524288000);
         if (var65 == null) {
             throw 'cannot bind onComplete(${524288000}): cooldown ${524288000} isn\'t running';
@@ -154,9 +124,6 @@ class BehemothHammer extends tool.Cooldown.Weapon {
         var e1: Entity;
         var var265: Bool;
         var var70: Bool;
-        var var247: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var cx: Int;
         var map2: LevelMap;
         var var323: Int;
@@ -302,25 +269,7 @@ class BehemothHammer extends tool.Cooldown.Weapon {
             if (cd2.fastCheck.exists(1459617792)) {
                 var70 = true;
             } else {
-                var247 = Math.ffloor(var240 * 1000.0) / 1000.0;
-                get3 = cd2.fastCheck.get(1459617792);
-                if (get3 == null || !(var247 < get3.frames) || !false) {
-                    if (var247 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            cd2.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            cd2.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var247;
-                        } else {
-                            cdInst2 = new tool.Cooldown.CdInst(1459617792, var247);
-                            cd2.fastCheck.set(1459617792, cdInst2);
-                            cd2.cdList.push(cdInst2);
-                        }
-                    }
-                }
+                cd2._setF(1459617792, var240, false);
                 var70 = false;
             }
             var265 = !var70;
@@ -332,10 +281,6 @@ class BehemothHammer extends tool.Cooldown.Weapon {
         var e1: Entity;
         var var88: Float;
         var var95: Float;
-        var var40: Bool;
-        var var114: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var var132: Bool;
         this.owner._level.fx.behemothAttack(this_, x);
         var cx: Int = Math.floor(this_ / 24.0);
@@ -360,38 +305,7 @@ class BehemothHammer extends tool.Cooldown.Weapon {
             e1 = e.next();
             var88 = (e1.cx + e1.xr) * 24.0 - this_;
             var95 = (e1.cy + e1.yr) * 24.0 - x;
-            if (var88 * var88 + var95 * var95 <= 2304.0 && x >= (e1.cy + e1.yr) * 24.0) {
-                var e1Cd: tool.Cooldown = e1.cd;
-                var var108: Float = 0.5 * e1.cd.baseFps;
-                if (e1Cd.fastCheck.exists(1461714944)) {
-                    var40 = true;
-                } else {
-                    var114 = Math.ffloor(var108 * 1000.0) / 1000.0;
-                    get2 = e1Cd.fastCheck.get(1461714944);
-                    if (get2 == null || !(var114 < get2.frames) || !false) {
-                        if (var114 <= 0.0 && get2 != null) {
-                            if (get2 != null) {
-                                e1Cd.cdList.remove(get2);
-                                get2.frames = 0.0;
-                                e1Cd.fastCheck.remove(get2.k);
-                            }
-                        } else {
-                            if (get2 != null) {
-                                get2.frames = var114;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(1461714944, var114);
-                                e1Cd.fastCheck.set(1461714944, cdInst);
-                                e1Cd.cdList.push(cdInst);
-                            }
-                        }
-                    }
-                    var40 = false;
-                }
-                var132 = !var40;
-            } else {
-                var132 = false;
-            }
-            if (var132) {
+            if (var88 * var88 + var95 * var95 <= 2304.0 && x >= (e1.cy + e1.yr) * 24.0 && !e1.cd._hasSetF(1461714944, 0.5 * e1.cd.baseFps, false)) {
                 var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHero(this.owner, this.itemInf.props.power, this.owner.getRelevantTierFor(this.item));
                 a.addTag(1);
                 a.addTag(14);

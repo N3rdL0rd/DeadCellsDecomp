@@ -220,6 +220,46 @@ import en.Active;
     public static inline function inlineL243(v0: Float, v1: Float, v2: tool.Cooldown, v3: Int): Float {
         return v0 + v1 * v2._getRatio(v3);
     }
+
+    public inline function _setF(k: Int, frames: Float, onlyIfLonger: Bool): Void {
+        frames = Math.ffloor(frames * 1000.0) / 1000.0;
+        var inst: tool.Cooldown.CdInst = this.fastCheck.get(k);
+        if (inst != null && frames < inst.frames && onlyIfLonger) {
+            return;
+        }
+        if (frames <= 0.0 && inst != null) {
+            if (inst != null) {
+                this.cdList.remove(inst);
+                inst.frames = 0.0;
+                this.fastCheck.remove(inst.k);
+            }
+        } else {
+            if (inst != null) {
+                inst.frames = frames;
+            } else {
+                var ci: tool.Cooldown.CdInst = new tool.Cooldown.CdInst(k, frames);
+                this.fastCheck.set(k, ci);
+                this.cdList.push(ci);
+            }
+        }
+    }
+
+    public inline function _hasSetF(k: Int, frames: Float, onlyIfLonger: Bool): Bool {
+        if (this.fastCheck.exists(k)) {
+            return true;
+        }
+        this._setF(k, frames, onlyIfLonger);
+        return false;
+    }
+
+    public inline function _unsetK(k: Int): Void {
+        var inst: tool.Cooldown.CdInst = this.fastCheck.get(k);
+        if (inst != null) {
+            this.cdList.remove(inst);
+            inst.frames = 0.0;
+            this.fastCheck.remove(inst.k);
+        }
+    }
 }
 
 
@@ -1395,129 +1435,33 @@ class HeroMainSkill implements hxbit.Serializable {
     }
 
     public function cancel(): Void {
-        var cdInst: tool.Cooldown.CdInst;
         if (!this.isActive()) {
             return;
         }
         var cd2: tool.Cooldown = this.cd;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(721420288);
-        if (get2 != null) {
-            cd2.cdList.remove(get2);
-            get2.frames = 0.0;
-            cd2.fastCheck.remove(get2.k);
-        }
+        cd2._unsetK(721420288);
         var heroCd: tool.Cooldown = this.hero.cd;
-        var get3: tool.Cooldown.CdInst = heroCd.fastCheck.get(719323136);
-        if (get3 != null) {
-            heroCd.cdList.remove(get3);
-            get3.frames = 0.0;
-            heroCd.fastCheck.remove(get3.k);
-        }
+        heroCd._unsetK(719323136);
         var cd3: tool.Cooldown = this.cd;
-        var var36: Float = Math.ffloor(this.cooldown * this.cd.baseFps * 1000.0) / 1000.0;
-        var get4: tool.Cooldown.CdInst = cd3.fastCheck.get(723517440);
-        if (get4 == null || !(var36 < get4.frames) || !false) {
-            if (var36 <= 0.0 && get4 != null) {
-                if (get4 != null) {
-                    cd3.cdList.remove(get4);
-                    get4.frames = 0.0;
-                    cd3.fastCheck.remove(get4.k);
-                }
-            } else {
-                if (get4 != null) {
-                    get4.frames = var36;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(723517440, var36);
-                    cd3.fastCheck.set(723517440, cdInst);
-                    cd3.cdList.push(cdInst);
-                }
-            }
-        }
+        cd3._setF(723517440, this.cooldown * this.cd.baseFps, false);
         this.onCancel();
     }
 
     public function start(): Void {
-        var cdInst: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var cd2: tool.Cooldown = this.cd;
-        var var19: Float = Math.ffloor(this.duration * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(721420288);
-        if (get2 == null || !(var19 < get2.frames) || !false) {
-            if (var19 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var19;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(721420288, var19);
-                    cd2.fastCheck.set(721420288, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(721420288, this.duration * this.cd.baseFps, false);
         var heroCd: tool.Cooldown = this.hero.cd;
-        var var42: Float = Math.ffloor(this.duration * this.hero.cd.baseFps * 1000.0) / 1000.0;
-        var get3: tool.Cooldown.CdInst = heroCd.fastCheck.get(719323136);
-        if (get3 == null || !(var42 < get3.frames) || !false) {
-            if (var42 <= 0.0 && get3 != null) {
-                if (get3 != null) {
-                    heroCd.cdList.remove(get3);
-                    get3.frames = 0.0;
-                    heroCd.fastCheck.remove(get3.k);
-                }
-            } else {
-                if (get3 != null) {
-                    get3.frames = var42;
-                } else {
-                    cdInst2 = new tool.Cooldown.CdInst(719323136, var42);
-                    heroCd.fastCheck.set(719323136, cdInst2);
-                    heroCd.cdList.push(cdInst2);
-                }
-            }
-        }
+        heroCd._setF(719323136, this.duration * this.hero.cd.baseFps, false);
         this.onStart();
     }
 
     public function end(): Void {
-        var cdInst: tool.Cooldown.CdInst;
         var heroCd: tool.Cooldown = this.hero.cd;
-        var get2: tool.Cooldown.CdInst = heroCd.fastCheck.get(719323136);
-        if (get2 != null) {
-            heroCd.cdList.remove(get2);
-            get2.frames = 0.0;
-            heroCd.fastCheck.remove(get2.k);
-        }
+        heroCd._unsetK(719323136);
         var cd2: tool.Cooldown = this.cd;
-        var get3: tool.Cooldown.CdInst = cd2.fastCheck.get(721420288);
-        if (get3 != null) {
-            cd2.cdList.remove(get3);
-            get3.frames = 0.0;
-            cd2.fastCheck.remove(get3.k);
-        }
+        cd2._unsetK(721420288);
         var cd3: tool.Cooldown = this.cd;
-        var var35: Float = Math.ffloor(this.cooldown * this.cd.baseFps * 1000.0) / 1000.0;
-        var get4: tool.Cooldown.CdInst = cd3.fastCheck.get(723517440);
-        if (get4 == null || !(var35 < get4.frames) || !false) {
-            if (var35 <= 0.0 && get4 != null) {
-                if (get4 != null) {
-                    cd3.cdList.remove(get4);
-                    get4.frames = 0.0;
-                    cd3.fastCheck.remove(get4.k);
-                }
-            } else {
-                if (get4 != null) {
-                    get4.frames = var35;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(723517440, var35);
-                    cd3.fastCheck.set(723517440, cdInst);
-                    cd3.cdList.push(cdInst);
-                }
-            }
-        }
+        cd3._setF(723517440, this.cooldown * this.cd.baseFps, false);
         this.onEnd();
     }
 
@@ -3078,22 +3022,10 @@ class HeroMainSkill implements hxbit.Serializable {
 
     public function unserialize(__ctx: hxbit.Serializer): Void {
         var v0: { var cooldown: Float; var duration: Float; @:optional var flags: Null<Int>; @:optional var forbiddenItem: String; @:optional var props: { @:optional var affect: Null<Float>; @:optional var alpha: Null<Float>; @:optional var buff: Null<Float>; @:optional var buff2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var color3: Null<Int>; @:optional var count: Null<Int>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var pct: Null<Float>; @:optional var pct2: Null<Float>; @:optional var pct3: Null<Float>; @:optional var power: Null<Float>; @:optional var power2: Null<Float>; @:optional var power3: Null<Float>; @:optional var radius: Null<Float>; @:optional var radius2: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; }; @:optional var requiredItem: String; @:optional var skill: String; };
-        var input3: haxe.io.Bytes;
-        var inPos3: Int;
-        var var77: Int;
         var get2: Int;
-        var input4: haxe.io.Bytes;
-        var inPos4: Int;
-        var var83: Int;
         var var85: Int;
-        var input5: haxe.io.Bytes;
-        var inPos5: Int;
-        var var98: Int;
         var var100: Int;
         var var24: String;
-        var input6: haxe.io.Bytes;
-        var inPos6: Int;
-        var var119: Int;
         var var121: Int;
         var fbits1: Int;
         var threshold: Null<Float>;
@@ -3116,110 +3048,32 @@ class HeroMainSkill implements hxbit.Serializable {
         var buff: Null<Float>;
         var alpha: Null<Float>;
         var affect: Null<Float>;
-        var input7: haxe.io.Bytes;
-        var inPos7: Int;
-        var var135: Int;
         var float3: Float;
-        var input8: haxe.io.Bytes;
-        var inPos8: Int;
-        var var150: Int;
         var float4: Float;
-        var input9: haxe.io.Bytes;
-        var inPos9: Int;
-        var var167: Int;
         var float5: Float;
-        var input10: haxe.io.Bytes;
-        var inPos10: Int;
-        var var184: Int;
         var float6: Float;
-        var input11: haxe.io.Bytes;
-        var inPos11: Int;
-        var var201: Int;
         var get3: Int;
-        var input12: haxe.io.Bytes;
-        var inPos12: Int;
-        var var207: Int;
         var var209: Int;
-        var input13: haxe.io.Bytes;
-        var inPos13: Int;
-        var var222: Int;
         var get4: Int;
-        var input14: haxe.io.Bytes;
-        var inPos14: Int;
-        var var229: Int;
         var var231: Int;
-        var input15: haxe.io.Bytes;
-        var inPos15: Int;
-        var var245: Int;
         var get5: Int;
-        var input16: haxe.io.Bytes;
-        var inPos16: Int;
-        var var252: Int;
         var var254: Int;
-        var input17: haxe.io.Bytes;
-        var inPos17: Int;
-        var var268: Int;
         var get6: Int;
-        var input18: haxe.io.Bytes;
-        var inPos18: Int;
-        var var275: Int;
         var var277: Int;
-        var input19: haxe.io.Bytes;
-        var inPos19: Int;
-        var var291: Int;
         var float7: Float;
-        var input20: haxe.io.Bytes;
-        var inPos20: Int;
-        var var308: Int;
         var float8: Float;
-        var input21: haxe.io.Bytes;
-        var inPos21: Int;
-        var var325: Int;
         var float9: Float;
-        var input22: haxe.io.Bytes;
-        var inPos22: Int;
-        var var342: Int;
         var float10: Float;
-        var input23: haxe.io.Bytes;
-        var inPos23: Int;
-        var var359: Int;
         var float11: Float;
-        var input24: haxe.io.Bytes;
-        var inPos24: Int;
-        var var376: Int;
         var float12: Float;
-        var input25: haxe.io.Bytes;
-        var inPos25: Int;
-        var var393: Int;
         var float13: Float;
-        var input26: haxe.io.Bytes;
-        var inPos26: Int;
-        var var410: Int;
         var float14: Float;
-        var input27: haxe.io.Bytes;
-        var inPos27: Int;
-        var var427: Int;
         var float15: Float;
-        var input28: haxe.io.Bytes;
-        var inPos28: Int;
-        var var444: Int;
         var float16: Float;
-        var input29: haxe.io.Bytes;
-        var inPos29: Int;
-        var var461: Int;
         var float17: Float;
-        var input30: haxe.io.Bytes;
-        var inPos30: Int;
-        var var478: Int;
         var float18: Float;
-        var input31: haxe.io.Bytes;
-        var inPos31: Int;
-        var var496: Int;
         var var498: Int;
         var var508: String;
-        var input32: haxe.io.Bytes;
-        var inPos32: Int;
-        var var520: Int;
         var var522: Int;
         var var532: String;
         this.hero = (cast __ctx.getRef(en.Hero, en.Hero.__clid) : en.Hero);
@@ -3775,51 +3629,13 @@ class TwitchVote implements hxbit.Serializable {
     }
 
     public function setForcedInitS(t: Float): Void {
-        var cdInst: tool.Cooldown.CdInst;
         var cd2: tool.Cooldown = this.cd;
-        var var18: Float = Math.ffloor(t * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(429916160);
-        if (get2 == null || !(var18 < get2.frames) || !false) {
-            if (var18 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var18;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(429916160, var18);
-                    cd2.fastCheck.set(429916160, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(429916160, t * this.cd.baseFps, false);
     }
 
     public function setExpireS(t: Float): Void {
-        var cdInst: tool.Cooldown.CdInst;
         var cd2: tool.Cooldown = this.cd;
-        var var18: Float = Math.ffloor(t * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(159383552);
-        if (get2 == null || !(var18 < get2.frames) || !false) {
-            if (var18 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var18;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(159383552, var18);
-                    cd2.fastCheck.set(159383552, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(159383552, t * this.cd.baseFps, false);
     }
 
     public function initGfx(): Void {
@@ -4308,70 +4124,14 @@ class TwitchVote implements hxbit.Serializable {
     }
 
     public function onFirstVote(m: tool.TwitchMessage, v: { var aliasOf: String; var cmdId: String; var count: Int; var label: String; var value: Dynamic; }): Void {
-        var var12: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         this.firstVoter = m.user;
-        var cd2: tool.Cooldown = this.cd;
-        var var19: Float = 99999.0 * this.cd.baseFps;
-        if (cd2.fastCheck.exists(434110464)) {
-            var12 = true;
-        } else {
-            var var22: Float = Math.ffloor(var19 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(434110464);
-            if (get2 == null || !(var22 < get2.frames) || !false) {
-                if (var22 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var22;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(434110464, var22);
-                        cd2.fastCheck.set(434110464, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
-            var12 = false;
-        }
-        if (!var12) {
+        if (!this.cd._hasSetF(434110464, 99999.0 * this.cd.baseFps, false)) {
             this.onDelayedVoteInit();
         }
     }
 
     public function onVote(m: tool.TwitchMessage, v: { var aliasOf: String; var cmdId: String; var count: Int; var label: String; var value: Dynamic; }, alias: String): Void {
-        var var12: Bool;
-        var cdInst: tool.Cooldown.CdInst;
-        var cd2: tool.Cooldown = this.cd;
-        var var19: Float = 99999.0 * this.cd.baseFps;
-        if (cd2.fastCheck.exists(432013312)) {
-            var12 = true;
-        } else {
-            var var22: Float = Math.ffloor(var19 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(432013312);
-            if (get2 == null || !(var22 < get2.frames) || !false) {
-                if (var22 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var22;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(432013312, var22);
-                        cd2.fastCheck.set(432013312, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
-            var12 = false;
-        }
-        if (!var12) {
+        if (!this.cd._hasSetF(432013312, 99999.0 * this.cd.baseFps, false)) {
             this.onFirstVote(m, v);
         }
         if (this.showPct) {
@@ -4456,8 +4216,6 @@ class TwitchVote implements hxbit.Serializable {
     }
 
     public function postUpdate(): Void {
-        var var9: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         var var48: Float;
         var var54: Int;
         var var17: Int;
@@ -4468,33 +4226,7 @@ class TwitchVote implements hxbit.Serializable {
         var var76: Int;
         var var79: Int;
         var var83: Int;
-        var cd2: tool.Cooldown = this.cd;
-        var var23: Float = 99999.0 * this.cd.baseFps;
-        if (cd2.fastCheck.exists(-1782579200)) {
-            var9 = true;
-        } else {
-            var var26: Float = Math.ffloor(var23 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1782579200);
-            if (get2 == null || !(var26 < get2.frames) || !false) {
-                if (var26 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var26;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(-1782579200, var26);
-                        cd2.fastCheck.set(-1782579200, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
-            var9 = false;
-        }
-        if (!var9) {
+        if (!this.cd._hasSetF(-1782579200, 99999.0 * this.cd.baseFps, false)) {
             this.onResize();
         } else {
             var oldTime2: Float = this.oldTime;
@@ -4578,16 +4310,6 @@ class TwitchVote implements hxbit.Serializable {
     }
 
     public function update(): Void {
-        var var10: Bool;
-        var var40: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var56: Bool;
-        var var70: Bool;
-        var var75: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
-        var var95: Bool;
         if (this.wasSuspended) {
             this.onResume();
         }
@@ -4601,72 +4323,10 @@ class TwitchVote implements hxbit.Serializable {
                 this.blinkFx.alpha = 0.0;
             }
         }
-        if (!this.cd.fastCheck.exists(159383552)) {
-            var cd2: tool.Cooldown = this.cd;
-            var var34: Float = 99999.0 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(438304768)) {
-                var10 = true;
-            } else {
-                var40 = Math.ffloor(var34 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(438304768);
-                if (get2 == null || !(var40 < get2.frames) || !false) {
-                    if (var40 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var40;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(438304768, var40);
-                            cd2.fastCheck.set(438304768, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var10 = false;
-            }
-            var56 = !var10;
-        } else {
-            var56 = false;
-        }
-        if (var56) {
+        if (!this.cd.fastCheck.exists(159383552) && !this.cd._hasSetF(438304768, 99999.0 * this.cd.baseFps, false)) {
             this.expire();
         }
-        if (!this.cd.fastCheck.exists(429916160)) {
-            var cd3: tool.Cooldown = this.cd;
-            var var66: Float = 99999.0 * this.cd.baseFps;
-            if (cd3.fastCheck.exists(434110464)) {
-                var70 = true;
-            } else {
-                var75 = Math.ffloor(var66 * 1000.0) / 1000.0;
-                get3 = cd3.fastCheck.get(434110464);
-                if (get3 == null || !(var75 < get3.frames) || !false) {
-                    if (var75 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            cd3.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            cd3.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var75;
-                        } else {
-                            cdInst2 = new tool.Cooldown.CdInst(434110464, var75);
-                            cd3.fastCheck.set(434110464, cdInst2);
-                            cd3.cdList.push(cdInst2);
-                        }
-                    }
-                }
-                var70 = false;
-            }
-            var95 = !var70;
-        } else {
-            var95 = false;
-        }
-        if (var95) {
+        if (!this.cd.fastCheck.exists(429916160) && !this.cd._hasSetF(434110464, 99999.0 * this.cd.baseFps, false)) {
             this.onDelayedVoteInit();
         }
     }
@@ -5378,9 +5038,6 @@ class TwitchVote implements hxbit.Serializable {
     public function unserialize(__ctx: hxbit.Serializer): Void {
         var v0: String;
         var var19: Array<{ var aliasOf: String; var cmdId: String; var count: Int; var label: String; var value: Dynamic; }>;
-        var input6: haxe.io.Bytes;
-        var inPos3: Int;
-        var var24: Int;
         var var93: Int;
         var e0: { var aliasOf: String; var cmdId: String; var count: Int; var label: String; var value: Dynamic; };
         var var101: Int;
@@ -5388,44 +5045,20 @@ class TwitchVote implements hxbit.Serializable {
         var var15: String;
         var var16: String;
         var var18: String;
-        var input7: haxe.io.Bytes;
-        var inPos7: Int;
-        var var108: Int;
         var var110: Int;
         var var30: String;
-        var input8: haxe.io.Bytes;
-        var inPos8: Int;
-        var var129: Int;
         var var131: Int;
         var var141: String;
-        var input9: haxe.io.Bytes;
-        var inPos9: Int;
-        var var150: Int;
         var var152: Int;
-        var input10: haxe.io.Bytes;
-        var inPos10: Int;
-        var var165: Int;
         var var167: Int;
         var var175: String;
         var var34: haxe.ds.StringMap<Bool>;
-        var input12: haxe.io.Bytes;
-        var inPos12: Int;
-        var var204: Int;
         var var206: Int;
         var k0: String;
-        var input13: haxe.io.Bytes;
-        var inPos13: Int;
-        var var224: Int;
         var get2: Int;
         var v01: Bool;
         var var243: haxe.ds.StringMap<String>;
-        var input15: haxe.io.Bytes;
-        var inPos15: Int;
-        var var247: Int;
         var var249: Int;
-        var input16: haxe.io.Bytes;
-        var inPos16: Int;
-        var var267: Int;
         var var269: Int;
         var var299: String;
                 var var37: Int = __ctx.input.get(__ctx.inPos++);
@@ -6351,7 +5984,6 @@ class Weapon {
         var dataItem7: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind12: tool.InventItemKind;
         var var329: Float;
-        var cdInst: tool.Cooldown.CdInst;
         var item2: tool.InventItem = this.item;
         if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
             var14 = false;
@@ -6785,25 +6417,7 @@ class Weapon {
             } else {
                 var329 = 0.0;
             }
-            var var334: Float = Math.ffloor(var329 * ownerCd2.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = ownerCd.fastCheck.get(var224);
-            if (get2 == null || !(var334 < get2.frames) || !false) {
-                if (var334 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        ownerCd.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        ownerCd.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var334;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(var224, var334);
-                        ownerCd.fastCheck.set(var224, cdInst);
-                        ownerCd.cdList.push(cdInst);
-                    }
-                }
-            }
+            ownerCd._setF(var224, var329 * ownerCd2.baseFps, false);
         }
         this.updateAmmoHud();
         return true;
@@ -6896,7 +6510,6 @@ class Weapon {
 
     public function setCritFeedback(t: Null<Float>): Void {
         var var28: Float;
-        var cdInst: tool.Cooldown.CdInst;
         if (!Main.ME.options.critFeedback) {
             return;
         }
@@ -6907,25 +6520,7 @@ class Weapon {
         } else {
             var28 = cast(t, Float);
         }
-        var var33: Float = Math.ffloor(var28 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(358612992);
-        if (get2 == null || !(var33 < get2.frames) || !false) {
-            if (var33 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var33;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(358612992, var33);
-                    cd2.fastCheck.set(358612992, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(358612992, var28 * this.cd.baseFps, false);
         if (!this.critFeedback && this.get_hudSkill() != null) {
             this.get_hudSkill().setPoweredFeedback();
             this.owner._level.fx.eyeSpark(this.owner, this.owner.get_headX(), this.owner.get_headY());
@@ -6938,12 +6533,7 @@ class Weapon {
         this.critFeedback = false;
         if (this.cd != null && this.cd.fastCheck.exists(358612992)) {
             var cd2: tool.Cooldown = this.cd;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(358612992);
-            if (get2 != null) {
-                cd2.cdList.remove(get2);
-                get2.frames = 0.0;
-                cd2.fastCheck.remove(get2.k);
-            }
+            cd2._unsetK(358612992);
         }
         var stopHeadMode: Bool = true;
         for (weapon in this.owner.weaponsManager.mainWeapons) {
@@ -6984,8 +6574,6 @@ class Weapon {
 
     public function _executeImpl(ratio: Float): Void {
         var var6: tool.Area;
-        var cdInst: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         if (this.destroyed || this.owner.destroyed) {
             return;
         }
@@ -7007,46 +6595,10 @@ class Weapon {
             var ownerCd: tool.Cooldown = this.owner.cd;
             var var40: Int = 387973120 | (this.item.permanentId & 2097151);
             var ownerCd2: tool.Cooldown = this.owner.cd;
-            var var47: Float = Math.ffloor(cast(this.get_curSkillInf().earlyCombo, Float) * ownerCd2.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = ownerCd.fastCheck.get(var40);
-            if (get2 == null || !(var47 < get2.frames) || !false) {
-                if (var47 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        ownerCd.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        ownerCd.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var47;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(var40, var47);
-                        ownerCd.fastCheck.set(var40, cdInst);
-                        ownerCd.cdList.push(cdInst);
-                    }
-                }
-            }
+            ownerCd._setF(var40, cast(this.get_curSkillInf().earlyCombo, Float) * ownerCd2.baseFps, false);
             var ownerCd3: tool.Cooldown = this.owner.cd;
             var var68: Int = 390070272 | (this.item.permanentId & 2097151);
-            var var76: Float = Math.ffloor(this.owner.cd.baseFps * 1000.0) / 1000.0;
-            var get3: tool.Cooldown.CdInst = ownerCd3.fastCheck.get(var68);
-            if (get3 == null || !(var76 < get3.frames) || !false) {
-                if (var76 <= 0.0 && get3 != null) {
-                    if (get3 != null) {
-                        ownerCd3.cdList.remove(get3);
-                        get3.frames = 0.0;
-                        ownerCd3.fastCheck.remove(get3.k);
-                    }
-                } else {
-                    if (get3 != null) {
-                        get3.frames = var76;
-                    } else {
-                        cdInst2 = new tool.Cooldown.CdInst(var68, var76);
-                        ownerCd3.fastCheck.set(var68, cdInst2);
-                        ownerCd3.cdList.push(cdInst2);
-                    }
-                }
-            }
+            ownerCd3._setF(var68, this.owner.cd.baseFps, false);
         }
         this.setCycleLossCD();
         this.incrementCycle();
@@ -9221,18 +8773,12 @@ class Weapon {
         var var47: Bool;
         var p: Pointer;
         var ownerCd: tool.Cooldown;
-        var var64: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var eSnappedEnt2: Entity;
         var var90: Bool;
         var var32: Bool;
         var var93: Bool;
         var var97: Bool;
         var ownerCd2: tool.Cooldown;
-        var var117: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         this.owner.popError(GetText.inlineL113(Lang.t, "Plus de munitions", null), null);
         if (!this.owner.cd.fastCheck.exists(1103101952)) {
             for (e in (cast pr.Level.inlineL41(this.owner._level.entitiesByClass, 60619) : Array<en.loot.Ammo>)) {
@@ -9250,25 +8796,7 @@ class Weapon {
                 if (var47) {
                     p = new Pointer(e.snappedEnt, GetText.inlineL113(Lang.t, "Munitions accrochées sur cet ennemi", null), 3.8, 10214874);
                     ownerCd = this.owner.cd;
-                    var64 = Math.ffloor(4.0 * this.owner.cd.baseFps * 1000.0) / 1000.0;
-                    get2 = ownerCd.fastCheck.get(1103101952);
-                    if (get2 == null || !(var64 < get2.frames) || !false) {
-                        if (var64 <= 0.0 && get2 != null) {
-                            if (get2 != null) {
-                                ownerCd.cdList.remove(get2);
-                                get2.frames = 0.0;
-                                ownerCd.fastCheck.remove(get2.k);
-                            }
-                        } else {
-                            if (get2 != null) {
-                                get2.frames = var64;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(1103101952, var64);
-                                ownerCd.fastCheck.set(1103101952, cdInst);
-                                ownerCd.cdList.push(cdInst);
-                            }
-                        }
-                    }
+                    ownerCd._setF(1103101952, 4.0 * this.owner.cd.baseFps, false);
                     break;
                 }
                 if (e.item == this.item) {
@@ -9291,25 +8819,7 @@ class Weapon {
                 if (var97) {
                     p = new Pointer(e, GetText.inlineL113(Lang.t, "Ramassez l'objet ici", null), 3.8, 10214874);
                     ownerCd2 = this.owner.cd;
-                    var117 = Math.ffloor(4.0 * this.owner.cd.baseFps * 1000.0) / 1000.0;
-                    get3 = ownerCd2.fastCheck.get(1103101952);
-                    if (get3 == null || !(var117 < get3.frames) || !false) {
-                        if (var117 <= 0.0 && get3 != null) {
-                            if (get3 != null) {
-                                ownerCd2.cdList.remove(get3);
-                                get3.frames = 0.0;
-                                ownerCd2.fastCheck.remove(get3.k);
-                            }
-                        } else {
-                            if (get3 != null) {
-                                get3.frames = var117;
-                            } else {
-                                cdInst2 = new tool.Cooldown.CdInst(1103101952, var117);
-                                ownerCd2.fastCheck.set(1103101952, cdInst2);
-                                ownerCd2.cdList.push(cdInst2);
-                            }
-                        }
-                    }
+                    ownerCd2._setF(1103101952, 4.0 * this.owner.cd.baseFps, false);
                     break;
                 }
             }
@@ -10293,7 +9803,6 @@ class Weapon {
 
     public function executeAffixes(): Void {
         var inf: { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; };
-        var cdInst: tool.Cooldown.CdInst;
         var a: tool.atk.AttackData;
         var ang: Float;
         var b: en.Bullet;
@@ -10417,7 +9926,6 @@ class Weapon {
         var var805: Int;
         var var807: Bool;
         var var809: Int;
-        var cdInst2: tool.Cooldown.CdInst;
         var pivotIsUndefined2: Bool;
         var pivot3: SpritePivot;
         var lib4: SpriteLib;
@@ -10538,7 +10046,6 @@ class Weapon {
         var var1609: Int;
         var var1611: Bool;
         var var1613: Int;
-        var cdInst3: tool.Cooldown.CdInst;
         var pivot4: SpritePivot;
         var lib6: SpriteLib;
         var groupName6: String;
@@ -10658,11 +10165,6 @@ class Weapon {
         var var2412: Int;
         var var2414: Bool;
         var var2416: Int;
-        var var2439: Bool;
-        var var2444: Float;
-        var get5: tool.Cooldown.CdInst;
-        var cdInst4: tool.Cooldown.CdInst;
-        var var2465: Bool;
         if (this.affixesDone) {
             return;
         }
@@ -10670,25 +10172,7 @@ class Weapon {
         if (this.item.hasAffix("UpArrow") && !this.owner.cd.fastCheck.exists(373293056)) {
             inf = Data.affix.byId.get("UpArrow");
             var ownerCd: tool.Cooldown = this.owner.cd;
-            var var113: Float = Math.ffloor(cast(inf.props.coolDown, Float) * this.owner.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = ownerCd.fastCheck.get(373293056);
-            if (get2 == null || !(var113 < get2.frames) || !false) {
-                if (var113 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        ownerCd.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        ownerCd.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var113;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(373293056, var113);
-                        ownerCd.fastCheck.set(373293056, cdInst);
-                        ownerCd.cdList.push(cdInst);
-                    }
-                }
-            }
+            ownerCd._setF(373293056, cast(inf.props.coolDown, Float) * this.owner.cd.baseFps, false);
             a = tool.atk.AttackUtils.createFromHeroItem(this.owner, this.item, inf.props.power);
             a.breachBonus = -1.0;
             a.addTag(12);
@@ -11306,25 +10790,7 @@ class Weapon {
         if (this.item.hasAffix("BackArrow") && !this.owner.cd.fastCheck.exists(379584512)) {
             inf = Data.affix.byId.get("BackArrow");
             var ownerCd2: tool.Cooldown = this.owner.cd;
-            var var838: Float = Math.ffloor(cast(inf.props.coolDown, Float) * this.owner.cd.baseFps * 1000.0) / 1000.0;
-            var get3: tool.Cooldown.CdInst = ownerCd2.fastCheck.get(379584512);
-            if (get3 == null || !(var838 < get3.frames) || !false) {
-                if (var838 <= 0.0 && get3 != null) {
-                    if (get3 != null) {
-                        ownerCd2.cdList.remove(get3);
-                        get3.frames = 0.0;
-                        ownerCd2.fastCheck.remove(get3.k);
-                    }
-                } else {
-                    if (get3 != null) {
-                        get3.frames = var838;
-                    } else {
-                        cdInst2 = new tool.Cooldown.CdInst(379584512, var838);
-                        ownerCd2.fastCheck.set(379584512, cdInst2);
-                        ownerCd2.cdList.push(cdInst2);
-                    }
-                }
-            }
+            ownerCd2._setF(379584512, cast(inf.props.coolDown, Float) * this.owner.cd.baseFps, false);
             a = tool.atk.AttackUtils.createFromHeroItem(this.owner, this.item, inf.props.power);
             a.breachBonus = -1.0;
             a.addTag(12);
@@ -11943,25 +11409,7 @@ class Weapon {
         if (this.item.hasAffix("FrontArrow") && !this.owner.cd.fastCheck.exists(381681664)) {
             inf = Data.affix.byId.get("FrontArrow");
             var ownerCd3: tool.Cooldown = this.owner.cd;
-            var var1642: Float = Math.ffloor(cast(inf.props.coolDown, Float) * this.owner.cd.baseFps * 1000.0) / 1000.0;
-            var get4: tool.Cooldown.CdInst = ownerCd3.fastCheck.get(381681664);
-            if (get4 == null || !(var1642 < get4.frames) || !false) {
-                if (var1642 <= 0.0 && get4 != null) {
-                    if (get4 != null) {
-                        ownerCd3.cdList.remove(get4);
-                        get4.frames = 0.0;
-                        ownerCd3.fastCheck.remove(get4.k);
-                    }
-                } else {
-                    if (get4 != null) {
-                        get4.frames = var1642;
-                    } else {
-                        cdInst3 = new tool.Cooldown.CdInst(381681664, var1642);
-                        ownerCd3.fastCheck.set(381681664, cdInst3);
-                        ownerCd3.cdList.push(cdInst3);
-                    }
-                }
-            }
+            ownerCd3._setF(381681664, cast(inf.props.coolDown, Float) * this.owner.cd.baseFps, false);
             a = tool.atk.AttackUtils.createFromHeroItem(this.owner, this.item, inf.props.power);
             a.breachBonus = -1.0;
             a.addTag(12);
@@ -12574,38 +12022,7 @@ class Weapon {
                 b.block(true);
             }
         }
-        if (this.item.hasAffix("GlobalShieldOnUse") && !this.owner.cd.fastCheck.exists(383778816)) {
-            var ownerCd4: tool.Cooldown = this.owner.cd;
-            var var2435: Float = 0.7 * this.owner.cd.baseFps;
-            if (ownerCd4.fastCheck.exists(385875968)) {
-                var2439 = true;
-            } else {
-                var2444 = Math.ffloor(var2435 * 1000.0) / 1000.0;
-                get5 = ownerCd4.fastCheck.get(385875968);
-                if (get5 == null || !(var2444 < get5.frames) || !false) {
-                    if (var2444 <= 0.0 && get5 != null) {
-                        if (get5 != null) {
-                            ownerCd4.cdList.remove(get5);
-                            get5.frames = 0.0;
-                            ownerCd4.fastCheck.remove(get5.k);
-                        }
-                    } else {
-                        if (get5 != null) {
-                            get5.frames = var2444;
-                        } else {
-                            cdInst4 = new tool.Cooldown.CdInst(385875968, var2444);
-                            ownerCd4.fastCheck.set(385875968, cdInst4);
-                            ownerCd4.cdList.push(cdInst4);
-                        }
-                    }
-                }
-                var2439 = false;
-            }
-            var2465 = !var2439;
-        } else {
-            var2465 = false;
-        }
-        if (var2465) {
+        if (this.item.hasAffix("GlobalShieldOnUse") && !this.owner.cd.fastCheck.exists(383778816) && !this.owner.cd._hasSetF(385875968, 0.7 * this.owner.cd.baseFps, false)) {
             this.owner.setAffectS(28, cast((cast Data.affix.byId.get("GlobalShieldOnUse") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.duration, Float));
         }
     }
@@ -12683,7 +12100,6 @@ class Weapon {
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind3: tool.InventItemKind;
         var var20: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         var item2: tool.InventItem = this.item;
         if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
             var14 = false;
@@ -12762,25 +12178,7 @@ class Weapon {
             return false;
         }
         var cd2: tool.Cooldown = this.cd;
-        var var75: Float = Math.ffloor(1.0 * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1522532352);
-        if (get2 == null || !(var75 < get2.frames) || !false) {
-            if (var75 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var75;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1522532352, var75);
-                    cd2.fastCheck.set(1522532352, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(1522532352, 1.0, false);
         return this.onExecute();
     }
 
@@ -13077,7 +12475,6 @@ class Weapon {
         var dataItem5: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind8: tool.InventItemKind;
         var var242: Float;
-        var cdInst: tool.Cooldown.CdInst;
         var var292: Bool;
         var kind9: tool.InventItemKind;
         var dataItem6: cdb.Types.IndexId<Dynamic, Dynamic>;
@@ -13364,25 +12761,7 @@ class Weapon {
             } else {
                 var242 = 0.0;
             }
-            var var247: Float = Math.ffloor(var242 * ownerCd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = ownerCd2.fastCheck.get(var136);
-            if (get2 == null || !(var247 < get2.frames) || !false) {
-                if (var247 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        ownerCd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        ownerCd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var247;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(var136, var247);
-                        ownerCd2.fastCheck.set(var136, cdInst);
-                        ownerCd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            ownerCd2._setF(var136, var242 * ownerCd.baseFps, false);
             var item5: tool.InventItem = this.item;
             var var264: Int = item5.ammo + 1;
             if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
@@ -13479,7 +12858,6 @@ class Weapon {
 
     public function setCycleLossCD(): Void {
         var var9: Float;
-        var cdInst: tool.Cooldown.CdInst;
         var ownerCd: tool.Cooldown = this.owner.cd;
         var var20: Int = 392167424 | (this.item.permanentId & 2097151);
         var ownerCd2: tool.Cooldown = this.owner.cd;
@@ -13488,25 +12866,7 @@ class Weapon {
         } else {
             var9 = cast 1;
         }
-        var var28: Float = Math.ffloor(var9 * ownerCd2.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = ownerCd.fastCheck.get(var20);
-        if (get2 == null || !(var28 < get2.frames) || !false) {
-            if (var28 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    ownerCd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    ownerCd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var28;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(var20, var28);
-                    ownerCd.fastCheck.set(var20, cdInst);
-                    ownerCd.cdList.push(cdInst);
-                }
-            }
-        }
+        ownerCd._setF(var20, var9 * ownerCd2.baseFps, false);
     }
 
     public function hasCycleLossCD(): Bool {
@@ -13771,28 +13131,9 @@ class ScarfSegment {
     }
 
     public function push(pow_: Float): Void {
-        var cdInst: tool.Cooldown.CdInst;
         var var52: Float;
         var ownerCd: tool.Cooldown = this.owner.cd;
-        var var26: Float = Math.ffloor(0.4 * this.owner.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = ownerCd.fastCheck.get(807403520);
-        if (get2 == null || !(var26 < get2.frames) || !false) {
-            if (var26 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    ownerCd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    ownerCd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var26;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(807403520, var26);
-                    ownerCd.fastCheck.set(807403520, cdInst);
-                    ownerCd.cdList.push(cdInst);
-                }
-            }
-        }
+        ownerCd._setF(807403520, 0.4 * this.owner.cd.baseFps, false);
         var owner2: Entity = this.owner;
         var dx2: Float = this.dx;
         if (cast(null, Bool)) {

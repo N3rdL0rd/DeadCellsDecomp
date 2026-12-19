@@ -151,8 +151,6 @@ class ChallengeGuy extends en.inter.Npc {
 
     public function onComplete(): Void {
         var var8: User;
-        var var13: (Void -> Float);
-        var var15: ((Float) -> Void);
         var var30: User;
         this._level.game.hero.spr.get_anim().stopWithStateAnims();
         if (this._level == null) {
@@ -292,11 +290,6 @@ class ChallengeGuy extends en.inter.Npc {
         var var721: LevelMap;
         var var723: Int;
         var var724: Int;
-        var var750: Bool;
-        var var755: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var774: Bool;
         super.fixedUpdate();
         var h: en.Hero = this._level.game.hero;
         if (h == null) {
@@ -890,38 +883,7 @@ class ChallengeGuy extends en.inter.Npc {
         } else {
             var741 = false;
         }
-        if (var741 && !this._level.game.hasCinematic()) {
-            var cd2: tool.Cooldown = this.cd;
-            var var747: Float = 99999.0 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(880803840)) {
-                var750 = true;
-            } else {
-                var755 = Math.ffloor(var747 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(880803840);
-                if (get2 == null || !(var755 < get2.frames) || !false) {
-                    if (var755 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var755;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(880803840, var755);
-                            cd2.fastCheck.set(880803840, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var750 = false;
-            }
-            var774 = !var750;
-        } else {
-            var774 = false;
-        }
-        if (var774) {
+        if (var741 && !this._level.game.hasCinematic() && !this.cd._hasSetF(880803840, 99999.0 * this.cd.baseFps, false)) {
             this.onActivate(h, false);
         }
     }

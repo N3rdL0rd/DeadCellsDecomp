@@ -693,9 +693,6 @@ class S_ProtectorMushroom extends en.pet.PetMob {
         var var55: Float;
         var cdInst: tool.Cooldown.CdInst;
         var arg0Cd3: tool.Cooldown;
-        var var112: Float;
-        var get4: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var arg0Parent: Entity = this.parent;
         if (arg0Parent == null) {
             var5 = 99999.0;
@@ -742,12 +739,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                 }
             }
             var arg0Cd2: tool.Cooldown = this.cd;
-            var get3: tool.Cooldown.CdInst = arg0Cd2.fastCheck.get(494927872);
-            if (get3 != null) {
-                arg0Cd2.cdList.remove(get3);
-                get3.frames = 0.0;
-                arg0Cd2.fastCheck.remove(get3.k);
-            }
+            arg0Cd2._unsetK(494927872);
             this.tailUpdate = () -> {
         if (this.cd.fastCheck.exists(377487360) && !this.cd.fastCheck.exists(494927872)) {
             var fx2: Fx = this._level.fx;
@@ -759,25 +751,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
         };
             if (this.sacrifice) {
                 arg0Cd3 = this.cd;
-                var112 = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-                get4 = arg0Cd3.fastCheck.get(1556086784);
-                if (get4 == null || !(var112 < get4.frames) || !false) {
-                    if (var112 <= 0.0 && get4 != null) {
-                        if (get4 != null) {
-                            arg0Cd3.cdList.remove(get4);
-                            get4.frames = 0.0;
-                            arg0Cd3.fastCheck.remove(get4.k);
-                        }
-                    } else {
-                        if (get4 != null) {
-                            get4.frames = var112;
-                        } else {
-                            cdInst2 = new tool.Cooldown.CdInst(1556086784, var112);
-                            arg0Cd3.fastCheck.set(1556086784, cdInst2);
-                            arg0Cd3.cdList.push(cdInst2);
-                        }
-                    }
-                }
+                arg0Cd3._setF(1556086784, 99999.0 * this.cd.baseFps, false);
             }
         } else {
             this.teleJump.interrupt();
@@ -2091,25 +2065,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
         }
         if (var1289) {
             var cd2: tool.Cooldown = (cast this.parent : en.Hero).cd;
-            var var1303: Float = Math.ffloor(99999.0 * (cast this.parent : en.Hero).cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(778043392);
-            if (get2 == null || !(var1303 < get2.frames) || !false) {
-                if (var1303 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var1303;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(778043392, var1303);
-                        cd2.fastCheck.set(778043392, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(778043392, 99999.0 * (cast this.parent : en.Hero).cd.baseFps, false);
         }
         if (this.cd.fastCheck.exists(1556086784)) {
             this.triggerSacrifice();
@@ -2243,7 +2199,6 @@ class S_ProtectorMushroom extends en.pet.PetMob {
     }
 
     public function giveExplodeOrder(): Void {
-        var cdInst: tool.Cooldown.CdInst;
         for (s in this.oldSkills) {
             if (s.chargeF > 0.0 && s != this.chargingSkill) {
                 s.interrupt();
@@ -2252,25 +2207,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
         super.unlockAi();
         this._level.fx.wakeUp(this);
         var cd2: tool.Cooldown = this.cd;
-        var var33: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1551892480);
-        if (get2 == null || !(var33 < get2.frames) || !false) {
-            if (var33 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var33;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1551892480, var33);
-                    cd2.fastCheck.set(1551892480, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(1551892480, 99999.0 * this.cd.baseFps, false);
         var length2: Int = this.getDangerousMobs().length;
         if (length2 > 0) {
             if (!this.cd.fastCheck.exists(134217728) && !(0.0 < this.chargingSkill.chargeF)) {
@@ -2304,9 +2241,6 @@ class S_ProtectorMushroom extends en.pet.PetMob {
         var var185: Float;
         var var191: Float;
         var eCd: tool.Cooldown;
-        var var246: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         super.onTouch(e);
         if (this.cd.fastCheck.exists(134217728) && e == this.chargingTarget) {
             if (Std.is(this.parent, en.Hero)) {
@@ -2392,25 +2326,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                     var45 *= nnFactor;
                     e.setAffectS(104, 0.66, var45, null);
                     eCd = e.cd;
-                    var246 = Math.ffloor(cast(this.chargingSkillInf.props.delay, Float) * e.cd.baseFps * 1000.0) / 1000.0;
-                    get2 = eCd.fastCheck.get(1553989632);
-                    if (get2 == null || !(var246 < get2.frames) || !false) {
-                        if (var246 <= 0.0 && get2 != null) {
-                            if (get2 != null) {
-                                eCd.cdList.remove(get2);
-                                get2.frames = 0.0;
-                                eCd.fastCheck.remove(get2.k);
-                            }
-                        } else {
-                            if (get2 != null) {
-                                get2.frames = var246;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(1553989632, var246);
-                                eCd.fastCheck.set(1553989632, cdInst);
-                                eCd.cdList.push(cdInst);
-                            }
-                        }
-                    }
+                    eCd._setF(1553989632, cast(this.chargingSkillInf.props.delay, Float) * e.cd.baseFps, false);
                 }
                 this.stopCharging();
             }
@@ -2517,7 +2433,6 @@ class S_ProtectorMushroom extends en.pet.PetMob {
     }
 
     public function stopCharging(): Void {
-        var cdInst: tool.Cooldown.CdInst;
         if (this.cd.fastCheck.exists(134217728)) {
             this._level.fx.driftDirtAndSmoke((this.cx + this.xr) * 24.0 + this.dir * 0 * 5, (this.cy + this.yr) * 24.0, this.dir);
             this._level.fx.driftDirtAndSmoke((this.cx + this.xr) * 24.0 + this.dir * 5, (this.cy + this.yr) * 24.0, this.dir);
@@ -2527,33 +2442,10 @@ class S_ProtectorMushroom extends en.pet.PetMob {
         if (this.cd.fastCheck.exists(134217728)) {
             super.lockAiS(this.chargingSkillInf.lockAiAfter);
             var cd2: tool.Cooldown = this.cd;
-            var var116: Float = Math.ffloor(this.chargingSkillInf.lockAiAfter * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(780140544);
-            if (get2 == null || !(var116 < get2.frames) || !false) {
-                if (var116 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var116;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(780140544, var116);
-                        cd2.fastCheck.set(780140544, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(780140544, this.chargingSkillInf.lockAiAfter * this.cd.baseFps, false);
         }
         var cd3: tool.Cooldown = this.cd;
-        var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(134217728);
-        if (get3 != null) {
-            cd3.cdList.remove(get3);
-            get3.frames = 0.0;
-            cd3.fastCheck.remove(get3.k);
-        }
+        cd3._unsetK(134217728);
         this.chargingSkill.interrupt();
         this.chargingSkill.startCooldown(null);
         if (this.cd.fastCheck.exists(1551892480)) {
@@ -2577,49 +2469,13 @@ class S_ProtectorMushroom extends en.pet.PetMob {
 
     public override function postUpdate(): Void {
         var var4: String;
-        var var18: Bool;
-        var var34: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var52: Bool;
         var anim: AnimManager = this.spr.get_anim();
         if (!anim.destroyed && anim.stack.length > 0) {
             var4 = anim.stack[0].group;
         } else {
             var4 = null;
         }
-        if (var4 == "charge") {
-            var cd2: tool.Cooldown = this.cd;
-            var var29: Float = 0.1 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(987758592)) {
-                var18 = true;
-            } else {
-                var34 = Math.ffloor(var29 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(987758592);
-                if (get2 == null || !(var34 < get2.frames) || !false) {
-                    if (var34 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var34;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(987758592, var34);
-                            cd2.fastCheck.set(987758592, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var18 = false;
-            }
-            var52 = !var18;
-        } else {
-            var52 = false;
-        }
-        if (var52) {
+        if (var4 == "charge" && !this.cd._hasSetF(987758592, 0.1 * this.cd.baseFps, false)) {
             this._level.fx.driftDirtAndSmoke((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, -this.dir);
         }
         super.postUpdate();
@@ -2630,9 +2486,6 @@ class S_ProtectorMushroom extends en.pet.PetMob {
         var cd3: tool.Cooldown;
         var get2: tool.Cooldown.CdInst;
         var var18: Float;
-        var var37: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var var25: String = GetText.inlineL113(Lang.t, "U30_HARDY_NOPAT", null);
         if (this.life > 0 && !this.destroyed) {
             super.say(var25, null, null, null);
@@ -2645,25 +2498,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                 } else {
                     var18 = get2.frames;
                 }
-                var37 = Math.ffloor(var18 / this.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
-                get3 = cd2.fastCheck.get(226492416);
-                if (get3 == null || !(var37 < get3.frames) || !false) {
-                    if (var37 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            cd2.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            cd2.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var37;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(226492416, var37);
-                            cd2.fastCheck.set(226492416, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
+                cd2._setF(226492416, var18 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                 this.lastSay.hideBg();
                 this.lastSay.tf.set_textColor(16777215);
             }
@@ -2675,9 +2510,6 @@ class S_ProtectorMushroom extends en.pet.PetMob {
         var cd3: tool.Cooldown;
         var get2: tool.Cooldown.CdInst;
         var var18: Float;
-        var var37: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var var25: String = GetText.inlineL113(Lang.t, "U30_HARDY_PAT", null);
         if (this.life > 0 && !this.destroyed) {
             super.say(var25, null, null, null);
@@ -2690,25 +2522,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                 } else {
                     var18 = get2.frames;
                 }
-                var37 = Math.ffloor(var18 / this.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
-                get3 = cd2.fastCheck.get(226492416);
-                if (get3 == null || !(var37 < get3.frames) || !false) {
-                    if (var37 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            cd2.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            cd2.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var37;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(226492416, var37);
-                            cd2.fastCheck.set(226492416, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
+                cd2._setF(226492416, var18 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                 this.lastSay.hideBg();
                 this.lastSay.tf.set_textColor(16777215);
             }

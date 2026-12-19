@@ -38,39 +38,9 @@ class MerchantPan extends en.Interactive {
     }
 
     public override function postUpdate(): Void {
-        var var24: Bool;
-        var var50: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         super.postUpdate();
         if (!this._level.game.hero.hasBlueprint(en.inter.MerchantPan.k) && !this._level.game.user.itemMeta.hasUnlockedItem(en.inter.MerchantPan.k) && !this._level.game.user.itemMeta.hasRevealedItem(en.inter.MerchantPan.k)) {
-            var cd2: tool.Cooldown = this.cd;
-            var var46: Float = 0.1 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(146800640)) {
-                var24 = true;
-            } else {
-                var50 = Math.ffloor(var46 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(146800640);
-                if (get2 == null || !(var50 < get2.frames) || !false) {
-                    if (var50 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var50;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(146800640, var50);
-                            cd2.fastCheck.set(146800640, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var24 = false;
-            }
-            if (!var24) {
+            if (!this.cd._hasSetF(146800640, 0.1 * this.cd.baseFps, false)) {
                 this._level.fx.blueprintShine((this.cx + this.xr) * 24.0 - Math.round(3.5999999999999996), (this.cy + this.yr) * 24.0 - this.hei * 0.5, 16740352);
             }
         } else {

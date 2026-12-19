@@ -45,12 +45,6 @@ class DebugHud extends Pkg_libs_Process {
     public var refreshGraphicsObjectsTimer: haxe.Timer;
 
     public function new() {
-        var var73: Null<Float>;
-        var var87: Null<Float>;
-        var var98: Null<Float>;
-        var var109: Null<Float>;
-        var var123: Null<Float>;
-        var var137: Null<Float>;
         DebugHud.ME = this;
         super(Main.ME);
         this.fpsAverage = new FPSAverage(2.0);

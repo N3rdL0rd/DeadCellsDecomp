@@ -176,11 +176,6 @@ class Architect extends en.inter.Npc {
         var var758: LevelMap;
         var var760: Int;
         var var761: Int;
-        var var789: Bool;
-        var var794: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var813: Bool;
         super.fixedUpdate();
         if (!this._level.game.hasCinematic() && !this.cd.fastCheck.exists(228589568)) {
             var gameHero: en.Hero = this._level.game.hero;
@@ -799,38 +794,7 @@ class Architect extends en.inter.Npc {
         } else {
             var778 = false;
         }
-        if (var778 && !this._level.game.hasCinematic()) {
-            var cd2: tool.Cooldown = this.cd;
-            var var785: Float = 99999.0 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(1015021568)) {
-                var789 = true;
-            } else {
-                var794 = Math.ffloor(var785 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(1015021568);
-                if (get2 == null || !(var794 < get2.frames) || !false) {
-                    if (var794 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var794;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(1015021568, var794);
-                            cd2.fastCheck.set(1015021568, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var789 = false;
-            }
-            var813 = !var789;
-        } else {
-            var813 = false;
-        }
-        if (var813) {
+        if (var778 && !this._level.game.hasCinematic() && !this.cd._hasSetF(1015021568, 99999.0 * this.cd.baseFps, false)) {
             this.checkForCine(this._level.game.hero);
         }
     }

@@ -132,12 +132,7 @@ class FlyingShooter extends en.Mob {
         super.onDamage(a);
         if (a.source != null && Std.is(a.source, en.Hero)) {
             var cd2: tool.Cooldown = this.cd;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(2139095040);
-            if (get2 != null) {
-                cd2.cdList.remove(get2);
-                get2.frames = 0.0;
-                cd2.fastCheck.remove(get2.k);
-            }
+            cd2._unsetK(2139095040);
             if (this._infos == null) {
                 this._infos = Data.mob.byId.get(this.type);
             }
@@ -186,8 +181,6 @@ class FlyingShooter extends en.Mob {
         var var128: Float;
         var var22: Bool;
         var var143: Bool;
-        var cdInst: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var item2: h2d.col.IPoint;
         var var39: LevelMap;
         var x3: Int;
@@ -285,45 +278,9 @@ class FlyingShooter extends en.Mob {
         }
         if (var143) {
             var cd2: tool.Cooldown = this.cd;
-            var var154: Float = Math.ffloor(5.0 * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(2139095040);
-            if (get2 == null || !(var154 < get2.frames) || !false) {
-                if (var154 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var154;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(2139095040, var154);
-                        cd2.fastCheck.set(2139095040, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(2139095040, 5.0 * this.cd.baseFps, false);
             var cd3: tool.Cooldown = this.cd;
-            var var181: Float = Math.ffloor((1.0 + Math.random()) * this.cd.baseFps * 1000.0) / 1000.0;
-            var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(2141192192);
-            if (get3 == null || !(var181 < get3.frames) || !false) {
-                if (var181 <= 0.0 && get3 != null) {
-                    if (get3 != null) {
-                        cd3.cdList.remove(get3);
-                        get3.frames = 0.0;
-                        cd3.fastCheck.remove(get3.k);
-                    }
-                } else {
-                    if (get3 != null) {
-                        get3.frames = var181;
-                    } else {
-                        cdInst2 = new tool.Cooldown.CdInst(2141192192, var181);
-                        cd3.fastCheck.set(2141192192, cdInst2);
-                        cd3.cdList.push(cdInst2);
-                    }
-                }
-            }
+            cd3._setF(2141192192, (1.0 + Math.random()) * this.cd.baseFps, false);
             var pts: Array<h2d.col.IPoint> = Bresenham.getDisc(this.aTarget.cx, this.aTarget.cy, 12);
             var dh: tool.DecisionHelper = new tool.DecisionHelper((cast pts : Array<Dynamic>));
             for (var206 in 0...(dh.elementsCount)) {

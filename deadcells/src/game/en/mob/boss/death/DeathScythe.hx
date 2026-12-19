@@ -86,9 +86,6 @@ class DeathScythe extends Entity {
         var e: tool.Team.TeamIterator;
         var e1: Entity;
         var var15: Bool;
-        var var43: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var var56: Bool;
         var var24: LevelMap;
         super.fixedUpdate();
@@ -113,25 +110,7 @@ class DeathScythe extends Entity {
                 if (cd2.fastCheck.exists(var39)) {
                     var15 = true;
                 } else {
-                    var43 = Math.ffloor(cdBaseFps * 1000.0) / 1000.0;
-                    get2 = cd2.fastCheck.get(var39);
-                    if (get2 == null || !(var43 < get2.frames) || !false) {
-                        if (var43 <= 0.0 && get2 != null) {
-                            if (get2 != null) {
-                                cd2.cdList.remove(get2);
-                                get2.frames = 0.0;
-                                cd2.fastCheck.remove(get2.k);
-                            }
-                        } else {
-                            if (get2 != null) {
-                                get2.frames = var43;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(var39, var43);
-                                cd2.fastCheck.set(var39, cdInst);
-                                cd2.cdList.push(cdInst);
-                            }
-                        }
-                    }
+                    cd2._setF(var39, cdBaseFps, false);
                     var15 = false;
                 }
                 var56 = !var15;

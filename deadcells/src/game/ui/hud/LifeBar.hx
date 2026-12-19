@@ -1127,9 +1127,6 @@ class LifeBar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
 
     public function postUpdate(): Void {
         var var11: Bool;
-        var var45: Float;
-        var var15: CdInst;
-        var var64: CdInst;
         var tw2: Tweenie;
         var var26: (Void -> Dynamic);
         var var27: (Void -> Float);
@@ -1152,37 +1149,7 @@ class LifeBar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
             if (cd2.fastCheck.exists(721420288)) {
                 var11 = true;
             } else {
-                var45 = Math.ffloor(var41 * 1000.0) / 1000.0;
-                var15 = cd2._getCdObject(721420288);
-                if (var15 == null || !(var45 < var15.frames) || !false) {
-                    if (var45 <= 0.0) {
-                        if (var15 != null) {
-                            cd2.cdList.remove(var15);
-                            var15.frames = 0.0;
-                            var15.cb = null;
-                            cd2.fastCheck.remove(var15.k);
-                        }
-                    } else {
-                        cd2.fastCheck.set(721420288, true);
-                        if (var15 != null) {
-                            var15.frames = var45;
-                        } else {
-                            cd2.cdList.push(new CdInst(721420288, var45));
-                        }
-                    }
-                    var zzCb0: (Void -> Dynamic) = null;
-                    if (zzCb0 != null) {
-                        if (var45 <= 0.0) {
-                            (zzCb0 : () -> Dynamic)();
-                        } else {
-                            var64 = cd2._getCdObject(721420288);
-                            if (var64 == null) {
-                                throw 'cannot bind onComplete(${721420288}): cooldown ${721420288} isn\'t running';
-                            }
-                            var64.cb = null;
-                        }
-                    }
-                }
+                cd2._setCd(721420288, var41, null);
                 var11 = false;
             }
             if (!var11) {

@@ -292,10 +292,6 @@ class ExplosiveBarrel extends en.Interactive {
     }
 
     public override function postUpdate(): Void {
-        var var12: Bool;
-        var var33: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         super.postUpdate();
         var spr2: HSprite = this.spr;
         var var22: Float = spr2.y - Math.round(14.399999999999999);
@@ -304,33 +300,7 @@ class ExplosiveBarrel extends en.Interactive {
         var t: Float = this.elapsedTime / this.duration;
         if (this.activated) {
             var d: Float = 0.5 * (1.0 - t);
-            var cd2: tool.Cooldown = this.cd;
-            var var28: Float = d * this.cd.baseFps;
-            if (cd2.fastCheck.exists(1927282688)) {
-                var12 = true;
-            } else {
-                var33 = Math.ffloor(var28 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(1927282688);
-                if (get2 == null || !(var33 < get2.frames) || !false) {
-                    if (var33 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var33;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(1927282688, var33);
-                            cd2.fastCheck.set(1927282688, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var12 = false;
-            }
-            if (!var12) {
+            if (!this.cd._hasSetF(1927282688, d * this.cd.baseFps, false)) {
                 super.colorBlink(16711680, 0.5, 0.15);
             }
         }

@@ -113,10 +113,6 @@ class BodyPart extends Entity {
     public var blood: HSpriteBE;
 
     public function new(lvl: pr.Level, xf: Float, yf: Float, affixes: Array<Dynamic>, col: Int, bloodCol: Null<Int> = 7278867, front: Null<Bool> = false, haveBlood: Null<Bool> = true, customBodyPart: String, customBloodBodyPart: String) {
-        var cdInst: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
-        var cdInst3: tool.Cooldown.CdInst;
-        var cdInst4: tool.Cooldown.CdInst;
         this.haveBlood = true;
         this.bounces = 0;
         this.col = col;
@@ -148,86 +144,14 @@ class BodyPart extends Entity {
         this.maxBounces = 1 + Std.random(2);
         var aliveDuration: Float = 10.0 + Math.random() * 5.0;
         var cd2: tool.Cooldown = this.cd;
-        var var77: Float = Math.ffloor(aliveDuration * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(132120576);
-        if (get2 == null || !(var77 < get2.frames) || !false) {
-            if (var77 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var77;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(132120576, var77);
-                    cd2.fastCheck.set(132120576, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(132120576, aliveDuration * this.cd.baseFps, false);
         var cd3: tool.Cooldown = this.cd;
-        var var105: Float = Math.ffloor((0.5 + Math.random() * 0.5) * this.cd.baseFps * 1000.0) / 1000.0;
-        var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(677380096);
-        if (get3 == null || !(var105 < get3.frames) || !false) {
-            if (var105 <= 0.0 && get3 != null) {
-                if (get3 != null) {
-                    cd3.cdList.remove(get3);
-                    get3.frames = 0.0;
-                    cd3.fastCheck.remove(get3.k);
-                }
-            } else {
-                if (get3 != null) {
-                    get3.frames = var105;
-                } else {
-                    cdInst2 = new tool.Cooldown.CdInst(677380096, var105);
-                    cd3.fastCheck.set(677380096, cdInst2);
-                    cd3.cdList.push(cdInst2);
-                }
-            }
-        }
+        cd3._setF(677380096, (0.5 + Math.random() * 0.5) * this.cd.baseFps, false);
         var cd4: tool.Cooldown = this.cd;
-        var var138: Float = Math.ffloor((0.2 + Math.random() * 0.8) * this.cd.baseFps * 1000.0) / 1000.0;
-        var get4: tool.Cooldown.CdInst = cd4.fastCheck.get(377487360);
-        if (get4 == null || !(var138 < get4.frames) || !false) {
-            if (var138 <= 0.0 && get4 != null) {
-                if (get4 != null) {
-                    cd4.cdList.remove(get4);
-                    get4.frames = 0.0;
-                    cd4.fastCheck.remove(get4.k);
-                }
-            } else {
-                if (get4 != null) {
-                    get4.frames = var138;
-                } else {
-                    cdInst3 = new tool.Cooldown.CdInst(377487360, var138);
-                    cd4.fastCheck.set(377487360, cdInst3);
-                    cd4.cdList.push(cdInst3);
-                }
-            }
-        }
+        cd4._setF(377487360, (0.2 + Math.random() * 0.8) * this.cd.baseFps, false);
         if (super.hasReceivedAffix("DeathExplosion")) {
             var cd5: tool.Cooldown = this.cd;
-            var var172: Float = Math.ffloor((1.0 + Math.random() * 1.5) * this.cd.baseFps * 1000.0) / 1000.0;
-            var get5: tool.Cooldown.CdInst = cd5.fastCheck.get(679477248);
-            if (get5 == null || !(var172 < get5.frames) || !false) {
-                if (var172 <= 0.0 && get5 != null) {
-                    if (get5 != null) {
-                        cd5.cdList.remove(get5);
-                        get5.frames = 0.0;
-                        cd5.fastCheck.remove(get5.k);
-                    }
-                } else {
-                    if (get5 != null) {
-                        get5.frames = var172;
-                    } else {
-                        cdInst4 = new tool.Cooldown.CdInst(679477248, var172);
-                        cd5.fastCheck.set(679477248, cdInst4);
-                        cd5.cdList.push(cdInst4);
-                    }
-                }
-            }
+            cd5._setF(679477248, (1.0 + Math.random() * 1.5) * this.cd.baseFps, false);
         }
     }
 
@@ -1230,35 +1154,7 @@ class BodyPart extends Entity {
     }
 
     public override function onTouchGround(): Void {
-        var var9: Bool;
-        var cdInst: tool.Cooldown.CdInst;
-        var cd2: tool.Cooldown = this.cd;
-        var var26: Float = 99999.0 * this.cd.baseFps;
-        if (cd2.fastCheck.exists(-1686110208)) {
-            var9 = true;
-        } else {
-            var var29: Float = Math.ffloor(var26 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1686110208);
-            if (get2 == null || !(var29 < get2.frames) || !false) {
-                if (var29 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var29;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(-1686110208, var29);
-                        cd2.fastCheck.set(-1686110208, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
-            var9 = false;
-        }
-        if (!var9) {
+        if (!this.cd._hasSetF(-1686110208, 99999.0 * this.cd.baseFps, false)) {
             var be2: HSpriteBE = this.be;
             var rotation2: Float = be2.rotation;
             var beRotation: Float = this.be.rotation;
@@ -1469,24 +1365,10 @@ class BodyPart extends Entity {
         var var80: LevelMap;
         var var82: Int;
         var var83: Int;
-        var cd2: tool.Cooldown;
-        var var106: Float;
-        var var27: Bool;
-        var var112: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var128: Bool;
         var var150: Float;
         var var156: Float;
         var var162: Float;
         var var167: Float;
-        var cd3: tool.Cooldown;
-        var var183: Float;
-        var var187: Bool;
-        var var191: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
-        var var211: Bool;
         var r: Float;
         var dx2: Float;
         var var221: Float;
@@ -1556,38 +1438,7 @@ class BodyPart extends Entity {
         if (var21) {
             this.dx *= 0.7;
         } else {
-            if (this.cd.fastCheck.exists(377487360)) {
-                cd2 = this.cd;
-                var106 = 0.1 * this.cd.baseFps;
-                if (cd2.fastCheck.exists(-1684013056)) {
-                    var27 = true;
-                } else {
-                    var112 = Math.ffloor(var106 * 1000.0) / 1000.0;
-                    get2 = cd2.fastCheck.get(-1684013056);
-                    if (get2 == null || !(var112 < get2.frames) || !false) {
-                        if (var112 <= 0.0 && get2 != null) {
-                            if (get2 != null) {
-                                cd2.cdList.remove(get2);
-                                get2.frames = 0.0;
-                                cd2.fastCheck.remove(get2.k);
-                            }
-                        } else {
-                            if (get2 != null) {
-                                get2.frames = var112;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(-1684013056, var112);
-                                cd2.fastCheck.set(-1684013056, cdInst);
-                                cd2.cdList.push(cdInst);
-                            }
-                        }
-                    }
-                    var27 = false;
-                }
-                var128 = !var27;
-            } else {
-                var128 = false;
-            }
-            if (var128 && this.haveBlood) {
+            if (this.cd.fastCheck.exists(377487360) && !this.cd._hasSetF(-1684013056, 0.1 * this.cd.baseFps, false) && this.haveBlood) {
                 this._level.fx.tailBloodBodyPart(this);
             }
         }
@@ -1597,38 +1448,7 @@ class BodyPart extends Entity {
                 var156 = (this.cy + this.yr) * 24.0;
                 var162 = (e.cx + e.xr) * 24.0;
                 var167 = (e.cy + e.yr) * 24.0;
-                if (Math.sqrt((var150 - var162) * (var150 - var162) + (var156 - var167) * (var156 - var167)) <= 16.0) {
-                    cd3 = this.cd;
-                    var183 = (0.4 + Math.random() * 1.1) * this.cd.baseFps;
-                    if (cd3.fastCheck.exists(677380096)) {
-                        var187 = true;
-                    } else {
-                        var191 = Math.ffloor(var183 * 1000.0) / 1000.0;
-                        get3 = cd3.fastCheck.get(677380096);
-                        if (get3 == null || !(var191 < get3.frames) || !false) {
-                            if (var191 <= 0.0 && get3 != null) {
-                                if (get3 != null) {
-                                    cd3.cdList.remove(get3);
-                                    get3.frames = 0.0;
-                                    cd3.fastCheck.remove(get3.k);
-                                }
-                            } else {
-                                if (get3 != null) {
-                                    get3.frames = var191;
-                                } else {
-                                    cdInst2 = new tool.Cooldown.CdInst(677380096, var191);
-                                    cd3.fastCheck.set(677380096, cdInst2);
-                                    cd3.cdList.push(cdInst2);
-                                }
-                            }
-                        }
-                        var187 = false;
-                    }
-                    var211 = !var187;
-                } else {
-                    var211 = false;
-                }
-                if (var211) {
+                if (Math.sqrt((var150 - var162) * (var150 - var162) + (var156 - var167) * (var156 - var167)) <= 16.0 && !this.cd._hasSetF(677380096, (0.4 + Math.random() * 1.1) * this.cd.baseFps, false)) {
                     r = 0.2 + Math.random() * 0.45;
                     dx2 = this.dx;
                     var221 = (e.dx + e.bdx) * r;

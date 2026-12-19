@@ -154,41 +154,12 @@ class DookuRock extends en.Bullet {
     }
 
     public override function postUpdate(): Void {
-        var var11: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         super.postUpdate();
         var spr2: HSprite = this.spr;
         var var26: Float = spr2.rotation + this.rotationSpeed * super.get_tmod();
         spr2.posChanged = true;
         spr2.rotation = var26;
-        var cd2: tool.Cooldown = this.cd;
-        var var28: Float = 0.03 * this.cd.baseFps;
-        if (cd2.fastCheck.exists(1648361472)) {
-            var11 = true;
-        } else {
-            var var5: Float = Math.ffloor(var28 * 1000.0);
-            var5 /= 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1648361472);
-            if (get2 == null || !(var5 < get2.frames) || !false) {
-                if (var5 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var5;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(1648361472, var5);
-                        cd2.fastCheck.set(1648361472, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
-            var11 = false;
-        }
-        if (!var11) {
+        if (!this.cd._hasSetF(1648361472, 0.03 * this.cd.baseFps, false)) {
             var os: tool.OnionSkin = tool.OnionSkin.fromEntity(this, null, 16737860, 0.3, 0.3);
             os.posChanged = true;
             os.rotation = this.spr.rotation;

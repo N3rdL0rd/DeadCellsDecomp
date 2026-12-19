@@ -16,9 +16,6 @@ class ExplosiveCrossBowOffHand extends tool.Cooldown.Weapon {
         var e: tool.Team.TeamIterator;
         var e1: Entity;
         var e1Cd: tool.Cooldown;
-        var var85: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var var106: Float;
         super.onExecute();
         this.owner._level.viewport.bumpDir(this.owner.dir, 0.3);
@@ -60,25 +57,7 @@ class ExplosiveCrossBowOffHand extends tool.Cooldown.Weapon {
                 tool.atk.AttackUtils.hit(atk, e1);
                 if (atk.isSuccess()) {
                     e1Cd = e1.cd;
-                    var85 = Math.ffloor(0.1 * e1.cd.baseFps * 1000.0) / 1000.0;
-                    get2 = e1Cd.fastCheck.get(1528823808);
-                    if (get2 == null || !(var85 < get2.frames) || !false) {
-                        if (var85 <= 0.0 && get2 != null) {
-                            if (get2 != null) {
-                                e1Cd.cdList.remove(get2);
-                                get2.frames = 0.0;
-                                e1Cd.fastCheck.remove(get2.k);
-                            }
-                        } else {
-                            if (get2 != null) {
-                                get2.frames = var85;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(1528823808, var85);
-                                e1Cd.fastCheck.set(1528823808, cdInst);
-                                e1Cd.cdList.push(cdInst);
-                            }
-                        }
-                    }
+                    e1Cd._setF(1528823808, 0.1 * e1.cd.baseFps, false);
                     var106 = this.owner.dir * cast(super.get_curSkillInf().props.bump, Float);
                     e1.bump(var106, -0.15, null);
                     anyHit = true;

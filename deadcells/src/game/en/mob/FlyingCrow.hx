@@ -111,9 +111,6 @@ class FlyingCrow extends en.Mob {
         var cd: Float;
         var a: tool.atk.AttackData;
         var eCd: tool.Cooldown;
-        var var193: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         super.onTouch(e);
         if (!Std.is(e, en.Hero)) {
             return;
@@ -158,25 +155,7 @@ class FlyingCrow extends en.Mob {
                 tool.atk.AttackUtils.hit(a, e);
                 if (a.isSuccess()) {
                     eCd = e.cd;
-                    var193 = Math.ffloor(cd * e.cd.baseFps * 1000.0) / 1000.0;
-                    get2 = eCd.fastCheck.get(1155530752);
-                    if (get2 == null || !(var193 < get2.frames) || !false) {
-                        if (var193 <= 0.0 && get2 != null) {
-                            if (get2 != null) {
-                                eCd.cdList.remove(get2);
-                                get2.frames = 0.0;
-                                eCd.fastCheck.remove(get2.k);
-                            }
-                        } else {
-                            if (get2 != null) {
-                                get2.frames = var193;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(1155530752, var193);
-                                eCd.fastCheck.set(1155530752, cdInst);
-                                eCd.cdList.push(cdInst);
-                            }
-                        }
-                    }
+                    eCd._setF(1155530752, cd * e.cd.baseFps, false);
                     e.setAffectS(8, 0.3);
                     e.bump(this.dir, 0.0, null);
                     this._level.fx.featherExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, -this.dir, 6955315);
@@ -240,36 +219,8 @@ class FlyingCrow extends en.Mob {
     }
 
     public override function beforeRender(): Void {
-        var var9: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         super.beforeRender();
-        var cd2: tool.Cooldown = this.cd;
-        var var24: Float = 0.03 * this.cd.baseFps;
-        if (cd2.fastCheck.exists(377487360)) {
-            var9 = true;
-        } else {
-            var var26: Float = Math.ffloor(var24 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(377487360);
-            if (get2 == null || !(var26 < get2.frames) || !false) {
-                if (var26 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var26;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(377487360, var26);
-                        cd2.fastCheck.set(377487360, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
-            var9 = false;
-        }
-        if (!var9) {
+        if (!this.cd._hasSetF(377487360, 0.03 * this.cd.baseFps, false)) {
             this._level.fx.tailLine(this, 16777215, 1.0, 1.0, cast 1, -this.dir * 24, cast 0);
         }
     }

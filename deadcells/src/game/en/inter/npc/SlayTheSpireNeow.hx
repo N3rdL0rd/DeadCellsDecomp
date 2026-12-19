@@ -173,11 +173,6 @@ class SlayTheSpireNeow extends en.inter.Npc {
 
     public override function checkCanGreet(): Void {
         var var12: Bool;
-        var var20: Bool;
-        var var64: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var80: Bool;
         if (!this._level.game.hasCinematic()) {
             var gameHero: en.Hero = this._level.game.hero;
             var var30: Float = (gameHero.cx + gameHero.xr) * 24.0;
@@ -189,38 +184,7 @@ class SlayTheSpireNeow extends en.inter.Npc {
         } else {
             var12 = false;
         }
-        if (var12 && super.canGreet(this._level.game.hero)) {
-            var cd2: tool.Cooldown = this.cd;
-            var var57: Float = 99999.0 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(520093696)) {
-                var20 = true;
-            } else {
-                var64 = Math.ffloor(var57 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(520093696);
-                if (get2 == null || !(var64 < get2.frames) || !false) {
-                    if (var64 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var64;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(520093696, var64);
-                            cd2.fastCheck.set(520093696, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var20 = false;
-            }
-            var80 = !var20;
-        } else {
-            var80 = false;
-        }
-        if (var80) {
+        if (var12 && super.canGreet(this._level.game.hero) && !this.cd._hasSetF(520093696, 99999.0 * this.cd.baseFps, false)) {
             this.onGreet(this._level.game.hero);
         }
     }
@@ -301,8 +265,6 @@ class SlayTheSpireNeow extends en.inter.Npc {
     }
 
     public function talk(): Void {
-        var var25: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         var anim: AnimManager = this.mouth.get_anim();
         anim.play("whaleMouth", null, null).loop(null);
         if (!anim.destroyed && anim.stack.length > 0) {
@@ -316,33 +278,7 @@ class SlayTheSpireNeow extends en.inter.Npc {
         if (this.speechSfx == null) {
             return;
         }
-        var cd2: tool.Cooldown = this.cd;
-        var var60: Float = 0.2 * this.cd.baseFps;
-        if (cd2.fastCheck.exists(1012924416)) {
-            var25 = true;
-        } else {
-            var var65: Float = Math.ffloor(var60 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1012924416);
-            if (get2 == null || !(var65 < get2.frames) || !false) {
-                if (var65 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var65;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(1012924416, var65);
-                        cd2.fastCheck.set(1012924416, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
-            var25 = false;
-        }
-        if (var25) {
+        if (this.cd._hasSetF(1012924416, 0.2 * this.cd.baseFps, false)) {
             return;
         }
         Audio.ME.playSpeechEvent(this.speechSfx.pop(), 1.4, null);

@@ -35,7 +35,6 @@ class MagicSalve extends tool.Cooldown.Weapon {
         var var11: String;
         var var87: Float;
         var ang: Float;
-        var cdInst: tool.Cooldown.CdInst;
         super.onExecute();
         var item3: tool.InventItem = this.item;
         if (item3._itemData == null) {
@@ -103,25 +102,7 @@ class MagicSalve extends tool.Cooldown.Weapon {
         }
         if (e != null) {
             var ownerCd: tool.Cooldown = this.owner.cd;
-            var var151: Float = Math.ffloor(0.5 * this.owner.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = ownerCd.fastCheck.get(1444937728);
-            if (get2 == null || !(var151 < get2.frames) || !false) {
-                if (var151 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        ownerCd.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        ownerCd.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var151;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(1444937728, var151);
-                        ownerCd.fastCheck.set(1444937728, cdInst);
-                        ownerCd.cdList.push(cdInst);
-                    }
-                }
-            }
+            ownerCd._setF(1444937728, 0.5 * this.owner.cd.baseFps, false);
         }
         this.recentAng = ang;
         var item4: tool.InventItem = this.item;

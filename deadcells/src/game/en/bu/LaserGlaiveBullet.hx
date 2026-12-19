@@ -65,7 +65,6 @@ class LaserGlaiveBullet extends en.Bullet {
     public function bounce(): Void {
         var ang: Float;
         var atk2: tool.atk.AttackData;
-        var cdInst: tool.Cooldown.CdInst;
         var th: tool.TargetHelper = this._team.get_targetHelper().init(this);
         th.removeIf(function(e: Entity): Bool {
         var var8: Entity;
@@ -110,25 +109,7 @@ class LaserGlaiveBullet extends en.Bullet {
         }
         this.isFreeze = true;
         var cd2: tool.Cooldown = this.cd;
-        var var109: Float = Math.ffloor(3.0 * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1367343104);
-        if (get2 == null || !(var109 < get2.frames) || !false) {
-            if (var109 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var109;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1367343104, var109);
-                    cd2.fastCheck.set(1367343104, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(1367343104, 3.0, false);
     }
 
     public override function getEntityCLIDS(): Array<Int> {

@@ -629,12 +629,7 @@ class EnterThroneRoomAsKing extends GameCinematic {
     }, 0, null);
         this.cm.__add(function() {
         var bossCd: tool.Cooldown = this.boss.cd;
-        var get2: tool.Cooldown.CdInst = bossCd.fastCheck.get(157286400);
-        if (get2 != null) {
-            bossCd.cdList.remove(get2);
-            get2.frames = 0.0;
-            bossCd.fastCheck.remove(get2.k);
-        }
+        bossCd._unsetK(157286400);
     }, 0, null);
         this.cm.__add(function(): Void {
         this.destroyed = true;

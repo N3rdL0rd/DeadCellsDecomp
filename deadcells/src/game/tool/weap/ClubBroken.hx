@@ -145,7 +145,6 @@ class ClubBroken extends tool.Cooldown.Weapon {
 
     public override function fixedUpdate(): Void {
         var var15: Float;
-        var cdInst: tool.Cooldown.CdInst;
         super.fixedUpdate();
         if (this.owner.cd.fastCheck.exists(251658240 | (this.item.permanentId & 2097151))) {
             this.woodRechargeFXDone = false;
@@ -158,25 +157,7 @@ class ClubBroken extends tool.Cooldown.Weapon {
             } else {
                 var15 = get2.frames;
             }
-            var var49: Float = Math.ffloor(var15 / this.owner.cd.baseFps * ownerCd.baseFps * 1000.0) / 1000.0;
-            var get3: tool.Cooldown.CdInst = ownerCd2.fastCheck.get(var32);
-            if (get3 == null || !(var49 < get3.frames) || !false) {
-                if (var49 <= 0.0 && get3 != null) {
-                    if (get3 != null) {
-                        ownerCd2.cdList.remove(get3);
-                        get3.frames = 0.0;
-                        ownerCd2.fastCheck.remove(get3.k);
-                    }
-                } else {
-                    if (get3 != null) {
-                        get3.frames = var49;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(var32, var49);
-                        ownerCd2.fastCheck.set(var32, cdInst);
-                        ownerCd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            ownerCd2._setF(var32, var15 / this.owner.cd.baseFps * ownerCd.baseFps, false);
             var ownerCd3: tool.Cooldown = this.owner.cd;
             var get4: tool.Cooldown.CdInst = ownerCd3.fastCheck.get(251658240 | (this.item.permanentId & 2097151));
             if (get4 != null) {

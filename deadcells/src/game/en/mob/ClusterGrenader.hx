@@ -375,7 +375,6 @@ class ClusterGrenader extends en.Mob {
         var var42: LibGroup;
         var var265: LibGroup;
         var var47: FrameData;
-        var cdInst3: tool.Cooldown.CdInst;
         var cx4: Null<Float> = (this.cx : Float);
         var cy3: Null<Float> = (this.cy : Float);
         if (null != null) {
@@ -492,25 +491,7 @@ class ClusterGrenader extends en.Mob {
             gSpr.setEmptyTexture();
         }
         var gCd3: tool.Cooldown = g.cd;
-        var var310: Float = Math.ffloor(99999.0 * g.cd.baseFps * 1000.0) / 1000.0;
-        var get4: tool.Cooldown.CdInst = gCd3.fastCheck.get(369098752);
-        if (get4 == null || !(var310 < get4.frames) || !false) {
-            if (var310 <= 0.0 && get4 != null) {
-                if (get4 != null) {
-                    gCd3.cdList.remove(get4);
-                    get4.frames = 0.0;
-                    gCd3.fastCheck.remove(get4.k);
-                }
-            } else {
-                if (get4 != null) {
-                    get4.frames = var310;
-                } else {
-                    cdInst3 = new tool.Cooldown.CdInst(369098752, var310);
-                    gCd3.fastCheck.set(369098752, cdInst3);
-                    gCd3.cdList.push(cdInst3);
-                }
-            }
-        }
+        gCd3._setF(369098752, 99999.0 * g.cd.baseFps, false);
         g.throwUsingFakePhysics(var7[0], var4[0]);
         g.onFixedUpdate = () -> {
         var var4_: LevelMap;
@@ -534,7 +515,6 @@ class ClusterGrenader extends en.Mob {
         var get2: tool.Cooldown.CdInst;
         var cdInst: tool.Cooldown.CdInst;
         var var134: Bool;
-        var cdInst2: tool.Cooldown.CdInst;
         if (g._level != null) {
             if (g._level == null) {
                 var4_ = null;
@@ -650,25 +630,7 @@ class ClusterGrenader extends en.Mob {
         }
         if (var134) {
             var cd3: tool.Cooldown = g.cd;
-            var var153: Float = Math.ffloor(cast(inf.props.triggerDelay, Float) * (this.elite ? 0.8 : 1.0) * g.cd.baseFps * 1000.0) / 1000.0;
-            var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(369098752);
-            if (get3 == null || !(var153 < get3.frames) || !false) {
-                if (var153 <= 0.0 && get3 != null) {
-                    if (get3 != null) {
-                        cd3.cdList.remove(get3);
-                        get3.frames = 0.0;
-                        cd3.fastCheck.remove(get3.k);
-                    }
-                } else {
-                    if (get3 != null) {
-                        get3.frames = var153;
-                    } else {
-                        cdInst2 = new tool.Cooldown.CdInst(369098752, var153);
-                        cd3.fastCheck.set(369098752, cdInst2);
-                        cd3.cdList.push(cdInst2);
-                    }
-                }
-            }
+            cd3._setF(369098752, cast(inf.props.triggerDelay, Float) * (this.elite ? 0.8 : 1.0) * g.cd.baseFps, false);
         }
         return;
         };
@@ -757,25 +719,7 @@ class ClusterGrenader extends en.Mob {
         }
         mvWalk.hJump(propsDistance * -var16, 0.75, 1.5, false);
         var cd2: tool.Cooldown = this.cd;
-        var var59: Float = Math.ffloor(2.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(562036736);
-        if (get2 == null || !(var59 < get2.frames) || !false) {
-            if (var59 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var59;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(562036736, var59);
-                    cd2.fastCheck.set(562036736, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(562036736, 2.0 * this.cd.baseFps, false);
         this._level.fx.landSmoke((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null);
         return;
     };

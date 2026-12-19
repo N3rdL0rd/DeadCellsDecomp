@@ -119,28 +119,9 @@ class S_ZombieFly extends en.Mob {
     }
 
     public function onFlee(r: Float): Void {
-        var cdInst: tool.Cooldown.CdInst;
         var var42: Float;
         var cd2: tool.Cooldown = this.cd;
-        var var28: Float = Math.ffloor((1.2 + Math.random() * 1.0000000000000002) * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(559939584);
-        if (get2 == null || !(var28 < get2.frames) || !false) {
-            if (var28 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var28;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(559939584, var28);
-                    cd2.fastCheck.set(559939584, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(559939584, (1.2 + Math.random() * 1.0000000000000002) * this.cd.baseFps, false);
         super.cancelVelocities();
         var aTarget2: Entity = this.aTarget;
         if (aTarget2 == null) {
@@ -185,9 +166,6 @@ class S_ZombieFly extends en.Mob {
 
     public override function behaviourAi(): Void {
         var cd2: tool.Cooldown;
-        var var52: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var aTarget4: Entity;
         var aTarget2: Entity;
         var aTarget5: Entity;
@@ -200,11 +178,7 @@ class S_ZombieFly extends en.Mob {
         var var171: Float;
         var aTarget3: Entity;
         var cd3: tool.Cooldown;
-        var get3: tool.Cooldown.CdInst;
         var cd4: tool.Cooldown;
-        var var229: Float;
-        var get4: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var wander2: tool.FPoint;
         var var259: Float;
         var var264: Float;
@@ -233,25 +207,7 @@ class S_ZombieFly extends en.Mob {
                 if (!this.cd.fastCheck.exists(559939584) && super.lookAtDelayed(this.aTarget)) {
                     if (!this.cd.fastCheck.exists(650117120)) {
                         cd2 = this.cd;
-                        var52 = Math.ffloor((2.0 + Math.random()) * this.cd.baseFps * 1000.0) / 1000.0;
-                        get2 = cd2.fastCheck.get(650117120);
-                        if (get2 == null || !(var52 < get2.frames) || !false) {
-                            if (var52 <= 0.0 && get2 != null) {
-                                if (get2 != null) {
-                                    cd2.cdList.remove(get2);
-                                    get2.frames = 0.0;
-                                    cd2.fastCheck.remove(get2.k);
-                                }
-                            } else {
-                                if (get2 != null) {
-                                    get2.frames = var52;
-                                } else {
-                                    cdInst = new tool.Cooldown.CdInst(650117120, var52);
-                                    cd2.fastCheck.set(650117120, cdInst);
-                                    cd2.cdList.push(cdInst);
-                                }
-                            }
-                        }
+                        cd2._setF(650117120, (2.0 + Math.random()) * this.cd.baseFps, false);
                         this.side = Std.random(2) * 2 - 1;
                     }
                     super.get_mvFly().speed = super.getMoveSpeedMul();
@@ -280,34 +236,11 @@ class S_ZombieFly extends en.Mob {
                 if (this.attach == null) {
                     this.attach = new tool.FPoint((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
                     cd3 = this.cd;
-                    get3 = cd3.fastCheck.get(645922816);
-                    if (get3 != null) {
-                        cd3.cdList.remove(get3);
-                        get3.frames = 0.0;
-                        cd3.fastCheck.remove(get3.k);
-                    }
+                    cd3._unsetK(645922816);
                 }
                 if (!this.cd.fastCheck.exists(645922816)) {
                     cd4 = this.cd;
-                    var229 = Math.ffloor((1.5 + Math.random() * 1.5) * this.cd.baseFps * 1000.0) / 1000.0;
-                    get4 = cd4.fastCheck.get(645922816);
-                    if (get4 == null || !(var229 < get4.frames) || !false) {
-                        if (var229 <= 0.0 && get4 != null) {
-                            if (get4 != null) {
-                                cd4.cdList.remove(get4);
-                                get4.frames = 0.0;
-                                cd4.fastCheck.remove(get4.k);
-                            }
-                        } else {
-                            if (get4 != null) {
-                                get4.frames = var229;
-                            } else {
-                                cdInst2 = new tool.Cooldown.CdInst(645922816, var229);
-                                cd4.fastCheck.set(645922816, cdInst2);
-                                cd4.cdList.push(cdInst2);
-                            }
-                        }
-                    }
+                    cd4._setF(645922816, (1.5 + Math.random() * 1.5) * this.cd.baseFps, false);
                     a = Math.random() * 6.28;
                     d = 2.0 + Math.random() * 18.0;
                     wander2 = this.wander;
@@ -344,7 +277,6 @@ class S_ZombieFly extends en.Mob {
         var e: tool.Team.TeamIterator;
         var var322: Float;
         var cd2: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
         var parent3: Entity;
         var parent4: Entity;
         var ang: Float;
@@ -436,12 +368,7 @@ class S_ZombieFly extends en.Mob {
                 dir = var418;
                 if (e1.life > 0 && !e1.destroyed && e1.canBeHitBy(this) && tool.atk.AttackUtils.createFromMobAndHit(this, this.arcSkill.power, null, e1).isSuccess()) {
                     cd2 = this.cd;
-                    get2 = cd2.fastCheck.get(480247808);
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
+                    cd2._unsetK(480247808);
                     e1.cancelVelocities();
                     parent3 = this.parent;
                     parent4 = this.parent;
@@ -3493,37 +3420,16 @@ class S_ZombieFly extends en.Mob {
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         var v0: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
-        var input5: haxe.io.Bytes;
-        var inPos5: Int;
-        var var136: Int;
         var var138: Int;
         var var33: String;
-        var input6: haxe.io.Bytes;
-        var inPos6: Int;
-        var var156: Int;
         var float4: Float;
-        var input8: haxe.io.Bytes;
-        var inPos8: Int;
-        var var182: Int;
         var var184: Int;
         var var194: String;
-        var input9: haxe.io.Bytes;
-        var inPos9: Int;
-        var var206: Int;
         var float5: Float;
-        var input10: haxe.io.Bytes;
-        var inPos10: Int;
-        var var222: Int;
         var var224: Int;
         var var234: String;
-        var input12: haxe.io.Bytes;
-        var inPos12: Int;
-        var var257: Int;
         var var259: Int;
         var var267: String;
-        var input15: haxe.io.Bytes;
-        var inPos15: Int;
-        var var299: Int;
         var var301: Int;
         var fbits1: Int;
         var y: Null<Float>;
@@ -3557,160 +3463,45 @@ class S_ZombieFly extends en.Mob {
         var canCancelOtherSkills: Null<Bool>;
         var bump: Null<Float>;
         var ang: Null<Float>;
-        var input16: haxe.io.Bytes;
-        var inPos16: Int;
-        var var315: Int;
         var float6: Float;
-        var input17: haxe.io.Bytes;
-        var inPos17: Int;
-        var var330: Int;
         var float7: Float;
-        var input18: haxe.io.Bytes;
-        var inPos18: Int;
-        var var347: Int;
         var get2: Int;
-        var input19: haxe.io.Bytes;
-        var inPos19: Int;
-        var input20: haxe.io.Bytes;
-        var inPos20: Int;
-        var var363: Int;
         var get3: Int;
-        var input21: haxe.io.Bytes;
-        var inPos21: Int;
-        var input22: haxe.io.Bytes;
-        var inPos22: Int;
-        var var381: Int;
         var float8: Float;
-        var input23: haxe.io.Bytes;
-        var inPos23: Int;
-        var var398: Int;
         var get4: Int;
-        var input24: haxe.io.Bytes;
-        var inPos24: Int;
-        var var404: Int;
         var var406: Int;
-        var input25: haxe.io.Bytes;
-        var inPos25: Int;
-        var var419: Int;
         var float9: Float;
-        var input26: haxe.io.Bytes;
-        var inPos26: Int;
-        var var436: Int;
         var float10: Float;
-        var input27: haxe.io.Bytes;
-        var inPos27: Int;
-        var var453: Int;
         var get5: Int;
-        var input28: haxe.io.Bytes;
-        var inPos28: Int;
-        var var460: Int;
         var var462: Int;
-        var input29: haxe.io.Bytes;
-        var inPos29: Int;
-        var var476: Int;
         var float11: Float;
-        var input30: haxe.io.Bytes;
-        var inPos30: Int;
-        var var493: Int;
         var float12: Float;
-        var input31: haxe.io.Bytes;
-        var inPos31: Int;
-        var var510: Int;
         var float13: Float;
-        var input32: haxe.io.Bytes;
-        var inPos32: Int;
-        var var527: Int;
         var float14: Float;
-        var input33: haxe.io.Bytes;
-        var inPos33: Int;
-        var var544: Int;
         var float15: Float;
-        var input34: haxe.io.Bytes;
-        var inPos34: Int;
-        var var561: Int;
         var float16: Float;
-        var input35: haxe.io.Bytes;
-        var inPos35: Int;
-        var var578: Int;
         var float17: Float;
-        var input36: haxe.io.Bytes;
-        var inPos36: Int;
-        var var595: Int;
         var get6: Int;
-        var input37: haxe.io.Bytes;
-        var inPos37: Int;
-        var var602: Int;
         var var604: Int;
-        var input38: haxe.io.Bytes;
-        var inPos38: Int;
-        var var618: Int;
         var var620: Int;
         var var35: String;
-        var input39: haxe.io.Bytes;
-        var inPos39: Int;
-        var var640: Int;
         var float18: Float;
-        var input40: haxe.io.Bytes;
-        var inPos40: Int;
-        var var660: Int;
         var get7: Int;
-        var input41: haxe.io.Bytes;
-        var inPos41: Int;
-        var var667: Int;
         var var669: Int;
-        var input42: haxe.io.Bytes;
-        var inPos42: Int;
-        var var683: Int;
         var float19: Float;
-        var input43: haxe.io.Bytes;
-        var inPos43: Int;
-        var var700: Int;
         var float20: Float;
-        var input44: haxe.io.Bytes;
-        var inPos44: Int;
-        var var717: Int;
         var float21: Float;
-        var input45: haxe.io.Bytes;
-        var inPos45: Int;
-        var var734: Int;
         var float22: Float;
-        var input46: haxe.io.Bytes;
-        var inPos46: Int;
-        var var751: Int;
         var float23: Float;
-        var input47: haxe.io.Bytes;
-        var inPos47: Int;
-        var var768: Int;
         var float24: Float;
-        var input48: haxe.io.Bytes;
-        var inPos48: Int;
-        var var785: Int;
         var float25: Float;
-        var input49: haxe.io.Bytes;
-        var inPos49: Int;
-        var var802: Int;
         var float26: Float;
-        var input50: haxe.io.Bytes;
-        var inPos50: Int;
-        var var819: Int;
         var float27: Float;
-        var input51: haxe.io.Bytes;
-        var inPos51: Int;
-        var var836: Int;
         var float28: Float;
-        var input52: haxe.io.Bytes;
-        var inPos52: Int;
-        var var859: Int;
         var var861: Int;
         var var871: String;
-        var input53: haxe.io.Bytes;
-        var inPos53: Int;
-        var var883: Int;
         var var885: Int;
         var var895: String;
-        var input54: haxe.io.Bytes;
-        var inPos54: Int;
-        var var907: Int;
         var var909: Int;
         var var919: String;
         super.unserialize(__ctx);

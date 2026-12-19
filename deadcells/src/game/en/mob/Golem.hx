@@ -259,12 +259,7 @@ class Golem extends en.Mob {
             this.spr.get_anim().stopWithStateAnims();
             super.lockAiS(super.getOldSkillInfos("megaPunch").lockAiAfter);
             var cd2: tool.Cooldown = this.cd;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1170210816);
-            if (get2 != null) {
-                cd2.cdList.remove(get2);
-                get2.frames = 0.0;
-                cd2.fastCheck.remove(get2.k);
-            }
+            cd2._unsetK(1170210816);
             this.tw.create_(function(): Dynamic {
                 return this.fxPunch.alpha;
             }, function(var1: Dynamic): Void {
@@ -608,39 +603,9 @@ class Golem extends en.Mob {
         return;
     };
         atk1.dynOnChargeComplete = () -> {
-        var var59: CdInst;
         var viewport2: Viewport = this._level.viewport;
         var cd2: Cooldown = viewport2.cd;
-        var var43: Float = Math.ffloor(0.5 * viewport2.cd.baseFps * 1000.0) / 1000.0;
-        var var11: CdInst = cd2._getCdObject(226492416);
-        if (var11 == null || !(var43 < var11.frames) || !false) {
-            if (var43 <= 0.0) {
-                if (var11 != null) {
-                    cd2.cdList.remove(var11);
-                    var11.frames = 0.0;
-                    var11.cb = null;
-                    cd2.fastCheck.remove(var11.k);
-                }
-            } else {
-                cd2.fastCheck.set(226492416, true);
-                if (var11 != null) {
-                    var11.frames = var43;
-                } else {
-                    cd2.cdList.push(new CdInst(226492416, var43));
-                }
-            }
-            if (null != null) {
-                if (var43 <= 0.0) {
-                    (null : () -> Dynamic)();
-                } else {
-                    var59 = cd2._getCdObject(226492416);
-                    if (var59 == null) {
-                        throw 'cannot bind onComplete(${226492416}): cooldown ${226492416} isn\'t running';
-                    }
-                    var59.cb = null;
-                }
-            }
-        }
+        cd2._setCd(226492416, 0.5 * viewport2.cd.baseFps, null);
         this.lockAiS(0.75);
         var nemesisTarget2: Entity = this.nemesisTarget;
         var nemesisTarget3: Entity = this.nemesisTarget;
@@ -772,13 +737,9 @@ class Golem extends en.Mob {
         var relativeTo22: Entity;
         var createFromMob2: tool.atk.AttackData;
         var cd2: tool.Cooldown;
-        var var723: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var var744: Float;
         var var746: Float;
         var cd3: tool.Cooldown;
-        var get3: tool.Cooldown.CdInst;
         var tw2: Tweenie;
         var var43: (Void -> Dynamic);
         var var44: (Void -> Float);
@@ -995,25 +956,7 @@ class Golem extends en.Mob {
                     if (!Std.is(next2, en.PerfectDodgeCollision)) {
                         if (next2.affects[3].length <= 0) {
                             cd2 = this.cd;
-                            var723 = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
-                            get2 = cd2.fastCheck.get(591396864);
-                            if (get2 == null || !(var723 < get2.frames) || !false) {
-                                if (var723 <= 0.0 && get2 != null) {
-                                    if (get2 != null) {
-                                        cd2.cdList.remove(get2);
-                                        get2.frames = 0.0;
-                                        cd2.fastCheck.remove(get2.k);
-                                    }
-                                } else {
-                                    if (get2 != null) {
-                                        get2.frames = var723;
-                                    } else {
-                                        cdInst = new tool.Cooldown.CdInst(591396864, var723);
-                                        cd2.fastCheck.set(591396864, cdInst);
-                                        cd2.cdList.push(cdInst);
-                                    }
-                                }
-                            }
+                            cd2._setF(591396864, 0.5 * this.cd.baseFps, false);
                             super.get_mvWalk().cancelJump();
                             super.cancelVelocities();
                             var744 = this.dir * 2;
@@ -1022,12 +965,7 @@ class Golem extends en.Mob {
                             this.spr.get_anim().stopWithStateAnims();
                             super.lockAiS(super.getOldSkillInfos("megaPunch").lockAiAfter);
                             cd3 = this.cd;
-                            get3 = cd3.fastCheck.get(1170210816);
-                            if (get3 != null) {
-                                cd3.cdList.remove(get3);
-                                get3.frames = 0.0;
-                                cd3.fastCheck.remove(get3.k);
-                            }
+                            cd3._unsetK(1170210816);
                             tw2 = this.tw;
                             var43 = () -> this.fxPunch.alpha;
                             if (var43 == null) {
@@ -1256,12 +1194,7 @@ class Golem extends en.Mob {
             this.spr.get_anim().stopWithStateAnims();
             super.lockAiS(super.getOldSkillInfos("megaPunch").lockAiAfter);
             var cd2: tool.Cooldown = this.cd;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1170210816);
-            if (get2 != null) {
-                cd2.cdList.remove(get2);
-                get2.frames = 0.0;
-                cd2.fastCheck.remove(get2.k);
-            }
+            cd2._unsetK(1170210816);
             this.tw.create_(function(): Dynamic {
                 return this.fxPunch.alpha;
             }, function(var1: Dynamic): Void {
@@ -1289,11 +1222,6 @@ class Golem extends en.Mob {
     public override function postUpdate(): Void {
         var var4: Float;
         var var39: Float;
-        var var11: Bool;
-        var var60: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var76: Bool;
         var eE: HSprite;
         var scaleX2: Float;
         var var103: Float;
@@ -1332,38 +1260,7 @@ class Golem extends en.Mob {
         var fxPunch3: HSprite = this.fxPunch;
         fxPunch3.posChanged = true;
         fxPunch3.scaleX = this.spr.scaleX;
-        if (this.cd.fastCheck.exists(1170210816)) {
-            var cd2: tool.Cooldown = this.cd;
-            var var54: Float = 0.05 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(-2051014656)) {
-                var11 = true;
-            } else {
-                var60 = Math.ffloor(var54 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(-2051014656);
-                if (get2 == null || !(var60 < get2.frames) || !false) {
-                    if (var60 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var60;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(-2051014656, var60);
-                            cd2.fastCheck.set(-2051014656, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var11 = false;
-            }
-            var76 = !var11;
-        } else {
-            var76 = false;
-        }
-        if (var76) {
+        if (this.cd.fastCheck.exists(1170210816) && !this.cd._hasSetF(-2051014656, 0.05 * this.cd.baseFps, false)) {
             tool.OnionSkin.fromEntity(this, null, 16737792);
         }
         for (e in this.orgues) {
@@ -1569,15 +1466,11 @@ class Golem extends en.Mob {
         var power2: Dynamic;
         var createFromMob2: tool.atk.AttackData;
         var cd4: tool.Cooldown;
-        var var815: Float;
-        var get5: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var var841: Float;
         var var843: Float;
         var var847: en.mob.Golem;
         var lockAiAfter3: Float;
         var cd5: tool.Cooldown;
-        var get6: tool.Cooldown.CdInst;
         var tw4: Tweenie;
         var var870: (Void -> Dynamic);
         var var871: (Void -> Float);
@@ -1585,25 +1478,7 @@ class Golem extends en.Mob {
         var var873: ((Float) -> Void);
         (switch (inf) { case __ClosureCtx_13081.Ctx(_, _, __param): __param; }).spr.get_anim().play("atk", null, null).loop(null).stopOnLastFrame();
         var cd3: tool.Cooldown = (switch (inf) { case __ClosureCtx_13081.Ctx(_, _, __param): __param; }).cd;
-        var var72: Float = Math.ffloor(0.5 * (switch (inf) { case __ClosureCtx_13081.Ctx(_, _, __param): __param; }).cd.baseFps * 1000.0) / 1000.0;
-        var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(1170210816);
-        if (get3 == null || !(var72 < get3.frames) || !false) {
-            if (var72 <= 0.0 && get3 != null) {
-                if (get3 != null) {
-                    cd3.cdList.remove(get3);
-                    get3.frames = 0.0;
-                    cd3.fastCheck.remove(get3.k);
-                }
-            } else {
-                if (get3 != null) {
-                    get3.frames = var72;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1170210816, var72);
-                    cd3.fastCheck.set(1170210816, cdInst);
-                    cd3.cdList.push(cdInst);
-                }
-            }
-        }
+        cd3._setF(1170210816, 0.5 * (switch (inf) { case __ClosureCtx_13081.Ctx(_, _, __param): __param; }).cd.baseFps, false);
         (switch (inf) { case __ClosureCtx_13081.Ctx(_, _, __param): __param; }).get_mvWalk().hJump((switch (inf) { case __ClosureCtx_13081.Ctx(_, _, __param): __param; }).dir * cast((switch (inf) { case __ClosureCtx_13081.Ctx(__param, _, _): __param; }).props.distance, Float) * 1.5, 0.0, 3.0, false);
         (switch (inf) { case __ClosureCtx_13081.Ctx(_, _, __param): __param; }).get_mvWalk().onEndJump = function() {
         var var20: (Void -> Float);
@@ -1613,12 +1488,7 @@ class Golem extends en.Mob {
         var lockAiAfter2: Float = (switch (inf) { case __ClosureCtx_13081.Ctx(_, _, __param): __param; }).getOldSkillInfos("megaPunch").lockAiAfter;
         (switch (inf) { case __ClosureCtx_13081.Ctx(_, _, __param): __param; }).lockAiS(lockAiAfter2);
         var cd2: tool.Cooldown = (switch (inf) { case __ClosureCtx_13081.Ctx(_, _, __param): __param; }).cd;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1170210816);
-        if (get2 != null) {
-            cd2.cdList.remove(get2);
-            get2.frames = 0.0;
-            cd2.fastCheck.remove(get2.k);
-        }
+        cd2._unsetK(1170210816);
         var tw2: Tweenie = (switch (inf) { case __ClosureCtx_13081.Ctx(_, _, __param): __param; }).tw;
         var cdInst: (Void -> Dynamic) = () -> var1.fxPunch.alpha;
         if (cdInst == null) {
@@ -1858,25 +1728,7 @@ class Golem extends en.Mob {
                     if (!Std.is(next2, en.PerfectDodgeCollision)) {
                         if (next2.affects[3].length <= 0) {
                             cd4 = (switch (inf) { case __ClosureCtx_13081.Ctx(_, _, __param): __param; }).cd;
-                            var815 = Math.ffloor(0.5 * (switch (inf) { case __ClosureCtx_13081.Ctx(_, _, __param): __param; }).cd.baseFps * 1000.0) / 1000.0;
-                            get5 = cd4.fastCheck.get(591396864);
-                            if (get5 == null || !(var815 < get5.frames) || !false) {
-                                if (var815 <= 0.0 && get5 != null) {
-                                    if (get5 != null) {
-                                        cd4.cdList.remove(get5);
-                                        get5.frames = 0.0;
-                                        cd4.fastCheck.remove(get5.k);
-                                    }
-                                } else {
-                                    if (get5 != null) {
-                                        get5.frames = var815;
-                                    } else {
-                                        cdInst2 = new tool.Cooldown.CdInst(591396864, var815);
-                                        cd4.fastCheck.set(591396864, cdInst2);
-                                        cd4.cdList.push(cdInst2);
-                                    }
-                                }
-                            }
+                            cd4._setF(591396864, 0.5 * (switch (inf) { case __ClosureCtx_13081.Ctx(_, _, __param): __param; }).cd.baseFps, false);
                             (switch (inf) { case __ClosureCtx_13081.Ctx(_, _, __param): __param; }).get_mvWalk().cancelJump();
                             (switch (inf) { case __ClosureCtx_13081.Ctx(_, _, __param): __param; }).cancelVelocities();
                             var841 = (switch (inf) { case __ClosureCtx_13081.Ctx(_, _, __param): __param; }).dir * 2;
@@ -1887,12 +1739,7 @@ class Golem extends en.Mob {
                             lockAiAfter3 = (switch (inf) { case __ClosureCtx_13081.Ctx(_, _, __param): __param; }).getOldSkillInfos("megaPunch").lockAiAfter;
                             (switch (inf) { case __ClosureCtx_13081.Ctx(_, _, __param): __param; }).lockAiS(lockAiAfter3);
                             cd5 = (switch (inf) { case __ClosureCtx_13081.Ctx(_, _, __param): __param; }).cd;
-                            get6 = cd5.fastCheck.get(1170210816);
-                            if (get6 != null) {
-                                cd5.cdList.remove(get6);
-                                get6.frames = 0.0;
-                                cd5.fastCheck.remove(get6.k);
-                            }
+                            cd5._unsetK(1170210816);
                             tw4 = (switch (inf) { case __ClosureCtx_13081.Ctx(_, _, __param): __param; }).tw;
                             var870 = () -> var847.fxPunch.alpha;
                             if (var870 == null) {

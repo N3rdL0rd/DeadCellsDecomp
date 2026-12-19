@@ -237,25 +237,7 @@ class Librarian extends en.Mob {
         }
         this.laserBeamSkill.playReleaseSfx(null, null, false, 0.0, null);
         var cd2: tool.Cooldown = this.cd;
-        var var63: Float = Math.ffloor(cast(inf.props.duration, Float) * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(23068672);
-        if (get2 == null || !(var63 < get2.frames) || !false) {
-            if (var63 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var63;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(23068672, var63);
-                    cd2.fastCheck.set(23068672, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(23068672, cast(inf.props.duration, Float) * this.cd.baseFps, false);
         if (ui.Console.ME.flags.exists("area")) {
             this._level.fx.debugArea(this.laserBeamArea, 16711680);
         }
@@ -1438,13 +1420,6 @@ class Librarian extends en.Mob {
     public override function postUpdate(): Void {
         var var5: Float;
         var var50: Float;
-        var cd2: tool.Cooldown;
-        var var70: Float;
-        var var15: Bool;
-        var var77: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var93: Bool;
         var laserBeamArea2: tool.Area;
         var var96: Float;
         var relativeTo2: Entity;
@@ -1485,38 +1460,7 @@ class Librarian extends en.Mob {
             var var58: Int = (this.spr.groupName == "laserLoad" ? 1 : 0);
             var fxLaserBeamAlpha: Float = this.fxLaserBeam.alpha;
             fxLaserBeam3.alpha = alpha2 + (var58 - fxLaserBeamAlpha) / 10.0;
-            if (this.cd.fastCheck.exists(23068672)) {
-                cd2 = this.cd;
-                var70 = 0.03 * this.cd.baseFps;
-                if (cd2.fastCheck.exists(2082471936)) {
-                    var15 = true;
-                } else {
-                    var77 = Math.ffloor(var70 * 1000.0) / 1000.0;
-                    get2 = cd2.fastCheck.get(2082471936);
-                    if (get2 == null || !(var77 < get2.frames) || !false) {
-                        if (var77 <= 0.0 && get2 != null) {
-                            if (get2 != null) {
-                                cd2.cdList.remove(get2);
-                                get2.frames = 0.0;
-                                cd2.fastCheck.remove(get2.k);
-                            }
-                        } else {
-                            if (get2 != null) {
-                                get2.frames = var77;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(2082471936, var77);
-                                cd2.fastCheck.set(2082471936, cdInst);
-                                cd2.cdList.push(cdInst);
-                            }
-                        }
-                    }
-                    var15 = false;
-                }
-                var93 = !var15;
-            } else {
-                var93 = false;
-            }
-            if (var93) {
+            if (this.cd.fastCheck.exists(23068672) && !this.cd._hasSetF(2082471936, 0.03 * this.cd.baseFps, false)) {
                 laserBeamArea2 = this.laserBeamArea;
                 if (laserBeamArea2.relativeTo == null) {
                     var96 = laserBeamArea2.x;

@@ -62,8 +62,6 @@ class Shooter extends en.LevelTrap {
     }
 
     public function trigger(): Void {
-        var var6: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         var var76: Float;
         var var79: Float;
         var var85: Float;
@@ -73,32 +71,7 @@ class Shooter extends en.LevelTrap {
         var var119: Float;
         var var135: Float;
         var var143: Float;
-        var cd2: tool.Cooldown = this.cd;
-        if (cd2.fastCheck.exists(662700032)) {
-            var6 = true;
-        } else {
-            var var45: Float = Math.ffloor(1.0 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(662700032);
-            if (get2 == null || !(var45 < get2.frames) || !false) {
-                if (var45 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var45;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(662700032, var45);
-                        cd2.fastCheck.set(662700032, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
-            var6 = false;
-        }
-        if (var6) {
+        if (this.cd._hasSetF(662700032, 1.0, false)) {
             return;
         }
         this.sk.startCooldown(null);

@@ -280,7 +280,6 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var72: Float;
         var var85: Float;
         var var97: Int;
-        var cdInst: tool.Cooldown.CdInst;
         var loots2: Array<Dynamic>;
         super.tryToPreventDeath(a, prevLife);
         this.life = 1;
@@ -288,12 +287,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
         super.interruptSkills();
         super.cancelVelocities();
         var cd2: tool.Cooldown = this.cd;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1828716544);
-        if (get2 != null) {
-            cd2.cdList.remove(get2);
-            get2.frames = 0.0;
-            cd2.fastCheck.remove(get2.k);
-        }
+        cd2._unsetK(1828716544);
         super.setAffectS(5, 99999.0);
         if (this.isLast()) {
             Boot.ME.slowMo(1.5, 0.3, true, false);
@@ -338,25 +332,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
         } else {
             this.spr.get_anim().play("lethalHit", null, null).stopOnLastFrame();
             var cd3: tool.Cooldown = this.cd;
-            var var176: Float = Math.ffloor(this.spr.get_anim().getDurationF() * 1000.0) / 1000.0;
-            var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(1830813696);
-            if (get3 == null || !(var176 < get3.frames) || !false) {
-                if (var176 <= 0.0 && get3 != null) {
-                    if (get3 != null) {
-                        cd3.cdList.remove(get3);
-                        get3.frames = 0.0;
-                        cd3.fastCheck.remove(get3.k);
-                    }
-                } else {
-                    if (get3 != null) {
-                        get3.frames = var176;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(1830813696, var176);
-                        cd3.fastCheck.set(1830813696, cdInst);
-                        cd3.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd3._setF(1830813696, this.spr.get_anim().getDurationF(), false);
             var var197: Array<en.mob.boss.Behemoth> = ([] : Array<en.mob.boss.Behemoth>);
             for (var46 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 13045) : Array<en.mob.boss.Behemoth>)) {
                 if (var46 != this) {
@@ -396,7 +372,6 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public override function onDie(): Void {
-        var cdInst: tool.Cooldown.CdInst;
         if (this._level.game.isBossRush()) {
             this._level.game.bossRush.onBossDeath(this);
         }
@@ -406,25 +381,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
         en.BodyPart.fromEntity(this, [5669022], 2.0, null, null, null, null, null, null);
         en.BodyPart.fromEntity(this, [5669022], 2.0, null, null, null, null, null, null);
         var heroCd: tool.Cooldown = this._level.game.hero.cd;
-        var var84: Float = Math.ffloor(this._level.game.hero.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = heroCd.fastCheck.get(1809842176);
-        if (get2 == null || !(var84 < get2.frames) || !false) {
-            if (var84 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    heroCd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    heroCd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var84;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1809842176, var84);
-                    heroCd.fastCheck.set(1809842176, cdInst);
-                    heroCd.cdList.push(cdInst);
-                }
-            }
-        }
+        heroCd._setF(1809842176, this._level.game.hero.cd.baseFps, false);
         if (this._level.game.isScoring()) {
             this._level.game.scoring.endScoring();
         } else {
@@ -799,25 +756,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
         fx.animYr = 0.7;
         this.get_mvWalk().hJump(this.dir * (cast(inf7.props.distance, Float) + 3.0), 1.2, 2.5, false);
         var cd2: tool.Cooldown = this.cd;
-        var var106: Float = Math.ffloor(0.2 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1226833920);
-        if (get2 == null || !(var106 < get2.frames) || !false) {
-            if (var106 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var106;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1226833920, var106);
-                    cd2.fastCheck.set(1226833920, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(1226833920, 0.2 * this.cd.baseFps, false);
         this.isJumping = true;
         return;
     };
@@ -841,7 +780,6 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public override function onScream(): Void {
-        var cdInst: tool.Cooldown.CdInst;
         super.onScream();
         if (this.shouldScream) {
             this._level.viewport.shakeS(0.0, 1.0, 3.0);
@@ -851,25 +789,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var loaderTmp2 = hxd.Res.get_loader();
             audioTmp2.playEvent((cast loaderTmp2.loadCache("sfx/enm/enm_behemoth_shout.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
             var cd2: tool.Cooldown = this.cd;
-            var var52: Float = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1837105152);
-            if (get2 == null || !(var52 < get2.frames) || !false) {
-                if (var52 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var52;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(1837105152, var52);
-                        cd2.fastCheck.set(1837105152, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(1837105152, 0.5 * this.cd.baseFps, false);
         }
     }
 
@@ -944,15 +864,8 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public override function onTouch(e: Entity): Void {
         var var13: Bool;
-        var var41: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var var54: Bool;
-        var cdInst2: tool.Cooldown.CdInst;
         var var149: Bool;
-        var var154: Float;
-        var get4: tool.Cooldown.CdInst;
-        var cdInst3: tool.Cooldown.CdInst;
         var var171: Bool;
         var var173: Int;
         var a: tool.atk.AttackData;
@@ -964,25 +877,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (cd2.fastCheck.exists(var38)) {
                 var13 = true;
             } else {
-                var41 = Math.ffloor(cdBaseFps * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(var38);
-                if (get2 == null || !(var41 < get2.frames) || !false) {
-                    if (var41 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var41;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(var38, var41);
-                            cd2.fastCheck.set(var38, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
+                cd2._setF(var38, cdBaseFps, false);
                 var13 = false;
             }
             var54 = !var13;
@@ -1007,25 +902,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
             e.dx += cachedCoef * ratio;
             var eCd: tool.Cooldown = e.cd;
             var var111: Int = 1709178880 | (this.__uid & 2097151);
-            var var119: Float = Math.ffloor(0.1 * e.cd.baseFps * 1000.0) / 1000.0;
-            var get3: tool.Cooldown.CdInst = eCd.fastCheck.get(var111);
-            if (get3 == null || !(var119 < get3.frames) || !false) {
-                if (var119 <= 0.0 && get3 != null) {
-                    if (get3 != null) {
-                        eCd.cdList.remove(get3);
-                        get3.frames = 0.0;
-                        eCd.fastCheck.remove(get3.k);
-                    }
-                } else {
-                    if (get3 != null) {
-                        get3.frames = var119;
-                    } else {
-                        cdInst2 = new tool.Cooldown.CdInst(var111, var119);
-                        eCd.fastCheck.set(var111, cdInst2);
-                        eCd.cdList.push(cdInst2);
-                    }
-                }
-            }
+            eCd._setF(var111, 0.1 * e.cd.baseFps, false);
         }
         super.onTouch(e);
         if (e._targetable && super.isOpponent(e) && this.isJumping) {
@@ -1035,25 +912,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (cd3.fastCheck.exists(var144)) {
                 var149 = true;
             } else {
-                var154 = Math.ffloor(cdBaseFps2 * 1000.0) / 1000.0;
-                get4 = cd3.fastCheck.get(var144);
-                if (get4 == null || !(var154 < get4.frames) || !false) {
-                    if (var154 <= 0.0 && get4 != null) {
-                        if (get4 != null) {
-                            cd3.cdList.remove(get4);
-                            get4.frames = 0.0;
-                            cd3.fastCheck.remove(get4.k);
-                        }
-                    } else {
-                        if (get4 != null) {
-                            get4.frames = var154;
-                        } else {
-                            cdInst3 = new tool.Cooldown.CdInst(var144, var154);
-                            cd3.fastCheck.set(var144, cdInst3);
-                            cd3.cdList.push(cdInst3);
-                        }
-                    }
-                }
+                cd3._setF(var144, cdBaseFps2, false);
                 var149 = false;
             }
             var171 = !var149;
@@ -1241,12 +1100,6 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var672: Float;
         var relativeTo21: Entity;
         var relativeTo22: Entity;
-        var cd2: tool.Cooldown;
-        var var732: Float;
-        var var736: Bool;
-        var var741: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var a: tool.atk.AttackData;
         super.fixedUpdate();
         if (super.isReady()) {
@@ -1506,33 +1359,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         var110 = false;
                     }
                     if (var110) {
-                        cd2 = this.cd;
-                        var732 = 0.1 * this.cd.baseFps;
-                        if (cd2.fastCheck.exists(1839202304)) {
-                            var736 = true;
-                        } else {
-                            var741 = Math.ffloor(var732 * 1000.0) / 1000.0;
-                            get2 = cd2.fastCheck.get(1839202304);
-                            if (get2 == null || !(var741 < get2.frames) || !false) {
-                                if (var741 <= 0.0 && get2 != null) {
-                                    if (get2 != null) {
-                                        cd2.cdList.remove(get2);
-                                        get2.frames = 0.0;
-                                        cd2.fastCheck.remove(get2.k);
-                                    }
-                                } else {
-                                    if (get2 != null) {
-                                        get2.frames = var741;
-                                    } else {
-                                        cdInst = new tool.Cooldown.CdInst(1839202304, var741);
-                                        cd2.fastCheck.set(1839202304, cdInst);
-                                        cd2.cdList.push(cdInst);
-                                    }
-                                }
-                            }
-                            var736 = false;
-                        }
-                        if (!var736) {
+                        if (!this.cd._hasSetF(1839202304, 0.1 * this.cd.baseFps, false)) {
                             a = tool.atk.AttackUtils.createFromMob(this, 2, null);
                             a.addTag(7);
                             a.addTag(0);
@@ -1545,47 +1372,11 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public override function postUpdate(): Void {
-        var var14: Bool;
-        var var34: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var50: Bool;
         super.postUpdate();
         if (this.isJumping) {
             this._level.fx.tailLine(this, 16711680, 1.0, 3.0, null);
         }
-        if (this.cd.fastCheck.exists(1828716544)) {
-            var cd2: tool.Cooldown = this.cd;
-            var var28: Float = 0.06 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(1841299456)) {
-                var14 = true;
-            } else {
-                var34 = Math.ffloor(var28 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(1841299456);
-                if (get2 == null || !(var34 < get2.frames) || !false) {
-                    if (var34 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var34;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(1841299456, var34);
-                            cd2.fastCheck.set(1841299456, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var14 = false;
-            }
-            var50 = !var14;
-        } else {
-            var50 = false;
-        }
-        if (var50) {
+        if (this.cd.fastCheck.exists(1828716544) && !this.cd._hasSetF(1841299456, 0.06 * this.cd.baseFps, false)) {
             this._level.fx.behemothBlazeArmor(this, this.blazeArea.widPx / 24.0 * 24.0 * 0.5, 16711680);
         }
     }
@@ -1801,29 +1592,10 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public static function __anon_28975(arg0: __ClosureCtx_14435, inf: Float): Void {
-        var cdInst: tool.Cooldown.CdInst;
         (switch (arg0) { case __ClosureCtx_14435.Ctx(_, _, __param): __param; }).playReleaseSfx(null, null, false, 0.0, null);
         (switch (arg0) { case __ClosureCtx_14435.Ctx(__param, _, _): __param; })._level.fx.radiusCase(((switch (arg0) { case __ClosureCtx_14435.Ctx(__param, _, _): __param; }).cx + (switch (arg0) { case __ClosureCtx_14435.Ctx(__param, _, _): __param; }).xr) * 24.0, ((switch (arg0) { case __ClosureCtx_14435.Ctx(__param, _, _): __param; }).cy + (switch (arg0) { case __ClosureCtx_14435.Ctx(__param, _, _): __param; }).yr) * 24.0 - (switch (arg0) { case __ClosureCtx_14435.Ctx(__param, _, _): __param; }).hei * 0.5, cast((switch (arg0) { case __ClosureCtx_14435.Ctx(_, __param, _): __param; }).props.distance, Float) * 24.0, 16711680, null);
         var cd2: tool.Cooldown = (switch (arg0) { case __ClosureCtx_14435.Ctx(__param, _, _): __param; }).cd;
-        var var69: Float = Math.ffloor(cast((switch (arg0) { case __ClosureCtx_14435.Ctx(_, __param, _): __param; }).props.duration, Float) * (switch (arg0) { case __ClosureCtx_14435.Ctx(__param, _, _): __param; }).cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1828716544);
-        if (get2 == null || !(var69 < get2.frames) || !false) {
-            if (var69 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var69;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1828716544, var69);
-                    cd2.fastCheck.set(1828716544, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(1828716544, cast((switch (arg0) { case __ClosureCtx_14435.Ctx(_, __param, _): __param; }).props.duration, Float) * (switch (arg0) { case __ClosureCtx_14435.Ctx(__param, _, _): __param; }).cd.baseFps, false);
         (switch (arg0) { case __ClosureCtx_14435.Ctx(__param, _, _): __param; })._level.lAudio.playEventOn((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_behemoth_auraloop.wav", hxd.res.Sound) : hxd.res.Sound), (switch (arg0) { case __ClosureCtx_14435.Ctx(__param, _, _): __param; }), 0.5, null, null).holdWhile(function(): Bool {
         if (!(switch (arg0) { case __ClosureCtx_14435.Ctx(__param, _, _): __param; }).destroyed) {
             return (switch (arg0) { case __ClosureCtx_14435.Ctx(__param, _, _): __param; }).cd.fastCheck.exists(1828716544);

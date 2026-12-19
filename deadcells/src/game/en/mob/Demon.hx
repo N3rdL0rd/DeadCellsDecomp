@@ -614,12 +614,7 @@ class Demon extends en.Mob {
             }
         }
         var cd2: tool.Cooldown = this.cd;
-        var get3: tool.Cooldown.CdInst = cd2.fastCheck.get(-2038431744);
-        if (get3 != null) {
-            cd2.cdList.remove(get3);
-            get3.frames = 0.0;
-            cd2.fastCheck.remove(get3.k);
-        }
+        cd2._unsetK(-2038431744);
         s.playChargeSfx(null, null, false, 0.0, null);
         return;
     };
@@ -689,10 +684,6 @@ class Demon extends en.Mob {
         var var25: String;
         var var138: String;
         var var143: Bool;
-        var var43: Bool;
-        var var158: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var gameTw2: Tweenie;
         var var50: (Void -> Dynamic);
         var var51: (Void -> Float);
@@ -793,32 +784,7 @@ class Demon extends en.Mob {
             if (this._infos == null) {
                 this._infos = Data.mob.byId.get(this.type);
             }
-            var var152: Float = cast(this._infos.props.speed, Float) * 2.0 * cd3.baseFps;
-            if (cd2.fastCheck.exists(-2034237440)) {
-                var43 = true;
-            } else {
-                var158 = Math.ffloor(var152 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(-2034237440);
-                if (get2 == null || !(var158 < get2.frames) || !false) {
-                    if (var158 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var158;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(-2034237440, var158);
-                            cd2.fastCheck.set(-2034237440, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var43 = false;
-            }
-            if (!var43) {
+            if (!cd2._hasSetF(-2034237440, cast(this._infos.props.speed, Float) * 2.0 * cd3.baseFps, false)) {
                 gameTw2 = this._level.game.tw;
                 if (this._infos == null) {
                     this._infos = Data.mob.byId.get(this.type);
@@ -857,44 +823,8 @@ class Demon extends en.Mob {
     }
 
     public override function onTouch(e: Entity): Void {
-        var var11: Bool;
-        var var29: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var45: Bool;
         super.onTouch(e);
-        if (!this.elite && Std.is(e, en.Hero)) {
-            var cd2: tool.Cooldown = this.cd;
-            var var25: Float = 1.2 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(-2032140288)) {
-                var11 = true;
-            } else {
-                var29 = Math.ffloor(var25 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(-2032140288);
-                if (get2 == null || !(var29 < get2.frames) || !false) {
-                    if (var29 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var29;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(-2032140288, var29);
-                            cd2.fastCheck.set(-2032140288, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var11 = false;
-            }
-            var45 = !var11;
-        } else {
-            var45 = false;
-        }
-        if (var45 && this.isFlying) {
+        if (!this.elite && Std.is(e, en.Hero) && !this.cd._hasSetF(-2032140288, 1.2 * this.cd.baseFps, false) && this.isFlying) {
             var r: Float = super.getDiminishingFactor(59, 3, 6, null);
             super.setAffectS(8, r);
             if (r > 0.0) {
@@ -1712,9 +1642,6 @@ class Demon extends en.Mob {
         var var349: Int;
         var cd4: tool.Cooldown;
         var var374: Bool;
-        var var377: Float;
-        var get4: tool.Cooldown.CdInst;
-        var cdInst3: tool.Cooldown.CdInst;
         var var396: Bool;
         var dhElementsCount4: Int;
         var dhAll10: Array<tool.DecisionHelper.DecisionElement>;
@@ -1941,9 +1868,6 @@ class Demon extends en.Mob {
         var var1240: Float;
         var var1253: Float;
         var cd5: tool.Cooldown;
-        var var1288: Float;
-        var get5: tool.Cooldown.CdInst;
-        var cdInst4: tool.Cooldown.CdInst;
         if (this.isFlying) {
             if (this.aTarget != null) {
                 aTarget3 = this.aTarget;
@@ -2229,25 +2153,7 @@ class Demon extends en.Mob {
                     if (cd4.fastCheck.exists(-2038431744)) {
                         var374 = true;
                     } else {
-                        var377 = Math.ffloor(1.5 * var16 * 1000.0) / 1000.0;
-                        get4 = cd4.fastCheck.get(-2038431744);
-                        if (get4 == null || !(var377 < get4.frames) || !false) {
-                            if (var377 <= 0.0 && get4 != null) {
-                                if (get4 != null) {
-                                    cd4.cdList.remove(get4);
-                                    get4.frames = 0.0;
-                                    cd4.fastCheck.remove(get4.k);
-                                }
-                            } else {
-                                if (get4 != null) {
-                                    get4.frames = var377;
-                                } else {
-                                    cdInst3 = new tool.Cooldown.CdInst(-2038431744, var377);
-                                    cd4.fastCheck.set(-2038431744, cdInst3);
-                                    cd4.cdList.push(cdInst3);
-                                }
-                            }
-                        }
+                        cd4._setF(-2038431744, 1.5 * var16, false);
                         var374 = false;
                     }
                     var396 = !var374;
@@ -2895,25 +2801,7 @@ class Demon extends en.Mob {
                                 if (!this.cd.fastCheck.exists(-2025848832) && !this.cd.fastCheck.exists(-2040528896)) {
                                     ui.Console.ME.flags.exists("demon");
                                     cd5 = this.cd;
-                                    var1288 = Math.ffloor(cast(super.getOldSkillInfos("airShoot").props.delay, Float) * this.cd.baseFps * 1000.0) / 1000.0;
-                                    get5 = cd5.fastCheck.get(-2025848832);
-                                    if (get5 == null || !(var1288 < get5.frames) || !false) {
-                                        if (var1288 <= 0.0 && get5 != null) {
-                                            if (get5 != null) {
-                                                cd5.cdList.remove(get5);
-                                                get5.frames = 0.0;
-                                                cd5.fastCheck.remove(get5.k);
-                                            }
-                                        } else {
-                                            if (get5 != null) {
-                                                get5.frames = var1288;
-                                            } else {
-                                                cdInst4 = new tool.Cooldown.CdInst(-2025848832, var1288);
-                                                cd5.fastCheck.set(-2025848832, cdInst4);
-                                                cd5.cdList.push(cdInst4);
-                                            }
-                                        }
-                                    }
+                                    cd5._setF(-2025848832, cast(super.getOldSkillInfos("airShoot").props.delay, Float) * this.cd.baseFps, false);
                                     this.flySkill.prepare(-1);
                                     this.remainingShots = cast(super.getOldSkillInfos("airShoot").props.count, Int);
                                 }
@@ -2935,10 +2823,6 @@ class Demon extends en.Mob {
 
     public override function fixedUpdate(): Void {
         var a: Float;
-        var var27: Bool;
-        var var136: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var var164: Int;
         var aTarget2: Entity;
         var var191: Float;
@@ -2946,7 +2830,6 @@ class Demon extends en.Mob {
         var var203: Float;
         var var218: Float;
         var var224: Bool;
-        var cdInst2: tool.Cooldown.CdInst;
         super.fixedUpdate();
         if (this.isFlying && !super.aiLocked() && !super.moveBlocked() && !super.hasSkillCharging()) {
             super.disableRepellingForS(0.3, true);
@@ -2965,33 +2848,7 @@ class Demon extends en.Mob {
                 this.dx *= 0.8;
                 this.dy *= 0.8;
             }
-            var cd2: tool.Cooldown = this.cd;
-            var var129: Float = 0.2 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(-2023751680)) {
-                var27 = true;
-            } else {
-                var136 = Math.ffloor(var129 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(-2023751680);
-                if (get2 == null || !(var136 < get2.frames) || !false) {
-                    if (var136 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var136;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(-2023751680, var136);
-                            cd2.fastCheck.set(-2023751680, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var27 = false;
-            }
-            if (!var27) {
+            if (!this.cd._hasSetF(-2023751680, 0.2 * this.cd.baseFps, false)) {
                 if (this.aTarget == null) {
                     var164 = ((this.cx + this.xr) * 24.0 < (this.flyTo.cx + 0.5) * 24.0 ? 1 : -1);
                 } else {
@@ -3036,25 +2893,7 @@ class Demon extends en.Mob {
             }
         }
         var cd3: tool.Cooldown = this.cd;
-        var var245: Float = Math.ffloor(10.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(316669952);
-        if (get3 == null || !(var245 < get3.frames) || !false) {
-            if (var245 <= 0.0 && get3 != null) {
-                if (get3 != null) {
-                    cd3.cdList.remove(get3);
-                    get3.frames = 0.0;
-                    cd3.fastCheck.remove(get3.k);
-                }
-            } else {
-                if (get3 != null) {
-                    get3.frames = var245;
-                } else {
-                    cdInst2 = new tool.Cooldown.CdInst(316669952, var245);
-                    cd3.fastCheck.set(316669952, cdInst2);
-                    cd3.cdList.push(cdInst2);
-                }
-            }
-        }
+        cd3._setF(316669952, 10.0 * this.cd.baseFps, false);
     }
 
     public override function getEntityCLIDS(): Array<Int> {

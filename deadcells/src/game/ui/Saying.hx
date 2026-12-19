@@ -274,21 +274,9 @@ class Saying extends Process {
         var substring6: String;
         var c: Null<Int>;
         var cd2: Cooldown;
-        var var156: Float;
-        var var41: CdInst;
-        var var177: CdInst;
         var cd3: Cooldown;
-        var var230: Float;
-        var var233: CdInst;
-        var var254: CdInst;
         var cd4: Cooldown;
-        var var282: Float;
-        var var285: CdInst;
-        var var306: CdInst;
         var cd5: Cooldown;
-        var var336: Float;
-        var var339: CdInst;
-        var var360: CdInst;
         super.update();
         if (pr.Game.ME != null && !pr.Game.ME.destroyed) {
             var e2: Entity = this.e;
@@ -362,139 +350,19 @@ class Saying extends Process {
                     if (c == 33 || c == 65281) {
                         this.shake = 0.5;
                         cd2 = this.cd;
-                        var156 = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
-                        var41 = cd2._getCdObject(859832320);
-                        if (var41 == null || !(var156 < var41.frames) || !false) {
-                            if (var156 <= 0.0) {
-                                if (var41 != null) {
-                                    cd2.cdList.remove(var41);
-                                    var41.frames = 0.0;
-                                    var41.cb = null;
-                                    cd2.fastCheck.remove(var41.k);
-                                }
-                            } else {
-                                cd2.fastCheck.set(859832320, true);
-                                if (var41 != null) {
-                                    var41.frames = var156;
-                                } else {
-                                    cd2.cdList.push(new CdInst(859832320, var156));
-                                }
-                            }
-                            var zzCb0: (Void -> Dynamic) = null;
-                            if (zzCb0 != null) {
-                                if (var156 <= 0.0) {
-                                    (zzCb0 : () -> Dynamic)();
-                                } else {
-                                    var177 = cd2._getCdObject(859832320);
-                                    if (var177 == null) {
-                                        throw 'cannot bind onComplete(${859832320}): cooldown ${859832320} isn\'t running';
-                                    }
-                                    var177.cb = null;
-                                }
-                            }
-                        }
+                        cd2._setCd(859832320, 0.5 * this.cd.baseFps, null);
                     }
                     if (c == 46 || c == 65294) {
                         cd3 = this.cd;
-                        var230 = Math.ffloor((this.chars[Std.int(this.charId) + 1] == 46 || this.chars[Std.int(this.charId) + 1] == 65294 ? 0.2 : 0.3) * this.cd.baseFps * 1000.0) / 1000.0;
-                        var233 = cd3._getCdObject(859832320);
-                        if (var233 == null || !(var230 < var233.frames) || !false) {
-                            if (var230 <= 0.0) {
-                                if (var233 != null) {
-                                    cd3.cdList.remove(var233);
-                                    var233.frames = 0.0;
-                                    var233.cb = null;
-                                    cd3.fastCheck.remove(var233.k);
-                                }
-                            } else {
-                                cd3.fastCheck.set(859832320, true);
-                                if (var233 != null) {
-                                    var233.frames = var230;
-                                } else {
-                                    cd3.cdList.push(new CdInst(859832320, var230));
-                                }
-                            }
-                            var zzCb1: (Void -> Dynamic) = null;
-                            if (zzCb1 != null) {
-                                if (var230 <= 0.0) {
-                                    (zzCb1 : () -> Dynamic)();
-                                } else {
-                                    var254 = cd3._getCdObject(859832320);
-                                    if (var254 == null) {
-                                        throw 'cannot bind onComplete(${859832320}): cooldown ${859832320} isn\'t running';
-                                    }
-                                    var254.cb = null;
-                                }
-                            }
-                        }
+                        cd3._setCd(859832320, (this.chars[Std.int(this.charId) + 1] == 46 || this.chars[Std.int(this.charId) + 1] == 65294 ? 0.2 : 0.3) * this.cd.baseFps, null);
                     }
                     if (c == 8230) {
                         cd4 = this.cd;
-                        var282 = Math.ffloor(0.4 * this.cd.baseFps * 1000.0) / 1000.0;
-                        var285 = cd4._getCdObject(859832320);
-                        if (var285 == null || !(var282 < var285.frames) || !false) {
-                            if (var282 <= 0.0) {
-                                if (var285 != null) {
-                                    cd4.cdList.remove(var285);
-                                    var285.frames = 0.0;
-                                    var285.cb = null;
-                                    cd4.fastCheck.remove(var285.k);
-                                }
-                            } else {
-                                cd4.fastCheck.set(859832320, true);
-                                if (var285 != null) {
-                                    var285.frames = var282;
-                                } else {
-                                    cd4.cdList.push(new CdInst(859832320, var282));
-                                }
-                            }
-                            var zzCb2: (Void -> Dynamic) = null;
-                            if (zzCb2 != null) {
-                                if (var282 <= 0.0) {
-                                    (zzCb2 : () -> Dynamic)();
-                                } else {
-                                    var306 = cd4._getCdObject(859832320);
-                                    if (var306 == null) {
-                                        throw 'cannot bind onComplete(${859832320}): cooldown ${859832320} isn\'t running';
-                                    }
-                                    var306.cb = null;
-                                }
-                            }
-                        }
+                        cd4._setCd(859832320, 0.4 * this.cd.baseFps, null);
                     }
                     if (c == 44 || c == 65292) {
                         cd5 = this.cd;
-                        var336 = Math.ffloor(0.2 * this.cd.baseFps * 1000.0) / 1000.0;
-                        var339 = cd5._getCdObject(859832320);
-                        if (var339 == null || !(var336 < var339.frames) || !false) {
-                            if (var336 <= 0.0) {
-                                if (var339 != null) {
-                                    cd5.cdList.remove(var339);
-                                    var339.frames = 0.0;
-                                    var339.cb = null;
-                                    cd5.fastCheck.remove(var339.k);
-                                }
-                            } else {
-                                cd5.fastCheck.set(859832320, true);
-                                if (var339 != null) {
-                                    var339.frames = var336;
-                                } else {
-                                    cd5.cdList.push(new CdInst(859832320, var336));
-                                }
-                            }
-                            var zzCb3: (Void -> Dynamic) = null;
-                            if (zzCb3 != null) {
-                                if (var336 <= 0.0) {
-                                    (zzCb3 : () -> Dynamic)();
-                                } else {
-                                    var360 = cd5._getCdObject(859832320);
-                                    if (var360 == null) {
-                                        throw 'cannot bind onComplete(${859832320}): cooldown ${859832320} isn\'t running';
-                                    }
-                                    var360.cb = null;
-                                }
-                            }
-                        }
+                        cd5._setCd(859832320, 0.2 * this.cd.baseFps, null);
                     }
                     if ((this.chars[Std.int(this.charId)] : Null<Int>) != null && (this.chars[Std.int(this.charId) + 1] : Null<Int>) != null && cast(this.chars[Std.int(this.charId)], Int) >= 65 && cast(this.chars[Std.int(this.charId)], Int) <= 90 && cast(this.chars[Std.int(this.charId) + 1], Int) >= 65 && cast(this.chars[Std.int(this.charId) + 1], Int) <= 90) {
                         this.shake = (punct != 63 && punct != 33 ? 0.4 : 1.0);
@@ -514,46 +382,13 @@ class Saying extends Process {
 
     public function playSpeechSfx(): Void {
         var var10: Bool;
-        var var31: Float;
-        var var14: CdInst;
-        var var50: CdInst;
         if (this.sfxDeck != null) {
             var cd2: Cooldown = this.cd;
             var var28: Float = 0.075 * this.cd.baseFps;
             if (cd2.fastCheck.exists(817889280)) {
                 var10 = true;
             } else {
-                var31 = Math.ffloor(var28 * 1000.0) / 1000.0;
-                var14 = cd2._getCdObject(817889280);
-                if (var14 == null || !(var31 < var14.frames) || !false) {
-                    if (var31 <= 0.0) {
-                        if (var14 != null) {
-                            cd2.cdList.remove(var14);
-                            var14.frames = 0.0;
-                            var14.cb = null;
-                            cd2.fastCheck.remove(var14.k);
-                        }
-                    } else {
-                        cd2.fastCheck.set(817889280, true);
-                        if (var14 != null) {
-                            var14.frames = var31;
-                        } else {
-                            cd2.cdList.push(new CdInst(817889280, var31));
-                        }
-                    }
-                    var zzCb4: (Void -> Dynamic) = null;
-                    if (zzCb4 != null) {
-                        if (var31 <= 0.0) {
-                            (zzCb4 : () -> Dynamic)();
-                        } else {
-                            var50 = cd2._getCdObject(817889280);
-                            if (var50 == null) {
-                                throw 'cannot bind onComplete(${817889280}): cooldown ${817889280} isn\'t running';
-                            }
-                            var50.cb = null;
-                        }
-                    }
-                }
+                cd2._setCd(817889280, var28, null);
                 var10 = false;
             }
         } else {

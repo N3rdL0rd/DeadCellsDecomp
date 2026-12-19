@@ -532,11 +532,6 @@ class CryptDemon extends en.inter.Npc {
         var var722: LevelMap;
         var var724: Int;
         var var725: Int;
-        var var751: Bool;
-        var var756: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var775: Bool;
         var var787: Int;
         var var807: Float;
         var var811: Bool;
@@ -1133,38 +1128,7 @@ class CryptDemon extends en.inter.Npc {
         } else {
             var742 = false;
         }
-        if (var742 && !this._level.game.hasCinematic()) {
-            var cd2: tool.Cooldown = this.cd;
-            var var748: Float = 99999.0 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(880803840)) {
-                var751 = true;
-            } else {
-                var756 = Math.ffloor(var748 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(880803840);
-                if (get2 == null || !(var756 < get2.frames) || !false) {
-                    if (var756 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var756;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(880803840, var756);
-                            cd2.fastCheck.set(880803840, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var751 = false;
-            }
-            var775 = !var751;
-        } else {
-            var775 = false;
-        }
-        if (var775) {
+        if (var742 && !this._level.game.hasCinematic() && !this.cd._hasSetF(880803840, 99999.0 * this.cd.baseFps, false)) {
             this.onActivate(h, false);
         }
         if (!this._level.game.hasCinematic() && !this.cd.fastCheck.exists(228589568)) {

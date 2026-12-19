@@ -52,13 +52,6 @@ class Fogger extends en.Mob {
 
     public override function postUpdate(): Void {
         var var21: Bool;
-        var cd2: tool.Cooldown;
-        var var73: Float;
-        var var27: Bool;
-        var var77: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var94: Bool;
         var fx2: Fx;
         var var100: Float;
         var var112: Float;
@@ -81,38 +74,7 @@ class Fogger extends en.Mob {
         if (var21) {
             var smokeEmitInterval: Float = 0.2;
             var allowSmoke: Bool = true;
-            if (allowSmoke) {
-                cd2 = this.cd;
-                var73 = smokeEmitInterval * this.cd.baseFps;
-                if (cd2.fastCheck.exists(417333248)) {
-                    var27 = true;
-                } else {
-                    var77 = Math.ffloor(var73 * 1000.0) / 1000.0;
-                    get2 = cd2.fastCheck.get(417333248);
-                    if (get2 == null || !(var77 < get2.frames) || !false) {
-                        if (var77 <= 0.0 && get2 != null) {
-                            if (get2 != null) {
-                                cd2.cdList.remove(get2);
-                                get2.frames = 0.0;
-                                cd2.fastCheck.remove(get2.k);
-                            }
-                        } else {
-                            if (get2 != null) {
-                                get2.frames = var77;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(417333248, var77);
-                                cd2.fastCheck.set(417333248, cdInst);
-                                cd2.cdList.push(cdInst);
-                            }
-                        }
-                    }
-                    var27 = false;
-                }
-                var94 = !var27;
-            } else {
-                var94 = false;
-            }
-            if (var94) {
+            if (allowSmoke && !this.cd._hasSetF(417333248, smokeEmitInterval * this.cd.baseFps, false)) {
                 fx2 = this._level.fx;
                 var100 = this.cx + this.xr;
                 var112 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
@@ -140,18 +102,6 @@ class Fogger extends en.Mob {
     }
 
     public override function fixedUpdate(): Void {
-        var cd2: tool.Cooldown;
-        var var47: Float;
-        var var13: Bool;
-        var var52: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var cd3: tool.Cooldown;
-        var var89: Float;
-        var var22: Bool;
-        var var97: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var propsRange: Null<Float>;
         var d2: Float;
         var var138: Float;
@@ -162,62 +112,10 @@ class Fogger extends en.Mob {
         super.fixedUpdate();
         if (!super.isUnconscious()) {
             if (this.affects[23].length <= 0) {
-                cd2 = this.cd;
-                var47 = 0.1 * this.cd.baseFps;
-                if (cd2.fastCheck.exists(2099249152)) {
-                    var13 = true;
-                } else {
-                    var52 = Math.ffloor(var47 * 1000.0) / 1000.0;
-                    get2 = cd2.fastCheck.get(2099249152);
-                    if (get2 == null || !(var52 < get2.frames) || !false) {
-                        if (var52 <= 0.0 && get2 != null) {
-                            if (get2 != null) {
-                                cd2.cdList.remove(get2);
-                                get2.frames = 0.0;
-                                cd2.fastCheck.remove(get2.k);
-                            }
-                        } else {
-                            if (get2 != null) {
-                                get2.frames = var52;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(2099249152, var52);
-                                cd2.fastCheck.set(2099249152, cdInst);
-                                cd2.cdList.push(cdInst);
-                            }
-                        }
-                    }
-                    var13 = false;
-                }
-                if (!var13) {
+                if (!this.cd._hasSetF(2099249152, 0.1 * this.cd.baseFps, false)) {
                     this._level.fx.emitShield((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 5074065);
                 }
-                cd3 = this.cd;
-                var89 = 0.2 * this.cd.baseFps;
-                if (cd3.fastCheck.exists(1463812096)) {
-                    var22 = true;
-                } else {
-                    var97 = Math.ffloor(var89 * 1000.0) / 1000.0;
-                    get3 = cd3.fastCheck.get(1463812096);
-                    if (get3 == null || !(var97 < get3.frames) || !false) {
-                        if (var97 <= 0.0 && get3 != null) {
-                            if (get3 != null) {
-                                cd3.cdList.remove(get3);
-                                get3.frames = 0.0;
-                                cd3.fastCheck.remove(get3.k);
-                            }
-                        } else {
-                            if (get3 != null) {
-                                get3.frames = var97;
-                            } else {
-                                cdInst2 = new tool.Cooldown.CdInst(1463812096, var97);
-                                cd3.fastCheck.set(1463812096, cdInst2);
-                                cd3.cdList.push(cdInst2);
-                            }
-                        }
-                    }
-                    var22 = false;
-                }
-                if (!var22) {
+                if (!this.cd._hasSetF(1463812096, 0.2 * this.cd.baseFps, false)) {
                     if (this._infos == null) {
                         this._infos = Data.mob.byId.get(this.type);
                     }

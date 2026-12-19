@@ -431,12 +431,7 @@ class FatZombie extends en.Mob {
         super.onReload();
         if (this.jumping) {
             var cd2: tool.Cooldown = this.cd;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1226833920);
-            if (get2 != null) {
-                cd2.cdList.remove(get2);
-                get2.frames = 0.0;
-                cd2.fastCheck.remove(get2.k);
-            }
+            cd2._unsetK(1226833920);
             var cx2: Int = this.cx;
             if (this._level == null) {
                 var11 = null;
@@ -590,9 +585,6 @@ class FatZombie extends en.Mob {
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         var var8: Array<Int>;
-        var input3: haxe.io.Bytes;
-        var inPos3: Int;
-        var var12: Int;
         var e0: Int;
         super.unserialize(__ctx);
         var var17: Int = __ctx.input.get(__ctx.inPos++);
@@ -627,7 +619,6 @@ class FatZombie extends en.Mob {
     }
 
     public static function __anon_27915(arg0: __ClosureCtx_12972): (Void -> Void) {
-        var cdInst: tool.Cooldown.CdInst;
         var var35: (Void -> Float);
         var var37: ((Float) -> Void);
         var var114: (Void -> Float);
@@ -641,25 +632,7 @@ class FatZombie extends en.Mob {
         (switch (arg0) { case __ClosureCtx_12972.Ctx(__param, _, _, _, _, _): __param; }).setDepth(Const.DP_FOREGROUND);
         var duration: Null<Float> = (switch (arg0) { case __ClosureCtx_12972.Ctx(_, _, _, _, __param, _): __param; }).props.duration;
         var cd2: tool.Cooldown = (switch (arg0) { case __ClosureCtx_12972.Ctx(__param, _, _, _, _, _): __param; }).cd;
-        var var64: Float = Math.ffloor(cast(duration, Float) * (switch (arg0) { case __ClosureCtx_12972.Ctx(__param, _, _, _, _, _): __param; }).cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1226833920);
-        if (get2 == null || !(var64 < get2.frames) || !false) {
-            if (var64 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var64;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1226833920, var64);
-                    cd2.fastCheck.set(1226833920, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(1226833920, cast(duration, Float) * (switch (arg0) { case __ClosureCtx_12972.Ctx(__param, _, _, _, _, _): __param; }).cd.baseFps, false);
         (switch (arg0) { case __ClosureCtx_12972.Ctx(__param, _, _, _, _, _): __param; }).jumping = true;
         (switch (arg0) { case __ClosureCtx_12972.Ctx(__param, _, _, _, _, _): __param; }).lockAiS(cast(duration, Float));
         (switch (arg0) { case __ClosureCtx_12972.Ctx(__param, _, _, _, _, _): __param; }).disableRepellingForS(cast(duration, Float), true);

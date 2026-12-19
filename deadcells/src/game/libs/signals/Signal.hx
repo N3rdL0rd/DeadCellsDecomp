@@ -7,7 +7,6 @@ class Signal extends libs.signals.Signal.BaseSignal {
     }
 
     public function dispatch(): Void {
-        var var6: ((Dynamic, Dynamic) -> Int);
         if (this.mute) {
             return;
         }

@@ -20,9 +20,6 @@ class GroundPart extends Entity {
     public var source: Entity;
 
     public function new(lvl: pr.Level, cx: Int, cy: Int, _source: Entity, fastDestroy: Null<Bool> = false, _isWood: Bool = false) {
-        var cdInst: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
-        var cdInst3: tool.Cooldown.CdInst;
         super(lvl, cx, cy);
         this.canDamage = true;
         this.bounces = 1 + Std.random(2);
@@ -42,67 +39,13 @@ class GroundPart extends Entity {
         this.source = _source;
         this.scaleFade = 0.98 + Math.random() * 0.0050000000000000044;
         var cd2: tool.Cooldown = this.cd;
-        var var79: Float = Math.ffloor(Math.random() * 0.3 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(400556032);
-        if (get2 == null || !(var79 < get2.frames) || !false) {
-            if (var79 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var79;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(400556032, var79);
-                    cd2.fastCheck.set(400556032, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(400556032, Math.random() * 0.3 * this.cd.baseFps, false);
         if (!cast(fastDestroy, Bool)) {
             var cd3: tool.Cooldown = this.cd;
-            var var108: Float = Math.ffloor((10.0 + Math.random() * 5.0) * this.cd.baseFps * 1000.0) / 1000.0;
-            var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(132120576);
-            if (get3 == null || !(var108 < get3.frames) || !false) {
-                if (var108 <= 0.0 && get3 != null) {
-                    if (get3 != null) {
-                        cd3.cdList.remove(get3);
-                        get3.frames = 0.0;
-                        cd3.fastCheck.remove(get3.k);
-                    }
-                } else {
-                    if (get3 != null) {
-                        get3.frames = var108;
-                    } else {
-                        cdInst2 = new tool.Cooldown.CdInst(132120576, var108);
-                        cd3.fastCheck.set(132120576, cdInst2);
-                        cd3.cdList.push(cdInst2);
-                    }
-                }
-            }
+            cd3._setF(132120576, (10.0 + Math.random() * 5.0) * this.cd.baseFps, false);
         } else {
             var cd4: tool.Cooldown = this.cd;
-            var var141: Float = Math.ffloor((0.5 + Math.random() * 0.5) * this.cd.baseFps * 1000.0) / 1000.0;
-            var get4: tool.Cooldown.CdInst = cd4.fastCheck.get(132120576);
-            if (get4 == null || !(var141 < get4.frames) || !false) {
-                if (var141 <= 0.0 && get4 != null) {
-                    if (get4 != null) {
-                        cd4.cdList.remove(get4);
-                        get4.frames = 0.0;
-                        cd4.fastCheck.remove(get4.k);
-                    }
-                } else {
-                    if (get4 != null) {
-                        get4.frames = var141;
-                    } else {
-                        cdInst3 = new tool.Cooldown.CdInst(132120576, var141);
-                        cd4.fastCheck.set(132120576, cdInst3);
-                        cd4.cdList.push(cdInst3);
-                    }
-                }
-            }
+            cd4._setF(132120576, (0.5 + Math.random() * 0.5) * this.cd.baseFps, false);
         }
         this.detectsWater = false;
         this.hasGravity = true;
@@ -210,9 +153,6 @@ class GroundPart extends Entity {
 
     public override function onTouch(e: Entity): Void {
         var var13: Bool;
-        var var44: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var var57: Bool;
         var var81: Float;
         var var84: Float;
@@ -231,25 +171,7 @@ class GroundPart extends Entity {
             if (cd2.fastCheck.exists(var39)) {
                 var13 = true;
             } else {
-                var44 = Math.ffloor(var40 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(var39);
-                if (get2 == null || !(var44 < get2.frames) || !false) {
-                    if (var44 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var44;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(var39, var44);
-                            cd2.fastCheck.set(var39, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
+                cd2._setF(var39, var40, false);
                 var13 = false;
             }
             var57 = !var13;
@@ -297,10 +219,6 @@ class GroundPart extends Entity {
     }
 
     public override function onTouchGround(): Void {
-        var var13: Bool;
-        var var44: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         this.canDamage = false;
         if (this.bounces > 0) {
             var spr2: HSprite = this.spr;
@@ -308,33 +226,7 @@ class GroundPart extends Entity {
             spr2.posChanged = true;
             spr2.rotation = var27;
             this.dy = -this.dy * (0.3 + Math.random() * 0.10000000000000003);
-            var cd2: tool.Cooldown = this.cd;
-            var var37: Float = 99999.0 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(404750336)) {
-                var13 = true;
-            } else {
-                var44 = Math.ffloor(var37 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(404750336);
-                if (get2 == null || !(var44 < get2.frames) || !false) {
-                    if (var44 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var44;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(404750336, var44);
-                            cd2.fastCheck.set(404750336, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var13 = false;
-            }
-            if (!var13) {
+            if (!this.cd._hasSetF(404750336, 99999.0 * this.cd.baseFps, false)) {
                 this.dx += (0.03 + Math.random() * 0.22) * (Std.random(2) * 2 - 1);
             } else {
                 this.dx += (0.02 + Math.random() * 0.039999999999999994) * (Std.random(2) * 2 - 1);
@@ -383,11 +275,6 @@ class GroundPart extends Entity {
         var var69: LevelMap;
         var var71: Int;
         var var72: Int;
-        var var25: Bool;
-        var var100: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var116: Bool;
         super.fixedUpdate();
         this.hasGravity = !this.cd.fastCheck.exists(400556032);
         if (Math.abs(this.dx) + Math.abs(this.dy) < 0.01) {
@@ -453,38 +340,7 @@ class GroundPart extends Entity {
         } else {
             var21 = false;
         }
-        if (var21 && !this.cd.fastCheck.exists(132120576)) {
-            var cd2: tool.Cooldown = this.cd;
-            var var94: Float = 0.3 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(406847488)) {
-                var25 = true;
-            } else {
-                var100 = Math.ffloor(var94 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(406847488);
-                if (get2 == null || !(var100 < get2.frames) || !false) {
-                    if (var100 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var100;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(406847488, var100);
-                            cd2.fastCheck.set(406847488, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var25 = false;
-            }
-            var116 = !var25;
-        } else {
-            var116 = false;
-        }
-        if (var116) {
+        if (var21 && !this.cd.fastCheck.exists(132120576) && !this.cd._hasSetF(406847488, 0.3 * this.cd.baseFps, false)) {
             var var122: Float = (this.sprScaleX + this.sprScaleY) * 0.5;
             this.sprScaleX = this.sprScaleY = var122 * 0.97;
             if ((this.sprScaleX + this.sprScaleY) * 0.5 <= 0.1) {

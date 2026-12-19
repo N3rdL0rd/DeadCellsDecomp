@@ -53,29 +53,10 @@ class Trident extends tool.Cooldown.Weapon {
     }
 
     public override function onOwnerTurned(): Void {
-        var cdInst: tool.Cooldown.CdInst;
         this.canTurnNbLeft--;
         var ownerCd: tool.Cooldown = this.owner.cd;
         var ownerCd2: tool.Cooldown = this.owner.cd;
-        var var24: Float = Math.ffloor(cast(super.get_curSkillInf().props.aoeDuration, Float) * ownerCd2.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = ownerCd.fastCheck.get(1413480448);
-        if (get2 == null || !(var24 < get2.frames) || !false) {
-            if (var24 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    ownerCd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    ownerCd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var24;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1413480448, var24);
-                    ownerCd.fastCheck.set(1413480448, cdInst);
-                    ownerCd.cdList.push(cdInst);
-                }
-            }
-        }
+        ownerCd._setF(1413480448, cast(super.get_curSkillInf().props.aoeDuration, Float) * ownerCd2.baseFps, false);
     }
 
     public override function initSkill(idx: Int, chainInf: { @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; }, s: tool.Weapon.WeaponSkill): Void {
@@ -85,8 +66,6 @@ class Trident extends tool.Cooldown.Weapon {
         if (idx == 1) {
             var var6: (Void -> Int) = () -> {
         var var14: Float;
-        var cdInst: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var stopOnLastFrame2: AnimManager = this.owner.spr.get_anim().play(chainInf.props.altAnim, null, null).stopOnLastFrame();
         if (chainInf.animSpd != null) {
             var animSpd2: Float = cast(chainInf.animSpd, Float);
@@ -106,45 +85,9 @@ class Trident extends tool.Cooldown.Weapon {
             this.owner.yr = 1.0;
         }
         var ownerCd: tool.Cooldown = this.owner.cd;
-        var var72: Float = Math.ffloor(cast(chainInf.props.duration, Float) * this.owner.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = ownerCd.fastCheck.get(1411383296);
-        if (get2 == null || !(var72 < get2.frames) || !false) {
-            if (var72 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    ownerCd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    ownerCd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var72;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1411383296, var72);
-                    ownerCd.fastCheck.set(1411383296, cdInst);
-                    ownerCd.cdList.push(cdInst);
-                }
-            }
-        }
+        ownerCd._setF(1411383296, cast(chainInf.props.duration, Float) * this.owner.cd.baseFps, false);
         var ownerCd2: tool.Cooldown = this.owner.cd;
-        var var110: Float = Math.ffloor((cast(chainInf.props.duration, Float) + cast(chainInf.props.duration2, Float)) * this.owner.cd.baseFps * 1000.0) / 1000.0;
-        var get3: tool.Cooldown.CdInst = ownerCd2.fastCheck.get(1409286144);
-        if (get3 == null || !(var110 < get3.frames) || !false) {
-            if (var110 <= 0.0 && get3 != null) {
-                if (get3 != null) {
-                    ownerCd2.cdList.remove(get3);
-                    get3.frames = 0.0;
-                    ownerCd2.fastCheck.remove(get3.k);
-                }
-            } else {
-                if (get3 != null) {
-                    get3.frames = var110;
-                } else {
-                    cdInst2 = new tool.Cooldown.CdInst(1409286144, var110);
-                    ownerCd2.fastCheck.set(1409286144, cdInst2);
-                    ownerCd2.cdList.push(cdInst2);
-                }
-            }
-        }
+        ownerCd2._setF(1409286144, (cast(chainInf.props.duration, Float) + cast(chainInf.props.duration2, Float)) * this.owner.cd.baseFps, false);
         this.hasBegunCharge = true;
         this.isCrit = false;
         var var134: tool.weap.Trident = this;
@@ -332,12 +275,6 @@ class Trident extends tool.Cooldown.Weapon {
         var e: tool.Team.TeamIterator;
         var e1: Entity;
         var var942: Bool;
-        var var947: Float;
-        var fastCheck3: haxe.ds.IntMap<tool.Cooldown.CdInst>;
-        var get2: tool.Cooldown.CdInst;
-        var cdList2: Array<tool.Cooldown.CdInst>;
-        var cdInst: tool.Cooldown.CdInst;
-        var fastCheck4: haxe.ds.IntMap<tool.Cooldown.CdInst>;
         var var966: Bool;
         var var972: Float;
         var typeof2: Type.ValueType;
@@ -371,12 +308,6 @@ class Trident extends tool.Cooldown.Weapon {
         var var1149: Float;
         var fastCheck5: haxe.ds.IntMap<tool.Cooldown.CdInst>;
         var var1153: Bool;
-        var var1158: Float;
-        var fastCheck6: haxe.ds.IntMap<tool.Cooldown.CdInst>;
-        var get3: tool.Cooldown.CdInst;
-        var cdList3: Array<tool.Cooldown.CdInst>;
-        var cdInst2: tool.Cooldown.CdInst;
-        var fastCheck7: haxe.ds.IntMap<tool.Cooldown.CdInst>;
         var var1178: Bool;
         var owner11: en.Hero;
         var curcycle: Int = super.get_cycle();
@@ -761,28 +692,7 @@ class Trident extends tool.Cooldown.Weapon {
                 if (e1Cd.fastCheck.exists(1415577600)) {
                     var942 = true;
                 } else {
-                    var947 = Math.ffloor(var939 * 1000.0) / 1000.0;
-                    fastCheck3 = e1Cd.fastCheck;
-                    get2 = e1Cd.fastCheck.get(1415577600);
-                    if (get2 == null || !(var947 < get2.frames) || !false) {
-                        if (var947 <= 0.0 && get2 != null) {
-                            if (get2 != null) {
-                                cdList2 = cast e1Cd.cdList;
-                                e1Cd.cdList.remove(get2);
-                                get2.frames = 0.0;
-                                e1Cd.fastCheck.remove(get2.k);
-                            }
-                        } else {
-                            if (get2 != null) {
-                                get2.frames = var947;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(1415577600, var947);
-                                fastCheck4 = e1Cd.fastCheck;
-                                e1Cd.fastCheck.set(1415577600, cdInst);
-                                e1Cd.cdList.push(cdInst);
-                            }
-                        }
-                    }
+                    e1Cd._setF(1415577600, var939, false);
                     var942 = false;
                 }
                 var966 = !var942;
@@ -893,28 +803,7 @@ class Trident extends tool.Cooldown.Weapon {
                         if (cd2.fastCheck.exists(1417674752)) {
                             var1153 = true;
                         } else {
-                            var1158 = Math.ffloor(var1149 * 1000.0) / 1000.0;
-                            fastCheck6 = cd2.fastCheck;
-                            get3 = cd2.fastCheck.get(1417674752);
-                            if (get3 == null || !(var1158 < get3.frames) || !false) {
-                                if (var1158 <= 0.0 && get3 != null) {
-                                    if (get3 != null) {
-                                        cdList3 = cast cd2.cdList;
-                                        cd2.cdList.remove(get3);
-                                        get3.frames = 0.0;
-                                        cd2.fastCheck.remove(get3.k);
-                                    }
-                                } else {
-                                    if (get3 != null) {
-                                        get3.frames = var1158;
-                                    } else {
-                                        cdInst2 = new tool.Cooldown.CdInst(1417674752, var1158);
-                                        fastCheck7 = cd2.fastCheck;
-                                        cd2.fastCheck.set(1417674752, cdInst2);
-                                        cd2.cdList.push(cdInst2);
-                                    }
-                                }
-                            }
+                            cd2._setF(1417674752, var1149, false);
                             var1153 = false;
                         }
                         var1178 = !var1153;

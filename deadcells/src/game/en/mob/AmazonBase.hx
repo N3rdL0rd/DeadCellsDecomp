@@ -134,31 +134,12 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
     }
 
     public override function init(): Void {
-        var cdInst: tool.Cooldown.CdInst;
         super.init();
         this.setAmazonGlow();
         super.setAffectResist(9, 1.0);
         this.setDotsResistance(false);
         var cd2: tool.Cooldown = this.cd;
-        var var23: Float = Math.ffloor(4.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(150994944);
-        if (get2 == null || !(var23 < get2.frames) || !false) {
-            if (var23 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var23;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(150994944, var23);
-                    cd2.fastCheck.set(150994944, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(150994944, 4.0 * this.cd.baseFps, false);
         this.registerToManager();
         if (pr.Game.ME.isBossRush()) {
             pr.Game.ME.bossRush.registerBoss(this);
@@ -194,56 +175,18 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
     }
 
     public function tpInsideBossRoom(delay: Float = 1.0): Void {
-        var cdInst: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         if (this.insideRoom() || this.cd.fastCheck.exists(1042284544)) {
             return;
         }
         super.setAffectResist(9, 1.0);
         this.setDotsResistance(false);
         var cd2: tool.Cooldown = this.cd;
-        var var31: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1056964608);
-        if (get2 == null || !(var31 < get2.frames) || !false) {
-            if (var31 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var31;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1056964608, var31);
-                    cd2.fastCheck.set(1056964608, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(1056964608, 99999.0 * this.cd.baseFps, false);
         this.tpAwayFromHeroBool = false;
         this.spr.get_anim().play("jumpLoad", null, null).stopOnLastFrame();
         if (!this.cd.fastCheck.exists(1059061760)) {
             var cd3: tool.Cooldown = this.cd;
-            var var62: Float = Math.ffloor(delay * this.cd.baseFps * 1000.0) / 1000.0;
-            var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(1059061760);
-            if (get3 == null || !(var62 < get3.frames) || !false) {
-                if (var62 <= 0.0 && get3 != null) {
-                    if (get3 != null) {
-                        cd3.cdList.remove(get3);
-                        get3.frames = 0.0;
-                        cd3.fastCheck.remove(get3.k);
-                    }
-                } else {
-                    if (get3 != null) {
-                        get3.frames = var62;
-                    } else {
-                        cdInst2 = new tool.Cooldown.CdInst(1059061760, var62);
-                        cd3.fastCheck.set(1059061760, cdInst2);
-                        cd3.cdList.push(cdInst2);
-                    }
-                }
-            }
+            cd3._setF(1059061760, delay * this.cd.baseFps, false);
         }
     }
 
@@ -258,9 +201,6 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
         var remainingCharge1: Float;
         var cd3: tool.Cooldown;
         var cd2: tool.Cooldown;
-        var var33: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         if (this.onWall) {
             if (super.hasSkillCharging()) {
                 this.nextIsTPBool = true;
@@ -295,25 +235,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
                     cd2 = this.cd;
                     remainingCharge1 += this.getNextIsTpWaitTime();
                     remainingCharge1 *= cd2.baseFps;
-                    var33 = Math.ffloor(remainingCharge1 * 1000.0) / 1000.0;
-                    get2 = cd3.fastCheck.get(1046478848);
-                    if (get2 == null || !(var33 < get2.frames) || !false) {
-                        if (var33 <= 0.0 && get2 != null) {
-                            if (get2 != null) {
-                                cd3.cdList.remove(get2);
-                                get2.frames = 0.0;
-                                cd3.fastCheck.remove(get2.k);
-                            }
-                        } else {
-                            if (get2 != null) {
-                                get2.frames = var33;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(1046478848, var33);
-                                cd3.fastCheck.set(1046478848, cdInst);
-                                cd3.cdList.push(cdInst);
-                            }
-                        }
-                    }
+                    cd3._setF(1046478848, remainingCharge1, false);
                 }
             }
         }
@@ -1149,49 +1071,11 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
     }
 
     public function drinkPotion(desyncTime: Float = 0.0): Void {
-        var cdInst: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var cd2: tool.Cooldown = this.cd;
-        var var22: Float = Math.ffloor((2.0 + desyncTime) * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1734344704);
-        if (get2 == null || !(var22 < get2.frames) || !false) {
-            if (var22 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var22;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(-1734344704, var22);
-                    cd2.fastCheck.set(-1734344704, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(-1734344704, (2.0 + desyncTime) * this.cd.baseFps, false);
         this.setAffectS(5, 2.5 + desyncTime);
         var cd3: tool.Cooldown = this.cd;
-        var var46: Float = Math.ffloor(desyncTime * this.cd.baseFps * 1000.0) / 1000.0;
-        var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(-1728053248);
-        if (get3 == null || !(var46 < get3.frames) || !false) {
-            if (var46 <= 0.0 && get3 != null) {
-                if (get3 != null) {
-                    cd3.cdList.remove(get3);
-                    get3.frames = 0.0;
-                    cd3.fastCheck.remove(get3.k);
-                }
-            } else {
-                if (get3 != null) {
-                    get3.frames = var46;
-                } else {
-                    cdInst2 = new tool.Cooldown.CdInst(-1728053248, var46);
-                    cd3.fastCheck.set(-1728053248, cdInst2);
-                    cd3.cdList.push(cdInst2);
-                }
-            }
-        }
+        cd3._setF(-1728053248, desyncTime * this.cd.baseFps, false);
         super.cleanDOT();
     }
 
@@ -1321,48 +1205,10 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
     }
 
     public function endBossFight(delay: Float): Void {
-        var cdInst: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var cd2: tool.Cooldown = this.cd;
-        var var48: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1744830464);
-        if (get2 == null || !(var48 < get2.frames) || !false) {
-            if (var48 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var48;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(-1744830464, var48);
-                    cd2.fastCheck.set(-1744830464, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(-1744830464, 99999.0 * this.cd.baseFps, false);
         var cd3: tool.Cooldown = this.cd;
-        var var66: Float = Math.ffloor(3.5 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(-1725956096);
-        if (get3 == null || !(var66 < get3.frames) || !false) {
-            if (var66 <= 0.0 && get3 != null) {
-                if (get3 != null) {
-                    cd3.cdList.remove(get3);
-                    get3.frames = 0.0;
-                    cd3.fastCheck.remove(get3.k);
-                }
-            } else {
-                if (get3 != null) {
-                    get3.frames = var66;
-                } else {
-                    cdInst2 = new tool.Cooldown.CdInst(-1725956096, var66);
-                    cd3.fastCheck.set(-1725956096, cdInst2);
-                    cd3.cdList.push(cdInst2);
-                }
-            }
-        }
+        cd3._setF(-1725956096, 3.5 * this.cd.baseFps, false);
         super.cleanDOT();
         this.didTriggerDoor = true;
         this.manager.openedDoors = true;
@@ -1374,12 +1220,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
             viewport2.set_zoom(cast(var1, Float));
         }, null, 1.3, null, 300.0).update(viewport2.updateSizes);
         var cd4: tool.Cooldown = this.cd;
-        var get4: tool.Cooldown.CdInst = cd4.fastCheck.get(-1746927616);
-        if (get4 != null) {
-            cd4.cdList.remove(get4);
-            get4.frames = 0.0;
-            cd4.fastCheck.remove(get4.k);
-        }
+        cd4._unsetK(-1746927616);
         super.interruptSkills();
         this.unlockAi();
         this.tpAwayFromHero(delay, true, true);
@@ -1757,7 +1598,6 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
     }
 
     public function tpAwayFromHero(delay: Float = 1.0, forced: Bool = false, _endBossFight: Bool = false): Void {
-        var cdInst: tool.Cooldown.CdInst;
         if ((!this.tpAwayFromHeroBool || forced) && !this.cd.fastCheck.exists(1044381696)) {
             this.tpResistance(true);
             super.removeAllAffects(8);
@@ -1777,25 +1617,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
                 this.hasFight = false;
             }
             var cd2: tool.Cooldown = this.cd;
-            var var46: Float = Math.ffloor(delay * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1044381696);
-            if (get2 == null || !(var46 < get2.frames) || !false) {
-                if (var46 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var46;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(1044381696, var46);
-                        cd2.fastCheck.set(1044381696, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(1044381696, delay * this.cd.baseFps, false);
         }
     }
 
@@ -1829,53 +1651,15 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
     }
 
     public function fleeDuringChase(): Void {
-        var cdInst: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         this.fledChase = true;
         this.setAffectS(27, 99999.0);
         this.setDotsResistance(true);
         var cd2: tool.Cooldown = this.cd;
-        var var42: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1042284544);
-        if (get2 == null || !(var42 < get2.frames) || !false) {
-            if (var42 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var42;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1042284544, var42);
-                    cd2.fastCheck.set(1042284544, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(1042284544, 99999.0 * this.cd.baseFps, false);
         this.move.stop();
         super.interruptSkills();
         var cd3: tool.Cooldown = this.cd;
-        var var66: Float = Math.ffloor(1.25 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(-1730150400);
-        if (get3 == null || !(var66 < get3.frames) || !false) {
-            if (var66 <= 0.0 && get3 != null) {
-                if (get3 != null) {
-                    cd3.cdList.remove(get3);
-                    get3.frames = 0.0;
-                    cd3.fastCheck.remove(get3.k);
-                }
-            } else {
-                if (get3 != null) {
-                    get3.frames = var66;
-                } else {
-                    cdInst2 = new tool.Cooldown.CdInst(-1730150400, var66);
-                    cd3.fastCheck.set(-1730150400, cdInst2);
-                    cd3.cdList.push(cdInst2);
-                }
-            }
-        }
+        cd3._setF(-1730150400, 1.25 * this.cd.baseFps, false);
         var stopOnLastFrame2: AnimManager = this.spr.get_anim().play("rise", null, null).reverse().stopOnLastFrame();
         if (!stopOnLastFrame2.destroyed && stopOnLastFrame2.stack.length > 0) {
             stopOnLastFrame2.stack[stopOnLastFrame2.stack.length - 1].speed = 0.6;

@@ -233,12 +233,7 @@ class DLCPUnlock extends GameCinematic {
         }, 0, null);
         this.cm.__add(function() {
         var heroCd: tool.Cooldown = this.hero.cd;
-        var get2: tool.Cooldown.CdInst = heroCd.fastCheck.get(1033895936);
-        if (get2 != null) {
-            heroCd.cdList.remove(get2);
-            get2.frames = 0.0;
-            heroCd.fastCheck.remove(get2.k);
-        }
+        heroCd._unsetK(1033895936);
     }, 0, null);
         this.cm.__add(function(): Void {
         this.hero.spr.get_anim().play("rise", null, null).onEnd(() -> this.cm.signal("next"));

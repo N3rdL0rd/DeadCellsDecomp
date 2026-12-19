@@ -143,30 +143,11 @@ class Medusa extends en.mob.Boss {
     }
 
     public override function init(): Void {
-        var cdInst: tool.Cooldown.CdInst;
         super.init();
         this.onDirChange = (_arg) -> this.changeDirAnim();
         if (!super.isReady()) {
             var cd2: tool.Cooldown = this.cd;
-            var var19: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(178257920);
-            if (get2 == null || !(var19 < get2.frames) || !false) {
-                if (var19 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var19;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(178257920, var19);
-                        cd2.fastCheck.set(178257920, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(178257920, 99999.0 * this.cd.baseFps, false);
         }
         if (this.isPlayingDeathAnim) {
             this.kill();
@@ -176,12 +157,7 @@ class Medusa extends en.mob.Boss {
     public override function setReady(): Void {
         super.setReady();
         var cd2: tool.Cooldown = this.cd;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(178257920);
-        if (get2 != null) {
-            cd2.cdList.remove(get2);
-            get2.frames = 0.0;
-            cd2.fastCheck.remove(get2.k);
-        }
+        cd2._unsetK(178257920);
     }
 
     public function changeDirAnim(): Void {
@@ -554,29 +530,10 @@ class Medusa extends en.mob.Boss {
     };
         atk.dynOnAttackAnim = function(): Void { __anon_28247(__ClosureCtx_13432.Ctx(inf, atk, this)); };
         atk.dynOnExecute = (this_) -> {
-        var cdInst: tool.Cooldown.CdInst;
         this._level.lDisp.tgSmoke.alpha = 1.0;
         FlashLight.create(this._level, this.get_headX(), this.get_headY(), 16714250, 240.0, 5.0, 0.5, null);
         var cd2: tool.Cooldown = this.cd;
-        var var43: Float = Math.ffloor(cast(inf.props.duration2, Float) * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1694498816);
-        if (get2 == null || !(var43 < get2.frames) || !false) {
-            if (var43 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var43;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1694498816, var43);
-                    cd2.fastCheck.set(1694498816, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(1694498816, cast(inf.props.duration2, Float) * this.cd.baseFps, false);
         this.sightCone.alpha = 4.0;
         this.lookDarkness.alpha = 0.5;
         return;
@@ -834,9 +791,6 @@ class Medusa extends en.mob.Boss {
 
     public override function postUpdate(): Void {
         var var9: Bool;
-        var var28: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         super.postUpdate();
         if (this.cd.fastCheck.exists(1694498816)) {
             var cd2: tool.Cooldown = this.cd;
@@ -844,25 +798,7 @@ class Medusa extends en.mob.Boss {
             if (cd2.fastCheck.exists(1696595968)) {
                 var9 = true;
             } else {
-                var28 = Math.ffloor(var22 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(1696595968);
-                if (get2 == null || !(var28 < get2.frames) || !false) {
-                    if (var28 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var28;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(1696595968, var28);
-                            cd2.fastCheck.set(1696595968, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
+                cd2._setF(1696595968, var22, false);
                 var9 = false;
             }
         } else {
@@ -916,14 +852,12 @@ class Medusa extends en.mob.Boss {
         var get2: tool.Cooldown.CdInst;
         var var44: Float;
         var var15: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         var e: tool.Team.TeamIterator;
         var e1: Entity;
         var var90: Int;
         var get5: tool.Cooldown.CdInst;
         var var130: Float;
         var cd4: tool.Cooldown;
-        var get6: tool.Cooldown.CdInst;
         var cd5: tool.Cooldown;
         var var155: Float;
         var get7: tool.Cooldown.CdInst;
@@ -951,32 +885,9 @@ class Medusa extends en.mob.Boss {
         }
         if (var15) {
             var cd2: tool.Cooldown = this.cd;
-            var get3: tool.Cooldown.CdInst = cd2.fastCheck.get(1694498816);
-            if (get3 != null) {
-                cd2.cdList.remove(get3);
-                get3.frames = 0.0;
-                cd2.fastCheck.remove(get3.k);
-            }
+            cd2._unsetK(1694498816);
             var cd3: tool.Cooldown = this.cd;
-            var var67: Float = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
-            var get4: tool.Cooldown.CdInst = cd3.fastCheck.get(1694498816);
-            if (get4 == null || !(var67 < get4.frames) || !false) {
-                if (var67 <= 0.0 && get4 != null) {
-                    if (get4 != null) {
-                        cd3.cdList.remove(get4);
-                        get4.frames = 0.0;
-                        cd3.fastCheck.remove(get4.k);
-                    }
-                } else {
-                    if (get4 != null) {
-                        get4.frames = var67;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(1694498816, var67);
-                        cd3.fastCheck.set(1694498816, cdInst);
-                        cd3.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd3._setF(1694498816, 0.3 * this.cd.baseFps, false);
             return;
         }
         this.updateSightCone();
@@ -1007,12 +918,7 @@ class Medusa extends en.mob.Boss {
                         }
                         if (var130 / this.cd.baseFps > 0.3) {
                             cd4 = this.cd;
-                            get6 = cd4.fastCheck.get(1694498816);
-                            if (get6 != null) {
-                                cd4.cdList.remove(get6);
-                                get6.frames = 0.0;
-                                cd4.fastCheck.remove(get6.k);
-                            }
+                            cd4._unsetK(1694498816);
                             cd5 = this.cd;
                             var155 = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
                             get7 = cd5.fastCheck.get(1694498816);
@@ -1148,35 +1054,7 @@ class Medusa extends en.mob.Boss {
     }
 
     public function prepareheadSnakes(): Void {
-        var var12: Bool;
-        var cdInst: tool.Cooldown.CdInst;
-        var cd2: tool.Cooldown = this.cd;
-        var var28: Float = (cast(this.headSnakesInf.props.effectCD, Float) + cast(this.headSnakesInf.props.delay, Float)) * this.cd.baseFps;
-        if (cd2.fastCheck.exists(178257920)) {
-            var12 = true;
-        } else {
-            var var31: Float = Math.ffloor(var28 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(178257920);
-            if (get2 == null || !(var31 < get2.frames) || !false) {
-                if (var31 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var31;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(178257920, var31);
-                        cd2.fastCheck.set(178257920, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
-            var12 = false;
-        }
-        if (var12) {
+        if (this.cd._hasSetF(178257920, (cast(this.headSnakesInf.props.effectCD, Float) + cast(this.headSnakesInf.props.delay, Float)) * this.cd.baseFps, false)) {
             return;
         }
         this.delayer.addS(null, this.executeheadSnakes, cast(this.headSnakesInf.props.delay, Float));
@@ -1195,7 +1073,6 @@ class Medusa extends en.mob.Boss {
     }
 
     public override function tryToPreventDeath(a: tool.atk.AttackData, prevLife: Float): Bool {
-        var cdInst: tool.Cooldown.CdInst;
         var var82: Float;
         var var84: Float;
         var var91: Float;
@@ -1209,34 +1086,11 @@ class Medusa extends en.mob.Boss {
         super.cancelVelocities();
         super.setAffectS(5, 99999.0);
         var cd2: tool.Cooldown = this.cd;
-        var var47: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(178257920);
-        if (get2 == null || !(var47 < get2.frames) || !false) {
-            if (var47 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var47;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(178257920, var47);
-                    cd2.fastCheck.set(178257920, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(178257920, 99999.0 * this.cd.baseFps, false);
         this.delayer.cancelEverything();
         this.tw.completeAll();
         var cd3: tool.Cooldown = this.cd;
-        var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(1694498816);
-        if (get3 != null) {
-            cd3.cdList.remove(get3);
-            get3.frames = 0.0;
-            cd3.fastCheck.remove(get3.k);
-        }
+        cd3._unsetK(1694498816);
         if (this.lookAtkFx != null) {
             this.lookAtkFx.kill();
             this.lookAtkFx = null;

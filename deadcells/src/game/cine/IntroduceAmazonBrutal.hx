@@ -177,12 +177,7 @@ class IntroduceAmazonBrutal extends GameCinematic {
     }, 0, null);
             this.cm.__add(function() {
         var servanteCd: tool.Cooldown = this.servante.cd;
-        var get2: tool.Cooldown.CdInst = servanteCd.fastCheck.get(1042284544);
-        if (get2 != null) {
-            servanteCd.cdList.remove(get2);
-            get2.frames = 0.0;
-            servanteCd.fastCheck.remove(get2.k);
-        }
+        servanteCd._unsetK(1042284544);
     }, 0, null);
             this.cm.__add(function(): Void {
         this.servante.unlockAi();

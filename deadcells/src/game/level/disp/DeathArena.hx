@@ -526,7 +526,6 @@ class DeathArena extends BiomeDisp {
         var infPosition2: { var levelX: Float; var levelY: Float; @:optional var offsetX: Null<Int>; @:optional var offsetY: Null<Int>; };
         var offsetY2: Null<Int>;
         var var37: Bool;
-        var var134: CdInst;
         var var170: (Void -> Void);
         var var177: (Void -> Void);
         var var27: HSprite;
@@ -535,7 +534,6 @@ class DeathArena extends BiomeDisp {
         var var237: (Void -> Void);
         var var239: CdInst;
         var var57: Bool;
-        var var295: CdInst;
         var var343: (Void -> Void);
         var var352: (Void -> Void);
         var var384: HSprite;
@@ -588,36 +586,7 @@ class DeathArena extends BiomeDisp {
         if (cd2.fastCheck.exists(394264576)) {
             var37 = true;
         } else {
-            var var113: Float = Math.ffloor(var106 * 1000.0) / 1000.0;
-            var var39: CdInst = cd2._getCdObject(394264576);
-            if (var39 == null || !(var113 < var39.frames) || !false) {
-                if (var113 <= 0.0) {
-                    if (var39 != null) {
-                        cd2.cdList.remove(var39);
-                        var39.frames = 0.0;
-                        var39.cb = null;
-                        cd2.fastCheck.remove(var39.k);
-                    }
-                } else {
-                    cd2.fastCheck.set(394264576, true);
-                    if (var39 != null) {
-                        var39.frames = var113;
-                    } else {
-                        cd2.cdList.push(new CdInst(394264576, var113));
-                    }
-                }
-                if (null != null) {
-                    if (var113 <= 0.0) {
-                        (null : () -> Dynamic)();
-                    } else {
-                        var134 = cd2._getCdObject(394264576);
-                        if (var134 == null) {
-                            throw 'cannot bind onComplete(${394264576}): cooldown ${394264576} isn\'t running';
-                        }
-                        var134.cb = null;
-                    }
-                }
-            }
+            cd2._setCd(394264576, var106, null);
             var37 = false;
         }
         if (!var37) {
@@ -689,36 +658,7 @@ class DeathArena extends BiomeDisp {
         if (cd5.fastCheck.exists(402653184)) {
             var57 = true;
         } else {
-            var var271: Float = Math.ffloor(var262 * 1000.0) / 1000.0;
-            var var274: CdInst = cd5._getCdObject(402653184);
-            if (var274 == null || !(var271 < var274.frames) || !false) {
-                if (var271 <= 0.0) {
-                    if (var274 != null) {
-                        cd5.cdList.remove(var274);
-                        var274.frames = 0.0;
-                        var274.cb = null;
-                        cd5.fastCheck.remove(var274.k);
-                    }
-                } else {
-                    cd5.fastCheck.set(402653184, true);
-                    if (var274 != null) {
-                        var274.frames = var271;
-                    } else {
-                        cd5.cdList.push(new CdInst(402653184, var271));
-                    }
-                }
-                if (null != null) {
-                    if (var271 <= 0.0) {
-                        (null : () -> Dynamic)();
-                    } else {
-                        var295 = cd5._getCdObject(402653184);
-                        if (var295 == null) {
-                            throw 'cannot bind onComplete(${402653184}): cooldown ${402653184} isn\'t running';
-                        }
-                        var295.cb = null;
-                    }
-                }
-            }
+            cd5._setCd(402653184, var262, null);
             var57 = false;
         }
         if (!var57) {

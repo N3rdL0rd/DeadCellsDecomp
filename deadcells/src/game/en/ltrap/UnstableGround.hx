@@ -328,31 +328,12 @@ class UnstableGround extends en.LevelTrap {
     }
 
     public override function onCooldownEnd(k: String, subIndex: Int): Void {
-        var cdInst: tool.Cooldown.CdInst;
         super.onCooldownEnd(k, subIndex);
         if (k == "pfOpen") {
             this.openGfx();
             this.setCollisionState(false);
             var cd2: tool.Cooldown = this.cd;
-            var var21: Float = Math.ffloor(this.openedDurationS * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(933232640);
-            if (get2 == null || !(var21 < get2.frames) || !false) {
-                if (var21 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var21;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(933232640, var21);
-                        cd2.fastCheck.set(933232640, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(933232640, this.openedDurationS * this.cd.baseFps, false);
         }
         if (k == "pfClose") {
             this.close();
@@ -360,31 +341,12 @@ class UnstableGround extends en.LevelTrap {
     }
 
     public function open(): Void {
-        var cdInst: tool.Cooldown.CdInst;
         if (!this.ready) {
             return;
         }
         this.ready = false;
         var cd2: tool.Cooldown = this.cd;
-        var var19: Float = Math.ffloor(this.beforeOpenS * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(935329792);
-        if (get2 == null || !(var19 < get2.frames) || !false) {
-            if (var19 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var19;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(935329792, var19);
-                    cd2.fastCheck.set(935329792, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(935329792, this.beforeOpenS * this.cd.baseFps, false);
     }
 
     public function close(): Void {
@@ -392,12 +354,7 @@ class UnstableGround extends en.LevelTrap {
             return;
         }
         var cd2: tool.Cooldown = this.cd;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(935329792);
-        if (get2 != null) {
-            cd2.cdList.remove(get2);
-            get2.frames = 0.0;
-            cd2.fastCheck.remove(get2.k);
-        }
+        cd2._unsetK(935329792);
         this.closeGfx();
         this.setCollisionState(true);
         this.ready = true;

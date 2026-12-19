@@ -22,7 +22,6 @@ class TombstoneEntity extends Entity {
     public var dmgRatio: Float;
 
     public function new(lvl: pr.Level, cx: Int, cy: Int, item: tool.InventItem, owner: en.Hero, modelNum: Int, dir: Int, doomedMob: en.Mob, dmgRatio: Float = 0.0, wave: Int = -1, targetMobs: Array<en.Mob>) {
-        var cdInst: tool.Cooldown.CdInst;
         this.doomedMob = null;
         this.etheral = false;
         this.killOnLand = false;
@@ -55,25 +54,7 @@ class TombstoneEntity extends Entity {
             this.etheral = true;
             super.disableAllPhysics();
             var cd2: tool.Cooldown = this.cd;
-            var var80: Float = Math.ffloor(cast(this.get_itemInf().props.duration, Float) * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1426063360);
-            if (get2 == null || !(var80 < get2.frames) || !false) {
-                if (var80 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var80;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(1426063360, var80);
-                        cd2.fastCheck.set(1426063360, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(1426063360, cast(this.get_itemInf().props.duration, Float) * this.cd.baseFps, false);
             super.setAffectS(5, cast(this.get_itemInf().props.duration, Float) + cast(this.get_itemInf().props.duration2, Float));
         } else {
             super.setAffectS(5, 0.5);
@@ -399,11 +380,6 @@ class TombstoneEntity extends Entity {
     }
 
     public override function onTouchGround(): Void {
-        var var29: Bool;
-        var var91: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var110: Bool;
         var var139: Bool;
         super.onTouchGround();
         var spr2: HSprite = this.spr;
@@ -419,49 +395,13 @@ class TombstoneEntity extends Entity {
         if (this.cd.fastCheck.exists(1430257664)) {
             this.glasDamage();
             var cd2: tool.Cooldown = this.cd;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1430257664);
-            if (get2 != null) {
-                cd2.cdList.remove(get2);
-                get2.frames = 0.0;
-                cd2.fastCheck.remove(get2.k);
-            }
+            cd2._unsetK(1430257664);
         }
         var audioRecv = this._level.lAudio;
         var loader: hxd.res.Loader = hxd.Res.get_loader();
         audioRecv.playEventAt((cast loader.loadCache("sfx/weapon/weapon_tombstone_hit3.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
         var parent2: Entity = this.parent;
-        if (parent2.life > 0 && !parent2.destroyed) {
-            var parentCd: tool.Cooldown = this.parent.cd;
-            var var84: Float = 0.1 * this.parent.cd.baseFps;
-            if (parentCd.fastCheck.exists(1434451968)) {
-                var29 = true;
-            } else {
-                var91 = Math.ffloor(var84 * 1000.0) / 1000.0;
-                get3 = parentCd.fastCheck.get(1434451968);
-                if (get3 == null || !(var91 < get3.frames) || !false) {
-                    if (var91 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            parentCd.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            parentCd.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var91;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(1434451968, var91);
-                            parentCd.fastCheck.set(1434451968, cdInst);
-                            parentCd.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var29 = false;
-            }
-            var110 = !var29;
-        } else {
-            var110 = false;
-        }
-        if (var110) {
+        if (parent2.life > 0 && !parent2.destroyed && !this.parent.cd._hasSetF(1434451968, 0.1 * this.parent.cd.baseFps, false)) {
             this._level.viewport.bumpAng(-Math.PI * 0.5, 1.5);
             this._level.viewport.shakeS(0.3, 1.1, 0.3);
         }
@@ -514,58 +454,16 @@ class TombstoneEntity extends Entity {
 
     public override function onCooldownEnd(k: String, subIndex: Int): Void {
         var cd2: tool.Cooldown;
-        var var38: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var cd3: tool.Cooldown;
-        var var59: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         if (k == "kill") {
             super.kill();
         } else {
             if (k == "hover") {
                 tool.OnionSkin.fromEntity(this, null, 4456635, 0.5, 0.2);
                 cd2 = this.cd;
-                var38 = Math.ffloor(cast(this.get_itemInf().props.duration2, Float) * this.cd.baseFps * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(1430257664);
-                if (get2 == null || !(var38 < get2.frames) || !false) {
-                    if (var38 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var38;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(1430257664, var38);
-                            cd2.fastCheck.set(1430257664, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
+                cd2._setF(1430257664, cast(this.get_itemInf().props.duration2, Float) * this.cd.baseFps, false);
                 cd3 = this.cd;
-                var59 = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
-                get3 = cd3.fastCheck.get(1035993088);
-                if (get3 == null || !(var59 < get3.frames) || !false) {
-                    if (var59 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            cd3.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            cd3.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var59;
-                        } else {
-                            cdInst2 = new tool.Cooldown.CdInst(1035993088, var59);
-                            cd3.fastCheck.set(1035993088, cdInst2);
-                            cd3.cdList.push(cdInst2);
-                        }
-                    }
-                }
+                cd3._setF(1035993088, this.cd.baseFps, false);
                 this.hasGravity = true;
                 this.collisionMode = CollisionMode.Normal;
                 this.ignoreGround = { cx: this.doomedMob.cx, untilY: this.doomedMob.cy };
@@ -669,9 +567,6 @@ class TombstoneEntity extends Entity {
         var var133: Float;
         var var141: Float;
         var parentCd: tool.Cooldown;
-        var var202: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         if (this.doomedMob != null) {
             var doomedMob2: en.Mob = this.doomedMob;
             var47 = !(doomedMob2.life > 0 && !doomedMob2.destroyed);
@@ -757,35 +652,12 @@ class TombstoneEntity extends Entity {
         if (this.doomedMob.life <= 0) {
             this.killOnLand = false;
             var cd2: tool.Cooldown = this.cd;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1035993088);
-            if (get2 != null) {
-                cd2.cdList.remove(get2);
-                get2.frames = 0.0;
-                cd2.fastCheck.remove(get2.k);
-            }
+            cd2._unsetK(1035993088);
             this.doWeaponGlas();
         } else {
             if (this.parent != null && !this.parent.destroyed) {
                 parentCd = this.parent.cd;
-                var202 = Math.ffloor(0.3 * this.parent.cd.baseFps * 1000.0) / 1000.0;
-                get3 = parentCd.fastCheck.get(1432354816);
-                if (get3 == null || !(var202 < get3.frames) || !false) {
-                    if (var202 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            parentCd.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            parentCd.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var202;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(1432354816, var202);
-                            parentCd.fastCheck.set(1432354816, cdInst);
-                            parentCd.cdList.push(cdInst);
-                        }
-                    }
-                }
+                parentCd._setF(1432354816, 0.3 * this.parent.cd.baseFps, false);
             }
         }
     }
@@ -833,11 +705,6 @@ class TombstoneEntity extends Entity {
         var var63: LevelMap;
         var var65: Int;
         var var66: Int;
-        var var25: Bool;
-        var var90: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var106: Bool;
         super.postUpdate();
         if (this._level != null) {
             if (this._level == null) {
@@ -897,38 +764,7 @@ class TombstoneEntity extends Entity {
         } else {
             var19 = false;
         }
-        if (!var19 && this.etheral && !this.cd.fastCheck.exists(1426063360)) {
-            var cd2: tool.Cooldown = this.cd;
-            var13 = 0.1 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(1436549120)) {
-                var25 = true;
-            } else {
-                var90 = Math.ffloor(var13 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(1436549120);
-                if (get2 == null || !(var90 < get2.frames) || !false) {
-                    if (var90 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var90;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(1436549120, var90);
-                            cd2.fastCheck.set(1436549120, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var25 = false;
-            }
-            var106 = !var25;
-        } else {
-            var106 = false;
-        }
-        if (var106) {
+        if (!var19 && this.etheral && !this.cd.fastCheck.exists(1426063360) && !this.cd._hasSetF(1436549120, 0.1 * this.cd.baseFps, false)) {
             tool.OnionSkin.fromEntity(this, null, 4456635, 0.25, 0.4);
         }
     }

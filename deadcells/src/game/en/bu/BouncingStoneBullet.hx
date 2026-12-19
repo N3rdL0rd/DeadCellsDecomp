@@ -162,7 +162,6 @@ class BouncingStoneBullet extends en.Bullet {
     }
 
     public override function onTouchValidTarget(e: Entity): Void {
-        var cdInst: tool.Cooldown.CdInst;
         var var115: Null<Float>;
         var var117: Null<Float>;
         var a: en.loot.Ammo;
@@ -171,25 +170,7 @@ class BouncingStoneBullet extends en.Bullet {
         }
         var cd2: tool.Cooldown = this.cd;
         var var61: Int = 956301312 | (e.__uid & 2097151);
-        var var65: Float = Math.ffloor(this.hitFrequency * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(var61);
-        if (get2 == null || !(var65 < get2.frames) || !false) {
-            if (var65 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var65;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(var61, var65);
-                    cd2.fastCheck.set(var61, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(var61, this.hitFrequency * this.cd.baseFps, false);
         var baseAtk2: tool.atk.AttackData = this.baseAtk;
         var var19: tool.atk.AttackData = tool.atk.AttackData._create(baseAtk2.source, baseAtk2.baseDmg, baseAtk2.sourceTier);
         var19.carrier = baseAtk2.carrier;
@@ -266,8 +247,6 @@ class BouncingStoneBullet extends en.Bullet {
         var var113: Float;
         var var129: Float;
         var var137: Float;
-        var cdInst: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var var249: Float;
         var var257: Float;
         var parent2: Entity = this.parent;
@@ -360,45 +339,9 @@ class BouncingStoneBullet extends en.Bullet {
         b.maxDist = 2399976.0;
         b.splitCount = this.splitCount + 1;
         var bCd: tool.Cooldown = b.cd;
-        var var205: Float = Math.ffloor(0.5 * b.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = bCd.fastCheck.get(-1996488704);
-        if (get2 == null || !(var205 < get2.frames) || !false) {
-            if (var205 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    bCd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    bCd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var205;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(-1996488704, var205);
-                    bCd.fastCheck.set(-1996488704, cdInst);
-                    bCd.cdList.push(cdInst);
-                }
-            }
-        }
+        bCd._setF(-1996488704, 0.5 * b.cd.baseFps, false);
         var bCd2: tool.Cooldown = b.cd;
-        var var228: Float = Math.ffloor(b.cd.baseFps * 1000.0) / 1000.0;
-        var get3: tool.Cooldown.CdInst = bCd2.fastCheck.get(-1998585856);
-        if (get3 == null || !(var228 < get3.frames) || !false) {
-            if (var228 <= 0.0 && get3 != null) {
-                if (get3 != null) {
-                    bCd2.cdList.remove(get3);
-                    get3.frames = 0.0;
-                    bCd2.fastCheck.remove(get3.k);
-                }
-            } else {
-                if (get3 != null) {
-                    get3.frames = var228;
-                } else {
-                    cdInst2 = new tool.Cooldown.CdInst(-1998585856, var228);
-                    bCd2.fastCheck.set(-1998585856, cdInst2);
-                    bCd2.cdList.push(cdInst2);
-                }
-            }
-        }
+        bCd2._setF(-1998585856, b.cd.baseFps, false);
         if (this.spr != null) {
             var249 = this.spr.x;
         } else {
@@ -429,7 +372,6 @@ class BouncingStoneBullet extends en.Bullet {
 
     public override function onTouchWall(wDir: Int): Void {
         var var10: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         var var68: Float;
         var var77: Int;
         var var90: Float;
@@ -438,25 +380,7 @@ class BouncingStoneBullet extends en.Bullet {
         if (cd2.fastCheck.exists(-1992294400)) {
             var10 = true;
         } else {
-            var var30: Float = Math.ffloor(var27 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1992294400);
-            if (get2 == null || !(var30 < get2.frames) || !false) {
-                if (var30 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var30;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(-1992294400, var30);
-                        cd2.fastCheck.set(-1992294400, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(-1992294400, var27, false);
             var10 = false;
         }
         if (var10 || this.cd.fastCheck.exists(-1990197248)) {
@@ -490,35 +414,7 @@ class BouncingStoneBullet extends en.Bullet {
     }
 
     public override function onTouchGround(): Void {
-        var var9: Bool;
-        var cdInst: tool.Cooldown.CdInst;
-        var cd2: tool.Cooldown = this.cd;
-        var var25: Float = 0.1 * this.cd.baseFps;
-        if (cd2.fastCheck.exists(-1988100096)) {
-            var9 = true;
-        } else {
-            var var28: Float = Math.ffloor(var25 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1988100096);
-            if (get2 == null || !(var28 < get2.frames) || !false) {
-                if (var28 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var28;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(-1988100096, var28);
-                        cd2.fastCheck.set(-1988100096, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
-            var9 = false;
-        }
-        if (var9) {
+        if (this.cd._hasSetF(-1988100096, 0.1 * this.cd.baseFps, false)) {
             return;
         }
         this.dy *= -1.0;
@@ -535,37 +431,9 @@ class BouncingStoneBullet extends en.Bullet {
     }
 
     public function delayedTouchCeil(): Void {
-        var var9: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         var var52: Float;
         var var60: Float;
-        var cd2: tool.Cooldown = this.cd;
-        var var26: Float = 0.1 * this.cd.baseFps;
-        if (cd2.fastCheck.exists(-1990197248)) {
-            var9 = true;
-        } else {
-            var var29: Float = Math.ffloor(var26 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1990197248);
-            if (get2 == null || !(var29 < get2.frames) || !false) {
-                if (var29 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var29;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(-1990197248, var29);
-                        cd2.fastCheck.set(-1990197248, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
-            var9 = false;
-        }
-        if (var9) {
+        if (this.cd._hasSetF(-1990197248, 0.1 * this.cd.baseFps, false)) {
             return;
         }
         this.cy += 1;
@@ -694,8 +562,6 @@ class BouncingStoneBullet extends en.Bullet {
     }
 
     public function heroTouch(): Void {
-        var cdInst: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         this.baseAtk.setTag(2, true);
         this.baseAtk.critMul = cast(this.itemInf.props.buff, Float);
         if (Std.is(this.parent, en.Hero)) {
@@ -704,45 +570,9 @@ class BouncingStoneBullet extends en.Bullet {
         FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.mainColor, 96.0, this.hitLightIntensity, null, null);
         this.accelerate(3);
         var cd2: tool.Cooldown = this.cd;
-        var var62: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1998585856);
-        if (get2 == null || !(var62 < get2.frames) || !false) {
-            if (var62 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var62;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(-1998585856, var62);
-                    cd2.fastCheck.set(-1998585856, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(-1998585856, 99999.0 * this.cd.baseFps, false);
         var cd3: tool.Cooldown = this.cd;
-        var var86: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(-1994391552);
-        if (get3 == null || !(var86 < get3.frames) || !false) {
-            if (var86 <= 0.0 && get3 != null) {
-                if (get3 != null) {
-                    cd3.cdList.remove(get3);
-                    get3.frames = 0.0;
-                    cd3.fastCheck.remove(get3.k);
-                }
-            } else {
-                if (get3 != null) {
-                    get3.frames = var86;
-                } else {
-                    cdInst2 = new tool.Cooldown.CdInst(-1994391552, var86);
-                    cd3.fastCheck.set(-1994391552, cdInst2);
-                    cd3.cdList.push(cdInst2);
-                }
-            }
-        }
+        cd3._setF(-1994391552, 99999.0 * this.cd.baseFps, false);
     }
 
     public override function onCooldownEnd(k: String, idx: Int): Void {

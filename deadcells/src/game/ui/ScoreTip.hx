@@ -24,7 +24,6 @@ class ScoreTip extends Process {
         var var64: Float;
         var var91: String;
         var t: String;
-        var var134: CdInst;
         super(e._level.game);
         this.e = e;
         this.level = e._level;
@@ -98,37 +97,7 @@ class ScoreTip extends Process {
             this.f.addChild(this.hs);
         }
         var cd2: Cooldown = this.cd;
-        var var122: Float = Math.ffloor((cast(isTop, Bool) ? 2.0 : 1.0) * this.cd.baseFps * 1000.0) / 1000.0;
-        var var46: CdInst = cd2._getCdObject(8388608);
-        if (var46 == null || !(var122 < var46.frames) || !false) {
-            if (var122 <= 0.0) {
-                if (var46 != null) {
-                    cd2.cdList.remove(var46);
-                    var46.frames = 0.0;
-                    var46.cb = null;
-                    cd2.fastCheck.remove(var46.k);
-                }
-            } else {
-                cd2.fastCheck.set(8388608, true);
-                if (var46 != null) {
-                    var46.frames = var122;
-                } else {
-                    cd2.cdList.push(new CdInst(8388608, var122));
-                }
-            }
-            var zzCb0: (Void -> Dynamic) = null;
-            if (zzCb0 != null) {
-                if (var122 <= 0.0) {
-                    (zzCb0 : () -> Dynamic)();
-                } else {
-                    var134 = cd2._getCdObject(8388608);
-                    if (var134 == null) {
-                        throw 'cannot bind onComplete(${8388608}): cooldown ${8388608} isn\'t running';
-                    }
-                    var134.cb = null;
-                }
-            }
-        }
+        cd2._setCd(8388608, (cast(isTop, Bool) ? 2.0 : 1.0) * this.cd.baseFps, null);
     }
 
     public override function onDispose(): Void {

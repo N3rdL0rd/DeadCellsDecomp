@@ -230,8 +230,6 @@ class PerkShop extends LoreManager {
     }
 
     public override function postUpdate(dt: Float): Void {
-        var var10: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         var fx: Fx;
         var var50: tool.CPoint;
         var var67: Float;
@@ -271,33 +269,7 @@ class PerkShop extends LoreManager {
         var var336: Int;
         var var344: Float;
         super.postUpdate(dt);
-        var cd2: tool.Cooldown = this.cd;
-        var var30: Float = 0.06 * this.cd.baseFps;
-        if (cd2.fastCheck.exists(417333248)) {
-            var10 = true;
-        } else {
-            var var33: Float = Math.ffloor(var30 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(417333248);
-            if (get2 == null || !(var33 < get2.frames) || !false) {
-                if (var33 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var33;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(417333248, var33);
-                        cd2.fastCheck.set(417333248, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
-            var10 = false;
-        }
-        if (!var10) {
+        if (!this.cd._hasSetF(417333248, 0.06 * this.cd.baseFps, false)) {
             var size2: Int = this.size;
             switch (size2) {
                 case 0:

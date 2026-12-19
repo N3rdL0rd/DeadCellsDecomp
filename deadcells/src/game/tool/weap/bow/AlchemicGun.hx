@@ -809,8 +809,6 @@ class AlchemicGun extends tool.weap.BaseBow {
     };
         var idx: Int = 0;
         b.onFixedUpdate = () -> {
-        var var12: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         var var99: pr.Level;
         var cx2: Int;
         var var101: en.Bullet;
@@ -843,33 +841,7 @@ class AlchemicGun extends tool.weap.BaseBow {
         var item7: tool.InventItem;
         var var1: en.Bullet = b;
         var1.bulletRotation += 0.2 * b.dir;
-        var cd2: tool.Cooldown = b.cd;
-        var var53: Float = 0.06 * b.cd.baseFps;
-        if (cd2.fastCheck.exists(1526726656)) {
-            var12 = true;
-        } else {
-            var var58: Float = Math.ffloor(var53 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1526726656);
-            if (get2 == null || !(var58 < get2.frames) || !false) {
-                if (var58 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var58;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(1526726656, var58);
-                        cd2.fastCheck.set(1526726656, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
-            var12 = false;
-        }
-        if (!var12) {
+        if (!b.cd._hasSetF(1526726656, 0.06 * b.cd.baseFps, false)) {
             this.owner._level.fx.slimeTrail((b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5, b.dir, 6600567, 11491458);
         }
         for (off in 0...2) {

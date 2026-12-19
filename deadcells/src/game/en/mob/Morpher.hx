@@ -419,7 +419,6 @@ class Morpher extends en.Mob {
 
     public function setLocksAround(sec: Float = 0.0): Void {
         var eCd: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
         var eCd2: tool.Cooldown;
         var var38: Float;
         var get3: tool.Cooldown.CdInst;
@@ -429,12 +428,7 @@ class Morpher extends en.Mob {
                 if (!e.willMorph()) {
                     if (sec <= 0.0) {
                         eCd = e.cd;
-                        get2 = eCd.fastCheck.get(662700032);
-                        if (get2 != null) {
-                            eCd.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            eCd.fastCheck.remove(get2.k);
-                        }
+                        eCd._unsetK(662700032);
                     } else {
                         eCd2 = e.cd;
                         var38 = Math.ffloor(sec * e.cd.baseFps * 1000.0) / 1000.0;
@@ -497,11 +491,6 @@ class Morpher extends en.Mob {
         var var242: LevelMap;
         var var244: Int;
         var var245: Int;
-        var var43: Bool;
-        var var276: Float;
-        var get5: tool.Cooldown.CdInst;
-        var cdInst4: tool.Cooldown.CdInst;
-        var var296: Bool;
         var var308: LevelMap;
         var var311: LevelMap;
         var cx3: Int;
@@ -707,38 +696,7 @@ class Morpher extends en.Mob {
         } else {
             var260 = false;
         }
-        if (var260 && this.cd.fastCheck.exists(696254464)) {
-            var cd4: tool.Cooldown = this.cd;
-            var var268: Float = 99999.0 * this.cd.baseFps;
-            if (cd4.fastCheck.exists(698351616)) {
-                var43 = true;
-            } else {
-                var276 = Math.ffloor(var268 * 1000.0) / 1000.0;
-                get5 = cd4.fastCheck.get(698351616);
-                if (get5 == null || !(var276 < get5.frames) || !false) {
-                    if (var276 <= 0.0 && get5 != null) {
-                        if (get5 != null) {
-                            cd4.cdList.remove(get5);
-                            get5.frames = 0.0;
-                            cd4.fastCheck.remove(get5.k);
-                        }
-                    } else {
-                        if (get5 != null) {
-                            get5.frames = var276;
-                        } else {
-                            cdInst4 = new tool.Cooldown.CdInst(698351616, var276);
-                            cd4.fastCheck.set(698351616, cdInst4);
-                            cd4.cdList.push(cdInst4);
-                        }
-                    }
-                }
-                var43 = false;
-            }
-            var296 = !var43;
-        } else {
-            var296 = false;
-        }
-        if (var296) {
+        if (var260 && this.cd.fastCheck.exists(696254464) && !this.cd._hasSetF(698351616, 99999.0 * this.cd.baseFps, false)) {
             this._level.fx.warnSpecialSkill(this);
             super.lockAiS(0.6);
             this.move.stop();

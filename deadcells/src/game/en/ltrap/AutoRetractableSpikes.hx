@@ -27,7 +27,6 @@ class AutoRetractableSpikes extends en.ltrap.Spikes {
 
     public override function goIn(instant: Bool): Void {
         var var19: Float;
-        var cdInst: tool.Cooldown.CdInst;
         super.goIn(instant);
         var cd2: tool.Cooldown = this.cd;
         var tIn2: Float = this.tIn;
@@ -37,32 +36,13 @@ class AutoRetractableSpikes extends en.ltrap.Spikes {
             var19 = 0.0;
         }
         var var22: Float = (tIn2 + var19) * this.cd.baseFps;
-        var var27: Float = Math.ffloor(var22 * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(167772160);
-        if (get2 == null || !(var27 < get2.frames) || !false) {
-            if (var27 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var27;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(167772160, var27);
-                    cd2.fastCheck.set(167772160, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(167772160, var22, false);
     }
 
     public override function goOut(instant: Bool, ignoreOnOut: Bool = false): Void {
         var var10: (Void -> Float);
         var var12: ((Float) -> Void);
         var var44: Float;
-        var cdInst: tool.Cooldown.CdInst;
         if (instant) {
             this.sprScaleY = 1.0;
         } else {
@@ -87,25 +67,7 @@ class AutoRetractableSpikes extends en.ltrap.Spikes {
         }
         var6 += var44;
         var6 *= this.cd.baseFps;
-        var var50: Float = Math.ffloor(var6 * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(165675008);
-        if (get2 == null || !(var50 < get2.frames) || !false) {
-            if (var50 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var50;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(165675008, var50);
-                    cd2.fastCheck.set(165675008, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(165675008, var6, false);
         var audioRecv = this._level.lAudio;
         var loader: hxd.res.Loader = hxd.Res.get_loader();
         var e: Event = audioRecv.playEventAt((cast loader.loadCache("sfx/env/trap_spike.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.25, null, null);

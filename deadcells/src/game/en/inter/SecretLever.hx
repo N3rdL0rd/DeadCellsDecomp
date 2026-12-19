@@ -175,7 +175,6 @@ class SecretLever extends en.Interactive {
         var gameHero: en.Hero;
         var var22: Bool;
         var heroCd: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
         super.onActivate(by, lp);
         if (!this.isUsed) {
             if (this._level.game.hero != null) {
@@ -186,12 +185,7 @@ class SecretLever extends en.Interactive {
             }
             if (var22) {
                 heroCd = this._level.game.hero.cd;
-                get2 = heroCd.fastCheck.get(427819008);
-                if (get2 != null) {
-                    heroCd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    heroCd.fastCheck.remove(get2.k);
-                }
+                heroCd._unsetK(427819008);
             }
             new SecretExitOpening(by, this, this.portal);
         }
@@ -222,11 +216,6 @@ class SecretLever extends en.Interactive {
     public override function postUpdate(): Void {
         var var50: Float;
         var var63: Float;
-        var var15: Bool;
-        var var94: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var110: Bool;
         var var119: Float;
         var var128: Float;
         var var141: Float;
@@ -240,25 +229,10 @@ class SecretLever extends en.Interactive {
         var gameHero: en.Hero;
         var var310: Bool;
         var heroCd: tool.Cooldown;
-        var var329: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
-        var var361: Bool;
-        var var366: Float;
-        var get4: tool.Cooldown.CdInst;
-        var cdInst3: tool.Cooldown.CdInst;
-        var var386: Bool;
         var var412: Float;
         var var414: Float;
         var var424: Float;
         var var439: Float;
-        var cd4: tool.Cooldown;
-        var var449: Float;
-        var var453: Bool;
-        var var458: Float;
-        var get5: tool.Cooldown.CdInst;
-        var cdInst4: tool.Cooldown.CdInst;
-        var var478: Bool;
         super.postUpdate();
         this.rune.set_visible(!this.isUsed);
         var rune2: HSprite = this.rune;
@@ -284,38 +258,7 @@ class SecretLever extends en.Interactive {
         rune3.x = var60;
         rune3.posChanged = true;
         rune3.y = var79 + 12.0;
-        if (!this.isUsed) {
-            var cd2: tool.Cooldown = this.cd;
-            var var87: Float = 0.1 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(396361728)) {
-                var15 = true;
-            } else {
-                var94 = Math.ffloor(var87 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(396361728);
-                if (get2 == null || !(var94 < get2.frames) || !false) {
-                    if (var94 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var94;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(396361728, var94);
-                            cd2.fastCheck.set(396361728, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var15 = false;
-            }
-            var110 = !var15;
-        } else {
-            var110 = false;
-        }
-        if (var110) {
+        if (!this.isUsed && !this.cd._hasSetF(396361728, 0.1 * this.cd.baseFps, false)) {
             var max: Int = 9;
             this.int = 0.0;
             for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 60929) : Array<en.Hero>)) {
@@ -377,62 +320,13 @@ class SecretLever extends en.Interactive {
             }
             if (var310 && this.int >= 0.1) {
                 heroCd = this._level.game.hero.cd;
-                var329 = Math.ffloor((cast 25) * this._level.game.hero.cd.baseFps * 1000.0) / 1000.0;
-                get3 = heroCd.fastCheck.get(427819008);
-                if (get3 == null || !(var329 < get3.frames) || !false) {
-                    if (var329 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            heroCd.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            heroCd.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var329;
-                        } else {
-                            cdInst2 = new tool.Cooldown.CdInst(427819008, var329);
-                            heroCd.fastCheck.set(427819008, cdInst2);
-                            heroCd.cdList.push(cdInst2);
-                        }
-                    }
-                }
+                heroCd._setF(427819008, (cast 25) * this._level.game.hero.cd.baseFps, false);
             }
             if (this.outlineShader != null) {
                 this.outlineShader.color__.w = this.int;
             }
         }
-        if (!this.isUsed) {
-            var cd3: tool.Cooldown = this.cd;
-            var var357: Float = 0.06 * this.cd.baseFps;
-            if (cd3.fastCheck.exists(423624704)) {
-                var361 = true;
-            } else {
-                var366 = Math.ffloor(var357 * 1000.0) / 1000.0;
-                get4 = cd3.fastCheck.get(423624704);
-                if (get4 == null || !(var366 < get4.frames) || !false) {
-                    if (var366 <= 0.0 && get4 != null) {
-                        if (get4 != null) {
-                            cd3.cdList.remove(get4);
-                            get4.frames = 0.0;
-                            cd3.fastCheck.remove(get4.k);
-                        }
-                    } else {
-                        if (get4 != null) {
-                            get4.frames = var366;
-                        } else {
-                            cdInst3 = new tool.Cooldown.CdInst(423624704, var366);
-                            cd3.fastCheck.set(423624704, cdInst3);
-                            cd3.cdList.push(cdInst3);
-                        }
-                    }
-                }
-                var361 = false;
-            }
-            var386 = !var361;
-        } else {
-            var386 = false;
-        }
-        if (var386) {
+        if (!this.isUsed && !this.cd._hasSetF(423624704, 0.06 * this.cd.baseFps, false)) {
             this._level.fx.secretGlow((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 33023, this.int);
         }
         if (!this.isUsed && this._level.game.hero.inventory.hasEquipedAffix("SecretHint")) {
@@ -449,38 +343,7 @@ class SecretLever extends en.Interactive {
                 }
                 var412 = Math.sqrt(var414);
             }
-            if (var412 <= 4.0) {
-                cd4 = this.cd;
-                var449 = 2.0 * this.cd.baseFps;
-                if (cd4.fastCheck.exists(398458880)) {
-                    var453 = true;
-                } else {
-                    var458 = Math.ffloor(var449 * 1000.0) / 1000.0;
-                    get5 = cd4.fastCheck.get(398458880);
-                    if (get5 == null || !(var458 < get5.frames) || !false) {
-                        if (var458 <= 0.0 && get5 != null) {
-                            if (get5 != null) {
-                                cd4.cdList.remove(get5);
-                                get5.frames = 0.0;
-                                cd4.fastCheck.remove(get5.k);
-                            }
-                        } else {
-                            if (get5 != null) {
-                                get5.frames = var458;
-                            } else {
-                                cdInst4 = new tool.Cooldown.CdInst(398458880, var458);
-                                cd4.fastCheck.set(398458880, cdInst4);
-                                cd4.cdList.push(cdInst4);
-                            }
-                        }
-                    }
-                    var453 = false;
-                }
-                var478 = !var453;
-            } else {
-                var478 = false;
-            }
-            if (var478) {
+            if (var412 <= 4.0 && !this.cd._hasSetF(398458880, 2.0 * this.cd.baseFps, false)) {
                 this._level.fx.secretHint(this.rune.x, this.rune.y, 33023, 1.0);
             }
         }

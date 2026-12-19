@@ -39,7 +39,6 @@ class QueenArena extends BiomeDisp {
     public var paddingAfter: Float;
 
     public function new(p: pr.Level, map: LevelMap, biome: String) {
-        var var58: CdInst;
         this.paddingAfter = 0.1;
         this.paddingBefore = 0.05;
         this.parallaxToRotate = ([] : Array<{ var p: Parallax; var speed: Float; }>);
@@ -48,36 +47,7 @@ class QueenArena extends BiomeDisp {
         super(p, map, (cast Data.level.byId.get("QueenArena") : { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<Dynamic>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<Dynamic>; var name: String; var nextLevels: Array<Dynamic>; var parallax: Array<Dynamic>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<Dynamic>; var specificSubBiome: Array<Dynamic>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; }).parallax);
         this.biome = biome;
         var cd2: Cooldown = this.cd;
-        var var39: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var var21: CdInst = cd2._getCdObject(260046848);
-        if (var21 == null || !(var39 < var21.frames) || !false) {
-            if (var39 <= 0.0) {
-                if (var21 != null) {
-                    cd2.cdList.remove(var21);
-                    var21.frames = 0.0;
-                    var21.cb = null;
-                    cd2.fastCheck.remove(var21.k);
-                }
-            } else {
-                cd2.fastCheck.set(260046848, true);
-                if (var21 != null) {
-                    var21.frames = var39;
-                } else {
-                    cd2.cdList.push(new CdInst(260046848, var39));
-                }
-            }
-            if (null != null) {
-                if (var39 <= 0.0) {
-                    (null : () -> Dynamic)();
-                } else {
-                    var58 = cd2._getCdObject(260046848);
-                    if (var58 == null) {
-                        throw 'cannot bind onComplete(${260046848}): cooldown ${260046848} isn\'t running';
-                    }
-                    var58.cb = null;
-                }
-            }
-        }
+        cd2._setCd(260046848, 99999.0 * this.cd.baseFps, null);
         Assets.loadAtlas(DynamicLoadAtlas.FxQueen);
     }
 
@@ -488,7 +458,6 @@ class QueenArena extends BiomeDisp {
         var pFps4: Float;
         var var291: Float;
         var var293: Float;
-        var var344: CdInst;
         super.updateBiomeFx();
         var cd2: Cooldown = this.cd;
         var var113: Float = 0.2 * this.cd.baseFps;
@@ -743,36 +712,7 @@ class QueenArena extends BiomeDisp {
             var cd3: Cooldown = this.cd;
             var dyn: Float = cast(this.cometsInf.props.range[0], Float);
             var dyn2: Float = cast(this.cometsInf.props.range[1], Float);
-            var var320: Float = Math.ffloor((dyn + Math.random() * (dyn2 - dyn)) * cd3.baseFps * 1000.0) / 1000.0;
-            var var323: CdInst = cd4._getCdObject(419430400);
-            if (var323 == null || !(var320 < var323.frames) || !false) {
-                if (var320 <= 0.0) {
-                    if (var323 != null) {
-                        cd4.cdList.remove(var323);
-                        var323.frames = 0.0;
-                        var323.cb = null;
-                        cd4.fastCheck.remove(var323.k);
-                    }
-                } else {
-                    cd4.fastCheck.set(419430400, true);
-                    if (var323 != null) {
-                        var323.frames = var320;
-                    } else {
-                        cd4.cdList.push(new CdInst(419430400, var320));
-                    }
-                }
-                if (null != null) {
-                    if (var320 <= 0.0) {
-                        (null : () -> Dynamic)();
-                    } else {
-                        var344 = cd4._getCdObject(419430400);
-                        if (var344 == null) {
-                            throw 'cannot bind onComplete(${419430400}): cooldown ${419430400} isn\'t running';
-                        }
-                        var344.cb = null;
-                    }
-                }
-            }
+            cd4._setCd(419430400, (dyn + Math.random() * (dyn2 - dyn)) * cd3.baseFps, null);
         }
     }
 

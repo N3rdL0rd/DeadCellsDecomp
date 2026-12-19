@@ -168,8 +168,6 @@ class EnemyPoisonGrenade extends en.Grenade {
     }
 
     public override function postUpdate(): Void {
-        var var11: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         var var79: Float;
         var var88: Float;
         super.postUpdate();
@@ -177,33 +175,7 @@ class EnemyPoisonGrenade extends en.Grenade {
         var spr2: HSprite = this.spr;
         spr2.posChanged = true;
         spr2.rotation = this.r;
-        var cd2: tool.Cooldown = this.cd;
-        var var30: Float = 0.03 * this.cd.baseFps;
-        if (cd2.fastCheck.exists(1811939328)) {
-            var11 = true;
-        } else {
-            var var35: Float = Math.ffloor(var30 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1811939328);
-            if (get2 == null || !(var35 < get2.frames) || !false) {
-                if (var35 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var35;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(1811939328, var35);
-                        cd2.fastCheck.set(1811939328, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
-            var11 = false;
-        }
-        if (!var11) {
+        if (!this.cd._hasSetF(1811939328, 0.03 * this.cd.baseFps, false)) {
             this._level.fx.tailPoison((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 6451747);
         }
         this.rSec += (this.dx + this.bdx) * 0.57 * super.get_tmod();

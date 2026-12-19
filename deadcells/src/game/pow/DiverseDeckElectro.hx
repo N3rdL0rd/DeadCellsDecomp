@@ -362,7 +362,6 @@ class DiverseDeckElectro extends pow.DiverseDeck.DiverseDeckBase {
         var kind2: tool.InventItemKind;
         var var13: String;
         var cd2: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
         var e: en.Mob = super.getBestClosestTarget();
         if (e != null) {
             var owner2: en.Hero = (cast this.owner : en.Hero);
@@ -451,12 +450,7 @@ class DiverseDeckElectro extends pow.DiverseDeck.DiverseDeckBase {
             (cast this.owner : en.Hero).activeSkillsManager.onSkillSuccess(this.item, this.posId);
             if (!atk.isSuccess()) {
                 cd2 = this.cd;
-                get2 = cd2.fastCheck.get(480247808);
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
+                cd2._unsetK(480247808);
             }
         }
     }

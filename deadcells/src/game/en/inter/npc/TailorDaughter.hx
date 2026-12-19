@@ -91,18 +91,12 @@ class TailorDaughter extends en.inter.Npc {
         var cd3: tool.Cooldown;
         var get2: tool.Cooldown.CdInst;
         var var21: Float;
-        var var44: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var random2: Int;
         var var70: String;
         var cd4: tool.Cooldown;
         var cd5: tool.Cooldown;
         var get4: tool.Cooldown.CdInst;
         var var101: Float;
-        var var113: Float;
-        var get5: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         super.onGreet(h);
         if (this.progress == 0) {
             this.checkHeads();
@@ -121,25 +115,7 @@ class TailorDaughter extends en.inter.Npc {
                         } else {
                             var21 = get2.frames;
                         }
-                        var44 = Math.ffloor(var21 / this.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
-                        get3 = cd2.fastCheck.get(226492416);
-                        if (get3 == null || !(var44 < get3.frames) || !false) {
-                            if (var44 <= 0.0 && get3 != null) {
-                                if (get3 != null) {
-                                    cd2.cdList.remove(get3);
-                                    get3.frames = 0.0;
-                                    cd2.fastCheck.remove(get3.k);
-                                }
-                            } else {
-                                if (get3 != null) {
-                                    get3.frames = var44;
-                                } else {
-                                    cdInst = new tool.Cooldown.CdInst(226492416, var44);
-                                    cd2.fastCheck.set(226492416, cdInst);
-                                    cd2.cdList.push(cdInst);
-                                }
-                            }
-                        }
+                        cd2._setF(226492416, var21 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -164,25 +140,7 @@ class TailorDaughter extends en.inter.Npc {
                         } else {
                             var101 = get4.frames;
                         }
-                        var113 = Math.ffloor(var101 / this.cd.baseFps * 0.7 * cd5.baseFps * 1000.0) / 1000.0;
-                        get5 = cd4.fastCheck.get(226492416);
-                        if (get5 == null || !(var113 < get5.frames) || !false) {
-                            if (var113 <= 0.0 && get5 != null) {
-                                if (get5 != null) {
-                                    cd4.cdList.remove(get5);
-                                    get5.frames = 0.0;
-                                    cd4.fastCheck.remove(get5.k);
-                                }
-                            } else {
-                                if (get5 != null) {
-                                    get5.frames = var113;
-                                } else {
-                                    cdInst2 = new tool.Cooldown.CdInst(226492416, var113);
-                                    cd4.fastCheck.set(226492416, cdInst2);
-                                    cd4.cdList.push(cdInst2);
-                                }
-                            }
-                        }
+                        cd4._setF(226492416, var101 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -252,9 +210,6 @@ class TailorDaughter extends en.inter.Npc {
         var cd3: tool.Cooldown;
         var get2: tool.Cooldown.CdInst;
         var var26: Float;
-        var var82: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         super.onActivate(by, lp);
         if (by.heroHead.heroHasHead && !by.getSkinInfo().onlyDefaultHead) {
             this.openHeadSelectUI();
@@ -288,25 +243,7 @@ class TailorDaughter extends en.inter.Npc {
                 } else {
                     var26 = get2.frames;
                 }
-                var82 = Math.ffloor(var26 / this.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
-                get3 = cd2.fastCheck.get(226492416);
-                if (get3 == null || !(var82 < get3.frames) || !false) {
-                    if (var82 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            cd2.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            cd2.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var82;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(226492416, var82);
-                            cd2.fastCheck.set(226492416, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
+                cd2._setF(226492416, var26 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                 this.lastSay.hideBg();
                 this.lastSay.tf.set_textColor(16777215);
             }
@@ -316,38 +253,18 @@ class TailorDaughter extends en.inter.Npc {
 
     public function openHeadSelectUI(): Void {
         var var9: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         var var21: (Void -> Float);
         var var23: ((Float) -> Void);
         var var106: (Void -> Float);
         var var108: ((Float) -> Void);
         var var117: (Void -> Float);
         var var119: ((Float) -> Void);
-        var var154: CdInst;
         var cd2: tool.Cooldown = this.cd;
         var var44: Float = 1.5 * this.cd.baseFps;
         if (cd2.fastCheck.exists(1021313024)) {
             var9 = true;
         } else {
-            var var47: Float = Math.ffloor(var44 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1021313024);
-            if (get2 == null || !(var47 < get2.frames) || !false) {
-                if (var47 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var47;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(1021313024, var47);
-                        cd2.fastCheck.set(1021313024, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(1021313024, var44, false);
             var9 = false;
         }
         if (!var9) {
@@ -387,36 +304,7 @@ class TailorDaughter extends en.inter.Npc {
             var119 = var118;
             tw4.create_(var117, var119, null, var103, null, 500.0);
             var cd3: Cooldown = viewport3.cd;
-            var var133: Float = Math.ffloor(0.5 * viewport3.cd.baseFps * 1000.0) / 1000.0;
-            var var35: CdInst = cd3._getCdObject(155189248);
-            if (var35 == null || !(var133 < var35.frames) || !false) {
-                if (var133 <= 0.0) {
-                    if (var35 != null) {
-                        cd3.cdList.remove(var35);
-                        var35.frames = 0.0;
-                        var35.cb = null;
-                        cd3.fastCheck.remove(var35.k);
-                    }
-                } else {
-                    cd3.fastCheck.set(155189248, true);
-                    if (var35 != null) {
-                        var35.frames = var133;
-                    } else {
-                        cd3.cdList.push(new CdInst(155189248, var133));
-                    }
-                }
-                if (null != null) {
-                    if (var133 <= 0.0) {
-                        (null : () -> Dynamic)();
-                    } else {
-                        var154 = cd3._getCdObject(155189248);
-                        if (var154 == null) {
-                            throw 'cannot bind onComplete(${155189248}): cooldown ${155189248} isn\'t running';
-                        }
-                        var154.cb = null;
-                    }
-                }
-            }
+            cd3._setCd(155189248, 0.5 * viewport3.cd.baseFps, null);
             viewport3.goTo(var91, var103, true);
             this.delayer.addS(null, () -> new HeadSelector(), 0.25);
         }

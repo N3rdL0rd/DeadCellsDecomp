@@ -966,25 +966,7 @@ class BatKamikaze extends en.mob.BatKamikazeTemplate {
         atk1.dynOnExecute = (inf) -> {
         var cdInst: tool.Cooldown.CdInst;
         var cd2: tool.Cooldown = this.cd;
-        var var24: Float = Math.ffloor(cast(inf1.props.duration, Float) * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1730150400);
-        if (get2 == null || !(var24 < get2.frames) || !false) {
-            if (var24 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var24;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1730150400, var24);
-                    cd2.fastCheck.set(1730150400, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(1730150400, cast(inf1.props.duration, Float) * this.cd.baseFps, false);
         return;
     };
     }
@@ -1038,10 +1020,6 @@ class BatKamikaze extends en.mob.BatKamikazeTemplate {
         var eCd: tool.Cooldown;
         var var58: Float;
         var eCd2: tool.Cooldown;
-        var var65: Float;
-        var fastCheck2: haxe.ds.IntMap<tool.Cooldown.CdInst>;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         (switch (inf) { case __ClosureCtx_12341.Ctx(_, __param, _): __param; }).playReleaseSfx(null, null, false, 0.0, null);
         (switch (inf) { case __ClosureCtx_12341.Ctx(_, _, __param): __param; })._level.viewport.shakeS(1.0, 1.0, 0.5);
         en.mob.BatKamikazeTemplate.explode((switch (inf) { case __ClosureCtx_12341.Ctx(_, _, __param): __param; }), (switch (inf) { case __ClosureCtx_12341.Ctx(__param, _, _): __param; }));
@@ -1058,26 +1036,7 @@ class BatKamikaze extends en.mob.BatKamikazeTemplate {
                 eCd = e.cd;
                 var58 = inf1.charge + 0.3 * i / (cast(n, Int) - 1);
                 eCd2 = e.cd;
-                var65 = Math.ffloor(var58 * e.cd.baseFps * 1000.0) / 1000.0;
-                fastCheck2 = eCd.fastCheck;
-                get2 = eCd.fastCheck.get(369098752);
-                if (get2 == null || !(var65 < get2.frames) || !false) {
-                    if (var65 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            eCd.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            eCd.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var65;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(369098752, var65);
-                            eCd.fastCheck.set(369098752, cdInst);
-                            eCd.cdList.push(cdInst);
-                        }
-                    }
-                }
+                eCd._setF(369098752, var58 * e.cd.baseFps, false);
                 e.throwFree(Math.cos(a) * cast(s, Float), Math.sin(a) * cast(s, Float));
                 e.frict = 0.9;
                 e.onTrigger = () -> en.mob.BatKamikazeTemplate.explode(e, inf1);

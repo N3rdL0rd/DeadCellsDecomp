@@ -100,8 +100,6 @@ class PerkMaster extends en.inter.Npc {
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
         var var6: User;
-        var cdInst: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         super.onActivate(by, lp);
         if (this._level == null) {
             var6 = null;
@@ -113,25 +111,7 @@ class PerkMaster extends en.inter.Npc {
         if (this._level.game.data.cgData != null && this._level.game.data.cgData.perkDisabled) {
             super.say(GetText.inlineL113(Lang.t, "Vous... vous z'avez pas le droit aux mutations auzourd'hui !", null), null, null, null);
             var cd2: tool.Cooldown = this.cd;
-            var var48: Float = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(522190848);
-            if (get2 == null || !(var48 < get2.frames) || !false) {
-                if (var48 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var48;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(522190848, var48);
-                        cd2.fastCheck.set(522190848, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(522190848, 0.5 * this.cd.baseFps, false);
             if (hasJustUnlockedGuillainHead) {
                 this._level.game.log.head("Guillain");
             }
@@ -177,25 +157,7 @@ class PerkMaster extends en.inter.Npc {
                 uiSelect.onClose = () -> this._level.game.log.head("Guillain");
             }
             var cd3: tool.Cooldown = this.cd;
-            var var181: Float = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
-            var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(522190848);
-            if (get3 == null || !(var181 < get3.frames) || !false) {
-                if (var181 <= 0.0 && get3 != null) {
-                    if (get3 != null) {
-                        cd3.cdList.remove(get3);
-                        get3.frames = 0.0;
-                        cd3.fastCheck.remove(get3.k);
-                    }
-                } else {
-                    if (get3 != null) {
-                        get3.frames = var181;
-                    } else {
-                        cdInst2 = new tool.Cooldown.CdInst(522190848, var181);
-                        cd3.fastCheck.set(522190848, cdInst2);
-                        cd3.cdList.push(cdInst2);
-                    }
-                }
-            }
+            cd3._setF(522190848, 0.5 * this.cd.baseFps, false);
         }
     }
 
@@ -243,9 +205,6 @@ class PerkMaster extends en.inter.Npc {
         var cd3: tool.Cooldown;
         var get2: tool.Cooldown.CdInst;
         var var19: Float;
-        var var38: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         super.onGreet(h);
         super.lookAt(h);
         var var26: String = GetText.inlineL113(Lang.t, "Hé, bonjour monsieur le prisonnier !", null);
@@ -260,25 +219,7 @@ class PerkMaster extends en.inter.Npc {
                 } else {
                     var19 = get2.frames;
                 }
-                var38 = Math.ffloor(var19 / this.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
-                get3 = cd2.fastCheck.get(226492416);
-                if (get3 == null || !(var38 < get3.frames) || !false) {
-                    if (var38 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            cd2.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            cd2.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var38;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(226492416, var38);
-                            cd2.fastCheck.set(226492416, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
+                cd2._setF(226492416, var19 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                 this.lastSay.hideBg();
                 this.lastSay.tf.set_textColor(16777215);
             }
@@ -332,7 +273,6 @@ class PerkMaster extends en.inter.Npc {
 
     public override function fixedUpdate(): Void {
         var var9: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         var var86: Int;
         super.fixedUpdate();
         var cd2: tool.Cooldown = this.cd;
@@ -340,25 +280,7 @@ class PerkMaster extends en.inter.Npc {
         if (cd2.fastCheck.exists(522190848)) {
             var9 = true;
         } else {
-            var var25: Float = Math.ffloor(var22 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(522190848);
-            if (get2 == null || !(var25 < get2.frames) || !false) {
-                if (var25 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var25;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(522190848, var25);
-                        cd2.fastCheck.set(522190848, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(522190848, var22, false);
             var9 = false;
         }
         if (!var9 && !this.cd.fastCheck.exists(228589568)) {
@@ -598,14 +520,8 @@ class PerkMaster extends en.inter.Npc {
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         var var10: haxe.Constraints.IMap<Dynamic, Dynamic>;
-        var input5: haxe.io.Bytes;
-        var inPos5: Int;
-        var var47: Int;
         var var49: Int;
         var k0: String;
-        var input6: haxe.io.Bytes;
-        var inPos6: Int;
-        var var64: Int;
         var get2: Int;
         var v0: Bool;
         super.unserialize(__ctx);

@@ -83,9 +83,6 @@ class OilSword extends tool.Cooldown.Weapon {
     public override function hitFromWeapon(e: Entity, _cycle: Int = -1): Void {
         var ownerCd: tool.Cooldown;
         var var88: Int;
-        var var98: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         super.hitFromWeapon(e, _cycle);
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         atk.setTag(2, this.owner.cd.fastCheck.exists(1329594368 | (this.item.permanentId & 2097151)));
@@ -100,25 +97,7 @@ class OilSword extends tool.Cooldown.Weapon {
             if (e.affects[88].length > 0) {
                 ownerCd = this.owner.cd;
                 var88 = 1329594368 | (this.item.permanentId & 2097151);
-                var98 = Math.ffloor(cast(this.itemInf.props.duration, Float) * this.owner.cd.baseFps * 1000.0) / 1000.0;
-                get2 = ownerCd.fastCheck.get(var88);
-                if (get2 == null || !(var98 < get2.frames) || !false) {
-                    if (var98 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            ownerCd.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            ownerCd.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var98;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(var88, var98);
-                            ownerCd.fastCheck.set(var88, cdInst);
-                            ownerCd.cdList.push(cdInst);
-                        }
-                    }
-                }
+                ownerCd._setF(var88, cast(this.itemInf.props.duration, Float) * this.owner.cd.baseFps, false);
                 super.setCritFeedback(this.itemInf.props.duration);
             }
         }

@@ -53,13 +53,6 @@ class BaseBow extends tool.Cooldown.Weapon {
         var play2: AnimManager;
         var play3: AnimManager;
         var animSpeed: Float;
-        var var29: tool.Cooldown;
-        var var130: Float;
-        var var32: Bool;
-        var var135: Float;
-        var var34: tool.Cooldown.CdInst;
-        var var35: tool.Cooldown.CdInst;
-        var var153: Bool;
         var var156: tool.InventItem;
         var var178: Bool;
         var var41: tool.InventItemKind;
@@ -102,38 +95,7 @@ class BaseBow extends tool.Cooldown.Weapon {
         if (dynamicCharge3 != 1) {
             var dynamicCharge4: Int = inf.dynamicCharge;
             if (dynamicCharge4 == 2) {
-                if (this_ >= 1.0) {
-                    var29 = this.owner.cd;
-                    var130 = this.autoFireTickS * this.owner.cd.baseFps;
-                    if (var29.fastCheck.exists(1277165568)) {
-                        var32 = true;
-                    } else {
-                        var135 = Math.ffloor(var130 * 1000.0) / 1000.0;
-                        var34 = var29.fastCheck.get(1277165568);
-                        if (var34 == null || !(var135 < var34.frames) || !false) {
-                            if (var135 <= 0.0 && var34 != null) {
-                                if (var34 != null) {
-                                    var29.cdList.remove(var34);
-                                    var34.frames = 0.0;
-                                    var29.fastCheck.remove(var34.k);
-                                }
-                            } else {
-                                if (var34 != null) {
-                                    var34.frames = var135;
-                                } else {
-                                    var35 = new tool.Cooldown.CdInst(1277165568, var135);
-                                    var29.fastCheck.set(1277165568, var35);
-                                    var29.cdList.push(var35);
-                                }
-                            }
-                        }
-                        var32 = false;
-                    }
-                    var153 = !var32;
-                } else {
-                    var153 = false;
-                }
-                if (var153) {
+                if (this_ >= 1.0 && !this.owner.cd._hasSetF(1277165568, this.autoFireTickS * this.owner.cd.baseFps, false)) {
                     var156 = this.item;
                     if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
                         var178 = false;
@@ -216,38 +178,7 @@ class BaseBow extends tool.Cooldown.Weapon {
                 }
             }
         } else {
-            if (this_ >= 1.0) {
-                var29 = this.owner.cd;
-                var130 = this.autoFireTickS * this.owner.cd.baseFps;
-                if (var29.fastCheck.exists(1277165568)) {
-                    var32 = true;
-                } else {
-                    var135 = Math.ffloor(var130 * 1000.0) / 1000.0;
-                    var34 = var29.fastCheck.get(1277165568);
-                    if (var34 == null || !(var135 < var34.frames) || !false) {
-                        if (var135 <= 0.0 && var34 != null) {
-                            if (var34 != null) {
-                                var29.cdList.remove(var34);
-                                var34.frames = 0.0;
-                                var29.fastCheck.remove(var34.k);
-                            }
-                        } else {
-                            if (var34 != null) {
-                                var34.frames = var135;
-                            } else {
-                                var35 = new tool.Cooldown.CdInst(1277165568, var135);
-                                var29.fastCheck.set(1277165568, var35);
-                                var29.cdList.push(var35);
-                            }
-                        }
-                    }
-                    var32 = false;
-                }
-                var153 = !var32;
-            } else {
-                var153 = false;
-            }
-            if (var153) {
+            if (this_ >= 1.0 && !this.owner.cd._hasSetF(1277165568, this.autoFireTickS * this.owner.cd.baseFps, false)) {
                 var156 = this.item;
                 if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
                     var178 = false;
@@ -612,31 +543,12 @@ class BaseBow extends tool.Cooldown.Weapon {
     }
 
     public override function onExecute(): Bool {
-        var cdInst: tool.Cooldown.CdInst;
         super.onExecute();
         var lockCtrlAfter2: Float = super.get_curSkillInf().lockCtrlAfter;
         if (lockCtrlAfter2 > 0.0) {
             var ownerCd: tool.Cooldown = this.owner.cd;
             var ownerCd2: tool.Cooldown = this.owner.cd;
-            var var29: Float = Math.ffloor(super.get_curSkillInf().lockCtrlAfter * ownerCd2.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = ownerCd.fastCheck.get(1279262720);
-            if (get2 == null || !(var29 < get2.frames) || !false) {
-                if (var29 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        ownerCd.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        ownerCd.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var29;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(1279262720, var29);
-                        ownerCd.fastCheck.set(1279262720, cdInst);
-                        ownerCd.cdList.push(cdInst);
-                    }
-                }
-            }
+            ownerCd._setF(1279262720, super.get_curSkillInf().lockCtrlAfter * ownerCd2.baseFps, false);
         }
         if (!this.disableSounds) {
             super.playReleaseSfx(null, null, false, null, null);

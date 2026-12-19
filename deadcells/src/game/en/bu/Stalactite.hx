@@ -138,42 +138,13 @@ class Stalactite extends en.Bullet {
     }
 
     public override function postUpdate(): Void {
-        var var10: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         var var70: Float;
         var var30: LevelMap;
         super.postUpdate();
         var spr2: HSprite = this.spr;
         spr2.posChanged = true;
         spr2.rotation = 0.0;
-        var cd2: tool.Cooldown = this.cd;
-        var var34: Float = 0.03 * this.cd.baseFps;
-        if (cd2.fastCheck.exists(1648361472)) {
-            var10 = true;
-        } else {
-            var var11: Float = Math.ffloor(var34 * 1000.0);
-            var11 /= 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1648361472);
-            if (get2 == null || !(var11 < get2.frames) || !false) {
-                if (var11 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var11;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(1648361472, var11);
-                        cd2.fastCheck.set(1648361472, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
-            var10 = false;
-        }
-        if (!var10) {
+        if (!this.cd._hasSetF(1648361472, 0.03 * this.cd.baseFps, false)) {
             tool.OnionSkin.fromEntity(this, null, 16737860, 0.3, 0.3);
         }
         var q: Float = ((this.cy + this.yr) * 24.0 - this.hei * 0.5 - this.oy) * 2.0 / (this.groundY - this.oy);

@@ -289,27 +289,8 @@ class DoomBringer extends en.Mob {
         curseSkill.executeSignal.add(curseCb, null, null, null);
         var stunSkill: tool.skill.Skill = super.getSkill("stun");
         stunSkill.executeSignal.add(function(r: Float) {
-        var cdInst: tool.Cooldown.CdInst;
         var arg0Cd: tool.Cooldown = this.cd;
-        var var19: Float = Math.ffloor(0.25 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(708837376);
-        if (get2 == null || !(var19 < get2.frames) || !false) {
-            if (var19 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    arg0Cd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    arg0Cd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var19;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(708837376, var19);
-                    arg0Cd.fastCheck.set(708837376, cdInst);
-                    arg0Cd.cdList.push(cdInst);
-                }
-            }
-        }
+        arg0Cd._setF(708837376, 0.25 * this.cd.baseFps, false);
         this.stunAtkSpeech();
     }, null, null, null);
     }
@@ -479,68 +460,23 @@ class DoomBringer extends en.Mob {
     }
 
     public override function fixedUpdate(): Void {
-        var var11: Bool;
-        var var37: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var53: Bool;
         var var57: String;
         var cd3: tool.Cooldown;
         var cd4: tool.Cooldown;
         var get3: tool.Cooldown.CdInst;
         var var65: Float;
-        var var77: Float;
-        var get4: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var var104: String;
         var cd5: tool.Cooldown;
         var cd6: tool.Cooldown;
         var get5: tool.Cooldown.CdInst;
         var var119: Float;
-        var var131: Float;
-        var get6: tool.Cooldown.CdInst;
-        var cdInst3: tool.Cooldown.CdInst;
         var var160: String;
         var cd7: tool.Cooldown;
         var cd8: tool.Cooldown;
         var get7: tool.Cooldown.CdInst;
         var var175: Float;
-        var var187: Float;
-        var get8: tool.Cooldown.CdInst;
-        var cdInst4: tool.Cooldown.CdInst;
         super.fixedUpdate();
-        if (!super.hasSkillCharging()) {
-            var cd2: tool.Cooldown = this.cd;
-            var var32: Float = (4.0 + Math.random() * 2.0) * this.cd.baseFps;
-            if (cd2.fastCheck.exists(706740224)) {
-                var11 = true;
-            } else {
-                var37 = Math.ffloor(var32 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(706740224);
-                if (get2 == null || !(var37 < get2.frames) || !false) {
-                    if (var37 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var37;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(706740224, var37);
-                            cd2.fastCheck.set(706740224, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var11 = false;
-            }
-            var53 = !var11;
-        } else {
-            var53 = false;
-        }
-        if (var53) {
+        if (!super.hasSkillCharging() && !this.cd._hasSetF(706740224, (4.0 + Math.random() * 2.0) * this.cd.baseFps, false)) {
             var rndSaying: Int = Std.random(3);
             switch (rndSaying) {
                 case 0:
@@ -556,25 +492,7 @@ class DoomBringer extends en.Mob {
                             } else {
                                 var65 = get3.frames;
                             }
-                            var77 = Math.ffloor(var65 / this.cd.baseFps * 0.7 * cd4.baseFps * 1000.0) / 1000.0;
-                            get4 = cd3.fastCheck.get(226492416);
-                            if (get4 == null || !(var77 < get4.frames) || !false) {
-                                if (var77 <= 0.0 && get4 != null) {
-                                    if (get4 != null) {
-                                        cd3.cdList.remove(get4);
-                                        get4.frames = 0.0;
-                                        cd3.fastCheck.remove(get4.k);
-                                    }
-                                } else {
-                                    if (get4 != null) {
-                                        get4.frames = var77;
-                                    } else {
-                                        cdInst2 = new tool.Cooldown.CdInst(226492416, var77);
-                                        cd3.fastCheck.set(226492416, cdInst2);
-                                        cd3.cdList.push(cdInst2);
-                                    }
-                                }
-                            }
+                            cd3._setF(226492416, var65 / this.cd.baseFps * 0.7 * cd4.baseFps, false);
                             this.lastSay.hideBg();
                             this.lastSay.tf.set_textColor(16777215);
                         }
@@ -592,25 +510,7 @@ class DoomBringer extends en.Mob {
                             } else {
                                 var119 = get5.frames;
                             }
-                            var131 = Math.ffloor(var119 / this.cd.baseFps * 0.7 * cd6.baseFps * 1000.0) / 1000.0;
-                            get6 = cd5.fastCheck.get(226492416);
-                            if (get6 == null || !(var131 < get6.frames) || !false) {
-                                if (var131 <= 0.0 && get6 != null) {
-                                    if (get6 != null) {
-                                        cd5.cdList.remove(get6);
-                                        get6.frames = 0.0;
-                                        cd5.fastCheck.remove(get6.k);
-                                    }
-                                } else {
-                                    if (get6 != null) {
-                                        get6.frames = var131;
-                                    } else {
-                                        cdInst3 = new tool.Cooldown.CdInst(226492416, var131);
-                                        cd5.fastCheck.set(226492416, cdInst3);
-                                        cd5.cdList.push(cdInst3);
-                                    }
-                                }
-                            }
+                            cd5._setF(226492416, var119 / this.cd.baseFps * 0.7 * cd6.baseFps, false);
                             this.lastSay.hideBg();
                             this.lastSay.tf.set_textColor(16777215);
                         }
@@ -628,25 +528,7 @@ class DoomBringer extends en.Mob {
                             } else {
                                 var175 = get7.frames;
                             }
-                            var187 = Math.ffloor(var175 / this.cd.baseFps * 0.7 * cd8.baseFps * 1000.0) / 1000.0;
-                            get8 = cd7.fastCheck.get(226492416);
-                            if (get8 == null || !(var187 < get8.frames) || !false) {
-                                if (var187 <= 0.0 && get8 != null) {
-                                    if (get8 != null) {
-                                        cd7.cdList.remove(get8);
-                                        get8.frames = 0.0;
-                                        cd7.fastCheck.remove(get8.k);
-                                    }
-                                } else {
-                                    if (get8 != null) {
-                                        get8.frames = var187;
-                                    } else {
-                                        cdInst4 = new tool.Cooldown.CdInst(226492416, var187);
-                                        cd7.fastCheck.set(226492416, cdInst4);
-                                        cd7.cdList.push(cdInst4);
-                                    }
-                                }
-                            }
+                            cd7._setF(226492416, var175 / this.cd.baseFps * 0.7 * cd8.baseFps, false);
                             this.lastSay.hideBg();
                             this.lastSay.tf.set_textColor(16777215);
                         }
@@ -659,44 +541,8 @@ class DoomBringer extends en.Mob {
     }
 
     public override function postUpdate(): Void {
-        var var9: Bool;
-        var var27: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var43: Bool;
         super.postUpdate();
-        if (this.cd.fastCheck.exists(708837376)) {
-            var cd2: tool.Cooldown = this.cd;
-            var var21: Float = 0.08 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(710934528)) {
-                var9 = true;
-            } else {
-                var27 = Math.ffloor(var21 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(710934528);
-                if (get2 == null || !(var27 < get2.frames) || !false) {
-                    if (var27 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var27;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(710934528, var27);
-                            cd2.fastCheck.set(710934528, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var9 = false;
-            }
-            var43 = !var9;
-        } else {
-            var43 = false;
-        }
-        if (var43) {
+        if (this.cd.fastCheck.exists(708837376) && !this.cd._hasSetF(710934528, 0.08 * this.cd.baseFps, false)) {
             this._level.fx.doomBringerSoundWave((this.cx + this.xr) * 24.0 + 19 * this.dir, (this.cy + this.yr) * 24.0 - 11.0);
         }
     }
@@ -706,24 +552,14 @@ class DoomBringer extends en.Mob {
         var cd3: tool.Cooldown;
         var get2: tool.Cooldown.CdInst;
         var var19: Float;
-        var var38: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var cd4: tool.Cooldown;
         var cd5: tool.Cooldown;
         var get4: tool.Cooldown.CdInst;
         var var78: Float;
-        var var90: Float;
-        var get5: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var cd6: tool.Cooldown;
         var cd7: tool.Cooldown;
         var get6: tool.Cooldown.CdInst;
         var var134: Float;
-        var var146: Float;
-        var get7: tool.Cooldown.CdInst;
-        var cdInst3: tool.Cooldown.CdInst;
-        var cdInst4: tool.Cooldown.CdInst;
         var rndSaying: Int = Std.random(3);
         switch (rndSaying) {
             case 0:
@@ -739,25 +575,7 @@ class DoomBringer extends en.Mob {
                         } else {
                             var19 = get2.frames;
                         }
-                        var38 = Math.ffloor(var19 / this.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
-                        get3 = cd2.fastCheck.get(226492416);
-                        if (get3 == null || !(var38 < get3.frames) || !false) {
-                            if (var38 <= 0.0 && get3 != null) {
-                                if (get3 != null) {
-                                    cd2.cdList.remove(get3);
-                                    get3.frames = 0.0;
-                                    cd2.fastCheck.remove(get3.k);
-                                }
-                            } else {
-                                if (get3 != null) {
-                                    get3.frames = var38;
-                                } else {
-                                    cdInst = new tool.Cooldown.CdInst(226492416, var38);
-                                    cd2.fastCheck.set(226492416, cdInst);
-                                    cd2.cdList.push(cdInst);
-                                }
-                            }
-                        }
+                        cd2._setF(226492416, var19 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -775,25 +593,7 @@ class DoomBringer extends en.Mob {
                         } else {
                             var78 = get4.frames;
                         }
-                        var90 = Math.ffloor(var78 / this.cd.baseFps * 0.7 * cd5.baseFps * 1000.0) / 1000.0;
-                        get5 = cd4.fastCheck.get(226492416);
-                        if (get5 == null || !(var90 < get5.frames) || !false) {
-                            if (var90 <= 0.0 && get5 != null) {
-                                if (get5 != null) {
-                                    cd4.cdList.remove(get5);
-                                    get5.frames = 0.0;
-                                    cd4.fastCheck.remove(get5.k);
-                                }
-                            } else {
-                                if (get5 != null) {
-                                    get5.frames = var90;
-                                } else {
-                                    cdInst2 = new tool.Cooldown.CdInst(226492416, var90);
-                                    cd4.fastCheck.set(226492416, cdInst2);
-                                    cd4.cdList.push(cdInst2);
-                                }
-                            }
-                        }
+                        cd4._setF(226492416, var78 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -811,50 +611,14 @@ class DoomBringer extends en.Mob {
                         } else {
                             var134 = get6.frames;
                         }
-                        var146 = Math.ffloor(var134 / this.cd.baseFps * 0.7 * cd7.baseFps * 1000.0) / 1000.0;
-                        get7 = cd6.fastCheck.get(226492416);
-                        if (get7 == null || !(var146 < get7.frames) || !false) {
-                            if (var146 <= 0.0 && get7 != null) {
-                                if (get7 != null) {
-                                    cd6.cdList.remove(get7);
-                                    get7.frames = 0.0;
-                                    cd6.fastCheck.remove(get7.k);
-                                }
-                            } else {
-                                if (get7 != null) {
-                                    get7.frames = var146;
-                                } else {
-                                    cdInst3 = new tool.Cooldown.CdInst(226492416, var146);
-                                    cd6.fastCheck.set(226492416, cdInst3);
-                                    cd6.cdList.push(cdInst3);
-                                }
-                            }
-                        }
+                        cd6._setF(226492416, var134 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
                 }
         }
         var cd8: tool.Cooldown = this.cd;
-        var var184: Float = Math.ffloor((4.0 + Math.random() * 2.0) * this.cd.baseFps * 1000.0) / 1000.0;
-        var get8: tool.Cooldown.CdInst = cd8.fastCheck.get(706740224);
-        if (get8 == null || !(var184 < get8.frames) || !false) {
-            if (var184 <= 0.0 && get8 != null) {
-                if (get8 != null) {
-                    cd8.cdList.remove(get8);
-                    get8.frames = 0.0;
-                    cd8.fastCheck.remove(get8.k);
-                }
-            } else {
-                if (get8 != null) {
-                    get8.frames = var184;
-                } else {
-                    cdInst4 = new tool.Cooldown.CdInst(706740224, var184);
-                    cd8.fastCheck.set(706740224, cdInst4);
-                    cd8.cdList.push(cdInst4);
-                }
-            }
-        }
+        cd8._setF(706740224, (4.0 + Math.random() * 2.0) * this.cd.baseFps, false);
     }
 
     public function stunAtkSpeech(): Void {
@@ -862,24 +626,14 @@ class DoomBringer extends en.Mob {
         var cd3: tool.Cooldown;
         var get2: tool.Cooldown.CdInst;
         var var19: Float;
-        var var38: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var cd4: tool.Cooldown;
         var cd5: tool.Cooldown;
         var get4: tool.Cooldown.CdInst;
         var var78: Float;
-        var var90: Float;
-        var get5: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var cd6: tool.Cooldown;
         var cd7: tool.Cooldown;
         var get6: tool.Cooldown.CdInst;
         var var134: Float;
-        var var146: Float;
-        var get7: tool.Cooldown.CdInst;
-        var cdInst3: tool.Cooldown.CdInst;
-        var cdInst4: tool.Cooldown.CdInst;
         var rndSaying: Int = Std.random(3);
         switch (rndSaying) {
             case 0:
@@ -895,25 +649,7 @@ class DoomBringer extends en.Mob {
                         } else {
                             var19 = get2.frames;
                         }
-                        var38 = Math.ffloor(var19 / this.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
-                        get3 = cd2.fastCheck.get(226492416);
-                        if (get3 == null || !(var38 < get3.frames) || !false) {
-                            if (var38 <= 0.0 && get3 != null) {
-                                if (get3 != null) {
-                                    cd2.cdList.remove(get3);
-                                    get3.frames = 0.0;
-                                    cd2.fastCheck.remove(get3.k);
-                                }
-                            } else {
-                                if (get3 != null) {
-                                    get3.frames = var38;
-                                } else {
-                                    cdInst = new tool.Cooldown.CdInst(226492416, var38);
-                                    cd2.fastCheck.set(226492416, cdInst);
-                                    cd2.cdList.push(cdInst);
-                                }
-                            }
-                        }
+                        cd2._setF(226492416, var19 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -931,25 +667,7 @@ class DoomBringer extends en.Mob {
                         } else {
                             var78 = get4.frames;
                         }
-                        var90 = Math.ffloor(var78 / this.cd.baseFps * 0.7 * cd5.baseFps * 1000.0) / 1000.0;
-                        get5 = cd4.fastCheck.get(226492416);
-                        if (get5 == null || !(var90 < get5.frames) || !false) {
-                            if (var90 <= 0.0 && get5 != null) {
-                                if (get5 != null) {
-                                    cd4.cdList.remove(get5);
-                                    get5.frames = 0.0;
-                                    cd4.fastCheck.remove(get5.k);
-                                }
-                            } else {
-                                if (get5 != null) {
-                                    get5.frames = var90;
-                                } else {
-                                    cdInst2 = new tool.Cooldown.CdInst(226492416, var90);
-                                    cd4.fastCheck.set(226492416, cdInst2);
-                                    cd4.cdList.push(cdInst2);
-                                }
-                            }
-                        }
+                        cd4._setF(226492416, var78 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -967,50 +685,14 @@ class DoomBringer extends en.Mob {
                         } else {
                             var134 = get6.frames;
                         }
-                        var146 = Math.ffloor(var134 / this.cd.baseFps * 0.7 * cd7.baseFps * 1000.0) / 1000.0;
-                        get7 = cd6.fastCheck.get(226492416);
-                        if (get7 == null || !(var146 < get7.frames) || !false) {
-                            if (var146 <= 0.0 && get7 != null) {
-                                if (get7 != null) {
-                                    cd6.cdList.remove(get7);
-                                    get7.frames = 0.0;
-                                    cd6.fastCheck.remove(get7.k);
-                                }
-                            } else {
-                                if (get7 != null) {
-                                    get7.frames = var146;
-                                } else {
-                                    cdInst3 = new tool.Cooldown.CdInst(226492416, var146);
-                                    cd6.fastCheck.set(226492416, cdInst3);
-                                    cd6.cdList.push(cdInst3);
-                                }
-                            }
-                        }
+                        cd6._setF(226492416, var134 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
                 }
         }
         var cd8: tool.Cooldown = this.cd;
-        var var184: Float = Math.ffloor((4.0 + Math.random() * 2.0) * this.cd.baseFps * 1000.0) / 1000.0;
-        var get8: tool.Cooldown.CdInst = cd8.fastCheck.get(706740224);
-        if (get8 == null || !(var184 < get8.frames) || !false) {
-            if (var184 <= 0.0 && get8 != null) {
-                if (get8 != null) {
-                    cd8.cdList.remove(get8);
-                    get8.frames = 0.0;
-                    cd8.fastCheck.remove(get8.k);
-                }
-            } else {
-                if (get8 != null) {
-                    get8.frames = var184;
-                } else {
-                    cdInst4 = new tool.Cooldown.CdInst(706740224, var184);
-                    cd8.fastCheck.set(706740224, cdInst4);
-                    cd8.cdList.push(cdInst4);
-                }
-            }
-        }
+        cd8._setF(706740224, (4.0 + Math.random() * 2.0) * this.cd.baseFps, false);
     }
 
     public override function getEntityCLIDS(): Array<Int> {

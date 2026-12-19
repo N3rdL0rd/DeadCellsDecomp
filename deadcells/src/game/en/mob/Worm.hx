@@ -84,10 +84,6 @@ class Worm extends en.Mob {
         var var145: Float;
         var gCd: tool.Cooldown;
         var gCd2: tool.Cooldown;
-        var var151: Float;
-        var fastCheck2: haxe.ds.IntMap<tool.Cooldown.CdInst>;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("egg");
         var propsCount: Null<Int> = inf.props.count;
         for (i in 0...cast(propsCount, Int)) {
@@ -165,26 +161,7 @@ class Worm extends en.Mob {
             var145 = Math.random() * 0.15;
             gCd = g.cd;
             gCd2 = g.cd;
-            var151 = Math.ffloor((var142 + var145) * g.cd.baseFps * 1000.0) / 1000.0;
-            fastCheck2 = gCd.fastCheck;
-            get2 = gCd.fastCheck.get(369098752);
-            if (get2 == null || !(var151 < get2.frames) || !false) {
-                if (var151 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        gCd.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        gCd.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var151;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(369098752, var151);
-                        gCd.fastCheck.set(369098752, cdInst);
-                        gCd.cdList.push(cdInst);
-                    }
-                }
-            }
+            gCd._setF(369098752, (var142 + var145) * g.cd.baseFps, false);
             g.onTrigger = () -> {
         var e: tool.Team.TeamIterator;
         var e1: Entity;

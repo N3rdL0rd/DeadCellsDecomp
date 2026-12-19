@@ -1191,7 +1191,6 @@ class Options extends OptionsBase {
         var var100: String;
         var var40: (Void -> Bool);
         var tw: OptionWidget;
-        var var140: CdInst;
         var localBG: h2d.Graphics = super.createScroller(1.0);
         var modStates: Array<tool.mod.ModManager.ModState> = cast tool.mod.ModManager.instance.getMods();
         this.title.set_text(GetText.inlineL113(Lang.t, "MODS", null));
@@ -1277,37 +1276,7 @@ class Options extends OptionsBase {
             }
         }
         var cd2: Cooldown = this.cd;
-        var var119: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var var48: CdInst = cd2._getCdObject(306184192);
-        if (var48 == null || !(var119 < var48.frames) || !false) {
-            if (var119 <= 0.0) {
-                if (var48 != null) {
-                    cd2.cdList.remove(var48);
-                    var48.frames = 0.0;
-                    var48.cb = null;
-                    cd2.fastCheck.remove(var48.k);
-                }
-            } else {
-                cd2.fastCheck.set(306184192, true);
-                if (var48 != null) {
-                    var48.frames = var119;
-                } else {
-                    cd2.cdList.push(new CdInst(306184192, var119));
-                }
-            }
-            var zzCb0: (Void -> Dynamic) = null;
-            if (zzCb0 != null) {
-                if (var119 <= 0.0) {
-                    (zzCb0 : () -> Dynamic)();
-                } else {
-                    var140 = cd2._getCdObject(306184192);
-                    if (var140 == null) {
-                        throw 'cannot bind onComplete(${306184192}): cooldown ${306184192} isn\'t running';
-                    }
-                    var140.cb = null;
-                }
-            }
-        }
+        cd2._setCd(306184192, 99999.0 * this.cd.baseFps, null);
         super.updateScroller();
         this.sliderScroller.set_visible(this.boxScroller.set_visible(localBG.set_visible(this.scrollerFlow.get_outerHeight() > this.cbmpScroller.height)));
     }

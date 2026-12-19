@@ -89,19 +89,12 @@ class Knight extends en.inter.Npc {
         var cd4: tool.Cooldown;
         var get4: tool.Cooldown.CdInst;
         var var21: Float;
-        var var55: Float;
-        var get5: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var var80: String;
         var cd6: tool.Cooldown;
         var cd7: tool.Cooldown;
         var get6: tool.Cooldown.CdInst;
         var var95: Float;
-        var var107: Float;
-        var get7: tool.Cooldown.CdInst;
-        var cdInst3: tool.Cooldown.CdInst;
         var var35: User;
-        var cdInst4: tool.Cooldown.CdInst;
         super.onActivate(by, lp);
         if (this.cd.fastCheck.exists(878706688)) {
             if (this.gotKilled()) {
@@ -118,25 +111,7 @@ class Knight extends en.inter.Npc {
                         } else {
                             var21 = get4.frames;
                         }
-                        var55 = Math.ffloor(var21 / h2.cd.baseFps * 0.7 * cd4.baseFps * 1000.0) / 1000.0;
-                        get5 = cd5.fastCheck.get(226492416);
-                        if (get5 == null || !(var55 < get5.frames) || !false) {
-                            if (var55 <= 0.0 && get5 != null) {
-                                if (get5 != null) {
-                                    cd5.cdList.remove(get5);
-                                    get5.frames = 0.0;
-                                    cd5.fastCheck.remove(get5.k);
-                                }
-                            } else {
-                                if (get5 != null) {
-                                    get5.frames = var55;
-                                } else {
-                                    cdInst2 = new tool.Cooldown.CdInst(226492416, var55);
-                                    cd5.fastCheck.set(226492416, cdInst2);
-                                    cd5.cdList.push(cdInst2);
-                                }
-                            }
-                        }
+                        cd5._setF(226492416, var21 / h2.cd.baseFps * 0.7 * cd4.baseFps, false);
                         h2.lastSay.hideBg();
                         h2.lastSay.tf.set_textColor(16777215);
                     }
@@ -154,25 +129,7 @@ class Knight extends en.inter.Npc {
                         } else {
                             var95 = get6.frames;
                         }
-                        var107 = Math.ffloor(var95 / this.cd.baseFps * 0.7 * cd7.baseFps * 1000.0) / 1000.0;
-                        get7 = cd6.fastCheck.get(226492416);
-                        if (get7 == null || !(var107 < get7.frames) || !false) {
-                            if (var107 <= 0.0 && get7 != null) {
-                                if (get7 != null) {
-                                    cd6.cdList.remove(get7);
-                                    get7.frames = 0.0;
-                                    cd6.fastCheck.remove(get7.k);
-                                }
-                            } else {
-                                if (get7 != null) {
-                                    get7.frames = var107;
-                                } else {
-                                    cdInst3 = new tool.Cooldown.CdInst(226492416, var107);
-                                    cd6.fastCheck.set(226492416, cdInst3);
-                                    cd6.cdList.push(cdInst3);
-                                }
-                            }
-                        }
+                        cd6._setF(226492416, var95 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -377,25 +334,7 @@ class Knight extends en.inter.Npc {
                 } else {
                     var19 = get2.frames;
                 }
-                var38 = Math.ffloor(var19 / arg0H.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
-                get3 = cd2.fastCheck.get(226492416);
-                if (get3 == null || !(var38 < get3.frames) || !false) {
-                    if (var38 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            cd2.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            cd2.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var38;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(226492416, var38);
-                            cd2.fastCheck.set(226492416, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
+                cd2._setF(226492416, var19 / arg0H.cd.baseFps * 0.7 * cd3.baseFps, false);
                 arg0H.lastSay.hideBg();
                 arg0H.lastSay.tf.set_textColor(16777215);
             }
@@ -435,25 +374,7 @@ class Knight extends en.inter.Npc {
                 } else {
                     var19 = get2.frames;
                 }
-                var38 = Math.ffloor(var19 / arg0H.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
-                get3 = cd2.fastCheck.get(226492416);
-                if (get3 == null || !(var38 < get3.frames) || !false) {
-                    if (var38 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            cd2.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            cd2.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var38;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(226492416, var38);
-                            cd2.fastCheck.set(226492416, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
+                cd2._setF(226492416, var19 / arg0H.cd.baseFps * 0.7 * cd3.baseFps, false);
                 arg0H.lastSay.hideBg();
                 arg0H.lastSay.tf.set_textColor(16777215);
             }
@@ -517,25 +438,7 @@ class Knight extends en.inter.Npc {
                 } else {
                     var19 = get2.frames;
                 }
-                var38 = Math.ffloor(var19 / arg0H.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
-                get3 = cd2.fastCheck.get(226492416);
-                if (get3 == null || !(var38 < get3.frames) || !false) {
-                    if (var38 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            cd2.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            cd2.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var38;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(226492416, var38);
-                            cd2.fastCheck.set(226492416, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
+                cd2._setF(226492416, var19 / arg0H.cd.baseFps * 0.7 * cd3.baseFps, false);
                 arg0H.lastSay.hideBg();
                 arg0H.lastSay.tf.set_textColor(16777215);
             }
@@ -580,25 +483,7 @@ class Knight extends en.inter.Npc {
                 } else {
                     var19 = get2.frames;
                 }
-                var38 = Math.ffloor(var19 / arg0H.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
-                get3 = cd2.fastCheck.get(226492416);
-                if (get3 == null || !(var38 < get3.frames) || !false) {
-                    if (var38 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            cd2.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            cd2.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var38;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(226492416, var38);
-                            cd2.fastCheck.set(226492416, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
+                cd2._setF(226492416, var19 / arg0H.cd.baseFps * 0.7 * cd3.baseFps, false);
                 arg0H.lastSay.hideBg();
                 arg0H.lastSay.tf.set_textColor(16777215);
             }
@@ -620,58 +505,12 @@ class Knight extends en.inter.Npc {
                 gc4.cm.__add(function() { gc4.destroyed = true; }, 0, null);
         }
         var cd8: tool.Cooldown = this.cd;
-        var var820: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get8: tool.Cooldown.CdInst = cd8.fastCheck.get(878706688);
-        if (get8 == null || !(var820 < get8.frames) || !false) {
-            if (var820 <= 0.0 && get8 != null) {
-                if (get8 != null) {
-                    cd8.cdList.remove(get8);
-                    get8.frames = 0.0;
-                    cd8.fastCheck.remove(get8.k);
-                }
-            } else {
-                if (get8 != null) {
-                    get8.frames = var820;
-                } else {
-                    cdInst4 = new tool.Cooldown.CdInst(878706688, var820);
-                    cd8.fastCheck.set(878706688, cdInst4);
-                    cd8.cdList.push(cdInst4);
-                }
-            }
-        }
+        cd8._setF(878706688, 99999.0 * this.cd.baseFps, false);
     }
 
     public function dropLoot(): Void {
-        var var9: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         var var17: User;
-        var cd2: tool.Cooldown = this.cd;
-        var var31: Float = 99999.0 * this.cd.baseFps;
-        if (cd2.fastCheck.exists(889192448)) {
-            var9 = true;
-        } else {
-            var var34: Float = Math.ffloor(var31 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(889192448);
-            if (get2 == null || !(var34 < get2.frames) || !false) {
-                if (var34 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var34;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(889192448, var34);
-                        cd2.fastCheck.set(889192448, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
-            var9 = false;
-        }
-        if (var9) {
+        if (this.cd._hasSetF(889192448, 99999.0 * this.cd.baseFps, false)) {
             return;
         }
         if (this._level == null) {
@@ -692,27 +531,8 @@ class Knight extends en.inter.Npc {
     }
 
     public function shake(): Void {
-        var cdInst: tool.Cooldown.CdInst;
         var cd2: tool.Cooldown = this.cd;
-        var var18: Float = Math.ffloor(0.6 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(884998144);
-        if (get2 == null || !(var18 < get2.frames) || !false) {
-            if (var18 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var18;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(884998144, var18);
-                    cd2.fastCheck.set(884998144, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(884998144, 0.6 * this.cd.baseFps, false);
     }
 
     public function setHeadFlip(v: Bool): Void {
@@ -720,11 +540,6 @@ class Knight extends en.inter.Npc {
     }
 
     public override function postUpdate(): Void {
-        var var12: Bool;
-        var var48: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var64: Bool;
         super.postUpdate();
         if (this.cd.fastCheck.exists(884998144)) {
             var spr2: HSprite = this.spr;
@@ -732,38 +547,7 @@ class Knight extends en.inter.Npc {
             spr2.posChanged = true;
             spr2.x = var35;
         }
-        if (this.gotKilled()) {
-            var cd2: tool.Cooldown = this.cd;
-            var var41: Float = 0.06 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(423624704)) {
-                var12 = true;
-            } else {
-                var48 = Math.ffloor(var41 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(423624704);
-                if (get2 == null || !(var48 < get2.frames) || !false) {
-                    if (var48 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var48;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(423624704, var48);
-                            cd2.fastCheck.set(423624704, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var12 = false;
-            }
-            var64 = !var12;
-        } else {
-            var64 = false;
-        }
-        if (var64) {
+        if (this.gotKilled() && !this.cd._hasSetF(423624704, 0.06 * this.cd.baseFps, false)) {
             this._level.fx.smellSmoke(this, 5989945, null);
             this._level.fx.flies((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - 20.0, null, null);
         }
@@ -884,11 +668,6 @@ class Knight extends en.inter.Npc {
         var var726: LevelMap;
         var var728: Int;
         var var729: Int;
-        var var755: Bool;
-        var var760: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var779: Bool;
         var var792: Int;
         var var812: Float;
         var var816: Bool;
@@ -1490,38 +1269,7 @@ class Knight extends en.inter.Npc {
         } else {
             var746 = false;
         }
-        if (var746 && !this._level.game.hasCinematic()) {
-            var cd2: tool.Cooldown = this.cd;
-            var var752: Float = 99999.0 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(880803840)) {
-                var755 = true;
-            } else {
-                var760 = Math.ffloor(var752 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(880803840);
-                if (get2 == null || !(var760 < get2.frames) || !false) {
-                    if (var760 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var760;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(880803840, var760);
-                            cd2.fastCheck.set(880803840, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var755 = false;
-            }
-            var779 = !var755;
-        } else {
-            var779 = false;
-        }
-        if (var779) {
+        if (var746 && !this._level.game.hasCinematic() && !this.cd._hasSetF(880803840, 99999.0 * this.cd.baseFps, false)) {
             this.onActivate(h, false);
         }
         if (!this.gotKilled() && !this._level.game.hasCinematic() && !this.cd.fastCheck.exists(228589568)) {

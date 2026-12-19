@@ -339,9 +339,6 @@ class BankEntrance extends en.Interactive {
         var byCd2: tool.Cooldown;
         var get2: tool.Cooldown.CdInst;
         var var20: Float;
-        var var58: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var var97: Int;
         var lvl: { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<Dynamic>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<Dynamic>; var name: String; var nextLevels: Array<Dynamic>; var parallax: Array<Dynamic>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<Dynamic>; var specificSubBiome: Array<Dynamic>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; };
         var lvlWorldDepth: Int;
@@ -366,25 +363,7 @@ class BankEntrance extends en.Interactive {
                     } else {
                         var20 = get2.frames;
                     }
-                    var58 = Math.ffloor(var20 / by.cd.baseFps * 0.7 * byCd2.baseFps * 1000.0) / 1000.0;
-                    get3 = byCd.fastCheck.get(226492416);
-                    if (get3 == null || !(var58 < get3.frames) || !false) {
-                        if (var58 <= 0.0 && get3 != null) {
-                            if (get3 != null) {
-                                byCd.cdList.remove(get3);
-                                get3.frames = 0.0;
-                                byCd.fastCheck.remove(get3.k);
-                            }
-                        } else {
-                            if (get3 != null) {
-                                get3.frames = var58;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(226492416, var58);
-                                byCd.fastCheck.set(226492416, cdInst);
-                                byCd.cdList.push(cdInst);
-                            }
-                        }
-                    }
+                    byCd._setF(226492416, var20 / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
                     by.lastSay.hideBg();
                     by.lastSay.tf.set_textColor(16777215);
                 }
@@ -459,15 +438,8 @@ class BankEntrance extends en.Interactive {
         var var46: Float;
         var var59: Float;
         var var66: Float;
-        var var30: Bool;
-        var var167: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var var239: Bool;
         var var214: Bool;
-        var var219: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var godRays2: HSpriteBE;
         var godRaysA: Float;
         super.postUpdate();
@@ -511,33 +483,7 @@ class BankEntrance extends en.Interactive {
         this.rune.set_visible(this.runeGlow.set_visible(!this.isOpen));
         if (!this.isOpen) {
             this._level.fx.bigChestDust((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this._level.map.getCeilY(this.cx, this.cy, null, null) * 24, 16762368);
-            var cd2: tool.Cooldown = this.cd;
-            var var159: Float = (0.1 + Math.random() * 0.1) * this.cd.baseFps;
-            if (cd2.fastCheck.exists(146800640)) {
-                var30 = true;
-            } else {
-                var167 = Math.ffloor(var159 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(146800640);
-                if (get2 == null || !(var167 < get2.frames) || !false) {
-                    if (var167 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var167;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(146800640, var167);
-                            cd2.fastCheck.set(146800640, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var30 = false;
-            }
-            if (!var30) {
+            if (!this.cd._hasSetF(146800640, (0.1 + Math.random() * 0.1) * this.cd.baseFps, false)) {
                 this._level.fx.bigChestShine((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 80.4, 62.400000000000006);
             }
         }
@@ -549,25 +495,7 @@ class BankEntrance extends en.Interactive {
             if (cd3.fastCheck.exists(910163968)) {
                 var214 = true;
             } else {
-                var219 = Math.ffloor(var210 * 1000.0) / 1000.0;
-                get3 = cd3.fastCheck.get(910163968);
-                if (get3 == null || !(var219 < get3.frames) || !false) {
-                    if (var219 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            cd3.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            cd3.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var219;
-                        } else {
-                            cdInst2 = new tool.Cooldown.CdInst(910163968, var219);
-                            cd3.fastCheck.set(910163968, cdInst2);
-                            cd3.cdList.push(cdInst2);
-                        }
-                    }
-                }
+                cd3._setF(910163968, var210, false);
                 var214 = false;
             }
             var239 = !var214;
@@ -592,7 +520,6 @@ class BankEntrance extends en.Interactive {
 
     public override function fixedUpdate(): Void {
         var var12: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         var var147: Float;
         var var160: Float;
         var var29: Bool;
@@ -707,7 +634,6 @@ class BankEntrance extends en.Interactive {
         var var754: Int;
         var var756: Bool;
         var var758: Int;
-        var cdInst2: tool.Cooldown.CdInst;
         var var794: Float;
         var var853: Bool;
         var var833: LevelMap;
@@ -954,25 +880,7 @@ class BankEntrance extends en.Interactive {
         if (cd2.fastCheck.exists(1002438656)) {
             var12 = true;
         } else {
-            var var109: Float = Math.ffloor(0.2 * var8 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1002438656);
-            if (get2 == null || !(var109 < get2.frames) || !false) {
-                if (var109 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var109;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(1002438656, var109);
-                        cd2.fastCheck.set(1002438656, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(1002438656, 0.2 * var8, false);
             var12 = false;
         }
         if (!var12) {
@@ -1537,25 +1445,7 @@ class BankEntrance extends en.Interactive {
         }
         if (var198) {
             var cd3: tool.Cooldown = this.cd;
-            var var769: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-            var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(914358272);
-            if (get3 == null || !(var769 < get3.frames) || !false) {
-                if (var769 <= 0.0 && get3 != null) {
-                    if (get3 != null) {
-                        cd3.cdList.remove(get3);
-                        get3.frames = 0.0;
-                        cd3.fastCheck.remove(get3.k);
-                    }
-                } else {
-                    if (get3 != null) {
-                        get3.frames = var769;
-                    } else {
-                        cdInst2 = new tool.Cooldown.CdInst(914358272, var769);
-                        cd3.fastCheck.set(914358272, cdInst2);
-                        cd3.cdList.push(cdInst2);
-                    }
-                }
-            }
+            cd3._setF(914358272, 99999.0 * this.cd.baseFps, false);
             var audioRecv = Audio.ME;
             var loader: hxd.res.Loader = hxd.Res.get_loader();
             audioRecv.playJingle((cast loader.loadCache("sfx/gpfeedback/prison_chestroom2.wav", hxd.res.Sound) : hxd.res.Sound), cast 2);
@@ -2685,7 +2575,6 @@ class BankEntrance extends en.Interactive {
     }
 
     public function open(hero: en.Hero): Void {
-        var cdInst: tool.Cooldown.CdInst;
         var var31: (Void -> Float);
         var var33: ((Float) -> Void);
         var pivot2: SpritePivot;
@@ -2709,25 +2598,7 @@ class BankEntrance extends en.Interactive {
         }
         this._level.fx.customMask(8936388, cast(var9, Float), 0.04, cast(var10, Float), cast(var10, Float) * 1.5, null);
         var cd2: tool.Cooldown = this.cd;
-        var var83: Float = Math.ffloor(1.6 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(855638016);
-        if (get2 == null || !(var83 < get2.frames) || !false) {
-            if (var83 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var83;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(855638016, var83);
-                    cd2.fastCheck.set(855638016, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(855638016, 1.6 * this.cd.baseFps, false);
         this.delayer.addS(null, () -> FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 49151, 240.0, cast 1, cast 2, null), 0.2);
         var viewport2: Viewport = this._level.viewport;
         var tw2: Tweenie = viewport2.tw;

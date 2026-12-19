@@ -471,9 +471,6 @@ class TimeKeeperBot extends en.Mob {
         var var704: Float;
         var e1Cd: tool.Cooldown;
         var var720: Int;
-        var var728: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var atk: tool.atk.AttackData;
         if (!this.isDashing) {
             return;
@@ -699,25 +696,7 @@ class TimeKeeperBot extends en.Mob {
                 if (var693) {
                     e1Cd = e1.cd;
                     var720 = 1772093440 | (this.__uid & 2097151);
-                    var728 = Math.ffloor(0.5 * e1.cd.baseFps * 1000.0) / 1000.0;
-                    get2 = e1Cd.fastCheck.get(var720);
-                    if (get2 == null || !(var728 < get2.frames) || !false) {
-                        if (var728 <= 0.0 && get2 != null) {
-                            if (get2 != null) {
-                                e1Cd.cdList.remove(get2);
-                                get2.frames = 0.0;
-                                e1Cd.fastCheck.remove(get2.k);
-                            }
-                        } else {
-                            if (get2 != null) {
-                                get2.frames = var728;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(var720, var728);
-                                e1Cd.fastCheck.set(var720, cdInst);
-                                e1Cd.cdList.push(cdInst);
-                            }
-                        }
-                    }
+                    e1Cd._setF(var720, 0.5 * e1.cd.baseFps, false);
                     e1.cancelVelocities();
                     atk = tool.atk.AttackUtils.createFromMob(this, super.getOldSkillInfos("dash").power, this.brutalityTier);
                     tool.atk.AttackUtils.hit(atk, e1);
@@ -826,46 +805,12 @@ class TimeKeeperBot extends en.Mob {
     }
 
     public override function postUpdate(): Void {
-        var var15: Bool;
-        var var39: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var var58: Float;
-        var var73: Bool;
-        var var78: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var lifeBar2: LifeBar;
         super.postUpdate();
         if (this.isDashing && this.dx != 0.0) {
             this._level.fx.tailLine(this, 15637265, 1.0, 4.0, 0.5);
-            var cd2: tool.Cooldown = this.cd;
-            var var33: Float = 0.01 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(1795162112)) {
-                var15 = true;
-            } else {
-                var39 = Math.ffloor(var33 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(1795162112);
-                if (get2 == null || !(var39 < get2.frames) || !false) {
-                    if (var39 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var39;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(1795162112, var39);
-                            cd2.fastCheck.set(1795162112, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var15 = false;
-            }
-            if (!var15) {
+            if (!this.cd._hasSetF(1795162112, 0.01 * this.cd.baseFps, false)) {
                 this._level.fx.timeKeeperDashSpark(this);
                 if (this.spr != null) {
                     var58 = this.spr.x;
@@ -876,33 +821,7 @@ class TimeKeeperBot extends en.Mob {
             }
         }
         if (this.hidden) {
-            var cd3: tool.Cooldown = this.cd;
-            var var69: Float = 0.1 * this.cd.baseFps;
-            if (cd3.fastCheck.exists(211812352)) {
-                var73 = true;
-            } else {
-                var78 = Math.ffloor(var69 * 1000.0) / 1000.0;
-                get3 = cd3.fastCheck.get(211812352);
-                if (get3 == null || !(var78 < get3.frames) || !false) {
-                    if (var78 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            cd3.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            cd3.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var78;
-                        } else {
-                            cdInst2 = new tool.Cooldown.CdInst(211812352, var78);
-                            cd3.fastCheck.set(211812352, cdInst2);
-                            cd3.cdList.push(cdInst2);
-                        }
-                    }
-                }
-                var73 = false;
-            }
-            if (!var73) {
+            if (!this.cd._hasSetF(211812352, 0.1 * this.cd.baseFps, false)) {
                 this._level.fx.invisibility(this);
             }
             if (this.lifeBar != null) {

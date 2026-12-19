@@ -68,7 +68,6 @@ class Lightning extends tool.Cooldown.Weapon {
 
     public function tick(): Void {
         var var14: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         var c: Null<Int>;
         var var195: Int;
         var var30: String;
@@ -77,9 +76,6 @@ class Lightning extends tool.Cooldown.Weapon {
         var dotDmg: Float;
         var d1: Float;
         var eCd: tool.Cooldown;
-        var var294: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var map2: LevelMap;
         var var379: Int;
         var var383: Int;
@@ -171,25 +167,7 @@ class Lightning extends tool.Cooldown.Weapon {
         if (ownerCd.fastCheck.exists(1281359872)) {
             var14 = true;
         } else {
-            var var156: Float = Math.ffloor(var153 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = ownerCd.fastCheck.get(1281359872);
-            if (get2 == null || !(var156 < get2.frames) || !false) {
-                if (var156 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        ownerCd.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        ownerCd.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var156;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(1281359872, var156);
-                        ownerCd.fastCheck.set(1281359872, cdInst);
-                        ownerCd.cdList.push(cdInst);
-                    }
-                }
-            }
+            ownerCd._setF(1281359872, var153, false);
             var14 = false;
         }
         if (var14) {
@@ -282,25 +260,7 @@ class Lightning extends tool.Cooldown.Weapon {
                     d1 = 0.1 + Math.random() * 0.19999999999999998;
                     e.setAffectS(16, d1);
                     eCd = e.cd;
-                    var294 = Math.ffloor((d1 + 0.2) * e.cd.baseFps * 1000.0) / 1000.0;
-                    get3 = eCd.fastCheck.get(1283457024);
-                    if (get3 == null || !(var294 < get3.frames) || !false) {
-                        if (var294 <= 0.0 && get3 != null) {
-                            if (get3 != null) {
-                                eCd.cdList.remove(get3);
-                                get3.frames = 0.0;
-                                eCd.fastCheck.remove(get3.k);
-                            }
-                        } else {
-                            if (get3 != null) {
-                                get3.frames = var294;
-                            } else {
-                                cdInst2 = new tool.Cooldown.CdInst(1283457024, var294);
-                                eCd.fastCheck.set(1283457024, cdInst2);
-                                eCd.cdList.push(cdInst2);
-                            }
-                        }
-                    }
+                    eCd._setF(1283457024, (d1 + 0.2) * e.cd.baseFps, false);
                 }
             }
             this.curveDir *= -1;

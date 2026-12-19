@@ -104,28 +104,9 @@ class Merman extends en.mob.Archer {
         (switch (shootSkill) { case __ClosureCtx_13460.Ctx(__param, _, _): __param; }).playReleaseSfx(null, null, false, 0.0, null);
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob((switch (shootSkill) { case __ClosureCtx_13460.Ctx(_, _, __param): __param; }), (switch (shootSkill) { case __ClosureCtx_13460.Ctx(_, __param, _): __param; }).power, null);
         a.onHit = function(shootInf: Entity, this_: Entity) {
-        var cdInst: tool.Cooldown.CdInst;
         var this_Cd: tool.Cooldown = this_.cd;
         var var20: Int = 1690304512 | ((switch (shootSkill) { case __ClosureCtx_13460.Ctx(_, _, __param): __param; }).__uid & 2097151);
-        var var23: Float = Math.ffloor(this_.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = this_Cd.fastCheck.get(var20);
-        if (get2 == null || !(var23 < get2.frames) || !false) {
-            if (var23 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    this_Cd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    this_Cd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var23;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(var20, var23);
-                    this_Cd.fastCheck.set(var20, cdInst);
-                    this_Cd.cdList.push(cdInst);
-                }
-            }
-        }
+        this_Cd._setF(var20, this_.cd.baseFps, false);
     };
         var ang: Float = ((switch (shootSkill) { case __ClosureCtx_13460.Ctx(_, _, __param): __param; }).dir == 1 ? 0.0 : 3.14);
         var var39: Int = ((switch (shootSkill) { case __ClosureCtx_13460.Ctx(_, _, __param): __param; }).elite ? 2 : 1);

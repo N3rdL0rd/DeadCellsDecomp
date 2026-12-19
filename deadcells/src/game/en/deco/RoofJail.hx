@@ -72,11 +72,6 @@ class RoofJail extends en.deco.Pendulum {
         var var24: Float;
         var var30: Float;
         var var43: Float;
-        var var18: Bool;
-        var var57: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var73: Bool;
         var var78: Int;
         var gameHero: en.Hero = this._level.game.hero;
         if (gameHero == null) {
@@ -91,38 +86,7 @@ class RoofJail extends en.deco.Pendulum {
             }
             var5 = Math.sqrt(var24);
         }
-        if (var5 < 2.5) {
-            var cd2: tool.Cooldown = this.cd;
-            var var51: Float = 0.75 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(830472192)) {
-                var18 = true;
-            } else {
-                var57 = Math.ffloor(var51 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(830472192);
-                if (get2 == null || !(var57 < get2.frames) || !false) {
-                    if (var57 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var57;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(830472192, var57);
-                            cd2.fastCheck.set(830472192, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var18 = false;
-            }
-            var73 = !var18;
-        } else {
-            var73 = false;
-        }
-        if (var73) {
+        if (var5 < 2.5 && !this.cd._hasSetF(830472192, 0.75 * this.cd.baseFps, false)) {
             var gameHero2: en.Hero = this._level.game.hero;
             if (gameHero2 == null) {
                 var78 = this.dir;

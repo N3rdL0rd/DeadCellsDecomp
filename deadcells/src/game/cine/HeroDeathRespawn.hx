@@ -297,33 +297,13 @@ class HeroDeathRespawn extends GameCinematic {
         var tpHero: (Void -> Void) = function() {
         this.hero.setPosCase(this.respawnCx, this.respawnCy, null, null);
         var heroCd: tool.Cooldown = this.hero.cd;
-        var get2: tool.Cooldown.CdInst = heroCd.fastCheck.get(771751936);
-        if (get2 != null) {
-            heroCd.cdList.remove(get2);
-            get2.frames = 0.0;
-            heroCd.fastCheck.remove(get2.k);
-        }
+        heroCd._unsetK(771751936);
         var heroCd2: tool.Cooldown = this.hero.cd;
-        var get3: tool.Cooldown.CdInst = heroCd2.fastCheck.get(264241152);
-        if (get3 != null) {
-            heroCd2.cdList.remove(get3);
-            get3.frames = 0.0;
-            heroCd2.fastCheck.remove(get3.k);
-        }
+        heroCd2._unsetK(264241152);
         var heroCd3: tool.Cooldown = this.hero.cd;
-        var get4: tool.Cooldown.CdInst = heroCd3.fastCheck.get(255852544);
-        if (get4 != null) {
-            heroCd3.cdList.remove(get4);
-            get4.frames = 0.0;
-            heroCd3.fastCheck.remove(get4.k);
-        }
+        heroCd3._unsetK(255852544);
         var heroCd4: tool.Cooldown = this.hero.cd;
-        var get5: tool.Cooldown.CdInst = heroCd4.fastCheck.get(769654784);
-        if (get5 != null) {
-            heroCd4.cdList.remove(get5);
-            get5.frames = 0.0;
-            heroCd4.fastCheck.remove(get5.k);
-        }
+        heroCd4._unsetK(769654784);
         pr.Game.ME.curLevel.viewport.track(this.hero, true);
     };
         if (transitionId == null) {

@@ -343,9 +343,6 @@ class LifeBar {
     }
 
     public function update(dt: Float): Void {
-        var lastMax2: HSpriteBE;
-        var scaleX2: Float;
-        var var9: Int;
         if (this.lastPause > 0.0) {
             this.lastPause -= dt;
         }

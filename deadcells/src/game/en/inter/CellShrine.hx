@@ -1057,7 +1057,6 @@ class CellShrine extends en.Interactive {
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
-        var cdInst: tool.Cooldown.CdInst;
         var pivot2: SpritePivot;
         var var36: LibGroup;
         var var117: LibGroup;
@@ -1070,25 +1069,7 @@ class CellShrine extends en.Interactive {
         var loader: hxd.res.Loader = hxd.Res.get_loader();
         audioRecv.playEvent((cast loader.loadCache("sfx/inter/pick_scroll_breakglass.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
         var cd2: tool.Cooldown = this.cd;
-        var var77: Float = Math.ffloor(0.4 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1004535808);
-        if (get2 == null || !(var77 < get2.frames) || !false) {
-            if (var77 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var77;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1004535808, var77);
-                    cd2.fastCheck.set(1004535808, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(1004535808, 0.4 * this.cd.baseFps, false);
         var spr2: HSprite = this.spr;
         if (null != null) {
             if (null.pages == null || null.pages.length == 0) {
@@ -1235,7 +1216,6 @@ class CellShrine extends en.Interactive {
     }
 
     public override function fixedUpdate(): Void {
-        var cdInst: tool.Cooldown.CdInst;
         var n: Int;
         var genericCell: en.loot.GenericCell;
         var e: en.loot.GenericCell;
@@ -1247,25 +1227,7 @@ class CellShrine extends en.Interactive {
         super.fixedUpdate();
         if (!this.cd.fastCheck.exists(1004535808) && this.spouting && this.cells > 0) {
             var cd2: tool.Cooldown = this.cd;
-            var var46: Float = Math.ffloor(0.1 * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1004535808);
-            if (get2 == null || !(var46 < get2.frames) || !false) {
-                if (var46 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var46;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(1004535808, var46);
-                        cd2.fastCheck.set(1004535808, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(1004535808, 0.1 * this.cd.baseFps, false);
             var cells2: Int = this.cells;
             var var61: Int = (this.cells >= 10 ? 3 : (this.cells >= 5 ? 2 : 1));
             if (cells2 < var61) {

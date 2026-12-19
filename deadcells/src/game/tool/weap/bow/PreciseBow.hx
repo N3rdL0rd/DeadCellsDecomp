@@ -13,11 +13,6 @@ class PreciseBow extends tool.weap.BaseBow {
     }
 
     public override function onBowCharging(r: Float): Void {
-        var var11: Bool;
-        var var47: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var63: Bool;
         var fullChargeRatio2: Float;
         var var97: Bool;
         var fullChargeRatio4: Float;
@@ -27,43 +22,9 @@ class PreciseBow extends tool.weap.BaseBow {
         var ownerCd2: tool.Cooldown;
         var var149: Float;
         var var153: Bool;
-        var var158: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var var178: Bool;
         super.onBowCharging(r);
-        if (r >= 0.1) {
-            var ownerCd: tool.Cooldown = this.owner.cd;
-            var var44: Float = 0.03 * this.owner.cd.baseFps;
-            if (ownerCd.fastCheck.exists(1533018112)) {
-                var11 = true;
-            } else {
-                var47 = Math.ffloor(var44 * 1000.0) / 1000.0;
-                get2 = ownerCd.fastCheck.get(1533018112);
-                if (get2 == null || !(var47 < get2.frames) || !false) {
-                    if (var47 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            ownerCd.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            ownerCd.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var47;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(1533018112, var47);
-                            ownerCd.fastCheck.set(1533018112, cdInst);
-                            ownerCd.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var11 = false;
-            }
-            var63 = !var11;
-        } else {
-            var63 = false;
-        }
-        if (var63) {
+        if (r >= 0.1 && !this.owner.cd._hasSetF(1533018112, 0.03 * this.owner.cd.baseFps, false)) {
             var fx2: Fx = this.owner._level.fx;
             var ownerDir: Int = this.owner.dir;
             var var79: Float = super.get_shootX() + this.owner.dir * (this.owner.affects[0].length > 0 ? 5 : 7);
@@ -107,25 +68,7 @@ class PreciseBow extends tool.weap.BaseBow {
                 if (ownerCd2.fastCheck.exists(1535115264)) {
                     var153 = true;
                 } else {
-                    var158 = Math.ffloor(var149 * 1000.0) / 1000.0;
-                    get3 = ownerCd2.fastCheck.get(1535115264);
-                    if (get3 == null || !(var158 < get3.frames) || !false) {
-                        if (var158 <= 0.0 && get3 != null) {
-                            if (get3 != null) {
-                                ownerCd2.cdList.remove(get3);
-                                get3.frames = 0.0;
-                                ownerCd2.fastCheck.remove(get3.k);
-                            }
-                        } else {
-                            if (get3 != null) {
-                                get3.frames = var158;
-                            } else {
-                                cdInst2 = new tool.Cooldown.CdInst(1535115264, var158);
-                                ownerCd2.fastCheck.set(1535115264, cdInst2);
-                                ownerCd2.cdList.push(cdInst2);
-                            }
-                        }
-                    }
+                    ownerCd2._setF(1535115264, var149, false);
                     var153 = false;
                 }
                 var178 = !var153;

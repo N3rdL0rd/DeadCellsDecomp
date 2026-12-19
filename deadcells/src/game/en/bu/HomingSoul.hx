@@ -9,7 +9,6 @@ class HomingSoul extends en.Bullet {
     public var ang: Float;
 
     public function new(from: Entity, atk: tool.atk.AttackData, target: Entity, ang: Float, baseSpeed: Float, lifeDuration: Float) {
-        var cdInst: tool.Cooldown.CdInst;
         super(from, atk, 0.0, null, null);
         this.parent = from;
         super.set_team(from._team);
@@ -26,25 +25,7 @@ class HomingSoul extends en.Bullet {
         this.dx = Math.cos(ang) * this.speed;
         this.dy = Math.sin(ang) * this.speed;
         var cd2: tool.Cooldown = this.cd;
-        var var43: Float = Math.ffloor(lifeDuration * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(700448768);
-        if (get2 == null || !(var43 < get2.frames) || !false) {
-            if (var43 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var43;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(700448768, var43);
-                    cd2.fastCheck.set(700448768, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(700448768, lifeDuration * this.cd.baseFps, false);
     }
 
     public override function initGfx(): Void {

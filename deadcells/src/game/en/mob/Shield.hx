@@ -373,7 +373,6 @@ class Shield extends en.Mob {
         var var89: Int;
         var var91: Int;
         var var20: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         var var146: Float;
         if (this._level != null) {
             if (this._level == null) {
@@ -456,25 +455,7 @@ class Shield extends en.Mob {
             return;
         }
         var cd2: tool.Cooldown = this.cd;
-        var var114: Float = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1170210816);
-        if (get2 == null || !(var114 < get2.frames) || !false) {
-            if (var114 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var114;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1170210816, var114);
-                    cd2.fastCheck.set(1170210816, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(1170210816, 0.5 * this.cd.baseFps, false);
         this.get_mvWalk().hJump(this.dir * cast(inf.props.distance, Float), 0.0, 3.0, false);
         var get3: tool.Cooldown.CdInst = this.cd.fastCheck.get(1170210816);
         var var145: en.mob.Shield = this;
@@ -519,40 +500,10 @@ class Shield extends en.Mob {
     }
 
     public override function applyAttackResult(a: tool.atk.AttackData): Void {
-        var var12: Bool;
-        var var35: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var var28: Null<Float>;
         super.applyAttackResult(a);
         if (a.hitResult == HitResult.Block) {
-            var cd2: tool.Cooldown = this.cd;
-            var var32: Float = 0.2 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(515899392)) {
-                var12 = true;
-            } else {
-                var35 = Math.ffloor(var32 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(515899392);
-                if (get2 == null || !(var35 < get2.frames) || !false) {
-                    if (var35 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var35;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(515899392, var35);
-                            cd2.fastCheck.set(515899392, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var12 = false;
-            }
-            if (!var12) {
+            if (!this.cd._hasSetF(515899392, 0.2 * this.cd.baseFps, false)) {
                 this._level.fx.hitLines((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir, 16777215, null);
             }
             if (!a.hasTag(18) && (a.source == null || !Std.is(a.source, en.Hero) || a.carrier != null || a.hasTag(14) || a.hasTag(29)) || a.hasTag(22)) {
@@ -580,30 +531,11 @@ class Shield extends en.Mob {
     }
 
     public function ccRepel(e: Entity): Void {
-        var cdInst: tool.Cooldown.CdInst;
         e.removeAllAffects(3);
         e.cancelVelocities();
         e.bump(-e.dir * 0.3, 0.0, null);
         var cd2: tool.Cooldown = this.cd;
-        var var26: Float = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(591396864);
-        if (get2 == null || !(var26 < get2.frames) || !false) {
-            if (var26 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var26;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(591396864, var26);
-                    cd2.fastCheck.set(591396864, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(591396864, 0.5 * this.cd.baseFps, false);
     }
 
     public override function onStep(): Void {
@@ -612,14 +544,10 @@ class Shield extends en.Mob {
         var var76: Float;
         var atk: tool.atk.AttackData;
         var cd2: tool.Cooldown;
-        var var135: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var var155: Float;
         var var157: Float;
         var propsStunTime: Float;
         var cd3: tool.Cooldown;
-        var get3: tool.Cooldown.CdInst;
         super.onStep();
         if (this.cd.fastCheck.exists(1170210816) && super.canApplyRepelling()) {
             if (this.affects[8].length <= 0) {
@@ -640,25 +568,7 @@ class Shield extends en.Mob {
                                 this.bdx = this.dx = 0.0;
                                 super.bump(-this.dir * 0.1, -0.2, null);
                                 cd2 = this.cd;
-                                var135 = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
-                                get2 = cd2.fastCheck.get(591396864);
-                                if (get2 == null || !(var135 < get2.frames) || !false) {
-                                    if (var135 <= 0.0 && get2 != null) {
-                                        if (get2 != null) {
-                                            cd2.cdList.remove(get2);
-                                            get2.frames = 0.0;
-                                            cd2.fastCheck.remove(get2.k);
-                                        }
-                                    } else {
-                                        if (get2 != null) {
-                                            get2.frames = var135;
-                                        } else {
-                                            cdInst = new tool.Cooldown.CdInst(591396864, var135);
-                                            cd2.fastCheck.set(591396864, cdInst);
-                                            cd2.cdList.push(cdInst);
-                                        }
-                                    }
-                                }
+                                cd2._setF(591396864, 0.5 * this.cd.baseFps, false);
                                 e.cancelVelocities();
                                 var155 = this.dir * 0.6;
                                 var157 = (atk.isSuccess() ? 1.0 : 0.3);
@@ -668,12 +578,7 @@ class Shield extends en.Mob {
                                     e.setAffectS(8, propsStunTime);
                                 }
                                 cd3 = this.cd;
-                                get3 = cd3.fastCheck.get(1170210816);
-                                if (get3 != null) {
-                                    cd3.cdList.remove(get3);
-                                    get3.frames = 0.0;
-                                    cd3.fastCheck.remove(get3.k);
-                                }
+                                cd3._unsetK(1170210816);
                             }
                         }
                     }
@@ -719,13 +624,6 @@ class Shield extends en.Mob {
         var pf: Platform;
         var var132: Float;
         var d: Int;
-        var cd2: tool.Cooldown;
-        var var136: Float;
-        var var35: Bool;
-        var var143: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var159: Bool;
         var mvWalk: tool.mv.MobWalk;
         var aTarget2: Entity;
         var var162: Int;
@@ -743,9 +641,6 @@ class Shield extends en.Mob {
         var cd3: tool.Cooldown;
         var var248: Float;
         var var252: Bool;
-        var var257: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var aTarget6: Entity;
         var var291: Float;
         var var301: Float;
@@ -841,38 +736,7 @@ class Shield extends en.Mob {
                             var117 = (var132 < 0.0 ? -var132 : var132);
                         }
                         d = Std.int(var117);
-                        if (d < minDist) {
-                            cd2 = this.cd;
-                            var136 = 1.2 * this.cd.baseFps;
-                            if (cd2.fastCheck.exists(2136997888)) {
-                                var35 = true;
-                            } else {
-                                var143 = Math.ffloor(var136 * 1000.0) / 1000.0;
-                                get2 = cd2.fastCheck.get(2136997888);
-                                if (get2 == null || !(var143 < get2.frames) || !false) {
-                                    if (var143 <= 0.0 && get2 != null) {
-                                        if (get2 != null) {
-                                            cd2.cdList.remove(get2);
-                                            get2.frames = 0.0;
-                                            cd2.fastCheck.remove(get2.k);
-                                        }
-                                    } else {
-                                        if (get2 != null) {
-                                            get2.frames = var143;
-                                        } else {
-                                            cdInst = new tool.Cooldown.CdInst(2136997888, var143);
-                                            cd2.fastCheck.set(2136997888, cdInst);
-                                            cd2.cdList.push(cdInst);
-                                        }
-                                    }
-                                }
-                                var35 = false;
-                            }
-                            var159 = !var35;
-                        } else {
-                            var159 = false;
-                        }
-                        if (var159 && !super.hasSkillCharging()) {
+                        if (d < minDist && !this.cd._hasSetF(2136997888, 1.2 * this.cd.baseFps, false) && !super.hasSkillCharging()) {
                             mvWalk = super.get_mvWalk();
                             aTarget2 = this.aTarget;
                             if (aTarget2 == null) {
@@ -920,25 +784,7 @@ class Shield extends en.Mob {
                         if (cd3.fastCheck.exists(2136997888)) {
                             var252 = true;
                         } else {
-                            var257 = Math.ffloor(var248 * 1000.0) / 1000.0;
-                            get3 = cd3.fastCheck.get(2136997888);
-                            if (get3 == null || !(var257 < get3.frames) || !false) {
-                                if (var257 <= 0.0 && get3 != null) {
-                                    if (get3 != null) {
-                                        cd3.cdList.remove(get3);
-                                        get3.frames = 0.0;
-                                        cd3.fastCheck.remove(get3.k);
-                                    }
-                                } else {
-                                    if (get3 != null) {
-                                        get3.frames = var257;
-                                    } else {
-                                        cdInst2 = new tool.Cooldown.CdInst(2136997888, var257);
-                                        cd3.fastCheck.set(2136997888, cdInst2);
-                                        cd3.cdList.push(cdInst2);
-                                    }
-                                }
-                            }
+                            cd3._setF(2136997888, var248, false);
                             var252 = false;
                         }
                         if (!var252 && !super.hasSkillCharging()) {

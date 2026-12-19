@@ -45,26 +45,16 @@ class TrainingKnightBoss extends en.inter.npc.TrainingKnight {
         var cd3: tool.Cooldown;
         var get2: tool.Cooldown.CdInst;
         var var25: Float;
-        var var126: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var var151: String;
         var cd4: tool.Cooldown;
         var cd5: tool.Cooldown;
         var get4: tool.Cooldown.CdInst;
         var var166: Float;
-        var var178: Float;
-        var get5: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var var207: String;
         var cd6: tool.Cooldown;
         var cd7: tool.Cooldown;
         var get6: tool.Cooldown.CdInst;
         var var222: Float;
-        var var234: Float;
-        var get7: tool.Cooldown.CdInst;
-        var cdInst3: tool.Cooldown.CdInst;
-        var cdInst4: tool.Cooldown.CdInst;
         this.h = h;
         var progress2: Int = this.progress;
         switch (progress2) {
@@ -109,25 +99,7 @@ class TrainingKnightBoss extends en.inter.npc.TrainingKnight {
                                 } else {
                                     var25 = get2.frames;
                                 }
-                                var126 = Math.ffloor(var25 / this.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
-                                get3 = cd2.fastCheck.get(226492416);
-                                if (get3 == null || !(var126 < get3.frames) || !false) {
-                                    if (var126 <= 0.0 && get3 != null) {
-                                        if (get3 != null) {
-                                            cd2.cdList.remove(get3);
-                                            get3.frames = 0.0;
-                                            cd2.fastCheck.remove(get3.k);
-                                        }
-                                    } else {
-                                        if (get3 != null) {
-                                            get3.frames = var126;
-                                        } else {
-                                            cdInst = new tool.Cooldown.CdInst(226492416, var126);
-                                            cd2.fastCheck.set(226492416, cdInst);
-                                            cd2.cdList.push(cdInst);
-                                        }
-                                    }
-                                }
+                                cd2._setF(226492416, var25 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                                 this.lastSay.hideBg();
                                 this.lastSay.tf.set_textColor(16777215);
                             }
@@ -145,25 +117,7 @@ class TrainingKnightBoss extends en.inter.npc.TrainingKnight {
                                 } else {
                                     var166 = get4.frames;
                                 }
-                                var178 = Math.ffloor(var166 / this.cd.baseFps * 0.7 * cd5.baseFps * 1000.0) / 1000.0;
-                                get5 = cd4.fastCheck.get(226492416);
-                                if (get5 == null || !(var178 < get5.frames) || !false) {
-                                    if (var178 <= 0.0 && get5 != null) {
-                                        if (get5 != null) {
-                                            cd4.cdList.remove(get5);
-                                            get5.frames = 0.0;
-                                            cd4.fastCheck.remove(get5.k);
-                                        }
-                                    } else {
-                                        if (get5 != null) {
-                                            get5.frames = var178;
-                                        } else {
-                                            cdInst2 = new tool.Cooldown.CdInst(226492416, var178);
-                                            cd4.fastCheck.set(226492416, cdInst2);
-                                            cd4.cdList.push(cdInst2);
-                                        }
-                                    }
-                                }
+                                cd4._setF(226492416, var166 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                                 this.lastSay.hideBg();
                                 this.lastSay.tf.set_textColor(16777215);
                             }
@@ -181,25 +135,7 @@ class TrainingKnightBoss extends en.inter.npc.TrainingKnight {
                                 } else {
                                     var222 = get6.frames;
                                 }
-                                var234 = Math.ffloor(var222 / this.cd.baseFps * 0.7 * cd7.baseFps * 1000.0) / 1000.0;
-                                get7 = cd6.fastCheck.get(226492416);
-                                if (get7 == null || !(var234 < get7.frames) || !false) {
-                                    if (var234 <= 0.0 && get7 != null) {
-                                        if (get7 != null) {
-                                            cd6.cdList.remove(get7);
-                                            get7.frames = 0.0;
-                                            cd6.fastCheck.remove(get7.k);
-                                        }
-                                    } else {
-                                        if (get7 != null) {
-                                            get7.frames = var234;
-                                        } else {
-                                            cdInst3 = new tool.Cooldown.CdInst(226492416, var234);
-                                            cd6.fastCheck.set(226492416, cdInst3);
-                                            cd6.cdList.push(cdInst3);
-                                        }
-                                    }
-                                }
+                                cd6._setF(226492416, var222 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
                                 this.lastSay.hideBg();
                                 this.lastSay.tf.set_textColor(16777215);
                             }
@@ -207,25 +143,7 @@ class TrainingKnightBoss extends en.inter.npc.TrainingKnight {
                 }
         }
         var cd8: tool.Cooldown = this.cd;
-        var var268: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get8: tool.Cooldown.CdInst = cd8.fastCheck.get(520093696);
-        if (get8 == null || !(var268 < get8.frames) || !false) {
-            if (var268 <= 0.0 && get8 != null) {
-                if (get8 != null) {
-                    cd8.cdList.remove(get8);
-                    get8.frames = 0.0;
-                    cd8.fastCheck.remove(get8.k);
-                }
-            } else {
-                if (get8 != null) {
-                    get8.frames = var268;
-                } else {
-                    cdInst4 = new tool.Cooldown.CdInst(520093696, var268);
-                    cd8.fastCheck.set(520093696, cdInst4);
-                    cd8.cdList.push(cdInst4);
-                }
-            }
-        }
+        cd8._setF(520093696, 99999.0 * this.cd.baseFps, false);
     }
 
     public override function getEntityCLIDS(): Array<Int> {

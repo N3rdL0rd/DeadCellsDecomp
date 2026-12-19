@@ -152,7 +152,6 @@ class AlucardShield extends tool.weap.BaseShield {
         var e: tool.Team.TeamIterator;
         var e1: Entity;
         var var210: Float;
-        var cdInst: tool.Cooldown.CdInst;
         super.onExecute();
         super.playReleaseSfx(null, null, false, null, null);
         var owner2: en.Hero = this.owner;
@@ -257,25 +256,7 @@ class AlucardShield extends tool.weap.BaseShield {
         } else {
             var210 = cast 1;
         }
-        var var218: Float = Math.ffloor(var210 * cd3.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1325400064);
-        if (get2 == null || !(var218 < get2.frames) || !false) {
-            if (var218 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var218;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1325400064, var218);
-                    cd2.fastCheck.set(1325400064, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(1325400064, var210 * cd3.baseFps, false);
         return anyHit;
     }
 

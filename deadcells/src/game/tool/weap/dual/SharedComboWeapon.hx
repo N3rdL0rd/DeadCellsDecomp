@@ -59,27 +59,8 @@ class SharedComboWeapon extends tool.Cooldown.Weapon {
     }
 
     public override function setCycleLossCD(): Void {
-        var cdInst: tool.Cooldown.CdInst;
         var ownerCd: tool.Cooldown = this.owner.cd;
-        var var20: Float = Math.ffloor((cast 1) * this.owner.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = ownerCd.fastCheck.get(1451229184);
-        if (get2 == null || !(var20 < get2.frames) || !false) {
-            if (var20 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    ownerCd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    ownerCd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var20;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1451229184, var20);
-                    ownerCd.fastCheck.set(1451229184, cdInst);
-                    ownerCd.cdList.push(cdInst);
-                }
-            }
-        }
+        ownerCd._setF(1451229184, (cast 1) * this.owner.cd.baseFps, false);
     }
 
     public override function hasCycleLossCD(): Bool {

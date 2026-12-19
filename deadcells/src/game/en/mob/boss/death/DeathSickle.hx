@@ -19,8 +19,6 @@ class DeathSickle extends Entity {
     public var speedMul: Float;
 
     public function new(lvl: pr.Level, x: Float, y: Float, parent: en.Mob, target: Entity) {
-        var cdInst2: tool.Cooldown.CdInst;
-        var cdInst3: tool.Cooldown.CdInst;
         this.speedMul = 1.0;
         this.baseSpeed = 0.2;
         super(lvl, 0, 0);
@@ -34,71 +32,16 @@ class DeathSickle extends Entity {
         this.move = new tool.mv.MvFly(this);
         this.move.speed = this.baseSpeed * this.speedMul;
         this.move.onTargetReached = function() {
-        var cdInst: tool.Cooldown.CdInst;
         this.move.stop();
         this.dx = 0.0;
         this.dy = 0.0;
         var arg0Cd: tool.Cooldown = this.cd;
-        var var25: Float = Math.ffloor((0.8 + Math.random() * 0.8) * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(748683264);
-        if (get2 == null || !(var25 < get2.frames) || !false) {
-            if (var25 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    arg0Cd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    arg0Cd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var25;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(748683264, var25);
-                    arg0Cd.fastCheck.set(748683264, cdInst);
-                    arg0Cd.cdList.push(cdInst);
-                }
-            }
-        }
+        arg0Cd._setF(748683264, (0.8 + Math.random() * 0.8) * this.cd.baseFps, false);
     };
         var cd2: tool.Cooldown = this.cd;
-        var var46: Float = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
-        var get3: tool.Cooldown.CdInst = cd2.fastCheck.get(750780416);
-        if (get3 == null || !(var46 < get3.frames) || !false) {
-            if (var46 <= 0.0 && get3 != null) {
-                if (get3 != null) {
-                    cd2.cdList.remove(get3);
-                    get3.frames = 0.0;
-                    cd2.fastCheck.remove(get3.k);
-                }
-            } else {
-                if (get3 != null) {
-                    get3.frames = var46;
-                } else {
-                    cdInst2 = new tool.Cooldown.CdInst(750780416, var46);
-                    cd2.fastCheck.set(750780416, cdInst2);
-                    cd2.cdList.push(cdInst2);
-                }
-            }
-        }
+        cd2._setF(750780416, this.cd.baseFps, false);
         var cd3: tool.Cooldown = this.cd;
-        var var73: Float = Math.ffloor((1.1 + Math.random() * 0.19999999999999996) * this.cd.baseFps * 1000.0) / 1000.0;
-        var get4: tool.Cooldown.CdInst = cd3.fastCheck.get(748683264);
-        if (get4 == null || !(var73 < get4.frames) || !false) {
-            if (var73 <= 0.0 && get4 != null) {
-                if (get4 != null) {
-                    cd3.cdList.remove(get4);
-                    get4.frames = 0.0;
-                    cd3.fastCheck.remove(get4.k);
-                }
-            } else {
-                if (get4 != null) {
-                    get4.frames = var73;
-                } else {
-                    cdInst3 = new tool.Cooldown.CdInst(748683264, var73);
-                    cd3.fastCheck.set(748683264, cdInst3);
-                    cd3.cdList.push(cdInst3);
-                }
-            }
-        }
+        cd3._setF(748683264, (1.1 + Math.random() * 0.19999999999999996) * this.cd.baseFps, false);
         this._level.lAudio.playEventOn((cast hxd.Res.get_loader().loadCache("sfx/enm/purpleDLC_Death_scytheSmall_spawn.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
     }
 
@@ -173,9 +116,6 @@ class DeathSickle extends Entity {
 
     public override function onTouch(e: Entity): Void {
         var var11: Bool;
-        var var30: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var var43: Bool;
         var var20: LevelMap;
         super.onTouch(e);
@@ -186,25 +126,7 @@ class DeathSickle extends Entity {
             if (cd2.fastCheck.exists(var26)) {
                 var11 = true;
             } else {
-                var30 = Math.ffloor(cdBaseFps * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(var26);
-                if (get2 == null || !(var30 < get2.frames) || !false) {
-                    if (var30 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var30;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(var26, var30);
-                            cd2.fastCheck.set(var26, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
+                cd2._setF(var26, cdBaseFps, false);
                 var11 = false;
             }
             var43 = !var11;

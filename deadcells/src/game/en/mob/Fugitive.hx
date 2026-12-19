@@ -703,12 +703,7 @@ class Fugitive extends en.Mob {
     public function onChargeEnd(): Void {
         this.spr.get_anim().stopWithStateAnims();
         var cd2: tool.Cooldown = this.cd;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(134217728);
-        if (get2 != null) {
-            cd2.cdList.remove(get2);
-            get2.frames = 0.0;
-            cd2.fastCheck.remove(get2.k);
-        }
+        cd2._unsetK(134217728);
         this.delayer.cancelEverything();
         if (this.chargeFx != null) {
             var chargeFx2: HSprite = this.chargeFx;
@@ -779,9 +774,6 @@ class Fugitive extends en.Mob {
         var var691: Int;
         var cdBaseFps: Float;
         var var695: Bool;
-        var var700: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var var716: Bool;
         var a: tool.atk.AttackData;
         super.fixedUpdate();
@@ -999,25 +991,7 @@ class Fugitive extends en.Mob {
                     if (cd2.fastCheck.exists(var691)) {
                         var695 = true;
                     } else {
-                        var700 = Math.ffloor(cdBaseFps * 1000.0) / 1000.0;
-                        get2 = cd2.fastCheck.get(var691);
-                        if (get2 == null || !(var700 < get2.frames) || !false) {
-                            if (var700 <= 0.0 && get2 != null) {
-                                if (get2 != null) {
-                                    cd2.cdList.remove(get2);
-                                    get2.frames = 0.0;
-                                    cd2.fastCheck.remove(get2.k);
-                                }
-                            } else {
-                                if (get2 != null) {
-                                    get2.frames = var700;
-                                } else {
-                                    cdInst = new tool.Cooldown.CdInst(var691, var700);
-                                    cd2.fastCheck.set(var691, cdInst);
-                                    cd2.cdList.push(cdInst);
-                                }
-                            }
-                        }
+                        cd2._setF(var691, cdBaseFps, false);
                         var695 = false;
                     }
                     var716 = !var695;
@@ -1045,9 +1019,6 @@ class Fugitive extends en.Mob {
         var chargeFx2: HSprite;
         var var68: Int;
         var var17: Bool;
-        var var90: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         super.postUpdate();
         if (!this.cd.fastCheck.exists(134217728)) {
             var6 = (this.aTarget != null ? 1.8 : 1.0);
@@ -1105,25 +1076,7 @@ class Fugitive extends en.Mob {
             if (cd2.fastCheck.exists(1688207360)) {
                 var17 = true;
             } else {
-                var90 = Math.ffloor(var6 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(1688207360);
-                if (get2 == null || !(var90 < get2.frames) || !false) {
-                    if (var90 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var90;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(1688207360, var90);
-                            cd2.fastCheck.set(1688207360, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
+                cd2._setF(1688207360, var6, false);
                 var17 = false;
             }
         } else {
@@ -1316,7 +1269,6 @@ class Fugitive extends en.Mob {
 
     public static function __anon_27954(inf: __ClosureCtx_13044): Void {
         var var51: Int;
-        var cdInst: tool.Cooldown.CdInst;
         if ((switch (inf) { case __ClosureCtx_13044.Ctx(_, _, __param): __param; }).get_pf() == null) {
             return;
         }
@@ -1332,25 +1284,7 @@ class Fugitive extends en.Mob {
         }
         var50.destX = var5(var47, var51);
         var cd2: tool.Cooldown = (switch (inf) { case __ClosureCtx_13044.Ctx(_, _, __param): __param; }).cd;
-        var var65: Float = Math.ffloor(99999.0 * (switch (inf) { case __ClosureCtx_13044.Ctx(_, _, __param): __param; }).cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(134217728);
-        if (get2 == null || !(var65 < get2.frames) || !false) {
-            if (var65 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var65;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(134217728, var65);
-                    cd2.fastCheck.set(134217728, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(134217728, 99999.0 * (switch (inf) { case __ClosureCtx_13044.Ctx(_, _, __param): __param; }).cd.baseFps, false);
         var loop2: AnimManager = (switch (inf) { case __ClosureCtx_13044.Ctx(_, _, __param): __param; }).spr.get_anim().play((switch (inf) { case __ClosureCtx_13044.Ctx(__param, _, _): __param; }).execAnim, null, null).loop(null);
         if (!loop2.destroyed && loop2.stack.length > 0) {
             loop2.stack[loop2.stack.length - 1].speed = cast((switch (inf) { case __ClosureCtx_13044.Ctx(__param, _, _): __param; }).execAnimSpd, Float);

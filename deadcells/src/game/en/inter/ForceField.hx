@@ -144,67 +144,22 @@ class ForceField extends en.Interactive {
     }
 
     public override function fixedUpdate(): Void {
-        var var9: Bool;
-        var var43: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var59: Bool;
         var var89: Float;
         var var91: Float;
         var var99: Float;
         var var112: Float;
         var var118: Bool;
-        var var27: Bool;
-        var var131: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst3: tool.Cooldown.CdInst;
-        var var151: Bool;
         var cd4: tool.Cooldown;
         var cd5: tool.Cooldown;
         var get4: tool.Cooldown.CdInst;
         var var167: Float;
-        var var179: Float;
-        var get5: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var var206: Float;
         var var208: Float;
         var var218: Float;
         var var233: Float;
         var cd6: tool.Cooldown;
-        var get6: tool.Cooldown.CdInst;
         super.fixedUpdate();
-        if (this.closed) {
-            var cd2: tool.Cooldown = this.cd;
-            var var39: Float = 0.06 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(1006632960)) {
-                var9 = true;
-            } else {
-                var43 = Math.ffloor(var39 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(1006632960);
-                if (get2 == null || !(var43 < get2.frames) || !false) {
-                    if (var43 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var43;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(1006632960, var43);
-                            cd2.fastCheck.set(1006632960, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var9 = false;
-            }
-            var59 = !var9;
-        } else {
-            var59 = false;
-        }
-        if (var59) {
+        if (this.closed && !this.cd._hasSetF(1006632960, 0.06 * this.cd.baseFps, false)) {
             this._level.fx.columnWall((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.cHei * 24, 5098971, 4542635);
         }
         if (this._level.game.isScoring() && !this._level.game.scoring.endOpened && !this._level.game.hasCinematic()) {
@@ -225,38 +180,7 @@ class ForceField extends en.Interactive {
         } else {
             var118 = false;
         }
-        if (var118) {
-            var cd3: tool.Cooldown = this.cd;
-            var var123: Float = 99999.0 * this.cd.baseFps;
-            if (cd3.fastCheck.exists(520093696)) {
-                var27 = true;
-            } else {
-                var131 = Math.ffloor(var123 * 1000.0) / 1000.0;
-                get3 = cd3.fastCheck.get(520093696);
-                if (get3 == null || !(var131 < get3.frames) || !false) {
-                    if (var131 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            cd3.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            cd3.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var131;
-                        } else {
-                            cdInst3 = new tool.Cooldown.CdInst(520093696, var131);
-                            cd3.fastCheck.set(520093696, cdInst3);
-                            cd3.cdList.push(cdInst3);
-                        }
-                    }
-                }
-                var27 = false;
-            }
-            var151 = !var27;
-        } else {
-            var151 = false;
-        }
-        if (var151) {
+        if (var118 && !this.cd._hasSetF(520093696, 99999.0 * this.cd.baseFps, false)) {
             var gameHero2: en.Hero = this._level.game.hero;
             var var157: String = GetText.inlineL113(Lang.t, "Il y a sûrement quelque part un moyen d'ouvrir cette barrière...", null);
             if (gameHero2.life > 0 && !gameHero2.destroyed) {
@@ -270,25 +194,7 @@ class ForceField extends en.Interactive {
                     } else {
                         var167 = get4.frames;
                     }
-                    var179 = Math.ffloor(var167 / gameHero2.cd.baseFps * 0.7 * cd5.baseFps * 1000.0) / 1000.0;
-                    get5 = cd4.fastCheck.get(226492416);
-                    if (get5 == null || !(var179 < get5.frames) || !false) {
-                        if (var179 <= 0.0 && get5 != null) {
-                            if (get5 != null) {
-                                cd4.cdList.remove(get5);
-                                get5.frames = 0.0;
-                                cd4.fastCheck.remove(get5.k);
-                            }
-                        } else {
-                            if (get5 != null) {
-                                get5.frames = var179;
-                            } else {
-                                cdInst2 = new tool.Cooldown.CdInst(226492416, var179);
-                                cd4.fastCheck.set(226492416, cdInst2);
-                                cd4.cdList.push(cdInst2);
-                            }
-                        }
-                    }
+                    cd4._setF(226492416, var167 / gameHero2.cd.baseFps * 0.7 * cd5.baseFps, false);
                     gameHero2.lastSay.hideBg();
                     gameHero2.lastSay.tf.set_textColor(16777215);
                 }
@@ -309,12 +215,7 @@ class ForceField extends en.Interactive {
             }
             if (var206 > 4.0) {
                 cd6 = this.cd;
-                get6 = cd6.fastCheck.get(520093696);
-                if (get6 != null) {
-                    cd6.cdList.remove(get6);
-                    get6.frames = 0.0;
-                    cd6.fastCheck.remove(get6.k);
-                }
+                cd6._unsetK(520093696);
             }
         }
     }

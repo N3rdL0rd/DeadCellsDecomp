@@ -1566,11 +1566,6 @@ class ItemAltar extends en.Interactive {
     }
 
     public override function postUpdate(): Void {
-        var var15: Bool;
-        var var53: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var69: Bool;
         super.postUpdate();
         if (this.icon != null) {
             var icon2: Icon = this.icon;
@@ -1581,38 +1576,7 @@ class ItemAltar extends en.Interactive {
             icon3.posChanged = true;
             icon3.y = var9;
         }
-        if (this.isEnabled) {
-            var cd2: tool.Cooldown = this.cd;
-            var var46: Float = 0.03 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(610271232)) {
-                var15 = true;
-            } else {
-                var53 = Math.ffloor(var46 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(610271232);
-                if (get2 == null || !(var53 < get2.frames) || !false) {
-                    if (var53 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var53;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(610271232, var53);
-                            cd2.fastCheck.set(610271232, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var15 = false;
-            }
-            var69 = !var15;
-        } else {
-            var69 = false;
-        }
-        if (var69) {
+        if (this.isEnabled && !this.cd._hasSetF(610271232, 0.03 * this.cd.baseFps, false)) {
             this._level.fx.itemUpgradeAura(this, this.icon.x, this.icon.y + 24.0, this.item);
         }
         if (this.link != null) {

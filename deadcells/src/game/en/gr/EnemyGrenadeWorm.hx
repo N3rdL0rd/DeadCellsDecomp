@@ -88,9 +88,6 @@ class EnemyGrenadeWorm extends en.Grenade {
     public override function counter(item: tool.InventItem, tier: Int, playSound: Bool = true): Array<Entity> {
         var e: en.mob.S_HeroWorm;
         var var33: String = "";
-        var cdInst: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
-        var cdInst3: tool.Cooldown.CdInst;
         if (playSound) {
             var audioRecv = this._level.lAudio;
             var loader: hxd.res.Loader = hxd.Res.get_loader();
@@ -148,25 +145,7 @@ class EnemyGrenadeWorm extends en.Grenade {
         var created: Array<Entity> = ([] : Array<Entity>);
         e = (cast en.Mob.createSideKick(hero, "S_HeroWorm", this.cx, this.cy, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0)) : en.mob.S_HeroWorm);
         var eCd: tool.Cooldown = e.cd;
-        var var115: Float = Math.ffloor(99999.0 * e.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = eCd.fastCheck.get(-2071986176);
-        if (get2 == null || !(var115 < get2.frames) || !false) {
-            if (var115 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    eCd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    eCd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var115;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(-2071986176, var115);
-                    eCd.fastCheck.set(-2071986176, cdInst);
-                    eCd.cdList.push(cdInst);
-                }
-            }
-        }
+        eCd._setF(-2071986176, 99999.0 * e.cd.baseFps, false);
         e.xr = this.xr;
         e.yr = this.yr;
         e.initLife(hero.maxLife * 0.3, null);
@@ -178,25 +157,7 @@ class EnemyGrenadeWorm extends en.Grenade {
         created.push(e);
         e = (cast en.Mob.createSideKick(hero, "S_HeroWorm", this.cx, this.cy, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0)) : en.mob.S_HeroWorm);
         var eCd2: tool.Cooldown = e.cd;
-        var var197: Float = Math.ffloor(99999.0 * e.cd.baseFps * 1000.0) / 1000.0;
-        var get3: tool.Cooldown.CdInst = eCd2.fastCheck.get(-2071986176);
-        if (get3 == null || !(var197 < get3.frames) || !false) {
-            if (var197 <= 0.0 && get3 != null) {
-                if (get3 != null) {
-                    eCd2.cdList.remove(get3);
-                    get3.frames = 0.0;
-                    eCd2.fastCheck.remove(get3.k);
-                }
-            } else {
-                if (get3 != null) {
-                    get3.frames = var197;
-                } else {
-                    cdInst2 = new tool.Cooldown.CdInst(-2071986176, var197);
-                    eCd2.fastCheck.set(-2071986176, cdInst2);
-                    eCd2.cdList.push(cdInst2);
-                }
-            }
-        }
+        eCd2._setF(-2071986176, 99999.0 * e.cd.baseFps, false);
         e.xr = this.xr;
         e.yr = this.yr;
         e.initLife(hero.maxLife * 0.3, null);
@@ -208,25 +169,7 @@ class EnemyGrenadeWorm extends en.Grenade {
         created.push(e);
         e = (cast en.Mob.createSideKick(hero, "S_HeroWorm", this.cx, this.cy, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0)) : en.mob.S_HeroWorm);
         var eCd3: tool.Cooldown = e.cd;
-        var var286: Float = Math.ffloor(99999.0 * e.cd.baseFps * 1000.0) / 1000.0;
-        var get4: tool.Cooldown.CdInst = eCd3.fastCheck.get(-2071986176);
-        if (get4 == null || !(var286 < get4.frames) || !false) {
-            if (var286 <= 0.0 && get4 != null) {
-                if (get4 != null) {
-                    eCd3.cdList.remove(get4);
-                    get4.frames = 0.0;
-                    eCd3.fastCheck.remove(get4.k);
-                }
-            } else {
-                if (get4 != null) {
-                    get4.frames = var286;
-                } else {
-                    cdInst3 = new tool.Cooldown.CdInst(-2071986176, var286);
-                    eCd3.fastCheck.set(-2071986176, cdInst3);
-                    eCd3.cdList.push(cdInst3);
-                }
-            }
-        }
+        eCd3._setF(-2071986176, 99999.0 * e.cd.baseFps, false);
         e.xr = this.xr;
         e.yr = this.yr;
         e.initLife(hero.maxLife * 0.3, null);

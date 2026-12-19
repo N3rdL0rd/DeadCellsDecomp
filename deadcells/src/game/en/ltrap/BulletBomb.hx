@@ -129,11 +129,6 @@ class BulletBomb extends en.LevelTrap {
         var var43: Float;
         var var49: Float;
         var var57: Float;
-        var var22: Bool;
-        var var80: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var96: Bool;
         super.fixedUpdate();
         if (this.shootSkill.isReady()) {
             if (this._team == null) {
@@ -159,38 +154,7 @@ class BulletBomb extends en.LevelTrap {
                 }
             }
         }
-        if (this.scount > 0) {
-            var cd2: tool.Cooldown = this.cd;
-            var var73: Float = 0.3 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(966787072)) {
-                var22 = true;
-            } else {
-                var80 = Math.ffloor(var73 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(966787072);
-                if (get2 == null || !(var80 < get2.frames) || !false) {
-                    if (var80 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var80;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(966787072, var80);
-                            cd2.fastCheck.set(966787072, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var22 = false;
-            }
-            var96 = !var22;
-        } else {
-            var96 = false;
-        }
-        if (var96) {
+        if (this.scount > 0 && !this.cd._hasSetF(966787072, 0.3 * this.cd.baseFps, false)) {
             this.shoot();
             this.scount--;
         }

@@ -43,9 +43,6 @@ class ScoringGuy extends en.inter.Npc {
         var cd3: tool.Cooldown;
         var get2: tool.Cooldown.CdInst;
         var var20: Float;
-        var var49: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         super.onActivate(by, lp);
         var random2: Int = Std.random(2);
         var var28: String = switch (random2) {
@@ -64,25 +61,7 @@ class ScoringGuy extends en.inter.Npc {
                 } else {
                     var20 = get2.frames;
                 }
-                var49 = Math.ffloor(var20 / this.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
-                get3 = cd2.fastCheck.get(226492416);
-                if (get3 == null || !(var49 < get3.frames) || !false) {
-                    if (var49 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            cd2.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            cd2.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var49;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(226492416, var49);
-                            cd2.fastCheck.set(226492416, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
+                cd2._setF(226492416, var20 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                 this.lastSay.hideBg();
                 this.lastSay.tf.set_textColor(16777215);
             }

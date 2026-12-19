@@ -95,9 +95,6 @@ class CollectorSpikeBall extends Entity {
         var relativeTo21: Entity;
         var relativeTo22: Entity;
         var var678: Bool;
-        var var683: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var var699: Bool;
         var ang2: Float;
         super.fixedUpdate();
@@ -300,25 +297,7 @@ class CollectorSpikeBall extends Entity {
                 if (o1Cd.fastCheck.exists(var673)) {
                     var678 = true;
                 } else {
-                    var683 = Math.ffloor(var676 * 1000.0) / 1000.0;
-                    get2 = o1Cd.fastCheck.get(var673);
-                    if (get2 == null || !(var683 < get2.frames) || !false) {
-                        if (var683 <= 0.0 && get2 != null) {
-                            if (get2 != null) {
-                                o1Cd.cdList.remove(get2);
-                                get2.frames = 0.0;
-                                o1Cd.fastCheck.remove(get2.k);
-                            }
-                        } else {
-                            if (get2 != null) {
-                                get2.frames = var683;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(var673, var683);
-                                o1Cd.fastCheck.set(var673, cdInst);
-                                o1Cd.cdList.push(cdInst);
-                            }
-                        }
-                    }
+                    o1Cd._setF(var673, var676, false);
                     var678 = false;
                 }
                 var699 = !var678;

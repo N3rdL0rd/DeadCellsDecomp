@@ -837,7 +837,6 @@ class RedTeleporter extends en.Interactive {
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
-        var cdInst: tool.Cooldown.CdInst;
         var var29: Room;
         var var30: LevelMap;
         var var99: Room;
@@ -849,25 +848,7 @@ class RedTeleporter extends en.Interactive {
         super.onActivate(by, lp);
         if (!by.inventory.hasItem("TeleportKey")) {
             var cd2: tool.Cooldown = this.cd;
-            var var46: Float = Math.ffloor(0.7 * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(641728512);
-            if (get2 == null || !(var46 < get2.frames) || !false) {
-                if (var46 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var46;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(641728512, var46);
-                        cd2.fastCheck.set(641728512, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(641728512, 0.7 * this.cd.baseFps, false);
             this._level.fx.electricPillar((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 24.0, 60.0, 2071776);
             var audioRecv = this._level.lAudio;
             var loader: hxd.res.Loader = hxd.Res.get_loader();
@@ -920,10 +901,6 @@ class RedTeleporter extends en.Interactive {
     }
 
     public override function postUpdate(): Void {
-        var var12: Bool;
-        var var61: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         super.postUpdate();
         var spr2: HSprite = this.spr;
         spr2.posChanged = true;
@@ -933,33 +910,7 @@ class RedTeleporter extends en.Interactive {
             var var45: Float = tool.Cooldown.inlineL243(spr3.y, Math.random() * 2.0 * (Std.random(2) * 2 - 1), this.cd, 641728512);
             spr3.posChanged = true;
             spr3.y = var45;
-            var cd2: tool.Cooldown = this.cd;
-            var var54: Float = (0.06 + Math.random() * 0.09) * this.cd.baseFps;
-            if (cd2.fastCheck.exists(146800640)) {
-                var12 = true;
-            } else {
-                var61 = Math.ffloor(var54 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(146800640);
-                if (get2 == null || !(var61 < get2.frames) || !false) {
-                    if (var61 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var61;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(146800640, var61);
-                            cd2.fastCheck.set(146800640, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var12 = false;
-            }
-            if (!var12) {
+            if (!this.cd._hasSetF(146800640, (0.06 + Math.random() * 0.09) * this.cd.baseFps, false)) {
                 FlashLight.create(this._level, (this.cx + this.xr) * 24.0 + Math.random() * 10.0 * (Std.random(2) * 2 - 1), (this.cy + this.yr) * 24.0 - Math.random() * this.hei, 2071776, 72.0, 1.0 + Math.random() * 2.0, null, null);
             }
         }

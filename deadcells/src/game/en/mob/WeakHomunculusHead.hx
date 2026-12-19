@@ -44,8 +44,6 @@ class WeakHomunculusHead extends Entity {
     public var moveSoundToggle: Bool;
 
     public function new(lvl: pr.Level, x: Int, y: Int, body: en.mob.BootlegHomunculus, skillInf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, attachedToBody: Bool) {
-        var cdInst: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         this.wallClimbing = false;
         this.jumpExtra = 0;
         this.accelFactor = 0.0;
@@ -73,45 +71,9 @@ class WeakHomunculusHead extends Entity {
         super.setSurvivalTier(var52);
         super.setTacticTier(var52);
         var cd2: tool.Cooldown = this.cd;
-        var var59: Float = Math.ffloor(0.28 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(801112064);
-        if (get2 == null || !(var59 < get2.frames) || !false) {
-            if (var59 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var59;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(801112064, var59);
-                    cd2.fastCheck.set(801112064, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(801112064, 0.28 * this.cd.baseFps, false);
         var cd3: tool.Cooldown = this.cd;
-        var var84: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(803209216);
-        if (get3 == null || !(var84 < get3.frames) || !false) {
-            if (var84 <= 0.0 && get3 != null) {
-                if (get3 != null) {
-                    cd3.cdList.remove(get3);
-                    get3.frames = 0.0;
-                    cd3.fastCheck.remove(get3.k);
-                }
-            } else {
-                if (get3 != null) {
-                    get3.frames = var84;
-                } else {
-                    cdInst2 = new tool.Cooldown.CdInst(803209216, var84);
-                    cd3.fastCheck.set(803209216, cdInst2);
-                    cd3.cdList.push(cdInst2);
-                }
-            }
-        }
+        cd3._setF(803209216, 99999.0 * this.cd.baseFps, false);
     }
 
     public override function shouldSave(): Bool {
@@ -454,7 +416,6 @@ class WeakHomunculusHead extends Entity {
     }
 
     public function dash(dir: Int): Void {
-        var cdInst: tool.Cooldown.CdInst;
         var var2: Int = (dir >= 0 ? 1 : -1);
         if (this.onDirChange != null && this.dir != var2) {
             this.onDirChange(var2);
@@ -462,32 +423,12 @@ class WeakHomunculusHead extends Entity {
         this.dir = var2;
         this.collisionMode = CollisionMode.Normal;
         var cd2: tool.Cooldown = this.cd;
-        var var24: Float = Math.ffloor(0.2 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1170210816);
-        if (get2 == null || !(var24 < get2.frames) || !false) {
-            if (var24 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var24;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1170210816, var24);
-                    cd2.fastCheck.set(1170210816, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(1170210816, 0.2 * this.cd.baseFps, false);
     }
 
     public function comeBack(): Void {
         var var25: Int;
-        var cdInst: tool.Cooldown.CdInst;
         var a: Float;
-        var cdInst2: tool.Cooldown.CdInst;
         if (this.life <= 0 || this.destroyed || this.cd.fastCheck.exists(1166016512)) {
             return;
         }
@@ -503,32 +444,9 @@ class WeakHomunculusHead extends Entity {
         this.comeBackDir = var25;
         this.victim = null;
         var cd2: tool.Cooldown = this.cd;
-        var var43: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1166016512);
-        if (get2 == null || !(var43 < get2.frames) || !false) {
-            if (var43 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var43;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1166016512, var43);
-                    cd2.fastCheck.set(1166016512, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(1166016512, 99999.0 * this.cd.baseFps, false);
         var cd3: tool.Cooldown = this.cd;
-        var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(1170210816);
-        if (get3 != null) {
-            cd3.cdList.remove(get3);
-            get3.frames = 0.0;
-            cd3.fastCheck.remove(get3.k);
-        }
+        cd3._unsetK(1170210816);
         var body3: en.mob.BootlegHomunculus = this.body;
         if (body3 == null) {
             a = 0.0;
@@ -537,25 +455,7 @@ class WeakHomunculusHead extends Entity {
         }
         super.bump(-Math.cos(a) * 0.5, -Math.sin(a) * 0.5, null);
         var cd4: tool.Cooldown = this.cd;
-        var var109: Float = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get4: tool.Cooldown.CdInst = cd4.fastCheck.get(1172307968);
-        if (get4 == null || !(var109 < get4.frames) || !false) {
-            if (var109 <= 0.0 && get4 != null) {
-                if (get4 != null) {
-                    cd4.cdList.remove(get4);
-                    get4.frames = 0.0;
-                    cd4.fastCheck.remove(get4.k);
-                }
-            } else {
-                if (get4 != null) {
-                    get4.frames = var109;
-                } else {
-                    cdInst2 = new tool.Cooldown.CdInst(1172307968, var109);
-                    cd4.fastCheck.set(1172307968, cdInst2);
-                    cd4.cdList.push(cdInst2);
-                }
-            }
-        }
+        cd4._setF(1172307968, 0.3 * this.cd.baseFps, false);
     }
 
     public function isAttachedToVictim(): Bool {
@@ -570,16 +470,10 @@ class WeakHomunculusHead extends Entity {
     }
 
     public override function onLand(floors: Float): Void {
-        var cdInst: tool.Cooldown.CdInst;
         super.onLand(floors);
         if (this.cd.fastCheck.exists(801112064)) {
             var cd2: tool.Cooldown = this.cd;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(801112064);
-            if (get2 != null) {
-                cd2.cdList.remove(get2);
-                get2.frames = 0.0;
-                cd2.fastCheck.remove(get2.k);
-            }
+            cd2._unsetK(801112064);
         }
         if (this.hasMoveSounds) {
             var audioTmp1 = this._level.lAudio;
@@ -591,25 +485,7 @@ class WeakHomunculusHead extends Entity {
         }
         if (floors >= 1.0) {
             var cd3: tool.Cooldown = this.cd;
-            var var58: Float = Math.ffloor(0.15 * this.cd.baseFps * 1000.0) / 1000.0;
-            var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(255852544);
-            if (get3 == null || !(var58 < get3.frames) || !false) {
-                if (var58 <= 0.0 && get3 != null) {
-                    if (get3 != null) {
-                        cd3.cdList.remove(get3);
-                        get3.frames = 0.0;
-                        cd3.fastCheck.remove(get3.k);
-                    }
-                } else {
-                    if (get3 != null) {
-                        get3.frames = var58;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(255852544, var58);
-                        cd3.fastCheck.set(255852544, cdInst);
-                        cd3.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd3._setF(255852544, 0.15 * this.cd.baseFps, false);
             this._level.viewport.shakeS(0.3, 0.5, 0.4);
             this._level.fx.homunculusLand((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.color);
             this._level.fx.landDirt((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0);
@@ -711,12 +587,6 @@ class WeakHomunculusHead extends Entity {
         var lAudio2: LevelAudio;
         var var73: hxd.res.Sound;
         var moveSoundToggle2: Bool;
-        var cd4: tool.Cooldown;
-        var var459: Float;
-        var var463: Bool;
-        var get4: tool.Cooldown.CdInst;
-        var cdInst3: tool.Cooldown.CdInst;
-        var var484: Bool;
         var var494: Float;
         var var497: Bool;
         var fx4: Fx;
@@ -735,14 +605,10 @@ class WeakHomunculusHead extends Entity {
         var var577: Float;
         var var78: Bool;
         var cd5: tool.Cooldown;
-        var var589: Float;
-        var get5: tool.Cooldown.CdInst;
-        var cdInst4: tool.Cooldown.CdInst;
         var e11: Event;
         var var620: Float;
         var var83: Bool;
         var cd6: tool.Cooldown;
-        var get6: tool.Cooldown.CdInst;
         var rotation2: Float;
         var var636: Float;
         var var639: LevelMap;
@@ -895,11 +761,6 @@ class WeakHomunculusHead extends Entity {
         var var1317: pr.Game;
         var ftime5: Float;
         var var1325: Float;
-        var var1342: Bool;
-        var var1347: Float;
-        var get7: tool.Cooldown.CdInst;
-        var cdInst5: tool.Cooldown.CdInst;
-        var var1368: Bool;
         var var1678: Bool;
         var var1688: Float;
         var cx10: Int;
@@ -1398,39 +1259,7 @@ class WeakHomunculusHead extends Entity {
                 moveSoundToggle2 = this.moveSoundToggle;
                 this.moveSoundToggle = !moveSoundToggle2;
             }
-            if (this.visible) {
-                cd4 = this.cd;
-                var459 = 0.03 * this.cd.baseFps;
-                if (cd4.fastCheck.exists(377487360)) {
-                    var463 = true;
-                } else {
-                    var12 = Math.ffloor(var459 * 1000.0);
-                    var12 /= 1000.0;
-                    get4 = cd4.fastCheck.get(377487360);
-                    if (get4 == null || !(var12 < get4.frames) || !false) {
-                        if (var12 <= 0.0 && get4 != null) {
-                            if (get4 != null) {
-                                cd4.cdList.remove(get4);
-                                get4.frames = 0.0;
-                                cd4.fastCheck.remove(get4.k);
-                            }
-                        } else {
-                            if (get4 != null) {
-                                get4.frames = var12;
-                            } else {
-                                cdInst3 = new tool.Cooldown.CdInst(377487360, var12);
-                                cd4.fastCheck.set(377487360, cdInst3);
-                                cd4.cdList.push(cdInst3);
-                            }
-                        }
-                    }
-                    var463 = false;
-                }
-                var484 = !var463;
-            } else {
-                var484 = false;
-            }
-            if (var484) {
+            if (this.visible && !this.cd._hasSetF(377487360, 0.03 * this.cd.baseFps, false)) {
                 this._level.fx.tailLine(this, 16208154, 0.5, 1.0, 0.6);
                 var494 = this.dx + this.bdx;
                 var11 = (var494 < 0.0 ? -var494 : var494);
@@ -1521,25 +1350,7 @@ class WeakHomunculusHead extends Entity {
             }
             if (var78 && !this.cd.fastCheck.exists(1908408320)) {
                 cd5 = this.cd;
-                var589 = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-                get5 = cd5.fastCheck.get(1908408320);
-                if (get5 == null || !(var589 < get5.frames) || !false) {
-                    if (var589 <= 0.0 && get5 != null) {
-                        if (get5 != null) {
-                            cd5.cdList.remove(get5);
-                            get5.frames = 0.0;
-                            cd5.fastCheck.remove(get5.k);
-                        }
-                    } else {
-                        if (get5 != null) {
-                            get5.frames = var589;
-                        } else {
-                            cdInst4 = new tool.Cooldown.CdInst(1908408320, var589);
-                            cd5.fastCheck.set(1908408320, cdInst4);
-                            cd5.cdList.push(cdInst4);
-                        }
-                    }
-                }
+                cd5._setF(1908408320, 99999.0 * this.cd.baseFps, false);
                 var audioTmp3 = this._level.lAudio;
                 var loaderTmp3 = hxd.Res.get_loader();
                 e11 = audioTmp3.playEvent((cast loaderTmp3.loadCache("sfx/enm/intro_slime_move_loop.wav", hxd.res.Sound) : hxd.res.Sound), 0.7, null, null);
@@ -1619,12 +1430,7 @@ class WeakHomunculusHead extends Entity {
             }
             if (var83) {
                 cd6 = this.cd;
-                get6 = cd6.fastCheck.get(1908408320);
-                if (get6 != null) {
-                    cd6.cdList.remove(get6);
-                    get6.frames = 0.0;
-                    cd6.fastCheck.remove(get6.k);
-                }
+                cd6._unsetK(1908408320);
             }
             if (this.wallClimbing) {
                 rotation2 = this.rotation;
@@ -2181,38 +1987,7 @@ class WeakHomunculusHead extends Entity {
             e2.posChanged = true;
             e2.scaleY = bodyScale9 * (1.0 + 0.3 * var1325 + (!fallStretch ? 0.0 : 0.2));
         }
-        if (this.eye.visible) {
-            var cd7: tool.Cooldown = this.cd;
-            var var1338: Float = 0.02 * this.cd.baseFps;
-            if (cd7.fastCheck.exists(1910505472)) {
-                var1342 = true;
-            } else {
-                var1347 = Math.ffloor(var1338 * 1000.0) / 1000.0;
-                get7 = cd7.fastCheck.get(1910505472);
-                if (get7 == null || !(var1347 < get7.frames) || !false) {
-                    if (var1347 <= 0.0 && get7 != null) {
-                        if (get7 != null) {
-                            cd7.cdList.remove(get7);
-                            get7.frames = 0.0;
-                            cd7.fastCheck.remove(get7.k);
-                        }
-                    } else {
-                        if (get7 != null) {
-                            get7.frames = var1347;
-                        } else {
-                            cdInst5 = new tool.Cooldown.CdInst(1910505472, var1347);
-                            cd7.fastCheck.set(1910505472, cdInst5);
-                            cd7.cdList.push(cdInst5);
-                        }
-                    }
-                }
-                var1342 = false;
-            }
-            var1368 = !var1342;
-        } else {
-            var1368 = false;
-        }
-        if (var1368) {
+        if (this.eye.visible && !this.cd._hasSetF(1910505472, 0.02 * this.cd.baseFps, false)) {
             var assetsFxTile: tool.FxTileCache = Assets.fxTile;
             var p: HParticle = this.pool.alloc(this.fxSb, assetsFxTile._fxDotWhite[Std.random(assetsFxTile._fxDotWhite.length)], Math.random() * 2.0 * (Std.random(2) * 2 - 1), Math.random() * 1.6 * (Std.random(2) * 2 - 1) + 3.0, false, null, null);
             var body2: en.mob.BootlegHomunculus = this.body;
@@ -2348,53 +2123,15 @@ class WeakHomunculusHead extends Entity {
     }
 
     public override function onTouchWall(wDir: Int): Void {
-        var cdInst: tool.Cooldown.CdInst;
         super.onTouchWall(wDir);
         var cd2: tool.Cooldown = this.cd;
-        var var19: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1912602624);
-        if (get2 == null || !(var19 < get2.frames) || !false) {
-            if (var19 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var19;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1912602624, var19);
-                    cd2.fastCheck.set(1912602624, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(1912602624, 99999.0 * this.cd.baseFps, false);
     }
 
     public override function onTouchGround(): Void {
-        var cdInst: tool.Cooldown.CdInst;
         super.onTouchGround();
         var cd2: tool.Cooldown = this.cd;
-        var var18: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1912602624);
-        if (get2 == null || !(var18 < get2.frames) || !false) {
-            if (var18 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var18;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1912602624, var18);
-                    cd2.fastCheck.set(1912602624, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(1912602624, 99999.0 * this.cd.baseFps, false);
     }
 
     public override function fixedUpdate(): Void {
@@ -2647,32 +2384,15 @@ class WeakHomunculusHead extends Entity {
         var var1053: Float;
         var atk: tool.atk.AttackData;
         var cd4: tool.Cooldown;
-        var var1078: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var cd5: tool.Cooldown;
-        var get4: tool.Cooldown.CdInst;
         var cd6: tool.Cooldown;
-        var get5: tool.Cooldown.CdInst;
         var cd7: tool.Cooldown;
-        var var1142: Float;
-        var get6: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var cd8: tool.Cooldown;
-        var var1171: Float;
-        var get7: tool.Cooldown.CdInst;
-        var cdInst3: tool.Cooldown.CdInst;
         var var1207: Float;
         var var1209: Float;
         var var1219: Float;
         var var1234: Float;
         var var1243: Bool;
-        var cd9: tool.Cooldown;
-        var var1258: Float;
-        var var1262: Bool;
-        var var1267: Float;
-        var get8: tool.Cooldown.CdInst;
-        var cdInst4: tool.Cooldown.CdInst;
         var a: tool.atk.AttackData;
         if (this.cd.fastCheck.exists(1170210816)) {
             this.bdx = this.dir * 0.95;
@@ -2735,12 +2455,7 @@ class WeakHomunculusHead extends Entity {
         }
         if (var25 && !this.cd.fastCheck.exists(1172307968)) {
             var cd2: tool.Cooldown = this.cd;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1166016512);
-            if (get2 != null) {
-                cd2.cdList.remove(get2);
-                get2.frames = 0.0;
-                cd2.fastCheck.remove(get2.k);
-            }
+            cd2._unsetK(1166016512);
             this.onReattach();
         }
         if (!this.onHead && this.victim == null && !this.cd.fastCheck.exists(1914699776) && (!this.cd.fastCheck.exists(1912602624) || this.cd.fastCheck.exists(1166016512))) {
@@ -3514,84 +3229,20 @@ class WeakHomunculusHead extends Entity {
                 tool.atk.AttackUtils.hit(atk, e);
                 if (atk.isSuccess() && !Std.is(e, en.PerfectDodgeCollision)) {
                     cd4 = this.cd;
-                    var1078 = Math.ffloor(cast(this.skillInf.props.duration, Float) * this.cd.baseFps * 1000.0) / 1000.0;
-                    get3 = cd4.fastCheck.get(1916796928);
-                    if (get3 == null || !(var1078 < get3.frames) || !false) {
-                        if (var1078 <= 0.0 && get3 != null) {
-                            if (get3 != null) {
-                                cd4.cdList.remove(get3);
-                                get3.frames = 0.0;
-                                cd4.fastCheck.remove(get3.k);
-                            }
-                        } else {
-                            if (get3 != null) {
-                                get3.frames = var1078;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(1916796928, var1078);
-                                cd4.fastCheck.set(1916796928, cdInst);
-                                cd4.cdList.push(cdInst);
-                            }
-                        }
-                    }
+                    cd4._setF(1916796928, cast(this.skillInf.props.duration, Float) * this.cd.baseFps, false);
                     this.victim = e;
                     this.collisionMode = CollisionMode.None;
                     if (cast(this.skillInf.props.duration2, Float) > 0.0) {
                         this.victim.setAffectS(15, cast(this.skillInf.props.duration2, Float));
                     }
                     cd5 = this.cd;
-                    get4 = cd5.fastCheck.get(1170210816);
-                    if (get4 != null) {
-                        cd5.cdList.remove(get4);
-                        get4.frames = 0.0;
-                        cd5.fastCheck.remove(get4.k);
-                    }
+                    cd5._unsetK(1170210816);
                     cd6 = this.cd;
-                    get5 = cd6.fastCheck.get(1166016512);
-                    if (get5 != null) {
-                        cd6.cdList.remove(get5);
-                        get5.frames = 0.0;
-                        cd6.fastCheck.remove(get5.k);
-                    }
+                    cd6._unsetK(1166016512);
                     cd7 = this.cd;
-                    var1142 = Math.ffloor(cast(this.skillInf.props.tick, Float) * this.cd.baseFps * 1000.0) / 1000.0;
-                    get6 = cd7.fastCheck.get(1918894080);
-                    if (get6 == null || !(var1142 < get6.frames) || !false) {
-                        if (var1142 <= 0.0 && get6 != null) {
-                            if (get6 != null) {
-                                cd7.cdList.remove(get6);
-                                get6.frames = 0.0;
-                                cd7.fastCheck.remove(get6.k);
-                            }
-                        } else {
-                            if (get6 != null) {
-                                get6.frames = var1142;
-                            } else {
-                                cdInst2 = new tool.Cooldown.CdInst(1918894080, var1142);
-                                cd7.fastCheck.set(1918894080, cdInst2);
-                                cd7.cdList.push(cdInst2);
-                            }
-                        }
-                    }
+                    cd7._setF(1918894080, cast(this.skillInf.props.tick, Float) * this.cd.baseFps, false);
                     cd8 = this.cd;
-                    var1171 = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-                    get7 = cd8.fastCheck.get(1914699776);
-                    if (get7 == null || !(var1171 < get7.frames) || !false) {
-                        if (var1171 <= 0.0 && get7 != null) {
-                            if (get7 != null) {
-                                cd8.cdList.remove(get7);
-                                get7.frames = 0.0;
-                                cd8.fastCheck.remove(get7.k);
-                            }
-                        } else {
-                            if (get7 != null) {
-                                get7.frames = var1171;
-                            } else {
-                                cdInst3 = new tool.Cooldown.CdInst(1914699776, var1171);
-                                cd8.fastCheck.set(1914699776, cdInst3);
-                                cd8.cdList.push(cdInst3);
-                            }
-                        }
-                    }
+                    cd8._setF(1914699776, 99999.0 * this.cd.baseFps, false);
                 }
             }
         }
@@ -3628,33 +3279,7 @@ class WeakHomunculusHead extends Entity {
             var victim2: Entity = this.victim;
             if (victim2.life > 0 && !victim2.destroyed) {
                 super.cancelVelocities();
-                cd9 = this.cd;
-                var1258 = cast(this.skillInf.props.tick, Float) * this.cd.baseFps;
-                if (cd9.fastCheck.exists(1918894080)) {
-                    var1262 = true;
-                } else {
-                    var1267 = Math.ffloor(var1258 * 1000.0) / 1000.0;
-                    get8 = cd9.fastCheck.get(1918894080);
-                    if (get8 == null || !(var1267 < get8.frames) || !false) {
-                        if (var1267 <= 0.0 && get8 != null) {
-                            if (get8 != null) {
-                                cd9.cdList.remove(get8);
-                                get8.frames = 0.0;
-                                cd9.fastCheck.remove(get8.k);
-                            }
-                        } else {
-                            if (get8 != null) {
-                                get8.frames = var1267;
-                            } else {
-                                cdInst4 = new tool.Cooldown.CdInst(1918894080, var1267);
-                                cd9.fastCheck.set(1918894080, cdInst4);
-                                cd9.cdList.push(cdInst4);
-                            }
-                        }
-                    }
-                    var1262 = false;
-                }
-                if (!var1262) {
+                if (!this.cd._hasSetF(1918894080, cast(this.skillInf.props.tick, Float) * this.cd.baseFps, false)) {
                     a = tool.atk.AttackUtils.createFromMob(this.body, cast(this.skillInf.props.dps, Int) * cast(this.skillInf.props.tick, Float), null);
                     a.addTags([7, 4, 9]);
                     tool.atk.AttackUtils.hit(a, this.victim);

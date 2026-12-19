@@ -91,36 +91,8 @@ class BoneThrowerBullet extends en.Bullet {
     }
 
     public override function fixedUpdate(): Void {
-        var var9: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         super.fixedUpdate();
-        var cd2: tool.Cooldown = this.cd;
-        var var19: Float = 0.03 * this.cd.baseFps;
-        if (cd2.fastCheck.exists(1725956096)) {
-            var9 = true;
-        } else {
-            var var22: Float = Math.ffloor(var19 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1725956096);
-            if (get2 == null || !(var22 < get2.frames) || !false) {
-                if (var22 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var22;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(1725956096, var22);
-                        cd2.fastCheck.set(1725956096, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
-            var9 = false;
-        }
-        if (!var9) {
+        if (!this.cd._hasSetF(1725956096, 0.03 * this.cd.baseFps, false)) {
             this._level.fx.boneSmoke((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 5987163);
         }
     }

@@ -1232,16 +1232,6 @@ class WallEgg extends en.Interactive {
         var var209: pr.Game;
         var ftime3: Float;
         var var218: Float;
-        var var27: Bool;
-        var var242: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var260: Bool;
-        var var291: Bool;
-        var var296: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
-        var var316: Bool;
         super.postUpdate();
         if (this.mobData != null) {
             var spd: Float = (this.cd.fastCheck.exists(870318080) ? 3.0 : 0.5);
@@ -1332,72 +1322,10 @@ class WallEgg extends en.Interactive {
             e.e.set_visible(this.mobData == null);
             i++;
         }
-        if (this.mobData == null) {
-            var cd2: tool.Cooldown = this.cd;
-            var var234: Float = (0.3 + Math.random() * 2.7) * this.cd.baseFps;
-            if (cd2.fastCheck.exists(872415232)) {
-                var27 = true;
-            } else {
-                var242 = Math.ffloor(var234 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(872415232);
-                if (get2 == null || !(var242 < get2.frames) || !false) {
-                    if (var242 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var242;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(872415232, var242);
-                            cd2.fastCheck.set(872415232, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var27 = false;
-            }
-            var260 = !var27;
-        } else {
-            var260 = false;
-        }
-        if (var260) {
+        if (this.mobData == null && !this.cd._hasSetF(872415232, (0.3 + Math.random() * 2.7) * this.cd.baseFps, false)) {
             this._level.fx.gibDrop((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null);
         }
-        if (this.mobData != null) {
-            var cd3: tool.Cooldown = this.cd;
-            var var287: Float = (2.0 + Math.random() * 3.0) * this.cd.baseFps;
-            if (cd3.fastCheck.exists(872415232)) {
-                var291 = true;
-            } else {
-                var296 = Math.ffloor(var287 * 1000.0) / 1000.0;
-                get3 = cd3.fastCheck.get(872415232);
-                if (get3 == null || !(var296 < get3.frames) || !false) {
-                    if (var296 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            cd3.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            cd3.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var296;
-                        } else {
-                            cdInst2 = new tool.Cooldown.CdInst(872415232, var296);
-                            cd3.fastCheck.set(872415232, cdInst2);
-                            cd3.cdList.push(cdInst2);
-                        }
-                    }
-                }
-                var291 = false;
-            }
-            var316 = !var291;
-        } else {
-            var316 = false;
-        }
-        if (var316) {
+        if (this.mobData != null && !this.cd._hasSetF(872415232, (2.0 + Math.random() * 3.0) * this.cd.baseFps, false)) {
             this._level.fx.gibDrop((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null);
         }
     }
@@ -2588,12 +2516,6 @@ class WallEgg extends en.Interactive {
         var cd2: tool.Cooldown;
         var var708: Float;
         var baseFps2: Float;
-        var var715: Float;
-        var fastCheck2: haxe.ds.IntMap<Dynamic>;
-        var get2: tool.Cooldown.CdInst;
-        var cdList2: Array<tool.Cooldown.CdInst>;
-        var cdInst: tool.Cooldown.CdInst;
-        var fastCheck3: haxe.ds.IntMap<Dynamic>;
         super.fixedUpdate();
         if (this.mobData != null && this.isOnScreen && !this.cd.fastCheck.exists(870318080)) {
             for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 60929) : Array<en.Hero>)) {
@@ -3197,28 +3119,7 @@ class WallEgg extends en.Interactive {
                     cd2 = this.cd;
                     var708 = en.inter.WallEgg.HATCH_DURATION * (0.6 + Math.random() * 0.9);
                     baseFps2 = cd2.baseFps;
-                    var715 = Math.ffloor(var708 * cd2.baseFps * 1000.0) / 1000.0;
-                    fastCheck2 = cd3.fastCheck;
-                    get2 = cd3.fastCheck.get(870318080);
-                    if (get2 == null || !(var715 < get2.frames) || !false) {
-                        if (var715 <= 0.0 && get2 != null) {
-                            if (get2 != null) {
-                                cdList2 = cast cd3.cdList;
-                                cd3.cdList.remove(get2);
-                                get2.frames = 0.0;
-                                cd3.fastCheck.remove(get2.k);
-                            }
-                        } else {
-                            if (get2 != null) {
-                                get2.frames = var715;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(870318080, var715);
-                                fastCheck3 = cd3.fastCheck;
-                                cd3.fastCheck.set(870318080, cdInst);
-                                cd3.cdList.push(cdInst);
-                            }
-                        }
-                    }
+                    cd3._setF(870318080, var708 * cd2.baseFps, false);
                     break;
                 }
             }

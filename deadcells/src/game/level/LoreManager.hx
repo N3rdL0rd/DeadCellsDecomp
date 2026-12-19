@@ -238,43 +238,13 @@ class LoreManager implements hxbit.Serializable {
                     height = eInf.hei;
                     e.onUpdate = () -> {
         var emitters2: Bool;
-        var var58: CdInst;
         var cd2: Cooldown = e.cd;
         var cd3: Cooldown = e.cd;
         var var35: Float = (0.3 + Math.random() * 0.5) * cd3.baseFps;
         if (cd2.fastCheck.exists(239075328)) {
             emitters2 = true;
         } else {
-            var var39: Float = Math.ffloor(var35 * 1000.0) / 1000.0;
-            var var14: CdInst = cd2._getCdObject(239075328);
-            if (var14 == null || !(var39 < var14.frames) || !false) {
-                if (var39 <= 0.0) {
-                    if (var14 != null) {
-                        cd2.cdList.remove(var14);
-                        var14.frames = 0.0;
-                        var14.cb = null;
-                        cd2.fastCheck.remove(var14.k);
-                    }
-                } else {
-                    cd2.fastCheck.set(239075328, true);
-                    if (var14 != null) {
-                        var14.frames = var39;
-                    } else {
-                        cd2.cdList.push(new CdInst(239075328, var39));
-                    }
-                }
-                if (null != null) {
-                    if (var39 <= 0.0) {
-                        (null : () -> Dynamic)();
-                    } else {
-                        var58 = cd2._getCdObject(239075328);
-                        if (var58 == null) {
-                            throw 'cannot bind onComplete(${239075328}): cooldown ${239075328} isn\'t running';
-                        }
-                        var58.cb = null;
-                    }
-                }
-            }
+            cd2._setCd(239075328, var35, null);
             emitters2 = false;
         }
         if (!emitters2) {
@@ -1299,8 +1269,6 @@ class LoreManager implements hxbit.Serializable {
         var cd3: tool.Cooldown;
         var get2: tool.Cooldown.CdInst;
         var var19: Float;
-        var var45: Float;
-        var get3: tool.Cooldown.CdInst;
         var cdInst: tool.Cooldown.CdInst;
         var get4: String = Lang.t.get(s, null);
         var life2: Int = e.life;
@@ -1315,25 +1283,7 @@ class LoreManager implements hxbit.Serializable {
                 } else {
                     var19 = get2.frames;
                 }
-                var45 = Math.ffloor(var19 / e.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
-                get3 = cd2.fastCheck.get(226492416);
-                if (get3 == null || !(var45 < get3.frames) || !false) {
-                    if (var45 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            cd2.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            cd2.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var45;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(226492416, var45);
-                            cd2.fastCheck.set(226492416, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
+                cd2._setF(226492416, var19 / e.cd.baseFps * 0.7 * cd3.baseFps, false);
                 e.lastSay.hideBg();
                 e.lastSay.tf.set_textColor(16777215);
             }
@@ -1427,25 +1377,7 @@ class LoreManager implements hxbit.Serializable {
         this.gc.cm.__add(function() {
         var cdInst: tool.Cooldown.CdInst;
         var byCd: tool.Cooldown = by.cd;
-        var var18: Float = Math.ffloor(0.15 * by.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = byCd.fastCheck.get(538968064);
-        if (get2 == null || !(var18 < get2.frames) || !false) {
-            if (var18 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    byCd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    byCd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var18;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(538968064, var18);
-                    byCd.fastCheck.set(538968064, cdInst);
-                    byCd.cdList.push(cdInst);
-                }
-            }
-        }
+        byCd._setF(538968064, 0.15 * by.cd.baseFps, false);
     }, 0, null);
         this.gc.cm.__add(() -> by.lookAt(e), 0, null);
     }
@@ -2026,9 +1958,6 @@ class LoreManager implements hxbit.Serializable {
         var hero5: en.Hero;
         var var126: Bool;
         var cd2: tool.Cooldown;
-        var var138: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         if (!this.cd.fastCheck.exists(-1749024768) && pr.Game.ME.hero != null) {
             var hero2: en.Hero = pr.Game.ME.hero;
             var49 = hero2.life > 0 && !hero2.destroyed;
@@ -2073,25 +2002,7 @@ class LoreManager implements hxbit.Serializable {
                 }
                 if (var126) {
                     cd2 = this.cd;
-                    var138 = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-                    get2 = cd2.fastCheck.get(-1749024768);
-                    if (get2 == null || !(var138 < get2.frames) || !false) {
-                        if (var138 <= 0.0 && get2 != null) {
-                            if (get2 != null) {
-                                cd2.cdList.remove(get2);
-                                get2.frames = 0.0;
-                                cd2.fastCheck.remove(get2.k);
-                            }
-                        } else {
-                            if (get2 != null) {
-                                get2.frames = var138;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(-1749024768, var138);
-                                cd2.fastCheck.set(-1749024768, cdInst);
-                                cd2.cdList.push(cdInst);
-                            }
-                        }
-                    }
+                    cd2._setF(-1749024768, 99999.0 * this.cd.baseFps, false);
                     this.get_fx().loreHint(pt.x, pt.y, 3117023, 1.0);
                     this.level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/gpfeedback/lore_room_ping.wav", hxd.res.Sound) : hxd.res.Sound), pt.x, pt.y, null, null, null);
                     break;
@@ -2395,42 +2306,12 @@ class LoreManager implements hxbit.Serializable {
 
     public static function __anon_32461(e: Emitter, __cx1: LoreManager, __cx2: Int, __cx3: Int, __cx4: Null<Float>, __cx5: Null<Float>): Void {
         var var10: Bool;
-        var var54: CdInst;
         var cd2: Cooldown = e.cd;
         var var32: Float = 0.03 * e.cd.baseFps;
         if (cd2.fastCheck.exists(239075328)) {
             var10 = true;
         } else {
-            var var35: Float = Math.ffloor(var32 * 1000.0) / 1000.0;
-            var var14: CdInst = cd2._getCdObject(239075328);
-            if (var14 == null || !(var35 < var14.frames) || !false) {
-                if (var35 <= 0.0) {
-                    if (var14 != null) {
-                        cd2.cdList.remove(var14);
-                        var14.frames = 0.0;
-                        var14.cb = null;
-                        cd2.fastCheck.remove(var14.k);
-                    }
-                } else {
-                    cd2.fastCheck.set(239075328, true);
-                    if (var14 != null) {
-                        var14.frames = var35;
-                    } else {
-                        cd2.cdList.push(new CdInst(239075328, var35));
-                    }
-                }
-                if (null != null) {
-                    if (var35 <= 0.0) {
-                        (null : () -> Dynamic)();
-                    } else {
-                        var54 = cd2._getCdObject(239075328);
-                        if (var54 == null) {
-                            throw 'cannot bind onComplete(${239075328}): cooldown ${239075328} isn\'t running';
-                        }
-                        var54.cb = null;
-                    }
-                }
-            }
+            cd2._setCd(239075328, var32, null);
             var10 = false;
         }
         if (!var10) {

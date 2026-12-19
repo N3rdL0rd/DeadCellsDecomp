@@ -189,9 +189,6 @@ class Tombstone extends tool.Cooldown.Weapon {
         var var78: Int;
         var tombstone: en.TombstoneEntity;
         var mobCd: tool.Cooldown;
-        var var100: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var owner2: en.Hero = this.owner;
         owner2.diminishingReturns[69] = 0;
         owner2.diminishingReturnsTimers[69] = 0.0;
@@ -219,25 +216,7 @@ class Tombstone extends tool.Cooldown.Weapon {
                 tombstone = new en.TombstoneEntity(mob._level, mob.cx, mob.cy - 2, this.item, this.owner, this.modelNum, Std.random(3), mob, ratio, wave, targetMobs);
                 tombstone.init();
                 mobCd = mob.cd;
-                var100 = Math.ffloor(cast(this.itemInf.props.duration2, Float) * 0.5 * mob.cd.baseFps * 1000.0) / 1000.0;
-                get2 = mobCd.fastCheck.get(1428160512);
-                if (get2 == null || !(var100 < get2.frames) || !false) {
-                    if (var100 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            mobCd.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            mobCd.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var100;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(1428160512, var100);
-                            mobCd.fastCheck.set(1428160512, cdInst);
-                            mobCd.cdList.push(cdInst);
-                        }
-                    }
-                }
+                mobCd._setF(1428160512, cast(this.itemInf.props.duration2, Float) * 0.5 * mob.cd.baseFps, false);
                 doomedOne = true;
             } else {
                 if (ratio <= 0.0) {
@@ -304,11 +283,6 @@ class Tombstone extends tool.Cooldown.Weapon {
     public override function hitFromWeapon(e: Entity, _cycle: Int = -1): Void {
         var var18: en.Mob;
         var var25: Bool;
-        var var29: Bool;
-        var var84: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var101: Bool;
         var var55: tool.Team.TeamMobIterator;
         var var162: tool.Team;
         var mob: en.Mob;
@@ -338,37 +312,7 @@ class Tombstone extends tool.Cooldown.Weapon {
         } else {
             var25 = false;
         }
-        if (var25) {
-            var ownerCd: tool.Cooldown = this.owner.cd;
-            if (ownerCd.fastCheck.exists(1423966208)) {
-                var29 = true;
-            } else {
-                var84 = Math.ffloor(1.0 * 1000.0) / 1000.0;
-                get2 = ownerCd.fastCheck.get(1423966208);
-                if (get2 == null || !(var84 < get2.frames) || !false) {
-                    if (var84 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            ownerCd.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            ownerCd.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var84;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(1423966208, var84);
-                            ownerCd.fastCheck.set(1423966208, cdInst);
-                            ownerCd.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var29 = false;
-            }
-            var101 = !var29;
-        } else {
-            var101 = false;
-        }
-        if (var101) {
+        if (var25 && !this.owner.cd._hasSetF(1423966208, 1.0, false)) {
             var tombstone: en.TombstoneEntity = new en.TombstoneEntity(this.owner._level, e.cx, e.cy, this.item, this.owner, this.modelNum, this.owner.dir, null, 0.0, -1, null);
             tombstone.init();
             var ratio: Float = this.owner.spr.get_anim().getPlayRatio();

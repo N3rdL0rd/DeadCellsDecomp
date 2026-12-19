@@ -59,7 +59,6 @@ class CrowManager extends Entity {
 
     public function tryToSpawnFlyingCrow(): Void {
         var xCrow: Float;
-        var cdInst: tool.Cooldown.CdInst;
         var dxCrow: Float = 0.2;
         if (Std.random(2) == 0) {
             var viewport2: Viewport = this._level.viewport;
@@ -77,25 +76,7 @@ class CrowManager extends Entity {
             var cd2: tool.Cooldown = this.cd;
             var cd3: tool.Cooldown = this.cd;
             var var78: Float = cast 5;
-            var var88: Float = Math.ffloor((var78 + Math.random() * ((cast 9) - var78)) * cd3.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1153433600);
-            if (get2 == null || !(var88 < get2.frames) || !false) {
-                if (var88 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var88;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(1153433600, var88);
-                        cd2.fastCheck.set(1153433600, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(1153433600, (var78 + Math.random() * ((cast 9) - var78)) * cd3.baseFps, false);
             (new en.mob.FlyingCrow(this._level, Std.int(xCrow / 24.0), cyCrow, this._level.map.mobDmgTier, 1, dxCrow, this.hero, this)).init();
             this.currentCrowNb++;
         }

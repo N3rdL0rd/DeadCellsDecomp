@@ -219,28 +219,9 @@ class TriggerTrap extends en.LevelTrap {
     }
 
     public function trigger(): Void {
-        var cdInst: tool.Cooldown.CdInst;
         this.triggered = true;
         var cd2: tool.Cooldown = this.cd;
-        var var31: Float = Math.ffloor(0.32 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(924844032);
-        if (get2 == null || !(var31 < get2.frames) || !false) {
-            if (var31 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var31;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(924844032, var31);
-                    cd2.fastCheck.set(924844032, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(924844032, 0.32 * this.cd.baseFps, false);
         this._level.fx.triggerTrapSparks((this.cx + this.xr) * 24.0 + Math.cos(this.ang) * this.radius, (this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.sin(this.ang) * this.radius);
         this._level.fx.attackAnnounceFree((this.cx + this.xr) * 24.0 + Math.cos(this.ang) * this.radius, (this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.sin(this.ang) * this.radius, null);
         var audioRecv = this._level.lAudio;
@@ -317,13 +298,6 @@ class TriggerTrap extends en.LevelTrap {
         var var92: Float;
         var var100: Float;
         var var107: Float;
-        var e1Cd: tool.Cooldown;
-        var var114: Float;
-        var var20: Bool;
-        var var119: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var133: Bool;
         var hero: en.Hero;
         var var30: Array<Float>;
         var var151: Float;
@@ -337,9 +311,6 @@ class TriggerTrap extends en.LevelTrap {
         var a: tool.atk.AttackData;
         var dir: Int;
         var cd2: tool.Cooldown;
-        var var248: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var mob: en.Mob;
         var var276: Array<Float>;
         var var288: Float;
@@ -350,9 +321,6 @@ class TriggerTrap extends en.LevelTrap {
         var var346: Float;
         var var352: Float;
         var cd3: tool.Cooldown;
-        var var412: Float;
-        var get4: tool.Cooldown.CdInst;
-        var cdInst3: tool.Cooldown.CdInst;
         super.fixedUpdate();
         if (this.triggered && !this.isBallInCollision()) {
             var anyHit: Bool = false;
@@ -369,38 +337,7 @@ class TriggerTrap extends en.LevelTrap {
                 var92 = (e1.cx + e1.xr) * 24.0;
                 var100 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
                 var107 = Math.sqrt((var92 - var72) * (var92 - var72) + (var100 - var86) * (var100 - var86));
-                if (this.bRadius + e1.radius >= var107) {
-                    e1Cd = e1.cd;
-                    var114 = (cast 1) * e1.cd.baseFps;
-                    if (e1Cd.fastCheck.exists(926941184)) {
-                        var20 = true;
-                    } else {
-                        var119 = Math.ffloor(var114 * 1000.0) / 1000.0;
-                        get2 = e1Cd.fastCheck.get(926941184);
-                        if (get2 == null || !(var119 < get2.frames) || !false) {
-                            if (var119 <= 0.0 && get2 != null) {
-                                if (get2 != null) {
-                                    e1Cd.cdList.remove(get2);
-                                    get2.frames = 0.0;
-                                    e1Cd.fastCheck.remove(get2.k);
-                                }
-                            } else {
-                                if (get2 != null) {
-                                    get2.frames = var119;
-                                } else {
-                                    cdInst = new tool.Cooldown.CdInst(926941184, var119);
-                                    e1Cd.fastCheck.set(926941184, cdInst);
-                                    e1Cd.cdList.push(cdInst);
-                                }
-                            }
-                        }
-                        var20 = false;
-                    }
-                    var133 = !var20;
-                } else {
-                    var133 = false;
-                }
-                if (var133) {
+                if (this.bRadius + e1.radius >= var107 && !e1.cd._hasSetF(926941184, (cast 1) * e1.cd.baseFps, false)) {
                     if (Std.is(e1, en.Hero)) {
                         hero = this._level.game.hero;
                         var30 = [15.0];
@@ -449,25 +386,7 @@ class TriggerTrap extends en.LevelTrap {
                             hero.bump(-dir * (cast 3), -0.25, null);
                             Boot.ME.slowMo(0.4, 0.3, null, null);
                             cd2 = this.cd;
-                            var248 = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
-                            get3 = cd2.fastCheck.get(931135488);
-                            if (get3 == null || !(var248 < get3.frames) || !false) {
-                                if (var248 <= 0.0 && get3 != null) {
-                                    if (get3 != null) {
-                                        cd2.cdList.remove(get3);
-                                        get3.frames = 0.0;
-                                        cd2.fastCheck.remove(get3.k);
-                                    }
-                                } else {
-                                    if (get3 != null) {
-                                        get3.frames = var248;
-                                    } else {
-                                        cdInst2 = new tool.Cooldown.CdInst(931135488, var248);
-                                        cd2.fastCheck.set(931135488, cdInst2);
-                                        cd2.cdList.push(cdInst2);
-                                    }
-                                }
-                            }
+                            cd2._setF(931135488, this.cd.baseFps, false);
                             anyHit = true;
                         }
                     } else {
@@ -520,25 +439,7 @@ class TriggerTrap extends en.LevelTrap {
                                 mob.setAffectS(8, 0.5);
                                 mob.bump(-dir * (cast 3), -0.25, null);
                                 cd3 = this.cd;
-                                var412 = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
-                                get4 = cd3.fastCheck.get(931135488);
-                                if (get4 == null || !(var412 < get4.frames) || !false) {
-                                    if (var412 <= 0.0 && get4 != null) {
-                                        if (get4 != null) {
-                                            cd3.cdList.remove(get4);
-                                            get4.frames = 0.0;
-                                            cd3.fastCheck.remove(get4.k);
-                                        }
-                                    } else {
-                                        if (get4 != null) {
-                                            get4.frames = var412;
-                                        } else {
-                                            cdInst3 = new tool.Cooldown.CdInst(931135488, var412);
-                                            cd3.fastCheck.set(931135488, cdInst3);
-                                            cd3.cdList.push(cdInst3);
-                                        }
-                                    }
-                                }
+                                cd3._setF(931135488, this.cd.baseFps, false);
                                 anyHit = true;
                             }
                         }
@@ -569,10 +470,6 @@ class TriggerTrap extends en.LevelTrap {
     public function hitFx(): Void {
         var var7: (Void -> Float);
         var var9: ((Float) -> Void);
-        var var22: Bool;
-        var var64: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var ball2: HSprite;
         var pivot2: SpritePivot;
         var lib3: SpriteLib;
@@ -597,33 +494,7 @@ class TriggerTrap extends en.LevelTrap {
             var twAlpha: Tween = _tween;
             _tween.onEnd = () -> this.destroy();
             this.hit = true;
-            var cd2: tool.Cooldown = this.cd;
-            var var59: Float = 99999.0 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(929038336)) {
-                var22 = true;
-            } else {
-                var64 = Math.ffloor(var59 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(929038336);
-                if (get2 == null || !(var64 < get2.frames) || !false) {
-                    if (var64 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var64;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(929038336, var64);
-                            cd2.fastCheck.set(929038336, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var22 = false;
-            }
-            if (!var22) {
+            if (!this.cd._hasSetF(929038336, 99999.0 * this.cd.baseFps, false)) {
                 ball2 = this.ball;
                 if (null != null) {
                     if (null.pages == null || null.pages.length == 0) {

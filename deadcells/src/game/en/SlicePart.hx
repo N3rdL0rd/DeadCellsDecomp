@@ -24,7 +24,6 @@ class SlicePart extends Entity {
 
     public function new(lvl: pr.Level, x: Float, y: Float, e: Entity, inverted: Bool = false, depth: Null<Int>, sliceFunc: ((Int, Int) -> Bool)) {
         var var48: Int;
-        var cdInst: tool.Cooldown.CdInst;
         this.isUnderSliceLine = (y, x) -> true;
         this.inverted = false;
         this.baseSpr = e.spr;
@@ -54,25 +53,7 @@ class SlicePart extends Entity {
         this.isUnderSliceLine = sliceFunc;
         var aliveDuration: Float = 5.0 + Math.random() * 3.0;
         var cd2: tool.Cooldown = this.cd;
-        var var57: Float = Math.ffloor(aliveDuration * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(132120576);
-        if (get2 == null || !(var57 < get2.frames) || !false) {
-            if (var57 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var57;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(132120576, var57);
-                    cd2.fastCheck.set(132120576, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(132120576, aliveDuration * this.cd.baseFps, false);
         this.colLayer = 0;
     }
 

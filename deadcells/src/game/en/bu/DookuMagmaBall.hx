@@ -22,28 +22,9 @@ class DookuMagmaBall extends en.Bullet {
     }
 
     public override function init(): Void {
-        var cdInst: tool.Cooldown.CdInst;
         super.init();
         var cd2: tool.Cooldown = this.cd;
-        var var18: Float = Math.ffloor(0.1 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1684013056);
-        if (get2 == null || !(var18 < get2.frames) || !false) {
-            if (var18 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var18;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1684013056, var18);
-                    cd2.fastCheck.set(1684013056, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(1684013056, 0.1 * this.cd.baseFps, false);
         super.disableOutline();
     }
 

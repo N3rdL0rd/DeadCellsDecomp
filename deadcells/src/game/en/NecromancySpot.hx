@@ -19,7 +19,6 @@ class NecromancySpot extends Entity implements en.interfaces.INecromancable {
     public var smallSoul: en.SmallSoul;
 
     public function new(lvl: pr.Level, x: Int, y: Int, kind: String) {
-        var cdInst: tool.Cooldown.CdInst;
         super(lvl, x, y);
         this.hei = 36.0;
         this.radius = this.hei / 2.0;
@@ -28,25 +27,7 @@ class NecromancySpot extends Entity implements en.interfaces.INecromancable {
         this.mobKind = kind;
         this.activator = null;
         var cd2: tool.Cooldown = this.cd;
-        var var29: Float = Math.ffloor(3.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(683671552);
-        if (get2 == null || !(var29 < get2.frames) || !false) {
-            if (var29 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var29;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(683671552, var29);
-                    cd2.fastCheck.set(683671552, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(683671552, 3.0 * this.cd.baseFps, false);
     }
 
     public function get_activated(): Bool {
@@ -102,7 +83,6 @@ class NecromancySpot extends Entity implements en.interfaces.INecromancable {
         var var300: Float;
         var var305: Float;
         var var306: Float;
-        var cdInst: tool.Cooldown.CdInst;
         super.onCooldownEnd(k, subIndex);
         if (k == "resurrectDelay") {
             var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
@@ -232,25 +212,7 @@ class NecromancySpot extends Entity implements en.interfaces.INecromancable {
             }
             this.smallSoul.setActive(true);
             var cd2: tool.Cooldown = this.cd;
-            var var344: Float = Math.ffloor(1.5 * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(685768704);
-            if (get2 == null || !(var344 < get2.frames) || !false) {
-                if (var344 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var344;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(685768704, var344);
-                        cd2.fastCheck.set(685768704, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(685768704, 1.5 * this.cd.baseFps, false);
         } else {
             if (k == "ressurectDelayAfterBurst") {
             }
@@ -260,8 +222,6 @@ class NecromancySpot extends Entity implements en.interfaces.INecromancable {
     public function activateByNecromant(necromancerSource: en.mob.Necromant): Entity {
         var cy: Int;
         var v: Int;
-        var cdInst: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var offX: Float;
         var offY: Float;
         var x: Float;
@@ -324,45 +284,9 @@ class NecromancySpot extends Entity implements en.interfaces.INecromancable {
             }
         }
         var eCd: tool.Cooldown = e.cd;
-        var var159: Float = Math.ffloor(1.5 * e.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = eCd.fastCheck.get(505413632);
-        if (get2 == null || !(var159 < get2.frames) || !false) {
-            if (var159 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    eCd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    eCd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var159;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(505413632, var159);
-                    eCd.fastCheck.set(505413632, cdInst);
-                    eCd.cdList.push(cdInst);
-                }
-            }
-        }
+        eCd._setF(505413632, 1.5 * e.cd.baseFps, false);
         var eCd2: tool.Cooldown = e.cd;
-        var var180: Float = Math.ffloor(e.cd.baseFps * 1000.0) / 1000.0;
-        var get3: tool.Cooldown.CdInst = eCd2.fastCheck.get(262144000);
-        if (get3 == null || !(var180 < get3.frames) || !false) {
-            if (var180 <= 0.0 && get3 != null) {
-                if (get3 != null) {
-                    eCd2.cdList.remove(get3);
-                    get3.frames = 0.0;
-                    eCd2.fastCheck.remove(get3.k);
-                }
-            } else {
-                if (get3 != null) {
-                    get3.frames = var180;
-                } else {
-                    cdInst2 = new tool.Cooldown.CdInst(262144000, var180);
-                    eCd2.fastCheck.set(262144000, cdInst2);
-                    eCd2.cdList.push(cdInst2);
-                }
-            }
-        }
+        eCd2._setF(262144000, e.cd.baseFps, false);
         this._level.fx.risingMob((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 0.5, 14305573, 1501552);
         e.setAffectS(8, 0.5);
         e.setAffectS(79, 99999.0);
@@ -506,10 +430,6 @@ class NecromancySpot extends Entity implements en.interfaces.INecromancable {
     }
 
     public override function postUpdate(): Void {
-        var var9: Bool;
-        var var86: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var wrap: ((Float, Float, Float) -> Float);
         var sqrt: ((Float) -> Float);
         var sin: ((Float) -> Float);
@@ -563,33 +483,7 @@ class NecromancySpot extends Entity implements en.interfaces.INecromancable {
         var var182: Float;
         super.postUpdate();
         if (this.cd.fastCheck.exists(683671552)) {
-            var cd2: tool.Cooldown = this.cd;
-            var var80: Float = 0.1 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(687865856)) {
-                var9 = true;
-            } else {
-                var86 = Math.ffloor(var80 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(687865856);
-                if (get2 == null || !(var86 < get2.frames) || !false) {
-                    if (var86 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var86;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(687865856, var86);
-                            cd2.fastCheck.set(687865856, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var9 = false;
-            }
-            if (!var9) {
+            if (!this.cd._hasSetF(687865856, 0.1 * this.cd.baseFps, false)) {
                 wrap = MLib.fwrap;
                 sqrt = Math.sqrt;
                 sin = Math.sin;

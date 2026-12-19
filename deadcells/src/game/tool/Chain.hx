@@ -81,8 +81,6 @@ class Chain {
     }
 
     public function init(level_: pr.Level, nbInitSegments: Int = 30, _attachedEntity: Entity, layer: Null<Int>): Void {
-        var chainSegments2: Array<tool.Chain.ChainSegment>;
-        var createSegment2: tool.Chain.ChainSegment;
         this.resetChainSegments();
         this.changeLevel(level_, layer);
         for (i in 0...nbInitSegments) {

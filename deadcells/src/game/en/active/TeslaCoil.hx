@@ -844,28 +844,9 @@ class TeslaCoil extends en.active.Turret {
     }
 
     public override function shoot(e: Entity): Void {
-        var cdInst: tool.Cooldown.CdInst;
         super.shoot(e);
         var cd2: tool.Cooldown = this.cd;
-        var var19: Float = Math.ffloor(0.6 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1900019712);
-        if (get2 == null || !(var19 < get2.frames) || !false) {
-            if (var19 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var19;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(-1900019712, var19);
-                    cd2.fastCheck.set(-1900019712, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(-1900019712, 0.6 * this.cd.baseFps, false);
     }
 
     public override function fixedUpdate(): Void {
@@ -893,9 +874,6 @@ class TeslaCoil extends en.active.Turret {
         var var177: Float;
         var fastCheck2: haxe.ds.IntMap<tool.Cooldown.CdInst>;
         var var43: Bool;
-        var var185: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var fx2: Fx;
         var headX: Float;
         var headY: Float;
@@ -1073,25 +1051,7 @@ class TeslaCoil extends en.active.Turret {
                     if (eCd.fastCheck.exists(-1897922560)) {
                         var43 = true;
                     } else {
-                        var185 = Math.ffloor(var177 * 1000.0) / 1000.0;
-                        get2 = eCd.fastCheck.get(-1897922560);
-                        if (get2 == null || !(var185 < get2.frames) || !false) {
-                            if (var185 <= 0.0 && get2 != null) {
-                                if (get2 != null) {
-                                    eCd.cdList.remove(get2);
-                                    get2.frames = 0.0;
-                                    eCd.fastCheck.remove(get2.k);
-                                }
-                            } else {
-                                if (get2 != null) {
-                                    get2.frames = var185;
-                                } else {
-                                    cdInst = new tool.Cooldown.CdInst(-1897922560, var185);
-                                    eCd.fastCheck.set(-1897922560, cdInst);
-                                    eCd.cdList.push(cdInst);
-                                }
-                            }
-                        }
+                        eCd._setF(-1897922560, var177, false);
                         var43 = false;
                     }
                     if (!var43) {
@@ -1398,10 +1358,6 @@ class TeslaCoil extends en.active.Turret {
         var item4: tool.InventItem;
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind3: tool.InventItemKind;
-        var var54: Bool;
-        var var215: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var var232: Int;
         var randomX: Float;
         var var249: Int;
@@ -1420,10 +1376,6 @@ class TeslaCoil extends en.active.Turret {
         var item6: tool.InventItem;
         var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind5: tool.InventItemKind;
-        var var70: Bool;
-        var var353: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var fx3: Fx;
         var var377: Int;
         var var379: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; };
@@ -1594,33 +1546,7 @@ class TeslaCoil extends en.active.Turret {
             var var200: Float = spr3.x + Std.random(2) * (Std.random(2) * 2 - 1);
             spr3.posChanged = true;
             spr3.x = var200;
-            var cd3: tool.Cooldown = this.cd;
-            var var207: Float = Math.random() * 0.2 * this.cd.baseFps;
-            if (cd3.fastCheck.exists(-1895825408)) {
-                var54 = true;
-            } else {
-                var215 = Math.ffloor(var207 * 1000.0) / 1000.0;
-                get2 = cd3.fastCheck.get(-1895825408);
-                if (get2 == null || !(var215 < get2.frames) || !false) {
-                    if (var215 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd3.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd3.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var215;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(-1895825408, var215);
-                            cd3.fastCheck.set(-1895825408, cdInst);
-                            cd3.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var54 = false;
-            }
-            if (!var54) {
+            if (!this.cd._hasSetF(-1895825408, Math.random() * 0.2 * this.cd.baseFps, false)) {
                 var232 = this.rangeCase * 24;
                 randomX = (24.0 + Math.random() * (var232 - 24.0)) * (Std.random(2) * 2 - 1);
                 var249 = this.rangeCase * 24;
@@ -1713,33 +1639,7 @@ class TeslaCoil extends en.active.Turret {
                     fx2.lightningBolt(headX, headY, var278 * 24.0 + randomX, var284 * 24.0 - randomY, 0.2, cast(propsColor2, Int), cast(var315.props.color, Int), null, false, false);
                 }
             }
-            var cd2: tool.Cooldown = this.cd;
-            var var345: Float = 0.4 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(-1893728256)) {
-                var70 = true;
-            } else {
-                var353 = Math.ffloor(var345 * 1000.0) / 1000.0;
-                get3 = cd2.fastCheck.get(-1893728256);
-                if (get3 == null || !(var353 < get3.frames) || !false) {
-                    if (var353 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            cd2.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            cd2.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var353;
-                        } else {
-                            cdInst2 = new tool.Cooldown.CdInst(-1893728256, var353);
-                            cd2.fastCheck.set(-1893728256, cdInst2);
-                            cd2.cdList.push(cdInst2);
-                        }
-                    }
-                }
-                var70 = false;
-            }
-            if (!var70) {
+            if (!this.cd._hasSetF(-1893728256, 0.4 * this.cd.baseFps, false)) {
                 fx3 = this._level.fx;
                 var377 = this.rangeCase * 24;
                 if (this.item == null) {

@@ -123,9 +123,6 @@ class ShopStall extends en.Deco {
     public override function postUpdate(): Void {
         var updateFlicker: Bool;
         var cd2: tool.Cooldown;
-        var var37: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var l: tool.EntityLight;
         var offset: Int;
         var var22: pr.Game;
@@ -143,9 +140,6 @@ class ShopStall extends en.Deco {
         var var124: pr.Game;
         var ftime5: Float;
         var cd3: tool.Cooldown;
-        var var158: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var var190: pr.Game;
         var ftime6: Float;
         var var195: Float;
@@ -161,25 +155,7 @@ class ShopStall extends en.Deco {
                 updateFlicker = false;
                 if (!this.cd.fastCheck.exists(866123776)) {
                     cd2 = this.cd;
-                    var37 = Math.ffloor(120.0 / (1000.0 / this.cd.baseFps) * 1000.0) / 1000.0;
-                    get2 = cd2.fastCheck.get(866123776);
-                    if (get2 == null || !(var37 < get2.frames) || !false) {
-                        if (var37 <= 0.0 && get2 != null) {
-                            if (get2 != null) {
-                                cd2.cdList.remove(get2);
-                                get2.frames = 0.0;
-                                cd2.fastCheck.remove(get2.k);
-                            }
-                        } else {
-                            if (get2 != null) {
-                                get2.frames = var37;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(866123776, var37);
-                                cd2.fastCheck.set(866123776, cdInst);
-                                cd2.cdList.push(cdInst);
-                            }
-                        }
-                    }
+                    cd2._setF(866123776, 120.0 / (1000.0 / this.cd.baseFps), false);
                     updateFlicker = true;
                 }
                 var lightsLength: Int = this.lights.length;
@@ -224,25 +200,7 @@ class ShopStall extends en.Deco {
                 updateFlicker = false;
                 if (!this.cd.fastCheck.exists(866123776)) {
                     cd3 = this.cd;
-                    var158 = Math.ffloor(120.0 / (1000.0 / this.cd.baseFps) * 1000.0) / 1000.0;
-                    get3 = cd3.fastCheck.get(866123776);
-                    if (get3 == null || !(var158 < get3.frames) || !false) {
-                        if (var158 <= 0.0 && get3 != null) {
-                            if (get3 != null) {
-                                cd3.cdList.remove(get3);
-                                get3.frames = 0.0;
-                                cd3.fastCheck.remove(get3.k);
-                            }
-                        } else {
-                            if (get3 != null) {
-                                get3.frames = var158;
-                            } else {
-                                cdInst2 = new tool.Cooldown.CdInst(866123776, var158);
-                                cd3.fastCheck.set(866123776, cdInst2);
-                                cd3.cdList.push(cdInst2);
-                            }
-                        }
-                    }
+                    cd3._setF(866123776, 120.0 / (1000.0 / this.cd.baseFps), false);
                     updateFlicker = true;
                 }
                 var lightsLength3: Int = this.lights.length;

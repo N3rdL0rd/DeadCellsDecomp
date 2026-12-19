@@ -1075,7 +1075,6 @@ class MiniMap extends Process {
     }
 
     public function fullscreen(): Void {
-        var var68: CdInst;
         var var83: Int;
         var var91: Int;
         var var104: Int;
@@ -1087,37 +1086,7 @@ class MiniMap extends Process {
             controller2.parent.exclusiveList.push(controller2);
             controller2.parent.exclusiveId = controller2.id;
             var cd2: Cooldown = this.cd;
-            var var49: Float = Math.ffloor(0.2 * this.cd.baseFps * 1000.0) / 1000.0;
-            var var14: CdInst = cd2._getCdObject(25165824);
-            if (var14 == null || !(var49 < var14.frames) || !false) {
-                if (var49 <= 0.0) {
-                    if (var14 != null) {
-                        cd2.cdList.remove(var14);
-                        var14.frames = 0.0;
-                        var14.cb = null;
-                        cd2.fastCheck.remove(var14.k);
-                    }
-                } else {
-                    cd2.fastCheck.set(25165824, true);
-                    if (var14 != null) {
-                        var14.frames = var49;
-                    } else {
-                        cd2.cdList.push(new CdInst(25165824, var49));
-                    }
-                }
-                var zzCb0: (Void -> Dynamic) = null;
-                if (zzCb0 != null) {
-                    if (var49 <= 0.0) {
-                        (zzCb0 : () -> Dynamic)();
-                    } else {
-                        var68 = cd2._getCdObject(25165824);
-                        if (var68 == null) {
-                            throw 'cannot bind onComplete(${25165824}): cooldown ${25165824} isn\'t running';
-                        }
-                        var68.cb = null;
-                    }
-                }
-            }
+            cd2._setCd(25165824, 0.2 * this.cd.baseFps, null);
         }
         this.updateTitles();
         this.fControl.reflow();
@@ -1172,7 +1141,6 @@ class MiniMap extends Process {
     public function scrollThroughFocusPoints(): Void {
         var var9: Room;
         var var11: LevelMap;
-        var var64: CdInst;
         var currentFocusPoint2: Int = this.currentFocusPoint;
         if (currentFocusPoint2 >= this.focusPoints.length) {
             this.currentFocusPoint = 0;
@@ -1194,37 +1162,7 @@ class MiniMap extends Process {
         this.revealRoom(var9);
         this.currentFocusPoint++;
         var cd2: Cooldown = this.cd;
-        var var44: Float = Math.ffloor(0.8 * this.cd.baseFps * 1000.0) / 1000.0;
-        var var18: CdInst = cd2._getCdObject(25165824);
-        if (var18 == null || !(var44 < var18.frames) || !false) {
-            if (var44 <= 0.0) {
-                if (var18 != null) {
-                    cd2.cdList.remove(var18);
-                    var18.frames = 0.0;
-                    var18.cb = null;
-                    cd2.fastCheck.remove(var18.k);
-                }
-            } else {
-                cd2.fastCheck.set(25165824, true);
-                if (var18 != null) {
-                    var18.frames = var44;
-                } else {
-                    cd2.cdList.push(new CdInst(25165824, var44));
-                }
-            }
-            var zzCb1: (Void -> Dynamic) = null;
-            if (zzCb1 != null) {
-                if (var44 <= 0.0) {
-                    (zzCb1 : () -> Dynamic)();
-                } else {
-                    var64 = cd2._getCdObject(25165824);
-                    if (var64 == null) {
-                        throw 'cannot bind onComplete(${25165824}): cooldown ${25165824} isn\'t running';
-                    }
-                    var64.cb = null;
-                }
-            }
-        }
+        cd2._setCd(25165824, 0.8 * this.cd.baseFps, null);
         this.delayer.addS(null, this.scrollThroughFocusPoints, 0.8);
     }
 
@@ -1423,7 +1361,6 @@ class MiniMap extends Process {
     }
 
     public function swapTarget(ta: Float): Void {
-        var var63: CdInst;
         var item2: Entity;
         var var112: Float;
         var var144: Float;
@@ -1445,37 +1382,7 @@ class MiniMap extends Process {
         var var289: Float;
         var var304: Float;
         var cd2: Cooldown = this.cd;
-        var var47: Float = Math.ffloor(0.2 * this.cd.baseFps * 1000.0) / 1000.0;
-        var var10: CdInst = cd2._getCdObject(884998144);
-        if (var10 == null || !(var47 < var10.frames) || !false) {
-            if (var47 <= 0.0) {
-                if (var10 != null) {
-                    cd2.cdList.remove(var10);
-                    var10.frames = 0.0;
-                    var10.cb = null;
-                    cd2.fastCheck.remove(var10.k);
-                }
-            } else {
-                cd2.fastCheck.set(884998144, true);
-                if (var10 != null) {
-                    var10.frames = var47;
-                } else {
-                    cd2.cdList.push(new CdInst(884998144, var47));
-                }
-            }
-            var zzCb2: (Void -> Dynamic) = null;
-            if (zzCb2 != null) {
-                if (var47 <= 0.0) {
-                    (zzCb2 : () -> Dynamic)();
-                } else {
-                    var63 = cd2._getCdObject(884998144);
-                    if (var63 == null) {
-                        throw 'cannot bind onComplete(${884998144}): cooldown ${884998144} isn\'t running';
-                    }
-                    var63.cb = null;
-                }
-            }
-        }
+        cd2._setCd(884998144, 0.2 * this.cd.baseFps, null);
         var ref: Entity = this.target.current;
         if (ref == null) {
             ref = this.target.origin;
@@ -1707,9 +1614,6 @@ class MiniMap extends Process {
         var cd2: Cooldown;
         var var587: Float;
         var var590: Bool;
-        var var593: Float;
-        var var44: CdInst;
-        var var612: CdInst;
         var var627: Bool;
         var parent8: tool.Controller;
         var var671: Int;
@@ -1723,9 +1627,6 @@ class MiniMap extends Process {
         var cd3: Cooldown;
         var var734: Float;
         var var738: Bool;
-        var var744: Float;
-        var var747: CdInst;
-        var var768: CdInst;
         var var784: Bool;
         var parent9: tool.Controller;
         var var829: Int;
@@ -1739,9 +1640,6 @@ class MiniMap extends Process {
         var cd4: Cooldown;
         var var892: Float;
         var var896: Bool;
-        var var902: Float;
-        var var905: CdInst;
-        var var926: CdInst;
         var var942: Bool;
         var parent10: tool.Controller;
         var var987: Int;
@@ -1755,9 +1653,6 @@ class MiniMap extends Process {
         var cd5: Cooldown;
         var var1050: Float;
         var var1054: Bool;
-        var var1060: Float;
-        var var1063: CdInst;
-        var var1084: CdInst;
         var var1100: Bool;
         var object: h2d.Object<Dynamic>;
         var objectVpX: Int;
@@ -2036,37 +1931,7 @@ class MiniMap extends Process {
                 if (cd2.fastCheck.exists(889192448)) {
                     var590 = true;
                 } else {
-                    var593 = Math.ffloor(var587 * 1000.0) / 1000.0;
-                    var44 = cd2._getCdObject(889192448);
-                    if (var44 == null || !(var593 < var44.frames) || !false) {
-                        if (var593 <= 0.0) {
-                            if (var44 != null) {
-                                cd2.cdList.remove(var44);
-                                var44.frames = 0.0;
-                                var44.cb = null;
-                                cd2.fastCheck.remove(var44.k);
-                            }
-                        } else {
-                            cd2.fastCheck.set(889192448, true);
-                            if (var44 != null) {
-                                var44.frames = var593;
-                            } else {
-                                cd2.cdList.push(new CdInst(889192448, var593));
-                            }
-                        }
-                        var zzCb3: (Void -> Dynamic) = null;
-                        if (zzCb3 != null) {
-                            if (var593 <= 0.0) {
-                                (zzCb3 : () -> Dynamic)();
-                            } else {
-                                var612 = cd2._getCdObject(889192448);
-                                if (var612 == null) {
-                                    throw 'cannot bind onComplete(${889192448}): cooldown ${889192448} isn\'t running';
-                                }
-                                var612.cb = null;
-                            }
-                        }
-                    }
+                    cd2._setCd(889192448, var587, null);
                     var590 = false;
                 }
                 var627 = !var590;
@@ -2121,37 +1986,7 @@ class MiniMap extends Process {
                 if (cd3.fastCheck.exists(889192448)) {
                     var738 = true;
                 } else {
-                    var744 = Math.ffloor(var734 * 1000.0) / 1000.0;
-                    var747 = cd3._getCdObject(889192448);
-                    if (var747 == null || !(var744 < var747.frames) || !false) {
-                        if (var744 <= 0.0) {
-                            if (var747 != null) {
-                                cd3.cdList.remove(var747);
-                                var747.frames = 0.0;
-                                var747.cb = null;
-                                cd3.fastCheck.remove(var747.k);
-                            }
-                        } else {
-                            cd3.fastCheck.set(889192448, true);
-                            if (var747 != null) {
-                                var747.frames = var744;
-                            } else {
-                                cd3.cdList.push(new CdInst(889192448, var744));
-                            }
-                        }
-                        var zzCb4: (Void -> Dynamic) = null;
-                        if (zzCb4 != null) {
-                            if (var744 <= 0.0) {
-                                (zzCb4 : () -> Dynamic)();
-                            } else {
-                                var768 = cd3._getCdObject(889192448);
-                                if (var768 == null) {
-                                    throw 'cannot bind onComplete(${889192448}): cooldown ${889192448} isn\'t running';
-                                }
-                                var768.cb = null;
-                            }
-                        }
-                    }
+                    cd3._setCd(889192448, var734, null);
                     var738 = false;
                 }
                 var784 = !var738;
@@ -2206,37 +2041,7 @@ class MiniMap extends Process {
                 if (cd4.fastCheck.exists(889192448)) {
                     var896 = true;
                 } else {
-                    var902 = Math.ffloor(var892 * 1000.0) / 1000.0;
-                    var905 = cd4._getCdObject(889192448);
-                    if (var905 == null || !(var902 < var905.frames) || !false) {
-                        if (var902 <= 0.0) {
-                            if (var905 != null) {
-                                cd4.cdList.remove(var905);
-                                var905.frames = 0.0;
-                                var905.cb = null;
-                                cd4.fastCheck.remove(var905.k);
-                            }
-                        } else {
-                            cd4.fastCheck.set(889192448, true);
-                            if (var905 != null) {
-                                var905.frames = var902;
-                            } else {
-                                cd4.cdList.push(new CdInst(889192448, var902));
-                            }
-                        }
-                        var zzCb5: (Void -> Dynamic) = null;
-                        if (zzCb5 != null) {
-                            if (var902 <= 0.0) {
-                                (zzCb5 : () -> Dynamic)();
-                            } else {
-                                var926 = cd4._getCdObject(889192448);
-                                if (var926 == null) {
-                                    throw 'cannot bind onComplete(${889192448}): cooldown ${889192448} isn\'t running';
-                                }
-                                var926.cb = null;
-                            }
-                        }
-                    }
+                    cd4._setCd(889192448, var892, null);
                     var896 = false;
                 }
                 var942 = !var896;
@@ -2291,37 +2096,7 @@ class MiniMap extends Process {
                 if (cd5.fastCheck.exists(889192448)) {
                     var1054 = true;
                 } else {
-                    var1060 = Math.ffloor(var1050 * 1000.0) / 1000.0;
-                    var1063 = cd5._getCdObject(889192448);
-                    if (var1063 == null || !(var1060 < var1063.frames) || !false) {
-                        if (var1060 <= 0.0) {
-                            if (var1063 != null) {
-                                cd5.cdList.remove(var1063);
-                                var1063.frames = 0.0;
-                                var1063.cb = null;
-                                cd5.fastCheck.remove(var1063.k);
-                            }
-                        } else {
-                            cd5.fastCheck.set(889192448, true);
-                            if (var1063 != null) {
-                                var1063.frames = var1060;
-                            } else {
-                                cd5.cdList.push(new CdInst(889192448, var1060));
-                            }
-                        }
-                        var zzCb6: (Void -> Dynamic) = null;
-                        if (zzCb6 != null) {
-                            if (var1060 <= 0.0) {
-                                (zzCb6 : () -> Dynamic)();
-                            } else {
-                                var1084 = cd5._getCdObject(889192448);
-                                if (var1084 == null) {
-                                    throw 'cannot bind onComplete(${889192448}): cooldown ${889192448} isn\'t running';
-                                }
-                                var1084.cb = null;
-                            }
-                        }
-                    }
+                    cd5._setCd(889192448, var1050, null);
                     var1054 = false;
                 }
                 var1100 = !var1054;
@@ -4649,9 +4424,6 @@ class MiniMap extends Process {
         var originCy: Float;
         var targetLine4: h2d.TileGroup.ScaleGrid;
         var var545: Float;
-        var var558: Float;
-        var var561: CdInst;
-        var var582: CdInst;
         var tpSonarSonar: HSprite;
         var cd8: Cooldown;
         var var608: Float;
@@ -4666,9 +4438,6 @@ class MiniMap extends Process {
         var cd11: Cooldown;
         var var927: Float;
         var var88: Bool;
-        var var936: Float;
-        var var939: CdInst;
-        var var960: CdInst;
         var var976: Bool;
         super.postUpdate();
         this.hasAlreadyRevealedTP = false;
@@ -4984,37 +4753,7 @@ class MiniMap extends Process {
             var cd7: Cooldown = this.cd;
             var cdBaseFps2: Float = this.cd.baseFps;
             if (!cd7.fastCheck.exists(897581056)) {
-                var558 = Math.ffloor(cdBaseFps2 * 1000.0) / 1000.0;
-                var561 = cd7._getCdObject(897581056);
-                if (var561 == null || !(var558 < var561.frames) || !false) {
-                    if (var558 <= 0.0) {
-                        if (var561 != null) {
-                            cd7.cdList.remove(var561);
-                            var561.frames = 0.0;
-                            var561.cb = null;
-                            cd7.fastCheck.remove(var561.k);
-                        }
-                    } else {
-                        cd7.fastCheck.set(897581056, true);
-                        if (var561 != null) {
-                            var561.frames = var558;
-                        } else {
-                            cd7.cdList.push(new CdInst(897581056, var558));
-                        }
-                    }
-                    var zzCb8: (Void -> Dynamic) = null;
-                    if (zzCb8 != null) {
-                        if (var558 <= 0.0) {
-                            (zzCb8 : () -> Dynamic)();
-                        } else {
-                            var582 = cd7._getCdObject(897581056);
-                            if (var582 == null) {
-                                throw 'cannot bind onComplete(${897581056}): cooldown ${897581056} isn\'t running';
-                            }
-                            var582.cb = null;
-                        }
-                    }
-                }
+                cd7._setCd(897581056, cdBaseFps2, null);
             }
             for (tpSonar in this.tpSonars) {
                 tpSonarSonar = tpSonar.sonar;
@@ -5173,37 +4912,7 @@ class MiniMap extends Process {
                 if (cd11.fastCheck.exists(901775360)) {
                     var88 = true;
                 } else {
-                    var936 = Math.ffloor(var927 * 1000.0) / 1000.0;
-                    var939 = cd11._getCdObject(901775360);
-                    if (var939 == null || !(var936 < var939.frames) || !false) {
-                        if (var936 <= 0.0) {
-                            if (var939 != null) {
-                                cd11.cdList.remove(var939);
-                                var939.frames = 0.0;
-                                var939.cb = null;
-                                cd11.fastCheck.remove(var939.k);
-                            }
-                        } else {
-                            cd11.fastCheck.set(901775360, true);
-                            if (var939 != null) {
-                                var939.frames = var936;
-                            } else {
-                                cd11.cdList.push(new CdInst(901775360, var936));
-                            }
-                        }
-                        var zzCb9: (Void -> Dynamic) = null;
-                        if (zzCb9 != null) {
-                            if (var936 <= 0.0) {
-                                (zzCb9 : () -> Dynamic)();
-                            } else {
-                                var960 = cd11._getCdObject(901775360);
-                                if (var960 == null) {
-                                    throw 'cannot bind onComplete(${901775360}): cooldown ${901775360} isn\'t running';
-                                }
-                                var960.cb = null;
-                            }
-                        }
-                    }
+                    cd11._setCd(901775360, var927, null);
                     var88 = false;
                 }
                 var976 = !var88;

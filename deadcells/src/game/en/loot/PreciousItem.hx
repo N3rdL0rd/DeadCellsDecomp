@@ -18,7 +18,6 @@ class PreciousItem extends en.Loot {
     public var icon: Icon;
 
     public function new(lvl: pr.Level, x: Int, y: Int, i: tool.InventItem) {
-        var cdInst: tool.Cooldown.CdInst;
         super(lvl, x, y);
         this.item = i;
         this.magnetDist = cast 8;
@@ -36,25 +35,7 @@ class PreciousItem extends en.Loot {
         this._level.fx.lootSpawn(this, 0.5, 1, cast(this.tailColor, Int));
         super.lockFor(0.6 + Math.random() * 0.20000000000000007);
         var cd2: tool.Cooldown = this.cd;
-        var var49: Float = Math.ffloor((0.2 + Math.random() * 0.2) * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(455081984);
-        if (get2 == null || !(var49 < get2.frames) || !false) {
-            if (var49 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var49;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(455081984, var49);
-                    cd2.fastCheck.set(455081984, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(455081984, (0.2 + Math.random() * 0.2) * this.cd.baseFps, false);
     }
 
     public static var __clid: Int = hxbit.Serializer.registerClass(en.loot.PreciousItem);
@@ -107,7 +88,6 @@ class PreciousItem extends en.Loot {
     public override function postUpdate(): Void {
         var var4: Float;
         var var26: Float;
-        var cdInst: tool.Cooldown.CdInst;
         super.postUpdate();
         var icon2: Icon = this.icon;
         icon2.posChanged = true;
@@ -126,25 +106,7 @@ class PreciousItem extends en.Loot {
         icon2.y = var26;
         if (!this.cd.fastCheck.exists(455081984)) {
             var cd2: tool.Cooldown = this.cd;
-            var var45: Float = Math.ffloor((0.2 + Math.random() * 0.2) * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(455081984);
-            if (get2 == null || !(var45 < get2.frames) || !false) {
-                if (var45 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var45;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(455081984, var45);
-                        cd2.fastCheck.set(455081984, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(455081984, (0.2 + Math.random() * 0.2) * this.cd.baseFps, false);
             this._level.fx.moneyShine((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
         }
     }
@@ -165,7 +127,6 @@ class PreciousItem extends en.Loot {
         var var107: Int;
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind4: tool.InventItemKind;
-        var var143: CdInst;
         super.pickUp(h);
         this._level.fx.pickUpMoney((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
         var item2: tool.InventItem = this.item;
@@ -254,36 +215,7 @@ class PreciousItem extends en.Loot {
         super.popText(Lang.t.get("+::n:: {iconCoin@img}", { _n: var107 }), 16760576);
         if (!this._level.cd.fastCheck.exists(134217728)) {
             var cd2: Cooldown = this._level.cd;
-            var var123: Float = Math.ffloor(0.05 * this._level.cd.baseFps * 1000.0) / 1000.0;
-            var var36: CdInst = cd2._getCdObject(134217728);
-            if (var36 == null || !(var123 < var36.frames) || !false) {
-                if (var123 <= 0.0) {
-                    if (var36 != null) {
-                        cd2.cdList.remove(var36);
-                        var36.frames = 0.0;
-                        var36.cb = null;
-                        cd2.fastCheck.remove(var36.k);
-                    }
-                } else {
-                    cd2.fastCheck.set(134217728, true);
-                    if (var36 != null) {
-                        var36.frames = var123;
-                    } else {
-                        cd2.cdList.push(new CdInst(134217728, var123));
-                    }
-                }
-                if (null != null) {
-                    if (var123 <= 0.0) {
-                        (null : () -> Dynamic)();
-                    } else {
-                        var143 = cd2._getCdObject(134217728);
-                        if (var143 == null) {
-                            throw 'cannot bind onComplete(${134217728}): cooldown ${134217728} isn\'t running';
-                        }
-                        var143.cb = null;
-                    }
-                }
-            }
+            cd2._setCd(134217728, 0.05 * this._level.cd.baseFps, null);
             var audioRecv = this._level.lAudio;
             var loader: hxd.res.Loader = hxd.Res.get_loader();
             audioRecv.playEvent((cast loader.loadCache("sfx/inter/gold_1.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);

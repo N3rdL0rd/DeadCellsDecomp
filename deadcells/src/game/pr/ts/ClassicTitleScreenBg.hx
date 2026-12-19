@@ -23,7 +23,6 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
     public var crowWrapper: h2d.Object<Dynamic>;
 
     public function new(wrapper: h2d.Object<Dynamic>, titleLib: SpriteLib) {
-        var var67: CdInst;
         super(wrapper, titleLib);
         var hSprite: HSprite = new HSprite(titleLib, "titleScreen", 0, null);
         if (wrapper != null) {
@@ -57,36 +56,7 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
         frontPivot.usingFactor = true;
         frontPivot.isUndefined = false;
         var cd2: Cooldown = this.cd;
-        var var55: Float = Math.ffloor((1.0 + Math.random() * 2.0) * this.cd.baseFps * 1000.0) / 1000.0;
-        var var22: CdInst = cd2._getCdObject(264241152);
-        if (var22 == null || !(var55 < var22.frames) || !false) {
-            if (var55 <= 0.0) {
-                if (var22 != null) {
-                    cd2.cdList.remove(var22);
-                    var22.frames = 0.0;
-                    var22.cb = null;
-                    cd2.fastCheck.remove(var22.k);
-                }
-            } else {
-                cd2.fastCheck.set(264241152, true);
-                if (var22 != null) {
-                    var22.frames = var55;
-                } else {
-                    cd2.cdList.push(new CdInst(264241152, var55));
-                }
-            }
-            if (null != null) {
-                if (var55 <= 0.0) {
-                    (null : () -> Dynamic)();
-                } else {
-                    var67 = cd2._getCdObject(264241152);
-                    if (var67 == null) {
-                        throw 'cannot bind onComplete(${264241152}): cooldown ${264241152} isn\'t running';
-                    }
-                    var67.cb = null;
-                }
-            }
-        }
+        cd2._setCd(264241152, (1.0 + Math.random() * 2.0) * this.cd.baseFps, null);
         this.initTitleScreen();
         super.onResize();
     }
@@ -343,7 +313,6 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
     }
 
     public override function updateTitleScreen(): Void {
-        var var72: CdInst;
         var bg2: HSprite;
         var frameData2: FrameData;
         var realX2: Float;
@@ -423,36 +392,7 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
         super.updateTitleScreen();
         if (!this.cd.fastCheck.exists(264241152)) {
             var cd2: Cooldown = this.cd;
-            var var59: Float = Math.ffloor((8.0 + Math.random() * 7.0) * this.cd.baseFps * 1000.0) / 1000.0;
-            var var11: CdInst = cd2._getCdObject(264241152);
-            if (var11 == null || !(var59 < var11.frames) || !false) {
-                if (var59 <= 0.0) {
-                    if (var11 != null) {
-                        cd2.cdList.remove(var11);
-                        var11.frames = 0.0;
-                        var11.cb = null;
-                        cd2.fastCheck.remove(var11.k);
-                    }
-                } else {
-                    cd2.fastCheck.set(264241152, true);
-                    if (var11 != null) {
-                        var11.frames = var59;
-                    } else {
-                        cd2.cdList.push(new CdInst(264241152, var59));
-                    }
-                }
-                if (null != null) {
-                    if (var59 <= 0.0) {
-                        (null : () -> Dynamic)();
-                    } else {
-                        var72 = cd2._getCdObject(264241152);
-                        if (var72 == null) {
-                            throw 'cannot bind onComplete(${264241152}): cooldown ${264241152} isn\'t running';
-                        }
-                        var72.cb = null;
-                    }
-                }
-            }
+            cd2._setCd(264241152, (8.0 + Math.random() * 7.0) * this.cd.baseFps, null);
             var var5: Int = Std.random(100);
             if (var5 < 33) {
                 bg2 = this.bg;
@@ -1017,41 +957,11 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
     }
 
     public function leavesFx(): Void {
-        var var76: CdInst;
         if (this.cd.fastCheck.exists(327155712)) {
             return;
         }
         var cd2: Cooldown = this.cd;
-        var var57: Float = Math.ffloor((0.3 + Math.random() * 0.3) * this.cd.baseFps * 1000.0) / 1000.0;
-        var var12: CdInst = cd2._getCdObject(327155712);
-        if (var12 == null || !(var57 < var12.frames) || !false) {
-            if (var57 <= 0.0) {
-                if (var12 != null) {
-                    cd2.cdList.remove(var12);
-                    var12.frames = 0.0;
-                    var12.cb = null;
-                    cd2.fastCheck.remove(var12.k);
-                }
-            } else {
-                cd2.fastCheck.set(327155712, true);
-                if (var12 != null) {
-                    var12.frames = var57;
-                } else {
-                    cd2.cdList.push(new CdInst(327155712, var57));
-                }
-            }
-            if (null != null) {
-                if (var57 <= 0.0) {
-                    (null : () -> Dynamic)();
-                } else {
-                    var76 = cd2._getCdObject(327155712);
-                    if (var76 == null) {
-                        throw 'cannot bind onComplete(${327155712}): cooldown ${327155712} isn\'t running';
-                    }
-                    var76.cb = null;
-                }
-            }
-        }
+        cd2._setCd(327155712, (0.3 + Math.random() * 0.3) * this.cd.baseFps, null);
         var var92: Float = 613.0 + Math.random() * 40.0;
         var var96: Float = 249.0 + Math.random() * 7.0;
         var p: HParticle = this.pool.alloc(this.fxSbNormal, new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxPixelWhite", 0.0, 0.0, null, null)), var92, var96, false, null, null);
@@ -1544,7 +1454,6 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
 
     public override function addFx(): Void {
         var var9: Bool;
-        var var45: CdInst;
         super.addFx();
         this.oceanFx();
         this.leavesFx();
@@ -1556,36 +1465,7 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
         if (cd2.fastCheck.exists(318767104)) {
             var9 = true;
         } else {
-            var var26: Float = Math.ffloor(var23 * 1000.0) / 1000.0;
-            var var13: CdInst = cd2._getCdObject(318767104);
-            if (var13 == null || !(var26 < var13.frames) || !false) {
-                if (var26 <= 0.0) {
-                    if (var13 != null) {
-                        cd2.cdList.remove(var13);
-                        var13.frames = 0.0;
-                        var13.cb = null;
-                        cd2.fastCheck.remove(var13.k);
-                    }
-                } else {
-                    cd2.fastCheck.set(318767104, true);
-                    if (var13 != null) {
-                        var13.frames = var26;
-                    } else {
-                        cd2.cdList.push(new CdInst(318767104, var26));
-                    }
-                }
-                if (null != null) {
-                    if (var26 <= 0.0) {
-                        (null : () -> Dynamic)();
-                    } else {
-                        var45 = cd2._getCdObject(318767104);
-                        if (var45 == null) {
-                            throw 'cannot bind onComplete(${318767104}): cooldown ${318767104} isn\'t running';
-                        }
-                        var45.cb = null;
-                    }
-                }
-            }
+            cd2._setCd(318767104, var23, null);
             var9 = false;
         }
         if (!var9) {

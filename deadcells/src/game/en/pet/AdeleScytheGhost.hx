@@ -60,7 +60,6 @@ class AdeleScytheGhost extends en.Mob {
         var var176: Float;
         var var184: Float;
         var hpMul: Float;
-        var cdInst: tool.Cooldown.CdInst;
         this.walkAnim = null;
         this.chargeAnim = null;
         this.flyingOffsetCy = -2;
@@ -177,25 +176,7 @@ class AdeleScytheGhost extends en.Mob {
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
         }
-        var var236: Float = Math.ffloor(cast(this._infos.props.duration, Float) * cd3.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1314914304);
-        if (get2 == null || !(var236 < get2.frames) || !false) {
-            if (var236 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var236;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1314914304, var236);
-                    cd2.fastCheck.set(1314914304, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(1314914304, cast(this._infos.props.duration, Float) * cd3.baseFps, false);
         var length2: Int = (pr.Level.inlineL41(this._level.entitiesByClass, 62401) : Array<Dynamic>).length;
         if (length2 > 6) {
             for (g in (cast pr.Level.inlineL41(this._level.entitiesByClass, 62401) : Array<en.pet.AdeleScytheGhost>)) {
@@ -394,25 +375,7 @@ class AdeleScytheGhost extends en.Mob {
         this.chargeInf = super.getOldSkillInfos("charge");
         this.charge = super.createOldMobSkill(this.chargeInf);
         var cd2: tool.Cooldown = this.cd;
-        var var28: Float = Math.ffloor(cast(this.chargeInf.props.triggerDelay, Float) * this.cd.baseFps * 1000.0) / 1000.0;
-        var get5: tool.Cooldown.CdInst = cd2.fastCheck.get(1333788672);
-        if (get5 == null || !(var28 < get5.frames) || !false) {
-            if (var28 <= 0.0 && get5 != null) {
-                if (get5 != null) {
-                    cd2.cdList.remove(get5);
-                    get5.frames = 0.0;
-                    cd2.fastCheck.remove(get5.k);
-                }
-            } else {
-                if (get5 != null) {
-                    get5.frames = var28;
-                } else {
-                    cdInst4 = new tool.Cooldown.CdInst(1333788672, var28);
-                    cd2.fastCheck.set(1333788672, cdInst4);
-                    cd2.cdList.push(cdInst4);
-                }
-            }
-        }
+        cd2._setF(1333788672, cast(this.chargeInf.props.triggerDelay, Float) * this.cd.baseFps, false);
         this.charge.interruptOnNoTarget = false;
         this.charge.canUse = () -> !this.cd.fastCheck.exists(1333788672);
         this.charge.dynOnChargeStart = function() {
@@ -428,8 +391,6 @@ class AdeleScytheGhost extends en.Mob {
         var var118: tool.DecisionHelper.DecisionElement;
         var var142: tool.DecisionHelper.DecisionElement;
         var cdInst: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
-        var cdInst3: tool.Cooldown.CdInst;
         var var259: Int;
         var dh: tool.DecisionHelper = new tool.DecisionHelper((cast this.getDangerousMobs() : Array<Dynamic>));
         var dhElementsCount: Int = dh.elementsCount;
@@ -489,65 +450,11 @@ class AdeleScytheGhost extends en.Mob {
         this._level.fx.wakeUp(this);
         this._level.fx.landDirt((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0);
         var arg0Cd: tool.Cooldown = this.cd;
-        var var184: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(134217728);
-        if (get2 == null || !(var184 < get2.frames) || !false) {
-            if (var184 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    arg0Cd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    arg0Cd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var184;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(134217728, var184);
-                    arg0Cd.fastCheck.set(134217728, cdInst);
-                    arg0Cd.cdList.push(cdInst);
-                }
-            }
-        }
+        arg0Cd._setF(134217728, 99999.0 * this.cd.baseFps, false);
         var arg0Cd2: tool.Cooldown = this.cd;
-        var var208: Float = Math.ffloor(cast(this.chargeInf.props.triggerDelay2, Float) * this.cd.baseFps * 1000.0) / 1000.0;
-        var get3: tool.Cooldown.CdInst = arg0Cd2.fastCheck.get(1337982976);
-        if (get3 == null || !(var208 < get3.frames) || !false) {
-            if (var208 <= 0.0 && get3 != null) {
-                if (get3 != null) {
-                    arg0Cd2.cdList.remove(get3);
-                    get3.frames = 0.0;
-                    arg0Cd2.fastCheck.remove(get3.k);
-                }
-            } else {
-                if (get3 != null) {
-                    get3.frames = var208;
-                } else {
-                    cdInst2 = new tool.Cooldown.CdInst(1337982976, var208);
-                    arg0Cd2.fastCheck.set(1337982976, cdInst2);
-                    arg0Cd2.cdList.push(cdInst2);
-                }
-            }
-        }
+        arg0Cd2._setF(1337982976, cast(this.chargeInf.props.triggerDelay2, Float) * this.cd.baseFps, false);
         var chargeTargetCd: tool.Cooldown = this.chargeTarget.cd;
-        var var239: Float = Math.ffloor(cast(this.chargeInf.props.delay, Float) * this.chargeTarget.cd.baseFps * 1000.0) / 1000.0;
-        var get4: tool.Cooldown.CdInst = chargeTargetCd.fastCheck.get(1335885824);
-        if (get4 == null || !(var239 < get4.frames) || !false) {
-            if (var239 <= 0.0 && get4 != null) {
-                if (get4 != null) {
-                    chargeTargetCd.cdList.remove(get4);
-                    get4.frames = 0.0;
-                    chargeTargetCd.fastCheck.remove(get4.k);
-                }
-            } else {
-                if (get4 != null) {
-                    get4.frames = var239;
-                } else {
-                    cdInst3 = new tool.Cooldown.CdInst(1335885824, var239);
-                    chargeTargetCd.fastCheck.set(1335885824, cdInst3);
-                    chargeTargetCd.cdList.push(cdInst3);
-                }
-            }
-        }
+        chargeTargetCd._setF(1335885824, cast(this.chargeInf.props.delay, Float) * this.chargeTarget.cd.baseFps, false);
         this.disableAllPhysics(true);
         this.frict = 1.0;
         var arg0ChargeTarget: en.Mob = this.chargeTarget;
@@ -612,19 +519,9 @@ class AdeleScytheGhost extends en.Mob {
         }
         this.hasChargedOnce = false;
         var arg0Cd: tool.Cooldown = this.cd;
-        var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(134217728);
-        if (get2 != null) {
-            arg0Cd.cdList.remove(get2);
-            get2.frames = 0.0;
-            arg0Cd.fastCheck.remove(get2.k);
-        }
+        arg0Cd._unsetK(134217728);
         var arg0Cd2: tool.Cooldown = this.cd;
-        var get3: tool.Cooldown.CdInst = arg0Cd2.fastCheck.get(1337982976);
-        if (get3 != null) {
-            arg0Cd2.cdList.remove(get3);
-            get3.frames = 0.0;
-            arg0Cd2.fastCheck.remove(get3.k);
-        }
+        arg0Cd2._unsetK(1337982976);
         this.enableAllPhysics();
         this.baseWeight = 0.0;
         this.frict = 0.3;
@@ -712,64 +609,17 @@ class AdeleScytheGhost extends en.Mob {
             var _tween: Tween = Tweenie.inlineL357(arg0Tw, var27, var29, null, 1.0, this.teleportInf.charge * 1000.0);
         }
         var arg0Cd: tool.Cooldown = this.cd;
-        var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(1333788672);
-        if (get2 != null) {
-            arg0Cd.cdList.remove(get2);
-            get2.frames = 0.0;
-            arg0Cd.fastCheck.remove(get2.k);
-        }
+        arg0Cd._unsetK(1333788672);
         var arg0Cd2: tool.Cooldown = this.cd;
-        var get3: tool.Cooldown.CdInst = arg0Cd2.fastCheck.get(1333788672);
-        if (get3 != null) {
-            arg0Cd2.cdList.remove(get3);
-            get3.frames = 0.0;
-            arg0Cd2.fastCheck.remove(get3.k);
-        }
+        arg0Cd2._unsetK(1333788672);
         var arg0Cd3: tool.Cooldown = this.cd;
-        var var89: Float = Math.ffloor(cast(this.chargeInf.props.triggerDelay, Float) * this.cd.baseFps * 1000.0) / 1000.0;
-        var get4: tool.Cooldown.CdInst = arg0Cd3.fastCheck.get(1333788672);
-        if (get4 == null || !(var89 < get4.frames) || !false) {
-            if (var89 <= 0.0 && get4 != null) {
-                if (get4 != null) {
-                    arg0Cd3.cdList.remove(get4);
-                    get4.frames = 0.0;
-                    arg0Cd3.fastCheck.remove(get4.k);
-                }
-            } else {
-                if (get4 != null) {
-                    get4.frames = var89;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1333788672, var89);
-                    arg0Cd3.fastCheck.set(1333788672, cdInst);
-                    arg0Cd3.cdList.push(cdInst);
-                }
-            }
-        }
+        arg0Cd3._setF(1333788672, cast(this.chargeInf.props.triggerDelay, Float) * this.cd.baseFps, false);
     };
     }
 
     public override function fixedUpdate(): Void {
-        var cdInst: tool.Cooldown.CdInst;
         var cd2: tool.Cooldown = this.cd;
-        var var18: Float = Math.ffloor(10.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(316669952);
-        if (get2 == null || !(var18 < get2.frames) || !false) {
-            if (var18 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var18;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(316669952, var18);
-                    cd2.fastCheck.set(316669952, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(316669952, 10.0 * this.cd.baseFps, false);
         super.fixedUpdate();
     }
 

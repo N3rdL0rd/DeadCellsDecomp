@@ -97,8 +97,6 @@ class PullBomb extends en.LevelTrap {
     }
 
     public function tryToApplyForce(e: Entity, pow_: Float): Bool {
-        var var19: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         var var25: LevelMap;
         var var142: LevelMap;
         var eCx: Int;
@@ -111,8 +109,6 @@ class PullBomb extends en.LevelTrap {
         var var173: Int;
         var var174: Int;
         var var191: Float;
-        var var42: Bool;
-        var cdInst2: tool.Cooldown.CdInst;
         if (!Std.is(e, en.Mob) && (!e._targetable || !super.isOpponent(e))) {
             return false;
         }
@@ -128,33 +124,7 @@ class PullBomb extends en.LevelTrap {
         }
         var a: Float = Math.atan2((this.cy + this.yr) * 24.0 - this.hei * 0.5 - ((e.cy + e.yr) * 24.0 - e.hei * 0.5), (this.cx + this.xr) * 24.0 - (e.cx + e.xr) * 24.0);
         var py: Float = Math.sin(a) * pow_ * dr;
-        var eCd: tool.Cooldown = e.cd;
-        var var108: Float = 3.0 * e.cd.baseFps;
-        if (eCd.fastCheck.exists(790626304)) {
-            var19 = true;
-        } else {
-            var var112: Float = Math.ffloor(var108 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = eCd.fastCheck.get(790626304);
-            if (get2 == null || !(var112 < get2.frames) || !false) {
-                if (var112 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        eCd.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        eCd.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var112;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(790626304, var112);
-                        eCd.fastCheck.set(790626304, cdInst);
-                        eCd.cdList.push(cdInst);
-                    }
-                }
-            }
-            var19 = false;
-        }
-        if (!var19) {
+        if (!e.cd._hasSetF(790626304, 3.0 * e.cd.baseFps, false)) {
             var f: Float = 0.2;
             e.dx *= f;
             e.dy *= f;
@@ -227,33 +197,7 @@ class PullBomb extends en.LevelTrap {
         }
         e.bump(var138, var191, null);
         e.setAffectS(68, 0.1);
-        var eCd2: tool.Cooldown = e.cd;
-        var var199: Float = 0.06 * e.cd.baseFps;
-        if (eCd2.fastCheck.exists(792723456)) {
-            var42 = true;
-        } else {
-            var var206: Float = Math.ffloor(var199 * 1000.0) / 1000.0;
-            var get3: tool.Cooldown.CdInst = eCd2.fastCheck.get(792723456);
-            if (get3 == null || !(var206 < get3.frames) || !false) {
-                if (var206 <= 0.0 && get3 != null) {
-                    if (get3 != null) {
-                        eCd2.cdList.remove(get3);
-                        get3.frames = 0.0;
-                        eCd2.fastCheck.remove(get3.k);
-                    }
-                } else {
-                    if (get3 != null) {
-                        get3.frames = var206;
-                    } else {
-                        cdInst2 = new tool.Cooldown.CdInst(792723456, var206);
-                        eCd2.fastCheck.set(792723456, cdInst2);
-                        eCd2.cdList.push(cdInst2);
-                    }
-                }
-            }
-            var42 = false;
-        }
-        if (!var42) {
+        if (!e.cd._hasSetF(792723456, 0.06 * e.cd.baseFps, false)) {
             var var228: Int = (this.getDistIntensity(e) >= 0.5 ? 16754176 : 3057105);
             e.colorBlink(var228, dr, 0.15);
         }
@@ -273,49 +217,12 @@ class PullBomb extends en.LevelTrap {
     }
 
     public override function postUpdate(): Void {
-        var var11: Bool;
-        var var33: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var49: Bool;
         var var78: Bool;
-        var cdInst2: tool.Cooldown.CdInst;
         super.postUpdate();
         var spr2: HSprite = this.spr;
         spr2.posChanged = true;
         spr2.y -= this.hei * 0.5;
-        if (this.warnLevel > 0.0) {
-            var cd2: tool.Cooldown = this.cd;
-            var var28: Float = 0.03 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(962592768)) {
-                var11 = true;
-            } else {
-                var33 = Math.ffloor(var28 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(962592768);
-                if (get2 == null || !(var33 < get2.frames) || !false) {
-                    if (var33 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var33;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(962592768, var33);
-                            cd2.fastCheck.set(962592768, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var11 = false;
-            }
-            var49 = !var11;
-        } else {
-            var49 = false;
-        }
-        if (var49) {
+        if (this.warnLevel > 0.0 && !this.cd._hasSetF(962592768, 0.03 * this.cd.baseFps, false)) {
             this._level.fx.pullTrapRadius((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.radius, this.warnLevel, 16711680);
         }
         var cd3: tool.Cooldown = this.cd;
@@ -323,25 +230,7 @@ class PullBomb extends en.LevelTrap {
         if (cd3.fastCheck.exists(964689920)) {
             var78 = true;
         } else {
-            var var83: Float = Math.ffloor(var74 * 1000.0) / 1000.0;
-            var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(964689920);
-            if (get3 == null || !(var83 < get3.frames) || !false) {
-                if (var83 <= 0.0 && get3 != null) {
-                    if (get3 != null) {
-                        cd3.cdList.remove(get3);
-                        get3.frames = 0.0;
-                        cd3.fastCheck.remove(get3.k);
-                    }
-                } else {
-                    if (get3 != null) {
-                        get3.frames = var83;
-                    } else {
-                        cdInst2 = new tool.Cooldown.CdInst(964689920, var83);
-                        cd3.fastCheck.set(964689920, cdInst2);
-                        cd3.cdList.push(cdInst2);
-                    }
-                }
-            }
+            cd3._setF(964689920, var74, false);
             var78 = false;
         }
         if (!var78 && this.skill.isReady()) {

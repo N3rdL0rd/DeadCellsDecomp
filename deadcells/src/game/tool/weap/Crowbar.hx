@@ -73,29 +73,10 @@ class Crowbar extends tool.Cooldown.Weapon {
     }
 
     public function onOwnerAttackResultDealt(a: tool.atk.AttackData, target: Entity): Void {
-        var cdInst: tool.Cooldown.CdInst;
         if (Std.is(target, en.inter.Door) || Std.is(target, en.inter.door.EtheralDoor)) {
             var duration: Null<Float> = this.itemInf.props.duration;
             var ownerCd: tool.Cooldown = this.owner.cd;
-            var var28: Float = Math.ffloor(cast(duration, Float) * this.owner.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = ownerCd.fastCheck.get(1302331392);
-            if (get2 == null || !(var28 < get2.frames) || !false) {
-                if (var28 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        ownerCd.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        ownerCd.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var28;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(1302331392, var28);
-                        ownerCd.fastCheck.set(1302331392, cdInst);
-                        ownerCd.cdList.push(cdInst);
-                    }
-                }
-            }
+            ownerCd._setF(1302331392, cast(duration, Float) * this.owner.cd.baseFps, false);
             super.setCritFeedback(duration);
         }
     }

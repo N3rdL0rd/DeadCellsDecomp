@@ -1190,9 +1190,6 @@ class TimedItem extends en.Interactive {
         var byCd2: tool.Cooldown;
         var get2: tool.Cooldown.CdInst;
         var var65: Float;
-        var var77: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         super.onActivate(by, lp);
         if (this.frozenTime == null) {
             var var52: Float = this.limitS - this._level.game.data.gameTimeS;
@@ -1268,25 +1265,7 @@ class TimedItem extends en.Interactive {
                 } else {
                     var65 = get2.frames;
                 }
-                var77 = Math.ffloor(var65 / by.cd.baseFps * 0.7 * byCd2.baseFps * 1000.0) / 1000.0;
-                get3 = byCd.fastCheck.get(226492416);
-                if (get3 == null || !(var77 < get3.frames) || !false) {
-                    if (var77 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            byCd.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            byCd.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var77;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(226492416, var77);
-                            byCd.fastCheck.set(226492416, cdInst);
-                            byCd.cdList.push(cdInst);
-                        }
-                    }
-                }
+                byCd._setF(226492416, var65 / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
                 by.lastSay.hideBg();
                 by.lastSay.tf.set_textColor(16777215);
             }
@@ -1590,12 +1569,6 @@ class TimedItem extends en.Interactive {
         var data2: tool.GameData;
         var var762: Float;
         var var768: pr.Level;
-        var cd2: tool.Cooldown;
-        var var802: Float;
-        var var806: Bool;
-        var var811: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var icon4: Icon;
         super.fixedUpdate();
         if (this._level.game.data.cgData != null && this._level.game.data.cgData.numRecycling >= 0) {
@@ -2249,33 +2222,7 @@ class TimedItem extends en.Interactive {
             }
         } else {
             if (this._level.game.data.gameTimeS >= this.limitS) {
-                cd2 = this.cd;
-                var802 = 99999.0 * this.cd.baseFps;
-                if (cd2.fastCheck.exists(606076928)) {
-                    var806 = true;
-                } else {
-                    var811 = Math.ffloor(var802 * 1000.0) / 1000.0;
-                    get2 = cd2.fastCheck.get(606076928);
-                    if (get2 == null || !(var811 < get2.frames) || !false) {
-                        if (var811 <= 0.0 && get2 != null) {
-                            if (get2 != null) {
-                                cd2.cdList.remove(get2);
-                                get2.frames = 0.0;
-                                cd2.fastCheck.remove(get2.k);
-                            }
-                        } else {
-                            if (get2 != null) {
-                                get2.frames = var811;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(606076928, var811);
-                                cd2.fastCheck.set(606076928, cdInst);
-                                cd2.cdList.push(cdInst);
-                            }
-                        }
-                    }
-                    var806 = false;
-                }
-                if (!var806) {
+                if (!this.cd._hasSetF(606076928, 99999.0 * this.cd.baseFps, false)) {
                     this._level.fx.timedItemMissed(this.icon.x, this.icon.y, 12657182);
                     this.item = null;
                     icon4 = this.icon;

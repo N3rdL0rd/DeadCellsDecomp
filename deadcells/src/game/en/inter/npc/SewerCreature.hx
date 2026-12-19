@@ -164,26 +164,17 @@ class SewerCreature extends en.inter.Npc {
         var cd3: tool.Cooldown;
         var get2: tool.Cooldown.CdInst;
         var var24: Float;
-        var var68: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var random3: Int;
         var var97: String;
         var cd4: tool.Cooldown;
         var cd5: tool.Cooldown;
         var get4: tool.Cooldown.CdInst;
         var var128: Float;
-        var var140: Float;
-        var get5: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var var169: String;
         var cd6: tool.Cooldown;
         var cd7: tool.Cooldown;
         var get6: tool.Cooldown.CdInst;
         var var188: Float;
-        var var200: Float;
-        var get7: tool.Cooldown.CdInst;
-        var cdInst3: tool.Cooldown.CdInst;
         if (this._level == null) {
             var3 = null;
         } else {
@@ -211,25 +202,7 @@ class SewerCreature extends en.inter.Npc {
                         } else {
                             var24 = get2.frames;
                         }
-                        var68 = Math.ffloor(var24 / this.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
-                        get3 = cd2.fastCheck.get(226492416);
-                        if (get3 == null || !(var68 < get3.frames) || !false) {
-                            if (var68 <= 0.0 && get3 != null) {
-                                if (get3 != null) {
-                                    cd2.cdList.remove(get3);
-                                    get3.frames = 0.0;
-                                    cd2.fastCheck.remove(get3.k);
-                                }
-                            } else {
-                                if (get3 != null) {
-                                    get3.frames = var68;
-                                } else {
-                                    cdInst = new tool.Cooldown.CdInst(226492416, var68);
-                                    cd2.fastCheck.set(226492416, cdInst);
-                                    cd2.cdList.push(cdInst);
-                                }
-                            }
-                        }
+                        cd2._setF(226492416, var24 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -255,25 +228,7 @@ class SewerCreature extends en.inter.Npc {
                             } else {
                                 var128 = get4.frames;
                             }
-                            var140 = Math.ffloor(var128 / this.cd.baseFps * 0.7 * cd5.baseFps * 1000.0) / 1000.0;
-                            get5 = cd4.fastCheck.get(226492416);
-                            if (get5 == null || !(var140 < get5.frames) || !false) {
-                                if (var140 <= 0.0 && get5 != null) {
-                                    if (get5 != null) {
-                                        cd4.cdList.remove(get5);
-                                        get5.frames = 0.0;
-                                        cd4.fastCheck.remove(get5.k);
-                                    }
-                                } else {
-                                    if (get5 != null) {
-                                        get5.frames = var140;
-                                    } else {
-                                        cdInst2 = new tool.Cooldown.CdInst(226492416, var140);
-                                        cd4.fastCheck.set(226492416, cdInst2);
-                                        cd4.cdList.push(cdInst2);
-                                    }
-                                }
-                            }
+                            cd4._setF(226492416, var128 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                             this.lastSay.hideBg();
                             this.lastSay.tf.set_textColor(16777215);
                         }
@@ -298,25 +253,7 @@ class SewerCreature extends en.inter.Npc {
                     } else {
                         var188 = get6.frames;
                     }
-                    var200 = Math.ffloor(var188 / h2.cd.baseFps * 0.7 * cd7.baseFps * 1000.0) / 1000.0;
-                    get7 = cd6.fastCheck.get(226492416);
-                    if (get7 == null || !(var200 < get7.frames) || !false) {
-                        if (var200 <= 0.0 && get7 != null) {
-                            if (get7 != null) {
-                                cd6.cdList.remove(get7);
-                                get7.frames = 0.0;
-                                cd6.fastCheck.remove(get7.k);
-                            }
-                        } else {
-                            if (get7 != null) {
-                                get7.frames = var200;
-                            } else {
-                                cdInst3 = new tool.Cooldown.CdInst(226492416, var200);
-                                cd6.fastCheck.set(226492416, cdInst3);
-                                cd6.cdList.push(cdInst3);
-                            }
-                        }
-                    }
+                    cd6._setF(226492416, var188 / h2.cd.baseFps * 0.7 * cd7.baseFps, false);
                     h2.lastSay.hideBg();
                     h2.lastSay.tf.set_textColor(16777215);
                 }
@@ -332,9 +269,7 @@ class SewerCreature extends en.inter.Npc {
         var cd5: tool.Cooldown;
         var get4: tool.Cooldown.CdInst;
         var var25: Float;
-        var var153: Float;
         var get5: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         super.onActivate(by, lp);
         if (this.progress >= 3) {
             if (!this.talkDone) {
@@ -375,9 +310,6 @@ class SewerCreature extends en.inter.Npc {
         var cd3: tool.Cooldown;
         var get2: tool.Cooldown.CdInst;
         var var19: Float;
-        var var38: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var arg0H: en.Hero = this.h;
         var get5: String = GetText.inlineL113(Lang.t, "Il n'y a personne...", null);
         if (arg0H.life > 0 && !arg0H.destroyed) {
@@ -391,25 +323,7 @@ class SewerCreature extends en.inter.Npc {
                 } else {
                     var19 = get2.frames;
                 }
-                var38 = Math.ffloor(var19 / arg0H.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
-                get3 = cd2.fastCheck.get(226492416);
-                if (get3 == null || !(var38 < get3.frames) || !false) {
-                    if (var38 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            cd2.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            cd2.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var38;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(226492416, var38);
-                            cd2.fastCheck.set(226492416, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
+                cd2._setF(226492416, var19 / arg0H.cd.baseFps * 0.7 * cd3.baseFps, false);
                 arg0H.lastSay.hideBg();
                 arg0H.lastSay.tf.set_textColor(16777215);
             }
@@ -441,25 +355,7 @@ class SewerCreature extends en.inter.Npc {
                         } else {
                             var25 = get4.frames;
                         }
-                        var153 = Math.ffloor(var25 / h2.cd.baseFps * 0.7 * cd5.baseFps * 1000.0) / 1000.0;
-                        get5 = cd4.fastCheck.get(226492416);
-                        if (get5 == null || !(var153 < get5.frames) || !false) {
-                            if (var153 <= 0.0 && get5 != null) {
-                                if (get5 != null) {
-                                    cd4.cdList.remove(get5);
-                                    get5.frames = 0.0;
-                                    cd4.fastCheck.remove(get5.k);
-                                }
-                            } else {
-                                if (get5 != null) {
-                                    get5.frames = var153;
-                                } else {
-                                    cdInst2 = new tool.Cooldown.CdInst(226492416, var153);
-                                    cd4.fastCheck.set(226492416, cdInst2);
-                                    cd4.cdList.push(cdInst2);
-                                }
-                            }
-                        }
+                        cd4._setF(226492416, var25 / h2.cd.baseFps * 0.7 * cd5.baseFps, false);
                         h2.lastSay.hideBg();
                         h2.lastSay.tf.set_textColor(16777215);
                     }
@@ -1193,12 +1089,6 @@ class SewerCreature extends en.inter.Npc {
         var var92: Float;
         var var107: Float;
         var var23: Bool;
-        var var24: Bool;
-        var var128: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var147: Bool;
-        var cdInst2: tool.Cooldown.CdInst;
         var var201: Float;
         var var203: Float;
         var var213: Float;
@@ -1225,12 +1115,7 @@ class SewerCreature extends en.inter.Npc {
         }
         if (var17) {
             var cd2: tool.Cooldown = this.cd;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(520093696);
-            if (get2 != null) {
-                cd2.cdList.remove(get2);
-                get2.frames = 0.0;
-                cd2.fastCheck.remove(get2.k);
-            }
+            cd2._unsetK(520093696);
         }
         if (this.isPresent && !this._level.game.hasCinematic()) {
             var gameHero2: en.Hero = this._level.game.hero;
@@ -1250,62 +1135,13 @@ class SewerCreature extends en.inter.Npc {
         } else {
             var23 = false;
         }
-        if (var23) {
-            var cd3: tool.Cooldown = this.cd;
-            var var120: Float = (10.0 + Math.random() * 10.0) * this.cd.baseFps;
-            if (cd3.fastCheck.exists(637534208)) {
-                var24 = true;
-            } else {
-                var128 = Math.ffloor(var120 * 1000.0) / 1000.0;
-                get3 = cd3.fastCheck.get(637534208);
-                if (get3 == null || !(var128 < get3.frames) || !false) {
-                    if (var128 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            cd3.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            cd3.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var128;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(637534208, var128);
-                            cd3.fastCheck.set(637534208, cdInst);
-                            cd3.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var24 = false;
-            }
-            var147 = !var24;
-        } else {
-            var147 = false;
-        }
-        if (var147) {
+        if (var23 && !this.cd._hasSetF(637534208, (10.0 + Math.random() * 10.0) * this.cd.baseFps, false)) {
             var loop2: AnimManager = this.spr.get_anim().play("gollumGrab", null, null).loop(null);
             if (!loop2.destroyed && loop2.stack.length > 0) {
                 loop2.stack[loop2.stack.length - 1].speed = 0.5;
             }
             var cd4: tool.Cooldown = this.cd;
-            var var173: Float = Math.ffloor((1.0 + Math.random()) * this.cd.baseFps * 1000.0) / 1000.0;
-            var get4: tool.Cooldown.CdInst = cd4.fastCheck.get(639631360);
-            if (get4 == null || !(var173 < get4.frames) || !false) {
-                if (var173 <= 0.0 && get4 != null) {
-                    if (get4 != null) {
-                        cd4.cdList.remove(get4);
-                        get4.frames = 0.0;
-                        cd4.fastCheck.remove(get4.k);
-                    }
-                } else {
-                    if (get4 != null) {
-                        get4.frames = var173;
-                    } else {
-                        cdInst2 = new tool.Cooldown.CdInst(639631360, var173);
-                        cd4.fastCheck.set(639631360, cdInst2);
-                        cd4.cdList.push(cdInst2);
-                    }
-                }
-            }
+            cd4._setF(639631360, (1.0 + Math.random()) * this.cd.baseFps, false);
         }
         if (this.cd.fastCheck.exists(639631360)) {
             var gameHero3: en.Hero = this._level.game.hero;
@@ -1327,12 +1163,7 @@ class SewerCreature extends en.inter.Npc {
         }
         if (var234) {
             var cd5: tool.Cooldown = this.cd;
-            var get5: tool.Cooldown.CdInst = cd5.fastCheck.get(639631360);
-            if (get5 != null) {
-                cd5.cdList.remove(get5);
-                get5.frames = 0.0;
-                cd5.fastCheck.remove(get5.k);
-            }
+            cd5._unsetK(639631360);
             this.spr.get_anim().stopWithStateAnims();
         }
     }

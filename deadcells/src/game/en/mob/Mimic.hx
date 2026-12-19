@@ -406,7 +406,6 @@ class Mimic extends en.Mob {
     public override function reveal(): Void {
         var var5: Int;
         var var66: Float;
-        var cdInst: tool.Cooldown.CdInst;
         var name: String;
         var angle: Float;
         var offsetX: Float;
@@ -445,25 +444,7 @@ class Mimic extends en.Mob {
         } else {
             var66 = get2.frames;
         }
-        var var78: Float = Math.ffloor(var66 / this.cd.baseFps * 0.75 * cd3.baseFps * 1000.0) / 1000.0;
-        var get3: tool.Cooldown.CdInst = cd2.fastCheck.get(260046848);
-        if (get3 == null || !(var78 < get3.frames) || !false) {
-            if (var78 <= 0.0 && get3 != null) {
-                if (get3 != null) {
-                    cd2.cdList.remove(get3);
-                    get3.frames = 0.0;
-                    cd2.fastCheck.remove(get3.k);
-                }
-            } else {
-                if (get3 != null) {
-                    get3.frames = var78;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(260046848, var78);
-                    cd2.fastCheck.set(260046848, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(260046848, var66 / this.cd.baseFps * 0.75 * cd3.baseFps, false);
         this.hideSpr.set_visible(false);
         this.hideSpr = null;
         this._level.fx.radiusExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 24.0 * cast(this.spikesInf.props.distance, Float), 16711680);
@@ -494,9 +475,6 @@ class Mimic extends en.Mob {
         var cd2: tool.Cooldown;
         var var11: Float;
         var var19: Bool;
-        var var59: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var var70: Bool;
         super.postUpdate();
         this.teleJump.updateJump();
@@ -516,25 +494,7 @@ class Mimic extends en.Mob {
                 if (cd3.fastCheck.exists(1933574144)) {
                     var19 = true;
                 } else {
-                    var59 = Math.ffloor(var11 * 1000.0) / 1000.0;
-                    get2 = cd3.fastCheck.get(1933574144);
-                    if (get2 == null || !(var59 < get2.frames) || !false) {
-                        if (var59 <= 0.0 && get2 != null) {
-                            if (get2 != null) {
-                                cd3.cdList.remove(get2);
-                                get2.frames = 0.0;
-                                cd3.fastCheck.remove(get2.k);
-                            }
-                        } else {
-                            if (get2 != null) {
-                                get2.frames = var59;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(1933574144, var59);
-                                cd3.fastCheck.set(1933574144, cdInst);
-                                cd3.cdList.push(cdInst);
-                            }
-                        }
-                    }
+                    cd3._setF(1933574144, var11, false);
                     var19 = false;
                 }
                 var70 = !var19;
@@ -548,35 +508,7 @@ class Mimic extends en.Mob {
     }
 
     public function updateEnrageEffects(delay: Float): Void {
-        var var10: Bool;
-        var cdInst: tool.Cooldown.CdInst;
-        var cd2: tool.Cooldown = this.cd;
-        var var4: Float = delay * this.cd.baseFps;
-        if (cd2.fastCheck.exists(1929379840)) {
-            var10 = true;
-        } else {
-            var var32: Float = Math.ffloor(var4 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1929379840);
-            if (get2 == null || !(var32 < get2.frames) || !false) {
-                if (var32 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var32;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(1929379840, var32);
-                        cd2.fastCheck.set(1929379840, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
-            var10 = false;
-        }
-        if (!var10) {
+        if (!this.cd._hasSetF(1929379840, delay * this.cd.baseFps, false)) {
             super.colorBlink(16711680, cast 1, 0.15);
             this.smokeEffect(16711680);
             pr.Game.ME.curLevel.lAudio.playEventOn(this.sfxBip, this, cast 1, cast 1, null);

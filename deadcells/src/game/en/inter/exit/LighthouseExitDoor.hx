@@ -46,31 +46,12 @@ class LighthouseExitDoor extends en.inter.exit.RockDoor {
     }
 
     public override function close(delayMs: Int = 1200, offsetMs: Int = 0): Void {
-        var cdInst: tool.Cooldown.CdInst;
         super.close();
         this.initRockGfx();
         this.locked = true;
         this.gadd.remove();
         var cd2: tool.Cooldown = this.cd;
-        var var23: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(901775360);
-        if (get2 == null || !(var23 < get2.frames) || !false) {
-            if (var23 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var23;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(901775360, var23);
-                    cd2.fastCheck.set(901775360, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(901775360, 99999.0 * this.cd.baseFps, false);
     }
 
     public function initRockGfx(): Void {

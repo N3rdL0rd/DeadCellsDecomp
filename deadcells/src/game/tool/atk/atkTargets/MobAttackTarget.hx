@@ -293,15 +293,9 @@ class MobAttackTarget extends tool.atk.AttackTargetImpl<en.Mob> {
 
     public function extraDamageEffects(atk: tool.atk.AttackData): Void {
         var var23: Bool;
-        var var46: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var var64: Bool;
         var a: tool.atk.AttackData;
         var var104: Bool;
-        var var109: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var var129: Bool;
         if (this.parent.affects[107].length > 0) {
             var cd2: tool.Cooldown = this.parent.cd;
@@ -310,25 +304,7 @@ class MobAttackTarget extends tool.atk.AttackTargetImpl<en.Mob> {
             if (cd2.fastCheck.exists(-1914699776)) {
                 var23 = true;
             } else {
-                var46 = Math.ffloor(var42 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(-1914699776);
-                if (get2 == null || !(var46 < get2.frames) || !false) {
-                    if (var46 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var46;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(-1914699776, var46);
-                            cd2.fastCheck.set(-1914699776, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
+                cd2._setF(-1914699776, var42, false);
                 var23 = false;
             }
             var64 = !var23;
@@ -347,25 +323,7 @@ class MobAttackTarget extends tool.atk.AttackTargetImpl<en.Mob> {
             if (cd4.fastCheck.exists(-1912602624)) {
                 var104 = true;
             } else {
-                var109 = Math.ffloor(var100 * 1000.0) / 1000.0;
-                get3 = cd4.fastCheck.get(-1912602624);
-                if (get3 == null || !(var109 < get3.frames) || !false) {
-                    if (var109 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            cd4.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            cd4.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var109;
-                        } else {
-                            cdInst2 = new tool.Cooldown.CdInst(-1912602624, var109);
-                            cd4.fastCheck.set(-1912602624, cdInst2);
-                            cd4.cdList.push(cdInst2);
-                        }
-                    }
-                }
+                cd4._setF(-1912602624, var100, false);
                 var104 = false;
             }
             var129 = !var104;
@@ -394,9 +352,6 @@ class MobAttackTarget extends tool.atk.AttackTargetImpl<en.Mob> {
         var eCd: tool.Cooldown;
         var var138: Float;
         var var142: Bool;
-        var var147: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var var165: Bool;
         var parent3: en.Mob;
         var parent4: en.Mob;
@@ -447,25 +402,7 @@ class MobAttackTarget extends tool.atk.AttackTargetImpl<en.Mob> {
                             if (eCd.fastCheck.exists(-1916796928)) {
                                 var142 = true;
                             } else {
-                                var147 = Math.ffloor(var138 * 1000.0) / 1000.0;
-                                get2 = eCd.fastCheck.get(-1916796928);
-                                if (get2 == null || !(var147 < get2.frames) || !false) {
-                                    if (var147 <= 0.0 && get2 != null) {
-                                        if (get2 != null) {
-                                            eCd.cdList.remove(get2);
-                                            get2.frames = 0.0;
-                                            eCd.fastCheck.remove(get2.k);
-                                        }
-                                    } else {
-                                        if (get2 != null) {
-                                            get2.frames = var147;
-                                        } else {
-                                            cdInst = new tool.Cooldown.CdInst(-1916796928, var147);
-                                            eCd.fastCheck.set(-1916796928, cdInst);
-                                            eCd.cdList.push(cdInst);
-                                        }
-                                    }
-                                }
+                                eCd._setF(-1916796928, var138, false);
                                 var142 = false;
                             }
                             var165 = !var142;

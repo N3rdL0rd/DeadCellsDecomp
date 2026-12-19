@@ -46,28 +46,9 @@ class CliffEnigmaZDoor extends en.inter.zdoor.ChallengeZDoor {
     }
 
     public override function initGfx(): Void {
-        var cdInst: tool.Cooldown.CdInst;
         super.initGfx();
         var cd2: tool.Cooldown = this.cd;
-        var var62: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(918552576);
-        if (get2 == null || !(var62 < get2.frames) || !false) {
-            if (var62 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var62;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(918552576, var62);
-                    cd2.fastCheck.set(918552576, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(918552576, 99999.0 * this.cd.baseFps, false);
         if (this.hsFront != null) {
             var hsFront2: HSprite = this.hsFront;
             if (hsFront2 != null && hsFront2.parent != null) {
@@ -245,44 +226,8 @@ class CliffEnigmaZDoor extends en.inter.zdoor.ChallengeZDoor {
     }
 
     public override function postUpdate(): Void {
-        var var10: Bool;
-        var var26: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var42: Bool;
         super.postUpdate();
-        if (this.state == 2) {
-            var cd2: tool.Cooldown = this.cd;
-            var var22: Float = 0.06 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(-1486880768)) {
-                var10 = true;
-            } else {
-                var26 = Math.ffloor(var22 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(-1486880768);
-                if (get2 == null || !(var26 < get2.frames) || !false) {
-                    if (var26 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var26;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(-1486880768, var26);
-                            cd2.fastCheck.set(-1486880768, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var10 = false;
-            }
-            var42 = !var10;
-        } else {
-            var42 = false;
-        }
-        if (var42) {
+        if (this.state == 2 && !this.cd._hasSetF(-1486880768, 0.06 * this.cd.baseFps, false)) {
             this._level.fx.lockChain((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 + 4.0, 108.0, 0.9, 8394966, null);
             this._level.fx.lockChain((this.cx + this.xr) * 24.0 + 5.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 5.0, 120.0, -1.2, 8394966, 0.7);
             this._level.fx.lockChain((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 20.0, 72.0, -0.4, 8394966, 0.5);

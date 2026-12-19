@@ -412,19 +412,9 @@ class CarnivorousPlant extends en.LevelTrap {
         var var13: (Void -> Float);
         var var15: ((Float) -> Void);
         var cd2: tool.Cooldown = this.cd;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(796917760);
-        if (get2 != null) {
-            cd2.cdList.remove(get2);
-            get2.frames = 0.0;
-            cd2.fastCheck.remove(get2.k);
-        }
+        cd2._unsetK(796917760);
         var cd3: tool.Cooldown = this.cd;
-        var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(201326592);
-        if (get3 != null) {
-            cd3.cdList.remove(get3);
-            get3.frames = 0.0;
-            cd3.fastCheck.remove(get3.k);
-        }
+        cd3._unsetK(201326592);
         this.setCollisionState(true);
         this.setOpenSprites();
         this.plantStretch = 0.75;
@@ -785,27 +775,13 @@ class CarnivorousPlant extends en.LevelTrap {
         var var1584: Float;
         var heroCd: tool.Cooldown;
         var var1634: Int;
-        var var1646: Float;
-        var get6: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
-        var cdInst3: tool.Cooldown.CdInst;
         var var65: (Void -> Float);
         var var67: ((Float) -> Void);
         var var72: (Void -> Void);
         var cd2: tool.Cooldown = this.cd;
-        var get3: tool.Cooldown.CdInst = cd2.fastCheck.get(796917760);
-        if (get3 != null) {
-            cd2.cdList.remove(get3);
-            get3.frames = 0.0;
-            cd2.fastCheck.remove(get3.k);
-        }
+        cd2._unsetK(796917760);
         var cd3: tool.Cooldown = this.cd;
-        var get4: tool.Cooldown.CdInst = cd3.fastCheck.get(201326592);
-        if (get4 != null) {
-            cd3.cdList.remove(get4);
-            get4.frames = 0.0;
-            cd3.fastCheck.remove(get4.k);
-        }
+        cd3._unsetK(201326592);
         this.setCollisionState(false);
         this.setClosedSprites();
         var var13: Array<Float> = [30.0];
@@ -1515,48 +1491,12 @@ class CarnivorousPlant extends en.LevelTrap {
                 pr.Game.ME.hero.bump(0.0, bump, null);
                 heroCd = pr.Game.ME.hero.cd;
                 var1634 = 1962934272 | (this.__uid & 2097151);
-                var1646 = Math.ffloor(0.5 * pr.Game.ME.hero.cd.baseFps * 1000.0) / 1000.0;
-                get6 = heroCd.fastCheck.get(var1634);
-                if (get6 == null || !(var1646 < get6.frames) || !false) {
-                    if (var1646 <= 0.0 && get6 != null) {
-                        if (get6 != null) {
-                            heroCd.cdList.remove(get6);
-                            get6.frames = 0.0;
-                            heroCd.fastCheck.remove(get6.k);
-                        }
-                    } else {
-                        if (get6 != null) {
-                            get6.frames = var1646;
-                        } else {
-                            cdInst2 = new tool.Cooldown.CdInst(var1634, var1646);
-                            heroCd.fastCheck.set(var1634, cdInst2);
-                            heroCd.cdList.push(cdInst2);
-                        }
-                    }
-                }
+                heroCd._setF(var1634, 0.5 * pr.Game.ME.hero.cd.baseFps, false);
                 pr.Game.ME.hero.setAffectS(45, 0.25);
             }
         }
         var cd4: tool.Cooldown = this.cd;
-        var var1679: Float = Math.ffloor(1.25 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get7: tool.Cooldown.CdInst = cd4.fastCheck.get(201326592);
-        if (get7 == null || !(var1679 < get7.frames) || !false) {
-            if (var1679 <= 0.0 && get7 != null) {
-                if (get7 != null) {
-                    cd4.cdList.remove(get7);
-                    get7.frames = 0.0;
-                    cd4.fastCheck.remove(get7.k);
-                }
-            } else {
-                if (get7 != null) {
-                    get7.frames = var1679;
-                } else {
-                    cdInst3 = new tool.Cooldown.CdInst(201326592, var1679);
-                    cd4.fastCheck.set(201326592, cdInst3);
-                    cd4.cdList.push(cdInst3);
-                }
-            }
-        }
+        cd4._setF(201326592, 1.25 * this.cd.baseFps, false);
         var audioRecv = this._level.lAudio;
         var loader: hxd.res.Loader = hxd.Res.get_loader();
         audioRecv.playEventOn((cast loader.loadCache("sfx/inter/garden_plant_bite.wav", hxd.res.Sound) : hxd.res.Sound), this, 1.0, null, null);
@@ -1783,17 +1723,9 @@ class CarnivorousPlant extends en.LevelTrap {
         var var84: LevelMap;
         var var86: Int;
         var var87: Int;
-        var var31: Bool;
-        var var115: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var131: Bool;
         var var41: (Void -> Float);
         var var43: ((Float) -> Void);
         var var152: Bool;
-        var var157: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var var174: Bool;
         super.onTouch(e);
         if (e != pr.Game.ME.hero && !Std.is(e, en.Mob)) {
@@ -1864,38 +1796,7 @@ class CarnivorousPlant extends en.LevelTrap {
         } else {
             var27 = false;
         }
-        if (var27 && !this.cd.fastCheck.exists(1965031424)) {
-            var cd2: tool.Cooldown = this.cd;
-            var var109: Float = 0.5 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(796917760)) {
-                var31 = true;
-            } else {
-                var115 = Math.ffloor(var109 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(796917760);
-                if (get2 == null || !(var115 < get2.frames) || !false) {
-                    if (var115 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var115;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(796917760, var115);
-                            cd2.fastCheck.set(796917760, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var31 = false;
-            }
-            var131 = !var31;
-        } else {
-            var131 = false;
-        }
-        if (var131) {
+        if (var27 && !this.cd.fastCheck.exists(1965031424) && !this.cd._hasSetF(796917760, 0.5 * this.cd.baseFps, false)) {
             var tw2: Tweenie = this.tw;
             var var40: (Void -> Dynamic) = () -> this.plantStretch;
             if (var40 == null) {
@@ -1915,25 +1816,7 @@ class CarnivorousPlant extends en.LevelTrap {
             if (eCd.fastCheck.exists(var145)) {
                 var152 = true;
             } else {
-                var157 = Math.ffloor(var149 * 1000.0) / 1000.0;
-                get3 = eCd.fastCheck.get(var145);
-                if (get3 == null || !(var157 < get3.frames) || !false) {
-                    if (var157 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            eCd.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            eCd.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var157;
-                        } else {
-                            cdInst2 = new tool.Cooldown.CdInst(var145, var157);
-                            eCd.fastCheck.set(var145, cdInst2);
-                            eCd.cdList.push(cdInst2);
-                        }
-                    }
-                }
+                eCd._setF(var145, var149, false);
                 var152 = false;
             }
             var174 = !var152;
@@ -2308,7 +2191,6 @@ class CarnivorousPlant extends en.LevelTrap {
         var var1306: LevelMap;
         var var1308: Int;
         var var1309: Int;
-        var cdInst: tool.Cooldown.CdInst;
         var var1400: Float;
         var relativeTo65: Entity;
         var var1432: Float;
@@ -3027,32 +2909,9 @@ class CarnivorousPlant extends en.LevelTrap {
         }
         if (pr.Game.ME.hasCinematic()) {
             var cd2: tool.Cooldown = this.cd;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(796917760);
-            if (get2 != null) {
-                cd2.cdList.remove(get2);
-                get2.frames = 0.0;
-                cd2.fastCheck.remove(get2.k);
-            }
+            cd2._unsetK(796917760);
             var cd3: tool.Cooldown = this.cd;
-            var var1368: Float = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
-            var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(1965031424);
-            if (get3 == null || !(var1368 < get3.frames) || !false) {
-                if (var1368 <= 0.0 && get3 != null) {
-                    if (get3 != null) {
-                        cd3.cdList.remove(get3);
-                        get3.frames = 0.0;
-                        cd3.fastCheck.remove(get3.k);
-                    }
-                } else {
-                    if (get3 != null) {
-                        get3.frames = var1368;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(1965031424, var1368);
-                        cd3.fastCheck.set(1965031424, cdInst);
-                        cd3.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd3._setF(1965031424, 0.5 * this.cd.baseFps, false);
             this.tw.completeAll();
             this.open();
         }

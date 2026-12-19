@@ -556,7 +556,6 @@ class Ninja extends en.Mob {
         var pf: Platform;
         var var103: Float;
         var var22: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         super.onDamage(a);
         if (this.life > 0 && !this.destroyed && a.source != null && Std.is(a.source, en.Hero)) {
             var aSource2: Entity = a.source;
@@ -609,25 +608,7 @@ class Ninja extends en.Mob {
         }
         if (var22) {
             var cd2: tool.Cooldown = this.cd;
-            var var114: Float = Math.ffloor(2.0 * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-2095054848);
-            if (get2 == null || !(var114 < get2.frames) || !false) {
-                if (var114 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var114;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(-2095054848, var114);
-                        cd2.fastCheck.set(-2095054848, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(-2095054848, 2.0 * this.cd.baseFps, false);
         }
     }
 
@@ -649,13 +630,6 @@ class Ninja extends en.Mob {
         var var128: Float;
         var var141: Float;
         var var34: Bool;
-        var cd2: tool.Cooldown;
-        var var153: Float;
-        var var40: Bool;
-        var var161: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var177: Bool;
         var pfCells: Array<Int>;
         var pf: Platform;
         var x: { function hasNext(): Bool; function next(): Int; };
@@ -829,38 +803,7 @@ class Ninja extends en.Mob {
                 } else {
                     var34 = false;
                 }
-                if (var34 && super.getOldSkill("teleport").isReady() && !this.cd.fastCheck.exists(-2097152000)) {
-                    cd2 = this.cd;
-                    var153 = 0.3 * this.cd.baseFps;
-                    if (cd2.fastCheck.exists(-2092957696)) {
-                        var40 = true;
-                    } else {
-                        var161 = Math.ffloor(var153 * 1000.0) / 1000.0;
-                        get2 = cd2.fastCheck.get(-2092957696);
-                        if (get2 == null || !(var161 < get2.frames) || !false) {
-                            if (var161 <= 0.0 && get2 != null) {
-                                if (get2 != null) {
-                                    cd2.cdList.remove(get2);
-                                    get2.frames = 0.0;
-                                    cd2.fastCheck.remove(get2.k);
-                                }
-                            } else {
-                                if (get2 != null) {
-                                    get2.frames = var161;
-                                } else {
-                                    cdInst = new tool.Cooldown.CdInst(-2092957696, var161);
-                                    cd2.fastCheck.set(-2092957696, cdInst);
-                                    cd2.cdList.push(cdInst);
-                                }
-                            }
-                        }
-                        var40 = false;
-                    }
-                    var177 = !var40;
-                } else {
-                    var177 = false;
-                }
-                if (var177 && !super.moveBlocked()) {
+                if (var34 && super.getOldSkill("teleport").isReady() && !this.cd.fastCheck.exists(-2097152000) && !this.cd._hasSetF(-2092957696, 0.3 * this.cd.baseFps, false) && !super.moveBlocked()) {
                     pfCells = ([] : Array<Int>);
                     pf = this.aTarget.get_pf();
                     x = new IntIterator(pf.left, pf.left + pf.wid - 1 + 1);

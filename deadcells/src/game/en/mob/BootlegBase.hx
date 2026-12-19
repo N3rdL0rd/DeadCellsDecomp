@@ -73,29 +73,10 @@ class BootlegBase extends en.Mob implements en.interfaces.INecromancable {
     }
 
     public override function reveal(): Void {
-        var cdInst: tool.Cooldown.CdInst;
         super.reveal();
         this.rescaleBootLeg();
         var cd2: tool.Cooldown = this.cd;
-        var var33: Float = Math.ffloor(1.5 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(505413632);
-        if (get2 == null || !(var33 < get2.frames) || !false) {
-            if (var33 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var33;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(505413632, var33);
-                    cd2.fastCheck.set(505413632, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(505413632, 1.5 * this.cd.baseFps, false);
         this._level.fx.risingMob((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.revealDurationS, 14305573, 1501552);
         var audioTmp1 = this._level.lAudio;
         var loaderTmp1 = hxd.Res.get_loader();
@@ -182,11 +163,6 @@ class BootlegBase extends en.Mob implements en.interfaces.INecromancable {
     }
 
     public override function postUpdate(): Void {
-        var var21: Bool;
-        var var62: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var79: Bool;
         if (this.soulHead != null && !this.soulHead.eyeVisible) {
             this.soulHead.eyeVisible = true;
             if (this._infos == null) {
@@ -209,38 +185,7 @@ class BootlegBase extends en.Mob implements en.interfaces.INecromancable {
         if (this.soulHead != null) {
             this.soulHead.setPosPixel(this.get_headX() + this.dir * 2, this.get_headY() - 2.0);
         }
-        if (this.cd.fastCheck.exists(505413632)) {
-            var cd2: tool.Cooldown = this.cd;
-            var var55: Float = 0.06 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(507510784)) {
-                var21 = true;
-            } else {
-                var62 = Math.ffloor(var55 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(507510784);
-                if (get2 == null || !(var62 < get2.frames) || !false) {
-                    if (var62 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var62;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(507510784, var62);
-                            cd2.fastCheck.set(507510784, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var21 = false;
-            }
-            var79 = !var21;
-        } else {
-            var79 = false;
-        }
-        if (var79) {
+        if (this.cd.fastCheck.exists(505413632) && !this.cd._hasSetF(507510784, 0.06 * this.cd.baseFps, false)) {
             this._level.fx.riseFromGround((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.cd._getRatio(505413632), null);
         }
     }

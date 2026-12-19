@@ -790,84 +790,18 @@ class Examinable extends en.Interactive {
     }
 
     public function enableAutoUse(): Void {
-        var cdInst: tool.Cooldown.CdInst;
         var cd2: tool.Cooldown = this.cd;
-        var var18: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(811597824);
-        if (get2 == null || !(var18 < get2.frames) || !false) {
-            if (var18 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var18;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(811597824, var18);
-                    cd2.fastCheck.set(811597824, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(811597824, 99999.0 * this.cd.baseFps, false);
     }
 
     public function hideToolTip(): Void {
-        var cdInst: tool.Cooldown.CdInst;
         var cd2: tool.Cooldown = this.cd;
-        var var18: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(813694976);
-        if (get2 == null || !(var18 < get2.frames) || !false) {
-            if (var18 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var18;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(813694976, var18);
-                    cd2.fastCheck.set(813694976, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(813694976, 99999.0 * this.cd.baseFps, false);
     }
 
     public override function onActivate(by: en.Hero, longPress: Bool): Void {
-        var var10: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         super.onActivate(by, longPress);
-        var cd2: tool.Cooldown = this.cd;
-        var cdBaseFps: Float = this.cd.baseFps;
-        if (cd2.fastCheck.exists(641728512)) {
-            var10 = true;
-        } else {
-            var var26: Float = Math.ffloor(cdBaseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(641728512);
-            if (get2 == null || !(var26 < get2.frames) || !false) {
-                if (var26 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var26;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(641728512, var26);
-                        cd2.fastCheck.set(641728512, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
-            var10 = false;
-        }
-        if (var10) {
+        if (this.cd._hasSetF(641728512, this.cd.baseFps, false)) {
             return;
         }
         if (Main.GAME_VERSION < 8) {
@@ -875,19 +809,9 @@ class Examinable extends en.Interactive {
         }
         this.triggerability = Triggerability.Never;
         var cd3: tool.Cooldown = this.cd;
-        var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(811597824);
-        if (get3 != null) {
-            cd3.cdList.remove(get3);
-            get3.frames = 0.0;
-            cd3.fastCheck.remove(get3.k);
-        }
+        cd3._unsetK(811597824);
         var cd4: tool.Cooldown = this.cd;
-        var get4: tool.Cooldown.CdInst = cd4.fastCheck.get(813694976);
-        if (get4 != null) {
-            cd4.cdList.remove(get4);
-            get4.frames = 0.0;
-            cd4.fastCheck.remove(get4.k);
-        }
+        cd4._unsetK(813694976);
         if (this.loreMan != null) {
             this.loreMan.onExaminableActivation(this.customId, this, by);
         }

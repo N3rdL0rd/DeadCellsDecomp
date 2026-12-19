@@ -176,12 +176,7 @@ class FisherBarqueExit extends en.inter.Exit {
             gc.cm.__add(() -> this._level.viewport.track(h, null), 0, null);
             gc.cm.__add(function() {
         var arg0Cd: tool.Cooldown = this.cd;
-        var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(899678208);
-        if (get2 != null) {
-            arg0Cd.cdList.remove(get2);
-            get2.frames = 0.0;
-            arg0Cd.fastCheck.remove(get2.k);
-        }
+        arg0Cd._unsetK(899678208);
     }, 0, null);
             gc.cm.__add(function() { gc.destroyed = true; }, 0, null);
             var var103: User = this._level == null ? null : this._level.game.user;
@@ -338,11 +333,6 @@ class FisherBarqueExit extends en.inter.Exit {
         var var737: Int;
         var var743: Int;
         var var747: Int;
-        var var761: Bool;
-        var var766: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var785: Bool;
         super.fixedUpdate();
         var fx2: Fx = this._level.fx;
         var sbWaterFx2: HSpriteBatch = this.sbWaterFx;
@@ -901,38 +891,7 @@ class FisherBarqueExit extends en.inter.Exit {
         } else {
             var186 = false;
         }
-        if (var186 && this.canGreet(this._level.game.hero)) {
-            var cd2: tool.Cooldown = this.cd;
-            var var758: Float = 99999.0 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(520093696)) {
-                var761 = true;
-            } else {
-                var766 = Math.ffloor(var758 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(520093696);
-                if (get2 == null || !(var766 < get2.frames) || !false) {
-                    if (var766 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var766;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(520093696, var766);
-                            cd2.fastCheck.set(520093696, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var761 = false;
-            }
-            var785 = !var761;
-        } else {
-            var785 = false;
-        }
-        if (var785) {
+        if (var186 && this.canGreet(this._level.game.hero) && !this.cd._hasSetF(520093696, 99999.0 * this.cd.baseFps, false)) {
             this.onGreet(this._level.game.hero);
         }
     }

@@ -174,8 +174,6 @@ class LavaGiant extends en.LevelTrap {
         var var231: Float;
         var var240: Float;
         var var270: h2d.col.IPoint;
-        var var30: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         var var370: Float;
         var var378: Float;
         super.postUpdate();
@@ -316,33 +314,7 @@ class LavaGiant extends en.LevelTrap {
         surface4.rawTile.dy = var270.y;
         surface3.posChanged = true;
         surface3.scaleX = var249 / surface4.rawTile.width;
-        var cd2: tool.Cooldown = this.cd;
-        var var345: Float = 0.06 * this.cd.baseFps;
-        if (cd2.fastCheck.exists(968884224)) {
-            var30 = true;
-        } else {
-            var var352: Float = Math.ffloor(var345 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(968884224);
-            if (get2 == null || !(var352 < get2.frames) || !false) {
-                if (var352 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var352;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(968884224, var352);
-                        cd2.fastCheck.set(968884224, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
-            var30 = false;
-        }
-        if (!var30) {
+        if (!this.cd._hasSetF(968884224, 0.06 * this.cd.baseFps, false)) {
             var fx2: Fx = this._level.fx;
             if (this.spr != null) {
                 var370 = this.spr.x;
@@ -385,12 +357,6 @@ class LavaGiant extends en.LevelTrap {
 
     public override function fixedUpdate(): Void {
         var overflowHei: Float;
-        var eCd: tool.Cooldown;
-        var var66: Float;
-        var var22: Bool;
-        var var73: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var a: tool.atk.AttackData;
         super.cancelVelocities();
         super.fixedUpdate();
@@ -399,33 +365,7 @@ class LavaGiant extends en.LevelTrap {
                 if (e != this && e.life > 0 && !e.destroyed && (Std.is(e, en.Hero) || Std.is(e, pow.PolloPower))) {
                     overflowHei = this.overflowTarget * this.overflowCoeff;
                     if (e.cx >= this.cx && e.cx < this.cx + this.cwid && (e.cy + e.yr) * 24.0 >= (this.cy - overflowHei) * 24.0 && (e.cy + e.yr) * 24.0 < (this.cy + this.chei + overflowHei) * 24.0) {
-                        eCd = e.cd;
-                        var66 = 0.8 * e.cd.baseFps;
-                        if (eCd.fastCheck.exists(-1627389952)) {
-                            var22 = true;
-                        } else {
-                            var73 = Math.ffloor(var66 * 1000.0) / 1000.0;
-                            get2 = eCd.fastCheck.get(-1627389952);
-                            if (get2 == null || !(var73 < get2.frames) || !false) {
-                                if (var73 <= 0.0 && get2 != null) {
-                                    if (get2 != null) {
-                                        eCd.cdList.remove(get2);
-                                        get2.frames = 0.0;
-                                        eCd.fastCheck.remove(get2.k);
-                                    }
-                                } else {
-                                    if (get2 != null) {
-                                        get2.frames = var73;
-                                    } else {
-                                        cdInst = new tool.Cooldown.CdInst(-1627389952, var73);
-                                        eCd.fastCheck.set(-1627389952, cdInst);
-                                        eCd.cdList.push(cdInst);
-                                    }
-                                }
-                            }
-                            var22 = false;
-                        }
-                        if (!var22) {
+                        if (!e.cd._hasSetF(-1627389952, 0.8 * e.cd.baseFps, false)) {
                             a = tool.atk.AttackUtils.createFromMob(this, 8, null);
                             a.dmgType = DamageType.Fire;
                             a.addTag(7);

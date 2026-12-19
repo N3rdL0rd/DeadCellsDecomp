@@ -53,7 +53,6 @@ class HoldShield extends tool.weap.BaseShield {
 
     public override function onShieldChargeStart(): Void {
         var var10: String;
-        var cdInst: tool.Cooldown.CdInst;
         super.onShieldChargeStart();
         this.parriedOnce = false;
         var item3: tool.InventItem = this.item;
@@ -92,41 +91,13 @@ class HoldShield extends tool.weap.BaseShield {
         }
         var inf: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; } = item3._itemData;
         var ownerCd: tool.Cooldown = this.owner.cd;
-        var get2: tool.Cooldown.CdInst = ownerCd.fastCheck.get(1480589312);
-        if (get2 != null) {
-            ownerCd.cdList.remove(get2);
-            get2.frames = 0.0;
-            ownerCd.fastCheck.remove(get2.k);
-        }
+        ownerCd._unsetK(1480589312);
         var ownerCd2: tool.Cooldown = this.owner.cd;
-        var var52: Float = Math.ffloor(cast(inf.props.castTime, Float) * ownerCd2.baseFps * 1000.0) / 1000.0;
-        var get3: tool.Cooldown.CdInst = ownerCd2.fastCheck.get(1482686464);
-        if (get3 == null || !(var52 < get3.frames) || !false) {
-            if (var52 <= 0.0 && get3 != null) {
-                if (get3 != null) {
-                    ownerCd2.cdList.remove(get3);
-                    get3.frames = 0.0;
-                    ownerCd2.fastCheck.remove(get3.k);
-                }
-            } else {
-                if (get3 != null) {
-                    get3.frames = var52;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1482686464, var52);
-                    ownerCd2.fastCheck.set(1482686464, cdInst);
-                    ownerCd2.cdList.push(cdInst);
-                }
-            }
-        }
+        ownerCd2._setF(1482686464, cast(inf.props.castTime, Float) * ownerCd2.baseFps, false);
     }
 
     public override function onOwnerAttackResultReceived(a: tool.atk.AttackData): Void {
         var var30: Bool;
-        var var14: Bool;
-        var var38: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var54: Bool;
         super.onOwnerAttackResultReceived(a);
         if (a.hitResult == HitResult.Block && this.owner != null) {
             var owner2: en.Hero = this.owner;
@@ -134,38 +105,7 @@ class HoldShield extends tool.weap.BaseShield {
         } else {
             var30 = false;
         }
-        if (var30) {
-            var ownerCd: tool.Cooldown = this.owner.cd;
-            var var33: Float = 0.1 * this.owner.cd.baseFps;
-            if (ownerCd.fastCheck.exists(1484783616)) {
-                var14 = true;
-            } else {
-                var38 = Math.ffloor(var33 * 1000.0) / 1000.0;
-                get2 = ownerCd.fastCheck.get(1484783616);
-                if (get2 == null || !(var38 < get2.frames) || !false) {
-                    if (var38 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            ownerCd.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            ownerCd.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var38;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(1484783616, var38);
-                            ownerCd.fastCheck.set(1484783616, cdInst);
-                            ownerCd.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var14 = false;
-            }
-            var54 = !var14;
-        } else {
-            var54 = false;
-        }
-        if (var54) {
+        if (var30 && !this.owner.cd._hasSetF(1484783616, 0.1 * this.owner.cd.baseFps, false)) {
             super.playHitSfx(null, null, false, null, null);
             if (!this.parriedOnce) {
                 this.owner._level.fx.shieldWarning(this.owner, 26367, 1.0);
@@ -230,36 +170,15 @@ class HoldShield extends tool.weap.BaseShield {
 
     public override function onShieldHolding(ratio: Float): Void {
         var var54: Bool;
-        var var14: Bool;
-        var var68: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var84: Bool;
         var item3: tool.InventItem;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind2: tool.InventItemKind;
         var var30: String;
         var inf: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; };
-        var ownerCd2: tool.Cooldown;
-        var var122: Float;
-        var var126: Bool;
-        var var131: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var var156: Float;
         var ownerCd3: tool.Cooldown;
-        var var173: Float;
-        var get4: tool.Cooldown.CdInst;
-        var cdInst3: tool.Cooldown.CdInst;
         var var196: Float;
         var int: Float;
-        var ownerCd4: tool.Cooldown;
-        var var209: Float;
-        var var44: Bool;
-        var var216: Float;
-        var get5: tool.Cooldown.CdInst;
-        var cdInst4: tool.Cooldown.CdInst;
-        var var236: Bool;
         var var241: Float;
         var var248: Float;
         var var254: Float;
@@ -280,38 +199,7 @@ class HoldShield extends tool.weap.BaseShield {
         if (var54) {
             return;
         }
-        if (ratio >= 0.4 && this.owner.cd.fastCheck.exists(1482686464)) {
-            var ownerCd: tool.Cooldown = this.owner.cd;
-            var var62: Float = 0.03 * this.owner.cd.baseFps;
-            if (ownerCd.fastCheck.exists(1486880768)) {
-                var14 = true;
-            } else {
-                var68 = Math.ffloor(var62 * 1000.0) / 1000.0;
-                get2 = ownerCd.fastCheck.get(1486880768);
-                if (get2 == null || !(var68 < get2.frames) || !false) {
-                    if (var68 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            ownerCd.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            ownerCd.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var68;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(1486880768, var68);
-                            ownerCd.fastCheck.set(1486880768, cdInst);
-                            ownerCd.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var14 = false;
-            }
-            var84 = !var14;
-        } else {
-            var84 = false;
-        }
-        if (var84) {
+        if (ratio >= 0.4 && this.owner.cd.fastCheck.exists(1482686464) && !this.owner.cd._hasSetF(1486880768, 0.03 * this.owner.cd.baseFps, false)) {
             this.owner._level.fx.chargeCaster(this.owner, 1.0 - this.owner.cd._getRatio(1482686464), 2137311);
         }
         if (!this.owner.cd.fastCheck.exists(1482686464)) {
@@ -351,33 +239,7 @@ class HoldShield extends tool.weap.BaseShield {
                     item3._itemData = dataItem.byId.get(var30);
                 }
                 inf = item3._itemData;
-                ownerCd2 = this.owner.cd;
-                var122 = 99999.0 * this.owner.cd.baseFps;
-                if (ownerCd2.fastCheck.exists(1480589312)) {
-                    var126 = true;
-                } else {
-                    var131 = Math.ffloor(var122 * 1000.0) / 1000.0;
-                    get3 = ownerCd2.fastCheck.get(1480589312);
-                    if (get3 == null || !(var131 < get3.frames) || !false) {
-                        if (var131 <= 0.0 && get3 != null) {
-                            if (get3 != null) {
-                                ownerCd2.cdList.remove(get3);
-                                get3.frames = 0.0;
-                                ownerCd2.fastCheck.remove(get3.k);
-                            }
-                        } else {
-                            if (get3 != null) {
-                                get3.frames = var131;
-                            } else {
-                                cdInst2 = new tool.Cooldown.CdInst(1480589312, var131);
-                                ownerCd2.fastCheck.set(1480589312, cdInst2);
-                                ownerCd2.cdList.push(cdInst2);
-                            }
-                        }
-                    }
-                    var126 = false;
-                }
-                if (!var126) {
+                if (!this.owner.cd._hasSetF(1480589312, 99999.0 * this.owner.cd.baseFps, false)) {
                     super.playReleaseSfx(null, null, false, null, null);
                 }
                 this.owner.setAffectS(28, 0.1);
@@ -388,60 +250,11 @@ class HoldShield extends tool.weap.BaseShield {
                 }
                 this.addFrames(-1.0 * var156 * this.getRatioLoss());
                 ownerCd3 = this.owner.cd;
-                var173 = Math.ffloor(cast(inf.props.lock, Float) * this.owner.cd.baseFps * 1000.0) / 1000.0;
-                get4 = ownerCd3.fastCheck.get(1488977920);
-                if (get4 == null || !(var173 < get4.frames) || !false) {
-                    if (var173 <= 0.0 && get4 != null) {
-                        if (get4 != null) {
-                            ownerCd3.cdList.remove(get4);
-                            get4.frames = 0.0;
-                            ownerCd3.fastCheck.remove(get4.k);
-                        }
-                    } else {
-                        if (get4 != null) {
-                            get4.frames = var173;
-                        } else {
-                            cdInst3 = new tool.Cooldown.CdInst(1488977920, var173);
-                            ownerCd3.fastCheck.set(1488977920, cdInst3);
-                            ownerCd3.cdList.push(cdInst3);
-                        }
-                    }
-                }
+                ownerCd3._setF(1488977920, cast(inf.props.lock, Float) * this.owner.cd.baseFps, false);
                 this.owner.onInvisibilityBreakingAction();
                 var196 = this.shieldFrames / 30.0;
                 int = 1.0 - (var196 < 0.0 ? 0.0 : (var196 > 1.0 ? 1.0 : var196));
-                if (int > 0.0) {
-                    ownerCd4 = this.owner.cd;
-                    var209 = (0.15 - int * 0.09) * this.owner.cd.baseFps;
-                    if (ownerCd4.fastCheck.exists(1491075072)) {
-                        var44 = true;
-                    } else {
-                        var216 = Math.ffloor(var209 * 1000.0) / 1000.0;
-                        get5 = ownerCd4.fastCheck.get(1491075072);
-                        if (get5 == null || !(var216 < get5.frames) || !false) {
-                            if (var216 <= 0.0 && get5 != null) {
-                                if (get5 != null) {
-                                    ownerCd4.cdList.remove(get5);
-                                    get5.frames = 0.0;
-                                    ownerCd4.fastCheck.remove(get5.k);
-                                }
-                            } else {
-                                if (get5 != null) {
-                                    get5.frames = var216;
-                                } else {
-                                    cdInst4 = new tool.Cooldown.CdInst(1491075072, var216);
-                                    ownerCd4.fastCheck.set(1491075072, cdInst4);
-                                    ownerCd4.cdList.push(cdInst4);
-                                }
-                            }
-                        }
-                        var44 = false;
-                    }
-                    var236 = !var44;
-                } else {
-                    var236 = false;
-                }
-                if (var236) {
+                if (int > 0.0 && !this.owner.cd._hasSetF(1491075072, (0.15 - int * 0.09) * this.owner.cd.baseFps, false)) {
                     var241 = 2080480 >>> 16;
                     var248 = var241 + ((16711680 >>> 16) - var241) * int;
                     var254 = 2080480 >>> 8 & 255;

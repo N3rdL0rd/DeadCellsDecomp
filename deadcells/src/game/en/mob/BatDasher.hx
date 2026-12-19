@@ -20,32 +20,13 @@ class BatDasher extends en.mob.Bat {
     public var slow: Float;
 
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
-        var cdInst: tool.Cooldown.CdInst;
         this.slow = 0.35;
         this.fast = 0.75;
         this.charging = false;
         this.remainingDist = 0.0;
         super(lvl, x, y, this.getKind(), dmgTier, lifeTier);
         var cd2: tool.Cooldown = this.cd;
-        var var29: Float = Math.ffloor((2.0 + Math.random()) * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(136314880);
-        if (get2 == null || !(var29 < get2.frames) || !false) {
-            if (var29 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var29;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(136314880, var29);
-                    cd2.fastCheck.set(136314880, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(136314880, (2.0 + Math.random()) * this.cd.baseFps, false);
     }
 
     public static var __eclids: Array<Int> = [34212, 7586, 32068, 38538];
@@ -270,25 +251,7 @@ class BatDasher extends en.mob.Bat {
         this.cancelVelocities();
         atk1.playReleaseSfx(null, null, false, 0.0, null);
         var cd4: tool.Cooldown = this.cd;
-        var var83: Float = Math.ffloor(1.5 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get3: tool.Cooldown.CdInst = cd4.fastCheck.get(2128609280);
-        if (get3 == null || !(var83 < get3.frames) || !false) {
-            if (var83 <= 0.0 && get3 != null) {
-                if (get3 != null) {
-                    cd4.cdList.remove(get3);
-                    get3.frames = 0.0;
-                    cd4.fastCheck.remove(get3.k);
-                }
-            } else {
-                if (get3 != null) {
-                    get3.frames = var83;
-                } else {
-                    cdInst2 = new tool.Cooldown.CdInst(2128609280, var83);
-                    cd4.fastCheck.set(2128609280, cdInst2);
-                    cd4.cdList.push(cdInst2);
-                }
-            }
-        }
+        cd4._setF(2128609280, 1.5 * this.cd.baseFps, false);
         return;
     };
         if (this.diffLayer == 0) {
@@ -322,25 +285,7 @@ class BatDasher extends en.mob.Bat {
         var28.side = var10;
         s.playReleaseSfx(null, null, false, 0.0, null);
         var cd2: tool.Cooldown = this.cd;
-        var var52: Float = Math.ffloor(1.5 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(2130706432);
-        if (get2 == null || !(var52 < get2.frames) || !false) {
-            if (var52 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var52;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(2130706432, var52);
-                    cd2.fastCheck.set(2130706432, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(2130706432, 1.5 * this.cd.baseFps, false);
         return;
     };
         var inf3: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("multiCharge3");
@@ -499,29 +444,10 @@ class BatDasher extends en.mob.Bat {
     }
 
     public override function wakeUp(): Void {
-        var cdInst: tool.Cooldown.CdInst;
         var var37: Int;
         super.wakeUp();
         var cd2: tool.Cooldown = this.cd;
-        var var24: Float = Math.ffloor(1.6 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1730150400);
-        if (get2 == null || !(var24 < get2.frames) || !false) {
-            if (var24 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var24;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1730150400, var24);
-                    cd2.fastCheck.set(1730150400, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(1730150400, 1.6 * this.cd.baseFps, false);
         var aTarget2: Entity = this.aTarget;
         if (aTarget2 == null) {
             var37 = this.dir;
@@ -542,9 +468,6 @@ class BatDasher extends en.mob.Bat {
         var var38: Float;
         var var51: Float;
         var cd2: tool.Cooldown;
-        var var62: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var var81: Float;
         var aTarget2: Entity;
         var side2: Int;
@@ -553,7 +476,6 @@ class BatDasher extends en.mob.Bat {
         var var114: Float;
         var var25: Bool;
         var cd3: tool.Cooldown;
-        var get3: tool.Cooldown.CdInst;
         var aTarget6: Entity;
         var var138: Int;
         var aTarget7: Entity;
@@ -565,17 +487,8 @@ class BatDasher extends en.mob.Bat {
         var slow2: Float;
         var moveSpeedMul2: Float;
         var cd4: tool.Cooldown;
-        var var233: Float;
-        var get4: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var cd5: tool.Cooldown;
-        var var262: Float;
-        var get5: tool.Cooldown.CdInst;
-        var cdInst3: tool.Cooldown.CdInst;
         var cd6: tool.Cooldown;
-        var var291: Float;
-        var get6: tool.Cooldown.CdInst;
-        var cdInst4: tool.Cooldown.CdInst;
         if (this.aTarget != null) {
             super.lookAtDelayed(this.aTarget);
             var aTarget5: Entity = this.aTarget;
@@ -593,25 +506,7 @@ class BatDasher extends en.mob.Bat {
             }
             if (var5 >= 12.0) {
                 cd2 = this.cd;
-                var62 = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(1730150400);
-                if (get2 == null || !(var62 < get2.frames) || !false) {
-                    if (var62 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var62;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(1730150400, var62);
-                            cd2.fastCheck.set(1730150400, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
+                cd2._setF(1730150400, this.cd.baseFps, false);
             }
             if (this.cd.fastCheck.exists(1730150400)) {
                 var81 = this.fast;
@@ -639,12 +534,7 @@ class BatDasher extends en.mob.Bat {
                     this.move.gotoPixel(this.aTarget.get_headX(), this.aTarget.get_headY() - 60.0);
                 } else {
                     cd3 = this.cd;
-                    get3 = cd3.fastCheck.get(2132803584);
-                    if (get3 != null) {
-                        cd3.cdList.remove(get3);
-                        get3.frames = 0.0;
-                        cd3.fastCheck.remove(get3.k);
-                    }
+                    cd3._unsetK(2132803584);
                 }
             } else {
                 if (!this.charging) {
@@ -669,65 +559,11 @@ class BatDasher extends en.mob.Bat {
                     this.move.gotoPixel(tx, ty);
                     if (!this.cd.fastCheck.exists(136314880)) {
                         cd4 = this.cd;
-                        var233 = Math.ffloor((2.0 + Math.random()) * this.cd.baseFps * 1000.0) / 1000.0;
-                        get4 = cd4.fastCheck.get(136314880);
-                        if (get4 == null || !(var233 < get4.frames) || !false) {
-                            if (var233 <= 0.0 && get4 != null) {
-                                if (get4 != null) {
-                                    cd4.cdList.remove(get4);
-                                    get4.frames = 0.0;
-                                    cd4.fastCheck.remove(get4.k);
-                                }
-                            } else {
-                                if (get4 != null) {
-                                    get4.frames = var233;
-                                } else {
-                                    cdInst2 = new tool.Cooldown.CdInst(136314880, var233);
-                                    cd4.fastCheck.set(136314880, cdInst2);
-                                    cd4.cdList.push(cdInst2);
-                                }
-                            }
-                        }
+                        cd4._setF(136314880, (2.0 + Math.random()) * this.cd.baseFps, false);
                         cd5 = this.cd;
-                        var262 = Math.ffloor(10.0 * this.cd.baseFps * 1000.0) / 1000.0;
-                        get5 = cd5.fastCheck.get(2132803584);
-                        if (get5 == null || !(var262 < get5.frames) || !false) {
-                            if (var262 <= 0.0 && get5 != null) {
-                                if (get5 != null) {
-                                    cd5.cdList.remove(get5);
-                                    get5.frames = 0.0;
-                                    cd5.fastCheck.remove(get5.k);
-                                }
-                            } else {
-                                if (get5 != null) {
-                                    get5.frames = var262;
-                                } else {
-                                    cdInst3 = new tool.Cooldown.CdInst(2132803584, var262);
-                                    cd5.fastCheck.set(2132803584, cdInst3);
-                                    cd5.cdList.push(cdInst3);
-                                }
-                            }
-                        }
+                        cd5._setF(2132803584, 10.0 * this.cd.baseFps, false);
                         cd6 = this.cd;
-                        var291 = Math.ffloor(3.0 * this.cd.baseFps * 1000.0) / 1000.0;
-                        get6 = cd6.fastCheck.get(1730150400);
-                        if (get6 == null || !(var291 < get6.frames) || !false) {
-                            if (var291 <= 0.0 && get6 != null) {
-                                if (get6 != null) {
-                                    cd6.cdList.remove(get6);
-                                    get6.frames = 0.0;
-                                    cd6.fastCheck.remove(get6.k);
-                                }
-                            } else {
-                                if (get6 != null) {
-                                    get6.frames = var291;
-                                } else {
-                                    cdInst4 = new tool.Cooldown.CdInst(1730150400, var291);
-                                    cd6.fastCheck.set(1730150400, cdInst4);
-                                    cd6.cdList.push(cdInst4);
-                                }
-                            }
-                        }
+                        cd6._setF(1730150400, 3.0 * this.cd.baseFps, false);
                         this.side *= -1;
                     }
                 }
@@ -736,38 +572,14 @@ class BatDasher extends en.mob.Bat {
     }
 
     public function stopCharge(): Void {
-        var cdInst: tool.Cooldown.CdInst;
         if (!this.charging) {
             return;
         }
         this.charging = false;
         var cd2: tool.Cooldown = this.cd;
-        var var19: Float = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1719664640);
-        if (get2 == null || !(var19 < get2.frames) || !false) {
-            if (var19 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var19;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1719664640, var19);
-                    cd2.fastCheck.set(1719664640, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(1719664640, 0.3 * this.cd.baseFps, false);
         var cd3: tool.Cooldown = this.cd;
-        var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(1730150400);
-        if (get3 != null) {
-            cd3.cdList.remove(get3);
-            get3.frames = 0.0;
-            cd3.fastCheck.remove(get3.k);
-        }
+        cd3._unsetK(1730150400);
         this.dx *= 0.7;
         this.dy *= 0.7;
     }
@@ -782,9 +594,6 @@ class BatDasher extends en.mob.Bat {
         var var55: Float;
         var var63: Float;
         var var23: Bool;
-        var var88: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var var101: Bool;
         super.onStep();
         if (!this.charging) {
@@ -819,25 +628,7 @@ class BatDasher extends en.mob.Bat {
                 if (cd2.fastCheck.exists(var79)) {
                     var23 = true;
                 } else {
-                    var88 = Math.ffloor(var82 * 1000.0) / 1000.0;
-                    get2 = cd2.fastCheck.get(var79);
-                    if (get2 == null || !(var88 < get2.frames) || !false) {
-                        if (var88 <= 0.0 && get2 != null) {
-                            if (get2 != null) {
-                                cd2.cdList.remove(get2);
-                                get2.frames = 0.0;
-                                cd2.fastCheck.remove(get2.k);
-                            }
-                        } else {
-                            if (get2 != null) {
-                                get2.frames = var88;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(var79, var88);
-                                cd2.fastCheck.set(var79, cdInst);
-                                cd2.cdList.push(cdInst);
-                            }
-                        }
-                    }
+                    cd2._setF(var79, var82, false);
                     var23 = false;
                 }
                 var101 = !var23;
@@ -863,9 +654,7 @@ class BatDasher extends en.mob.Bat {
 
     public override function fixedUpdate(): Void {
         var cd2: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
         var cd3: tool.Cooldown;
-        var get3: tool.Cooldown.CdInst;
         var s: Float;
         var oldX: Float = (this.cx + this.xr) * 24.0;
         var oldY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
@@ -874,12 +663,7 @@ class BatDasher extends en.mob.Bat {
             if (!this.charging && !super.isUnconscious()) {
                 if (this.affects[23].length <= 0 && this.cd.fastCheck.exists(2128609280) && super.getOldSkill("multiCharge2").isReady()) {
                     cd2 = this.cd;
-                    get2 = cd2.fastCheck.get(2128609280);
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
+                    cd2._unsetK(2128609280);
                     this.stopCharge();
                     super.getOldSkill("multiCharge2").prepare(null);
                 }
@@ -887,12 +671,7 @@ class BatDasher extends en.mob.Bat {
             if (!this.charging && !super.isUnconscious()) {
                 if (this.affects[23].length <= 0 && this.cd.fastCheck.exists(2130706432) && super.getOldSkill("multiCharge3").isReady()) {
                     cd3 = this.cd;
-                    get3 = cd3.fastCheck.get(2130706432);
-                    if (get3 != null) {
-                        cd3.cdList.remove(get3);
-                        get3.frames = 0.0;
-                        cd3.fastCheck.remove(get3.k);
-                    }
+                    cd3._unsetK(2130706432);
                     this.stopCharge();
                     super.getOldSkill("multiCharge3").prepare(null);
                 }

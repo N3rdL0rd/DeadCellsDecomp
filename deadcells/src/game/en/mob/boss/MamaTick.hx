@@ -1299,7 +1299,6 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public override function onScream(): Void {
         var var5: LevelMap;
-        var cdInst: tool.Cooldown.CdInst;
         var var27: (Void -> Void);
         var var61: (Void -> Void);
         var var65: (Void -> Void);
@@ -1315,25 +1314,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         this.lastWaterY = var5.getWaterSurfaceY(this.cx, this.cy);
         var cd2: tool.Cooldown = this.cd;
-        var var36: Float = Math.ffloor(2.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1803550720);
-        if (get2 == null || !(var36 < get2.frames) || !false) {
-            if (var36 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var36;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1803550720, var36);
-                    cd2.fastCheck.set(1803550720, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(1803550720, 2.0 * this.cd.baseFps, false);
         this._level.lAudio.playEvent(hxd.Res.load(this.changePosInf.sfxRelease).toSound(), null, null, null);
         var delayer2: Delayer = this.delayer;
         var var26: (Void -> Tween) = function(): Tween {
@@ -1452,7 +1433,6 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var101: Null<Float>;
         var var122: Null<Float>;
         var var143: Null<Float>;
-        var cdInst: tool.Cooldown.CdInst;
         if (this._level.game.isBossRush()) {
             this._level.game.bossRush.onBossDeath(this);
         }
@@ -1463,19 +1443,9 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         var out: Bool = this.isOnSide;
         var cd2: tool.Cooldown = this.cd;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1805647872);
-        if (get2 != null) {
-            cd2.cdList.remove(get2);
-            get2.frames = 0.0;
-            cd2.fastCheck.remove(get2.k);
-        }
+        cd2._unsetK(1805647872);
         var cd3: tool.Cooldown = this.cd;
-        var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(1807745024);
-        if (get3 != null) {
-            cd3.cdList.remove(get3);
-            get3.frames = 0.0;
-            cd3.fastCheck.remove(get3.k);
-        }
+        cd3._unsetK(1807745024);
         this._level.fx.heavyMobDeath(this, 6785688);
         var var33: Array<Int> = [5063016];
         if (out) {
@@ -1509,25 +1479,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         Boot.ME.slowMo(1.5, 0.35, true, null);
         var heroCd: tool.Cooldown = this._level.game.hero.cd;
-        var var167: Float = Math.ffloor(this._level.game.hero.cd.baseFps * 1000.0) / 1000.0;
-        var get4: tool.Cooldown.CdInst = heroCd.fastCheck.get(1809842176);
-        if (get4 == null || !(var167 < get4.frames) || !false) {
-            if (var167 <= 0.0 && get4 != null) {
-                if (get4 != null) {
-                    heroCd.cdList.remove(get4);
-                    get4.frames = 0.0;
-                    heroCd.fastCheck.remove(get4.k);
-                }
-            } else {
-                if (get4 != null) {
-                    get4.frames = var167;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1809842176, var167);
-                    heroCd.fastCheck.set(1809842176, cdInst);
-                    heroCd.cdList.push(cdInst);
-                }
-            }
-        }
+        heroCd._setF(1809842176, this._level.game.hero.cd.baseFps, false);
         if (!this._level.game.isTraining()) {
             for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 47407) : Array<en.inter.ForceField>)) {
                 e.open();
@@ -2480,12 +2432,6 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var195: h2d.col.IPoint;
         var var32: Entity;
         var var308: Entity;
-        var var42: Bool;
-        var var354: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var372: Bool;
-        var cdInst2: tool.Cooldown.CdInst;
         super.postUpdate();
         var spr2: HSprite = this.spr;
         spr2.posChanged = true;
@@ -2607,68 +2553,17 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         socketEye2.target = var308;
         this.socketEye.postUpdate((this.cx + this.xr) * 24.0 + this.sprOffsetX + baseX * this.dir, (this.cy + this.yr) * 24.0 + this.sprOffsetY + baseY);
-        if (super.hasOldSkill("change position") && super.getOldSkill("change position").coolDownF > 0.0 && !this.cd.fastCheck.exists(1805647872) && !this.cd.fastCheck.exists(1818230784)) {
-            var cd2: tool.Cooldown = this.cd;
-            var var346: Float = 0.1 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(1807745024)) {
-                var42 = true;
-            } else {
-                var354 = Math.ffloor(var346 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(1807745024);
-                if (get2 == null || !(var354 < get2.frames) || !false) {
-                    if (var354 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var354;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(1807745024, var354);
-                            cd2.fastCheck.set(1807745024, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var42 = false;
-            }
-            var372 = !var42;
-        } else {
-            var372 = false;
-        }
-        if (var372) {
+        if (super.hasOldSkill("change position") && super.getOldSkill("change position").coolDownF > 0.0 && !this.cd.fastCheck.exists(1805647872) && !this.cd.fastCheck.exists(1818230784) && !this.cd._hasSetF(1807745024, 0.1 * this.cd.baseFps, false)) {
             var socketEye3: en.mob.boss.mamaTick.TickEye = this.socketEye;
             socketEye3.sprBack.visible = socketEye3.sprIris.visible = false;
             this.eyeSocketSpr.set_visible(false);
             this.blinkSocketSpr.set_visible(true);
             var cd3: tool.Cooldown = this.cd;
-            var var395: Float = Math.ffloor((3.0 + Math.random() * 3.0) * this.cd.baseFps * 1000.0) / 1000.0;
-            var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(1818230784);
-            if (get3 == null || !(var395 < get3.frames) || !false) {
-                if (var395 <= 0.0 && get3 != null) {
-                    if (get3 != null) {
-                        cd3.cdList.remove(get3);
-                        get3.frames = 0.0;
-                        cd3.fastCheck.remove(get3.k);
-                    }
-                } else {
-                    if (get3 != null) {
-                        get3.frames = var395;
-                    } else {
-                        cdInst2 = new tool.Cooldown.CdInst(1818230784, var395);
-                        cd3.fastCheck.set(1818230784, cdInst2);
-                        cd3.cdList.push(cdInst2);
-                    }
-                }
-            }
+            cd3._setF(1818230784, (3.0 + Math.random() * 3.0) * this.cd.baseFps, false);
         }
     }
 
     public override function onBossLevelUp(): Void {
-        var cdInst: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         super.onBossLevelUp();
         this.furryDone = false;
         var bossLevel2: Int = this.bossLevel;
@@ -2677,25 +2572,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this._level.lAudio.playEvent(this.changePosSfx, null, null, null);
                 this.submerge(this.changePosInf.charge);
                 var cd2: tool.Cooldown = this.cd;
-                var var30: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-                var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(169869312);
-                if (get2 == null || !(var30 < get2.frames) || !false) {
-                    if (var30 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var30;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(169869312, var30);
-                            cd2.fastCheck.set(169869312, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
+                cd2._setF(169869312, 99999.0 * this.cd.baseFps, false);
             case 3:
                 var var47: Int = (-this.dir >= 0 ? 1 : -1);
                 if (this.onDirChange != null && this.dir != var47) {
@@ -2708,25 +2585,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this._level.lAudio.playEvent(this.changeSideSfx, null, null, null);
                 this.submerge(this.changeSideInf.charge);
                 var cd3: tool.Cooldown = this.cd;
-                var var70: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-                var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(169869312);
-                if (get3 == null || !(var70 < get3.frames) || !false) {
-                    if (var70 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            cd3.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            cd3.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var70;
-                        } else {
-                            cdInst2 = new tool.Cooldown.CdInst(169869312, var70);
-                            cd3.fastCheck.set(169869312, cdInst2);
-                            cd3.cdList.push(cdInst2);
-                        }
-                    }
-                }
+                cd3._setF(169869312, 99999.0 * this.cd.baseFps, false);
             case 5:
                 var var93: Int = (-this.dir >= 0 ? 1 : -1);
                 if (this.onDirChange != null && this.dir != var93) {
@@ -2739,17 +2598,6 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public override function onDamage(a: tool.atk.AttackData): Void {
-        var var20: Bool;
-        var var54: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var70: Bool;
-        var cd4: tool.Cooldown;
-        var var99: Float;
-        var var103: Bool;
-        var var108: Float;
-        var get4: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var tw2: Tweenie;
         var var35: (Void -> Dynamic);
         var var36: (Void -> Float);
@@ -2764,45 +2612,9 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.isEmerged = false;
         }
         super.onDamage(a);
-        if (a.dmgType == DamageType.Physical && super.hasOldSkill("change position") && super.getOldSkill("change position").coolDownF > 0.0) {
-            var cd2: tool.Cooldown = this.cd;
-            var var50: Float = 0.5 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(1805647872)) {
-                var20 = true;
-            } else {
-                var54 = Math.ffloor(var50 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(1805647872);
-                if (get2 == null || !(var54 < get2.frames) || !false) {
-                    if (var54 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var54;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(1805647872, var54);
-                            cd2.fastCheck.set(1805647872, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var20 = false;
-            }
-            var70 = !var20;
-        } else {
-            var70 = false;
-        }
-        if (var70) {
+        if (a.dmgType == DamageType.Physical && super.hasOldSkill("change position") && super.getOldSkill("change position").coolDownF > 0.0 && !this.cd._hasSetF(1805647872, 0.5 * this.cd.baseFps, false)) {
             var cd3: tool.Cooldown = this.cd;
-            var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(1807745024);
-            if (get3 != null) {
-                cd3.cdList.remove(get3);
-                get3.frames = 0.0;
-                cd3.fastCheck.remove(get3.k);
-            }
+            cd3._unsetK(1807745024);
             var socketEye2: en.mob.boss.mamaTick.TickEye = this.socketEye;
             socketEye2.sprBack.visible = socketEye2.sprIris.visible = false;
             this.eyeSocketSpr.set_visible(false);
@@ -2810,33 +2622,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.hitSocketSpr.set_visible(true);
         } else {
             if (a.dmgType == DamageType.Physical && this.isOnSide) {
-                cd4 = this.cd;
-                var99 = 0.2 * this.cd.baseFps;
-                if (cd4.fastCheck.exists(1803550720)) {
-                    var103 = true;
-                } else {
-                    var108 = Math.ffloor(var99 * 1000.0) / 1000.0;
-                    get4 = cd4.fastCheck.get(1803550720);
-                    if (get4 == null || !(var108 < get4.frames) || !false) {
-                        if (var108 <= 0.0 && get4 != null) {
-                            if (get4 != null) {
-                                cd4.cdList.remove(get4);
-                                get4.frames = 0.0;
-                                cd4.fastCheck.remove(get4.k);
-                            }
-                        } else {
-                            if (get4 != null) {
-                                get4.frames = var108;
-                            } else {
-                                cdInst2 = new tool.Cooldown.CdInst(1803550720, var108);
-                                cd4.fastCheck.set(1803550720, cdInst2);
-                                cd4.cdList.push(cdInst2);
-                            }
-                        }
-                    }
-                    var103 = false;
-                }
-                if (!var103) {
+                if (!this.cd._hasSetF(1803550720, 0.2 * this.cd.baseFps, false)) {
                     for (eye in this.eyes) {
                         eye.target = null;
                     }
@@ -2859,7 +2645,6 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public override function onAffectChange(x: Int, isActive: Bool): Void {
         var cd2: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
         super.onAffectChange(x, isActive);
         if (x == 8 && isActive) {
             this.leftArm.stopAnnounce();
@@ -2868,12 +2653,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.mouthSpr.set_visible(false);
             if (this.cd.fastCheck.exists(1814036480)) {
                 cd2 = this.cd;
-                get2 = cd2.fastCheck.get(1814036480);
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
+                cd2._unsetK(1814036480);
                 this.cancelDelayers();
             }
         }
@@ -4038,19 +3818,9 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var socketEye2: en.mob.boss.mamaTick.TickEye = this.socketEye;
         socketEye2.sprBack.visible = socketEye2.sprIris.visible = false;
         var cd3: tool.Cooldown = this.cd;
-        var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(1807745024);
-        if (get3 != null) {
-            cd3.cdList.remove(get3);
-            get3.frames = 0.0;
-            cd3.fastCheck.remove(get3.k);
-        }
+        cd3._unsetK(1807745024);
         var cd4: tool.Cooldown = this.cd;
-        var get4: tool.Cooldown.CdInst = cd4.fastCheck.get(1805647872);
-        if (get4 != null) {
-            cd4.cdList.remove(get4);
-            get4.frames = 0.0;
-            cd4.fastCheck.remove(get4.k);
-        }
+        cd4._unsetK(1805647872);
         var var110: Int = (-side >= 0 ? 1 : -1);
         if (this.onDirChange != null && this.dir != var110) {
             this.onDirChange(var110);
@@ -4577,35 +4347,8 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var _tween: Tween = tw2.create_(var78, var80, null, 1.0, TType.TEaseOut, this.changeSideInf.charge * 0.3 * 1000.0);
         _tween.update(() -> {
         var cd3: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         var x: Float;
-        var cd2: tool.Cooldown = this.cd;
-        var animation3: Float = 0.2 * this.cd.baseFps;
-        if (cd2.fastCheck.exists(1820327936)) {
-            cd3 = true;
-        } else {
-            var var33: Float = Math.ffloor(animation3 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1820327936);
-            if (get2 == null || !(var33 < get2.frames) || !false) {
-                if (var33 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var33;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(1820327936, var33);
-                        cd2.fastCheck.set(1820327936, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
-            cd3 = false;
-        }
-        if (cd3) {
+        if (this.cd._hasSetF(1820327936, 0.2 * this.cd.baseFps, false)) {
             return;
         }
         var curOff: Float = offset[0] * width;
@@ -6246,35 +5989,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
     };
         atk.dynOnChargeStart = function(): Void { __anon_29743(__ClosureCtx_15015.Ctx(delays, atk, this)); };
         atk.dynOnCharging = (this_) -> {
-        var var11: Bool;
-        var cdInst: tool.Cooldown.CdInst;
-        var cd2: tool.Cooldown = this.cd;
-        var var28: Float = 0.2 * this.cd.baseFps;
-        if (cd2.fastCheck.exists(1822425088)) {
-            var11 = true;
-        } else {
-            var var31: Float = Math.ffloor(var28 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1822425088);
-            if (get2 == null || !(var31 < get2.frames) || !false) {
-                if (var31 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var31;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(1822425088, var31);
-                        cd2.fastCheck.set(1822425088, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
-            var11 = false;
-        }
-        if (!var11) {
+        if (!this.cd._hasSetF(1822425088, 0.2 * this.cd.baseFps, false)) {
             var furyArmsLength: Int = this.furyArms.length;
             for (i in 0...furyArmsLength) {
                 this.delayer.addS("furyFx", () -> this._level.fx.waterHeavyHit(this.furyArms[i].rx, this.lastWaterY), delays[i]);
@@ -7850,25 +7565,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var56: spine.Event;
         var var314: Int;
         var arg0Cd: tool.Cooldown = this.cd;
-        var var67: Float = Math.ffloor(cast(this.harvestInf.props.duration, Float) * this.cd.baseFps * 1000.0) / 1000.0;
-        var get3: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(1814036480);
-        if (get3 == null || !(var67 < get3.frames) || !false) {
-            if (var67 <= 0.0 && get3 != null) {
-                if (get3 != null) {
-                    arg0Cd.cdList.remove(get3);
-                    get3.frames = 0.0;
-                    arg0Cd.fastCheck.remove(get3.k);
-                }
-            } else {
-                if (get3 != null) {
-                    get3.frames = var67;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1814036480, var67);
-                    arg0Cd.fastCheck.set(1814036480, cdInst);
-                    arg0Cd.cdList.push(cdInst);
-                }
-            }
-        }
+        arg0Cd._setF(1814036480, cast(this.harvestInf.props.duration, Float) * this.cd.baseFps, false);
         this.lockAiS(cast(this.harvestInf.props.duration, Float));
         var animState2: spine.AnimationState = this.leftArm.anim.state;
         var findAnimation3: spine.Animation = animState2.data.skeletonData.findAnimation("atk4");
@@ -8550,7 +8247,6 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public static function __anon_29724(atk: __ClosureCtx_15003): Void {
-        var cdInst: tool.Cooldown.CdInst;
         var item2: Int;
         var gameHero: en.Hero;
         var var136: Float;
@@ -8573,25 +8269,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         socketEye2.sprBack.visible = socketEye2.sprIris.visible = true;
         var cd2: tool.Cooldown = (switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).cd;
         var cd3: tool.Cooldown = (switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).cd;
-        var var78: Float = Math.ffloor((1.0 + Math.random() * 4.0) * cd3.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1818230784);
-        if (get2 == null || !(var78 < get2.frames) || !false) {
-            if (var78 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var78;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1818230784, var78);
-                    cd2.fastCheck.set(1818230784, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(1818230784, (1.0 + Math.random() * 4.0) * cd3.baseFps, false);
         var eyeSocketSpr2: HSprite = (switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).eyeSocketSpr;
         eyeSocketSpr2.posChanged = true;
         eyeSocketSpr2.y = -345.0;
@@ -8662,70 +8340,14 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public static function __anon_29735(x: __ClosureCtx_15012, this_: Float): Void {
-        var var11: Bool;
-        var cdInst2: tool.Cooldown.CdInst;
-        var cd3: tool.Cooldown = (switch (x) { case __ClosureCtx_15012.Ctx(_, __param): __param; }).cd;
-        var var28: Float = 0.2 * (switch (x) { case __ClosureCtx_15012.Ctx(_, __param): __param; }).cd.baseFps;
-        if (cd3.fastCheck.exists(1822425088)) {
-            var11 = true;
-        } else {
-            var var31: Float = Math.ffloor(var28 * 1000.0) / 1000.0;
-            var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(1822425088);
-            if (get3 == null || !(var31 < get3.frames) || !false) {
-                if (var31 <= 0.0 && get3 != null) {
-                    if (get3 != null) {
-                        cd3.cdList.remove(get3);
-                        get3.frames = 0.0;
-                        cd3.fastCheck.remove(get3.k);
-                    }
-                } else {
-                    if (get3 != null) {
-                        get3.frames = var31;
-                    } else {
-                        cdInst2 = new tool.Cooldown.CdInst(1822425088, var31);
-                        cd3.fastCheck.set(1822425088, cdInst2);
-                        cd3.cdList.push(cdInst2);
-                    }
-                }
-            }
-            var11 = false;
-        }
-        if (!var11) {
+        if (!(switch (x) { case __ClosureCtx_15012.Ctx(_, __param): __param; }).cd._hasSetF(1822425088, 0.2 * (switch (x) { case __ClosureCtx_15012.Ctx(_, __param): __param; }).cd.baseFps, false)) {
             (switch (x) { case __ClosureCtx_15012.Ctx(_, __param): __param; })._level.fx.waterHeavyHit((switch (x) { case __ClosureCtx_15012.Ctx(__param, _): __param; })[0] + Math.random() * 12.0 * (Std.random(2) * 2 - 1), (switch (x) { case __ClosureCtx_15012.Ctx(_, __param): __param; }).lastWaterY);
             (switch (x) { case __ClosureCtx_15012.Ctx(_, __param): __param; })._level.fx.landDirt((switch (x) { case __ClosureCtx_15012.Ctx(__param, _): __param; })[0] + Math.random() * 12.0 * (Std.random(2) * 2 - 1), (switch (x) { case __ClosureCtx_15012.Ctx(_, __param): __param; }).lastWaterY);
         }
         var bossLevel2: Int = (switch (x) { case __ClosureCtx_15012.Ctx(_, __param): __param; }).bossLevel;
         if (bossLevel2 >= 5) {
             (switch (x) { case __ClosureCtx_15012.Ctx(_, __param): __param; }).delayer.addS(null, function() {
-        var var10: Bool;
-        var cdInst: tool.Cooldown.CdInst;
-        var cd2: tool.Cooldown = (switch (x) { case __ClosureCtx_15012.Ctx(_, __param): __param; }).cd;
-        var var32: Float = 0.1 * (switch (x) { case __ClosureCtx_15012.Ctx(_, __param): __param; }).cd.baseFps;
-        if (cd2.fastCheck.exists(1824522240)) {
-            var10 = true;
-        } else {
-            var var35: Float = Math.ffloor(var32 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1824522240);
-            if (get2 == null || !(var35 < get2.frames) || !false) {
-                if (var35 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var35;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(1824522240, var35);
-                        cd2.fastCheck.set(1824522240, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
-            var10 = false;
-        }
-        if (!var10) {
+        if (!(switch (x) { case __ClosureCtx_15012.Ctx(_, __param): __param; }).cd._hasSetF(1824522240, 0.1 * (switch (x) { case __ClosureCtx_15012.Ctx(_, __param): __param; }).cd.baseFps, false)) {
             var heroDx: Float = (switch (x) { case __ClosureCtx_15012.Ctx(_, __param): __param; })._level.game.hero.dx;
             var propsX: Float = cast((switch (x) { case __ClosureCtx_15012.Ctx(_, __param): __param; }).impaleInf.props.x, Float);
             (switch (x) { case __ClosureCtx_15012.Ctx(_, __param): __param; })._level.fx.waterSmallHit((switch (x) { case __ClosureCtx_15012.Ctx(__param, _): __param; })[0] + (heroDx > 0.0 ? 1 : (heroDx < 0.0 ? -1 : 0)) * Std.int(propsX) * 24 + Math.random() * 24.0 * (Std.random(2) * 2 - 1), (switch (x) { case __ClosureCtx_15012.Ctx(_, __param): __param; }).lastWaterY);
@@ -8770,34 +8392,10 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public static function __anon_29749(duration: __ClosureCtx_15019): Void {
         (switch (duration) { case __ClosureCtx_15019.Ctx(_, _, __param): __param; }).furryDone = true;
         (switch (duration) { case __ClosureCtx_15019.Ctx(_, _, __param): __param; }).delayer.addS(null, function() {
-        var cdInst: tool.Cooldown.CdInst;
         var cd2: tool.Cooldown = (switch (duration) { case __ClosureCtx_15019.Ctx(_, _, __param): __param; }).cd;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(169869312);
-        if (get2 != null) {
-            cd2.cdList.remove(get2);
-            get2.frames = 0.0;
-            cd2.fastCheck.remove(get2.k);
-        }
+        cd2._unsetK(169869312);
         var cd3: tool.Cooldown = (switch (duration) { case __ClosureCtx_15019.Ctx(_, _, __param): __param; }).cd;
-        var var32: Float = Math.ffloor(cast((switch (duration) { case __ClosureCtx_15019.Ctx(_, _, __param): __param; }).impaleInf.props.effectCD, Float) * (switch (duration) { case __ClosureCtx_15019.Ctx(_, _, __param): __param; }).cd.baseFps * 1000.0) / 1000.0;
-        var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(1065353216);
-        if (get3 == null || !(var32 < get3.frames) || !false) {
-            if (var32 <= 0.0 && get3 != null) {
-                if (get3 != null) {
-                    cd3.cdList.remove(get3);
-                    get3.frames = 0.0;
-                    cd3.fastCheck.remove(get3.k);
-                }
-            } else {
-                if (get3 != null) {
-                    get3.frames = var32;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1065353216, var32);
-                    cd3.fastCheck.set(1065353216, cdInst);
-                    cd3.cdList.push(cdInst);
-                }
-            }
-        }
+        cd3._setF(1065353216, cast((switch (duration) { case __ClosureCtx_15019.Ctx(_, _, __param): __param; }).impaleInf.props.effectCD, Float) * (switch (duration) { case __ClosureCtx_15019.Ctx(_, _, __param): __param; }).cd.baseFps, false);
         var bossRushModifiers2: { var enabled: Bool; var furiesOnEveryPhase: Bool; } = (switch (duration) { case __ClosureCtx_15019.Ctx(_, _, __param): __param; }).bossRushModifiers;
         if (bossRushModifiers2.furiesOnEveryPhase && ((switch (duration) { case __ClosureCtx_15019.Ctx(_, _, __param): __param; }).bossLevel : Int) % 2 == 1) {
             (switch (duration) { case __ClosureCtx_15019.Ctx(_, _, __param): __param; }).furryDone = false;
@@ -9227,25 +8825,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var57: spine.Event;
         var var320: Int;
         var cd2: tool.Cooldown = (switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).cd;
-        var var76: Float = Math.ffloor(((switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).harvestInf.charge + cast((switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).harvestInf.props.duration, Float)) * (switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).cd.baseFps * 1000.0) / 1000.0;
-        var get3: tool.Cooldown.CdInst = cd2.fastCheck.get(1803550720);
-        if (get3 == null || !(var76 < get3.frames) || !false) {
-            if (var76 <= 0.0 && get3 != null) {
-                if (get3 != null) {
-                    cd2.cdList.remove(get3);
-                    get3.frames = 0.0;
-                    cd2.fastCheck.remove(get3.k);
-                }
-            } else {
-                if (get3 != null) {
-                    get3.frames = var76;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1803550720, var76);
-                    cd2.fastCheck.set(1803550720, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(1803550720, ((switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).harvestInf.charge + cast((switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).harvestInf.props.duration, Float)) * (switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).cd.baseFps, false);
         var animState2: spine.AnimationState = (switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).leftArm.anim.state;
         var findAnimation3: spine.Animation = animState2.data.skeletonData.findAnimation("idleLoadAtk4");
         if (findAnimation3 == null) {

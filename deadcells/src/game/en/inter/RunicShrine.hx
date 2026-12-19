@@ -515,11 +515,6 @@ class RunicShrine extends en.Interactive {
     }
 
     public override function postUpdate(): Void {
-        var var16: Bool;
-        var var70: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var86: Bool;
         var var111: Float;
         var var124: Float;
         super.postUpdate();
@@ -549,38 +544,7 @@ class RunicShrine extends en.Interactive {
             icon5.posChanged = true;
             icon5.rotation = var53;
         }
-        if (this.item != null) {
-            var cd2: tool.Cooldown = this.cd;
-            var var63: Float = 0.06 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(423624704)) {
-                var16 = true;
-            } else {
-                var70 = Math.ffloor(var63 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(423624704);
-                if (get2 == null || !(var70 < get2.frames) || !false) {
-                    if (var70 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var70;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(423624704, var70);
-                            cd2.fastCheck.set(423624704, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var16 = false;
-            }
-            var86 = !var16;
-        } else {
-            var86 = false;
-        }
-        if (var86 && !this.isSealed) {
+        if (this.item != null && !this.cd._hasSetF(423624704, 0.06 * this.cd.baseFps, false) && !this.isSealed) {
             this._level.fx.upgradeShrine((this.cx + this.xr) * 24.0 + 2.0, (this.cy + this.yr) * 24.0 - 26.400000000000002 + 2.0, this.getColor());
         }
         var glowingCells2: HSprite = this.glowingCells;

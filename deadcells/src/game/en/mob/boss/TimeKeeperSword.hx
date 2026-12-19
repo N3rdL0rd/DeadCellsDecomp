@@ -17,7 +17,6 @@ class TimeKeeperSword extends Entity {
     public var ots: Array<HSprite>;
 
     public function new(be: en.mob.boss.TimeKeeper, lvl: pr.Level, x: Int, y: Int) {
-        var cdInst: tool.Cooldown.CdInst;
         super(lvl, x, y);
         this.be = be;
         super.set_team(this._level.teamMob);
@@ -31,25 +30,7 @@ class TimeKeeperSword extends Entity {
         this.radius = 6.0;
         this.heiC = 2;
         var cd2: tool.Cooldown = this.cd;
-        var var44: Float = Math.ffloor(cast(be.getOldSkillInfos("swordRain").props.duration, Float) * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1778384896);
-        if (get2 == null || !(var44 < get2.frames) || !false) {
-            if (var44 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var44;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1778384896, var44);
-                    cd2.fastCheck.set(1778384896, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(1778384896, cast(be.getOldSkillInfos("swordRain").props.duration, Float) * this.cd.baseFps, false);
         this.hei = this.heiC * 24;
     }
 
@@ -101,28 +82,9 @@ class TimeKeeperSword extends Entity {
     }
 
     public function disappear(): Void {
-        var cdInst: tool.Cooldown.CdInst;
         var t: Float = 0.1;
         var cd2: tool.Cooldown = this.cd;
-        var var28: Float = Math.ffloor(t * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1780482048);
-        if (get2 == null || !(var28 < get2.frames) || !false) {
-            if (var28 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var28;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1780482048, var28);
-                    cd2.fastCheck.set(1780482048, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(1780482048, t * this.cd.baseFps, false);
         var _tween: Tween = Tweenie.inlineL357(this.tw, function(): Dynamic {
             return this.sprAlpha;
         }, function(_setV: Dynamic): Void {
@@ -185,11 +147,6 @@ class TimeKeeperSword extends Entity {
         var var615: Float;
         var relativeTo21: Entity;
         var relativeTo22: Entity;
-        var var681: Bool;
-        var var686: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var705: Bool;
         var var710: Float;
         var typeof2: Type.ValueType;
         var var47: String;
@@ -202,7 +159,6 @@ class TimeKeeperSword extends Entity {
         var var785: Float;
         var var801: Float;
         var var809: Float;
-        var cdInst2: tool.Cooldown.CdInst;
         super.fixedUpdate();
         if (this._team == null) {
             o = null;
@@ -393,38 +349,7 @@ class TimeKeeperSword extends Entity {
             } else {
                 var55 = false;
             }
-            if (var55 && !this.cd.fastCheck.exists(1780482048)) {
-                var o1Cd: tool.Cooldown = o1.cd;
-                var var677: Float = 0.5 * o1.cd.baseFps;
-                if (o1Cd.fastCheck.exists(1782579200)) {
-                    var681 = true;
-                } else {
-                    var686 = Math.ffloor(var677 * 1000.0) / 1000.0;
-                    get2 = o1Cd.fastCheck.get(1782579200);
-                    if (get2 == null || !(var686 < get2.frames) || !false) {
-                        if (var686 <= 0.0 && get2 != null) {
-                            if (get2 != null) {
-                                o1Cd.cdList.remove(get2);
-                                get2.frames = 0.0;
-                                o1Cd.fastCheck.remove(get2.k);
-                            }
-                        } else {
-                            if (get2 != null) {
-                                get2.frames = var686;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(1782579200, var686);
-                                o1Cd.fastCheck.set(1782579200, cdInst);
-                                o1Cd.cdList.push(cdInst);
-                            }
-                        }
-                    }
-                    var681 = false;
-                }
-                var705 = !var681;
-            } else {
-                var705 = false;
-            }
-            if (var705) {
+            if (var55 && !this.cd.fastCheck.exists(1780482048) && !o1.cd._hasSetF(1782579200, 0.5 * o1.cd.baseFps, false)) {
                 var power2: Dynamic = this.be.getOldSkillInfos("swordRain").power;
                 if (power2 == null) {
                     var710 = 0.0;
@@ -498,32 +423,13 @@ class TimeKeeperSword extends Entity {
         if (this.be.cy < this.cy && !this.cd.fastCheck.exists(1784676352)) {
             this._level.viewport.shakeS(0.0, 1.0, 0.5);
             var cd2: tool.Cooldown = this.cd;
-            var var859: Float = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
-            var get3: tool.Cooldown.CdInst = cd2.fastCheck.get(1784676352);
-            if (get3 == null || !(var859 < get3.frames) || !false) {
-                if (var859 <= 0.0 && get3 != null) {
-                    if (get3 != null) {
-                        cd2.cdList.remove(get3);
-                        get3.frames = 0.0;
-                        cd2.fastCheck.remove(get3.k);
-                    }
-                } else {
-                    if (get3 != null) {
-                        get3.frames = var859;
-                    } else {
-                        cdInst2 = new tool.Cooldown.CdInst(1784676352, var859);
-                        cd2.fastCheck.set(1784676352, cdInst2);
-                        cd2.cdList.push(cdInst2);
-                    }
-                }
-            }
+            cd2._setF(1784676352, 0.5 * this.cd.baseFps, false);
             this.dy -= this.gravity;
         }
     }
 
     public override function postUpdate(): Void {
         var var9: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         var spPivot: SpritePivot;
         var be2: en.mob.boss.TimeKeeper;
         var be3: en.mob.boss.TimeKeeper;
@@ -538,25 +444,7 @@ class TimeKeeperSword extends Entity {
         if (cd2.fastCheck.exists(1769996288)) {
             var9 = true;
         } else {
-            var var47: Float = Math.ffloor(var44 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1769996288);
-            if (get2 == null || !(var47 < get2.frames) || !false) {
-                if (var47 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var47;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(1769996288, var47);
-                        cd2.fastCheck.set(1769996288, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(1769996288, var44, false);
             var9 = false;
         }
         if (!var9 && !this.cd.fastCheck.exists(1778384896)) {

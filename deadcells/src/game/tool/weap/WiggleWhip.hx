@@ -537,7 +537,6 @@ class WiggleWhip extends tool.Cooldown.Weapon {
     public override function onExecute(): Bool {
         var e: tool.Team.TeamIterator;
         var e1: Entity;
-        var cdInst: tool.Cooldown.CdInst;
         super.onExecute();
         var anyHit: Bool = false;
         var owner2: en.Hero = this.owner;
@@ -555,25 +554,7 @@ class WiggleWhip extends tool.Cooldown.Weapon {
             }
         }
         var cd2: tool.Cooldown = this.cd;
-        var var31: Float = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1354760192);
-        if (get2 == null || !(var31 < get2.frames) || !false) {
-            if (var31 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var31;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1354760192, var31);
-                    cd2.fastCheck.set(1354760192, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(1354760192, 0.3 * this.cd.baseFps, false);
         return anyHit;
     }
 

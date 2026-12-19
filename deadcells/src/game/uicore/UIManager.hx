@@ -51,9 +51,6 @@ class UIManager extends Process {
         var var231: Bool;
         var var251: Bool;
         var cd2: Cooldown;
-        var var263: Float;
-        var var30: CdInst;
-        var var282: CdInst;
         var cd3: Cooldown;
         var var307: Float;
         var var310: CdInst;
@@ -153,37 +150,7 @@ class UIManager extends Process {
                 }
                 this.handleAction(moveAct, var251);
                 cd2 = this.cd;
-                var263 = Math.ffloor((this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * this.cd.baseFps * 1000.0) / 1000.0;
-                var30 = cd2._getCdObject(54525952);
-                if (var30 == null || !(var263 < var30.frames) || !false) {
-                    if (var263 <= 0.0) {
-                        if (var30 != null) {
-                            cd2.cdList.remove(var30);
-                            var30.frames = 0.0;
-                            var30.cb = null;
-                            cd2.fastCheck.remove(var30.k);
-                        }
-                    } else {
-                        cd2.fastCheck.set(54525952, true);
-                        if (var30 != null) {
-                            var30.frames = var263;
-                        } else {
-                            cd2.cdList.push(new CdInst(54525952, var263));
-                        }
-                    }
-                    var zzCb0: (Void -> Dynamic) = null;
-                    if (zzCb0 != null) {
-                        if (var263 <= 0.0) {
-                            (zzCb0 : () -> Dynamic)();
-                        } else {
-                            var282 = cd2._getCdObject(54525952);
-                            if (var282 == null) {
-                                throw 'cannot bind onComplete(${54525952}): cooldown ${54525952} isn\'t running';
-                            }
-                            var282.cb = null;
-                        }
-                    }
-                }
+                cd2._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * this.cd.baseFps, null);
                 cd3 = this.cd;
                 var307 = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
                 var310 = cd3._getCdObject(218103808);

@@ -175,26 +175,11 @@ class StartAmazonBrutalBossFight extends GameCinematic {
             var servanteSurvival4: en.mob.AmazonSurvival = this.servanteSurvival;
             pr.Game.ME.curLevel.fx.smokeBomb((servanteSurvival7.cx + servanteSurvival7.xr) * 24.0, (servanteSurvival4.cy + servanteSurvival4.yr) * 24.0 - servanteSurvival4.hei * 0.5, 72.0, 16777215, null, null);
             var servanteSurvivalCd3: tool.Cooldown = this.servanteSurvival.cd;
-            var get4: tool.Cooldown.CdInst = servanteSurvivalCd3.fastCheck.get(1048576000);
-            if (get4 != null) {
-                servanteSurvivalCd3.cdList.remove(get4);
-                get4.frames = 0.0;
-                servanteSurvivalCd3.fastCheck.remove(get4.k);
-            }
+            servanteSurvivalCd3._unsetK(1048576000);
             var servanteSurvivalCd4: tool.Cooldown = this.servanteSurvival.cd;
-            var get5: tool.Cooldown.CdInst = servanteSurvivalCd4.fastCheck.get(1046478848);
-            if (get5 != null) {
-                servanteSurvivalCd4.cdList.remove(get5);
-                get5.frames = 0.0;
-                servanteSurvivalCd4.fastCheck.remove(get5.k);
-            }
+            servanteSurvivalCd4._unsetK(1046478848);
             var servanteSurvivalCd5: tool.Cooldown = this.servanteSurvival.cd;
-            var get6: tool.Cooldown.CdInst = servanteSurvivalCd5.fastCheck.get(1044381696);
-            if (get6 != null) {
-                servanteSurvivalCd5.cdList.remove(get6);
-                get6.frames = 0.0;
-                servanteSurvivalCd5.fastCheck.remove(get6.k);
-            }
+            servanteSurvivalCd5._unsetK(1044381696);
             this.servanteSurvival.interruptSkills();
             this.servanteSurvival.cleanDOT();
             this.servanteSurvival.setNemesisTarget(hero);
@@ -262,26 +247,11 @@ class StartAmazonBrutalBossFight extends GameCinematic {
             var servanteTactic2: en.mob.AmazonTactic = this.servanteTactic;
             pr.Game.ME.curLevel.fx.smokeBomb((servanteTactic5.cx + servanteTactic5.xr) * 24.0, (servanteTactic2.cy + servanteTactic2.yr) * 24.0 - servanteTactic2.hei * 0.5, 72.0, 16777215, null, null);
             var servanteTacticCd3: tool.Cooldown = this.servanteTactic.cd;
-            var get8: tool.Cooldown.CdInst = servanteTacticCd3.fastCheck.get(1048576000);
-            if (get8 != null) {
-                servanteTacticCd3.cdList.remove(get8);
-                get8.frames = 0.0;
-                servanteTacticCd3.fastCheck.remove(get8.k);
-            }
+            servanteTacticCd3._unsetK(1048576000);
             var servanteTacticCd4: tool.Cooldown = this.servanteTactic.cd;
-            var get9: tool.Cooldown.CdInst = servanteTacticCd4.fastCheck.get(1046478848);
-            if (get9 != null) {
-                servanteTacticCd4.cdList.remove(get9);
-                get9.frames = 0.0;
-                servanteTacticCd4.fastCheck.remove(get9.k);
-            }
+            servanteTacticCd4._unsetK(1046478848);
             var servanteTacticCd5: tool.Cooldown = this.servanteTactic.cd;
-            var get10: tool.Cooldown.CdInst = servanteTacticCd5.fastCheck.get(1044381696);
-            if (get10 != null) {
-                servanteTacticCd5.cdList.remove(get10);
-                get10.frames = 0.0;
-                servanteTacticCd5.fastCheck.remove(get10.k);
-            }
+            servanteTacticCd5._unsetK(1044381696);
             this.servanteTactic.interruptSkills();
             this.servanteTactic.cleanDOT();
             this.servanteTactic.setNemesisTarget(hero);
@@ -328,26 +298,11 @@ class StartAmazonBrutalBossFight extends GameCinematic {
             var servante2: en.mob.AmazonBase = this.servante;
             pr.Game.ME.curLevel.fx.smokeBomb((servante6.cx + servante6.xr) * 24.0, (servante2.cy + servante2.yr) * 24.0 - servante2.hei * 0.5, 72.0, 16777215, null, null);
             var servanteCd3: tool.Cooldown = this.servante.cd;
-            var get11: tool.Cooldown.CdInst = servanteCd3.fastCheck.get(1048576000);
-            if (get11 != null) {
-                servanteCd3.cdList.remove(get11);
-                get11.frames = 0.0;
-                servanteCd3.fastCheck.remove(get11.k);
-            }
+            servanteCd3._unsetK(1048576000);
             var servanteCd4: tool.Cooldown = this.servante.cd;
-            var get12: tool.Cooldown.CdInst = servanteCd4.fastCheck.get(1046478848);
-            if (get12 != null) {
-                servanteCd4.cdList.remove(get12);
-                get12.frames = 0.0;
-                servanteCd4.fastCheck.remove(get12.k);
-            }
+            servanteCd4._unsetK(1046478848);
             var servanteCd5: tool.Cooldown = this.servante.cd;
-            var get13: tool.Cooldown.CdInst = servanteCd5.fastCheck.get(1044381696);
-            if (get13 != null) {
-                servanteCd5.cdList.remove(get13);
-                get13.frames = 0.0;
-                servanteCd5.fastCheck.remove(get13.k);
-            }
+            servanteCd5._unsetK(1044381696);
             this.servante.interruptSkills();
             this.servante.cleanDOT();
             this.servante.didIntroduce = true;
@@ -900,12 +855,7 @@ class StartAmazonBrutalBossFight extends GameCinematic {
     }, 0, null);
             this.cm.__add(function() {
         var servanteCd: tool.Cooldown = this.servante.cd;
-        var get2: tool.Cooldown.CdInst = servanteCd.fastCheck.get(1042284544);
-        if (get2 != null) {
-            servanteCd.cdList.remove(get2);
-            get2.frames = 0.0;
-            servanteCd.fastCheck.remove(get2.k);
-        }
+        servanteCd._unsetK(1042284544);
     }, 0, null);
             this.cm.__add(function(): Void {
         this.servante.hasFight = true;
@@ -1014,12 +964,7 @@ class StartAmazonBrutalBossFight extends GameCinematic {
     }, 0, null);
                 this.cm.__add(function() {
         var servanteSurvivalCd: tool.Cooldown = this.servanteSurvival.cd;
-        var get2: tool.Cooldown.CdInst = servanteSurvivalCd.fastCheck.get(1050673152);
-        if (get2 != null) {
-            servanteSurvivalCd.cdList.remove(get2);
-            get2.frames = 0.0;
-            servanteSurvivalCd.fastCheck.remove(get2.k);
-        }
+        servanteSurvivalCd._unsetK(1050673152);
     }, 0, null);
                 this.cm.__add(function(): Void {
         this.servanteSurvival.hasFight = false;
@@ -1097,12 +1042,7 @@ class StartAmazonBrutalBossFight extends GameCinematic {
     }, 0, null);
                 this.cm.__add(function() {
         var servanteTacticCd: tool.Cooldown = this.servanteTactic.cd;
-        var get2: tool.Cooldown.CdInst = servanteTacticCd.fastCheck.get(1050673152);
-        if (get2 != null) {
-            servanteTacticCd.cdList.remove(get2);
-            get2.frames = 0.0;
-            servanteTacticCd.fastCheck.remove(get2.k);
-        }
+        servanteTacticCd._unsetK(1050673152);
     }, 0, null);
                 this.cm.__add(function(): Void {
         this.servanteTactic.hasFight = false;

@@ -235,9 +235,6 @@ class Tailor extends en.inter.Npc {
         var cd3: tool.Cooldown;
         var get2: tool.Cooldown.CdInst;
         var var26: Float;
-        var var84: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         super.lookAt(this._level.game.hero);
         var var6: hl.NativeArray<String> = new hl.NativeArray<String>(4);
         var langT: GetText = Lang.t;
@@ -261,25 +258,7 @@ class Tailor extends en.inter.Npc {
                 } else {
                     var26 = get2.frames;
                 }
-                var84 = Math.ffloor(var26 / this.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
-                get3 = cd2.fastCheck.get(226492416);
-                if (get3 == null || !(var84 < get3.frames) || !false) {
-                    if (var84 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            cd2.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            cd2.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var84;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(226492416, var84);
-                            cd2.fastCheck.set(226492416, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
+                cd2._setF(226492416, var26 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                 this.lastSay.hideBg();
                 this.lastSay.tf.set_textColor(16777215);
             }
@@ -560,11 +539,6 @@ class Tailor extends en.inter.Npc {
         var var724: LevelMap;
         var var726: Int;
         var var727: Int;
-        var var753: Bool;
-        var var758: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var777: Bool;
         var var790: Int;
         var var809: Float;
         var var813: Bool;
@@ -1161,38 +1135,7 @@ class Tailor extends en.inter.Npc {
         } else {
             var744 = false;
         }
-        if (var744 && !this._level.game.hasCinematic()) {
-            var cd2: tool.Cooldown = this.cd;
-            var var750: Float = 99999.0 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(880803840)) {
-                var753 = true;
-            } else {
-                var758 = Math.ffloor(var750 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(880803840);
-                if (get2 == null || !(var758 < get2.frames) || !false) {
-                    if (var758 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var758;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(880803840, var758);
-                            cd2.fastCheck.set(880803840, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var753 = false;
-            }
-            var777 = !var753;
-        } else {
-            var777 = false;
-        }
-        if (var777) {
+        if (var744 && !this._level.game.hasCinematic() && !this.cd._hasSetF(880803840, 99999.0 * this.cd.baseFps, false)) {
             this.onActivate(h, false);
         }
         if (!this._level.game.hasCinematic() && !this.cd.fastCheck.exists(228589568)) {

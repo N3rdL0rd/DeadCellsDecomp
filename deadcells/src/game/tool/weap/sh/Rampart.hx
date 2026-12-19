@@ -14,10 +14,8 @@ class Rampart extends tool.weap.BaseShield {
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind2: tool.InventItemKind;
         var var13: String;
-        var cdInst: tool.Cooldown.CdInst;
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind3: tool.InventItemKind;
-        var cdInst2: tool.Cooldown.CdInst;
         super.onShieldCounterSuccessful(sourceAtk, fullParry);
         if (fullParry) {
             var item2: tool.InventItem = this.item;
@@ -57,25 +55,7 @@ class Rampart extends tool.weap.BaseShield {
             var d: Null<Float> = item2._itemData.props.duration;
             this.owner.setAffectS(28, cast(d, Float));
             var ownerCd: tool.Cooldown = this.owner.cd;
-            var var53: Float = Math.ffloor(cast(d, Float) * this.owner.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = ownerCd.fastCheck.get(1497366528);
-            if (get2 == null || !(var53 < get2.frames) || !false) {
-                if (var53 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        ownerCd.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        ownerCd.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var53;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(1497366528, var53);
-                        ownerCd.fastCheck.set(1497366528, cdInst);
-                        ownerCd.cdList.push(cdInst);
-                    }
-                }
-            }
+            ownerCd._setF(1497366528, cast(d, Float) * this.owner.cd.baseFps, false);
             var ownerCd2: tool.Cooldown = this.owner.cd;
             var ownerCd3: tool.Cooldown = this.owner.cd;
             var item3: tool.InventItem = this.item;
@@ -112,25 +92,7 @@ class Rampart extends tool.weap.BaseShield {
                 }
                 item3._itemData = dataItem2.byId.get(var13);
             }
-            var var104: Float = Math.ffloor((cast(d, Float) - cast(item3._itemData.props.duration2, Float)) * ownerCd3.baseFps * 1000.0) / 1000.0;
-            var get3: tool.Cooldown.CdInst = ownerCd2.fastCheck.get(1499463680);
-            if (get3 == null || !(var104 < get3.frames) || !false) {
-                if (var104 <= 0.0 && get3 != null) {
-                    if (get3 != null) {
-                        ownerCd2.cdList.remove(get3);
-                        get3.frames = 0.0;
-                        ownerCd2.fastCheck.remove(get3.k);
-                    }
-                } else {
-                    if (get3 != null) {
-                        get3.frames = var104;
-                    } else {
-                        cdInst2 = new tool.Cooldown.CdInst(1499463680, var104);
-                        ownerCd2.fastCheck.set(1499463680, cdInst2);
-                        ownerCd2.cdList.push(cdInst2);
-                    }
-                }
-            }
+            ownerCd2._setF(1499463680, (cast(d, Float) - cast(item3._itemData.props.duration2, Float)) * ownerCd3.baseFps, false);
             this.owner.bdx = 0.0;
             this.owner.dx = 0.0;
         }
@@ -138,7 +100,6 @@ class Rampart extends tool.weap.BaseShield {
 
     public override function onOwnerAttackResultReceived(a: tool.atk.AttackData): Void {
         var var49: Bool;
-        var aSource: Entity;
         var owner3: en.Hero;
         var owner2: en.Hero;
         super.onOwnerAttackResultReceived(a);
@@ -164,7 +125,6 @@ class Rampart extends tool.weap.BaseShield {
     public override function onOwnerCooldownEnd(k: String, idx: Int): Void {
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind2: tool.InventItemKind;
-        var cdInst: tool.Cooldown.CdInst;
         var var5: String = "beforeWarnEndRampartBubble";
         if (k == "beforeWarnEndRampartBubble") {
             var ownerCd: tool.Cooldown = this.owner.cd;
@@ -203,25 +163,7 @@ class Rampart extends tool.weap.BaseShield {
                 }
                 item2._itemData = dataItem.byId.get(var5);
             }
-            var var46: Float = Math.ffloor(cast(item2._itemData.props.duration2, Float) * ownerCd2.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = ownerCd.fastCheck.get(1501560832);
-            if (get2 == null || !(var46 < get2.frames) || !false) {
-                if (var46 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        ownerCd.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        ownerCd.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var46;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(1501560832, var46);
-                        ownerCd.fastCheck.set(1501560832, cdInst);
-                        ownerCd.cdList.push(cdInst);
-                    }
-                }
-            }
+            ownerCd._setF(1501560832, cast(item2._itemData.props.duration2, Float) * ownerCd2.baseFps, false);
         }
     }
 
@@ -230,9 +172,6 @@ class Rampart extends tool.weap.BaseShield {
         var kind2: tool.InventItemKind;
         var var14: String;
         var var21: Bool;
-        var var54: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var var71: Bool;
         var var79: Float;
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
@@ -279,25 +218,7 @@ class Rampart extends tool.weap.BaseShield {
             if (ownerCd2.fastCheck.exists(1503657984)) {
                 var21 = true;
             } else {
-                var54 = Math.ffloor(var48 * 1000.0) / 1000.0;
-                get2 = ownerCd2.fastCheck.get(1503657984);
-                if (get2 == null || !(var54 < get2.frames) || !false) {
-                    if (var54 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            ownerCd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            ownerCd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var54;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(1503657984, var54);
-                            ownerCd2.fastCheck.set(1503657984, cdInst);
-                            ownerCd2.cdList.push(cdInst);
-                        }
-                    }
-                }
+                ownerCd2._setF(1503657984, var48, false);
                 var21 = false;
             }
             var71 = !var21;

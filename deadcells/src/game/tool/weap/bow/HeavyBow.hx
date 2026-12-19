@@ -221,19 +221,9 @@ class HeavyBow extends tool.weap.BaseBow {
             var var148: en.Mob = attachedEntity[0];
             if (!var148.destroyed && !b.cd.fastCheck.exists(1396703232)) {
                 cd2 = attachedEntity[0].cd;
-                get2 = cd2.fastCheck.get(713031680);
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
+                cd2._unsetK(713031680);
                 cd3 = attachedEntity[0].cd;
-                get3 = cd3.fastCheck.get(1396703232);
-                if (get3 != null) {
-                    cd3.cdList.remove(get3);
-                    get3.frames = 0.0;
-                    cd3.fastCheck.remove(get3.k);
-                }
+                cd3._unsetK(1396703232);
                 attachedEntity[0].bump(2 * b.dir, -0.25, null);
                 var201 = attachedEntity;
                 var201[0] = null;
@@ -300,12 +290,7 @@ class HeavyBow extends tool.weap.BaseBow {
         var relevantTierFor: Int;
         var var131: en.Mob;
         var cd2: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
         var cd3: tool.Cooldown;
-        var var171: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon((switch (b) { case __ClosureCtx_23391.Ctx(_, _, __param): __param; }), null);
         atk.addTag(2);
         if (this_) {
@@ -365,32 +350,9 @@ class HeavyBow extends tool.weap.BaseBow {
                 var131 = (switch (b) { case __ClosureCtx_23391.Ctx(_, __param, _): __param; })[0];
                 if (!var131.destroyed) {
                     cd2 = (switch (b) { case __ClosureCtx_23391.Ctx(_, __param, _): __param; })[0].cd;
-                    get2 = cd2.fastCheck.get(713031680);
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
+                    cd2._unsetK(713031680);
                     cd3 = (switch (b) { case __ClosureCtx_23391.Ctx(_, __param, _): __param; })[0].cd;
-                    var171 = Math.ffloor(0.5 * (switch (b) { case __ClosureCtx_23391.Ctx(_, __param, _): __param; })[0].cd.baseFps * 1000.0) / 1000.0;
-                    get3 = cd3.fastCheck.get(188743680);
-                    if (get3 == null || !(var171 < get3.frames) || !false) {
-                        if (var171 <= 0.0 && get3 != null) {
-                            if (get3 != null) {
-                                cd3.cdList.remove(get3);
-                                get3.frames = 0.0;
-                                cd3.fastCheck.remove(get3.k);
-                            }
-                        } else {
-                            if (get3 != null) {
-                                get3.frames = var171;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(188743680, var171);
-                                cd3.fastCheck.set(188743680, cdInst);
-                                cd3.cdList.push(cdInst);
-                            }
-                        }
-                    }
+                    cd3._setF(188743680, 0.5 * (switch (b) { case __ClosureCtx_23391.Ctx(_, __param, _): __param; })[0].cd.baseFps, false);
                     tool.atk.AttackUtils.hit(atk, (switch (b) { case __ClosureCtx_23391.Ctx(_, __param, _): __param; })[0]);
                     if (atk.isSuccess()) {
                         (switch (b) { case __ClosureCtx_23391.Ctx(_, _, __param): __param; }).doWallShake((switch (b) { case __ClosureCtx_23391.Ctx(_, __param, _): __param; })[0], (switch (b) { case __ClosureCtx_23391.Ctx(__param, _, _): __param; }));
@@ -400,25 +362,7 @@ class HeavyBow extends tool.weap.BaseBow {
         }
         if (attachedEntity != null && attachedEntity.life > 0 && !attachedEntity.destroyed) {
             var attachedEntityCd: tool.Cooldown = attachedEntity.cd;
-            var var217: Float = Math.ffloor(0.5 * attachedEntity.cd.baseFps * 1000.0) / 1000.0;
-            var get4: tool.Cooldown.CdInst = attachedEntityCd.fastCheck.get(188743680);
-            if (get4 == null || !(var217 < get4.frames) || !false) {
-                if (var217 <= 0.0 && get4 != null) {
-                    if (get4 != null) {
-                        attachedEntityCd.cdList.remove(get4);
-                        get4.frames = 0.0;
-                        attachedEntityCd.fastCheck.remove(get4.k);
-                    }
-                } else {
-                    if (get4 != null) {
-                        get4.frames = var217;
-                    } else {
-                        cdInst2 = new tool.Cooldown.CdInst(188743680, var217);
-                        attachedEntityCd.fastCheck.set(188743680, cdInst2);
-                        attachedEntityCd.cdList.push(cdInst2);
-                    }
-                }
-            }
+            attachedEntityCd._setF(188743680, 0.5 * attachedEntity.cd.baseFps, false);
             tool.atk.AttackUtils.hit(atk, attachedEntity);
             if (atk.isSuccess()) {
                 (switch (b) { case __ClosureCtx_23391.Ctx(_, _, __param): __param; }).doWallShake(attachedEntity, (switch (b) { case __ClosureCtx_23391.Ctx(__param, _, _): __param; }));
@@ -431,9 +375,6 @@ class HeavyBow extends tool.weap.BaseBow {
         var var57: Array<Dynamic>;
         var var78: Array<Dynamic>;
         var cd2: tool.Cooldown;
-        var var114: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var attachTimer: Int;
         var var142: en.Mob;
         var var31: Bool;
@@ -473,25 +414,7 @@ class HeavyBow extends tool.weap.BaseBow {
                 }
                 (switch (b) { case __ClosureCtx_23393.Ctx(_, __param, _, _): __param; })[0].setAffectS(8, 0.1);
                 cd2 = (switch (b) { case __ClosureCtx_23393.Ctx(_, __param, _, _): __param; })[0].cd;
-                var114 = Math.ffloor((switch (b) { case __ClosureCtx_23393.Ctx(_, __param, _, _): __param; })[0].cd.baseFps * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(713031680);
-                if (get2 == null || !(var114 < get2.frames) || !false) {
-                    if (var114 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var114;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(713031680, var114);
-                            cd2.fastCheck.set(713031680, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
+                cd2._setF(713031680, (switch (b) { case __ClosureCtx_23393.Ctx(_, __param, _, _): __param; })[0].cd.baseFps, false);
                 attachTimer = 99999;
                 if (Std.is((switch (b) { case __ClosureCtx_23393.Ctx(_, __param, _, _): __param; })[0], en.Mob)) {
                     var142 = (switch (b) { case __ClosureCtx_23393.Ctx(_, __param, _, _): __param; })[0];

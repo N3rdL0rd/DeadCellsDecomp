@@ -333,25 +333,7 @@ class CemeteryGraveCave extends en.Interactive {
             gc.cm.__add(function() {
         var cdInst: tool.Cooldown.CdInst;
         var byCd: tool.Cooldown = by.cd;
-        var var18: Float = Math.ffloor(0.15 * by.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = byCd.fastCheck.get(538968064);
-        if (get2 == null || !(var18 < get2.frames) || !false) {
-            if (var18 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    byCd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    byCd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var18;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(538968064, var18);
-                    byCd.fastCheck.set(538968064, cdInst);
-                    byCd.cdList.push(cdInst);
-                }
-            }
-        }
+        byCd._setF(538968064, 0.15 * by.cd.baseFps, false);
     }, 0, null);
             gc.cm.__add(() -> by.lookAt(this), 0, null);
         } else {
@@ -387,25 +369,7 @@ class CemeteryGraveCave extends en.Interactive {
             gc1.cm.__add(function() {
         var cdInst: tool.Cooldown.CdInst;
         var byCd: tool.Cooldown = by.cd;
-        var var18: Float = Math.ffloor(0.15 * by.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = byCd.fastCheck.get(538968064);
-        if (get2 == null || !(var18 < get2.frames) || !false) {
-            if (var18 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    byCd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    byCd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var18;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(538968064, var18);
-                    byCd.fastCheck.set(538968064, cdInst);
-                    byCd.cdList.push(cdInst);
-                }
-            }
-        }
+        byCd._setF(538968064, 0.15 * by.cd.baseFps, false);
     }, 0, null);
             gc1.cm.__add(() -> by.lookAt(this), 0, null);
         }

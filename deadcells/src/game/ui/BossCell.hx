@@ -384,7 +384,6 @@ class BossCell extends Pkg_libs_Process {
         var var138: Float;
         var var150: Float;
         var var26: Bool;
-        var var188: CdInst;
         super.postUpdate();
         if (!this.isVisible) {
             return;
@@ -456,37 +455,7 @@ class BossCell extends Pkg_libs_Process {
         if (cd2.fastCheck.exists(209715200)) {
             var26 = true;
         } else {
-            var var167: Float = Math.ffloor(var160 * 1000.0) / 1000.0;
-            var var28: CdInst = cd2._getCdObject(209715200);
-            if (var28 == null || !(var167 < var28.frames) || !false) {
-                if (var167 <= 0.0) {
-                    if (var28 != null) {
-                        cd2.cdList.remove(var28);
-                        var28.frames = 0.0;
-                        var28.cb = null;
-                        cd2.fastCheck.remove(var28.k);
-                    }
-                } else {
-                    cd2.fastCheck.set(209715200, true);
-                    if (var28 != null) {
-                        var28.frames = var167;
-                    } else {
-                        cd2.cdList.push(new CdInst(209715200, var167));
-                    }
-                }
-                var zzCb0: (Void -> Dynamic) = null;
-                if (zzCb0 != null) {
-                    if (var167 <= 0.0) {
-                        (zzCb0 : () -> Dynamic)();
-                    } else {
-                        var188 = cd2._getCdObject(209715200);
-                        if (var188 == null) {
-                            throw 'cannot bind onComplete(${209715200}): cooldown ${209715200} isn\'t running';
-                        }
-                        var188.cb = null;
-                    }
-                }
-            }
+            cd2._setCd(209715200, var160, null);
             var26 = false;
         }
         if (!var26) {

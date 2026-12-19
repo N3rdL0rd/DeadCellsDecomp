@@ -60,47 +60,9 @@ class BankNpcDoor extends en.inter.Door {
     }
 
     public override function postUpdate(): Void {
-        var cd2: tool.Cooldown;
-        var var4: Float;
-        var var9: Bool;
-        var var26: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var42: Bool;
         super.postUpdate();
         if (this.shine) {
-            if (this._closed && this.locked) {
-                cd2 = this.cd;
-                var4 = 1.4 * this.cd.baseFps;
-                if (cd2.fastCheck.exists(146800640)) {
-                    var9 = true;
-                } else {
-                    var26 = Math.ffloor(var4 * 1000.0) / 1000.0;
-                    get2 = cd2.fastCheck.get(146800640);
-                    if (get2 == null || !(var26 < get2.frames) || !false) {
-                        if (var26 <= 0.0 && get2 != null) {
-                            if (get2 != null) {
-                                cd2.cdList.remove(get2);
-                                get2.frames = 0.0;
-                                cd2.fastCheck.remove(get2.k);
-                            }
-                        } else {
-                            if (get2 != null) {
-                                get2.frames = var26;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(146800640, var26);
-                                cd2.fastCheck.set(146800640, cdInst);
-                                cd2.cdList.push(cdInst);
-                            }
-                        }
-                    }
-                    var9 = false;
-                }
-                var42 = !var9;
-            } else {
-                var42 = false;
-            }
-            if (var42) {
+            if (this._closed && this.locked && !this.cd._hasSetF(146800640, 1.4 * this.cd.baseFps, false)) {
                 this._level.fx.doorShine(this, 3342335, 0.6, 0.8);
             }
         }

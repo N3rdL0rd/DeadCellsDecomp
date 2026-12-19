@@ -107,9 +107,6 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
         var var76: Int;
         var var80: Float;
         var var27: Bool;
-        var var85: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var var100: Bool;
         var ratio: Float;
         var colEarly: Int;
@@ -171,25 +168,7 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
                     if (heroCd.fastCheck.exists(var76)) {
                         var27 = true;
                     } else {
-                        var85 = Math.ffloor(var80 * 1000.0) / 1000.0;
-                        get3 = heroCd.fastCheck.get(var76);
-                        if (get3 == null || !(var85 < get3.frames) || !false) {
-                            if (var85 <= 0.0 && get3 != null) {
-                                if (get3 != null) {
-                                    heroCd.cdList.remove(get3);
-                                    get3.frames = 0.0;
-                                    heroCd.fastCheck.remove(get3.k);
-                                }
-                            } else {
-                                if (get3 != null) {
-                                    get3.frames = var85;
-                                } else {
-                                    cdInst = new tool.Cooldown.CdInst(var76, var85);
-                                    heroCd.fastCheck.set(var76, cdInst);
-                                    heroCd.cdList.push(cdInst);
-                                }
-                            }
-                        }
+                        heroCd._setF(var76, var80, false);
                         var27 = false;
                     }
                     var100 = !var27;
@@ -310,7 +289,6 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
         var var176: LevelMap;
         var var178: Int;
         var var179: Int;
-        var cdInst2: tool.Cooldown.CdInst;
         var decoyExplosion: Bool = false;
         var iKind: tool.InventItemKind = i.kind;
         switch (iKind) {
@@ -574,7 +552,6 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
         return !Entity.isObstructed(g._level, g.cx, g.cy, this.hero);
     };
         g.onGroundBounce = function() {
-        var cdInst: tool.Cooldown.CdInst;
         var get3: { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; };
         var get5: { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; };
         var get4: { var active: Bool; @:optional var blueprints: Array<Dynamic>; var canBeElite: Bool; @:optional var colorSwaps: Array<Dynamic>; @:optional var dlc: String; @:optional var flesh1: Null<Int>; @:optional var flesh2: Null<Int>; var genTags: Int; @:optional var glowInnerColor: Null<Int>; @:optional var glowOuterColor: Null<Int>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var life: Dynamic; var maxPerPlatform: Int; var maxPerRoom: Int; @:optional var metaItems: Array<Dynamic>; var minPfHeight: Int; var minPfSize: Int; @:optional var mobTags: Array<Dynamic>; @:optional var name: String; @:optional var newSkill: Array<Dynamic>; @:optional var particles: Array<Dynamic>; var pfCost: Float; @:optional var props: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; @:optional var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; @:optional var cannotBeNecromanced: Null<Bool>; @:optional var cannotBeShield: Null<Bool>; @:optional var cannotChangeDir: Null<Bool>; @:optional var cellLoot: Null<Int>; @:optional var cellRatioCount: Null<Float>; @:optional var chainSegmentCount: Null<Int>; @:optional var climbEndDist: Null<Int>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var combatMusic: String; @:optional var combatMusicIntro: String; @:optional var delay: Null<Float>; @:optional var directHitBumpForce: Null<Float>; @:optional var directHitStunChance: Null<Float>; @:optional var directHitStunDuration: Null<Float>; @:optional var disableEliteSidekicks: Null<Bool>; @:optional var dmgSoftCap: Dynamic; @:optional var doNotScaleLife: Null<Bool>; @:optional var dontSpatialiseSounds: Null<Bool>; @:optional var duration: Null<Float>; @:optional var evolveThreshold: Dynamic; @:optional var fallResistance: Null<Float>; @:optional var far: Null<Float>; @:optional var fixedCD: Null<Float>; @:optional var gemDropSize: Null<Int>; @:optional var hideInStatPanel: Null<Bool>; @:optional var highlightOnKill: Null<Bool>; @:optional var idleAnimSpeed: Null<Float>; @:optional var immortalityDuration: Null<Float>; @:optional var immortalityLifeMul: Null<Float>; @:optional var insensitiveSpike: Null<Bool>; @:optional var isTrashMob: Null<Bool>; @:optional var lockAiPhase: Null<Float>; @:optional var maxSpeed: Null<Float>; @:optional var minSpeed: Null<Float>; @:optional var moveCD: Null<Float>; @:optional var movePauseMul: Null<Float>; @:optional var moveSpeedMul: Null<Float>; @:optional var near: Null<Float>; @:optional var noCollideHero: Null<Bool>; @:optional var noContactAttack: Null<Bool>; @:optional var noHitDistort: Null<Bool>; @:optional var obstruateDoors: Null<Bool>; @:optional var pickUpScale: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Null<Float>; @:optional var reducedGravityFactor: Null<Float>; @:optional var runFactor: Null<Float>; @:optional var sfxMaxDistance: Null<Float>; @:optional var speed: Null<Float>; @:optional var stunDurationAfterFall: Null<Float>; @:optional var walkAnimSpeed: Null<Float>; @:optional var yStepOffset: Null<Float>; }; var score: Int; @:optional var skill: Array<Dynamic>; @:optional var volteDelay: Null<Float>; @:optional var weight: Null<Float>; };
@@ -598,25 +575,7 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
         var create2: en.mob.S_HeroChicken;
         if (g.canTrigger() && g.canTrigger() && !g.destroyed && !g.cd.fastCheck.exists(973078528)) {
             var gCd: tool.Cooldown = g.cd;
-            var var72: Float = Math.ffloor(99999.0 * g.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = gCd.fastCheck.get(973078528);
-            if (get2 == null || !(var72 < get2.frames) || !false) {
-                if (var72 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        gCd.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        gCd.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var72;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(973078528, var72);
-                        gCd.fastCheck.set(973078528, cdInst);
-                        gCd.cdList.push(cdInst);
-                    }
-                }
-            }
+            gCd._setF(973078528, 99999.0 * g.cd.baseFps, false);
             g.onTrigger();
             if (g.hasReceivedAffix("OilDeploy")) {
                 get3 = Data.affix.byId.get("OilDeploy");
@@ -807,25 +766,7 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
         g.onTrigger = () -> __anon_35977(__ClosureCtx_22037.Ctx(id, i, infos, g, this));
         if (infos.commonProps.deployTimer != null) {
             var gCd2: tool.Cooldown = g.cd;
-            var var214: Float = Math.ffloor(cast(infos.commonProps.deployTimer, Float) * g.cd.baseFps * 1000.0) / 1000.0;
-            var get8: tool.Cooldown.CdInst = gCd2.fastCheck.get(369098752);
-            if (get8 == null || !(var214 < get8.frames) || !false) {
-                if (var214 <= 0.0 && get8 != null) {
-                    if (get8 != null) {
-                        gCd2.cdList.remove(get8);
-                        get8.frames = 0.0;
-                        gCd2.fastCheck.remove(get8.k);
-                    }
-                } else {
-                    if (get8 != null) {
-                        get8.frames = var214;
-                    } else {
-                        cdInst2 = new tool.Cooldown.CdInst(369098752, var214);
-                        gCd2.fastCheck.set(369098752, cdInst2);
-                        gCd2.cdList.push(cdInst2);
-                    }
-                }
-            }
+            gCd2._setF(369098752, cast(infos.commonProps.deployTimer, Float) * g.cd.baseFps, false);
         }
         this.hero._level.lAudio.playEventOn((cast hxd.Res.get_loader().loadCache("sfx/active/active_grenade_throw.wav", hxd.res.Sound) : hxd.res.Sound), g, null, null, null);
     }
@@ -1626,7 +1567,6 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
         var kind2: tool.InventItemKind;
         var var30: String;
         var secToFrames2: Float;
-        var cdInst: tool.Cooldown.CdInst;
         if (this.hero.affects[124].length <= 0 || a.hitResult == HitResult.Block) {
             return false;
         }
@@ -1689,25 +1629,7 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
         }
         if (a.source != null && (Std.is(a.source, en.ltrap.Spikes) || Std.is(a.source, en.ltrap.AutoRetractableSpikes) || Std.is(a.source, en.ltrap.RetractableSpikes) || Std.is(a.source, en.ltrap.TriggeredSpikes))) {
             var heroCd: tool.Cooldown = this.hero.cd;
-            var var110: Float = Math.ffloor((cast 2) * this.hero.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = heroCd.fastCheck.get(1826619392);
-            if (get2 == null || !(var110 < get2.frames) || !false) {
-                if (var110 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        heroCd.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        heroCd.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var110;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(1826619392, var110);
-                        heroCd.fastCheck.set(1826619392, cdInst);
-                        heroCd.cdList.push(cdInst);
-                    }
-                }
-            }
+            heroCd._setF(1826619392, (cast 2) * this.hero.cd.baseFps, false);
             this.hero.bumpAwayFrom(a.source, 1.5, null);
         }
         return true;

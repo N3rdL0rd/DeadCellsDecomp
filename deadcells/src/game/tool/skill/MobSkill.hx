@@ -833,7 +833,6 @@ class MobSkill extends tool.skill.Skill {
     }
 
     public override function execute(ratio: Null<Float> = 1.0): Void {
-        var cdInst: tool.Cooldown.CdInst;
         if (this.interruptIfCannotUseAnymore && !this.canUseOn((cast this.owner : en.Mob).aTarget)) {
             return;
         }
@@ -841,25 +840,7 @@ class MobSkill extends tool.skill.Skill {
         this.announced = false;
         if (!this.ignoreGlobalCD) {
             var ownerCd: tool.Cooldown = this.owner.cd;
-            var var32: Float = Math.ffloor((cast 1) * (cast this.owner : en.Mob).multGlobalCD * this.owner.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = ownerCd.fastCheck.get(329252864);
-            if (get2 == null || !(var32 < get2.frames) || !false) {
-                if (var32 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        ownerCd.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        ownerCd.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var32;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(329252864, var32);
-                        ownerCd.fastCheck.set(329252864, cdInst);
-                        ownerCd.cdList.push(cdInst);
-                    }
-                }
-            }
+            ownerCd._setF(329252864, (cast 1) * (cast this.owner : en.Mob).multGlobalCD * this.owner.cd.baseFps, false);
         }
     }
 
@@ -1002,7 +983,6 @@ class MobSkill extends tool.skill.Skill {
         var var18: Float;
         var var24: Float;
         var var32: Float;
-        var cdInst: tool.Cooldown.CdInst;
         super.chargeUpdate();
         if (this.chargeF < 0.0) {
             return;
@@ -1030,25 +1010,7 @@ class MobSkill extends tool.skill.Skill {
             } else {
                 var32 = 0.0;
             }
-            var var41: Float = Math.ffloor((var32 + 0.2) * ownerCd2.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = ownerCd.fastCheck.get(580911104);
-            if (get2 == null || !(var41 < get2.frames) || !false) {
-                if (var41 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        ownerCd.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        ownerCd.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var41;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(580911104, var41);
-                        ownerCd.fastCheck.set(580911104, cdInst);
-                        ownerCd.cdList.push(cdInst);
-                    }
-                }
-            }
+            ownerCd._setF(580911104, (var32 + 0.2) * ownerCd2.baseFps, false);
         }
     }
 

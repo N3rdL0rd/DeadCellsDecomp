@@ -353,30 +353,11 @@ class SpikedSatyr extends en.Mob {
         var s1: OldSkill = super.createOldSkill(inf3.id, null);
         s1.useSoundsFromMob(inf3);
         s1.dynOnExecute = (inf) -> {
-        var cdInst: tool.Cooldown.CdInst;
         this.spr.get_anim().stopWithStateAnims();
         this.get_mvWalk().hJump(this.dir * cast(inf3.props.distance, Float), 2.4, 1.6, false);
         this.disableRepellingForS(1.0, null);
         var cd2: tool.Cooldown = this.cd;
-        var var44: Float = Math.ffloor(1.7 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(2113929216);
-        if (get2 == null || !(var44 < get2.frames) || !false) {
-            if (var44 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var44;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(2113929216, var44);
-                    cd2.fastCheck.set(2113929216, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(2113929216, 1.7 * this.cd.baseFps, false);
         this.lockAiS(1.7);
         s1.playReleaseSfx(null, null, false, 0.0, null);
         return;
@@ -435,12 +416,7 @@ class SpikedSatyr extends en.Mob {
             self.dir = var25;
         }
         var cd2: tool.Cooldown = this.cd;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(595591168);
-        if (get2 != null) {
-            cd2.cdList.remove(get2);
-            get2.frames = 0.0;
-            cd2.fastCheck.remove(get2.k);
-        }
+        cd2._unsetK(595591168);
         super.setAffectS(8, (bumpDir != 0 ? 0.6 : 0.4));
         if (bumpDir != 0) {
             this._level.viewport.shakeS(0.8, 0.4, 0.5);
@@ -451,7 +427,6 @@ class SpikedSatyr extends en.Mob {
     public override function applyAttackResult(a: tool.atk.AttackData): Void {
         var var73: Int;
         var var12: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         var var154: Int;
         var var38: Bool;
         super.applyAttackResult(a);
@@ -485,25 +460,7 @@ class SpikedSatyr extends en.Mob {
             }
             this.move.stop();
             var cd2: tool.Cooldown = this.cd;
-            var var127: Float = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(2113929216);
-            if (get2 == null || !(var127 < get2.frames) || !false) {
-                if (var127 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var127;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(2113929216, var127);
-                        cd2.fastCheck.set(2113929216, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(2113929216, this.cd.baseFps, false);
         }
         if (a.source != null && (a.hasTag(18) || a.source != null && a.carrier == null && !a.hasTag(14) && !a.hasTag(29))) {
             var aSource2: Entity = a.source;
@@ -521,12 +478,7 @@ class SpikedSatyr extends en.Mob {
             super.interruptSkills();
             super.unlockAi();
             var cd3: tool.Cooldown = this.cd;
-            var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(2113929216);
-            if (get3 != null) {
-                cd3.cdList.remove(get3);
-                get3.frames = 0.0;
-                cd3.fastCheck.remove(get3.k);
-            }
+            cd3._unsetK(2113929216);
             super.getOldSkill("turnBack").prepare(null);
         }
     }
@@ -935,9 +887,6 @@ class SpikedSatyr extends en.Mob {
         var var229: Int;
         var d: Float;
         var cd2: tool.Cooldown;
-        var var256: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var e: tool.Team.TeamIterator;
         var var283: tool.Team;
         var e1: Entity;
@@ -1070,25 +1019,7 @@ class SpikedSatyr extends en.Mob {
                 this.stopRoll(true, null);
                 super.lockAiS(d);
                 cd2 = this.cd;
-                var256 = Math.ffloor(d * this.cd.baseFps * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(555745280);
-                if (get2 == null || !(var256 < get2.frames) || !false) {
-                    if (var256 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var256;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(555745280, var256);
-                            cd2.fastCheck.set(555745280, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
+                cd2._setF(555745280, d * this.cd.baseFps, false);
             }
         }
         if (this.cd.fastCheck.exists(595591168)) {
@@ -1158,7 +1089,6 @@ class SpikedSatyr extends en.Mob {
         var var66: Int;
         var gameHero: en.Hero;
         var var85: Int;
-        var cdInst: tool.Cooldown.CdInst;
         var var36: LevelMap;
         ui.Console.ME.flags.exists("aggTel");
         (switch (inf) { case __ClosureCtx_14132.Ctx(_, _, __param): __param; }).setPosCase((switch (inf) { case __ClosureCtx_14132.Ctx(_, _, __param): __param; }).btTarget.cx, (switch (inf) { case __ClosureCtx_14132.Ctx(_, _, __param): __param; }).btTarget.cy, null, null);
@@ -1188,25 +1118,7 @@ class SpikedSatyr extends en.Mob {
         (switch (inf) { case __ClosureCtx_14132.Ctx(_, _, __param): __param; })._level.lAudio.playEventAt((switch (inf) { case __ClosureCtx_14132.Ctx(_, __param, _): __param; }), ((switch (inf) { case __ClosureCtx_14132.Ctx(_, _, __param): __param; }).cx + (switch (inf) { case __ClosureCtx_14132.Ctx(_, _, __param): __param; }).xr) * 24.0, ((switch (inf) { case __ClosureCtx_14132.Ctx(_, _, __param): __param; }).cy + (switch (inf) { case __ClosureCtx_14132.Ctx(_, _, __param): __param; }).yr) * 24.0 - (switch (inf) { case __ClosureCtx_14132.Ctx(_, _, __param): __param; }).hei * 0.5, null, null, null);
         var cd2: tool.Cooldown = (switch (inf) { case __ClosureCtx_14132.Ctx(_, _, __param): __param; }).cd;
         var cd3: tool.Cooldown = (switch (inf) { case __ClosureCtx_14132.Ctx(_, _, __param): __param; }).cd;
-        var var129: Float = Math.ffloor((switch (inf) { case __ClosureCtx_14132.Ctx(_, _, __param): __param; }).getAiLockS() * 0.8 * cd3.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(65011712);
-        if (get2 == null || !(var129 < get2.frames) || !false) {
-            if (var129 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var129;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(65011712, var129);
-                    cd2.fastCheck.set(65011712, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(65011712, (switch (inf) { case __ClosureCtx_14132.Ctx(_, _, __param): __param; }).getAiLockS() * 0.8 * cd3.baseFps, false);
         if ((switch (inf) { case __ClosureCtx_14132.Ctx(_, _, __param): __param; })._level == null) {
             var36 = null;
         } else {
@@ -1228,30 +1140,11 @@ class SpikedSatyr extends en.Mob {
     }
 
     public static function __anon_28770(arg0: __ClosureCtx_14137): Void {
-        var cdInst: tool.Cooldown.CdInst;
         (switch (arg0) { case __ClosureCtx_14137.Ctx(_, _, __param): __param; }).playReleaseSfx(null, null, false, 0.0, null);
         (switch (arg0) { case __ClosureCtx_14137.Ctx(__param, _, _): __param; }).bump((switch (arg0) { case __ClosureCtx_14137.Ctx(__param, _, _): __param; }).dir * 0.2, -0.1, null);
         (switch (arg0) { case __ClosureCtx_14137.Ctx(__param, _, _): __param; }).spr.get_anim().stopWithStateAnims();
         var cd2: tool.Cooldown = (switch (arg0) { case __ClosureCtx_14137.Ctx(__param, _, _): __param; }).cd;
-        var var48: Float = Math.ffloor(cast((switch (arg0) { case __ClosureCtx_14137.Ctx(_, __param, _): __param; }).props.duration, Float) * (switch (arg0) { case __ClosureCtx_14137.Ctx(__param, _, _): __param; }).cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(595591168);
-        if (get2 == null || !(var48 < get2.frames) || !false) {
-            if (var48 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var48;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(595591168, var48);
-                    cd2.fastCheck.set(595591168, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(595591168, cast((switch (arg0) { case __ClosureCtx_14137.Ctx(_, __param, _): __param; }).props.duration, Float) * (switch (arg0) { case __ClosureCtx_14137.Ctx(__param, _, _): __param; }).cd.baseFps, false);
         (switch (arg0) { case __ClosureCtx_14137.Ctx(__param, _, _): __param; })._level.lAudio.playEventOn((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_satyr_roll_loop.wav", hxd.res.Sound) : hxd.res.Sound), (switch (arg0) { case __ClosureCtx_14137.Ctx(__param, _, _): __param; }), 0.5, null, null).holdWhile(function(): Bool {
         if (!(switch (arg0) { case __ClosureCtx_14137.Ctx(__param, _, _): __param; }).destroyed) {
             return (switch (arg0) { case __ClosureCtx_14137.Ctx(__param, _, _): __param; }).cd.fastCheck.exists(595591168);
@@ -1261,7 +1154,6 @@ class SpikedSatyr extends en.Mob {
     }
 
     public static function __anon_28772(arg0: __ClosureCtx_14140, inf: Float): Void {
-        var cdInst: tool.Cooldown.CdInst;
         if (!(switch (arg0) { case __ClosureCtx_14140.Ctx(__param, _, _): __param; }).moveBlocked()) {
             var var31: en.mob.SpikedSatyr = (switch (arg0) { case __ClosureCtx_14140.Ctx(__param, _, _): __param; });
             var var34: Int = (var31.dir * -1 >= 0 ? 1 : -1);
@@ -1271,36 +1163,13 @@ class SpikedSatyr extends en.Mob {
             var31.dir = var34;
             (switch (arg0) { case __ClosureCtx_14140.Ctx(__param, _, _): __param; }).spr.get_anim().play("chillDefend", null, null);
             var cd2: tool.Cooldown = (switch (arg0) { case __ClosureCtx_14140.Ctx(__param, _, _): __param; }).cd;
-            var var45: Float = Math.ffloor(cast((switch (arg0) { case __ClosureCtx_14140.Ctx(_, __param, _): __param; }).props.duration, Float) * (switch (arg0) { case __ClosureCtx_14140.Ctx(__param, _, _): __param; }).cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(2113929216);
-            if (get2 == null || !(var45 < get2.frames) || !false) {
-                if (var45 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var45;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(2113929216, var45);
-                        cd2.fastCheck.set(2113929216, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(2113929216, cast((switch (arg0) { case __ClosureCtx_14140.Ctx(_, __param, _): __param; }).props.duration, Float) * (switch (arg0) { case __ClosureCtx_14140.Ctx(__param, _, _): __param; }).cd.baseFps, false);
             (switch (arg0) { case __ClosureCtx_14140.Ctx(_, _, __param): __param; }).playReleaseSfx(null, null, false, 0.0, null);
         }
     }
 
     public static function __anon_28773(arg0: __ClosureCtx_14142, s: Float): Void {
         var var26: Float;
-        var var14: Bool;
-        var var34: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var50: Bool;
         if ((switch (arg0) { case __ClosureCtx_14142.Ctx(__param, _): __param; }).moveBlocked()) {
             (switch (arg0) { case __ClosureCtx_14142.Ctx(_, __param): __param; }).interrupt();
             return;
@@ -1311,50 +1180,14 @@ class SpikedSatyr extends en.Mob {
         } else {
             var26 = 0.0;
         }
-        if (var26 <= 0.32) {
-            var cd2: tool.Cooldown = (switch (arg0) { case __ClosureCtx_14142.Ctx(__param, _): __param; }).cd;
-            var cdBaseFps: Float = (switch (arg0) { case __ClosureCtx_14142.Ctx(__param, _): __param; }).cd.baseFps;
-            if (cd2.fastCheck.exists(2116026368)) {
-                var14 = true;
-            } else {
-                var34 = Math.ffloor(cdBaseFps * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(2116026368);
-                if (get2 == null || !(var34 < get2.frames) || !false) {
-                    if (var34 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var34;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(2116026368, var34);
-                            cd2.fastCheck.set(2116026368, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var14 = false;
-            }
-            var50 = !var14;
-        } else {
-            var50 = false;
-        }
-        if (var50) {
+        if (var26 <= 0.32 && !(switch (arg0) { case __ClosureCtx_14142.Ctx(__param, _): __param; }).cd._hasSetF(2116026368, (switch (arg0) { case __ClosureCtx_14142.Ctx(__param, _): __param; }).cd.baseFps, false)) {
             (switch (arg0) { case __ClosureCtx_14142.Ctx(__param, _): __param; })._level.fx.attackAnnounce((switch (arg0) { case __ClosureCtx_14142.Ctx(__param, _): __param; }));
         }
     }
 
     public static function __anon_28774(arg0: __ClosureCtx_14142): Void {
         var cd2: tool.Cooldown = (switch (arg0) { case __ClosureCtx_14142.Ctx(__param, _): __param; }).cd;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(2116026368);
-        if (get2 != null) {
-            cd2.cdList.remove(get2);
-            get2.frames = 0.0;
-            cd2.fastCheck.remove(get2.k);
-        }
+        cd2._unsetK(2116026368);
         (switch (arg0) { case __ClosureCtx_14142.Ctx(__param, _): __param; }).spr.get_anim().play("chill", null, null).loop(null);
         (switch (arg0) { case __ClosureCtx_14142.Ctx(_, __param): __param; }).playChargeSfx(null, null, false, 0.0, null);
     }

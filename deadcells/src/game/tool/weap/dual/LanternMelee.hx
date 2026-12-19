@@ -143,9 +143,6 @@ class LanternMelee extends tool.Cooldown.Weapon {
 
     public override function hitFromWeapon(e: Entity, _cycle: Int = -1): Void {
         var eCd: tool.Cooldown;
-        var var41: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var var28: en.Mob;
         var var34: Bool;
         super.hitFromWeapon(e, _cycle);
@@ -154,25 +151,7 @@ class LanternMelee extends tool.Cooldown.Weapon {
         if (Std.is(e, en.Mob)) {
             if (e.life > 0 && !e.destroyed) {
                 eCd = e.cd;
-                var41 = Math.ffloor(cast(this.itemInf.props.duration, Float) * e.cd.baseFps * 1000.0) / 1000.0;
-                get2 = eCd.fastCheck.get(1440743424);
-                if (get2 == null || !(var41 < get2.frames) || !false) {
-                    if (var41 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            eCd.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            eCd.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var41;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(1440743424, var41);
-                            eCd.fastCheck.set(1440743424, cdInst);
-                            eCd.cdList.push(cdInst);
-                        }
-                    }
-                }
+                eCd._setF(1440743424, cast(this.itemInf.props.duration, Float) * e.cd.baseFps, false);
                 this.markedEnemies.push(e);
             } else {
                 this.markedEnemies.remove(e);

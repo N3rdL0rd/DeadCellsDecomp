@@ -341,7 +341,6 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
 
     public override function onDropAndUpdateItem(item: tool.InventItem): Void {
         var heroCd: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
         super.onDropAndUpdateItem(item);
         var backpackWeapon: tool.Cooldown.Weapon = this.backpackWeapons[0];
         if (backpackWeapon != null) {
@@ -351,12 +350,7 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                 if (this.hero.cd.fastCheck.exists(-2013265920)) {
                     backpackWeapon.interrupt();
                     heroCd = this.hero.cd;
-                    get2 = heroCd.fastCheck.get(-2013265920);
-                    if (get2 != null) {
-                        heroCd.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        heroCd.fastCheck.remove(get2.k);
-                    }
+                    heroCd._unsetK(-2013265920);
                 }
             }
         }
@@ -400,12 +394,7 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
         super.onWeaponExecute(weapon);
         if (this.hero.cd.fastCheck.exists(-2009071616) && weapon.item.isGroup(5) && this.hero.inventory.hasItem("P_Backpack_Ranged") && this.hero.inventory.hasWeaponInBackpack() && this.hero.inventory.getBackpackWeapon().isGroup(5)) {
             var heroCd: tool.Cooldown = this.hero.cd;
-            var get2: tool.Cooldown.CdInst = heroCd.fastCheck.get(-2009071616);
-            if (get2 != null) {
-                heroCd.cdList.remove(get2);
-                get2.frames = 0.0;
-                heroCd.fastCheck.remove(get2.k);
-            }
+            heroCd._unsetK(-2009071616);
             this.fireBackpackWeapon();
         }
     }
@@ -416,17 +405,8 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
         var hero2: en.Hero;
         var p: HSprite;
         var heroCd: tool.Cooldown;
-        var var94: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var heroCd2: tool.Cooldown;
-        var var143: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var heroCd3: tool.Cooldown;
-        var var204: Float;
-        var get4: tool.Cooldown.CdInst;
-        var cdInst3: tool.Cooldown.CdInst;
         var backpackItem: tool.InventItem = this.hero.inventory.getBackpackWeapon();
         if (backpackItem == null) {
             return;
@@ -449,50 +429,14 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                         p.blendMode = h2d.BlendMode.Add;
                         this.backpackDoAreaEffect(this.backpackRollAttackArea);
                         heroCd = this.hero.cd;
-                        var94 = Math.ffloor(duration * this.hero.cd.baseFps * 1000.0) / 1000.0;
-                        get2 = heroCd.fastCheck.get(-2006974464);
-                        if (get2 == null || !(var94 < get2.frames) || !false) {
-                            if (var94 <= 0.0 && get2 != null) {
-                                if (get2 != null) {
-                                    heroCd.cdList.remove(get2);
-                                    get2.frames = 0.0;
-                                    heroCd.fastCheck.remove(get2.k);
-                                }
-                            } else {
-                                if (get2 != null) {
-                                    get2.frames = var94;
-                                } else {
-                                    cdInst = new tool.Cooldown.CdInst(-2006974464, var94);
-                                    heroCd.fastCheck.set(-2006974464, cdInst);
-                                    heroCd.cdList.push(cdInst);
-                                }
-                            }
-                        }
+                        heroCd._setF(-2006974464, duration * this.hero.cd.baseFps, false);
                     }
                 case 5:
                     if (this.hero.inventory.hasItem("P_Backpack_Ranged") && !this.hero.hasPerkCooldownFor(null, "P_Backpack_Ranged")) {
                         inf = Data.item.byId.get("P_Backpack_Ranged");
                         this.hero._level.fx.heroHeadPopFinal(this.hero, 9432831, false, true);
                         heroCd2 = this.hero.cd;
-                        var143 = Math.ffloor(cast(inf.props.duration, Float) * this.hero.cd.baseFps * 1000.0) / 1000.0;
-                        get3 = heroCd2.fastCheck.get(-2009071616);
-                        if (get3 == null || !(var143 < get3.frames) || !false) {
-                            if (var143 <= 0.0 && get3 != null) {
-                                if (get3 != null) {
-                                    heroCd2.cdList.remove(get3);
-                                    get3.frames = 0.0;
-                                    heroCd2.fastCheck.remove(get3.k);
-                                }
-                            } else {
-                                if (get3 != null) {
-                                    get3.frames = var143;
-                                } else {
-                                    cdInst2 = new tool.Cooldown.CdInst(-2009071616, var143);
-                                    heroCd2.fastCheck.set(-2009071616, cdInst2);
-                                    heroCd2.cdList.push(cdInst2);
-                                }
-                            }
-                        }
+                        heroCd2._setF(-2009071616, cast(inf.props.duration, Float) * this.hero.cd.baseFps, false);
                     }
                 case 6:
                     if (this.hero.inventory.hasItem("P_Backpack_Shield") && !this.hero.hasPerkCooldownFor(null, "P_Backpack_Shield")) {
@@ -503,38 +447,13 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                         }
                         this.backpackRollParryArea.setRelativePos(this.hero, 0.0, 0.0);
                         heroCd3 = this.hero.cd;
-                        var204 = Math.ffloor(duration * this.hero.cd.baseFps * 1000.0) / 1000.0;
-                        get4 = heroCd3.fastCheck.get(0);
-                        if (get4 == null || !(var204 < get4.frames) || !false) {
-                            if (var204 <= 0.0 && get4 != null) {
-                                if (get4 != null) {
-                                    heroCd3.cdList.remove(get4);
-                                    get4.frames = 0.0;
-                                    heroCd3.fastCheck.remove(get4.k);
-                                }
-                            } else {
-                                if (get4 != null) {
-                                    get4.frames = var204;
-                                } else {
-                                    cdInst3 = new tool.Cooldown.CdInst(0, var204);
-                                    heroCd3.fastCheck.set(0, cdInst3);
-                                    heroCd3.cdList.push(cdInst3);
-                                }
-                            }
-                        }
+                        heroCd3._setF(0, duration * this.hero.cd.baseFps, false);
                     }
             }
         }
     }
 
     public function updateBackpackEffects(): Void {
-        var heroCd: tool.Cooldown;
-        var var31: Float;
-        var var15: Bool;
-        var var37: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var53: Bool;
         var backpackItem: tool.InventItem = this.hero.inventory.getBackpackWeapon();
         if (backpackItem == null) {
             return;
@@ -544,38 +463,7 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
             var var7: Int = cast(group, Int);
             switch (var7) {
                 case 4:
-                    if (this.hero.inventory.hasItem("P_Backpack_Melee") && this.hero.cd.fastCheck.exists(-2006974464)) {
-                        heroCd = this.hero.cd;
-                        var31 = 0.06 * this.hero.cd.baseFps;
-                        if (heroCd.fastCheck.exists(-2004877312)) {
-                            var15 = true;
-                        } else {
-                            var37 = Math.ffloor(var31 * 1000.0) / 1000.0;
-                            get2 = heroCd.fastCheck.get(-2004877312);
-                            if (get2 == null || !(var37 < get2.frames) || !false) {
-                                if (var37 <= 0.0 && get2 != null) {
-                                    if (get2 != null) {
-                                        heroCd.cdList.remove(get2);
-                                        get2.frames = 0.0;
-                                        heroCd.fastCheck.remove(get2.k);
-                                    }
-                                } else {
-                                    if (get2 != null) {
-                                        get2.frames = var37;
-                                    } else {
-                                        cdInst = new tool.Cooldown.CdInst(-2004877312, var37);
-                                        heroCd.fastCheck.set(-2004877312, cdInst);
-                                        heroCd.cdList.push(cdInst);
-                                    }
-                                }
-                            }
-                            var15 = false;
-                        }
-                        var53 = !var15;
-                    } else {
-                        var53 = false;
-                    }
-                    if (var53) {
+                    if (this.hero.inventory.hasItem("P_Backpack_Melee") && this.hero.cd.fastCheck.exists(-2006974464) && !this.hero.cd._hasSetF(-2004877312, 0.06 * this.hero.cd.baseFps, false)) {
                         this.applyBackpackMeleeEffect();
                     }
                 case 6:
@@ -588,9 +476,6 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
 
     public function fireBackpackWeapon(): Void {
         var heroCd: tool.Cooldown;
-        var var55: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var backpackWeapon: tool.Cooldown.Weapon = this.backpackWeapons[0];
         if (backpackWeapon == null) {
             return;
@@ -611,25 +496,7 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
             var dynamicCharge2: Int = backpackWeapon.get_curSkillInf().dynamicCharge;
             if (dynamicCharge2 == 1) {
                 heroCd = this.hero.cd;
-                var55 = Math.ffloor(cast(inf.props.duration2, Float) * this.hero.cd.baseFps * 1000.0) / 1000.0;
-                get2 = heroCd.fastCheck.get(-2013265920);
-                if (get2 == null || !(var55 < get2.frames) || !false) {
-                    if (var55 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            heroCd.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            heroCd.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var55;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(-2013265920, var55);
-                            heroCd.fastCheck.set(-2013265920, cdInst);
-                            heroCd.cdList.push(cdInst);
-                        }
-                    }
-                }
+                heroCd._setF(-2013265920, cast(inf.props.duration2, Float) * this.hero.cd.baseFps, false);
                 backpackWeapon.get_curSkill().canMoveDuringCharge = true;
                 this.heldChargeBackpackWeapon = backpackWeapon;
                 this.heldChargeBackpackWeapon.prepare(1.0);

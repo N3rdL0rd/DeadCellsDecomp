@@ -166,7 +166,6 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var72: LevelMap;
         var var131: Room;
         var var133: LevelMap;
-        var cdInst: tool.Cooldown.CdInst;
         var var164: Room;
         var var166: LevelMap;
         var var175: Room;
@@ -254,25 +253,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var battleZone: Marker = var131.getMarker("CustomSpot", "battleZone", false);
         if (battleZone != null) {
             var cd2: tool.Cooldown = this.cd;
-            var var145: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(180355072);
-            if (get2 == null || !(var145 < get2.frames) || !false) {
-                if (var145 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var145;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(180355072, var145);
-                        cd2.fastCheck.set(180355072, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(180355072, 99999.0 * this.cd.baseFps, false);
             this.battleZoneWid = battleZone.width;
             if (this._level == null) {
                 var164 = null;
@@ -544,27 +525,8 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public override function onBossLevelUp(): Void {
-        var cdInst: tool.Cooldown.CdInst;
         var cd2: tool.Cooldown = this.cd;
-        var var21: Float = Math.ffloor(2.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(180355072);
-        if (get2 == null || !(var21 < get2.frames) || !false) {
-            if (var21 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var21;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(180355072, var21);
-                    cd2.fastCheck.set(180355072, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(180355072, 2.0 * this.cd.baseFps, false);
         this.interruptSkills();
         this.levelUptaunt();
         this.delayer.addS("onLevelUp", function() {
@@ -605,33 +567,13 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public override function tryToPreventDeath(a: tool.atk.AttackData, prevLife: Float): Bool {
-        var cdInst: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var var143: Float;
         var var145: Float;
         var var152: Float;
         var var165: Float;
         var var177: Int;
         var cd2: tool.Cooldown = this.cd;
-        var var60: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1629487104);
-        if (get2 == null || !(var60 < get2.frames) || !false) {
-            if (var60 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var60;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1629487104, var60);
-                    cd2.fastCheck.set(1629487104, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(1629487104, 99999.0 * this.cd.baseFps, false);
         super.tryToPreventDeath(a, prevLife);
         this.tw.terminate_(function(): Dynamic {
             return this.spr.alpha;
@@ -652,25 +594,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         super.lockAiS(99999.0);
         super.closeSay();
         var cd3: tool.Cooldown = this.cd;
-        var var91: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(180355072);
-        if (get3 == null || !(var91 < get3.frames) || !false) {
-            if (var91 <= 0.0 && get3 != null) {
-                if (get3 != null) {
-                    cd3.cdList.remove(get3);
-                    get3.frames = 0.0;
-                    cd3.fastCheck.remove(get3.k);
-                }
-            } else {
-                if (get3 != null) {
-                    get3.frames = var91;
-                } else {
-                    cdInst2 = new tool.Cooldown.CdInst(180355072, var91);
-                    cd3.fastCheck.set(180355072, cdInst2);
-                    cd3.cdList.push(cdInst2);
-                }
-            }
-        }
+        cd3._setF(180355072, 99999.0 * this.cd.baseFps, false);
         this.delayer.cancelById("onLevelUp");
         this.delayer.cancelById("shootExploBall");
         for (i in 0...((cast(this.shootAngInf.props.count, Int) : Int) * 2)) {
@@ -741,8 +665,6 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public override function onDie(): Void {
         var var42: Int;
-        var cdInst: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         if (this._level.game.isBossRush()) {
             this._level.game.bossRush.onBossDeath(this);
             for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 30847) : Array<en.inter.door.BossDoor>)) {
@@ -755,45 +677,9 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
         } else {
             var managerCd: tool.Cooldown = this.manager.cd;
-            var var61: Float = Math.ffloor(14.5 * this.manager.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = managerCd.fastCheck.get(1671430144);
-            if (get2 == null || !(var61 < get2.frames) || !false) {
-                if (var61 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        managerCd.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        managerCd.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var61;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(1671430144, var61);
-                        managerCd.fastCheck.set(1671430144, cdInst);
-                        managerCd.cdList.push(cdInst);
-                    }
-                }
-            }
+            managerCd._setF(1671430144, 14.5 * this.manager.cd.baseFps, false);
             var managerCd2: tool.Cooldown = this.manager.cd;
-            var var90: Float = Math.ffloor(9.3 * this.manager.cd.baseFps * 1000.0) / 1000.0;
-            var get3: tool.Cooldown.CdInst = managerCd2.fastCheck.get(1673527296);
-            if (get3 == null || !(var90 < get3.frames) || !false) {
-                if (var90 <= 0.0 && get3 != null) {
-                    if (get3 != null) {
-                        managerCd2.cdList.remove(get3);
-                        get3.frames = 0.0;
-                        managerCd2.fastCheck.remove(get3.k);
-                    }
-                } else {
-                    if (get3 != null) {
-                        get3.frames = var90;
-                    } else {
-                        cdInst2 = new tool.Cooldown.CdInst(1673527296, var90);
-                        managerCd2.fastCheck.set(1673527296, cdInst2);
-                        managerCd2.cdList.push(cdInst2);
-                    }
-                }
-            }
+            managerCd2._setF(1673527296, 9.3 * this.manager.cd.baseFps, false);
         }
         super.onDie();
         Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/gpfeedback/jingle_boss_win.wav", hxd.res.Sound) : hxd.res.Sound), null);
@@ -845,39 +731,11 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function sayCombatTaunt(): Void {
-        var var10: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         var taunt: String;
         if (this.cd.fastCheck.exists(1031798784)) {
             return;
         }
-        var cd2: tool.Cooldown = this.cd;
-        var var28: Float = 18.0 * this.cd.baseFps;
-        if (cd2.fastCheck.exists(1675624448)) {
-            var10 = true;
-        } else {
-            var var34: Float = Math.ffloor(var28 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1675624448);
-            if (get2 == null || !(var34 < get2.frames) || !false) {
-                if (var34 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var34;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(1675624448, var34);
-                        cd2.fastCheck.set(1675624448, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
-            var10 = false;
-        }
-        if (!var10) {
+        if (!this.cd._hasSetF(1675624448, 18.0 * this.cd.baseFps, false)) {
             if (!this._level.game.hero.hasSkin(null, "RichterROB") && !this._level.game.hero.hasSkin(null, "Simon") && !this._level.game.hero.hasSkin(null, "Trevor")) {
                 if (this._level.game.hero.hasSkin("beheadedDooku", null)) {
                     taunt = this.inCombatTauntsDooku[Std.random(this.inCombatTauntsDooku.length - 1 + 1)];
@@ -906,21 +764,11 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public override function onDamage(a: tool.atk.AttackData): Void {
         var taunt: String;
-        var var22: Bool;
-        var var69: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var sourceItemKind: tool.InventItemKind;
         var var14: String = "";
         var var32: String;
         var sourceItemKind2: tool.InventItemKind;
         var var113: Bool;
-        var cd3: tool.Cooldown;
-        var var125: Float;
-        var var36: Bool;
-        var var132: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         super.onDamage(a);
         if (this.cd.fastCheck.exists(1031798784)) {
             return;
@@ -931,33 +779,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
             } else {
                 taunt = this.hitVampireKillerAsBourvilTaunts[Std.random(this.hitVampireKillerAsBourvilTaunts.length - 1 + 1)];
             }
-            var cd2: tool.Cooldown = this.cd;
-            var var64: Float = 31.0 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(1677721600)) {
-                var22 = true;
-            } else {
-                var69 = Math.ffloor(var64 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(1677721600);
-                if (get2 == null || !(var69 < get2.frames) || !false) {
-                    if (var69 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var69;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(1677721600, var69);
-                            cd2.fastCheck.set(1677721600, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var22 = false;
-            }
-            if (!var22) {
+            if (!this.cd._hasSetF(1677721600, 31.0 * this.cd.baseFps, false)) {
                 this.sayTaunt(taunt, 5, 10);
             }
         } else {
@@ -1031,33 +853,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
             if (var113) {
                 taunt = this.hitByCatTaunts[Std.random(this.hitByCatTaunts.length - 1 + 1)];
-                cd3 = this.cd;
-                var125 = 31.0 * this.cd.baseFps;
-                if (cd3.fastCheck.exists(1679818752)) {
-                    var36 = true;
-                } else {
-                    var132 = Math.ffloor(var125 * 1000.0) / 1000.0;
-                    get3 = cd3.fastCheck.get(1679818752);
-                    if (get3 == null || !(var132 < get3.frames) || !false) {
-                        if (var132 <= 0.0 && get3 != null) {
-                            if (get3 != null) {
-                                cd3.cdList.remove(get3);
-                                get3.frames = 0.0;
-                                cd3.fastCheck.remove(get3.k);
-                            }
-                        } else {
-                            if (get3 != null) {
-                                get3.frames = var132;
-                            } else {
-                                cdInst2 = new tool.Cooldown.CdInst(1679818752, var132);
-                                cd3.fastCheck.set(1679818752, cdInst2);
-                                cd3.cdList.push(cdInst2);
-                            }
-                        }
-                    }
-                    var36 = false;
-                }
-                if (!var36) {
+                if (!this.cd._hasSetF(1679818752, 31.0 * this.cd.baseFps, false)) {
                     this.sayTaunt(taunt, 5, 10);
                 }
             }
@@ -1065,69 +861,20 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function onHeroUseSkill(item: String): Void {
-        var var17: Bool;
-        var var34: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         if (this.cd.fastCheck.exists(1031798784)) {
             return;
         }
         if (item == "BatVolley") {
             var taunt: String = this.playerUseBatVolleyTaunts[Std.random(this.playerUseBatVolleyTaunts.length - 1 + 1)];
-            var cd2: tool.Cooldown = this.cd;
-            var var29: Float = 31.0 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(1681915904)) {
-                var17 = true;
-            } else {
-                var34 = Math.ffloor(var29 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(1681915904);
-                if (get2 == null || !(var34 < get2.frames) || !false) {
-                    if (var34 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var34;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(1681915904, var34);
-                            cd2.fastCheck.set(1681915904, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var17 = false;
-            }
-            if (!var17) {
+            if (!this.cd._hasSetF(1681915904, 31.0 * this.cd.baseFps, false)) {
                 this.sayTaunt(taunt, 5, 10);
             }
         }
     }
 
     public function sayTaunt(str: String, minWaitTime: Int = 8, maxWaitTime: Int = 16): Void {
-        var cdInst: tool.Cooldown.CdInst;
         var cd2: tool.Cooldown = this.cd;
-        var var30: Float = Math.ffloor((minWaitTime + Std.random(maxWaitTime - minWaitTime + 1)) * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1031798784);
-        if (get2 == null || !(var30 < get2.frames) || !false) {
-            if (var30 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var30;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1031798784, var30);
-                    cd2.fastCheck.set(1031798784, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(1031798784, (minWaitTime + Std.random(maxWaitTime - minWaitTime + 1)) * this.cd.baseFps, false);
         super.closeSay();
         super.say(str, 0, 0, 0);
     }
@@ -1363,7 +1110,6 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         atk7.canUseOn = (e) -> Std.is(e, en.Hero);
         atk7.dynOnChargeStart = () -> {
         var var41: Float;
-        var cdInst: tool.Cooldown.CdInst;
         var play2: AnimManager = this.spr.get_anim().play("atkSoulDrainCharge", null, null);
         if (!play2.destroyed && play2.stack.length > 0) {
             var var14: AnimInstance = play2.stack[play2.stack.length - 1];
@@ -1380,25 +1126,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.setAffectS(5, inf5.charge * 1.2);
         this.setAffectS(80, inf5.charge * 1.2);
         var cd2: tool.Cooldown = this.cd;
-        var var70: Float = Math.ffloor(inf5.charge * 1.5 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1669332992);
-        if (get2 == null || !(var70 < get2.frames) || !false) {
-            if (var70 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var70;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1669332992, var70);
-                    cd2.fastCheck.set(1669332992, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(1669332992, inf5.charge * 1.5 * this.cd.baseFps, false);
         return;
     };
         atk7.dynOnExecute = (inf) -> {
@@ -1936,7 +1664,6 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function resetAndWait(waitTime: Float = 2.0, ignoreCancelVel: Bool = false): Void {
-        var cdInst: tool.Cooldown.CdInst;
         if (this.cd.fastCheck.exists(1629487104)) {
             return;
         }
@@ -1947,25 +1674,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         super.unlockAi();
         super.checkForLevelUp();
         var cd2: tool.Cooldown = this.cd;
-        var var22: Float = Math.ffloor(waitTime * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(180355072);
-        if (get2 == null || !(var22 < get2.frames) || !false) {
-            if (var22 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var22;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(180355072, var22);
-                    cd2.fastCheck.set(180355072, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(180355072, waitTime * this.cd.baseFps, false);
     }
 
     public function resetAction(): Void {
@@ -2031,12 +1740,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public function setAction(newAction: en.mob.boss.DookuAction): Void {
         this.curAction = newAction;
         var cd2: tool.Cooldown = this.cd;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(180355072);
-        if (get2 != null) {
-            cd2.cdList.remove(get2);
-            get2.frames = 0.0;
-            cd2.fastCheck.remove(get2.k);
-        }
+        cd2._unsetK(180355072);
         if (!this.startAction(newAction)) {
             this.resetAndWait(cast 1);
         }
@@ -2494,11 +2198,6 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public override function fixedUpdate(): Void {
-        var var26: Bool;
-        var var49: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var65: Bool;
         super.fixedUpdate();
         if (this._level.game.hero.isBehind(this) && (this.delayer.hasId("shootMagmaBall") || this.delayer.hasId("shootBall"))) {
             this.spr.get_anim().play("atkCoatEnd", null, null);
@@ -2509,38 +2208,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
             throw "Not a OldMobSkill: " + "shadowStep";
         }
         var var19: Float = Std.downcast(oldSkill, tool.skill.OldMobSkill).chargeF;
-        if (var19 > 0.0) {
-            var cd2: tool.Cooldown = this.cd;
-            var19 = 0.08 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(1688207360)) {
-                var26 = true;
-            } else {
-                var49 = Math.ffloor(var19 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(1688207360);
-                if (get2 == null || !(var49 < get2.frames) || !false) {
-                    if (var49 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var49;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(1688207360, var49);
-                            cd2.fastCheck.set(1688207360, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var26 = false;
-            }
-            var65 = !var26;
-        } else {
-            var65 = false;
-        }
-        if (var65) {
+        if (var19 > 0.0 && !this.cd._hasSetF(1688207360, 0.08 * this.cd.baseFps, false)) {
             tool.OnionSkin.fromEntity(this, null, this.getShadowStepColor(), 0.8, false);
         }
     }
@@ -3316,21 +2984,11 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         var var12: Array<Null<Bool>>;
-        var input7: haxe.io.Bytes;
-        var inPos3: Int;
         var e0: Bool;
         var var181: Array<Null<Bool>>;
-        var input14: haxe.io.Bytes;
-        var inPos4: Int;
-        var input19: haxe.io.Bytes;
-        var inPos20: Int;
-        var var274: Int;
         var var276: Int;
         var var40: Array<Int>;
         var var290: Int;
-        var input20: haxe.io.Bytes;
-        var inPos5: Int;
-        var var44: Int;
         var var293: Int;
         var e1: Int;
         super.unserialize(__ctx);

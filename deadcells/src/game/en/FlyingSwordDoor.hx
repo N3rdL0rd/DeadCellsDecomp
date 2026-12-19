@@ -127,36 +127,13 @@ class FlyingSwordDoor extends Entity {
     }
 
     public function shake(power: Float, t: Float): Void {
-        var cdInst: tool.Cooldown.CdInst;
         this.shakePower = power;
         var cd2: tool.Cooldown = this.cd;
-        var var21: Float = Math.ffloor(t * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(413138944);
-        if (get2 == null || !(var21 < get2.frames) || !false) {
-            if (var21 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var21;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(413138944, var21);
-                    cd2.fastCheck.set(413138944, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(413138944, t * this.cd.baseFps, false);
         this._level.fx.flyingSwordDoorShake(this);
     }
 
     public override function postUpdate(): Void {
-        var var15: Bool;
-        var var57: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         super.postUpdate();
         if (this.moveState) {
             super.setPosPixel(this.cachedPosition, this.baseGround + Math.random() * 2.0 * (Std.random(2) * 2 - 1));
@@ -165,33 +142,7 @@ class FlyingSwordDoor extends Entity {
             spr2.rotation = this.ang;
             this._level.fx.flyingSwordDoorDust(this.cachedPosition, this.startingPosY, 2);
             this._level.fx.flyingSwordDoorDust(this.startingPosX, this.startingPosY, 1);
-            var cd2: tool.Cooldown = this.cd;
-            var var50: Float = 3.0 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(916455424)) {
-                var15 = true;
-            } else {
-                var57 = Math.ffloor(var50 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(916455424);
-                if (get2 == null || !(var57 < get2.frames) || !false) {
-                    if (var57 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var57;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(916455424, var57);
-                            cd2.fastCheck.set(916455424, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var15 = false;
-            }
-            if (!var15) {
+            if (!this.cd._hasSetF(916455424, 3.0 * this.cd.baseFps, false)) {
                 var audioRecv = this._level.lAudio;
                 var loader: hxd.res.Loader = hxd.Res.get_loader();
                 audioRecv.playEvent((cast loader.loadCache("sfx/env/tumulus_rolling_stone.wav", hxd.res.Sound) : hxd.res.Sound), 0.75, null, null);

@@ -78,39 +78,8 @@ class LightTip extends Process {
     }
 
     public function setDelayS(t: Float): Void {
-        var var40: CdInst;
         var cd2: Cooldown = this.cd;
-        var var24: Float = Math.ffloor(t * this.cd.baseFps * 1000.0) / 1000.0;
-        var var9: CdInst = cd2._getCdObject(8388608);
-        if (var9 == null || !(var24 < var9.frames) || !false) {
-            if (var24 <= 0.0) {
-                if (var9 != null) {
-                    cd2.cdList.remove(var9);
-                    var9.frames = 0.0;
-                    var9.cb = null;
-                    cd2.fastCheck.remove(var9.k);
-                }
-            } else {
-                cd2.fastCheck.set(8388608, true);
-                if (var9 != null) {
-                    var9.frames = var24;
-                } else {
-                    cd2.cdList.push(new CdInst(8388608, var24));
-                }
-            }
-            var zzCb0: (Void -> Dynamic) = null;
-            if (zzCb0 != null) {
-                if (var24 <= 0.0) {
-                    (zzCb0 : () -> Dynamic)();
-                } else {
-                    var40 = cd2._getCdObject(8388608);
-                    if (var40 == null) {
-                        throw 'cannot bind onComplete(${8388608}): cooldown ${8388608} isn\'t running';
-                    }
-                    var40.cb = null;
-                }
-            }
-        }
+        cd2._setCd(8388608, t * this.cd.baseFps, null);
     }
 
     public function hide(): Void {

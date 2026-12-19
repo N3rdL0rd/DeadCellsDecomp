@@ -20,55 +20,17 @@ class RetractableSpikes extends en.ltrap.Spikes {
     }
 
     public override function goOut(instant: Bool, ignoreOnOut: Bool = false): Void {
-        var cdInst: tool.Cooldown.CdInst;
         super.goOut(instant, ignoreOnOut);
         var cd2: tool.Cooldown = this.cd;
-        var var22: Float = Math.ffloor(this.tIn * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(165675008);
-        if (get2 == null || !(var22 < get2.frames) || !false) {
-            if (var22 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var22;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(165675008, var22);
-                    cd2.fastCheck.set(165675008, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(165675008, this.tIn * this.cd.baseFps, false);
     }
 
     public override function fixedUpdate(): Void {
-        var cdInst: tool.Cooldown.CdInst;
         super.fixedUpdate();
         if (this.inGround && this.checkHeroPositionInCase() && !this.cd.fastCheck.exists(167772160)) {
             this._level.fx.prepareRSpikes(this, 0.3, 16777215);
             var cd2: tool.Cooldown = this.cd;
-            var var32: Float = Math.ffloor((this.tOut + (Main.ME.options.assistMode.easyTrap ? 0.3 : 0.0)) * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(167772160);
-            if (get2 == null || !(var32 < get2.frames) || !false) {
-                if (var32 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var32;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(167772160, var32);
-                        cd2.fastCheck.set(167772160, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(167772160, (this.tOut + (Main.ME.options.assistMode.easyTrap ? 0.3 : 0.0)) * this.cd.baseFps, false);
         }
     }
 

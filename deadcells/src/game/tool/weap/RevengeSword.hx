@@ -17,7 +17,6 @@ class RevengeSword extends tool.Cooldown.Weapon {
 
     public function onOwnerDamaged(a: tool.atk.AttackData): Void {
         var var10: String;
-        var cdInst: tool.Cooldown.CdInst;
         var item2: tool.InventItem = this.item;
         if (item2._itemData == null) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
@@ -54,25 +53,7 @@ class RevengeSword extends tool.Cooldown.Weapon {
         }
         var d: Null<Float> = item2._itemData.props.duration;
         var cd2: tool.Cooldown = this.cd;
-        var var43: Float = Math.ffloor(cast(d, Float) * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1272971264);
-        if (get2 == null || !(var43 < get2.frames) || !false) {
-            if (var43 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var43;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1272971264, var43);
-                    cd2.fastCheck.set(1272971264, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(1272971264, cast(d, Float) * this.cd.baseFps, false);
         this.setWeaponGlow();
         super.setCritFeedback(d);
     }

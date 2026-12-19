@@ -1148,11 +1148,6 @@ class Blobby extends en.Mob {
 
     public override function postUpdate(): Void {
         var var62: Bool;
-        var var20: Bool;
-        var var70: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var88: Bool;
         var minX: Float;
         var maxX: Float;
         var y: Float;
@@ -1193,38 +1188,7 @@ class Blobby extends en.Mob {
         } else {
             var62 = true;
         }
-        if (var62) {
-            var cd2: tool.Cooldown = this.cd;
-            var var64: Float = (0.1 + Math.random() * 0.19999999999999998) * this.cd.baseFps;
-            if (cd2.fastCheck.exists(1952448512)) {
-                var20 = true;
-            } else {
-                var70 = Math.ffloor(var64 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(1952448512);
-                if (get2 == null || !(var70 < get2.frames) || !false) {
-                    if (var70 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var70;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(1952448512, var70);
-                            cd2.fastCheck.set(1952448512, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var20 = false;
-            }
-            var88 = !var20;
-        } else {
-            var88 = false;
-        }
-        if (var88) {
+        if (var62 && !this.cd._hasSetF(1952448512, (0.1 + Math.random() * 0.19999999999999998) * this.cd.baseFps, false)) {
             var rearX: Float = (this.cx + this.xr) * 24.0 + this.dir * (this.radius + 24.0 * (0.3 + Math.random() * 0.2));
             var frontX: Float = (this.cx + this.xr) * 24.0 - this.dir * (this.radius * 1.5 + 24.0 * (0.3 + Math.random() * 1.5));
             if (rearX < frontX) {

@@ -46,9 +46,6 @@ class GuillainLibrarian extends en.inter.Npc {
         var cd3: tool.Cooldown;
         var get2: tool.Cooldown.CdInst;
         var var19: Float;
-        var var38: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         super.onGreet(h);
         var var26: String = GetText.inlineL113(Lang.t, "U28_LIBRARIAN_GREET_1", null);
         if (this.life > 0 && !this.destroyed) {
@@ -62,25 +59,7 @@ class GuillainLibrarian extends en.inter.Npc {
                 } else {
                     var19 = get2.frames;
                 }
-                var38 = Math.ffloor(var19 / this.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
-                get3 = cd2.fastCheck.get(226492416);
-                if (get3 == null || !(var38 < get3.frames) || !false) {
-                    if (var38 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            cd2.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            cd2.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var38;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(226492416, var38);
-                            cd2.fastCheck.set(226492416, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
+                cd2._setF(226492416, var19 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                 this.lastSay.hideBg();
                 this.lastSay.tf.set_textColor(16777215);
             }

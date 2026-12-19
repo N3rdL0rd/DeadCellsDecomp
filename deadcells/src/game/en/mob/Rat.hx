@@ -504,36 +504,8 @@ class Rat extends en.Mob {
     }
 
     public override function behaviour_platformPatrol(): Void {
-        var var9: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         super.behaviour_platformPatrol();
-        var cd2: tool.Cooldown = this.cd;
-        var var19: Float = (1.5 + Math.random()) * this.cd.baseFps;
-        if (cd2.fastCheck.exists(1935671296)) {
-            var9 = true;
-        } else {
-            var var22: Float = Math.ffloor(var19 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1935671296);
-            if (get2 == null || !(var22 < get2.frames) || !false) {
-                if (var22 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var22;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(1935671296, var22);
-                        cd2.fastCheck.set(1935671296, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
-            var9 = false;
-        }
-        if (!var9) {
+        if (!this.cd._hasSetF(1935671296, (1.5 + Math.random()) * this.cd.baseFps, false)) {
             super.lockAiS(0.8 + Math.random() * 0.3999999999999999);
             this.move.stop();
         }
@@ -607,12 +579,7 @@ class Rat extends en.Mob {
         if (this.cd.fastCheck.exists(1226833920)) {
             this.applyJumpHit();
             var cd2: tool.Cooldown = this.cd;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1226833920);
-            if (get2 != null) {
-                cd2.cdList.remove(get2);
-                get2.frames = 0.0;
-                cd2.fastCheck.remove(get2.k);
-            }
+            cd2._unsetK(1226833920);
             var get3: tool.Cooldown.CdInst = this.cd.fastCheck.get(65011712);
             if (get3 == null) {
                 var24 = 0.0;
@@ -626,7 +593,6 @@ class Rat extends en.Mob {
     public override function fixedUpdate(): Void {
         var var8: LevelMap;
         var cd2: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
         super.fixedUpdate();
         if (this.cd.fastCheck.exists(1226833920)) {
             var lastStablePt2: tool.CPoint = this.lastStablePt;
@@ -642,12 +608,7 @@ class Rat extends en.Mob {
             this._level.fx.tailLine(this, 16735022, 0.5, 2.0, null);
             if (super.isUnconscious() || super.moveBlocked()) {
                 cd2 = this.cd;
-                get2 = cd2.fastCheck.get(1226833920);
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
+                cd2._unsetK(1226833920);
             }
             this.applyJumpHit();
             if (this._infos == null) {
@@ -708,16 +669,11 @@ class Rat extends en.Mob {
         var relativeTo21: Entity;
         var relativeTo22: Entity;
         var var672: Bool;
-        var var677: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var var693: Bool;
         var var697: Int;
         var a: tool.atk.AttackData;
         var cd3: tool.Cooldown;
-        var get3: tool.Cooldown.CdInst;
         var cd4: tool.Cooldown;
-        var get4: tool.Cooldown.CdInst;
         if (this._team == null) {
             e = null;
         } else {
@@ -918,25 +874,7 @@ class Rat extends en.Mob {
                 if (cd2.fastCheck.exists(var669)) {
                     var672 = true;
                 } else {
-                    var677 = Math.ffloor(cdBaseFps * 1000.0) / 1000.0;
-                    get2 = cd2.fastCheck.get(var669);
-                    if (get2 == null || !(var677 < get2.frames) || !false) {
-                        if (var677 <= 0.0 && get2 != null) {
-                            if (get2 != null) {
-                                cd2.cdList.remove(get2);
-                                get2.frames = 0.0;
-                                cd2.fastCheck.remove(get2.k);
-                            }
-                        } else {
-                            if (get2 != null) {
-                                get2.frames = var677;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(var669, var677);
-                                cd2.fastCheck.set(var669, cdInst);
-                                cd2.cdList.push(cdInst);
-                            }
-                        }
-                    }
+                    cd2._setF(var669, cdBaseFps, false);
                     var672 = false;
                 }
                 var693 = !var672;
@@ -955,23 +893,13 @@ class Rat extends en.Mob {
                     if (a.isSuccess()) {
                         if (Std.is(e1, en.Hero)) {
                             cd3 = this.cd;
-                            get3 = cd3.fastCheck.get(1226833920);
-                            if (get3 != null) {
-                                cd3.cdList.remove(get3);
-                                get3.frames = 0.0;
-                                cd3.fastCheck.remove(get3.k);
-                            }
+                            cd3._unsetK(1226833920);
                         }
                         e1.bump(this.dir * 0.3, -0.04, null);
                     } else {
                         if (a.hitResult == HitResult.Block) {
                             cd4 = this.cd;
-                            get4 = cd4.fastCheck.get(1226833920);
-                            if (get4 != null) {
-                                cd4.cdList.remove(get4);
-                                get4.frames = 0.0;
-                                cd4.fastCheck.remove(get4.k);
-                            }
+                            cd4._unsetK(1226833920);
                             super.get_mvWalk().cancelJump();
                             e1.bump(this.dir * 0.03, 0.0, null);
                         }
@@ -990,7 +918,6 @@ class Rat extends en.Mob {
     }
 
     public static function __anon_28458(inf: __ClosureCtx_13706, atk: Float): Void {
-        var cdInst: tool.Cooldown.CdInst;
         var p: HParticle = (switch (inf) { case __ClosureCtx_13706.Ctx(_, _, __param): __param; })._level.fx.playEnmAnim("ratAtk/fxRatAtk", ((switch (inf) { case __ClosureCtx_13706.Ctx(_, _, __param): __param; }).cx + (switch (inf) { case __ClosureCtx_13706.Ctx(_, _, __param): __param; }).xr) * 24.0 + (switch (inf) { case __ClosureCtx_13706.Ctx(_, _, __param): __param; }).dir * cast((switch (inf) { case __ClosureCtx_13706.Ctx(__param, _, _): __param; }).props.x, Float), ((switch (inf) { case __ClosureCtx_13706.Ctx(_, _, __param): __param; }).cy + (switch (inf) { case __ClosureCtx_13706.Ctx(_, _, __param): __param; }).yr) * 24.0 + cast((switch (inf) { case __ClosureCtx_13706.Ctx(__param, _, _): __param; }).props.y, Float), (switch (inf) { case __ClosureCtx_13706.Ctx(_, _, __param): __param; }).dir, 1.0, (switch (inf) { case __ClosureCtx_13706.Ctx(_, __param, _): __param; }).getCastSpeed(), null);
         p.rotation = Math.PI / 4.0 * -(switch (inf) { case __ClosureCtx_13706.Ctx(_, _, __param): __param; }).dir;
         var play2: AnimManager = (switch (inf) { case __ClosureCtx_13706.Ctx(_, _, __param): __param; }).spr.get_anim().play((switch (inf) { case __ClosureCtx_13706.Ctx(__param, _, _): __param; }).execAnim, null, null);
@@ -1001,25 +928,7 @@ class Rat extends en.Mob {
             (switch (inf) { case __ClosureCtx_13706.Ctx(_, _, __param): __param; }).get_mvWalk().hJump((switch (inf) { case __ClosureCtx_13706.Ctx(_, _, __param): __param; }).dir * (switch (inf) { case __ClosureCtx_13706.Ctx(__param, _, _): __param; }).radius, 0.75, 1.0, false);
         }
         var cd2: tool.Cooldown = (switch (inf) { case __ClosureCtx_13706.Ctx(_, _, __param): __param; }).cd;
-        var var108: Float = Math.ffloor((switch (inf) { case __ClosureCtx_13706.Ctx(_, _, __param): __param; }).cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1226833920);
-        if (get2 == null || !(var108 < get2.frames) || !false) {
-            if (var108 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var108;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1226833920, var108);
-                    cd2.fastCheck.set(1226833920, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(1226833920, (switch (inf) { case __ClosureCtx_13706.Ctx(_, _, __param): __param; }).cd.baseFps, false);
         (switch (inf) { case __ClosureCtx_13706.Ctx(_, __param, _): __param; }).playReleaseSfx(null, null, false, 0.0, null);
     }
 }

@@ -77,7 +77,6 @@ class FlameThrower extends tool.Cooldown.Weapon {
 
     public function tick(): Void {
         var var14: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind2: tool.InventItemKind;
         var var28: String;
@@ -542,8 +541,6 @@ class FlameThrower extends tool.Cooldown.Weapon {
         var wid15: Int;
         var var1463: Bool;
         var var1465: Bool;
-        var var1476: Bool;
-        var cdInst2: tool.Cooldown.CdInst;
         var var1509: Float;
         var var1514: tool.Area;
         var widPx12: Float;
@@ -559,32 +556,13 @@ class FlameThrower extends tool.Cooldown.Weapon {
         var var1549: Bool;
         var var1550: Bool;
         var var1582: Bool;
-        var cdInst3: tool.Cooldown.CdInst;
         var ownerCd: tool.Cooldown = this.owner.cd;
         var ownerCd2: tool.Cooldown = this.owner.cd;
         var var105: Float = cast(super.get_curSkillInf().props.tick, Float) * ownerCd2.baseFps;
         if (ownerCd.fastCheck.exists(1285554176)) {
             var14 = true;
         } else {
-            var var108: Float = Math.ffloor(var105 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = ownerCd.fastCheck.get(1285554176);
-            if (get2 == null || !(var108 < get2.frames) || !false) {
-                if (var108 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        ownerCd.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        ownerCd.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var108;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(1285554176, var108);
-                        ownerCd.fastCheck.set(1285554176, cdInst);
-                        ownerCd.cdList.push(cdInst);
-                    }
-                }
-            }
+            ownerCd._setF(1285554176, var105, false);
             var14 = false;
         }
         if (!var14) {
@@ -1719,33 +1697,7 @@ class FlameThrower extends tool.Cooldown.Weapon {
                 this.hitFromWeapon(e1);
             }
         }
-        var ownerCd3: tool.Cooldown = this.owner.cd;
-        var var1472: Float = 0.03 * this.owner.cd.baseFps;
-        if (ownerCd3.fastCheck.exists(1289748480)) {
-            var1476 = true;
-        } else {
-            var var1481: Float = Math.ffloor(var1472 * 1000.0) / 1000.0;
-            var get3: tool.Cooldown.CdInst = ownerCd3.fastCheck.get(1289748480);
-            if (get3 == null || !(var1481 < get3.frames) || !false) {
-                if (var1481 <= 0.0 && get3 != null) {
-                    if (get3 != null) {
-                        ownerCd3.cdList.remove(get3);
-                        get3.frames = 0.0;
-                        ownerCd3.fastCheck.remove(get3.k);
-                    }
-                } else {
-                    if (get3 != null) {
-                        get3.frames = var1481;
-                    } else {
-                        cdInst2 = new tool.Cooldown.CdInst(1289748480, var1481);
-                        ownerCd3.fastCheck.set(1289748480, cdInst2);
-                        ownerCd3.cdList.push(cdInst2);
-                    }
-                }
-            }
-            var1476 = false;
-        }
-        if (!var1476) {
+        if (!this.owner.cd._hasSetF(1289748480, 0.03 * this.owner.cd.baseFps, false)) {
             this.owner._level.fx.burningHand(this.get_shootX(), this.get_shootY(), this.owner.dir);
             var dist: Int = 0;
             while (true) {
@@ -1790,25 +1742,7 @@ class FlameThrower extends tool.Cooldown.Weapon {
         if (ownerCd5.fastCheck.exists(1291845632)) {
             var1582 = true;
         } else {
-            var var1587: Float = Math.ffloor(var1578 * 1000.0) / 1000.0;
-            var get4: tool.Cooldown.CdInst = ownerCd5.fastCheck.get(1291845632);
-            if (get4 == null || !(var1587 < get4.frames) || !false) {
-                if (var1587 <= 0.0 && get4 != null) {
-                    if (get4 != null) {
-                        ownerCd5.cdList.remove(get4);
-                        get4.frames = 0.0;
-                        ownerCd5.fastCheck.remove(get4.k);
-                    }
-                } else {
-                    if (get4 != null) {
-                        get4.frames = var1587;
-                    } else {
-                        cdInst3 = new tool.Cooldown.CdInst(1291845632, var1587);
-                        ownerCd5.fastCheck.set(1291845632, cdInst3);
-                        ownerCd5.cdList.push(cdInst3);
-                    }
-                }
-            }
+            ownerCd5._setF(1291845632, var1578, false);
             var1582 = false;
         }
         if (!var1582) {
@@ -1824,9 +1758,6 @@ class FlameThrower extends tool.Cooldown.Weapon {
     public override function hitFromWeapon(e: Entity, _cycle: Int = -1): Void {
         var var14: String;
         var var33: Bool;
-        var var34: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var var84: Bool;
         super.hitFromWeapon(e, _cycle);
         var item3: tool.InventItem = this.item;
@@ -1876,26 +1807,7 @@ class FlameThrower extends tool.Cooldown.Weapon {
             if (ownerCd.fastCheck.exists(var65)) {
                 var33 = true;
             } else {
-                var34 = Math.ffloor(var68 * 1000.0);
-                var34 /= 1000.0;
-                get2 = ownerCd.fastCheck.get(var65);
-                if (get2 == null || !(var34 < get2.frames) || !false) {
-                    if (var34 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            ownerCd.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            ownerCd.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var34;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(var65, var34);
-                            ownerCd.fastCheck.set(var65, cdInst);
-                            ownerCd.cdList.push(cdInst);
-                        }
-                    }
-                }
+                ownerCd._setF(var65, var68, false);
                 var33 = false;
             }
             var84 = !var33;

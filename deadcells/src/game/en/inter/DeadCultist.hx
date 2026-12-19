@@ -109,36 +109,8 @@ class DeadCultist extends en.Interactive {
     }
 
     public override function postUpdate(): Void {
-        var var9: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         super.postUpdate();
-        var cd2: tool.Cooldown = this.cd;
-        var var25: Float = 0.3 * this.cd.baseFps;
-        if (cd2.fastCheck.exists(840957952)) {
-            var9 = true;
-        } else {
-            var var28: Float = Math.ffloor(var25 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(840957952);
-            if (get2 == null || !(var28 < get2.frames) || !false) {
-                if (var28 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var28;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(840957952, var28);
-                        cd2.fastCheck.set(840957952, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
-            var9 = false;
-        }
-        if (!var9) {
+        if (!this.cd._hasSetF(840957952, 0.3 * this.cd.baseFps, false)) {
             var offsetX: Int = 0;
             var offsetY: Int = 0;
             var deadCultistID2: Int = this.deadCultistID;

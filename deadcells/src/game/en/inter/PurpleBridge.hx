@@ -377,9 +377,6 @@ class PurpleBridge extends en.Interactive {
     public override function postUpdate(): Void {
         var cd2: tool.Cooldown;
         var var7: Bool;
-        var var23: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var var39: Bool;
         super.postUpdate();
         if (this.chain != null) {
@@ -389,25 +386,7 @@ class PurpleBridge extends en.Interactive {
                 if (cd2.fastCheck.exists(1142947840)) {
                     var7 = true;
                 } else {
-                    var23 = Math.ffloor(5.0 * 1000.0) / 1000.0;
-                    get2 = cd2.fastCheck.get(1142947840);
-                    if (get2 == null || !(var23 < get2.frames) || !false) {
-                        if (var23 <= 0.0 && get2 != null) {
-                            if (get2 != null) {
-                                cd2.cdList.remove(get2);
-                                get2.frames = 0.0;
-                                cd2.fastCheck.remove(get2.k);
-                            }
-                        } else {
-                            if (get2 != null) {
-                                get2.frames = var23;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(1142947840, var23);
-                                cd2.fastCheck.set(1142947840, cdInst);
-                                cd2.cdList.push(cdInst);
-                            }
-                        }
-                    }
+                    cd2._setF(1142947840, 5.0, false);
                     var7 = false;
                 }
                 var39 = !var7;
@@ -539,7 +518,6 @@ class PurpleBridge extends en.Interactive {
         var var21: ((Dynamic) -> Void);
         var var22: ((Float) -> Void);
         var _tween: Tween;
-        var cdInst: tool.Cooldown.CdInst;
         var isBridgeUp2: Bool = this.isBridgeUp;
         this.isBridgeUp = !isBridgeUp2;
         this.setBridgeCollisions();
@@ -568,25 +546,7 @@ class PurpleBridge extends en.Interactive {
             i++;
         }
         var cd2: tool.Cooldown = this.cd;
-        var var54: Float = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1145044992);
-        if (get2 == null || !(var54 < get2.frames) || !false) {
-            if (var54 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var54;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1145044992, var54);
-                    cd2.fastCheck.set(1145044992, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(1145044992, this.cd.baseFps, false);
     }
 
     public override function onCooldownEnd(k: String, idx: Int): Void {
@@ -621,56 +581,12 @@ class PurpleBridge extends en.Interactive {
         var endPosX: Float = this.bridgeSpr.x + this.dir * this.gapLength * 24;
         this._level.fx.bridgeSmoke(endPosX, (this.cy + this.yr) * 24.0 - 2.4000000000000004, 48.0, 12434877, this.dir, null);
         var arg0Cd: tool.Cooldown = this.cd;
-        var var43: Float = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(1140850688);
-        if (get2 == null || !(var43 < get2.frames) || !false) {
-            if (var43 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    arg0Cd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    arg0Cd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var43;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1140850688, var43);
-                    arg0Cd.fastCheck.set(1140850688, cdInst);
-                    arg0Cd.cdList.push(cdInst);
-                }
-            }
-        }
+        arg0Cd._setF(1140850688, this.cd.baseFps, false);
     };
             _tween.onUpdateT = function(t: Float) {
         var var10: Bool;
         var cdInst: tool.Cooldown.CdInst;
-        var sparksDelay: Int = (t < 0.1 ? 10 : (t < 0.3 ? 4 : (t < 0.6 ? 2 : 1)));
-        var arg0Cd: tool.Cooldown = this.cd;
-        if (arg0Cd.fastCheck.exists(1147142144)) {
-            var10 = true;
-        } else {
-            var var24: Float = Math.ffloor(sparksDelay * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(1147142144);
-            if (get2 == null || !(var24 < get2.frames) || !false) {
-                if (var24 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        arg0Cd.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        arg0Cd.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var24;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(1147142144, var24);
-                        arg0Cd.fastCheck.set(1147142144, cdInst);
-                        arg0Cd.cdList.push(cdInst);
-                    }
-                }
-            }
-            var10 = false;
-        }
-        if (!var10) {
+        if (!this.cd._hasSetF(1147142144, (t < 0.1 ? 10 : (t < 0.3 ? 4 : (t < 0.6 ? 2 : 1))), false)) {
             this._level.fx.bridgeSparks(this.bridgeSpr.x, this.bridgeSpr.y, 36.0, 16732416);
         }
     };

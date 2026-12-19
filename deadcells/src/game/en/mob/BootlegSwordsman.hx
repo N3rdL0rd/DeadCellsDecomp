@@ -339,10 +339,6 @@ class BootlegSwordsman extends en.mob.BootlegBase {
         atk.addFrontRect(inf.radius, 2.0, null, null, null);
         atk.dynOnChargeComplete = () -> {
         var var7: Int;
-        var cdInst: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
-        var cdInst3: tool.Cooldown.CdInst;
-        var cdInst4: tool.Cooldown.CdInst;
         var hero2: Entity = pr.Game.ME.hero;
         var heroDir: Int = pr.Game.ME.hero.dir;
         if (hero2 == null) {
@@ -354,46 +350,10 @@ class BootlegSwordsman extends en.mob.BootlegBase {
         if (heroDir == var7) {
             atk.interrupt();
             var cd2: tool.Cooldown = this.cd;
-            var var60: Float = Math.ffloor(0.01 * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(595591168);
-            if (get2 == null || !(var60 < get2.frames) || !false) {
-                if (var60 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var60;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(595591168, var60);
-                        cd2.fastCheck.set(595591168, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(595591168, 0.01 * this.cd.baseFps, false);
             var cd3: tool.Cooldown = this.cd;
             var cd4: tool.Cooldown = this.cd;
-            var var86: Float = Math.ffloor(cast(this.getOldSkillInfos("swordAttackA").props.duration, Float) * cd4.baseFps * 1000.0) / 1000.0;
-            var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(1893728256);
-            if (get3 == null || !(var86 < get3.frames) || !false) {
-                if (var86 <= 0.0 && get3 != null) {
-                    if (get3 != null) {
-                        cd3.cdList.remove(get3);
-                        get3.frames = 0.0;
-                        cd3.fastCheck.remove(get3.k);
-                    }
-                } else {
-                    if (get3 != null) {
-                        get3.frames = var86;
-                    } else {
-                        cdInst2 = new tool.Cooldown.CdInst(1893728256, var86);
-                        cd3.fastCheck.set(1893728256, cdInst2);
-                        cd3.cdList.push(cdInst2);
-                    }
-                }
-            }
+            cd3._setF(1893728256, cast(this.getOldSkillInfos("swordAttackA").props.duration, Float) * cd4.baseFps, false);
             this.queueAttack(swordAttackA, true, 0);
             return;
         }
@@ -403,25 +363,7 @@ class BootlegSwordsman extends en.mob.BootlegBase {
             play2.stack[play2.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
         }
         var cd5: tool.Cooldown = this.cd;
-        var var144: Float = Math.ffloor(cast(inf.props.duration, Float) * this.cd.baseFps * 1000.0) / 1000.0;
-        var get4: tool.Cooldown.CdInst = cd5.fastCheck.get(595591168);
-        if (get4 == null || !(var144 < get4.frames) || !false) {
-            if (var144 <= 0.0 && get4 != null) {
-                if (get4 != null) {
-                    cd5.cdList.remove(get4);
-                    get4.frames = 0.0;
-                    cd5.fastCheck.remove(get4.k);
-                }
-            } else {
-                if (get4 != null) {
-                    get4.frames = var144;
-                } else {
-                    cdInst3 = new tool.Cooldown.CdInst(595591168, var144);
-                    cd5.fastCheck.set(595591168, cdInst3);
-                    cd5.cdList.push(cdInst3);
-                }
-            }
-        }
+        cd5._setF(595591168, cast(inf.props.duration, Float) * this.cd.baseFps, false);
         this.lockAiS(cast(inf.props.duration, Float));
         this.setAffectS(3, cast(inf.props.duration, Float));
         this.disableRepellingForS(cast(inf.props.duration, Float), true);
@@ -429,25 +371,7 @@ class BootlegSwordsman extends en.mob.BootlegBase {
         this.queueAttack(swordAttackA, true, 0);
         var cd6: tool.Cooldown = this.cd;
         var cd7: tool.Cooldown = this.cd;
-        var var215: Float = Math.ffloor(cast(this.getOldSkillInfos("swordAttackA").props.duration, Float) * cd7.baseFps * 1000.0) / 1000.0;
-        var get5: tool.Cooldown.CdInst = cd6.fastCheck.get(1893728256);
-        if (get5 == null || !(var215 < get5.frames) || !false) {
-            if (var215 <= 0.0 && get5 != null) {
-                if (get5 != null) {
-                    cd6.cdList.remove(get5);
-                    get5.frames = 0.0;
-                    cd6.fastCheck.remove(get5.k);
-                }
-            } else {
-                if (get5 != null) {
-                    get5.frames = var215;
-                } else {
-                    cdInst4 = new tool.Cooldown.CdInst(1893728256, var215);
-                    cd6.fastCheck.set(1893728256, cdInst4);
-                    cd6.cdList.push(cdInst4);
-                }
-            }
-        }
+        cd6._setF(1893728256, cast(this.getOldSkillInfos("swordAttackA").props.duration, Float) * cd7.baseFps, false);
         return;
     };
     }
@@ -472,7 +396,6 @@ class BootlegSwordsman extends en.mob.BootlegBase {
 
     public override function fixedUpdate(): Void {
         var var26: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         super.fixedUpdate();
         if (!super.aiLocked()) {
             var anim: AnimManager = this.spr.get_anim();
@@ -485,25 +408,7 @@ class BootlegSwordsman extends en.mob.BootlegBase {
         }
         if (this.aTarget != null && this.queuedOldSkill == null) {
             var cd2: tool.Cooldown = this.cd;
-            var var33: Float = Math.ffloor(1.5 * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(199229440);
-            if (get2 == null || !(var33 < get2.frames) || !false) {
-                if (var33 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var33;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(199229440, var33);
-                        cd2.fastCheck.set(199229440, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(199229440, 1.5 * this.cd.baseFps, false);
         }
     }
 

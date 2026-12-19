@@ -167,11 +167,6 @@ class SismicBlade extends tool.Cooldown.Weapon {
     }
 
     public override function fixedUpdate(): Void {
-        var var15: Bool;
-        var var71: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var87: Bool;
         var pt2: tool.CPoint;
         var cx2: Int;
         var owner6: en.Hero;
@@ -214,38 +209,7 @@ class SismicBlade extends tool.Cooldown.Weapon {
         var var349: Float;
         super.fixedUpdate();
         var owner2: en.Hero = this.owner;
-        if (owner2.life > 0 && !owner2.destroyed && this.remain > 0) {
-            var ownerCd: tool.Cooldown = this.owner.cd;
-            var var66: Float = cast(this.itemInf.props.tick, Float) * this.owner.cd.baseFps;
-            if (ownerCd.fastCheck.exists(1463812096)) {
-                var15 = true;
-            } else {
-                var71 = Math.ffloor(var66 * 1000.0) / 1000.0;
-                get2 = ownerCd.fastCheck.get(1463812096);
-                if (get2 == null || !(var71 < get2.frames) || !false) {
-                    if (var71 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            ownerCd.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            ownerCd.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var71;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(1463812096, var71);
-                            ownerCd.fastCheck.set(1463812096, cdInst);
-                            ownerCd.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var15 = false;
-            }
-            var87 = !var15;
-        } else {
-            var87 = false;
-        }
-        if (var87) {
+        if (owner2.life > 0 && !owner2.destroyed && this.remain > 0 && !this.owner.cd._hasSetF(1463812096, cast(this.itemInf.props.tick, Float) * this.owner.cd.baseFps, false)) {
             this.owner._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/weapon/stomp_char1.wav", hxd.res.Sound) : hxd.res.Sound), (this.pt.cx + 0.5) * 24.0, (this.pt.cy + 1) * 24, 0.5, null, null);
             var i: Int = 0;
             var countPerTick2: Int = this.countPerTick;

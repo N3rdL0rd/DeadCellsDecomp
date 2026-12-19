@@ -1122,8 +1122,6 @@ class CollectorBomb extends en.Grenade {
     public override function postUpdate(): Void {
         var var4: Float;
         var var31: Float;
-        var var12: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         var fx2: Fx;
         var var68: Float;
         var var22: LevelMap;
@@ -1145,33 +1143,7 @@ class CollectorBomb extends en.Grenade {
         glow2.y = var31;
         var var40: Float = 0.7 + Math.random() * 0.30000000000000004;
         this.glow.alpha = var40;
-        var cd2: tool.Cooldown = this.cd;
-        var var44: Float = 0.2 * this.cd.baseFps;
-        if (cd2.fastCheck.exists(1619001344)) {
-            var12 = true;
-        } else {
-            var var49: Float = Math.ffloor(var44 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1619001344);
-            if (get2 == null || !(var49 < get2.frames) || !false) {
-                if (var49 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var49;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(1619001344, var49);
-                        cd2.fastCheck.set(1619001344, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
-            var12 = false;
-        }
-        if (!var12) {
+        if (!this.cd._hasSetF(1619001344, 0.2 * this.cd.baseFps, false)) {
             if (this.target == null) {
                 fx2 = this._level.fx;
                 var68 = this.cx + this.xr;

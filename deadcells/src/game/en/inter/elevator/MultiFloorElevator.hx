@@ -1169,7 +1169,6 @@ class MultiFloorElevator extends en.inter.Elevator {
         var var1401: Float;
         var relativeTo42: Entity;
         var relativeTo43: Entity;
-        var var1531: CdInst;
         super.fixedUpdate();
         var cx2: Float = this.cx;
         var cy2: Float = this.cy;
@@ -1642,36 +1641,7 @@ class MultiFloorElevator extends en.inter.Elevator {
         if ((this.cy + this.yr) * 24.0 != this.ty && this.isInElevator(this._level.game.hero)) {
             var viewport2: Viewport = this._level.game.hero._level.viewport;
             var cd2: Cooldown = viewport2.cd;
-            var var1511: Float = Math.ffloor(0.2 * viewport2.cd.baseFps * 1000.0) / 1000.0;
-            var var63: CdInst = cd2._getCdObject(226492416);
-            if (var63 == null || !(var1511 < var63.frames) || !false) {
-                if (var1511 <= 0.0) {
-                    if (var63 != null) {
-                        cd2.cdList.remove(var63);
-                        var63.frames = 0.0;
-                        var63.cb = null;
-                        cd2.fastCheck.remove(var63.k);
-                    }
-                } else {
-                    cd2.fastCheck.set(226492416, true);
-                    if (var63 != null) {
-                        var63.frames = var1511;
-                    } else {
-                        cd2.cdList.push(new CdInst(226492416, var1511));
-                    }
-                }
-                if (null != null) {
-                    if (var1511 <= 0.0) {
-                        (null : () -> Dynamic)();
-                    } else {
-                        var1531 = cd2._getCdObject(226492416);
-                        if (var1531 == null) {
-                            throw 'cannot bind onComplete(${226492416}): cooldown ${226492416} isn\'t running';
-                        }
-                        var1531.cb = null;
-                    }
-                }
-            }
+            cd2._setCd(226492416, 0.2 * viewport2.cd.baseFps, null);
             this._level.game.hero.setAffectS(14, 0.2);
         }
     }

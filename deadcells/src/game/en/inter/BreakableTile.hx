@@ -649,51 +649,13 @@ class BreakableTile extends en.Interactive {
 
     public override function fixedUpdate(): Void {
         var var43: Float;
-        var cd2: tool.Cooldown;
-        var cdBaseFps: Float;
-        var var14: Bool;
-        var var52: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var68: Bool;
         super.fixedUpdate();
         if (this.visible) {
             var h: en.Hero = this._level.game.hero;
             if (h.life > 0 && !h.destroyed && h.canBreakTiles()) {
                 if (h.dir == ((this.cx + this.xr) * 24.0 < (h.cx + h.xr) * 24.0 ? -1 : 1) && h.cy == this.cy) {
                     var43 = h.cx - this.cx;
-                    if ((var43 < 0.0 ? -var43 : var43) <= 2.0) {
-                        cd2 = this.cd;
-                        cdBaseFps = this.cd.baseFps;
-                        if (cd2.fastCheck.exists(421527552)) {
-                            var14 = true;
-                        } else {
-                            var52 = Math.ffloor(cdBaseFps * 1000.0) / 1000.0;
-                            get2 = cd2.fastCheck.get(421527552);
-                            if (get2 == null || !(var52 < get2.frames) || !false) {
-                                if (var52 <= 0.0 && get2 != null) {
-                                    if (get2 != null) {
-                                        cd2.cdList.remove(get2);
-                                        get2.frames = 0.0;
-                                        cd2.fastCheck.remove(get2.k);
-                                    }
-                                } else {
-                                    if (get2 != null) {
-                                        get2.frames = var52;
-                                    } else {
-                                        cdInst = new tool.Cooldown.CdInst(421527552, var52);
-                                        cd2.fastCheck.set(421527552, cdInst);
-                                        cd2.cdList.push(cdInst);
-                                    }
-                                }
-                            }
-                            var14 = false;
-                        }
-                        var68 = !var14;
-                    } else {
-                        var68 = false;
-                    }
-                    if (var68) {
+                    if ((var43 < 0.0 ? -var43 : var43) <= 2.0 && !this.cd._hasSetF(421527552, this.cd.baseFps, false)) {
                         tool.atk.AttackUtils.createFromHeroAndHit(h, 1, Std.int((h.brutalityTier + h.survivalTier + h.tacticTier) / 3.0), this);
                         this.destroyBreakableAbove(null);
                     }

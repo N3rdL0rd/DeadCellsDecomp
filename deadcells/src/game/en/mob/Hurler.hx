@@ -275,7 +275,6 @@ class Hurler extends en.Mob {
         melee.dynOnAttackAnim = var10;
         melee.dynOnExecute = function(_arg: Float) {
         var var8: LevelMap;
-        var cdInst: tool.Cooldown.CdInst;
         var var2: Bool = this.barrelSpr.set_visible(false);
         var x: Int = this.cx + this.dir * 2;
         if (this._level == null) {
@@ -298,25 +297,7 @@ class Hurler extends en.Mob {
         this.queueAttack(this.jumpBack, false, null);
         var barrelCd: tool.Cooldown = barrel.cd;
         var var88: Int = 1925185536 | (this.__uid & 2097151);
-        var var96: Float = Math.ffloor(99999.0 * barrel.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = barrelCd.fastCheck.get(var88);
-        if (get2 == null || !(var96 < get2.frames) || !false) {
-            if (var96 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    barrelCd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    barrelCd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var96;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(var88, var96);
-                    barrelCd.fastCheck.set(var88, cdInst);
-                    barrelCd.cdList.push(cdInst);
-                }
-            }
-        }
+        barrelCd._setF(var88, 99999.0 * barrel.cd.baseFps, false);
     };
         var var12: ((Float) -> Bool) = (_arg) -> this.barrelSpr.set_visible(false);
         var23 = var12;
@@ -472,7 +453,6 @@ class Hurler extends en.Mob {
     }
 
     public static function __anon_28094(arg0: __ClosureCtx_13225, inf: Float): Void {
-        var cdInst: tool.Cooldown.CdInst;
         var play2: AnimManager = (switch (arg0) { case __ClosureCtx_13225.Ctx(__param, _): __param; }).spr.get_anim().play((switch (arg0) { case __ClosureCtx_13225.Ctx(_, __param): __param; }).execAnim, null, null);
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = cast((switch (arg0) { case __ClosureCtx_13225.Ctx(_, __param): __param; }).execAnimSpd, Float);
@@ -491,24 +471,6 @@ class Hurler extends en.Mob {
         (switch (arg0) { case __ClosureCtx_13225.Ctx(__param, _): __param; }).hurl.playReleaseSfx(null, null, false, 0.0, null);
         var barrelCd: tool.Cooldown = barrel.cd;
         var var85: Int = 1925185536 | ((switch (arg0) { case __ClosureCtx_13225.Ctx(__param, _): __param; }).__uid & 2097151);
-        var var91: Float = Math.ffloor(99999.0 * barrel.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = barrelCd.fastCheck.get(var85);
-        if (get2 == null || !(var91 < get2.frames) || !false) {
-            if (var91 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    barrelCd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    barrelCd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var91;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(var85, var91);
-                    barrelCd.fastCheck.set(var85, cdInst);
-                    barrelCd.cdList.push(cdInst);
-                }
-            }
-        }
+        barrelCd._setF(var85, 99999.0 * barrel.cd.baseFps, false);
     }
 }

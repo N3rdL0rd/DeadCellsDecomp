@@ -9,12 +9,7 @@ class BarrelLauncher extends tool.weap.BaseBow {
         super(o, i);
         if (this.owner != null && this.owner.cd != null) {
             var ownerCd: tool.Cooldown = this.owner.cd;
-            var get2: tool.Cooldown.CdInst = ownerCd.fastCheck.get(775946240);
-            if (get2 != null) {
-                ownerCd.cdList.remove(get2);
-                get2.frames = 0.0;
-                ownerCd.fastCheck.remove(get2.k);
-            }
+            ownerCd._unsetK(775946240);
         }
     }
 

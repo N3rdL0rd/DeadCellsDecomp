@@ -612,7 +612,6 @@ class AxeStatue extends en.Mob {
         var var664: Int;
         var var681: Int;
         var var687: Float;
-        var cdInst: tool.Cooldown.CdInst;
         var var6: Entity = this;
         if (!Std.is(inf, en.inter.Door) && !Std.is(inf, en.active.EtheralDoorSocle)) {
             var14 = false;
@@ -1144,25 +1143,7 @@ class AxeStatue extends en.Mob {
             inf.bump(var681 * propsBump, 0.0, null);
             var infCd: tool.Cooldown = inf.cd;
             var var707: Int = 1923088384 | (this.__uid & 2097151);
-            var var715: Float = Math.ffloor(0.5 * inf.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = infCd.fastCheck.get(var707);
-            if (get2 == null || !(var715 < get2.frames) || !false) {
-                if (var715 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        infCd.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        infCd.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var715;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(var707, var715);
-                        infCd.fastCheck.set(var707, cdInst);
-                        infCd.cdList.push(cdInst);
-                    }
-                }
-            }
+            infCd._setF(var707, 0.5 * inf.cd.baseFps, false);
         }
         return;
     };
@@ -1170,24 +1151,6 @@ class AxeStatue extends en.Mob {
 
     public override function playDamageSounds(a: tool.atk.AttackData): Void {
         var snd: hxd.res.Sound;
-        var cd4: tool.Cooldown;
-        var var114: Float;
-        var var118: Bool;
-        var var123: Float;
-        var get4: tool.Cooldown.CdInst;
-        var cdInst3: tool.Cooldown.CdInst;
-        var cd2: tool.Cooldown;
-        var var50: Float;
-        var var25: Bool;
-        var var55: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var cd3: tool.Cooldown;
-        var var78: Float;
-        var var82: Bool;
-        var var87: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         if (this.life <= 0) {
             var audioTmp1 = this._level.lAudio;
             var loaderTmp1 = hxd.Res.get_loader();
@@ -1197,97 +1160,19 @@ class AxeStatue extends en.Mob {
             var var44: Int = Type.enumIndex(a.dmgType);
             switch (var44) {
                 case 2, 11:
-                    cd4 = this.cd;
-                    var114 = dotCd * this.cd.baseFps;
-                    if (cd4.fastCheck.exists(583008256)) {
-                        var118 = true;
-                    } else {
-                        var123 = Math.ffloor(var114 * 1000.0) / 1000.0;
-                        get4 = cd4.fastCheck.get(583008256);
-                        if (get4 == null || !(var123 < get4.frames) || !false) {
-                            if (var123 <= 0.0 && get4 != null) {
-                                if (get4 != null) {
-                                    cd4.cdList.remove(get4);
-                                    get4.frames = 0.0;
-                                    cd4.fastCheck.remove(get4.k);
-                                }
-                            } else {
-                                if (get4 != null) {
-                                    get4.frames = var123;
-                                } else {
-                                    cdInst3 = new tool.Cooldown.CdInst(583008256, var123);
-                                    cd4.fastCheck.set(583008256, cdInst3);
-                                    cd4.cdList.push(cdInst3);
-                                }
-                            }
-                        }
-                        var118 = false;
-                    }
-                    if (!var118) {
+                    if (!this.cd._hasSetF(583008256, dotCd * this.cd.baseFps, false)) {
                         snd = (cast hxd.Res.get_loader().loadCache("sfx/weapon/hit_blood.wav", hxd.res.Sound) : hxd.res.Sound);
                     } else {
                         snd = null;
                     }
                 case 3:
-                    cd2 = this.cd;
-                    var50 = dotCd * this.cd.baseFps;
-                    if (cd2.fastCheck.exists(585105408)) {
-                        var25 = true;
-                    } else {
-                        var55 = Math.ffloor(var50 * 1000.0) / 1000.0;
-                        get2 = cd2.fastCheck.get(585105408);
-                        if (get2 == null || !(var55 < get2.frames) || !false) {
-                            if (var55 <= 0.0 && get2 != null) {
-                                if (get2 != null) {
-                                    cd2.cdList.remove(get2);
-                                    get2.frames = 0.0;
-                                    cd2.fastCheck.remove(get2.k);
-                                }
-                            } else {
-                                if (get2 != null) {
-                                    get2.frames = var55;
-                                } else {
-                                    cdInst = new tool.Cooldown.CdInst(585105408, var55);
-                                    cd2.fastCheck.set(585105408, cdInst);
-                                    cd2.cdList.push(cdInst);
-                                }
-                            }
-                        }
-                        var25 = false;
-                    }
-                    if (!var25) {
+                    if (!this.cd._hasSetF(585105408, dotCd * this.cd.baseFps, false)) {
                         snd = (cast hxd.Res.get_loader().loadCache("sfx/weapon/hit_poison.wav", hxd.res.Sound) : hxd.res.Sound);
                     } else {
                         snd = null;
                     }
                 case 5:
-                    cd3 = this.cd;
-                    var78 = dotCd * this.cd.baseFps;
-                    if (cd3.fastCheck.exists(587202560)) {
-                        var82 = true;
-                    } else {
-                        var87 = Math.ffloor(var78 * 1000.0) / 1000.0;
-                        get3 = cd3.fastCheck.get(587202560);
-                        if (get3 == null || !(var87 < get3.frames) || !false) {
-                            if (var87 <= 0.0 && get3 != null) {
-                                if (get3 != null) {
-                                    cd3.cdList.remove(get3);
-                                    get3.frames = 0.0;
-                                    cd3.fastCheck.remove(get3.k);
-                                }
-                            } else {
-                                if (get3 != null) {
-                                    get3.frames = var87;
-                                } else {
-                                    cdInst2 = new tool.Cooldown.CdInst(587202560, var87);
-                                    cd3.fastCheck.set(587202560, cdInst2);
-                                    cd3.cdList.push(cdInst2);
-                                }
-                            }
-                        }
-                        var82 = false;
-                    }
-                    if (!var82) {
+                    if (!this.cd._hasSetF(587202560, dotCd * this.cd.baseFps, false)) {
                         snd = (cast hxd.Res.get_loader().loadCache("sfx/weapon/hit_fire.wav", hxd.res.Sound) : hxd.res.Sound);
                     } else {
                         snd = null;
@@ -1460,7 +1345,6 @@ class AxeStatue extends en.Mob {
         this._level.cm.__add(() -> this.lockAiS(this.revealDurationS), 0, null);
         this._level.cm.__add(function() {
         var var9: Float;
-        var cdInst: tool.Cooldown.CdInst;
         var arg0Cd: tool.Cooldown = this.cd;
         var arg0Cd2: tool.Cooldown = this.cd;
         var get2: tool.Cooldown.CdInst = this.cd.fastCheck.get(262144000);
@@ -1469,69 +1353,15 @@ class AxeStatue extends en.Mob {
         } else {
             var9 = get2.frames;
         }
-        var var25: Float = Math.ffloor(var9 / this.cd.baseFps * 0.75 * arg0Cd2.baseFps * 1000.0) / 1000.0;
-        var get3: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(260046848);
-        if (get3 == null || !(var25 < get3.frames) || !false) {
-            if (var25 <= 0.0 && get3 != null) {
-                if (get3 != null) {
-                    arg0Cd.cdList.remove(get3);
-                    get3.frames = 0.0;
-                    arg0Cd.fastCheck.remove(get3.k);
-                }
-            } else {
-                if (get3 != null) {
-                    get3.frames = var25;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(260046848, var25);
-                    arg0Cd.fastCheck.set(260046848, cdInst);
-                    arg0Cd.cdList.push(cdInst);
-                }
-            }
-        }
+        arg0Cd._setF(260046848, var9 / this.cd.baseFps * 0.75 * arg0Cd2.baseFps, false);
     }, 0, null);
         this._level.cm.__add(() -> this.isAwake = true, 0, null);
         this._level.cm.__add(() -> this.enablePhysics(), 0, null);
     }
 
     public override function fixedUpdate(): Void {
-        var var9: Bool;
-        var var31: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var47: Bool;
         super.fixedUpdate();
-        if (this.cd.fastCheck.exists(262144000)) {
-            var cd2: tool.Cooldown = this.cd;
-            var var25: Float = 0.06 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(507510784)) {
-                var9 = true;
-            } else {
-                var31 = Math.ffloor(var25 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(507510784);
-                if (get2 == null || !(var31 < get2.frames) || !false) {
-                    if (var31 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var31;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(507510784, var31);
-                            cd2.fastCheck.set(507510784, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var9 = false;
-            }
-            var47 = !var9;
-        } else {
-            var47 = false;
-        }
-        if (var47) {
+        if (this.cd.fastCheck.exists(262144000) && !this.cd._hasSetF(507510784, 0.06 * this.cd.baseFps, false)) {
             this._level.fx.riseFromGround((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.cd._getRatio(262144000), null);
         }
         if (!super.aiLocked() && !super.hasSkillCharging() && (this.spr.groupName == "atk" || this.spr.groupName == "hit" || this.spr.groupName == "atkLoad")) {

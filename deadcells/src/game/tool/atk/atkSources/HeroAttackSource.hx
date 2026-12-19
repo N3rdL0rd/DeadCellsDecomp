@@ -376,17 +376,11 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
         var var184: Float;
         var dmg: Float;
         var cd2: tool.Cooldown;
-        var var229: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var var303: Bool;
         var cd3: tool.Cooldown;
         var var270: Int;
         var var277: Float;
         var var280: Bool;
-        var var285: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var propsPrct: Null<Float>;
         var var310: Float;
         var typeof3: Type.ValueType;
@@ -413,7 +407,6 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
         var var506: Float;
         var var519: Float;
         var var520: Float;
-        var cdInst3: tool.Cooldown.CdInst;
         var var582: Float;
         var var596: Float;
         var parent5: en.Hero;
@@ -425,9 +418,6 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
         var var648: Int;
         var var652: Int;
         var cd5: tool.Cooldown;
-        var var672: Float;
-        var get5: tool.Cooldown.CdInst;
-        var cdInst4: tool.Cooldown.CdInst;
         var parent7: en.Hero;
         var var714: Bool;
         var itemStat: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; };
@@ -442,9 +432,6 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
         var var781: Int;
         var var785: Int;
         var cd6: tool.Cooldown;
-        var var805: Float;
-        var get6: tool.Cooldown.CdInst;
-        var cdInst5: tool.Cooldown.CdInst;
         var parent10: en.Hero;
         var var840: Bool;
         var var861: Float;
@@ -459,10 +446,6 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
         var var897: Int;
         var heal1001: Int;
         var cd7: tool.Cooldown;
-        var var915: Float;
-        var get7: tool.Cooldown.CdInst;
-        var cdInst6: tool.Cooldown.CdInst;
-        var cdInst7: tool.Cooldown.CdInst;
         var var1003: Float;
         var var1005: Float;
         var var1015: Float;
@@ -471,7 +454,6 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
         var targetIsLocked: Bool;
         var var1098: Float;
         var var1112: Float;
-        var cdInst8: tool.Cooldown.CdInst;
         var var3911: Float;
         var var1178: Int;
         var var1179: Int;
@@ -551,25 +533,7 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
                 dmg = Const.scaleHeroValueToTier(var100, this.parent.getRelevantPerkTier(inf1.id));
                 this.parent.setAffectS(108, cast(inf1.props.duration, Float), dmg, null);
                 cd2 = this.parent.cd;
-                var229 = Math.ffloor(1.0 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(-1778384896);
-                if (get2 == null || !(var229 < get2.frames) || !false) {
-                    if (var229 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var229;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(-1778384896, var229);
-                            cd2.fastCheck.set(-1778384896, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
+                cd2._setF(-1778384896, 1.0, false);
             }
             inf1 = Data.item.byId.get("P_HealOnParry");
             if (!atk.hasTag(18) && (atk.source == null || atk.carrier != null || atk.hasTag(14) || atk.hasTag(29)) || (cast target : en.Mob).isTrashMob() || !this.parent.inventory.hasItem("P_HealOnParry")) {
@@ -581,25 +545,7 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
                 if (cd3.fastCheck.exists(var270)) {
                     var280 = true;
                 } else {
-                    var285 = Math.ffloor(var277 * 1000.0) / 1000.0;
-                    get3 = cd3.fastCheck.get(var270);
-                    if (get3 == null || !(var285 < get3.frames) || !false) {
-                        if (var285 <= 0.0 && get3 != null) {
-                            if (get3 != null) {
-                                cd3.cdList.remove(get3);
-                                get3.frames = 0.0;
-                                cd3.fastCheck.remove(get3.k);
-                            }
-                        } else {
-                            if (get3 != null) {
-                                get3.frames = var285;
-                            } else {
-                                cdInst2 = new tool.Cooldown.CdInst(var270, var285);
-                                cd3.fastCheck.set(var270, cdInst2);
-                                cd3.cdList.push(cdInst2);
-                            }
-                        }
-                    }
+                    cd3._setF(var270, var277, false);
                     var280 = false;
                 }
                 var303 = !var280;
@@ -716,25 +662,7 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
         if (this.parent.inventory.hasItem("P_CDR_Crit") && atk.hitResult == HitResult.Critical && targetIsMob && !this.parent.cd.fastCheck.exists(-1774190592)) {
             inf1 = Data.item.byId.get("P_CDR_Crit");
             var cd4: tool.Cooldown = this.parent.cd;
-            var var554: Float = Math.ffloor(cast(inf1.props.effectCD, Float) * this.parent.cd.baseFps * 1000.0) / 1000.0;
-            var get4: tool.Cooldown.CdInst = cd4.fastCheck.get(-1774190592);
-            if (get4 == null || !(var554 < get4.frames) || !false) {
-                if (var554 <= 0.0 && get4 != null) {
-                    if (get4 != null) {
-                        cd4.cdList.remove(get4);
-                        get4.frames = 0.0;
-                        cd4.fastCheck.remove(get4.k);
-                    }
-                } else {
-                    if (get4 != null) {
-                        get4.frames = var554;
-                    } else {
-                        cdInst3 = new tool.Cooldown.CdInst(-1774190592, var554);
-                        cd4.fastCheck.set(-1774190592, cdInst3);
-                        cd4.cdList.push(cdInst3);
-                    }
-                }
-            }
+            cd4._setF(-1774190592, cast(inf1.props.effectCD, Float) * this.parent.cd.baseFps, false);
             var parent4: en.Hero = this.parent;
             var relevantPerkTier2: Int = this.parent.getRelevantPerkTier(inf1.id);
             if (inf1.commonProps.scaledValueCap == null) {
@@ -774,25 +702,7 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
                 }
                 parent6.heal(var648);
                 cd5 = this.parent.cd;
-                var672 = Math.ffloor(cast(a.props.coolDown, Float) * this.parent.cd.baseFps * 1000.0) / 1000.0;
-                get5 = cd5.fastCheck.get(-1772093440);
-                if (get5 == null || !(var672 < get5.frames) || !false) {
-                    if (var672 <= 0.0 && get5 != null) {
-                        if (get5 != null) {
-                            cd5.cdList.remove(get5);
-                            get5.frames = 0.0;
-                            cd5.fastCheck.remove(get5.k);
-                        }
-                    } else {
-                        if (get5 != null) {
-                            get5.frames = var672;
-                        } else {
-                            cdInst4 = new tool.Cooldown.CdInst(-1772093440, var672);
-                            cd5.fastCheck.set(-1772093440, cdInst4);
-                            cd5.cdList.push(cdInst4);
-                        }
-                    }
-                }
+                cd5._setF(-1772093440, cast(a.props.coolDown, Float) * this.parent.cd.baseFps, false);
             }
             if (this.parent.affects[78].length > 0 && (atk.hasTag(18) || atk.source != null && atk.carrier == null && !atk.hasTag(14) && !atk.hasTag(29)) && targetIsMob) {
                 parent7 = this.parent;
@@ -835,25 +745,7 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
                     parent9.heal(var781);
                 }
                 cd6 = this.parent.cd;
-                var805 = Math.ffloor(cast(a.props.coolDown, Float) * this.parent.cd.baseFps * 1000.0) / 1000.0;
-                get6 = cd6.fastCheck.get(-1769996288);
-                if (get6 == null || !(var805 < get6.frames) || !false) {
-                    if (var805 <= 0.0 && get6 != null) {
-                        if (get6 != null) {
-                            cd6.cdList.remove(get6);
-                            get6.frames = 0.0;
-                            cd6.fastCheck.remove(get6.k);
-                        }
-                    } else {
-                        if (get6 != null) {
-                            get6.frames = var805;
-                        } else {
-                            cdInst5 = new tool.Cooldown.CdInst(-1769996288, var805);
-                            cd6.fastCheck.set(-1769996288, cdInst5);
-                            cd6.cdList.push(cdInst5);
-                        }
-                    }
-                }
+                cd6._setF(-1769996288, cast(a.props.coolDown, Float) * this.parent.cd.baseFps, false);
             }
             if (atk.hasAffix("HealMidLife") && (atk.hasTag(18) || atk.source != null && atk.carrier == null && !atk.hasTag(14) && !atk.hasTag(29)) && targetIsMob) {
                 parent10 = this.parent;
@@ -892,48 +784,12 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
                 }
                 this.parent.heal(heal1001);
                 cd7 = this.parent.cd;
-                var915 = Math.ffloor(cast(a.props.coolDown, Float) * this.parent.cd.baseFps * 1000.0) / 1000.0;
-                get7 = cd7.fastCheck.get(-1772093440);
-                if (get7 == null || !(var915 < get7.frames) || !false) {
-                    if (var915 <= 0.0 && get7 != null) {
-                        if (get7 != null) {
-                            cd7.cdList.remove(get7);
-                            get7.frames = 0.0;
-                            cd7.fastCheck.remove(get7.k);
-                        }
-                    } else {
-                        if (get7 != null) {
-                            get7.frames = var915;
-                        } else {
-                            cdInst6 = new tool.Cooldown.CdInst(-1772093440, var915);
-                            cd7.fastCheck.set(-1772093440, cdInst6);
-                            cd7.cdList.push(cdInst6);
-                        }
-                    }
-                }
+                cd7._setF(-1772093440, cast(a.props.coolDown, Float) * this.parent.cd.baseFps, false);
             }
         }
         if (atk.isSuccess() && (atk.hasTag(18) || atk.source != null && atk.carrier == null && !atk.hasTag(14) && !atk.hasTag(29))) {
             var cd8: tool.Cooldown = this.parent.cd;
-            var var954: Float = Math.ffloor(this.parent.cd.baseFps * 1000.0) / 1000.0;
-            var get8: tool.Cooldown.CdInst = cd8.fastCheck.get(1090519040);
-            if (get8 == null || !(var954 < get8.frames) || !false) {
-                if (var954 <= 0.0 && get8 != null) {
-                    if (get8 != null) {
-                        cd8.cdList.remove(get8);
-                        get8.frames = 0.0;
-                        cd8.fastCheck.remove(get8.k);
-                    }
-                } else {
-                    if (get8 != null) {
-                        get8.frames = var954;
-                    } else {
-                        cdInst7 = new tool.Cooldown.CdInst(1090519040, var954);
-                        cd8.fastCheck.set(1090519040, cdInst7);
-                        cd8.cdList.push(cdInst7);
-                    }
-                }
-            }
+            cd8._setF(1090519040, this.parent.cd.baseFps, false);
         }
         if (atk.isSuccess() && atk.hitResult == HitResult.Critical && atk.hasAffix("RunSpeedOnCrit")) {
             this.parent.setAffectS(71, cast((cast Data.affix.byId.get("RunSpeedOnCrit") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.duration, Float));
@@ -982,25 +838,7 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
             }
             parent12.reduceAllActiveCooldowns(var1112);
             var cd9: tool.Cooldown = this.parent.cd;
-            var var1128: Float = Math.ffloor(cast(inf1.props.cooldown, Float) * this.parent.cd.baseFps * 1000.0) / 1000.0;
-            var get9: tool.Cooldown.CdInst = cd9.fastCheck.get(-1767899136);
-            if (get9 == null || !(var1128 < get9.frames) || !false) {
-                if (var1128 <= 0.0 && get9 != null) {
-                    if (get9 != null) {
-                        cd9.cdList.remove(get9);
-                        get9.frames = 0.0;
-                        cd9.fastCheck.remove(get9.k);
-                    }
-                } else {
-                    if (get9 != null) {
-                        get9.frames = var1128;
-                    } else {
-                        cdInst8 = new tool.Cooldown.CdInst(-1767899136, var1128);
-                        cd9.fastCheck.set(-1767899136, cdInst8);
-                        cd9.cdList.push(cdInst8);
-                    }
-                }
-            }
+            cd9._setF(-1767899136, cast(inf1.props.cooldown, Float) * this.parent.cd.baseFps, false);
         }
         if (atk.hasTag(1) && atk.finalDmg > 0 && targetIsMob) {
             var heroProps: { var coyoteTime: Float; var globalShieldRallyMalus: Float; var gravityFactor: Float; var heroLife: Float; var onHitGlobalShield: Float; var rallyLossPct: Float; var rallyLossTick: Float; var rallyPerHit: Float; var rallyPerHitCap: Float; var runSpd: Float; var speedComboClimb: Float; var speedComboDecayKills: Int; var speedComboDecayTime: Float; var speedComboMaxMobs: Float; var speedComboRoll: Float; var speedComboRun: Float; var unrallyableDamage: Float; } = this.parent.get_infos().props;
@@ -1043,9 +881,6 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
         var var77: Float;
         var var28: Float;
         var targetCd: tool.Cooldown;
-        var var91: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var a: tool.atk.AttackData;
         var propsPower: Dynamic;
         var var160: Float;
@@ -1062,9 +897,6 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
         var var256: Float;
         var damages: Float;
         var targetCd2: tool.Cooldown;
-        var var302: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var targetIsMob: Bool = Std.is(target, en.Mob);
         if (atk.hasTag(18) || atk.source != null && atk.carrier == null && !atk.hasTag(14) && !atk.hasTag(29)) {
             if (this.parent.inventory.hasItem("P_Bleed") && !target.cd.fastCheck.exists(-1765801984)) {
@@ -1075,25 +907,7 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
                 var28 *= atk.dmgMultiplier;
                 target.setAffectS(89, var77, var28, null);
                 targetCd = target.cd;
-                var91 = Math.ffloor(cast(inf.props.effectCD, Float) * target.cd.baseFps * 1000.0) / 1000.0;
-                get2 = targetCd.fastCheck.get(-1765801984);
-                if (get2 == null || !(var91 < get2.frames) || !false) {
-                    if (var91 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            targetCd.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            targetCd.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var91;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(-1765801984, var91);
-                            targetCd.fastCheck.set(-1765801984, cdInst);
-                            targetCd.cdList.push(cdInst);
-                        }
-                    }
-                }
+                targetCd._setF(-1765801984, cast(inf.props.effectCD, Float) * target.cd.baseFps, false);
             }
             if (!atk.hasTag(13)) {
                 if (this.parent.affects[121].length > 0 && targetIsMob && !atk.hasTag(12)) {
@@ -1176,25 +990,7 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
                 a.dmgType = DamageType.ExtraDamage;
                 tool.atk.AttackUtils.hit(a, target);
                 targetCd2 = target.cd;
-                var302 = Math.ffloor(99999.0 * target.cd.baseFps * 1000.0) / 1000.0;
-                get3 = targetCd2.fastCheck.get(-1763704832);
-                if (get3 == null || !(var302 < get3.frames) || !false) {
-                    if (var302 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            targetCd2.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            targetCd2.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var302;
-                        } else {
-                            cdInst2 = new tool.Cooldown.CdInst(-1763704832, var302);
-                            targetCd2.fastCheck.set(-1763704832, cdInst2);
-                            targetCd2.cdList.push(cdInst2);
-                        }
-                    }
-                }
+                targetCd2._setF(-1763704832, 99999.0 * target.cd.baseFps, false);
             }
         }
         if (this.parent.affects[108].length > 0 && !this.parent.cd.fastCheck.exists(-1778384896)) {

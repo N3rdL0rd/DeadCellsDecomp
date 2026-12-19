@@ -296,10 +296,6 @@ class Spinner extends en.Mob {
     }
 
     public override function postUpdate(): Void {
-        var var10: Bool;
-        var var39: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         super.postUpdate();
         if (this.cd.fastCheck.exists(-2088763392)) {
             var spr2: HSprite = this.spr;
@@ -307,33 +303,7 @@ class Spinner extends en.Mob {
             spr2.posChanged = true;
             spr2.scaleX = var25;
             this.spin += super.get_tmod();
-            var cd2: tool.Cooldown = this.cd;
-            var var33: Float = 0.06 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(1375731712)) {
-                var10 = true;
-            } else {
-                var39 = Math.ffloor(var33 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(1375731712);
-                if (get2 == null || !(var39 < get2.frames) || !false) {
-                    if (var39 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var39;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(1375731712, var39);
-                            cd2.fastCheck.set(1375731712, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var10 = false;
-            }
-            if (!var10) {
+            if (!this.cd._hasSetF(1375731712, 0.06 * this.cd.baseFps, false)) {
                 this._level.fx.spinner(this, super.getOldSkillInfos("spin").radius * 24.0);
             }
         } else {
@@ -351,12 +321,7 @@ class Spinner extends en.Mob {
     public function stopSpin(): Void {
         this.spinning = false;
         var cd2: tool.Cooldown = this.cd;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-2088763392);
-        if (get2 != null) {
-            cd2.cdList.remove(get2);
-            get2.frames = 0.0;
-            cd2.fastCheck.remove(get2.k);
-        }
+        cd2._unsetK(-2088763392);
         super.setAffectS(8, cast(super.getOldSkillInfos("spin").props.stunTime, Float));
         this._level.fx.spinnerEnd(this);
         super.removeAllAffects(6);
@@ -378,9 +343,6 @@ class Spinner extends en.Mob {
     public override function fixedUpdate(): Void {
         var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
         var cd2: tool.Cooldown;
-        var var67: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var dir2: Int;
         var var87: Float;
         var var91: Float;
@@ -451,25 +413,7 @@ class Spinner extends en.Mob {
             if (this.affects[23].length <= 0) {
                 inf = super.getOldSkillInfos("spin");
                 cd2 = this.cd;
-                var67 = Math.ffloor(cast(inf.props.tick, Float) * this.cd.baseFps * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(-2086666240);
-                if (get2 == null || !(var67 < get2.frames) || !false) {
-                    if (var67 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var67;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(-2086666240, var67);
-                            cd2.fastCheck.set(-2086666240, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
+                cd2._setF(-2086666240, cast(inf.props.tick, Float) * this.cd.baseFps, false);
                 dir2 = this.dir;
                 if (super.get_pf() == null) {
                     var87 = 0.0;
@@ -771,29 +715,10 @@ class Spinner extends en.Mob {
     }
 
     public static function __anon_28789(inf: __ClosureCtx_14171, atk: Float): Void {
-        var cdInst: tool.Cooldown.CdInst;
         var cd2: tool.Cooldown = (switch (inf) { case __ClosureCtx_14171.Ctx(_, _, __param): __param; }).cd;
         var var5: Float = cast((switch (inf) { case __ClosureCtx_14171.Ctx(__param, _, _): __param; }).props.duration, Float) + 0.01;
         var5 *= (switch (inf) { case __ClosureCtx_14171.Ctx(_, _, __param): __param; }).cd.baseFps;
-        var var35: Float = Math.ffloor(var5 * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-2088763392);
-        if (get2 == null || !(var35 < get2.frames) || !false) {
-            if (var35 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var35;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(-2088763392, var35);
-                    cd2.fastCheck.set(-2088763392, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(-2088763392, var5, false);
         var get3: tool.Cooldown.CdInst = (switch (inf) { case __ClosureCtx_14171.Ctx(_, _, __param): __param; }).cd.fastCheck.get(-2088763392);
         var var52: en.mob.Spinner = (switch (inf) { case __ClosureCtx_14171.Ctx(_, _, __param): __param; });
         if (get3 == null) {

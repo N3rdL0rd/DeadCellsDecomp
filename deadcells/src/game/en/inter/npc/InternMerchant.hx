@@ -39,65 +39,38 @@ class InternMerchant extends en.inter.Npc {
         var cd3: tool.Cooldown;
         var get2: tool.Cooldown.CdInst;
         var var20: Float;
-        var var42: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var cd4: tool.Cooldown;
         var cd5: tool.Cooldown;
         var get4: tool.Cooldown.CdInst;
         var var83: Float;
-        var var95: Float;
-        var get5: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var cd6: tool.Cooldown;
         var cd7: tool.Cooldown;
         var get6: tool.Cooldown.CdInst;
         var var139: Float;
-        var var151: Float;
-        var get7: tool.Cooldown.CdInst;
-        var cdInst3: tool.Cooldown.CdInst;
         var cd8: tool.Cooldown;
         var cd9: tool.Cooldown;
         var get8: tool.Cooldown.CdInst;
         var var195: Float;
-        var var207: Float;
-        var get9: tool.Cooldown.CdInst;
-        var cdInst4: tool.Cooldown.CdInst;
         var cd10: tool.Cooldown;
         var cd11: tool.Cooldown;
         var get10: tool.Cooldown.CdInst;
         var var251: Float;
-        var var263: Float;
-        var get11: tool.Cooldown.CdInst;
-        var cdInst5: tool.Cooldown.CdInst;
         var cd12: tool.Cooldown;
         var cd13: tool.Cooldown;
         var get12: tool.Cooldown.CdInst;
         var var307: Float;
-        var var319: Float;
-        var get13: tool.Cooldown.CdInst;
-        var cdInst6: tool.Cooldown.CdInst;
         var cd14: tool.Cooldown;
         var cd15: tool.Cooldown;
         var get14: tool.Cooldown.CdInst;
         var var363: Float;
-        var var375: Float;
-        var get15: tool.Cooldown.CdInst;
-        var cdInst7: tool.Cooldown.CdInst;
         var cd16: tool.Cooldown;
         var cd17: tool.Cooldown;
         var get16: tool.Cooldown.CdInst;
         var var419: Float;
-        var var431: Float;
-        var get17: tool.Cooldown.CdInst;
-        var cdInst8: tool.Cooldown.CdInst;
         var cd18: tool.Cooldown;
         var cd19: tool.Cooldown;
         var get18: tool.Cooldown.CdInst;
         var var475: Float;
-        var var487: Float;
-        var get19: tool.Cooldown.CdInst;
-        var cdInst9: tool.Cooldown.CdInst;
         super.onActivate(by, lp);
         var chatId2: Int = this.chatId;
         var var6: Int = chatId2;
@@ -116,25 +89,7 @@ class InternMerchant extends en.inter.Npc {
                         } else {
                             var83 = get4.frames;
                         }
-                        var95 = Math.ffloor(var83 / this.cd.baseFps * 0.7 * cd5.baseFps * 1000.0) / 1000.0;
-                        get5 = cd4.fastCheck.get(226492416);
-                        if (get5 == null || !(var95 < get5.frames) || !false) {
-                            if (var95 <= 0.0 && get5 != null) {
-                                if (get5 != null) {
-                                    cd4.cdList.remove(get5);
-                                    get5.frames = 0.0;
-                                    cd4.fastCheck.remove(get5.k);
-                                }
-                            } else {
-                                if (get5 != null) {
-                                    get5.frames = var95;
-                                } else {
-                                    cdInst2 = new tool.Cooldown.CdInst(226492416, var95);
-                                    cd4.fastCheck.set(226492416, cdInst2);
-                                    cd4.cdList.push(cdInst2);
-                                }
-                            }
-                        }
+                        cd4._setF(226492416, var83 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -152,25 +107,7 @@ class InternMerchant extends en.inter.Npc {
                         } else {
                             var139 = get6.frames;
                         }
-                        var151 = Math.ffloor(var139 / this.cd.baseFps * 0.7 * cd7.baseFps * 1000.0) / 1000.0;
-                        get7 = cd6.fastCheck.get(226492416);
-                        if (get7 == null || !(var151 < get7.frames) || !false) {
-                            if (var151 <= 0.0 && get7 != null) {
-                                if (get7 != null) {
-                                    cd6.cdList.remove(get7);
-                                    get7.frames = 0.0;
-                                    cd6.fastCheck.remove(get7.k);
-                                }
-                            } else {
-                                if (get7 != null) {
-                                    get7.frames = var151;
-                                } else {
-                                    cdInst3 = new tool.Cooldown.CdInst(226492416, var151);
-                                    cd6.fastCheck.set(226492416, cdInst3);
-                                    cd6.cdList.push(cdInst3);
-                                }
-                            }
-                        }
+                        cd6._setF(226492416, var139 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -188,25 +125,7 @@ class InternMerchant extends en.inter.Npc {
                         } else {
                             var195 = get8.frames;
                         }
-                        var207 = Math.ffloor(var195 / this.cd.baseFps * 0.7 * cd9.baseFps * 1000.0) / 1000.0;
-                        get9 = cd8.fastCheck.get(226492416);
-                        if (get9 == null || !(var207 < get9.frames) || !false) {
-                            if (var207 <= 0.0 && get9 != null) {
-                                if (get9 != null) {
-                                    cd8.cdList.remove(get9);
-                                    get9.frames = 0.0;
-                                    cd8.fastCheck.remove(get9.k);
-                                }
-                            } else {
-                                if (get9 != null) {
-                                    get9.frames = var207;
-                                } else {
-                                    cdInst4 = new tool.Cooldown.CdInst(226492416, var207);
-                                    cd8.fastCheck.set(226492416, cdInst4);
-                                    cd8.cdList.push(cdInst4);
-                                }
-                            }
-                        }
+                        cd8._setF(226492416, var195 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -224,25 +143,7 @@ class InternMerchant extends en.inter.Npc {
                         } else {
                             var251 = get10.frames;
                         }
-                        var263 = Math.ffloor(var251 / this.cd.baseFps * 0.7 * cd11.baseFps * 1000.0) / 1000.0;
-                        get11 = cd10.fastCheck.get(226492416);
-                        if (get11 == null || !(var263 < get11.frames) || !false) {
-                            if (var263 <= 0.0 && get11 != null) {
-                                if (get11 != null) {
-                                    cd10.cdList.remove(get11);
-                                    get11.frames = 0.0;
-                                    cd10.fastCheck.remove(get11.k);
-                                }
-                            } else {
-                                if (get11 != null) {
-                                    get11.frames = var263;
-                                } else {
-                                    cdInst5 = new tool.Cooldown.CdInst(226492416, var263);
-                                    cd10.fastCheck.set(226492416, cdInst5);
-                                    cd10.cdList.push(cdInst5);
-                                }
-                            }
-                        }
+                        cd10._setF(226492416, var251 / this.cd.baseFps * 0.7 * cd11.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -260,25 +161,7 @@ class InternMerchant extends en.inter.Npc {
                         } else {
                             var307 = get12.frames;
                         }
-                        var319 = Math.ffloor(var307 / this.cd.baseFps * 0.7 * cd13.baseFps * 1000.0) / 1000.0;
-                        get13 = cd12.fastCheck.get(226492416);
-                        if (get13 == null || !(var319 < get13.frames) || !false) {
-                            if (var319 <= 0.0 && get13 != null) {
-                                if (get13 != null) {
-                                    cd12.cdList.remove(get13);
-                                    get13.frames = 0.0;
-                                    cd12.fastCheck.remove(get13.k);
-                                }
-                            } else {
-                                if (get13 != null) {
-                                    get13.frames = var319;
-                                } else {
-                                    cdInst6 = new tool.Cooldown.CdInst(226492416, var319);
-                                    cd12.fastCheck.set(226492416, cdInst6);
-                                    cd12.cdList.push(cdInst6);
-                                }
-                            }
-                        }
+                        cd12._setF(226492416, var307 / this.cd.baseFps * 0.7 * cd13.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -296,25 +179,7 @@ class InternMerchant extends en.inter.Npc {
                         } else {
                             var363 = get14.frames;
                         }
-                        var375 = Math.ffloor(var363 / this.cd.baseFps * 0.7 * cd15.baseFps * 1000.0) / 1000.0;
-                        get15 = cd14.fastCheck.get(226492416);
-                        if (get15 == null || !(var375 < get15.frames) || !false) {
-                            if (var375 <= 0.0 && get15 != null) {
-                                if (get15 != null) {
-                                    cd14.cdList.remove(get15);
-                                    get15.frames = 0.0;
-                                    cd14.fastCheck.remove(get15.k);
-                                }
-                            } else {
-                                if (get15 != null) {
-                                    get15.frames = var375;
-                                } else {
-                                    cdInst7 = new tool.Cooldown.CdInst(226492416, var375);
-                                    cd14.fastCheck.set(226492416, cdInst7);
-                                    cd14.cdList.push(cdInst7);
-                                }
-                            }
-                        }
+                        cd14._setF(226492416, var363 / this.cd.baseFps * 0.7 * cd15.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -332,25 +197,7 @@ class InternMerchant extends en.inter.Npc {
                         } else {
                             var419 = get16.frames;
                         }
-                        var431 = Math.ffloor(var419 / this.cd.baseFps * 0.7 * cd17.baseFps * 1000.0) / 1000.0;
-                        get17 = cd16.fastCheck.get(226492416);
-                        if (get17 == null || !(var431 < get17.frames) || !false) {
-                            if (var431 <= 0.0 && get17 != null) {
-                                if (get17 != null) {
-                                    cd16.cdList.remove(get17);
-                                    get17.frames = 0.0;
-                                    cd16.fastCheck.remove(get17.k);
-                                }
-                            } else {
-                                if (get17 != null) {
-                                    get17.frames = var431;
-                                } else {
-                                    cdInst8 = new tool.Cooldown.CdInst(226492416, var431);
-                                    cd16.fastCheck.set(226492416, cdInst8);
-                                    cd16.cdList.push(cdInst8);
-                                }
-                            }
-                        }
+                        cd16._setF(226492416, var419 / this.cd.baseFps * 0.7 * cd17.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -368,25 +215,7 @@ class InternMerchant extends en.inter.Npc {
                         } else {
                             var475 = get18.frames;
                         }
-                        var487 = Math.ffloor(var475 / this.cd.baseFps * 0.7 * cd19.baseFps * 1000.0) / 1000.0;
-                        get19 = cd18.fastCheck.get(226492416);
-                        if (get19 == null || !(var487 < get19.frames) || !false) {
-                            if (var487 <= 0.0 && get19 != null) {
-                                if (get19 != null) {
-                                    cd18.cdList.remove(get19);
-                                    get19.frames = 0.0;
-                                    cd18.fastCheck.remove(get19.k);
-                                }
-                            } else {
-                                if (get19 != null) {
-                                    get19.frames = var487;
-                                } else {
-                                    cdInst9 = new tool.Cooldown.CdInst(226492416, var487);
-                                    cd18.fastCheck.set(226492416, cdInst9);
-                                    cd18.cdList.push(cdInst9);
-                                }
-                            }
-                        }
+                        cd18._setF(226492416, var475 / this.cd.baseFps * 0.7 * cd19.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -404,25 +233,7 @@ class InternMerchant extends en.inter.Npc {
                         } else {
                             var20 = get2.frames;
                         }
-                        var42 = Math.ffloor(var20 / this.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
-                        get3 = cd2.fastCheck.get(226492416);
-                        if (get3 == null || !(var42 < get3.frames) || !false) {
-                            if (var42 <= 0.0 && get3 != null) {
-                                if (get3 != null) {
-                                    cd2.cdList.remove(get3);
-                                    get3.frames = 0.0;
-                                    cd2.fastCheck.remove(get3.k);
-                                }
-                            } else {
-                                if (get3 != null) {
-                                    get3.frames = var42;
-                                } else {
-                                    cdInst = new tool.Cooldown.CdInst(226492416, var42);
-                                    cd2.fastCheck.set(226492416, cdInst);
-                                    cd2.cdList.push(cdInst);
-                                }
-                            }
-                        }
+                        cd2._setF(226492416, var20 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }

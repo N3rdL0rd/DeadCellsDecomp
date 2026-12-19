@@ -1635,12 +1635,7 @@ class Bomber extends en.Mob {
         }
         this.disableRepellingForS(3.0, true);
         var cd3: tool.Cooldown = this.cd;
-        var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(-2038431744);
-        if (get3 != null) {
-            cd3.cdList.remove(get3);
-            get3.frames = 0.0;
-            cd3.fastCheck.remove(get3.k);
-        }
+        cd3._unsetK(-2038431744);
         return;
     };
         atk2.dynOnInterrupt = function(_arg: Float) {
@@ -1740,23 +1735,10 @@ class Bomber extends en.Mob {
     }
 
     public override function postUpdate(): Void {
-        var var13: Bool;
-        var var9: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var74: Bool;
-        var var31: Bool;
-        var var96: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var fx2: Fx;
         var var120: Float;
         var var130: Float;
         var var133: Float;
-        var var36: Bool;
-        var var166: Float;
-        var get4: tool.Cooldown.CdInst;
-        var cdInst3: tool.Cooldown.CdInst;
         var var188: Float;
         var var194: Float;
         var var37: Bool;
@@ -1778,70 +1760,12 @@ class Bomber extends en.Mob {
             spr3.y = var49;
             this.flightTime += super.get_tmod();
         }
-        if (this.cd.fastCheck.exists(-1556086784)) {
-            var cd2: tool.Cooldown = this.cd;
-            var var59: Float = 0.03 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(-1551892480)) {
-                var13 = true;
-            } else {
-                var9 = Math.ffloor(var59 * 1000.0);
-                var9 /= 1000.0;
-                get2 = cd2.fastCheck.get(-1551892480);
-                if (get2 == null || !(var9 < get2.frames) || !false) {
-                    if (var9 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var9;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(-1551892480, var9);
-                            cd2.fastCheck.set(-1551892480, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var13 = false;
-            }
-            var74 = !var13;
-        } else {
-            var74 = false;
-        }
-        if (var74) {
+        if (this.cd.fastCheck.exists(-1556086784) && !this.cd._hasSetF(-1551892480, 0.03 * this.cd.baseFps, false)) {
             tool.OnionSkin.fromEntity(this, null, 16711680, 0.3, false);
         }
         if (this.isFlying && !super.hasSkillCharging()) {
             this._level.fx.tailLine(this, 7812095, 0.6, 1.0, cast 1, cast 0, cast -8);
-            var cd3: tool.Cooldown = this.cd;
-            var var89: Float = 0.03 * this.cd.baseFps;
-            if (cd3.fastCheck.exists(-1549795328)) {
-                var31 = true;
-            } else {
-                var96 = Math.ffloor(var89 * 1000.0) / 1000.0;
-                get3 = cd3.fastCheck.get(-1549795328);
-                if (get3 == null || !(var96 < get3.frames) || !false) {
-                    if (var96 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            cd3.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            cd3.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var96;
-                        } else {
-                            cdInst2 = new tool.Cooldown.CdInst(-1549795328, var96);
-                            cd3.fastCheck.set(-1549795328, cdInst2);
-                            cd3.cdList.push(cdInst2);
-                        }
-                    }
-                }
-                var31 = false;
-            }
-            if (!var31) {
+            if (!this.cd._hasSetF(-1549795328, 0.03 * this.cd.baseFps, false)) {
                 fx2 = this._level.fx;
                 if (this.spr != null) {
                     var120 = this.spr.x;
@@ -1856,33 +1780,7 @@ class Bomber extends en.Mob {
                 }
                 fx2.bomberJetpack(this, var130, var133 - this.hei * 0.5 - 10.0, 1.57 + this.dir * 0.3 + this.dx * 1.1, 14522675, 7812095);
             }
-            var cd4: tool.Cooldown = this.cd;
-            var var158: Float = 0.03 * this.cd.baseFps;
-            if (cd4.fastCheck.exists(-1547698176)) {
-                var36 = true;
-            } else {
-                var166 = Math.ffloor(var158 * 1000.0) / 1000.0;
-                get4 = cd4.fastCheck.get(-1547698176);
-                if (get4 == null || !(var166 < get4.frames) || !false) {
-                    if (var166 <= 0.0 && get4 != null) {
-                        if (get4 != null) {
-                            cd4.cdList.remove(get4);
-                            get4.frames = 0.0;
-                            cd4.fastCheck.remove(get4.k);
-                        }
-                    } else {
-                        if (get4 != null) {
-                            get4.frames = var166;
-                        } else {
-                            cdInst3 = new tool.Cooldown.CdInst(-1547698176, var166);
-                            cd4.fastCheck.set(-1547698176, cdInst3);
-                            cd4.cdList.push(cdInst3);
-                        }
-                    }
-                }
-                var36 = false;
-            }
-            if (!var36) {
+            if (!this.cd._hasSetF(-1547698176, 0.03 * this.cd.baseFps, false)) {
                 var188 = this.dx + this.bdx;
                 if (!((var188 < 0.0 ? -var188 : var188) >= 0.04)) {
                     var194 = this.dy + this.bdy;
@@ -1926,12 +1824,7 @@ class Bomber extends en.Mob {
 
     public function stopFlight(safely: Bool): Void {
         var cd2: tool.Cooldown = this.cd;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1556086784);
-        if (get2 != null) {
-            cd2.cdList.remove(get2);
-            get2.frames = 0.0;
-            cd2.fastCheck.remove(get2.k);
-        }
+        cd2._unsetK(-1556086784);
         this.isFlying = false;
         this.hasGravity = true;
         this.collisionMode = CollisionMode.Normal;
@@ -2013,7 +1906,6 @@ class Bomber extends en.Mob {
     }
 
     public override function onLand(floors: Float): Void {
-        var cdInst: tool.Cooldown.CdInst;
         var var35: LevelMap;
         var var109: Int;
         var cy2: Int;
@@ -2030,37 +1922,14 @@ class Bomber extends en.Mob {
             var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = this.diveSkillInfos;
             super.enableRepelling();
             var cd2: tool.Cooldown = this.cd;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1556086784);
-            if (get2 != null) {
-                cd2.cdList.remove(get2);
-                get2.frames = 0.0;
-                cd2.fastCheck.remove(get2.k);
-            }
+            cd2._unsetK(-1556086784);
             this._level.fx.landHeavy((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 1119270, 11406091);
             super.lockAiS(inf.lockAiAfter);
             super.getOldSkill("skyDive").playHitSfx(null, null, false, 0.0, null);
             this.spr.get_anim().stopWithStateAnims();
             this.spr.get_anim().play("atkCIdle", null, null);
             var cd3: tool.Cooldown = this.cd;
-            var var82: Float = Math.ffloor(0.22 * this.cd.baseFps * 1000.0) / 1000.0;
-            var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(-1553989632);
-            if (get3 == null || !(var82 < get3.frames) || !false) {
-                if (var82 <= 0.0 && get3 != null) {
-                    if (get3 != null) {
-                        cd3.cdList.remove(get3);
-                        get3.frames = 0.0;
-                        cd3.fastCheck.remove(get3.k);
-                    }
-                } else {
-                    if (get3 != null) {
-                        get3.frames = var82;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(-1553989632, var82);
-                        cd3.fastCheck.set(-1553989632, cdInst);
-                        cd3.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd3._setF(-1553989632, 0.22 * this.cd.baseFps, false);
             var var106: Int = cast(inf.props.range, Int) + 1;
             for (ox in -cast(inf.props.range, Int)...var106) {
                 if (this._level == null) {
@@ -2099,21 +1968,12 @@ class Bomber extends en.Mob {
         var var109: Bool;
         var aTarget5: Entity;
         var var116: Bool;
-        var cd4: tool.Cooldown;
-        var var299: Float;
-        var var303: Bool;
-        var var308: Float;
-        var get4: tool.Cooldown.CdInst;
-        var cdInst3: tool.Cooldown.CdInst;
         var tcy: Int;
         var var332: LevelMap;
         var ceilY: Int;
         var var341: Int;
         var flyTo3: tool.CPoint;
         var cd5: tool.Cooldown;
-        var var356: Float;
-        var get5: tool.Cooldown.CdInst;
-        var cdInst4: tool.Cooldown.CdInst;
         var var398: Bool;
         var var377: LevelMap;
         var cx3: Int;
@@ -2124,12 +1984,6 @@ class Bomber extends en.Mob {
         var var405: LevelMap;
         var groundY: Int;
         var var59: Bool;
-        var cd3: tool.Cooldown;
-        var var122: Float;
-        var var27: Bool;
-        var var129: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var all: Array<h2d.col.IPoint>;
         var dh: tool.DecisionHelper;
         var dhElementsCount: Int;
@@ -2264,33 +2118,7 @@ class Bomber extends en.Mob {
                 var116 = true;
             }
             if (!var116 && this.aTarget.canBeDetected()) {
-                cd4 = this.cd;
-                var299 = cast(this.flyInfos.props.tick, Float) * this.cd.baseFps;
-                if (cd4.fastCheck.exists(-2038431744)) {
-                    var303 = true;
-                } else {
-                    var308 = Math.ffloor(var299 * 1000.0) / 1000.0;
-                    get4 = cd4.fastCheck.get(-2038431744);
-                    if (get4 == null || !(var308 < get4.frames) || !false) {
-                        if (var308 <= 0.0 && get4 != null) {
-                            if (get4 != null) {
-                                cd4.cdList.remove(get4);
-                                get4.frames = 0.0;
-                                cd4.fastCheck.remove(get4.k);
-                            }
-                        } else {
-                            if (get4 != null) {
-                                get4.frames = var308;
-                            } else {
-                                cdInst3 = new tool.Cooldown.CdInst(-2038431744, var308);
-                                cd4.fastCheck.set(-2038431744, cdInst3);
-                                cd4.cdList.push(cdInst3);
-                            }
-                        }
-                    }
-                    var303 = false;
-                }
-                if (!var303) {
+                if (!this.cd._hasSetF(-2038431744, cast(this.flyInfos.props.tick, Float) * this.cd.baseFps, false)) {
                     tcy = Std.int(this.aTarget.cy - this.diveHei);
                     if (this._level == null) {
                         var332 = null;
@@ -2308,25 +2136,7 @@ class Bomber extends en.Mob {
                     flyTo3.cx = this.aTarget.cx;
                     flyTo3.cy = tcy;
                     cd5 = this.cd;
-                    var356 = Math.ffloor((cast(this.flyInfos.props.tick, Float) + 0.2) * this.cd.baseFps * 1000.0) / 1000.0;
-                    get5 = cd5.fastCheck.get(-1543503872);
-                    if (get5 == null || !(var356 < get5.frames) || !false) {
-                        if (var356 <= 0.0 && get5 != null) {
-                            if (get5 != null) {
-                                cd5.cdList.remove(get5);
-                                get5.frames = 0.0;
-                                cd5.fastCheck.remove(get5.k);
-                            }
-                        } else {
-                            if (get5 != null) {
-                                get5.frames = var356;
-                            } else {
-                                cdInst4 = new tool.Cooldown.CdInst(-1543503872, var356);
-                                cd5.fastCheck.set(-1543503872, cdInst4);
-                                cd5.cdList.push(cdInst4);
-                            }
-                        }
-                    }
+                    cd5._setF(-1543503872, (cast(this.flyInfos.props.tick, Float) + 0.2) * this.cd.baseFps, false);
                 }
                 if (!targetIsUndercover && this.diveSkill.isReady() || !(3.0 >= super.distToGroundCase())) {
                     var398 = false;
@@ -2362,33 +2172,7 @@ class Bomber extends en.Mob {
                     this.stopFlight(true);
                 }
             } else {
-                cd3 = this.cd;
-                var122 = 5.0 * this.cd.baseFps;
-                if (cd3.fastCheck.exists(-2030043136)) {
-                    var27 = true;
-                } else {
-                    var129 = Math.ffloor(var122 * 1000.0) / 1000.0;
-                    get3 = cd3.fastCheck.get(-2030043136);
-                    if (get3 == null || !(var129 < get3.frames) || !false) {
-                        if (var129 <= 0.0 && get3 != null) {
-                            if (get3 != null) {
-                                cd3.cdList.remove(get3);
-                                get3.frames = 0.0;
-                                cd3.fastCheck.remove(get3.k);
-                            }
-                        } else {
-                            if (get3 != null) {
-                                get3.frames = var129;
-                            } else {
-                                cdInst2 = new tool.Cooldown.CdInst(-2030043136, var129);
-                                cd3.fastCheck.set(-2030043136, cdInst2);
-                                cd3.cdList.push(cdInst2);
-                            }
-                        }
-                    }
-                    var27 = false;
-                }
-                if (!var27) {
+                if (!this.cd._hasSetF(-2030043136, 5.0 * this.cd.baseFps, false)) {
                     all = Bresenham.getDisc(this.cx, this.cy, 12);
                     dh = new tool.DecisionHelper((cast all : Array<Dynamic>));
                     dhElementsCount = dh.elementsCount;
@@ -2702,7 +2486,6 @@ class Bomber extends en.Mob {
     }
 
     public override function fixedUpdate(): Void {
-        var cdInst: tool.Cooldown.CdInst;
         var e: tool.Team.TeamIterator;
         var var76: tool.Team;
         var e1: Entity;
@@ -2995,12 +2778,6 @@ class Bomber extends en.Mob {
         var var846: Float;
         var var851: Float;
         var var855: Float;
-        var cd3: tool.Cooldown;
-        var var873: Float;
-        var var877: Bool;
-        var var882: Float;
-        var get4: tool.Cooldown.CdInst;
-        var cdInst3: tool.Cooldown.CdInst;
         var var915: Int;
         var aTarget2: Entity;
         var aTarget3: Entity;
@@ -3009,32 +2786,13 @@ class Bomber extends en.Mob {
         var var945: Float;
         var var960: Float;
         var var966: Bool;
-        var cdInst4: tool.Cooldown.CdInst;
         super.fixedUpdate();
         if (this.isFlying && (super.isUnconscious() || super.moveBlocked())) {
             this.stopFlight(false);
         }
         if (super.isUnconscious()) {
             var cd2: tool.Cooldown = this.cd;
-            var var53: Float = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1541406720);
-            if (get2 == null || !(var53 < get2.frames) || !false) {
-                if (var53 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var53;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(-1541406720, var53);
-                        cd2.fastCheck.set(-1541406720, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(-1541406720, 0.5 * this.cd.baseFps, false);
         }
         if (this.cd.fastCheck.exists(-1556086784)) {
             this.dy += cast(super.getOldSkillInfos("skyDive").props.speed, Float) * super.getMoveSpeedMul();
@@ -3511,33 +3269,7 @@ class Bomber extends en.Mob {
                         this.dy *= 0.7;
                     }
                 }
-                cd3 = this.cd;
-                var873 = 0.2 * this.cd.baseFps;
-                if (cd3.fastCheck.exists(-2023751680)) {
-                    var877 = true;
-                } else {
-                    var882 = Math.ffloor(var873 * 1000.0) / 1000.0;
-                    get4 = cd3.fastCheck.get(-2023751680);
-                    if (get4 == null || !(var882 < get4.frames) || !false) {
-                        if (var882 <= 0.0 && get4 != null) {
-                            if (get4 != null) {
-                                cd3.cdList.remove(get4);
-                                get4.frames = 0.0;
-                                cd3.fastCheck.remove(get4.k);
-                            }
-                        } else {
-                            if (get4 != null) {
-                                get4.frames = var882;
-                            } else {
-                                cdInst3 = new tool.Cooldown.CdInst(-2023751680, var882);
-                                cd3.fastCheck.set(-2023751680, cdInst3);
-                                cd3.cdList.push(cdInst3);
-                            }
-                        }
-                    }
-                    var877 = false;
-                }
-                if (!var877) {
+                if (!this.cd._hasSetF(-2023751680, 0.2 * this.cd.baseFps, false)) {
                     if (this.aTarget == null) {
                         var915 = ((this.cx + this.xr) * 24.0 < (this.flyTo.cx + 0.5) * 24.0 ? 1 : -1);
                     } else {
@@ -3577,25 +3309,7 @@ class Bomber extends en.Mob {
             }
         }
         var cd4: tool.Cooldown = this.cd;
-        var var987: Float = Math.ffloor(10.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get5: tool.Cooldown.CdInst = cd4.fastCheck.get(316669952);
-        if (get5 == null || !(var987 < get5.frames) || !false) {
-            if (var987 <= 0.0 && get5 != null) {
-                if (get5 != null) {
-                    cd4.cdList.remove(get5);
-                    get5.frames = 0.0;
-                    cd4.fastCheck.remove(get5.k);
-                }
-            } else {
-                if (get5 != null) {
-                    get5.frames = var987;
-                } else {
-                    cdInst4 = new tool.Cooldown.CdInst(316669952, var987);
-                    cd4.fastCheck.set(316669952, cdInst4);
-                    cd4.cdList.push(cdInst4);
-                }
-            }
-        }
+        cd4._setF(316669952, 10.0 * this.cd.baseFps, false);
     }
 
     public override function getEntityCLIDS(): Array<Int> {
@@ -3703,29 +3417,10 @@ class Bomber extends en.Mob {
     }
 
     public static function __anon_27545(arg0: __ClosureCtx_12474, inf: Float): Void {
-        var cdInst: tool.Cooldown.CdInst;
         var g: en.gr.EnemyGrenade = new en.gr.EnemyGrenade((switch (arg0) { case __ClosureCtx_12474.Ctx(__param, _, _, _): __param; }));
         g.init();
         var gCd: tool.Cooldown = g.cd;
-        var var29: Float = Math.ffloor(cast((switch (arg0) { case __ClosureCtx_12474.Ctx(_, __param, _, _): __param; }).props.triggerDelay, Float) * g.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = gCd.fastCheck.get(369098752);
-        if (get2 == null || !(var29 < get2.frames) || !false) {
-            if (var29 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    gCd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    gCd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var29;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(369098752, var29);
-                    gCd.fastCheck.set(369098752, cdInst);
-                    gCd.cdList.push(cdInst);
-                }
-            }
-        }
+        gCd._setF(369098752, cast((switch (arg0) { case __ClosureCtx_12474.Ctx(_, __param, _, _): __param; }).props.triggerDelay, Float) * g.cd.baseFps, false);
         g.cancelVelocities();
         g.throwUsingFakePhysics((switch (arg0) { case __ClosureCtx_12474.Ctx(_, _, __param, _): __param; })[0], (switch (arg0) { case __ClosureCtx_12474.Ctx(_, _, _, __param): __param; })[0]);
         g.onTrigger = () -> {

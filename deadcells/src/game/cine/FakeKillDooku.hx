@@ -188,12 +188,7 @@ class SpawnTheBeast extends Entity {
     }, 0, null);
         gc.cm.__add(function() {
         var heroCd: tool.Cooldown = hero.cd;
-        var get2: tool.Cooldown.CdInst = heroCd.fastCheck.get(65011712);
-        if (get2 != null) {
-            heroCd.cdList.remove(get2);
-            get2.frames = 0.0;
-            heroCd.fastCheck.remove(get2.k);
-        }
+        heroCd._unsetK(65011712);
     }, 0, null);
         gc.cm.__add(function(): Void {
 

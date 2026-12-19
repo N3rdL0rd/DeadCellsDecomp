@@ -172,14 +172,8 @@ class SkulBone extends tool.Cooldown.Weapon {
         var ownerCd: tool.Cooldown;
         var var55: Int;
         var ownerCd2: tool.Cooldown;
-        var var65: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var ownerCd3: tool.Cooldown;
         var var86: Int;
-        var var94: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         if (this.skills == null) {
             return;
         }
@@ -208,46 +202,10 @@ class SkulBone extends tool.Cooldown.Weapon {
                     ownerCd = this.owner.cd;
                     var55 = 387973120 | (this.item.permanentId & 2097151);
                     ownerCd2 = this.owner.cd;
-                    var65 = Math.ffloor(cast(super.get_curSkillInf().earlyCombo, Float) * ownerCd2.baseFps * 1000.0) / 1000.0;
-                    get2 = ownerCd.fastCheck.get(var55);
-                    if (get2 == null || !(var65 < get2.frames) || !false) {
-                        if (var65 <= 0.0 && get2 != null) {
-                            if (get2 != null) {
-                                ownerCd.cdList.remove(get2);
-                                get2.frames = 0.0;
-                                ownerCd.fastCheck.remove(get2.k);
-                            }
-                        } else {
-                            if (get2 != null) {
-                                get2.frames = var65;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(var55, var65);
-                                ownerCd.fastCheck.set(var55, cdInst);
-                                ownerCd.cdList.push(cdInst);
-                            }
-                        }
-                    }
+                    ownerCd._setF(var55, cast(super.get_curSkillInf().earlyCombo, Float) * ownerCd2.baseFps, false);
                     ownerCd3 = this.owner.cd;
                     var86 = 390070272 | (this.item.permanentId & 2097151);
-                    var94 = Math.ffloor(this.owner.cd.baseFps * 1000.0) / 1000.0;
-                    get3 = ownerCd3.fastCheck.get(var86);
-                    if (get3 == null || !(var94 < get3.frames) || !false) {
-                        if (var94 <= 0.0 && get3 != null) {
-                            if (get3 != null) {
-                                ownerCd3.cdList.remove(get3);
-                                get3.frames = 0.0;
-                                ownerCd3.fastCheck.remove(get3.k);
-                            }
-                        } else {
-                            if (get3 != null) {
-                                get3.frames = var94;
-                            } else {
-                                cdInst2 = new tool.Cooldown.CdInst(var86, var94);
-                                ownerCd3.fastCheck.set(var86, cdInst2);
-                                ownerCd3.cdList.push(cdInst2);
-                            }
-                        }
-                    }
+                    ownerCd3._setF(var86, this.owner.cd.baseFps, false);
                 }
                 super.setCycleLossCD();
                 super.incrementCycle();

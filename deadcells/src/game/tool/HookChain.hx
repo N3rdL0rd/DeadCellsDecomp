@@ -226,9 +226,7 @@ class HookChain extends Process {
     }
 
     public function launch(a: tool.atk.AttackData, dir: Null<Int>): Void {
-        var var105: CdInst;
         var var17: Float;
-        var var148: CdInst;
         this.atkData = a;
         a.addTag(14);
         a.addTag(10);
@@ -268,36 +266,7 @@ class HookChain extends Process {
             }
         }
         var cd5: Pkg_libs_Cooldown = this.cd;
-        var var88: Float = Math.ffloor(0.2 * this.cd.baseFps * 1000.0) / 1000.0;
-        var var90: CdInst = cd5._getCdObject(633339904);
-        if (var90 == null || !(var88 < var90.frames) || !false) {
-            if (var88 <= 0.0) {
-                if (var90 != null) {
-                    cd5.cdList.remove(var90);
-                    var90.frames = 0.0;
-                    var90.cb = null;
-                    cd5.fastCheck.remove(var90.k);
-                }
-            } else {
-                cd5.fastCheck.set(633339904, true);
-                if (var90 != null) {
-                    var90.frames = var88;
-                } else {
-                    cd5.cdList.push(new CdInst(633339904, var88));
-                }
-            }
-            if (null != null) {
-                if (var88 <= 0.0) {
-                    (null : () -> Dynamic)();
-                } else {
-                    var105 = cd5._getCdObject(633339904);
-                    if (var105 == null) {
-                        throw 'cannot bind onComplete(${633339904}): cooldown ${633339904} isn\'t running';
-                    }
-                    var105.cb = null;
-                }
-            }
-        }
+        cd5._setCd(633339904, 0.2 * this.cd.baseFps, null);
         var cd6: Pkg_libs_Cooldown = this.cd;
         var cd7: Pkg_libs_Cooldown = this.cd;
         var var120: CdInst = this.cd._getCdObject(633339904);
@@ -309,36 +278,7 @@ class HookChain extends Process {
         var17 /= this.cd.baseFps;
         var17 += 0.2;
         var17 *= cd7.baseFps;
-        var var130: Float = Math.ffloor(var17 * 1000.0) / 1000.0;
-        var var132: CdInst = cd6._getCdObject(637534208);
-        if (var132 == null || !(var130 < var132.frames) || !false) {
-            if (var130 <= 0.0) {
-                if (var132 != null) {
-                    cd6.cdList.remove(var132);
-                    var132.frames = 0.0;
-                    var132.cb = null;
-                    cd6.fastCheck.remove(var132.k);
-                }
-            } else {
-                cd6.fastCheck.set(637534208, true);
-                if (var132 != null) {
-                    var132.frames = var130;
-                } else {
-                    cd6.cdList.push(new CdInst(637534208, var130));
-                }
-            }
-            if (null != null) {
-                if (var130 <= 0.0) {
-                    (null : () -> Dynamic)();
-                } else {
-                    var148 = cd6._getCdObject(637534208);
-                    if (var148 == null) {
-                        throw 'cannot bind onComplete(${637534208}): cooldown ${637534208} isn\'t running';
-                    }
-                    var148.cb = null;
-                }
-            }
-        }
+        cd6._setCd(637534208, var17, null);
         if (this.audible) {
             var lAudio2: LevelAudio = this.owner._level.lAudio;
             var loadCache2: hxd.res.Sound = (cast hxd.Res.get_loader().loadCache("sfx/active/active_hookshot.wav", hxd.res.Sound) : hxd.res.Sound);
@@ -386,9 +326,6 @@ class HookChain extends Process {
         var cd2: Pkg_libs_Cooldown;
         var var256: Float;
         var var44: Bool;
-        var var263: Float;
-        var var46: CdInst;
-        var var278: CdInst;
         var var290: Bool;
         var sp: HSprite;
         var spPivot: SpritePivot;
@@ -499,36 +436,7 @@ class HookChain extends Process {
                 if (cd2.fastCheck.exists(771751936)) {
                     var44 = true;
                 } else {
-                    var263 = Math.ffloor(var256 * 1000.0) / 1000.0;
-                    var46 = cd2._getCdObject(771751936);
-                    if (var46 == null || !(var263 < var46.frames) || !false) {
-                        if (var263 <= 0.0) {
-                            if (var46 != null) {
-                                cd2.cdList.remove(var46);
-                                var46.frames = 0.0;
-                                var46.cb = null;
-                                cd2.fastCheck.remove(var46.k);
-                            }
-                        } else {
-                            cd2.fastCheck.set(771751936, true);
-                            if (var46 != null) {
-                                var46.frames = var263;
-                            } else {
-                                cd2.cdList.push(new CdInst(771751936, var263));
-                            }
-                        }
-                        if (null != null) {
-                            if (var263 <= 0.0) {
-                                (null : () -> Dynamic)();
-                            } else {
-                                var278 = cd2._getCdObject(771751936);
-                                if (var278 == null) {
-                                    throw 'cannot bind onComplete(${771751936}): cooldown ${771751936} isn\'t running';
-                                }
-                                var278.cb = null;
-                            }
-                        }
-                    }
+                    cd2._setCd(771751936, var256, null);
                     var44 = false;
                 }
                 var290 = !var44;
@@ -657,16 +565,9 @@ class HookChain extends Process {
         var var232: Float;
         var cdList2: Array<CdInst>;
         var k2: Int;
-        var var292: CdInst;
         var var49: Bool;
-        var var338: Float;
-        var var341: CdInst;
-        var var362: CdInst;
         var var378: Bool;
         var var390: Bool;
-        var var396: Float;
-        var var399: CdInst;
-        var var420: CdInst;
         var var436: Bool;
         var lAudio2: LevelAudio;
         var loadCache2: hxd.res.Sound;
@@ -674,9 +575,6 @@ class HookChain extends Process {
         var owner2: Entity;
         var e1: Event;
         var var59: Bool;
-        var var490: Float;
-        var var493: CdInst;
-        var var514: CdInst;
         var var530: Bool;
         var owner3: Entity;
         var owner6: Entity;
@@ -856,36 +754,7 @@ class HookChain extends Process {
                 }
             }
             var cd3: Pkg_libs_Cooldown = this.cd;
-            var var274: Float = Math.ffloor(0.4 * this.cd.baseFps * 1000.0) / 1000.0;
-            var var277: CdInst = cd3._getCdObject(637534208);
-            if (var277 == null || !(var274 < var277.frames) || !false) {
-                if (var274 <= 0.0) {
-                    if (var277 != null) {
-                        cd3.cdList.remove(var277);
-                        var277.frames = 0.0;
-                        var277.cb = null;
-                        cd3.fastCheck.remove(var277.k);
-                    }
-                } else {
-                    cd3.fastCheck.set(637534208, true);
-                    if (var277 != null) {
-                        var277.frames = var274;
-                    } else {
-                        cd3.cdList.push(new CdInst(637534208, var274));
-                    }
-                }
-                if (null != null) {
-                    if (var274 <= 0.0) {
-                        (null : () -> Dynamic)();
-                    } else {
-                        var292 = cd3._getCdObject(637534208);
-                        if (var292 == null) {
-                            throw 'cannot bind onComplete(${637534208}): cooldown ${637534208} isn\'t running';
-                        }
-                        var292.cb = null;
-                    }
-                }
-            }
+            cd3._setCd(637534208, 0.4 * this.cd.baseFps, null);
             this.onReachWall();
             this.oscil = 1.0;
         }
@@ -903,36 +772,7 @@ class HookChain extends Process {
             if (cd4.fastCheck.exists(629145600)) {
                 var49 = true;
             } else {
-                var338 = Math.ffloor(var15 * 1000.0) / 1000.0;
-                var341 = cd4._getCdObject(629145600);
-                if (var341 == null || !(var338 < var341.frames) || !false) {
-                    if (var338 <= 0.0) {
-                        if (var341 != null) {
-                            cd4.cdList.remove(var341);
-                            var341.frames = 0.0;
-                            var341.cb = null;
-                            cd4.fastCheck.remove(var341.k);
-                        }
-                    } else {
-                        cd4.fastCheck.set(629145600, true);
-                        if (var341 != null) {
-                            var341.frames = var338;
-                        } else {
-                            cd4.cdList.push(new CdInst(629145600, var338));
-                        }
-                    }
-                    if (null != null) {
-                        if (var338 <= 0.0) {
-                            (null : () -> Dynamic)();
-                        } else {
-                            var362 = cd4._getCdObject(629145600);
-                            if (var362 == null) {
-                                throw 'cannot bind onComplete(${629145600}): cooldown ${629145600} isn\'t running';
-                            }
-                            var362.cb = null;
-                        }
-                    }
-                }
+                cd4._setCd(629145600, var15, null);
                 var49 = false;
             }
             var378 = !var49;
@@ -950,36 +790,7 @@ class HookChain extends Process {
             if (cd5.fastCheck.exists(624951296)) {
                 var390 = true;
             } else {
-                var396 = Math.ffloor(var15 * 1000.0) / 1000.0;
-                var399 = cd5._getCdObject(624951296);
-                if (var399 == null || !(var396 < var399.frames) || !false) {
-                    if (var396 <= 0.0) {
-                        if (var399 != null) {
-                            cd5.cdList.remove(var399);
-                            var399.frames = 0.0;
-                            var399.cb = null;
-                            cd5.fastCheck.remove(var399.k);
-                        }
-                    } else {
-                        cd5.fastCheck.set(624951296, true);
-                        if (var399 != null) {
-                            var399.frames = var396;
-                        } else {
-                            cd5.cdList.push(new CdInst(624951296, var396));
-                        }
-                    }
-                    if (null != null) {
-                        if (var396 <= 0.0) {
-                            (null : () -> Dynamic)();
-                        } else {
-                            var420 = cd5._getCdObject(624951296);
-                            if (var420 == null) {
-                                throw 'cannot bind onComplete(${624951296}): cooldown ${624951296} isn\'t running';
-                            }
-                            var420.cb = null;
-                        }
-                    }
-                }
+                cd5._setCd(624951296, var15, null);
                 var390 = false;
             }
             var436 = !var390;
@@ -1003,36 +814,7 @@ class HookChain extends Process {
             if (cd6.fastCheck.exists(620756992)) {
                 var59 = true;
             } else {
-                var490 = Math.ffloor(var481 * 1000.0) / 1000.0;
-                var493 = cd6._getCdObject(620756992);
-                if (var493 == null || !(var490 < var493.frames) || !false) {
-                    if (var490 <= 0.0) {
-                        if (var493 != null) {
-                            cd6.cdList.remove(var493);
-                            var493.frames = 0.0;
-                            var493.cb = null;
-                            cd6.fastCheck.remove(var493.k);
-                        }
-                    } else {
-                        cd6.fastCheck.set(620756992, true);
-                        if (var493 != null) {
-                            var493.frames = var490;
-                        } else {
-                            cd6.cdList.push(new CdInst(620756992, var490));
-                        }
-                    }
-                    if (null != null) {
-                        if (var490 <= 0.0) {
-                            (null : () -> Dynamic)();
-                        } else {
-                            var514 = cd6._getCdObject(620756992);
-                            if (var514 == null) {
-                                throw 'cannot bind onComplete(${620756992}): cooldown ${620756992} isn\'t running';
-                            }
-                            var514.cb = null;
-                        }
-                    }
-                }
+                cd6._setCd(620756992, var481, null);
                 var59 = false;
             }
             var530 = !var59;

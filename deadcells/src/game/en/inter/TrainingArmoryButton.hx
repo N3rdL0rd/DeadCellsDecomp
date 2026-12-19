@@ -221,9 +221,6 @@ class TrainingArmoryButton extends en.Interactive {
         var var31: Room;
         var var72: LevelMap;
         var itemCd: tool.Cooldown;
-        var var81: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var var105: Float;
         super.onActivate(by, lp);
         this.flush();
@@ -269,25 +266,7 @@ class TrainingArmoryButton extends en.Interactive {
             }
             if (var64 == var31) {
                 itemCd = item.cd;
-                var81 = Math.ffloor(item.cd.baseFps * 1000.0) / 1000.0;
-                get2 = itemCd.fastCheck.get(425721856);
-                if (get2 == null || !(var81 < get2.frames) || !false) {
-                    if (var81 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            itemCd.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            itemCd.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var81;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(425721856, var81);
-                            itemCd.fastCheck.set(425721856, cdInst);
-                            itemCd.cdList.push(cdInst);
-                        }
-                    }
-                }
+                itemCd._setF(425721856, item.cd.baseFps, false);
                 var105 = item.cx + item.xr - (this.cx + this.xr);
                 if (Math.abs(var105) < 3.0) {
                     item.inArmory = false;

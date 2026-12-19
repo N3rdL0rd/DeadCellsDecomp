@@ -13,7 +13,6 @@ class DookuGroundPillar extends Entity {
     public var previewFx: HParticle;
 
     public function new(dooku: en.mob.boss.Dooku, skillName: String, cx: Int, cy: Int, height: Float, radius: Float, delay: Float) {
-        var cdInst: tool.Cooldown.CdInst;
         super(dooku._level, cx, cy);
         this.xr = 0.0;
         this.dooku = dooku;
@@ -23,25 +22,7 @@ class DookuGroundPillar extends Entity {
         super.disableAllPhysics();
         this.isAlwaysUpdated = true;
         var cd2: tool.Cooldown = this.cd;
-        var var37: Float = Math.ffloor(delay * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1633681408);
-        if (get2 == null || !(var37 < get2.frames) || !false) {
-            if (var37 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var37;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1633681408, var37);
-                    cd2.fastCheck.set(1633681408, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(1633681408, delay * this.cd.baseFps, false);
         this.previewFx = this._level.fx.playDookuAnim(dooku.sbDookuFxAdd, "verticaleflameLoad/verticalflameLoad", cx * 24, cy * 24 + 288, 1, true, 16, null, null);
     }
 

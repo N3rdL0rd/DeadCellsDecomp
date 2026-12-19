@@ -178,8 +178,6 @@ class ShootGridPattern implements hxbit.Serializable {
 
     public function unserialize(__ctx: hxbit.Serializer): Void {
         var var8: Array<Null<Bool>>;
-        var input3: haxe.io.Bytes;
-        var inPos3: Int;
         var e0: Bool;
         var var17: Int = __ctx.input.get(__ctx.inPos++);
         if (var17 == 128) {
@@ -281,32 +279,13 @@ class HandBase extends en.Mob {
     }
 
     public override function init(): Void {
-        var cdInst: tool.Cooldown.CdInst;
         super.init();
         this.shootGridPatterns = new RandDeck(null);
         this.initGridPatterns();
         this.shootGridPatterns.shuffle();
         this.disableDeathSplatter = true;
         var cd2: tool.Cooldown = this.cd;
-        var var22: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(188743680);
-        if (get2 == null || !(var22 < get2.frames) || !false) {
-            if (var22 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var22;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(188743680, var22);
-                    cd2.fastCheck.set(188743680, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(188743680, 99999.0 * this.cd.baseFps, false);
     }
 
     public function initGridPatterns(): Void {
@@ -547,40 +526,15 @@ class HandBase extends en.Mob {
         this.delayer.cancelById("shootBall");
         this.delayer.cancelById("resetAction");
         var cd2: tool.Cooldown = this.cd;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1075838976);
-        if (get2 != null) {
-            cd2.cdList.remove(get2);
-            get2.frames = 0.0;
-            cd2.fastCheck.remove(get2.k);
-        }
+        cd2._unsetK(1075838976);
         var cd3: tool.Cooldown = this.cd;
-        var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(144703488);
-        if (get3 != null) {
-            cd3.cdList.remove(get3);
-            get3.frames = 0.0;
-            cd3.fastCheck.remove(get3.k);
-        }
+        cd3._unsetK(144703488);
         var cd4: tool.Cooldown = this.cd;
-        var get4: tool.Cooldown.CdInst = cd4.fastCheck.get(1080033280);
-        if (get4 != null) {
-            cd4.cdList.remove(get4);
-            get4.frames = 0.0;
-            cd4.fastCheck.remove(get4.k);
-        }
+        cd4._unsetK(1080033280);
         var cd5: tool.Cooldown = this.cd;
-        var get5: tool.Cooldown.CdInst = cd5.fastCheck.get(1082130432);
-        if (get5 != null) {
-            cd5.cdList.remove(get5);
-            get5.frames = 0.0;
-            cd5.fastCheck.remove(get5.k);
-        }
+        cd5._unsetK(1082130432);
         var cd6: tool.Cooldown = this.cd;
-        var get6: tool.Cooldown.CdInst = cd6.fastCheck.get(142606336);
-        if (get6 != null) {
-            cd6.cdList.remove(get6);
-            get6.frames = 0.0;
-            cd6.fastCheck.remove(get6.k);
-        }
+        cd6._unsetK(142606336);
         if (!this.justGotKilled) {
             this.setAction(en.mob.boss.giant.GHAction.GH_Idle);
         }
@@ -626,9 +580,6 @@ class HandBase extends en.Mob {
         var var38: Float;
         var var46: Float;
         var var25: Bool;
-        var var64: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var var77: Bool;
         this._level.fx.behemothAttack(x, y);
         if (this._team == null) {
@@ -648,25 +599,7 @@ class HandBase extends en.Mob {
                 if (e1Cd.fastCheck.exists(var56)) {
                     var25 = true;
                 } else {
-                    var64 = Math.ffloor(var59 * 1000.0) / 1000.0;
-                    get2 = e1Cd.fastCheck.get(var56);
-                    if (get2 == null || !(var64 < get2.frames) || !false) {
-                        if (var64 <= 0.0 && get2 != null) {
-                            if (get2 != null) {
-                                e1Cd.cdList.remove(get2);
-                                get2.frames = 0.0;
-                                e1Cd.fastCheck.remove(get2.k);
-                            }
-                        } else {
-                            if (get2 != null) {
-                                get2.frames = var64;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(var56, var64);
-                                e1Cd.fastCheck.set(var56, cdInst);
-                                e1Cd.cdList.push(cdInst);
-                            }
-                        }
-                    }
+                    e1Cd._setF(var56, var59, false);
                     var25 = false;
                 }
                 var77 = !var25;
@@ -783,25 +716,7 @@ class HandBase extends en.Mob {
         var var48: Int;
         this.stopMove();
         var cd2: tool.Cooldown = this.cd;
-        var var34: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1075838976);
-        if (get2 == null || !(var34 < get2.frames) || !false) {
-            if (var34 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var34;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1075838976, var34);
-                    cd2.fastCheck.set(1075838976, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(1075838976, 99999.0 * this.cd.baseFps, false);
         if (this.right) {
             var48 = this.giant.combatZoneCXMin + 1;
         } else {
@@ -827,12 +742,7 @@ class HandBase extends en.Mob {
         atk3.dynOnInterrupt = function(_arg: Float) {
         this.delayer.cancelById("shootBall");
         var arg0Cd: tool.Cooldown = this.cd;
-        var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(1082130432);
-        if (get2 != null) {
-            arg0Cd.cdList.remove(get2);
-            get2.frames = 0.0;
-            arg0Cd.fastCheck.remove(get2.k);
-        }
+        arg0Cd._unsetK(1082130432);
         this.resetAction();
     };
         var inf1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("chargeSuper");
@@ -860,27 +770,8 @@ class HandBase extends en.Mob {
     }
 
     public function doBulletHell(inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, atk: tool.skill.OldMobSkill): Void {
-        var cdInst: tool.Cooldown.CdInst;
         var cd2: tool.Cooldown = this.cd;
-        var var27: Float = Math.ffloor(inf.lockAiAfter * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1086324736);
-        if (get2 == null || !(var27 < get2.frames) || !false) {
-            if (var27 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var27;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1086324736, var27);
-                    cd2.fastCheck.set(1086324736, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(1086324736, inf.lockAiAfter * this.cd.baseFps, false);
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
         var nbullets: Int = 12;
         var offset: Float = Math.PI * 2.0 * 0.5 / nbullets;
@@ -948,28 +839,9 @@ class HandBase extends en.Mob {
     }
 
     public function cineStomp(): Void {
-        var cdInst: tool.Cooldown.CdInst;
         this.stopMove();
         var cd2: tool.Cooldown = this.cd;
-        var var19: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1067450368);
-        if (get2 == null || !(var19 < get2.frames) || !false) {
-            if (var19 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var19;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1067450368, var19);
-                    cd2.fastCheck.set(1067450368, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(1067450368, 99999.0 * this.cd.baseFps, false);
         this.collisionMode = CollisionMode.Normal;
     }
 
@@ -990,7 +862,6 @@ class HandBase extends en.Mob {
 
     public override function fixedUpdate(): Void {
         var cd2: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
         super.set_targetable(this.giant.isReady());
         this.moveToStep();
         super.fixedUpdate();
@@ -1001,12 +872,7 @@ class HandBase extends en.Mob {
                 this._level.viewport.bumpAng(1.57, 6.0);
                 super.cancelVelocities();
                 cd2 = this.cd;
-                get2 = cd2.fastCheck.get(1067450368);
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
+                cd2._unsetK(1067450368);
                 var audioTmp1 = this._level.lAudio;
                 var loaderTmp1 = hxd.Res.get_loader();
                 audioTmp1.playEventAt((cast loaderTmp1.loadCache("sfx/enm/enm_giant_stomp_hit.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
@@ -1086,9 +952,6 @@ class HandBase extends en.Mob {
         var var71: Float;
         var var17: Bool;
         var var22: Bool;
-        var var92: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var var105: Bool;
         if (this._team == null) {
             e = null;
@@ -1119,25 +982,7 @@ class HandBase extends en.Mob {
                 if (e1Cd.fastCheck.exists(var85)) {
                     var22 = true;
                 } else {
-                    var92 = Math.ffloor(cdBaseFps * 1000.0) / 1000.0;
-                    get2 = e1Cd.fastCheck.get(var85);
-                    if (get2 == null || !(var92 < get2.frames) || !false) {
-                        if (var92 <= 0.0 && get2 != null) {
-                            if (get2 != null) {
-                                e1Cd.cdList.remove(get2);
-                                get2.frames = 0.0;
-                                e1Cd.fastCheck.remove(get2.k);
-                            }
-                        } else {
-                            if (get2 != null) {
-                                get2.frames = var92;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(var85, var92);
-                                e1Cd.fastCheck.set(var85, cdInst);
-                                e1Cd.cdList.push(cdInst);
-                            }
-                        }
-                    }
+                    e1Cd._setF(var85, cdBaseFps, false);
                     var22 = false;
                 }
                 var105 = !var22;
@@ -1176,9 +1021,6 @@ class HandBase extends en.Mob {
         var var63: Float;
         var var18: Bool;
         var var23: Bool;
-        var var84: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var var97: Bool;
         if (this._team == null) {
             e = null;
@@ -1209,25 +1051,7 @@ class HandBase extends en.Mob {
                 if (e1Cd.fastCheck.exists(var77)) {
                     var23 = true;
                 } else {
-                    var84 = Math.ffloor(cdBaseFps * 1000.0) / 1000.0;
-                    get2 = e1Cd.fastCheck.get(var77);
-                    if (get2 == null || !(var84 < get2.frames) || !false) {
-                        if (var84 <= 0.0 && get2 != null) {
-                            if (get2 != null) {
-                                e1Cd.cdList.remove(get2);
-                                get2.frames = 0.0;
-                                e1Cd.fastCheck.remove(get2.k);
-                            }
-                        } else {
-                            if (get2 != null) {
-                                get2.frames = var84;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(var77, var84);
-                                e1Cd.fastCheck.set(var77, cdInst);
-                                e1Cd.cdList.push(cdInst);
-                            }
-                        }
-                    }
+                    e1Cd._setF(var77, cdBaseFps, false);
                     var23 = false;
                 }
                 var97 = !var23;
@@ -1251,58 +1075,21 @@ class HandBase extends en.Mob {
         var cdInst: tool.Cooldown.CdInst;
         var spr5: HSprite;
         var x2: Float;
-        var cd3: tool.Cooldown;
-        var var138: Float;
-        var var27: Bool;
-        var var19: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
-        var cd4: tool.Cooldown;
-        var var167: Float;
-        var var171: Bool;
-        var var24: Float;
-        var get4: tool.Cooldown.CdInst;
-        var cdInst3: tool.Cooldown.CdInst;
-        var cd5: tool.Cooldown;
-        var var195: Float;
-        var var199: Bool;
-        var var36: Float;
-        var get5: tool.Cooldown.CdInst;
-        var cdInst4: tool.Cooldown.CdInst;
         var var229: Float;
         var rotationTarget: Float;
         var r: Float;
         var var42: Float;
         var var39: Float;
-        var var244: Bool;
-        var var249: Float;
-        var get6: tool.Cooldown.CdInst;
-        var cdInst5: tool.Cooldown.CdInst;
         var spr6: HSprite;
         var spr7: HSprite;
         var var319: Float;
         var v: Float;
         var v1: Float;
         var curAnim: String;
-        var var367: Bool;
-        var get7: tool.Cooldown.CdInst;
-        var cdInst6: tool.Cooldown.CdInst;
         var chargingOldSkill2: OldSkill;
         var var410: Float;
-        var cd8: tool.Cooldown;
-        var var443: Float;
-        var var447: Bool;
-        var var452: Float;
-        var get8: tool.Cooldown.CdInst;
-        var cdInst7: tool.Cooldown.CdInst;
         var spr8: HSprite;
         var var487: Float;
-        var cd9: tool.Cooldown;
-        var var493: Float;
-        var var497: Bool;
-        var var502: Float;
-        var get9: tool.Cooldown.CdInst;
-        var cdInst8: tool.Cooldown.CdInst;
         var var559: String;
         super.postUpdate();
         var spr2: HSprite = this.spr;
@@ -1370,97 +1157,16 @@ class HandBase extends en.Mob {
                     spr5.posChanged = true;
                     spr5.x = x2 + var6;
                 }
-                cd3 = this.cd;
-                var138 = 0.03 * this.cd.baseFps;
-                if (cd3.fastCheck.exists(-1608515584)) {
-                    var27 = true;
-                } else {
-                    var19 = Math.ffloor(var138 * 1000.0);
-                    var19 /= 1000.0;
-                    get3 = cd3.fastCheck.get(-1608515584);
-                    if (get3 == null || !(var19 < get3.frames) || !false) {
-                        if (var19 <= 0.0 && get3 != null) {
-                            if (get3 != null) {
-                                cd3.cdList.remove(get3);
-                                get3.frames = 0.0;
-                                cd3.fastCheck.remove(get3.k);
-                            }
-                        } else {
-                            if (get3 != null) {
-                                get3.frames = var19;
-                            } else {
-                                cdInst2 = new tool.Cooldown.CdInst(-1608515584, var19);
-                                cd3.fastCheck.set(-1608515584, cdInst2);
-                                cd3.cdList.push(cdInst2);
-                            }
-                        }
-                    }
-                    var27 = false;
-                }
-                if (!var27) {
+                if (!this.cd._hasSetF(-1608515584, 0.03 * this.cd.baseFps, false)) {
                     tool.OnionSkin.fromEntity(this, null, 16737860, 0.4, 0.5);
                 }
             }
             if (this.cd.fastCheck.exists(1075838976)) {
-                cd4 = this.cd;
-                var167 = 0.03 * this.cd.baseFps;
-                if (cd4.fastCheck.exists(-1606418432)) {
-                    var171 = true;
-                } else {
-                    var24 = Math.ffloor(var167 * 1000.0);
-                    var24 /= 1000.0;
-                    get4 = cd4.fastCheck.get(-1606418432);
-                    if (get4 == null || !(var24 < get4.frames) || !false) {
-                        if (var24 <= 0.0 && get4 != null) {
-                            if (get4 != null) {
-                                cd4.cdList.remove(get4);
-                                get4.frames = 0.0;
-                                cd4.fastCheck.remove(get4.k);
-                            }
-                        } else {
-                            if (get4 != null) {
-                                get4.frames = var24;
-                            } else {
-                                cdInst3 = new tool.Cooldown.CdInst(-1606418432, var24);
-                                cd4.fastCheck.set(-1606418432, cdInst3);
-                                cd4.cdList.push(cdInst3);
-                            }
-                        }
-                    }
-                    var171 = false;
-                }
-                if (!var171) {
+                if (!this.cd._hasSetF(-1606418432, 0.03 * this.cd.baseFps, false)) {
                     this._level.fx.ghFrontShield(this, 52.800000000000004, 16737860);
                     this._level.fx.giantSparkTrail(this);
                 }
-                cd5 = this.cd;
-                var195 = 0.03 * this.cd.baseFps;
-                if (cd5.fastCheck.exists(-1608515584)) {
-                    var199 = true;
-                } else {
-                    var36 = Math.ffloor(var195 * 1000.0);
-                    var36 /= 1000.0;
-                    get5 = cd5.fastCheck.get(-1608515584);
-                    if (get5 == null || !(var36 < get5.frames) || !false) {
-                        if (var36 <= 0.0 && get5 != null) {
-                            if (get5 != null) {
-                                cd5.cdList.remove(get5);
-                                get5.frames = 0.0;
-                                cd5.fastCheck.remove(get5.k);
-                            }
-                        } else {
-                            if (get5 != null) {
-                                get5.frames = var36;
-                            } else {
-                                cdInst4 = new tool.Cooldown.CdInst(-1608515584, var36);
-                                cd5.fastCheck.set(-1608515584, cdInst4);
-                                cd5.cdList.push(cdInst4);
-                            }
-                        }
-                    }
-                    var199 = false;
-                }
-                if (!var199) {
+                if (!this.cd._hasSetF(-1608515584, 0.03 * this.cd.baseFps, false)) {
                     tool.OnionSkin.fromEntity(this, null, 16737860, 0.4, 0.5);
                 }
             }
@@ -1482,33 +1188,7 @@ class HandBase extends en.Mob {
                 r = var42;
             }
             this.setGlowAlpha(r, 1);
-            var cd6: tool.Cooldown = this.cd;
-            var39 = 0.03 * this.cd.baseFps;
-            if (cd6.fastCheck.exists(-1604321280)) {
-                var244 = true;
-            } else {
-                var249 = Math.ffloor(var39 * 1000.0) / 1000.0;
-                get6 = cd6.fastCheck.get(-1604321280);
-                if (get6 == null || !(var249 < get6.frames) || !false) {
-                    if (var249 <= 0.0 && get6 != null) {
-                        if (get6 != null) {
-                            cd6.cdList.remove(get6);
-                            get6.frames = 0.0;
-                            cd6.fastCheck.remove(get6.k);
-                        }
-                    } else {
-                        if (get6 != null) {
-                            get6.frames = var249;
-                        } else {
-                            cdInst5 = new tool.Cooldown.CdInst(-1604321280, var249);
-                            cd6.fastCheck.set(-1604321280, cdInst5);
-                            cd6.cdList.push(cdInst5);
-                        }
-                    }
-                }
-                var244 = false;
-            }
-            if (!var244) {
+            if (!this.cd._hasSetF(-1604321280, 0.03 * this.cd.baseFps, false)) {
                 spr6 = this.spr;
                 var42 = spr6.x + (1.0 + Math.random() * 2.0) * (Std.random(2) * 2 - 1);
                 spr6.posChanged = true;
@@ -1558,34 +1238,7 @@ class HandBase extends en.Mob {
         }
         this.glowFx.set_visible(curAnim == "leftHandClosed" || curAnim == "rightHandClosed");
         if ((this.curAction == en.mob.boss.giant.GHAction.GH_Stomp || this.curAction == en.mob.boss.giant.GHAction.GH_StompHell || this.curAction == en.mob.boss.giant.GHAction.GH_DoubleStomp) && (this.cd.fastCheck.exists(144703488) || super.isChargingSkill("stomp") || this.cd.fastCheck.exists(1080033280) || super.isChargingSkill("doubleStomp"))) {
-            var cd7: tool.Cooldown = this.cd;
-            var var363: Float = 0.03 * this.cd.baseFps;
-            if (cd7.fastCheck.exists(-1608515584)) {
-                var367 = true;
-            } else {
-                var42 = Math.ffloor(var363 * 1000.0);
-                var42 /= 1000.0;
-                get7 = cd7.fastCheck.get(-1608515584);
-                if (get7 == null || !(var42 < get7.frames) || !false) {
-                    if (var42 <= 0.0 && get7 != null) {
-                        if (get7 != null) {
-                            cd7.cdList.remove(get7);
-                            get7.frames = 0.0;
-                            cd7.fastCheck.remove(get7.k);
-                        }
-                    } else {
-                        if (get7 != null) {
-                            get7.frames = var42;
-                        } else {
-                            cdInst6 = new tool.Cooldown.CdInst(-1608515584, var42);
-                            cd7.fastCheck.set(-1608515584, cdInst6);
-                            cd7.cdList.push(cdInst6);
-                        }
-                    }
-                }
-                var367 = false;
-            }
-            if (!var367) {
+            if (!this.cd._hasSetF(-1608515584, 0.03 * this.cd.baseFps, false)) {
                 tool.OnionSkin.fromEntity(this, null, 16737860, 0.4, 0.5);
             }
         }
@@ -1601,65 +1254,13 @@ class HandBase extends en.Mob {
                 this.giant.fxChargeBulletGrid(this.__uid, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 128.0, r, 16737860);
             }
             if (super.isChargingSkill("shootGrid") || this.cd.fastCheck.exists(1082130432)) {
-                cd8 = this.cd;
-                var443 = 0.03 * this.cd.baseFps;
-                if (cd8.fastCheck.exists(-1602224128)) {
-                    var447 = true;
-                } else {
-                    var452 = Math.ffloor(var443 * 1000.0) / 1000.0;
-                    get8 = cd8.fastCheck.get(-1602224128);
-                    if (get8 == null || !(var452 < get8.frames) || !false) {
-                        if (var452 <= 0.0 && get8 != null) {
-                            if (get8 != null) {
-                                cd8.cdList.remove(get8);
-                                get8.frames = 0.0;
-                                cd8.fastCheck.remove(get8.k);
-                            }
-                        } else {
-                            if (get8 != null) {
-                                get8.frames = var452;
-                            } else {
-                                cdInst7 = new tool.Cooldown.CdInst(-1602224128, var452);
-                                cd8.fastCheck.set(-1602224128, cdInst7);
-                                cd8.cdList.push(cdInst7);
-                            }
-                        }
-                    }
-                    var447 = false;
-                }
-                if (!var447) {
+                if (!this.cd._hasSetF(-1602224128, 0.03 * this.cd.baseFps, false)) {
                     spr8 = this.spr;
                     var487 = spr8.x + (1.0 + Math.random() * 2.0) * (Std.random(2) * 2 - 1);
                     spr8.posChanged = true;
                     spr8.x = var487;
                 }
-                cd9 = this.cd;
-                var493 = 0.06 * this.cd.baseFps;
-                if (cd9.fastCheck.exists(897581056)) {
-                    var497 = true;
-                } else {
-                    var502 = Math.ffloor(var493 * 1000.0) / 1000.0;
-                    get9 = cd9.fastCheck.get(897581056);
-                    if (get9 == null || !(var502 < get9.frames) || !false) {
-                        if (var502 <= 0.0 && get9 != null) {
-                            if (get9 != null) {
-                                cd9.cdList.remove(get9);
-                                get9.frames = 0.0;
-                                cd9.fastCheck.remove(get9.k);
-                            }
-                        } else {
-                            if (get9 != null) {
-                                get9.frames = var502;
-                            } else {
-                                cdInst8 = new tool.Cooldown.CdInst(897581056, var502);
-                                cd9.fastCheck.set(897581056, cdInst8);
-                                cd9.cdList.push(cdInst8);
-                            }
-                        }
-                    }
-                    var497 = false;
-                }
-                if (!var497) {
+                if (!this.cd._hasSetF(897581056, 0.06 * this.cd.baseFps, false)) {
                     this.giant.fxBulletPortal((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 64.0, (this.right ? -1 : 1), 16737860);
                 }
             }
@@ -1714,7 +1315,6 @@ class HandBase extends en.Mob {
 
     public function startAction(action: en.mob.boss.giant.GHAction): Void {
         var targetX: Int;
-        var cdInst: tool.Cooldown.CdInst;
         var var87: Int;
         var var118: Int;
         this.move.stop();
@@ -1734,25 +1334,7 @@ class HandBase extends en.Mob {
                 targetX = (this.giant.combatZoneCXMid + (this.right ? 2 : -2)) * 24;
                 this.moveTo(targetX, (this.giant.combatZoneCYMax - 1 - 5) * 24, 0.25, null);
                 var cd2: tool.Cooldown = this.cd;
-                var var66: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-                var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1084227584);
-                if (get2 == null || !(var66 < get2.frames) || !false) {
-                    if (var66 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var66;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(1084227584, var66);
-                            cd2.fastCheck.set(1084227584, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
+                cd2._setF(1084227584, 99999.0 * this.cd.baseFps, false);
             case GH_Swipe:
                 if (this.right) {
                     var87 = (this.giant.combatZoneCXMax - 1) * 24;
@@ -1818,7 +1400,6 @@ class HandBase extends en.Mob {
         var var268: Bool;
         var var287: (Void -> Void);
         var cd2: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
         var oldSkill: OldSkill;
         this.hasGravity = false;
         if (this.cd.fastCheck.exists(1088421888)) {
@@ -1914,12 +1495,7 @@ class HandBase extends en.Mob {
                 this._level.viewport.shakeS(0.0, 2.0, 1.5);
                 this._level.viewport.bumpAng(1.57, 4.0);
                 cd2 = this.cd;
-                get2 = cd2.fastCheck.get(144703488);
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
+                cd2._unsetK(144703488);
                 super.lockAiS(inf.lockAiAfter);
                 super.cancelVelocities();
                 this.delayer.addS("resetAction", this.resetAction, inf.lockAiAfter);
@@ -1934,19 +1510,13 @@ class HandBase extends en.Mob {
 
     public function updateSwipe(): Void {
         var cd2: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
         this.hasGravity = false;
         if (this.cd.fastCheck.exists(1075838976)) {
             var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("swipe");
             var dir: Int = (this.right ? -1 : 1);
             if (dir > 0 && (this.cx + this.xr) * 24.0 >= (this.giant.combatZoneCXMax - 2) * 24 || dir < 0 && (this.giant.combatZoneCXMin + 2) * 24 >= (this.cx + this.xr) * 24.0) {
                 cd2 = this.cd;
-                get2 = cd2.fastCheck.get(1075838976);
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
+                cd2._unsetK(1075838976);
                 super.lockAiS(inf.lockAiAfter);
                 super.cancelVelocities();
                 this.stopMove();
@@ -2319,7 +1889,6 @@ class HandBase extends en.Mob {
     }
 
     public static function __anon_30260(arg0: __ClosureCtx_15468, dir: Float): Void {
-        var cdInst: tool.Cooldown.CdInst;
         var anyBullet: Bool;
         var var55: en.mob.boss.giant.HandBase;
         var shootGrid2: en.mob.boss.giant.HandBase.ShootGridPattern;
@@ -2330,25 +1899,7 @@ class HandBase extends en.Mob {
         var shootGrid4: en.mob.boss.giant.HandBase.ShootGridPattern;
         var delay: Float;
         var cd3: tool.Cooldown = (switch (arg0) { case __ClosureCtx_15468.Ctx(__param, _, _, _, _): __param; }).cd;
-        var var38: Float = Math.ffloor(Math.POSITIVE_INFINITY * (switch (arg0) { case __ClosureCtx_15468.Ctx(__param, _, _, _, _): __param; }).cd.baseFps * 1000.0) / 1000.0;
-        var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(1082130432);
-        if (get3 == null || !(var38 < get3.frames) || !false) {
-            if (var38 <= 0.0 && get3 != null) {
-                if (get3 != null) {
-                    cd3.cdList.remove(get3);
-                    get3.frames = 0.0;
-                    cd3.fastCheck.remove(get3.k);
-                }
-            } else {
-                if (get3 != null) {
-                    get3.frames = var38;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1082130432, var38);
-                    cd3.fastCheck.set(1082130432, cdInst);
-                    cd3.cdList.push(cdInst);
-                }
-            }
-        }
+        cd3._setF(1082130432, Math.POSITIVE_INFINITY * (switch (arg0) { case __ClosureCtx_15468.Ctx(__param, _, _, _, _): __param; }).cd.baseFps, false);
         var speed: Null<Float> = (switch (arg0) { case __ClosureCtx_15468.Ctx(_, _, _, __param, _): __param; }).props.speed;
         var delayQ: Float = 1.0 / cast(speed, Float);
         var maxDelay: Float = 0.0;
@@ -2405,12 +1956,7 @@ class HandBase extends en.Mob {
         }
         (switch (arg0) { case __ClosureCtx_15468.Ctx(__param, _, _, _, _): __param; }).delayer.addS("shootBall", function() {
         var cd2: tool.Cooldown = (switch (arg0) { case __ClosureCtx_15468.Ctx(__param, _, _, _, _): __param; }).cd;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1082130432);
-        if (get2 != null) {
-            cd2.cdList.remove(get2);
-            get2.frames = 0.0;
-            cd2.fastCheck.remove(get2.k);
-        }
+        cd2._unsetK(1082130432);
         (switch (arg0) { case __ClosureCtx_15468.Ctx(__param, _, _, _, _): __param; }).lockAiS((switch (arg0) { case __ClosureCtx_15468.Ctx(_, _, _, __param, _): __param; }).lockAiAfter);
         (switch (arg0) { case __ClosureCtx_15468.Ctx(__param, _, _, _, _): __param; }).delayer.addS("resetAction", (switch (arg0) { case __ClosureCtx_15468.Ctx(__param, _, _, _, _): __param; }).resetAction, (switch (arg0) { case __ClosureCtx_15468.Ctx(_, _, _, __param, _): __param; }).lockAiAfter);
     }, maxDelay);

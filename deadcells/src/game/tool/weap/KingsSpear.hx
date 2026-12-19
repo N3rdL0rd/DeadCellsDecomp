@@ -71,11 +71,7 @@ class KingsSpear extends tool.Cooldown.Weapon {
 
     public override function hitFromWeapon(e: Entity, _cycle: Int = -1): Void {
         var var13: String;
-        var cdInst: tool.Cooldown.CdInst;
         var ownerCd2: tool.Cooldown;
-        var var97: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         super.hitFromWeapon(e, _cycle);
         var item3: tool.InventItem = this.item;
         if (item3._itemData == null) {
@@ -117,25 +113,7 @@ class KingsSpear extends tool.Cooldown.Weapon {
         tool.atk.AttackUtils.hit(atk, e);
         if (e.life <= 0) {
             var ownerCd: tool.Cooldown = this.owner.cd;
-            var var60: Float = Math.ffloor(cast(inf.props.duration2, Float) * this.owner.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = ownerCd.fastCheck.get(1545601024);
-            if (get2 == null || !(var60 < get2.frames) || !false) {
-                if (var60 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        ownerCd.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        ownerCd.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var60;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(1545601024, var60);
-                        ownerCd.fastCheck.set(1545601024, cdInst);
-                        ownerCd.cdList.push(cdInst);
-                    }
-                }
-            }
+            ownerCd._setF(1545601024, cast(inf.props.duration2, Float) * this.owner.cd.baseFps, false);
             if (Std.is(e, en.Mob)) {
                 this.recentDeaths++;
             }
@@ -143,25 +121,7 @@ class KingsSpear extends tool.Cooldown.Weapon {
             if (recentDeaths2 == inf.props.count) {
                 this.owner._level.fx.kingsSpearPowerUp(this.owner);
                 ownerCd2 = this.owner.cd;
-                var97 = Math.ffloor(cast(inf.props.duration, Float) * this.owner.cd.baseFps * 1000.0) / 1000.0;
-                get3 = ownerCd2.fastCheck.get(1543503872);
-                if (get3 == null || !(var97 < get3.frames) || !false) {
-                    if (var97 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            ownerCd2.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            ownerCd2.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var97;
-                        } else {
-                            cdInst2 = new tool.Cooldown.CdInst(1543503872, var97);
-                            ownerCd2.fastCheck.set(1543503872, cdInst2);
-                            ownerCd2.cdList.push(cdInst2);
-                        }
-                    }
-                }
+                ownerCd2._setF(1543503872, cast(inf.props.duration, Float) * this.owner.cd.baseFps, false);
                 this.setWeaponGlow();
                 super.setCritFeedback(inf.props.duration);
                 this.recentDeaths = 0;

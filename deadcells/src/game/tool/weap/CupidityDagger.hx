@@ -105,27 +105,8 @@ class CupidityDagger extends tool.Cooldown.Weapon {
     }
 
     public function onOwnerGainedMoney(v: Int): Void {
-        var cdInst: tool.Cooldown.CdInst;
         var ownerCd: tool.Cooldown = this.owner.cd;
-        var var24: Float = Math.ffloor(cast(this.itemInf.props.duration, Float) * this.owner.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = ownerCd.fastCheck.get(1306525696);
-        if (get2 == null || !(var24 < get2.frames) || !false) {
-            if (var24 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    ownerCd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    ownerCd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var24;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1306525696, var24);
-                    ownerCd.fastCheck.set(1306525696, cdInst);
-                    ownerCd.cdList.push(cdInst);
-                }
-            }
-        }
+        ownerCd._setF(1306525696, cast(this.itemInf.props.duration, Float) * this.owner.cd.baseFps, false);
         super.setCritFeedback(this.itemInf.props.duration);
     }
 

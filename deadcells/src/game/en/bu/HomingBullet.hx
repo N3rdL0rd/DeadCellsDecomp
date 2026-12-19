@@ -11,7 +11,6 @@ class HomingBullet extends en.Bullet {
     public var ang: Float;
 
     public function new(from: Entity, target: Entity, atk: tool.atk.AttackData, ang: Float, spd: Float = 1.0, spriteName: String = "smallArrow", lifeDuration: Float) {
-        var cdInst: tool.Cooldown.CdInst;
         super(from, atk, ang, 0.0, spriteName);
         this.target = target;
         this.speed = spd;
@@ -19,25 +18,7 @@ class HomingBullet extends en.Bullet {
         this.hasGravity = false;
         this.maxDist = 99999.0;
         var cd2: tool.Cooldown = this.cd;
-        var var29: Float = Math.ffloor(lifeDuration * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(700448768);
-        if (get2 == null || !(var29 < get2.frames) || !false) {
-            if (var29 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var29;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(700448768, var29);
-                    cd2.fastCheck.set(700448768, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(700448768, lifeDuration * this.cd.baseFps, false);
     }
 
     public override function fixedUpdate(): Void {

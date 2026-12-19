@@ -87,9 +87,6 @@ class TickPriest extends en.inter.Npc {
         var cd3: tool.Cooldown;
         var get2: tool.Cooldown.CdInst;
         var var20: Float;
-        var var98: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         super.onActivate(by, lp);
         if (this.sacrificed) {
             var sid2: Int = this.sid;
@@ -136,25 +133,7 @@ class TickPriest extends en.inter.Npc {
                 } else {
                     var20 = get2.frames;
                 }
-                var98 = Math.ffloor(var20 / this.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
-                get3 = cd2.fastCheck.get(226492416);
-                if (get3 == null || !(var98 < get3.frames) || !false) {
-                    if (var98 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            cd2.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            cd2.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var98;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(226492416, var98);
-                            cd2.fastCheck.set(226492416, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
+                cd2._setF(226492416, var20 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                 this.lastSay.hideBg();
                 this.lastSay.tf.set_textColor(16777215);
             }
@@ -166,16 +145,10 @@ class TickPriest extends en.inter.Npc {
         var cd3: tool.Cooldown;
         var get2: tool.Cooldown.CdInst;
         var var20: Float;
-        var var41: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var cd4: tool.Cooldown;
         var cd5: tool.Cooldown;
         var get4: tool.Cooldown.CdInst;
         var var98: Float;
-        var var110: Float;
-        var get5: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         super.onGreet(h);
         if (this.progress == 0) {
             var var27: String = GetText.inlineL113(Lang.t, "Un nouveau disciple !", null);
@@ -190,25 +163,7 @@ class TickPriest extends en.inter.Npc {
                     } else {
                         var20 = get2.frames;
                     }
-                    var41 = Math.ffloor(var20 / this.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
-                    get3 = cd2.fastCheck.get(226492416);
-                    if (get3 == null || !(var41 < get3.frames) || !false) {
-                        if (var41 <= 0.0 && get3 != null) {
-                            if (get3 != null) {
-                                cd2.cdList.remove(get3);
-                                get3.frames = 0.0;
-                                cd2.fastCheck.remove(get3.k);
-                            }
-                        } else {
-                            if (get3 != null) {
-                                get3.frames = var41;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(226492416, var41);
-                                cd2.fastCheck.set(226492416, cdInst);
-                                cd2.cdList.push(cdInst);
-                            }
-                        }
-                    }
+                    cd2._setF(226492416, var20 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                     this.lastSay.hideBg();
                     this.lastSay.tf.set_textColor(16777215);
                 }
@@ -233,25 +188,7 @@ class TickPriest extends en.inter.Npc {
                     } else {
                         var98 = get4.frames;
                     }
-                    var110 = Math.ffloor(var98 / this.cd.baseFps * 0.7 * cd5.baseFps * 1000.0) / 1000.0;
-                    get5 = cd4.fastCheck.get(226492416);
-                    if (get5 == null || !(var110 < get5.frames) || !false) {
-                        if (var110 <= 0.0 && get5 != null) {
-                            if (get5 != null) {
-                                cd4.cdList.remove(get5);
-                                get5.frames = 0.0;
-                                cd4.fastCheck.remove(get5.k);
-                            }
-                        } else {
-                            if (get5 != null) {
-                                get5.frames = var110;
-                            } else {
-                                cdInst2 = new tool.Cooldown.CdInst(226492416, var110);
-                                cd4.fastCheck.set(226492416, cdInst2);
-                                cd4.cdList.push(cdInst2);
-                            }
-                        }
-                    }
+                    cd4._setF(226492416, var98 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                     this.lastSay.hideBg();
                     this.lastSay.tf.set_textColor(16777215);
                 }
@@ -264,10 +201,6 @@ class TickPriest extends en.inter.Npc {
         var cd3: tool.Cooldown;
         var get2: tool.Cooldown.CdInst;
         var var18: Float;
-        var var42: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var var30: String = GetText.inlineL113(Lang.t, "LE SACRIFICE !", null);
         if (this.life > 0 && !this.destroyed) {
             super.say(var30, null, null, null);
@@ -280,49 +213,13 @@ class TickPriest extends en.inter.Npc {
                 } else {
                     var18 = get2.frames;
                 }
-                var42 = Math.ffloor(var18 / this.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
-                get3 = cd2.fastCheck.get(226492416);
-                if (get3 == null || !(var42 < get3.frames) || !false) {
-                    if (var42 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            cd2.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            cd2.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var42;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(226492416, var42);
-                            cd2.fastCheck.set(226492416, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
+                cd2._setF(226492416, var18 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                 this.lastSay.hideBg();
                 this.lastSay.tf.set_textColor(16777215);
             }
         }
         var cd4: tool.Cooldown = this.cd;
-        var var72: Float = Math.ffloor(2.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get4: tool.Cooldown.CdInst = cd4.fastCheck.get(876609536);
-        if (get4 == null || !(var72 < get4.frames) || !false) {
-            if (var72 <= 0.0 && get4 != null) {
-                if (get4 != null) {
-                    cd4.cdList.remove(get4);
-                    get4.frames = 0.0;
-                    cd4.fastCheck.remove(get4.k);
-                }
-            } else {
-                if (get4 != null) {
-                    get4.frames = var72;
-                } else {
-                    cdInst2 = new tool.Cooldown.CdInst(876609536, var72);
-                    cd4.fastCheck.set(876609536, cdInst2);
-                    cd4.cdList.push(cdInst2);
-                }
-            }
-        }
+        cd4._setF(876609536, 2.0 * this.cd.baseFps, false);
         if (!this.sacrificed) {
             this.sacrificed = true;
             this._level.game.user.story.incNpcProgress(this.npcId);

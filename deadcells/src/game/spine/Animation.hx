@@ -1332,13 +1332,7 @@ class IkConstraintTimeline extends spine.Animation.CurveTimeline {
     }
 
     public override function apply(skeleton: spine.Skeleton, lastTime: Float, time: Float, events: Array<spine.Event>, alpha: Float, pose: Int, direction: Int): Void {
-        var constraintMix: Float;
-        var var39: Float;
-        var dataMix: Float;
-        var var65: Float;
         var var69: Int;
-        var constraintMix2: Float;
-        var var89: Float;
         var var146: Int;
         var constraint: spine.IkConstraint = skeleton.ikConstraints[this.ikConstraintIndex];
         var frames: Array<Float> = this.frames;

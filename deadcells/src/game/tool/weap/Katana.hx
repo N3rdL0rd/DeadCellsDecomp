@@ -70,7 +70,6 @@ class Katana extends tool.Cooldown.Weapon {
         var var120: Float;
         var ownerDir: Int;
         var var125: Float;
-        var cdInst: tool.Cooldown.CdInst;
         var owner6: en.Hero;
         var owner7: en.Hero;
         var e: tool.Team.TeamIterator;
@@ -122,25 +121,7 @@ class Katana extends tool.Cooldown.Weapon {
             this.owner._level.fx.playWeaponFx(this.owner, "fxBeheadedKatanaA", 1.0, null, null, null);
             var ownerCd: tool.Cooldown = this.owner.cd;
             var ownerCd2: tool.Cooldown = this.owner.cd;
-            var var143: Float = Math.ffloor(cast(super.get_curSkillInf().props.duration, Float) * ownerCd2.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = ownerCd.fastCheck.get(1038090240);
-            if (get2 == null || !(var143 < get2.frames) || !false) {
-                if (var143 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        ownerCd.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        ownerCd.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var143;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(1038090240, var143);
-                        ownerCd.fastCheck.set(1038090240, cdInst);
-                        ownerCd.cdList.push(cdInst);
-                    }
-                }
-            }
+            ownerCd._setF(1038090240, cast(super.get_curSkillInf().props.duration, Float) * ownerCd2.baseFps, false);
             this.owner.lockControlsS(0.7);
             super.setCritFeedback(0.7);
         } else {
@@ -1120,42 +1101,12 @@ class Katana extends tool.Cooldown.Weapon {
     }
 
     public function dynamicChargeExecute(): Void {
-        var var51: CdInst;
         var var82: (Void -> Void);
         if (this.nextIsChargeAtk) {
             this.owner.lockControlFromSkill(super.get_curSkillInf().lockCtrlAfter);
             var cd2: Pkg_libs_Cooldown = super.get_curSkill().cd;
             var cd3: Pkg_libs_Cooldown = super.get_curSkill().cd;
-            var var33: Float = Math.ffloor(super.get_curSkillInf().hitFrame / 30.0 * cd3.baseFps * 1000.0) / 1000.0;
-            var var13: CdInst = cd2._getCdObject(524288000);
-            if (var13 == null || !(var33 < var13.frames) || !false) {
-                if (var33 <= 0.0) {
-                    if (var13 != null) {
-                        cd2.cdList.remove(var13);
-                        var13.frames = 0.0;
-                        var13.cb = null;
-                        cd2.fastCheck.remove(var13.k);
-                    }
-                } else {
-                    cd2.fastCheck.set(524288000, true);
-                    if (var13 != null) {
-                        var13.frames = var33;
-                    } else {
-                        cd2.cdList.push(new CdInst(524288000, var33));
-                    }
-                }
-                if (null != null) {
-                    if (var33 <= 0.0) {
-                        (null : () -> Dynamic)();
-                    } else {
-                        var51 = cd2._getCdObject(524288000);
-                        if (var51 == null) {
-                            throw 'cannot bind onComplete(${524288000}): cooldown ${524288000} isn\'t running';
-                        }
-                        var51.cb = null;
-                    }
-                }
-            }
+            cd2._setCd(524288000, super.get_curSkillInf().hitFrame / 30.0 * cd3.baseFps, null);
             var var66: CdInst = super.get_curSkill().cd._getCdObject(524288000);
             if (var66 == null) {
                 throw 'cannot bind onComplete(${524288000}): cooldown ${524288000} isn\'t running';

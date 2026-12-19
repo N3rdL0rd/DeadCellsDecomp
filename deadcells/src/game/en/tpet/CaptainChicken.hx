@@ -31,7 +31,6 @@ class CaptainChicken extends en.TwitchPet {
     public var displayName: String;
 
     public function new(lvl: pr.Level, p: Entity, u: String, dname: String) {
-        var cdInst: tool.Cooldown.CdInst;
         this.delayedDirVal = 0;
         this.color = 2415519;
         super(lvl, p.cx, p.cy, p);
@@ -41,25 +40,7 @@ class CaptainChicken extends en.TwitchPet {
         this.tx = (this.cx + this.xr) * 24.0;
         this.ty = (this.cy + this.yr) * 24.0;
         var cd2: tool.Cooldown = this.cd;
-        var var38: Float = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(689963008);
-        if (get2 == null || !(var38 < get2.frames) || !false) {
-            if (var38 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var38;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(689963008, var38);
-                    cd2.fastCheck.set(689963008, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(689963008, 0.5 * this.cd.baseFps, false);
         this.stopFlight();
     }
 
@@ -80,7 +61,6 @@ class CaptainChicken extends en.TwitchPet {
 
     public override function say(str: String, bgCol: Null<Int>, offsetX: Null<Int>, offsetY: Null<Int>): Void {
         var var16: Float;
-        var cdInst: tool.Cooldown.CdInst;
         super.say(str, bgCol, null, null);
         if (this.lastSay != null) {
             var cd2: tool.Cooldown = this.cd;
@@ -91,25 +71,7 @@ class CaptainChicken extends en.TwitchPet {
             } else {
                 var16 = get2.frames;
             }
-            var var33: Float = Math.ffloor((var16 / this.cd.baseFps + 2.0) * cd3.baseFps * 1000.0) / 1000.0;
-            var get3: tool.Cooldown.CdInst = cd2.fastCheck.get(226492416);
-            if (get3 == null || !(var33 < get3.frames) || !false) {
-                if (var33 <= 0.0 && get3 != null) {
-                    if (get3 != null) {
-                        cd2.cdList.remove(get3);
-                        get3.frames = 0.0;
-                        cd2.fastCheck.remove(get3.k);
-                    }
-                } else {
-                    if (get3 != null) {
-                        get3.frames = var33;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(226492416, var33);
-                        cd2.fastCheck.set(226492416, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(226492416, (var16 / this.cd.baseFps + 2.0) * cd3.baseFps, false);
             this.lastSay.tf.set_textColor(9883358);
         }
     }
@@ -372,27 +334,8 @@ class CaptainChicken extends en.TwitchPet {
     }
 
     public function startFlight(): Void {
-        var cdInst: tool.Cooldown.CdInst;
         var cd2: tool.Cooldown = this.cd;
-        var var20: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(838860800);
-        if (get2 == null || !(var20 < get2.frames) || !false) {
-            if (var20 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var20;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(838860800, var20);
-                    cd2.fastCheck.set(838860800, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(838860800, 99999.0 * this.cd.baseFps, false);
         this.collisionMode = CollisionMode.None;
         this.frict = 0.8;
         this.dx *= 0.3;
@@ -402,12 +345,7 @@ class CaptainChicken extends en.TwitchPet {
 
     public function stopFlight(): Void {
         var cd2: tool.Cooldown = this.cd;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(838860800);
-        if (get2 != null) {
-            cd2.cdList.remove(get2);
-            get2.frames = 0.0;
-            cd2.fastCheck.remove(get2.k);
-        }
+        cd2._unsetK(838860800);
         this.collisionMode = CollisionMode.Normal;
         this.frict = 0.9;
         if (this.spr != null) {
@@ -510,31 +448,12 @@ class CaptainChicken extends en.TwitchPet {
     }
 
     public function delayedDir(d: Int): Void {
-        var cdInst: tool.Cooldown.CdInst;
         if (this.dir == d || d == this.delayedDirVal || d == 0) {
             return;
         }
         this.delayedDirVal = d;
         var cd2: tool.Cooldown = this.cd;
-        var var21: Float = Math.ffloor(0.1 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1218445312);
-        if (get2 == null || !(var21 < get2.frames) || !false) {
-            if (var21 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var21;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1218445312, var21);
-                    cd2.fastCheck.set(1218445312, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(1218445312, 0.1 * this.cd.baseFps, false);
     }
 
     public override function onCooldownEnd(k: String, subIndex: Int): Void {
@@ -722,9 +641,6 @@ class CaptainChicken extends en.TwitchPet {
         var var285: Bool;
         var cd5: tool.Cooldown;
         var var44: Bool;
-        var var296: Float;
-        var get5: tool.Cooldown.CdInst;
-        var cdInst3: tool.Cooldown.CdInst;
         var parent4: Entity;
         var var365: Float;
         var parent3: Entity;
@@ -748,13 +664,6 @@ class CaptainChicken extends en.TwitchPet {
         var var502: Float;
         var target2: Entity;
         var var535: Int;
-        var cd6: tool.Cooldown;
-        var var572: Float;
-        var var576: Bool;
-        var var581: Float;
-        var get6: tool.Cooldown.CdInst;
-        var cdInst4: tool.Cooldown.CdInst;
-        var var602: Bool;
         var gameHero3: en.Hero;
         var var616: Bool;
         var target: Entity;
@@ -988,7 +897,6 @@ class CaptainChicken extends en.TwitchPet {
         var var1338: Float;
         var var1344: Bool;
         var cd7: tool.Cooldown;
-        var get7: tool.Cooldown.CdInst;
         var var98: Array<Float>;
         var dps: Float;
         var var1375: Float;
@@ -1022,13 +930,7 @@ class CaptainChicken extends en.TwitchPet {
         var var1603: Int;
         var a: tool.atk.AttackData;
         var cd8: tool.Cooldown;
-        var var1641: Float;
-        var get8: tool.Cooldown.CdInst;
-        var cdInst5: tool.Cooldown.CdInst;
         var cd9: tool.Cooldown;
-        var var1671: Float;
-        var get9: tool.Cooldown.CdInst;
-        var cdInst6: tool.Cooldown.CdInst;
         this.hasGravity = !this.cd.fastCheck.exists(838860800) && !this.cd.fastCheck.exists(1220542464);
         super.fixedUpdate();
         if (!this.cd.fastCheck.exists(838860800)) {
@@ -1182,25 +1084,7 @@ class CaptainChicken extends en.TwitchPet {
                     if (cd5.fastCheck.exists(694157312)) {
                         var44 = true;
                     } else {
-                        var296 = Math.ffloor(var20 * 1000.0) / 1000.0;
-                        get5 = cd5.fastCheck.get(694157312);
-                        if (get5 == null || !(var296 < get5.frames) || !false) {
-                            if (var296 <= 0.0 && get5 != null) {
-                                if (get5 != null) {
-                                    cd5.cdList.remove(get5);
-                                    get5.frames = 0.0;
-                                    cd5.fastCheck.remove(get5.k);
-                                }
-                            } else {
-                                if (get5 != null) {
-                                    get5.frames = var296;
-                                } else {
-                                    cdInst3 = new tool.Cooldown.CdInst(694157312, var296);
-                                    cd5.fastCheck.set(694157312, cdInst3);
-                                    cd5.cdList.push(cdInst3);
-                                }
-                            }
-                        }
+                        cd5._setF(694157312, var20, false);
                         var44 = false;
                     }
                     if (!var44) {
@@ -1316,38 +1200,7 @@ class CaptainChicken extends en.TwitchPet {
                 var535 = ((this.cx + this.xr) * 24.0 + 5.0 < this.tx ? 1 : (this.tx < (this.cx + this.xr) * 24.0 - 5.0 ? -1 : 0));
             }
             this.delayedDir(var535);
-            if (this._level.game.hasGameplayMod(GameplayMod.ChickenLightning)) {
-                cd6 = this.cd;
-                var572 = 0.2 * this.cd.baseFps;
-                if (cd6.fastCheck.exists(1224736768)) {
-                    var576 = true;
-                } else {
-                    var581 = Math.ffloor(var572 * 1000.0) / 1000.0;
-                    get6 = cd6.fastCheck.get(1224736768);
-                    if (get6 == null || !(var581 < get6.frames) || !false) {
-                        if (var581 <= 0.0 && get6 != null) {
-                            if (get6 != null) {
-                                cd6.cdList.remove(get6);
-                                get6.frames = 0.0;
-                                cd6.fastCheck.remove(get6.k);
-                            }
-                        } else {
-                            if (get6 != null) {
-                                get6.frames = var581;
-                            } else {
-                                cdInst4 = new tool.Cooldown.CdInst(1224736768, var581);
-                                cd6.fastCheck.set(1224736768, cdInst4);
-                                cd6.cdList.push(cdInst4);
-                            }
-                        }
-                    }
-                    var576 = false;
-                }
-                var602 = !var576;
-            } else {
-                var602 = false;
-            }
-            if (var602 && !this.cd.fastCheck.exists(689963008) && this._level.game.hero != null) {
+            if (this._level.game.hasGameplayMod(GameplayMod.ChickenLightning) && !this.cd._hasSetF(1224736768, 0.2 * this.cd.baseFps, false) && !this.cd.fastCheck.exists(689963008) && this._level.game.hero != null) {
                 gameHero3 = this._level.game.hero;
                 var616 = gameHero3.life > 0 && !gameHero3.destroyed;
             } else {
@@ -2088,12 +1941,7 @@ class CaptainChicken extends en.TwitchPet {
                 }
                 if (target != null) {
                     cd7 = this.cd;
-                    get7 = cd7.fastCheck.get(1216348160);
-                    if (get7 != null) {
-                        cd7.cdList.remove(get7);
-                        get7.frames = 0.0;
-                        cd7.fastCheck.remove(get7.k);
-                    }
+                    cd7._unsetK(1216348160);
                     var98 = [100.0];
                     if (var98.length == 1) {
                         if (Cdb.NO_RANDOM) {
@@ -2212,47 +2060,11 @@ class CaptainChicken extends en.TwitchPet {
                     tool.atk.AttackUtils.hit(a, target);
                     this._level.fx.lightningBoltWhip((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, target.get_headX(), target.get_headY(), 4.0 + Math.random() * 6.0, 15571756, 2944464, a.isSuccess());
                     cd8 = this.cd;
-                    var1641 = Math.ffloor(0.7 * this.cd.baseFps * 1000.0) / 1000.0;
-                    get8 = cd8.fastCheck.get(689963008);
-                    if (get8 == null || !(var1641 < get8.frames) || !false) {
-                        if (var1641 <= 0.0 && get8 != null) {
-                            if (get8 != null) {
-                                cd8.cdList.remove(get8);
-                                get8.frames = 0.0;
-                                cd8.fastCheck.remove(get8.k);
-                            }
-                        } else {
-                            if (get8 != null) {
-                                get8.frames = var1641;
-                            } else {
-                                cdInst5 = new tool.Cooldown.CdInst(689963008, var1641);
-                                cd8.fastCheck.set(689963008, cdInst5);
-                                cd8.cdList.push(cdInst5);
-                            }
-                        }
-                    }
+                    cd8._setF(689963008, 0.7 * this.cd.baseFps, false);
                     super.cancelVelocities();
                     super.lockAiS(0.2);
                     cd9 = this.cd;
-                    var1671 = Math.ffloor(0.2 * this.cd.baseFps * 1000.0) / 1000.0;
-                    get9 = cd9.fastCheck.get(1220542464);
-                    if (get9 == null || !(var1671 < get9.frames) || !false) {
-                        if (var1671 <= 0.0 && get9 != null) {
-                            if (get9 != null) {
-                                cd9.cdList.remove(get9);
-                                get9.frames = 0.0;
-                                cd9.fastCheck.remove(get9.k);
-                            }
-                        } else {
-                            if (get9 != null) {
-                                get9.frames = var1671;
-                            } else {
-                                cdInst6 = new tool.Cooldown.CdInst(1220542464, var1671);
-                                cd9.fastCheck.set(1220542464, cdInst6);
-                                cd9.cdList.push(cdInst6);
-                            }
-                        }
-                    }
+                    cd9._setF(1220542464, 0.2 * this.cd.baseFps, false);
                 }
             }
         }

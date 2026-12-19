@@ -71,30 +71,11 @@ class CollectorPanelNpc extends en.inter.Npc {
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
-        var cdInst: tool.Cooldown.CdInst;
         super.onActivate(by, lp);
         super.closeSay();
         this.openPanel();
         var cd2: tool.Cooldown = this.cd;
-        var var20: Float = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(522190848);
-        if (get2 == null || !(var20 < get2.frames) || !false) {
-            if (var20 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var20;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(522190848, var20);
-                    cd2.fastCheck.set(522190848, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(522190848, 0.3 * this.cd.baseFps, false);
     }
 
     public override function onGreet(h: en.Hero): Void {
@@ -107,11 +88,6 @@ class CollectorPanelNpc extends en.inter.Npc {
         var var27: Float;
         var var33: Float;
         var var46: Float;
-        var var18: Bool;
-        var var60: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var76: Bool;
         super.fixedUpdate();
         var gameHero: en.Hero = this._level.game.hero;
         if (gameHero == null) {
@@ -126,38 +102,7 @@ class CollectorPanelNpc extends en.inter.Npc {
             }
             var5 = Math.sqrt(var27);
         }
-        if (var5 <= 15.0) {
-            var cd2: tool.Cooldown = this.cd;
-            var var54: Float = 2.0 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(522190848)) {
-                var18 = true;
-            } else {
-                var60 = Math.ffloor(var54 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(522190848);
-                if (get2 == null || !(var60 < get2.frames) || !false) {
-                    if (var60 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var60;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(522190848, var60);
-                            cd2.fastCheck.set(522190848, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var18 = false;
-            }
-            var76 = !var18;
-        } else {
-            var76 = false;
-        }
-        if (var76) {
+        if (var5 <= 15.0 && !this.cd._hasSetF(522190848, 2.0 * this.cd.baseFps, false)) {
             if (this._level.game.hero.cells > 0 && this._level.game.user.itemMeta.hasItemToUnlock() || this._level.game.hero.blueprints.length != 0) {
                 this.setDoor(false);
             } else {

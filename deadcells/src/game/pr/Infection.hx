@@ -224,12 +224,7 @@ class Infection extends Process {
         this.gracePeriodSources.remove(mob);
         if (mob.cd != null) {
             var mobCd: tool.Cooldown = mob.cd;
-            var get2: tool.Cooldown.CdInst = mobCd.fastCheck.get(109051904);
-            if (get2 != null) {
-                mobCd.cdList.remove(get2);
-                get2.frames = 0.0;
-                mobCd.fastCheck.remove(get2.k);
-            }
+            mobCd._unsetK(109051904);
         }
     }
 }

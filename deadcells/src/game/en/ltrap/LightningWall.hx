@@ -534,29 +534,10 @@ class LightningWall extends en.LevelTrap {
     }
 
     public override function onCooldownEnd(k: String, subIndex: Int): Void {
-        var cdInst: tool.Cooldown.CdInst;
         super.onCooldownEnd(k, subIndex);
         if (k == "charging") {
             var cd2: tool.Cooldown = this.cd;
-            var var21: Float = Math.ffloor((cast 99999) * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(721420288);
-            if (get2 == null || !(var21 < get2.frames) || !false) {
-                if (var21 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var21;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(721420288, var21);
-                        cd2.fastCheck.set(721420288, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(721420288, (cast 99999) * this.cd.baseFps, false);
         }
     }
 
@@ -569,53 +550,12 @@ class LightningWall extends en.LevelTrap {
     }
 
     public function updateLightning(): Void {
-        var var9: Bool;
-        var var40: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var56: Bool;
         var var81: Int;
         var var85: Int;
         var var25: LevelMap;
         var var124: Float;
         var var132: Bool;
-        var var31: Bool;
-        var var145: Float;
-        var get4: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
-        var var165: Bool;
-        if (this.cd.fastCheck.exists(721420288)) {
-            var cd2: tool.Cooldown = this.cd;
-            var var34: Float = 0.03 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(954204160)) {
-                var9 = true;
-            } else {
-                var40 = Math.ffloor(var34 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(954204160);
-                if (get2 == null || !(var40 < get2.frames) || !false) {
-                    if (var40 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var40;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(954204160, var40);
-                            cd2.fastCheck.set(954204160, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var9 = false;
-            }
-            var56 = !var9;
-        } else {
-            var56 = false;
-        }
-        if (var56 && this.canBeActive()) {
+        if (this.cd.fastCheck.exists(721420288) && !this.cd._hasSetF(954204160, 0.03 * this.cd.baseFps, false) && this.canBeActive()) {
             var fx2: Fx = this._level.fx;
             var var62: Float = this.cx + this.xr;
             var var74: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
@@ -654,44 +594,12 @@ class LightningWall extends en.LevelTrap {
         } else {
             var132 = false;
         }
-        if (var132) {
-            var cd3: tool.Cooldown = this.cd;
-            var var137: Float = 0.03 * this.cd.baseFps;
-            if (cd3.fastCheck.exists(987758592)) {
-                var31 = true;
-            } else {
-                var145 = Math.ffloor(var137 * 1000.0) / 1000.0;
-                get4 = cd3.fastCheck.get(987758592);
-                if (get4 == null || !(var145 < get4.frames) || !false) {
-                    if (var145 <= 0.0 && get4 != null) {
-                        if (get4 != null) {
-                            cd3.cdList.remove(get4);
-                            get4.frames = 0.0;
-                            cd3.fastCheck.remove(get4.k);
-                        }
-                    } else {
-                        if (get4 != null) {
-                            get4.frames = var145;
-                        } else {
-                            cdInst2 = new tool.Cooldown.CdInst(987758592, var145);
-                            cd3.fastCheck.set(987758592, cdInst2);
-                            cd3.cdList.push(cdInst2);
-                        }
-                    }
-                }
-                var31 = false;
-            }
-            var165 = !var31;
-        } else {
-            var165 = false;
-        }
-        if (var165) {
+        if (var132 && !this.cd._hasSetF(987758592, 0.03 * this.cd.baseFps, false)) {
             this._level.fx.lightningWallPreview((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.getWallAng(), (this.len - 0.5) * 24.0, 16711680);
         }
     }
 
     public override function fixedUpdate(): Void {
-        var cdInst: tool.Cooldown.CdInst;
         var var20: Bool;
         var var101: Float;
         var var21: Bool;
@@ -707,13 +615,7 @@ class LightningWall extends en.LevelTrap {
         var f: Float;
         var rot3: Int;
         var var370: tool.Cooldown;
-        var var379: Float;
-        var var383: tool.Cooldown.CdInst;
-        var var393: tool.Cooldown.CdInst;
         var var399: tool.Cooldown;
-        var var408: Float;
-        var var412: tool.Cooldown.CdInst;
-        var var422: tool.Cooldown.CdInst;
         var r: Float;
         var var431: Int;
         var hero: en.Hero;
@@ -722,25 +624,7 @@ class LightningWall extends en.LevelTrap {
         super.fixedUpdate();
         if (!this.cd.fastCheck.exists(721420288) && !this.cd.fastCheck.exists(134217728)) {
             var cd2: tool.Cooldown = this.cd;
-            var var52: Float = Math.ffloor((cast 0) * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(134217728);
-            if (get2 == null || !(var52 < get2.frames) || !false) {
-                if (var52 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var52;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(134217728, var52);
-                        cd2.fastCheck.set(134217728, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(134217728, (cast 0) * this.cd.baseFps, false);
         }
         if (this.cd.fastCheck.exists(721420288) && !this.isOutOfGame) {
             for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 38538) : Array<Entity>)) {
@@ -807,45 +691,9 @@ class LightningWall extends en.LevelTrap {
                             default:
                                 e.bump(0.0, 0.45 * ((this.cy + this.yr) * 24.0 - this.hei * 0.5 < (e.cy + e.yr) * 24.0 - e.hei * 0.5 ? 1 : -1), null);
                                 var370 = e.cd;
-                                var379 = Math.ffloor(0.1 * e.cd.baseFps * 1000.0) / 1000.0;
-                                var383 = var370.fastCheck.get(981467136);
-                                if (var383 == null || !(var379 < var383.frames) || !false) {
-                                    if (var379 <= 0.0 && var383 != null) {
-                                        if (var383 != null) {
-                                            var370.cdList.remove(var383);
-                                            var383.frames = 0.0;
-                                            var370.fastCheck.remove(var383.k);
-                                        }
-                                    } else {
-                                        if (var383 != null) {
-                                            var383.frames = var379;
-                                        } else {
-                                            var393 = new tool.Cooldown.CdInst(981467136, var379);
-                                            var370.fastCheck.set(981467136, var393);
-                                            var370.cdList.push(var393);
-                                        }
-                                    }
-                                }
+                                var370._setF(981467136, 0.1 * e.cd.baseFps, false);
                                 var399 = this.cd;
-                                var408 = Math.ffloor(0.25 * this.cd.baseFps * 1000.0) / 1000.0;
-                                var412 = var399.fastCheck.get(952107008);
-                                if (var412 == null || !(var408 < var412.frames) || !false) {
-                                    if (var408 <= 0.0 && var412 != null) {
-                                        if (var412 != null) {
-                                            var399.cdList.remove(var412);
-                                            var412.frames = 0.0;
-                                            var399.fastCheck.remove(var412.k);
-                                        }
-                                    } else {
-                                        if (var412 != null) {
-                                            var412.frames = var408;
-                                        } else {
-                                            var422 = new tool.Cooldown.CdInst(952107008, var408);
-                                            var399.fastCheck.set(952107008, var422);
-                                            var399.cdList.push(var422);
-                                        }
-                                    }
-                                }
+                                var399._setF(952107008, 0.25 * this.cd.baseFps, false);
                                 r = (!Std.is(e, en.Mob) && !Std.is(e, en.Hero) ? 0.1 : 1.0);
                                 var431 = this.rot;
                                 switch (var431) {
@@ -883,45 +731,9 @@ class LightningWall extends en.LevelTrap {
                         }
                         e.bump(0.45 * ((this.cx + this.xr) * 24.0 < (e.cx + e.xr) * 24.0 ? 1 : -1), 0.0, null);
                         var370 = e.cd;
-                        var379 = Math.ffloor(0.1 * e.cd.baseFps * 1000.0) / 1000.0;
-                        var383 = var370.fastCheck.get(981467136);
-                        if (var383 == null || !(var379 < var383.frames) || !false) {
-                            if (var379 <= 0.0 && var383 != null) {
-                                if (var383 != null) {
-                                    var370.cdList.remove(var383);
-                                    var383.frames = 0.0;
-                                    var370.fastCheck.remove(var383.k);
-                                }
-                            } else {
-                                if (var383 != null) {
-                                    var383.frames = var379;
-                                } else {
-                                    var393 = new tool.Cooldown.CdInst(981467136, var379);
-                                    var370.fastCheck.set(981467136, var393);
-                                    var370.cdList.push(var393);
-                                }
-                            }
-                        }
+                        var370._setF(981467136, 0.1 * e.cd.baseFps, false);
                         var399 = this.cd;
-                        var408 = Math.ffloor(0.25 * this.cd.baseFps * 1000.0) / 1000.0;
-                        var412 = var399.fastCheck.get(952107008);
-                        if (var412 == null || !(var408 < var412.frames) || !false) {
-                            if (var408 <= 0.0 && var412 != null) {
-                                if (var412 != null) {
-                                    var399.cdList.remove(var412);
-                                    var412.frames = 0.0;
-                                    var399.fastCheck.remove(var412.k);
-                                }
-                            } else {
-                                if (var412 != null) {
-                                    var412.frames = var408;
-                                } else {
-                                    var422 = new tool.Cooldown.CdInst(952107008, var408);
-                                    var399.fastCheck.set(952107008, var422);
-                                    var399.cdList.push(var422);
-                                }
-                            }
-                        }
+                        var399._setF(952107008, 0.25 * this.cd.baseFps, false);
                         r = (!Std.is(e, en.Mob) && !Std.is(e, en.Hero) ? 0.1 : 1.0);
                         var431 = this.rot;
                         switch (var431) {

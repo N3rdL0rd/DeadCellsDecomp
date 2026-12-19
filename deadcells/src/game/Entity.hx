@@ -4027,7 +4027,6 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         var get3: tool.Cooldown.CdInst;
         var cdInst2: tool.Cooldown.CdInst;
         var cd4: tool.Cooldown;
-        var get4: tool.Cooldown.CdInst;
         var stackingType: AffectStacking;
         var var149: Null<Float>;
         var old: { var a: Int; var t: Float; var uniqId: Int; var val: Float; };
@@ -4130,12 +4129,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                         }
                     } else {
                         cd4 = this.cd;
-                        get4 = cd4.fastCheck.get(14680064);
-                        if (get4 != null) {
-                            cd4.cdList.remove(get4);
-                            get4.frames = 0.0;
-                            cd4.fastCheck.remove(get4.k);
-                        }
+                        cd4._unsetK(14680064);
                     }
                 }
                 stackingType = switch (x) {
@@ -6037,12 +6031,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             this.dx *= 0.15;
             this.bdx *= 0.05;
             var cd2: tool.Cooldown = this.cd;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(268435456);
-            if (get2 != null) {
-                cd2.cdList.remove(get2);
-                get2.frames = 0.0;
-                cd2.fastCheck.remove(get2.k);
-            }
+            cd2._unsetK(268435456);
         }
         this.dy = this.bdy = 0.0;
     }
@@ -10162,9 +10151,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         var get27: tool.Cooldown.CdInst;
         var cdInst20: tool.Cooldown.CdInst;
         var cd34: tool.Cooldown;
-        var get28: tool.Cooldown.CdInst;
         var cd35: tool.Cooldown;
-        var get29: tool.Cooldown.CdInst;
         var var1515: Bool;
         var parent3: Entity;
         var var1553: Bool;
@@ -10265,12 +10252,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         }
         if (var19) {
             var cd2: tool.Cooldown = this.cd;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(37748736);
-            if (get2 != null) {
-                cd2.cdList.remove(get2);
-                get2.frames = 0.0;
-                cd2.fastCheck.remove(get2.k);
-            }
+            cd2._unsetK(37748736);
             if (this._level == null) {
                 var157 = null;
             } else {
@@ -11545,19 +11527,9 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             if (this.cd.fastCheck.exists(10485760) && (this.cy + this.yr) * 24.0 < this.lastWaterY) {
                 this.onLeaveWater();
                 cd34 = this.cd;
-                get28 = cd34.fastCheck.get(10485760);
-                if (get28 != null) {
-                    cd34.cdList.remove(get28);
-                    get28.frames = 0.0;
-                    cd34.fastCheck.remove(get28.k);
-                }
+                cd34._unsetK(10485760);
                 cd35 = this.cd;
-                get29 = cd35.fastCheck.get(270532608);
-                if (get29 != null) {
-                    cd35.cdList.remove(get29);
-                    get29.frames = 0.0;
-                    cd35.fastCheck.remove(get29.k);
-                }
+                cd35._unsetK(270532608);
                 this._level.fx.waterHeavyHit((this.cx + this.xr) * 24.0, this.lastWaterY);
             }
             if (this.cd.fastCheck.exists(10485760)) {
@@ -11741,20 +11713,10 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
 
     public function enableRepelling(): Void {
         var cd2: tool.Cooldown = this.cd;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(67108864);
-        if (get2 != null) {
-            cd2.cdList.remove(get2);
-            get2.frames = 0.0;
-            cd2.fastCheck.remove(get2.k);
-        }
+        cd2._unsetK(67108864);
         this.hasRepelling = true;
         var cd3: tool.Cooldown = this.cd;
-        var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(69206016);
-        if (get3 != null) {
-            cd3.cdList.remove(get3);
-            get3.frames = 0.0;
-            cd3.fastCheck.remove(get3.k);
-        }
+        cd3._unsetK(69206016);
     }
 
     public function canApplyRepelling(): Bool {

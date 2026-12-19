@@ -361,8 +361,6 @@ class AmazonManager extends Entity {
         var heroCx2: Float;
         var heroXr: Float;
         var var237: Bool;
-        var cdInst: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var rects: Array<tool.CRect>;
         var hero2: en.Hero;
         var heroCx3: Int;
@@ -459,9 +457,6 @@ class AmazonManager extends Entity {
         var var1263: Bool;
         var relativeTo42: Entity;
         var relativeTo43: Entity;
-        var var1315: Float;
-        var get5: tool.Cooldown.CdInst;
-        var cdInst3: tool.Cooldown.CdInst;
         var hero8: en.Hero;
         var heroDiffWithFlames: Float;
         var var1341: Float;
@@ -522,7 +517,6 @@ class AmazonManager extends Entity {
         var var1768: Float;
         var var99: User;
         var var1862: tool.Cooldown;
-        var var1866: tool.Cooldown.CdInst;
         super.fixedUpdate();
         this.heroSecurityCheck();
         if (this.activeAmazon.length > 0 && this.activeAmazon[0].amazon.inBossRoom() && !this.noChase && !this._level.game.hasCinematic() && HUD.ME.bossLifebar.visible == false) {
@@ -612,54 +606,13 @@ class AmazonManager extends Entity {
         }
         if (var237 && this.hero.collisionMode != CollisionMode.Pully && this.hero.dy >= 0.0 && this.hero.cd != null && !this.hero.cd.fastCheck.exists(264241152)) {
             var heroCd: tool.Cooldown = this.hero.cd;
-            var var255: Float = Math.ffloor(0.5 * this.hero.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = heroCd.fastCheck.get(836763648);
-            if (get2 == null || !(var255 < get2.frames) || !false) {
-                if (var255 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        heroCd.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        heroCd.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var255;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(836763648, var255);
-                        heroCd.fastCheck.set(836763648, cdInst);
-                        heroCd.cdList.push(cdInst);
-                    }
-                }
-            }
+            heroCd._setF(836763648, 0.5 * this.hero.cd.baseFps, false);
             this.hero.cancelSkillControlLock();
             var cd2: tool.Cooldown = this.cd;
-            var get3: tool.Cooldown.CdInst = cd2.fastCheck.get(815792128);
-            if (get3 != null) {
-                cd2.cdList.remove(get3);
-                get3.frames = 0.0;
-                cd2.fastCheck.remove(get3.k);
-            }
+            cd2._unsetK(815792128);
             this.hero.onFatalFallStart(0.15);
             var cd3: tool.Cooldown = this.cd;
-            var var290: Float = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
-            var get4: tool.Cooldown.CdInst = cd3.fastCheck.get(-1723858944);
-            if (get4 == null || !(var290 < get4.frames) || !false) {
-                if (var290 <= 0.0 && get4 != null) {
-                    if (get4 != null) {
-                        cd3.cdList.remove(get4);
-                        get4.frames = 0.0;
-                        cd3.fastCheck.remove(get4.k);
-                    }
-                } else {
-                    if (get4 != null) {
-                        get4.frames = var290;
-                    } else {
-                        cdInst2 = new tool.Cooldown.CdInst(-1723858944, var290);
-                        cd3.fastCheck.set(-1723858944, cdInst2);
-                        cd3.cdList.push(cdInst2);
-                    }
-                }
-            }
+            cd3._setF(-1723858944, this.cd.baseFps, false);
             this.fireScroll = false;
         }
         var slowScroll: Bool = false;
@@ -1118,25 +1071,7 @@ class AmazonManager extends Entity {
             if (cd4.fastCheck.exists(-1713373184)) {
                 var73 = true;
             } else {
-                var1315 = Math.ffloor(var1309 * 1000.0) / 1000.0;
-                get5 = cd4.fastCheck.get(-1713373184);
-                if (get5 == null || !(var1315 < get5.frames) || !false) {
-                    if (var1315 <= 0.0 && get5 != null) {
-                        if (get5 != null) {
-                            cd4.cdList.remove(get5);
-                            get5.frames = 0.0;
-                            cd4.fastCheck.remove(get5.k);
-                        }
-                    } else {
-                        if (get5 != null) {
-                            get5.frames = var1315;
-                        } else {
-                            cdInst3 = new tool.Cooldown.CdInst(-1713373184, var1315);
-                            cd4.fastCheck.set(-1713373184, cdInst3);
-                            cd4.cdList.push(cdInst3);
-                        }
-                    }
-                }
+                cd4._setF(-1713373184, var1309, false);
                 var73 = false;
             }
             if (!var73) {
@@ -1397,24 +1332,14 @@ class AmazonManager extends Entity {
                                         this.activeAmazon[0].amazon.tpInsideBossRoom(0.1);
                                     }
                                     var1862 = this.activeAmazon[0].amazon.cd;
-                                    var1866 = var1862.fastCheck.get(1042284544);
-                                    if (var1866 != null) {
-                                        var1862.cdList.remove(var1866);
-                                        var1866.frames = 0.0;
-                                        var1862.fastCheck.remove(var1866.k);
-                                    }
+                                    var1862._unsetK(1042284544);
                                 }
                             } else {
                                 if (!this.activeAmazon[0].amazon.insideRoom() && !this.activeAmazon[0].amazon.cd.fastCheck.exists(-1725956096)) {
                                     this.activeAmazon[0].amazon.tpInsideBossRoom(0.1);
                                 }
                                 var1862 = this.activeAmazon[0].amazon.cd;
-                                var1866 = var1862.fastCheck.get(1042284544);
-                                if (var1866 != null) {
-                                    var1862.cdList.remove(var1866);
-                                    var1866.frames = 0.0;
-                                    var1862.fastCheck.remove(var1866.k);
-                                }
+                                var1862._unsetK(1042284544);
                             }
                         }
                     }
@@ -1458,84 +1383,33 @@ class AmazonManager extends Entity {
 
     public function activateDeactivateAmazonsBossRoom(): Void {
         var cd2: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
         var cd3: tool.Cooldown;
-        var var60: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var var114: { var amazon: en.mob.AmazonBase; var name: String; };
         var var123: Int;
         var exists2: Bool;
         var cd5: tool.Cooldown;
-        var var248: Float;
-        var get6: tool.Cooldown.CdInst;
-        var cdInst4: tool.Cooldown.CdInst;
         var amazonCd3: tool.Cooldown;
-        var var290: Float;
-        var get7: tool.Cooldown.CdInst;
-        var cdInst5: tool.Cooldown.CdInst;
         var amazonCd4: tool.Cooldown;
-        var get8: tool.Cooldown.CdInst;
         var amazonCd5: tool.Cooldown;
-        var get9: tool.Cooldown.CdInst;
         var amazonCd6: tool.Cooldown;
-        var get10: tool.Cooldown.CdInst;
         var amazonCd7: tool.Cooldown;
-        var get11: tool.Cooldown.CdInst;
         var var411: Int;
         var cd4: tool.Cooldown;
-        var var162: Float;
-        var get4: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var amazonCd: tool.Cooldown;
         var amazonCd2: tool.Cooldown;
         var baseFps2: Float;
-        var var201: Float;
-        var fastCheck2: haxe.ds.IntMap<tool.Cooldown.CdInst>;
-        var get5: tool.Cooldown.CdInst;
-        var cdInst3: tool.Cooldown.CdInst;
         var amazonCd8: tool.Cooldown;
-        var var445: Float;
-        var get12: tool.Cooldown.CdInst;
-        var cdInst6: tool.Cooldown.CdInst;
         var amazonCd9: tool.Cooldown;
-        var var476: Float;
-        var get13: tool.Cooldown.CdInst;
-        var cdInst7: tool.Cooldown.CdInst;
         var var533: tool.Cooldown;
-        var var537: tool.Cooldown.CdInst;
         var fightTime: Float = this.timeInBossRoom[this.phase];
         var deactivatedFactor: Float = this.factorBossdeactivated[this.phase];
         if (this.activeAmazon.length > 1) {
             if (this.cd.fastCheck.exists(-1711276032)) {
                 if (this.inFightAmazon == 0) {
                     cd2 = this.cd;
-                    get2 = cd2.fastCheck.get(-1711276032);
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
+                    cd2._unsetK(-1711276032);
                     cd3 = this.cd;
-                    var60 = Math.ffloor(this.timeBossRest[this.phase] * this.cd.baseFps * 1000.0) / 1000.0;
-                    get3 = cd3.fastCheck.get(-1709178880);
-                    if (get3 == null || !(var60 < get3.frames) || !false) {
-                        if (var60 <= 0.0 && get3 != null) {
-                            if (get3 != null) {
-                                cd3.cdList.remove(get3);
-                                get3.frames = 0.0;
-                                cd3.fastCheck.remove(get3.k);
-                            }
-                        } else {
-                            if (get3 != null) {
-                                get3.frames = var60;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(-1709178880, var60);
-                                cd3.fastCheck.set(-1709178880, cdInst);
-                                cd3.cdList.push(cdInst);
-                            }
-                        }
-                    }
+                    cd3._setF(-1709178880, this.timeBossRest[this.phase] * this.cd.baseFps, false);
                 } else {
                     for (a in this.activeAmazon) {
                         if (a.amazon.insideRoom() && !a.amazon.cd.fastCheck.exists(1044381696) && !a.amazon.cd.fastCheck.exists(1046478848) && !a.amazon.cd.fastCheck.exists(1061158912)) {
@@ -1574,74 +1448,18 @@ class AmazonManager extends Entity {
                     if (this.restCycle > 0) {
                         this.restCycle--;
                         cd5 = this.cd;
-                        var248 = Math.ffloor((fightTime - fightTime * (deactivatedFactor / (3 - this.activeAmazon.length + 1))) * this.cd.baseFps * 1000.0) / 1000.0;
-                        get6 = cd5.fastCheck.get(1052770304);
-                        if (get6 == null || !(var248 < get6.frames) || !false) {
-                            if (var248 <= 0.0 && get6 != null) {
-                                if (get6 != null) {
-                                    cd5.cdList.remove(get6);
-                                    get6.frames = 0.0;
-                                    cd5.fastCheck.remove(get6.k);
-                                }
-                            } else {
-                                if (get6 != null) {
-                                    get6.frames = var248;
-                                } else {
-                                    cdInst4 = new tool.Cooldown.CdInst(1052770304, var248);
-                                    cd5.fastCheck.set(1052770304, cdInst4);
-                                    cd5.cdList.push(cdInst4);
-                                }
-                            }
-                        }
+                        cd5._setF(1052770304, (fightTime - fightTime * (deactivatedFactor / (3 - this.activeAmazon.length + 1))) * this.cd.baseFps, false);
                         amazonCd3 = this.activeAmazon[this.fightAmazonIndex].amazon.cd;
-                        var290 = Math.ffloor(fightTime * this.activeAmazon[this.fightAmazonIndex].amazon.cd.baseFps * 1000.0) / 1000.0;
-                        get7 = amazonCd3.fastCheck.get(1050673152);
-                        if (get7 == null || !(var290 < get7.frames) || !false) {
-                            if (var290 <= 0.0 && get7 != null) {
-                                if (get7 != null) {
-                                    amazonCd3.cdList.remove(get7);
-                                    get7.frames = 0.0;
-                                    amazonCd3.fastCheck.remove(get7.k);
-                                }
-                            } else {
-                                if (get7 != null) {
-                                    get7.frames = var290;
-                                } else {
-                                    cdInst5 = new tool.Cooldown.CdInst(1050673152, var290);
-                                    amazonCd3.fastCheck.set(1050673152, cdInst5);
-                                    amazonCd3.cdList.push(cdInst5);
-                                }
-                            }
-                        }
+                        amazonCd3._setF(1050673152, fightTime * this.activeAmazon[this.fightAmazonIndex].amazon.cd.baseFps, false);
                         this.activeAmazon[this.fightAmazonIndex].amazon.tpAwayFromHeroBool = false;
                         amazonCd4 = this.activeAmazon[this.fightAmazonIndex].amazon.cd;
-                        get8 = amazonCd4.fastCheck.get(1042284544);
-                        if (get8 != null) {
-                            amazonCd4.cdList.remove(get8);
-                            get8.frames = 0.0;
-                            amazonCd4.fastCheck.remove(get8.k);
-                        }
+                        amazonCd4._unsetK(1042284544);
                         amazonCd5 = this.activeAmazon[this.fightAmazonIndex].amazon.cd;
-                        get9 = amazonCd5.fastCheck.get(-1746927616);
-                        if (get9 != null) {
-                            amazonCd5.cdList.remove(get9);
-                            get9.frames = 0.0;
-                            amazonCd5.fastCheck.remove(get9.k);
-                        }
+                        amazonCd5._unsetK(-1746927616);
                         amazonCd6 = this.activeAmazon[this.fightAmazonIndex].amazon.cd;
-                        get10 = amazonCd6.fastCheck.get(1048576000);
-                        if (get10 != null) {
-                            amazonCd6.cdList.remove(get10);
-                            get10.frames = 0.0;
-                            amazonCd6.fastCheck.remove(get10.k);
-                        }
+                        amazonCd6._unsetK(1048576000);
                         amazonCd7 = this.activeAmazon[this.fightAmazonIndex].amazon.cd;
-                        get11 = amazonCd7.fastCheck.get(-1744830464);
-                        if (get11 != null) {
-                            amazonCd7.cdList.remove(get11);
-                            get11.frames = 0.0;
-                            amazonCd7.fastCheck.remove(get11.k);
-                        }
+                        amazonCd7._unsetK(-1744830464);
                         this.activeAmazon[this.fightAmazonIndex].amazon.hasFight = true;
                         this.activeAmazon[this.fightAmazonIndex].amazon.tpInsideBossRoom(0.1);
                         if (this.fightAmazonIndex + 1 >= this.activeAmazon.length) {
@@ -1652,50 +1470,13 @@ class AmazonManager extends Entity {
                         this.fightAmazonIndex = var411;
                     } else {
                         cd4 = this.cd;
-                        var162 = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-                        get4 = cd4.fastCheck.get(-1711276032);
-                        if (get4 == null || !(var162 < get4.frames) || !false) {
-                            if (var162 <= 0.0 && get4 != null) {
-                                if (get4 != null) {
-                                    cd4.cdList.remove(get4);
-                                    get4.frames = 0.0;
-                                    cd4.fastCheck.remove(get4.k);
-                                }
-                            } else {
-                                if (get4 != null) {
-                                    get4.frames = var162;
-                                } else {
-                                    cdInst2 = new tool.Cooldown.CdInst(-1711276032, var162);
-                                    cd4.fastCheck.set(-1711276032, cdInst2);
-                                    cd4.cdList.push(cdInst2);
-                                }
-                            }
-                        }
+                        cd4._setF(-1711276032, 99999.0 * this.cd.baseFps, false);
                         for (a in this.activeAmazon) {
                             a.amazon.hasFight = false;
                             amazonCd = a.amazon.cd;
                             amazonCd2 = a.amazon.cd;
                             baseFps2 = amazonCd2.baseFps;
-                            var201 = Math.ffloor(99999.0 * amazonCd2.baseFps * 1000.0) / 1000.0;
-                            fastCheck2 = amazonCd.fastCheck;
-                            get5 = amazonCd.fastCheck.get(1042284544);
-                            if (get5 == null || !(var201 < get5.frames) || !false) {
-                                if (var201 <= 0.0 && get5 != null) {
-                                    if (get5 != null) {
-                                        amazonCd.cdList.remove(get5);
-                                        get5.frames = 0.0;
-                                        amazonCd.fastCheck.remove(get5.k);
-                                    }
-                                } else {
-                                    if (get5 != null) {
-                                        get5.frames = var201;
-                                    } else {
-                                        cdInst3 = new tool.Cooldown.CdInst(1042284544, var201);
-                                        amazonCd.fastCheck.set(1042284544, cdInst3);
-                                        amazonCd.cdList.push(cdInst3);
-                                    }
-                                }
-                            }
+                            amazonCd._setF(1042284544, 99999.0 * amazonCd2.baseFps, false);
                             if (a.amazon.insideRoom()) {
                                 a.amazon.nextIsTp();
                                 a.amazon.tpAwayFromHeroBool = true;
@@ -1710,45 +1491,9 @@ class AmazonManager extends Entity {
                 if (a.amazon.hasFight && !a.amazon.cd.fastCheck.exists(1050673152) && !a.amazon.cd.fastCheck.exists(-1704984576) && !a.amazon.spinning) {
                     a.amazon.hasFight = false;
                     amazonCd8 = a.amazon.cd;
-                    var445 = Math.ffloor(a.amazon.cd.baseFps * 1000.0) / 1000.0;
-                    get12 = amazonCd8.fastCheck.get(-1707081728);
-                    if (get12 == null || !(var445 < get12.frames) || !false) {
-                        if (var445 <= 0.0 && get12 != null) {
-                            if (get12 != null) {
-                                amazonCd8.cdList.remove(get12);
-                                get12.frames = 0.0;
-                                amazonCd8.fastCheck.remove(get12.k);
-                            }
-                        } else {
-                            if (get12 != null) {
-                                get12.frames = var445;
-                            } else {
-                                cdInst6 = new tool.Cooldown.CdInst(-1707081728, var445);
-                                amazonCd8.fastCheck.set(-1707081728, cdInst6);
-                                amazonCd8.cdList.push(cdInst6);
-                            }
-                        }
-                    }
+                    amazonCd8._setF(-1707081728, a.amazon.cd.baseFps, false);
                     amazonCd9 = a.amazon.cd;
-                    var476 = Math.ffloor(99999.0 * a.amazon.cd.baseFps * 1000.0) / 1000.0;
-                    get13 = amazonCd9.fastCheck.get(1042284544);
-                    if (get13 == null || !(var476 < get13.frames) || !false) {
-                        if (var476 <= 0.0 && get13 != null) {
-                            if (get13 != null) {
-                                amazonCd9.cdList.remove(get13);
-                                get13.frames = 0.0;
-                                amazonCd9.fastCheck.remove(get13.k);
-                            }
-                        } else {
-                            if (get13 != null) {
-                                get13.frames = var476;
-                            } else {
-                                cdInst7 = new tool.Cooldown.CdInst(1042284544, var476);
-                                amazonCd9.fastCheck.set(1042284544, cdInst7);
-                                amazonCd9.cdList.push(cdInst7);
-                            }
-                        }
-                    }
+                    amazonCd9._setF(1042284544, 99999.0 * a.amazon.cd.baseFps, false);
                     a.amazon.nextIsTp();
                     a.amazon.tpAwayFromHeroBool = true;
                 }
@@ -1759,12 +1504,7 @@ class AmazonManager extends Entity {
                     if (!this.activeAmazon[0].amazon.hasFight) {
                         this.activeAmazon[0].amazon.tpAwayFromHeroBool = false;
                         var533 = this.activeAmazon[0].amazon.cd;
-                        var537 = var533.fastCheck.get(1042284544);
-                        if (var537 != null) {
-                            var533.cdList.remove(var537);
-                            var537.frames = 0.0;
-                            var533.fastCheck.remove(var537.k);
-                        }
+                        var533._unsetK(1042284544);
                         this.activeAmazon[0].amazon.hasFight = true;
                         if (!this.activeAmazon[0].amazon.insideRoom()) {
                             this.activeAmazon[0].amazon.tpAwayFromHeroBool = false;
@@ -1775,12 +1515,7 @@ class AmazonManager extends Entity {
                 } else {
                     this.activeAmazon[0].amazon.tpAwayFromHeroBool = false;
                     var533 = this.activeAmazon[0].amazon.cd;
-                    var537 = var533.fastCheck.get(1042284544);
-                    if (var537 != null) {
-                        var533.cdList.remove(var537);
-                        var537.frames = 0.0;
-                        var533.fastCheck.remove(var537.k);
-                    }
+                    var533._unsetK(1042284544);
                     this.activeAmazon[0].amazon.hasFight = true;
                     if (!this.activeAmazon[0].amazon.insideRoom()) {
                         this.activeAmazon[0].amazon.tpAwayFromHeroBool = false;
@@ -1796,26 +1531,15 @@ class AmazonManager extends Entity {
         var var28: { var amazon: en.mob.AmazonBase; var name: String; };
         var var36: Int;
         var cd2: tool.Cooldown;
-        var var70: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var amazonCd: tool.Cooldown;
-        var var114: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var amazonCd2: tool.Cooldown;
-        var get4: tool.Cooldown.CdInst;
         var var165: Int;
         var amazonCd3: tool.Cooldown;
         var var193: Float;
         var get5: tool.Cooldown.CdInst;
         var cdInst3: tool.Cooldown.CdInst;
         var amazonCd4: tool.Cooldown;
-        var var249: Float;
-        var get6: tool.Cooldown.CdInst;
-        var cdInst4: tool.Cooldown.CdInst;
         var amazonCd5: tool.Cooldown;
-        var get7: tool.Cooldown.CdInst;
         var prctAscenssionTower: Float = this.checkPrctTowerAscent();
         if (this.activeAmazon.length > 1) {
             if (this.activeAmazon[this.fightAmazonIndex] != null) {
@@ -1839,52 +1563,11 @@ class AmazonManager extends Entity {
             var amazon2: en.mob.AmazonBase = this.activeAmazon[this.fightAmazonIndex].amazon;
             if (!amazon2.hasFight && !this.cd.fastCheck.exists(1052770304)) {
                 cd2 = this.cd;
-                var70 = Math.ffloor((this.timeInAscension + prctAscenssionTower * 2.0 - (this.timeInAscension + prctAscenssionTower * 2.0) * (this.factorBossdeactivatedAsc / (3 - this.activeAmazon.length + 1))) * this.cd.baseFps * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(1052770304);
-                if (get2 == null || !(var70 < get2.frames) || !false) {
-                    if (var70 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var70;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(1052770304, var70);
-                            cd2.fastCheck.set(1052770304, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
+                cd2._setF(1052770304, (this.timeInAscension + prctAscenssionTower * 2.0 - (this.timeInAscension + prctAscenssionTower * 2.0) * (this.factorBossdeactivatedAsc / (3 - this.activeAmazon.length + 1))) * this.cd.baseFps, false);
                 amazonCd = this.activeAmazon[this.fightAmazonIndex].amazon.cd;
-                var114 = Math.ffloor((2.5 + 2.0 * prctAscenssionTower) * this.activeAmazon[this.fightAmazonIndex].amazon.cd.baseFps * 1000.0) / 1000.0;
-                get3 = amazonCd.fastCheck.get(1050673152);
-                if (get3 == null || !(var114 < get3.frames) || !false) {
-                    if (var114 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            amazonCd.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            amazonCd.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var114;
-                        } else {
-                            cdInst2 = new tool.Cooldown.CdInst(1050673152, var114);
-                            amazonCd.fastCheck.set(1050673152, cdInst2);
-                            amazonCd.cdList.push(cdInst2);
-                        }
-                    }
-                }
+                amazonCd._setF(1050673152, (2.5 + 2.0 * prctAscenssionTower) * this.activeAmazon[this.fightAmazonIndex].amazon.cd.baseFps, false);
                 amazonCd2 = this.activeAmazon[this.fightAmazonIndex].amazon.cd;
-                get4 = amazonCd2.fastCheck.get(1042284544);
-                if (get4 != null) {
-                    amazonCd2.cdList.remove(get4);
-                    get4.frames = 0.0;
-                    amazonCd2.fastCheck.remove(get4.k);
-                }
+                amazonCd2._unsetK(1042284544);
                 this.activeAmazon[this.fightAmazonIndex].amazon.hasFight = true;
                 if (this.fightAmazonIndex + 1 >= this.activeAmazon.length) {
                     var165 = 0;
@@ -1922,32 +1605,9 @@ class AmazonManager extends Entity {
         } else {
             if (this.activeAmazon.length > 0 && !this.activeAmazon[0].amazon.cd.fastCheck.exists(-1700790272)) {
                 amazonCd4 = this.activeAmazon[0].amazon.cd;
-                var249 = Math.ffloor(this.timeInAscension * this.activeAmazon[0].amazon.cd.baseFps * 1000.0) / 1000.0;
-                get6 = amazonCd4.fastCheck.get(-1700790272);
-                if (get6 == null || !(var249 < get6.frames) || !false) {
-                    if (var249 <= 0.0 && get6 != null) {
-                        if (get6 != null) {
-                            amazonCd4.cdList.remove(get6);
-                            get6.frames = 0.0;
-                            amazonCd4.fastCheck.remove(get6.k);
-                        }
-                    } else {
-                        if (get6 != null) {
-                            get6.frames = var249;
-                        } else {
-                            cdInst4 = new tool.Cooldown.CdInst(-1700790272, var249);
-                            amazonCd4.fastCheck.set(-1700790272, cdInst4);
-                            amazonCd4.cdList.push(cdInst4);
-                        }
-                    }
-                }
+                amazonCd4._setF(-1700790272, this.timeInAscension * this.activeAmazon[0].amazon.cd.baseFps, false);
                 amazonCd5 = this.activeAmazon[0].amazon.cd;
-                get7 = amazonCd5.fastCheck.get(1042284544);
-                if (get7 != null) {
-                    amazonCd5.cdList.remove(get7);
-                    get7.frames = 0.0;
-                    amazonCd5.fastCheck.remove(get7.k);
-                }
+                amazonCd5._unsetK(1042284544);
                 return;
             }
         }
@@ -1955,7 +1615,6 @@ class AmazonManager extends Entity {
 
     public function resetBossFightData(): Void {
         var var12: User;
-        var cdInst: tool.Cooldown.CdInst;
         this.fightAmazonIndex = 0;
         this.restCycle = this.bossRestCycleCount[0];
         this.inFightAmazon = 1;
@@ -1974,25 +1633,7 @@ class AmazonManager extends Entity {
             this.phase += 1;
         }
         var cd2: tool.Cooldown = this.cd;
-        var var72: Float = Math.ffloor((this.timeInBossRoom[this.phase] - this.timeInBossRoom[this.phase] * this.factorBossdeactivated[this.phase]) * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1052770304);
-        if (get2 == null || !(var72 < get2.frames) || !false) {
-            if (var72 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var72;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1052770304, var72);
-                    cd2.fastCheck.set(1052770304, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(1052770304, (this.timeInBossRoom[this.phase] - this.timeInBossRoom[this.phase] * this.factorBossdeactivated[this.phase]) * this.cd.baseFps, false);
         this.chasePhase++;
         if (this.amazonSurvival != null) {
             this.amazonSurvival.currentBossRoom = this.currentHeroRoom;
@@ -2013,11 +1654,7 @@ class AmazonManager extends Entity {
 
     public function brutalDashAttackManagement(): Void {
         var amazonBrutalCd: tool.Cooldown;
-        var var48: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var amazonBrutalCd2: tool.Cooldown;
-        var get3: tool.Cooldown.CdInst;
         var amazonBrutal3: en.mob.AmazonBrutal;
         var var107: Bool;
         if (this.amazonBrutal.currentSkill < 0) {
@@ -2029,37 +1666,14 @@ class AmazonManager extends Entity {
             if (this.currentHeroRoom.getMarker("CustomEntity", "dashMode", false) != null && !this.amazonBrutal.cd.fastCheck.exists(155189248)) {
                 roomForDashAtk = true;
                 amazonBrutalCd = this.amazonBrutal.cd;
-                var48 = Math.ffloor(99999.0 * this.amazonBrutal.cd.baseFps * 1000.0) / 1000.0;
-                get2 = amazonBrutalCd.fastCheck.get(-1702887424);
-                if (get2 == null || !(var48 < get2.frames) || !false) {
-                    if (var48 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            amazonBrutalCd.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            amazonBrutalCd.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var48;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(-1702887424, var48);
-                            amazonBrutalCd.fastCheck.set(-1702887424, cdInst);
-                            amazonBrutalCd.cdList.push(cdInst);
-                        }
-                    }
-                }
+                amazonBrutalCd._setF(-1702887424, 99999.0 * this.amazonBrutal.cd.baseFps, false);
             } else {
                 roomForDashAtk = false;
                 if (this.amazonBrutal.cd.fastCheck.exists(-1702887424)) {
                     this.amazonBrutal.stopDashPhase();
                 }
                 amazonBrutalCd2 = this.amazonBrutal.cd;
-                get3 = amazonBrutalCd2.fastCheck.get(-1702887424);
-                if (get3 != null) {
-                    amazonBrutalCd2.cdList.remove(get3);
-                    get3.frames = 0.0;
-                    amazonBrutalCd2.fastCheck.remove(get3.k);
-                }
+                amazonBrutalCd2._unsetK(-1702887424);
             }
             if (this.amazonBrutal.skillsPattern[this.amazonBrutal.currentSkill] == "dashAtk") {
                 roomForDashAtk = true;

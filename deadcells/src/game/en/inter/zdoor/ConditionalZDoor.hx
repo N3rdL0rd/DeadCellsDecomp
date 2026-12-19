@@ -242,8 +242,6 @@ class ConditionalZDoor extends en.inter.ZDoor {
         var var28: Float;
         var var42: Float;
         var var56: Float;
-        var var12: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         super.postUpdate();
         var hsFront2: HSprite = this.hsFront;
         hsFront2.posChanged = true;
@@ -278,33 +276,7 @@ class ConditionalZDoor extends en.inter.ZDoor {
             var56 = (this.cy + this.yr) * 24.0;
         }
         hsDoor2.y = var56;
-        var cd2: tool.Cooldown = this.cd;
-        var var64: Float = 0.06 * this.cd.baseFps;
-        if (cd2.fastCheck.exists(918552576)) {
-            var12 = true;
-        } else {
-            var var69: Float = Math.ffloor(var64 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(918552576);
-            if (get2 == null || !(var69 < get2.frames) || !false) {
-                if (var69 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var69;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(918552576, var69);
-                        cd2.fastCheck.set(918552576, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
-            var12 = false;
-        }
-        if (!var12) {
+        if (!this.cd._hasSetF(918552576, 0.06 * this.cd.baseFps, false)) {
             this._level.fx.challengeDoorBrasero((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - 84.0, 6650264);
         }
     }

@@ -418,7 +418,6 @@ class Teleport extends en.Interactive {
     }
 
     public function open(): Void {
-        var cdInst: tool.Cooldown.CdInst;
         if (this.opened || this.broken) {
             return;
         }
@@ -426,25 +425,7 @@ class Teleport extends en.Interactive {
         var4.nbTeleportOpened++;
         this.opened = true;
         var cd2: tool.Cooldown = this.cd;
-        var var35: Float = Math.ffloor(200.0 / (1000.0 / this.cd.baseFps) * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1635778560);
-        if (get2 == null || !(var35 < get2.frames) || !false) {
-            if (var35 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var35;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(-1635778560, var35);
-                    cd2.fastCheck.set(-1635778560, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(-1635778560, 200.0 / (1000.0 / this.cd.baseFps), false);
         this.initOpenedGfx(true);
         this.minimapTracking();
         this._level.fx.teleporterOpen(this, 16749312);

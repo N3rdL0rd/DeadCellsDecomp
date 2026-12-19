@@ -116,12 +116,7 @@ class QuickSword extends tool.Cooldown.Weapon {
         if (a.isSuccess()) {
             this.chainHits = 0;
             var cd2: tool.Cooldown = this.cd;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1270874112);
-            if (get2 != null) {
-                cd2.cdList.remove(get2);
-                get2.frames = 0.0;
-                cd2.fastCheck.remove(get2.k);
-            }
+            cd2._unsetK(1270874112);
             super.stopCritFeedback();
         }
     }

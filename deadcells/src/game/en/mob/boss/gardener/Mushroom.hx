@@ -57,53 +57,15 @@ class Mushroom extends en.Interactive {
     }
 
     public function createMushroom(): Void {
-        var cdInst: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var audioTmp1 = this._level.lAudio;
         var loaderTmp1 = hxd.Res.get_loader();
         audioTmp1.playEventAt((cast loaderTmp1.loadCache("sfx/enm/enm_gardener_mushroom_popUp.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         this.spr.get_anim().resumeCurrentAnim();
         this.spr.get_anim().unsuspend();
         var cd2: tool.Cooldown = this.cd;
-        var var58: Float = Math.ffloor(0.9 / this.coll.currentSpeed * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1749024768);
-        if (get2 == null || !(var58 < get2.frames) || !false) {
-            if (var58 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var58;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1749024768, var58);
-                    cd2.fastCheck.set(1749024768, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(1749024768, 0.9 / this.coll.currentSpeed * this.cd.baseFps, false);
         var cd3: tool.Cooldown = this.cd;
-        var var84: Float = Math.ffloor(0.9 / this.coll.currentSpeed * this.cd.baseFps * 1000.0) / 1000.0;
-        var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(1751121920);
-        if (get3 == null || !(var84 < get3.frames) || !false) {
-            if (var84 <= 0.0 && get3 != null) {
-                if (get3 != null) {
-                    cd3.cdList.remove(get3);
-                    get3.frames = 0.0;
-                    cd3.fastCheck.remove(get3.k);
-                }
-            } else {
-                if (get3 != null) {
-                    get3.frames = var84;
-                } else {
-                    cdInst2 = new tool.Cooldown.CdInst(1751121920, var84);
-                    cd3.fastCheck.set(1751121920, cdInst2);
-                    cd3.cdList.push(cdInst2);
-                }
-            }
-        }
+        cd3._setF(1751121920, 0.9 / this.coll.currentSpeed * this.cd.baseFps, false);
         this.spr.get_anim().play("appear", null, null);
         var anim: AnimManager = this.spr.get_anim();
         if (!anim.destroyed && anim.stack.length > 0) {
@@ -325,51 +287,12 @@ class Mushroom extends en.Interactive {
     }
 
     public override function initGfx(): Void {
-        var cdInst: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
-        var cdInst3: tool.Cooldown.CdInst;
         var var34: LevelMap;
         super.initGfx();
         var cd2: tool.Cooldown = this.cd;
-        var var40: Float = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1749024768);
-        if (get2 == null || !(var40 < get2.frames) || !false) {
-            if (var40 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var40;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1749024768, var40);
-                    cd2.fastCheck.set(1749024768, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(1749024768, this.cd.baseFps, false);
         var cd3: tool.Cooldown = this.cd;
-        var var60: Float = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
-        var get4: tool.Cooldown.CdInst = cd3.fastCheck.get(1751121920);
-        if (get4 == null || !(var60 < get4.frames) || !false) {
-            if (var60 <= 0.0 && get4 != null) {
-                if (get4 != null) {
-                    cd3.cdList.remove(get4);
-                    get4.frames = 0.0;
-                    cd3.fastCheck.remove(get4.k);
-                }
-            } else {
-                if (get4 != null) {
-                    get4.frames = var60;
-                } else {
-                    cdInst2 = new tool.Cooldown.CdInst(1751121920, var60);
-                    cd3.fastCheck.set(1751121920, cdInst2);
-                    cd3.cdList.push(cdInst2);
-                }
-            }
-        }
+        cd3._setF(1751121920, this.cd.baseFps, false);
         if (this.sideOfTheRoom == 0) {
             var get3: SpriteLib = Assets.lib.get("atlas/GardenerMushroom.atlas");
             var loader: hxd.res.Loader = hxd.Res.get_loader();
@@ -384,25 +307,7 @@ class Mushroom extends en.Interactive {
         }
         if (this.coll != null && this.sideOfTheRoom == 0) {
             var cd4: tool.Cooldown = this.cd;
-            var var125: Float = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
-            var get5: tool.Cooldown.CdInst = cd4.fastCheck.get(1753219072);
-            if (get5 == null || !(var125 < get5.frames) || !false) {
-                if (var125 <= 0.0 && get5 != null) {
-                    if (get5 != null) {
-                        cd4.cdList.remove(get5);
-                        get5.frames = 0.0;
-                        cd4.fastCheck.remove(get5.k);
-                    }
-                } else {
-                    if (get5 != null) {
-                        get5.frames = var125;
-                    } else {
-                        cdInst3 = new tool.Cooldown.CdInst(1753219072, var125);
-                        cd4.fastCheck.set(1753219072, cdInst3);
-                        cd4.cdList.push(cdInst3);
-                    }
-                }
-            }
+            cd4._setF(1753219072, 0.3 * this.cd.baseFps, false);
             this.spr.get_anim().suspend();
             this.spr.get_anim().pauseCurrentAnim();
         }
@@ -496,8 +401,6 @@ class Mushroom extends en.Interactive {
         var var129: (Void -> Float);
         var var130: ((Dynamic) -> Void);
         var var131: ((Float) -> Void);
-        var cdInst: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         if (!this.thrown && !this.cd.fastCheck.exists(1749024768)) {
             if (this.cd.fastCheck.exists(1755316224)) {
                 return;
@@ -548,50 +451,14 @@ class Mushroom extends en.Interactive {
             }
             this._level.game.hero.setAffectS(80, 1.0);
             var heroCd: tool.Cooldown = this._level.game.hero.cd;
-            var var155: Float = Math.ffloor(this._level.game.hero.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = heroCd.fastCheck.get(1092616192);
-            if (get2 == null || !(var155 < get2.frames) || !false) {
-                if (var155 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        heroCd.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        heroCd.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var155;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(1092616192, var155);
-                        heroCd.fastCheck.set(1092616192, cdInst);
-                        heroCd.cdList.push(cdInst);
-                    }
-                }
-            }
+            heroCd._setF(1092616192, this._level.game.hero.cd.baseFps, false);
             if (this.unKillable != false && this.sideOfTheRoom == 0 || this.gardenerBoss == null) {
             }
             var audioTmp2 = this._level.lAudio;
             var loaderTmp2 = hxd.Res.get_loader();
             audioTmp2.playEventAt((cast loaderTmp2.loadCache("sfx/enm/enm_gardener_mushroom_bounce.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
             var cd2: tool.Cooldown = this.cd;
-            var var207: Float = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
-            var get3: tool.Cooldown.CdInst = cd2.fastCheck.get(1755316224);
-            if (get3 == null || !(var207 < get3.frames) || !false) {
-                if (var207 <= 0.0 && get3 != null) {
-                    if (get3 != null) {
-                        cd2.cdList.remove(get3);
-                        get3.frames = 0.0;
-                        cd2.fastCheck.remove(get3.k);
-                    }
-                } else {
-                    if (get3 != null) {
-                        get3.frames = var207;
-                    } else {
-                        cdInst2 = new tool.Cooldown.CdInst(1755316224, var207);
-                        cd2.fastCheck.set(1755316224, cdInst2);
-                        cd2.cdList.push(cdInst2);
-                    }
-                }
-            }
+            cd2._setF(1755316224, 0.5 * this.cd.baseFps, false);
             this.willExplode();
             this._level.fx.mushSpores((this.cx + this.xr) * 24.0 - 10.0, (this.cy + this.yr) * 24.0, -6.0, 7682459, null);
             this._level.fx.mushSpores((this.cx + this.xr) * 24.0 + 10.0, (this.cy + this.yr) * 24.0, 6.0, 7682459, null);
@@ -1056,10 +923,6 @@ class Mushroom extends en.Interactive {
         var var82: LevelMap;
         var var84: Int;
         var var85: Int;
-        var var30: Bool;
-        var var25: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         super.postUpdate();
         var spr2: HSprite = this.spr;
         spr2.posChanged = true;
@@ -1135,34 +998,7 @@ class Mushroom extends en.Interactive {
         }
         if (!var21) {
             this._level.fx.tailLine(this, 16773012, 0.8, 1.0, cast 1);
-            var cd2: tool.Cooldown = this.cd;
-            var var107: Float = 0.1 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(597688320)) {
-                var30 = true;
-            } else {
-                var25 = Math.ffloor(var107 * 1000.0);
-                var25 /= 1000.0;
-                get2 = cd2.fastCheck.get(597688320);
-                if (get2 == null || !(var25 < get2.frames) || !false) {
-                    if (var25 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var25;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(597688320, var25);
-                            cd2.fastCheck.set(597688320, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var30 = false;
-            }
-            if (!var30) {
+            if (!this.cd._hasSetF(597688320, 0.1 * this.cd.baseFps, false)) {
                 tool.OnionSkin.fromEntity(this, null, 16773012, 0.3, 0.2);
             }
         }

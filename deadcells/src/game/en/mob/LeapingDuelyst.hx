@@ -346,25 +346,7 @@ class LeapingDuelyst extends en.Mob {
             }
         }
         var cd2: tool.Cooldown = this.cd;
-        var var90: Float = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(2103443456);
-        if (get2 == null || !(var90 < get2.frames) || !false) {
-            if (var90 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var90;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(2103443456, var90);
-                    cd2.fastCheck.set(2103443456, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(2103443456, 0.5 * this.cd.baseFps, false);
         this._level.fx.playEnmAnim("fxAtkLeapingDuelyst", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, cast 1, atk1.getCastSpeed(), null);
         var oldSkill: OldSkill = this.getOldSkill("jump3");
         if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
@@ -518,25 +500,7 @@ class LeapingDuelyst extends en.Mob {
         this.disableRepellingForS(1.0, true);
         this.shortCautiousJump(cast(this.dodge.data, Int), this.dodgeDist, null);
         var arg0Cd: tool.Cooldown = this.cd;
-        var var39: Float = Math.ffloor(2.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(2105540608);
-        if (get2 == null || !(var39 < get2.frames) || !false) {
-            if (var39 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    arg0Cd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    arg0Cd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var39;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(2105540608, var39);
-                    arg0Cd.fastCheck.set(2105540608, cdInst);
-                    arg0Cd.cdList.push(cdInst);
-                }
-            }
-        }
+        arg0Cd._setF(2105540608, 2.0 * this.cd.baseFps, false);
         this.leaveGrenade();
         this.dodge.playReleaseSfx(null, null, false, 0.0, null);
     };
@@ -547,7 +511,6 @@ class LeapingDuelyst extends en.Mob {
         var var19: LibGroup;
         var var71: LibGroup;
         var var24: FrameData;
-        var cdInst: tool.Cooldown.CdInst;
         var bdir: Int = this.dir;
         var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("grenade");
         var g: en.gr.EnemyGrenade = new en.gr.EnemyGrenade(this);
@@ -614,25 +577,7 @@ class LeapingDuelyst extends en.Mob {
             gSpr.setEmptyTexture();
         }
         var gCd: tool.Cooldown = g.cd;
-        var var113: Float = Math.ffloor(cast(inf.props.triggerDelay, Float) * g.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = gCd.fastCheck.get(369098752);
-        if (get2 == null || !(var113 < get2.frames) || !false) {
-            if (var113 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    gCd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    gCd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var113;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(369098752, var113);
-                    gCd.fastCheck.set(369098752, cdInst);
-                    gCd.cdList.push(cdInst);
-                }
-            }
-        }
+        gCd._setF(369098752, cast(inf.props.triggerDelay, Float) * g.cd.baseFps, false);
         g.throwFree(this.dir * 0.1, -0.3);
         this._level.lAudio.playEventAt(hxd.Res.load(inf.sfxRelease).toSound(), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         g.onTrigger = () -> {
@@ -1630,17 +1575,11 @@ class LeapingDuelyst extends en.Mob {
     }
 
     public override function onLand(floors: Float): Void {
-        var cdInst: tool.Cooldown.CdInst;
         super.onLand(floors);
         if (this.cd.fastCheck.exists(1226833920)) {
             this.spr.get_anim().play("land", null, null);
             var cd2: tool.Cooldown = this.cd;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1226833920);
-            if (get2 != null) {
-                cd2.cdList.remove(get2);
-                get2.frames = 0.0;
-                cd2.fastCheck.remove(get2.k);
-            }
+            cd2._unsetK(1226833920);
             super.cancelVelocities();
         }
         if (this.cd.fastCheck.exists(2107637760)) {
@@ -1650,42 +1589,14 @@ class LeapingDuelyst extends en.Mob {
             }
             super.queueAttack(Std.downcast(oldSkill, tool.skill.OldMobSkill), false, null);
             var cd3: tool.Cooldown = this.cd;
-            var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(2107637760);
-            if (get3 != null) {
-                cd3.cdList.remove(get3);
-                get3.frames = 0.0;
-                cd3.fastCheck.remove(get3.k);
-            }
+            cd3._unsetK(2107637760);
         }
         if (this.cd.fastCheck.exists(2105540608)) {
             var cd4: tool.Cooldown = this.cd;
-            var get4: tool.Cooldown.CdInst = cd4.fastCheck.get(2105540608);
-            if (get4 != null) {
-                cd4.cdList.remove(get4);
-                get4.frames = 0.0;
-                cd4.fastCheck.remove(get4.k);
-            }
+            cd4._unsetK(2105540608);
             var d: Float = super.getOldSkillInfos("dodge").lockAiAfter;
             var cd5: tool.Cooldown = this.cd;
-            var var77: Float = Math.ffloor(d * this.cd.baseFps * 1000.0) / 1000.0;
-            var get5: tool.Cooldown.CdInst = cd5.fastCheck.get(65011712);
-            if (get5 == null || !(var77 < get5.frames) || !false) {
-                if (var77 <= 0.0 && get5 != null) {
-                    if (get5 != null) {
-                        cd5.cdList.remove(get5);
-                        get5.frames = 0.0;
-                        cd5.fastCheck.remove(get5.k);
-                    }
-                } else {
-                    if (get5 != null) {
-                        get5.frames = var77;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(65011712, var77);
-                        cd5.fastCheck.set(65011712, cdInst);
-                        cd5.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd5._setF(65011712, d * this.cd.baseFps, false);
             super.lockAiS(d);
         }
     }
@@ -1873,92 +1784,18 @@ class LeapingDuelyst extends en.Mob {
     }
 
     public override function postUpdate(): Void {
-        var var9: Bool;
-        var var33: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var49: Bool;
-        var var64: Bool;
-        var var69: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
-        var var89: Bool;
         super.postUpdate();
-        if (this.cd.fastCheck.exists(2105540608)) {
-            var cd2: tool.Cooldown = this.cd;
-            var var27: Float = 0.06 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(2109734912)) {
-                var9 = true;
-            } else {
-                var33 = Math.ffloor(var27 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(2109734912);
-                if (get2 == null || !(var33 < get2.frames) || !false) {
-                    if (var33 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var33;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(2109734912, var33);
-                            cd2.fastCheck.set(2109734912, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var9 = false;
-            }
-            var49 = !var9;
-        } else {
-            var49 = false;
-        }
-        if (var49) {
+        if (this.cd.fastCheck.exists(2105540608) && !this.cd._hasSetF(2109734912, 0.06 * this.cd.baseFps, false)) {
             tool.OnionSkin.fromEntity(this, null, 7131810);
         }
-        if (this.cd.fastCheck.exists(1226833920)) {
-            var cd3: tool.Cooldown = this.cd;
-            var var60: Float = 0.06 * this.cd.baseFps;
-            if (cd3.fastCheck.exists(2111832064)) {
-                var64 = true;
-            } else {
-                var69 = Math.ffloor(var60 * 1000.0) / 1000.0;
-                get3 = cd3.fastCheck.get(2111832064);
-                if (get3 == null || !(var69 < get3.frames) || !false) {
-                    if (var69 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            cd3.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            cd3.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var69;
-                        } else {
-                            cdInst2 = new tool.Cooldown.CdInst(2111832064, var69);
-                            cd3.fastCheck.set(2111832064, cdInst2);
-                            cd3.cdList.push(cdInst2);
-                        }
-                    }
-                }
-                var64 = false;
-            }
-            var89 = !var64;
-        } else {
-            var89 = false;
-        }
-        if (var89) {
+        if (this.cd.fastCheck.exists(1226833920) && !this.cd._hasSetF(2111832064, 0.06 * this.cd.baseFps, false)) {
             tool.OnionSkin.fromEntity(this, null, 16711680);
         }
     }
 
     public override function fixedUpdate(): Void {
-        var cdInst: tool.Cooldown.CdInst;
         var var16: LevelMap;
         var cd3: tool.Cooldown;
-        var get3: tool.Cooldown.CdInst;
         var e: tool.Team.TeamIterator;
         var var93: tool.Team;
         var e1: Entity;
@@ -2011,38 +1848,15 @@ class LeapingDuelyst extends en.Mob {
         var var731: Int;
         var cdBaseFps: Float;
         var var736: Bool;
-        var var741: Float;
-        var get4: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var var759: Bool;
         var a: tool.atk.AttackData;
         var cd5: tool.Cooldown;
-        var get5: tool.Cooldown.CdInst;
         var var779: Float;
         var cd6: tool.Cooldown;
-        var get6: tool.Cooldown.CdInst;
         super.fixedUpdate();
         if (this.cd.fastCheck.exists(1226833920)) {
             var cd2: tool.Cooldown = this.cd;
-            var var57: Float = Math.ffloor(0.15 * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(2107637760);
-            if (get2 == null || !(var57 < get2.frames) || !false) {
-                if (var57 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var57;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(2107637760, var57);
-                        cd2.fastCheck.set(2107637760, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(2107637760, 0.15 * this.cd.baseFps, false);
             var lastStablePt2: tool.CPoint = this.lastStablePt;
             var cx2: Int = this.cx;
             if (this._level == null) {
@@ -2056,12 +1870,7 @@ class LeapingDuelyst extends en.Mob {
             this._level.fx.tailLine(this, 16711680, 0.7, 3.0, null);
             if (super.isUnconscious() || super.moveBlocked()) {
                 cd3 = this.cd;
-                get3 = cd3.fastCheck.get(1226833920);
-                if (get3 != null) {
-                    cd3.cdList.remove(get3);
-                    get3.frames = 0.0;
-                    cd3.fastCheck.remove(get3.k);
-                }
+                cd3._unsetK(1226833920);
             }
             if (this._team == null) {
                 e = null;
@@ -2263,25 +2072,7 @@ class LeapingDuelyst extends en.Mob {
                     if (cd4.fastCheck.exists(var731)) {
                         var736 = true;
                     } else {
-                        var741 = Math.ffloor(cdBaseFps * 1000.0) / 1000.0;
-                        get4 = cd4.fastCheck.get(var731);
-                        if (get4 == null || !(var741 < get4.frames) || !false) {
-                            if (var741 <= 0.0 && get4 != null) {
-                                if (get4 != null) {
-                                    cd4.cdList.remove(get4);
-                                    get4.frames = 0.0;
-                                    cd4.fastCheck.remove(get4.k);
-                                }
-                            } else {
-                                if (get4 != null) {
-                                    get4.frames = var741;
-                                } else {
-                                    cdInst2 = new tool.Cooldown.CdInst(var731, var741);
-                                    cd4.fastCheck.set(var731, cdInst2);
-                                    cd4.cdList.push(cdInst2);
-                                }
-                            }
-                        }
+                        cd4._setF(var731, cdBaseFps, false);
                         var736 = false;
                     }
                     var759 = !var736;
@@ -2292,23 +2083,13 @@ class LeapingDuelyst extends en.Mob {
                     a = tool.atk.AttackUtils.createFromMobAndHit(this, this.curLongJumpPower, null, e1);
                     if (a.isSuccess()) {
                         cd5 = this.cd;
-                        get5 = cd5.fastCheck.get(1226833920);
-                        if (get5 != null) {
-                            cd5.cdList.remove(get5);
-                            get5.frames = 0.0;
-                            cd5.fastCheck.remove(get5.k);
-                        }
+                        cd5._unsetK(1226833920);
                         var779 = this.dir * cast(super.getOldSkillInfos("jump1").props.bump, Float);
                         e1.bump(var779, -0.04, null);
                     } else {
                         if (a.hitResult == HitResult.Block) {
                             cd6 = this.cd;
-                            get6 = cd6.fastCheck.get(1226833920);
-                            if (get6 != null) {
-                                cd6.cdList.remove(get6);
-                                get6.frames = 0.0;
-                                cd6.fastCheck.remove(get6.k);
-                            }
+                            cd6._unsetK(1226833920);
                             super.get_mvWalk().cancelJump();
                             e1.bump(this.dir * 0.03, 0.0, null);
                         }
@@ -2331,7 +2112,6 @@ class LeapingDuelyst extends en.Mob {
     }
 
     public static function __anon_28206(inf: __ClosureCtx_13367, atk: Float): Void {
-        var cdInst: tool.Cooldown.CdInst;
         var power2: Dynamic = (switch (inf) { case __ClosureCtx_13367.Ctx(_, _, __param): __param; }).getOldSkillInfos("jump1").power;
         (switch (inf) { case __ClosureCtx_13367.Ctx(_, _, __param): __param; }).curLongJumpPower = power2;
         (switch (inf) { case __ClosureCtx_13367.Ctx(_, _, __param): __param; }).spr.get_anim().stopWithStateAnims();
@@ -2345,25 +2125,7 @@ class LeapingDuelyst extends en.Mob {
         fx.animYr = 0.7;
         (switch (inf) { case __ClosureCtx_13367.Ctx(_, _, __param): __param; }).get_mvWalk().hJump((switch (inf) { case __ClosureCtx_13367.Ctx(_, _, __param): __param; }).dir * (cast((switch (inf) { case __ClosureCtx_13367.Ctx(__param, _, _): __param; }).props.distance, Float) + 3.0), 1.2, 2.5, false);
         var cd2: tool.Cooldown = (switch (inf) { case __ClosureCtx_13367.Ctx(_, _, __param): __param; }).cd;
-        var var112: Float = Math.ffloor((switch (inf) { case __ClosureCtx_13367.Ctx(_, _, __param): __param; }).cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1226833920);
-        if (get2 == null || !(var112 < get2.frames) || !false) {
-            if (var112 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var112;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1226833920, var112);
-                    cd2.fastCheck.set(1226833920, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(1226833920, (switch (inf) { case __ClosureCtx_13367.Ctx(_, _, __param): __param; }).cd.baseFps, false);
         (switch (inf) { case __ClosureCtx_13367.Ctx(_, __param, _): __param; }).playReleaseSfx(null, null, false, 0.0, null);
     }
 }

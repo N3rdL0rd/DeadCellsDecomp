@@ -431,36 +431,16 @@ class CrossEntity extends Entity {
     }
 
     public function beginStay(): Void {
-        var cdInst: tool.Cooldown.CdInst;
         this.beginRegistering();
         this.stayBeginCounter = this.counter;
         this.targetX = this.cx + this.xr;
         this.dx = 0.0;
         var cd2: tool.Cooldown = this.cd;
-        var var27: Float = Math.ffloor(cast(this.infos.props.duration2, Float) * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1361051648);
-        if (get2 == null || !(var27 < get2.frames) || !false) {
-            if (var27 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var27;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1361051648, var27);
-                    cd2.fastCheck.set(1361051648, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(1361051648, cast(this.infos.props.duration2, Float) * this.cd.baseFps, false);
         this.attackData.addTag(2);
     }
 
     public function beginReturn(): Void {
-        var cdInst: tool.Cooldown.CdInst;
         this.returnBeginCounter = this.counter;
         var var21: Int = (-this.initDir >= 0 ? 1 : -1);
         if (this.onDirChange != null && this.dir != var21) {
@@ -470,25 +450,7 @@ class CrossEntity extends Entity {
         this.dx = 0.05 * this.dir;
         this.isReturning = true;
         var cd2: tool.Cooldown = this.cd;
-        var var32: Float = Math.ffloor(cast(this.infos.props.duration3, Float) * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1363148800);
-        if (get2 == null || !(var32 < get2.frames) || !false) {
-            if (var32 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var32;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1363148800, var32);
-                    cd2.fastCheck.set(1363148800, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(1363148800, cast(this.infos.props.duration3, Float) * this.cd.baseFps, false);
     }
 
     public override function onTouch(e: Entity): Void {
@@ -509,11 +471,6 @@ class CrossEntity extends Entity {
     }
 
     public function retrieve(): Void {
-        var var10: Bool;
-        var var49: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var65: Bool;
         var var70: Bool;
         var var28: Bool;
         var kind2: tool.InventItemKind;
@@ -524,38 +481,7 @@ class CrossEntity extends Entity {
         var maxAmmo: Int;
         var var38: Int;
         var var37: Int;
-        if (this.item != null) {
-            var cd2: tool.Cooldown = this.cd;
-            var var46: Float = 99999.0 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(1358954496)) {
-                var10 = true;
-            } else {
-                var49 = Math.ffloor(var46 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(1358954496);
-                if (get2 == null || !(var49 < get2.frames) || !false) {
-                    if (var49 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var49;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(1358954496, var49);
-                            cd2.fastCheck.set(1358954496, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var10 = false;
-            }
-            var65 = !var10;
-        } else {
-            var65 = false;
-        }
-        if (var65 && this.parent != null) {
+        if (this.item != null && !this.cd._hasSetF(1358954496, 99999.0 * this.cd.baseFps, false) && this.parent != null) {
             var parent2: Entity = this.parent;
             var70 = parent2.life > 0 && !parent2.destroyed;
         } else {
@@ -665,7 +591,6 @@ class CrossEntity extends Entity {
 
     public function onTouchOpponent(opponent: Entity): Void {
         var var18: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         if (opponent == null || opponent.life <= 0 || opponent.destroyed || !opponent._targetable) {
             return;
         }
@@ -676,25 +601,7 @@ class CrossEntity extends Entity {
         if (cd2.fastCheck.exists(var39)) {
             var18 = true;
         } else {
-            var var49: Float = Math.ffloor(var44 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(var39);
-            if (get2 == null || !(var49 < get2.frames) || !false) {
-                if (var49 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var49;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(var39, var49);
-                        cd2.fastCheck.set(var39, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(var39, var44, false);
             var18 = false;
         }
         if (!var18) {

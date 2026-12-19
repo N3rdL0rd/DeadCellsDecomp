@@ -205,11 +205,7 @@ class Console extends h2d.Console {
     });
         super.addCommand("market", "to set the game for market", ([] : Array<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.ConsoleArg; }>), function() {
         var heroCd: tool.Cooldown;
-        var var48: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var heroCd2: tool.Cooldown;
-        var get3: tool.Cooldown.CdInst;
         var v: Bool = !this.flags.exists("NoStatusIcon");
         this.flags.set("hideCineBars", v);
         this.flags.set("noVignette", v);
@@ -220,33 +216,10 @@ class Console extends h2d.Console {
         if (pr.Game.ME != null && pr.Game.ME.hero.awake) {
             if (v) {
                 heroCd = pr.Game.ME.hero.cd;
-                var48 = Math.ffloor(99999.0 * pr.Game.ME.hero.cd.baseFps * 1000.0) / 1000.0;
-                get2 = heroCd.fastCheck.get(765460480);
-                if (get2 == null || !(var48 < get2.frames) || !false) {
-                    if (var48 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            heroCd.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            heroCd.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var48;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(765460480, var48);
-                            heroCd.fastCheck.set(765460480, cdInst);
-                            heroCd.cdList.push(cdInst);
-                        }
-                    }
-                }
+                heroCd._setF(765460480, 99999.0 * pr.Game.ME.hero.cd.baseFps, false);
             } else {
                 heroCd2 = pr.Game.ME.hero.cd;
-                get3 = heroCd2.fastCheck.get(765460480);
-                if (get3 != null) {
-                    heroCd2.cdList.remove(get3);
-                    get3.frames = 0.0;
-                    heroCd2.fastCheck.remove(get3.k);
-                }
+                heroCd2._unsetK(765460480);
             }
         }
         this.log("market mode" + (v ? " ON" : " OFF"), null);

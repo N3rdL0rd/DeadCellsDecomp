@@ -22,7 +22,6 @@ class SharkAmmo extends en.loot.Ammo {
 
     public function new(lvl: pr.Level, x: Int, y: Int, i: tool.InventItem, parent: Entity) {
         var var19: String = "";
-        var cdInst: tool.Cooldown.CdInst;
         super(lvl, x, y, i, null);
         this.victim = null;
         this.hero = null;
@@ -65,25 +64,7 @@ class SharkAmmo extends en.loot.Ammo {
         }
         var itemProps: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; } = i._itemData.props;
         var cd2: tool.Cooldown = this.cd;
-        var var54: Float = Math.ffloor(cast(itemProps.duration2, Float) * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(371195904);
-        if (get2 == null || !(var54 < get2.frames) || !false) {
-            if (var54 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var54;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(371195904, var54);
-                    cd2.fastCheck.set(371195904, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(371195904, cast(itemProps.duration2, Float) * this.cd.baseFps, false);
         this.radius *= cast(itemProps.size, Float);
         this.hei *= cast(itemProps.size, Float);
     }
@@ -132,10 +113,8 @@ class SharkAmmo extends en.loot.Ammo {
         var kind2: tool.InventItemKind;
         var var28: String = "";
         var var153: Null<Float>;
-        var cdInst: tool.Cooldown.CdInst;
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind3: tool.InventItemKind;
-        var cdInst2: tool.Cooldown.CdInst;
         if (Std.is(e, en.Mob)) {
             super.setPosPixel((e.cx + e.xr) * 24.0 - bDir * e.radius * (Math.random() * 0.2), (e.cy + e.yr) * 24.0 - e.hei * 0.5 + e.radius * (0.2 + Math.random() * 0.3) * ((e.cy + e.yr) * 24.0 - e.hei * 0.5 < (this.cy + this.yr) * 24.0 - this.hei * 0.5 ? 1 : -1));
         } else {
@@ -210,25 +189,7 @@ class SharkAmmo extends en.loot.Ammo {
             }
             var duration: Float = var149 * cast(var153, Float);
             var cd2: tool.Cooldown = this.cd;
-            var var160: Float = Math.ffloor(duration * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(958398464);
-            if (get2 == null || !(var160 < get2.frames) || !false) {
-                if (var160 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var160;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(958398464, var160);
-                        cd2.fastCheck.set(958398464, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(958398464, duration * this.cd.baseFps, false);
             this.victim.setAffectS(15, duration);
             var dotDmg: Float = 0.0;
             if (this.hero != null) {
@@ -277,25 +238,7 @@ class SharkAmmo extends en.loot.Ammo {
                 }
                 item4._itemData = dataItem2.byId.get(var28);
             }
-            var var225: Float = Math.ffloor(cast(item4._itemData.props.duration, Float) * cd4.baseFps * 1000.0) / 1000.0;
-            var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(958398464);
-            if (get3 == null || !(var225 < get3.frames) || !false) {
-                if (var225 <= 0.0 && get3 != null) {
-                    if (get3 != null) {
-                        cd3.cdList.remove(get3);
-                        get3.frames = 0.0;
-                        cd3.fastCheck.remove(get3.k);
-                    }
-                } else {
-                    if (get3 != null) {
-                        get3.frames = var225;
-                    } else {
-                        cdInst2 = new tool.Cooldown.CdInst(958398464, var225);
-                        cd3.fastCheck.set(958398464, cdInst2);
-                        cd3.cdList.push(cdInst2);
-                    }
-                }
-            }
+            cd3._setF(958398464, cast(item4._itemData.props.duration, Float) * cd4.baseFps, false);
         }
         this.snapOff = { ox: (this.cx + this.xr) * 24.0 - (e.cx + e.xr) * 24.0, oy: (this.cy + this.yr) * 24.0 - (e.cy + e.yr) * 24.0, dir: e.dir };
         super.disableAllPhysics(this.hasEntityTouchChecks);

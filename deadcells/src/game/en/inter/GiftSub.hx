@@ -10,53 +10,15 @@ class GiftSub extends en.Interactive {
     public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.GiftSub);
 
     public function new(lvl: pr.Level, x: Int, y: Int) {
-        var cdInst: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         super(lvl, x, y);
         this.hei = 40.8;
         this.radius = 24.0;
         super.initLife(Std.int(cast 250), null);
         this.isAlwaysUpdated = true;
         var cd2: tool.Cooldown = this.cd;
-        var var25: Float = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1180696576);
-        if (get2 == null || !(var25 < get2.frames) || !false) {
-            if (var25 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var25;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1180696576, var25);
-                    cd2.fastCheck.set(1180696576, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(1180696576, this.cd.baseFps, false);
         var cd3: tool.Cooldown = this.cd;
-        var var49: Float = Math.ffloor(2.5 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(132120576);
-        if (get3 == null || !(var49 < get3.frames) || !false) {
-            if (var49 <= 0.0 && get3 != null) {
-                if (get3 != null) {
-                    cd3.cdList.remove(get3);
-                    get3.frames = 0.0;
-                    cd3.fastCheck.remove(get3.k);
-                }
-            } else {
-                if (get3 != null) {
-                    get3.frames = var49;
-                } else {
-                    cdInst2 = new tool.Cooldown.CdInst(132120576, var49);
-                    cd3.fastCheck.set(132120576, cdInst2);
-                    cd3.cdList.push(cdInst2);
-                }
-            }
-        }
+        cd3._setF(132120576, 2.5 * this.cd.baseFps, false);
     }
 
     public override function canBeHit(): Bool {

@@ -59,29 +59,10 @@ class ShieldPylon extends en.Interactive {
     }
 
     public override function onDamage(a: tool.atk.AttackData): Void {
-        var cdInst: tool.Cooldown.CdInst;
         super.onDamage(a);
         super.colorBlink(16777215, cast 1, 0.25);
         var cd2: tool.Cooldown = this.cd;
-        var var24: Float = Math.ffloor(0.1 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-2055208960);
-        if (get2 == null || !(var24 < get2.frames) || !false) {
-            if (var24 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var24;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(-2055208960, var24);
-                    cd2.fastCheck.set(-2055208960, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(-2055208960, 0.1 * this.cd.baseFps, false);
     }
 
     public override function onDie(): Void {
@@ -94,8 +75,6 @@ class ShieldPylon extends en.Interactive {
     }
 
     public override function postUpdate(): Void {
-        var var14: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         var var126: Int;
         var var131: Float;
         var var139: Float;
@@ -122,33 +101,7 @@ class ShieldPylon extends en.Interactive {
             spr6.posChanged = true;
             spr6.y = var82;
         }
-        var cd2: tool.Cooldown = this.cd;
-        var var87: Float = 0.03 * this.cd.baseFps;
-        if (cd2.fastCheck.exists(1176502272)) {
-            var14 = true;
-        } else {
-            var var94: Float = Math.ffloor(var87 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1176502272);
-            if (get2 == null || !(var94 < get2.frames) || !false) {
-                if (var94 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var94;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(1176502272, var94);
-                        cd2.fastCheck.set(1176502272, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
-            var14 = false;
-        }
-        if (!var14) {
+        if (!this.cd._hasSetF(1176502272, 0.03 * this.cd.baseFps, false)) {
             var fx2: Fx = this._level.fx;
             var var113: Float = this.cx + this.xr;
             var var119: Float = this.cy + this.yr;
@@ -282,9 +235,6 @@ class ShieldPylon extends en.Interactive {
         var cd2: tool.Cooldown;
         var var676: Float;
         var var679: Bool;
-        var var684: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var var703: Bool;
         var var712: Float;
         var var720: Float;
@@ -819,25 +769,7 @@ class ShieldPylon extends en.Interactive {
                 if (cd2.fastCheck.exists(603979776)) {
                     var679 = true;
                 } else {
-                    var684 = Math.ffloor(var676 * 1000.0) / 1000.0;
-                    get2 = cd2.fastCheck.get(603979776);
-                    if (get2 == null || !(var684 < get2.frames) || !false) {
-                        if (var684 <= 0.0 && get2 != null) {
-                            if (get2 != null) {
-                                cd2.cdList.remove(get2);
-                                get2.frames = 0.0;
-                                cd2.fastCheck.remove(get2.k);
-                            }
-                        } else {
-                            if (get2 != null) {
-                                get2.frames = var684;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(603979776, var684);
-                                cd2.fastCheck.set(603979776, cdInst);
-                                cd2.cdList.push(cdInst);
-                            }
-                        }
-                    }
+                    cd2._setF(603979776, var676, false);
                     var679 = false;
                 }
                 var703 = !var679;

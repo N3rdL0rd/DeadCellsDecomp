@@ -747,12 +747,7 @@ class CollectorSpin extends Power {
             (cast this.owner : en.Hero).spr.get_anim().play("atkSpinStart", null, null).onEnd(function() {
         if (this.cd.fastCheck.exists(-1967128576)) {
             var arg0Cd: tool.Cooldown = this.cd;
-            var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(-1967128576);
-            if (get2 != null) {
-                arg0Cd.cdList.remove(get2);
-                get2.frames = 0.0;
-                arg0Cd.fastCheck.remove(get2.k);
-            }
+            arg0Cd._unsetK(-1967128576);
             var lAudio2: LevelAudio = this.owner._level.lAudio;
             var loadCache2: hxd.res.Sound = (cast hxd.Res.get_loader().loadCache("sfx/enm/enm_collector_spin_release2.wav", hxd.res.Sound) : hxd.res.Sound);
             var var19: (Void -> Bool) = (__anon_33858).bind(this.owner.hasAffect);
@@ -1371,20 +1366,10 @@ class CollectorSpin extends Power {
         }
         this.item.getCountdown = () -> null;
         var ownerCd: tool.Cooldown = this.owner.cd;
-        var get2: tool.Cooldown.CdInst = ownerCd.fastCheck.get(1375731712);
-        if (get2 != null) {
-            ownerCd.cdList.remove(get2);
-            get2.frames = 0.0;
-            ownerCd.fastCheck.remove(get2.k);
-        }
+        ownerCd._unsetK(1375731712);
         (cast this.owner : en.Hero).spr.get_anim().setStateAnimSpeed("atkSpin", 1.0);
         var cd2: tool.Cooldown = (cast this.owner : en.Hero).cd;
-        var get3: tool.Cooldown.CdInst = cd2.fastCheck.get(1264582656);
-        if (get3 != null) {
-            cd2.cdList.remove(get3);
-            get3.frames = 0.0;
-            cd2.fastCheck.remove(get3.k);
-        }
+        cd2._unsetK(1264582656);
         (cast this.owner : en.Hero).removeAllAffects(62);
         (cast this.owner : en.Hero).removeAllAffects(13);
         if (this.item == null) {

@@ -631,7 +631,6 @@ class AnimationState {
     }
 
     public function applyMixingFrom(to: spine.AnimationState.TrackEntry, skeleton: spine.Skeleton, currentPose: Int): Float {
-        var var60: Float;
         var events: Array<spine.Event>;
         var var16: Float;
         var animationTime: Float;

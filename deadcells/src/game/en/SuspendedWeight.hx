@@ -17,8 +17,6 @@ class SuspendedWeight extends Entity {
     public var alreadyHitEntities: Array<Int>;
 
     public function new(lvl: pr.Level, cx: Int, cy: Int, _source: Entity) {
-        var cdInst: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         this.triggered = false;
         this.detached = false;
         this.canHit = false;
@@ -48,45 +46,9 @@ class SuspendedWeight extends Entity {
         this.baseWeight = 999.0;
         this.source = _source;
         var cd2: tool.Cooldown = this.cd;
-        var var49: Float = Math.ffloor(Math.random() * 0.3 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(400556032);
-        if (get2 == null || !(var49 < get2.frames) || !false) {
-            if (var49 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var49;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(400556032, var49);
-                    cd2.fastCheck.set(400556032, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(400556032, Math.random() * 0.3 * this.cd.baseFps, false);
         var cd3: tool.Cooldown = this.cd;
-        var var77: Float = Math.ffloor((10.0 + Math.random() * 5.0) * this.cd.baseFps * 1000.0) / 1000.0;
-        var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(132120576);
-        if (get3 == null || !(var77 < get3.frames) || !false) {
-            if (var77 <= 0.0 && get3 != null) {
-                if (get3 != null) {
-                    cd3.cdList.remove(get3);
-                    get3.frames = 0.0;
-                    cd3.fastCheck.remove(get3.k);
-                }
-            } else {
-                if (get3 != null) {
-                    get3.frames = var77;
-                } else {
-                    cdInst2 = new tool.Cooldown.CdInst(132120576, var77);
-                    cd3.fastCheck.set(132120576, cdInst2);
-                    cd3.cdList.push(cdInst2);
-                }
-            }
-        }
+        cd3._setF(132120576, (10.0 + Math.random() * 5.0) * this.cd.baseFps, false);
         this.detectsWater = false;
     }
 
@@ -301,39 +263,9 @@ class SuspendedWeight extends Entity {
     }
 
     public override function onTouchGround(): Void {
-        var var12: Bool;
-        var var42: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         if (this.bounces > 0) {
             this.dy = -this.dy * (0.3 + Math.random() * 0.3);
-            var cd2: tool.Cooldown = this.cd;
-            var var36: Float = 99999.0 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(404750336)) {
-                var12 = true;
-            } else {
-                var42 = Math.ffloor(var36 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(404750336);
-                if (get2 == null || !(var42 < get2.frames) || !false) {
-                    if (var42 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var42;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(404750336, var42);
-                            cd2.fastCheck.set(404750336, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var12 = false;
-            }
-            if (!var12) {
+            if (!this.cd._hasSetF(404750336, 99999.0 * this.cd.baseFps, false)) {
                 this.dx += (0.03 + Math.random() * 0.22) * (Std.random(2) * 2 - 1);
             } else {
                 this.dx += (0.02 + Math.random() * 0.039999999999999994) * (Std.random(2) * 2 - 1);
@@ -637,9 +569,6 @@ class SuspendedWeight extends Entity {
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         var var15: String;
         var var20: Array<Int>;
-        var input8: haxe.io.Bytes;
-        var inPos3: Int;
-        var var24: Int;
         var e0: Int;
         super.unserialize(__ctx);
         var var28: Int = __ctx.input.get(__ctx.inPos++);

@@ -740,7 +740,6 @@ class Swamp extends BiomeDisp {
     }
 
     public override function update(): Void {
-        var var58: CdInst;
         var var71: Int;
         var var23: Int;
         var delayer2: Delayer;
@@ -748,36 +747,7 @@ class Swamp extends BiomeDisp {
         var var116: Float;
         if (!this.cd.fastCheck.exists(675282944)) {
             var cd2: Cooldown = this.cd;
-            var var39: Float = Math.ffloor(Math.POSITIVE_INFINITY * this.cd.baseFps * 1000.0) / 1000.0;
-            var var13: CdInst = cd2._getCdObject(675282944);
-            if (var13 == null || !(var39 < var13.frames) || !false) {
-                if (var39 <= 0.0) {
-                    if (var13 != null) {
-                        cd2.cdList.remove(var13);
-                        var13.frames = 0.0;
-                        var13.cb = null;
-                        cd2.fastCheck.remove(var13.k);
-                    }
-                } else {
-                    cd2.fastCheck.set(675282944, true);
-                    if (var13 != null) {
-                        var13.frames = var39;
-                    } else {
-                        cd2.cdList.push(new CdInst(675282944, var39));
-                    }
-                }
-                if (null != null) {
-                    if (var39 <= 0.0) {
-                        (null : () -> Dynamic)();
-                    } else {
-                        var58 = cd2._getCdObject(675282944);
-                        if (var58 == null) {
-                            throw 'cannot bind onComplete(${675282944}): cooldown ${675282944} isn\'t running';
-                        }
-                        var58.cb = null;
-                    }
-                }
-            }
+            cd2._setCd(675282944, Math.POSITIVE_INFINITY * this.cd.baseFps, null);
             var var70: Bool = tool.DLC.installMaskCacheDirty;
             if (var70) {
                 var71 = 0;
@@ -869,7 +839,6 @@ class Swamp extends BiomeDisp {
         var levelViewport2: Viewport;
         var var248: Bool;
         var var266: Bool;
-        var var292: CdInst;
         var levelFx: Fx;
         var lmapInfos: { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<Dynamic>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<Dynamic>; var name: String; var nextLevels: Array<Dynamic>; var parallax: Array<Dynamic>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<Dynamic>; var specificSubBiome: Array<Dynamic>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; };
         var props2: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; };
@@ -977,36 +946,7 @@ class Swamp extends BiomeDisp {
         if (cd2.fastCheck.exists(679477248)) {
             var266 = true;
         } else {
-            var var271: Float = Math.ffloor(var263 * 1000.0) / 1000.0;
-            var var39: CdInst = cd2._getCdObject(679477248);
-            if (var39 == null || !(var271 < var39.frames) || !false) {
-                if (var271 <= 0.0) {
-                    if (var39 != null) {
-                        cd2.cdList.remove(var39);
-                        var39.frames = 0.0;
-                        var39.cb = null;
-                        cd2.fastCheck.remove(var39.k);
-                    }
-                } else {
-                    cd2.fastCheck.set(679477248, true);
-                    if (var39 != null) {
-                        var39.frames = var271;
-                    } else {
-                        cd2.cdList.push(new CdInst(679477248, var271));
-                    }
-                }
-                if (null != null) {
-                    if (var271 <= 0.0) {
-                        (null : () -> Dynamic)();
-                    } else {
-                        var292 = cd2._getCdObject(679477248);
-                        if (var292 == null) {
-                            throw 'cannot bind onComplete(${679477248}): cooldown ${679477248} isn\'t running';
-                        }
-                        var292.cb = null;
-                    }
-                }
-            }
+            cd2._setCd(679477248, var263, null);
             var266 = false;
         }
         if (!var266) {
@@ -1102,10 +1042,8 @@ class Swamp extends BiomeDisp {
 
     public override function updateBiomeFx(): Void {
         var var11: Bool;
-        var var100: CdInst;
         var z: Float;
         var var54: Bool;
-        var var253: CdInst;
         var i: Int;
         var levelViewport2: Viewport;
         var wid2: Int;
@@ -1132,7 +1070,6 @@ class Swamp extends BiomeDisp {
         var var316: Float;
         var var58: Bool;
         var var334: Bool;
-        var var364: CdInst;
         var var61: Bool;
         var var403: Int;
         var var406: Int;
@@ -1149,7 +1086,6 @@ class Swamp extends BiomeDisp {
         var lmap4: LevelMap;
         var var483: Bool;
         var var502: Bool;
-        var var532: CdInst;
         var levelViewport7: Viewport;
         var x3: Float;
         var var557: Float;
@@ -1163,36 +1099,7 @@ class Swamp extends BiomeDisp {
         if (cd2.fastCheck.exists(683671552)) {
             var11 = true;
         } else {
-            var var81: Float = Math.ffloor(var77 * 1000.0) / 1000.0;
-            var var14: CdInst = cd2._getCdObject(683671552);
-            if (var14 == null || !(var81 < var14.frames) || !false) {
-                if (var81 <= 0.0) {
-                    if (var14 != null) {
-                        cd2.cdList.remove(var14);
-                        var14.frames = 0.0;
-                        var14.cb = null;
-                        cd2.fastCheck.remove(var14.k);
-                    }
-                } else {
-                    cd2.fastCheck.set(683671552, true);
-                    if (var14 != null) {
-                        var14.frames = var81;
-                    } else {
-                        cd2.cdList.push(new CdInst(683671552, var81));
-                    }
-                }
-                if (null != null) {
-                    if (var81 <= 0.0) {
-                        (null : () -> Dynamic)();
-                    } else {
-                        var100 = cd2._getCdObject(683671552);
-                        if (var100 == null) {
-                            throw 'cannot bind onComplete(${683671552}): cooldown ${683671552} isn\'t running';
-                        }
-                        var100.cb = null;
-                    }
-                }
-            }
+            cd2._setCd(683671552, var77, null);
             var11 = false;
         }
         if (!var11) {
@@ -1238,36 +1145,7 @@ class Swamp extends BiomeDisp {
         if (cd3.fastCheck.exists(687865856)) {
             var54 = true;
         } else {
-            var var229: Float = Math.ffloor(var220 * 1000.0) / 1000.0;
-            var var232: CdInst = cd3._getCdObject(687865856);
-            if (var232 == null || !(var229 < var232.frames) || !false) {
-                if (var229 <= 0.0) {
-                    if (var232 != null) {
-                        cd3.cdList.remove(var232);
-                        var232.frames = 0.0;
-                        var232.cb = null;
-                        cd3.fastCheck.remove(var232.k);
-                    }
-                } else {
-                    cd3.fastCheck.set(687865856, true);
-                    if (var232 != null) {
-                        var232.frames = var229;
-                    } else {
-                        cd3.cdList.push(new CdInst(687865856, var229));
-                    }
-                }
-                if (null != null) {
-                    if (var229 <= 0.0) {
-                        (null : () -> Dynamic)();
-                    } else {
-                        var253 = cd3._getCdObject(687865856);
-                        if (var253 == null) {
-                            throw 'cannot bind onComplete(${687865856}): cooldown ${687865856} isn\'t running';
-                        }
-                        var253.cb = null;
-                    }
-                }
-            }
+            cd3._setCd(687865856, var220, null);
             var54 = false;
         }
         if (!var54) {
@@ -1312,36 +1190,7 @@ class Swamp extends BiomeDisp {
         if (cd4.fastCheck.exists(692060160)) {
             var334 = true;
         } else {
-            var var340: Float = Math.ffloor(var330 * 1000.0) / 1000.0;
-            var var343: CdInst = cd4._getCdObject(692060160);
-            if (var343 == null || !(var340 < var343.frames) || !false) {
-                if (var340 <= 0.0) {
-                    if (var343 != null) {
-                        cd4.cdList.remove(var343);
-                        var343.frames = 0.0;
-                        var343.cb = null;
-                        cd4.fastCheck.remove(var343.k);
-                    }
-                } else {
-                    cd4.fastCheck.set(692060160, true);
-                    if (var343 != null) {
-                        var343.frames = var340;
-                    } else {
-                        cd4.cdList.push(new CdInst(692060160, var340));
-                    }
-                }
-                if (null != null) {
-                    if (var340 <= 0.0) {
-                        (null : () -> Dynamic)();
-                    } else {
-                        var364 = cd4._getCdObject(692060160);
-                        if (var364 == null) {
-                            throw 'cannot bind onComplete(${692060160}): cooldown ${692060160} isn\'t running';
-                        }
-                        var364.cb = null;
-                    }
-                }
-            }
+            cd4._setCd(692060160, var330, null);
             var334 = false;
         }
         if (!var334) {
@@ -1393,36 +1242,7 @@ class Swamp extends BiomeDisp {
         if (cd5.fastCheck.exists(696254464)) {
             var502 = true;
         } else {
-            var var508: Float = Math.ffloor(var498 * 1000.0) / 1000.0;
-            var var511: CdInst = cd5._getCdObject(696254464);
-            if (var511 == null || !(var508 < var511.frames) || !false) {
-                if (var508 <= 0.0) {
-                    if (var511 != null) {
-                        cd5.cdList.remove(var511);
-                        var511.frames = 0.0;
-                        var511.cb = null;
-                        cd5.fastCheck.remove(var511.k);
-                    }
-                } else {
-                    cd5.fastCheck.set(696254464, true);
-                    if (var511 != null) {
-                        var511.frames = var508;
-                    } else {
-                        cd5.cdList.push(new CdInst(696254464, var508));
-                    }
-                }
-                if (null != null) {
-                    if (var508 <= 0.0) {
-                        (null : () -> Dynamic)();
-                    } else {
-                        var532 = cd5._getCdObject(696254464);
-                        if (var532 == null) {
-                            throw 'cannot bind onComplete(${696254464}): cooldown ${696254464} isn\'t running';
-                        }
-                        var532.cb = null;
-                    }
-                }
-            }
+            cd5._setCd(696254464, var498, null);
             var502 = false;
         }
         if (!var502) {

@@ -302,13 +302,9 @@ class JumpDown extends tool.Cooldown.HeroMainSkill {
         var var397: Int;
         var var407: Bool;
         var heroCd: tool.Cooldown;
-        var var451: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var get3: tool.Cooldown.CdInst;
         var var473: Float;
         var heroCd2: tool.Cooldown;
-        var get4: tool.Cooldown.CdInst;
         var parent7: tool.Controller;
         var var539: Int;
         var var549: Bool;
@@ -318,9 +314,6 @@ class JumpDown extends tool.Cooldown.HeroMainSkill {
         var var577: Bool;
         var var578: Bool;
         var heroCd3: tool.Cooldown;
-        var var599: Float;
-        var get5: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var parent8: tool.Controller;
         var var661: Int;
         var var671: Bool;
@@ -527,25 +520,7 @@ class JumpDown extends tool.Cooldown.HeroMainSkill {
                     if (var295 < 0.0) {
                         if (!this.hero.cd.fastCheck.exists(731906048)) {
                             heroCd = this.hero.cd;
-                            var451 = Math.ffloor((0.1 + 0.1) * this.hero.cd.baseFps * 1000.0) / 1000.0;
-                            get2 = heroCd.fastCheck.get(731906048);
-                            if (get2 == null || !(var451 < get2.frames) || !false) {
-                                if (var451 <= 0.0 && get2 != null) {
-                                    if (get2 != null) {
-                                        heroCd.cdList.remove(get2);
-                                        get2.frames = 0.0;
-                                        heroCd.fastCheck.remove(get2.k);
-                                    }
-                                } else {
-                                    if (get2 != null) {
-                                        get2.frames = var451;
-                                    } else {
-                                        cdInst = new tool.Cooldown.CdInst(731906048, var451);
-                                        heroCd.fastCheck.set(731906048, cdInst);
-                                        heroCd.cdList.push(cdInst);
-                                    }
-                                }
-                            }
+                            heroCd._setF(731906048, (0.1 + 0.1) * this.hero.cd.baseFps, false);
                         } else {
                             get3 = this.hero.cd.fastCheck.get(731906048);
                             if (get3 == null) {
@@ -560,12 +535,7 @@ class JumpDown extends tool.Cooldown.HeroMainSkill {
                     } else {
                         if (this.hero.cd.fastCheck.exists(731906048)) {
                             heroCd2 = this.hero.cd;
-                            get4 = heroCd2.fastCheck.get(731906048);
-                            if (get4 != null) {
-                                heroCd2.cdList.remove(get4);
-                                get4.frames = 0.0;
-                                heroCd2.fastCheck.remove(get4.k);
-                            }
+                            heroCd2._unsetK(731906048);
                         }
                     }
                 }
@@ -612,25 +582,7 @@ class JumpDown extends tool.Cooldown.HeroMainSkill {
                         return true;
                     }
                     heroCd3 = this.hero.cd;
-                    var599 = Math.ffloor(0.25 * this.hero.cd.baseFps * 1000.0) / 1000.0;
-                    get5 = heroCd3.fastCheck.get(725614592);
-                    if (get5 == null || !(var599 < get5.frames) || !false) {
-                        if (var599 <= 0.0 && get5 != null) {
-                            if (get5 != null) {
-                                heroCd3.cdList.remove(get5);
-                                get5.frames = 0.0;
-                                heroCd3.fastCheck.remove(get5.k);
-                            }
-                        } else {
-                            if (get5 != null) {
-                                get5.frames = var599;
-                            } else {
-                                cdInst2 = new tool.Cooldown.CdInst(725614592, var599);
-                                heroCd3.fastCheck.set(725614592, cdInst2);
-                                heroCd3.cdList.push(cdInst2);
-                            }
-                        }
-                    }
+                    heroCd3._setF(725614592, 0.25 * this.hero.cd.baseFps, false);
                 }
             case 3:
                 var heroController5: tool.Controller.ControllerAccess = this.hero.controller;
@@ -787,41 +739,16 @@ class JumpDown extends tool.Cooldown.HeroMainSkill {
     }
 
     public override function onStart(): Void {
-        var cdInst: tool.Cooldown.CdInst;
         super.onStart();
         var heroCd: tool.Cooldown = this.hero.cd;
-        var var20: Float = Math.ffloor(0.2 * this.hero.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = heroCd.fastCheck.get(729808896);
-        if (get2 == null || !(var20 < get2.frames) || !false) {
-            if (var20 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    heroCd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    heroCd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var20;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(729808896, var20);
-                    heroCd.fastCheck.set(729808896, cdInst);
-                    heroCd.cdList.push(cdInst);
-                }
-            }
-        }
+        heroCd._setF(729808896, 0.2 * this.hero.cd.baseFps, false);
         var heroCd2: tool.Cooldown = this.hero.cd;
-        var get3: tool.Cooldown.CdInst = heroCd2.fastCheck.get(734003200);
-        if (get3 != null) {
-            heroCd2.cdList.remove(get3);
-            get3.frames = 0.0;
-            heroCd2.fastCheck.remove(get3.k);
-        }
+        heroCd2._unsetK(734003200);
         this.jumpDown();
     }
 
     public function jumpDown(): Void {
         var var5: User;
-        var cdInst: tool.Cooldown.CdInst;
         var hero2: en.Hero = this.hero;
         if (hero2._level == null) {
             var5 = null;
@@ -834,25 +761,7 @@ class JumpDown extends tool.Cooldown.HeroMainSkill {
         if (Main.ME.options.holdToJump) {
             this.blackboard.isHoldJumpLock = true;
             var cd2: tool.Cooldown = this.cd;
-            var var45: Float = Math.ffloor(this.holdNormalJumpLock * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1174405120);
-            if (get2 == null || !(var45 < get2.frames) || !false) {
-                if (var45 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var45;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(1174405120, var45);
-                        cd2.fastCheck.set(1174405120, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(1174405120, this.holdNormalJumpLock * this.cd.baseFps, false);
         }
         this.hero.dy = -0.1;
         this.hero._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/hero/jump_down.wav", hxd.res.Sound) : hxd.res.Sound), 0.5, null, null);

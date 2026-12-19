@@ -177,38 +177,10 @@ class DookuBatBullet extends en.Bullet {
     }
 
     public override function onTouchValidTarget(e: Entity): Void {
-        var var11: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         if (!this.activated) {
             return;
         }
-        var eCd: tool.Cooldown = e.cd;
-        var var24: Float = 0.05 * e.cd.baseFps;
-        if (eCd.fastCheck.exists(1663041536)) {
-            var11 = true;
-        } else {
-            var var28: Float = Math.ffloor(var24 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = eCd.fastCheck.get(1663041536);
-            if (get2 == null || !(var28 < get2.frames) || !false) {
-                if (var28 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        eCd.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        eCd.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var28;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(1663041536, var28);
-                        eCd.fastCheck.set(1663041536, cdInst);
-                        eCd.cdList.push(cdInst);
-                    }
-                }
-            }
-            var11 = false;
-        }
-        if (var11) {
+        if (e.cd._hasSetF(1663041536, 0.05 * e.cd.baseFps, false)) {
             return;
         }
         super.onTouchValidTarget(e);

@@ -24,7 +24,6 @@ class HandHook extends tool.Cooldown.Weapon {
         var var72: Float;
         var e: tool.Team.TeamIterator;
         var e1: Entity;
-        var cdInst: tool.Cooldown.CdInst;
         super.onExecute();
         this.owner._level.viewport.bumpDir(this.owner.dir, 0.5);
         if (super.get_cycle() < 1) {
@@ -72,25 +71,7 @@ class HandHook extends tool.Cooldown.Weapon {
             this.owner.lockControlsS(cast(super.get_curSkillInf().props.duration, Float));
             var ownerCd: tool.Cooldown = this.owner.cd;
             var ownerCd2: tool.Cooldown = this.owner.cd;
-            var var104: Float = Math.ffloor(cast(super.get_curSkillInf().props.duration, Float) * ownerCd2.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = ownerCd.fastCheck.get(1398800384);
-            if (get2 == null || !(var104 < get2.frames) || !false) {
-                if (var104 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        ownerCd.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        ownerCd.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var104;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(1398800384, var104);
-                        ownerCd.fastCheck.set(1398800384, cdInst);
-                        ownerCd.cdList.push(cdInst);
-                    }
-                }
-            }
+            ownerCd._setF(1398800384, cast(super.get_curSkillInf().props.duration, Float) * ownerCd2.baseFps, false);
             this.shouldDrag = true;
         }
         return anyHit;

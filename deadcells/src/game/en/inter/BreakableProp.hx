@@ -225,38 +225,10 @@ class BreakableProp extends en.Interactive {
     }
 
     public override function fixedUpdate(): Void {
-        var var10: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         var var19: tool.LevelAreaAffect;
         this.dx = 0.0;
         super.fixedUpdate();
-        var cd2: tool.Cooldown = this.cd;
-        var var29: Float = (0.4 + Math.random() * 0.6) * this.cd.baseFps;
-        if (cd2.fastCheck.exists(478150656)) {
-            var10 = true;
-        } else {
-            var var33: Float = Math.ffloor(var29 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(478150656);
-            if (get2 == null || !(var33 < get2.frames) || !false) {
-                if (var33 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var33;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(478150656, var33);
-                        cd2.fastCheck.set(478150656, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
-            var10 = false;
-        }
-        if (!var10) {
+        if (!this.cd._hasSetF(478150656, (0.4 + Math.random() * 0.6) * this.cd.baseFps, false)) {
             var var16: pr.Level = this._level;
             var cx2: Int = this.cx;
             var cy2: Int = this.cy;

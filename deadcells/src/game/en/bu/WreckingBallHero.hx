@@ -147,31 +147,12 @@ class WreckingBallHero extends en.Bullet {
 
     public override function createAmmoDrop(): en.loot.Ammo {
         var ammo: en.bu.WreckingBallHeroAmmo;
-        var cdInst: tool.Cooldown.CdInst;
         if (this.fromWeapon != null && !this.isGoingBackToHero) {
             ammo = new en.bu.WreckingBallHeroAmmo(this._level, this.cx, this.cy, this.itemAmmoRef, this.fromWeapon, this.glowInnerColor, this.glowOuterColor);
             ammo.init();
             this.ammoDropped = true;
             var ammoCd: tool.Cooldown = ammo.cd;
-            var var28: Float = Math.ffloor(99999.0 * ammo.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = ammoCd.fastCheck.get(371195904);
-            if (get2 == null || !(var28 < get2.frames) || !false) {
-                if (var28 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        ammoCd.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        ammoCd.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var28;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(371195904, var28);
-                        ammoCd.fastCheck.set(371195904, cdInst);
-                        ammoCd.cdList.push(cdInst);
-                    }
-                }
-            }
+            ammoCd._setF(371195904, 99999.0 * ammo.cd.baseFps, false);
         } else {
             return null;
         }

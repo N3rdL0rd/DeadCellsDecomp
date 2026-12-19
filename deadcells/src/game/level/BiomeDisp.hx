@@ -145,7 +145,6 @@ class BiomeDisp extends LevelDisp {
     public function fillJunkDecks(): Void {
         var type: String;
         var decks: Array<Dynamic>;
-        var var32: hl.Ref<Bool>;
         this.outsideJunkDeck = new RandDeck(this.rng.random);
         this.floorJunkDeck = new RandDeck(this.rng.random);
         this.floorWallJunkDeck = new RandDeck(this.rng.random);
@@ -6222,9 +6221,6 @@ class BiomeDisp extends LevelDisp {
 
     public override function postUpdate(): Void {
         var var13: Bool;
-        var var57: Float;
-        var var17: CdInst;
-        var var76: CdInst;
         var var89: Bool;
         var var97: Float;
         var var107: Float;
@@ -6247,36 +6243,7 @@ class BiomeDisp extends LevelDisp {
             if (cd2.fastCheck.exists(109051904)) {
                 var13 = true;
             } else {
-                var57 = Math.ffloor(var53 * 1000.0) / 1000.0;
-                var17 = cd2._getCdObject(109051904);
-                if (var17 == null || !(var57 < var17.frames) || !false) {
-                    if (var57 <= 0.0) {
-                        if (var17 != null) {
-                            cd2.cdList.remove(var17);
-                            var17.frames = 0.0;
-                            var17.cb = null;
-                            cd2.fastCheck.remove(var17.k);
-                        }
-                    } else {
-                        cd2.fastCheck.set(109051904, true);
-                        if (var17 != null) {
-                            var17.frames = var57;
-                        } else {
-                            cd2.cdList.push(new CdInst(109051904, var57));
-                        }
-                    }
-                    if (null != null) {
-                        if (var57 <= 0.0) {
-                            (null : () -> Dynamic)();
-                        } else {
-                            var76 = cd2._getCdObject(109051904);
-                            if (var76 == null) {
-                                throw 'cannot bind onComplete(${109051904}): cooldown ${109051904} isn\'t running';
-                            }
-                            var76.cb = null;
-                        }
-                    }
-                }
+                cd2._setCd(109051904, var53, null);
                 var13 = false;
             }
             var89 = !var13;
@@ -6751,9 +6718,6 @@ class BiomeDisp extends LevelDisp {
         var var808: Int;
         var cd3: Cooldown;
         var cd2: Cooldown;
-        var var828: Float;
-        var var48: CdInst;
-        var var843: CdInst;
         var var858: Bool;
         var y6: Float;
         var frameData8: FrameData;
@@ -7507,36 +7471,7 @@ class BiomeDisp extends LevelDisp {
                     __cx6.y = var807 + var808;
                     cd3 = __cx19.cd;
                     cd2 = __cx19.cd;
-                    var828 = Math.ffloor((0.75 + Math.random() * 0.75) * cd2.baseFps * 1000.0) / 1000.0;
-                    var48 = cd3._getCdObject(96468992);
-                    if (var48 == null || !(var828 < var48.frames) || !false) {
-                        if (var828 <= 0.0) {
-                            if (var48 != null) {
-                                cd3.cdList.remove(var48);
-                                var48.frames = 0.0;
-                                var48.cb = null;
-                                cd3.fastCheck.remove(var48.k);
-                            }
-                        } else {
-                            cd3.fastCheck.set(96468992, true);
-                            if (var48 != null) {
-                                var48.frames = var828;
-                            } else {
-                                cd3.cdList.push(new CdInst(96468992, var828));
-                            }
-                        }
-                        if (null != null) {
-                            if (var828 <= 0.0) {
-                                (null : () -> Dynamic)();
-                            } else {
-                                var843 = cd3._getCdObject(96468992);
-                                if (var843 == null) {
-                                    throw 'cannot bind onComplete(${96468992}): cooldown ${96468992} isn\'t running';
-                                }
-                                var843.cb = null;
-                            }
-                        }
-                    }
+                    cd3._setCd(96468992, (0.75 + Math.random() * 0.75) * cd2.baseFps, null);
                 }
                 var858 = __cx9[0];
                 if (!var858) {
@@ -8326,9 +8261,6 @@ class BiomeDisp extends LevelDisp {
         var var172: Array<Float>;
         var cd3: Cooldown;
         var cd2: Cooldown;
-        var var192: Float;
-        var var31: CdInst;
-        var var207: CdInst;
         var levelViewport: Viewport;
         var var223: Float;
         var var231: Float;
@@ -8400,36 +8332,7 @@ class BiomeDisp extends LevelDisp {
                     var172[0] = 0.03;
                     cd3 = __cx3.cd;
                     cd2 = __cx3.cd;
-                    var192 = Math.ffloor((0.4 + Math.random() * 0.19999999999999996) * cd2.baseFps * 1000.0) / 1000.0;
-                    var31 = cd3._getCdObject(100663296);
-                    if (var31 == null || !(var192 < var31.frames) || !false) {
-                        if (var192 <= 0.0) {
-                            if (var31 != null) {
-                                cd3.cdList.remove(var31);
-                                var31.frames = 0.0;
-                                var31.cb = null;
-                                cd3.fastCheck.remove(var31.k);
-                            }
-                        } else {
-                            cd3.fastCheck.set(100663296, true);
-                            if (var31 != null) {
-                                var31.frames = var192;
-                            } else {
-                                cd3.cdList.push(new CdInst(100663296, var192));
-                            }
-                        }
-                        if (null != null) {
-                            if (var192 <= 0.0) {
-                                (null : () -> Dynamic)();
-                            } else {
-                                var207 = cd3._getCdObject(100663296);
-                                if (var207 == null) {
-                                    throw 'cannot bind onComplete(${100663296}): cooldown ${100663296} isn\'t running';
-                                }
-                                var207.cb = null;
-                            }
-                        }
-                    }
+                    cd3._setCd(100663296, (0.4 + Math.random() * 0.19999999999999996) * cd2.baseFps, null);
                 }
                 levelViewport = __cx3.level.viewport;
                 var223 = __cx1 - levelViewport.x;

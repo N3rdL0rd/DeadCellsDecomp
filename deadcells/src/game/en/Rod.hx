@@ -23,7 +23,6 @@ class Rod extends Entity {
         var var65: LevelMap;
         var var67: Int;
         var var68: Int;
-        var cdInst: tool.Cooldown.CdInst;
         super(lvl, x, y);
         this.baseWeight = 0.0;
         this.hasGravity = true;
@@ -89,25 +88,7 @@ class Rod extends Entity {
         }
         if (var24 && isLastRod) {
             var cd2: tool.Cooldown = this.cd;
-            var var89: Float = Math.ffloor(0.1 * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1965031424);
-            if (get2 == null || !(var89 < get2.frames) || !false) {
-                if (var89 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var89;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(-1965031424, var89);
-                        cd2.fastCheck.set(-1965031424, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(-1965031424, 0.1 * this.cd.baseFps, false);
         }
     }
 
@@ -234,7 +215,6 @@ class Rod extends Entity {
     }
 
     public override function onTouchGround(): Void {
-        var cdInst: tool.Cooldown.CdInst;
         super.onTouchGround();
         var spr2: HSprite = this.spr;
         var var29: Float = spr2.rotation + Math.PI * (Math.random() * 0.05 * (Std.random(2) * 2 - 1));
@@ -243,25 +223,7 @@ class Rod extends Entity {
         this._level.fx.dirtExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 72.0, 6507316, 6451334);
         if (this.isLastRod) {
             var cd2: tool.Cooldown = this.cd;
-            var var53: Float = Math.ffloor(0.1 * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1965031424);
-            if (get2 == null || !(var53 < get2.frames) || !false) {
-                if (var53 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var53;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(-1965031424, var53);
-                        cd2.fastCheck.set(-1965031424, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(-1965031424, 0.1 * this.cd.baseFps, false);
         }
     }
 

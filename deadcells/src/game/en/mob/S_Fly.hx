@@ -96,28 +96,9 @@ class S_Fly extends en.Mob {
     }
 
     public function onFlee(r: Float): Void {
-        var cdInst: tool.Cooldown.CdInst;
         var var42: Float;
         var cd2: tool.Cooldown = this.cd;
-        var var28: Float = Math.ffloor((1.2 + Math.random() * 1.0000000000000002) * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(559939584);
-        if (get2 == null || !(var28 < get2.frames) || !false) {
-            if (var28 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var28;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(559939584, var28);
-                    cd2.fastCheck.set(559939584, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(559939584, (1.2 + Math.random() * 1.0000000000000002) * this.cd.baseFps, false);
         super.cancelVelocities();
         var aTarget2: Entity = this.aTarget;
         if (aTarget2 == null) {
@@ -737,11 +718,6 @@ class S_Fly extends en.Mob {
     }
 
     public override function postUpdate(): Void {
-        var var18: Bool;
-        var var39: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var55: Bool;
         super.postUpdate();
         var spr2: HSprite = this.spr;
         var y2: Float = spr2.y;
@@ -751,38 +727,7 @@ class S_Fly extends en.Mob {
         if (this.cd.fastCheck.exists(377487360)) {
             this._level.fx.tailLine(this, 5075891, 1.0, 2.0, null);
         }
-        if (this.aTarget != null && !super.hasSkillCharging()) {
-            var cd2: tool.Cooldown = this.cd;
-            var var32: Float = 0.05 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(-2074083328)) {
-                var18 = true;
-            } else {
-                var39 = Math.ffloor(var32 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(-2074083328);
-                if (get2 == null || !(var39 < get2.frames) || !false) {
-                    if (var39 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var39;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(-2074083328, var39);
-                            cd2.fastCheck.set(-2074083328, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var18 = false;
-            }
-            var55 = !var18;
-        } else {
-            var55 = false;
-        }
-        if (var55) {
+        if (this.aTarget != null && !super.hasSkillCharging() && !this.cd._hasSetF(-2074083328, 0.05 * this.cd.baseFps, false)) {
             if (this.cd.fastCheck.exists(559939584)) {
                 this._level.fx.tailLine(this, 5075891, 0.5, 1.0, null);
             } else {
@@ -855,9 +800,6 @@ class S_Fly extends en.Mob {
 
     public override function behaviourAi(): Void {
         var cd2: tool.Cooldown;
-        var var48: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var aTarget4: Entity;
         var aTarget2: Entity;
         var aTarget5: Entity;
@@ -870,11 +812,7 @@ class S_Fly extends en.Mob {
         var var166: Float;
         var aTarget3: Entity;
         var cd3: tool.Cooldown;
-        var get3: tool.Cooldown.CdInst;
         var cd4: tool.Cooldown;
-        var var224: Float;
-        var get4: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var wander2: tool.FPoint;
         var var254: Float;
         var var259: Float;
@@ -887,25 +825,7 @@ class S_Fly extends en.Mob {
             if (!this.cd.fastCheck.exists(559939584) && super.lookAtDelayed(this.aTarget)) {
                 if (!this.cd.fastCheck.exists(650117120)) {
                     cd2 = this.cd;
-                    var48 = Math.ffloor((2.0 + Math.random()) * this.cd.baseFps * 1000.0) / 1000.0;
-                    get2 = cd2.fastCheck.get(650117120);
-                    if (get2 == null || !(var48 < get2.frames) || !false) {
-                        if (var48 <= 0.0 && get2 != null) {
-                            if (get2 != null) {
-                                cd2.cdList.remove(get2);
-                                get2.frames = 0.0;
-                                cd2.fastCheck.remove(get2.k);
-                            }
-                        } else {
-                            if (get2 != null) {
-                                get2.frames = var48;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(650117120, var48);
-                                cd2.fastCheck.set(650117120, cdInst);
-                                cd2.cdList.push(cdInst);
-                            }
-                        }
-                    }
+                    cd2._setF(650117120, (2.0 + Math.random()) * this.cd.baseFps, false);
                     this.side = Std.random(2) * 2 - 1;
                 }
                 super.get_mvFly().speed = super.getMoveSpeedMul();
@@ -934,34 +854,11 @@ class S_Fly extends en.Mob {
             if (this.attach == null) {
                 this.attach = new tool.FPoint((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
                 cd3 = this.cd;
-                get3 = cd3.fastCheck.get(645922816);
-                if (get3 != null) {
-                    cd3.cdList.remove(get3);
-                    get3.frames = 0.0;
-                    cd3.fastCheck.remove(get3.k);
-                }
+                cd3._unsetK(645922816);
             }
             if (!this.cd.fastCheck.exists(645922816)) {
                 cd4 = this.cd;
-                var224 = Math.ffloor((1.5 + Math.random() * 1.5) * this.cd.baseFps * 1000.0) / 1000.0;
-                get4 = cd4.fastCheck.get(645922816);
-                if (get4 == null || !(var224 < get4.frames) || !false) {
-                    if (var224 <= 0.0 && get4 != null) {
-                        if (get4 != null) {
-                            cd4.cdList.remove(get4);
-                            get4.frames = 0.0;
-                            cd4.fastCheck.remove(get4.k);
-                        }
-                    } else {
-                        if (get4 != null) {
-                            get4.frames = var224;
-                        } else {
-                            cdInst2 = new tool.Cooldown.CdInst(645922816, var224);
-                            cd4.fastCheck.set(645922816, cdInst2);
-                            cd4.cdList.push(cdInst2);
-                        }
-                    }
-                }
+                cd4._setF(645922816, (1.5 + Math.random() * 1.5) * this.cd.baseFps, false);
                 a = Math.random() * 6.28;
                 d = 2.0 + Math.random() * 18.0;
                 wander2 = this.wander;

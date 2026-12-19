@@ -272,12 +272,7 @@ class EnterDookuBossRoom {
             }
         }
         var bossCd2: tool.Cooldown = this.boss.cd;
-        var get4: tool.Cooldown.CdInst = bossCd2.fastCheck.get(180355072);
-        if (get4 != null) {
-            bossCd2.cdList.remove(get4);
-            get4.frames = 0.0;
-            bossCd2.fastCheck.remove(get4.k);
-        }
+        bossCd2._unsetK(180355072);
         var boss5: en.mob.Boss = this.boss;
         if (boss5.onDirChange != null && boss5.dir != 1) {
             boss5.onDirChange(1);

@@ -109,9 +109,6 @@ class Banker extends en.inter.Npc {
         var cd3: tool.Cooldown;
         var get2: tool.Cooldown.CdInst;
         var var18: Float;
-        var var38: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var doorSpeechId2: Int = this.doorSpeechId;
         switch (doorSpeechId2) {
             case 0:
@@ -133,25 +130,7 @@ class Banker extends en.inter.Npc {
                         } else {
                             var18 = get2.frames;
                         }
-                        var38 = Math.ffloor(var18 / this.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
-                        get3 = cd2.fastCheck.get(226492416);
-                        if (get3 == null || !(var38 < get3.frames) || !false) {
-                            if (var38 <= 0.0 && get3 != null) {
-                                if (get3 != null) {
-                                    cd2.cdList.remove(get3);
-                                    get3.frames = 0.0;
-                                    cd2.fastCheck.remove(get3.k);
-                                }
-                            } else {
-                                if (get3 != null) {
-                                    get3.frames = var38;
-                                } else {
-                                    cdInst = new tool.Cooldown.CdInst(226492416, var38);
-                                    cd2.fastCheck.set(226492416, cdInst);
-                                    cd2.cdList.push(cdInst);
-                                }
-                            }
-                        }
+                        cd2._setF(226492416, var18 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -167,33 +146,21 @@ class Banker extends en.inter.Npc {
         var cd3: tool.Cooldown;
         var get2: tool.Cooldown.CdInst;
         var var21: Float;
-        var var60: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var var85: String;
         var cd4: tool.Cooldown;
         var cd5: tool.Cooldown;
         var get4: tool.Cooldown.CdInst;
         var var100: Float;
-        var var112: Float;
-        var get5: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var var141: String;
         var cd6: tool.Cooldown;
         var cd7: tool.Cooldown;
         var get6: tool.Cooldown.CdInst;
         var var156: Float;
-        var var168: Float;
-        var get7: tool.Cooldown.CdInst;
-        var cdInst3: tool.Cooldown.CdInst;
         var var197: String;
         var cd8: tool.Cooldown;
         var cd9: tool.Cooldown;
         var get8: tool.Cooldown.CdInst;
         var var212: Float;
-        var var224: Float;
-        var get9: tool.Cooldown.CdInst;
-        var cdInst4: tool.Cooldown.CdInst;
         var key: en.inter.ItemDrop;
         if (!this._level.game.hasCinematic() && cast(this.bankVisitCount, Int) >= 2 && this.bankVisitCount != null) {
             super.onGreet(h);
@@ -212,25 +179,7 @@ class Banker extends en.inter.Npc {
                             } else {
                                 var100 = get4.frames;
                             }
-                            var112 = Math.ffloor(var100 / this.cd.baseFps * 0.7 * cd5.baseFps * 1000.0) / 1000.0;
-                            get5 = cd4.fastCheck.get(226492416);
-                            if (get5 == null || !(var112 < get5.frames) || !false) {
-                                if (var112 <= 0.0 && get5 != null) {
-                                    if (get5 != null) {
-                                        cd4.cdList.remove(get5);
-                                        get5.frames = 0.0;
-                                        cd4.fastCheck.remove(get5.k);
-                                    }
-                                } else {
-                                    if (get5 != null) {
-                                        get5.frames = var112;
-                                    } else {
-                                        cdInst2 = new tool.Cooldown.CdInst(226492416, var112);
-                                        cd4.fastCheck.set(226492416, cdInst2);
-                                        cd4.cdList.push(cdInst2);
-                                    }
-                                }
-                            }
+                            cd4._setF(226492416, var100 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                             this.lastSay.hideBg();
                             this.lastSay.tf.set_textColor(16777215);
                         }
@@ -248,25 +197,7 @@ class Banker extends en.inter.Npc {
                             } else {
                                 var156 = get6.frames;
                             }
-                            var168 = Math.ffloor(var156 / this.cd.baseFps * 0.7 * cd7.baseFps * 1000.0) / 1000.0;
-                            get7 = cd6.fastCheck.get(226492416);
-                            if (get7 == null || !(var168 < get7.frames) || !false) {
-                                if (var168 <= 0.0 && get7 != null) {
-                                    if (get7 != null) {
-                                        cd6.cdList.remove(get7);
-                                        get7.frames = 0.0;
-                                        cd6.fastCheck.remove(get7.k);
-                                    }
-                                } else {
-                                    if (get7 != null) {
-                                        get7.frames = var168;
-                                    } else {
-                                        cdInst3 = new tool.Cooldown.CdInst(226492416, var168);
-                                        cd6.fastCheck.set(226492416, cdInst3);
-                                        cd6.cdList.push(cdInst3);
-                                    }
-                                }
-                            }
+                            cd6._setF(226492416, var156 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
                             this.lastSay.hideBg();
                             this.lastSay.tf.set_textColor(16777215);
                         }
@@ -284,25 +215,7 @@ class Banker extends en.inter.Npc {
                             } else {
                                 var212 = get8.frames;
                             }
-                            var224 = Math.ffloor(var212 / this.cd.baseFps * 0.7 * cd9.baseFps * 1000.0) / 1000.0;
-                            get9 = cd8.fastCheck.get(226492416);
-                            if (get9 == null || !(var224 < get9.frames) || !false) {
-                                if (var224 <= 0.0 && get9 != null) {
-                                    if (get9 != null) {
-                                        cd8.cdList.remove(get9);
-                                        get9.frames = 0.0;
-                                        cd8.fastCheck.remove(get9.k);
-                                    }
-                                } else {
-                                    if (get9 != null) {
-                                        get9.frames = var224;
-                                    } else {
-                                        cdInst4 = new tool.Cooldown.CdInst(226492416, var224);
-                                        cd8.fastCheck.set(226492416, cdInst4);
-                                        cd8.cdList.push(cdInst4);
-                                    }
-                                }
-                            }
+                            cd8._setF(226492416, var212 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
                             this.lastSay.hideBg();
                             this.lastSay.tf.set_textColor(16777215);
                         }
@@ -320,25 +233,7 @@ class Banker extends en.inter.Npc {
                             } else {
                                 var21 = get2.frames;
                             }
-                            var60 = Math.ffloor(var21 / this.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
-                            get3 = cd2.fastCheck.get(226492416);
-                            if (get3 == null || !(var60 < get3.frames) || !false) {
-                                if (var60 <= 0.0 && get3 != null) {
-                                    if (get3 != null) {
-                                        cd2.cdList.remove(get3);
-                                        get3.frames = 0.0;
-                                        cd2.fastCheck.remove(get3.k);
-                                    }
-                                } else {
-                                    if (get3 != null) {
-                                        get3.frames = var60;
-                                    } else {
-                                        cdInst = new tool.Cooldown.CdInst(226492416, var60);
-                                        cd2.fastCheck.set(226492416, cdInst);
-                                        cd2.cdList.push(cdInst);
-                                    }
-                                }
-                            }
+                            cd2._setF(226492416, var21 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                             this.lastSay.hideBg();
                             this.lastSay.tf.set_textColor(16777215);
                         }

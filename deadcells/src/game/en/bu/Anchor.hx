@@ -483,28 +483,9 @@ class Anchor extends en.Bullet {
     }
 
     public override function onTouchValidTarget(e: Entity): Void {
-        var cdInst: tool.Cooldown.CdInst;
         var cd2: tool.Cooldown = this.cd;
         var var28: Int = 956301312 | (e.__uid & 2097151);
-        var var33: Float = Math.ffloor(this.hitFrequency * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(var28);
-        if (get2 == null || !(var33 < get2.frames) || !false) {
-            if (var33 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var33;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(var28, var33);
-                    cd2.fastCheck.set(var28, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(var28, this.hitFrequency * this.cd.baseFps, false);
         if (this.hasBeenBlocked) {
             return;
         }
@@ -524,30 +505,11 @@ class Anchor extends en.Bullet {
     }
 
     public override function block(byEntity: Bool): Void {
-        var cdInst: tool.Cooldown.CdInst;
         if (this.destroyed || this.cd.fastCheck.exists(375390208)) {
             return;
         }
         var cd2: tool.Cooldown = this.cd;
-        var var21: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(375390208);
-        if (get2 == null || !(var21 < get2.frames) || !false) {
-            if (var21 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var21;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(375390208, var21);
-                    cd2.fastCheck.set(375390208, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(375390208, 99999.0 * this.cd.baseFps, false);
         super.playBlockSound();
         this.hasBeenBlocked = true;
     }

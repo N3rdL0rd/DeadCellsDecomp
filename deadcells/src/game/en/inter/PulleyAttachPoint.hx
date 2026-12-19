@@ -60,31 +60,10 @@ class PulleyAttachPoint extends en.inter.PressurePlate {
 
     public override function execute(by: Entity): Void {
         var heroCd: tool.Cooldown;
-        var var31: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         if (this.linkedTrap != null) {
             if (Std.is(by, en.Hero)) {
                 heroCd = this._level.game.hero.cd;
-                var31 = Math.ffloor(0.5 * this._level.game.hero.cd.baseFps * 1000.0) / 1000.0;
-                get2 = heroCd.fastCheck.get(1231028224);
-                if (get2 == null || !(var31 < get2.frames) || !false) {
-                    if (var31 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            heroCd.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            heroCd.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var31;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(1231028224, var31);
-                            heroCd.fastCheck.set(1231028224, cdInst);
-                            heroCd.cdList.push(cdInst);
-                        }
-                    }
-                }
+                heroCd._setF(1231028224, 0.5 * this._level.game.hero.cd.baseFps, false);
             }
             this.linkedTrap.trigger_execute(Std.is(by, en.Hero), this.cx, this.cy);
             this.spr.get_anim().stopWithStateAnims();

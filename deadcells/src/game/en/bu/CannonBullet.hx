@@ -1064,12 +1064,7 @@ class CannonBullet extends en.Bullet {
         gSpr.posChanged = true;
         gSpr.rotation = this.spr.rotation;
         var gCd: tool.Cooldown = g.cd;
-        var get2: tool.Cooldown.CdInst = gCd.fastCheck.get(364904448);
-        if (get2 != null) {
-            gCd.cdList.remove(get2);
-            get2.frames = 0.0;
-            gCd.fastCheck.remove(get2.k);
-        }
+        gCd._unsetK(364904448);
         g.onTrigger = () -> this.explode(g, this.atk);
         g.color = 11567312;
         g.updatePositionXY();

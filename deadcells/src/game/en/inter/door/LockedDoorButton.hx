@@ -207,9 +207,6 @@ class LockedDoorButton extends en.Interactive {
         var byCd2: tool.Cooldown;
         var get2: tool.Cooldown.CdInst;
         var var226: Float;
-        var var238: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var onlyName13: String;
         var var283: String;
         var onlyName14: String;
@@ -357,25 +354,7 @@ class LockedDoorButton extends en.Interactive {
                     } else {
                         var226 = get2.frames;
                     }
-                    var238 = Math.ffloor(var226 / by.cd.baseFps * 0.7 * byCd2.baseFps * 1000.0) / 1000.0;
-                    get3 = byCd.fastCheck.get(226492416);
-                    if (get3 == null || !(var238 < get3.frames) || !false) {
-                        if (var238 <= 0.0 && get3 != null) {
-                            if (get3 != null) {
-                                byCd.cdList.remove(get3);
-                                get3.frames = 0.0;
-                                byCd.fastCheck.remove(get3.k);
-                            }
-                        } else {
-                            if (get3 != null) {
-                                get3.frames = var238;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(226492416, var238);
-                                byCd.fastCheck.set(226492416, cdInst);
-                                byCd.cdList.push(cdInst);
-                            }
-                        }
-                    }
+                    byCd._setF(226492416, var226 / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
                     by.lastSay.hideBg();
                     by.lastSay.tf.set_textColor(16777215);
                 }

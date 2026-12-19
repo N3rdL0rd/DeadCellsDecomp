@@ -55,8 +55,6 @@ class DookuMagmaBall extends Entity {
     }
 
     public override function fixedUpdate(): Void {
-        var var9: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         var e: tool.Team.TeamIterator;
         var e1: Entity;
         var var121: Float;
@@ -103,40 +101,8 @@ class DookuMagmaBall extends Entity {
         var var684: Float;
         var relativeTo21: Entity;
         var relativeTo22: Entity;
-        var var749: Bool;
-        var var754: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
-        var var775: Bool;
-        var cdInst3: tool.Cooldown.CdInst;
         super.fixedUpdate();
-        var cd2: tool.Cooldown = this.cd;
-        var var61: Float = 0.3 * this.cd.baseFps;
-        if (cd2.fastCheck.exists(1619001344)) {
-            var9 = true;
-        } else {
-            var var64: Float = Math.ffloor(var61 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1619001344);
-            if (get2 == null || !(var64 < get2.frames) || !false) {
-                if (var64 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var64;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(1619001344, var64);
-                        cd2.fastCheck.set(1619001344, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
-            var9 = false;
-        }
-        if (var9) {
+        if (this.cd._hasSetF(1619001344, 0.3 * this.cd.baseFps, false)) {
             this._level.fx.dookuGiantMagmaBall((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0);
         }
         this.a.setAbsolutePos((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 + 72.0);
@@ -333,38 +299,7 @@ class DookuMagmaBall extends Entity {
             } else {
                 var118 = false;
             }
-            if (var118) {
-                var e1Cd: tool.Cooldown = e1.cd;
-                var var745: Float = 0.8 * e1.cd.baseFps;
-                if (e1Cd.fastCheck.exists(1621098496)) {
-                    var749 = true;
-                } else {
-                    var754 = Math.ffloor(var745 * 1000.0) / 1000.0;
-                    get3 = e1Cd.fastCheck.get(1621098496);
-                    if (get3 == null || !(var754 < get3.frames) || !false) {
-                        if (var754 <= 0.0 && get3 != null) {
-                            if (get3 != null) {
-                                e1Cd.cdList.remove(get3);
-                                get3.frames = 0.0;
-                                e1Cd.fastCheck.remove(get3.k);
-                            }
-                        } else {
-                            if (get3 != null) {
-                                get3.frames = var754;
-                            } else {
-                                cdInst2 = new tool.Cooldown.CdInst(1621098496, var754);
-                                e1Cd.fastCheck.set(1621098496, cdInst2);
-                                e1Cd.cdList.push(cdInst2);
-                            }
-                        }
-                    }
-                    var749 = false;
-                }
-                var775 = !var749;
-            } else {
-                var775 = false;
-            }
-            if (var775 && super.isOpponent(e1)) {
+            if (var118 && !e1.cd._hasSetF(1621098496, 0.8 * e1.cd.baseFps, false) && super.isOpponent(e1)) {
                 var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this.dooku, this.damage, null);
                 atk.addTag(9);
                 atk.addTag(7);
@@ -387,25 +322,7 @@ class DookuMagmaBall extends Entity {
         var distToMax: Float = Math.sqrt((cx2 - ox2) * (cx2 - ox2) + (cy2 - oy2) * (cy2 - oy2));
         if (this.pfSpawnDist < distToMax && !this.cd.fastCheck.exists(1625292800)) {
             var cd3: tool.Cooldown = this.cd;
-            var var855: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-            var get4: tool.Cooldown.CdInst = cd3.fastCheck.get(1625292800);
-            if (get4 == null || !(var855 < get4.frames) || !false) {
-                if (var855 <= 0.0 && get4 != null) {
-                    if (get4 != null) {
-                        cd3.cdList.remove(get4);
-                        get4.frames = 0.0;
-                        cd3.fastCheck.remove(get4.k);
-                    }
-                } else {
-                    if (get4 != null) {
-                        get4.frames = var855;
-                    } else {
-                        cdInst3 = new tool.Cooldown.CdInst(1625292800, var855);
-                        cd3.fastCheck.set(1625292800, cdInst3);
-                        cd3.cdList.push(cdInst3);
-                    }
-                }
-            }
+            cd3._setF(1625292800, 99999.0 * this.cd.baseFps, false);
             this.dooku.spawnTempPlatforms();
         }
         if (this.destroyDist < distToMax) {
@@ -435,31 +352,12 @@ class DookuMagmaBall extends Entity {
     }
 
     public override function onCooldownEnd(k: String, subIndex: Int): Void {
-        var cdInst: tool.Cooldown.CdInst;
         if (k == "alterTick") {
             this._level.fx.attackAnnounceOutOfScreen(null, (this.cx + this.xr) * 24.0 - 168.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 + this.destroyDist * 24.0, this._level.viewport);
             this._level.fx.attackAnnounceOutOfScreen(null, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 + this.destroyDist * 24.0, this._level.viewport);
             this._level.fx.attackAnnounceOutOfScreen(null, (this.cx + this.xr) * 24.0 + 168.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 + this.destroyDist * 24.0, this._level.viewport);
             var cd2: tool.Cooldown = this.cd;
-            var var105: Float = Math.ffloor(1.2 * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1627389952);
-            if (get2 == null || !(var105 < get2.frames) || !false) {
-                if (var105 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var105;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(1627389952, var105);
-                        cd2.fastCheck.set(1627389952, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(1627389952, 1.2 * this.cd.baseFps, false);
         }
     }
 

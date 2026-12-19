@@ -3520,43 +3520,13 @@ class Cliff extends DynamicBiomeDisp {
             __cx2.level.lAudio.addAmbientPoint((cast hxd.Res.get_loader().loadCache("sfx/env/cliff_big_cuve_bubble.wav", hxd.res.Sound) : hxd.res.Sound), cxmid, cymid, 0.5);
             e.onUpdate = () -> {
         var var12: Bool;
-        var var51: CdInst;
         var cd2: Cooldown = __cx2.cd;
         var var31: Int = 440401920 | (cuveId & 4194303);
         var var33: Float = 0.03 * __cx2.cd.baseFps;
         if (cd2.fastCheck.exists(var31)) {
             var12 = true;
         } else {
-            var var36: Float = Math.ffloor(var33 * 1000.0) / 1000.0;
-            var var16: CdInst = cd2._getCdObject(var31);
-            if (var16 == null || !(var36 < var16.frames) || !false) {
-                if (var36 <= 0.0) {
-                    if (var16 != null) {
-                        cd2.cdList.remove(var16);
-                        var16.frames = 0.0;
-                        var16.cb = null;
-                        cd2.fastCheck.remove(var16.k);
-                    }
-                } else {
-                    cd2.fastCheck.set(var31, true);
-                    if (var16 != null) {
-                        var16.frames = var36;
-                    } else {
-                        cd2.cdList.push(new CdInst(var31, var36));
-                    }
-                }
-                if (null != null) {
-                    if (var36 <= 0.0) {
-                        (null : () -> Dynamic)();
-                    } else {
-                        var51 = cd2._getCdObject(var31);
-                        if (var51 == null) {
-                            throw 'cannot bind onComplete($var31): cooldown $var31 isn\'t running';
-                        }
-                        var51.cb = null;
-                    }
-                }
-            }
+            cd2._setCd(var31, var33, null);
             var12 = false;
         }
         if (!var12) {
@@ -3659,43 +3629,13 @@ class Cliff extends DynamicBiomeDisp {
             (switch (arg0) { case __ClosureCtx_18435.Ctx(__param, _, _, _, _, _, _): __param; }).level.lAudio.addAmbientPoint((cast hxd.Res.get_loader().loadCache("sfx/env/cliff_small_cuve_bubble.wav", hxd.res.Sound) : hxd.res.Sound), xmid, ymid, 0.3);
             e.onUpdate = () -> {
         var var12: Bool;
-        var var51: CdInst;
         var cd2: Cooldown = (switch (arg0) { case __ClosureCtx_18435.Ctx(__param, _, _, _, _, _, _): __param; }).cd;
         var var31: Int = 444596224 | (cuveId & 4194303);
         var var33: Float = 0.03 * (switch (arg0) { case __ClosureCtx_18435.Ctx(__param, _, _, _, _, _, _): __param; }).cd.baseFps;
         if (cd2.fastCheck.exists(var31)) {
             var12 = true;
         } else {
-            var var36: Float = Math.ffloor(var33 * 1000.0) / 1000.0;
-            var var16: CdInst = cd2._getCdObject(var31);
-            if (var16 == null || !(var36 < var16.frames) || !false) {
-                if (var36 <= 0.0) {
-                    if (var16 != null) {
-                        cd2.cdList.remove(var16);
-                        var16.frames = 0.0;
-                        var16.cb = null;
-                        cd2.fastCheck.remove(var16.k);
-                    }
-                } else {
-                    cd2.fastCheck.set(var31, true);
-                    if (var16 != null) {
-                        var16.frames = var36;
-                    } else {
-                        cd2.cdList.push(new CdInst(var31, var36));
-                    }
-                }
-                if (null != null) {
-                    if (var36 <= 0.0) {
-                        (null : () -> Dynamic)();
-                    } else {
-                        var51 = cd2._getCdObject(var31);
-                        if (var51 == null) {
-                            throw 'cannot bind onComplete($var31): cooldown $var31 isn\'t running';
-                        }
-                        var51.cb = null;
-                    }
-                }
-            }
+            cd2._setCd(var31, var33, null);
             var12 = false;
         }
         if (!var12) {

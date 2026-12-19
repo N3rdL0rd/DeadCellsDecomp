@@ -719,8 +719,6 @@ class Mage360 extends en.Mob {
     }
 
     public override function postUpdate(): Void {
-        var var19: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         super.postUpdate();
         var anim: AnimManager = this.spr.get_anim();
         if (!anim.destroyed && anim.stack.length > 0) {
@@ -728,33 +726,7 @@ class Mage360 extends en.Mob {
                 this.spr.get_anim().stopWithStateAnims();
             }
         }
-        var cd2: tool.Cooldown = this.cd;
-        var var39: Float = 0.1 * this.cd.baseFps;
-        if (cd2.fastCheck.exists(-2134900736)) {
-            var19 = true;
-        } else {
-            var var44: Float = Math.ffloor(var39 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-2134900736);
-            if (get2 == null || !(var44 < get2.frames) || !false) {
-                if (var44 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var44;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(-2134900736, var44);
-                        cd2.fastCheck.set(-2134900736, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
-            var19 = false;
-        }
-        if (!var19) {
+        if (!this.cd._hasSetF(-2134900736, 0.1 * this.cd.baseFps, false)) {
             this._level.fx.shooterOrb(this.get_shootX(), this.get_shootY(), 7819992);
         }
         var lp: Array<Int> = (this.animationTracks.get(this.spr.groupName) : haxe.ds.StringMap<Dynamic>).get("miniOrbA");

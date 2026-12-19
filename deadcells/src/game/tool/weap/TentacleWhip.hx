@@ -270,25 +270,7 @@ class TentacleWhip extends tool.Cooldown.Weapon {
         }
         var ownerCd: tool.Cooldown = this.owner.cd;
         var ownerCd2: tool.Cooldown = this.owner.cd;
-        var var146: Float = Math.ffloor((super.get_curSkillInf().charge + super.get_curSkillInf().lockCtrlAfter) * ownerCd2.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = ownerCd.fastCheck.get(1231028224);
-        if (get2 == null || !(var146 < get2.frames) || !false) {
-            if (var146 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    ownerCd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    ownerCd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var146;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1231028224, var146);
-                    ownerCd.fastCheck.set(1231028224, cdInst);
-                    ownerCd.cdList.push(cdInst);
-                }
-            }
-        }
+        ownerCd._setF(1231028224, (super.get_curSkillInf().charge + super.get_curSkillInf().lockCtrlAfter) * ownerCd2.baseFps, false);
         this.chain.launch(a, null);
     }
 
@@ -296,7 +278,6 @@ class TentacleWhip extends tool.Cooldown.Weapon {
         var e: tool.Team.TeamIterator;
         var var51: tool.Team;
         var e1: Entity;
-        var cdInst: tool.Cooldown.CdInst;
         super.onExecute();
         var ownerCd: tool.Cooldown = this.owner.cd;
         var get2: tool.Cooldown.CdInst = ownerCd.fastCheck.get(1241513984 | (this.item.permanentId & 2097151));
@@ -333,25 +314,7 @@ class TentacleWhip extends tool.Cooldown.Weapon {
             var ownerCd3: tool.Cooldown = this.owner.cd;
             var var66: Int = 1327497216 | (this.item.permanentId & 2097151);
             var ownerCd2: tool.Cooldown = this.owner.cd;
-            var var75: Float = Math.ffloor(cast(super.get_curSkillInf().props.duration, Float) * ownerCd2.baseFps * 1000.0) / 1000.0;
-            var get3: tool.Cooldown.CdInst = ownerCd3.fastCheck.get(var66);
-            if (get3 == null || !(var75 < get3.frames) || !false) {
-                if (var75 <= 0.0 && get3 != null) {
-                    if (get3 != null) {
-                        ownerCd3.cdList.remove(get3);
-                        get3.frames = 0.0;
-                        ownerCd3.fastCheck.remove(get3.k);
-                    }
-                } else {
-                    if (get3 != null) {
-                        get3.frames = var75;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(var66, var75);
-                        ownerCd3.fastCheck.set(var66, cdInst);
-                        ownerCd3.cdList.push(cdInst);
-                    }
-                }
-            }
+            ownerCd3._setF(var66, cast(super.get_curSkillInf().props.duration, Float) * ownerCd2.baseFps, false);
         } else {
             return false;
         }
@@ -427,11 +390,7 @@ class TentacleWhip extends tool.Cooldown.Weapon {
     public function punchHit(): Void {
         var e: tool.Team.TeamIterator;
         var e1: Entity;
-        var var25: Bool;
-        var var49: Float;
         var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var67: Bool;
         var owner3: en.Hero;
         var var88: Float;
         var var93: Int;
@@ -1292,38 +1251,7 @@ class TentacleWhip extends tool.Cooldown.Weapon {
         }
         while (e.hasNext()) {
             e1 = e.next();
-            if (canHit(e1)) {
-                var e1Cd: tool.Cooldown = e1.cd;
-                var var44: Float = cast(inf.props.duration, Float) * e1.cd.baseFps;
-                if (e1Cd.fastCheck.exists(1457520640)) {
-                    var25 = true;
-                } else {
-                    var49 = Math.ffloor(var44 * 1000.0) / 1000.0;
-                    get2 = e1Cd.fastCheck.get(1457520640);
-                    if (get2 == null || !(var49 < get2.frames) || !false) {
-                        if (var49 <= 0.0 && get2 != null) {
-                            if (get2 != null) {
-                                e1Cd.cdList.remove(get2);
-                                get2.frames = 0.0;
-                                e1Cd.fastCheck.remove(get2.k);
-                            }
-                        } else {
-                            if (get2 != null) {
-                                get2.frames = var49;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(1457520640, var49);
-                                e1Cd.fastCheck.set(1457520640, cdInst);
-                                e1Cd.cdList.push(cdInst);
-                            }
-                        }
-                    }
-                    var25 = false;
-                }
-                var67 = !var25;
-            } else {
-                var67 = false;
-            }
-            if (var67) {
+            if (canHit(e1) && !e1.cd._hasSetF(1457520640, cast(inf.props.duration, Float) * e1.cd.baseFps, false)) {
                 var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
                 atk.addTag(7);
                 atk.addTag(2);
@@ -1468,7 +1396,6 @@ class TentacleWhip extends tool.Cooldown.Weapon {
     }
 
     public function stopPull(): Void {
-        var cdInst: tool.Cooldown.CdInst;
         if (!this.owner.cd.fastCheck.exists(1241513984 | (this.item.permanentId & 2097151))) {
             return;
         }
@@ -1485,25 +1412,7 @@ class TentacleWhip extends tool.Cooldown.Weapon {
         if (super.get_cycle() != 2) {
             var ownerCd2: tool.Cooldown = this.owner.cd;
             var var52: Int = 1455423488 | (this.item.permanentId & 2097151);
-            var var64: Float = Math.ffloor(cast(this.wInfos.strikeChain[2].props.duration2, Float) * this.owner.cd.baseFps * 1000.0) / 1000.0;
-            var get3: tool.Cooldown.CdInst = ownerCd2.fastCheck.get(var52);
-            if (get3 == null || !(var64 < get3.frames) || !false) {
-                if (var64 <= 0.0 && get3 != null) {
-                    if (get3 != null) {
-                        ownerCd2.cdList.remove(get3);
-                        get3.frames = 0.0;
-                        ownerCd2.fastCheck.remove(get3.k);
-                    }
-                } else {
-                    if (get3 != null) {
-                        get3.frames = var64;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(var52, var64);
-                        ownerCd2.fastCheck.set(var52, cdInst);
-                        ownerCd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            ownerCd2._setF(var52, cast(this.wInfos.strikeChain[2].props.duration2, Float) * this.owner.cd.baseFps, false);
         }
     }
 
@@ -1519,7 +1428,6 @@ class TentacleWhip extends tool.Cooldown.Weapon {
         var var94: LevelMap;
         var var96: Int;
         var var97: Int;
-        var cdInst: tool.Cooldown.CdInst;
         var dir: Int = (hookX < this.owner.cx ? -1 : 1);
         var owner3: en.Hero = this.owner;
         this.lastX = (owner3.cx + owner3.xr) * 24.0 - 6 * dir;
@@ -1597,25 +1505,7 @@ class TentacleWhip extends tool.Cooldown.Weapon {
         }
         var ownerCd: tool.Cooldown = this.owner.cd;
         var var137: Int = 1241513984 | (this.item.permanentId & 2097151);
-        var var145: Float = Math.ffloor(t * this.owner.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = ownerCd.fastCheck.get(var137);
-        if (get2 == null || !(var145 < get2.frames) || !false) {
-            if (var145 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    ownerCd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    ownerCd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var145;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(var137, var145);
-                    ownerCd.fastCheck.set(var137, cdInst);
-                    ownerCd.cdList.push(cdInst);
-                }
-            }
-        }
+        ownerCd._setF(var137, t * this.owner.cd.baseFps, false);
         if (canChainWithCrit) {
             super.setCritFeedback(t + cast(super.get_curSkillInf().props.duration, Float));
         }

@@ -487,12 +487,7 @@ class BgDoor extends en.inter.Exit {
         }
         if (var20 && this.cd.fastCheck.exists(901775360)) {
             var cd2: tool.Cooldown = this.cd;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(901775360);
-            if (get2 != null) {
-                cd2.cdList.remove(get2);
-                get2.frames = 0.0;
-                cd2.fastCheck.remove(get2.k);
-            }
+            cd2._unsetK(901775360);
             this.open();
         }
     }

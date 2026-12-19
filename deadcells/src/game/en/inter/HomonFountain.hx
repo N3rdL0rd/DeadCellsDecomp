@@ -152,12 +152,6 @@ class HomonFountain extends en.Interactive {
         var var39: Float;
         var var67: Float;
         var var76: Float;
-        var var16: Bool;
-        var cdInst: tool.Cooldown.CdInst;
-        var var27: Bool;
-        var cdInst2: tool.Cooldown.CdInst;
-        var var30: Bool;
-        var cdInst3: tool.Cooldown.CdInst;
         super.postUpdate();
         var glow2: HSprite = this.glow;
         glow2.posChanged = true;
@@ -192,91 +186,13 @@ class HomonFountain extends en.Interactive {
             var76 = (this.cy + this.yr) * 24.0;
         }
         flowers2.y = var76 + 18.0;
-        var cd2: tool.Cooldown = this.cd;
-        var var86: Float = 0.06 * this.cd.baseFps;
-        if (cd2.fastCheck.exists(1157627904)) {
-            var16 = true;
-        } else {
-            var var91: Float = Math.ffloor(var86 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1157627904);
-            if (get2 == null || !(var91 < get2.frames) || !false) {
-                if (var91 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var91;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(1157627904, var91);
-                        cd2.fastCheck.set(1157627904, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
-            var16 = false;
-        }
-        if (!var16) {
+        if (!this.cd._hasSetF(1157627904, 0.06 * this.cd.baseFps, false)) {
             this._level.fx.throneFountainDrips((this.cx + this.xr) * 24.0 - 55.199999999999996, (this.cy + this.yr) * 24.0 - 60.0, 1 + Std.random(3), 7979208);
         }
-        var cd4: tool.Cooldown = this.cd;
-        var var135: Float = (0.7 + Math.random() * 1.8) * this.cd.baseFps;
-        if (cd4.fastCheck.exists(1159725056)) {
-            var27 = true;
-        } else {
-            var var142: Float = Math.ffloor(var135 * 1000.0) / 1000.0;
-            var get3: tool.Cooldown.CdInst = cd4.fastCheck.get(1159725056);
-            if (get3 == null || !(var142 < get3.frames) || !false) {
-                if (var142 <= 0.0 && get3 != null) {
-                    if (get3 != null) {
-                        cd4.cdList.remove(get3);
-                        get3.frames = 0.0;
-                        cd4.fastCheck.remove(get3.k);
-                    }
-                } else {
-                    if (get3 != null) {
-                        get3.frames = var142;
-                    } else {
-                        cdInst2 = new tool.Cooldown.CdInst(1159725056, var142);
-                        cd4.fastCheck.set(1159725056, cdInst2);
-                        cd4.cdList.push(cdInst2);
-                    }
-                }
-            }
-            var27 = false;
-        }
-        if (!var27) {
+        if (!this.cd._hasSetF(1159725056, (0.7 + Math.random() * 1.8) * this.cd.baseFps, false)) {
             this._level.fx.throneFountainDrips((this.cx + this.xr) * 24.0 + 54.0, (this.cy + this.yr) * 24.0 - 60.0, 1, 7979208);
         }
-        var cd3: tool.Cooldown = this.cd;
-        var var184: Float = 0.03 * this.cd.baseFps;
-        if (cd3.fastCheck.exists(1161822208)) {
-            var30 = true;
-        } else {
-            var var191: Float = Math.ffloor(var184 * 1000.0) / 1000.0;
-            var get4: tool.Cooldown.CdInst = cd3.fastCheck.get(1161822208);
-            if (get4 == null || !(var191 < get4.frames) || !false) {
-                if (var191 <= 0.0 && get4 != null) {
-                    if (get4 != null) {
-                        cd3.cdList.remove(get4);
-                        get4.frames = 0.0;
-                        cd3.fastCheck.remove(get4.k);
-                    }
-                } else {
-                    if (get4 != null) {
-                        get4.frames = var191;
-                    } else {
-                        cdInst3 = new tool.Cooldown.CdInst(1161822208, var191);
-                        cd3.fastCheck.set(1161822208, cdInst3);
-                        cd3.cdList.push(cdInst3);
-                    }
-                }
-            }
-            var30 = false;
-        }
-        if (!var30) {
+        if (!this.cd._hasSetF(1161822208, 0.03 * this.cd.baseFps, false)) {
             this._level.fx.throneFountainGlow((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - 24.0, 5957607);
         }
     }

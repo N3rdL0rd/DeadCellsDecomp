@@ -173,14 +173,8 @@ class Tutorial implements hxbit.Serializable {
 
     public function unserialize(__ctx: hxbit.Serializer): Void {
         var var8: haxe.ds.StringMap<Bool>;
-        var input3: haxe.io.Bytes;
-        var inPos3: Int;
-        var var27: Int;
         var var29: Int;
         var k0: String;
-        var input4: haxe.io.Bytes;
-        var inPos4: Int;
-        var var44: Int;
         var get2: Int;
         var v0: Bool;
                 var var16: Int = __ctx.input.get(__ctx.inPos++);

@@ -196,40 +196,12 @@ class PipeFall extends en.Deco {
     }
 
     public override function postUpdate(): Void {
-        var var17: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         super.postUpdate();
         var spr2: HSprite = this.spr;
         spr2.posChanged = true;
         spr2.y = this.cont.y + 31.0;
         this.water.tile.setPosition(0, Std.int(pr.Game.ME.ftime * -this.speedWater));
-        var cd2: tool.Cooldown = this.cd;
-        var var35: Float = 0.15 * this.cd.baseFps;
-        if (cd2.fastCheck.exists(411041792)) {
-            var17 = true;
-        } else {
-            var var40: Float = Math.ffloor(var35 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(411041792);
-            if (get2 == null || !(var40 < get2.frames) || !false) {
-                if (var40 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var40;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(411041792, var40);
-                        cd2.fastCheck.set(411041792, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
-            var17 = false;
-        }
-        if (!var17) {
+        if (!this.cd._hasSetF(411041792, 0.15 * this.cd.baseFps, false)) {
             this._level.fx.waterSmallHit((this.cx + this.xr) * 24.0 - this.widWater * 0.35 + 0.0 * (this.widWater / 3.0), this.waterSurfaceY);
             this._level.fx.waterSmallHit((this.cx + this.xr) * 24.0 - this.widWater * 0.35 + this.widWater / 3.0, this.waterSurfaceY);
             this._level.fx.waterSmallHit((this.cx + this.xr) * 24.0 - this.widWater * 0.35 + 2.0 * (this.widWater / 3.0), this.waterSurfaceY);

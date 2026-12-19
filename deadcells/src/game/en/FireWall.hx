@@ -127,11 +127,6 @@ class FireWall extends Entity {
         var var607: Float;
         var relativeTo21: Entity;
         var relativeTo22: Entity;
-        var var669: Bool;
-        var var674: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var693: Bool;
         var mob2: en.Mob = this.mob;
         if (mob2._team == null) {
             o = null;
@@ -322,38 +317,7 @@ class FireWall extends Entity {
             } else {
                 var47 = false;
             }
-            if (var47) {
-                var o1Cd: tool.Cooldown = o1.cd;
-                var var666: Float = cast(this.skillInfos.props.tick, Float) * o1.cd.baseFps;
-                if (o1Cd.fastCheck.exists(-1591738368)) {
-                    var669 = true;
-                } else {
-                    var674 = Math.ffloor(var666 * 1000.0) / 1000.0;
-                    get2 = o1Cd.fastCheck.get(-1591738368);
-                    if (get2 == null || !(var674 < get2.frames) || !false) {
-                        if (var674 <= 0.0 && get2 != null) {
-                            if (get2 != null) {
-                                o1Cd.cdList.remove(get2);
-                                get2.frames = 0.0;
-                                o1Cd.fastCheck.remove(get2.k);
-                            }
-                        } else {
-                            if (get2 != null) {
-                                get2.frames = var674;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(-1591738368, var674);
-                                o1Cd.fastCheck.set(-1591738368, cdInst);
-                                o1Cd.cdList.push(cdInst);
-                            }
-                        }
-                    }
-                    var669 = false;
-                }
-                var693 = !var669;
-            } else {
-                var693 = false;
-            }
-            if (var693) {
+            if (var47 && !o1.cd._hasSetF(-1591738368, cast(this.skillInfos.props.tick, Float) * o1.cd.baseFps, false)) {
                 var ad: tool.atk.AttackData = this.createTouchAttack();
                 tool.atk.AttackUtils.hit(ad, o1);
                 if (this.destroyOnTouch && ad.isSuccess() && o1 == this._level.game.hero) {
@@ -523,35 +487,7 @@ class FireWall extends Entity {
     }
 
     public dynamic function playFx(): Void {
-        var var9: Bool;
-        var cdInst: tool.Cooldown.CdInst;
-        var cd2: tool.Cooldown = this.cd;
-        var var20: Float = 0.05 * this.cd.baseFps;
-        if (cd2.fastCheck.exists(-1589641216)) {
-            var9 = true;
-        } else {
-            var var23: Float = Math.ffloor(var20 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1589641216);
-            if (get2 == null || !(var23 < get2.frames) || !false) {
-                if (var23 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var23;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(-1589641216, var23);
-                        cd2.fastCheck.set(-1589641216, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
-            var9 = false;
-        }
-        if (!var9) {
+        if (!this.cd._hasSetF(-1589641216, 0.05 * this.cd.baseFps, false)) {
             this._level.fx.fireWallRock(this, this.radius * 24.0 * 1.1, this.hei);
             this._level.fx.fireWall(this, this.radius * 24.0 * 1.1, this.hei);
         }

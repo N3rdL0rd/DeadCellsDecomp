@@ -366,28 +366,9 @@ class ATStatue extends Entity {
         var _tween: Tween = Tweenie.inlineL357(arg0Tw, var4, var6, null, 0.0, 200.0);
     }, 0, null);
         this._level.cm.__add(function() {
-        var cdInst: tool.Cooldown.CdInst;
         this.isReleased = true;
         var arg0Cd: tool.Cooldown = this.cd;
-        var var25: Float = Math.ffloor(0.2 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(52428800);
-        if (get2 == null || !(var25 < get2.frames) || !false) {
-            if (var25 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    arg0Cd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    arg0Cd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var25;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(52428800, var25);
-                    arg0Cd.fastCheck.set(52428800, cdInst);
-                    arg0Cd.cdList.push(cdInst);
-                }
-            }
-        }
+        arg0Cd._setF(52428800, 0.2 * this.cd.baseFps, false);
         var attachMob2: en.Mob = this._level.attachMob(this.lMob);
         attachMob2.setPosCase(this.cx, this.cy, null, null);
         var var42: Int = (this.dir >= 0 ? 1 : -1);

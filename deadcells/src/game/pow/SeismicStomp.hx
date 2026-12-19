@@ -410,12 +410,7 @@ class SeismicStomp extends Power {
             this.stompRight = -1.0;
         }
         var cd2: tool.Cooldown = this.cd;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1377828864);
-        if (get2 != null) {
-            cd2.cdList.remove(get2);
-            get2.frames = 0.0;
-            cd2.fastCheck.remove(get2.k);
-        }
+        cd2._unsetK(1377828864);
         var cd3: tool.Cooldown = this.cd;
         var var161: Float = Math.ffloor(2.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(1379926016);
@@ -777,12 +772,7 @@ class SeismicStomp extends Power {
             }
             owner6.bump(prevBdx, cast(var35.props.power2, Float), null);
             var cd2: tool.Cooldown = this.cd;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1382023168);
-            if (get2 != null) {
-                cd2.cdList.remove(get2);
-                get2.frames = 0.0;
-                cd2.fastCheck.remove(get2.k);
-            }
+            cd2._unsetK(1382023168);
             var cd3: tool.Cooldown = this.cd;
             var var224: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(1377828864);

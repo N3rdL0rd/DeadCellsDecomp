@@ -243,25 +243,16 @@ class Merchant extends en.Interactive {
         var cd3: tool.Cooldown;
         var get2: tool.Cooldown.CdInst;
         var var25: Float;
-        var var67: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var sid3: Int;
         var cd4: tool.Cooldown;
         var cd5: tool.Cooldown;
         var get4: tool.Cooldown.CdInst;
         var var181: Float;
-        var var193: Float;
-        var get5: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var var222: String;
         var cd6: tool.Cooldown;
         var cd7: tool.Cooldown;
         var get6: tool.Cooldown.CdInst;
         var var237: Float;
-        var var249: Float;
-        var get7: tool.Cooldown.CdInst;
-        var cdInst3: tool.Cooldown.CdInst;
         if (this.panFire != null && !this._level.game.hero.hasBlueprint("Pan") && !this._level.game.user.itemMeta.hasUnlockedItem("Pan") && !this._level.game.user.itemMeta.hasRevealedItem("Pan")) {
             var sid2: Int = this.sid;
             switch (sid2) {
@@ -285,25 +276,7 @@ class Merchant extends en.Interactive {
                     } else {
                         var25 = get2.frames;
                     }
-                    var67 = Math.ffloor(var25 / this.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
-                    get3 = cd2.fastCheck.get(226492416);
-                    if (get3 == null || !(var67 < get3.frames) || !false) {
-                        if (var67 <= 0.0 && get3 != null) {
-                            if (get3 != null) {
-                                cd2.cdList.remove(get3);
-                                get3.frames = 0.0;
-                                cd2.fastCheck.remove(get3.k);
-                            }
-                        } else {
-                            if (get3 != null) {
-                                get3.frames = var67;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(226492416, var67);
-                                cd2.fastCheck.set(226492416, cdInst);
-                                cd2.cdList.push(cdInst);
-                            }
-                        }
-                    }
+                    cd2._setF(226492416, var25 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                     this.lastSay.hideBg();
                     this.lastSay.tf.set_textColor(16777215);
                 }
@@ -348,25 +321,7 @@ class Merchant extends en.Interactive {
                         } else {
                             var181 = get4.frames;
                         }
-                        var193 = Math.ffloor(var181 / this.cd.baseFps * 0.7 * cd5.baseFps * 1000.0) / 1000.0;
-                        get5 = cd4.fastCheck.get(226492416);
-                        if (get5 == null || !(var193 < get5.frames) || !false) {
-                            if (var193 <= 0.0 && get5 != null) {
-                                if (get5 != null) {
-                                    cd4.cdList.remove(get5);
-                                    get5.frames = 0.0;
-                                    cd4.fastCheck.remove(get5.k);
-                                }
-                            } else {
-                                if (get5 != null) {
-                                    get5.frames = var193;
-                                } else {
-                                    cdInst2 = new tool.Cooldown.CdInst(226492416, var193);
-                                    cd4.fastCheck.set(226492416, cdInst2);
-                                    cd4.cdList.push(cdInst2);
-                                }
-                            }
-                        }
+                        cd4._setF(226492416, var181 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -384,25 +339,7 @@ class Merchant extends en.Interactive {
                         } else {
                             var237 = get6.frames;
                         }
-                        var249 = Math.ffloor(var237 / this.cd.baseFps * 0.7 * cd7.baseFps * 1000.0) / 1000.0;
-                        get7 = cd6.fastCheck.get(226492416);
-                        if (get7 == null || !(var249 < get7.frames) || !false) {
-                            if (var249 <= 0.0 && get7 != null) {
-                                if (get7 != null) {
-                                    cd6.cdList.remove(get7);
-                                    get7.frames = 0.0;
-                                    cd6.fastCheck.remove(get7.k);
-                                }
-                            } else {
-                                if (get7 != null) {
-                                    get7.frames = var249;
-                                } else {
-                                    cdInst3 = new tool.Cooldown.CdInst(226492416, var249);
-                                    cd6.fastCheck.set(226492416, cdInst3);
-                                    cd6.cdList.push(cdInst3);
-                                }
-                            }
-                        }
+                        cd6._setF(226492416, var237 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -639,11 +576,6 @@ class Merchant extends en.Interactive {
         var var1393: Int;
         var var1395: Bool;
         var var1397: Int;
-        var var1407: Bool;
-        var var1412: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var1431: Bool;
         super.fixedUpdate();
         var gameHero: en.Hero = this._level.game.hero;
         if (gameHero == null) {
@@ -1747,38 +1679,7 @@ class Merchant extends en.Interactive {
         } else {
             var803 = false;
         }
-        if (var803) {
-            var cd2: tool.Cooldown = this.cd;
-            var var1404: Float = 99999.0 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(520093696)) {
-                var1407 = true;
-            } else {
-                var1412 = Math.ffloor(var1404 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(520093696);
-                if (get2 == null || !(var1412 < get2.frames) || !false) {
-                    if (var1412 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var1412;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(520093696, var1412);
-                            cd2.fastCheck.set(520093696, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var1407 = false;
-            }
-            var1431 = !var1407;
-        } else {
-            var1431 = false;
-        }
-        if (var1431) {
+        if (var803 && !this.cd._hasSetF(520093696, 99999.0 * this.cd.baseFps, false)) {
             this.talk();
         }
     }

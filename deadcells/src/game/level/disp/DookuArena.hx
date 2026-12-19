@@ -370,7 +370,6 @@ class DookuArena extends DynamicBiomeDisp {
     }
 
     public function renderParallaxesPhase(): Void {
-        var var72: CdInst;
         var delayer2: Delayer;
         var rng2: Rand;
         var var31: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
@@ -390,36 +389,7 @@ class DookuArena extends DynamicBiomeDisp {
                 super.renderParallax(null, p);
             }
             var cd2: Cooldown = this.cd;
-            var var53: Float = Math.ffloor(5.0 * this.cd.baseFps * 1000.0) / 1000.0;
-            var var18: CdInst = cd2._getCdObject(658505728);
-            if (var18 == null || !(var53 < var18.frames) || !false) {
-                if (var53 <= 0.0) {
-                    if (var18 != null) {
-                        cd2.cdList.remove(var18);
-                        var18.frames = 0.0;
-                        var18.cb = null;
-                        cd2.fastCheck.remove(var18.k);
-                    }
-                } else {
-                    cd2.fastCheck.set(658505728, true);
-                    if (var18 != null) {
-                        var18.frames = var53;
-                    } else {
-                        cd2.cdList.push(new CdInst(658505728, var53));
-                    }
-                }
-                if (null != null) {
-                    if (var53 <= 0.0) {
-                        (null : () -> Dynamic)();
-                    } else {
-                        var72 = cd2._getCdObject(658505728);
-                        if (var72 == null) {
-                            throw 'cannot bind onComplete(${658505728}): cooldown ${658505728} isn\'t running';
-                        }
-                        var72.cb = null;
-                    }
-                }
-            }
+            cd2._setCd(658505728, 5.0 * this.cd.baseFps, null);
             var var86: CdInst = this.cd._getCdObject(658505728);
             if (var86 == null) {
                 throw 'cannot bind onComplete(${658505728}): cooldown ${658505728} isn\'t running';
@@ -1011,40 +981,10 @@ class DookuArena extends DynamicBiomeDisp {
     }
 
     public function dissolveAllFallingObj(forS: Float = 10.0): Void {
-        var var62: CdInst;
         var bmp: h2d.Bitmap;
         var shader_: Dissolve;
         var cd2: Cooldown = this.cd;
-        var var46: Float = Math.ffloor(forS * this.cd.baseFps * 1000.0) / 1000.0;
-        var var10: CdInst = cd2._getCdObject(650117120);
-        if (var10 == null || !(var46 < var10.frames) || !false) {
-            if (var46 <= 0.0) {
-                if (var10 != null) {
-                    cd2.cdList.remove(var10);
-                    var10.frames = 0.0;
-                    var10.cb = null;
-                    cd2.fastCheck.remove(var10.k);
-                }
-            } else {
-                cd2.fastCheck.set(650117120, true);
-                if (var10 != null) {
-                    var10.frames = var46;
-                } else {
-                    cd2.cdList.push(new CdInst(650117120, var46));
-                }
-            }
-            if (null != null) {
-                if (var46 <= 0.0) {
-                    (null : () -> Dynamic)();
-                } else {
-                    var62 = cd2._getCdObject(650117120);
-                    if (var62 == null) {
-                        throw 'cannot bind onComplete(${650117120}): cooldown ${650117120} isn\'t running';
-                    }
-                    var62.cb = null;
-                }
-            }
-        }
+        cd2._setCd(650117120, forS * this.cd.baseFps, null);
         var var76: CdInst = this.cd._getCdObject(650117120);
         if (var76 == null) {
             throw 'cannot bind onComplete(${650117120}): cooldown ${650117120} isn\'t running';

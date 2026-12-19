@@ -117,9 +117,6 @@ class Flail extends Entity {
         var var47: Int;
         var var48: Float;
         var var19: Bool;
-        var var52: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var owner3: en.mob.OrbLauncher;
         var var25: Array<Float>;
         var var82: Float;
@@ -146,9 +143,6 @@ class Flail extends Entity {
         var var253: Int;
         var var262: Float;
         var var41: Bool;
-        var var269: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var var286: Bool;
         var owner6: en.mob.OrbLauncher;
         var power3: Dynamic;
@@ -165,25 +159,7 @@ class Flail extends Entity {
                 if (cd2.fastCheck.exists(var47)) {
                     var19 = true;
                 } else {
-                    var52 = Math.ffloor(var48 * 1000.0) / 1000.0;
-                    get2 = cd2.fastCheck.get(var47);
-                    if (get2 == null || !(var52 < get2.frames) || !false) {
-                        if (var52 <= 0.0 && get2 != null) {
-                            if (get2 != null) {
-                                cd2.cdList.remove(get2);
-                                get2.frames = 0.0;
-                                cd2.fastCheck.remove(get2.k);
-                            }
-                        } else {
-                            if (get2 != null) {
-                                get2.frames = var52;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(var47, var52);
-                                cd2.fastCheck.set(var47, cdInst);
-                                cd2.cdList.push(cdInst);
-                            }
-                        }
-                    }
+                    cd2._setF(var47, var48, false);
                     var19 = false;
                 }
                 if (!var19) {
@@ -262,25 +238,7 @@ class Flail extends Entity {
                         if (cd3.fastCheck.exists(var253)) {
                             var41 = true;
                         } else {
-                            var269 = Math.ffloor(var262 * 1000.0) / 1000.0;
-                            get3 = cd3.fastCheck.get(var253);
-                            if (get3 == null || !(var269 < get3.frames) || !false) {
-                                if (var269 <= 0.0 && get3 != null) {
-                                    if (get3 != null) {
-                                        cd3.cdList.remove(get3);
-                                        get3.frames = 0.0;
-                                        cd3.fastCheck.remove(get3.k);
-                                    }
-                                } else {
-                                    if (get3 != null) {
-                                        get3.frames = var269;
-                                    } else {
-                                        cdInst2 = new tool.Cooldown.CdInst(var253, var269);
-                                        cd3.fastCheck.set(var253, cdInst2);
-                                        cd3.cdList.push(cdInst2);
-                                    }
-                                }
-                            }
+                            cd3._setF(var253, var262, false);
                             var41 = false;
                         }
                         var286 = !var41;
@@ -349,18 +307,8 @@ class Flail extends Entity {
 
     public override function postUpdate(): Void {
         var var5: Float;
-        var var15: Bool;
-        var var51: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var67: Bool;
         var var81: Float;
         var var85: Float;
-        var var100: Bool;
-        var var105: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
-        var var125: Bool;
         var var139: Float;
         var var152: Float;
         super.postUpdate();
@@ -379,38 +327,7 @@ class Flail extends Entity {
             var5 = (this.cy + this.yr) * 24.0;
         }
         glow2.y = var5;
-        if (this.isLaunched) {
-            var cd2: tool.Cooldown = this.cd;
-            var5 = 0.1 * (this._team == this._level.teamHero ? 2 : 1) * this.cd.baseFps;
-            if (cd2.fastCheck.exists(1769996288)) {
-                var15 = true;
-            } else {
-                var51 = Math.ffloor(var5 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(1769996288);
-                if (get2 == null || !(var51 < get2.frames) || !false) {
-                    if (var51 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var51;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(1769996288, var51);
-                            cd2.fastCheck.set(1769996288, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var15 = false;
-            }
-            var67 = !var15;
-        } else {
-            var67 = false;
-        }
-        if (var67) {
+        if (this.isLaunched && !this.cd._hasSetF(1769996288, 0.1 * (this._team == this._level.teamHero ? 2 : 1) * this.cd.baseFps, false)) {
             tool.OnionSkin.fromEntity(this, null, (this._team == this._level.teamHero ? 1145548 : 15481361), 0.2, 0.5);
         }
         if (!this.owner.destroyed && !this.isLaunched && this.owner.flail == this) {
@@ -427,38 +344,7 @@ class Flail extends Entity {
             spr2.posChanged = true;
             spr2.scaleY = var81;
         }
-        if (this.isLaunched) {
-            var cd3: tool.Cooldown = this.cd;
-            var var96: Float = 0.01 * this.cd.baseFps;
-            if (cd3.fastCheck.exists(-1598029824)) {
-                var100 = true;
-            } else {
-                var105 = Math.ffloor(var96 * 1000.0) / 1000.0;
-                get3 = cd3.fastCheck.get(-1598029824);
-                if (get3 == null || !(var105 < get3.frames) || !false) {
-                    if (var105 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            cd3.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            cd3.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var105;
-                        } else {
-                            cdInst2 = new tool.Cooldown.CdInst(-1598029824, var105);
-                            cd3.fastCheck.set(-1598029824, cdInst2);
-                            cd3.cdList.push(cdInst2);
-                        }
-                    }
-                }
-                var100 = false;
-            }
-            var125 = !var100;
-        } else {
-            var125 = false;
-        }
-        if (var125) {
+        if (this.isLaunched && !this.cd._hasSetF(-1598029824, 0.01 * this.cd.baseFps, false)) {
             var ang: Float = Math.random() * 3.14 * (Std.random(2) * 2 - 1);
             var fx2: Fx = this._level.fx;
             if (this.spr != null) {

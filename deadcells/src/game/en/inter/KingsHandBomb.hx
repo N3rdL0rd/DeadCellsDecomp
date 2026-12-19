@@ -14,9 +14,6 @@ class KingsHandBomb extends en.Interactive {
     }
 
     public function new(lvl: pr.Level, x: Int, y: Int, inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }) {
-        var cdInst: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
-        var cdInst3: tool.Cooldown.CdInst;
         this.lastTimer = 99;
         super(lvl, x, y);
         this.xr = 0.5;
@@ -44,65 +41,11 @@ class KingsHandBomb extends en.Interactive {
         super.setAffectResist(91, 1.0);
         super.setAffectResist(8, 1.0);
         var cd2: tool.Cooldown = this.cd;
-        var var65: Float = Math.ffloor(cast(inf.props.delay, Float) * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(618659840);
-        if (get2 == null || !(var65 < get2.frames) || !false) {
-            if (var65 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var65;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(618659840, var65);
-                    cd2.fastCheck.set(618659840, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(618659840, cast(inf.props.delay, Float) * this.cd.baseFps, false);
         var cd3: tool.Cooldown = this.cd;
-        var var93: Float = Math.ffloor((cast(inf.props.delay, Float) + 0.35) * this.cd.baseFps * 1000.0) / 1000.0;
-        var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(914358272);
-        if (get3 == null || !(var93 < get3.frames) || !false) {
-            if (var93 <= 0.0 && get3 != null) {
-                if (get3 != null) {
-                    cd3.cdList.remove(get3);
-                    get3.frames = 0.0;
-                    cd3.fastCheck.remove(get3.k);
-                }
-            } else {
-                if (get3 != null) {
-                    get3.frames = var93;
-                } else {
-                    cdInst2 = new tool.Cooldown.CdInst(914358272, var93);
-                    cd3.fastCheck.set(914358272, cdInst2);
-                    cd3.cdList.push(cdInst2);
-                }
-            }
-        }
+        cd3._setF(914358272, (cast(inf.props.delay, Float) + 0.35) * this.cd.baseFps, false);
         var cd4: tool.Cooldown = this.cd;
-        var var128: Float = Math.ffloor((cast(inf.props.delay, Float) + cast(inf.props.triggerDelay, Float)) * this.cd.baseFps * 1000.0) / 1000.0;
-        var get4: tool.Cooldown.CdInst = cd4.fastCheck.get(132120576);
-        if (get4 == null || !(var128 < get4.frames) || !false) {
-            if (var128 <= 0.0 && get4 != null) {
-                if (get4 != null) {
-                    cd4.cdList.remove(get4);
-                    get4.frames = 0.0;
-                    cd4.fastCheck.remove(get4.k);
-                }
-            } else {
-                if (get4 != null) {
-                    get4.frames = var128;
-                } else {
-                    cdInst3 = new tool.Cooldown.CdInst(132120576, var128);
-                    cd4.fastCheck.set(132120576, cdInst3);
-                    cd4.cdList.push(cdInst3);
-                }
-            }
-        }
+        cd4._setF(132120576, (cast(inf.props.delay, Float) + cast(inf.props.triggerDelay, Float)) * this.cd.baseFps, false);
     }
 
     public override function initGfx(): Void {
@@ -161,36 +104,8 @@ class KingsHandBomb extends en.Interactive {
     }
 
     public override function onLand(floors: Float): Void {
-        var var10: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         super.onLand(floors);
-        var cd2: tool.Cooldown = this.cd;
-        var var21: Float = 99999.0 * this.cd.baseFps;
-        if (cd2.fastCheck.exists(1864368128)) {
-            var10 = true;
-        } else {
-            var var24: Float = Math.ffloor(var21 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1864368128);
-            if (get2 == null || !(var24 < get2.frames) || !false) {
-                if (var24 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var24;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(1864368128, var24);
-                        cd2.fastCheck.set(1864368128, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
-            var10 = false;
-        }
-        if (!var10) {
+        if (!this.cd._hasSetF(1864368128, 99999.0 * this.cd.baseFps, false)) {
             this.onBombLand();
         }
         if (floors >= 1.0) {
@@ -226,26 +141,9 @@ class KingsHandBomb extends en.Interactive {
         var var106: LevelMap;
         var var108: Int;
         var var109: Int;
-        var var37: Bool;
-        var var133: Float;
-        var get4: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var151: Bool;
-        var var177: Bool;
-        var var182: Float;
-        var get5: tool.Cooldown.CdInst;
-        var cdInst3: tool.Cooldown.CdInst;
-        var var202: Bool;
         var var223: LevelMap;
         var var241: Float;
-        var var268: Bool;
-        var var273: Float;
-        var get7: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var var50: Bool;
-        var var323: Float;
-        var get8: tool.Cooldown.CdInst;
-        var cdInst4: tool.Cooldown.CdInst;
         var fx3: Fx;
         var var350: Float;
         var var361: Float;
@@ -331,75 +229,13 @@ class KingsHandBomb extends en.Interactive {
         } else {
             var33 = false;
         }
-        if (var33) {
-            var cd2: tool.Cooldown = this.cd;
-            var var127: Float = 0.03 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(1866465280)) {
-                var37 = true;
-            } else {
-                var133 = Math.ffloor(var127 * 1000.0) / 1000.0;
-                get4 = cd2.fastCheck.get(1866465280);
-                if (get4 == null || !(var133 < get4.frames) || !false) {
-                    if (var133 <= 0.0 && get4 != null) {
-                        if (get4 != null) {
-                            cd2.cdList.remove(get4);
-                            get4.frames = 0.0;
-                            cd2.fastCheck.remove(get4.k);
-                        }
-                    } else {
-                        if (get4 != null) {
-                            get4.frames = var133;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(1866465280, var133);
-                            cd2.fastCheck.set(1866465280, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var37 = false;
-            }
-            var151 = !var37;
-        } else {
-            var151 = false;
-        }
-        if (var151) {
+        if (var33 && !this.cd._hasSetF(1866465280, 0.03 * this.cd.baseFps, false)) {
             var spr2: HSprite = this.spr;
             var var161: Float = Math.cos(this.__uid * 1.5 + pr.Game.ME.ftime * 0.07);
             spr2.posChanged = true;
             spr2.rotation = var161 * 0.1;
         }
-        if (this.cd.fastCheck.exists(914358272)) {
-            var cd3: tool.Cooldown = this.cd;
-            var var173: Float = 0.03 * this.cd.baseFps;
-            if (cd3.fastCheck.exists(1868562432)) {
-                var177 = true;
-            } else {
-                var182 = Math.ffloor(var173 * 1000.0) / 1000.0;
-                get5 = cd3.fastCheck.get(1868562432);
-                if (get5 == null || !(var182 < get5.frames) || !false) {
-                    if (var182 <= 0.0 && get5 != null) {
-                        if (get5 != null) {
-                            cd3.cdList.remove(get5);
-                            get5.frames = 0.0;
-                            cd3.fastCheck.remove(get5.k);
-                        }
-                    } else {
-                        if (get5 != null) {
-                            get5.frames = var182;
-                        } else {
-                            cdInst3 = new tool.Cooldown.CdInst(1868562432, var182);
-                            cd3.fastCheck.set(1868562432, cdInst3);
-                            cd3.cdList.push(cdInst3);
-                        }
-                    }
-                }
-                var177 = false;
-            }
-            var202 = !var177;
-        } else {
-            var202 = false;
-        }
-        if (var202) {
+        if (this.cd.fastCheck.exists(914358272) && !this.cd._hasSetF(1868562432, 0.03 * this.cd.baseFps, false)) {
             var cy2: Int = this.cy;
             var fx2: Fx = this._level.fx;
             var var209: Float = this.cx + this.xr;
@@ -423,33 +259,7 @@ class KingsHandBomb extends en.Interactive {
             var var255: Float = Math.sin(pr.Game.ME.ftime * 0.25) * 6.0;
             spr3.posChanged = true;
             spr3.y = y2 - (var255 < 0.0 ? -var255 : var255);
-            var cd4: tool.Cooldown = this.cd;
-            var var264: Float = 0.5 * this.cd.baseFps;
-            if (cd4.fastCheck.exists(975175680)) {
-                var268 = true;
-            } else {
-                var273 = Math.ffloor(var264 * 1000.0) / 1000.0;
-                get7 = cd4.fastCheck.get(975175680);
-                if (get7 == null || !(var273 < get7.frames) || !false) {
-                    if (var273 <= 0.0 && get7 != null) {
-                        if (get7 != null) {
-                            cd4.cdList.remove(get7);
-                            get7.frames = 0.0;
-                            cd4.fastCheck.remove(get7.k);
-                        }
-                    } else {
-                        if (get7 != null) {
-                            get7.frames = var273;
-                        } else {
-                            cdInst2 = new tool.Cooldown.CdInst(975175680, var273);
-                            cd4.fastCheck.set(975175680, cdInst2);
-                            cd4.cdList.push(cdInst2);
-                        }
-                    }
-                }
-                var268 = false;
-            }
-            if (!var268) {
+            if (!this.cd._hasSetF(975175680, 0.5 * this.cd.baseFps, false)) {
                 this._level.fx.grenadeWarning((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 1.0, 16711680);
             }
             var cd5: tool.Cooldown = this.cd;
@@ -457,25 +267,7 @@ class KingsHandBomb extends en.Interactive {
             if (cd5.fastCheck.exists(1870659584)) {
                 var50 = true;
             } else {
-                var323 = Math.ffloor(var315 * 1000.0) / 1000.0;
-                get8 = cd5.fastCheck.get(1870659584);
-                if (get8 == null || !(var323 < get8.frames) || !false) {
-                    if (var323 <= 0.0 && get8 != null) {
-                        if (get8 != null) {
-                            cd5.cdList.remove(get8);
-                            get8.frames = 0.0;
-                            cd5.fastCheck.remove(get8.k);
-                        }
-                    } else {
-                        if (get8 != null) {
-                            get8.frames = var323;
-                        } else {
-                            cdInst4 = new tool.Cooldown.CdInst(1870659584, var323);
-                            cd5.fastCheck.set(1870659584, cdInst4);
-                            cd5.cdList.push(cdInst4);
-                        }
-                    }
-                }
+                cd5._setF(1870659584, var315, false);
                 var50 = false;
             }
             if (!var50 && this._level.fx != null && this.inf != null) {

@@ -327,7 +327,6 @@ class AirJump extends tool.Cooldown.HeroMainSkill {
 
     public override function onStart(): Void {
         var var8: User;
-        var cdInst: tool.Cooldown.CdInst;
         super.onStart();
         this.hero.heroSignals.jumpSignal.dispatch(true);
         var hero2: en.Hero = this.hero;
@@ -343,25 +342,7 @@ class AirJump extends tool.Cooldown.HeroMainSkill {
         if (Main.ME.options.holdToJump && this.get_airJumps() != 0) {
             this.blackboard.isHoldJumpLock = true;
             var cd2: tool.Cooldown = this.cd;
-            var var43: Float = Math.ffloor(this.holdDoubleJumpLock * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1174405120);
-            if (get2 == null || !(var43 < get2.frames) || !false) {
-                if (var43 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var43;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(1174405120, var43);
-                        cd2.fastCheck.set(1174405120, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(1174405120, this.holdDoubleJumpLock * this.cd.baseFps, false);
         }
     }
 

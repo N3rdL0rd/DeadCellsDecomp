@@ -2873,7 +2873,6 @@ class Lighthouse extends DynamicBiomeDisp {
 
     public override function postUpdate(): Void {
         var var25: Bool;
-        var var111: CdInst;
         var ratioFx: Float;
         var ratioFlame: Float;
         var fx: HSpriteBE;
@@ -2921,36 +2920,7 @@ class Lighthouse extends DynamicBiomeDisp {
         if (cd2.fastCheck.exists(117440512)) {
             var25 = true;
         } else {
-            var var95: Float = Math.ffloor(var87 * 1000.0) / 1000.0;
-            var var26: CdInst = cd2._getCdObject(117440512);
-            if (var26 == null || !(var95 < var26.frames) || !false) {
-                if (var95 <= 0.0) {
-                    if (var26 != null) {
-                        cd2.cdList.remove(var26);
-                        var26.frames = 0.0;
-                        var26.cb = null;
-                        cd2.fastCheck.remove(var26.k);
-                    }
-                } else {
-                    cd2.fastCheck.set(117440512, true);
-                    if (var26 != null) {
-                        var26.frames = var95;
-                    } else {
-                        cd2.cdList.push(new CdInst(117440512, var95));
-                    }
-                }
-                if (null != null) {
-                    if (var95 <= 0.0) {
-                        (null : () -> Dynamic)();
-                    } else {
-                        var111 = cd2._getCdObject(117440512);
-                        if (var111 == null) {
-                            throw 'cannot bind onComplete(${117440512}): cooldown ${117440512} isn\'t running';
-                        }
-                        var111.cb = null;
-                    }
-                }
-            }
+            cd2._setCd(117440512, var87, null);
             var25 = false;
         }
         if (!var25 && this.manager.canPlaceFire) {

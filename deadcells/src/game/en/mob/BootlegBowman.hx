@@ -1587,18 +1587,9 @@ class BootlegBowman extends en.mob.BootlegBase {
     }
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
-        var input3: haxe.io.Bytes;
-        var inPos3: Int;
-        var var37: Int;
         var var39: Int;
         var fbits1: Int;
-        var input4: haxe.io.Bytes;
-        var inPos4: Int;
-        var var48: Int;
         var x: Int;
-        var input5: haxe.io.Bytes;
-        var inPos5: Int;
-        var var15: Int;
         var y: Int;
         super.unserialize(__ctx);
         var var25: Int = __ctx.input.get(__ctx.inPos++);
@@ -1687,28 +1678,9 @@ class BootlegBowman extends en.mob.BootlegBase {
         (switch (inf) { case __ClosureCtx_12538.Ctx(_, __param): __param; }).bowAtk.playReleaseSfx(null, null, false, 0.0, null);
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob((switch (inf) { case __ClosureCtx_12538.Ctx(_, __param): __param; }), (switch (inf) { case __ClosureCtx_12538.Ctx(__param, _): __param; }).power, null);
         a.onHit = function(this_: Entity, f: Entity) {
-        var cdInst: tool.Cooldown.CdInst;
         var fCd: tool.Cooldown = f.cd;
         var bCx: Int = 1690304512 | ((switch (inf) { case __ClosureCtx_12538.Ctx(_, __param): __param; }).__uid & 2097151);
-        var var23: Float = Math.ffloor(f.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = fCd.fastCheck.get(bCx);
-        if (get2 == null || !(var23 < get2.frames) || !false) {
-            if (var23 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    fCd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    fCd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var23;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(bCx, var23);
-                    fCd.fastCheck.set(bCx, cdInst);
-                    fCd.cdList.push(cdInst);
-                }
-            }
-        }
+        fCd._setF(bCx, f.cd.baseFps, false);
     };
         var ang: Float = ((switch (inf) { case __ClosureCtx_12538.Ctx(_, __param): __param; }).dir == 1 ? 0.0 : 3.14);
         var var40: Int = ((switch (inf) { case __ClosureCtx_12538.Ctx(_, __param): __param; }).elite ? 2 : 1);

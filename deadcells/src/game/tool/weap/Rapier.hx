@@ -75,28 +75,9 @@ class Rapier extends tool.Cooldown.Weapon {
     }
 
     public function onOwnerAttackResultDealt(a: tool.atk.AttackData, target: Entity): Void {
-        var cdInst: tool.Cooldown.CdInst;
         if (a.isSuccess() && a.hasTag(13)) {
             var ownerCd: tool.Cooldown = this.owner.cd;
-            var var26: Float = Math.ffloor(cast(this.itemInf.props.duration, Float) * this.owner.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = ownerCd.fastCheck.get(1275068416);
-            if (get2 == null || !(var26 < get2.frames) || !false) {
-                if (var26 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        ownerCd.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        ownerCd.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var26;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(1275068416, var26);
-                        ownerCd.fastCheck.set(1275068416, cdInst);
-                        ownerCd.cdList.push(cdInst);
-                    }
-                }
-            }
+            ownerCd._setF(1275068416, cast(this.itemInf.props.duration, Float) * this.owner.cd.baseFps, false);
             super.setCritFeedback(this.itemInf.props.duration);
         }
     }

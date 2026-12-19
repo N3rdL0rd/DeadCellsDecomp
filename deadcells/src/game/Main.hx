@@ -445,8 +445,6 @@ class Main extends Process {
     }
 
     public function fadeIn(col: Null<Int>, dispData: { @:optional var bossRuneActivated: Null<Int>; @:optional var gameTimeS: Null<Float>; @:optional var level: String; }, multFade: Float = 1.0, onEnd: (Void -> Void)): Void {
-        var var14: (Void -> Float);
-        var var16: ((Float) -> Void);
         this.mask.set_visible(true);
         this.showLoading(col, dispData);
         var delay: Float = cast 1;
@@ -463,8 +461,6 @@ class Main extends Process {
     }
 
     public function fadeOut(multFade: Float = 1.0): Void {
-        var var11: (Void -> Float);
-        var var13: ((Float) -> Void);
         this.mask.set_visible(true);
         this.hideLoading();
         var delay: Float = cast 1;

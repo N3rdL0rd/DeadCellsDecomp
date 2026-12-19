@@ -14,7 +14,6 @@ class DookuBreakableFloor extends en.inter.FloatingPlatform {
     public var brightLerp: Float;
 
     public function new(lvl: pr.Level, x: Int, y: Int, customId: String, spawnYOffset: Null<Int> = 0, waitTime: Null<Float> = 0.0) {
-        var cdInst: tool.Cooldown.CdInst;
         this.brightLerp = 0.0;
         this.respawnTimeBase = 7;
         this.killRespawnOffset = 20;
@@ -40,25 +39,7 @@ class DookuBreakableFloor extends en.inter.FloatingPlatform {
         }
         if (waitTime != (cast 0)) {
             var cd2: tool.Cooldown = this.cd;
-            var var74: Float = Math.ffloor(cast(waitTime, Float) * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(786432000);
-            if (get2 == null || !(var74 < get2.frames) || !false) {
-                if (var74 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var74;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(786432000, var74);
-                        cd2.fastCheck.set(786432000, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(786432000, cast(waitTime, Float) * this.cd.baseFps, false);
         }
         this.savedSnappeds = new Array();
     }
@@ -76,7 +57,6 @@ class DookuBreakableFloor extends en.inter.FloatingPlatform {
     }
 
     public function killPf(overrideRespawnTime: Null<Float>, variance: Int = 2, force: Bool = false): Void {
-        var cdInst: tool.Cooldown.CdInst;
         if ((this._level.game.hero == null || this.cd.fastCheck.exists(834666496)) && !force) {
             return;
         }
@@ -126,25 +106,7 @@ class DookuBreakableFloor extends en.inter.FloatingPlatform {
         sprColor.w = (var110 >>> 24) / 255.0;
         if (respawnTime != 0.0) {
             var cd2: tool.Cooldown = this.cd;
-            var var143: Float = Math.ffloor(respawnTime * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(834666496);
-            if (get2 == null || !(var143 < get2.frames) || !false) {
-                if (var143 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var143;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(834666496, var143);
-                        cd2.fastCheck.set(834666496, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(834666496, respawnTime * this.cd.baseFps, false);
         } else {
             this.respawn();
         }
@@ -155,44 +117,15 @@ class DookuBreakableFloor extends en.inter.FloatingPlatform {
         }
         var middlePF: en.inter.DookuBreakableFloor = (pr.Level.inlineL41(this._level.entitiesByClass, 24137) : Array<Dynamic>)[1];
         var middlePFCd: tool.Cooldown = middlePF.cd;
-        var get3: tool.Cooldown.CdInst = middlePFCd.fastCheck.get(834666496);
-        if (get3 != null) {
-            middlePFCd.cdList.remove(get3);
-            get3.frames = 0.0;
-            middlePFCd.fastCheck.remove(get3.k);
-        }
+        middlePFCd._unsetK(834666496);
         middlePF.respawn();
     }
 
     public function respawn(): Void {
-        var cdInst: tool.Cooldown.CdInst;
         var cd2: tool.Cooldown = this.cd;
-        var var24: Float = Math.ffloor(3.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1623195648);
-        if (get2 == null || !(var24 < get2.frames) || !false) {
-            if (var24 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var24;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1623195648, var24);
-                    cd2.fastCheck.set(1623195648, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(1623195648, 3.0 * this.cd.baseFps, false);
         var cd3: tool.Cooldown = this.cd;
-        var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(834666496);
-        if (get3 != null) {
-            cd3.cdList.remove(get3);
-            get3.frames = 0.0;
-            cd3.fastCheck.remove(get3.k);
-        }
+        cd3._unsetK(834666496);
         super.setAsNotAStablePos(false);
         this.enabled = true;
         this.spr.set_visible(true);

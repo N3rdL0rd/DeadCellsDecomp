@@ -710,7 +710,6 @@ class Door extends en.Interactive {
         var var60: (Void -> Float);
         var var62: ((Float) -> Void);
         var var70: Null<Float>;
-        var cdInst: tool.Cooldown.CdInst;
         if (this._breakable && this.broken || !this._closed) {
             return;
         }
@@ -762,25 +761,7 @@ class Door extends en.Interactive {
             _tween = tw3.create_(var60, var62, var65, openFactor2, var67, var70);
         }
         var cd2: tool.Cooldown = this.cd;
-        var var79: Float = Math.ffloor(2.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(50331648);
-        if (get2 == null || !(var79 < get2.frames) || !false) {
-            if (var79 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var79;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(50331648, var79);
-                    cd2.fastCheck.set(50331648, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(50331648, 2.0 * this.cd.baseFps, false);
         this._level.lAudio.playEventAt(this.openSfx, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
     }
 
@@ -812,7 +793,6 @@ class Door extends en.Interactive {
     }
 
     public function openWithAKick(by: en.Hero): Void {
-        var cdInst: tool.Cooldown.CdInst;
         var var39: (Void -> Float);
         var var41: ((Float) -> Void);
         var var58: Int = (((this.cx + this.xr) * 24.0 < (by.cx + by.xr) * 24.0 ? -1 : 1) >= 0 ? 1 : -1);
@@ -821,25 +801,7 @@ class Door extends en.Interactive {
         }
         this.dir = var58;
         var cd2: tool.Cooldown = this.cd;
-        var var68: Float = Math.ffloor(2.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(50331648);
-        if (get2 == null || !(var68 < get2.frames) || !false) {
-            if (var68 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var68;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(50331648, var68);
-                    cd2.fastCheck.set(50331648, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(50331648, 2.0 * this.cd.baseFps, false);
         by.lockControlsS(0.3);
         var play2: AnimManager = by.spr.get_anim().play("rollStart", null, null);
         if (!play2.destroyed && play2.stack.length > 0) {
@@ -879,7 +841,6 @@ class Door extends en.Interactive {
     }
 
     public function openFast(dir: Int, finalFactor: Null<Float> = 0.7): Void {
-        var cdInst: tool.Cooldown.CdInst;
         var var32: (Void -> Float);
         var var34: ((Float) -> Void);
         var var5: Int = (dir >= 0 ? 1 : -1);
@@ -888,25 +849,7 @@ class Door extends en.Interactive {
         }
         this.dir = var5;
         var cd2: tool.Cooldown = this.cd;
-        var var50: Float = Math.ffloor(2.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(50331648);
-        if (get2 == null || !(var50 < get2.frames) || !false) {
-            if (var50 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var50;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(50331648, var50);
-                    cd2.fastCheck.set(50331648, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(50331648, 2.0 * this.cd.baseFps, false);
         var var18: Null<Float> = 0.04;
         var var19: Null<Float> = 0.5;
         if (var19 == null) {
@@ -1053,7 +996,6 @@ class Door extends en.Interactive {
     public override function applyAttackResult(a: tool.atk.AttackData): Void {
         var var9: (Void -> Float);
         var var11: ((Float) -> Void);
-        var cdInst: tool.Cooldown.CdInst;
         super.applyAttackResult(a);
         var dirSourceToTarget2: Int = a.dirSourceToTarget();
         this.lastHitDir = dirSourceToTarget2;
@@ -1081,25 +1023,7 @@ class Door extends en.Interactive {
         }
         if (this._closed && !this._breakable) {
             var cd2: tool.Cooldown = this.cd;
-            var var92: Float = Math.ffloor((0.06 + Math.random() * 0.06) * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(413138944);
-            if (get2 == null || !(var92 < get2.frames) || !false) {
-                if (var92 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var92;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(413138944, var92);
-                        cd2.fastCheck.set(413138944, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(413138944, (0.06 + Math.random() * 0.06) * this.cd.baseFps, false);
             this._level.fx.hitLines((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, -this.lastHitDir, 9220541, null);
             if (a.hasTag(18) || a.source != null && a.carrier == null && !a.hasTag(14) && !a.hasTag(29)) {
                 a.source.bump(this.lastHitDir * 0.03, 0.0, null);
@@ -1108,44 +1032,8 @@ class Door extends en.Interactive {
     }
 
     public override function tryToPreventDeath(a: tool.atk.AttackData, prevLife: Float): Bool {
-        var var13: Bool;
-        var var30: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var46: Bool;
         super.tryToPreventDeath(a, prevLife);
-        if (this.maxLife > 3 && prevLife >= this.maxLife * 0.25) {
-            var cd2: tool.Cooldown = this.cd;
-            var var24: Float = (cast 20) * this.cd.baseFps;
-            if (cd2.fastCheck.exists(765460480)) {
-                var13 = true;
-            } else {
-                var30 = Math.ffloor(var24 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(765460480);
-                if (get2 == null || !(var30 < get2.frames) || !false) {
-                    if (var30 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var30;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(765460480, var30);
-                            cd2.fastCheck.set(765460480, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var13 = false;
-            }
-            var46 = !var13;
-        } else {
-            var46 = false;
-        }
-        if (var46) {
+        if (this.maxLife > 3 && prevLife >= this.maxLife * 0.25 && !this.cd._hasSetF(765460480, (cast 20) * this.cd.baseFps, false)) {
             super.heal(5 + Std.random(6));
             return true;
         }
@@ -2248,21 +2136,7 @@ class Door extends en.Interactive {
     public override function fixedUpdate(): Void {
         var var56: Float;
         var var18: Bool;
-        var cd2: tool.Cooldown;
-        var cdBaseFps: Float;
-        var var21: Bool;
-        var var67: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var84: Bool;
         var var134: Float;
-        var cd3: tool.Cooldown;
-        var cdBaseFps2: Float;
-        var var144: Bool;
-        var var148: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
-        var var169: Bool;
         var var196: Float;
         var var224: Float;
         var var228: Bool;
@@ -2279,38 +2153,7 @@ class Door extends en.Interactive {
                 } else {
                     var18 = false;
                 }
-                if (var18) {
-                    cd2 = this.cd;
-                    cdBaseFps = this.cd.baseFps;
-                    if (cd2.fastCheck.exists(1008730112)) {
-                        var21 = true;
-                    } else {
-                        var67 = Math.ffloor(cdBaseFps * 1000.0) / 1000.0;
-                        get2 = cd2.fastCheck.get(1008730112);
-                        if (get2 == null || !(var67 < get2.frames) || !false) {
-                            if (var67 <= 0.0 && get2 != null) {
-                                if (get2 != null) {
-                                    cd2.cdList.remove(get2);
-                                    get2.frames = 0.0;
-                                    cd2.fastCheck.remove(get2.k);
-                                }
-                            } else {
-                                if (get2 != null) {
-                                    get2.frames = var67;
-                                } else {
-                                    cdInst = new tool.Cooldown.CdInst(1008730112, var67);
-                                    cd2.fastCheck.set(1008730112, cdInst);
-                                    cd2.cdList.push(cdInst);
-                                }
-                            }
-                        }
-                        var21 = false;
-                    }
-                    var84 = !var21;
-                } else {
-                    var84 = false;
-                }
-                if (var84) {
+                if (var18 && !this.cd._hasSetF(1008730112, this.cd.baseFps, false)) {
                     tool.atk.AttackUtils.createFromHeroAndHit(e, 1, Std.int((e.brutalityTier + e.survivalTier + e.tacticTier) / 3.0), this);
                 }
             }
@@ -2319,38 +2162,7 @@ class Door extends en.Interactive {
                     if (h.canBreakDoors()) {
                         if (h.dir == ((this.cx + this.xr) * 24.0 < (h.cx + h.xr) * 24.0 ? -1 : 1)) {
                             var134 = h.cx - this.cx;
-                            if ((var134 < 0.0 ? -var134 : var134) <= 1.0) {
-                                cd3 = this.cd;
-                                cdBaseFps2 = this.cd.baseFps;
-                                if (cd3.fastCheck.exists(1010827264)) {
-                                    var144 = true;
-                                } else {
-                                    var148 = Math.ffloor(cdBaseFps2 * 1000.0) / 1000.0;
-                                    get3 = cd3.fastCheck.get(1010827264);
-                                    if (get3 == null || !(var148 < get3.frames) || !false) {
-                                        if (var148 <= 0.0 && get3 != null) {
-                                            if (get3 != null) {
-                                                cd3.cdList.remove(get3);
-                                                get3.frames = 0.0;
-                                                cd3.fastCheck.remove(get3.k);
-                                            }
-                                        } else {
-                                            if (get3 != null) {
-                                                get3.frames = var148;
-                                            } else {
-                                                cdInst2 = new tool.Cooldown.CdInst(1010827264, var148);
-                                                cd3.fastCheck.set(1010827264, cdInst2);
-                                                cd3.cdList.push(cdInst2);
-                                            }
-                                        }
-                                    }
-                                    var144 = false;
-                                }
-                                var169 = !var144;
-                            } else {
-                                var169 = false;
-                            }
-                            if (var169) {
+                            if ((var134 < 0.0 ? -var134 : var134) <= 1.0 && !this.cd._hasSetF(1010827264, this.cd.baseFps, false)) {
                                 tool.atk.AttackUtils.createFromHeroAndHit(h, 1, Std.int((h.brutalityTier + h.survivalTier + h.tacticTier) / 3.0), this);
                             }
                         }

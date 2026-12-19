@@ -260,27 +260,8 @@ class Homunculus extends tool.Cooldown.HeroMainSkill {
     }
 
     public function startCooldown(): Void {
-        var cdInst: tool.Cooldown.CdInst;
         var cd2: tool.Cooldown = this.cd;
-        var var21: Float = Math.ffloor(cast(this.skillInfos.props.duration2, Float) * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(723517440);
-        if (get2 == null || !(var21 < get2.frames) || !false) {
-            if (var21 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var21;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(723517440, var21);
-                    cd2.fastCheck.set(723517440, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(723517440, cast(this.skillInfos.props.duration2, Float) * this.cd.baseFps, false);
     }
 
     public override function getCLID(): Int {

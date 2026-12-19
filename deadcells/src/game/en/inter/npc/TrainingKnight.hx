@@ -154,35 +154,22 @@ class TrainingKnight extends en.inter.Npc {
         var gc: GameCinematic;
         var gc1: GameCinematic;
         var cd2: tool.Cooldown;
-        var var214: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var sentenceIndex: Int;
         var var232: String;
         var cd3: tool.Cooldown;
         var cd4: tool.Cooldown;
         var get3: tool.Cooldown.CdInst;
         var var241: Float;
-        var var253: Float;
-        var get4: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var var280: String;
         var cd5: tool.Cooldown;
         var cd6: tool.Cooldown;
         var get5: tool.Cooldown.CdInst;
         var var295: Float;
-        var var307: Float;
-        var get6: tool.Cooldown.CdInst;
-        var cdInst3: tool.Cooldown.CdInst;
         var var336: String;
         var cd7: tool.Cooldown;
         var cd8: tool.Cooldown;
         var get7: tool.Cooldown.CdInst;
         var var351: Float;
-        var var363: Float;
-        var get8: tool.Cooldown.CdInst;
-        var cdInst4: tool.Cooldown.CdInst;
-        var cdInst5: tool.Cooldown.CdInst;
         super.onGreet(h);
         if (this.isInMobsRoom) {
             if (this.progress < 2) {
@@ -243,25 +230,7 @@ class TrainingKnight extends en.inter.Npc {
                     gc1.cm.__add(function() { gc1.destroyed = true; }, 0, null);
                     gc1.onSkip = this.onCompleteProgress;
                     cd2 = this.cd;
-                    var214 = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-                    get2 = cd2.fastCheck.get(878706688);
-                    if (get2 == null || !(var214 < get2.frames) || !false) {
-                        if (var214 <= 0.0 && get2 != null) {
-                            if (get2 != null) {
-                                cd2.cdList.remove(get2);
-                                get2.frames = 0.0;
-                                cd2.fastCheck.remove(get2.k);
-                            }
-                        } else {
-                            if (get2 != null) {
-                                get2.frames = var214;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(878706688, var214);
-                                cd2.fastCheck.set(878706688, cdInst);
-                                cd2.cdList.push(cdInst);
-                            }
-                        }
-                    }
+                    cd2._setF(878706688, 99999.0 * this.cd.baseFps, false);
                 case 1, 2:
                     sentenceIndex = Std.random(3);
                     switch (sentenceIndex) {
@@ -278,25 +247,7 @@ class TrainingKnight extends en.inter.Npc {
                                     } else {
                                         var241 = get3.frames;
                                     }
-                                    var253 = Math.ffloor(var241 / this.cd.baseFps * 0.7 * cd4.baseFps * 1000.0) / 1000.0;
-                                    get4 = cd3.fastCheck.get(226492416);
-                                    if (get4 == null || !(var253 < get4.frames) || !false) {
-                                        if (var253 <= 0.0 && get4 != null) {
-                                            if (get4 != null) {
-                                                cd3.cdList.remove(get4);
-                                                get4.frames = 0.0;
-                                                cd3.fastCheck.remove(get4.k);
-                                            }
-                                        } else {
-                                            if (get4 != null) {
-                                                get4.frames = var253;
-                                            } else {
-                                                cdInst2 = new tool.Cooldown.CdInst(226492416, var253);
-                                                cd3.fastCheck.set(226492416, cdInst2);
-                                                cd3.cdList.push(cdInst2);
-                                            }
-                                        }
-                                    }
+                                    cd3._setF(226492416, var241 / this.cd.baseFps * 0.7 * cd4.baseFps, false);
                                     this.lastSay.hideBg();
                                     this.lastSay.tf.set_textColor(16777215);
                                 }
@@ -314,25 +265,7 @@ class TrainingKnight extends en.inter.Npc {
                                     } else {
                                         var295 = get5.frames;
                                     }
-                                    var307 = Math.ffloor(var295 / this.cd.baseFps * 0.7 * cd6.baseFps * 1000.0) / 1000.0;
-                                    get6 = cd5.fastCheck.get(226492416);
-                                    if (get6 == null || !(var307 < get6.frames) || !false) {
-                                        if (var307 <= 0.0 && get6 != null) {
-                                            if (get6 != null) {
-                                                cd5.cdList.remove(get6);
-                                                get6.frames = 0.0;
-                                                cd5.fastCheck.remove(get6.k);
-                                            }
-                                        } else {
-                                            if (get6 != null) {
-                                                get6.frames = var307;
-                                            } else {
-                                                cdInst3 = new tool.Cooldown.CdInst(226492416, var307);
-                                                cd5.fastCheck.set(226492416, cdInst3);
-                                                cd5.cdList.push(cdInst3);
-                                            }
-                                        }
-                                    }
+                                    cd5._setF(226492416, var295 / this.cd.baseFps * 0.7 * cd6.baseFps, false);
                                     this.lastSay.hideBg();
                                     this.lastSay.tf.set_textColor(16777215);
                                 }
@@ -350,25 +283,7 @@ class TrainingKnight extends en.inter.Npc {
                                     } else {
                                         var351 = get7.frames;
                                     }
-                                    var363 = Math.ffloor(var351 / this.cd.baseFps * 0.7 * cd8.baseFps * 1000.0) / 1000.0;
-                                    get8 = cd7.fastCheck.get(226492416);
-                                    if (get8 == null || !(var363 < get8.frames) || !false) {
-                                        if (var363 <= 0.0 && get8 != null) {
-                                            if (get8 != null) {
-                                                cd7.cdList.remove(get8);
-                                                get8.frames = 0.0;
-                                                cd7.fastCheck.remove(get8.k);
-                                            }
-                                        } else {
-                                            if (get8 != null) {
-                                                get8.frames = var363;
-                                            } else {
-                                                cdInst4 = new tool.Cooldown.CdInst(226492416, var363);
-                                                cd7.fastCheck.set(226492416, cdInst4);
-                                                cd7.cdList.push(cdInst4);
-                                            }
-                                        }
-                                    }
+                                    cd7._setF(226492416, var351 / this.cd.baseFps * 0.7 * cd8.baseFps, false);
                                     this.lastSay.hideBg();
                                     this.lastSay.tf.set_textColor(16777215);
                                 }
@@ -377,25 +292,7 @@ class TrainingKnight extends en.inter.Npc {
             }
         }
         var cd9: tool.Cooldown = this.cd;
-        var var397: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get9: tool.Cooldown.CdInst = cd9.fastCheck.get(520093696);
-        if (get9 == null || !(var397 < get9.frames) || !false) {
-            if (var397 <= 0.0 && get9 != null) {
-                if (get9 != null) {
-                    cd9.cdList.remove(get9);
-                    get9.frames = 0.0;
-                    cd9.fastCheck.remove(get9.k);
-                }
-            } else {
-                if (get9 != null) {
-                    get9.frames = var397;
-                } else {
-                    cdInst5 = new tool.Cooldown.CdInst(520093696, var397);
-                    cd9.fastCheck.set(520093696, cdInst5);
-                    cd9.cdList.push(cdInst5);
-                }
-            }
-        }
+        cd9._setF(520093696, 99999.0 * this.cd.baseFps, false);
     }
 
     public function setHeadFlip(v: Bool): Void {

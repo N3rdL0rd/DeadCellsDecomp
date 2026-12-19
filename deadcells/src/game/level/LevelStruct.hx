@@ -405,7 +405,6 @@ class LevelStruct {
     }
 
     public function createNode(type: String, templateId: String, group: Null<Int>, id: String): RoomNode {
-        var var9: Int;
         if (type == null && templateId == null) {
             throw "Need at least type or templateId in createNode()";
         }

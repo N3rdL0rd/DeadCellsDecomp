@@ -51,9 +51,6 @@ class GuillainMimic extends en.inter.Npc {
         var cd3: tool.Cooldown;
         var get2: tool.Cooldown.CdInst;
         var var23: Float;
-        var var85: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         super.onActivate(by, lp);
         if (!(this._level.map.id == "Bank")) {
             var speechId3: Int = this.speechId;
@@ -85,25 +82,7 @@ class GuillainMimic extends en.inter.Npc {
                             } else {
                                 var23 = get2.frames;
                             }
-                            var85 = Math.ffloor(var23 / this.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
-                            get3 = cd2.fastCheck.get(226492416);
-                            if (get3 == null || !(var85 < get3.frames) || !false) {
-                                if (var85 <= 0.0 && get3 != null) {
-                                    if (get3 != null) {
-                                        cd2.cdList.remove(get3);
-                                        get3.frames = 0.0;
-                                        cd2.fastCheck.remove(get3.k);
-                                    }
-                                } else {
-                                    if (get3 != null) {
-                                        get3.frames = var85;
-                                    } else {
-                                        cdInst = new tool.Cooldown.CdInst(226492416, var85);
-                                        cd2.fastCheck.set(226492416, cdInst);
-                                        cd2.cdList.push(cdInst);
-                                    }
-                                }
-                            }
+                            cd2._setF(226492416, var23 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                             this.lastSay.hideBg();
                             this.lastSay.tf.set_textColor(16777215);
                         }
@@ -132,9 +111,6 @@ class GuillainMimic extends en.inter.Npc {
         var cd3: tool.Cooldown;
         var get2: tool.Cooldown.CdInst;
         var var20: Float;
-        var var50: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         super.onGreet(h);
         var var38: String = GetText.inlineL113(Lang.t, "U28_GUILLAIN_MIMIC_GREET_1", null);
         if (this.life > 0 && !this.destroyed) {
@@ -148,25 +124,7 @@ class GuillainMimic extends en.inter.Npc {
                 } else {
                     var20 = get2.frames;
                 }
-                var50 = Math.ffloor(var20 / this.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
-                get3 = cd2.fastCheck.get(226492416);
-                if (get3 == null || !(var50 < get3.frames) || !false) {
-                    if (var50 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            cd2.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            cd2.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var50;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(226492416, var50);
-                            cd2.fastCheck.set(226492416, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
+                cd2._setF(226492416, var20 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                 this.lastSay.hideBg();
                 this.lastSay.tf.set_textColor(16777215);
             }

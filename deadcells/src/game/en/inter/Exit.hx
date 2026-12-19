@@ -601,10 +601,6 @@ class Exit extends en.Interactive {
     }
 
     public override function postUpdate(): Void {
-        var var11: Bool;
-        var var29: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var twitchIcon3: HSprite;
         var var47: Float;
         super.postUpdate();
@@ -617,33 +613,7 @@ class Exit extends en.Interactive {
             twitchIcon2.posChanged = true;
             twitchIcon2.y = headY;
             var s: Float = 2.0;
-            var cd2: tool.Cooldown = this.cd;
-            var var25: Float = 0.5 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(895483904)) {
-                var11 = true;
-            } else {
-                var29 = Math.ffloor(var25 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(895483904);
-                if (get2 == null || !(var29 < get2.frames) || !false) {
-                    if (var29 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var29;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(895483904, var29);
-                            cd2.fastCheck.set(895483904, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var11 = false;
-            }
-            if (!var11) {
+            if (!this.cd._hasSetF(895483904, 0.5 * this.cd.baseFps, false)) {
                 twitchIcon3 = this.twitchIcon;
                 var47 = s + 0.8;
                 twitchIcon3.posChanged = true;
@@ -700,11 +670,6 @@ class Exit extends en.Interactive {
         var var248: Float;
         var var255: Float;
         var var268: Float;
-        var var61: Bool;
-        var var283: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var301: Bool;
         super.fixedUpdate();
         if (this._level.game.data._twitchMode && this.destLevel != null) {
             if (this.twitchIcon == null && tool.vote.NextLevel.isRunning()) {
@@ -888,38 +853,7 @@ class Exit extends en.Interactive {
             }
             var57 = var247 <= 10.0;
         }
-        if (var57) {
-            var cd2: tool.Cooldown = this.cd;
-            var var276: Float = 99999.0 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(901775360)) {
-                var61 = true;
-            } else {
-                var283 = Math.ffloor(var276 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(901775360);
-                if (get2 == null || !(var283 < get2.frames) || !false) {
-                    if (var283 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var283;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(901775360, var283);
-                            cd2.fastCheck.set(901775360, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var61 = false;
-            }
-            var301 = !var61;
-        } else {
-            var301 = false;
-        }
-        if (var301) {
+        if (var57 && !this.cd._hasSetF(901775360, 99999.0 * this.cd.baseFps, false)) {
             this.close();
         }
         if (!this.locked && this.destLevel != null) {

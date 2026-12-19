@@ -37,7 +37,6 @@ class ThrowingSpearBullet extends en.Bullet {
 
     public override function initAmmo(a: en.loot.Ammo): Void {
         var var40: Float;
-        var cdInst2: tool.Cooldown.CdInst;
         super.initAmmo(a);
         var sprPivot: SpritePivot = a.spr.pivot;
         sprPivot.centerFactorX = 0.88;
@@ -55,30 +54,11 @@ class ThrowingSpearBullet extends en.Bullet {
         a.lockFor(var40);
         a.allowManualRecovery = true;
         var aCd2: tool.Cooldown = a.cd;
-        var var49: Float = Math.ffloor(0.2 * a.cd.baseFps * 1000.0) / 1000.0;
-        var get3: tool.Cooldown.CdInst = aCd2.fastCheck.get(1954545664);
-        if (get3 == null || !(var49 < get3.frames) || !false) {
-            if (var49 <= 0.0 && get3 != null) {
-                if (get3 != null) {
-                    aCd2.cdList.remove(get3);
-                    get3.frames = 0.0;
-                    aCd2.fastCheck.remove(get3.k);
-                }
-            } else {
-                if (get3 != null) {
-                    get3.frames = var49;
-                } else {
-                    cdInst2 = new tool.Cooldown.CdInst(1954545664, var49);
-                    aCd2.fastCheck.set(1954545664, cdInst2);
-                    aCd2.cdList.push(cdInst2);
-                }
-            }
-        }
+        aCd2._setF(1954545664, 0.2 * a.cd.baseFps, false);
         a.doCustomFx = function() {
         var var4: Float;
         var var29: Float;
         var var15: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         var fx2: Fx = a._level.fx;
         if (a.spr != null) {
             var4 = a.spr.x;
@@ -96,25 +76,7 @@ class ThrowingSpearBullet extends en.Bullet {
         if (aCd.fastCheck.exists(1514143744)) {
             var15 = true;
         } else {
-            var var42: Float = Math.ffloor(var38 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = aCd.fastCheck.get(1514143744);
-            if (get2 == null || !(var42 < get2.frames) || !false) {
-                if (var42 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        aCd.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        aCd.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var42;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(1514143744, var42);
-                        aCd.fastCheck.set(1514143744, cdInst);
-                        aCd.cdList.push(cdInst);
-                    }
-                }
-            }
+            aCd._setF(1514143744, var38, false);
             var15 = false;
         }
         fx2.spearShine(var4, var29, var36, 40.0, 5728667, !var15);

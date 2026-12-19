@@ -108,30 +108,11 @@ class DookuInteraction {
     }
 
     public function onTriggerFail(): Void {
-        var cdInst: tool.Cooldown.CdInst;
         if (!this.parent.cd.fastCheck.exists(1130364928 | (this.ID & 2097151))) {
             var parentCd2: tool.Cooldown = this.parent.cd;
             var var30: Int = 1130364928 | (this.ID & 2097151);
             var parentCd: tool.Cooldown = this.parent.cd;
-            var var36: Float = Math.ffloor((cast Data.dookuInteraction.byId.get(this.type) : { var active: Bool; var chance: Float; var comment: String; var execute: { var anim: String; var sfx: String; var time: Float; }; var globalCd: Float; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var ignoreGlobalCd: Bool; var maxDist: Float; var maxUses: Int; var minDist: Float; var props: { @:optional var bumpX: Null<Float>; @:optional var bumpY: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var duration: Null<Float>; @:optional var max: Dynamic; @:optional var min: Dynamic; @:optional var offsetCx: Null<Float>; @:optional var offsetCy: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var radius: Null<Float>; @:optional var speed: Null<Float>; }; var recovery: { var anim: String; var sfx: String; var time: Float; }; var retryCd: Float; var startup: { var anim: String; var sfx: String; var time: Float; }; }).retryCd * parentCd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = parentCd2.fastCheck.get(var30);
-            if (get2 == null || !(var36 < get2.frames) || !false) {
-                if (var36 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        parentCd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        parentCd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var36;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(var30, var36);
-                        parentCd2.fastCheck.set(var30, cdInst);
-                        parentCd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            parentCd2._setF(var30, (cast Data.dookuInteraction.byId.get(this.type) : { var active: Bool; var chance: Float; var comment: String; var execute: { var anim: String; var sfx: String; var time: Float; }; var globalCd: Float; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var ignoreGlobalCd: Bool; var maxDist: Float; var maxUses: Int; var minDist: Float; var props: { @:optional var bumpX: Null<Float>; @:optional var bumpY: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var duration: Null<Float>; @:optional var max: Dynamic; @:optional var min: Dynamic; @:optional var offsetCx: Null<Float>; @:optional var offsetCy: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var radius: Null<Float>; @:optional var speed: Null<Float>; }; var recovery: { var anim: String; var sfx: String; var time: Float; }; var retryCd: Float; var startup: { var anim: String; var sfx: String; var time: Float; }; }).retryCd * parentCd.baseFps, false);
         }
     }
 
@@ -177,9 +158,6 @@ class DookuInteraction {
         var cd3: tool.Cooldown;
         var get2: tool.Cooldown.CdInst;
         var var145: Float;
-        var var157: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         this.phase = 2;
         this.executeTimer = (cast Data.dookuInteraction.byId.get(this.type) : { var active: Bool; var chance: Float; var comment: String; var execute: { var anim: String; var sfx: String; var time: Float; }; var globalCd: Float; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var ignoreGlobalCd: Bool; var maxDist: Float; var maxUses: Int; var minDist: Float; var props: { @:optional var bumpX: Null<Float>; @:optional var bumpY: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var duration: Null<Float>; @:optional var max: Dynamic; @:optional var min: Dynamic; @:optional var offsetCx: Null<Float>; @:optional var offsetCy: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var radius: Null<Float>; @:optional var speed: Null<Float>; }; var recovery: { var anim: String; var sfx: String; var time: Float; }; var retryCd: Float; var startup: { var anim: String; var sfx: String; var time: Float; }; }).execute.time * 60.0;
         var execute2: { var anim: String; var sfx: String; var time: Float; } = (cast Data.dookuInteraction.byId.get(this.type) : { var active: Bool; var chance: Float; var comment: String; var execute: { var anim: String; var sfx: String; var time: Float; }; var globalCd: Float; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var ignoreGlobalCd: Bool; var maxDist: Float; var maxUses: Int; var minDist: Float; var props: { @:optional var bumpX: Null<Float>; @:optional var bumpY: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var duration: Null<Float>; @:optional var max: Dynamic; @:optional var min: Dynamic; @:optional var offsetCx: Null<Float>; @:optional var offsetCy: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var radius: Null<Float>; @:optional var speed: Null<Float>; }; var recovery: { var anim: String; var sfx: String; var time: Float; }; var retryCd: Float; var startup: { var anim: String; var sfx: String; var time: Float; }; }).execute;
@@ -219,25 +197,7 @@ class DookuInteraction {
                     } else {
                         var145 = get2.frames;
                     }
-                    var157 = Math.ffloor(var145 / parent4.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
-                    get3 = cd2.fastCheck.get(226492416);
-                    if (get3 == null || !(var157 < get3.frames) || !false) {
-                        if (var157 <= 0.0 && get3 != null) {
-                            if (get3 != null) {
-                                cd2.cdList.remove(get3);
-                                get3.frames = 0.0;
-                                cd2.fastCheck.remove(get3.k);
-                            }
-                        } else {
-                            if (get3 != null) {
-                                get3.frames = var157;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(226492416, var157);
-                                cd2.fastCheck.set(226492416, cdInst);
-                                cd2.cdList.push(cdInst);
-                            }
-                        }
-                    }
+                    cd2._setF(226492416, var145 / parent4.cd.baseFps * 0.7 * cd3.baseFps, false);
                     parent4.lastSay.hideBg();
                     parent4.lastSay.tf.set_textColor(16777215);
                 }

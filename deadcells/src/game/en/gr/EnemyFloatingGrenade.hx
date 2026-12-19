@@ -130,11 +130,6 @@ class EnemyFloatingGrenade extends en.Grenade {
     }
 
     public override function postUpdate(): Void {
-        var var11: Bool;
-        var var48: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var64: Bool;
         super.postUpdate();
         var glow2: HSprite = this.glow;
         glow2.posChanged = true;
@@ -143,38 +138,7 @@ class EnemyFloatingGrenade extends en.Grenade {
         glow2.y = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
         var var38: Float = 0.7 + Math.random() * 0.30000000000000004;
         this.glow.alpha = var38;
-        if (super.isAboutToExplode()) {
-            var cd2: tool.Cooldown = this.cd;
-            var var43: Float = 0.06 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(423624704)) {
-                var11 = true;
-            } else {
-                var48 = Math.ffloor(var43 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(423624704);
-                if (get2 == null || !(var48 < get2.frames) || !false) {
-                    if (var48 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var48;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(423624704, var48);
-                            cd2.fastCheck.set(423624704, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var11 = false;
-            }
-            var64 = !var11;
-        } else {
-            var64 = false;
-        }
-        if (var64) {
+        if (super.isAboutToExplode() && !this.cd._hasSetF(423624704, 0.06 * this.cd.baseFps, false)) {
             this._level.fx.enemyGrenade(this, false);
         }
     }

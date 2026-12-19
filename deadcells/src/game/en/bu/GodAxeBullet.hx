@@ -186,9 +186,6 @@ class GodAxeBullet extends en.Bullet {
         var aSnappedEnt: en.Mob;
         var var93: Bool;
         var aCd2: tool.Cooldown;
-        var var103: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         super.initAmmo(a);
         var inf: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; } = Data.item.byId.get("GodAxe");
         if (a.snappedEnt != null) {
@@ -238,25 +235,7 @@ class GodAxeBullet extends en.Bullet {
             }
             if (var93) {
                 aCd2 = a.cd;
-                var103 = Math.ffloor(cast(inf.props.limit, Float) * a.cd.baseFps * 1000.0) / 1000.0;
-                get3 = aCd2.fastCheck.get(958398464);
-                if (get3 == null || !(var103 < get3.frames) || !false) {
-                    if (var103 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            aCd2.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            aCd2.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var103;
-                        } else {
-                            cdInst2 = new tool.Cooldown.CdInst(958398464, var103);
-                            aCd2.fastCheck.set(958398464, cdInst2);
-                            aCd2.cdList.push(cdInst2);
-                        }
-                    }
-                }
+                aCd2._setF(958398464, cast(inf.props.limit, Float) * a.cd.baseFps, false);
             }
             a.lockFor((this.cd.fastCheck.exists(1512046592) ? 1.5 : 99999.0));
         } else {
@@ -264,9 +243,6 @@ class GodAxeBullet extends en.Bullet {
         }
         a.doCustomFx = function() {
         var var12: Bool;
-        var var25: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         if (!a.magneting && !a._level.game.hasCinematic()) {
             var fx2: Fx = a._level.fx;
             var aCd: tool.Cooldown = a.cd;
@@ -274,25 +250,7 @@ class GodAxeBullet extends en.Bullet {
             if (aCd.fastCheck.exists(1514143744)) {
                 var12 = true;
             } else {
-                var25 = Math.ffloor(sprScaleY2 * 1000.0) / 1000.0;
-                get2 = aCd.fastCheck.get(1514143744);
-                if (get2 == null || !(var25 < get2.frames) || !false) {
-                    if (var25 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            aCd.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            aCd.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var25;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(1514143744, var25);
-                            aCd.fastCheck.set(1514143744, cdInst);
-                            aCd.cdList.push(cdInst);
-                        }
-                    }
-                }
+                aCd._setF(1514143744, sprScaleY2, false);
                 var12 = false;
             }
             fx2.axeShine(a, 16746547, !var12);
@@ -313,7 +271,6 @@ class GodAxeBullet extends en.Bullet {
         var var37: Float;
         var var16: Bool;
         var var42: Float;
-        var var20: tool.Cooldown.CdInst;
         var sprScaleY2: tool.Cooldown.CdInst;
         var var58: Bool;
         if (a.snappedEnt != null) {
@@ -330,25 +287,7 @@ class GodAxeBullet extends en.Bullet {
                     if (var8.fastCheck.exists(1516240896)) {
                         var16 = true;
                     } else {
-                        var42 = Math.ffloor(var37 * 1000.0) / 1000.0;
-                        var20 = var8.fastCheck.get(1516240896);
-                        if (var20 == null || !(var42 < var20.frames) || !false) {
-                            if (var42 <= 0.0 && var20 != null) {
-                                if (var20 != null) {
-                                    var8.cdList.remove(var20);
-                                    var20.frames = 0.0;
-                                    var8.fastCheck.remove(var20.k);
-                                }
-                            } else {
-                                if (var20 != null) {
-                                    var20.frames = var42;
-                                } else {
-                                    sprScaleY2 = new tool.Cooldown.CdInst(1516240896, var42);
-                                    var8.fastCheck.set(1516240896, sprScaleY2);
-                                    var8.cdList.push(sprScaleY2);
-                                }
-                            }
-                        }
+                        var8._setF(1516240896, var37, false);
                         var16 = false;
                     }
                     var58 = !var16;
@@ -361,25 +300,7 @@ class GodAxeBullet extends en.Bullet {
                 if (var8.fastCheck.exists(1516240896)) {
                     var16 = true;
                 } else {
-                    var42 = Math.ffloor(var37 * 1000.0) / 1000.0;
-                    var20 = var8.fastCheck.get(1516240896);
-                    if (var20 == null || !(var42 < var20.frames) || !false) {
-                        if (var42 <= 0.0 && var20 != null) {
-                            if (var20 != null) {
-                                var8.cdList.remove(var20);
-                                var20.frames = 0.0;
-                                var8.fastCheck.remove(var20.k);
-                            }
-                        } else {
-                            if (var20 != null) {
-                                var20.frames = var42;
-                            } else {
-                                sprScaleY2 = new tool.Cooldown.CdInst(1516240896, var42);
-                                var8.fastCheck.set(1516240896, sprScaleY2);
-                                var8.cdList.push(sprScaleY2);
-                            }
-                        }
-                    }
+                    var8._setF(1516240896, var37, false);
                     var16 = false;
                 }
                 var58 = !var16;

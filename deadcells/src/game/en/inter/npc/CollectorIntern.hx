@@ -67,9 +67,6 @@ class CollectorIntern extends en.inter.npc.CollectorPanelNpc {
         var cd3: tool.Cooldown;
         var get2: tool.Cooldown.CdInst;
         var var20: Float;
-        var var41: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         super.onGreet(h);
         super.lookAt(h);
         if (this.progress == 0) {
@@ -87,25 +84,7 @@ class CollectorIntern extends en.inter.npc.CollectorPanelNpc {
                     } else {
                         var20 = get2.frames;
                     }
-                    var41 = Math.ffloor(var20 / this.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
-                    get3 = cd2.fastCheck.get(226492416);
-                    if (get3 == null || !(var41 < get3.frames) || !false) {
-                        if (var41 <= 0.0 && get3 != null) {
-                            if (get3 != null) {
-                                cd2.cdList.remove(get3);
-                                get3.frames = 0.0;
-                                cd2.fastCheck.remove(get3.k);
-                            }
-                        } else {
-                            if (get3 != null) {
-                                get3.frames = var41;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(226492416, var41);
-                                cd2.fastCheck.set(226492416, cdInst);
-                                cd2.cdList.push(cdInst);
-                            }
-                        }
-                    }
+                    cd2._setF(226492416, var20 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                     this.lastSay.hideBg();
                     this.lastSay.tf.set_textColor(16777215);
                 }

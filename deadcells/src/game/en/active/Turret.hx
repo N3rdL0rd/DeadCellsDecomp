@@ -106,59 +106,17 @@ class Turret extends en.Active {
 
     public override function fixedUpdate(): Void {
         var cd3: tool.Cooldown;
-        var var49: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var cd2: tool.Cooldown;
-        var var24: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         super.fixedUpdate();
         if (!this.cd.fastCheck.exists(966787072)) {
             var e: Entity = this.getAttackTarget();
             if (e != null && !this.cd.fastCheck.exists(1872756736)) {
                 cd3 = this.cd;
-                var49 = Math.ffloor(this.shootCdS * this.cd.baseFps * 1000.0) / 1000.0;
-                get3 = cd3.fastCheck.get(966787072);
-                if (get3 == null || !(var49 < get3.frames) || !false) {
-                    if (var49 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            cd3.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            cd3.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var49;
-                        } else {
-                            cdInst2 = new tool.Cooldown.CdInst(966787072, var49);
-                            cd3.fastCheck.set(966787072, cdInst2);
-                            cd3.cdList.push(cdInst2);
-                        }
-                    }
-                }
+                cd3._setF(966787072, this.shootCdS * this.cd.baseFps, false);
                 this.shoot(e);
             } else {
                 cd2 = this.cd;
-                var24 = Math.ffloor(0.15 * this.cd.baseFps * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(966787072);
-                if (get2 == null || !(var24 < get2.frames) || !false) {
-                    if (var24 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var24;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(966787072, var24);
-                            cd2.fastCheck.set(966787072, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
+                cd2._setF(966787072, 0.15 * this.cd.baseFps, false);
             }
         }
     }

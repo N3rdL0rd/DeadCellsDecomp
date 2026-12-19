@@ -298,12 +298,7 @@ class CrossBow extends tool.weap.BaseBow {
         atk.overrideBaseDamage(initialDmg / n);
         atk.setTag(2, this.owner.cd.fastCheck.exists(1530920960));
         var ownerCd: tool.Cooldown = this.owner.cd;
-        var get2: tool.Cooldown.CdInst = ownerCd.fastCheck.get(1530920960);
-        if (get2 != null) {
-            ownerCd.cdList.remove(get2);
-            get2.frames = 0.0;
-            ownerCd.fastCheck.remove(get2.k);
-        }
+        ownerCd._unsetK(1530920960);
         super.stopCritFeedback();
         var i: Int = 0;
         var volleyDmg: haxe.ds.ObjectMap<Dynamic,Dynamic> = new haxe.ds.ObjectMap<Dynamic,Dynamic>();

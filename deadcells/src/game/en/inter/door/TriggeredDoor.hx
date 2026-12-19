@@ -192,9 +192,6 @@ class TriggeredDoor extends en.inter.Door {
         var byCd2: tool.Cooldown;
         var get2: tool.Cooldown.CdInst;
         var var24: Float;
-        var var48: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var var70: Room;
         var var72: LevelMap;
         var var82: String;
@@ -202,9 +199,6 @@ class TriggeredDoor extends en.inter.Door {
         var byCd4: tool.Cooldown;
         var get4: tool.Cooldown.CdInst;
         var var97: Float;
-        var var109: Float;
-        var get5: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var var135: Room;
         var var137: LevelMap;
         var var147: String;
@@ -212,18 +206,12 @@ class TriggeredDoor extends en.inter.Door {
         var byCd6: tool.Cooldown;
         var get6: tool.Cooldown.CdInst;
         var var162: Float;
-        var var174: Float;
-        var get7: tool.Cooldown.CdInst;
-        var cdInst3: tool.Cooldown.CdInst;
         var random2: Int;
         var var205: String;
         var byCd7: tool.Cooldown;
         var byCd8: tool.Cooldown;
         var get8: tool.Cooldown.CdInst;
         var var232: Float;
-        var var244: Float;
-        var get9: tool.Cooldown.CdInst;
-        var cdInst4: tool.Cooldown.CdInst;
         super.onActivate(by, lp);
         if (this._level == null) {
             var6 = null;
@@ -248,25 +236,7 @@ class TriggeredDoor extends en.inter.Door {
                     } else {
                         var24 = get2.frames;
                     }
-                    var48 = Math.ffloor(var24 / by.cd.baseFps * 0.7 * byCd2.baseFps * 1000.0) / 1000.0;
-                    get3 = byCd.fastCheck.get(226492416);
-                    if (get3 == null || !(var48 < get3.frames) || !false) {
-                        if (var48 <= 0.0 && get3 != null) {
-                            if (get3 != null) {
-                                byCd.cdList.remove(get3);
-                                get3.frames = 0.0;
-                                byCd.fastCheck.remove(get3.k);
-                            }
-                        } else {
-                            if (get3 != null) {
-                                get3.frames = var48;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(226492416, var48);
-                                byCd.fastCheck.set(226492416, cdInst);
-                                byCd.cdList.push(cdInst);
-                            }
-                        }
-                    }
+                    byCd._setF(226492416, var24 / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
                     by.lastSay.hideBg();
                     by.lastSay.tf.set_textColor(16777215);
                 }
@@ -295,25 +265,7 @@ class TriggeredDoor extends en.inter.Door {
                         } else {
                             var97 = get4.frames;
                         }
-                        var109 = Math.ffloor(var97 / by.cd.baseFps * 0.7 * byCd4.baseFps * 1000.0) / 1000.0;
-                        get5 = byCd3.fastCheck.get(226492416);
-                        if (get5 == null || !(var109 < get5.frames) || !false) {
-                            if (var109 <= 0.0 && get5 != null) {
-                                if (get5 != null) {
-                                    byCd3.cdList.remove(get5);
-                                    get5.frames = 0.0;
-                                    byCd3.fastCheck.remove(get5.k);
-                                }
-                            } else {
-                                if (get5 != null) {
-                                    get5.frames = var109;
-                                } else {
-                                    cdInst2 = new tool.Cooldown.CdInst(226492416, var109);
-                                    byCd3.fastCheck.set(226492416, cdInst2);
-                                    byCd3.cdList.push(cdInst2);
-                                }
-                            }
-                        }
+                        byCd3._setF(226492416, var97 / by.cd.baseFps * 0.7 * byCd4.baseFps, false);
                         by.lastSay.hideBg();
                         by.lastSay.tf.set_textColor(16777215);
                     }
@@ -342,25 +294,7 @@ class TriggeredDoor extends en.inter.Door {
                             } else {
                                 var162 = get6.frames;
                             }
-                            var174 = Math.ffloor(var162 / by.cd.baseFps * 0.7 * byCd6.baseFps * 1000.0) / 1000.0;
-                            get7 = byCd5.fastCheck.get(226492416);
-                            if (get7 == null || !(var174 < get7.frames) || !false) {
-                                if (var174 <= 0.0 && get7 != null) {
-                                    if (get7 != null) {
-                                        byCd5.cdList.remove(get7);
-                                        get7.frames = 0.0;
-                                        byCd5.fastCheck.remove(get7.k);
-                                    }
-                                } else {
-                                    if (get7 != null) {
-                                        get7.frames = var174;
-                                    } else {
-                                        cdInst3 = new tool.Cooldown.CdInst(226492416, var174);
-                                        byCd5.fastCheck.set(226492416, cdInst3);
-                                        byCd5.cdList.push(cdInst3);
-                                    }
-                                }
-                            }
+                            byCd5._setF(226492416, var162 / by.cd.baseFps * 0.7 * byCd6.baseFps, false);
                             by.lastSay.hideBg();
                             by.lastSay.tf.set_textColor(16777215);
                         }
@@ -384,25 +318,7 @@ class TriggeredDoor extends en.inter.Door {
                             } else {
                                 var232 = get8.frames;
                             }
-                            var244 = Math.ffloor(var232 / by.cd.baseFps * 0.7 * byCd8.baseFps * 1000.0) / 1000.0;
-                            get9 = byCd7.fastCheck.get(226492416);
-                            if (get9 == null || !(var244 < get9.frames) || !false) {
-                                if (var244 <= 0.0 && get9 != null) {
-                                    if (get9 != null) {
-                                        byCd7.cdList.remove(get9);
-                                        get9.frames = 0.0;
-                                        byCd7.fastCheck.remove(get9.k);
-                                    }
-                                } else {
-                                    if (get9 != null) {
-                                        get9.frames = var244;
-                                    } else {
-                                        cdInst4 = new tool.Cooldown.CdInst(226492416, var244);
-                                        byCd7.fastCheck.set(226492416, cdInst4);
-                                        byCd7.cdList.push(cdInst4);
-                                    }
-                                }
-                            }
+                            byCd7._setF(226492416, var232 / by.cd.baseFps * 0.7 * byCd8.baseFps, false);
                             by.lastSay.hideBg();
                             by.lastSay.tf.set_textColor(16777215);
                         }
@@ -413,13 +329,6 @@ class TriggeredDoor extends en.inter.Door {
     }
 
     public override function onDistantTrigger(trigger: en.Interactive, by: Entity): Void {
-        var cd2: tool.Cooldown;
-        var var76: Float;
-        var var25: Bool;
-        var var82: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var98: Bool;
         var e: Pointer;
         super.onDistantTrigger(trigger, by);
         if (this._closed) {
@@ -428,38 +337,7 @@ class TriggeredDoor extends en.inter.Door {
             audioRecv.playEventAt((cast loader.loadCache("sfx/inter/door_iron1.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
             var var55: Float = by.cx + by.xr - (this.cx + this.xr);
             var var68: Float = by.cy + by.yr - 0.020833333333333332 * by.hei - (this.cy + this.yr - 0.020833333333333332 * this.hei);
-            if (Math.sqrt(var55 * var55 + var68 * var68) >= 6.0) {
-                cd2 = this.cd;
-                var76 = 99999.0 * this.cd.baseFps;
-                if (cd2.fastCheck.exists(-1780482048)) {
-                    var25 = true;
-                } else {
-                    var82 = Math.ffloor(var76 * 1000.0) / 1000.0;
-                    get2 = cd2.fastCheck.get(-1780482048);
-                    if (get2 == null || !(var82 < get2.frames) || !false) {
-                        if (var82 <= 0.0 && get2 != null) {
-                            if (get2 != null) {
-                                cd2.cdList.remove(get2);
-                                get2.frames = 0.0;
-                                cd2.fastCheck.remove(get2.k);
-                            }
-                        } else {
-                            if (get2 != null) {
-                                get2.frames = var82;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(-1780482048, var82);
-                                cd2.fastCheck.set(-1780482048, cdInst);
-                                cd2.cdList.push(cdInst);
-                            }
-                        }
-                    }
-                    var25 = false;
-                }
-                var98 = !var25;
-            } else {
-                var98 = false;
-            }
-            if (var98) {
+            if (Math.sqrt(var55 * var55 + var68 * var68) >= 6.0 && !this.cd._hasSetF(-1780482048, 99999.0 * this.cd.baseFps, false)) {
                 e = new Pointer(this, GetText.inlineL113(Lang.t, "Porte ouverte", null), 12.0, 7308211);
                 e.killOnReach = true;
             }

@@ -229,7 +229,6 @@ class MobThrowingAxe extends en.Bullet {
     }
 
     public function comeBack(): Void {
-        var cdInst: tool.Cooldown.CdInst;
         if (this.comingBack) {
             return;
         }
@@ -239,25 +238,7 @@ class MobThrowingAxe extends en.Bullet {
         }
         this.dir = var18;
         var cd2: tool.Cooldown = this.cd;
-        var var25: Float = Math.ffloor(0.25 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-2078277632);
-        if (get2 == null || !(var25 < get2.frames) || !false) {
-            if (var25 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var25;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(-2078277632, var25);
-                    cd2.fastCheck.set(-2078277632, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(-2078277632, 0.25 * this.cd.baseFps, false);
         this.comingBack = true;
     }
 

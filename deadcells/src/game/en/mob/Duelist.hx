@@ -242,9 +242,6 @@ class Duelist extends en.Mob {
         var var120: Bool;
         var var30: (Void -> Float);
         var var32: ((Float) -> Void);
-        var cdInst: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
-        var cdInst3: tool.Cooldown.CdInst;
         this.stopEverything();
         this._level.fx.chargeStarFree((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.5, 2654423);
         if (!this.moveBlocked()) {
@@ -305,66 +302,12 @@ class Duelist extends en.Mob {
                 anim.stack[anim.stack.length - 1].speed = cast(this.backDashInf.execAnimSpd, Float);
             }
             var arg0Cd: tool.Cooldown = this.cd;
-            var var241: Float = Math.ffloor(cast(this.backDashInf.props.duration, Float) * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(1170210816);
-            if (get2 == null || !(var241 < get2.frames) || !false) {
-                if (var241 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        arg0Cd.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        arg0Cd.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var241;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(1170210816, var241);
-                        arg0Cd.fastCheck.set(1170210816, cdInst);
-                        arg0Cd.cdList.push(cdInst);
-                    }
-                }
-            }
+            arg0Cd._setF(1170210816, cast(this.backDashInf.props.duration, Float) * this.cd.baseFps, false);
             var aTargetCd: tool.Cooldown = this.aTarget.cd;
-            var var268: Float = Math.ffloor(1.5 * this.aTarget.cd.baseFps * 1000.0) / 1000.0;
-            var get3: tool.Cooldown.CdInst = aTargetCd.fastCheck.get(1105199104);
-            if (get3 == null || !(var268 < get3.frames) || !false) {
-                if (var268 <= 0.0 && get3 != null) {
-                    if (get3 != null) {
-                        aTargetCd.cdList.remove(get3);
-                        get3.frames = 0.0;
-                        aTargetCd.fastCheck.remove(get3.k);
-                    }
-                } else {
-                    if (get3 != null) {
-                        get3.frames = var268;
-                    } else {
-                        cdInst2 = new tool.Cooldown.CdInst(1105199104, var268);
-                        aTargetCd.fastCheck.set(1105199104, cdInst2);
-                        aTargetCd.cdList.push(cdInst2);
-                    }
-                }
-            }
+            aTargetCd._setF(1105199104, 1.5 * this.aTarget.cd.baseFps, false);
             this.resetQueuedOldSkill();
             var arg0Cd2: tool.Cooldown = this.cd;
-            var var297: Float = Math.ffloor(1.2 * this.cd.baseFps * 1000.0) / 1000.0;
-            var get4: tool.Cooldown.CdInst = arg0Cd2.fastCheck.get(1939865600);
-            if (get4 == null || !(var297 < get4.frames) || !false) {
-                if (var297 <= 0.0 && get4 != null) {
-                    if (get4 != null) {
-                        arg0Cd2.cdList.remove(get4);
-                        get4.frames = 0.0;
-                        arg0Cd2.fastCheck.remove(get4.k);
-                    }
-                } else {
-                    if (get4 != null) {
-                        get4.frames = var297;
-                    } else {
-                        cdInst3 = new tool.Cooldown.CdInst(1939865600, var297);
-                        arg0Cd2.fastCheck.set(1939865600, cdInst3);
-                        arg0Cd2.cdList.push(cdInst3);
-                    }
-                }
-            }
+            arg0Cd2._setF(1939865600, 1.2 * this.cd.baseFps, false);
         }
     };
         this.dashBehindInf = super.getOldSkillInfos("dashBehind");
@@ -522,46 +465,10 @@ class Duelist extends en.Mob {
     }
 
     public override function postUpdate(): Void {
-        var var9: Bool;
-        var var47: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var63: Bool;
         var var80: Float;
         var var36: Float;
         super.postUpdate();
-        if (this.cd.fastCheck.exists(1170210816)) {
-            var cd2: tool.Cooldown = this.cd;
-            var var6: Float = 0.03 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(1941962752)) {
-                var9 = true;
-            } else {
-                var47 = Math.ffloor(var6 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(1941962752);
-                if (get2 == null || !(var47 < get2.frames) || !false) {
-                    if (var47 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var47;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(1941962752, var47);
-                            cd2.fastCheck.set(1941962752, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var9 = false;
-            }
-            var63 = !var9;
-        } else {
-            var63 = false;
-        }
-        if (var63) {
+        if (this.cd.fastCheck.exists(1170210816) && !this.cd._hasSetF(1941962752, 0.03 * this.cd.baseFps, false)) {
             tool.OnionSkin.fromEntity(this, null, 2654423, 0.2);
         }
         var spr2: HSprite = this.spr;

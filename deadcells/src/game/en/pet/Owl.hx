@@ -25,7 +25,6 @@ class Owl extends en.Pet {
         var kind2: tool.InventItemKind;
         var var17: String = "";
         var var20: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; };
-        var cdInst: tool.Cooldown.CdInst;
         this.color = 2415519;
         super(lvl, x, y, p, i);
         super.disableAllPhysics();
@@ -74,25 +73,7 @@ class Owl extends en.Pet {
         var propsFrict: Null<Float> = var20.props.frict;
         this.frict = cast(propsFrict, Float);
         var cd2: tool.Cooldown = this.cd;
-        var var63: Float = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(689963008);
-        if (get2 == null || !(var63 < get2.frames) || !false) {
-            if (var63 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var63;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(689963008, var63);
-                    cd2.fastCheck.set(689963008, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(689963008, 0.5 * this.cd.baseFps, false);
     }
 
     public override function get_shootX(): Float {
@@ -341,7 +322,6 @@ class Owl extends en.Pet {
         var dataItem11: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind12: tool.InventItemKind;
         var var705: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; };
-        var cdInst: tool.Cooldown.CdInst;
         this.cancelVelocities();
         (cast this.parent : en.Hero).onInvisibilityBreakingAction();
         if (this.cd != null) {
@@ -1209,25 +1189,7 @@ class Owl extends en.Pet {
         } else {
             var705 = this._baseInfCache;
         }
-        var var716: Float = Math.ffloor(cast(var705.props.lock, Float) * cd2.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd3.fastCheck.get(689963008);
-        if (get2 == null || !(var716 < get2.frames) || !false) {
-            if (var716 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd3.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd3.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var716;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(689963008, var716);
-                    cd3.fastCheck.set(689963008, cdInst);
-                    cd3.cdList.push(cdInst);
-                }
-            }
-        }
+        cd3._setF(689963008, cast(var705.props.lock, Float) * cd2.baseFps, false);
         var audioRecv1 = this._level.lAudio;
         var loader1: hxd.res.Loader = hxd.Res.get_loader();
         audioRecv1.playEventAt((cast loader1.loadCache("sfx/active/active_owl_shot.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, cast 1, null, null);
@@ -2074,9 +2036,6 @@ class Owl extends en.Pet {
         var var212: LevelMap;
         var var292: Bool;
         var var293: Bool;
-        var var357: Bool;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var var46: Bool;
         var get3: tool.Cooldown.CdInst;
         var cdInst2: tool.Cooldown.CdInst;
@@ -2211,34 +2170,7 @@ class Owl extends en.Pet {
         spr4.posChanged = true;
         spr4.y = y2 + var343 * 2.0;
         if (this.cd != null && this.cd.fastCheck.exists(230686720)) {
-            var cd2: tool.Cooldown = this.cd;
-            var var353: Float = 0.03 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(-1910505472)) {
-                var357 = true;
-            } else {
-                var26 = Math.ffloor(var353 * 1000.0);
-                var26 /= 1000.0;
-                get2 = cd2.fastCheck.get(-1910505472);
-                if (get2 == null || !(var26 < get2.frames) || !false) {
-                    if (var26 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var26;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(-1910505472, var26);
-                            cd2.fastCheck.set(-1910505472, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var357 = false;
-            }
-            if (!var357) {
+            if (!this.cd._hasSetF(-1910505472, 0.03 * this.cd.baseFps, false)) {
                 this._level.fx.buffedOwl(this, 44799);
             }
             var cd3: tool.Cooldown = this.cd;
@@ -2463,22 +2395,10 @@ class Owl extends en.Pet {
         var var762: Float;
         var fastCheck2: haxe.ds.IntMap<tool.Cooldown.CdInst>;
         var var766: Bool;
-        var var771: Float;
-        var fastCheck3: haxe.ds.IntMap<tool.Cooldown.CdInst>;
-        var get2: tool.Cooldown.CdInst;
-        var cdList2: Array<tool.Cooldown.CdInst>;
-        var cdInst: tool.Cooldown.CdInst;
-        var fastCheck4: haxe.ds.IntMap<tool.Cooldown.CdInst>;
         var e1Cd5: tool.Cooldown;
         var var791: Int;
         var var794: Int;
         var e1Cd3: tool.Cooldown;
-        var var802: Float;
-        var fastCheck5: haxe.ds.IntMap<tool.Cooldown.CdInst>;
-        var get3: tool.Cooldown.CdInst;
-        var cdList3: Array<tool.Cooldown.CdInst>;
-        var cdInst2: tool.Cooldown.CdInst;
-        var fastCheck6: haxe.ds.IntMap<tool.Cooldown.CdInst>;
         super.initTarget();
         var secondChoice: Entity = null;
         var parent2: Entity = this.parent;
@@ -3161,28 +3081,7 @@ class Owl extends en.Pet {
                     if (e1Cd4.fastCheck.exists(-1908408320)) {
                         var766 = true;
                     } else {
-                        var771 = Math.ffloor(var762 * 1000.0) / 1000.0;
-                        fastCheck3 = e1Cd4.fastCheck;
-                        get2 = e1Cd4.fastCheck.get(-1908408320);
-                        if (get2 == null || !(var771 < get2.frames) || !false) {
-                            if (var771 <= 0.0 && get2 != null) {
-                                if (get2 != null) {
-                                    cdList2 = cast e1Cd4.cdList;
-                                    e1Cd4.cdList.remove(get2);
-                                    get2.frames = 0.0;
-                                    e1Cd4.fastCheck.remove(get2.k);
-                                }
-                            } else {
-                                if (get2 != null) {
-                                    get2.frames = var771;
-                                } else {
-                                    cdInst = new tool.Cooldown.CdInst(-1908408320, var771);
-                                    fastCheck4 = e1Cd4.fastCheck;
-                                    e1Cd4.fastCheck.set(-1908408320, cdInst);
-                                    e1Cd4.cdList.push(cdInst);
-                                }
-                            }
-                        }
+                        e1Cd4._setF(-1908408320, var762, false);
                         var766 = false;
                     }
                     if (!var766) {
@@ -3190,28 +3089,7 @@ class Owl extends en.Pet {
                         var791 = this.__uid;
                         var794 = -1906311168 | (this.__uid & 2097151);
                         e1Cd3 = e1.cd;
-                        var802 = Math.ffloor(0.8 * e1.cd.baseFps * 1000.0) / 1000.0;
-                        fastCheck5 = e1Cd5.fastCheck;
-                        get3 = e1Cd5.fastCheck.get(var794);
-                        if (get3 == null || !(var802 < get3.frames) || !false) {
-                            if (var802 <= 0.0 && get3 != null) {
-                                if (get3 != null) {
-                                    cdList3 = cast e1Cd5.cdList;
-                                    e1Cd5.cdList.remove(get3);
-                                    get3.frames = 0.0;
-                                    e1Cd5.fastCheck.remove(get3.k);
-                                }
-                            } else {
-                                if (get3 != null) {
-                                    get3.frames = var802;
-                                } else {
-                                    cdInst2 = new tool.Cooldown.CdInst(var794, var802);
-                                    fastCheck6 = e1Cd5.fastCheck;
-                                    e1Cd5.fastCheck.set(var794, cdInst2);
-                                    e1Cd5.cdList.push(cdInst2);
-                                }
-                            }
-                        }
+                        e1Cd5._setF(var794, 0.8 * e1.cd.baseFps, false);
                     }
                     break;
                 }
@@ -3361,11 +3239,6 @@ class Owl extends en.Pet {
         var var745: Bool;
         var var773: Bool;
         var var774: Bool;
-        var var796: Bool;
-        var var801: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var820: Bool;
         var parent4: Entity;
         var target5: Entity;
         var target6: Entity;
@@ -4175,38 +4048,7 @@ class Owl extends en.Pet {
         if (var774) {
             this.target = null;
         }
-        if (this.target != null && this.target.cd.fastCheck.exists(-1908408320) && !this.target.cd.fastCheck.exists(-1906311168 | (this.__uid & 2097151))) {
-            var cd2: tool.Cooldown = this.cd;
-            var var792: Float = 0.3 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(-1904214016)) {
-                var796 = true;
-            } else {
-                var801 = Math.ffloor(var792 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(-1904214016);
-                if (get2 == null || !(var801 < get2.frames) || !false) {
-                    if (var801 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var801;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(-1904214016, var801);
-                            cd2.fastCheck.set(-1904214016, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var796 = false;
-            }
-            var820 = !var796;
-        } else {
-            var820 = false;
-        }
-        if (var820) {
+        if (this.target != null && this.target.cd.fastCheck.exists(-1908408320) && !this.target.cd.fastCheck.exists(-1906311168 | (this.__uid & 2097151)) && !this.cd._hasSetF(-1904214016, 0.3 * this.cd.baseFps, false)) {
             this.initTarget();
         }
         if (!super.aiLocked()) {

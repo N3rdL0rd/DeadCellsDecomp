@@ -429,9 +429,6 @@ class SecretRooms extends BiomeDisp {
         var var48: Float;
         var fastCheck2: haxe.ds.IntMap<Dynamic>;
         var var18: Bool;
-        var var51: Float;
-        var var22: CdInst;
-        var var68: CdInst;
         var gHbe: HSpriteBE;
         var var85: AnimManager;
         var var90: Bool;
@@ -452,36 +449,7 @@ class SecretRooms extends BiomeDisp {
             if (cd2.fastCheck.exists(var47)) {
                 var18 = true;
             } else {
-                var51 = Math.ffloor(var48 * 1000.0) / 1000.0;
-                var22 = cd2._getCdObject(var47);
-                if (var22 == null || !(var51 < var22.frames) || !false) {
-                    if (var51 <= 0.0) {
-                        if (var22 != null) {
-                            cd2.cdList.remove(var22);
-                            var22.frames = 0.0;
-                            var22.cb = null;
-                            cd2.fastCheck.remove(var22.k);
-                        }
-                    } else {
-                        cd2.fastCheck.set(var47, true);
-                        if (var22 != null) {
-                            var22.frames = var51;
-                        } else {
-                            cd2.cdList.push(new CdInst(var47, var51));
-                        }
-                    }
-                    if (null != null) {
-                        if (var51 <= 0.0) {
-                            (null : () -> Dynamic)();
-                        } else {
-                            var68 = cd2._getCdObject(var47);
-                            if (var68 == null) {
-                                throw 'cannot bind onComplete($var47): cooldown $var47 isn\'t running';
-                            }
-                            var68.cb = null;
-                        }
-                    }
-                }
+                cd2._setCd(var47, var48, null);
                 var18 = false;
             }
             if (!var18) {

@@ -56,43 +56,9 @@ class FireBall extends en.Bullet {
 
     public override function onStep(): Void {
         var var9: Bool;
-        var var24: Float;
         var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var40: Bool;
         super.onStep();
-        if (this.useAreaFire) {
-            var cd2: tool.Cooldown = this.cd;
-            var var20: Float = 0.1 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(1468006400)) {
-                var9 = true;
-            } else {
-                var24 = Math.ffloor(var20 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(1468006400);
-                if (get2 == null || !(var24 < get2.frames) || !false) {
-                    if (var24 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var24;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(1468006400, var24);
-                            cd2.fastCheck.set(1468006400, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var9 = false;
-            }
-            var40 = !var9;
-        } else {
-            var40 = false;
-        }
-        if (var40 && !this.destroyed) {
+        if (this.useAreaFire && !this.cd._hasSetF(1468006400, 0.1 * this.cd.baseFps, false) && !this.destroyed) {
             Bresenham.iterateDisc(this.cx, this.cy, Std.int(this.legAffixRadius), function(x: Int, y: Int) {
         var var11: LevelMap;
         var get2: Bool;
@@ -640,36 +606,8 @@ class FireBall extends en.Bullet {
     }
 
     public override function postUpdate(): Void {
-        var var9: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         super.postUpdate();
-        var cd2: tool.Cooldown = this.cd;
-        var var19: Float = 0.03 * this.cd.baseFps;
-        if (cd2.fastCheck.exists(423624704)) {
-            var9 = true;
-        } else {
-            var var22: Float = Math.ffloor(var19 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(423624704);
-            if (get2 == null || !(var22 < get2.frames) || !false) {
-                if (var22 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var22;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(423624704, var22);
-                        cd2.fastCheck.set(423624704, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
-            var9 = false;
-        }
-        if (!var9) {
+        if (!this.cd._hasSetF(423624704, 0.03 * this.cd.baseFps, false)) {
             this._level.fx.fireBall(this, (this.sprScaleX + this.sprScaleY) * 0.5);
         }
     }

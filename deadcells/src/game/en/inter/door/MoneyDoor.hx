@@ -194,37 +194,9 @@ class MoneyDoor extends en.inter.Door {
     }
 
     public override function postUpdate(): Void {
-        var var10: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         super.postUpdate();
         this.gradient.alpha = 0.93;
-        var cd2: tool.Cooldown = this.cd;
-        var var25: Float = 0.5 * this.cd.baseFps;
-        if (cd2.fastCheck.exists(864026624)) {
-            var10 = true;
-        } else {
-            var var28: Float = Math.ffloor(var25 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(864026624);
-            if (get2 == null || !(var28 < get2.frames) || !false) {
-                if (var28 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var28;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(864026624, var28);
-                        cd2.fastCheck.set(864026624, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
-            var10 = false;
-        }
-        if (!var10) {
+        if (!this.cd._hasSetF(864026624, 0.5 * this.cd.baseFps, false)) {
             var pText2: Text = this.pText;
             var price: Int = cast(this.get_price(), Int);
             pText2.set_textColor((this._level.game.data.money >= price ? 16777100 : 16730152));

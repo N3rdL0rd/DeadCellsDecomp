@@ -2986,7 +2986,6 @@ class AggressiveZombie extends en.Mob {
         var var125: Int;
         var var131: Float;
         var cdInst: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         this._level.fx.chargeStarFree((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.5, 2654423);
         if (!this.moveBlocked()) {
             this._level.fx.entityHorizontalTeleport(this, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (cast(s.data, Int) + 0.5) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 2654423);
@@ -3007,45 +3006,9 @@ class AggressiveZombie extends en.Mob {
             }
             this.dir = var142;
             var cd2: tool.Cooldown = this.cd;
-            var var161: Float = Math.ffloor(cast(inf5.props.duration, Float) * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-2021654528);
-            if (get2 == null || !(var161 < get2.frames) || !false) {
-                if (var161 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var161;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(-2021654528, var161);
-                        cd2.fastCheck.set(-2021654528, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(-2021654528, cast(inf5.props.duration, Float) * this.cd.baseFps, false);
             var aTargetCd: tool.Cooldown = this.aTarget.cd;
-            var var190: Float = Math.ffloor(1.5 * this.aTarget.cd.baseFps * 1000.0) / 1000.0;
-            var get3: tool.Cooldown.CdInst = aTargetCd.fastCheck.get(1105199104);
-            if (get3 == null || !(var190 < get3.frames) || !false) {
-                if (var190 <= 0.0 && get3 != null) {
-                    if (get3 != null) {
-                        aTargetCd.cdList.remove(get3);
-                        get3.frames = 0.0;
-                        aTargetCd.fastCheck.remove(get3.k);
-                    }
-                } else {
-                    if (get3 != null) {
-                        get3.frames = var190;
-                    } else {
-                        cdInst2 = new tool.Cooldown.CdInst(1105199104, var190);
-                        aTargetCd.fastCheck.set(1105199104, cdInst2);
-                        aTargetCd.cdList.push(cdInst2);
-                    }
-                }
-            }
+            aTargetCd._setF(1105199104, 1.5 * this.aTarget.cd.baseFps, false);
             atk5.playReleaseSfx(null, null, false, 0.0, null);
             this.resetQueuedOldSkill();
         }
@@ -3085,11 +3048,6 @@ class AggressiveZombie extends en.Mob {
     }
 
     public override function postUpdate(): Void {
-        var var9: Bool;
-        var var74: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var88: Bool;
         var var101: Bool;
         var var11: Float;
         var get3: tool.Cooldown.CdInst;
@@ -3118,38 +3076,7 @@ class AggressiveZombie extends en.Mob {
         var t: Float;
         var bumpForce: Float;
         super.postUpdate();
-        if (this.cd.fastCheck.exists(-2021654528)) {
-            var cd2: tool.Cooldown = this.cd;
-            var var6: Float = 0.03 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(-2019557376)) {
-                var9 = true;
-            } else {
-                var74 = Math.ffloor(var6 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(-2019557376);
-                if (get2 == null || !(var74 < get2.frames) || !false) {
-                    if (var74 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var74;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(-2019557376, var74);
-                            cd2.fastCheck.set(-2019557376, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var9 = false;
-            }
-            var88 = !var9;
-        } else {
-            var88 = false;
-        }
-        if (var88) {
+        if (this.cd.fastCheck.exists(-2021654528) && !this.cd._hasSetF(-2019557376, 0.03 * this.cd.baseFps, false)) {
             tool.OnionSkin.fromEntity(this, null, 2654423, 0.2);
         }
         if (this.cd.fastCheck.exists(1226833920)) {
@@ -3332,38 +3259,14 @@ class AggressiveZombie extends en.Mob {
     }
 
     public function stopJumping(): Void {
-        var cdInst: tool.Cooldown.CdInst;
         var var25: LevelMap;
         if (!this.cd.fastCheck.exists(1226833920)) {
             return;
         }
         var cd2: tool.Cooldown = this.cd;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1226833920);
-        if (get2 != null) {
-            cd2.cdList.remove(get2);
-            get2.frames = 0.0;
-            cd2.fastCheck.remove(get2.k);
-        }
+        cd2._unsetK(1226833920);
         var cd3: tool.Cooldown = this.cd;
-        var var44: Float = Math.ffloor((super.getOldSkillInfos("jump").lockAiAfter - 0.15) * this.cd.baseFps * 1000.0) / 1000.0;
-        var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(65011712);
-        if (get3 == null || !(var44 < get3.frames) || !false) {
-            if (var44 <= 0.0 && get3 != null) {
-                if (get3 != null) {
-                    cd3.cdList.remove(get3);
-                    get3.frames = 0.0;
-                    cd3.fastCheck.remove(get3.k);
-                }
-            } else {
-                if (get3 != null) {
-                    get3.frames = var44;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(65011712, var44);
-                    cd3.fastCheck.set(65011712, cdInst);
-                    cd3.cdList.push(cdInst);
-                }
-            }
-        }
+        cd3._setF(65011712, (super.getOldSkillInfos("jump").lockAiAfter - 0.15) * this.cd.baseFps, false);
         super.lockAiS(super.getOldSkillInfos("jump").lockAiAfter);
         this._level.viewport.shakeS(0.0, 0.4, 0.6);
         if (super.distToGroundCase() <= 1.5) {
@@ -3382,7 +3285,6 @@ class AggressiveZombie extends en.Mob {
     public override function fixedUpdate(): Void {
         var var19: LevelMap;
         var cd3: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
         var e: tool.Team.TeamIterator;
         var var99: tool.Team;
         var e1: Entity;
@@ -3646,12 +3548,6 @@ class AggressiveZombie extends en.Mob {
         var var714: Float;
         var fastCheck2: haxe.ds.IntMap<Dynamic>;
         var var717: Bool;
-        var var722: Float;
-        var fastCheck3: haxe.ds.IntMap<Dynamic>;
-        var get3: tool.Cooldown.CdInst;
-        var cdList2: Array<tool.Cooldown.CdInst>;
-        var cdInst: tool.Cooldown.CdInst;
-        var fastCheck4: haxe.ds.IntMap<Dynamic>;
         var var739: Bool;
         var oldSkillInfos: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
         var power3: Dynamic;
@@ -3690,9 +3586,6 @@ class AggressiveZombie extends en.Mob {
         var aTargetCx: Float;
         var var937: Int;
         var cd5: tool.Cooldown;
-        var var969: Float;
-        var get4: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         super.fixedUpdate();
         for (trap in (cast pr.Level.inlineL41(this._level.entitiesByClass, 41441) : Array<en.LevelTrap>)) {
             if (!Std.is(trap, en.ltrap.Spikes) && !Std.is(trap, en.ltrap.AutoRetractableSpikes) && !Std.is(trap, en.ltrap.RetractableSpikes) && !Std.is(trap, en.ltrap.TriggeredSpikes) && !Std.is(trap, en.ltrap.RetractableSpikesChallenge) || trap.cx != this.cx || trap.cy != this.cy) {
@@ -3713,12 +3606,7 @@ class AggressiveZombie extends en.Mob {
             lastStablePt2.cy = groundY;
             if (super.isUnconscious() || super.moveBlocked()) {
                 cd3 = this.cd;
-                get2 = cd3.fastCheck.get(1226833920);
-                if (get2 != null) {
-                    cd3.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd3.fastCheck.remove(get2.k);
-                }
+                cd3._unsetK(1226833920);
             }
             if (this._team == null) {
                 e = null;
@@ -4155,28 +4043,7 @@ class AggressiveZombie extends en.Mob {
                     if (cd4.fastCheck.exists(var712)) {
                         var717 = true;
                     } else {
-                        var722 = Math.ffloor(var714 * 1000.0) / 1000.0;
-                        fastCheck3 = cd4.fastCheck;
-                        get3 = cd4.fastCheck.get(var712);
-                        if (get3 == null || !(var722 < get3.frames) || !false) {
-                            if (var722 <= 0.0 && get3 != null) {
-                                if (get3 != null) {
-                                    cdList2 = cast cd4.cdList;
-                                    cd4.cdList.remove(get3);
-                                    get3.frames = 0.0;
-                                    cd4.fastCheck.remove(get3.k);
-                                }
-                            } else {
-                                if (get3 != null) {
-                                    get3.frames = var722;
-                                } else {
-                                    cdInst = new tool.Cooldown.CdInst(var712, var722);
-                                    fastCheck4 = cd4.fastCheck;
-                                    cd4.fastCheck.set(var712, cdInst);
-                                    cd4.cdList.push(cdInst);
-                                }
-                            }
-                        }
+                        cd4._setF(var712, var714, false);
                         var717 = false;
                     }
                     var739 = !var717;
@@ -4342,25 +4209,7 @@ class AggressiveZombie extends en.Mob {
                 }
                 this.swapSkill.prepare(Std.int(aTargetCx + var937 * cast(inf.props.distance, Float)));
                 cd5 = this.cd;
-                var969 = Math.ffloor(1.2 * this.cd.baseFps * 1000.0) / 1000.0;
-                get4 = cd5.fastCheck.get(1939865600);
-                if (get4 == null || !(var969 < get4.frames) || !false) {
-                    if (var969 <= 0.0 && get4 != null) {
-                        if (get4 != null) {
-                            cd5.cdList.remove(get4);
-                            get4.frames = 0.0;
-                            cd5.fastCheck.remove(get4.k);
-                        }
-                    } else {
-                        if (get4 != null) {
-                            get4.frames = var969;
-                        } else {
-                            cdInst2 = new tool.Cooldown.CdInst(1939865600, var969);
-                            cd5.fastCheck.set(1939865600, cdInst2);
-                            cd5.cdList.push(cdInst2);
-                        }
-                    }
-                }
+                cd5._setF(1939865600, 1.2 * this.cd.baseFps, false);
             }
         }
     }

@@ -232,11 +232,7 @@ class BeholderTtcl extends en.Mob {
         var get2: tool.Cooldown.CdInst;
         var var22: Float;
         var cd2: tool.Cooldown;
-        var get3: tool.Cooldown.CdInst;
         var cd3: tool.Cooldown;
-        var var47: Float;
-        var get4: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         super.onAffectChange(x, isActive);
         if (x == 133) {
             var anim: AnimManager = this.fxSweep.get_anim();
@@ -257,35 +253,12 @@ class BeholderTtcl extends en.Mob {
                 }
                 this.timeLeftOffGround = var22 / this.cd.baseFps;
                 cd2 = this.cd;
-                get3 = cd2.fastCheck.get(-1675624448);
-                if (get3 != null) {
-                    cd2.cdList.remove(get3);
-                    get3.frames = 0.0;
-                    cd2.fastCheck.remove(get3.k);
-                }
+                cd2._unsetK(-1675624448);
                 this.fxSweep.get_anim().genSpeed = 0.0;
             } else {
                 this.fxSweep.get_anim().genSpeed = 0.5;
                 cd3 = this.cd;
-                var47 = Math.ffloor(this.timeLeftOffGround * this.cd.baseFps * 1000.0) / 1000.0;
-                get4 = cd3.fastCheck.get(-1675624448);
-                if (get4 == null || !(var47 < get4.frames) || !false) {
-                    if (var47 <= 0.0 && get4 != null) {
-                        if (get4 != null) {
-                            cd3.cdList.remove(get4);
-                            get4.frames = 0.0;
-                            cd3.fastCheck.remove(get4.k);
-                        }
-                    } else {
-                        if (get4 != null) {
-                            get4.frames = var47;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(-1675624448, var47);
-                            cd3.fastCheck.set(-1675624448, cdInst);
-                            cd3.cdList.push(cdInst);
-                        }
-                    }
-                }
+                cd3._setF(-1675624448, this.timeLeftOffGround * this.cd.baseFps, false);
             }
         }
         if (x == 24) {
@@ -305,7 +278,6 @@ class BeholderTtcl extends en.Mob {
         var var140: Float;
         var var156: Float;
         var var164: Float;
-        var cdInst: tool.Cooldown.CdInst;
         var tw2: Tweenie;
         var var50: (Void -> Dynamic);
         var var51: (Void -> Float);
@@ -398,25 +370,7 @@ class BeholderTtcl extends en.Mob {
         this.life = Const.getIdealMobTier(Std.int(this.maxLife * oldRatio));
         super.cleanDOT();
         var cd2: tool.Cooldown = this.cd;
-        var var218: Float = Math.ffloor(tLock * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1673527296);
-        if (get2 == null || !(var218 < get2.frames) || !false) {
-            if (var218 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var218;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(-1673527296, var218);
-                    cd2.fastCheck.set(-1673527296, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(-1673527296, tLock * this.cd.baseFps, false);
         this.move.stop();
         if (this.isSweepingAttk) {
             if (this.isSweepingAttk) {
@@ -1035,11 +989,7 @@ class BeholderTtcl extends en.Mob {
         var var612: Float;
         var relativeTo21: Entity;
         var relativeTo22: Entity;
-        var cdInst: tool.Cooldown.CdInst;
         var cd2: tool.Cooldown;
-        var var736: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         if (e == null) {
             var3 = this.dir;
         } else {
@@ -1236,25 +1186,7 @@ class BeholderTtcl extends en.Mob {
             var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("sweep");
             tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, e);
             var eCd: tool.Cooldown = e.cd;
-            var var680: Float = Math.ffloor(0.3 * e.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = eCd.fastCheck.get(591396864);
-            if (get2 == null || !(var680 < get2.frames) || !false) {
-                if (var680 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        eCd.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        eCd.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var680;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(591396864, var680);
-                        eCd.fastCheck.set(591396864, cdInst);
-                        eCd.cdList.push(cdInst);
-                    }
-                }
-            }
+            eCd._setF(591396864, 0.3 * e.cd.baseFps, false);
             var adjustedWeightFactor: Float = super.getAdjustedWeightFactor(e);
             var pow_: Float = (adjustedWeightFactor > 1.0 ? 1.0 : adjustedWeightFactor);
             var var720: Float = (0.3 + Math.random() * 0.04999999999999999) * ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1) * pow_;
@@ -1262,40 +1194,12 @@ class BeholderTtcl extends en.Mob {
             if (Std.is(e, en.Hero)) {
                 Boot.ME.slowMo(0.4, 0.3, true, null);
                 cd2 = this.cd;
-                var736 = Math.ffloor(0.2 * this.cd.baseFps * 1000.0) / 1000.0;
-                get3 = cd2.fastCheck.get(2078277632);
-                if (get3 == null || !(var736 < get3.frames) || !false) {
-                    if (var736 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            cd2.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            cd2.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var736;
-                        } else {
-                            cdInst2 = new tool.Cooldown.CdInst(2078277632, var736);
-                            cd2.fastCheck.set(2078277632, cdInst2);
-                            cd2.cdList.push(cdInst2);
-                        }
-                    }
-                }
+                cd2._setF(2078277632, 0.2 * this.cd.baseFps, false);
             }
         }
     }
 
     public override function postUpdate(): Void {
-        var var11: Bool;
-        var var54: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var70: Bool;
-        var var123: Bool;
-        var var128: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
-        var var148: Bool;
         var tw2: Tweenie;
         var var38: (Void -> Dynamic);
         var var39: (Void -> Float);
@@ -1307,38 +1211,7 @@ class BeholderTtcl extends en.Mob {
         var var190: ((Dynamic) -> Void);
         var var191: ((Float) -> Void);
         super.postUpdate();
-        if (this.bldr != null && this.bldr.life > 0 && this.cd.fastCheck.exists(-1673527296)) {
-            var cd2: tool.Cooldown = this.cd;
-            var var48: Float = 0.2 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(1797259264)) {
-                var11 = true;
-            } else {
-                var54 = Math.ffloor(var48 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(1797259264);
-                if (get2 == null || !(var54 < get2.frames) || !false) {
-                    if (var54 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var54;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(1797259264, var54);
-                            cd2.fastCheck.set(1797259264, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var11 = false;
-            }
-            var70 = !var11;
-        } else {
-            var70 = false;
-        }
-        if (var70) {
+        if (this.bldr != null && this.bldr.life > 0 && this.cd.fastCheck.exists(-1673527296) && !this.cd._hasSetF(1797259264, 0.2 * this.cd.baseFps, false)) {
             var bldr3: en.mob.boss.Beholder = this.bldr;
             var bldr2: en.mob.boss.Beholder = this.bldr;
             this._level.fx.lightningBolt((bldr3.cx + bldr3.xr) * 24.0, (bldr2.cy + bldr2.yr) * 24.0 - bldr2.hei * 0.5, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 0.0, 2739096, 12536545, null, true, null);
@@ -1351,38 +1224,7 @@ class BeholderTtcl extends en.Mob {
                 var111.visible = lifeBar2.visible;
             }
         }
-        if (this._isInGround) {
-            var cd3: tool.Cooldown = this.cd;
-            var var119: Float = 0.0025 * this.cd.baseFps;
-            if (cd3.fastCheck.exists(-1667235840)) {
-                var123 = true;
-            } else {
-                var128 = Math.ffloor(var119 * 1000.0) / 1000.0;
-                get3 = cd3.fastCheck.get(-1667235840);
-                if (get3 == null || !(var128 < get3.frames) || !false) {
-                    if (var128 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            cd3.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            cd3.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var128;
-                        } else {
-                            cdInst2 = new tool.Cooldown.CdInst(-1667235840, var128);
-                            cd3.fastCheck.set(-1667235840, cdInst2);
-                            cd3.cdList.push(cdInst2);
-                        }
-                    }
-                }
-                var123 = false;
-            }
-            var148 = !var123;
-        } else {
-            var148 = false;
-        }
-        if (var148) {
+        if (this._isInGround && !this.cd._hasSetF(-1667235840, 0.0025 * this.cd.baseFps, false)) {
             this._level.fx.dirtSpout((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, (this.dx != 0.0 ? 20.0 : 10.0));
         }
         var fxSweep2: HSprite = this.fxSweep;
@@ -1765,7 +1607,6 @@ class BeholderTtcl extends en.Mob {
         var var15: ((Float) -> Void);
         var var92: Float;
         var var158: Float;
-        var cdInst: tool.Cooldown.CdInst;
         (switch (inf) { case __ClosureCtx_14508.Ctx(_, __param): __param; })._isInGround = false;
         if ((switch (inf) { case __ClosureCtx_14508.Ctx(_, __param): __param; })._isInGround) {
             (switch (inf) { case __ClosureCtx_14508.Ctx(_, __param): __param; }).removeAllAffects(23);
@@ -1826,25 +1667,7 @@ class BeholderTtcl extends en.Mob {
             default:
                 throw "this bLevel " + (switch (inf) { case __ClosureCtx_14508.Ctx(_, __param): __param; }).bLevel + " is not handled";
         }
-        var var166: Float = Math.ffloor(lockAiAfter3 * var158 * cd3.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1675624448);
-        if (get2 == null || !(var166 < get2.frames) || !false) {
-            if (var166 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var166;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(-1675624448, var166);
-                    cd2.fastCheck.set(-1675624448, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(-1675624448, lockAiAfter3 * var158 * cd3.baseFps, false);
         (switch (inf) { case __ClosureCtx_14508.Ctx(_, __param): __param; })._level.lAudio.playEventOn((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_beholder_tentaclepop.wav", hxd.res.Sound) : hxd.res.Sound), (switch (inf) { case __ClosureCtx_14508.Ctx(_, __param): __param; }), null, null, null);
     }
 }

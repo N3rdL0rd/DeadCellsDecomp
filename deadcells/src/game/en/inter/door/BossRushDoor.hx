@@ -299,7 +299,6 @@ class BossRushDoor extends en.Interactive {
         var var85: ((Float) -> Void);
         var var94: (Void -> Float);
         var var96: ((Float) -> Void);
-        var var128: CdInst;
         super.onActivate(by, longPress);
         if (this.locked) {
             this.launchClosedDoorCine(by);
@@ -366,36 +365,7 @@ class BossRushDoor extends en.Interactive {
         var96 = var95;
         tw4.create_(var94, var96, null, var80, null, 500.0);
         var cd2: Cooldown = viewport3.cd;
-        var var110: Float = Math.ffloor(0.5 * viewport3.cd.baseFps * 1000.0) / 1000.0;
-        var var31: CdInst = cd2._getCdObject(155189248);
-        if (var31 == null || !(var110 < var31.frames) || !false) {
-            if (var110 <= 0.0) {
-                if (var31 != null) {
-                    cd2.cdList.remove(var31);
-                    var31.frames = 0.0;
-                    var31.cb = null;
-                    cd2.fastCheck.remove(var31.k);
-                }
-            } else {
-                cd2.fastCheck.set(155189248, true);
-                if (var31 != null) {
-                    var31.frames = var110;
-                } else {
-                    cd2.cdList.push(new CdInst(155189248, var110));
-                }
-            }
-            if (null != null) {
-                if (var110 <= 0.0) {
-                    (null : () -> Dynamic)();
-                } else {
-                    var128 = cd2._getCdObject(155189248);
-                    if (var128 == null) {
-                        throw 'cannot bind onComplete(${155189248}): cooldown ${155189248} isn\'t running';
-                    }
-                    var128.cb = null;
-                }
-            }
-        }
+        cd2._setCd(155189248, 0.5 * viewport3.cd.baseFps, null);
         viewport3.goTo(var68, var80, true);
         this.delayer.addS(null, () -> (new BossSelector(this)).setOnCloseCallback(this.onBossSelectorUIClose), 0.25);
         this.isCustomBossRushUIOpen = true;
@@ -411,11 +381,6 @@ class BossRushDoor extends en.Interactive {
         var var35: Float;
         var var48: Float;
         var var18: Bool;
-        var var21: Bool;
-        var var64: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var81: Bool;
         super.fixedUpdate();
         var test: Array<Dynamic> = pr.Level.inlineL41(this._level.entitiesByClass, 64105);
         if (this.locked) {
@@ -436,38 +401,7 @@ class BossRushDoor extends en.Interactive {
         } else {
             var18 = false;
         }
-        if (var18) {
-            var cd2: tool.Cooldown = this.cd;
-            var var56: Float = 99999.0 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(901775360)) {
-                var21 = true;
-            } else {
-                var64 = Math.ffloor(var56 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(901775360);
-                if (get2 == null || !(var64 < get2.frames) || !false) {
-                    if (var64 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var64;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(901775360, var64);
-                            cd2.fastCheck.set(901775360, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var21 = false;
-            }
-            var81 = !var21;
-        } else {
-            var81 = false;
-        }
-        if (var81 && this.fxLockFactor != 1.0) {
+        if (var18 && !this.cd._hasSetF(901775360, 99999.0 * this.cd.baseFps, false) && this.fxLockFactor != 1.0) {
             this.close();
         }
     }

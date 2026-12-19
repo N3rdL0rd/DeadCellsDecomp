@@ -618,15 +618,8 @@ class BossRushChest extends en.Interactive {
         var var46: Float;
         var var59: Float;
         var var66: Float;
-        var var30: Bool;
-        var var169: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var var241: Bool;
         var var216: Bool;
-        var var221: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var godRays2: HSpriteBE;
         var godRaysA: Float;
         super.postUpdate();
@@ -670,33 +663,7 @@ class BossRushChest extends en.Interactive {
         this.ramSkullGlow.set_visible(this.rune.set_visible(this.runeGlow.set_visible(!this.isOpen)));
         if (!this.isOpen) {
             this._level.fx.bigChestDust((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this._level.map.getCeilY(this.cx, this.cy, null, null) * 24, 16762368);
-            var cd2: tool.Cooldown = this.cd;
-            var var161: Float = (0.1 + Math.random() * 0.1) * this.cd.baseFps;
-            if (cd2.fastCheck.exists(146800640)) {
-                var30 = true;
-            } else {
-                var169 = Math.ffloor(var161 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(146800640);
-                if (get2 == null || !(var169 < get2.frames) || !false) {
-                    if (var169 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var169;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(146800640, var169);
-                            cd2.fastCheck.set(146800640, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var30 = false;
-            }
-            if (!var30) {
+            if (!this.cd._hasSetF(146800640, (0.1 + Math.random() * 0.1) * this.cd.baseFps, false)) {
                 this._level.fx.bigChestShine((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 80.4, 62.400000000000006);
             }
         }
@@ -708,25 +675,7 @@ class BossRushChest extends en.Interactive {
             if (cd3.fastCheck.exists(910163968)) {
                 var216 = true;
             } else {
-                var221 = Math.ffloor(var212 * 1000.0) / 1000.0;
-                get3 = cd3.fastCheck.get(910163968);
-                if (get3 == null || !(var221 < get3.frames) || !false) {
-                    if (var221 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            cd3.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            cd3.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var221;
-                        } else {
-                            cdInst2 = new tool.Cooldown.CdInst(910163968, var221);
-                            cd3.fastCheck.set(910163968, cdInst2);
-                            cd3.cdList.push(cdInst2);
-                        }
-                    }
-                }
+                cd3._setF(910163968, var212, false);
                 var216 = false;
             }
             var241 = !var216;
@@ -761,9 +710,6 @@ class BossRushChest extends en.Interactive {
         var var154: Int;
         var var162: Float;
         var cd2: tool.Cooldown;
-        var var188: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         super.onCooldownEnd(k, idx);
         switch (k) {
             case "dropBlueprint":
@@ -836,31 +782,12 @@ class BossRushChest extends en.Interactive {
                 }
                 if (this.contents.length > 0) {
                     cd2 = this.cd;
-                    var188 = Math.ffloor((0.04 + Math.random() * 0.04) * this.cd.baseFps * 1000.0) / 1000.0;
-                    get2 = cd2.fastCheck.get(859832320);
-                    if (get2 == null || !(var188 < get2.frames) || !false) {
-                        if (var188 <= 0.0 && get2 != null) {
-                            if (get2 != null) {
-                                cd2.cdList.remove(get2);
-                                get2.frames = 0.0;
-                                cd2.fastCheck.remove(get2.k);
-                            }
-                        } else {
-                            if (get2 != null) {
-                                get2.frames = var188;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(859832320, var188);
-                                cd2.fastCheck.set(859832320, cdInst);
-                                cd2.cdList.push(cdInst);
-                            }
-                        }
-                    }
+                    cd2._setF(859832320, (0.04 + Math.random() * 0.04) * this.cd.baseFps, false);
                 }
         }
     }
 
     public function doDropBlueprint(): Void {
-        var cdInst: tool.Cooldown.CdInst;
         var bpItem: { var flawless: Bool; var kind: String; var step: Int; } = this.blueprints.shift();
         var bpData: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; } = Data.item.byId.get(bpItem.kind);
         var bp: en.loot.Blueprint = null;
@@ -881,25 +808,7 @@ class BossRushChest extends en.Interactive {
         this.bpPopIdx++;
         if (this.blueprints.length > 0) {
             var cd2: tool.Cooldown = this.cd;
-            var var89: Float = Math.ffloor((0.2 + Math.random() * 0.09999999999999998) * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(857735168);
-            if (get2 == null || !(var89 < get2.frames) || !false) {
-                if (var89 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var89;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(857735168, var89);
-                        cd2.fastCheck.set(857735168, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(857735168, (0.2 + Math.random() * 0.09999999999999998) * this.cd.baseFps, false);
         }
     }
 
@@ -1019,7 +928,6 @@ class BossRushChest extends en.Interactive {
         var var711: Int;
         var var713: Bool;
         var var715: Int;
-        var cdInst: tool.Cooldown.CdInst;
         var var749: Float;
         var var808: Bool;
         var var788: LevelMap;
@@ -1814,25 +1722,7 @@ class BossRushChest extends en.Interactive {
         }
         if (var158) {
             var cd2: tool.Cooldown = this.cd;
-            var var726: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(914358272);
-            if (get2 == null || !(var726 < get2.frames) || !false) {
-                if (var726 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var726;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(914358272, var726);
-                        cd2.fastCheck.set(914358272, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(914358272, 99999.0 * this.cd.baseFps, false);
             var audioRecv = Audio.ME;
             var loader: hxd.res.Loader = hxd.Res.get_loader();
             audioRecv.playJingle((cast loader.loadCache("sfx/gpfeedback/prison_chestroom2.wav", hxd.res.Sound) : hxd.res.Sound), cast 2);
@@ -2962,15 +2852,12 @@ class BossRushChest extends en.Interactive {
     }
 
     public function open(hero: en.Hero): Void {
-        var cdInst: tool.Cooldown.CdInst;
         var var31: (Void -> Float);
         var var33: ((Float) -> Void);
         var pivot2: SpritePivot;
         var var45: LibGroup;
         var var132: LibGroup;
         var var50: FrameData;
-        var cdInst2: tool.Cooldown.CdInst;
-        var cdInst3: tool.Cooldown.CdInst;
         if (this.isOpen) {
             return;
         }
@@ -2988,25 +2875,7 @@ class BossRushChest extends en.Interactive {
         }
         this._level.fx.customMask(8936388, cast(var9, Float), 0.04, cast(var10, Float), cast(var10, Float) * 1.5, null);
         var cd2: tool.Cooldown = this.cd;
-        var var83: Float = Math.ffloor(1.6 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(855638016);
-        if (get2 == null || !(var83 < get2.frames) || !false) {
-            if (var83 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var83;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(855638016, var83);
-                    cd2.fastCheck.set(855638016, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(855638016, 1.6 * this.cd.baseFps, false);
         this.delayer.addS(null, () -> FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 49151, 240.0, cast 1, cast 2, null), 0.2);
         var viewport2: Viewport = this._level.viewport;
         var tw2: Tweenie = viewport2.tw;
@@ -3086,47 +2955,11 @@ class BossRushChest extends en.Interactive {
         audioRecv.playEventAt((cast loader.loadCache("sfx/inter/bossrush_chest.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
         if (this.blueprints != null && this.blueprints.length > 0) {
             var cd3: tool.Cooldown = this.cd;
-            var var200: Float = Math.ffloor(0.2 * this.cd.baseFps * 1000.0) / 1000.0;
-            var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(857735168);
-            if (get3 == null || !(var200 < get3.frames) || !false) {
-                if (var200 <= 0.0 && get3 != null) {
-                    if (get3 != null) {
-                        cd3.cdList.remove(get3);
-                        get3.frames = 0.0;
-                        cd3.fastCheck.remove(get3.k);
-                    }
-                } else {
-                    if (get3 != null) {
-                        get3.frames = var200;
-                    } else {
-                        cdInst2 = new tool.Cooldown.CdInst(857735168, var200);
-                        cd3.fastCheck.set(857735168, cdInst2);
-                        cd3.cdList.push(cdInst2);
-                    }
-                }
-            }
+            cd3._setF(857735168, 0.2 * this.cd.baseFps, false);
         }
         if (this.contents != null && this.contents.length > 0) {
             var cd4: tool.Cooldown = this.cd;
-            var var233: Float = Math.ffloor(0.1 * this.cd.baseFps * 1000.0) / 1000.0;
-            var get4: tool.Cooldown.CdInst = cd4.fastCheck.get(859832320);
-            if (get4 == null || !(var233 < get4.frames) || !false) {
-                if (var233 <= 0.0 && get4 != null) {
-                    if (get4 != null) {
-                        cd4.cdList.remove(get4);
-                        get4.frames = 0.0;
-                        cd4.fastCheck.remove(get4.k);
-                    }
-                } else {
-                    if (get4 != null) {
-                        get4.frames = var233;
-                    } else {
-                        cdInst3 = new tool.Cooldown.CdInst(859832320, var233);
-                        cd4.fastCheck.set(859832320, cdInst3);
-                        cd4.cdList.push(cdInst3);
-                    }
-                }
-            }
+            cd4._setF(859832320, 0.1 * this.cd.baseFps, false);
         }
         this.minimapTracking();
     }
@@ -3503,23 +3336,12 @@ class BossRushChest extends en.Interactive {
         var var8: Array<tool.InventItem>;
         var e0: tool.InventItem;
         var var55: Array<{ var flawless: Bool; var kind: String; var step: Int; }>;
-        var input4: haxe.io.Bytes;
-        var inPos4: Int;
-        var var65: Int;
         var var67: Int;
         var e01: { var flawless: Bool; var kind: String; var step: Int; };
         var var21: String;
-        var input5: haxe.io.Bytes;
-        var inPos5: Int;
         var var22: Bool;
-        var input6: haxe.io.Bytes;
-        var inPos6: Int;
-        var var87: Int;
         var var89: Int;
         var var25: String;
-        var input7: haxe.io.Bytes;
-        var inPos7: Int;
-        var var104: Int;
         var var106: Int;
         super.unserialize(__ctx);
         var var28: Int = __ctx.input.get(__ctx.inPos++);

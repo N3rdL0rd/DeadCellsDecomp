@@ -65,7 +65,6 @@ class Skinner extends en.Interactive {
         var var86: ((Float) -> Void);
         var var95: (Void -> Float);
         var var97: ((Float) -> Void);
-        var var128: CdInst;
         super.onActivate(by, lp);
         HUD.ME.hide(null);
         by.lockControlsS(1.0);
@@ -105,36 +104,7 @@ class Skinner extends en.Interactive {
         var97 = var96;
         tw4.create_(var95, var97, null, var81, null, 500.0);
         var cd2: Cooldown = viewport3.cd;
-        var var111: Float = Math.ffloor(0.5 * viewport3.cd.baseFps * 1000.0) / 1000.0;
-        var var31: CdInst = cd2._getCdObject(155189248);
-        if (var31 == null || !(var111 < var31.frames) || !false) {
-            if (var111 <= 0.0) {
-                if (var31 != null) {
-                    cd2.cdList.remove(var31);
-                    var31.frames = 0.0;
-                    var31.cb = null;
-                    cd2.fastCheck.remove(var31.k);
-                }
-            } else {
-                cd2.fastCheck.set(155189248, true);
-                if (var31 != null) {
-                    var31.frames = var111;
-                } else {
-                    cd2.cdList.push(new CdInst(155189248, var111));
-                }
-            }
-            if (null != null) {
-                if (var111 <= 0.0) {
-                    (null : () -> Dynamic)();
-                } else {
-                    var128 = cd2._getCdObject(155189248);
-                    if (var128 == null) {
-                        throw 'cannot bind onComplete(${155189248}): cooldown ${155189248} isn\'t running';
-                    }
-                    var128.cb = null;
-                }
-            }
-        }
+        cd2._setCd(155189248, 0.5 * viewport3.cd.baseFps, null);
         viewport3.goTo(var69, var81, true);
         var gc: GameCinematic = new GameCinematic();
         gc.cm.__beginNewQueue();

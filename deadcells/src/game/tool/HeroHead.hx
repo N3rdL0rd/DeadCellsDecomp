@@ -882,7 +882,6 @@ class HeroHead implements hxbit.Serializable {
         var hmDuration: Float;
         var lastModeDuration2: Float;
         var var62: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         var lastMode: { var duration: Float; var id: Int; var mode: tool.HeadMode; } = this.headModes.pop();
         if (lastMode == null) {
             return;
@@ -922,25 +921,7 @@ class HeroHead implements hxbit.Serializable {
         }
         if (var62 && this.headModes.length > 0) {
             var heroCd: tool.Cooldown = this.hero.cd;
-            var var85: Float = Math.ffloor(this.headModes[this.headModes.length - 1].duration * this.hero.cd.baseFps * 1000.0) / 1000.0;
-            var get3: tool.Cooldown.CdInst = heroCd.fastCheck.get(360710144);
-            if (get3 == null || !(var85 < get3.frames) || !false) {
-                if (var85 <= 0.0 && get3 != null) {
-                    if (get3 != null) {
-                        heroCd.cdList.remove(get3);
-                        get3.frames = 0.0;
-                        heroCd.fastCheck.remove(get3.k);
-                    }
-                } else {
-                    if (get3 != null) {
-                        get3.frames = var85;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(360710144, var85);
-                        heroCd.fastCheck.set(360710144, cdInst);
-                        heroCd.cdList.push(cdInst);
-                    }
-                }
-            }
+            heroCd._setF(360710144, this.headModes[this.headModes.length - 1].duration * this.hero.cd.baseFps, false);
         }
     }
 
@@ -999,12 +980,8 @@ class HeroHead implements hxbit.Serializable {
         var customBackSpr4: HSprite;
         var var410: Int;
         var customBackSpr5: HSprite;
-        var var475: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         var c1: Int;
         var c0: Int;
-        var var46: Bool;
-        var cdInst2: tool.Cooldown.CdInst;
         var headMode2: tool.HeadMode;
         var heroLastHeadPos2: tool.FPoint;
         var headNormalSb2: HSpriteBatch = this.headNormalSb;
@@ -1273,33 +1250,7 @@ class HeroHead implements hxbit.Serializable {
         if (this.get_headMode() == tool.HeadMode.None || !this.heroHasHead) {
             return;
         }
-        var cd2: tool.Cooldown = this.cd;
-        var var472: Float = 0.04 * this.cd.baseFps;
-        if (cd2.fastCheck.exists(1023410176)) {
-            var475 = true;
-        } else {
-            var var480: Float = Math.ffloor(var472 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1023410176);
-            if (get2 == null || !(var480 < get2.frames) || !false) {
-                if (var480 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var480;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(1023410176, var480);
-                        cd2.fastCheck.set(1023410176, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
-            var475 = false;
-        }
-        if (!var475) {
+        if (!this.cd._hasSetF(1023410176, 0.04 * this.cd.baseFps, false)) {
             var headMode: tool.HeadMode = this.get_headMode();
             switch (headMode) {
                 case None, EyeOnly:
@@ -1315,33 +1266,7 @@ class HeroHead implements hxbit.Serializable {
                     this.mainElectricFx(enumParam553, enumParam552);
             }
         }
-        var cd3: tool.Cooldown = this.cd;
-        var var503: Float = 0.02 * this.cd.baseFps;
-        if (cd3.fastCheck.exists(1029701632)) {
-            var46 = true;
-        } else {
-            var var511: Float = Math.ffloor(var503 * 1000.0) / 1000.0;
-            var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(1029701632);
-            if (get3 == null || !(var511 < get3.frames) || !false) {
-                if (var511 <= 0.0 && get3 != null) {
-                    if (get3 != null) {
-                        cd3.cdList.remove(get3);
-                        get3.frames = 0.0;
-                        cd3.fastCheck.remove(get3.k);
-                    }
-                } else {
-                    if (get3 != null) {
-                        get3.frames = var511;
-                    } else {
-                        cdInst2 = new tool.Cooldown.CdInst(1029701632, var511);
-                        cd3.fastCheck.set(1029701632, cdInst2);
-                        cd3.cdList.push(cdInst2);
-                    }
-                }
-            }
-            var46 = false;
-        }
-        if (!var46) {
+        if (!this.cd._hasSetF(1029701632, 0.02 * this.cd.baseFps, false)) {
             var heroLastHeadPos: tool.FPoint = this.hero.lastHeadPos;
             if (heroLastHeadPos.x != 0.0 || heroLastHeadPos.y != 0.0) {
                 headMode2 = this.get_headMode();
@@ -1629,9 +1554,6 @@ class HeroHead implements hxbit.Serializable {
         var fastCheck2: haxe.ds.IntMap<tool.Cooldown.CdInst>;
         var exists2: Bool;
         var var31: Bool;
-        var var32: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var sb: HSpriteBatch;
         var j: Int;
         var var116: Int;
@@ -1693,26 +1615,7 @@ class HeroHead implements hxbit.Serializable {
             if (exists2) {
                 var31 = true;
             } else {
-                var32 = Math.ffloor(var101 * 1000.0);
-                var32 /= 1000.0;
-                get2 = cd2.fastCheck.get(var100);
-                if (get2 == null || !(var32 < get2.frames) || !false) {
-                    if (var32 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var32;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(var100, var32);
-                            cd2.fastCheck.set(var100, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
+                cd2._setF(var100, var101, false);
                 var31 = false;
             }
             if (!var31) {
@@ -1788,8 +1691,6 @@ class HeroHead implements hxbit.Serializable {
         var var9: { var atlas: String; var glowData: Array<Dynamic>; var item: String; var particleEffects: Array<Dynamic>; var properties: Array<Dynamic>; };
         var var10: { var atlas: String; var glowData: Array<Dynamic>; var item: String; var particleEffects: Array<Dynamic>; var properties: Array<Dynamic>; };
         var var11: Bool;
-        var var20: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         var var79: Int;
         var var257: Int;
         var var373: Int;
@@ -1826,33 +1727,7 @@ class HeroHead implements hxbit.Serializable {
             this.customHeadFx();
             return;
         }
-        var cd2: tool.Cooldown = this.cd;
-        var var119: Float = 0.2 * this.cd.baseFps;
-        if (cd2.fastCheck.exists(1027604480)) {
-            var20 = true;
-        } else {
-            var var123: Float = Math.ffloor(var119 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1027604480);
-            if (get2 == null || !(var123 < get2.frames) || !false) {
-                if (var123 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var123;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(1027604480, var123);
-                        cd2.fastCheck.set(1027604480, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
-            var20 = false;
-        }
-        if (!var20) {
+        if (!this.cd._hasSetF(1027604480, 0.2 * this.cd.baseFps, false)) {
             FlashLight.create(this.level, this.hero.get_headX(), this.hero.get_headY(), color0, 72.0, 0.3, 0.2 + Math.random() * 0.14999999999999997, null);
         }
         var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
@@ -2034,8 +1909,6 @@ class HeroHead implements hxbit.Serializable {
         var var9: { var atlas: String; var glowData: Array<Dynamic>; var item: String; var particleEffects: Array<Dynamic>; var properties: Array<Dynamic>; };
         var var10: { var atlas: String; var glowData: Array<Dynamic>; var item: String; var particleEffects: Array<Dynamic>; var properties: Array<Dynamic>; };
         var var11: Bool;
-        var var20: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         var var77: Int;
         if (Main.ME.user.heroHeadSkin == null && this.forcedCustomHead == null) {
             var9 = null;
@@ -2070,33 +1943,7 @@ class HeroHead implements hxbit.Serializable {
             this.customHeadFx();
             return;
         }
-        var cd2: tool.Cooldown = this.cd;
-        var var122: Float = 0.2 * this.cd.baseFps;
-        if (cd2.fastCheck.exists(1027604480)) {
-            var20 = true;
-        } else {
-            var var126: Float = Math.ffloor(var122 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1027604480);
-            if (get2 == null || !(var126 < get2.frames) || !false) {
-                if (var126 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var126;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(1027604480, var126);
-                        cd2.fastCheck.set(1027604480, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
-            var20 = false;
-        }
-        if (!var20) {
+        if (!this.cd._hasSetF(1027604480, 0.2 * this.cd.baseFps, false)) {
             FlashLight.create(this.level, this.hero.get_headX(), this.hero.get_headY(), color0, 72.0, 0.3, 0.2 + Math.random() * 0.14999999999999997, null);
         }
         var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
@@ -2894,16 +2741,10 @@ class HeroHead implements hxbit.Serializable {
 
     public function unserialize(__ctx: hxbit.Serializer): Void {
         var var14: Array<{ var duration: Float; var id: Int; var mode: tool.HeadMode; }>;
-        var input3: haxe.io.Bytes;
-        var inPos2: Int;
-        var var19: Int;
         var var48: Int;
         var e0: { var duration: Float; var id: Int; var mode: tool.HeadMode; };
         var var23: tool.HeadMode;
         var float2: Float;
-        var input4: haxe.io.Bytes;
-        var inPos4: Int;
-        var var64: Int;
         var var66: Int;
         var float: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;

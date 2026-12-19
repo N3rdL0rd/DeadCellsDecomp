@@ -705,29 +705,10 @@ class VineLadder extends en.Interactive {
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
-        var cdInst: tool.Cooldown.CdInst;
         super.onActivate(by, lp);
         if (!this._level.game.hero.inventory.hasItem("LadderKey")) {
             var cd2: tool.Cooldown = this.cd;
-            var var35: Float = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(413138944);
-            if (get2 == null || !(var35 < get2.frames) || !false) {
-                if (var35 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var35;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(413138944, var35);
-                        cd2.fastCheck.set(413138944, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(413138944, 0.5 * this.cd.baseFps, false);
         } else {
             this.activate();
             return;
@@ -1149,8 +1130,6 @@ class VineLadder extends en.Interactive {
         var var15: pr.Game;
         var ftime2: Float;
         var var48: Float;
-        var var25: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         super.postUpdate();
         var i: Int = 0;
         for (e in this.parts) {
@@ -1177,33 +1156,7 @@ class VineLadder extends en.Interactive {
             var p: HSprite = this.parts[Std.random(this.parts.length)];
             this._level.fx.vineLadderPart(p.x, p.y, 3234098);
         }
-        var cd2: tool.Cooldown = this.cd;
-        var var100: Float = 0.07 * this.cd.baseFps;
-        if (cd2.fastCheck.exists(417333248)) {
-            var25 = true;
-        } else {
-            var var108: Float = Math.ffloor(var100 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(417333248);
-            if (get2 == null || !(var108 < get2.frames) || !false) {
-                if (var108 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var108;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(417333248, var108);
-                        cd2.fastCheck.set(417333248, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
-            var25 = false;
-        }
-        if (!var25) {
+        if (!this.cd._hasSetF(417333248, 0.07 * this.cd.baseFps, false)) {
             this._level.fx.smellSmoke(this, this.color, null);
         }
     }
@@ -1223,7 +1176,6 @@ class VineLadder extends en.Interactive {
 
     public override function fixedUpdate(): Void {
         var var5: Float;
-        var cdInst: tool.Cooldown.CdInst;
         var var22: Bool;
         super.fixedUpdate();
         var gameHero: en.Hero = this._level.game.hero;
@@ -1236,25 +1188,7 @@ class VineLadder extends en.Interactive {
         }
         if (var5 <= 9.0) {
             var cd2: tool.Cooldown = this.cd;
-            var var52: Float = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(415236096);
-            if (get2 == null || !(var52 < get2.frames) || !false) {
-                if (var52 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var52;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(415236096, var52);
-                        cd2.fastCheck.set(415236096, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(415236096, this.cd.baseFps, false);
         }
         if (!this.used) {
             var heroCx: Float = this._level.game.hero.cx;

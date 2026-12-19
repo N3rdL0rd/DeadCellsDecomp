@@ -3595,13 +3595,7 @@ class TierSelect extends Process {
         var var102: Bool;
         var var122: Bool;
         var cd2: Cooldown;
-        var var140: Float;
-        var var28: CdInst;
-        var var160: CdInst;
         var cd3: Cooldown;
-        var var185: Float;
-        var var188: CdInst;
-        var var209: CdInst;
         var controller3: tool.Controller.ControllerAccess;
         var parent3: tool.Controller;
         var var268: Int;
@@ -3613,13 +3607,7 @@ class TierSelect extends Process {
         var var306: Bool;
         var var326: Bool;
         var cd4: Cooldown;
-        var var351: Float;
-        var var354: CdInst;
-        var var375: CdInst;
         var cd5: Cooldown;
-        var var401: Float;
-        var var404: CdInst;
-        var var425: CdInst;
         var parent4: tool.Controller;
         var var482: Int;
         var var492: Bool;
@@ -3675,69 +3663,9 @@ class TierSelect extends Process {
             if (var122 && !this.cd.fastCheck.exists(54525952)) {
                 this.select(this.curTierId + 1);
                 cd2 = this.cd;
-                var140 = Math.ffloor((this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * this.cd.baseFps * 1000.0) / 1000.0;
-                var28 = cd2._getCdObject(54525952);
-                if (var28 == null || !(var140 < var28.frames) || !false) {
-                    if (var140 <= 0.0) {
-                        if (var28 != null) {
-                            cd2.cdList.remove(var28);
-                            var28.frames = 0.0;
-                            var28.cb = null;
-                            cd2.fastCheck.remove(var28.k);
-                        }
-                    } else {
-                        cd2.fastCheck.set(54525952, true);
-                        if (var28 != null) {
-                            var28.frames = var140;
-                        } else {
-                            cd2.cdList.push(new CdInst(54525952, var140));
-                        }
-                    }
-                    var zzCb0: (Void -> Dynamic) = null;
-                    if (zzCb0 != null) {
-                        if (var140 <= 0.0) {
-                            (zzCb0 : () -> Dynamic)();
-                        } else {
-                            var160 = cd2._getCdObject(54525952);
-                            if (var160 == null) {
-                                throw 'cannot bind onComplete(${54525952}): cooldown ${54525952} isn\'t running';
-                            }
-                            var160.cb = null;
-                        }
-                    }
-                }
+                cd2._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * this.cd.baseFps, null);
                 cd3 = this.cd;
-                var185 = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
-                var188 = cd3._getCdObject(218103808);
-                if (var188 == null || !(var185 < var188.frames) || !false) {
-                    if (var185 <= 0.0) {
-                        if (var188 != null) {
-                            cd3.cdList.remove(var188);
-                            var188.frames = 0.0;
-                            var188.cb = null;
-                            cd3.fastCheck.remove(var188.k);
-                        }
-                    } else {
-                        cd3.fastCheck.set(218103808, true);
-                        if (var188 != null) {
-                            var188.frames = var185;
-                        } else {
-                            cd3.cdList.push(new CdInst(218103808, var185));
-                        }
-                    }
-                    var zzCb1: (Void -> Dynamic) = null;
-                    if (zzCb1 != null) {
-                        if (var185 <= 0.0) {
-                            (zzCb1 : () -> Dynamic)();
-                        } else {
-                            var209 = cd3._getCdObject(218103808);
-                            if (var209 == null) {
-                                throw 'cannot bind onComplete(${218103808}): cooldown ${218103808} isn\'t running';
-                            }
-                            var209.cb = null;
-                        }
-                    }
-                }
+                cd3._setCd(218103808, 0.3 * this.cd.baseFps, null);
             }
             if (this.curTierId > 0) {
                 controller3 = this.controller;
@@ -3784,69 +3712,9 @@ class TierSelect extends Process {
             if (var326 && !this.cd.fastCheck.exists(54525952)) {
                 this.select(this.curTierId - 1);
                 cd4 = this.cd;
-                var351 = Math.ffloor((this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * this.cd.baseFps * 1000.0) / 1000.0;
-                var354 = cd4._getCdObject(54525952);
-                if (var354 == null || !(var351 < var354.frames) || !false) {
-                    if (var351 <= 0.0) {
-                        if (var354 != null) {
-                            cd4.cdList.remove(var354);
-                            var354.frames = 0.0;
-                            var354.cb = null;
-                            cd4.fastCheck.remove(var354.k);
-                        }
-                    } else {
-                        cd4.fastCheck.set(54525952, true);
-                        if (var354 != null) {
-                            var354.frames = var351;
-                        } else {
-                            cd4.cdList.push(new CdInst(54525952, var351));
-                        }
-                    }
-                    var zzCb2: (Void -> Dynamic) = null;
-                    if (zzCb2 != null) {
-                        if (var351 <= 0.0) {
-                            (zzCb2 : () -> Dynamic)();
-                        } else {
-                            var375 = cd4._getCdObject(54525952);
-                            if (var375 == null) {
-                                throw 'cannot bind onComplete(${54525952}): cooldown ${54525952} isn\'t running';
-                            }
-                            var375.cb = null;
-                        }
-                    }
-                }
+                cd4._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * this.cd.baseFps, null);
                 cd5 = this.cd;
-                var401 = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
-                var404 = cd5._getCdObject(218103808);
-                if (var404 == null || !(var401 < var404.frames) || !false) {
-                    if (var401 <= 0.0) {
-                        if (var404 != null) {
-                            cd5.cdList.remove(var404);
-                            var404.frames = 0.0;
-                            var404.cb = null;
-                            cd5.fastCheck.remove(var404.k);
-                        }
-                    } else {
-                        cd5.fastCheck.set(218103808, true);
-                        if (var404 != null) {
-                            var404.frames = var401;
-                        } else {
-                            cd5.cdList.push(new CdInst(218103808, var401));
-                        }
-                    }
-                    var zzCb3: (Void -> Dynamic) = null;
-                    if (zzCb3 != null) {
-                        if (var401 <= 0.0) {
-                            (zzCb3 : () -> Dynamic)();
-                        } else {
-                            var425 = cd5._getCdObject(218103808);
-                            if (var425 == null) {
-                                throw 'cannot bind onComplete(${218103808}): cooldown ${218103808} isn\'t running';
-                            }
-                            var425.cb = null;
-                        }
-                    }
-                }
+                cd5._setCd(218103808, 0.3 * this.cd.baseFps, null);
             }
             this.checkForFastCancel();
             var controller4: tool.Controller.ControllerAccess = this.controller;

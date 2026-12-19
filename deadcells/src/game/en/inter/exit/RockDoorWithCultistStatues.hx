@@ -83,9 +83,6 @@ class RockDoorWithCultistStatues extends en.inter.exit.RockDoor {
     public override function postUpdate(): Void {
         var var7: Null<Int>;
         var cd2: tool.Cooldown;
-        var var34: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         super.postUpdate();
         if (this.isFirstUpdate) {
             this.isFirstUpdate = false;
@@ -100,25 +97,7 @@ class RockDoorWithCultistStatues extends en.inter.exit.RockDoor {
             } else {
                 this.locked = true;
                 cd2 = this.cd;
-                var34 = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(901775360);
-                if (get2 == null || !(var34 < get2.frames) || !false) {
-                    if (var34 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var34;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(901775360, var34);
-                            cd2.fastCheck.set(901775360, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
+                cd2._setF(901775360, 99999.0 * this.cd.baseFps, false);
                 this.close();
             }
         }

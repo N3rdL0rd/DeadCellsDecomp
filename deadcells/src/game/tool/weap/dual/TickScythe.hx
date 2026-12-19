@@ -1459,19 +1459,9 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
 
     public function onOwnerDamaged(a: tool.atk.AttackData): Void {
         var ownerCd: tool.Cooldown = this.owner.cd;
-        var get2: tool.Cooldown.CdInst = ownerCd.fastCheck.get(1298137088);
-        if (get2 != null) {
-            ownerCd.cdList.remove(get2);
-            get2.frames = 0.0;
-            ownerCd.fastCheck.remove(get2.k);
-        }
+        ownerCd._unsetK(1298137088);
         var ownerCd2: tool.Cooldown = this.owner.cd;
-        var get3: tool.Cooldown.CdInst = ownerCd2.fastCheck.get(1300234240);
-        if (get3 != null) {
-            ownerCd2.cdList.remove(get3);
-            get3.frames = 0.0;
-            ownerCd2.fastCheck.remove(get3.k);
-        }
+        ownerCd2._unsetK(1300234240);
     }
 
     public function deathWave(e: Entity, baseDamage: Float): Void {

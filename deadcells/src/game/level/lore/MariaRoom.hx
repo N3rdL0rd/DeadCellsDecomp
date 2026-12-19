@@ -30,10 +30,6 @@ class MariaRoom extends LoreManager {
     public override function onCustomEvent(id: String, e: en.inter.Examinable): Void {
         var e1: en.inter.ItemDrop;
         var catEntityCd: tool.Cooldown;
-        var var91: Float;
-        var fastCheck2: haxe.ds.IntMap<Dynamic>;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         super.onCustomEvent(id, e);
         var h: en.Hero = pr.Game.ME.hero;
         if (id == "unlockCat") {
@@ -60,26 +56,7 @@ class MariaRoom extends LoreManager {
             h.activeSkillsManager.onActiveSkill(0, 0.0);
             for (catEntity in (cast pr.Level.inlineL41(this.level.entitiesByClass, 39194) : Array<en.mob.S_Cat>)) {
                 catEntityCd = catEntity.cd;
-                var91 = Math.ffloor(0.5 * catEntity.cd.baseFps * 1000.0) / 1000.0;
-                fastCheck2 = catEntityCd.fastCheck;
-                get2 = catEntityCd.fastCheck.get(490733568);
-                if (get2 == null || !(var91 < get2.frames) || !false) {
-                    if (var91 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            catEntityCd.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            catEntityCd.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var91;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(490733568, var91);
-                            catEntityCd.fastCheck.set(490733568, cdInst);
-                            catEntityCd.cdList.push(cdInst);
-                        }
-                    }
-                }
+                catEntityCd._setF(490733568, 0.5 * catEntity.cd.baseFps, false);
                 catEntity.mariaCineEnd();
             }
         }

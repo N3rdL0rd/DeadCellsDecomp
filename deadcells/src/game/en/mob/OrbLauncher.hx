@@ -313,9 +313,6 @@ class OrbLauncher extends en.Mob {
         var var23: Int;
         var var22: Bool;
         var cd2: tool.Cooldown;
-        var var163: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var aTarget6: Entity;
         var var183: Float;
         var var185: Float;
@@ -399,25 +396,7 @@ class OrbLauncher extends en.Mob {
             if (var22 || !this.cd.fastCheck.exists(-1637875712)) {
                 this.move.stop();
                 cd2 = this.cd;
-                var163 = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(-1637875712);
-                if (get2 == null || !(var163 < get2.frames) || !false) {
-                    if (var163 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var163;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(-1637875712, var163);
-                            cd2.fastCheck.set(-1637875712, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
+                cd2._setF(-1637875712, 99999.0 * this.cd.baseFps, false);
             }
             if (!this.move.hasTarget()) {
                 aTarget6 = this.aTarget;
@@ -481,12 +460,7 @@ class OrbLauncher extends en.Mob {
             }
         } else {
             var cd3: tool.Cooldown = this.cd;
-            var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(-1637875712);
-            if (get3 != null) {
-                cd3.cdList.remove(get3);
-                get3.frames = 0.0;
-                cd3.fastCheck.remove(get3.k);
-            }
+            cd3._unsetK(-1637875712);
             super.behaviourAi();
         }
     }

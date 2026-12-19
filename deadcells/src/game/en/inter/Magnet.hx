@@ -25,29 +25,10 @@ class Magnet extends en.Interactive {
     }
 
     public override function init(): Void {
-        var cdInst: tool.Cooldown.CdInst;
         super.init();
         this.infos = Data.item.byId.get("MagnetGrenade");
         var cd2: tool.Cooldown = this.cd;
-        var var38: Float = Math.ffloor(cast(this.infos.props.duration, Float) * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(132120576);
-        if (get2 == null || !(var38 < get2.frames) || !false) {
-            if (var38 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var38;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(132120576, var38);
-                    cd2.fastCheck.set(132120576, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(132120576, cast(this.infos.props.duration, Float) * this.cd.baseFps, false);
         var audioRecv = this._level.lAudio;
         var loader: hxd.res.Loader = hxd.Res.get_loader();
         var e: Event = audioRecv.playEventAt((cast loader.loadCache("sfx/active/active_grenade_gravityloop.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
@@ -72,8 +53,6 @@ class Magnet extends en.Interactive {
         var var98: LevelMap;
         var var100: Int;
         var var101: Int;
-        var var137: Bool;
-        var cdInst2: tool.Cooldown.CdInst;
         super.postUpdate();
         var cd2: tool.Cooldown = this.cd;
         var var36: Float = 0.06 * this.cd.baseFps;
@@ -166,33 +145,7 @@ class Magnet extends en.Interactive {
                 this._level.fx.electricGround((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 6245072);
             }
         }
-        var cd3: tool.Cooldown = this.cd;
-        var var133: Float = 0.06 * this.cd.baseFps;
-        if (cd3.fastCheck.exists(-1864368128)) {
-            var137 = true;
-        } else {
-            var var141: Float = Math.ffloor(var133 * 1000.0) / 1000.0;
-            var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(-1864368128);
-            if (get3 == null || !(var141 < get3.frames) || !false) {
-                if (var141 <= 0.0 && get3 != null) {
-                    if (get3 != null) {
-                        cd3.cdList.remove(get3);
-                        get3.frames = 0.0;
-                        cd3.fastCheck.remove(get3.k);
-                    }
-                } else {
-                    if (get3 != null) {
-                        get3.frames = var141;
-                    } else {
-                        cdInst2 = new tool.Cooldown.CdInst(-1864368128, var141);
-                        cd3.fastCheck.set(-1864368128, cdInst2);
-                        cd3.cdList.push(cdInst2);
-                    }
-                }
-            }
-            var137 = false;
-        }
-        if (!var137) {
+        if (!this.cd._hasSetF(-1864368128, 0.06 * this.cd.baseFps, false)) {
             this._level.fx.magnetArea((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.radius, 5329407);
         }
     }

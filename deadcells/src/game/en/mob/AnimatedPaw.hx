@@ -60,30 +60,11 @@ class AnimatedPaw {
     }
 
     public function init(level_: pr.Level, minSegmentCount: Int, pawRadius: Int, m: en.mob.PawMode, startingCD: Float, ang: Float): Void {
-        var cdInst: tool.Cooldown.CdInst;
         this.setMode(m);
         this.comfortAng = ang;
         this.anchoredPoint = this.parentMob.chooseRandomAnchoredPoint(pawRadius);
         var cd2: tool.Cooldown = this.cd;
-        var var32: Float = Math.ffloor(startingCD * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(148897792);
-        if (get2 == null || !(var32 < get2.frames) || !false) {
-            if (var32 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var32;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(148897792, var32);
-                    cd2.fastCheck.set(148897792, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(148897792, startingCD * this.cd.baseFps, false);
         this.lastParentPos = new tool.FPoint(0.0, 0.0);
         this.relativeToParent = false;
         this.paw.init(level_, minSegmentCount, null, Const.DP_ROOM_MAIN);
@@ -138,9 +119,6 @@ class AnimatedPaw {
         var anchoredPoint6: tool.FPoint;
         var anchoredPoint7: tool.FPoint;
         var cd2: tool.Cooldown;
-        var var121: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         if (this.relativeToParent) {
             var parentMob2: en.Mob = this.parentMob;
             var offsetX: Float = (parentMob2.cx + parentMob2.xr) * 24.0 - this.lastParentPos.x;
@@ -191,25 +169,7 @@ class AnimatedPaw {
                     } else {
                         this.state = en.mob.PawState.Fixed;
                         cd2 = this.cd;
-                        var121 = Math.ffloor(this.fixedCD / currentMobSpeed * this.cd.baseFps * 1000.0) / 1000.0;
-                        get2 = cd2.fastCheck.get(148897792);
-                        if (get2 == null || !(var121 < get2.frames) || !false) {
-                            if (var121 <= 0.0 && get2 != null) {
-                                if (get2 != null) {
-                                    cd2.cdList.remove(get2);
-                                    get2.frames = 0.0;
-                                    cd2.fastCheck.remove(get2.k);
-                                }
-                            } else {
-                                if (get2 != null) {
-                                    get2.frames = var121;
-                                } else {
-                                    cdInst = new tool.Cooldown.CdInst(148897792, var121);
-                                    cd2.fastCheck.set(148897792, cdInst);
-                                    cd2.cdList.push(cdInst);
-                                }
-                            }
-                        }
+                        cd2._setF(148897792, this.fixedCD / currentMobSpeed * this.cd.baseFps, false);
                     }
             }
         }

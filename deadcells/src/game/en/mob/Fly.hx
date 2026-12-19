@@ -90,28 +90,9 @@ class Fly extends en.Mob {
     }
 
     public function onFlee(r: Float): Void {
-        var cdInst: tool.Cooldown.CdInst;
         var var42: Float;
         var cd2: tool.Cooldown = this.cd;
-        var var28: Float = Math.ffloor((1.2 + Math.random() * 1.0000000000000002) * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(559939584);
-        if (get2 == null || !(var28 < get2.frames) || !false) {
-            if (var28 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var28;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(559939584, var28);
-                    cd2.fastCheck.set(559939584, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(559939584, (1.2 + Math.random() * 1.0000000000000002) * this.cd.baseFps, false);
         super.cancelVelocities();
         var aTarget2: Entity = this.aTarget;
         if (aTarget2 == null) {
@@ -813,7 +794,6 @@ class Fly extends en.Mob {
 
     public override function behaviourAi(): Void {
         var var15: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         var aTarget5: Entity;
         var var105: Float;
         var a: Float;
@@ -824,17 +804,10 @@ class Fly extends en.Mob {
         var var167: Float;
         var aTarget4: Entity;
         var cd3: tool.Cooldown;
-        var var194: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var aTarget6: Entity;
         var aTarget7: Entity;
         var cd4: tool.Cooldown;
-        var get4: tool.Cooldown.CdInst;
         var cd5: tool.Cooldown;
-        var var295: Float;
-        var get5: tool.Cooldown.CdInst;
-        var cdInst3: tool.Cooldown.CdInst;
         var wander2: tool.FPoint;
         var var325: Float;
         var var330: Float;
@@ -854,25 +827,7 @@ class Fly extends en.Mob {
         }
         if (var15 && !this.cd.fastCheck.exists(648019968)) {
             var cd2: tool.Cooldown = this.cd;
-            var var76: Float = Math.ffloor((1.0 + Math.random() * 0.5) * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(648019968);
-            if (get2 == null || !(var76 < get2.frames) || !false) {
-                if (var76 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var76;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(648019968, var76);
-                        cd2.fastCheck.set(648019968, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(648019968, (1.0 + Math.random() * 0.5) * this.cd.baseFps, false);
             if (Std.random(100) < 40) {
                 this.tryToFlee();
             }
@@ -898,25 +853,7 @@ class Fly extends en.Mob {
                 } else {
                     if (!this.cd.fastCheck.exists(650117120)) {
                         cd3 = this.cd;
-                        var194 = Math.ffloor((2.0 + Math.random()) * this.cd.baseFps * 1000.0) / 1000.0;
-                        get3 = cd3.fastCheck.get(650117120);
-                        if (get3 == null || !(var194 < get3.frames) || !false) {
-                            if (var194 <= 0.0 && get3 != null) {
-                                if (get3 != null) {
-                                    cd3.cdList.remove(get3);
-                                    get3.frames = 0.0;
-                                    cd3.fastCheck.remove(get3.k);
-                                }
-                            } else {
-                                if (get3 != null) {
-                                    get3.frames = var194;
-                                } else {
-                                    cdInst2 = new tool.Cooldown.CdInst(650117120, var194);
-                                    cd3.fastCheck.set(650117120, cdInst2);
-                                    cd3.cdList.push(cdInst2);
-                                }
-                            }
-                        }
+                        cd3._setF(650117120, (2.0 + Math.random()) * this.cd.baseFps, false);
                         this.side = Std.random(2) * 2 - 1;
                     }
                     super.get_mvFly().speed = super.getMoveSpeedMul();
@@ -929,34 +866,11 @@ class Fly extends en.Mob {
             if (this.attach == null) {
                 this.attach = new tool.FPoint((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
                 cd4 = this.cd;
-                get4 = cd4.fastCheck.get(645922816);
-                if (get4 != null) {
-                    cd4.cdList.remove(get4);
-                    get4.frames = 0.0;
-                    cd4.fastCheck.remove(get4.k);
-                }
+                cd4._unsetK(645922816);
             }
             if (!this.cd.fastCheck.exists(645922816)) {
                 cd5 = this.cd;
-                var295 = Math.ffloor((1.5 + Math.random() * 1.5) * this.cd.baseFps * 1000.0) / 1000.0;
-                get5 = cd5.fastCheck.get(645922816);
-                if (get5 == null || !(var295 < get5.frames) || !false) {
-                    if (var295 <= 0.0 && get5 != null) {
-                        if (get5 != null) {
-                            cd5.cdList.remove(get5);
-                            get5.frames = 0.0;
-                            cd5.fastCheck.remove(get5.k);
-                        }
-                    } else {
-                        if (get5 != null) {
-                            get5.frames = var295;
-                        } else {
-                            cdInst3 = new tool.Cooldown.CdInst(645922816, var295);
-                            cd5.fastCheck.set(645922816, cdInst3);
-                            cd5.cdList.push(cdInst3);
-                        }
-                    }
-                }
+                cd5._setF(645922816, (1.5 + Math.random() * 1.5) * this.cd.baseFps, false);
                 a = Math.random() * 6.28;
                 d = 2.0 + Math.random() * 18.0;
                 wander2 = this.wander;

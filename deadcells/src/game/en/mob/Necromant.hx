@@ -701,44 +701,8 @@ class Necromant extends en.Mob {
     }
 
     public override function fixedUpdate(): Void {
-        var var10: Bool;
-        var var25: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var41: Bool;
         super.fixedUpdate();
-        if (!super.aiLocked() && this.reviveSkill.isReady()) {
-            var cd2: tool.Cooldown = this.cd;
-            var var21: Float = 0.2 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(1900019712)) {
-                var10 = true;
-            } else {
-                var25 = Math.ffloor(var21 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(1900019712);
-                if (get2 == null || !(var25 < get2.frames) || !false) {
-                    if (var25 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var25;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(1900019712, var25);
-                            cd2.fastCheck.set(1900019712, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var10 = false;
-            }
-            var41 = !var10;
-        } else {
-            var41 = false;
-        }
-        if (var41 && this.getReviveTarget() != null) {
+        if (!super.aiLocked() && this.reviveSkill.isReady() && !this.cd._hasSetF(1900019712, 0.2 * this.cd.baseFps, false) && this.getReviveTarget() != null) {
             this.reviveSkill.prepare(null);
         }
     }

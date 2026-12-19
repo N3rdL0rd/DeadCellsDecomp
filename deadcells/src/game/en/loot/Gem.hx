@@ -22,8 +22,6 @@ class Gem extends en.Loot {
     public var fromCombo: Bool;
 
     public function new(lvl: pr.Level, x: Int, y: Int, val: Int, combo: Bool = false) {
-        var cdInst: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         this.fromCombo = false;
         super(lvl, x, y);
         this.value = val;
@@ -42,45 +40,9 @@ class Gem extends en.Loot {
         this.detectsWater = false;
         this._level.fx.lootSpawn(this, 0.5, 1, cast(this.tailColor, Int));
         var cd2: tool.Cooldown = this.cd;
-        var var45: Float = Math.ffloor(Math.random() * 0.25 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(371195904);
-        if (get2 == null || !(var45 < get2.frames) || !false) {
-            if (var45 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var45;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(371195904, var45);
-                    cd2.fastCheck.set(371195904, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(371195904, Math.random() * 0.25 * this.cd.baseFps, false);
         var cd3: tool.Cooldown = this.cd;
-        var var71: Float = Math.ffloor((1.0 + Math.random()) * this.cd.baseFps * 1000.0) / 1000.0;
-        var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(455081984);
-        if (get3 == null || !(var71 < get3.frames) || !false) {
-            if (var71 <= 0.0 && get3 != null) {
-                if (get3 != null) {
-                    cd3.cdList.remove(get3);
-                    get3.frames = 0.0;
-                    cd3.fastCheck.remove(get3.k);
-                }
-            } else {
-                if (get3 != null) {
-                    get3.frames = var71;
-                } else {
-                    cdInst2 = new tool.Cooldown.CdInst(455081984, var71);
-                    cd3.fastCheck.set(455081984, cdInst2);
-                    cd3.cdList.push(cdInst2);
-                }
-            }
-        }
+        cd3._setF(455081984, (1.0 + Math.random()) * this.cd.baseFps, false);
         this.radius = 4.0;
         this.hei = 4.0;
         this.canBePickedByEntity = true;
@@ -202,29 +164,10 @@ class Gem extends en.Loot {
     }
 
     public override function postUpdate(): Void {
-        var cdInst: tool.Cooldown.CdInst;
         super.postUpdate();
         if (!this.cd.fastCheck.exists(455081984) && !this._level.game.hasCinematic()) {
             var cd2: tool.Cooldown = this.cd;
-            var var28: Float = Math.ffloor((0.7 + Math.random() * 0.5) * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(455081984);
-            if (get2 == null || !(var28 < get2.frames) || !false) {
-                if (var28 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var28;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(455081984, var28);
-                        cd2.fastCheck.set(455081984, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(455081984, (0.7 + Math.random() * 0.5) * this.cd.baseFps, false);
             this._level.fx.moneyShine((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
         }
     }
@@ -248,41 +191,11 @@ class Gem extends en.Loot {
     }
 
     public override function pickUpFeedBack(isHero: Bool = true): Void {
-        var var75: CdInst;
         super.pickUpFeedBack();
         this._level.fx.pickUpMoney((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
         if (isHero && !this._level.cd.fastCheck.exists(134217728)) {
             var cd2: Cooldown = this._level.cd;
-            var var56: Float = Math.ffloor(0.05 * this._level.cd.baseFps * 1000.0) / 1000.0;
-            var var16: CdInst = cd2._getCdObject(134217728);
-            if (var16 == null || !(var56 < var16.frames) || !false) {
-                if (var56 <= 0.0) {
-                    if (var16 != null) {
-                        cd2.cdList.remove(var16);
-                        var16.frames = 0.0;
-                        var16.cb = null;
-                        cd2.fastCheck.remove(var16.k);
-                    }
-                } else {
-                    cd2.fastCheck.set(134217728, true);
-                    if (var16 != null) {
-                        var16.frames = var56;
-                    } else {
-                        cd2.cdList.push(new CdInst(134217728, var56));
-                    }
-                }
-                if (null != null) {
-                    if (var56 <= 0.0) {
-                        (null : () -> Dynamic)();
-                    } else {
-                        var75 = cd2._getCdObject(134217728);
-                        if (var75 == null) {
-                            throw 'cannot bind onComplete(${134217728}): cooldown ${134217728} isn\'t running';
-                        }
-                        var75.cb = null;
-                    }
-                }
-            }
+            cd2._setCd(134217728, 0.05 * this._level.cd.baseFps, null);
             var audioRecv = this._level.lAudio;
             var loader: hxd.res.Loader = hxd.Res.get_loader();
             audioRecv.playEvent((cast loader.loadCache("sfx/inter/gold_1.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);

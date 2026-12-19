@@ -9,7 +9,6 @@ class DashSword extends tool.Cooldown.Weapon {
     }
 
     public override function onExecute(): Bool {
-        var cdInst: tool.Cooldown.CdInst;
         var var100: Int;
         var var108: Float;
         var var110: Float;
@@ -28,25 +27,7 @@ class DashSword extends tool.Cooldown.Weapon {
             this.owner.disableRepellingForS(1.0, true);
             var ownerCd: tool.Cooldown = this.owner.cd;
             var ownerCd2: tool.Cooldown = this.owner.cd;
-            var var66: Float = Math.ffloor(cast(super.get_curSkillInf().props.duration, Float) * ownerCd2.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = ownerCd.fastCheck.get(1038090240);
-            if (get2 == null || !(var66 < get2.frames) || !false) {
-                if (var66 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        ownerCd.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        ownerCd.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var66;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(1038090240, var66);
-                        ownerCd.fastCheck.set(1038090240, cdInst);
-                        ownerCd.cdList.push(cdInst);
-                    }
-                }
-            }
+            ownerCd._setF(1038090240, cast(super.get_curSkillInf().props.duration, Float) * ownerCd2.baseFps, false);
             this.owner.setAffectS(5, cast(super.get_curSkillInf().props.duration, Float));
         } else {
             var owner2: en.Hero = this.owner;
@@ -95,7 +76,6 @@ class DashSword extends tool.Cooldown.Weapon {
         var var42: Float;
         var var49: Float;
         var var62: Float;
-        var cdInst: tool.Cooldown.CdInst;
         super.hitFromWeapon(e, _cycle);
         var dashing: Bool = cast(super.get_curSkillInf().props.threshold, Float) < 0.0;
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
@@ -119,25 +99,7 @@ class DashSword extends tool.Cooldown.Weapon {
                 e.bump(-this.owner.dir * 0.2, -0.1, null);
             }
             var eCd: tool.Cooldown = e.cd;
-            var var86: Float = Math.ffloor(cast(this.itemInf.props.duration, Float) * e.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = eCd.fastCheck.get(1537212416);
-            if (get2 == null || !(var86 < get2.frames) || !false) {
-                if (var86 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        eCd.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        eCd.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var86;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(1537212416, var86);
-                        eCd.fastCheck.set(1537212416, cdInst);
-                        eCd.cdList.push(cdInst);
-                    }
-                }
-            }
+            eCd._setF(1537212416, cast(this.itemInf.props.duration, Float) * e.cd.baseFps, false);
         }
     }
 

@@ -58,7 +58,6 @@ class TeleJump extends tool.skill.OldMobSkill {
         var var145: Float;
         var get2: tool.Cooldown.CdInst;
         var cdInst: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         if (this.point != null) {
             var jumpDataJumpTo: tool.FPoint = this.jumpData.jumpTo;
             var pointX: Int = this.point.x;
@@ -130,25 +129,7 @@ class TeleJump extends tool.skill.OldMobSkill {
             this.owner.setDepth(Const.DP_FOREGROUND);
             this.owner.spr.get_anim().stopWithStateAnims();
             var ownerCd: tool.Cooldown = this.owner.cd;
-            var var175: Float = Math.ffloor(99999.0 * this.owner.cd.baseFps * 1000.0) / 1000.0;
-            var get3: tool.Cooldown.CdInst = ownerCd.fastCheck.get(73400320);
-            if (get3 == null || !(var175 < get3.frames) || !false) {
-                if (var175 <= 0.0 && get3 != null) {
-                    if (get3 != null) {
-                        ownerCd.cdList.remove(get3);
-                        get3.frames = 0.0;
-                        ownerCd.fastCheck.remove(get3.k);
-                    }
-                } else {
-                    if (get3 != null) {
-                        get3.frames = var175;
-                    } else {
-                        cdInst2 = new tool.Cooldown.CdInst(73400320, var175);
-                        ownerCd.fastCheck.set(73400320, cdInst2);
-                        ownerCd.cdList.push(cdInst2);
-                    }
-                }
-            }
+            ownerCd._setF(73400320, 99999.0 * this.owner.cd.baseFps, false);
             (cast this.owner : en.Mob).interruptRunningEliteSkills();
             super.playReleaseSfx(null, null, false, 0.0, null);
             this.onExecuteSucceed();
@@ -381,7 +362,6 @@ class TeleJump extends tool.skill.OldMobSkill {
         var var119: Int;
         var pf: Platform;
         var var126: Float;
-        var cdInst: tool.Cooldown.CdInst;
         var e: tool.Team.TeamIterator;
         var var195: Float;
         var var197: Float;
@@ -576,19 +556,9 @@ class TeleJump extends tool.skill.OldMobSkill {
         }
         super.playHitSfx(null, null, false, 0.0, null);
         var ownerCd: tool.Cooldown = this.owner.cd;
-        var get2: tool.Cooldown.CdInst = ownerCd.fastCheck.get(73400320);
-        if (get2 != null) {
-            ownerCd.cdList.remove(get2);
-            get2.frames = 0.0;
-            ownerCd.fastCheck.remove(get2.k);
-        }
+        ownerCd._unsetK(73400320);
         var ownerCd2: tool.Cooldown = this.owner.cd;
-        var get3: tool.Cooldown.CdInst = ownerCd2.fastCheck.get(511705088);
-        if (get3 != null) {
-            ownerCd2.cdList.remove(get3);
-            get3.frames = 0.0;
-            ownerCd2.fastCheck.remove(get3.k);
-        }
+        ownerCd2._unsetK(511705088);
         this.owner.setDepth(Const.DP_ROOM_MAIN);
         this.owner.collisionMode = CollisionMode.Normal;
         this.owner.hasGravity = true;
@@ -596,25 +566,7 @@ class TeleJump extends tool.skill.OldMobSkill {
         super.startCooldown(null);
         (cast this.owner : en.Mob).lockAiS(this.infos.lockAiAfter);
         var ownerCd3: tool.Cooldown = this.owner.cd;
-        var var169: Float = Math.ffloor(this.infos.lockAiAfter * this.owner.cd.baseFps * 1000.0) / 1000.0;
-        var get4: tool.Cooldown.CdInst = ownerCd3.fastCheck.get(65011712);
-        if (get4 == null || !(var169 < get4.frames) || !false) {
-            if (var169 <= 0.0 && get4 != null) {
-                if (get4 != null) {
-                    ownerCd3.cdList.remove(get4);
-                    get4.frames = 0.0;
-                    ownerCd3.fastCheck.remove(get4.k);
-                }
-            } else {
-                if (get4 != null) {
-                    get4.frames = var169;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(65011712, var169);
-                    ownerCd3.fastCheck.set(65011712, cdInst);
-                    ownerCd3.cdList.push(cdInst);
-                }
-            }
-        }
+        ownerCd3._setF(65011712, this.infos.lockAiAfter * this.owner.cd.baseFps, false);
         var owner5: Entity = this.owner;
         if (owner5._team == null) {
             e = null;

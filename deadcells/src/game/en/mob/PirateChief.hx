@@ -302,16 +302,10 @@ class PirateChief extends en.Mob {
         var cd2: tool.Cooldown;
         var get2: tool.Cooldown.CdInst;
         var var13: Float;
-        var var31: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var cd4: tool.Cooldown;
         var cd5: tool.Cooldown;
         var get4: tool.Cooldown.CdInst;
         var var55: Float;
-        var var67: Float;
-        var get5: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         super.onAffectChange(x, isActive);
         if (x == 133 && this.cd.fastCheck.exists(1923088384)) {
             if (isActive) {
@@ -323,25 +317,7 @@ class PirateChief extends en.Mob {
                 } else {
                     var13 = get2.frames;
                 }
-                var31 = Math.ffloor(var13 / this.cd.baseFps / super.get_slowFactor() * cd2.baseFps * 1000.0) / 1000.0;
-                get3 = cd3.fastCheck.get(1923088384);
-                if (get3 == null || !(var31 < get3.frames) || !false) {
-                    if (var31 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            cd3.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            cd3.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var31;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(1923088384, var31);
-                            cd3.fastCheck.set(1923088384, cdInst);
-                            cd3.cdList.push(cdInst);
-                        }
-                    }
-                }
+                cd3._setF(1923088384, var13 / this.cd.baseFps / super.get_slowFactor() * cd2.baseFps, false);
             } else {
                 cd4 = this.cd;
                 cd5 = this.cd;
@@ -351,25 +327,7 @@ class PirateChief extends en.Mob {
                 } else {
                     var55 = get4.frames;
                 }
-                var67 = Math.ffloor(var55 / this.cd.baseFps * super.get_slowFactor() * cd5.baseFps * 1000.0) / 1000.0;
-                get5 = cd4.fastCheck.get(1923088384);
-                if (get5 == null || !(var67 < get5.frames) || !false) {
-                    if (var67 <= 0.0 && get5 != null) {
-                        if (get5 != null) {
-                            cd4.cdList.remove(get5);
-                            get5.frames = 0.0;
-                            cd4.fastCheck.remove(get5.k);
-                        }
-                    } else {
-                        if (get5 != null) {
-                            get5.frames = var67;
-                        } else {
-                            cdInst2 = new tool.Cooldown.CdInst(1923088384, var67);
-                            cd4.fastCheck.set(1923088384, cdInst2);
-                            cd4.cdList.push(cdInst2);
-                        }
-                    }
-                }
+                cd4._setF(1923088384, var55 / this.cd.baseFps * super.get_slowFactor() * cd5.baseFps, false);
             }
         }
     }
@@ -462,27 +420,8 @@ class PirateChief extends en.Mob {
         a.setRelativePos(this, a.widPx * 0.5 + 96.0, a.heiPx * 0.5 - 72.0);
         this.bombAtk.areas.push(a);
         this.bombAtk.dynOnChargeStart = function() {
-        var cdInst: tool.Cooldown.CdInst;
         var arg0Cd: tool.Cooldown = this.cd;
-        var var33: Float = Math.ffloor((5.0 + Math.random() * 5.0) * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(2118123520);
-        if (get2 == null || !(var33 < get2.frames) || !false) {
-            if (var33 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    arg0Cd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    arg0Cd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var33;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(2118123520, var33);
-                    arg0Cd.fastCheck.set(2118123520, cdInst);
-                    arg0Cd.cdList.push(cdInst);
-                }
-            }
-        }
+        arg0Cd._setF(2118123520, (5.0 + Math.random() * 5.0) * this.cd.baseFps, false);
         this.spr.get_anim().play("atkLoad", null, null).loop(null);
         this.bombAtk.playChargeSfx(null, null, false, 0.0, null);
     };

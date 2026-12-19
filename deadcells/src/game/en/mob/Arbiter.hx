@@ -693,39 +693,11 @@ class Arbiter extends en.Mob {
     }
 
     public function shoot(inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, baseAng: Float, ang: Float): Void {
-        var var19: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         var c: Int = 6840522;
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
         var b: en.bu.MagicBall = new en.bu.MagicBall(this, atk, ang, cast(inf.props.speed, Float), c);
         b.init();
-        var cd2: tool.Cooldown = this.cd;
-        var var30: Float = 0.03 * this.cd.baseFps;
-        if (cd2.fastCheck.exists(-2126512128)) {
-            var19 = true;
-        } else {
-            var var33: Float = Math.ffloor(var30 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-2126512128);
-            if (get2 == null || !(var33 < get2.frames) || !false) {
-                if (var33 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var33;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(-2126512128, var33);
-                        cd2.fastCheck.set(-2126512128, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
-            var19 = false;
-        }
-        if (!var19) {
+        if (!this.cd._hasSetF(-2126512128, 0.03 * this.cd.baseFps, false)) {
             this._level.fx.sonicShootStart(this.get_shootX(), this.get_shootY(), baseAng, c);
         }
         this._level.fx.sonicShoot(this.get_shootX(), this.get_shootY(), ang, c);
@@ -1021,8 +993,6 @@ class Arbiter extends en.Mob {
     }
 
     public override function postUpdate(): Void {
-        var var19: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         super.postUpdate();
         var anim: AnimManager = this.spr.get_anim();
         if (!anim.destroyed && anim.stack.length > 0) {
@@ -1030,33 +1000,7 @@ class Arbiter extends en.Mob {
                 this.spr.get_anim().stopWithStateAnims();
             }
         }
-        var cd2: tool.Cooldown = this.cd;
-        var var31: Float = 0.1 * this.cd.baseFps;
-        if (cd2.fastCheck.exists(-2134900736)) {
-            var19 = true;
-        } else {
-            var var36: Float = Math.ffloor(var31 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-2134900736);
-            if (get2 == null || !(var36 < get2.frames) || !false) {
-                if (var36 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var36;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(-2134900736, var36);
-                        cd2.fastCheck.set(-2134900736, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
-            var19 = false;
-        }
-        if (!var19) {
+        if (!this.cd._hasSetF(-2134900736, 0.1 * this.cd.baseFps, false)) {
             this._level.fx.shooterOrb(this.get_shootX(), this.get_shootY(), 7819992);
         }
     }
@@ -1467,26 +1411,7 @@ class Arbiter extends en.Mob {
     }
 
     public static function __anon_27343(e: Entity, a: tool.atk.AttackData): Void {
-        var cdInst: tool.Cooldown.CdInst;
         var eCd: tool.Cooldown = e.cd;
-        var var19: Float = Math.ffloor(0.4 * e.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = eCd.fastCheck.get(-2122317824);
-        if (get2 == null || !(var19 < get2.frames) || !false) {
-            if (var19 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    eCd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    eCd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var19;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(-2122317824, var19);
-                    eCd.fastCheck.set(-2122317824, cdInst);
-                    eCd.cdList.push(cdInst);
-                }
-            }
-        }
+        eCd._setF(-2122317824, 0.4 * e.cd.baseFps, false);
     }
 }

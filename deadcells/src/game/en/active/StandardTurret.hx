@@ -242,7 +242,6 @@ class StandardTurret extends en.active.Turret {
 
     public override function shoot(e: Entity): Void {
         var sdir: Int;
-        var cdInst: tool.Cooldown.CdInst;
         var var21: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; };
         var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind4: tool.InventItemKind;
@@ -276,7 +275,6 @@ class StandardTurret extends en.active.Turret {
         var var443: LibGroup;
         var var66: FrameData;
         var var499: Float;
-        var cdInst3: tool.Cooldown.CdInst;
         var var91: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; };
         var item8: tool.InventItem;
         var dataItem8: cdb.Types.IndexId<Dynamic, Dynamic>;
@@ -285,9 +283,7 @@ class StandardTurret extends en.active.Turret {
         var item9: tool.InventItem;
         var dataItem9: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind10: tool.InventItemKind;
-        var cdInst4: tool.Cooldown.CdInst;
         var var644: Float;
-        var cdInst2: tool.Cooldown.CdInst;
         super.shoot(e);
         if (e == null) {
             sdir = this.dir;
@@ -306,25 +302,7 @@ class StandardTurret extends en.active.Turret {
         bow3.posChanged = true;
         bow3.scaleY += 0.5;
         var cd2: tool.Cooldown = this.cd;
-        var var122: Float = Math.ffloor(0.2 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(413138944);
-        if (get2 == null || !(var122 < get2.frames) || !false) {
-            if (var122 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var122;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(413138944, var122);
-                    cd2.fastCheck.set(413138944, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(413138944, 0.2 * this.cd.baseFps, false);
         if (this.item == null) {
             var21 = null;
         } else {
@@ -761,25 +739,7 @@ class StandardTurret extends en.active.Turret {
         var loader: hxd.res.Loader = hxd.Res.get_loader();
         audioRecv.playEventAt((cast loader.loadCache("sfx/active/active_turret_shot.wav", hxd.res.Sound) : hxd.res.Sound), super.get_headX(), super.get_headY(), 0.5, null, null);
         var cd3: tool.Cooldown = this.cd;
-        var var534: Float = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
-        var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(-1879048192);
-        if (get3 == null || !(var534 < get3.frames) || !false) {
-            if (var534 <= 0.0 && get3 != null) {
-                if (get3 != null) {
-                    cd3.cdList.remove(get3);
-                    get3.frames = 0.0;
-                    cd3.fastCheck.remove(get3.k);
-                }
-            } else {
-                if (get3 != null) {
-                    get3.frames = var534;
-                } else {
-                    cdInst3 = new tool.Cooldown.CdInst(-1879048192, var534);
-                    cd3.fastCheck.set(-1879048192, cdInst3);
-                    cd3.cdList.push(cdInst3);
-                }
-            }
-        }
+        cd3._setF(-1879048192, this.cd.baseFps, false);
         this.ammo--;
         if (this.ammo <= 0) {
             if (this.item == null) {
@@ -863,25 +823,7 @@ class StandardTurret extends en.active.Turret {
                 }
                 var92 = item9._itemData;
             }
-            var var618: Float = Math.ffloor(cast(var92.props.effectCharge, Float) * cd5.baseFps * 1000.0) / 1000.0;
-            var get4: tool.Cooldown.CdInst = cd4.fastCheck.get(966787072);
-            if (get4 == null || !(var618 < get4.frames) || !false) {
-                if (var618 <= 0.0 && get4 != null) {
-                    if (get4 != null) {
-                        cd4.cdList.remove(get4);
-                        get4.frames = 0.0;
-                        cd4.fastCheck.remove(get4.k);
-                    }
-                } else {
-                    if (get4 != null) {
-                        get4.frames = var618;
-                    } else {
-                        cdInst4 = new tool.Cooldown.CdInst(966787072, var618);
-                        cd4.fastCheck.set(966787072, cdInst4);
-                        cd4.cdList.push(cdInst4);
-                    }
-                }
-            }
+            cd4._setF(966787072, cast(var92.props.effectCharge, Float) * cd5.baseFps, false);
             var cd6: tool.Cooldown = this.cd;
             var cd7: tool.Cooldown = this.cd;
             var get5: tool.Cooldown.CdInst = this.cd.fastCheck.get(966787072);
@@ -890,25 +832,7 @@ class StandardTurret extends en.active.Turret {
             } else {
                 var644 = get5.frames;
             }
-            var var656: Float = Math.ffloor(var644 / this.cd.baseFps * 0.7 * cd7.baseFps * 1000.0) / 1000.0;
-            var get6: tool.Cooldown.CdInst = cd6.fastCheck.get(-1876951040);
-            if (get6 == null || !(var656 < get6.frames) || !false) {
-                if (var656 <= 0.0 && get6 != null) {
-                    if (get6 != null) {
-                        cd6.cdList.remove(get6);
-                        get6.frames = 0.0;
-                        cd6.fastCheck.remove(get6.k);
-                    }
-                } else {
-                    if (get6 != null) {
-                        get6.frames = var656;
-                    } else {
-                        cdInst2 = new tool.Cooldown.CdInst(-1876951040, var656);
-                        cd6.fastCheck.set(-1876951040, cdInst2);
-                        cd6.cdList.push(cdInst2);
-                    }
-                }
-            }
+            cd6._setF(-1876951040, var644 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
         }
     }
 
@@ -992,7 +916,6 @@ class StandardTurret extends en.active.Turret {
         var kind2: tool.InventItemKind;
         var var13: String = "";
         var var16: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         super.fixedUpdate();
         if (!this.cd.fastCheck.exists(-1879048192)) {
             var ammo2: Int = this.ammo;
@@ -1042,25 +965,7 @@ class StandardTurret extends en.active.Turret {
         if (var16) {
             this.ammo++;
             var cd2: tool.Cooldown = this.cd;
-            var var48: Float = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1879048192);
-            if (get2 == null || !(var48 < get2.frames) || !false) {
-                if (var48 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var48;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(-1879048192, var48);
-                        cd2.fastCheck.set(-1879048192, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(-1879048192, this.cd.baseFps, false);
         }
     }
 

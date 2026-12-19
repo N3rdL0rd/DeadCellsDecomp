@@ -78,7 +78,6 @@ class HLDAltar extends en.Deco {
         var var9: (Void -> Float);
         var var11: ((Float) -> Void);
         var _tween: Tween;
-        var cdInst: tool.Cooldown.CdInst;
         var tw3: Tweenie;
         var var52: (Void -> Dynamic);
         var var53: (Void -> Float);
@@ -106,25 +105,7 @@ class HLDAltar extends en.Deco {
             var11 = var10;
             _tween = tw2.create_(var9, var11, null, this.force, TType.TEaseIn, this.transitionTime * 1000.0);
             var cd2: tool.Cooldown = this.cd;
-            var var37: Float = Math.ffloor((this.transitionTime + this.onTime) * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1151336448);
-            if (get2 == null || !(var37 < get2.frames) || !false) {
-                if (var37 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var37;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(1151336448, var37);
-                        cd2.fastCheck.set(1151336448, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(1151336448, (this.transitionTime + this.onTime) * this.cd.baseFps, false);
         } else {
             if (k == "startOnToOff") {
                 tw3 = this.tw;

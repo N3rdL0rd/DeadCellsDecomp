@@ -44,16 +44,7 @@ class VoteWindowManager extends Process {
     }
 
     public function onVoteChange(): Void {
-        var vCd: tool.Cooldown;
-        var var54: Float;
-        var var19: Bool;
-        var var58: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var vCd2: tool.Cooldown;
-        var var83: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var tw2: Tweenie;
         var var107: Int;
         var var111: Int;
@@ -104,53 +95,9 @@ class VoteWindowManager extends Process {
         for (v in gameTwitchVotes) {
             if (!v.isSuspended() && v.visible) {
                 v.onResize();
-                vCd = v.cd;
-                var54 = 99999.0 * v.cd.baseFps;
-                if (vCd.fastCheck.exists(161480704)) {
-                    var19 = true;
-                } else {
-                    var58 = Math.ffloor(var54 * 1000.0) / 1000.0;
-                    get2 = vCd.fastCheck.get(161480704);
-                    if (get2 == null || !(var58 < get2.frames) || !false) {
-                        if (var58 <= 0.0 && get2 != null) {
-                            if (get2 != null) {
-                                vCd.cdList.remove(get2);
-                                get2.frames = 0.0;
-                                vCd.fastCheck.remove(get2.k);
-                            }
-                        } else {
-                            if (get2 != null) {
-                                get2.frames = var58;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(161480704, var58);
-                                vCd.fastCheck.set(161480704, cdInst);
-                                vCd.cdList.push(cdInst);
-                            }
-                        }
-                    }
-                    var19 = false;
-                }
-                if (!var19) {
+                if (!v.cd._hasSetF(161480704, 99999.0 * v.cd.baseFps, false)) {
                     vCd2 = v.cd;
-                    var83 = Math.ffloor(0.45 * v.cd.baseFps * 1000.0) / 1000.0;
-                    get3 = vCd2.fastCheck.get(163577856);
-                    if (get3 == null || !(var83 < get3.frames) || !false) {
-                        if (var83 <= 0.0 && get3 != null) {
-                            if (get3 != null) {
-                                vCd2.cdList.remove(get3);
-                                get3.frames = 0.0;
-                                vCd2.fastCheck.remove(get3.k);
-                            }
-                        } else {
-                            if (get3 != null) {
-                                get3.frames = var83;
-                            } else {
-                                cdInst2 = new tool.Cooldown.CdInst(163577856, var83);
-                                vCd2.fastCheck.set(163577856, cdInst2);
-                                vCd2.cdList.push(cdInst2);
-                            }
-                        }
-                    }
+                    vCd2._setF(163577856, 0.45 * v.cd.baseFps, false);
                     if (Main.ME.options.twitchUIIsOnRight) {
                         tw2 = this.tw;
                         if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {

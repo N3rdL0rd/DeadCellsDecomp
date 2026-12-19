@@ -418,31 +418,12 @@ class UnstablePF extends en.LevelTrap {
     }
 
     public override function onCooldownEnd(k: String, subIndex: Int): Void {
-        var cdInst: tool.Cooldown.CdInst;
         super.onCooldownEnd(k, subIndex);
         if (k == "pfOpen") {
             this.openGfx();
             this.setCollisionState(false);
             var cd2: tool.Cooldown = this.cd;
-            var var21: Float = Math.ffloor(this.openedDurationS * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(933232640);
-            if (get2 == null || !(var21 < get2.frames) || !false) {
-                if (var21 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var21;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(933232640, var21);
-                        cd2.fastCheck.set(933232640, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(933232640, this.openedDurationS * this.cd.baseFps, false);
             if (!this.canRepop) {
                 super.destroy();
             }
@@ -453,31 +434,12 @@ class UnstablePF extends en.LevelTrap {
     }
 
     public function open(): Void {
-        var cdInst: tool.Cooldown.CdInst;
         this.ready = false;
         if (this.mode != en.ltrap.UnstablePFMode.Stones) {
             this._level.fx.unstablePfTriggered(this, this.beforeOpenS);
         }
         var cd2: tool.Cooldown = this.cd;
-        var var23: Float = Math.ffloor(this.beforeOpenS * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(935329792);
-        if (get2 == null || !(var23 < get2.frames) || !false) {
-            if (var23 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var23;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(935329792, var23);
-                    cd2.fastCheck.set(935329792, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(935329792, this.beforeOpenS * this.cd.baseFps, false);
     }
 
     public function close(): Void {

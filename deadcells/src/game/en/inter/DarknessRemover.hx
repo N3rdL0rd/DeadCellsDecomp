@@ -331,31 +331,12 @@ class DarknessRemover extends en.Interactive {
     }
 
     public function turnOn(): Void {
-        var cdInst: tool.Cooldown.CdInst;
         if (this.depleted || this.active) {
             return;
         }
         this.active = true;
         var cd2: tool.Cooldown = this.cd;
-        var var31: Float = Math.ffloor((cast 35) * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(132120576);
-        if (get2 == null || !(var31 < get2.frames) || !false) {
-            if (var31 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var31;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(132120576, var31);
-                    cd2.fastCheck.set(132120576, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(132120576, (cast 35) * this.cd.baseFps, false);
         this.updateSprite();
         this._level.fx.darknessRemoverSpawn(super.get_headX(), super.get_headY(), this.getLightRadius(), this.getParticuleColorBright());
         var audioRecv = this._level.lAudio;
@@ -410,13 +391,6 @@ class DarknessRemover extends en.Interactive {
         var var72: Float;
         var var116: Float;
         var var22: Bool;
-        var cd2: tool.Cooldown;
-        var var125: Float;
-        var var27: Bool;
-        var var131: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var147: Bool;
         var cS2: HSprite;
         var var165: pr.Game;
         var ftime2: Float;
@@ -445,35 +419,14 @@ class DarknessRemover extends en.Interactive {
         var var279: Float;
         var var310: Float;
         var var318: Bool;
-        var cd3: tool.Cooldown;
-        var var323: Float;
-        var var54: Bool;
-        var var331: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
-        var var351: Bool;
         var viewport4: Viewport;
         var var358: Float;
         var var368: Float;
         var var376: Bool;
         var var484: Float;
         var var492: Bool;
-        var cd4: tool.Cooldown;
-        var var497: Float;
-        var var501: Bool;
-        var var506: Float;
-        var get4: tool.Cooldown.CdInst;
-        var cdInst3: tool.Cooldown.CdInst;
-        var var527: Bool;
         var var576: Float;
         var var585: Bool;
-        var cd5: tool.Cooldown;
-        var var590: Float;
-        var var594: Bool;
-        var var599: Float;
-        var get5: tool.Cooldown.CdInst;
-        var cdInst4: tool.Cooldown.CdInst;
-        var var620: Bool;
         var var685: Float;
         var var692: Float;
         var var716: Float;
@@ -518,38 +471,7 @@ class DarknessRemover extends en.Interactive {
             } else {
                 var22 = false;
             }
-            if (var22) {
-                cd2 = this.cd;
-                var125 = 0.1 * this.cd.baseFps;
-                if (cd2.fastCheck.exists(442499072)) {
-                    var27 = true;
-                } else {
-                    var131 = Math.ffloor(var125 * 1000.0) / 1000.0;
-                    get2 = cd2.fastCheck.get(442499072);
-                    if (get2 == null || !(var131 < get2.frames) || !false) {
-                        if (var131 <= 0.0 && get2 != null) {
-                            if (get2 != null) {
-                                cd2.cdList.remove(get2);
-                                get2.frames = 0.0;
-                                cd2.fastCheck.remove(get2.k);
-                            }
-                        } else {
-                            if (get2 != null) {
-                                get2.frames = var131;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(442499072, var131);
-                                cd2.fastCheck.set(442499072, cdInst);
-                                cd2.cdList.push(cdInst);
-                            }
-                        }
-                    }
-                    var27 = false;
-                }
-                var147 = !var27;
-            } else {
-                var147 = false;
-            }
-            if (var147) {
+            if (var22 && !this.cd._hasSetF(442499072, 0.1 * this.cd.baseFps, false)) {
                 this._level.fx.darknessRemoverRadius(this.deferred.x, this.deferred.y, this.getLightRadius(), this.getParticuleColor());
             }
             var i: Int = 0;
@@ -627,38 +549,7 @@ class DarknessRemover extends en.Interactive {
             } else {
                 var318 = false;
             }
-            if (var318) {
-                cd3 = this.cd;
-                var323 = 0.06 * this.cd.baseFps;
-                if (cd3.fastCheck.exists(423624704)) {
-                    var54 = true;
-                } else {
-                    var331 = Math.ffloor(var323 * 1000.0) / 1000.0;
-                    get3 = cd3.fastCheck.get(423624704);
-                    if (get3 == null || !(var331 < get3.frames) || !false) {
-                        if (var331 <= 0.0 && get3 != null) {
-                            if (get3 != null) {
-                                cd3.cdList.remove(get3);
-                                get3.frames = 0.0;
-                                cd3.fastCheck.remove(get3.k);
-                            }
-                        } else {
-                            if (get3 != null) {
-                                get3.frames = var331;
-                            } else {
-                                cdInst2 = new tool.Cooldown.CdInst(423624704, var331);
-                                cd3.fastCheck.set(423624704, cdInst2);
-                                cd3.cdList.push(cdInst2);
-                            }
-                        }
-                    }
-                    var54 = false;
-                }
-                var351 = !var54;
-            } else {
-                var351 = false;
-            }
-            if (var351) {
+            if (var318 && !this.cd._hasSetF(423624704, 0.06 * this.cd.baseFps, false)) {
                 viewport4 = this._level.viewport;
                 var358 = this.deferred.x - viewport4.x;
                 if (((viewport4.wid >> 1) + 100 : Float) >= (var358 < 0.0 ? -var358 : var358)) {
@@ -693,38 +584,7 @@ class DarknessRemover extends en.Interactive {
             } else {
                 var492 = false;
             }
-            if (var492) {
-                cd4 = this.cd;
-                var497 = 0.06 * this.cd.baseFps;
-                if (cd4.fastCheck.exists(444596224)) {
-                    var501 = true;
-                } else {
-                    var506 = Math.ffloor(var497 * 1000.0) / 1000.0;
-                    get4 = cd4.fastCheck.get(444596224);
-                    if (get4 == null || !(var506 < get4.frames) || !false) {
-                        if (var506 <= 0.0 && get4 != null) {
-                            if (get4 != null) {
-                                cd4.cdList.remove(get4);
-                                get4.frames = 0.0;
-                                cd4.fastCheck.remove(get4.k);
-                            }
-                        } else {
-                            if (get4 != null) {
-                                get4.frames = var506;
-                            } else {
-                                cdInst3 = new tool.Cooldown.CdInst(444596224, var506);
-                                cd4.fastCheck.set(444596224, cdInst3);
-                                cd4.cdList.push(cdInst3);
-                            }
-                        }
-                    }
-                    var501 = false;
-                }
-                var527 = !var501;
-            } else {
-                var527 = false;
-            }
-            if (var527) {
+            if (var492 && !this.cd._hasSetF(444596224, 0.06 * this.cd.baseFps, false)) {
                 this._level.fx.darknessRemoverOff((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - 45.0, 9.0, this.getParticuleColor());
             }
             var viewport6: Viewport = this._level.viewport;
@@ -735,38 +595,7 @@ class DarknessRemover extends en.Interactive {
             } else {
                 var585 = false;
             }
-            if (var585) {
-                cd5 = this.cd;
-                var590 = 0.06 * this.cd.baseFps;
-                if (cd5.fastCheck.exists(446693376)) {
-                    var594 = true;
-                } else {
-                    var599 = Math.ffloor(var590 * 1000.0) / 1000.0;
-                    get5 = cd5.fastCheck.get(446693376);
-                    if (get5 == null || !(var599 < get5.frames) || !false) {
-                        if (var599 <= 0.0 && get5 != null) {
-                            if (get5 != null) {
-                                cd5.cdList.remove(get5);
-                                get5.frames = 0.0;
-                                cd5.fastCheck.remove(get5.k);
-                            }
-                        } else {
-                            if (get5 != null) {
-                                get5.frames = var599;
-                            } else {
-                                cdInst4 = new tool.Cooldown.CdInst(446693376, var599);
-                                cd5.fastCheck.set(446693376, cdInst4);
-                                cd5.cdList.push(cdInst4);
-                            }
-                        }
-                    }
-                    var594 = false;
-                }
-                var620 = !var594;
-            } else {
-                var620 = false;
-            }
-            if (var620) {
+            if (var585 && !this.cd._hasSetF(446693376, 0.06 * this.cd.baseFps, false)) {
                 this._level.fx.darknessRemoverOffHelper((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - 45.0, 240.0, 11611730);
             }
         }

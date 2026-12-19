@@ -50,7 +50,6 @@ class SmallBlacksmith extends en.inter.Npc {
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
         var var6: User;
-        var cdInst: tool.Cooldown.CdInst;
         var var26: Room;
         var var27: LevelMap;
         super.onActivate(by, lp);
@@ -67,25 +66,7 @@ class SmallBlacksmith extends en.inter.Npc {
         }
         if (this.progress == 0) {
             var cd2: tool.Cooldown = this.cd;
-            var var39: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1019215872);
-            if (get2 == null || !(var39 < get2.frames) || !false) {
-                if (var39 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var39;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(1019215872, var39);
-                        cd2.fastCheck.set(1019215872, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(1019215872, 99999.0 * this.cd.baseFps, false);
             if (this._level == null) {
                 var26 = null;
             } else {

@@ -218,7 +218,6 @@ class SewerTtcl extends en.Mob {
         this.strokeAtk.dynOnExecute = (this_) -> {
         var var13: Float;
         var var106: Float;
-        var cdInst: tool.Cooldown.CdInst;
         this.set_isInGround(false);
         this.isStrokeAttk = true;
         var lockAiAfter2: Float = inf.lockAiAfter;
@@ -254,25 +253,7 @@ class SewerTtcl extends en.Mob {
             default:
                 throw "this bLevel " + this.bLevel + " is not handled";
         }
-        var var114: Float = Math.ffloor(lockAiAfter3 * var106 * cd3.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(2074083328);
-        if (get2 == null || !(var114 < get2.frames) || !false) {
-            if (var114 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var114;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(2074083328, var114);
-                    cd2.fastCheck.set(2074083328, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(2074083328, lockAiAfter3 * var106 * cd3.baseFps, false);
         this._level.lAudio.playEventOn((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_beholder_tentaclepop.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
         return;
     };
@@ -441,15 +422,10 @@ class SewerTtcl extends en.Mob {
     }
 
     public override function onAffectChange(x: Int, isActive: Bool): Void {
-        var var9: Float;
         var get2: tool.Cooldown.CdInst;
         var var23: Float;
         var cd2: tool.Cooldown;
-        var get3: tool.Cooldown.CdInst;
         var cd3: tool.Cooldown;
-        var var50: Float;
-        var get4: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         super.onAffectChange(x, isActive);
         if (x == 133 && this.fxSweep != null) {
             var anim: AnimManager = this.fxSweep.get_anim();
@@ -465,12 +441,7 @@ class SewerTtcl extends en.Mob {
                 }
                 this.timeLeftOffGround = var23 / this.cd.baseFps;
                 cd2 = this.cd;
-                get3 = cd2.fastCheck.get(2074083328);
-                if (get3 != null) {
-                    cd2.cdList.remove(get3);
-                    get3.frames = 0.0;
-                    cd2.fastCheck.remove(get3.k);
-                }
+                cd2._unsetK(2074083328);
                 if (this.fxSweep != null) {
                     this.setGenSpeed(this.fxSweep.get_anim(), 0.0);
                 }
@@ -479,25 +450,7 @@ class SewerTtcl extends en.Mob {
                     this.setGenSpeed(this.fxSweep.get_anim(), 0.5);
                 }
                 cd3 = this.cd;
-                var50 = Math.ffloor(this.timeLeftOffGround * this.cd.baseFps * 1000.0) / 1000.0;
-                get4 = cd3.fastCheck.get(2074083328);
-                if (get4 == null || !(var50 < get4.frames) || !false) {
-                    if (var50 <= 0.0 && get4 != null) {
-                        if (get4 != null) {
-                            cd3.cdList.remove(get4);
-                            get4.frames = 0.0;
-                            cd3.fastCheck.remove(get4.k);
-                        }
-                    } else {
-                        if (get4 != null) {
-                            get4.frames = var50;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(2074083328, var50);
-                            cd3.fastCheck.set(2074083328, cdInst);
-                            cd3.cdList.push(cdInst);
-                        }
-                    }
-                }
+                cd3._setF(2074083328, this.timeLeftOffGround * this.cd.baseFps, false);
             }
         }
         if (x == 24 && this.fxSweep != null) {
@@ -642,11 +595,6 @@ class SewerTtcl extends en.Mob {
     }
 
     public override function postUpdate(): Void {
-        var var19: Bool;
-        var var53: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var71: Bool;
         var fxSweep3: HSprite;
         var tw2: Tweenie;
         var var31: (Void -> Dynamic);
@@ -667,38 +615,7 @@ class SewerTtcl extends en.Mob {
                 var45.visible = lifeBar2.visible;
             }
         }
-        if (this.isInGround) {
-            var cd2: tool.Cooldown = this.cd;
-            var var48: Float = 0.05 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(2076180480)) {
-                var19 = true;
-            } else {
-                var53 = Math.ffloor(var48 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(2076180480);
-                if (get2 == null || !(var53 < get2.frames) || !false) {
-                    if (var53 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var53;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(2076180480, var53);
-                            cd2.fastCheck.set(2076180480, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var19 = false;
-            }
-            var71 = !var19;
-        } else {
-            var71 = false;
-        }
-        if (var71) {
+        if (this.isInGround && !this.cd._hasSetF(2076180480, 0.05 * this.cd.baseFps, false)) {
             this._level.fx.dirtSpout((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, (this.dx != 0.0 ? 20.0 : 10.0));
         }
         if (this.fxSweep != null) {
@@ -756,9 +673,6 @@ class SewerTtcl extends en.Mob {
         var var3: Int;
         var var10: Bool;
         var cd2: tool.Cooldown;
-        var var53: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         if (e == null) {
             var3 = this.dir;
         } else {
@@ -780,25 +694,7 @@ class SewerTtcl extends en.Mob {
             Boot.ME.slowMo(0.4, 0.3, true, null);
             if (Std.is(e, en.Hero)) {
                 cd2 = this.cd;
-                var53 = Math.ffloor(0.2 * this.cd.baseFps * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(2078277632);
-                if (get2 == null || !(var53 < get2.frames) || !false) {
-                    if (var53 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var53;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(2078277632, var53);
-                            cd2.fastCheck.set(2078277632, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
+                cd2._setF(2078277632, 0.2 * this.cd.baseFps, false);
             }
         }
     }

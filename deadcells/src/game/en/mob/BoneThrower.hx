@@ -518,7 +518,6 @@ class BoneThrower extends en.Mob {
         s.useSoundsFromMob(inf1);
         s.dynOnExecute = (inf) -> {
         var var14: Int;
-        var cdInst: tool.Cooldown.CdInst;
         var var96: Int;
         s.playReleaseSfx(null, null, false, 0.0, null);
         var mvWalk: tool.mv.MobWalk = this.get_mvWalk();
@@ -532,25 +531,7 @@ class BoneThrower extends en.Mob {
         var propsDistance: Float = cast(inf1.props.distance, Float);
         mvWalk.hJump(-var14 * propsDistance, 0.5, 0.75, false);
         var cd2: tool.Cooldown = this.cd;
-        var var62: Float = Math.ffloor(2.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(562036736);
-        if (get2 == null || !(var62 < get2.frames) || !false) {
-            if (var62 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var62;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(562036736, var62);
-                    cd2.fastCheck.set(562036736, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(562036736, 2.0 * this.cd.baseFps, false);
         this._level.fx.landSmoke((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null);
         var aTarget3: Entity = this.aTarget;
         if (aTarget3 == null) {
@@ -565,12 +546,7 @@ class BoneThrower extends en.Mob {
         }
         this.dir = var111;
         var cd3: tool.Cooldown = this.cd;
-        var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(1723858944);
-        if (get3 != null) {
-            cd3.cdList.remove(get3);
-            get3.frames = 0.0;
-            cd3.fastCheck.remove(get3.k);
-        }
+        cd3._unsetK(1723858944);
         return;
     };
     }
@@ -1031,7 +1007,6 @@ class BoneThrower extends en.Mob {
     }
 
     public function runAwayFromTarget(): Void {
-        var cdInst: tool.Cooldown.CdInst;
         var var43: Int;
         var move2: tool.AutoMove;
         var pf: Platform;
@@ -1039,25 +1014,7 @@ class BoneThrower extends en.Mob {
             return;
         }
         var cd2: tool.Cooldown = this.cd;
-        var var25: Float = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1723858944);
-        if (get2 == null || !(var25 < get2.frames) || !false) {
-            if (var25 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var25;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1723858944, var25);
-                    cd2.fastCheck.set(1723858944, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(1723858944, 0.3 * this.cd.baseFps, false);
         this.delayedVolte = null;
         if (this.delayedVolte == null) {
             var aTarget2: Entity = this.aTarget;

@@ -330,7 +330,6 @@ class Hammer extends en.Mob {
         var var25: LibGroup;
         var var98: LibGroup;
         var var30: FrameData;
-        var cdInst: tool.Cooldown.CdInst;
         var g: en.Grenade = new en.Grenade(this, 3.0);
         g.init();
         var a: Float = -3.14 * i / ((cast(n, Int) : Int) - 1);
@@ -403,25 +402,7 @@ class Hammer extends en.Mob {
         var propsTriggerDelay: Null<Float> = inf1.props.triggerDelay;
         var var141: Float = 1.0 + Math.random() * 0.30000000000000004;
         var gCd: tool.Cooldown = g.cd;
-        var var149: Float = Math.ffloor(cast(propsTriggerDelay, Float) * var141 * g.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = gCd.fastCheck.get(369098752);
-        if (get2 == null || !(var149 < get2.frames) || !false) {
-            if (var149 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    gCd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    gCd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var149;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(369098752, var149);
-                    gCd.fastCheck.set(369098752, cdInst);
-                    gCd.cdList.push(cdInst);
-                }
-            }
-        }
+        gCd._setF(369098752, cast(propsTriggerDelay, Float) * var141 * g.cd.baseFps, false);
         g.onTrigger = () -> {
         var e: tool.Team.TeamIterator;
         var e1: Entity;

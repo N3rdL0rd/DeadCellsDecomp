@@ -939,9 +939,6 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
         var parentCd8: tool.Cooldown;
         var var248: Float;
         var var252: Bool;
-        var var34: Float;
-        var get5: tool.Cooldown.CdInst;
-        var cdInst4: tool.Cooldown.CdInst;
         var var269: Bool;
         var parent5: Entity;
         var propsDuration4: Float;
@@ -1090,26 +1087,7 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                 if (parentCd7.fastCheck.exists(-1920991232)) {
                     var252 = true;
                 } else {
-                    var34 = Math.ffloor(var248 * 1000.0);
-                    var34 /= 1000.0;
-                    get5 = parentCd7.fastCheck.get(-1920991232);
-                    if (get5 == null || !(var34 < get5.frames) || !false) {
-                        if (var34 <= 0.0 && get5 != null) {
-                            if (get5 != null) {
-                                parentCd7.cdList.remove(get5);
-                                get5.frames = 0.0;
-                                parentCd7.fastCheck.remove(get5.k);
-                            }
-                        } else {
-                            if (get5 != null) {
-                                get5.frames = var34;
-                            } else {
-                                cdInst4 = new tool.Cooldown.CdInst(-1920991232, var34);
-                                parentCd7.fastCheck.set(-1920991232, cdInst4);
-                                parentCd7.cdList.push(cdInst4);
-                            }
-                        }
-                    }
+                    parentCd7._setF(-1920991232, var248, false);
                     var252 = false;
                 }
                 var269 = !var252;

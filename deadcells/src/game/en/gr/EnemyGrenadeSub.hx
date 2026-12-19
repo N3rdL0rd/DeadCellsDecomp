@@ -123,11 +123,6 @@ class EnemyGrenadeSub extends en.Grenade {
     }
 
     public override function postUpdate(): Void {
-        var var11: Bool;
-        var var56: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var72: Bool;
         super.postUpdate();
         var glow2: HSprite = this.glow;
         glow2.posChanged = true;
@@ -142,38 +137,7 @@ class EnemyGrenadeSub extends en.Grenade {
         glow3.scaleX = var45;
         glow3.posChanged = true;
         glow3.scaleY = var45;
-        if (super.isAboutToExplode()) {
-            var cd2: tool.Cooldown = this.cd;
-            var var51: Float = 0.06 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(423624704)) {
-                var11 = true;
-            } else {
-                var56 = Math.ffloor(var51 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(423624704);
-                if (get2 == null || !(var56 < get2.frames) || !false) {
-                    if (var56 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var56;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(423624704, var56);
-                            cd2.fastCheck.set(423624704, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var11 = false;
-            }
-            var72 = !var11;
-        } else {
-            var72 = false;
-        }
-        if (var72) {
+        if (super.isAboutToExplode() && !this.cd._hasSetF(423624704, 0.06 * this.cd.baseFps, false)) {
             this._level.fx.enemyGrenade(this, false);
         }
     }

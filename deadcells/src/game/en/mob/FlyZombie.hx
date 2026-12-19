@@ -365,25 +365,7 @@ class FlyZombie extends en.Mob {
         atk2.dynOnExecute = (inf) -> {
         var cdInst: tool.Cooldown.CdInst;
         var cd2: tool.Cooldown = this.cd;
-        var var32: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1700790272);
-        if (get2 == null || !(var32 < get2.frames) || !false) {
-            if (var32 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var32;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1700790272, var32);
-                    cd2.fastCheck.set(1700790272, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(1700790272, 99999.0 * this.cd.baseFps, false);
         this.spr.get_anim().setStateAnimSpeed("walk", cast(inf2.props.speed, Float));
         var move2: tool.AutoMove = this.move;
         var var56: Int = this.cx + toX[0] * this.dir;
@@ -417,7 +399,6 @@ class FlyZombie extends en.Mob {
 
     public override function fixedUpdate(): Void {
         var cd2: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
         var oldSkill2: OldSkill;
         super.fixedUpdate();
         var count: Int = this.children.length;
@@ -433,12 +414,7 @@ class FlyZombie extends en.Mob {
             tool.OnionSkin.fromEntity(this, null, null);
             if (!this.move.hasTarget() || super.hasSkillCharging()) {
                 cd2 = this.cd;
-                get2 = cd2.fastCheck.get(1700790272);
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
+                cd2._unsetK(1700790272);
                 this.spr.get_anim().setStateAnimSpeed("walk", 1.0);
                 this.move.stop();
                 oldSkill2 = super.getOldSkill("cc");
@@ -472,38 +448,15 @@ class FlyZombie extends en.Mob {
     }
 
     public function reorganizeFlies(): Void {
-        var cdInst: tool.Cooldown.CdInst;
         var fly: en.mob.S_ZombieFly;
         var flyCd: tool.Cooldown;
-        var var87: Float;
-        var fastCheck2: haxe.ds.IntMap<tool.Cooldown.CdInst>;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         if (this.children.length == 0) {
             return;
         }
         var startFly: en.mob.S_ZombieFly = this.children[0];
         startFly.linked = this.children[this.children.length - 1];
         var startFlyCd: tool.Cooldown = startFly.cd;
-        var var40: Float = Math.ffloor(0.8 * startFly.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = startFlyCd.fastCheck.get(-2069889024);
-        if (get2 == null || !(var40 < get2.frames) || !false) {
-            if (var40 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    startFlyCd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    startFlyCd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var40;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(-2069889024, var40);
-                    startFlyCd.fastCheck.set(-2069889024, cdInst);
-                    startFlyCd.cdList.push(cdInst);
-                }
-            }
-        }
+        startFlyCd._setF(-2069889024, 0.8 * startFly.cd.baseFps, false);
         if (this.children.length == 2) {
             this.children[1].linked = null;
             return;
@@ -518,26 +471,7 @@ class FlyZombie extends en.Mob {
             }
             fly.angle = startAngle - i * 6.283185307179586 / this.children.length;
             flyCd = fly.cd;
-            var87 = Math.ffloor(0.8 * fly.cd.baseFps * 1000.0) / 1000.0;
-            fastCheck2 = flyCd.fastCheck;
-            get3 = flyCd.fastCheck.get(-2069889024);
-            if (get3 == null || !(var87 < get3.frames) || !false) {
-                if (var87 <= 0.0 && get3 != null) {
-                    if (get3 != null) {
-                        flyCd.cdList.remove(get3);
-                        get3.frames = 0.0;
-                        flyCd.fastCheck.remove(get3.k);
-                    }
-                } else {
-                    if (get3 != null) {
-                        get3.frames = var87;
-                    } else {
-                        cdInst2 = new tool.Cooldown.CdInst(-2069889024, var87);
-                        flyCd.fastCheck.set(-2069889024, cdInst2);
-                        flyCd.cdList.push(cdInst2);
-                    }
-                }
-            }
+            flyCd._setF(-2069889024, 0.8 * fly.cd.baseFps, false);
             fly.linked = this.children[i - 1];
         }
     }

@@ -2235,59 +2235,21 @@ class DookuBeastSpr implements hxbit.Serializable implements spine.AnimationStat
     }
 
     public function resetGlowToBaseColor(): Void {
-        var cdInst: tool.Cooldown.CdInst;
         this.targetInnerColor = this.baseColor;
         this.targetOuterColor = this.baseColor;
         this.colorLerpSpeed = 3.0;
         this.glowPower = 1.0;
         var dookuCd: tool.Cooldown = this.dooku.cd;
-        var var23: Float = Math.ffloor(3.0 * this.dooku.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = dookuCd.fastCheck.get(1631584256);
-        if (get2 == null || !(var23 < get2.frames) || !false) {
-            if (var23 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    dookuCd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    dookuCd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var23;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1631584256, var23);
-                    dookuCd.fastCheck.set(1631584256, cdInst);
-                    dookuCd.cdList.push(cdInst);
-                }
-            }
-        }
+        dookuCd._setF(1631584256, 3.0 * this.dooku.cd.baseFps, false);
     }
 
     public function lerpGlowColorTo(innerColor: Int, outerColor: Int, lerpSpeed: Float = 3.0, power: Float = 2.0): Void {
-        var cdInst: tool.Cooldown.CdInst;
         this.targetInnerColor = innerColor;
         this.targetOuterColor = outerColor;
         this.colorLerpSpeed = lerpSpeed;
         this.glowPower = power;
         var dookuCd: tool.Cooldown = this.dooku.cd;
-        var var26: Float = Math.ffloor(3.0 * this.dooku.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = dookuCd.fastCheck.get(1631584256);
-        if (get2 == null || !(var26 < get2.frames) || !false) {
-            if (var26 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    dookuCd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    dookuCd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var26;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1631584256, var26);
-                    dookuCd.fastCheck.set(1631584256, cdInst);
-                    dookuCd.cdList.push(cdInst);
-                }
-            }
-        }
+        dookuCd._setF(1631584256, 3.0 * this.dooku.cd.baseFps, false);
     }
 
     public function getSpecificBone(name: String): spine.Bone {

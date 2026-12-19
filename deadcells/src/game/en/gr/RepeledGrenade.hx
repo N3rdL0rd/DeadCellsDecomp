@@ -13,7 +13,6 @@ class RepeledGrenade extends en.Grenade {
     public var item: tool.InventItem;
 
     public function new(h: en.Hero, g: en.Grenade, i: tool.InventItem, tier: Int) {
-        var cdInst: tool.Cooldown.CdInst;
         super(h, null);
         this.item = i;
         super.setBrutalityTier(tier);
@@ -25,25 +24,7 @@ class RepeledGrenade extends en.Grenade {
         this.gravity = 0.065 * 0.6;
         this.frict = 0.99;
         var cd2: tool.Cooldown = this.cd;
-        var var53: Float = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(369098752);
-        if (get2 == null || !(var53 < get2.frames) || !false) {
-            if (var53 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var53;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(369098752, var53);
-                    cd2.fastCheck.set(369098752, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(369098752, 0.5 * this.cd.baseFps, false);
         super.setPosPixel((g.cx + g.xr) * 24.0, (g.cy + g.yr) * 24.0 - g.hei * 0.5);
         this._level.fx.repeledGrenade(this);
     }

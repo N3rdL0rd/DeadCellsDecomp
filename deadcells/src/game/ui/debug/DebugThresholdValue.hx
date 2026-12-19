@@ -78,7 +78,6 @@ class DebugThresholdValueText {
     }
 
     public function updateText(): Void {
-        var var3: String;
         this.text.set_textColor(this.color);
         this.text.set_text(this.value > 1000 ? tool.utils.StringUtils.toHumanReadableSize(this.value) : Std.string(this.value));
     }

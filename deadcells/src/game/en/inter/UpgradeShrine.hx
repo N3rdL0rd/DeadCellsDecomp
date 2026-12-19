@@ -723,11 +723,6 @@ class UpgradeShrine extends en.Interactive {
         var e: HSprite;
         var var78: Float;
         var var99: Float;
-        var var25: Bool;
-        var var135: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var153: Bool;
         super.postUpdate();
         this.floatCpt += super.get_tmod();
         if (this.icon != null) {
@@ -776,38 +771,7 @@ class UpgradeShrine extends en.Interactive {
             e.posChanged = true;
             e.y = (this.cy + this.yr) * 24.0 - 23.0;
         }
-        if (this.item != null) {
-            var cd2: tool.Cooldown = this.cd;
-            var var128: Float = 0.06 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(423624704)) {
-                var25 = true;
-            } else {
-                var135 = Math.ffloor(var128 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(423624704);
-                if (get2 == null || !(var135 < get2.frames) || !false) {
-                    if (var135 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var135;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(423624704, var135);
-                            cd2.fastCheck.set(423624704, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var25 = false;
-            }
-            var153 = !var25;
-        } else {
-            var153 = false;
-        }
-        if (var153) {
+        if (this.item != null && !this.cd._hasSetF(423624704, 0.06 * this.cd.baseFps, false)) {
             this._level.fx.upgradeShrine((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - 40.8, this.getColor());
         }
     }

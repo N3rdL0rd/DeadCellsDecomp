@@ -154,7 +154,6 @@ class EtheralDoor extends en.inter.Door {
 
     public override function onCooldownEnd(k: String, idx: Int): Void {
         var random2: Int;
-        var cdInst: tool.Cooldown.CdInst;
         super.onCooldownEnd(k, idx);
         if (k == "destructionByQueen") {
             for (queen in (cast pr.Level.inlineL41(this._level.entitiesByClass, 53828) : Array<en.mob.boss.Queen>)) {
@@ -178,25 +177,7 @@ class EtheralDoor extends en.inter.Door {
                 }
             }
             var cd2: tool.Cooldown = this.cd;
-            var var47: Float = Math.ffloor((1.0 + Math.random()) * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1983905792);
-            if (get2 == null || !(var47 < get2.frames) || !false) {
-                if (var47 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var47;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(-1983905792, var47);
-                        cd2.fastCheck.set(-1983905792, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(-1983905792, (1.0 + Math.random()) * this.cd.baseFps, false);
         }
     }
 
@@ -435,16 +416,7 @@ class EtheralDoor extends en.inter.Door {
     public override function applyAttackResult(a: tool.atk.AttackData): Void {
         var var28: Entity;
         var var4: Int;
-        var cd2: tool.Cooldown;
-        var var9: Bool;
-        var var34: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var50: Bool;
         var cd3: tool.Cooldown;
-        var var65: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         if (this.shouldOneShot(a)) {
             super.disableBar();
             if (a.carrier != null) {
@@ -460,58 +432,10 @@ class EtheralDoor extends en.inter.Door {
             this.lastHitDir = var4;
             this.onDie();
         } else {
-            if (this._closed) {
-                cd2 = this.cd;
-                if (cd2.fastCheck.exists(-1535115264)) {
-                    var9 = true;
-                } else {
-                    var34 = Math.ffloor(1.0 * 1000.0) / 1000.0;
-                    get2 = cd2.fastCheck.get(-1535115264);
-                    if (get2 == null || !(var34 < get2.frames) || !false) {
-                        if (var34 <= 0.0 && get2 != null) {
-                            if (get2 != null) {
-                                cd2.cdList.remove(get2);
-                                get2.frames = 0.0;
-                                cd2.fastCheck.remove(get2.k);
-                            }
-                        } else {
-                            if (get2 != null) {
-                                get2.frames = var34;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(-1535115264, var34);
-                                cd2.fastCheck.set(-1535115264, cdInst);
-                                cd2.cdList.push(cdInst);
-                            }
-                        }
-                    }
-                    var9 = false;
-                }
-                var50 = !var9;
-            } else {
-                var50 = false;
-            }
-            if (var50) {
+            if (this._closed && !this.cd._hasSetF(-1535115264, 1.0, false)) {
                 if (this.item.hasAffix("ArmoredDoor")) {
                     cd3 = this.cd;
-                    var65 = Math.ffloor((0.06 + Math.random() * 0.06) * this.cd.baseFps * 1000.0) / 1000.0;
-                    get3 = cd3.fastCheck.get(413138944);
-                    if (get3 == null || !(var65 < get3.frames) || !false) {
-                        if (var65 <= 0.0 && get3 != null) {
-                            if (get3 != null) {
-                                cd3.cdList.remove(get3);
-                                get3.frames = 0.0;
-                                cd3.fastCheck.remove(get3.k);
-                            }
-                        } else {
-                            if (get3 != null) {
-                                get3.frames = var65;
-                            } else {
-                                cdInst2 = new tool.Cooldown.CdInst(413138944, var65);
-                                cd3.fastCheck.set(413138944, cdInst2);
-                                cd3.cdList.push(cdInst2);
-                            }
-                        }
-                    }
+                    cd3._setF(413138944, (0.06 + Math.random() * 0.06) * this.cd.baseFps, false);
                     this._level.fx.hitLines((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, -this.lastHitDir, 9220541, null);
                     if (a.hasTag(18) || a.source != null && a.carrier == null && !a.hasTag(14) && !a.hasTag(29)) {
                         a.source.bump(this.lastHitDir * 0.03, 0.0, null);

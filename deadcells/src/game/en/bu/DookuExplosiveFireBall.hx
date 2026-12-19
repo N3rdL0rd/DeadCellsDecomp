@@ -15,32 +15,13 @@ class DookuExplosiveFireBall extends en.Bullet {
     public var explosionRadius: Float;
 
     public function new(from: Entity, atk: tool.atk.AttackData, ang: Float, spd: Float, delay: Float, c: Int, scaleMultiplier: Float = 0.0) {
-        var cdInst: tool.Cooldown.CdInst;
         super(from, atk, ang, spd, null);
         this.color = c;
         this.scaleM = scaleMultiplier;
         this.radius = 6.0;
         this.explosionRadius = 2.9;
         var cd2: tool.Cooldown = this.cd;
-        var var33: Float = Math.ffloor(delay * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1551892480);
-        if (get2 == null || !(var33 < get2.frames) || !false) {
-            if (var33 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var33;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1551892480, var33);
-                    cd2.fastCheck.set(1551892480, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(1551892480, delay * this.cd.baseFps, false);
     }
 
     public override function init(): Void {
@@ -205,38 +186,8 @@ class DookuExplosiveFireBall extends en.Bullet {
     }
 
     public override function postUpdate(): Void {
-        var var9: Bool;
-        var cdInst: tool.Cooldown.CdInst;
-        var var22: Float;
-        var get2: tool.Cooldown.CdInst;
         super.postUpdate();
-        var cd2: tool.Cooldown = this.cd;
-        var var19: Float = 0.03 * this.cd.baseFps;
-        if (cd2.fastCheck.exists(423624704)) {
-            var9 = true;
-        } else {
-            var22 = Math.ffloor(var19 * 1000.0) / 1000.0;
-            get2 = cd2.fastCheck.get(423624704);
-            if (get2 == null || !(var22 < get2.frames) || !false) {
-                if (var22 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var22;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(423624704, var22);
-                        cd2.fastCheck.set(423624704, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
-            var9 = false;
-        }
-        if (!var9) {
+        if (!this.cd._hasSetF(423624704, 0.03 * this.cd.baseFps, false)) {
             this._level.fx.dookuMagicBall(this, Math.atan2(this.dy + this.bdy, this.dx + this.bdx), this.color, false, (this.sprScaleX + this.sprScaleY) * 0.5);
         }
     }

@@ -22,37 +22,13 @@ class Heart extends en.Loot {
     public var forbiddenFx: HSprite;
 
     public function new(lvl: pr.Level, x: Int, y: Int, big: Bool = false) {
-        var cdInst: tool.Cooldown.CdInst;
         this.big = false;
         super(lvl, x, y);
         this.big = big;
         var cd2: tool.Cooldown = this.cd;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(371195904);
-        if (get2 != null) {
-            cd2.cdList.remove(get2);
-            get2.frames = 0.0;
-            cd2.fastCheck.remove(get2.k);
-        }
+        cd2._unsetK(371195904);
         var cd3: tool.Cooldown = this.cd;
-        var var33: Float = Math.ffloor(0.2 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(371195904);
-        if (get3 == null || !(var33 < get3.frames) || !false) {
-            if (var33 <= 0.0 && get3 != null) {
-                if (get3 != null) {
-                    cd3.cdList.remove(get3);
-                    get3.frames = 0.0;
-                    cd3.fastCheck.remove(get3.k);
-                }
-            } else {
-                if (get3 != null) {
-                    get3.frames = var33;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(371195904, var33);
-                    cd3.fastCheck.set(371195904, cdInst);
-                    cd3.cdList.push(cdInst);
-                }
-            }
-        }
+        cd3._setF(371195904, 0.2 * this.cd.baseFps, false);
         this.pickDist = 1.3;
         this.tailColor = 16749082;
         this._level.fx.lootSpawn(this, 0.5, 1, cast(this.tailColor, Int));

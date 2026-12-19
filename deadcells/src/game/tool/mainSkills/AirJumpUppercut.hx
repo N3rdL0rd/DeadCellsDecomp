@@ -268,11 +268,7 @@ class AirJumpUppercut extends tool.mainSkills.AirJump {
         var var469: Float;
         var var471: Float;
         var hero5: en.Hero;
-        var cdInst: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
-        var cdInst3: tool.Cooldown.CdInst;
         var var599: User;
-        var cdInst4: tool.Cooldown.CdInst;
         var hero9: en.Hero;
         var var822: Bool;
         super.onStart();
@@ -507,66 +503,12 @@ class AirJumpUppercut extends tool.mainSkills.AirJump {
         this.hero.dy = -cast(this.skillInfos.props.power, Float);
         this.hero.dx = this.hero.dir * cast(this.skillInfos.props.power, Float) * cast(this.skillInfos.props.pct, Float);
         var cd2: tool.Cooldown = this.cd;
-        var var506: Float = Math.ffloor(0.6 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1226833920);
-        if (get2 == null || !(var506 < get2.frames) || !false) {
-            if (var506 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var506;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1226833920, var506);
-                    cd2.fastCheck.set(1226833920, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(1226833920, 0.6 * this.cd.baseFps, false);
         this.hero.tempFrict = 1.0;
         var heroCd: tool.Cooldown = this.hero.cd;
-        var var534: Float = Math.ffloor(0.6 * this.hero.cd.baseFps * 1000.0) / 1000.0;
-        var get3: tool.Cooldown.CdInst = heroCd.fastCheck.get(1231028224);
-        if (get3 == null || !(var534 < get3.frames) || !false) {
-            if (var534 <= 0.0 && get3 != null) {
-                if (get3 != null) {
-                    heroCd.cdList.remove(get3);
-                    get3.frames = 0.0;
-                    heroCd.fastCheck.remove(get3.k);
-                }
-            } else {
-                if (get3 != null) {
-                    get3.frames = var534;
-                } else {
-                    cdInst2 = new tool.Cooldown.CdInst(1231028224, var534);
-                    heroCd.fastCheck.set(1231028224, cdInst2);
-                    heroCd.cdList.push(cdInst2);
-                }
-            }
-        }
+        heroCd._setF(1231028224, 0.6 * this.hero.cd.baseFps, false);
         var heroCd2: tool.Cooldown = this.hero.cd;
-        var var565: Float = Math.ffloor(0.6 * this.hero.cd.baseFps * 1000.0) / 1000.0;
-        var get4: tool.Cooldown.CdInst = heroCd2.fastCheck.get(1233125376);
-        if (get4 == null || !(var565 < get4.frames) || !false) {
-            if (var565 <= 0.0 && get4 != null) {
-                if (get4 != null) {
-                    heroCd2.cdList.remove(get4);
-                    get4.frames = 0.0;
-                    heroCd2.fastCheck.remove(get4.k);
-                }
-            } else {
-                if (get4 != null) {
-                    get4.frames = var565;
-                } else {
-                    cdInst3 = new tool.Cooldown.CdInst(1233125376, var565);
-                    heroCd2.fastCheck.set(1233125376, cdInst3);
-                    heroCd2.cdList.push(cdInst3);
-                }
-            }
-        }
+        heroCd2._setF(1233125376, 0.6 * this.hero.cd.baseFps, false);
         this.hero.spr.get_anim().play("richterMode_upercut_start", null, null).play("richterMode_upercut_loop", 99999, true);
         this.hero.heroSignals.jumpSignal.dispatch(true);
         var hero6: en.Hero = this.hero;
@@ -582,25 +524,7 @@ class AirJumpUppercut extends tool.mainSkills.AirJump {
         if (Main.ME.options.holdToJump && super.get_airJumps() != 0) {
             this.blackboard.isHoldJumpLock = true;
             var cd3: tool.Cooldown = this.cd;
-            var var628: Float = Math.ffloor(this.holdDoubleJumpLock * this.cd.baseFps * 1000.0) / 1000.0;
-            var get5: tool.Cooldown.CdInst = cd3.fastCheck.get(1174405120);
-            if (get5 == null || !(var628 < get5.frames) || !false) {
-                if (var628 <= 0.0 && get5 != null) {
-                    if (get5 != null) {
-                        cd3.cdList.remove(get5);
-                        get5.frames = 0.0;
-                        cd3.fastCheck.remove(get5.k);
-                    }
-                } else {
-                    if (get5 != null) {
-                        get5.frames = var628;
-                    } else {
-                        cdInst4 = new tool.Cooldown.CdInst(1174405120, var628);
-                        cd3.fastCheck.set(1174405120, cdInst4);
-                        cd3.cdList.push(cdInst4);
-                    }
-                }
-            }
+            cd3._setF(1174405120, this.holdDoubleJumpLock * this.cd.baseFps, false);
         }
         this.hero.ignoreGround = null;
         var hero7: en.Hero = this.hero;
@@ -661,27 +585,12 @@ class AirJumpUppercut extends tool.mainSkills.AirJump {
 
     public function onEndJump(): Void {
         var cd2: tool.Cooldown = this.cd;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1226833920);
-        if (get2 != null) {
-            cd2.cdList.remove(get2);
-            get2.frames = 0.0;
-            cd2.fastCheck.remove(get2.k);
-        }
+        cd2._unsetK(1226833920);
         this.hero.tempFrict = -1.0;
         var heroCd: tool.Cooldown = this.hero.cd;
-        var get3: tool.Cooldown.CdInst = heroCd.fastCheck.get(1231028224);
-        if (get3 != null) {
-            heroCd.cdList.remove(get3);
-            get3.frames = 0.0;
-            heroCd.fastCheck.remove(get3.k);
-        }
+        heroCd._unsetK(1231028224);
         var heroCd2: tool.Cooldown = this.hero.cd;
-        var get4: tool.Cooldown.CdInst = heroCd2.fastCheck.get(1233125376);
-        if (get4 != null) {
-            heroCd2.cdList.remove(get4);
-            get4.frames = 0.0;
-            heroCd2.fastCheck.remove(get4.k);
-        }
+        heroCd2._unsetK(1233125376);
         if (this.hero.spr != null) {
             var anim: AnimManager = this.hero.spr.get_anim();
             if (!anim.destroyed && anim.stack.length > 0) {

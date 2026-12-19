@@ -215,8 +215,6 @@ class Minimoth extends en.Mob {
         var var42: Float;
         var var50: Float;
         var var26: Bool;
-        var var69: Float;
-        var get2: tool.Cooldown.CdInst;
         var cdInst: tool.Cooldown.CdInst;
         var var82: Bool;
         this._level.fx.behemothAttack(this_, x, 0.3);
@@ -237,25 +235,7 @@ class Minimoth extends en.Mob {
                 if (e1Cd.fastCheck.exists(var61)) {
                     var26 = true;
                 } else {
-                    var69 = Math.ffloor(var64 * 1000.0) / 1000.0;
-                    get2 = e1Cd.fastCheck.get(var61);
-                    if (get2 == null || !(var69 < get2.frames) || !false) {
-                        if (var69 <= 0.0 && get2 != null) {
-                            if (get2 != null) {
-                                e1Cd.cdList.remove(get2);
-                                get2.frames = 0.0;
-                                e1Cd.fastCheck.remove(get2.k);
-                            }
-                        } else {
-                            if (get2 != null) {
-                                get2.frames = var69;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(var61, var69);
-                                e1Cd.fastCheck.set(var61, cdInst);
-                                e1Cd.cdList.push(cdInst);
-                            }
-                        }
-                    }
+                    e1Cd._setF(var61, var64, false);
                     var26 = false;
                 }
                 var82 = !var26;
@@ -411,25 +391,7 @@ class Minimoth extends en.Mob {
         this.bump(this.dir * 0.2, -0.1, null);
         this.spr.get_anim().stopWithStateAnims();
         var arg0Cd: tool.Cooldown = this.cd;
-        var var62: Float = Math.ffloor(cast(this.rollInfo.props.duration, Float) * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(595591168);
-        if (get2 == null || !(var62 < get2.frames) || !false) {
-            if (var62 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    arg0Cd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    arg0Cd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var62;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(595591168, var62);
-                    arg0Cd.fastCheck.set(595591168, cdInst);
-                    arg0Cd.cdList.push(cdInst);
-                }
-            }
-        }
+        arg0Cd._setF(595591168, cast(this.rollInfo.props.duration, Float) * this.cd.baseFps, false);
         this.queueAttack(this.wave, false, null);
     };
     }
@@ -804,12 +766,7 @@ class Minimoth extends en.Mob {
             super.lookAt(this.aTarget);
         }
         var cd2: tool.Cooldown = this.cd;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(595591168);
-        if (get2 != null) {
-            cd2.cdList.remove(get2);
-            get2.frames = 0.0;
-            cd2.fastCheck.remove(get2.k);
-        }
+        cd2._unsetK(595591168);
         super.lockAiS(0.4);
     }
 

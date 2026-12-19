@@ -1376,25 +1376,7 @@ class ShopMimic extends en.Mob {
         this.jumpAway.dynOnChargeStart = function() {
         var cdInst: tool.Cooldown.CdInst;
         var arg0Cd: tool.Cooldown = this.cd;
-        var var24: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(1738539008);
-        if (get2 == null || !(var24 < get2.frames) || !false) {
-            if (var24 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    arg0Cd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    arg0Cd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var24;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1738539008, var24);
-                    arg0Cd.fastCheck.set(1738539008, cdInst);
-                    arg0Cd.cdList.push(cdInst);
-                }
-            }
-        }
+        arg0Cd._setF(1738539008, 99999.0 * this.cd.baseFps, false);
         this.teleJump.prepare(null);
         this.delayer.addS(null, () -> this.jumpAway.playReleaseSfx(null, null, false, 0.0, null), this.teleJumpInf.charge);
     };
@@ -1403,12 +1385,7 @@ class ShopMimic extends en.Mob {
             this.lockAiS(this.jumpAwayInf.lockAiAfter * 2.0);
             this.delayer.addS(null, () -> (this.rangedDeckDh.getScoredRandom(Lib.rnd) : OldSkill).prepare(null), this.jumpAwayInf.lockAiAfter);
             var arg0Cd: tool.Cooldown = this.cd;
-            var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(1738539008);
-            if (get2 != null) {
-                arg0Cd.cdList.remove(get2);
-                get2.frames = 0.0;
-                arg0Cd.fastCheck.remove(get2.k);
-            }
+            arg0Cd._unsetK(1738539008);
         }
     };
         this.walkBounceInf = super.getOldSkillInfos("walkBounce");
@@ -1756,35 +1733,8 @@ class ShopMimic extends en.Mob {
         this.setAffectS(100, var71, this.__uid, null);
     };
             this.bAtkShield.dynOnCharging = function(_arg: Float) {
-        var var10: Bool;
         var cdInst: tool.Cooldown.CdInst;
-        var arg0Cd: tool.Cooldown = this.cd;
-        var var22: Float = 0.03 * this.cd.baseFps;
-        if (arg0Cd.fastCheck.exists(1740636160)) {
-            var10 = true;
-        } else {
-            var var25: Float = Math.ffloor(var22 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(1740636160);
-            if (get2 == null || !(var25 < get2.frames) || !false) {
-                if (var25 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        arg0Cd.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        arg0Cd.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var25;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(1740636160, var25);
-                        arg0Cd.fastCheck.set(1740636160, cdInst);
-                        arg0Cd.cdList.push(cdInst);
-                    }
-                }
-            }
-            var10 = false;
-        }
-        if (!var10) {
+        if (!this.cd._hasSetF(1740636160, 0.03 * this.cd.baseFps, false)) {
             this._level.fx.frontShield(this, cast(this.bAtkShieldInf.props.width, Float) * 24.0, 11184895);
         }
     };
@@ -2555,28 +2505,9 @@ class ShopMimic extends en.Mob {
     }
 
     public override function onLand(floors: Float): Void {
-        var cdInst: tool.Cooldown.CdInst;
         super.onLand(floors);
         var cd2: tool.Cooldown = this.cd;
-        var var19: Float = Math.ffloor(0.1 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(65011712);
-        if (get2 == null || !(var19 < get2.frames) || !false) {
-            if (var19 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var19;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(65011712, var19);
-                    cd2.fastCheck.set(65011712, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(65011712, 0.1 * this.cd.baseFps, false);
         this.landCount++;
     }
 

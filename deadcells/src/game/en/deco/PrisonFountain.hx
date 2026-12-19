@@ -126,9 +126,6 @@ class PrisonFountain extends en.Deco {
         var var67: Float;
         var eBmp3: h2d.Bitmap;
         var var90: Float;
-        var var24: Bool;
-        var cdInst: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         super.postUpdate();
         var i: Int = 0;
         for (e in this.waters) {
@@ -152,57 +149,13 @@ class PrisonFountain extends en.Deco {
             eBmp3.rotation = -1.57 + var90;
             i++;
         }
-        var cd2: tool.Cooldown = this.cd;
-        var var95: Float = 0.15 * this.cd.baseFps;
-        if (cd2.fastCheck.exists(411041792)) {
-            var24 = true;
-        } else {
-            var var102: Float = Math.ffloor(var95 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(411041792);
-            if (get2 == null || !(var102 < get2.frames) || !false) {
-                if (var102 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var102;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(411041792, var102);
-                        cd2.fastCheck.set(411041792, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
-            var24 = false;
-        }
-        if (!var24) {
+        if (!this.cd._hasSetF(411041792, 0.15 * this.cd.baseFps, false)) {
             this._level.fx.waterSmallHit((this.cx + this.xr) * 24.0 - this.dir * 2, this.waterSurfaceY);
             this._level.fx.waterSpout((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 + 24.0, -this.dir, 12300243);
         }
         if (!this.cd.fastCheck.exists(1124073472) && this.waterSurfaceY - ((this.cy + this.yr) * 24.0 - this.hei * 0.5) >= 144.0) {
             var cd3: tool.Cooldown = this.cd;
-            var var184: Float = Math.ffloor((0.15 + Math.random() * 0.25) * this.cd.baseFps * 1000.0) / 1000.0;
-            var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(1124073472);
-            if (get3 == null || !(var184 < get3.frames) || !false) {
-                if (var184 <= 0.0 && get3 != null) {
-                    if (get3 != null) {
-                        cd3.cdList.remove(get3);
-                        get3.frames = 0.0;
-                        cd3.fastCheck.remove(get3.k);
-                    }
-                } else {
-                    if (get3 != null) {
-                        get3.frames = var184;
-                    } else {
-                        cdInst2 = new tool.Cooldown.CdInst(1124073472, var184);
-                        cd3.fastCheck.set(1124073472, cdInst2);
-                        cd3.cdList.push(cdInst2);
-                    }
-                }
-            }
+            cd3._setF(1124073472, (0.15 + Math.random() * 0.25) * this.cd.baseFps, false);
             this._level.fx.waterHeavyHit((this.cx + this.xr) * 24.0 + Math.random() * 4.0 * (Std.random(2) * 2 - 1) - this.dir * 2, this.waterSurfaceY);
         }
     }
@@ -226,39 +179,11 @@ class PrisonFountain extends en.Deco {
     }
 
     public override function fixedUpdate(): Void {
-        var var9: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         var var73: Float;
         var var92: Float;
         var var22: Bool;
         super.fixedUpdate();
-        var cd2: tool.Cooldown = this.cd;
-        var var25: Float = 0.1 * this.cd.baseFps;
-        if (cd2.fastCheck.exists(1126170624)) {
-            var9 = true;
-        } else {
-            var var28: Float = Math.ffloor(var25 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1126170624);
-            if (get2 == null || !(var28 < get2.frames) || !false) {
-                if (var28 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var28;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(1126170624, var28);
-                        cd2.fastCheck.set(1126170624, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
-            var9 = false;
-        }
-        if (var9) {
+        if (this.cd._hasSetF(1126170624, 0.1 * this.cd.baseFps, false)) {
             for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 60929) : Array<en.Hero>)) {
                 if ((e.cy + e.yr) * 24.0 - e.hei * 0.5 >= (this.cy + this.yr) * 24.0 - this.hei * 0.5 + 20.0) {
                     var73 = e.get_headY() + 5.0;

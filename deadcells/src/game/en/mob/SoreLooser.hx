@@ -246,7 +246,6 @@ class SoreLooser extends en.Mob {
         var var57: Int;
         var pf: Platform;
         var var64: Float;
-        var cdInst: tool.Cooldown.CdInst;
         this.setPosPixel(this.jumpData.jumpTo.x, this.jumpData.jumpTo.y);
         var var39: Float = 0.15 * this.dir;
         if (this.life > 0 && !this.destroyed) {
@@ -271,19 +270,9 @@ class SoreLooser extends en.Mob {
         }
         this.teleJump.playHitSfx(null, null, false, 0.0, null);
         var arg0Cd: tool.Cooldown = this.cd;
-        var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(73400320);
-        if (get2 != null) {
-            arg0Cd.cdList.remove(get2);
-            get2.frames = 0.0;
-            arg0Cd.fastCheck.remove(get2.k);
-        }
+        arg0Cd._unsetK(73400320);
         var arg0Cd2: tool.Cooldown = this.cd;
-        var get3: tool.Cooldown.CdInst = arg0Cd2.fastCheck.get(511705088);
-        if (get3 != null) {
-            arg0Cd2.cdList.remove(get3);
-            get3.frames = 0.0;
-            arg0Cd2.fastCheck.remove(get3.k);
-        }
+        arg0Cd2._unsetK(511705088);
         this.setDepth(Const.DP_ROOM_MAIN);
         this.collisionMode = CollisionMode.Normal;
         this.hasGravity = true;
@@ -291,25 +280,7 @@ class SoreLooser extends en.Mob {
         this.teleJump.startCooldown(null);
         this.lockAiS(this.teleJump.infos.lockAiAfter);
         var arg0Cd3: tool.Cooldown = this.cd;
-        var var103: Float = Math.ffloor(this.teleJump.infos.lockAiAfter * 0.5 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get4: tool.Cooldown.CdInst = arg0Cd3.fastCheck.get(65011712);
-        if (get4 == null || !(var103 < get4.frames) || !false) {
-            if (var103 <= 0.0 && get4 != null) {
-                if (get4 != null) {
-                    arg0Cd3.cdList.remove(get4);
-                    get4.frames = 0.0;
-                    arg0Cd3.fastCheck.remove(get4.k);
-                }
-            } else {
-                if (get4 != null) {
-                    get4.frames = var103;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(65011712, var103);
-                    arg0Cd3.fastCheck.set(65011712, cdInst);
-                    arg0Cd3.cdList.push(cdInst);
-                }
-            }
-        }
+        arg0Cd3._setF(65011712, this.teleJump.infos.lockAiAfter * 0.5 * this.cd.baseFps, false);
         this.teleJump.onJumpEndCallback();
     };
         var var10: hl.types.ArrayObj<tool.skill.Skill> = (cast (ArrayStd.shuffle((cast this.skills : Array<Dynamic>), null)) : hl.types.ArrayObj<tool.skill.Skill>);

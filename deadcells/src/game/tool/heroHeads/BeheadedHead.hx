@@ -97,9 +97,6 @@ class BeheadedHead extends tool.HeroHead {
         var var16: Null<Float>;
         var var56: Int;
         var cd2: tool.Cooldown;
-        var var97: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         super.updateHeadFx(ftime);
         var homuncSkill: tool.mainSkills.Homunculus = (cast this.hero.mainSkillsManager.getMainSkill(tool.mainSkills.Homunculus) : tool.mainSkills.Homunculus);
         if (this.customHeadSpr != null) {
@@ -130,25 +127,7 @@ class BeheadedHead extends tool.HeroHead {
             }
             if (this.eye.visible && !this.cd.fastCheck.exists(1558183936) && homuncSkill != null && (!homuncSkill.isEnabled() || homuncSkill.canUse())) {
                 cd2 = this.cd;
-                var97 = Math.ffloor((3.0 + Math.random() * 12.0) * this.cd.baseFps * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(1558183936);
-                if (get2 == null || !(var97 < get2.frames) || !false) {
-                    if (var97 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var97;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(1558183936, var97);
-                            cd2.fastCheck.set(1558183936, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
+                cd2._setF(1558183936, (3.0 + Math.random() * 12.0) * this.cd.baseFps, false);
                 super.eyeShine(16760576);
             }
         }

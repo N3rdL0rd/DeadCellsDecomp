@@ -2783,9 +2783,6 @@ class Active extends Entity {
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         var var15: haxe.ds.IntMap<en.Active.DeltaCell>;
-        var input3: haxe.io.Bytes;
-        var inPos3: Int;
-        var var36: Int;
         var k0: Int;
         var v0: en.Active.DeltaCell;
         super.unserialize(__ctx);

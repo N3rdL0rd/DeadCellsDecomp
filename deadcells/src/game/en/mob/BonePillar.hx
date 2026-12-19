@@ -134,28 +134,9 @@ class BonePillar extends en.Mob {
         var startY: Float;
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob((switch (inf) { case __ClosureCtx_12498.Ctx(_, __param): __param; }), (switch (inf) { case __ClosureCtx_12498.Ctx(__param, _): __param; }).power, null);
         a.onHit = function(this_: Entity, f: Entity) {
-        var cdInst: tool.Cooldown.CdInst;
         var fCd: tool.Cooldown = f.cd;
         var var20: Int = 1690304512 | ((switch (inf) { case __ClosureCtx_12498.Ctx(_, __param): __param; }).__uid & 2097151);
-        var var23: Float = Math.ffloor(f.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = fCd.fastCheck.get(var20);
-        if (get2 == null || !(var23 < get2.frames) || !false) {
-            if (var23 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    fCd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    fCd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var23;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(var20, var23);
-                    fCd.fastCheck.set(var20, cdInst);
-                    fCd.cdList.push(cdInst);
-                }
-            }
-        }
+        fCd._setF(var20, f.cd.baseFps, false);
     };
         var atkDir2: Int = (switch (inf) { case __ClosureCtx_12498.Ctx(_, __param): __param; }).atkDir;
         if (atkDir2 == 1) {

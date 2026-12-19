@@ -112,11 +112,6 @@ class RichterDodge extends tool.mainSkills.Dodge {
 
     public override function activePostUpdate(): Void {
         var var9: Bool;
-        var var11: Bool;
-        var var33: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var51: Bool;
         var var2: Float = 1.0 - this.cd._getRatio(721420288);
         if (var2 > 0.2) {
             var get2: tool.Cooldown.CdInst = this.cd.fastCheck.get(721420288);
@@ -130,37 +125,7 @@ class RichterDodge extends tool.mainSkills.Dodge {
         } else {
             var9 = false;
         }
-        if (var9) {
-            var cd2: tool.Cooldown = this.cd;
-            if (cd2.fastCheck.exists(1239416832)) {
-                var11 = true;
-            } else {
-                var33 = Math.ffloor(2.0 * 1000.0) / 1000.0;
-                get3 = cd2.fastCheck.get(1239416832);
-                if (get3 == null || !(var33 < get3.frames) || !false) {
-                    if (var33 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            cd2.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            cd2.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var33;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(1239416832, var33);
-                            cd2.fastCheck.set(1239416832, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var11 = false;
-            }
-            var51 = !var11;
-        } else {
-            var51 = false;
-        }
-        if (var51) {
+        if (var9 && !this.cd._hasSetF(1239416832, 2.0, false)) {
             this.createOnionSkin(this.skillInfos.props.alpha, this.skillInfos.props.duration3);
         }
     }
@@ -498,12 +463,7 @@ class RichterDodge extends tool.mainSkills.Dodge {
             }
         }
         var cd2: tool.Cooldown = this.cd;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1241513984);
-        if (get2 != null) {
-            cd2.cdList.remove(get2);
-            get2.frames = 0.0;
-            cd2.fastCheck.remove(get2.k);
-        }
+        cd2._unsetK(1241513984);
         var hero7: en.Hero = this.hero;
         if (hero7.collisionMode != CollisionMode.Ladder && hero7.collisionMode != CollisionMode.WallGrab) {
             var640 = false;
@@ -904,12 +864,7 @@ class RichterDodge extends tool.mainSkills.Dodge {
         var hero2: en.Hero = this.hero;
         hero2.dx *= 0.5;
         var heroCd: tool.Cooldown = this.hero.cd;
-        var get2: tool.Cooldown.CdInst = heroCd.fastCheck.get(0);
-        if (get2 != null) {
-            heroCd.cdList.remove(get2);
-            get2.frames = 0.0;
-            heroCd.fastCheck.remove(get2.k);
-        }
+        heroCd._unsetK(0);
         super.onCancel();
     }
 
@@ -960,49 +915,11 @@ class RichterDodge extends tool.mainSkills.Dodge {
     }
 
     public function extendDodgeRoll(sec: Float): Void {
-        var cdInst: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         this.hero.setAffectS(3, sec);
         var cd2: tool.Cooldown = this.cd;
-        var var21: Float = Math.ffloor(sec * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(721420288);
-        if (get2 == null || !(var21 < get2.frames) || !false) {
-            if (var21 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var21;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(721420288, var21);
-                    cd2.fastCheck.set(721420288, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(721420288, sec * this.cd.baseFps, false);
         var cd3: tool.Cooldown = this.cd;
-        var var43: Float = Math.ffloor(sec * this.cd.baseFps * 1000.0) / 1000.0;
-        var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(719323136);
-        if (get3 == null || !(var43 < get3.frames) || !false) {
-            if (var43 <= 0.0 && get3 != null) {
-                if (get3 != null) {
-                    cd3.cdList.remove(get3);
-                    get3.frames = 0.0;
-                    cd3.fastCheck.remove(get3.k);
-                }
-            } else {
-                if (get3 != null) {
-                    get3.frames = var43;
-                } else {
-                    cdInst2 = new tool.Cooldown.CdInst(719323136, var43);
-                    cd3.fastCheck.set(719323136, cdInst2);
-                    cd3.cdList.push(cdInst2);
-                }
-            }
-        }
+        cd3._setF(719323136, sec * this.cd.baseFps, false);
         this.hero.disableRepellingForS(sec, null);
     }
 
@@ -1018,27 +935,8 @@ class RichterDodge extends tool.mainSkills.Dodge {
     }
 
     public function onBackpackWeaponHit(weapon: tool.Cooldown.Weapon, target: Entity): Void {
-        var cdInst: tool.Cooldown.CdInst;
         var targetCd: tool.Cooldown = target.cd;
-        var var20: Float = Math.ffloor(this.cooldown * target.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = targetCd.fastCheck.get(1237319680);
-        if (get2 == null || !(var20 < get2.frames) || !false) {
-            if (var20 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    targetCd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    targetCd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var20;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1237319680, var20);
-                    targetCd.fastCheck.set(1237319680, cdInst);
-                    targetCd.cdList.push(cdInst);
-                }
-            }
-        }
+        targetCd._setF(1237319680, this.cooldown * target.cd.baseFps, false);
     }
 
     public override function onAffectChange(x: Int, isActive: Bool): Void {

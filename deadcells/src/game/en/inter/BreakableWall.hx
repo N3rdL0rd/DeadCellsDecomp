@@ -301,11 +301,6 @@ class BreakableWall extends en.Interactive {
         var x: Float;
         var var12: HSprite;
         var random2: Float;
-        var var22: Bool;
-        var var98: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var116: Bool;
         super.postUpdate();
         if (this.shake > 0.0) {
             var blocksLength: Int = this.blocks.length;
@@ -326,38 +321,7 @@ class BreakableWall extends en.Interactive {
         if (this.glowRatio >= Math.PI) {
             this.glowRatio = 0.0;
         }
-        if (!this.cd.fastCheck.exists(394264576)) {
-            var cd2: tool.Cooldown = this.cd;
-            var var90: Float = 0.1 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(408944640)) {
-                var22 = true;
-            } else {
-                var98 = Math.ffloor(var90 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(408944640);
-                if (get2 == null || !(var98 < get2.frames) || !false) {
-                    if (var98 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var98;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(408944640, var98);
-                            cd2.fastCheck.set(408944640, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var22 = false;
-            }
-            var116 = !var22;
-        } else {
-            var116 = false;
-        }
-        if (var116) {
+        if (!this.cd.fastCheck.exists(394264576) && !this.cd._hasSetF(408944640, 0.1 * this.cd.baseFps, false)) {
             var colorData: { @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; } = this.canGlow.getGlowData(0);
             var colorDataKey: Null<Int> = colorData.key;
             var canGlowInner22: Int = this.canGlowInner2;

@@ -68,7 +68,6 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public var sbFx: HSpriteBatch;
 
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
-        var cdInst: tool.Cooldown.CdInst;
         var var108: Int;
         var var29: LevelMap;
         var eCx: Int;
@@ -108,25 +107,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         super.setAffectResist(133, 1.0);
         super.setAffectResist(8, 1.0);
         var cd2: tool.Cooldown = this.cd;
-        var var82: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(157286400);
-        if (get2 == null || !(var82 < get2.frames) || !false) {
-            if (var82 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var82;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(157286400, var82);
-                    cd2.fastCheck.set(157286400, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(157286400, 99999.0 * this.cd.baseFps, false);
         for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 56619) : Array<en.ltrap.UnstablePF>)) {
             if (e._level == null) {
                 var108 = -1;
@@ -902,25 +883,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
             this._level.fx.customMask((r >= 0.4 ? 16762368 : 14688031), cast(var26, Float), 0.04, cast(var27, Float), cast(var27, Float) * 1.5, null);
             var arg0Cd2: tool.Cooldown = this.cd;
-            var var105: Float = Math.ffloor((0.15 + Math.random() * 0.1) * this.cd.baseFps * 1000.0) / 1000.0;
-            var get3: tool.Cooldown.CdInst = arg0Cd2.fastCheck.get(1849688064);
-            if (get3 == null || !(var105 < get3.frames) || !false) {
-                if (var105 <= 0.0 && get3 != null) {
-                    if (get3 != null) {
-                        arg0Cd2.cdList.remove(get3);
-                        get3.frames = 0.0;
-                        arg0Cd2.fastCheck.remove(get3.k);
-                    }
-                } else {
-                    if (get3 != null) {
-                        get3.frames = var105;
-                    } else {
-                        cdInst2 = new tool.Cooldown.CdInst(1849688064, var105);
-                        arg0Cd2.fastCheck.set(1849688064, cdInst2);
-                        arg0Cd2.cdList.push(cdInst2);
-                    }
-                }
-            }
+            arg0Cd2._setF(1849688064, (0.15 + Math.random() * 0.1) * this.cd.baseFps, false);
         }
     };
         atk8.dynOnChargeComplete = () -> {
@@ -1013,25 +976,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
         }
         var arg0Cd2: tool.Cooldown = this.cd;
-        var var43: Float = Math.ffloor(0.9 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get3: tool.Cooldown.CdInst = arg0Cd2.fastCheck.get(1853882368);
-        if (get3 == null || !(var43 < get3.frames) || !false) {
-            if (var43 <= 0.0 && get3 != null) {
-                if (get3 != null) {
-                    arg0Cd2.cdList.remove(get3);
-                    get3.frames = 0.0;
-                    arg0Cd2.fastCheck.remove(get3.k);
-                }
-            } else {
-                if (get3 != null) {
-                    get3.frames = var43;
-                } else {
-                    cdInst2 = new tool.Cooldown.CdInst(1853882368, var43);
-                    arg0Cd2.fastCheck.set(1853882368, cdInst2);
-                    arg0Cd2.cdList.push(cdInst2);
-                }
-            }
-        }
+        arg0Cd2._setF(1853882368, 0.9 * this.cd.baseFps, false);
         var get4: tool.Cooldown.CdInst = this.cd.fastCheck.get(134217728);
         if (get4 == null) {
             var68 = 0.0;
@@ -1325,7 +1270,6 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var10: Bool;
         var cdInst: tool.Cooldown.CdInst;
         var var19: LevelMap;
-        var var24: Bool;
         var cdInst2: tool.Cooldown.CdInst;
         var arg0Cd: tool.Cooldown = this.cd;
         var var32: Float = 0.06 * this.cd.baseFps;
@@ -1364,33 +1308,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             fx2.khRaiseStones(this, var54 * 24.0, (var19.getGroundY(this.cx, this.cy) + 1) * 24, 150.0, 10197186);
         }
         this.dy = 0.3 * (this.playZone.walkY - 8.5 - this.cy) / 24.0;
-        var arg0Cd2: tool.Cooldown = this.cd;
-        var var85: Float = (0.06 + Math.random() * 0.09) * this.cd.baseFps;
-        if (arg0Cd2.fastCheck.exists(1860173824)) {
-            var24 = true;
-        } else {
-            var var93: Float = Math.ffloor(var85 * 1000.0) / 1000.0;
-            var get3: tool.Cooldown.CdInst = arg0Cd2.fastCheck.get(1860173824);
-            if (get3 == null || !(var93 < get3.frames) || !false) {
-                if (var93 <= 0.0 && get3 != null) {
-                    if (get3 != null) {
-                        arg0Cd2.cdList.remove(get3);
-                        get3.frames = 0.0;
-                        arg0Cd2.fastCheck.remove(get3.k);
-                    }
-                } else {
-                    if (get3 != null) {
-                        get3.frames = var93;
-                    } else {
-                        cdInst2 = new tool.Cooldown.CdInst(1860173824, var93);
-                        arg0Cd2.fastCheck.set(1860173824, cdInst2);
-                        arg0Cd2.cdList.push(cdInst2);
-                    }
-                }
-            }
-            var24 = false;
-        }
-        if (!var24) {
+        if (!this.cd._hasSetF(1860173824, (0.06 + Math.random() * 0.09) * this.cd.baseFps, false)) {
             var fx3: Fx = this._level.fx;
             var var25: Null<Float> = 0.05 + Math.random() * 0.05;
             var var26: Null<Float> = 0.1;
@@ -1428,25 +1346,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         } else {
             var53 = cast(inf13.props.duration2, Float);
         }
-        var var64: Float = Math.ffloor(var53 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1862270976);
-        if (get2 == null || !(var64 < get2.frames) || !false) {
-            if (var64 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var64;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1862270976, var64);
-                    cd2.fastCheck.set(1862270976, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(1862270976, var53 * this.cd.baseFps, false);
         return;
     };
     }
@@ -1806,28 +1706,9 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public override function queueAttack(a: tool.skill.OldMobSkill, requiresTarget: Bool, data: Null<Int>): Void {
-        var cdInst: tool.Cooldown.CdInst;
         super.queueAttack(a, requiresTarget, data);
         var cd2: tool.Cooldown = this.cd;
-        var var21: Float = Math.ffloor(99.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(327155712);
-        if (get2 == null || !(var21 < get2.frames) || !false) {
-            if (var21 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var21;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(327155712, var21);
-                    cd2.fastCheck.set(327155712, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(327155712, 99.0 * this.cd.baseFps, false);
     }
 
     public override function applyAttackResult(a: tool.atk.AttackData): Void {
@@ -3656,13 +3537,6 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public function stompHit(inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, scx: Float, scy: Int): Void {
         var e: tool.Team.TeamIterator;
         var e1: Entity;
-        var e1Cd: tool.Cooldown;
-        var var102: Float;
-        var var36: Bool;
-        var var108: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var124: Bool;
         var a: tool.atk.AttackData;
         var var131: Int;
         if (inf.props.distance != null) {
@@ -3684,38 +3558,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             e1 = e.next();
             if (e1.life > 0 && !e1.destroyed && e1.canBeHitBy(this) && !(e1.cy + this.yr < scy)) {
                 var var94: Float = (e1.cx + e1.xr) * 24.0 - scx * 24.0;
-                if ((var94 < 0.0 ? -var94 : var94) <= 48.0) {
-                    e1Cd = e1.cd;
-                    var102 = cast(inf.props.effectCD, Float) * e1.cd.baseFps;
-                    if (e1Cd.fastCheck.exists(1386217472)) {
-                        var36 = true;
-                    } else {
-                        var108 = Math.ffloor(var102 * 1000.0) / 1000.0;
-                        get2 = e1Cd.fastCheck.get(1386217472);
-                        if (get2 == null || !(var108 < get2.frames) || !false) {
-                            if (var108 <= 0.0 && get2 != null) {
-                                if (get2 != null) {
-                                    e1Cd.cdList.remove(get2);
-                                    get2.frames = 0.0;
-                                    e1Cd.fastCheck.remove(get2.k);
-                                }
-                            } else {
-                                if (get2 != null) {
-                                    get2.frames = var108;
-                                } else {
-                                    cdInst = new tool.Cooldown.CdInst(1386217472, var108);
-                                    e1Cd.fastCheck.set(1386217472, cdInst);
-                                    e1Cd.cdList.push(cdInst);
-                                }
-                            }
-                        }
-                        var36 = false;
-                    }
-                    var124 = !var36;
-                } else {
-                    var124 = false;
-                }
-                if (var124) {
+                if ((var94 < 0.0 ? -var94 : var94) <= 48.0 && !e1.cd._hasSetF(1386217472, cast(inf.props.effectCD, Float) * e1.cd.baseFps, false)) {
                     a = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
                     a.addTag(7);
                     a.addTag(9);
@@ -3786,28 +3629,9 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public override function postUpdate(): Void {
-        var var19: Bool;
-        var var70: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var88: Bool;
-        var var123: Bool;
-        var var128: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst3: tool.Cooldown.CdInst;
-        var var148: Bool;
-        var var162: Bool;
-        var var167: Float;
-        var get4: tool.Cooldown.CdInst;
-        var cdInst4: tool.Cooldown.CdInst;
-        var var187: Bool;
         var var200: Float;
         var var205: Bool;
         var var212: Float;
-        var var29: Bool;
-        var var227: Float;
-        var get7: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var get8: tool.Cooldown.CdInst;
         var var253: Float;
         super.postUpdate();
@@ -3822,110 +3646,17 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         } else {
             super.set_sprAlpha(this.sprAlpha + (0.4 - this.sprAlpha) * 0.03);
         }
-        if (this.affects[96].length > 0) {
-            var cd2: tool.Cooldown = this.cd;
-            var var64: Float = 0.03 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(1874853888)) {
-                var19 = true;
-            } else {
-                var70 = Math.ffloor(var64 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(1874853888);
-                if (get2 == null || !(var70 < get2.frames) || !false) {
-                    if (var70 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var70;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(1874853888, var70);
-                            cd2.fastCheck.set(1874853888, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var19 = false;
-            }
-            var88 = !var19;
-        } else {
-            var88 = false;
-        }
-        if (var88) {
+        if (this.affects[96].length > 0 && !this.cd._hasSetF(1874853888, 0.03 * this.cd.baseFps, false)) {
             if (this.cd.fastCheck.exists(134217728) && !this.cd.fastCheck.exists(1845493760)) {
                 this._level.fx.khFrontShieldCharge(this, 67.19999999999999, 16767232, 14104348);
             } else {
                 this._level.fx.khFrontShield(this, 24.0, (super.isChargingSkill("shieldCharge") ? 16089098 : 3115216));
             }
         }
-        if (this.cd.fastCheck.exists(134217728) && !this.cd.fastCheck.exists(1845493760)) {
-            var cd3: tool.Cooldown = this.cd;
-            var var119: Float = 0.03 * this.cd.baseFps;
-            if (cd3.fastCheck.exists(1876951040)) {
-                var123 = true;
-            } else {
-                var128 = Math.ffloor(var119 * 1000.0) / 1000.0;
-                get3 = cd3.fastCheck.get(1876951040);
-                if (get3 == null || !(var128 < get3.frames) || !false) {
-                    if (var128 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            cd3.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            cd3.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var128;
-                        } else {
-                            cdInst3 = new tool.Cooldown.CdInst(1876951040, var128);
-                            cd3.fastCheck.set(1876951040, cdInst3);
-                            cd3.cdList.push(cdInst3);
-                        }
-                    }
-                }
-                var123 = false;
-            }
-            var148 = !var123;
-        } else {
-            var148 = false;
-        }
-        if (var148) {
+        if (this.cd.fastCheck.exists(134217728) && !this.cd.fastCheck.exists(1845493760) && !this.cd._hasSetF(1876951040, 0.03 * this.cd.baseFps, false)) {
             this._level.fx.khSparkTrail(this);
         }
-        if (this.action == en.mob.boss.KHAction.KH_OutOfCombat) {
-            var cd4: tool.Cooldown = this.cd;
-            var var158: Float = 0.03 * this.cd.baseFps;
-            if (cd4.fastCheck.exists(1879048192)) {
-                var162 = true;
-            } else {
-                var167 = Math.ffloor(var158 * 1000.0) / 1000.0;
-                get4 = cd4.fastCheck.get(1879048192);
-                if (get4 == null || !(var167 < get4.frames) || !false) {
-                    if (var167 <= 0.0 && get4 != null) {
-                        if (get4 != null) {
-                            cd4.cdList.remove(get4);
-                            get4.frames = 0.0;
-                            cd4.fastCheck.remove(get4.k);
-                        }
-                    } else {
-                        if (get4 != null) {
-                            get4.frames = var167;
-                        } else {
-                            cdInst4 = new tool.Cooldown.CdInst(1879048192, var167);
-                            cd4.fastCheck.set(1879048192, cdInst4);
-                            cd4.cdList.push(cdInst4);
-                        }
-                    }
-                }
-                var162 = false;
-            }
-            var187 = !var162;
-        } else {
-            var187 = false;
-        }
-        if (var187) {
+        if (this.action == en.mob.boss.KHAction.KH_OutOfCombat && !this.cd._hasSetF(1879048192, 0.03 * this.cd.baseFps, false)) {
             this._level.fx.khOutOfCombat(this, 5165995, 9069504);
         }
         if (this.action == en.mob.boss.KHAction.KH_OutOfCombat) {
@@ -3948,32 +3679,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             } else {
                 var212 = get6.frames;
             }
-            var var219: Float = (var212 / this.cd.baseFps <= 3.0 ? 0.2 : 1.0) * cd6.baseFps;
-            if (cd5.fastCheck.exists(1881145344)) {
-                var29 = true;
-            } else {
-                var227 = Math.ffloor(var219 * 1000.0) / 1000.0;
-                get7 = cd5.fastCheck.get(1881145344);
-                if (get7 == null || !(var227 < get7.frames) || !false) {
-                    if (var227 <= 0.0 && get7 != null) {
-                        if (get7 != null) {
-                            cd5.cdList.remove(get7);
-                            get7.frames = 0.0;
-                            cd5.fastCheck.remove(get7.k);
-                        }
-                    } else {
-                        if (get7 != null) {
-                            get7.frames = var227;
-                        } else {
-                            cdInst2 = new tool.Cooldown.CdInst(1881145344, var227);
-                            cd5.fastCheck.set(1881145344, cdInst2);
-                            cd5.cdList.push(cdInst2);
-                        }
-                    }
-                }
-                var29 = false;
-            }
-            if (!var29) {
+            if (!cd5._hasSetF(1881145344, (var212 / this.cd.baseFps <= 3.0 ? 0.2 : 1.0) * cd6.baseFps, false)) {
                 super.set_sprAlpha(1.0);
                 get8 = this.cd.fastCheck.get(1862270976);
                 if (get8 == null) {
@@ -3990,12 +3696,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public function onElitesDone(): Void {
         this.combatPhase++;
         var cd2: tool.Cooldown = this.cd;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1862270976);
-        if (get2 != null) {
-            cd2.cdList.remove(get2);
-            get2.frames = 0.0;
-            cd2.fastCheck.remove(get2.k);
-        }
+        cd2._unsetK(1862270976);
         this.hasGravity = true;
         this.setAction(en.mob.boss.KHAction.KH_Wait);
         this.setTopFloorState(false);
@@ -4049,13 +3750,6 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public override function fixedUpdate(): Void {
-        var cd2: tool.Cooldown;
-        var var99: Float;
-        var var9: Bool;
-        var var103: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var117: Bool;
         var combatPhase2: Int;
         var var144: Float;
         var segInfos: { var attachOffX: Float; var attachOffY: Float; @:optional var color: Null<Int>; var cosOffset: Float; var count: Int; @:optional var extraSprLength: Null<Int>; var friction: Float; var gravity: Float; var maxLength: Float; var minLength: Float; var onFront: Bool; @:optional var props: { @:optional var backColor: Null<Int>; @:optional var customAttach: String; @:optional var depthScaleFactor: Null<Float>; @:optional var isCape: Null<Bool>; @:optional var linkTo: Null<Int>; @:optional var lockBehind: Null<Bool>; @:optional var oscilFactor: Null<Float>; @:optional var rotScale: Null<Float>; }; @:optional var sprId: String; var thickness: Float; };
@@ -4079,13 +3773,6 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var239: Int;
         var playZone2: Platform;
         var var264: Bool;
-        var cd4: tool.Cooldown;
-        var var268: Float;
-        var var46: Bool;
-        var var275: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
-        var var295: Bool;
         var playZone3: Platform;
         var var312: LevelMap;
         var var315: LevelMap;
@@ -4102,9 +3789,6 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var cd5: tool.Cooldown;
         var var407: Float;
         var var59: Bool;
-        var var54: Float;
-        var get4: tool.Cooldown.CdInst;
-        var cdInst3: tool.Cooldown.CdInst;
         var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
         var var450: LevelMap;
         var stompLeft2: Int;
@@ -4152,12 +3836,6 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var672: Float;
         var fastCheck2: haxe.ds.IntMap<tool.Cooldown.CdInst>;
         var var676: Bool;
-        var var680: Float;
-        var fastCheck3: haxe.ds.IntMap<tool.Cooldown.CdInst>;
-        var get5: tool.Cooldown.CdInst;
-        var cdList2: Array<tool.Cooldown.CdInst>;
-        var cdInst4: tool.Cooldown.CdInst;
-        var fastCheck4: haxe.ds.IntMap<tool.Cooldown.CdInst>;
         var infPower: Dynamic;
         var a: tool.atk.AttackData;
         var infProps2: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; };
@@ -4177,13 +3855,9 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var playZone5: Platform;
         var var810: Int;
         var cd7: tool.Cooldown;
-        var var821: Float;
-        var get7: tool.Cooldown.CdInst;
-        var cdInst6: tool.Cooldown.CdInst;
         var var870: Int;
         var baseActions: RandList;
         var cd8: tool.Cooldown;
-        var get8: tool.Cooldown.CdInst;
         var var937: Float;
         var var942: Int;
         var var951: Float;
@@ -4193,38 +3867,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var pf: Platform;
         var var969: Float;
         if (this.inCombat()) {
-            if (this.life / this.maxLife <= 0.9) {
-                cd2 = this.cd;
-                var99 = 99999.0 * this.cd.baseFps;
-                if (cd2.fastCheck.exists(1883242496)) {
-                    var9 = true;
-                } else {
-                    var103 = Math.ffloor(var99 * 1000.0) / 1000.0;
-                    get2 = cd2.fastCheck.get(1883242496);
-                    if (get2 == null || !(var103 < get2.frames) || !false) {
-                        if (var103 <= 0.0 && get2 != null) {
-                            if (get2 != null) {
-                                cd2.cdList.remove(get2);
-                                get2.frames = 0.0;
-                                cd2.fastCheck.remove(get2.k);
-                            }
-                        } else {
-                            if (get2 != null) {
-                                get2.frames = var103;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(1883242496, var103);
-                                cd2.fastCheck.set(1883242496, cdInst);
-                                cd2.cdList.push(cdInst);
-                            }
-                        }
-                    }
-                    var9 = false;
-                }
-                var117 = !var9;
-            } else {
-                var117 = false;
-            }
-            if (var117) {
+            if (this.life / this.maxLife <= 0.9 && !this.cd._hasSetF(1883242496, 99999.0 * this.cd.baseFps, false)) {
                 this.setSideFloorState(false);
             }
             if (this.action != en.mob.boss.KHAction.KH_OutOfCombat && this.action != en.mob.boss.KHAction.KH_NextPhase && !super.aiLocked() && !super.hasSkillCharging() && !super.isUnconscious()) {
@@ -4352,38 +3995,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             } else {
                 var264 = false;
             }
-            if (var264) {
-                cd4 = this.cd;
-                var268 = 0.3 * this.cd.baseFps;
-                if (cd4.fastCheck.exists(1885339648)) {
-                    var46 = true;
-                } else {
-                    var275 = Math.ffloor(var268 * 1000.0) / 1000.0;
-                    get3 = cd4.fastCheck.get(1885339648);
-                    if (get3 == null || !(var275 < get3.frames) || !false) {
-                        if (var275 <= 0.0 && get3 != null) {
-                            if (get3 != null) {
-                                cd4.cdList.remove(get3);
-                                get3.frames = 0.0;
-                                cd4.fastCheck.remove(get3.k);
-                            }
-                        } else {
-                            if (get3 != null) {
-                                get3.frames = var275;
-                            } else {
-                                cdInst2 = new tool.Cooldown.CdInst(1885339648, var275);
-                                cd4.fastCheck.set(1885339648, cdInst2);
-                                cd4.cdList.push(cdInst2);
-                            }
-                        }
-                    }
-                    var46 = false;
-                }
-                var295 = !var46;
-            } else {
-                var295 = false;
-            }
-            if (var295) {
+            if (var264 && !this.cd._hasSetF(1885339648, 0.3 * this.cd.baseFps, false)) {
                 this.setAction(en.mob.boss.KHAction.KH_Wait);
                 this.move.stop();
                 playZone3 = this.playZone;
@@ -4462,26 +4074,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 if (cd5.fastCheck.exists(1384120320)) {
                     var59 = true;
                 } else {
-                    var54 = Math.ffloor(var407 * 1000.0);
-                    var54 /= 1000.0;
-                    get4 = cd5.fastCheck.get(1384120320);
-                    if (get4 == null || !(var54 < get4.frames) || !false) {
-                        if (var54 <= 0.0 && get4 != null) {
-                            if (get4 != null) {
-                                cd5.cdList.remove(get4);
-                                get4.frames = 0.0;
-                                cd5.fastCheck.remove(get4.k);
-                            }
-                        } else {
-                            if (get4 != null) {
-                                get4.frames = var54;
-                            } else {
-                                cdInst3 = new tool.Cooldown.CdInst(1384120320, var54);
-                                cd5.fastCheck.set(1384120320, cdInst3);
-                                cd5.cdList.push(cdInst3);
-                            }
-                        }
-                    }
+                    cd5._setF(1384120320, var407, false);
                     var59 = false;
                 }
                 var430 = !var59;
@@ -4621,28 +4214,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         if (e1Cd.fastCheck.exists(1887436800)) {
                             var676 = true;
                         } else {
-                            var680 = Math.ffloor(var672 * 1000.0) / 1000.0;
-                            fastCheck3 = e1Cd.fastCheck;
-                            get5 = e1Cd.fastCheck.get(1887436800);
-                            if (get5 == null || !(var680 < get5.frames) || !false) {
-                                if (var680 <= 0.0 && get5 != null) {
-                                    if (get5 != null) {
-                                        cdList2 = cast e1Cd.cdList;
-                                        e1Cd.cdList.remove(get5);
-                                        get5.frames = 0.0;
-                                        e1Cd.fastCheck.remove(get5.k);
-                                    }
-                                } else {
-                                    if (get5 != null) {
-                                        get5.frames = var680;
-                                    } else {
-                                        cdInst4 = new tool.Cooldown.CdInst(1887436800, var680);
-                                        fastCheck4 = e1Cd.fastCheck;
-                                        e1Cd.fastCheck.set(1887436800, cdInst4);
-                                        e1Cd.cdList.push(cdInst4);
-                                    }
-                                }
-                            }
+                            e1Cd._setF(1887436800, var672, false);
                             var676 = false;
                         }
                         if (!var676) {
@@ -4720,25 +4292,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     this.shieldChargeCpt = var810;
                     if (var810 > 0) {
                         cd7 = this.cd;
-                        var821 = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
-                        get7 = cd7.fastCheck.get(1845493760);
-                        if (get7 == null || !(var821 < get7.frames) || !false) {
-                            if (var821 <= 0.0 && get7 != null) {
-                                if (get7 != null) {
-                                    cd7.cdList.remove(get7);
-                                    get7.frames = 0.0;
-                                    cd7.fastCheck.remove(get7.k);
-                                }
-                            } else {
-                                if (get7 != null) {
-                                    get7.frames = var821;
-                                } else {
-                                    cdInst6 = new tool.Cooldown.CdInst(1845493760, var821);
-                                    cd7.fastCheck.set(1845493760, cdInst6);
-                                    cd7.cdList.push(cdInst6);
-                                }
-                            }
-                        }
+                        cd7._setF(1845493760, 0.3 * this.cd.baseFps, false);
                         var audioTmp4 = this._level.lAudio;
                         var loaderTmp4 = hxd.Res.get_loader();
                         audioTmp4.playEventAt((cast loaderTmp4.loadCache("sfx/enm/enm_hand_cccharge2.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
@@ -4760,12 +4314,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         }
                         super.removeAllAffects(96);
                         cd8 = this.cd;
-                        get8 = cd8.fastCheck.get(134217728);
-                        if (get8 != null) {
-                            cd8.cdList.remove(get8);
-                            get8.frames = 0.0;
-                            cd8.fastCheck.remove(get8.k);
-                        }
+                        cd8._unsetK(134217728);
                         super.unlockAi();
                         this._level.viewport.shakeS(0.5, 0.0, 1.0);
                         this._level.viewport.bumpDir(this.dir, cast 3);
@@ -5355,39 +4904,11 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public static function __anon_29625(arg0: __ClosureCtx_14941, tPoint: Float): Void {
-        var var16: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         var var6: HParticle = (switch (arg0) { case __ClosureCtx_14941.Ctx(_, _, _, __param): __param; })[0];
         if (var6 != null) {
             (switch (arg0) { case __ClosureCtx_14941.Ctx(_, _, _, __param): __param; })[0].scaleX = (switch (arg0) { case __ClosureCtx_14941.Ctx(__param, _, _, _): __param; }).dir;
         }
-        var cd2: tool.Cooldown = (switch (arg0) { case __ClosureCtx_14941.Ctx(__param, _, _, _): __param; }).cd;
-        var var35: Float = 0.03 * (switch (arg0) { case __ClosureCtx_14941.Ctx(__param, _, _, _): __param; }).cd.baseFps;
-        if (cd2.fastCheck.exists(1855979520)) {
-            var16 = true;
-        } else {
-            var var39: Float = Math.ffloor(var35 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1855979520);
-            if (get2 == null || !(var39 < get2.frames) || !false) {
-                if (var39 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var39;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(1855979520, var39);
-                        cd2.fastCheck.set(1855979520, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
-            var16 = false;
-        }
-        if (!var16) {
+        if (!(switch (arg0) { case __ClosureCtx_14941.Ctx(__param, _, _, _): __param; }).cd._hasSetF(1855979520, 0.03 * (switch (arg0) { case __ClosureCtx_14941.Ctx(__param, _, _, _): __param; }).cd.baseFps, false)) {
             (switch (arg0) { case __ClosureCtx_14941.Ctx(__param, _, _, _): __param; })._level.fx.khGrenade(((switch (arg0) { case __ClosureCtx_14941.Ctx(__param, _, _, _): __param; }).cx + (switch (arg0) { case __ClosureCtx_14941.Ctx(__param, _, _, _): __param; }).xr) * 24.0 - (switch (arg0) { case __ClosureCtx_14941.Ctx(__param, _, _, _): __param; }).dir * 24 * 3.7, ((switch (arg0) { case __ClosureCtx_14941.Ctx(__param, _, _, _): __param; }).cy + (switch (arg0) { case __ClosureCtx_14941.Ctx(__param, _, _, _): __param; }).yr) * 24.0 - (switch (arg0) { case __ClosureCtx_14941.Ctx(__param, _, _, _): __param; }).hei * 0.5 - 72.0, 14361737, tPoint);
         }
         var var92: Bool = (switch (arg0) { case __ClosureCtx_14941.Ctx(_, _, __param, _): __param; })[0];
@@ -5397,8 +4918,6 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public static function __anon_29627(arg0: __ClosureCtx_14947, tPoint: Float): Void {
-        var cdInst: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var oldSkill: OldSkill;
         var var165: tool.skill.OldMobSkill;
         var var2: Array<Dynamic> = (switch (arg0) { case __ClosureCtx_14947.Ctx(_, _, _, _, __param): __param; });
@@ -5413,25 +4932,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var g: en.gr.BossGrenade = new en.gr.BossGrenade((switch (arg0) { case __ClosureCtx_14947.Ctx(__param, _, _, _, _): __param; }));
         g.init();
         var gCd: tool.Cooldown = g.cd;
-        var var72: Float = Math.ffloor(cast((switch (arg0) { case __ClosureCtx_14947.Ctx(_, _, __param, _, _): __param; }).props.triggerDelay, Float) * g.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = gCd.fastCheck.get(369098752);
-        if (get2 == null || !(var72 < get2.frames) || !false) {
-            if (var72 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    gCd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    gCd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var72;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(369098752, var72);
-                    gCd.fastCheck.set(369098752, cdInst);
-                    gCd.cdList.push(cdInst);
-                }
-            }
-        }
+        gCd._setF(369098752, cast((switch (arg0) { case __ClosureCtx_14947.Ctx(_, _, __param, _, _): __param; }).props.triggerDelay, Float) * g.cd.baseFps, false);
         var var91: Int = Std.int((switch (arg0) { case __ClosureCtx_14947.Ctx(_, __param, _, _, _): __param; }).x / 24.0);
         var var96: Int = Std.int((switch (arg0) { case __ClosureCtx_14947.Ctx(_, __param, _, _, _): __param; }).y / 24.0);
         g.throwUsingFakePhysics(var91, var96);
@@ -5439,25 +4940,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var g1: en.gr.BossGrenade = new en.gr.BossGrenade((switch (arg0) { case __ClosureCtx_14947.Ctx(__param, _, _, _, _): __param; }));
         g1.init();
         var g1Cd: tool.Cooldown = g1.cd;
-        var var112: Float = Math.ffloor(cast((switch (arg0) { case __ClosureCtx_14947.Ctx(_, _, __param, _, _): __param; }).props.triggerDelay2, Float) * g1.cd.baseFps * 1000.0) / 1000.0;
-        var get3: tool.Cooldown.CdInst = g1Cd.fastCheck.get(369098752);
-        if (get3 == null || !(var112 < get3.frames) || !false) {
-            if (var112 <= 0.0 && get3 != null) {
-                if (get3 != null) {
-                    g1Cd.cdList.remove(get3);
-                    get3.frames = 0.0;
-                    g1Cd.fastCheck.remove(get3.k);
-                }
-            } else {
-                if (get3 != null) {
-                    get3.frames = var112;
-                } else {
-                    cdInst2 = new tool.Cooldown.CdInst(369098752, var112);
-                    g1Cd.fastCheck.set(369098752, cdInst2);
-                    g1Cd.cdList.push(cdInst2);
-                }
-            }
-        }
+        g1Cd._setF(369098752, cast((switch (arg0) { case __ClosureCtx_14947.Ctx(_, _, __param, _, _): __param; }).props.triggerDelay2, Float) * g1.cd.baseFps, false);
         var var135: Int = Std.int((switch (arg0) { case __ClosureCtx_14947.Ctx(_, __param, _, _, _): __param; }).x / 24.0);
         var var138: Float = 3.0 + Math.random();
         var var143: Int = (Std.int((switch (arg0) { case __ClosureCtx_14947.Ctx(_, __param, _, _, _): __param; }).x / 24.0) < (switch (arg0) { case __ClosureCtx_14947.Ctx(__param, _, _, _, _): __param; }).cx ? 1 : -1);

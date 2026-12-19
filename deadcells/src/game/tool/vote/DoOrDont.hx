@@ -361,24 +361,12 @@ class DoOrDont extends tool.Cooldown.TwitchVote {
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         var var8: haxe.ds.StringMap<{ var c: Int; var t: String; }>;
-        var input3: haxe.io.Bytes;
-        var inPos3: Int;
-        var var34: Int;
         var var36: Int;
         var k0: String;
-        var input4: haxe.io.Bytes;
-        var inPos4: Int;
-        var var51: Int;
         var var53: Int;
         var v0: { var c: Int; var t: String; };
         var var16: String;
-        var input5: haxe.io.Bytes;
-        var inPos5: Int;
-        var var64: Int;
         var var66: Int;
-        var input6: haxe.io.Bytes;
-        var inPos6: Int;
-        var var77: Int;
         var var79: Int;
         var var21: String;
         var v01: String;

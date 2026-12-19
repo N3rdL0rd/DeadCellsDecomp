@@ -75,13 +75,6 @@ class BigBell extends en.Interactive {
     public function ring(fromHit: Bool, volume: Null<Float> = 1.0): Void {
         var eBellId: Int;
         var var90: Int;
-        var cd2: tool.Cooldown;
-        var var100: Float;
-        var var31: Bool;
-        var var108: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var125: Bool;
         var bellId2: Int = this.bellId;
         var snd: hxd.res.Sound = switch (bellId2) {
             case 0: (cast hxd.Res.get_loader().loadCache("sfx/inter/clock_bell8.wav", hxd.res.Sound) : hxd.res.Sound);
@@ -114,38 +107,7 @@ class BigBell extends en.Interactive {
                 }
             } else {
                 this.bellActive = true;
-                if (this.bellId == 3) {
-                    cd2 = this.cd;
-                    var100 = 99999.0 * this.cd.baseFps;
-                    if (cd2.fastCheck.exists(1184890880)) {
-                        var31 = true;
-                    } else {
-                        var108 = Math.ffloor(var100 * 1000.0) / 1000.0;
-                        get2 = cd2.fastCheck.get(1184890880);
-                        if (get2 == null || !(var108 < get2.frames) || !false) {
-                            if (var108 <= 0.0 && get2 != null) {
-                                if (get2 != null) {
-                                    cd2.cdList.remove(get2);
-                                    get2.frames = 0.0;
-                                    cd2.fastCheck.remove(get2.k);
-                                }
-                            } else {
-                                if (get2 != null) {
-                                    get2.frames = var108;
-                                } else {
-                                    cdInst = new tool.Cooldown.CdInst(1184890880, var108);
-                                    cd2.fastCheck.set(1184890880, cdInst);
-                                    cd2.cdList.push(cdInst);
-                                }
-                            }
-                        }
-                        var31 = false;
-                    }
-                    var125 = !var31;
-                } else {
-                    var125 = false;
-                }
-                if (var125) {
+                if (this.bellId == 3 && !this.cd._hasSetF(1184890880, 99999.0 * this.cd.baseFps, false)) {
                     (new en.inter.ItemDrop(this._level, this.cx, this.cy, tool.InventItem.fromItem("TowerSecretKey", null), true, false)).init();
                 }
             }

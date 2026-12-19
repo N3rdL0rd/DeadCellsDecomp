@@ -127,8 +127,6 @@ class CollectorEnergyBall extends Entity {
 
     public override function postUpdate(): Void {
         var var4: Float;
-        var var11: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         super.postUpdate();
         var spr2: HSprite = this.spr;
         spr2.posChanged = true;
@@ -138,34 +136,7 @@ class CollectorEnergyBall extends Entity {
             var4 = (this.cy + this.yr) * 24.0;
         }
         spr2.y = var4 - this.radius;
-        var cd2: tool.Cooldown = this.cd;
-        var var37: Float = 0.1 * this.cd.baseFps;
-        if (cd2.fastCheck.exists(597688320)) {
-            var11 = true;
-        } else {
-            var var12: Float = Math.ffloor(var37 * 1000.0);
-            var12 /= 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(597688320);
-            if (get2 == null || !(var12 < get2.frames) || !false) {
-                if (var12 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var12;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(597688320, var12);
-                        cd2.fastCheck.set(597688320, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
-            var11 = false;
-        }
-        if (var11) {
+        if (this.cd._hasSetF(597688320, 0.1 * this.cd.baseFps, false)) {
             tool.OnionSkin.fromEntity(this, null, 16773012, 0.3, 0.2);
         }
         this._level.fx.tailLine(this, 16773012, 0.8, 1.0, cast 1);

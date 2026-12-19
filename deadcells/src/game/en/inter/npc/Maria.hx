@@ -85,37 +85,22 @@ class Maria extends en.inter.Npc {
         var cd3: tool.Cooldown;
         var get2: tool.Cooldown.CdInst;
         var var37: Float;
-        var var47: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var cd4: tool.Cooldown;
         var cd5: tool.Cooldown;
         var get4: tool.Cooldown.CdInst;
         var var87: Float;
-        var var99: Float;
-        var get5: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var cd6: tool.Cooldown;
         var cd7: tool.Cooldown;
         var get6: tool.Cooldown.CdInst;
         var var143: Float;
-        var var155: Float;
-        var get7: tool.Cooldown.CdInst;
-        var cdInst3: tool.Cooldown.CdInst;
         var cd8: tool.Cooldown;
         var cd9: tool.Cooldown;
         var get8: tool.Cooldown.CdInst;
         var var199: Float;
-        var var211: Float;
-        var get9: tool.Cooldown.CdInst;
-        var cdInst4: tool.Cooldown.CdInst;
         var cd10: tool.Cooldown;
         var cd11: tool.Cooldown;
         var get10: tool.Cooldown.CdInst;
         var var255: Float;
-        var var267: Float;
-        var get11: tool.Cooldown.CdInst;
-        var cdInst5: tool.Cooldown.CdInst;
         var rseed2: Rand = this.rseed;
         var var30: Float = (rseed2.seed * 16807.0) % 2147483647.0;
         rseed2.seed = var30;
@@ -134,25 +119,7 @@ class Maria extends en.inter.Npc {
                         } else {
                             var87 = get4.frames;
                         }
-                        var99 = Math.ffloor(var87 / this.cd.baseFps * 0.7 * cd5.baseFps * 1000.0) / 1000.0;
-                        get5 = cd4.fastCheck.get(226492416);
-                        if (get5 == null || !(var99 < get5.frames) || !false) {
-                            if (var99 <= 0.0 && get5 != null) {
-                                if (get5 != null) {
-                                    cd4.cdList.remove(get5);
-                                    get5.frames = 0.0;
-                                    cd4.fastCheck.remove(get5.k);
-                                }
-                            } else {
-                                if (get5 != null) {
-                                    get5.frames = var99;
-                                } else {
-                                    cdInst2 = new tool.Cooldown.CdInst(226492416, var99);
-                                    cd4.fastCheck.set(226492416, cdInst2);
-                                    cd4.cdList.push(cdInst2);
-                                }
-                            }
-                        }
+                        cd4._setF(226492416, var87 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -170,25 +137,7 @@ class Maria extends en.inter.Npc {
                         } else {
                             var143 = get6.frames;
                         }
-                        var155 = Math.ffloor(var143 / this.cd.baseFps * 0.7 * cd7.baseFps * 1000.0) / 1000.0;
-                        get7 = cd6.fastCheck.get(226492416);
-                        if (get7 == null || !(var155 < get7.frames) || !false) {
-                            if (var155 <= 0.0 && get7 != null) {
-                                if (get7 != null) {
-                                    cd6.cdList.remove(get7);
-                                    get7.frames = 0.0;
-                                    cd6.fastCheck.remove(get7.k);
-                                }
-                            } else {
-                                if (get7 != null) {
-                                    get7.frames = var155;
-                                } else {
-                                    cdInst3 = new tool.Cooldown.CdInst(226492416, var155);
-                                    cd6.fastCheck.set(226492416, cdInst3);
-                                    cd6.cdList.push(cdInst3);
-                                }
-                            }
-                        }
+                        cd6._setF(226492416, var143 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -206,25 +155,7 @@ class Maria extends en.inter.Npc {
                         } else {
                             var199 = get8.frames;
                         }
-                        var211 = Math.ffloor(var199 / this.cd.baseFps * 0.7 * cd9.baseFps * 1000.0) / 1000.0;
-                        get9 = cd8.fastCheck.get(226492416);
-                        if (get9 == null || !(var211 < get9.frames) || !false) {
-                            if (var211 <= 0.0 && get9 != null) {
-                                if (get9 != null) {
-                                    cd8.cdList.remove(get9);
-                                    get9.frames = 0.0;
-                                    cd8.fastCheck.remove(get9.k);
-                                }
-                            } else {
-                                if (get9 != null) {
-                                    get9.frames = var211;
-                                } else {
-                                    cdInst4 = new tool.Cooldown.CdInst(226492416, var211);
-                                    cd8.fastCheck.set(226492416, cdInst4);
-                                    cd8.cdList.push(cdInst4);
-                                }
-                            }
-                        }
+                        cd8._setF(226492416, var199 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -242,25 +173,7 @@ class Maria extends en.inter.Npc {
                         } else {
                             var255 = get10.frames;
                         }
-                        var267 = Math.ffloor(var255 / this.cd.baseFps * 0.7 * cd11.baseFps * 1000.0) / 1000.0;
-                        get11 = cd10.fastCheck.get(226492416);
-                        if (get11 == null || !(var267 < get11.frames) || !false) {
-                            if (var267 <= 0.0 && get11 != null) {
-                                if (get11 != null) {
-                                    cd10.cdList.remove(get11);
-                                    get11.frames = 0.0;
-                                    cd10.fastCheck.remove(get11.k);
-                                }
-                            } else {
-                                if (get11 != null) {
-                                    get11.frames = var267;
-                                } else {
-                                    cdInst5 = new tool.Cooldown.CdInst(226492416, var267);
-                                    cd10.fastCheck.set(226492416, cdInst5);
-                                    cd10.cdList.push(cdInst5);
-                                }
-                            }
-                        }
+                        cd10._setF(226492416, var255 / this.cd.baseFps * 0.7 * cd11.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -278,25 +191,7 @@ class Maria extends en.inter.Npc {
                         } else {
                             var37 = get2.frames;
                         }
-                        var47 = Math.ffloor(var37 / this.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
-                        get3 = cd2.fastCheck.get(226492416);
-                        if (get3 == null || !(var47 < get3.frames) || !false) {
-                            if (var47 <= 0.0 && get3 != null) {
-                                if (get3 != null) {
-                                    cd2.cdList.remove(get3);
-                                    get3.frames = 0.0;
-                                    cd2.fastCheck.remove(get3.k);
-                                }
-                            } else {
-                                if (get3 != null) {
-                                    get3.frames = var47;
-                                } else {
-                                    cdInst = new tool.Cooldown.CdInst(226492416, var47);
-                                    cd2.fastCheck.set(226492416, cdInst);
-                                    cd2.cdList.push(cdInst);
-                                }
-                            }
-                        }
+                        cd2._setF(226492416, var37 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -357,9 +252,6 @@ class Maria extends en.inter.Npc {
         var cd3: tool.Cooldown;
         var get2: tool.Cooldown.CdInst;
         var var19: Float;
-        var var38: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         super.onGreet(h);
         var var26: String = GetText.inlineL113(Lang.t, "DLCP_MARIA_GREET_1", null);
         if (this.life > 0 && !this.destroyed) {
@@ -373,25 +265,7 @@ class Maria extends en.inter.Npc {
                 } else {
                     var19 = get2.frames;
                 }
-                var38 = Math.ffloor(var19 / this.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
-                get3 = cd2.fastCheck.get(226492416);
-                if (get3 == null || !(var38 < get3.frames) || !false) {
-                    if (var38 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            cd2.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            cd2.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var38;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(226492416, var38);
-                            cd2.fastCheck.set(226492416, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
+                cd2._setF(226492416, var19 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                 this.lastSay.hideBg();
                 this.lastSay.tf.set_textColor(16777215);
             }

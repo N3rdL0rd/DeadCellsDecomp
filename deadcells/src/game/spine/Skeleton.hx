@@ -770,8 +770,6 @@ class Skeleton {
     }
 
     public function getAttachment(slotIndex: Int, attachmentName: String): spine.attachments.Attachment {
-        var attachmentNameLength: Int;
-        var length2: Int;
         var var22: spine.support.utils.AttachmentMap.Entry<spine.Skin.Key, spine.attachments.Attachment>;
         var key2: spine.Skin.Key;
         var var26: Bool;

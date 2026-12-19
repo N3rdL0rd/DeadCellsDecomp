@@ -562,7 +562,6 @@ class Pulley extends en.LevelTrap {
     }
 
     public function trigger_execute(fromHero: Bool = true, cx: Int, cy: Int): Void {
-        var cdInst: tool.Cooldown.CdInst;
         var var96: Float;
         if (this.triggered) {
             return;
@@ -571,25 +570,7 @@ class Pulley extends en.LevelTrap {
         this.triggered = true;
         this.ball.trigger();
         var cd2: tool.Cooldown = this.cd;
-        var var43: Float = Math.ffloor(0.05 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(924844032);
-        if (get2 == null || !(var43 < get2.frames) || !false) {
-            if (var43 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var43;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(924844032, var43);
-                    cd2.fastCheck.set(924844032, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(924844032, 0.05 * this.cd.baseFps, false);
         this._level.fx.triggerTrapSparks((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
         this._level.fx.attackAnnounceFree((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null);
         this.triggerPlate.active = false;
@@ -1531,13 +1512,6 @@ class Pulley extends en.LevelTrap {
         var ballDy2: Float;
         var lastSegmentLenght: Int;
         var ballDy4: Float;
-        var cd2: tool.Cooldown;
-        var var135: Float;
-        var var20: Bool;
-        var var143: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var159: Bool;
         var ball2: en.SuspendedWeight;
         var gearRightX: Float;
         var gearRight2: HSprite;
@@ -1635,38 +1609,7 @@ class Pulley extends en.LevelTrap {
         }
         if (this.end) {
             this.ball.detached = true;
-            if (this.cd.fastCheck.exists(-1595932672) && this.aAcceleration > 0.1) {
-                cd2 = this.cd;
-                var135 = 0.03 * this.cd.baseFps;
-                if (cd2.fastCheck.exists(423624704)) {
-                    var20 = true;
-                } else {
-                    var143 = Math.ffloor(var135 * 1000.0) / 1000.0;
-                    get2 = cd2.fastCheck.get(423624704);
-                    if (get2 == null || !(var143 < get2.frames) || !false) {
-                        if (var143 <= 0.0 && get2 != null) {
-                            if (get2 != null) {
-                                cd2.cdList.remove(get2);
-                                get2.frames = 0.0;
-                                cd2.fastCheck.remove(get2.k);
-                            }
-                        } else {
-                            if (get2 != null) {
-                                get2.frames = var143;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(423624704, var143);
-                                cd2.fastCheck.set(423624704, cdInst);
-                                cd2.cdList.push(cdInst);
-                            }
-                        }
-                    }
-                    var20 = false;
-                }
-                var159 = !var20;
-            } else {
-                var159 = false;
-            }
-            if (var159) {
+            if (this.cd.fastCheck.exists(-1595932672) && this.aAcceleration > 0.1 && !this.cd._hasSetF(423624704, 0.03 * this.cd.baseFps, false)) {
                 this._level.fx.pulley(pr.Game.ME.hero, this);
             }
         } else {
@@ -1903,32 +1846,15 @@ class Pulley extends en.LevelTrap {
         var hero2: en.Hero;
         var viewport2: Viewport;
         var cd2: Cooldown;
-        var var74: Float;
-        var var16: CdInst;
-        var var91: CdInst;
         var cd3: tool.Cooldown;
-        var var110: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var heroCd: tool.Cooldown;
-        var var147: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var heroCd2: tool.Cooldown;
-        var var182: Float;
-        var get4: tool.Cooldown.CdInst;
-        var cdInst3: tool.Cooldown.CdInst;
         var heroCd3: tool.Cooldown;
-        var var217: Float;
-        var get5: tool.Cooldown.CdInst;
-        var cdInst4: tool.Cooldown.CdInst;
         var hero3: en.Hero;
         var hero4: en.Hero;
         var heroDy: Float;
         var heroCd4: tool.Cooldown;
-        var get6: tool.Cooldown.CdInst;
         var heroCd5: tool.Cooldown;
-        var get7: tool.Cooldown.CdInst;
         var gearLeft3: HSprite;
         var gearRight3: HSprite;
         var ball2: en.SuspendedWeight;
@@ -1946,117 +1872,16 @@ class Pulley extends en.LevelTrap {
                 hero2.dy -= this.aAcceleration / 5.0;
                 viewport2 = this._level.viewport;
                 cd2 = viewport2.cd;
-                var74 = Math.ffloor(1.5 * viewport2.cd.baseFps * 1000.0) / 1000.0;
-                var16 = cd2._getCdObject(226492416);
-                if (var16 == null || !(var74 < var16.frames) || !false) {
-                    if (var74 <= 0.0) {
-                        if (var16 != null) {
-                            cd2.cdList.remove(var16);
-                            var16.frames = 0.0;
-                            var16.cb = null;
-                            cd2.fastCheck.remove(var16.k);
-                        }
-                    } else {
-                        cd2.fastCheck.set(226492416, true);
-                        if (var16 != null) {
-                            var16.frames = var74;
-                        } else {
-                            cd2.cdList.push(new CdInst(226492416, var74));
-                        }
-                    }
-                    if (null != null) {
-                        if (var74 <= 0.0) {
-                            (null : () -> Dynamic)();
-                        } else {
-                            var91 = cd2._getCdObject(226492416);
-                            if (var91 == null) {
-                                throw 'cannot bind onComplete(${226492416}): cooldown ${226492416} isn\'t running';
-                            }
-                            var91.cb = null;
-                        }
-                    }
-                }
+                cd2._setCd(226492416, 1.5 * viewport2.cd.baseFps, null);
                 cd3 = this.cd;
-                var110 = Math.ffloor(0.2 * this.cd.baseFps * 1000.0) / 1000.0;
-                get2 = cd3.fastCheck.get(-1595932672);
-                if (get2 == null || !(var110 < get2.frames) || !false) {
-                    if (var110 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd3.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd3.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var110;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(-1595932672, var110);
-                            cd3.fastCheck.set(-1595932672, cdInst);
-                            cd3.cdList.push(cdInst);
-                        }
-                    }
-                }
+                cd3._setF(-1595932672, 0.2 * this.cd.baseFps, false);
                 if (pr.Game.ME.hero.cd != null) {
                     heroCd = pr.Game.ME.hero.cd;
-                    var147 = Math.ffloor(0.2 * pr.Game.ME.hero.cd.baseFps * 1000.0) / 1000.0;
-                    get3 = heroCd.fastCheck.get(-1845493760);
-                    if (get3 == null || !(var147 < get3.frames) || !false) {
-                        if (var147 <= 0.0 && get3 != null) {
-                            if (get3 != null) {
-                                heroCd.cdList.remove(get3);
-                                get3.frames = 0.0;
-                                heroCd.fastCheck.remove(get3.k);
-                            }
-                        } else {
-                            if (get3 != null) {
-                                get3.frames = var147;
-                            } else {
-                                cdInst2 = new tool.Cooldown.CdInst(-1845493760, var147);
-                                heroCd.fastCheck.set(-1845493760, cdInst2);
-                                heroCd.cdList.push(cdInst2);
-                            }
-                        }
-                    }
+                    heroCd._setF(-1845493760, 0.2 * pr.Game.ME.hero.cd.baseFps, false);
                     heroCd2 = pr.Game.ME.hero.cd;
-                    var182 = Math.ffloor(0.2 * pr.Game.ME.hero.cd.baseFps * 1000.0) / 1000.0;
-                    get4 = heroCd2.fastCheck.get(1231028224);
-                    if (get4 == null || !(var182 < get4.frames) || !false) {
-                        if (var182 <= 0.0 && get4 != null) {
-                            if (get4 != null) {
-                                heroCd2.cdList.remove(get4);
-                                get4.frames = 0.0;
-                                heroCd2.fastCheck.remove(get4.k);
-                            }
-                        } else {
-                            if (get4 != null) {
-                                get4.frames = var182;
-                            } else {
-                                cdInst3 = new tool.Cooldown.CdInst(1231028224, var182);
-                                heroCd2.fastCheck.set(1231028224, cdInst3);
-                                heroCd2.cdList.push(cdInst3);
-                            }
-                        }
-                    }
+                    heroCd2._setF(1231028224, 0.2 * pr.Game.ME.hero.cd.baseFps, false);
                     heroCd3 = pr.Game.ME.hero.cd;
-                    var217 = Math.ffloor(0.2 * pr.Game.ME.hero.cd.baseFps * 1000.0) / 1000.0;
-                    get5 = heroCd3.fastCheck.get(538968064);
-                    if (get5 == null || !(var217 < get5.frames) || !false) {
-                        if (var217 <= 0.0 && get5 != null) {
-                            if (get5 != null) {
-                                heroCd3.cdList.remove(get5);
-                                get5.frames = 0.0;
-                                heroCd3.fastCheck.remove(get5.k);
-                            }
-                        } else {
-                            if (get5 != null) {
-                                get5.frames = var217;
-                            } else {
-                                cdInst4 = new tool.Cooldown.CdInst(538968064, var217);
-                                heroCd3.fastCheck.set(538968064, cdInst4);
-                                heroCd3.cdList.push(cdInst4);
-                            }
-                        }
-                    }
+                    heroCd3._setF(538968064, 0.2 * pr.Game.ME.hero.cd.baseFps, false);
                     pr.Game.ME.hero.setAffectS(5, 0.3);
                 }
                 hero3 = pr.Game.ME.hero;
@@ -2073,19 +1898,9 @@ class Pulley extends en.LevelTrap {
                 this.endHeroPull = true;
                 if (pr.Game.ME.hero.cd != null) {
                     heroCd4 = pr.Game.ME.hero.cd;
-                    get6 = heroCd4.fastCheck.get(538968064);
-                    if (get6 != null) {
-                        heroCd4.cdList.remove(get6);
-                        get6.frames = 0.0;
-                        heroCd4.fastCheck.remove(get6.k);
-                    }
+                    heroCd4._unsetK(538968064);
                     heroCd5 = pr.Game.ME.hero.cd;
-                    get7 = heroCd5.fastCheck.get(1231028224);
-                    if (get7 != null) {
-                        heroCd5.cdList.remove(get7);
-                        get7.frames = 0.0;
-                        heroCd5.fastCheck.remove(get7.k);
-                    }
+                    heroCd5._unsetK(1231028224);
                 }
             }
         } else {

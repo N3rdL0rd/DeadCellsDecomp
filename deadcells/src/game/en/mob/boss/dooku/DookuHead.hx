@@ -185,7 +185,6 @@ class DookuHead extends Entity {
         var groupName5: String;
         var var138: LibGroup;
         var var141: FrameData;
-        var cdInst: tool.Cooldown.CdInst;
         var lastSpr: String = this.spr.groupName;
         if (this.get_shouldOpen()) {
             var spr2: HSprite = this.spr;
@@ -326,25 +325,7 @@ class DookuHead extends Entity {
             this.onChangeSpr();
         }
         var cd2: tool.Cooldown = this.cd;
-        var var193: Float = Math.ffloor(0.2 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1612709888);
-        if (get2 == null || !(var193 < get2.frames) || !false) {
-            if (var193 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var193;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1612709888, var193);
-                    cd2.fastCheck.set(1612709888, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(1612709888, 0.2 * this.cd.baseFps, false);
     }
 
     public function getFxSpr(): String {
@@ -364,52 +345,14 @@ class DookuHead extends Entity {
     }
 
     public function waitSprFor(time: Float): Void {
-        var cdInst: tool.Cooldown.CdInst;
         this.updateSpr();
         var cd2: tool.Cooldown = this.cd;
-        var var18: Float = Math.ffloor(time * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1612709888);
-        if (get2 == null || !(var18 < get2.frames) || !false) {
-            if (var18 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var18;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1612709888, var18);
-                    cd2.fastCheck.set(1612709888, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(1612709888, time * this.cd.baseFps, false);
     }
 
     public function onChangeSpr(): Void {
-        var cdInst: tool.Cooldown.CdInst;
         var cd2: tool.Cooldown = this.cd;
-        var var31: Float = Math.ffloor(0.7 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1616904192);
-        if (get2 == null || !(var31 < get2.frames) || !false) {
-            if (var31 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var31;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1616904192, var31);
-                    cd2.fastCheck.set(1616904192, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(1616904192, 0.7 * this.cd.baseFps, false);
         if (this.get_shouldOpen()) {
             if (this.lastHeadFx != null) {
                 this.lastHeadFx.kill();
@@ -432,27 +375,8 @@ class DookuHead extends Entity {
     }
 
     public function lock(): Void {
-        var cdInst: tool.Cooldown.CdInst;
         var cd2: tool.Cooldown = this.cd;
-        var var18: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1069547520);
-        if (get2 == null || !(var18 < get2.frames) || !false) {
-            if (var18 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var18;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1069547520, var18);
-                    cd2.fastCheck.set(1069547520, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(1069547520, 99999.0 * this.cd.baseFps, false);
     }
 
     public function setAndlockSpr(newSpr: String, cond: (Void -> Bool), forcedTargetAngle: Null<Float>): Void {
@@ -536,21 +460,11 @@ class DookuHead extends Entity {
     public function unlockHead(): Void {
         if (this.cd.fastCheck.exists(1069547520)) {
             var cd2: tool.Cooldown = this.cd;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1069547520);
-            if (get2 != null) {
-                cd2.cdList.remove(get2);
-                get2.frames = 0.0;
-                cd2.fastCheck.remove(get2.k);
-            }
+            cd2._unsetK(1069547520);
         }
         if (this.cd.fastCheck.exists(1612709888)) {
             var cd3: tool.Cooldown = this.cd;
-            var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(1612709888);
-            if (get3 != null) {
-                cd3.cdList.remove(get3);
-                get3.frames = 0.0;
-                cd3.fastCheck.remove(get3.k);
-            }
+            cd3._unsetK(1612709888);
         }
     }
 

@@ -129,32 +129,11 @@ class FlipPF extends en.LevelTrap {
     }
 
     public function onHeroLand(height: Float): Void {
-        var var28: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var hero: en.Hero = pr.Game.ME.hero;
         if (this.closed && hero != null && hero.cx >= this.xLeft && this.xRight >= hero.cx && hero.cy == this.cy - 1) {
             var cd2: tool.Cooldown = this.cd;
             if (!cd2.fastCheck.exists(794820608)) {
-                var28 = Math.ffloor(10.0 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(794820608);
-                if (get2 == null || !(var28 < get2.frames) || !false) {
-                    if (var28 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var28;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(794820608, var28);
-                            cd2.fastCheck.set(794820608, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
+                cd2._setF(794820608, 10.0, false);
             }
         }
     }
@@ -162,7 +141,6 @@ class FlipPF extends en.LevelTrap {
     public function open(): Void {
         var var6: (Void -> Float);
         var var8: ((Float) -> Void);
-        var cdInst: tool.Cooldown.CdInst;
         this.closed = false;
         this.setCollisionState(false);
         var tw2: Tweenie = this.tw;
@@ -180,25 +158,7 @@ class FlipPF extends en.LevelTrap {
         var8 = var7;
         var _tween: Tween = tw2.create_(var6, var8, null, this.spr.rotation + Math.PI, TType.TElasticStart, 900.0);
         var cd2: tool.Cooldown = this.cd;
-        var var42: Float = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(937426944);
-        if (get2 == null || !(var42 < get2.frames) || !false) {
-            if (var42 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var42;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(937426944, var42);
-                    cd2.fastCheck.set(937426944, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(937426944, this.cd.baseFps, false);
         var audioRecv = this._level.lAudio;
         var loader: hxd.res.Loader = hxd.Res.get_loader();
         audioRecv.playEventAt((cast loader.loadCache("sfx/env/purpleDLC_rotatingPlatform.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);

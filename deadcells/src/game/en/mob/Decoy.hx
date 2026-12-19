@@ -20,9 +20,7 @@ class Decoy extends en.Mob {
     public var item: tool.InventItem;
 
     public function new(owner: Entity, g: en.Grenade, i: tool.InventItem) {
-        var cdInst: tool.Cooldown.CdInst;
         var var31: String = "";
-        var cdInst2: tool.Cooldown.CdInst;
         var e1: tool.Team.TeamIterator;
         var e3: en.Mob;
         var var60: Bool;
@@ -182,25 +180,7 @@ class Decoy extends en.Mob {
         this.radius = 14.399999999999999;
         this.bumpResistance = 0.85;
         var cd2: tool.Cooldown = this.cd;
-        var var120: Float = Math.ffloor((0.5 + Math.random() * 0.5) * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1115684864);
-        if (get2 == null || !(var120 < get2.frames) || !false) {
-            if (var120 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var120;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1115684864, var120);
-                    cd2.fastCheck.set(1115684864, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(1115684864, (0.5 + Math.random() * 0.5) * this.cd.baseFps, false);
         var cd3: tool.Cooldown = this.cd;
         var cd4: tool.Cooldown = this.cd;
         var item2: tool.InventItem = this.item;
@@ -237,25 +217,7 @@ class Decoy extends en.Mob {
             }
             item2._itemData = dataItem.byId.get(var31);
         }
-        var var160: Float = Math.ffloor(cast(item2._itemData.props.duration, Float) * cd4.baseFps * 1000.0) / 1000.0;
-        var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(132120576);
-        if (get3 == null || !(var160 < get3.frames) || !false) {
-            if (var160 <= 0.0 && get3 != null) {
-                if (get3 != null) {
-                    cd3.cdList.remove(get3);
-                    get3.frames = 0.0;
-                    cd3.fastCheck.remove(get3.k);
-                }
-            } else {
-                if (get3 != null) {
-                    get3.frames = var160;
-                } else {
-                    cdInst2 = new tool.Cooldown.CdInst(132120576, var160);
-                    cd3.fastCheck.set(132120576, cdInst2);
-                    cd3.cdList.push(cdInst2);
-                }
-            }
-        }
+        cd3._setF(132120576, cast(item2._itemData.props.duration, Float) * cd4.baseFps, false);
         this.isAlwaysUpdated = true;
         var var182: Null<Float> = 0.2;
         var var35: Null<Float> = 0.3;
@@ -933,9 +895,6 @@ class Decoy extends en.Mob {
         var var47: Float;
         var var14: Bool;
         var var20: Bool;
-        var var64: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var var77: Bool;
         var var79: Int;
         super.onTouch(e);
@@ -963,25 +922,7 @@ class Decoy extends en.Mob {
             if (cd2.fastCheck.exists(var55)) {
                 var20 = true;
             } else {
-                var64 = Math.ffloor(var58 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(var55);
-                if (get2 == null || !(var64 < get2.frames) || !false) {
-                    if (var64 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var64;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(var55, var64);
-                            cd2.fastCheck.set(var55, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
+                cd2._setF(var55, var58, false);
                 var20 = false;
             }
             var77 = !var20;
@@ -2381,18 +2322,10 @@ class Decoy extends en.Mob {
         var var72: LevelMap;
         var var74: Int;
         var var75: Int;
-        var var27: Bool;
-        var var101: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var117: Bool;
         var cd3: tool.Cooldown;
         var cd4: tool.Cooldown;
         var get3: tool.Cooldown.CdInst;
         var var143: Float;
-        var var155: Float;
-        var get4: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         super.fixedUpdate();
         super.updateDeployedBuffs();
         if (this._level != null) {
@@ -2453,38 +2386,7 @@ class Decoy extends en.Mob {
         } else {
             var19 = false;
         }
-        if (var19) {
-            var cd2: tool.Cooldown = this.cd;
-            var var95: Float = (3.0 + Math.random() * 2.0) * this.cd.baseFps;
-            if (cd2.fastCheck.exists(1115684864)) {
-                var27 = true;
-            } else {
-                var101 = Math.ffloor(var95 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(1115684864);
-                if (get2 == null || !(var101 < get2.frames) || !false) {
-                    if (var101 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var101;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(1115684864, var101);
-                            cd2.fastCheck.set(1115684864, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var27 = false;
-            }
-            var117 = !var27;
-        } else {
-            var117 = false;
-        }
-        if (var117) {
+        if (var19 && !this.cd._hasSetF(1115684864, (3.0 + Math.random() * 2.0) * this.cd.baseFps, false)) {
             var talkId2: Int = this.talkId;
             var var121: String = switch (talkId2) {
                 case 0: GetText.inlineL113(Lang.t, "Tapez moi !", null);
@@ -2503,25 +2405,7 @@ class Decoy extends en.Mob {
                     } else {
                         var143 = get3.frames;
                     }
-                    var155 = Math.ffloor(var143 / this.cd.baseFps * 0.7 * cd4.baseFps * 1000.0) / 1000.0;
-                    get4 = cd3.fastCheck.get(226492416);
-                    if (get4 == null || !(var155 < get4.frames) || !false) {
-                        if (var155 <= 0.0 && get4 != null) {
-                            if (get4 != null) {
-                                cd3.cdList.remove(get4);
-                                get4.frames = 0.0;
-                                cd3.fastCheck.remove(get4.k);
-                            }
-                        } else {
-                            if (get4 != null) {
-                                get4.frames = var155;
-                            } else {
-                                cdInst2 = new tool.Cooldown.CdInst(226492416, var155);
-                                cd3.fastCheck.set(226492416, cdInst2);
-                                cd3.cdList.push(cdInst2);
-                            }
-                        }
-                    }
+                    cd3._setF(226492416, var143 / this.cd.baseFps * 0.7 * cd4.baseFps, false);
                     this.lastSay.hideBg();
                     this.lastSay.tf.set_textColor(16777215);
                 }

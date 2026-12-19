@@ -161,38 +161,10 @@ class GreenhouseFountain extends en.Deco {
     }
 
     public override function postUpdate(): Void {
-        var var16: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         super.postUpdate();
         this.water.tile.setPosition(0, Std.int(pr.Game.ME.ftime * -this.speedWater));
         this.smallWater.tile.setPosition(0, Std.int(pr.Game.ME.ftime * -this.speedWater));
-        var cd2: tool.Cooldown = this.cd;
-        var var40: Float = 0.15 * this.cd.baseFps;
-        if (cd2.fastCheck.exists(411041792)) {
-            var16 = true;
-        } else {
-            var var44: Float = Math.ffloor(var40 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(411041792);
-            if (get2 == null || !(var44 < get2.frames) || !false) {
-                if (var44 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var44;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(411041792, var44);
-                        cd2.fastCheck.set(411041792, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
-            var16 = false;
-        }
-        if (!var16) {
+        if (!this.cd._hasSetF(411041792, 0.15 * this.cd.baseFps, false)) {
             this._level.fx.waterSmallHit((this.cx + this.xr) * 24.0 - this.widWater * 0.3 + 0.0 * (this.widWater * 0.25), this.waterSurfaceY);
             this._level.fx.waterSmallHit((this.cx + this.xr) * 24.0 - this.widWater * 0.3 + this.widWater * 0.25, this.waterSurfaceY);
             this._level.fx.waterSmallHit((this.cx + this.xr) * 24.0 - this.widWater * 0.3 + 2.0 * (this.widWater * 0.25), this.waterSurfaceY);

@@ -95,8 +95,6 @@ class FireflyElite extends en.Interactive {
     }
 
     public override function postUpdate(): Void {
-        var var13: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         var var70: Float;
         var var78: Float;
         super.postUpdate();
@@ -111,33 +109,7 @@ class FireflyElite extends en.Interactive {
         var var43: Float = spr4.y + Math.sin(pr.Game.ME.ftime * 0.041) * 2.0;
         spr4.posChanged = true;
         spr4.y = var43;
-        var cd2: tool.Cooldown = this.cd;
-        var var47: Float = 0.03 * this.cd.baseFps;
-        if (cd2.fastCheck.exists(1176502272)) {
-            var13 = true;
-        } else {
-            var var52: Float = Math.ffloor(var47 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1176502272);
-            if (get2 == null || !(var52 < get2.frames) || !false) {
-                if (var52 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var52;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(1176502272, var52);
-                        cd2.fastCheck.set(1176502272, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
-            var13 = false;
-        }
-        if (!var13) {
+        if (!this.cd._hasSetF(1176502272, 0.03 * this.cd.baseFps, false)) {
             var fx2: Fx = this._level.fx;
             if (this.spr != null) {
                 var70 = this.spr.x;
@@ -158,11 +130,6 @@ class FireflyElite extends en.Interactive {
         var var57: Float;
         var var64: Float;
         var var77: Float;
-        var var29: Bool;
-        var var99: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var115: Bool;
         var shootAng2: Float;
         var parentMobATarget4: Entity;
         var var145: Float;
@@ -212,38 +179,7 @@ class FireflyElite extends en.Interactive {
         if (!ownerAtRange) {
             this.shootCount = 0;
         }
-        if (this.shootCount > 0) {
-            var cd2: tool.Cooldown = this.cd;
-            var var93: Float = cast(this.skillInf.props.tick, Float) * this.cd.baseFps;
-            if (cd2.fastCheck.exists(-2044723200)) {
-                var29 = true;
-            } else {
-                var99 = Math.ffloor(var93 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(-2044723200);
-                if (get2 == null || !(var99 < get2.frames) || !false) {
-                    if (var99 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var99;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(-2044723200, var99);
-                            cd2.fastCheck.set(-2044723200, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var29 = false;
-            }
-            var115 = !var29;
-        } else {
-            var115 = false;
-        }
-        if (var115) {
+        if (this.shootCount > 0 && !this.cd._hasSetF(-2044723200, cast(this.skillInf.props.tick, Float) * this.cd.baseFps, false)) {
             this._level.fx.shootFromAir(this.get_shootX(), this.get_shootY(), 15418388);
             var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, this.skillInf.power, null);
             var b: en.bu.MagicMissile = new en.bu.MagicMissile(this, atk, this.shootAng, 0.7, 15418388, true);
@@ -2782,37 +2718,16 @@ class FireflyElite extends en.Interactive {
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         var v0: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
-        var input6: haxe.io.Bytes;
-        var inPos6: Int;
-        var var138: Int;
         var var140: Int;
         var var30: String;
-        var input7: haxe.io.Bytes;
-        var inPos7: Int;
-        var var158: Int;
         var float4: Float;
-        var input9: haxe.io.Bytes;
-        var inPos9: Int;
-        var var184: Int;
         var var186: Int;
         var var196: String;
-        var input10: haxe.io.Bytes;
-        var inPos10: Int;
-        var var208: Int;
         var float5: Float;
-        var input11: haxe.io.Bytes;
-        var inPos11: Int;
-        var var224: Int;
         var var226: Int;
         var var236: String;
-        var input13: haxe.io.Bytes;
-        var inPos13: Int;
-        var var259: Int;
         var var261: Int;
         var var269: String;
-        var input16: haxe.io.Bytes;
-        var inPos16: Int;
-        var var301: Int;
         var var303: Int;
         var fbits1: Int;
         var y: Null<Float>;
@@ -2846,160 +2761,45 @@ class FireflyElite extends en.Interactive {
         var canCancelOtherSkills: Null<Bool>;
         var bump: Null<Float>;
         var ang: Null<Float>;
-        var input17: haxe.io.Bytes;
-        var inPos17: Int;
-        var var317: Int;
         var float6: Float;
-        var input18: haxe.io.Bytes;
-        var inPos18: Int;
-        var var332: Int;
         var float7: Float;
-        var input19: haxe.io.Bytes;
-        var inPos19: Int;
-        var var349: Int;
         var get2: Int;
-        var input20: haxe.io.Bytes;
-        var inPos20: Int;
-        var input21: haxe.io.Bytes;
-        var inPos21: Int;
-        var var365: Int;
         var get3: Int;
-        var input22: haxe.io.Bytes;
-        var inPos22: Int;
-        var input23: haxe.io.Bytes;
-        var inPos23: Int;
-        var var383: Int;
         var float8: Float;
-        var input24: haxe.io.Bytes;
-        var inPos24: Int;
-        var var400: Int;
         var get4: Int;
-        var input25: haxe.io.Bytes;
-        var inPos25: Int;
-        var var406: Int;
         var var408: Int;
-        var input26: haxe.io.Bytes;
-        var inPos26: Int;
-        var var421: Int;
         var float9: Float;
-        var input27: haxe.io.Bytes;
-        var inPos27: Int;
-        var var438: Int;
         var float10: Float;
-        var input28: haxe.io.Bytes;
-        var inPos28: Int;
-        var var455: Int;
         var get5: Int;
-        var input29: haxe.io.Bytes;
-        var inPos29: Int;
-        var var462: Int;
         var var464: Int;
-        var input30: haxe.io.Bytes;
-        var inPos30: Int;
-        var var478: Int;
         var float11: Float;
-        var input31: haxe.io.Bytes;
-        var inPos31: Int;
-        var var495: Int;
         var float12: Float;
-        var input32: haxe.io.Bytes;
-        var inPos32: Int;
-        var var512: Int;
         var float13: Float;
-        var input33: haxe.io.Bytes;
-        var inPos33: Int;
-        var var529: Int;
         var float14: Float;
-        var input34: haxe.io.Bytes;
-        var inPos34: Int;
-        var var546: Int;
         var float15: Float;
-        var input35: haxe.io.Bytes;
-        var inPos35: Int;
-        var var563: Int;
         var float16: Float;
-        var input36: haxe.io.Bytes;
-        var inPos36: Int;
-        var var580: Int;
         var float17: Float;
-        var input37: haxe.io.Bytes;
-        var inPos37: Int;
-        var var597: Int;
         var get6: Int;
-        var input38: haxe.io.Bytes;
-        var inPos38: Int;
-        var var604: Int;
         var var606: Int;
-        var input39: haxe.io.Bytes;
-        var inPos39: Int;
-        var var620: Int;
         var var622: Int;
         var var32: String;
-        var input40: haxe.io.Bytes;
-        var inPos40: Int;
-        var var642: Int;
         var float18: Float;
-        var input41: haxe.io.Bytes;
-        var inPos41: Int;
-        var var662: Int;
         var get7: Int;
-        var input42: haxe.io.Bytes;
-        var inPos42: Int;
-        var var669: Int;
         var var671: Int;
-        var input43: haxe.io.Bytes;
-        var inPos43: Int;
-        var var685: Int;
         var float19: Float;
-        var input44: haxe.io.Bytes;
-        var inPos44: Int;
-        var var702: Int;
         var float20: Float;
-        var input45: haxe.io.Bytes;
-        var inPos45: Int;
-        var var719: Int;
         var float21: Float;
-        var input46: haxe.io.Bytes;
-        var inPos46: Int;
-        var var736: Int;
         var float22: Float;
-        var input47: haxe.io.Bytes;
-        var inPos47: Int;
-        var var753: Int;
         var float23: Float;
-        var input48: haxe.io.Bytes;
-        var inPos48: Int;
-        var var770: Int;
         var float24: Float;
-        var input49: haxe.io.Bytes;
-        var inPos49: Int;
-        var var787: Int;
         var float25: Float;
-        var input50: haxe.io.Bytes;
-        var inPos50: Int;
-        var var804: Int;
         var float26: Float;
-        var input51: haxe.io.Bytes;
-        var inPos51: Int;
-        var var821: Int;
         var float27: Float;
-        var input52: haxe.io.Bytes;
-        var inPos52: Int;
-        var var838: Int;
         var float28: Float;
-        var input53: haxe.io.Bytes;
-        var inPos53: Int;
-        var var861: Int;
         var var863: Int;
         var var873: String;
-        var input54: haxe.io.Bytes;
-        var inPos54: Int;
-        var var885: Int;
         var var887: Int;
         var var897: String;
-        var input55: haxe.io.Bytes;
-        var inPos55: Int;
-        var var909: Int;
         var var911: Int;
         var var921: String;
         super.unserialize(__ctx);

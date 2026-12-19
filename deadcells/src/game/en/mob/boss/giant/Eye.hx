@@ -289,11 +289,6 @@ class Eye extends en.Mob {
     public override function postUpdate(): Void {
         var orig: h2d.col.Point;
         var var35: h2d.col.IPoint;
-        var var47: Bool;
-        var var198: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var216: Bool;
         super.postUpdate();
         if (this.lifeBar != null) {
             var lifeBar2: LifeBar = this.lifeBar;
@@ -373,38 +368,7 @@ class Eye extends en.Mob {
         var nerve6: HSprite = this.nerve;
         nerve6.posChanged = true;
         nerve6.scaleX = this.spr.scaleX;
-        if (this.poppedOut && !this.poppingIn) {
-            var cd2: tool.Cooldown = this.cd;
-            var var191: Float = 0.03 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(-1629487104)) {
-                var47 = true;
-            } else {
-                var198 = Math.ffloor(var191 * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(-1629487104);
-                if (get2 == null || !(var198 < get2.frames) || !false) {
-                    if (var198 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var198;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(-1629487104, var198);
-                            cd2.fastCheck.set(-1629487104, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var47 = false;
-            }
-            var216 = !var47;
-        } else {
-            var216 = false;
-        }
-        if (var216) {
+        if (this.poppedOut && !this.poppingIn && !this.cd._hasSetF(-1629487104, 0.03 * this.cd.baseFps, false)) {
             this.giant.fxEyeSmoke((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 12847369);
         }
     }

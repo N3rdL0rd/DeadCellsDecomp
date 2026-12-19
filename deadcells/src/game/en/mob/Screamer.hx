@@ -553,25 +553,7 @@ class Screamer extends en.Mob {
         if (tpCounter2 == 0) {
             var cd2: tool.Cooldown = this.cd;
             var cd3: tool.Cooldown = this.cd;
-            var var113: Float = Math.ffloor((10.0 + Math.random() * 5.0) * cd3.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(656408576);
-            if (get2 == null || !(var113 < get2.frames) || !false) {
-                if (var113 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var113;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(656408576, var113);
-                        cd2.fastCheck.set(656408576, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(656408576, (10.0 + Math.random() * 5.0) * cd3.baseFps, false);
             this.getOldSkill("scream").prepare(null);
         }
         return;
@@ -1428,18 +1410,9 @@ class Screamer extends en.Mob {
         var var8: Array<en.mob.Fly>;
         var e0: en.mob.Fly;
         var var126: Array<{ var cx: Int; var cy: Int; var radius: Float; }>;
-        var input10: haxe.io.Bytes;
-        var inPos10: Int;
-        var var22: Int;
         var var137: Int;
         var e01: { var cx: Int; var cy: Int; var radius: Float; };
-        var input11: haxe.io.Bytes;
-        var inPos11: Int;
-        var var148: Int;
         var var150: Int;
-        var input12: haxe.io.Bytes;
-        var inPos12: Int;
-        var var27: Int;
         var var160: Int;
         var float2: Float;
         var var189: Array<en.mob.ScreamerSword>;
@@ -1550,41 +1523,13 @@ class Screamer extends en.Mob {
     }
 
     public static function __anon_28635(left: __ClosureCtx_13957, right: Float): Void {
-        var var11: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         var var58: en.mob.Screamer;
         var var24: pr.Level;
         var fx2: Fx;
         var var59: Float;
         var var60: en.mob.Screamer;
         var cy2: Int;
-        var cd2: tool.Cooldown = (switch (left) { case __ClosureCtx_13957.Ctx(_, _, __param): __param; }).cd;
-        var var27: Float = 0.06 * (switch (left) { case __ClosureCtx_13957.Ctx(_, _, __param): __param; }).cd.baseFps;
-        if (cd2.fastCheck.exists(473956352)) {
-            var11 = true;
-        } else {
-            var var30: Float = Math.ffloor(var27 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(473956352);
-            if (get2 == null || !(var30 < get2.frames) || !false) {
-                if (var30 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var30;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(473956352, var30);
-                        cd2.fastCheck.set(473956352, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
-            var11 = false;
-        }
-        if (!var11) {
+        if (!(switch (left) { case __ClosureCtx_13957.Ctx(_, _, __param): __param; }).cd._hasSetF(473956352, 0.06 * (switch (left) { case __ClosureCtx_13957.Ctx(_, _, __param): __param; }).cd.baseFps, false)) {
             var var57: Int = (switch (left) { case __ClosureCtx_13957.Ctx(_, __param, _): __param; })[0] + 1;
             for (i in (switch (left) { case __ClosureCtx_13957.Ctx(__param, _, _): __param; })[0]...var57) {
                 var58 = (switch (left) { case __ClosureCtx_13957.Ctx(_, _, __param): __param; });

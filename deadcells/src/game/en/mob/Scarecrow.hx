@@ -289,7 +289,6 @@ class Scarecrow extends en.Mob {
         var var49: Int;
         var dps: Float;
         var var13: Float;
-        var cdInst: tool.Cooldown.CdInst;
         var var81: Entity;
         var var96: Entity;
         var var119: tool.InventItem;
@@ -330,25 +329,7 @@ class Scarecrow extends en.Mob {
             this.avg = (this.avg + dps) * 0.5;
         }
         var cd2: tool.Cooldown = this.cd;
-        var var67: Float = Math.ffloor(2.1 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(2095054848);
-        if (get2 == null || !(var67 < get2.frames) || !false) {
-            if (var67 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var67;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(2095054848, var67);
-                    cd2.fastCheck.set(2095054848, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(2095054848, 2.1 * this.cd.baseFps, false);
         if (a.carrier != null) {
             var81 = a.carrier;
         } else {

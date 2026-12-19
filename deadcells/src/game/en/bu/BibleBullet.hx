@@ -55,7 +55,6 @@ class BibleBullet extends en.Bullet {
     }
 
     public override function init(): Void {
-        var cdInst: tool.Cooldown.CdInst;
         super.init();
         this.itemInf = Data.item.byId.get("Bible");
         this.rotSpeed = cast(this.itemInf.props.speed, Float);
@@ -63,25 +62,7 @@ class BibleBullet extends en.Bullet {
         this.hitFrequency = cast(this.itemInf.props.tick, Float);
         this.distance = cast(this.itemInf.props.distance, Float) * 24.0;
         var cd2: tool.Cooldown = this.cd;
-        var var46: Float = Math.ffloor(cast(this.itemInf.props.duration, Float) * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(52428800);
-        if (get2 == null || !(var46 < get2.frames) || !false) {
-            if (var46 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var46;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(52428800, var46);
-                    cd2.fastCheck.set(52428800, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(52428800, cast(this.itemInf.props.duration, Float) * this.cd.baseFps, false);
         var parent2: Entity = this.parent;
         this.curAng = Math.atan2((this.cy + this.yr) * 24.0 - this.hei * 0.5 - ((parent2.cy + parent2.yr) * 24.0 - parent2.hei * 0.5), (this.cx + this.xr) * 24.0 - (parent2.cx + parent2.xr) * 24.0);
     }
@@ -119,7 +100,6 @@ class BibleBullet extends en.Bullet {
     public function addHitCount(): Void {
         var var21: Int;
         var var66: Float;
-        var cdInst: tool.Cooldown.CdInst;
         this.hitCount++;
         var baseAtk2: tool.atk.AttackData = this.baseAtk;
         var var5: tool.atk.AttackData = tool.atk.AttackData._create(baseAtk2.source, baseAtk2.baseDmg, baseAtk2.sourceTier);
@@ -164,25 +144,7 @@ class BibleBullet extends en.Bullet {
             } else {
                 var66 = get2.frames;
             }
-            var var81: Float = Math.ffloor((var66 / this.cd.baseFps + cast(this.itemInf.props.duration2, Float)) * cd3.baseFps * 1000.0) / 1000.0;
-            var get3: tool.Cooldown.CdInst = cd2.fastCheck.get(52428800);
-            if (get3 == null || !(var81 < get3.frames) || !false) {
-                if (var81 <= 0.0 && get3 != null) {
-                    if (get3 != null) {
-                        cd2.cdList.remove(get3);
-                        get3.frames = 0.0;
-                        cd2.fastCheck.remove(get3.k);
-                    }
-                } else {
-                    if (get3 != null) {
-                        get3.frames = var81;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(52428800, var81);
-                        cd2.fastCheck.set(52428800, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(52428800, (var66 / this.cd.baseFps + cast(this.itemInf.props.duration2, Float)) * cd3.baseFps, false);
         }
     }
 
@@ -202,36 +164,8 @@ class BibleBullet extends en.Bullet {
     }
 
     public override function postUpdate(): Void {
-        var var12: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         super.postUpdate();
-        var cd2: tool.Cooldown = this.cd;
-        var var23: Float = cast(this.itemInf.props.duration3, Float) * this.cd.baseFps;
-        if (cd2.fastCheck.exists(1352663040)) {
-            var12 = true;
-        } else {
-            var var26: Float = Math.ffloor(var23 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1352663040);
-            if (get2 == null || !(var26 < get2.frames) || !false) {
-                if (var26 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var26;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(1352663040, var26);
-                        cd2.fastCheck.set(1352663040, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
-            var12 = false;
-        }
-        if (!var12) {
+        if (!this.cd._hasSetF(1352663040, cast(this.itemInf.props.duration3, Float) * this.cd.baseFps, false)) {
             this._level.fx.bibleFlyingPage(this.pageSb, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dx, this.dy);
         }
     }

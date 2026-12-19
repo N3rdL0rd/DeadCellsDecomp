@@ -1908,28 +1908,9 @@ class AnchorGuy extends en.Mob {
     }
 
     public override function fixedUpdate(): Void {
-        var cdInst: tool.Cooldown.CdInst;
         super.fixedUpdate();
         var cd2: tool.Cooldown = this.cd;
-        var var18: Float = Math.ffloor(10.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(316669952);
-        if (get2 == null || !(var18 < get2.frames) || !false) {
-            if (var18 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var18;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(316669952, var18);
-                    cd2.fastCheck.set(316669952, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(316669952, 10.0 * this.cd.baseFps, false);
     }
 
     public override function onOutOfGameChange(): Void {
@@ -1939,9 +1920,6 @@ class AnchorGuy extends en.Mob {
 
     public override function postUpdate(): Void {
         var cd2: tool.Cooldown;
-        var var49: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var spr2: HSprite;
         var spr3: HSprite;
         var var88: Float;
@@ -1961,25 +1939,7 @@ class AnchorGuy extends en.Mob {
                 if (this.anchorBullet != null && this.tenseChainLength < chainLength) {
                     this.chain.setMode(tool.ChainMode.ForwardKinematic);
                     cd2 = this.cd;
-                    var49 = Math.ffloor(5.0 * this.cd.baseFps * 1000.0) / 1000.0;
-                    get2 = cd2.fastCheck.get(1891631104);
-                    if (get2 == null || !(var49 < get2.frames) || !false) {
-                        if (var49 <= 0.0 && get2 != null) {
-                            if (get2 != null) {
-                                cd2.cdList.remove(get2);
-                                get2.frames = 0.0;
-                                cd2.fastCheck.remove(get2.k);
-                            }
-                        } else {
-                            if (get2 != null) {
-                                get2.frames = var49;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(1891631104, var49);
-                                cd2.fastCheck.set(1891631104, cdInst);
-                                cd2.cdList.push(cdInst);
-                            }
-                        }
-                    }
+                    cd2._setF(1891631104, 5.0 * this.cd.baseFps, false);
                 }
             } else {
                 if (chainLength < this.tenseChainLength * 0.8) {
@@ -2037,15 +1997,8 @@ class AnchorGuy extends en.Mob {
     public override function outOfGameUpdate(): Void {
         var var2: LevelMap;
         var cd2: tool.Cooldown;
-        var var41: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         var cd3: tool.Cooldown;
-        var var64: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var cd4: tool.Cooldown;
-        var get4: tool.Cooldown.CdInst;
         super.outOfGameUpdate();
         if (this._level == null) {
             var2 = null;
@@ -2057,45 +2010,9 @@ class AnchorGuy extends en.Mob {
         if (cx2 < 0 || cx2 >= var2.wid || cy2 < 0 || cy2 >= var2.hei || var2.collisions[cx2 + cy2 * var2.wid] & 1 != 0) {
             if (!this.cd.fastCheck.exists(333447168)) {
                 cd2 = this.cd;
-                var41 = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(333447168);
-                if (get2 == null || !(var41 < get2.frames) || !false) {
-                    if (var41 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var41;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(333447168, var41);
-                            cd2.fastCheck.set(333447168, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
+                cd2._setF(333447168, 99999.0 * this.cd.baseFps, false);
                 cd3 = this.cd;
-                var64 = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
-                get3 = cd3.fastCheck.get(335544320);
-                if (get3 == null || !(var64 < get3.frames) || !false) {
-                    if (var64 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            cd3.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            cd3.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var64;
-                        } else {
-                            cdInst2 = new tool.Cooldown.CdInst(335544320, var64);
-                            cd3.fastCheck.set(335544320, cdInst2);
-                            cd3.cdList.push(cdInst2);
-                        }
-                    }
-                }
+                cd3._setF(335544320, this.cd.baseFps, false);
             }
             if (!this.cd.fastCheck.exists(335544320)) {
                 super.kill();
@@ -2103,12 +2020,7 @@ class AnchorGuy extends en.Mob {
         } else {
             if (this.cd.fastCheck.exists(333447168)) {
                 cd4 = this.cd;
-                get4 = cd4.fastCheck.get(333447168);
-                if (get4 != null) {
-                    cd4.cdList.remove(get4);
-                    get4.frames = 0.0;
-                    cd4.fastCheck.remove(get4.k);
-                }
+                cd4._unsetK(333447168);
             }
         }
     }

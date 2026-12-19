@@ -408,12 +408,7 @@ class Viewport extends Process implements hxbit.Serializable {
     }
 
     public function shakeS(xPow: Float, yPow: Float, d: Float): Void {
-        var var14: (Void -> Float);
-        var var16: ((Float) -> Void);
         var _tween: Tween;
-        var var92: Float;
-        var var31: (Void -> Float);
-        var var33: ((Float) -> Void);
         if (this.destroyed || !Main.ME.options.screenShakes) {
             return;
         }
@@ -436,11 +431,7 @@ class Viewport extends Process implements hxbit.Serializable {
     }
 
     public function shakeReversedS(xPow: Float, yPow: Float, d: Float): Void {
-        var var14: (Void -> Float);
-        var var16: ((Float) -> Void);
         var _tween: Tween;
-        var var34: (Void -> Float);
-        var var36: ((Float) -> Void);
         if (this.destroyed || !Main.ME.options.screenShakes) {
             return;
         }

@@ -458,25 +458,7 @@ class DeathMage extends en.Mob {
         this.createSkull(-this.dir);
         this._level.fx.deathMageInvoke(this.book.x, this.book.y - 24.0, 3629000);
         var cd2: tool.Cooldown = this.cd;
-        var var45: Float = Math.ffloor(0.7 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-2136997888);
-        if (get2 == null || !(var45 < get2.frames) || !false) {
-            if (var45 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var45;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(-2136997888, var45);
-                    cd2.fastCheck.set(-2136997888, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(-2136997888, 0.7 * this.cd.baseFps, false);
         return;
     };
         var inf1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("blink");
@@ -588,25 +570,7 @@ class DeathMage extends en.Mob {
         s.dynOnExecute = function(_arg: Float) {
         var cdInst: tool.Cooldown.CdInst;
         var arg0Cd: tool.Cooldown = this.cd;
-        var var28: Float = Math.ffloor(3.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(-2143289344);
-        if (get2 == null || !(var28 < get2.frames) || !false) {
-            if (var28 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    arg0Cd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    arg0Cd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var28;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(-2143289344, var28);
-                    arg0Cd.fastCheck.set(-2143289344, cdInst);
-                    arg0Cd.cdList.push(cdInst);
-                }
-            }
-        }
+        arg0Cd._setF(-2143289344, 3.0 * this.cd.baseFps, false);
         var var42: Int = ((this.cx < this.blinkTcx ? -1 : 1) >= 0 ? 1 : -1);
         if (this.onDirChange != null && this.dir != var42) {
             this.onDirChange(var42);
@@ -744,19 +708,6 @@ class DeathMage extends en.Mob {
     }
 
     public override function postUpdate(): Void {
-        var var19: Bool;
-        var cdInst: tool.Cooldown.CdInst;
-        var var27: Bool;
-        var var113: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
-        var cd4: tool.Cooldown;
-        var var139: Float;
-        var var143: Bool;
-        var var148: Float;
-        var get4: tool.Cooldown.CdInst;
-        var cdInst3: tool.Cooldown.CdInst;
-        var var168: Bool;
         var pivot2: SpritePivot;
         var lib3: SpriteLib;
         var groupName2: String;
@@ -776,99 +727,16 @@ class DeathMage extends en.Mob {
                 this.spr.get_anim().stopWithStateAnims();
             }
         }
-        var cd2: tool.Cooldown = this.cd;
-        var var71: Float = 0.1 * this.cd.baseFps;
-        if (cd2.fastCheck.exists(-2134900736)) {
-            var19 = true;
-        } else {
-            var var76: Float = Math.ffloor(var71 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-2134900736);
-            if (get2 == null || !(var76 < get2.frames) || !false) {
-                if (var76 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var76;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(-2134900736, var76);
-                        cd2.fastCheck.set(-2134900736, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
-            var19 = false;
-        }
-        if (!var19) {
+        if (!this.cd._hasSetF(-2134900736, 0.1 * this.cd.baseFps, false)) {
             this._level.fx.shooterOrb(this.get_shootX(), this.get_shootY(), 7819992);
         }
         if (this.cd.fastCheck.exists(-2143289344)) {
             this.spr.alpha = 0.5;
-            var cd3: tool.Cooldown = this.cd;
-            var var106: Float = 0.03 * this.cd.baseFps;
-            if (cd3.fastCheck.exists(-2132803584)) {
-                var27 = true;
-            } else {
-                var113 = Math.ffloor(var106 * 1000.0) / 1000.0;
-                get3 = cd3.fastCheck.get(-2132803584);
-                if (get3 == null || !(var113 < get3.frames) || !false) {
-                    if (var113 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            cd3.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            cd3.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var113;
-                        } else {
-                            cdInst2 = new tool.Cooldown.CdInst(-2132803584, var113);
-                            cd3.fastCheck.set(-2132803584, cdInst2);
-                            cd3.cdList.push(cdInst2);
-                        }
-                    }
-                }
-                var27 = false;
-            }
-            if (!var27) {
+            if (!this.cd._hasSetF(-2132803584, 0.03 * this.cd.baseFps, false)) {
                 tool.OnionSkin.fromEntity(this, null, 817080);
             }
         } else {
-            if (super.isWalking()) {
-                cd4 = this.cd;
-                var139 = 0.06 * this.cd.baseFps;
-                if (cd4.fastCheck.exists(-2130706432)) {
-                    var143 = true;
-                } else {
-                    var148 = Math.ffloor(var139 * 1000.0) / 1000.0;
-                    get4 = cd4.fastCheck.get(-2130706432);
-                    if (get4 == null || !(var148 < get4.frames) || !false) {
-                        if (var148 <= 0.0 && get4 != null) {
-                            if (get4 != null) {
-                                cd4.cdList.remove(get4);
-                                get4.frames = 0.0;
-                                cd4.fastCheck.remove(get4.k);
-                            }
-                        } else {
-                            if (get4 != null) {
-                                get4.frames = var148;
-                            } else {
-                                cdInst3 = new tool.Cooldown.CdInst(-2130706432, var148);
-                                cd4.fastCheck.set(-2130706432, cdInst3);
-                                cd4.cdList.push(cdInst3);
-                            }
-                        }
-                    }
-                    var143 = false;
-                }
-                var168 = !var143;
-            } else {
-                var168 = false;
-            }
-            if (var168) {
+            if (super.isWalking() && !this.cd._hasSetF(-2130706432, 0.06 * this.cd.baseFps, false)) {
                 tool.OnionSkin.fromEntity(this, null, 16348672);
             }
         }
@@ -1892,7 +1760,6 @@ class DeathMage extends en.Mob {
 
     public override function fixedUpdate(): Void {
         var cd2: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
         super.fixedUpdate();
         if (this.cd.fastCheck.exists(-2143289344)) {
             super.disableRepellingForS(0.1, true);
@@ -1906,12 +1773,7 @@ class DeathMage extends en.Mob {
                 super.cancelVelocities();
                 super.lockAiS(this.blinkInfos.lockAiAfter);
                 cd2 = this.cd;
-                get2 = cd2.fastCheck.get(-2143289344);
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
+                cd2._unsetK(-2143289344);
                 this.spr.get_anim().stopWithStateAnims();
             }
         }

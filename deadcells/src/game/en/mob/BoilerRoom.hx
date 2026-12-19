@@ -5299,9 +5299,6 @@ class BoilerRoom extends en.Mob {
         var tentacle: en.mob.AnimatedPaw;
         var pt: tool.FPoint;
         var tentacleCd: tool.Cooldown;
-        var var148: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         if (super.canMovePaws()) {
             if (this.aTarget != null) {
                 if (this._infos == null) {
@@ -5325,25 +5322,7 @@ class BoilerRoom extends en.Mob {
                     tentacle.moveFrom = tentacle.anchoredPoint;
                     tentacle.state = en.mob.PawState.Moving;
                     tentacleCd = tentacle.cd;
-                    var148 = Math.ffloor(tentacle.moveCD / cast(runFactor, Float) * tentacle.cd.baseFps * 1000.0) / 1000.0;
-                    get2 = tentacleCd.fastCheck.get(945815552);
-                    if (get2 == null || !(var148 < get2.frames) || !false) {
-                        if (var148 <= 0.0 && get2 != null) {
-                            if (get2 != null) {
-                                tentacleCd.cdList.remove(get2);
-                                get2.frames = 0.0;
-                                tentacleCd.fastCheck.remove(get2.k);
-                            }
-                        } else {
-                            if (get2 != null) {
-                                get2.frames = var148;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(945815552, var148);
-                                tentacleCd.fastCheck.set(945815552, cdInst);
-                                tentacleCd.cdList.push(cdInst);
-                            }
-                        }
-                    }
+                    tentacleCd._setF(945815552, tentacle.moveCD / cast(runFactor, Float) * tentacle.cd.baseFps, false);
                     this._level.lAudio.playEventAt(this.moveSounds[Std.random(this.moveSounds.length)], pt.x, pt.y, 0.33, null, null);
                 }
             }
